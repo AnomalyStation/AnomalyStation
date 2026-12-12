@@ -20,6 +20,9 @@ public enum ShotKind : byte
     /// <summary>The practice and rapid lasers: the same, shorter.</summary>
     ShortBolt,
 
+    /// <summary>A magic bolt (<c>/obj/projectile/magic</c>, the magicarp's and a wand's): a laser bolt, much thicker.</summary>
+    MagicBolt,
+
     /// <summary>The electrode (<c>/obj/projectile/energy/electrode</c>): a jittering spark ball.</summary>
     Spark,
 
@@ -71,6 +74,8 @@ public static class ShotLook
                 return ShotKind.ShortBolt;
             if (Is(typePath, "/obj/projectile/beam"))
                 return ShotKind.Bolt;
+            if (Is(typePath, "/obj/projectile/magic"))
+                return ShotKind.MagicBolt;
             if (Is(typePath, "/obj/projectile/energy/electrode"))
                 return ShotKind.Spark;
             if (Is(typePath, "/obj/projectile/ion"))
@@ -129,6 +134,7 @@ public static class ShotLook
     {
         ShotKind.Bolt => (1.2f, 0.045f),
         ShotKind.ShortBolt => (0.7f, 0.035f),
+        ShotKind.MagicBolt => (1.2f, 0.14f),
         ShotKind.Spark => (0.18f, 0.09f),
         ShotKind.Ion => (0.24f, 0.12f),
         ShotKind.Temp => (0.22f, 0.11f),
@@ -229,6 +235,7 @@ public static class ShotLook
     {
         ShotKind.Bolt => (0.07f, 0.25f),
         ShotKind.ShortBolt => (0.05f, 0.22f),
+        ShotKind.MagicBolt => (0.2f, 0.25f),
         ShotKind.Spark or ShotKind.Ion or ShotKind.Temp => (0.06f, 0.22f),
         ShotKind.Pellet => (0.02f, 0.12f),
         _ => (0.03f, 0.15f), // the tail by the gun dissolves first (shot_trace.gdshader), so a shot fired on the run does not hang beside the runner (the owner, 2026-11-13)
