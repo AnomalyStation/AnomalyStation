@@ -53,12 +53,7 @@ public sealed class VisInsets : IAppearanceSource
         if (!TryGetAppearance(host, out AppearanceEntry holder) || !TryGetAppearance(inset, out AppearanceEntry visual))
             return host;
         if (_entries.Count >= MaxCopies)
-        {
-            _made.Clear(); // a copy is never reused once forgotten: the next one has a new reference, so no cache holds a stale picture
-            _bare.Clear();
-            _blank.Clear();
-            _entries.Clear();
-        }
+            ForgetCopies();
         AppearanceEntry moved = visual.WithOverlays(_ => true);
         moved.PixelX = x;
         moved.PixelY = y;
@@ -92,12 +87,7 @@ public sealed class VisInsets : IAppearanceSource
         if (!TryGetAppearance(look, out AppearanceEntry entry))
             return look;
         if (_entries.Count >= MaxCopies)
-        {
-            _made.Clear();
-            _bare.Clear();
-            _blank.Clear();
-            _entries.Clear();
-        }
+            ForgetCopies();
         AppearanceEntry copy = entry.WithOverlays(_ => true);
         copy.Icon = TableRef.None;
         copy.IconState = TableRef.None;
@@ -107,6 +97,39 @@ public sealed class VisInsets : IAppearanceSource
     }
 
     private readonly Dictionary<TableRef, TableRef> _bare = new();
+    private readonly Dictionary<(TableRef Look, TransformKey Turn), TableRef> _turned = new();
+
+    /// <summary>
+    /// DEVIATION(DV1082): <paramref name="look"/> as a copy with <paramref name="transform"/> (BYOND's six components) in place of its own, the
+    /// picture of a basic mob turned on its side (<see cref="Anomaly.Client.Shared.Icons.BasicMobLying"/>); <paramref name="look"/> itself while it is unknown.
+    /// </summary>
+    public TableRef WithTransform(TableRef look, float[] transform)
+    {
+        if (transform == null || transform.Length != 6)
+            return look;
+        var key = (look, TransformKey.Of(transform));
+        if (_turned.TryGetValue(key, out TableRef known))
+            return known;
+        if (!TryGetAppearance(look, out AppearanceEntry entry))
+            return look;
+        if (_entries.Count >= MaxCopies)
+            ForgetCopies();
+        AppearanceEntry copy = entry.WithOverlays(_ => true);
+        copy.Transform = (float[])transform.Clone();
+        var turned = new TableRef(unchecked(Base + (uint)Interlocked.Increment(ref _count)), true);
+        _entries[turned] = copy;
+        return _turned[key] = turned;
+    }
+
+    // Every cache of copies goes at once: a copy is never reused once forgotten (the next one has a new reference), so no cache holds a stale picture
+    private void ForgetCopies()
+    {
+        _made.Clear();
+        _bare.Clear();
+        _blank.Clear();
+        _turned.Clear();
+        _entries.Clear();
+    }
 
     /// <summary>
     /// An empty picture in <paramref name="look"/>'s place (its dir, plane and layer; no icon, overlays, offsets or transform): the ground an aquarium drawn as a
@@ -119,12 +142,7 @@ public sealed class VisInsets : IAppearanceSource
         if (!TryGetAppearance(look, out AppearanceEntry entry))
             return look;
         if (_entries.Count >= MaxCopies)
-        {
-            _made.Clear();
-            _bare.Clear();
-            _blank.Clear();
-            _entries.Clear();
-        }
+            ForgetCopies();
         var blank = new TableRef(unchecked(Base + (uint)Interlocked.Increment(ref _count)), true);
         _entries[blank] = new AppearanceEntry { Dir = entry.Dir, Plane = entry.Plane, Layer = entry.Layer };
         return _blank[look] = blank;

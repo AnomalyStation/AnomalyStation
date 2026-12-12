@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Dead xenomorphs and other basic mobs whose corpse is drawn from above now lie on their side instead of standing upright, also on tables.
+
 ## [1.25.0-pre-alpha] - 2026-12-12
 
 ### Protocol
