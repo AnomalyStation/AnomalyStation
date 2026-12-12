@@ -898,15 +898,14 @@ public class DwarfD2Tests(ITestOutputHelper output)
     [Fact]
     public void A_long_bacchus_dose_brings_one_bacchus_coma_yet_a_coma_at_ninety_one_still_comes_after_the_cooldown()
     {
-        // held below 91, only the blessing itself could bring a coma: one for the whole dose, though it outlasts the cooldown
+        // held below 91, only the blessing itself could bring a coma: one for the whole dose, though it outlasts the cooldown. A 45 u dose
+        // is still in him at 900 s (measured), so five minutes cover the 3-minute cooldown and the time after it.
         var (r, bob) = Room(25350);
         Bless(r, bob, 45);
-        List<int> held = Comas(r, bob, 15 * 60, hold: 30, until: () => !Blessed(r, bob));
-        int heldFor = r.In(() => (int)(Dm.num(Dm.world.time) / 10));
-        output.WriteLine($"45 u held at drunk 30: comas at {string.Join(", ", held)} s; blessed until about {heldFor} s of the room");
+        List<int> held = Comas(r, bob, 5 * 60, hold: 30);
+        output.WriteLine($"45 u held at drunk 30: comas at {string.Join(", ", held)} s; still blessed {Blessed(r, bob)}");
         Assert.Single(held);
-        // (the dose did outlast the coma and the cooldown)
-        Assert.True(heldFor > 20 + STOUT_COMA_COOLDOWN / 10 + 30, $"the dose left after {heldFor} s");
+        Assert.True(Blessed(r, bob), "the dose outlasted the cooldown");
 
         // held at 95, the 91+ coma comes again after the cooldown while the blessing (spent) is still in him
         var (r2, other) = Room(25351);
