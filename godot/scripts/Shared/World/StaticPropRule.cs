@@ -32,6 +32,9 @@ public static class StaticPropRule
     /// <summary>A holopad's hologram (hologram.dm): moves with its projector's eye from the moment it appears (DV429), never in the batch.</summary>
     public const string HologramType = "/obj/effect/overlay/holo_pad_hologram";
 
+    /// <summary>tg's crate mimic (mimic.dm): a mob wearing a crate's icon and states, batched as the crate's model so it looks like the crates around it.</summary>
+    public const string MimicCratePrefix = "/mob/living/basic/mimic/crate";
+
     /// <summary>
     /// Whether an entity of this type and kind of position may be a static prop at all. A particle effect never is: it lives a second or two,
     /// flicks, blanks itself or glides away, and is drawn see-through and faded near the eye, all of which the entity layer does
@@ -39,9 +42,10 @@ public static class StaticPropRule
     /// shot's effect (D176, <see cref="ShotLook"/>: the entity layer draws them in 3D; a projectile spawned in the batch drew tg's sprite there
     /// for its first tile, a tracer, a muzzle flash or an impact never left it), nor any other projectile, projectile effect or beam segment (DV77, DV78),
     /// nor tg's point arrow (DV232: in the batch it stood on the pointer's own tile, where tg spawns it), nor tg's foamed metal (DV247: a block of its picture).
+    /// A crate mimic is the one mob that is: drawn as a billboard it gave itself away among the crates' models.
     /// </summary>
     public static bool IsCandidate(string typePath, bool hasPos)
-        => !hasPos && !(typePath != null && (typePath.StartsWith("/mob", StringComparison.Ordinal) || typePath == HotspotType || typePath == BlastType
+        => !hasPos && !(typePath != null && (typePath.StartsWith("/mob", StringComparison.Ordinal) && !typePath.StartsWith(MimicCratePrefix, StringComparison.Ordinal) || typePath == HotspotType || typePath == BlastType
             || typePath.StartsWith(ParticlePrefix, StringComparison.Ordinal) || typePath.StartsWith(PointArrowPrefix, StringComparison.Ordinal) || typePath == MiningPingType || typePath == HologramType || ShotLook.KindOf(typePath) != ShotKind.None
             || typePath.StartsWith(FoamedMetalPrefix, StringComparison.Ordinal) || typePath.StartsWith(WoodenBarricadePrefix, StringComparison.Ordinal)
             || typePath.StartsWith("/obj/structure/barricade/security", StringComparison.Ordinal)

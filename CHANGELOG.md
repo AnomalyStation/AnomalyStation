@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- A crate mimic is drawn as the same 3D crate as the real ones, so it no longer stands out as a flat picture.
+
 ## [1.25.0-pre-alpha] - 2026-12-12
 
 ### Protocol
