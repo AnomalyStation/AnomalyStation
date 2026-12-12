@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- A thrown paper plane glides upright instead of tumbling end over end.
+
 ## [1.25.0-pre-alpha] - 2026-12-12
 
 ### Protocol

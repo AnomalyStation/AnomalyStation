@@ -2208,7 +2208,7 @@ public partial class EntityLayer : Node3D
         }
         if (e.Entity.State.Flight.IsNone) // DV416: a free motion's arc is the server's own (in the pose); D127's drawn arc only without one
             e.Billboard.Position += new Vector3(0, (float)ThrowVisual.Height(age), 0);
-        if (lying || quad == null)
+        if (lying || quad == null || !ThrowVisual.Spins(e.Entity.TypePath))
             return;
         _spinShader ??= GD.Load<Shader>("res://shaders/picture_billboard_spin.gdshader");
         e.SpinMaterial ??= new ShaderMaterial { Shader = _spinShader };

@@ -22,6 +22,14 @@ public static class ThrowVisual
     /// <summary>The spin angle (radians) after <paramref name="ageSeconds"/>.</summary>
     public static double Spin(double ageSeconds) => ageSeconds <= 0 ? 0.0 : ageSeconds * SpinRadiansPerSecond;
 
+    /// <summary>
+    /// Whether a thrown thing of <paramref name="typePath"/> tumbles. tg's paper plane always throws with spin off
+    /// (<c>paperplane.dm</c>: its <c>throw_at</c> passes <c>FALSE</c>), so it glides upright.
+    /// shortcut: the per-throw spin argument is not on the wire (the flags byte is full), so only types that always throw unspun are known;
+    /// send it if a one-off unspun throw of an obj (a tilting vending machine, a market pod) needs to show.
+    /// </summary>
+    public static bool Spins(string typePath) => typePath == null || !typePath.StartsWith("/obj/item/paperplane", StringComparison.Ordinal);
+
     /// <summary>The horizontal scale a spin about the vertical axis gives a flat picture: |cos(angle)|, never thinner than a fifth.</summary>
     public static double SpinScale(double ageSeconds) => Math.Max(0.2, Math.Abs(Math.Cos(Spin(ageSeconds))));
 }
