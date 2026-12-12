@@ -14,6 +14,9 @@ public class ShotLookTests
     [InlineData("/obj/projectile/beam/practice", ShotKind.ShortBolt)]
     [InlineData("/obj/projectile/beam/laser/rapid", ShotKind.ShortBolt)]
     [InlineData("/obj/projectile/beam/laser/rapid/practice", ShotKind.ShortBolt)]
+    [InlineData("/obj/projectile/magic/teleport", ShotKind.MagicBolt)] // the magicarp's bolts
+    [InlineData("/obj/projectile/magic/arcane_barrage", ShotKind.MagicBolt)]
+    [InlineData("/obj/projectile/magic", ShotKind.MagicBolt)]
     [InlineData("/obj/projectile/energy/electrode", ShotKind.Spark)]
     [InlineData("/obj/projectile/ion/weak", ShotKind.Ion)]
     [InlineData("/obj/projectile/temp", ShotKind.Temp)]
@@ -32,7 +35,6 @@ public class ShotLookTests
     [InlineData("/obj/projectile/bullet/rocket", ShotKind.None)] // a shell: drawn as its picture with a fire trail
     [InlineData("/obj/projectile/bullet/rocket/heap", ShotKind.None)]
     [InlineData("/obj/projectile/energy/tesla", ShotKind.None)]
-    [InlineData("/obj/projectile/magic", ShotKind.None)]
     [InlineData("/obj/projectile/beamx", ShotKind.None)]
     [InlineData("/obj/effect/ebeam", ShotKind.None)]
     [InlineData("/obj/effect/temp_visual/dir_setting", ShotKind.None)]
@@ -77,6 +79,7 @@ public class ShotLookTests
     {
         Assert.Equal(1.2f, ShotLook.Size(ShotKind.Bolt).Length);
         Assert.True(ShotLook.Size(ShotKind.ShortBolt).Length < ShotLook.Size(ShotKind.Bolt).Length);
+        Assert.True(ShotLook.Size(ShotKind.MagicBolt).Radius > 2 * ShotLook.Size(ShotKind.Bolt).Radius); // a magic bolt is a thick laser
         Assert.Equal(0.6f, ShotLook.Size(ShotKind.Bullet).Length);
         // the size of a bullet follows its calibre: a pistol round is smaller than a rifle round, a slug and an anti-materiel round bigger still
         Assert.True(ShotLook.Calibre("/obj/projectile/bullet/c9mm") < ShotLook.Calibre("/obj/projectile/bullet/junk"));

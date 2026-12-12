@@ -10,6 +10,9 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - A thrown paper plane glides upright instead of tumbling end over end.
+- A crate mimic is drawn as the same 3D crate as the real ones, so it no longer stands out as a flat picture.
+- Magic bolts (the magicarp's, a wand's) fly as thick glowing bolts like a laser's instead of a flat picture.
+- Dead xenomorphs and other basic mobs whose corpse is drawn from above now lie on their side instead of standing upright, also on tables.
 
 ## [1.25.0-pre-alpha] - 2026-12-12
 
