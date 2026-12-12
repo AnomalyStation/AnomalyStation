@@ -330,6 +330,24 @@ public class CeilingTests
         r.AssertNoRuntimes();
     }
 
+    [Fact]
+    public void A_planet_surface_off_its_level_keeps_its_air_under_an_open_sky() // a bitrunning domain's Lavaland (Clown Planet)
+    {
+        var r = new T2Room();
+        r.In(() =>
+        {
+            var cell = (turf_open)locate(8, 8, 1);
+            cell.change_area((area)cell.loc, Dm.@new<area_lavaland_surface_outdoors_virtual_domain>());
+            var s = CeilingSystem.Of(r.World); s.Initialize();
+            Assert.False(s.At(8, 8, 1).Exists); // an outdoor area has no roof
+            float pressure = Dm.num(cell.air.return_pressure());
+            Assert.True(pressure > 90);
+            s.ExchangeExterior();
+            Assert.Equal(pressure, Dm.num(cell.air.return_pressure()));
+        });
+        r.AssertNoRuntimes();
+    }
+
     private sealed class CeilingFlow : IAirflowSink
     {
         public readonly List<(int X, int Y, int Direction)> Flows = new();

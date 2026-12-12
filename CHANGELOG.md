@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Bitrunning domains set on Lavaland or the Ice Moon keep their planet's air under the open sky instead of venting it to space.
+
 ## [1.25.0-pre-alpha] - 2026-12-12
 
 ### Protocol
