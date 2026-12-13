@@ -9,10 +9,15 @@ namespace Anomaly.Client.Shared;
 /// </summary>
 public static class ZoneFileGuard
 {
-    /// <summary>Why Save is refused, null when it may write: the parse error of a file that did not load.</summary>
-    public static string SaveRefusal(string loadError) => loadError == null
-        ? null
-        : "Save is off: the file did not load, and saving would overwrite it. Fix the file by hand (" + loadError + ") and reopen the painter.";
+    /// <summary>
+    /// Why Save is refused, null when it may write: never in a release build (the painter is a dev tool, and the shipping exports are release
+    /// builds), else the parse error of a file that did not load.
+    /// </summary>
+    public static string SaveRefusal(string loadError, bool debugBuild) => !debugBuild
+        ? "Save is off in a release build: the zone painter is a dev tool, open in debug builds only."
+        : loadError == null
+            ? null
+            : "Save is off: the file did not load, and saving would overwrite it. Fix the file by hand (" + loadError + ") and reopen the painter.";
 
     /// <summary>
     /// Why a frame's map cannot be painted, null when it can: the sheet's direction count of the state is 1 or 4, and a map the file keeps for

@@ -173,7 +173,7 @@ public class ZonePainterTests
         string refusal = ZoneFileGuard.DiskRefusal(broken);
         Assert.Contains("not JSON", refusal);
         // the painter sets it as the load error: Save is then refused and nothing is written
-        Assert.Contains("Save is off", ZoneFileGuard.SaveRefusal(refusal));
+        Assert.Contains("Save is off", ZoneFileGuard.SaveRefusal(refusal, debugBuild: true));
     }
 
     [Fact]
@@ -200,13 +200,23 @@ public class ZonePainterTests
         // the painter's start: a file that fails to parse is left as it is; the painter then has no maps, and saving them would overwrite it
         const string broken = "{ \"format\": 1, \"maps\": [ {\"icon\": ";
         string loadError = Assert.Throws<FormatException>(() => AuthoredZoneMaps.Parse(broken)).Message;
-        string refusal = ZoneFileGuard.SaveRefusal(loadError);
+        string refusal = ZoneFileGuard.SaveRefusal(loadError, debugBuild: true);
         Assert.NotNull(refusal);
         Assert.Contains("Save is off", refusal);
         Assert.Contains(loadError, refusal);
 
         // a file that loads, or none at all (no file yet: the text is null and parses to no maps), has no load error and may be saved over
         Assert.Empty(AuthoredZoneMaps.Parse(null).Maps);
-        Assert.Null(ZoneFileGuard.SaveRefusal(null));
+        Assert.Null(ZoneFileGuard.SaveRefusal(null, debugBuild: true));
+    }
+
+    [Fact]
+    public void ZoneFileGuard_refuses_every_save_in_a_release_build_and_lets_a_debug_build_save()
+    {
+        // the shipping exports are release builds: Save is off there, even for a file that loads
+        string refusal = ZoneFileGuard.SaveRefusal(null, debugBuild: false);
+        Assert.NotNull(refusal);
+        Assert.Contains("release build", refusal);
+        Assert.Null(ZoneFileGuard.SaveRefusal(null, debugBuild: true));
     }
 }
