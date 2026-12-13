@@ -2515,6 +2515,9 @@ painter: the queen and the praetorian, standing and running, and the standing hu
 frame (the drone, the sentinel, the 32 px queen, the pounce, leap, sleep, dead, unconscious and husked frames) has no entry, and
 a frame with no painted pixel is hit as a whole picture (DV1081). Those frames are not painted yet.
 
+**Dev builds only.** The painter is a dev tool: the Tools entry and `ANOMALY_ZONE_PAINTER` are ignored, and Save is refused, in a
+release build (`OS.IsDebugBuild()`, `ZoneFileGuard.SaveRefusal`). The shipping exports (`godot/tools/export-*.sh`) are release builds.
+
 **The file.** `{ "format": 1, "maps": [ ... ] }`, one entry per picture, state and direction: `icon`, `state`, `dir`
 (1 north, 2 south, 4 east, 8 west), `size` (at most 256 a side), `trim`, `dirs` (the state's direction count, 1 or 4: no xenomorph
 sheet has an eight-direction state, and a file with 8 is refused; the same on every map of the state, and equal to the state's count in the tg

@@ -126,9 +126,14 @@ public partial class GameScene
             SelectZoneRow(picked);
     }
 
-    // The dev menu's Tools tab: the button that opens the painter window.
+    // The one gate on Save: the painter is a dev tool, so a release build (the shipping exports) refuses it (ZoneFileGuard.SaveRefusal).
+    private static string ZoneSaveRefusal() => ZoneFileGuard.SaveRefusal(_zoneLoadError, OS.IsDebugBuild());
+
+    // The dev menu's Tools tab: the button that opens the painter window. Not drawn outside debug builds.
     private void DrawZoneMaps()
     {
+        if (!OS.IsDebugBuild())
+            return;
         ImGui.SeparatorText("Zone maps (xenomorph pictures)");
         ImGui.TextDisabled("Hand-painted body zones of the xenomorph frames: aiming by look, the anatomical focus and the shots read them.");
         if (ImGui.Button("Zone maps"))
@@ -159,7 +164,7 @@ public partial class GameScene
         ImGui.Text($"{checkedFrames} of {_zoneRows.Count} frames checked so far");
         ImGui.SameLine();
         ImGui.TextDisabled("Zone painter (dev menu, Tools)");
-        if (ZoneFileGuard.SaveRefusal(_zoneLoadError) is string refusal)
+        if (ZoneSaveRefusal() is string refusal)
             ImGui.TextWrapped(refusal);
         if (_zoneRows.Count == 0)
         {
@@ -356,7 +361,7 @@ public partial class GameScene
             _zoneWorking.Checked = checkedFrame;
             CommitZone(_zoneSelected.Value.Icon, _zoneSelected.Value.State, _zoneSelected.Value.Dir);
         }
-        if (ZoneFileGuard.SaveRefusal(_zoneLoadError) == null && ImGui.Button("Save (godot/assets/zone_maps.json)"))
+        if (ZoneSaveRefusal() == null && ImGui.Button("Save (godot/assets/zone_maps.json)"))
             ZoneSave(authored);
         if (_zoneStatus != null)
             ImGui.TextWrapped(_zoneStatus);
@@ -382,7 +387,7 @@ public partial class GameScene
             return;
         }
         _zoneLoadError ??= ZoneFileGuard.DiskRefusal(onDisk);
-        if (ZoneFileGuard.SaveRefusal(_zoneLoadError) is string refusal)
+        if (ZoneSaveRefusal() is string refusal)
         {
             _zoneStatus = refusal;
             return;

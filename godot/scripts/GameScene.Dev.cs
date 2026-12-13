@@ -43,7 +43,7 @@ public partial class GameScene
     {
         _zoneIcons = icons; // the zone painter's sheets (GameScene.ZonePainter.cs)
         // ANOMALY_ZONE_PAINTER=1: the zone painter open from the start (scripted shots)
-        if (System.Environment.GetEnvironmentVariable("ANOMALY_ZONE_PAINTER") == "1") SetZonePainterOpen(true);
+        if (OS.IsDebugBuild() && System.Environment.GetEnvironmentVariable("ANOMALY_ZONE_PAINTER") == "1") SetZonePainterOpen(true);
         _gasLayer = new GasLayer { Name = "Gas" };
         AddChild(_gasLayer);
         _gasLayer.Bind(_feed.Replica, icons);
