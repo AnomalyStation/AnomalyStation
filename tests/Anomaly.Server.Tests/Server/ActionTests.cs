@@ -336,6 +336,27 @@ public class ActionTests
             Assert.Single(Anomaly.Core.DmShim.Dm.each<mob_living_carbon_human>(Anomaly.Core.Tg.Builtins.locate(10, 10, 1).contents));
     }
 
+    [Fact]
+    public void TheHostAdminsDevSpawnsAreNotCapped()
+    {
+        using var server = TestServer.Start(TestServer.DefaultConfig());
+        FakeRemote alice = server.Join("Alice");
+        alice.Motion(0, 0);
+        using (server.World.Enter())
+        {
+            // the fake clients skip tg's client/New and its admin verbs: a client on the server's machine holding the !localhost! rank
+            client c = server.MobOf("Alice").client;
+            c.address = "127.0.0.1";
+            c.holder = Dm.@new<datum_admins>(Dm.list(Dm.@new<datum_admin_rank>("!localhost!", Defines.RANK_SOURCE_LOCAL, Defines.R_EVERYTHING, Defines.R_DBRANKS, Defines.R_EVERYTHING)), c.ckey);
+        }
+        alice.Action(ActionKind.DevCommand, text: $"spawn /mob/living/carbon/human 9 9 1 {ServerHost.MaxPlayerDevSpawns}");
+        server.Tick(6);
+        alice.Action(ActionKind.DevCommand, text: "spawn /mob/living/carbon/human 9 9 1 5");
+        server.Tick(6);
+        using (server.World.Enter())
+            Assert.Equal(ServerHost.MaxPlayerDevSpawns + 5, Anomaly.Core.DmShim.Dm.each<mob_living_carbon_human>(Anomaly.Core.Tg.Builtins.locate(9, 9, 1).contents).Count());
+    }
+
     private static IEnumerable<string> Texts(FakeRemote remote)
         => remote.Messages(MessageId.ServerText).Select(FakeCodec.DecodeServerText).Where(t => t.Type != DevAccess.Type).Select(t => t.Html); // the lines a player reads
 

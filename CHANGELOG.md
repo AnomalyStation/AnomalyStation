@@ -79,6 +79,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - In SS14 faithful with use in hand enabled, Z closes only the container view it opened and a donut box stays open while you browse it.
 - The belt contents bar and its switches are gone. Hold the worn belt’s slot key with an empty hand and scroll to choose an item.
 - The minimap follows HUD scale in both layouts and keeps its own floating size and text settings.
+- The host admin (an admin playing on the server's own machine) can spawn mobs from the dev console past the 100-per-run limit.
 
 ## [1.26.0-pre-alpha] - 2026-12-13
 

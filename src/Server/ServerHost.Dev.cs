@@ -15,7 +15,7 @@ namespace Anomaly.Server;
 // ServerText), and tg's log_admin records who used it.
 public sealed partial class ServerHost
 {
-    /// <summary>The most mobs players may spawn from their dev consoles over a run (the console's own spawn is not capped).</summary>
+    /// <summary>The most mobs players may spawn from their dev consoles over a run (the console's own spawn and the host admin's are not capped).</summary>
     public const int MaxPlayerDevSpawns = 100;
 
     private int _devSpawns;
@@ -326,7 +326,9 @@ public sealed partial class ServerHost
                 if (type == null || !(typeof(obj).IsAssignableFrom(type) || typeof(mob).IsAssignableFrom(type) || typeof(turf).IsAssignableFrom(type)))
                     return $"spawn: tg has no /obj, /mob or /turf type {dev.TypePath}; nothing created";
                 bool mobs = typeof(mob).IsAssignableFrom(type);
-                if (mobs && requester != null && _devSpawns + dev.Count > MaxPlayerDevSpawns)
+                // the host admin (an admin client on the server's own machine, tg's is_localhost) is not capped, as the console
+                bool capped = requester != null && !(requester.client is client c && c.holder != null && Dm.truthy(c.is_localhost()));
+                if (mobs && capped && _devSpawns + dev.Count > MaxPlayerDevSpawns)
                     return $"spawn: the limit of {MaxPlayerDevSpawns} mobs spawned from dev consoles is reached ({_devSpawns} so far)";
                 turf where;
                 if (dev.X.HasValue && dev.Y.HasValue)
@@ -346,7 +348,7 @@ public sealed partial class ServerHost
                 List<atom> made = DevCommands.Spawn(type, where, dev.Count, dev.Dir, out string line);
                 foreach (atom a in made)
                 {
-                    if (a is mob) _devSpawns += requester != null ? 1 : 0;
+                    if (a is mob) _devSpawns += capped ? 1 : 0;
                     // a living mob is a capsule like a player's: a dummy with no client and no frames stands still, solid to the players' capsules (D105)
                     if (a is mob_living living && !_locomotion.IsRegistered(living))
                         _locomotion.Register(living);
