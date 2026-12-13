@@ -75,6 +75,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     // Dirty chunks off the levels in sight (SetSight): not drawn, so they are made again when the sight reaches their level, not on
     // every change (a space ruin's turfs that keep changing far from the player made the turfs' rebuilds most of a round's garbage).
+    private readonly FeedTurfDemand _feedTurfs = new();
     private readonly HashSet<(int, int, int)> _turfDeferred = new();
     private readonly List<(int, int, int)> _turfDirtyNow = new();
     private int _rebuildLevel;
@@ -521,7 +522,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         foreach ((int, int, int) key in _turfDirtyNow)
         {
             _turfDirty.Remove(key);
-            if (!InRebuildSight(key.Item3))
+            if (!InRebuildSight(key.Item3) && !_feedTurfs.Includes(key))
             {
                 _turfDeferred.Add(key);
                 continue;
@@ -785,7 +786,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 Color faces = items[i].Faces;
                 (v[12], v[13], v[14], v[15]) = (faces.R, faces.G, faces.B, faces.A);
                 // a floor's z is 1 where it is a roof (IsRoof): the far camera cuts it with the ceilings
-                float side = t.Shape == TileShape.Floor && t.Hull == HullFace.None ? (IsRoof(t.X, t.Y, t.Z) ? 1f : 0f) : items[i].Side + 1;
+                float side = t.Shape == TileShape.Floor && t.Hull == HullFace.None ? (key.HasValue && IsRoof(t.X, t.Y, t.Z) ? 1f : 0f) : items[i].Side + 1;
                 (v[16], v[17], v[18], v[19]) = (layer, part, side, condition);
                 MultiMeshBuffer.Write(buffer, i, v);
                 if (group >= 0 && key.HasValue)
@@ -2456,6 +2457,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             using var probe = Dev.FrameProbe.Scope("map/RebuildTurfs");
             RebuildTurfs();
         }
+        _feedTurfs.EndFrame();
         if (_atlas == null || _replica == null)
             return;
         RedrawAroundWhatLeft();

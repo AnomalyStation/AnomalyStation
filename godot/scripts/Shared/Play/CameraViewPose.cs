@@ -3,6 +3,23 @@ using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared;
 
+// DV1109: feeds share turf plans, not the player's visibility. Each displayed feed renews
+// its exact chunks until the next budgeted map update, including on a paused replica tick.
+public sealed class FeedTurfDemand
+{
+    private readonly HashSet<(int, int, int)> _active = new();
+
+    public void Request(HashSet<(int, int, int)> chunks, HashSet<(int, int, int)> deferred, HashSet<(int, int, int)> dirty)
+    {
+        foreach (var key in chunks)
+            if (_active.Add(key) && deferred.Remove(key))
+                dirty.Add(key);
+    }
+
+    public bool Includes((int, int, int) key) => _active.Contains(key);
+    public void EndFrame() => _active.Clear();
+}
+
 /// <summary>
 /// M10 slice D (D268): where the camera console's second 3D view looks from. tg's security camera hangs on the wall its <c>dir</c> points
 /// to (camera.dm:141 <c>get_turfs_to_mount_on</c>: the turf one step in its dir), so the view sits near that wall under the ceiling,

@@ -20,6 +20,7 @@ internal sealed class CameraFeed
     private readonly Dictionary<MultiMeshInstance3D, List<PropInstance>> _groups = new();
     private readonly Stack<List<PropInstance>> _pool = new();
     private HashSet<Cell> _cells = new();
+    private readonly HashSet<Cell> _chunks = new();
     private (long Id, int X, int Y, int Z, string Cells) _selection;
     private ViewArea? _area;
     private bool _overhead;
@@ -43,7 +44,7 @@ internal sealed class CameraFeed
         {
             _selection = key;
             _cells = CameraViewPose.FeedCells(encoded, state.X, state.Y, state.Z, replica.Map);
-            _tick = _tileVersion = -1;
+            SelectChunks();
         }
         return Refresh(replica);
     }
@@ -60,18 +61,27 @@ internal sealed class CameraFeed
             _overhead = overhead;
             _staticVersion = world.StaticVersion;
             _cells = CameraViewPose.AreaCells(area, world.Map, world.StaticChunks, world.IsObscured);
-            _tick = _tileVersion = -1;
+            SelectChunks();
         }
         return Refresh(world);
+    }
+
+    private void SelectChunks()
+    {
+        _chunks.Clear();
+        foreach (var cell in _cells)
+            _chunks.Add((ChunkPlanner.ChunkIndex(cell.X), ChunkPlanner.ChunkIndex(cell.Y), cell.Z));
+        _tick = _tileVersion = -1;
     }
 
     private bool Refresh(ReplicaWorld world)
     {
         if (_cells.Count == 0 || !world.HasSnapshot || world.IsDesynced)
             return false;
+        _map.RequestFeedTiles(_chunks);
         if (_tileVersion != _map.FeedTileVersion)
         {
-            _map.DrawFeedTiles(_cells, _tiles);
+            _map.DrawFeedTiles(_cells, _chunks, _tiles);
             _tileVersion = _map.FeedTileVersion;
         }
         if (_tick == world.Tick)
@@ -131,11 +141,10 @@ public partial class MapRenderer
     internal ReplicaWorld FeedReplica => _replica;
     internal int FeedTileVersion => _feedTileVersion;
 
-    internal void DrawFeedTiles(HashSet<Cell> cells, Node3D root)
+    internal void RequestFeedTiles(HashSet<Cell> chunks) => _feedTurfs.Request(chunks, _turfDeferred, _turfDirty);
+
+    internal void DrawFeedTiles(HashSet<Cell> cells, HashSet<Cell> chunks, Node3D root)
     {
-        var chunks = new HashSet<Cell>();
-        foreach (var cell in cells)
-            chunks.Add((ChunkPlanner.ChunkIndex(cell.X), ChunkPlanner.ChunkIndex(cell.Y), cell.Z));
         var tiles = new List<(TileCell, int, int, int, Color)>();
         Aabb? bounds = null;
         foreach (var chunk in chunks)
@@ -213,7 +222,8 @@ public partial class EntityLayer
             MeshInstance3D copy = copies[used++];
             copy.Visible = true;
             copy.Mesh = source.Mesh;
-            copy.MaterialOverride = source.MaterialOverride;
+            // The main eye can repaint the zoned texture in place between replica ticks.
+            copy.MaterialOverride = picture.PlainMaterial;
             copy.Transform = source.GlobalTransform;
             copy.SetInstanceShaderParameter("lie_flat", picture.LiesFlat);
             copy.SetInstanceShaderParameter("flat_yaw", picture.FlatYaw);

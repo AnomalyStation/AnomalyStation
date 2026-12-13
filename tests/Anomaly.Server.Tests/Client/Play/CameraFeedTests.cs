@@ -7,6 +7,33 @@ namespace Anomaly.Server.Tests.Client.Play;
 
 public class CameraFeedTests
 {
+    [Fact]
+    public void RemoteChangesBeforeAndDuringViewingUseOnlyTheDisplayedChunks()
+    {
+        var demand = new FeedTurfDemand();
+        var mining = (2, 3, 5);
+        var other = (2, 4, 5);
+        var deferred = new HashSet<(int, int, int)> { mining, other };
+        var dirty = new HashSet<(int, int, int)>();
+        var view = new HashSet<(int, int, int)> { mining };
+        demand.Request(view, deferred, dirty);
+        Assert.Equal(mining, Assert.Single(dirty));
+        Assert.Equal(other, Assert.Single(deferred));
+        dirty.Clear();
+        demand.EndFrame();
+
+        demand.Request(view, deferred, dirty);
+        dirty.Add(mining);
+        Assert.True(demand.Includes(Assert.Single(dirty)));
+        Assert.False(demand.Includes(other));
+        demand.EndFrame();
+        Assert.False(demand.Includes(mining));
+        dirty.Clear();
+        deferred.Add(mining);
+        demand.Request(view, deferred, dirty);
+        Assert.Equal(mining, Assert.Single(dirty));
+    }
+
     private readonly MapGrid _map = new() { Width = 255, Height = 255, Levels = 5 };
 
     [Fact]

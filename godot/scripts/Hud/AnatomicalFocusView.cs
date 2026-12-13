@@ -194,7 +194,7 @@ public sealed partial class AnatomicalFocusView : Control
         return new Color(c.R / 255f, c.G / 255f, c.B / 255f);
     }
 
-    // The picture's ground right on the screen, as the billboard's shader draws it: turned about the vertical axis to the camera (face_back flips it).
+    // The standing picture uses camera right. A flat picture overrides it in ScreenOf.
     // The four corners of the picture's rectangle on the screen, lower left first; false when any is behind the eye.
     private static bool Picture(Camera3D camera, Billboard board, out Vector3 right, out Vector2[] corners)
     {
@@ -217,12 +217,14 @@ public sealed partial class AnatomicalFocusView : Control
         return true;
     }
 
-    // The point at picture pixel (col, row) of the rectangle, in metres around the feet: u along the picture's right, v up.
+    // The point at picture pixel (col, row) in the billboard's local plane.
     private static (double U, double V) PictureMetres(SpriteRect rect, double col, double row) => (rect.Left + col * rect.PixelSize, rect.Top - row * rect.PixelSize);
 
     private static bool ScreenOf(Camera3D camera, Billboard board, Vector3 right, (double U, double V) at, out Vector2 screen)
     {
-        Vector3 world = board.GlobalPosition + right * (float)at.U + Vector3.Up * (float)at.V;
+        var offset = AnatomicalFocus.PictureOffset((float)at.U, (float)at.V, right.X, right.Z,
+            board.LiesFlat, board.FlatYaw, board.SpriteDepth);
+        Vector3 world = board.GlobalPosition + new Vector3(offset.X, offset.Y, offset.Z);
         screen = default;
         if (camera.IsPositionBehind(world))
             return false;

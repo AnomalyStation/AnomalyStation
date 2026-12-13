@@ -394,7 +394,7 @@ public class HudSizesTests
     public void BadFileValuesReportErrorsAndLeaveValidChoicesAlone()
     {
         var errors = new List<string>();
-        PlayOptions options = PlayOptions.Parse("options_version=12\nsizes.overall=85\nsizes.overall=155\nsizes.chat=83\n"
+        PlayOptions options = PlayOptions.Parse($"options_version={PlayOptions.FileVersion}\nsizes.overall=85\nsizes.overall=155\nsizes.chat=83\n"
             + "sizes.inventory=-1\nsizes.actions=165\nsizes.minimap=big\nsizes.legacy=maybe\nsizes.future=90\n"
             + "sizes.icon.a0=75\nsizes.icon.a0=80\nsizes.icon.a9=100\nhud.show_key_labels=never\n", errors);
         Assert.Equal(10, errors.Count);

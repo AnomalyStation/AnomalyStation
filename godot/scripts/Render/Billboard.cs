@@ -435,6 +435,8 @@ public partial class Billboard : Node3D
     /// <summary>ui-overhaul.md section 20: whether the picture is drawn with its body zones painted over it (<see cref="ShowZones"/>).</summary>
     public bool ZonesShown => _zonedFor != null;
 
+    internal ShaderMaterial PlainMaterial => _plainMaterial;
+
     /// <summary>
     /// ui-overhaul.md section 20 (anatomical focus): draws the picture <paramref name="source"/> as <paramref name="painted"/>, the same pixels with the
     /// body zones painted over them (Shared/Play/AnatomicalFocus.Tint); null puts the picture back. It is the picture's own billboard material with

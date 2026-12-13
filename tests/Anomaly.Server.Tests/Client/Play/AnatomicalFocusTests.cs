@@ -11,6 +11,18 @@ namespace Anomaly.Server.Tests.Client.Play;
 /// </summary>
 public class AnatomicalFocusTests
 {
+    [Theory]
+    [InlineData(true, 0f, 0.25f, 0.075f, -0.5f)]
+    [InlineData(true, MathF.PI / 2f, -0.5f, 0.075f, -0.25f)]
+    [InlineData(false, MathF.PI / 2f, 0f, 0.5f, 0.25f)]
+    public void ZoneAnchorsFollowThePicturePlane(bool flat, float yaw, float x, float y, float z)
+    {
+        var offset = AnatomicalFocus.PictureOffset(0.25f, 0.5f, 0f, 1f, flat, yaw, 0.075f);
+        Assert.Equal(x, offset.X, 5);
+        Assert.Equal(y, offset.Y, 5);
+        Assert.Equal(z, offset.Z, 5);
+    }
+
     private const byte SrcR = 100, SrcG = 100, SrcB = 100;
     private static readonly (byte R, byte G, byte B, byte A) Cyan = (0x38, 0xD9, 0xF5, 255);
 
