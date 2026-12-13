@@ -494,6 +494,15 @@ public sealed partial class ServerHost
                 _clients.Keybinding(s.Client, (byte)command.Keybinding, !command.KeyUp);
                 s.KeybindingsApplied++;
                 break;
+            case ActionKind.NamedKeybinding:
+                // version 109: a keybinding datum by name; its target is the crosshair's turf when the player may see it, else none
+                _clients.NamedKeybinding(s.Client, command.Text, !command.KeyUp, command.TargetKind == TargetKind.Turf && TryResolveTarget(s, command, out atom under) ? under as turf : null);
+                s.KeybindingsApplied++;
+                break;
+            case ActionKind.KeyCombo:
+                _clients.KeyCombo(s.Client, command.Text); // version 109: the action buttons bound to the key
+                s.KeybindingsApplied++;
+                break;
             case ActionKind.DevCommand:
                 ApplyDevAction(s, command.Text);
                 break;
@@ -900,6 +909,18 @@ public sealed partial class ServerHost
         if (command.UiWindow is Limits.LobbyUiWindow or Limits.EscapeMenuUiWindow)
         {
             ApplyPageAct(s, command);
+            return;
+        }
+        if (command.UiWindow == Limits.StatPanelUiWindow)
+        {
+            // version 108: the stat panel page's own messages (statbrowser.js Byond.sendMessage), which client.on_stat_panel_message takes;
+            // tgui's window messages (ready, close and the like) are not the page's to send
+            if (command.Action != ActionKind.UiClose && command.Text is "Set-Tab" or "Send-Tabs" or "Remove-Tabs" or "Reset-Tabs" or "Update-Verbs")
+            {
+                DmList data = command.UiParams == null ? null : Dm.json_decode(command.UiParams) as DmList;
+                _clients.TguiMessage(s.Client, Replication.Replicator.StatPanelWindowId, command.Text, data);
+                s.UiActsApplied++;
+            }
             return;
         }
         if (command.UiWindow is >= Limits.BrowseUiWindowFirst and < Limits.EscapeMenuUiWindow)

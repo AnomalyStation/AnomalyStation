@@ -250,10 +250,11 @@ public partial class MapRenderer
     }
 
     /// <summary>Where the model of the static thing <paramref name="entityId"/> shows the one inside it (its <see cref="AttachPoints.Occupant"/> point, the
-    /// cryo cell's patient's feet) in the world; false when it has no model or the model no such point.</summary>
-    public bool TryOccupantPoint(long entityId, out Vector3 feet)
+    /// cryo cell's patient's feet) in the world and the scale it is drawn at; false when it has no model or the model no such point.</summary>
+    public bool TryOccupantPoint(long entityId, out Vector3 feet, out float scale)
     {
         feet = default;
+        scale = 1f;
         if (_models == null || !_records.TryGetValue(entityId, out StaticRecord record) || record.Model == null)
             return false;
         foreach (AttachPoint p in _models.AttachPointsOf(record.Model))
@@ -263,6 +264,7 @@ public partial class MapRenderer
             Vector3 origin = record.ModelOrigin + record.CarryOffset;
             System.Numerics.Vector3 at = AttachPoints.Placed(p, new System.Numerics.Vector3(origin.X, origin.Y, origin.Z), record.ModelYaw).Position;
             feet = new Vector3(at.X, at.Y, at.Z);
+            scale = record.Model.OccupantScale;
             return true;
         }
         return false;
@@ -276,6 +278,20 @@ public partial class MapRenderer
         if (!_records.TryGetValue(entityId, out StaticRecord record))
             return false;
         (floor, dir) = (TileCenter(record.Placed.X, record.Placed.Y, record.Placed.Z), (int)record.SeenDir);
+        return true;
+    }
+
+    /// <summary>The point just over the top of the static thing <paramref name="entityId"/> as drawn, where its runechat lines start
+    /// (<see cref="EntityLayer.TryGetChatPoint"/>); false when the map does not draw it.</summary>
+    public bool TryChatPoint(long entityId, out Vector3 world)
+    {
+        world = default;
+        if (!_records.TryGetValue(entityId, out StaticRecord record))
+            return false;
+        Placed p = record.Placed;
+        world = BoundsOf(record) is Aabb box
+            ? new Vector3(box.GetCenter().X, box.End.Y + 0.1f, box.GetCenter().Z)
+            : TileCenter(p.X, p.Y, p.Z) + new Vector3(p.OffsetX, 0.85f, -p.OffsetY); // a billboard: EntityLayer's height for a thing that is not a mob
         return true;
     }
 

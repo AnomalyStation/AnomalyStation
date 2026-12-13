@@ -10,11 +10,12 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10 slice H): the round's end (declare_completion), the round-end feedback's counts, the survivor and personal reports and
-// their display (DV192: in chat, the port's client has no browser window), standard_reboot. Syndicate A1 (D316): the antagonists' data
+// their display in the report's browser window, its action button and its files (the player's and the server's last report), standard_reboot. Syndicate A1 (D316): the antagonists' data
 // and report (gather_antag_data, antag_report, cmp_antag_category, printplayer, printplayerlist, printobjectives), the antagonist HUD for
 // all and the antagonists in the game log at the round's end, build_roundend_report as far as its antagonists. Not here: the nuke disk
-// (N1), the newscaster, the hardcore random score, the medals, the achievements, the report button and the report files (the statistics
-// and the logs: not ported). The AI laws' report came with silicons SI5; the economic summary (market_report) with gaps P4d, its
+// (N1), the newscaster, the round's statistics. The achievements: the
+// speed round, the hardcore random score and its report, the service awards and the achievements' report. The AI laws' report came
+// with silicons SI5; the economic summary (market_report) with gaps P4d, its
 // restaurant venues' lines with the restaurant; the station goals' report (goal_report) with gaps R1; the end credits' roll and
 // the commendations (handle_hearts) with gaps R5.
 
@@ -25,6 +26,9 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
     private const string POPCOUNT_SURVIVORS = "survivors"; //Not dead at roundend
     private const string POPCOUNT_ESCAPEES = "escapees"; //Not dead and on centcom/shuttles marked as escaped
     private const string POPCOUNT_SHUTTLE_ESCAPEES = "shuttle_escapees"; //Emergency shuttle only.
+    // tg: code/__HELPERS/roundend.dm:4  #define PERSONAL_LAST_ROUND, SERVER_LAST_ROUND (show_roundend_report's report types, the OOC verbs')
+    public const string PERSONAL_LAST_ROUND = "personal last round";
+    public const string SERVER_LAST_ROUND = "server last round";
 
     // #define PERCENT(val) (round((val)*100, 0.1)) (__DEFINES/maths.dm)
     private static float PERCENT(float val) => (float)Math.Round(val * 100 / 0.1, MidpointRounding.AwayFromZero) * 0.1f;
@@ -145,6 +149,51 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         }
     }
 
+    ///Handles random hardcore point rewarding if it applies.
+    // tg: code/__HELPERS/roundend.dm:185
+    public virtual object HandleRandomHardcoreScore(client player_client = null)
+    {
+        if (player_client?.mob is not mob_living_carbon_human human_mob)
+            return FALSE;
+        if (!Dm.truthy(human_mob.hardcore_survival_score)) ///no score no glory
+            return FALSE;
+
+        if (human_mob.mind != null && Dm.num(length(human_mob.mind.antag_datums)) > 0)
+        {
+            foreach (datum_antagonist antag_datums in Dm.each<datum_antagonist>(human_mob.mind.antag_datums))
+            {
+                if (!Dm.truthy(antag_datums.hardcore_random_bonus)) //don't give bonuses to dumb stuff like revs or hypnos
+                    continue;
+                if (Dm.truthy(Dm.initial(antag_datums, (datum_antagonist a) => a.can_assign_self_objectives)) && !Dm.truthy(antag_datums.can_assign_self_objectives))
+                    continue; // You don't get a prize if you picked your own objective, you can't fail those
+
+                bool greentexted = true;
+                foreach (datum_objective objective_datum in Dm.each<datum_objective>(antag_datums.objectives))
+                {
+                    if (!Dm.truthy(objective_datum.check_completion()))
+                    {
+                        greentexted = false;
+                        break;
+                    }
+                }
+                if (greentexted)
+                {
+                    float score = round(human_mob.hardcore_survival_score * 2);
+                    player_client.give_award(typeof(datum_award_score_hardcore_random), human_mob, score);
+                    log_admin(Dm.text("[] gained [] hardcore random points, including greentext bonus!", player_client, score));
+                    return null;
+                }
+            }
+        }
+
+        if (Dm.truthy(considered_escaped(human_mob.mind)))
+        {
+            player_client.give_award(typeof(datum_award_score_hardcore_random), human_mob, round(human_mob.hardcore_survival_score));
+            log_admin(Dm.text("[] gained [] hardcore random points.", player_client, round(human_mob.hardcore_survival_score)));
+        }
+        return null;
+    }
+
     // tg: code/__HELPERS/roundend.dm:214
     public virtual async DmTask declare_completion(object was_forced = null)
     {
@@ -156,7 +205,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         // LAZYCLEARLIST(round_end_events) (__HELPERS/_lists.dm), expanded inline
         round_end_events?.Cut();
 
-        // tg: :221  var/speed_round = (STATION_TIME_PASSED() <= 10 MINUTES): the speed round achievement (below)
+        bool speed_round = STATION_TIME_PASSED() <= 10 * MINUTES;
 
         if (reboot_hud == null)
             reboot_hud = Dm.@new<atom_movable_screen_reboot_timer>();
@@ -166,13 +215,14 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
                 C?.RollCredits();
             // COOLDOWN_FINISHED(GLOB, web_sound_cooldown): an admin's web sound (not ported) never holds the title music back
             C?.playtitlemusic(volume_multiplier: 0.5f);
-            // tg: :230-231  the speed round achievement (the achievements, not ported)
+            if (speed_round && Dm.num(was_forced) != ADMIN_FORCE_END_ROUND)
+                C?.give_award(typeof(datum_award_achievement_misc_speed_round), C?.mob);
             C.screen.Add(reboot_hud);
-            // tg: :233  HandleRandomHardcoreScore(C): the hardcore random score (the statistics database, not ported)
+            HandleRandomHardcoreScore(C);
         }
 
         DmList popcount = gather_roundend_feedback();
-        display_report(popcount);
+        await display_report(popcount);
 
         CHECK_TICK();
 
@@ -226,7 +276,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         await SSdbcore.SetRoundEnd();
 
         //Collects persistence features
-        SSpersistence.collect_data();
+        await SSpersistence.collect_data();
         SSpersistent_paintings.save_paintings();
         // tg: :292-296  SSblackbox.Seal and the TGS round-end event (not ported)
 
@@ -319,7 +369,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         //Antagonists
         Dm.append(ref parts, antag_report());
 
-        // tg: :325  parts += hardcore_random_report(): the hardcore random score (the statistics database, not ported)
+        Dm.append(ref parts, hardcore_random_report());
 
         CHECK_TICK();
         //Medals
@@ -328,11 +378,75 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         Dm.append(ref parts, goal_report()); // gaps R1
         //Economy & Money
         Dm.append(ref parts, market_report()); // gaps P4d
-        // tg: :335  cheevo_report(): the achievements (not ported)
+        //Achievements
+        Dm.append(ref parts, cheevo_report());
 
         list_clear_nulls(parts);
 
         return parts.Join("");
+    }
+
+    /**
+     * Awards the service department an achievement and updates the chef and bartender's highscore for tourists served.
+     *
+     * Arguments:
+     * * award: Achievement to give service department
+     */
+    // tg: code/__HELPERS/roundend.dm:574
+    public virtual void award_service(object award = null)
+    {
+        foreach (mob_living_carbon_human human in Dm.each<mob_living_carbon_human>(GLOB.human_list))
+        {
+            if (human.client == null || human.mind == null)
+                continue;
+            datum_job human_job = human.mind.assigned_role as datum_job;
+            if (!Dm.truthy(Dm.bitand(human_job.departments_bitflags, DEPARTMENT_BITFLAG_SERVICE)))
+                continue;
+            human_job.award_service(human.client, award);
+        }
+    }
+
+    ///Generate a report for all players who made it out alive with a hardcore random character and prints their final score
+    // tg: code/__HELPERS/roundend.dm:594
+    public virtual DmList hardcore_random_report()
+    {
+        DmList dot = Dm.list();
+        DmList hardcores = Dm.list();
+        foreach (object i in Dm.each(GLOB.player_list))
+        {
+            if (i is not mob_living_carbon_human human_player)
+                continue;
+            if (!Dm.truthy(human_player.hardcore_survival_score) || !Dm.truthy(considered_escaped(human_player.mind)) || human_player.stat == DEAD) ///gotta escape nerd
+                continue;
+            if (human_player.mind == null)
+                continue;
+            hardcores.Add(human_player);
+        }
+        if (!Dm.truthy(length(hardcores)))
+            return null;
+        dot.Add(I18n.T("<div class='panel stationborder'><span class='header'>The following people made it out as a random hardcore character:</span>"));
+        dot.Add("<ul class='playerlist'>");
+        foreach (mob_living_carbon_human human_player in Dm.each<mob_living_carbon_human>(hardcores))
+            dot.Add(I18n.T("<li>[] with a hardcore random score of []</li>", printplayer(human_player.mind), round(human_player.hardcore_survival_score)));
+        dot.Add("</ul></div>");
+        return dot;
+    }
+
+    // tg: code/__HELPERS/roundend.dm:743
+    public virtual string cheevo_report()
+    {
+        DmList parts = Dm.list();
+        if (Dm.truthy(length(GLOB.achievements_unlocked)))
+        {
+            parts.Add(I18n.T("<span class='header'>Achievement Get!</span><BR>"));
+            parts.Add(I18n.T("<span class='infoplain'>Total Achievements Earned: <B>[]!</B></span><BR>", length(GLOB.achievements_unlocked)));
+            parts.Add("<ul class='playerlist'>");
+            foreach (datum_achievement_report cheevo_report in Dm.each<datum_achievement_report>(GLOB.achievements_unlocked))
+                parts.Add(I18n.T("<BR>[] was <b>[]</b>, who earned the [] achievement at []!<BR>", cheevo_report.winner_key, cheevo_report.winner, span_greentext(Dm.text("'[]'", cheevo_report.cheevo)), cheevo_report.award_location));
+            parts.Add("</ul>");
+            return Dm.text("<div class='panel greenborder'><ul>[]</ul></div>", parts.Join(""));
+        }
+        return null;
     }
 
     // tg: code/__HELPERS/roundend.dm:584  (gaps A1: the medals' commendations)
@@ -397,7 +511,13 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         Dm.append(ref parts, I18n.T("In total, they earned [] [][]<br>", tourist_income, MONEY_NAME, tourist_income != 0 ? "!" : "..."));
         log_econ(Dm.text("Roundend service income: [] [].", tourist_income, MONEY_NAME));
 
-        // tg: :537-543  award_service(the service achievements) on the tourist income: the achievements (not ported); no income here
+        // Award service achievements based on tourist income
+        if (tourist_income >= 1 && tourist_income <= 2000)
+            award_service(typeof(datum_award_achievement_jobs_service_bad));
+        else if (tourist_income >= 2001 && tourist_income <= 4999)
+            award_service(typeof(datum_award_achievement_jobs_service_okay));
+        else if (tourist_income >= 5000)
+            award_service(typeof(datum_award_achievement_jobs_service_good));
 
         if (tourist_income == 0)
             Dm.append(ref parts, Dm.text("[]<br>", span_redtext(I18n.T("Service did not earn any []...", MONEY_NAME))));
@@ -533,14 +653,59 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         return result.Join("");
     }
 
-    // tg: code/__HELPERS/roundend.dm:401
-    public virtual void show_roundend_report(client C = null, object report_type = null)
+    // tg: code/__HELPERS/roundend.dm:385
+    /**
+     * Log the round-end report as an HTML file
+     *
+     * Composits the roundend report, and saves it in two locations.
+     * The report is first saved along with the round's logs
+     * Then, the report is copied to a fixed directory specifically for
+     * housing the server's last roundend report. In this location,
+     * the file will be overwritten at the end of each shift.
+     */
+    public virtual void log_roundend_report()
     {
-        // DEVIATION(DV192): the report in the player's chat as a boxed message. tg opens it in a browser window ("roundend", 800 x 600,
-        // with roundend.css), and keeps the player's and the server's last reports in files for the report button's "last round";
-        // the port's client has no browser window and the files are the logs (not ported).
-        object content = Dm.list(personal_report(C), GLOB.common_report).Join("");
-        to_chat(C, Dm.text("<div class='boxed_message'>[]</div>", content));
+        DmFileRef roundend_file = Dm.file(Dm.text("[]/round_end_data.html", GLOB.log_directory));
+        DmList parts = Dm.list();
+        Dm.append(ref parts, "<div class='panel stationborder'>");
+        Dm.append(ref parts, GLOB.survivor_report);
+        Dm.append(ref parts, "</div>");
+        Dm.append(ref parts, GLOB.common_report);
+        string content = parts.Join("");
+        //Log the rendered HTML in the round log directory
+        Dm.fdel(roundend_file);
+        Dm.output_to(roundend_file, content); // WRITE_FILE
+        //Place a copy in the root folder, to be overwritten each round.
+        roundend_file = Dm.file("data/server_last_roundend_report.html");
+        Dm.fdel(roundend_file);
+        Dm.output_to(roundend_file, content); // WRITE_FILE
+    }
+
+    // tg: code/__HELPERS/roundend.dm:401
+    public virtual async DmTask show_roundend_report(client C = null, object report_type = null)
+    {
+        datum_browser roundend_report = Dm.@new<datum_browser>(C, "roundend");
+        roundend_report.width = 800;
+        roundend_report.height = 600;
+        object content;
+        object filename = C.roundend_report_file();
+        if (Dm.eq(report_type, PERSONAL_LAST_ROUND)) //Look at this player's last round
+            content = Dm.file2text(filename);
+        else if (Dm.eq(report_type, SERVER_LAST_ROUND)) //Look at the last round that this server has seen
+            content = Dm.file2text("data/server_last_roundend_report.html");
+        else //report_type is null, so make a new report based on the current round and show that to the player
+        {
+            DmList report_parts = Dm.list(personal_report(C), GLOB.common_report);
+            content = report_parts.Join("");
+            Dm.fdel(filename);
+            Dm.text2file(content, filename);
+        }
+
+        roundend_report.set_content(content);
+        // tg: :418-420  stylesheets = list(), add_stylesheet("roundend", roundend.css), add_stylesheet("font-awesome", ...): the asset
+        // cache's stylesheets are not translated (browser.cs); the client draws the page's text classes in the chat's styles
+        roundend_report.open(FALSE);
+        await DmTask.CompletedTask;
     }
 
     // tg: code/__HELPERS/roundend.dm:423
@@ -589,17 +754,26 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
     }
 
     // tg: code/__HELPERS/roundend.dm:450
-    public virtual void display_report(DmList popcount = null)
+    public virtual async DmTask display_report(object popcount = null)
     {
         GLOB.common_report = build_roundend_report();
-        GLOB.survivor_report = survivor_report(popcount);
-        // tg: :453  log_roundend_report(): the report's files (the logs, not ported)
+        GLOB.survivor_report = survivor_report(popcount as DmList);
+        log_roundend_report();
         foreach (client C in Dm.each<client>(GLOB.clients))
         {
-            show_roundend_report(C);
-            // tg: :456  give_show_report_button(C): the action button that opens the report again (the browser window, DV192)
+            await show_roundend_report(C);
+            await give_show_report_button(C);
             CHECK_TICK();
         }
+    }
+
+    // tg: code/__HELPERS/roundend.dm:672
+    public virtual async DmTask give_show_report_button(client C = null)
+    {
+        datum_action_report R = Dm.@new<datum_action_report>();
+        Dm.append(ref C.persistent_client.player_actions, R);
+        await R.Grant(C.mob);
+        to_chat(C, span_infoplain(I18n.T("<a href='byond://?src=[];report=1'>Show roundend report again</a>", REF(R))));
     }
 }
 
@@ -671,4 +845,44 @@ public sealed partial class TgState
 {
     // tg: code/__HELPERS/roundend.dm:519  market_report's var/static/list/typecache_bank (a proc static, rules 10.6)
     internal DmList datum_controller_subsystem_ticker__market_report__typecache_bank;
+}
+
+public partial class client
+{
+    // tg: code/__HELPERS/roundend.dm:373
+    public virtual object roundend_report_file() => Dm.text("data/roundend_reports/[].html", ckey);
+}
+
+// tg: code/__HELPERS/roundend.dm:678
+public partial class datum_action_report : datum_action
+{
+    // tg: code/__HELPERS/roundend.dm:683
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        if (Dm.truthy(GLOB.common_report) && Dm.eq(SSticker.current_state, GAME_STATE_FINISHED))
+            await SSticker.show_roundend_report(owner.client);
+        return dot;
+    }
+
+    // tg: code/__HELPERS/roundend.dm:690
+    public override async DmTask<object> IsAvailable(float? feedback = null)
+    {
+        return TRUE;
+    }
+
+    // tg: code/__HELPERS/roundend.dm:693
+    public override async DmTask<object> Topic(object href = null, DmList href_list = null)
+    {
+        if (usr != owner)
+            return null;
+        if (Dm.truthy(href_list["report"]))
+        {
+            await Trigger();
+            return null;
+        }
+        return null;
+    }
 }

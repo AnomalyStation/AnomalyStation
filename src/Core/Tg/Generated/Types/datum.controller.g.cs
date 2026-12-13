@@ -99,9 +99,9 @@ public partial class datum_controller_subsystem_job
     // GAP(types): job_config_datum_singletons = list() (code/controllers/subsystem/job.dm:76): to be initialized in the hand-written dm_init_vars of datum_controller_subsystem_job
 }
 
-// tg: code/controllers/subsystem/achievements.dm:2
-[DmPath("/datum/controller/subsystem/achievements"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_achievements : datum_controller_subsystem
+// tg: code/controllers/subsystem/achievements.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/achievements")]
+public partial class datum_controller_subsystem_achievements
 {
     public float achievements_enabled = 0; // tg: code/controllers/subsystem/achievements.dm:4
     public DmList achievements; // tg: code/controllers/subsystem/achievements.dm:7
@@ -691,9 +691,9 @@ public partial class datum_controller_subsystem_processing_projectiles
     }
 }
 
-// tg: code/controllers/subsystem/processing/quirks.dm:47
-[DmPath("/datum/controller/subsystem/processing/quirks"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_processing_quirks : datum_controller_subsystem_processing
+// tg: code/controllers/subsystem/processing/quirks.dm:47 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/processing/quirks")]
+public partial class datum_controller_subsystem_processing_quirks
 {
     public DmList quirks; // tg: code/controllers/subsystem/processing/quirks.dm:52
     public DmList quirk_prototypes; // tg: code/controllers/subsystem/processing/quirks.dm:53
@@ -2173,9 +2173,9 @@ public partial class datum_controller_subsystem_accessories
     }
 }
 
-// tg: code/controllers/subsystem/statpanel.dm:2
-[DmPath("/datum/controller/subsystem/statpanels"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_statpanels : datum_controller_subsystem
+// tg: code/controllers/subsystem/statpanel.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/statpanels")]
+public partial class datum_controller_subsystem_statpanels
 {
     public DmList currentrun; // tg: code/controllers/subsystem/statpanel.dm:7
     public DmList global_data; // tg: code/controllers/subsystem/statpanel.dm:8
@@ -2983,7 +2983,7 @@ public partial class datum_controller_subsystem_wiremod_composite
 }
 
 // tg: code/controllers/subsystem/persistence/_persistence.dm:5 (the var block of a hand-written class)
-[DmPath("/datum/controller/subsystem/persistence"), DmInert]
+[DmPath("/datum/controller/subsystem/persistence")]
 public partial class datum_controller_subsystem_persistence
 {
     public DmList wall_engravings; // tg: code/controllers/subsystem/persistence/_persistence.dm:13

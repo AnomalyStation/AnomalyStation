@@ -71,7 +71,7 @@ public static class ReplicatedFields
         new(NetField.OwnMob, "per connection, never in an entity record: the own entity id of the Welcome, Snapshot and Delta headers, which the host gives", null),
         new(NetField.Pos, "the capsule mob's MotionState x and y (LocomotionSeam, M2 P4) in 1/256 tile; the tile centre once an entity has been a capsule and is not now", "polled every tick for every mob that is or was a capsule"),
         new(NetField.Yaw, "the high byte of the capsule's MotionState.Yaw (a buckled mob's dir as a yaw, DV126)", "polled with Pos"),
-        new(NetField.Posture, "mob_living.body_position, lying_angle and stat != CONSCIOUS (PostureBits)", "appearance changed (tg's update_transform and update_appearance), polled for capsule mobs"),
+        new(NetField.Posture, "mob_living.body_position, lying_angle and stat != CONSCIOUS (PostureBits); a dead basic mob is sent lying (DEVIATION(DV1082))", "appearance changed (tg's update_transform and update_appearance), polled for capsule mobs"),
         new(NetField.Appearance, "the atom's builtin appearance vars and its overlays and underlays (IDmAppearance), interned in the run's public appearance table", "appearance changed (every aspect but Dir, Glide and Name)"),
         new(NetField.Light, "the atom's light_range, light_power, light_color, light_on, light_angle, light_dir, light_height, the visual offset and light_system (tg's light vars, read raw), none while range or power is 0; or the brightest light it carries (an overlay light shown on it, a COMPLEX_LIGHT in its contents; DV61)", "light changed (tg's update_light() and an overlay light's show and hide as IAppearanceSink.LightChanged, on the atom and its loc), the sweep, a visibility hint, creation"),
         new(NetField.Flags, "atom_movable.throwing != null (tg's throwing datum is set: EntityFlags.Thrown); a dense, unanchored obj whose move_resist a mob's MOVE_FORCE_DEFAULT pushes (EntityFlags.Pushable, version 56), read raw", "moved (SSthrowing moves the item each tick), appearance changed (a closet's density follows its door), the sweep (an anchored var set raw), polled every tick while a flag but Pushable is set (a throw can end without a move)"),
@@ -80,7 +80,7 @@ public static class ReplicatedFields
         new(NetField.VisHost, "tg's flick_overlay_view: an /atom/movable/flick_visual (or a gun's firing effect, M7x; a visual helper /atom/movable/visual, M8x; a unique vis overlay, M8y) in the vis_contents of a turf or an entity (the replicator's own index of the vis_contents writes): the host entity's dm_id, 0 for a turf; the visual stands at its host's turf", "appearance changed (VisContents) of the host, polled every tick while the visual lives"),
         new(NetField.Door, "M10 slice E: an airlock's req_access, req_one_access, unres_sides, emergency and whether a bump would open it now (the vars of door.dm and airlock.dm open's checks); none for any other entity", "read with the entity (a door's state change updates its icon, which hints it)"),
         new(NetField.Ride, "DV371: a level change tg makes after a wait, announced when the wait starts: the port's dm_ride_dz, dm_ride_end and dm_ride_ticks of a movable (LevelRides: an elevator's car and riders in linear_controller.move_after_delay, a ladder's climber over its do_after); none for any other", "polled every tick while LevelRides holds the movable"),
-        new(NetField.Mount, "DV890: tg's buckled of a living mob when it is a mob (a fireman carry, a piggyback, a borg's or a creature's rider): that mob's world id", "polled with the posture (buckle_mob and unbuckle_mob change both)"),
+        new(NetField.Mount, "what carries it: tg's buckled of a living mob (DV890: a mob; version 111: an object too), else tg's pulledby (version 111), as a world id", "read whenever the movable is (a mob every tick, with its posture); set_pulledby hints the pulled thing and what it is buckled to"),
         new(NetField.GasColour, "DV822: tg's gas visual (/obj/effect/abstract/gas_visual, datum_pipeline.dm:353) in a pipe's vis_contents: its color, the weighted blend of its pipenet's gases (CalculateGasmixColor); none for any other entity", "appearance changed of the visual, which re-reads its holders (the vis_contents index)"),
         new(NetField.Flight, "DV416: the port's dm_flight (FlightSeam): a thrown thing's ballistic arc, a fall, a slide the air pushes, the point it rests at; none off a turf or once tg moved it itself", "polled while FlightSeam announces it (a change, every tick while it moves)"),
         new(NetField.Tram, "DV403: a tram's trip, announced when it starts: the port's dm_tram_ride of the tram's platform (TramRides: dispatch_transport, a step off the schedule, the stops); none for any other movable", "polled every tick while TramRides holds the platform"),
@@ -217,8 +217,21 @@ public static class ReplicatedFields
     public static bool IsHeldVisual(atom_movable v)
         => v is atom_movable_flick_visual or atom_movable_visual or obj_effect_aquarium || v is obj_effect_overlay_vis { cache_expiration: -1 };
 
-    /// <summary>Version 103 (DV890): the world id of the mob <paramref name="mob"/> is buckled to (tg's <c>buckled</c>, when it is a mob), 0 for none.</summary>
-    public static long WireMount(mob_living mob) => mob.buckled is mob_living mount ? mount.dm_id : 0;
+    /// <summary>
+    /// Version 111: the world id of what carries <paramref name="movable"/>, 0 for nothing: what a mob is buckled to (tg's <c>buckled</c>: a mob
+    /// since version 103, an object too now; its posture's buckled bit is set), else the mob that pulls it (tg's <c>pulledby</c>). A thing whose
+    /// buckled mob is pulled names that puller: tg's <c>living/Move</c> hands a buckled mob's move to what it is buckled to.
+    /// </summary>
+    public static long WireMount(atom_movable movable)
+    {
+        if (movable is mob_living { buckled: { } host })
+            return host.dm_id;
+        mob puller = movable.pulledby;
+        if (puller == null && movable.buckled_mobs != null)
+            foreach (mob_living rider in Dm.each_cast<mob_living>(movable.buckled_mobs))
+                puller ??= rider.pulledby;
+        return puller != null && !ReferenceEquals(puller, movable) ? puller.dm_id : 0;
+    }
 
     /// <summary>
     /// Version 102 (DV822): a pipe's gas colour, the colour of tg's gas visual its <c>vis_contents</c> hold (one per pipenet, shared by its pipes,
@@ -501,16 +514,27 @@ public static class ReplicatedFields
     public static byte WireYaw(atom_movable movable, ushort capsuleYaw)
         => movable is mob_living { buckled: not null } ? ShotGeometry.YawOfDir(WireDir(movable.dir)) : (byte)(capsuleYaw >> 8);
 
-    /// <summary>The wire posture byte of a living mob: lying, the quarter turns of its lying angle, whether it is limp, and the side it was turned to (<see cref="PostureBits"/>).</summary>
+    /// <summary>
+    /// The wire posture byte of a living mob: lying, the quarter turns of its lying angle, whether it is limp, and the side it was turned to (<see cref="PostureBits"/>).
+    /// DEVIATION(DV1082): a dead basic mob (<see cref="DeadBasicLying"/>) is sent lying on the side its lying angle gives when that is 90 or 270 (tg's
+    /// floored start picks east or west), and otherwise on the side <see cref="DeadBasicFallAngle"/> gives by its id (a lying angle of 0 after a seat forced
+    /// it upright and it was unbuckled, or any other angle). Seated upright (<c>buckle_lying</c> 0) it is sent standing, as tg draws it.
+    /// </summary>
     public static byte WirePosture(mob_living mob)
     {
-        bool lying = mob.body_position == Defines.LYING_DOWN;
+        bool lying = DeadBasicLying.Lies(mob);
         float angle = mob.lying_angle;
         int quarter = float.IsFinite(angle) ? (int)(angle / 90f) : 0;
-        return PostureBits.Encode(lying, lying ? quarter * 90 : 0, limp: Dm.num(mob.stat) != 0, // stat 0 is conscious (tg has no define for it);
+        int lyingAngle = quarter * 90;
+        if (DeadBasicLying.IsDeadBasicLying(mob) && quarter is not (1 or 3))
+            lyingAngle = DeadBasicFallAngle(mob.dm_id);
+        return PostureBits.Encode(lying, lying ? lyingAngle : 0, limp: Dm.num(mob.stat) != 0, // stat 0 is conscious (tg has no define for it);
             incorporeal: mob.incorporeal_move != 0, buckled: mob.buckled is not null, // an object or a mob (DV890: a carried body)
             turnedFaceUp: mob.dm_turned_face_up); // version 100 (DV690): the side the radial's Turn over put it on
     }
+
+    /// <summary>DEVIATION(DV1082): the side a dead basic mob lies on when its lying angle is not a side: east for an even dm_id, west for an odd one (no RNG draw).</summary>
+    private static int DeadBasicFallAngle(long id) => (id & 1) == 0 ? LYING_ANGLE_EAST : LYING_ANGLE_WEST;
 
     /// <summary>
     /// BYOND <c>dir</c> as the wire byte: one of the eight directions (NORTH 1, SOUTH 2, EAST 4, WEST 8 and the four

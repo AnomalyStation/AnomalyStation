@@ -246,7 +246,20 @@ public static class ProtocolVersion
     /// Version 107 (docs/ai/specs/protocol.md section 111; MessagesV107.cs): the InternetSound message (id 39), an Ogg Vorbis track the server fetched
     /// for tg's Play Internet Sound or the order to stop it, and the file prompt of tg's <c>input() as file</c>: the FilePrompt message (id 40, the
     /// server asks the client to pick a file) and the FilePart message (id 41, the picked file in parts, or the refusal to pick one).
-    public const ushort Current = 107;
+    /// Version 108 (docs/ai/specs/protocol.md section 112): tg's stat panel, the window <see cref="Limits.StatPanelUiWindow"/> with the
+    /// interface <see cref="Limits.StatPanelUiInterface"/> (tgui's pooled windows stop below it); its tab changes are acts on it, and an
+    /// <see cref="ActionKind.Verb"/> whose text is no path is BYOND's command by name (a verb tab's click).
+    /// Version 109 (docs/ai/specs/protocol.md section 113; MessagesV109.cs): the <see cref="ActionKind.NamedKeybinding"/> action, a tg keybinding datum of
+    /// <c>GLOB.keybindings_by_name</c> pressed or released by its name, with the turf under the crosshair, for the datums the client has no action of its own for;
+    /// the <see cref="ActionKind.KeyCombo"/> action, a key in tg's form for the action buttons bound through tg's key-combo window; and a tgui window's layout
+    /// (<see cref="UiWindowMessage.Layout"/>).
+    /// Version 110 (docs/ai/specs/protocol.md section 114; MessagesV29.cs): the game plane's filter chains
+    /// (<see cref="OwnBlock.GamePlaneAnimation"/>), so tg's <c>animate()</c> of a view filter plays in the client: a drug's hue turns
+    /// and its wave moves.
+    /// Version 111 (docs/ai/specs/protocol.md section 115; no new bytes): an entity's mount (<see cref="NetField.Mount"/>) names what carries
+    /// it: the object a mob is buckled to as well as a mob (the posture's <see cref="PostureBits.Buckled"/> says it is buckled), else the mob
+    /// that pulls it. The clients draw a rider where its seat is drawn and a pulled thing following its puller.
+    public const ushort Current = 111;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

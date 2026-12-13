@@ -132,11 +132,12 @@ turf WHO faces, or on the turf at those map coordinates.
 | `damage WHO brute\|burn\|tox\|oxy N [ZONE]` | damage (zones: `head`, `chest`, `l_arm`, `r_arm`, `l_leg`, `r_leg`) |
 | `heal WHO [type]`, `fullheal WHO` | heal one damage type or all four; tg's full heal |
 | `kill WHO`, `revive WHO` | death; revival |
+| `vomit WHO` | makes WHO throw up at once (tg's `vomit()`, forced) |
 | `knockdown WHO S`, `stun WHO S` | knockdown or stun for S seconds |
 | `bleed WHO ZONE STACKS`, `blood WHO ML` | bleeding on a body part; the blood volume |
 | `analyze WHO` | tg's health scan, to you |
 | `spawn /mob/living/carbon/human [X Y [Z]]` | a dressed human without a player (a dummy to test on) |
-| `godmode WHO`, `fly WHO`, `noclip WHO`, `god WHO` | no damage; moving without gravity; passing walls; all three at once |
+| `godmode WHO`, `fly WHO`, `noclip WHO`, `farcam WHO`, `god WHO` | no damage; moving without gravity; passing walls; the far third-person camera; all four at once |
 | `pilot WHO` | climb into the mech on or next to the target's tile at once, or out of the one it is in; an AI is uploaded into an AI-compatible mech |
 | `speedscale F` | everyone's movement speed times F (up to 4) |
 | `gas air\|vacuum\|MIX [X Y [Z]]` | replaces the air of one turf, or of the whole map, with a gas string like `o2=22;n2=82;TEMP=293.15` |

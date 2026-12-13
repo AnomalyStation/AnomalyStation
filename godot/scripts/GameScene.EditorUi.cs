@@ -7,6 +7,7 @@ using Anomaly.Client.Editor;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Dev;
 using Anomaly.Client.Shared.Editor;
+using Anomaly.Client.Shared.Icons;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 
@@ -18,7 +19,7 @@ namespace Anomaly.Client;
 // files: new, open, save as, a .dmm import, and the question about changes that are not saved.
 public partial class GameScene
 {
-    private static readonly string[] EditorToolNames = { "Select", "Place", "Erase", "Pick" };
+    private static readonly string[] EditorToolNames = { "Select", "Place", "Erase", "Pick", "Wear" };
 
     // a tool's tip (its key follows it: Keyed)
     private string EditorToolHint(int tool) => tool switch
@@ -26,7 +27,8 @@ public partial class GameScene
         0 => Inv($"Select: click a thing, a floor, a wall or (from under it) a ceiling; drag over tiles (Shift: from a thing's tile too) to select a rectangle. Drag the selection to move it. {KeyOf("edit.delete")} takes it away, {KeyOf("edit.turn")} turns it."),
         1 => Inv($"Place: click or drag to place the palette's type, by the shape chosen. A turf takes the tile's turf, an area its area; a floor, a lattice or a catwalk placed on a ceiling, from under it, is that ceiling. {KeyOf("edit.turn")} turns it. Ctrl + click picks what is under the mouse."),
         2 => "Erase: click or drag to take away what is highlighted: a thing, or one layer of the tile (a wall or a floor tile leaves its plating, plating leaves space, a ceiling's tile leaves its plating). A drag goes on with the same kind. With Shift the whole tile becomes the map's default tile.",
-        _ => "Pick: click a thing, a turf or a ceiling to place more of it, with its vars.",
+        3 => "Pick: click a thing, a turf or a ceiling to place more of it, with its vars.",
+        _ => "Wear: drag a rectangle (or the shape chosen; a click: one tile) to wear a share of its tiles by chance, with tg's own worn types: rusted walls, broken or burnt floors, floors torn up to their plating. A tile worn so already gets its next look; Repair takes the wear away. The kind and the share are beside the tool.",
     };
 
     // the status bar's short line for the armed tool (a button's tip says the rest)
@@ -35,7 +37,8 @@ public partial class GameScene
         0 => "Select: click a thing or a tile, drag to select tiles, drag the selection to move it.",
         1 => Inv($"Place: click or drag by the shape chosen. {KeyOf("edit.turn")} turns it. Against a wall it hangs there."),
         2 => "Erase: click or drag takes away what is highlighted, by the shape chosen. Shift: the whole tile.",
-        _ => "Pick: click a thing or a turf to place more of it.",
+        3 => "Pick: click a thing or a turf to place more of it.",
+        _ => Inv($"Wear: drag over tiles to wear {_wearShare}% of them: {MapWear.Names[(int)_wearKind]}."),
     };
 
     // the shapes of the place and the erase tools, in MapShape's order
@@ -94,7 +97,7 @@ public partial class GameScene
     private SpinBox _heightSpin;
     private Label _levelCount;
     private Button _levelDown, _levelUp, _lockButton, _aboveButton;
-    private Button _undoButton, _redoButton, _simpleButton, _topButton, _trayButton, _turnButton, _arrowsButton;
+    private Button _undoButton, _redoButton, _simpleButton, _topButton, _trayButton, _turnButton, _arrowsButton, _hullButton;
     private Button[] _lookButtons;
     private Label _titleLabel;
     private ConfirmationDialog _newDialog, _askDialog;
@@ -107,7 +110,10 @@ public partial class GameScene
 
     // the palette
     private TabBar _paletteTabs;
-    private OptionButton _paletteCategory, _paletteDir;
+    private OptionButton _paletteCategory;
+    private Button[] _paletteDirs;
+    private readonly Dictionary<(Texture2D, Color), Texture2D> _framed = new();
+    private static readonly string[] DirShort = { "Own", "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
     private LineEdit _paletteSearch;
     private CheckBox _paletteFavourites, _paletteHelpers, _paletteAbstract;
     private bool _paletteHelpersOnly; // the palette lists the mapping helpers alone
@@ -234,6 +240,7 @@ public partial class GameScene
         KeyedItem(_menuEdit, "edit.turnback", "Turn left");
         _menuEdit.AddSeparator();
         KeyedItem(_menuEdit, "edit.find", "Find on the map...");
+        KeyedItem(_menuEdit, "edit.size", "Map size...");
         _menuEdit.AddSeparator();
         KeyedItem(_menuEdit, "edit.keys", "Hotkeys...");
         _menuView = _shell.AddMenu("View");
@@ -255,6 +262,7 @@ public partial class GameScene
         KeyedItem(_menuView, "view.docks", "Shuttle docks (the tiles a docked shuttle takes)", check: true);
         KeyedItem(_menuView, "view.preview", "Preview of what the place tool places", check: true);
         KeyedItem(_menuView, "view.arrows", "Arrows: the way things face", check: true);
+        KeyedItem(_menuView, "view.hull", "Hull: the roof over the top ceilings and the underside of the lowest floors", check: true);
         _menuView.AddSeparator();
         foreach (string title in EditorPanels)
             KeyedItem(_menuView, PanelAction(title), title, check: true);
@@ -304,6 +312,7 @@ public partial class GameScene
         }
         _modeOption.ItemSelected += index => _editorPlaceMode = (EditorPlaceMode)index;
         _shell.Tools.AddChild(_modeOption);
+        BuildWearOptions(s);
         _heightSpin = ToolSpin("Height", "The levels a click, a stroke or a shape of the place and the erase tools goes up through: 1 is the level clicked alone, 3 that one and the two over it (a wall three levels high, a floor on each of three levels)", value => _editorHeight = value);
         _shell.Tools.AddChild(new VSeparator());
         // the edited level: two buttons large enough to hit, with the level between them (the owner, 2026-11-17: the number box's arrows were too small)
@@ -319,6 +328,10 @@ public partial class GameScene
         _shell.Tools.AddChild(_levelDown);
         _shell.Tools.AddChild(_levelCount);
         _shell.Tools.AddChild(_levelUp);
+        Button sizeButton = Keyed(new Button { Text = "Size", FocusMode = Control.FocusModeEnum.None }, "edit.size",
+            () => "The map's size: add levels below or above, or columns and rows on any side; or crop them away.");
+        sizeButton.Pressed += EditorAskSize;
+        _shell.Tools.AddChild(sizeButton);
         _lockButton = Keyed(ViewToggle("Lock", null, on => _editorLevelLock = on), "level.lock",
             () => "Lock the tools to the edited level. Off (the default): a tool works on what is under the mouse on any level that is shown, so a block of a lower level is built on, erased, picked or selected without changing the level; a click on empty space is still the edited level's. On: every tool works on the edited level alone, and its open tiles are clicked, not what is seen through them.");
         _shell.Tools.AddChild(_lockButton);
@@ -370,6 +383,9 @@ public partial class GameScene
         _shell.ViewBar.AddChild(_topButton);
         _shell.ViewBar.AddChild(_trayButton);
         _shell.ViewBar.AddChild(_arrowsButton);
+        _hullButton = Keyed(ViewToggle("Hull", null, on => _editorHullOn = on), "view.hull",
+            () => "Show the station's outer skin as the game draws it: the roof, the top of the ceilings with no level over them, and the underside of the floors and walls with nothing under them. Off: the rooms are seen from above and from below through them.");
+        _shell.ViewBar.AddChild(_hullButton);
         _shell.ViewBar.AddChild(new VSeparator());
         _simpleButton = Keyed(ViewToggle("Simple look", null, on =>
         {
@@ -388,6 +404,8 @@ public partial class GameScene
             }), "look." + LookKey(i), () => EditorLookParts[part].Tip);
             _shell.ViewBar.AddChild(_lookButtons[i]);
         }
+        BuildNudgeBox(s);
+        BuildViewGizmo(s);
 
         _shell.AddPanel(_shell.LeftTopDock, "Palette", _shell.Padded(BuildPalettePanel(s)));
         _shell.AddPanel(_shell.RightTopDock, "Tile", _shell.Padded(BuildTilePanel(s)));
@@ -449,6 +467,7 @@ public partial class GameScene
                 path => EditorOpen(WithExtension(path), w, h, levels, create: true, shuttle: shuttle), maps == null ? null : Path.Combine(maps, shuttle ? "shuttles" : "map_files"));
         };
         _shell.AddChild(_newDialog);
+        BuildSizeDialog(s);
 
         _askDialog = new ConfirmationDialog { Title = "Changes that are not saved", OkButtonText = "Save", Theme = _shell.UiTheme };
         _askDialog.AddButton("Do not save", false, "discard");
@@ -511,6 +530,7 @@ public partial class GameScene
         ReadEditorKeys();
         _editorLevelLock = _editorSettings.Bool("view", "level_lock", false);
         _editorArrowsOn = _editorSettings.Bool("view", "arrows", false);
+        _editorHullOn = _editorSettings.Bool("view", "hull", false);
         _editorSimple = _editorSettings.Bool("view", "simple_look", _editorSimple);
         for (int i = 0; i < _editorLook.Length; i++)
             _editorLook[i] = _editorSettings.Bool("view", LookKey(i), true);
@@ -548,7 +568,7 @@ public partial class GameScene
         if (now < _editorSettingsNextAt)
             return;
         _editorSettingsNextAt = now + 1;
-        string kept = Inv($"{_shell.LayoutSignature()}|{_editorSimple}|{_favouritesVersion}|{_editor.Feed.UnderFloor}|{_editor.Feed.Markers}|{_editorAreas}|{_editorBorderOn}|{_editorPreviewOn}|{_editorDocksOn}|{string.Join(' ', _editorLook)}|{_editorFlySpeed}|{_editorKeysVersion}|{_editorLevelLock}|{_editorArrowsOn}|{_playArrive}|{_playAtStart}");
+        string kept = Inv($"{_shell.LayoutSignature()}|{_editorSimple}|{_favouritesVersion}|{_editor.Feed.UnderFloor}|{_editor.Feed.Markers}|{_editorAreas}|{_editorBorderOn}|{_editorPreviewOn}|{_editorDocksOn}|{string.Join(' ', _editorLook)}|{_editorFlySpeed}|{_editorKeysVersion}|{_editorLevelLock}|{_editorArrowsOn}|{_editorHullOn}|{_playArrive}|{_playAtStart}");
         if (kept == _editorSettingsKept)
             return;
         _editorSettingsKept = kept;
@@ -570,6 +590,7 @@ public partial class GameScene
         _editorSettings.Set("view", "docks", _editorDocksOn);
         _editorSettings.Set("view", "level_lock", _editorLevelLock);
         _editorSettings.Set("view", "arrows", _editorArrowsOn);
+        _editorSettings.Set("view", "hull", _editorHullOn);
         _editorSettings.Set("play", "arrive", _playArrive);
         _editorSettings.Set("play", "start", _playAtStart);
         _editorSettings.SetSection("keys", _editorKeys.Changed());
@@ -631,7 +652,7 @@ public partial class GameScene
         column.AddChild(filter);
 
         var boxes = new HFlowContainer(); // (they go onto a second line in a narrow dock)
-        _paletteFavourites = Check("Favourites", "Only the types starred in this list (click a row's star)", on => _spawnFavouritesOnly = on);
+        _paletteFavourites = Check("Favourites", "Only the types starred in this list (click a row's star). A branch's star stars all of it: it shows here as a folder of its types.", on => _spawnFavouritesOnly = on);
         _paletteHelpers = Check("Helpers", "Only the mapping helpers, the landmarks, the spawners and the docking ports (they are in the whole list too)", on => _paletteHelpersOnly = on);
         _paletteAbstract = Check("Abstract", "The base types that are not meant to be placed", on => _spawnAbstract = on);
         boxes.AddChild(_paletteFavourites);
@@ -639,12 +660,14 @@ public partial class GameScene
         boxes.AddChild(_paletteAbstract);
         column.AddChild(boxes);
 
-        _paletteList = new TypeListView { SizeFlagsVertical = Control.SizeFlags.ExpandFill, Thumbs = _thumbs, IsFavourite = e => _favourites[(int)e.Tab].Contains(e.Path) };
+        _paletteList = new TypeListView { SizeFlagsVertical = Control.SizeFlags.ExpandFill, Thumbs = _thumbs, Tint = e => TypeTint(e.Path), IsFavourite = row => _favourites[(int)_spawnTab].Contains(row.Branch ? row.Path + "/" : row.Entry.Path) };
         _paletteList.Picked += Select;
-        _paletteList.StarClicked += e =>
+        // (a branch's star stars the branch: its path with a slash, which the favourites show as a folder of every type under it)
+        _paletteList.StarClicked += row =>
         {
-            if (!_favourites[(int)e.Tab].Remove(e.Path))
-                _favourites[(int)e.Tab].Add(e.Path);
+            string key = row.Branch ? row.Path + "/" : row.Entry.Path;
+            if (!_favourites[(int)_spawnTab].Remove(key))
+                _favourites[(int)_spawnTab].Add(key);
             _favouritesVersion++;
         };
         _paletteList.Toggled += path =>
@@ -672,17 +695,25 @@ public partial class GameScene
         chosen.AddChild(_paletteIcon);
         chosen.AddChild(names);
         column.AddChild(chosen);
-        var facing = new HBoxContainer();
-        facing.AddChild(new Label { Text = "Facing" });
-        _paletteDir = Keyed(new OptionButton { FocusMode = Control.FocusModeEnum.None }, "edit.turn", () => "The way what the place tool places faces. The turn's key goes to the next way.");
-        foreach (string dir in DirNames)
-            _paletteDir.AddItem(dir);
-        _paletteDir.ItemSelected += index =>
+        // the way what the place tool places faces, each shown as the type's picture that way (a corner decal's four corners)
+        column.AddChild(new Label { Text = "Facing" });
+        var facing = new HFlowContainer();
+        var ways = new ButtonGroup();
+        _paletteDirs = new Button[DirNames.Length];
+        for (int i = 0; i < DirNames.Length; i++)
         {
-            _spawnDirIndex = (int)index;
-            _editorBrush = null;
-        };
-        facing.AddChild(_paletteDir);
+            int index = i;
+            var way = Keyed(new Button { Text = DirShort[i], ToggleMode = true, ButtonGroup = ways, FocusMode = Control.FocusModeEnum.None, IconAlignment = HorizontalAlignment.Center,
+                VerticalIconAlignment = VerticalAlignment.Top, CustomMinimumSize = new Vector2(40 * s, 0), TextureFilter = CanvasItem.TextureFilterEnum.Nearest },
+                "edit.turn", () => DirNames[index] + ": the way what the place tool places faces. The turn's key turns it a quarter.");
+            way.AddThemeConstantOverride("icon_max_width", Mathf.RoundToInt(32 * s));
+            way.Pressed += () =>
+            {
+                _spawnDirIndex = index;
+                _editorBrush = null;
+            };
+            facing.AddChild(_paletteDirs[i] = way);
+        }
         column.AddChild(facing);
         FillPaletteCategories();
         return column;
@@ -894,6 +925,47 @@ public partial class GameScene
         _propsShown = default;
     }
 
+    // A facing button's picture: the type's picture, tinted, on a dark tile with a frame, so a corner or an edge decal shows where on the tile it lies.
+    private Texture2D FramedPicture(Texture2D picture, Color tint)
+    {
+        if (picture == null)
+            return null;
+        if (_framed.TryGetValue((picture, tint), out Texture2D made))
+            return made;
+        if (_framed.Count > 64)
+            _framed.Clear();
+        Image source = picture.GetImage();
+        source.Decompress();
+        int w = source.GetWidth(), h = source.GetHeight();
+        Image framed = Image.CreateEmpty(w, h, false, Image.Format.Rgba8);
+        framed.Fill(new Color(0, 0, 0, 0.45f));
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                Color under = framed.GetPixel(x, y), over = source.GetPixel(x, y) * tint;
+                framed.SetPixel(x, y, under.Blend(over));
+            }
+        }
+        var edge = new Color(0.75f, 0.77f, 0.82f, 0.7f);
+        for (int i = 0; i < w; i++)
+        {
+            framed.SetPixel(i, 0, framed.GetPixel(i, 0).Blend(edge));
+            framed.SetPixel(i, h - 1, framed.GetPixel(i, h - 1).Blend(edge));
+        }
+        for (int i = 1; i < h - 1; i++)
+        {
+            framed.SetPixel(0, i, framed.GetPixel(0, i).Blend(edge));
+            framed.SetPixel(w - 1, i, framed.GetPixel(w - 1, i).Blend(edge));
+        }
+        return _framed[(picture, tint)] = ImageTexture.CreateFromImage(framed);
+    }
+
+    // A type's color var as a colour (white where it sets none, or sets one that is no #rrggbb): BYOND multiplies the picture by it, and
+    // the thumbnails are the bare pictures (tg's tile decals are white, coloured only by it).
+    private static Color TypeTint(string path)
+        => TypeVars.Of(path).FirstOrDefault(v => v.Name == "color")?.Default?.Trim('"') is { } html && html.StartsWith('#') && Color.HtmlIsValid(html) ? Color.FromHtml(html) : Colors.White;
+
     private static int XformTypeInt(string path, string name)
         => int.TryParse(TypeVars.Of(path).FirstOrDefault(v => v.Name == name)?.Default, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : 0;
 
@@ -999,7 +1071,7 @@ public partial class GameScene
         foreach ((string action, bool on) in new[]
         {
             ("view.simple", _editorSimple), ("view.top", _editorTop), ("view.under", _editor.Feed.UnderFloor), ("view.markers", _editor.Feed.Markers), ("view.areas", _editorAreas),
-            ("view.border", _editorBorderOn), ("view.docks", _editorDocksOn), ("view.preview", _editorPreviewOn), ("view.arrows", _editorArrowsOn), ("level.above", _editorAbove), ("level.lock", _editorLevelLock),
+            ("view.border", _editorBorderOn), ("view.docks", _editorDocksOn), ("view.preview", _editorPreviewOn), ("view.arrows", _editorArrowsOn), ("view.hull", _editorHullOn), ("level.above", _editorAbove), ("level.lock", _editorLevelLock),
         })
             _menuView.SetItemChecked(ItemIndex(_menuView, action), on);
         foreach (string title in EditorPanels)
@@ -1035,23 +1107,25 @@ public partial class GameScene
         // (with the system's clipboard in use another editor's copy may be there: Paste looks, and says when there is none)
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.paste"), _editorClip == null && !_editorClipboard);
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.delete"), _editorRegion == null && _editorSelected is not { Member: >= 0 or EditorCeilingMember });
-        // (with nothing selected the turn is the place tool's: what it places faces the next way)
-        bool turns = selection || _editorTool == EditorTool.Place;
+        // (with nothing selected the turn is the place tool's: what it places turns a quarter)
+        bool turns = selection || _editorTool == EditorTool.Place || _editorPasting;
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.turn"), !turns);
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.turnback"), !turns);
         _turnButton.Disabled = !turns;
         if (_shapeOption.Selected != (int)_editorDraw)
             _shapeOption.Selected = (int)_editorDraw;
-        _shapeOption.Disabled = _editorTool is not (EditorTool.Place or EditorTool.Erase);
+        _shapeOption.Disabled = _editorTool is not (EditorTool.Place or EditorTool.Erase or EditorTool.Wear);
+        UpdateWearOptions();
         if (_modeOption.Selected != (int)_editorPlaceMode)
             _modeOption.Selected = (int)_editorPlaceMode;
         _modeOption.Disabled = _editorTool != EditorTool.Place;
+        _modeOption.Visible = _editorTool != EditorTool.Wear; // (the wear tool's own options take its room in the bar)
         // (a map of one level has no level to go to and no height to build up through)
         if ((int)_heightSpin.MaxValue != map.Levels)
             _heightSpin.MaxValue = map.Levels;
         if ((int)_heightSpin.Value != _editorHeight)
             _heightSpin.SetValueNoSignal(_editorHeight);
-        _heightSpin.Editable = map.Levels > 1 && _editorTool is EditorTool.Place or EditorTool.Erase;
+        _heightSpin.Editable = map.Levels > 1 && _editorTool is EditorTool.Place or EditorTool.Erase or EditorTool.Wear;
         _levelCount.Text = Inv($"{_editorLevel} of {map.Levels}");
         _levelDown.Disabled = _editorLevel <= 1;
         _levelUp.Disabled = _editorLevel >= map.Levels;
@@ -1060,9 +1134,11 @@ public partial class GameScene
         _aboveButton.SetPressedNoSignal(_editorAbove);
         _aboveButton.Disabled = map.Levels <= 1;
         _arrowsButton.SetPressedNoSignal(_editorArrowsOn);
+        _hullButton.SetPressedNoSignal(_editorHullOn);
         _simpleButton.SetPressedNoSignal(_editorSimple);
         _topButton.SetPressedNoSignal(_editorTop);
         _trayButton.SetPressedNoSignal(_editor.Feed.UnderFloor);
+        _editor.Feed.RandomDirt = _editor.Settings.RandomDirt; // (the editor's world rolls the map's random dirt as the game would, or none)
         for (int i = 0; i < _lookButtons.Length; i++)
         {
             _lookButtons[i].SetPressedNoSignal(_editorLook[i]);
@@ -1094,6 +1170,9 @@ public partial class GameScene
         UpdatePalettePanel();
         UpdateTilePanel();
         UpdatePropertiesPanel();
+        UpdateNudgeBox();
+        UpdateViewGizmo();
+        EditorReopenIfResized();
         UpdateMapPanel();
         UpdateSearchPanel(now);
         UpdateChecksPanel(now);
@@ -1134,8 +1213,16 @@ public partial class GameScene
         _paletteFavourites.SetPressedNoSignal(_spawnFavouritesOnly);
         _paletteHelpers.SetPressedNoSignal(_paletteHelpersOnly);
         _paletteAbstract.SetPressedNoSignal(_spawnAbstract);
-        if (_paletteDir.Selected != _spawnDirIndex)
-            _paletteDir.Selected = _spawnDirIndex;
+        // (the type's own way is pictured as its own dir, south where it sets none)
+        byte own = _spawnSelected != null && XformTypeInt(_spawnSelected.Path, "dir") is int typed and > 0 ? (byte)typed : ByondDir.South;
+        for (int i = 0; i < _paletteDirs.Length; i++)
+        {
+            if (_paletteDirs[i].ButtonPressed != (i == _spawnDirIndex))
+                _paletteDirs[i].SetPressedNoSignal(i == _spawnDirIndex);
+            Texture2D picture = _spawnSelected is { } chosen && _thumbs.TryGet(chosen.Icon, chosen.IconState, out Thumb wayThumb, i == 0 ? own : DirValues[i]) ? FramedPicture(wayThumb.Texture, TypeTint(chosen.Path)) : null;
+            if (_paletteDirs[i].Icon != picture)
+                _paletteDirs[i].Icon = picture;
+        }
 
         string key = Inv($"{_spawnTab}|{_spawnCategory}|{_paletteHelpersOnly}|{_spawnAbstract}|{_spawnQuery}|{_spawnFavouritesOnly}|{_favouritesVersion}");
         if (key != _paletteShownKey)
@@ -1147,6 +1234,7 @@ public partial class GameScene
                 _spawnList.RemoveAll(entry => !entry.Mapping);
             SpawnRowsOfList();
             _paletteList.Tree = _spawnTree != null;
+            _paletteList.Indented = _spawnRows.Exists(r => r.Branch);
             _paletteList.SetRows(_spawnRows, keepScroll: sameList);
             _paletteCount.Text = Inv($"{_spawnList.Count} types");
         }
@@ -1165,6 +1253,7 @@ public partial class GameScene
             _paletteName.Text = entry.Name;
             _palettePath.Text = entry.Path;
             _paletteIcon.Texture = _thumbs.TryGet(entry.Icon, entry.IconState, out Thumb thumb) ? thumb.Texture : null;
+            _paletteIcon.SelfModulate = TypeTint(entry.Path);
         }
         _paletteBrush.Text = _editorBrush is { } brush ? Inv($"picked with {brush.Overrides?.Count ?? 0} vars set (choose a type for the bare one)") : string.Empty;
     }
@@ -1300,15 +1389,20 @@ public partial class GameScene
                 TreeItem item = _tileTree.CreateItem(root);
                 int set = member.Overrides?.Count ?? 0;
                 string onPlating = MapEdits.IsTurf(member.Path) && MapEdits.LayerOf(member.Path) != TurfLayer.Base ? "   (on plating)" : string.Empty;
-                item.SetText(0, (entry?.Name ?? member.Path.Substring(member.Path.LastIndexOf('/') + 1)) + (set > 0 ? Inv($"   ({set} vars set)") : string.Empty) + onPlating + "\n" + member.Path);
+                // a decal is drawn into its floor by its dir: its row says the way and shows it that way
+                bool decal = DecalPick.IsDecal(member.Path);
+                byte dir = decal && XformInt(member, "dir") is int way and > 0 ? (byte)way : ByondDir.South;
+                string facing = decal ? "   facing " + (Array.Find(XformDirs, d => d.Dir == dir).Name ?? Inv($"dir {dir}")) : string.Empty;
+                item.SetText(0, (entry?.Name ?? member.Path.Substring(member.Path.LastIndexOf('/') + 1)) + facing + (set > 0 ? Inv($"   ({set} vars set)") : string.Empty) + onPlating + "\n" + member.Path);
                 item.SetTooltipText(0, member.Path);
                 item.SetMetadata(0, i);
                 if (entry != null)
                 {
-                    if (!_thumbs.TryGet(entry.Icon, entry.IconState, out Thumb thumb))
+                    if (!_thumbs.TryGet(entry.Icon, entry.IconState, out Thumb thumb, dir))
                         _tilePicturesWaiting = true;
                     else if (thumb.Texture != null)
                         item.SetIcon(0, thumb.Texture);
+                    item.SetIconModulate(0, TypeTint(member.Path));
                 }
                 if (MapEdits.IsThing(member.Path))
                     item.AddButton(0, _crossIcon, i, false, "Take it away");

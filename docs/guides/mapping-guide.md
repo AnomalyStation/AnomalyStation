@@ -25,9 +25,10 @@ screen: its name, and a bar along the bottom that fills as the world starts, wit
 
 | Part | What it holds |
 |---|---|
-| Menus | File (new map, new shuttle, open, save, import a `.dmm`, export a package), Edit (undo, copy, paste, turn, find, Hotkeys), View (the levels, the layers, the arrows, the panels, the interface's size) |
-| Tool bar | The four tools, the shape, the place tool's mode, the height, the level with its two buttons, Lock, Above, undo and redo, Turn, Play |
-| View bar (over the 3D view) | Focus, Home, Top view, T-ray, Arrows, and the look's switches |
+| Menus | File (new map, new shuttle, open, save, import a `.dmm`, export a package), Edit (undo, copy, paste, turn, find, map size, Hotkeys), View (the levels, the layers, the arrows, the panels, the interface's size) |
+| Tool bar | The four tools, the shape, the place tool's mode, the height, the level with its two buttons, Size, Lock, Above, undo and redo, Turn, Play |
+| View bar (over the 3D view) | Focus, Home, Top view, T-ray, Arrows, Hull, and the look's switches |
+| Corner box (the view's bottom right) | Facing and Offset: the way the selected thing faces, and its pixel offset |
 | Docks | The panels: Palette, Tile, Map, Properties, Log, Search, Checks. Drag a panel by its title to another dock; drag the borders to size them |
 | Status bar | What is under the mouse, the last notice, where the camera is |
 
@@ -54,12 +55,54 @@ branch's arrow to unfold it; a branch says how many types it holds. A branch tha
 row, and a second click on the row unfolds it. A search, and the favourites, list their types flat, each with its
 whole path. A type picked off the map (Ctrl + click) is unfolded to in the list.
 
+**Favourites.** A row's star (at its right end, shown when the mouse is over it) stars the type; a branch's star stars
+the whole branch, every type under it. `Favourites` lists what is starred: each starred branch as a folder that
+unfolds to its types, then the types starred one by one.
+
+The objects' categories split tg's effects as a mapper looks for them: `Floor decals`, `Cleanables` (dirt, blood, oil,
+vomit), `Remains and debris` (glass, rubble, shreds, ash, robot debris, remains), `Spawners` (tg's random spawners of
+loot, trash and mobs), `Landmarks and helpers`, and `Other effects`. Signs and posters have a category of their own.
+
 | Tool | Key | Does |
 |---|---|---|
 | Select | 1 | Click a thing or a tile; drag over tiles to select a rectangle, and with Shift one more; drag the selection to move it; R turns it; Delete takes it away. What is selected keeps an orange frame |
 | Place | 2 | Click or drag to place the palette's type. R turns it |
 | Erase | 3 | Click or drag to take away what is highlighted, a layer at a time (below); with Shift the whole tile becomes the level's empty tile |
 | Pick | 4 | Click a thing, a turf or a ceiling to place more of it, with its vars. Ctrl + click does it with any tool |
+| Wear | 5 | Drag over tiles to wear a share of them: rusted walls, broken or burnt floors, floors torn up to plating (below) |
+
+**Wear and tear.** The wear tool makes a station look lived in. Choose the kind beside the tool and the share of the
+tiles, then drag a rectangle (or the shape chosen; a click wears one tile): that share of the tiles, picked by chance,
+is worn, with tg's own types. `Rust` turns plain and reinforced walls into tg's rusted ones; `Broken floor` and `Burnt
+floor` put tg's helpers on the floors, which break or scorch them when the map loads; `Damaged plating` tears a floor
+up to its plating and leaves a piece of broken tiling there. Wear a worn tile again with the same kind to change its
+look: another crack or scorch mark, another piece of tiling or the way it lies, picked by chance. Untick `New look`
+beside the tool to leave worn tiles as they are, so a drag wears only the tiles not worn yet. `Repair` takes the wear away (a torn-up
+floor becomes an iron floor again, a rusted wall a plain one). The share starts at 100%; lower it to wear only some of
+the tiles, picked by chance. Undo takes a whole drag back.
+
+Grime (dirt, oil, old blood, vomit, glass, ash, debris) is placed from the palette's `Cleanables` and `Remains and
+debris` categories. The wear tool's `Clean` takes it away again, and `Next look` changes what a piece of grime looks
+like: tg gives old blood, vomit, gibs and the like a random picture each round, and a click with `Next look` picks the
+next one and keeps it. `Next look` also steps a broken or burnt floor and a piece of broken tiling through their looks
+in order.
+
+**Random dirt.** Each round the game itself puts dirt on about a third of the station's floors, as tg does: oil and dirt
+in engineering and maintenance, vomit in the toilets, old blood in medbay and security, flour and egg in the kitchen.
+The view shows it as the game would, each tile keeping the same roll while you edit. To place all the grime yourself,
+untick `Random dirt each round` in the Map panel: then neither the view nor the game adds any. A new map starts with it
+unticked; a map that came with its own settings keeps theirs (tg's maps have it on).
+
+**Which way it faces.** Under the palette, `Facing` shows the type turned each way: its own way, then the eight ways
+clockwise from north. Click one, or press R to turn it a quarter (a corner stays a corner). Each picture sits on a framed
+tile, so a tile decal's corner or edge shows where on the tile it lies. Pictures are drawn in the type's colour, as in
+the game.
+
+**Floor decals** (tile colours, stripes, corners, warning lines) become part of their floor when the map loads, as in
+tg. Click on a decal's drawn part to select it, or Ctrl + click to pick it with its way; click there again for the
+decal under it, then the floor. A click on bare floor selects the floor, and a click again goes through the tile's
+other decals. The Tile panel lists each decal with the way it faces; select one there and set its `Dir` in the
+Properties panel's Transform.
 
 **The erase tool takes what the mouse marks.** On a thing: that thing. On a wall or a floor tile: the wall or the
 tile, and its plating stays with all that stands there. On plating: the floor, and space is left. So a tile comes
@@ -92,6 +135,12 @@ things fall through and the level below is seen through. A shuttle's map always 
 **Several levels.** `Level` in the tool bar (its two buttons, or + and -) is the level you edit; the levels above it
 are hidden unless `Above` shows them. The camera stays where it is when the level changes. `Height` makes a click or a shape go up through that many levels: a rectangle of
 walls with a height of 3 is three levels of wall.
+
+**The map's size.** `Size` beside the level (or Edit, Map size, or `Map size...` in the Map panel) adds levels below or
+above, and columns or rows on any side; a minus crops them away. What stands on a tile moves with it: docking ports,
+areas and all. A new level above is open space, with that base turf; a new level below is space. The levels' settings
+in the Map panel move with their levels. The window says the new size and how many tiles that hold something a crop
+takes away. The map is shown again at its new size in a few seconds, and Undo gives it back as it was.
 
 The level you edit changes only when you change it. Build on a block's top and the block is on the level above: the
 view then shows that level too, so that you see what you built, and the next click on empty space is still the edited
@@ -131,7 +180,8 @@ game itself: a closet, a crate or a machine with a 3D model faces away from the 
 its `dir` in the Properties panel, and it stays as you put it.
 
 **Copies.** Copy, cut and paste work on the selected rectangles together and between editors: copy in one window,
-paste in another, into another map.
+paste in another, into another map. While a copy follows the mouse, R (or the Turn button) turns it a quarter before
+you click; Shift + R turns it the other way.
 
 Cables and pipes join what is beside them by themselves. A disposal pipe drawn free or by a line turns along the way
 it is drawn. Ctrl+Z takes a step back.
@@ -142,6 +192,17 @@ Select a thing: the **Tile** panel lists what its tile holds, and the **Properti
 Type a value into a var's cell to set it on this thing (`"text"`, a number, `null`, a path, a `list(...)`); the cross
 gives the type's own value back.
 
+**The corner box** at the view's bottom right changes the selected thing quickly. `Facing` holds the eight ways around
+a dot, the type's own way; the pressed one is the way it faces now. With the place tool and nothing selected, it sets
+the way the next thing is placed. `Offset` moves the thing a pixel at a time (eight with Shift held); the cross puts it
+back where its type stands, and the title says the offset now. The numpad's keys face the thing the way they lie (8
+north, 9 north-east, 5 its own way), and the arrow keys move it.
+
+**The view gizmo** at the view's top right shows which way the camera looks: the map's axes, X to the east (red), Y
+to the north (green) and Z up (blue), with the compass letters beside them. Click an axis's end to look from that side:
+`X` from the east, the plain circle across from it from the west, `Z` is the top view, the one under it looks up from
+below. The view keeps looking at the same point from as far away.
+
 The Tile panel also sets the **ceiling** over the selected tile or rectangle: the game's rule (a ceiling over what is
 indoors), none (open to the sky), glass, a catwalk, any floor.
 
@@ -151,6 +212,9 @@ indoors), none (open to the sky), glass, a catwalk, any floor.
   itself, and a click selects it.
 - **Arrows** (view bar): an arrow over every chair, closet, machine, mob, spawner and landmark, pointing the way it
   faces. A thing drawn as a flat picture shows you the same side wherever it faces: the arrow tells.
+- **Hull** (view bar): the station's outer skin as the game draws it: the roof over the rooms and walls with no level above
+  them, and the underside of the floors and walls with nothing under them. Off (the default), you look into the rooms
+  from above and from below.
 - **View, Markers**: the landmarks, spawners and mapping helpers. **Areas**: a colour over each area.
   **Shuttle docks**: where a docked shuttle stands.
 - **Search** (Edit, Find on the map): type words of a type's name or path, or a var the map sets
@@ -214,9 +278,9 @@ for it: a stationary docking port whose `shuttle_id` is `PORT_home`, with the `w
 map's (section 7): a lone map plays with the game's own shuttles.
 
 To see a shuttle at its dock, tick **Show** in its row of the Map panel: the shuttle stands on the map where it docks,
-turned as the dock faces, with a pink line around what it takes. It is not part of the map: nothing of it is saved and
-the tools pass through it. A dock that loads its own shuttle at the round's start (the arrivals shuttle: its
-`roundstart_template` var) has a row too. When the shuttle cannot stand there, a window says why: no dock, no file,
+turned as the dock faces, see-through, with a pink line around what it takes. It is not part of the map: nothing of it
+is saved and the tools pass through it. Untick the box and it is gone; the editor shows no shuttle by itself. A dock
+that loads its own shuttle at the round's start (the arrivals shuttle: its `roundstart_template` var) has a row too. When the shuttle cannot stand there, a window says why: no dock, no file,
 too wide or too long and by how many tiles, tiles past the map's edge. A line in amber says how many of the shuttle's
 tiles stand on walls or things of the map: the shuttle docks all the same and destroys them.
 
@@ -241,9 +305,11 @@ taken from it. Esc and the mouse are fixed.
 
 | Key | Does |
 |---|---|
-| 1, 2, 3, 4 | Select, place, erase, pick |
+| 1, 2, 3, 4, 5 | Select, place, erase, pick, wear |
 | Tab | The place tool's next mode |
-| R | Turn what is placed; with the select tool, what is selected (Shift + R: the other way) |
+| R | Turn what is placed a quarter; with the select tool, what is selected (Shift + R: the other way) |
+| Numpad 1 to 9 | Face the way the key lies (5: the type's own way) |
+| Arrow keys | Move the selected thing a pixel (Shift: eight) |
 | + and - (or Page Up, Page Down, or . and ,) | The level above, the level below |
 | L | Lock the tools to the edited level, or free them |
 | F, Home, T | Focus, the map's first tile, the top view |

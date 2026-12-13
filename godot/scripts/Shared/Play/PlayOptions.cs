@@ -16,7 +16,7 @@ public enum RadioSpeech : byte
     Off,
 }
 
-public enum PlayAction : byte
+public enum PlayAction : ushort // D430: tg's keybinding datums are actions past the named ones (TgKeybindings.FirstAction)
 {
     MoveForward,
     MoveBack,
@@ -301,6 +301,9 @@ public enum PlayAction : byte
     /// <summary>DV871 (SS14's ShowEscapeMenu) [F10 in SS14 faithful; unbound elsewhere, Esc always works]: opens and closes the escape menu, as Esc does.</summary>
     EscapeMenu,
 
+    /// <summary>tg's skin button "Toggle Stat Panel" (its toggle_stat_panel verb, which docks the stat panel or takes it out) [F7].</summary>
+    StatPanel,
+
     /// <summary>
     /// ui-overhaul.md section 20 (package 6a): the anatomical focus, held [V; SS14's faithful preset gives V to the backpack, which leaves this unbound there]:
     /// while held, the mob under the crosshair shows its body zones on its picture (<see cref="AnatomicalFocus"/>). It selects nothing.
@@ -372,11 +375,14 @@ public enum ColorblindMode : byte
 /// </summary>
 public sealed class KeyBindings
 {
+    /// <summary>Every bindable action: the named <see cref="PlayAction"/> members, then tg's keybinding datums the client has no action of its own for (<see cref="TgKeybindings"/>).</summary>
+    public static readonly PlayAction[] AllActions = Enum.GetValues<PlayAction>().Concat(TgKeybindings.Actions).ToArray();
+
     private readonly Dictionary<PlayAction, List<string>> _keys = new();
 
     public KeyBindings()
     {
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
             _keys[action] = new List<string>();
     }
 
@@ -454,6 +460,7 @@ public sealed class KeyBindings
         b.Set(PlayAction.Scoreboard, "Capslock"); // section 15: K is the actions menu
         b.Set(PlayAction.ActionsMenu, "K");
         b.Set(PlayAction.Fullscreen, "F12");
+        b.Set(PlayAction.StatPanel, "F7");
         b.Set(PlayAction.QuickTransfer, "Ctrl_MouseLeft"); // slice 4B-2: on an inventory item under Tab; Pull keeps the same press elsewhere
         // DEVIATION(DV918): the overmind's keys, on the body's keys it has no use for (SharesKeys); 1 to 6 go along the HUD's bottom row from
         // the left (tg's screen_locs CENTER-3 to CENTER+2; the factory is on the left hand's box, CENTER-1 under DV212, the node on the right's)
@@ -484,8 +491,7 @@ public sealed class KeyBindings
     /// storage, V and Shift+V open the backpack and the belt, F11 is fullscreen, T and . open Say, / also opens the console, and the number row 1 to 9 (not the
     /// keypad, nor 0) uses the ability on that position of the row showing (DEVIATION(DV792): the row is a page of nine); Shift+1 and Shift+2 turn the page back
     /// and on. There is no belt hotbar on the number row. A deliberate difference from SS14: no direct keys for positions 10 to 20, so the numbers stay the same as the pages
-    /// change. F1, U and F10 reach the escape menu's admin ticket, Character entry and the menu itself. Space, for a mob that cannot change level, throws the held
-    /// item at the crosshair on its press (GameScene's level key), not tg's hold throw mode and a click. SS14's actions with no counterpart in the game (reverse hand swap, screenshots, orbit) are not here.
+    /// change. F1, U and F10 reach the escape menu's admin ticket, Character entry and the menu itself. SS14's actions with no counterpart in the game (reverse hand swap, screenshots, orbit) are not here.
     /// </summary>
     public static KeyBindings Ss14()
     {
@@ -551,6 +557,13 @@ public sealed class KeyBindings
         b.Claim(PlayAction.Flashlight, "L");
         b.Claim(PlayAction.Scoreboard, "K");
         b.Claim(PlayAction.AdminHelp, "F1"); // tg's admin_help; the dev camera mode loses F1 here
+        // D430, DEVIATION(DV1321): tg's datums the client has no action of its own for take tg's keys over the port's own (the target keys take the keypad
+        // from the belt bar, look up L from the flashlight, block movement Alt from push to talk; the admin keys go on Shift and tg's F key), but the number row, Q and `
+        foreach (TgKeybinding kb in TgKeybindings.All)
+        {
+            if (kb.ClassicKeys.Length > 0)
+                b.Claim(kb.Action, kb.ClassicKeys);
+        }
         return b;
     }
 
@@ -574,7 +587,7 @@ public sealed class KeyBindings
     {
         string[] keys = stock.KeysOf(action).ToArray();
         var losers = new List<PlayAction>();
-        foreach (PlayAction other in Enum.GetValues<PlayAction>())
+        foreach (PlayAction other in KeyBindings.AllActions)
         {
             if (other != action && !SharesKeys(action, other) && _keys[other].Any(keys.Contains))
                 losers.Add(other);
@@ -619,7 +632,7 @@ public sealed class KeyBindings
     public PlayAction? LiveActionOf(string key, bool overmind = false)
     {
         PlayAction? other = null;
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
         {
             if (!Live(action) || !_keys[action].Contains(key))
                 continue;
@@ -634,7 +647,7 @@ public sealed class KeyBindings
     /// <summary>Whether <paramref name="key"/> is free for <paramref name="action"/>: no action holds it but those that share keys with it (<see cref="SharesKeys"/>).</summary>
     public bool FreeFor(PlayAction action, string key)
     {
-        foreach (PlayAction other in Enum.GetValues<PlayAction>())
+        foreach (PlayAction other in KeyBindings.AllActions)
         {
             if (other != action && !SharesKeys(action, other) && _keys[other].Contains(key))
                 return false;
@@ -663,7 +676,7 @@ public sealed class KeyBindings
     {
         foreach (string key in keys)
         {
-            foreach (PlayAction other in Enum.GetValues<PlayAction>())
+            foreach (PlayAction other in KeyBindings.AllActions)
             {
                 if (other != action && !SharesKeys(action, other))
                     _keys[other].Remove(key);
@@ -681,7 +694,7 @@ public sealed class KeyBindings
         if (!IsValidKeyName(key))
             throw new ArgumentException("not a key name: " + key, nameof(key));
         var displaced = new List<PlayAction>();
-        foreach (PlayAction other in Enum.GetValues<PlayAction>())
+        foreach (PlayAction other in KeyBindings.AllActions)
         {
             if (other != action && !SharesKeys(action, other) && _keys[other].Remove(key))
                 displaced.Add(other);
@@ -707,7 +720,7 @@ public sealed class KeyBindings
     public PlayAction? ActionOf(string key, bool overmind = false)
     {
         PlayAction? other = null;
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
         {
             if (!_keys[action].Contains(key))
                 continue;
@@ -827,6 +840,8 @@ public sealed class KeyBindings
     /// <summary>The snake_case id of an action (the option file's <c>bind.ID</c> and <c>--bind=ID=KEY</c>).</summary>
     public static string IdOf(PlayAction action)
     {
+        if (TgKeybindings.Of(action) is TgKeybinding kb)
+            return "tg_" + kb.Name.Replace(' ', '_'); // D430: a tg datum by its name ("look up": tg_look_up)
         var sb = new StringBuilder();
         string name = action.ToString();
         for (int i = 0; i < name.Length; i++)
@@ -856,7 +871,7 @@ public sealed class KeyBindings
     {
         if (id != null && LegacyIds.TryGetValue(id, out PlayAction legacy))
             return legacy;
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
         {
             if (string.Equals(IdOf(action), id, StringComparison.Ordinal))
                 return action;
@@ -865,7 +880,7 @@ public sealed class KeyBindings
     }
 
     /// <summary>The words for the options panel.</summary>
-    public static string TitleOf(PlayAction action) => action switch
+    public static string TitleOf(PlayAction action) => TgKeybindings.Of(action)?.Title ?? action switch
     {
         PlayAction.MoveForward => "Move forward",
         PlayAction.MoveBack => "Move back",
@@ -915,6 +930,7 @@ public sealed class KeyBindings
         PlayAction.Options => "Settings",
         PlayAction.AdminHelp => "Admin help (create an admin ticket)",
         PlayAction.CharacterMenu => "Character menu",
+        PlayAction.StatPanel => "Stat panel (show or hide)",
         PlayAction.EscapeMenu => "Escape menu (Esc always does it)",
         PlayAction.AnatomicalFocus => "Anatomical focus (hold)",
         PlayAction.CameraMode => "Camera mode",
@@ -966,7 +982,7 @@ public sealed class KeyBindings
     public KeyBindings Clone()
     {
         var copy = new KeyBindings();
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
             copy._keys[action] = new List<string>(_keys[action]);
         return copy;
     }
@@ -982,9 +998,6 @@ public sealed class PlayOptions
 {
     /// <summary>The camera bobs while walking (D70: off switch).</summary>
     public bool HeadBob { get; set; } = true;
-
-    /// <summary>The other mobs' names over their heads (the owner, 2026-10-09; tg has no such tags: a 3D view shows no name on hover over a crowd).</summary>
-    public bool PlayerNames { get; set; } = true;
 
     /// <summary>D315: the minimap of the own level (tg's minimap picture), on by default; Settings > View turns it off.</summary>
     public bool Minimap { get; set; } = true;
@@ -1036,6 +1049,12 @@ public sealed class PlayOptions
 
     /// <summary>The camera shakes when shoved, knocked down or hurt (D70: off switch).</summary>
     public bool CameraShake { get; set; } = true;
+
+    /// <summary>
+    /// The picture effects of an impaired character that can sicken a player (the waves, the double vision, the streaking edges) are
+    /// drawn much weaker. The dizzy view's sway and the unsteady walk are not changed: they are the character's, not decoration.
+    /// </summary>
+    public bool ReduceScreenEffects { get; set; }
 
     /// <summary>M4c slice 7 (D70, DV41): the eye floats up and down while weightless, as tg's floating animation bobs the body (2 pixels, 2 seconds a cycle).</summary>
     public ZeroGLevel ZeroGBob { get; set; } = ZeroGLevel.On;
@@ -1176,6 +1195,15 @@ public sealed class PlayOptions
 
     /// <summary>DV598: the soft ping of another player's OOC line, 0 (off) to 100 per cent.</summary>
     public int OocPingVolumePercent { get; set; } = 60;
+
+    /// <summary>tg's sound_achievement preference: the sound of an achievement unlocked (<see cref="Audio.AchievementSounds.Choices"/>).</summary>
+    public string AchievementSound { get; set; } = Audio.AchievementSounds.Ping;
+
+    /// <summary>The sound output device by the name Godot lists (AudioServer.GetOutputDeviceList); "Default" follows the system's.</summary>
+    public string OutputDevice { get; set; } = "Default";
+
+    /// <summary>The microphone (speech to text) by the name Godot lists (AudioServer.GetInputDeviceList); "Default" follows the system's.</summary>
+    public string InputDevice { get; set; } = "Default";
 
     /// <summary>D296: the area reverb (tg's sound_environment) on.</summary>
     public bool Reverb { get; set; } = true;
@@ -1532,13 +1560,13 @@ public sealed class PlayOptions
     public const float MaxFov = 110f;
 
     /// <summary>
-    /// The options file's version (<c>options_version</c>): 10 since the anatomical focus took V (<see cref="UpgradeTo10"/>), 9 since DV918's blob keys, 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
+    /// The options file's version (<c>options_version</c>): 12 since the anatomical focus took V (<see cref="UpgradeTo12"/>), 11 since Classic TG's admin keys moved, 10 since D430's tg keybinding datums, 9 since DV918's blob keys, 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
     /// minimap size, 3 since D157, 2 since D137). A file without it (or older) that still has a default that was changed since gets the new one: the
     /// eye height of D120 (1.2 m) or D137 (1.5 m) becomes D157's 1.3 m, the dev menu on F8 moves to the | key, the minimap's first size (100 per cent)
     /// becomes 200, quick equip on E moves to R and the action buttons on the plain digits to Shift and the digits (<see cref="UpgradeTo6"/>), the
-    /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>), and the blob keys get their defaults where nothing they clash with holds them (<see cref="UpgradeTo9"/>), and the anatomical focus gets V only where no other action of the file holds it (<see cref="UpgradeTo10"/>).
+    /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>), and the blob keys get their defaults where nothing they clash with holds them (<see cref="UpgradeTo9"/>), and Classic TG's admin keys move from tg's plain F keys to Shift (<see cref="UpgradeTo11"/>), and the anatomical focus gets V only where no other action of the file holds it (<see cref="UpgradeTo12"/>).
     /// </summary>
-    public const int FileVersion = 10;
+    public const int FileVersion = 12;
 
     /// <summary>The version the file was read with (<see cref="FileVersion"/> when new).</summary>
     public int ReadVersion { get; private set; } = FileVersion;
@@ -1606,12 +1634,16 @@ public sealed class PlayOptions
             UpgradeTo9();
         if (ReadVersion < 10)
             UpgradeTo10();
+        if (ReadVersion < 11)
+            UpgradeTo11();
+        if (ReadVersion < 12)
+            UpgradeTo12();
         ReadVersion = FileVersion;
     }
 
     // ui-overhaul.md section 20: the anatomical focus takes V, and a file from before it has no line for it, so it would get V beside a key the file gives
     // V to another action (a backpack bound to V on purpose). The focus is left unbound there, as the SS14 preset leaves it.
-    private void UpgradeTo10()
+    private void UpgradeTo12()
     {
         ClearFocusOnTakenV(_defaultKeys);
         if (_classicKeys != null)
@@ -1638,11 +1670,46 @@ public sealed class PlayOptions
             RestoreBlobKeys(_ss14Keys, KeyBindings.Ss14());
     }
 
-    private static void RestoreBlobKeys(KeyBindings bindings, KeyBindings stock)
+    private static void RestoreBlobKeys(KeyBindings bindings, KeyBindings stock) => RestoreNewKeys(bindings, stock, KeyBindings.IsBlob);
+
+    // the actions a file from before them names none of: each gets back those of its preset's keys that no action it clashes with holds now
+    private static void RestoreNewKeys(KeyBindings bindings, KeyBindings stock, Func<PlayAction, bool> which)
     {
-        PlayAction[] all = Enum.GetValues<PlayAction>();
-        foreach (PlayAction blob in all.Where(KeyBindings.IsBlob))
-            bindings.Set(blob, stock.KeysOf(blob).Where(key => !all.Any(other => other != blob && !KeyBindings.SharesKeys(blob, other) && bindings.Has(other, key))).ToArray());
+        PlayAction[] all = KeyBindings.AllActions;
+        foreach (PlayAction added in all.Where(which))
+            bindings.Set(added, stock.KeysOf(added).Where(key => !all.Any(other => other != added && !KeyBindings.SharesKeys(added, other) && bindings.Has(other, key))).ToArray());
+    }
+
+    // D430: a file from before tg's keybinding datums names none of them; in Classic TG's layout each takes back the tg keys that no other action
+    // holds there now (a key the player gave another action stays that action's)
+    private void UpgradeTo10()
+    {
+        if (_classicKeys != null)
+            RestoreNewKeys(_classicKeys, KeyBindings.ClassicTg(), action => TgKeybindings.Of(action) != null);
+    }
+
+    // DV1321: Classic TG's admin keys moved from tg's plain F keys to Shift and the F key: in Classic TG's layout an admin key still on its old
+    // F key moves, and each port action whose Classic TG key is one of those F keys gets it back where nothing holds it now
+    private void UpgradeTo11()
+    {
+        if (_classicKeys == null)
+            return;
+        var freed = new HashSet<string>();
+        foreach (TgKeybinding kb in TgKeybindings.All.Where(kb => kb.Category == "ADMIN" && kb.ClassicKeys.Length > 0))
+        {
+            string[] old = kb.ClassicKeys.Select(key => key.Replace("Shift_", "")).ToArray();
+            if (!_classicKeys.KeysOf(kb.Action).SequenceEqual(old))
+                continue;
+            _classicKeys.Set(kb.Action, kb.ClassicKeys.Where(key => _classicKeys.ActionOf(key) == null).ToArray());
+            freed.UnionWith(old);
+        }
+        KeyBindings stock = KeyBindings.ClassicTg();
+        foreach (PlayAction action in KeyBindings.AllActions)
+        {
+            string[] back = stock.KeysOf(action).Where(key => freed.Contains(key) && _classicKeys.ActionOf(key) == null).ToArray();
+            if (back.Length > 0)
+                _classicKeys.Set(action, _classicKeys.KeysOf(action).Concat(back).ToArray());
+        }
     }
 
     // ui-overhaul.md section 15: the scoreboard moves from K to Caps Lock when the file kept the old default and Caps Lock is free, and K then opens
@@ -1712,7 +1779,6 @@ public sealed class PlayOptions
         if (_interactToSitByHand)
             sb.Append("interact_to_sit=").Append(_interactToSit ? "true" : "false").Append('\n');
         sb.Append("head_bob=").Append(HeadBob ? "true" : "false").Append('\n');
-        sb.Append("player_names=").Append(PlayerNames ? "true" : "false").Append('\n');
         sb.Append("show_stats=").Append(ShowStats ? "true" : "false").Append('\n');
         sb.Append("minimap=").Append(Minimap ? "true" : "false").Append('\n');
         sb.Append("minimap_zoom=").Append(MinimapZoomPercent.ToString(c)).Append('\n');
@@ -1728,6 +1794,7 @@ public sealed class PlayOptions
         sb.Append("orbit_min_distance=").Append(OrbitMinDistance.ToString("0.###", c)).Append('\n');
         sb.Append("orbit_max_distance=").Append(OrbitMaxDistance.ToString("0.###", c)).Append('\n');
         sb.Append("camera_shake=").Append(CameraShake ? "true" : "false").Append('\n');
+        sb.Append("reduce_screen_effects=").Append(ReduceScreenEffects ? "true" : "false").Append('\n');
         sb.Append("zero_g_bob=").Append(ZeroGLevelId(ZeroGBob)).Append('\n');
         sb.Append("zero_g_roll=").Append(ZeroGLevelId(ZeroGRoll)).Append('\n');
         sb.Append("colorblind=").Append(ColorblindId(Colorblind)).Append('\n');
@@ -1766,6 +1833,9 @@ public sealed class PlayOptions
         sb.Append("ambience_volume=").Append(AmbienceVolumePercent.ToString(c)).Append('\n');
         sb.Append("ship_hum_volume=").Append(ShipHumVolumePercent.ToString(c)).Append('\n');
         sb.Append("ooc_ping_volume=").Append(OocPingVolumePercent.ToString(c)).Append('\n');
+        sb.Append("achievement_sound=").Append(AchievementSound).Append('\n');
+        sb.Append("output_device=").Append(OutputDevice).Append('\n');
+        sb.Append("input_device=").Append(InputDevice).Append('\n');
         sb.Append("reverb=").Append(Reverb ? "true" : "false").Append('\n');
         sb.Append("text_to_speech=").Append(TextToSpeech ? "true" : "false").Append('\n');
         sb.Append("speech_volume=").Append(SpeechVolumePercent.ToString(c)).Append('\n');
@@ -1813,13 +1883,13 @@ public sealed class PlayOptions
             sb.Append("window_scale.").Append(window.Key).Append('=').Append(window.Value.ToString(c)).Append('\n');
         if (GroupsOpen.Count > 0)
             sb.Append("settings_groups=").Append(string.Join(',', GroupsOpen.OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => (g.Value ? "+" : "-") + g.Key))).Append('\n');
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
             sb.Append("bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _defaultKeys.KeysOf(action))).Append('\n');
         if (_classicKeys != null) // DV720: Classic TG's layout, once it was chosen
-            foreach (PlayAction action in Enum.GetValues<PlayAction>())
+            foreach (PlayAction action in KeyBindings.AllActions)
                 sb.Append("classic_tg_bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _classicKeys.KeysOf(action))).Append('\n');
         if (_ss14Keys != null) // DV871: the SS14 faithful layout, once it was chosen
-            foreach (PlayAction action in Enum.GetValues<PlayAction>())
+            foreach (PlayAction action in KeyBindings.AllActions)
                 sb.Append("ss14_bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _ss14Keys.KeysOf(action))).Append('\n');
         return sb.ToString();
     }
@@ -1876,7 +1946,7 @@ public sealed class PlayOptions
             case "head_bob":
                 return TryBool(value, v => HeadBob = v, out problem);
             case "player_names":
-                return TryBool(value, v => PlayerNames = v, out problem);
+                return true; // retired: tg draws no names over heads; the dev menu's admin toggle took its place (D443)
             case "show_stats":
                 return TryBool(value, v => ShowStats = v, out problem);
             case "minimap":
@@ -1939,6 +2009,8 @@ public sealed class PlayOptions
                 return TryMetres(value, v => OrbitMaxDistance = v, out problem);
             case "camera_shake":
                 return TryBool(value, v => CameraShake = v, out problem);
+            case "reduce_screen_effects":
+                return TryBool(value, v => ReduceScreenEffects = v, out problem);
             case "zero_g_bob":
                 return TryZeroGLevel(value, v => ZeroGBob = v, out problem);
             case "zero_g_roll":
@@ -2077,6 +2149,21 @@ public sealed class PlayOptions
                 return TryPercent(value, v => ShipHumVolumePercent = v, out problem);
             case "ooc_ping_volume":
                 return TryPercent(value, v => OocPingVolumePercent = v, out problem);
+            case "achievement_sound":
+                if (Array.IndexOf(Audio.AchievementSounds.Choices, value) >= 0)
+                {
+                    AchievementSound = value;
+                    problem = null;
+                    return true;
+                }
+                problem = "expected " + string.Join(", ", Audio.AchievementSounds.Choices);
+                return false;
+            case "output_device":
+                (OutputDevice, problem) = (value.Length > 0 ? value : "Default", null);
+                return true;
+            case "input_device":
+                (InputDevice, problem) = (value.Length > 0 ? value : "Default", null);
+                return true;
             case "reverb":
                 return TryBool(value, v => Reverb = v, out problem);
             case "text_to_speech":

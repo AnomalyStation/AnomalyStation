@@ -19,6 +19,7 @@ public enum DevVerb : byte
     FullHeal,
     Kill,
     Revive,
+    Vomit,
     Knockdown,
     Stun,
     Bleed,
@@ -60,7 +61,7 @@ public enum DevVerb : byte
     /// <summary><c>farcam WHO</c>: WHO's third-person camera rises over the walls and ceilings instead of staying inside the room.</summary>
     FarCamera,
 
-    /// <summary>The owner's play test (2026-10-09): <c>god WHO</c> turns fly, noclip and godmode on together, or off when all three are on.</summary>
+    /// <summary>The owner's play test (2026-10-09): <c>god WHO</c> turns fly, noclip, godmode and the far camera on together, or off when all four are on.</summary>
     God,
 
     /// <summary>The owner (2026-11-10): <c>up WHO</c>, tg's Move Upwards key (<c>mob.up()</c>): a flyer or a climber goes up a level; with noclip through the floor.</summary>
@@ -313,6 +314,10 @@ public enum DevVerb : byte
     /// <summary>DV992: <c>clean [RADIUS] | clean X Y Z [RADIUS] | clean all [Z] | clean stop</c>, the area cleaner
     /// for testing (<see cref="DevCommands.Clean"/>).</summary>
     Clean,
+
+    /// <summary><c>quirk [WHO] TYPE</c> is tg's admin "Add/Remove Quirks" (human.dm:774) with one <c>/datum/quirk</c> type picked: WHO loses
+    /// the quirk if it has it and gains it otherwise (WHO defaults to <c>me</c>).</summary>
+    Quirk,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -414,6 +419,7 @@ public static class DevCommandLine
         + "  heal WHO [brute|burn|tox|oxy]            adjust_*_loss(-loss) of the type, or all four\n"
         + "  fullheal WHO                             tg's admin heal without the revival: fully_heal(ADMIN_HEAL_ALL)\n"
         + "  kill WHO | revive WHO                    death() | revive(ADMIN_HEAL_ALL)\n"
+        + "  vomit WHO                                tg's vomit(), forced (an empty stomach throws up too)\n"
         + "  knockdown WHO S | stun WHO S             Knockdown | Stun for S seconds (0 to 60)\n"
         + "  bleed WHO ZONE STACKS                    the bodypart's adjustBleedStacks (-30 to 30)\n"
         + "  blood WHO ML                             set_blood_volume (0 to 2000)\n"
@@ -438,7 +444,7 @@ public static class DevCommandLine
         + "  esp WHO                                  toggles tg's Admin ESP: WHO sees the ghosts\n"
         + "  invisimin WHO                            toggles tg's Invisimin: only ghosts and esp see WHO\n"
         + "  farcam WHO                               toggles WHO's far third-person camera: over the walls and ceilings, not inside the room\n"
-        + "  god WHO                                  fly, noclip and godmode on together (off when all three are on)\n"
+        + "  god WHO                                  fly, noclip, godmode, farcam on together (off when all four are on)\n"
         + "  up WHO | down WHO                        tg's Move Upwards / Downwards [PageUp, PageDown]: flying, a level up or down (with noclip through the floor)\n"
         + "  startnow                                 tg's admin Start Now: the round starts at once (again before then: cancels, 3 minutes)\n"
         + "  tram [PLATFORM]                          calls the tram to the platform (tg's call button request; default the next one on its line)\n"
@@ -648,6 +654,7 @@ public static class DevCommandLine
             case DevVerb.FullHeal:
             case DevVerb.Kill:
             case DevVerb.Revive:
+            case DevVerb.Vomit:
             case DevVerb.Robotize:
             case DevVerb.Paiize:
             case DevVerb.Analyze:
@@ -900,6 +907,13 @@ public static class DevCommandLine
                 // syndicate N3b: [WHO] TYPE; the type's kind is DevCommands' check
                 if (w.Length != 2 && w.Length != 3) return Fail("usage: trauma [WHO] TYPE", out error);
                 if (!IsTypePath(w[^1], "/datum/brain_trauma")) return Fail($"'{w[^1]}' is not a type path (/datum/brain_trauma/...)", out error);
+                command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
+                return true;
+            }
+            case DevVerb.Quirk:
+            {
+                if (w.Length != 2 && w.Length != 3) return Fail("usage: quirk [WHO] TYPE", out error);
+                if (!IsTypePath(w[^1], "/datum/quirk")) return Fail($"'{w[^1]}' is not a type path (/datum/quirk/...)", out error);
                 command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
                 return true;
             }
@@ -1341,6 +1355,7 @@ public static class DevCommandLine
             case "fullheal": verb = DevVerb.FullHeal; return true;
             case "kill": verb = DevVerb.Kill; return true;
             case "revive": verb = DevVerb.Revive; return true;
+            case "vomit": verb = DevVerb.Vomit; return true;
             case "knockdown": verb = DevVerb.Knockdown; return true;
             case "stun": verb = DevVerb.Stun; return true;
             case "bleed": verb = DevVerb.Bleed; return true;
@@ -1386,6 +1401,7 @@ public static class DevCommandLine
             case "outfit": verb = DevVerb.Outfit; return true;
             case "antag": verb = DevVerb.Antag; return true;
             case "trauma": verb = DevVerb.Trauma; return true;
+            case "quirk": verb = DevVerb.Quirk; return true;
             case "robotize": verb = DevVerb.Robotize; return true;
             case "aiize": verb = DevVerb.Aiize; return true;
             case "paiize": verb = DevVerb.Paiize; return true;

@@ -62,7 +62,8 @@ public partial class turf_open_floor : turf_open
     {
         object dot = null;
         dot = base.Initialize(mapload, __extra);
-        if (Dm.truthy(mapload) && prob(33))
+        // DEVIATION(DV1431): none on a map whose settings turn it off; in a map editor's world the seam rolls it, or none
+        if (Dm.truthy(mapload) && !MapEditSeam.TakesDirt(this) && prob(33))
             MakeDirty();
 
         if (Dm.truthy(is_station_level(z)))

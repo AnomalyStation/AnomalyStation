@@ -818,9 +818,15 @@ each slot, and the station's map has a dock for each (a stationary docking port)
   tile of the map; where the shuttle has a turf the map's tile shows the shuttle's and keeps only its own docking ports.
   The tiles are shown through the preview (5.9), so the world makes them as it makes a placed thing and the document
   has none of it: nothing of a shown shuttle is saved, no tool acts on it and no click meets it (a click goes to the
-  map's own tile under it). It is drawn as it is, with none of the preview's blue, and the rectangle it takes has a pink
+  map's own tile under it). The editor's world itself loads no shuttle at a dock of the map (DV1433): one loaded there
+  was no part of the map, so a dock pasted beside it left a second shuttle that neither undo nor a tool could take away.
+  It is drawn see-through, so it is not taken for the map's (none of the preview's blue: every other pixel of what stands on
+  its tiles is left out, a screen door the opaque materials need no blending for; `PreviewBoxes.OfTiles` makes a few boxes
+  of its tiles, which reach the shaders as the preview's do, `anomaly_ghost_*`, `anomaly_ghosted`; a tile a tool previews
+  on is solid), and the rectangle it takes has a pink
   border (the dock's own is blue). The tiles are made again when the map, the shuttle's file or the slot's choice
-  changes; a tile a tool previews on shows the tool's preview while it does.
+  changes; a tile a tool previews on shows the tool's preview while it does. Console: `editor showshuttle KEY|all on|off`
+  (a slot's name, or `dock X,Y,Z,MEMBER`).
 - **What is wrong with a shuttle at its dock** is found for every row, shown or not: no dock, no file of it in the maps
   folder, more ports of its own than one, a shuttle that does not fit (tg's `canDock`), tiles that would stand past the
   map's edge. The row's line says it in red, and ticking Show opens a window that says each thing in a line; a shuttle
@@ -992,8 +998,10 @@ is such a text (`MapClip.Parse`), so a copy made in one editor is pasted in anot
 on the clipboard leaves the editor's own last copy in use. A scripted run leaves the system's clipboard alone
 (`editor clipboard on` turns it on).
 
-Not yet: a copy that follows the mouse turned before it is pasted (paste it, then turn it: the pasted tiles are the
-selection); rectangles of several levels in one selection; a docking port's box (`dwidth`, `dheight`) turned with it.
+A copy that follows the mouse turns before it is pasted: the turn's key (R, Shift + R) or the Turn button turns it a
+quarter about its south-west corner, its things turned as a selection's are (`MapTurns.Turn(MapClip)`).
+
+Not yet: rectangles of several levels in one selection; a docking port's box (`dwidth`, `dheight`) turned with it.
 
 Checked in the real client by script: a closet the game shows facing east turned to the south and shown so; a chair
 and two tables turned as tiles; two rectangles selected by Shift and a drag, copied (6 tiles) and pasted with the
@@ -1147,8 +1155,12 @@ tiles, the place a moved or a turned selection leaves, the Tile panel's `Empty t
 area, and the console's `erase`. It is the map's default tile with the level's base turf for its turf, where the map
 json names one (tg's `Baseturf` trait, 5.10), and the default tile itself on a level that names none. The default
 tile's area stays. So a tile emptied on a level over another is open space again, where it had been the default
-tile's plain space, which nothing falls or looks through. A shuttle's map (its default tile is tg's noop tile) leaves
-the noop tile on every level, whatever its json says. `MapDocument.Empty(z)` gives the tile; the editor's session
+tile's plain space, which nothing falls or looks through. A shuttle's or a ruin's map (`EditorSession.Template`: its
+default tile is tg's noop tile, or it has a noop tile or a shuttle's own docking port, told when it is opened) leaves the
+noop tile on every level, whatever its json says, and a turf taken away there takes the area with it (no part of the
+shuttle is left on the tile). A converted tg shuttle's default tile is its most common one, its hull wall: before, an
+erase there put the wall back. In the editor's world a noop tile an edit loads is space (`MapEditSeam`): tg's loader
+leaves the tile it is loaded over as it is, so an erased wall stayed in the view. `MapDocument.Empty(z)` gives the tile; the editor's session
 supplies it from the json as it is, saved or not (`EditorSession.EmptyOf`), so a base turf changed in the Map panel,
 or taken back by undo, holds for the next erase. The tiles that are empty already are not changed with it.
 Checked in the real client by script: on a new map of two levels the console's `erase` of a floor's turf and Delete
@@ -1249,6 +1261,11 @@ it); a rectangle of tiles; and the saved map opened again.
 
 The owner: a setting that shows by an arrow which way the things of the map face; a thing still drawn as a flat
 picture shows one side to every viewer, and the way it faces cannot be read off it.
+
+`Hull` on the view bar (View's item; no key until one is given; kept in the settings) shows the station's outer skin,
+which the game draws whenever the ceilings show: the roof (`TileKitParts.Roof`, `DiagonalRoof`) over a ceiling or a wall with no turf of a linked
+level above it, and the plating underside (`Underside`, a diagonal wall's triangle `DiagonalUnderside`) of a floor or a
+wall with none under it. Off by default, so the rooms are seen from above and from below; the tools pick through it.
 
 `Arrows` on the view bar (View's item; no key until one is given; kept in the settings) draws a flat arrow over each
 thing of the shown levels that has a way to face, pointing that way, through what stands on its tile
@@ -1382,6 +1399,169 @@ Tests: `Client/Editor/MapEditsTests` (a tile's gas, its type's own, a wall; a ga
 Checked in the real editor by script: a rectangle of floors with a wall in it set to 100 000 mol of oxygen (the wall
 kept, the tile outside untouched, undo and redo), the window, and plasma set and taken away in a sealed room, the haze
 coming and going at once.
+
+### 5.24 Floor decals and the brush's facing (E1, done; D440)
+
+A community mapper could not select a floor decal with the select or the pick tool, and found no corner ways in the
+palette: tg makes a turf decal part of its floor at init (decal.dm:82, the decal element on the turf), so no ray hits
+it, and the palette's facing had the four sides only.
+
+- **A click takes the decal under it** (`DecalPick`): on a floor, the decals whose picture, in their icon state and
+  dir as the floor draws them, has a drawn pixel at the clicked point of the tile, the one drawn on top first; else the
+  top turf. A click again on that point goes to the next of them, then the turf; a click again on bare floor goes from
+  the turf through the tile's other decals, so one hidden under another or too thin to hit is reached. A turf selected
+  by a click elsewhere on the tile does not count as the click before: a click on a decal takes the decal. The select
+  tool, the pick (Ctrl + click), the replace mode's target and the line at the mouse all read it.
+- **The palette's facing is pictures**: the type's own way and the eight ways clockwise from north, each a button with
+  the type's picture that way (`IconThumbs` makes a picture of any dir), tinted by the type's `color`, as tg colours a
+  tile decal drawn white, on a dark tile with a frame so a corner or an edge shows where on the tile it lies. The turn's key turns a quarter: the type's own way gives north, a diagonal stays a diagonal.
+  The dev menu's spawn panel gains the diagonals with it.
+- **Pictures carry the type's `color`** wherever the editor lists types (the palette's list, the picked type, the Tile
+  panel): BYOND multiplies a picture by it, and the thumbnails are the bare pictures.
+- **The Tile panel names each decal's way** and draws it that way. Its dir is set in the Properties
+  panel's Transform, which already had the eight ways.
+
+Checked in the real client by script: on a new map, an iron floor with three tile decals in three corners, seen from
+the top; a click on each corner selected its decal, on the bare corner the floor, on a decal after the floor that
+decal, and again on it the floor; Ctrl + click picked a decal with its dir; the Tile panel said each way, the
+Transform said west for the west one; the facing buttons showed the yellow corner in each way.
+
+Tests: `Client/Editor/DecalPickTests`.
+
+Not yet: decals ordered by their layer, not only by their place on the tile.
+
+### 5.25 The corner box: facing and pixel nudges (E2, done; D440)
+
+After StrongDMM's: a small box over the view's bottom right corner (`GameScene.EditorNudge.cs`), two grids of three by
+three.
+
+- **Facing**: the eight ways around a dot, the type's own way. It turns the member selected with the select tool (a
+  thing or a turf, through the Transform's own turn, so a wall mount moves to the wall that way); with the place tool
+  and nothing selected, the way it places (the palette's facing). The pressed button is the way the target faces now.
+- **Offset**: a pixel up, down, left or right, eight with Shift, and a cross that gives the type's own offset back;
+  both offsets change in one step of the undo. Its title says the offset. Only a thing has one.
+- **Keys**: the numpad's nine (the way they lie: 8 north, 9 north-east, 5 the type's own way) and the arrows (Shift:
+  eight), in the Hotkeys window's own section and held to repeat. A selected rectangle has no target: the box waits.
+
+Checked in the real client by script: a chair on an iron floor, selected; the right arrow set `pixel_x = 1`, Shift
+with the up arrow `pixel_y = 8`; the north-west button `dir = 9`, the dot took the dir away; the cross took both offsets
+away.
+
+### 5.26 The map's size (E3, done; D440)
+
+`Size` in the tool bar, Edit's `Map size...` and a button in the Map panel's Levels open a window of six numbers: the
+columns added on the west and the east, the rows on the south and the north, the levels below and above; a minus crops
+them away. It says the size they give, refuses one outside the format's (1 to 255 tiles, 1 to 64 levels) and counts
+the tiles that hold something a crop takes away.
+
+- **The document** (`MapDocument.Resize`): a new tile array; what stands on a tile goes to its new place, a new tile
+  is its level's empty tile (a new column or row) or the filler of a new level. One step of the history that swaps
+  the arrays and the size: the steps before it are undone only after it is, and those after it done again only after
+  it is, so their tiles' places (indices into the array) are always read in the size they were made in.
+- **The session** (`EditorSession.Resize`): the map json's `traits` (one a level, from the lowest) move with their
+  levels in the same step: a cropped level's taken away, a new one's put in with its neighbour's linkage; a new level
+  above is open space with that `Baseturf`, as a new map's are, a new level below is space. A json that names no
+  traits gets them only when a station gains an upper level. A shuttle's new tiles are tg's noop tile.
+- **The world**: one that shows the map is made for its size, so a session whose document's size changed (`Stale`: a
+  resize, its undo or its redo) is left for `Reopened`, the same document, history, json and settings in a new
+  session whose world loads the document's text; the feed of the old one lets go of the document.
+- Docking ports, areas and markers are members of tiles and move with them; tg's map json names no tile.
+
+Console: `editor size WEST EAST SOUTH NORTH BELOW ABOVE`. Checked in the real client by script: a chair on a floor at
+1, 1 of an 8 x 8 x 1 map; two columns west and a level above made it 10 x 8 x 2 with the chair at 3, 1 and open space
+on level 2, shown again in 3 s; undo gave 8 x 8 x 1 with the chair at 1, 1.
+
+Tests: `MapDocumentTests` (the resize and its undo among other steps; a size outside the format), `MapSizeTests` (the
+traits of levels added above and below and taken away, the reopened session, a shuttle's noop tiles).
+
+### 5.27 The palette: branches in the favourites, effects split (E4, done; D440)
+
+- **A branch starred whole**: a branch row's star stars the branch (kept in the favourites as its path with a slash,
+  `/obj/effect/turf_decal/tile/`); a leaf row's stars its type. `SpawnCatalog.IsFavourite` matches a path named there
+  or under a branch named there (a whole step of the path), and the favourites' filter uses it.
+- **The favourites as folders** (`SpawnTree.Favourites`): each starred branch is a folder row (the branch's own type
+  if it is one, and how many types stand under it) that unfolds to its types, one level in; then the types starred
+  one by one. The list is flat otherwise, its rows indented only when it has a folder.
+- **The objects' categories**: tg's `/obj/effect` is split into `Floor decals`, `Cleanables`
+  (`/obj/effect/decal/cleanable`), `Remains and debris` (`/obj/effect/decal/remains` and the cleanables that are what
+  is left of something: glass, rubble, shreds, molten objects, garbage, plastic, wrapping, can bits, concrete dust,
+  ash, robot debris), `Spawners` (`/obj/effect/spawner`, `/obj/effect/mob_spawn`), `Landmarks and helpers`
+  (`/obj/effect/landmark`, `/obj/effect/mapping_helpers`) and `Other effects`; `Signs and posters` (`/obj/structure/sign`,
+  tg's posters among them) stands before `Structures`. A category holds the longest prefix's types, as before.
+
+Checked in the real client by script: the star of the docking port branch saved `/obj/docking_port/` with the
+palette's settings; the favourites showed it as a folder of 48 types with its star filled, and a click unfolded it.
+
+Tests: `SpawnTreeTests` (a branch's folder before the single favourites, what it holds, a prefix a whole step),
+`SpawnCatalogTests` (the new categories).
+
+### 5.28 The wear tool (E5, done; D440)
+
+A tool of its own (key 5), not an option of the erase tool. Beside it in the tool bar: the kind and the share of the
+tiles in percent (100 to start). It works by the shapes (Free is a filled rectangle for it, a click its one tile; Zone
+the clicked zone) and by the height, and wears each tile of the shape with the share's chance: one `Edit`, one undo
+step. `MapWear` (engine-free) holds what each kind does, with tg's own types and helpers:
+
+- `Rust`: `/turf/closed/wall` and `/turf/closed/wall/r_wall` become their `rust` types (misc_walls.dm: tg's rust
+  element on a wall); a wall of another kind is left.
+- `Broken floor`, `Burnt floor`: tg's `/obj/effect/mapping_helpers/broken_floor` and `burnt_floor` on a floor
+  (`/turf/open/floor/...`); at load they call the floor's `break_tile` or `burn_tile` and go. The helper carries
+  `damage_pick` (DV1430): which of the floor's broken or burnt states shows (1-based, wrapping over the floor's list),
+  where tg picks one at random on every overlay update; a new one gets a random pick, so the look is stable.
+- `Damaged plating`: a floor that is not plating becomes plating with one of tg's `/obj/structure/broken_flooring`
+  pieces (singular, pile, side, corner, plating) facing a random side.
+- A tile worn so already gets another look, picked by chance among the others: the helper's pick (5 broken, 2 burnt:
+  iron's and plating's lists), the piece and side of the broken tiling (20 looks). The `New look` checkbox beside the
+  tool (on to start; disabled for the kinds it does not touch) off leaves a worn tile as it is (`WornAgain.Keep`).
+  Broken and burnt replace each other (tg draws one).
+- `Repair`: the helpers and the broken tiling go, a plating that had a piece becomes `/turf/open/floor/iron` (tg's
+  crowbar gives an iron tile back for one), a rusted wall becomes the plain one.
+
+- `Clean`: every `/obj/effect/decal/cleanable/...` on the tile goes.
+- `Next look`: a cleanable with `random_icon_states` (read from its class: the constructor, then `dm_init_vars` for
+  the list values) gets the next of them as `icon_state` with `random_icon_states = null`, so tg's Initialize keeps it
+  (plain tg map vars, no deviation); a broken or burnt helper and a broken tiling piece get their next look in order.
+
+Console: `editor wear rust|broken|burnt|plating|repair|clean|nextlook PERCENT [on|off]` sets the kind, the share and New look. Checked in the real client by
+script: rust at 100% over a row of walls rusted them all, broken floor at 50% put the helper on about half a row of
+iron floors (the world showed them broken), damaged plating tore a row up with a piece on each tile; a second drag
+of broken floor moved each tile to its next pick (4 to 5, 2 to 3) and the world drew the picks, repair gave back the
+plain walls and an iron floor for the torn plating.
+
+Tests: `MapWearTests`.
+
+### 5.29 The view gizmo (done)
+
+After Blender's navigation gizmo: `ViewGizmo` (a Control, 110 px times the UI scale) in the view's top right corner
+draws the map's axes as the camera's basis projects them: +X east red, +Y north green, +Z up blue, a lettered bubble
+at each positive end and a plain ring at each negative one, the nearer over the farther and the farther dimmer, with
+E, N, W, S beside the level ends. The mouse over it lights a disc and the bubble under it; a bubble's tip names its
+side. A click looks from that side at the floor point in the middle of the view, as far from it (`EditorViewFrom`):
++Z is the top view (T); a level end leaves the top view, turns the yaw to look across the map toward the middle and
+keeps the pitch, at least 20 degrees down; -Z looks up from below (pitch 86 degrees). No drag to orbit (the middle
+button orbits already).
+
+Checked in the real client by script: looking north and 55 degrees down the gizmo drew Z up, N away, E right; a click
+on E gave yaw 90 (looking west from the east side, the gizmo then N to the right), a click on Z the top view.
+
+### 5.30 tg's random dirt (done; DV1431)
+
+tg's floors roll `MakeDirty` at mapload (floor.dm:31, a third of them, then the area's table in dirtystation.dm), which
+the editor's world ran on every load and again on each square of the map reloaded after an edit: grime came and went
+while the mapper edited, though none of it is in the map. Two changes:
+
+- A map setting, `MapSettings.RandomDirt` (the map json's `anomaly.random_dirt`, written only as `false`; on by
+  default, tg's): off, no floor of the map rolls it, in the game too. The Map panel's `Random dirt each round`
+  checkbox, an undo step as every setting; console `editor setting random_dirt on|off`. A map made new in the editor
+  (no json file beside it) starts with it off, its grime the mapper's to place; one with a json keeps the json's.
+- In an editor's world the floor asks the seam (`MapEditSeam.TakesDirt`) and rolls nothing itself; the seam rolls it
+  while the map has it, with the world's numbers drawn from a stream of the tile's own (seeded by its x, y, z; the
+  world's state given back after), so a tile's dirt stays the same through the edits; turned off, it deletes what the
+  rolls made.
+
+Checked in the real client by script: 36 floors of tg's vacant office area (dirt on a third of them) showed about a
+dozen dirty tiles, the same ones after an edit among them; `random_dirt off` took them away and the saved json held
+`"random_dirt": false`, and the map opened again without dirt.
 
 ## 6. Measurements (ME0, 2026-11-16, the owner's Mac)
 

@@ -115,8 +115,7 @@ public partial class obj_item_reagent_containers_cup_glass_bottle : obj_item_rea
             return ITEM_INTERACT_BLOCKING;
         }
         user.visible_message(span_notice(I18n.T("[] tosses [] in []", user, this, interacting_with)), span_notice(I18n.T("You toss [] in []", this, interacting_with)), span_notice(I18n.T("you hear a splash.")));
-        // SSpersistence.save_message_bottle(message_in_a_bottle, type): the bottles kept between rounds (persistence, M10+)
-        Dm.Deferred("code/modules/reagents/reagent_containers/cups/glassbottle.dm:92", "interact_with_atom_secondary: SSpersistence.save_message_bottle (the messages kept between rounds)");
+        SSpersistence?.save_message_bottle(message_in_a_bottle, type);
         playsound(interacting_with, Dm.resource("sound/effects/bigsplash.ogg"), 70);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -274,11 +273,16 @@ public partial class obj_item_broken_bottle : obj_item
     public virtual async DmTask mimic_broken(obj_item_reagent_containers_cup_glass to_mimic = null, atom target = null, object break_top = null)
     {
         icon_state = to_mimic.icon_state;
-        // var/icon/drink_icon = new(to_mimic.icon, icon_state); drink_icon.Blend(broken_outline, ICON_OVERLAY, rand(5), ...); SwapColor; icon = drink_icon: the torn outline
-        icon = to_mimic.icon;
-        Dm.Deferred("code/modules/reagents/reagent_containers/cups/glassbottle.dm:243", "mimic_broken: the torn outline blended on the bottle's sprite (an icon operation the client has no replica of): the broken bottle draws the whole bottle");
+        icon drink_icon = Dm.icon(to_mimic.icon, icon_state);
         if (Dm.truthy(break_top)) //if the bottle breaks its top off instead of the bottom
+        {
             desc = I18n.T("A bottle with its neck smashed off.");
+            drink_icon.Blend(Dm.icon(Dm.resource("icons/obj/drinks/drink_effects.dmi"), "broken-flipped"), ICON_OVERLAY, Dm.rand(5f), 0);
+        }
+        else
+            drink_icon.Blend(Dm.icon(Dm.resource("icons/obj/drinks/drink_effects.dmi"), "broken"), ICON_OVERLAY, Dm.rand(5f), 1);
+        drink_icon.SwapColor(rgb(255, 0, 220, 255), null);
+        icon = drink_icon;
 
         if (to_mimic is obj_item_reagent_containers_cup_glass_bottle_juice)
         {

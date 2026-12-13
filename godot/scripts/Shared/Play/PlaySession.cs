@@ -208,7 +208,10 @@ public sealed class PlaySession
         Camera.Roll = Options.ZeroGRoll;
         Camera.InExosuit = _replica.TryGet(_replica.OwnEntity, out ReplicaEntity body) && body.IsExosuit();
         if (!Prediction.Active || Prediction.TileDriven)
+        {
+            Camera.Sway = Camera.Tremor = 0f;
             return Camera.Update(dtSeconds, false, 0f, false);
+        }
         (float x, float y, int z) = Prediction.RenderPosition();
         if (_lastOwn.HasValue && dtSeconds > 0.0005 && _lastOwn.Value.Z == z)
         {
@@ -232,6 +235,8 @@ public sealed class PlaySession
         }
         _restPending = false;
         bool floating = Prediction.Weightless;
+        Camera.Sway = Prediction.Params.Sway / 255f; // DV1436: the dizzy view and the jitter's tremble
+        Camera.Tremor = Prediction.Params.Tremor / 255f;
         return Camera.Update(dtSeconds, lying, _ownSpeed, !lying && !floating && Prediction.Params.CanMove, floating, floating ? _ownSideways : 0f);
     }
 
@@ -458,6 +463,35 @@ public sealed class PlaySession
         else if (HasRelease(code))
             _heldKeybindings.Add(code);
         Send(new ActionMessage(Prediction.NewestSeq, ActionKind.Keybinding, 0, ClickButton.None, ClickModifiers.None, null) { Keybinding = code, KeyUp = up });
+    }
+
+    /// <summary>
+    /// Protocol version 109 (D430): a tg keybinding datum the client has no action of its own for (<see cref="TgKeybindings"/>), pressed or let go
+    /// (<paramref name="up"/>) by its name, with the tile under the crosshair (tg's keyDown target) when there is one.
+    /// </summary>
+    public void NamedKeybinding(string name, bool up = false, (int X, int Y, int Z)? tile = null)
+    {
+        if (!KeybindingNames.IsValid(name))
+            return;
+        bool turf = tile is { } t && t.X >= 1 && t.X <= Limits.MaxMapSize && t.Y >= 1 && t.Y <= Limits.MaxMapSize && t.Z >= 1 && t.Z <= Limits.MaxMapLevels;
+        Send(Make(ActionKind.NamedKeybinding, text: name) with
+        {
+            KeyUp = up,
+            TargetKind = turf ? TargetKind.Turf : TargetKind.None,
+            TurfX = turf ? tile.Value.X : 0,
+            TurfY = turf ? tile.Value.Y : 0,
+            TurfZ = turf ? tile.Value.Z : 0,
+        });
+    }
+
+    /// <summary>
+    /// Protocol version 109: a key pressed, with its modifiers in tg's form ("ShiftF", <c>KeyComboModal.Format</c>), as BYOND's keyDown sends every key:
+    /// the server fires the action buttons bound to it through tg's key-combo window.
+    /// </summary>
+    public void KeyCombo(string combo)
+    {
+        if (KeybindingNames.IsValidKeyCombo(combo))
+            Send(Make(ActionKind.KeyCombo, text: combo));
     }
 
     // The keybindings the scene also sends on the key's release (GameScene.OnKeyUp): tg acts on both, and keeps a state while one is held.

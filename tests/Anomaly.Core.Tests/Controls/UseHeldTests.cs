@@ -129,6 +129,29 @@ public class UseHeldTests
     }
 
     [Fact]
+    public void AnAppleIsEatenUnlessAWormIsInIt()
+    {
+        var (r, bob) = Room();
+        var apple = Hold<obj_item_food_grown_apple>(r, bob);
+        Assert.Equal(HeldUse.OnSelf, Choice(r, apple)); // tg's own attack_self only pulls a worm out
+        r.In(() => apple.appleworm = Dm.@new<obj_item_food_bait_worm>(apple));
+        Assert.Equal(HeldUse.InHand, Choice(r, apple));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void FoodWithNothingInItIsNotOfferedToEat()
+    {
+        // tg's IsFoodGone: a strange plant that rolled no chemicals cannot be eaten, so neither the key nor its hint eats it
+        var (r, bob) = Room();
+        var plant = Hold<obj_item_food_grown_random>(r, bob);
+        r.In(() => Waiting.NoSleep(((datum_reagents)plant.reagents).clear_reagents()));
+        Assert.Equal(HeldUse.InHand, Choice(r, plant));
+        Assert.Null(r.In(() => HintExtras.Held(bob).Use));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void ACupIsDrunkFrom()
     {
         var (r, bob) = Room();

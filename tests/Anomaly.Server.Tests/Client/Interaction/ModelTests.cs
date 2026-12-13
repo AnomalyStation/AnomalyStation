@@ -429,6 +429,14 @@ public class ModelTests
         Assert.Equal(0, clock.InFlight);
     }
 
+    [Theory] // tg's paper plane throws with spin off and glides upright
+    [InlineData("/obj/item/paperplane", false)]
+    [InlineData("/obj/item/paperplane/syndicate", false)]
+    [InlineData("/obj/item/paper", true)]
+    [InlineData(null, true)]
+    public void APaperPlaneGlidesWithoutTumbling(string typePath, bool spins)
+        => Assert.Equal(spins, ThrowVisual.Spins(typePath));
+
     [Fact]
     public void AnOldClickTargetIsASetTargetWithItsPixelAndTheSameThingIgnoresThePixel()
     {

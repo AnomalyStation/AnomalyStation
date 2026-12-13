@@ -91,7 +91,8 @@ public partial class GameScene : Node3D
 
     // The dev switch farcam (SightFlags.FarCamera): the camera rises over the walls and ceilings, as it did before it was kept inside the room,
     // every level of the own stack drawn, and it backs off FarCameraReach times as far as the options' farthest.
-    private bool OrbitFar => _feed?.Replica != null && (_feed.Replica.OwnVision.Sight & SightFlags.FarCamera) != 0;
+    // D441: the views that start in the third person (a ghost, the overmind, a camera eye: the AI's, a navigation computer's) always have it.
+    private bool OrbitFar => _wasGhost || _cameraEye || _feed?.Replica != null && (_feed.Replica.OwnVision.Sight & SightFlags.FarCamera) != 0;
 
     private const float FarCameraReach = 10f;
 
@@ -106,7 +107,7 @@ public partial class GameScene : Node3D
         int x = FovMask.Cell(p.X / TileSpace.TileSize + 0.5f), y = FovMask.Cell(-p.Z / TileSpace.TileSize + 0.5f), z = _ownZ;
         float floor = TileSpace.WorldY(z);
         if (OrbitFar) // the far camera: the own level's walls alone stop it, from the floor to the wall's top
-            return p.Y >= floor && p.Y <= floor + WorldScale.WallHeight + 0.15f && _feed.Replica.IsOpaque(x, y, z);
+            return p.Y >= floor && p.Y <= floor + WorldScale.WallHeight + 0.15f && _feed.Replica.IsOpaque(x, y, z) && _feed.Replica.IsSolid(x, y, z);
         while (p.Y >= floor + TileSpace.LevelHeight)
         {
             if (_map.HasCeilingAt(x, y, z))
@@ -178,6 +179,7 @@ public partial class GameScene : Node3D
     private bool _playerMarkersOn; // the dev menu's markers over the players in the world (the same feed)
     private Dev.PlayerMarkers _playerMarkers;
     private bool _names;
+    private bool _namesOverHeads; // D443: the dev menu's names over heads; tg draws none, so only an admin's view shows them
     private StatsCorner _statsCorner;
     private bool _ownSeen;
     private string _lastServerText = string.Empty;
@@ -247,6 +249,7 @@ public partial class GameScene : Node3D
         ClientArgs args = app.Args;
         _entities.Bind(_feed, textures, _map);
         _entities.Rest = _map.TryRest; // things at rest lie on shelves and table tops (docs/ai/specs/models.md)
+        _entities.OwnVomited += () => _session?.Camera.Heave(_rig.Pitch); // DV1437: the view bows as the own mob throws up
         _entities.LieOn = _map.TryLieOn; // DV127: bodies lie on beds, stretchers and tables
         _entities.StandOn = _map.TryStandOn; // D239: climbers stand on tables and crates
         _entities.RampOn = _map.TryRampOn; // D325: things on the stairs are drawn up the flight (DV370)
@@ -264,6 +267,8 @@ public partial class GameScene : Node3D
         _entities.Poses = _session.Poses;
         _map.Poses = _session.Poses; // a model carried along (a pulled closet) glides as the things do (DV67)
         _session.Poses.RampOn = _map.TryRampOn; // DV371: a climb up the flight is no level jump
+        // DEVIATION(DV1082): a dead basic mob is drawn and picked lying only when its picture is taller than wide (PoseSource.DrawnPosture)
+        _session.Poses.BindPictures(textures.Compositor, () => _feed.Replica == null ? null : textures.TablesOf(_feed.Replica));
         _fovShadow = FovShadow.Create(this);
         BuildUi(app);
         BuildAudio(); // before the dev menu applies its saved settings to it
@@ -445,6 +450,7 @@ public partial class GameScene : Node3D
         _optionsPanel.DockMapHeightChanged += _hudLayer.SetMapHeightFromSettings;
         _hudLayer.DockFitChanged += _optionsPanel.SetDockFallback;
         _optionsPanel.Changed += OnOptionsChanged;
+        _optionsPanel.AchievementSoundTested += TestAchievementSound;
         _optionsPanel.PlayerInfo = () => _feed?.PlayerInfo; // chat.md 7.3: the character filter's names and the automatic entry's words
         _optionsPanel.HighlightsApplied += RehighlightChat;
         InterfaceThemes.Current = _options.Theme; // DV740: the saved theme, for every surface that follows it
@@ -730,7 +736,10 @@ public partial class GameScene : Node3D
         // a camera that stays inside the room (OrbitBlocked) sees the ceilings as the first person does, also over a tall room's upper level
         bool orbitUnder = _rig.Mode == CameraMode.Orbit && !ghostView && (OrbitInRoom || _rig.GlobalPosition.Y < TileSpace.WorldY(_ownZ) + WorldScale.WallHeight - 0.02f);
         // (the map editor's camera, flown under the walls into a room, sees the room as a player does: with its ceiling)
-        _map.SetCeilingVisible(_ceiling && (_rig.Mode == CameraMode.FirstPerson || orbitUnder || EditorOn && EditorUnder || App.Instance.Args.ShowCeiling));
+        bool ceilingShown = _ceiling && (_rig.Mode == CameraMode.FirstPerson || orbitUnder || EditorOn && EditorUnder || App.Instance.Args.ShowCeiling);
+        _map.SetCeilingVisible(ceilingShown);
+        // the roof and the underside: with the ceilings in the game (the third person's view from above sees into the rooms), by the Hull switch in the editor
+        _map.SetHullVisible(EditorOn ? _editorHullOn : ceilingShown);
         _map.RenderTick = _session.RenderTick; // M4v: the static props' animate() chains play at the entities' render tick
         using (Dev.FrameProbe.Scope("GameScene/map.Update"))
             _map.Update(dt, _session?.RenderTick ?? double.NaN);
@@ -830,6 +839,7 @@ public partial class GameScene : Node3D
         _ownZ = pose.Z;
         _minimap.Follow(_feed, hasOwn, pose.Z, pose.X, pose.Y, _rig.Yaw, _minimapMobs ? _feed.MinimapMobs : null); // D315
         _fovOn = _rig.Mode == CameraMode.Orbit && hasOwn && !ghost && !cameraEye && _options.ThirdPersonFov;
+        StepPlumbingMarkers(pose, hasOwn && !ghost);
         // the light and the gas fog are the own level's, whatever height the camera hangs at (third person and the free camera rise above the walls, a level's height);
         // they are built at the end of _Ready, and a frame can come before
         if (_light != null)
@@ -846,8 +856,8 @@ public partial class GameScene : Node3D
         if (_fovOn)
             _fov.Update(_feed.Replica.IsOpaque, pose.X, pose.Y, pose.Z);
         _fovShadow.Apply(_fovOn ? _fov : null, 1f);
-        // in a ghost's third person the levels above the own one are not drawn, so they do not cover it (its ceilings are already off); a camera
-        // that stays inside the room draws them all, a tall room's upper level too, and so does the far camera
+        // in a near third person over the walls the levels above the own one are not drawn, so they do not cover it (its ceilings are already off); a camera
+        // that stays inside the room draws them all, a tall room's upper level too, and so does the far camera (a ghost's too, D441)
         // (the map editor: the levels above the edited one, unless it shows them, and the levels that are no part of its stack)
         _hideAbove = EditorOn ? EditorHideAbove : _rig.Mode == CameraMode.Orbit && hasOwn && !cameraEye && !OrbitFar && !(OrbitInRoom && !ghost) ? (int)pose.Z : 0;
         _map.SetSight(_fovOn ? _fov : null, EditorOn ? _editorLevel : hasOwn ? pose.Z : 0, _hideAbove);
@@ -861,7 +871,7 @@ public partial class GameScene : Node3D
             : null;
         _entities.SeeMobs = hasOwn && !observing && ObserverVision.SeesMobs(_feed.Replica?.OwnVision ?? VisionState.Normal, ghost,
             _feed.Replica.TryGet(own, out ReplicaEntity seer) ? seer.State.Posture : (byte)0);
-        _entities.PlayerNames = _options.PlayerNames && !_interfaceHiddenNow; // the hidden interface hides the names over heads too
+        _entities.PlayerNames = _namesOverHeads && DevAccessAllowed && !_interfaceHiddenNow; // the hidden interface hides the names over heads too
         _entities.MirrorViewer = _mirrors.Update(_rig.Camera, _map, delta); // the camera's place is last frame's: a frame late, unseen
         // T5a: looking down far enough, the own body is drawn for its own eye (its pose's posture: lying and limp, as the entity layer draws it)
         ReplicaEntity body = null;
@@ -871,7 +881,7 @@ public partial class GameScene : Node3D
         _ownBodyShowable = LookDown.CanShowOwnBody(_rig.Mode == CameraMode.FirstPerson, onTurf, ghost, observing, PostureBits.IsLying(pose.Posture),
             PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f); // DV695: a held drag of oneself ends when the body cannot be shown
         using (Dev.FrameProbe.Scope("GameScene/entities.Update"))
-            _entities.Update(_session.RenderTick, now, observing ? eye : own, observing || (_rig.Mode == CameraMode.FirstPerson && !ghost), _names);
+            _entities.Update(_session.RenderTick, now, observing ? eye : own, observing || (_rig.Mode == CameraMode.FirstPerson && !ghost), _names && DevAccessAllowed);
 
         // M7x slice D, DV98: tg's scope narrows the first-person field of view by its range modifier (and slows the mouse by as much)
         _scopeZoom = ScopeZoom.Approach(_scopeZoom, _rig.Mode == CameraMode.FirstPerson ? ScopeZoom.Of(_feed.Replica) : 1f, (float)delta);
@@ -920,7 +930,8 @@ public partial class GameScene : Node3D
         bool limp = hasOwn && !ghost && PostureBits.IsLimp(posture);
         // D285: the held things are the own first person's: not a ghost's, nor while seeing through other eyes, lying limp or looking down a scope
         _handsShown = _rig.Mode == CameraMode.FirstPerson && hasOwn && !ghost && !observing && !limp && _scopeZoom < 1.01f;
-        _viewBlur.Update(corpse ? null : _feed.Replica);
+        _viewBlur.Reduced = _options.ReduceScreenEffects;
+        _viewBlur.Update(corpse ? null : _feed.Replica, _session.RenderTick);
         _mesonLayer.Update(_feed.Replica, pose.X, pose.Y, (int)pose.Z, hasOwn && ObserverVision.Mesons(vision, ghost, posture), delta);
         // DV900: the echolocation's view: black but for the pale outlines of what the echo reaches round the eye
         if (EditorOn || !hasOwn)
@@ -1024,6 +1035,7 @@ public partial class GameScene : Node3D
         // slice T5c: the doll's part under the free pointer, so its eyes and mouth show tg's hover pictures
         _hudLayer.DollHover = _hudHover.Kind == TargetKind.Screen ? BodyZoneAim.DollFaceAt(_hudLayer.DollZoneAt(_hudHover.Id, _hudHover.IconX, _hudHover.IconY), _hudHover.IconX, _hudHover.IconY) : AimZone.None;
         _hudLayer.HeldHints = _session.Held; // the hint strip's lines for the held item
+        _hudLayer.HeldBuildTurns = _feed.BuildPreview?.IsSet == true; // only the RPD sends a build ghost, and Shift with the wheel turns it
         using (Dev.FrameProbe.Scope("GameScene/hud.Update"))
             _hudLayer.Update(now);
         _session.HandsNow(_hudLayer.ActiveHand, _hudLayer.HeldItem, _hudLayer.CombatOn); // a new held item or combat mode: fresh hints without a new look
@@ -1109,6 +1121,14 @@ public partial class GameScene : Node3D
                 _sayModel.Close();
             return;
         }
+        if (_tguiWindows?.TakesKeys == true && !_console.IsOpen && !KeyboardTaken)
+        {
+            // tg's KeyComboModal waits for a key: the next one pressed (Esc too) is the window's, a modifier alone waits on
+            string combo = key.PhysicalKeycode == Key.Escape ? "Escape" : Shared.Tgui.Interfaces.KeyComboModal.Format(key.PhysicalKeycode.ToString(), key.AltPressed, key.CtrlPressed, key.ShiftPressed);
+            if (combo != null)
+                _tguiWindows.KeyCombo(combo);
+            return;
+        }
         if (key.PhysicalKeycode == Key.Escape && _slotKeys.Cancel())
             return; // ui-overhaul.md section 10: Esc cancels a held slot key's strip, nothing taken
         if (key.PhysicalKeycode == Key.Escape)
@@ -1133,6 +1153,8 @@ public partial class GameScene : Node3D
             return; // version 16: Enter submits the top input modal
         if (key.PhysicalKeycode is Key.Up or Key.Down && !_console.IsOpen && _tguiWindows?.Arrow(key.PhysicalKeycode == Key.Up ? -1 : 1) == true)
             return; // the list input's selection moves with the arrow keys
+        if (key.AltPressed && key.PhysicalKeycode is >= Key.A and <= Key.Z && !_console.IsOpen && _tguiWindows?.AltLetter((char)('a' + (key.PhysicalKeycode - Key.A))) == true)
+            return; // a window's own Alt keys (Spawn Search's Alt+R, Alt+N, Alt+F)
         if (key.CtrlPressed && !_console.IsOpen && _tguiHost?.Typing != true && WindowScaleKey(key.PhysicalKeycode))
             return;
         if (!_console.IsOpen && !_optionsPanel.IsOpen && OnThingsHereKey(key))
@@ -1145,6 +1167,10 @@ public partial class GameScene : Node3D
                 _optionsPanel.Visible = false;
             return;
         }
+        // version 109: every key pressed goes to the server in tg's form too, as BYOND's keyDown does: an action button bound to it through tg's
+        // key-combo window fires (the keybinding datums go by name, below)
+        if (!KeyboardTaken && Shared.Tgui.Interfaces.KeyComboModal.Format(key.PhysicalKeycode.ToString(), key.AltPressed, key.CtrlPressed, key.ShiftPressed) is string pressedCombo)
+            _session?.KeyCombo(pressedCombo);
         // ui-overhaul.md section 5, a press does one thing: Ctrl+Q throws and does not also drop (the pair's action first, else the key's), and
         // Ctrl alone (down a level) waits for its release with nothing else pressed, and does nothing while a text field has the keyboard (ModifierTap)
         string name = key.PhysicalKeycode.ToString();
@@ -1168,6 +1194,12 @@ public partial class GameScene : Node3D
     private void RunKeyAction(PlayAction? action, string key)
     {
         _pressKey = key; // ui-overhaul.md section 10: the physical key a slot key's hold ends on
+        if (action is PlayAction bound && TgKeybindings.Of(bound) is TgKeybinding kb)
+        {
+            // D430: a tg keybinding datum bound on the Controls page: the server runs it (version 109), with the tile under the crosshair
+            _session?.NamedKeybinding(kb.Name, tile: TileOfTarget(_target, out (int X, int Y, int Z) tile) ? tile : null);
+            return;
+        }
         switch (action)
         {
             case PlayAction.Rest:
@@ -1185,6 +1217,9 @@ public partial class GameScene : Node3D
             case PlayAction.EscapeMenu:
                 ToggleEscMenu();
                 break;
+            case PlayAction.StatPanel:
+                _statPanel?.Toggle();
+                break;
             case PlayAction.ToggleCombatMode:
                 _session.ToggleCombatMode();
                 break;
@@ -1192,8 +1227,6 @@ public partial class GameScene : Node3D
             case PlayAction.MoveDownLevel:
                 // DV422 (version 83): tg's Move Upwards and Move Downwards; the server decides whether the mob can change level (else Space holds throw mode)
                 _session.Keybinding(action == PlayAction.MoveUpLevel ? KeybindingCode.ZLevelUp : KeybindingCode.ZLevelDown);
-                if (action == PlayAction.MoveUpLevel && _options.ControlPreset == ControlPreset.Ss14)
-                    _levelKeyThrowsUntil = Time.GetTicksMsec() + 500; // the throw mode it turns on throws at once (OnScreenEntry); a round trip's wait at most
                 break;
             case PlayAction.Console:
                 _console.Open();

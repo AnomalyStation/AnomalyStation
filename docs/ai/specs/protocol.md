@@ -3717,3 +3717,73 @@ reads from the jukebox's folder (`config/jukebox_music/`: the listing, whether a
 in a replay, which has no folder. The parts of a refused file and parts for no prompt that the server drops are rate limited (`Limits.FilePartDropRate`); past it the sender is flooding.
 
 Tests: `Protocol/ProtocolV107Tests`, `Integration/AdminSoundUploadGameplayTests`, `Client/FilePromptClientTests`.
+
+## 112. Version 108 (DV1311: tg's stat panel)
+
+tg's stat panel, the client's tgui window `"statbrowser"` (client_procs.dm:275), is the UiWindow `Limits.StatPanelUiWindow` (the one below the
+browse() windows; tgui's pooled windows stop below it) with the interface `Limits.StatPanelUiInterface` ("StatPanel"). No message changes shape. The
+server keeps the page's state (statbrowser.js's message handlers) as the window's data and sends what a message changed: `status` (the Status tab's
+lines: a text, or `[text, link text, href]`), `verbs` (`[category, name]` pairs; the client makes a tab of each category, "Admin.Game" being "Admin" or,
+with `split_admin_tabs`, "Game"), `mc` (`[state, name, line, ref]` rows, the location row first), `tickets`, `sdql2` (rows), `admin` (the admin tabs),
+`split_admin_tabs`, and `shown` (tg's set_stat_panel: whether the panel is docked, from the statpanel preference). The page's own messages are UiAct
+on that window with the action `Set-Tab`, `Send-Tabs`, `Remove-Tabs`, `Reset-Tabs` or `Update-Verbs` and their parameters (`{"tab": name}`); the
+server takes no other action there. A `Verb` action whose text does not start with `/` is BYOND's command by name (a verb tab's click, the name with
+dashes for spaces, the case aside; tg's skin button sends `toggle-stat-panel`): the server runs the player's verb of that name among the client's, its
+mob's and the mob's things' verbs, hidden ones included.
+
+Tests: `Integration/StatPanelGameplayTests`; core `Interface/StatPanelTests`.
+
+## 113. Version 109 (D430, DV1321, DV1322, DV1324: tg's keybinding datums by name, the key-combo keys, a window's layout)
+
+One client to server action for tg's keybinding datums the client has no action of its own for: the client's Controls page binds them (in folding
+groups per tg category: the target keys, look up and down, the combat mode keys, cancel interactions, block movement, the hands, drop item specific,
+give, the robot's, the AI's and the admin keys, one per emote), and a bound key's press and release send the datum's name. The datums the client
+does with its own actions (moving, the say channels, the hands, the quick-equip keys, rest, combat mode, throw mode, resist, the pet commands, the admin
+help, the fullscreen, the minimal HUD, closing the windows) keep their version 4 codes and action kinds.
+
+**NamedKeybinding** (client to server, Control channel, action kind 32): `[str(32) name] [u8 flags: bit 0 the release, bit 1 a turf follows]`, then with
+bit 1 the target as a turf (`[u8 kind 2] [u8 x] [u8 y] [varuint z]`). The name is 1 to 32 ASCII letters, digits, underscores and spaces
+(`KeybindingNames.IsValid`: "target_head_cycle", "look up", "Admin", an emote's key); the turf is the one under the crosshair. The server runs tg's
+keyDown loop body for the datum `GLOB.keybindings_by_name[name]` (`can_use`, then `down(client, turf, 16, 16)`: the turf's centre, DV1322) or its
+`up`; a name no datum has does nothing. The turf is passed only when the player may see it (a click's target checks), else none. It takes the
+keybinding bucket, as the version 4 keybinding does, and is logged as any action (its name as the text).
+
+**KeyCombo** (client to server, Control channel, action kind 33, DV1324): `[str(32) key]`, a key pressed with its modifiers in tg's `full_key` form
+("ShiftF", "CtrlNumpad1", "North", "`": `KeybindingNames.IsValidKeyCombo`, ASCII letters, digits and the punctuation keys BYOND names by their
+character). The client sends every key pressed outside a text field, as BYOND's keyDown does; the server runs the end of tg's keyDown, the admin
+holder's and the mob's `key_down` (`COMSIG_MOB_KEYDOWN`), which an action button bound to that key through tg's key-combo window (`tgui_input_keycombo`,
+the KeyComboModal window) listens to. The keybinding datums are not looked up by the key (NamedKeybinding presses them). No target, no release; it
+has a bucket of its own (20, 10 a second), and a key over it is dropped silently, as a hover is.
+
+**UiWindow** (version 16's message) gets flag bit 3: `[str(16) layout]` after the flags, tg's `config.interface.layout` (the player's
+`tgui_layout` preference for the window, "grid" or "list"), which the Vending and SmartVend windows start in; a window's layout toggle
+(`change_ui_state`) writes the preference.
+
+Tests: `Protocol/ProtocolV109Tests`, `Client/Play/TgKeybindingKeysTests`, `Integration/KeybindingDatumGameplayTests`, core
+`Keybindings/PreferenceReadersTests`.
+
+## 114. Version 110 (DV553, DV1436: the view filters' chains and the unsteady mob)
+
+The private block's game plane (section 38, flags bit 6) is followed by `[varuint reference tick R] [animation]` (section 18's animation,
+section 35.2's filter tracks): the running `animate()` chains of the plane's filters, each track naming its filter by position, its start
+tick counted back from R (the latest start among them); 0 tracks for none, and none with no plane. The block names the plane again whenever
+the chains change. The client plays them over the plane's filters at its render tick (`ViewBlur.Playing`), as a screen entry's.
+
+The own motion parameters' handhold flags byte (section 89) gains bit 16, the unsteady mob: `[byte stagger] [byte sway] [byte tremor]` after the
+view's turn, not all zero. `stagger` is `MotionParams.Stagger`, which the server's step and the client's prediction both apply to the walking
+capsule's wish (`MotionStep.Staggered`, by the input frame's number); `sway` and `tremor` move the own first-person view only (`CameraLayer`).
+
+Tests: `Integration/DrugTripGameplayTests`, `Integration/ImpairedViewGameplayTests`, `Integration/MedicineGameplayTests`.
+
+## 115. Version 111 (DV533, DV573: what carries an entity)
+
+No new bytes: the entity's mount (section 107, `NetField.Mount`) is now read for every movable and names what carries it. For a mob whose
+posture byte has the buckled bit it is what the mob is buckled to: a mob as before, or an object (a chair, a bed, a vehicle). For anything
+else it is the mob that pulls it (tg's `pulledby`); a thing whose buckled mob is pulled names that puller, since tg's `living/Move` hands a
+buckled mob's move to what it is buckled to. 0 for nothing. `set_pulledby` hints the pulled thing and what it is buckled to; a mob's changed
+mount re-reads the old and the new one.
+
+The client draws a buckled mob where it draws its mount, the own mob too (`PoseSource.MountOf`), and a pulled thing following its puller's
+drawn body (`PoseSource.Follow`). Only a mob buckled to a mob is left out of the capsule obstacles (`GatherCapsules`).
+
+Tests: `Integration/DragGroupTests`, `Integration/WheelchairGameplayTests`, `Integration/PullSmoothnessTests`.

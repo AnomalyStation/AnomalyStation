@@ -14,7 +14,7 @@ public partial class GameScene
     private const string CameraKeys = "Camera (while the key is held)";
 
     // the functions that go on while their key is held down
-    private static readonly HashSet<string> EditorRepeats = new(StringComparer.Ordinal) { "edit.undo", "edit.redo", "level.up", "level.down" };
+    private static readonly HashSet<string> EditorRepeats = new(StringComparer.Ordinal) { "edit.undo", "edit.redo", "level.up", "level.down", "nudge.up", "nudge.down", "nudge.left", "nudge.right" };
 
     private HotkeyMap _editorKeys;
     private Dictionary<string, int> _editorActionIds; // a function's place in the table: its item's id in a menu
@@ -53,10 +53,12 @@ public partial class GameScene
         Add("Edit", "edit.copy", "Copy", Cmd(Key.C));
         Add("Edit", "edit.paste", "Paste", Cmd(Key.V));
         Add("Edit", "edit.delete", "Delete what is selected", On(Key.Delete), On(Key.Backspace));
-        Add("Edit", "edit.turn", "Turn right: what is selected, or what the place tool places", On(Key.R));
+        Add("Edit", "edit.turn", "Turn right: what is selected, a copy being pasted, or what the place tool places", On(Key.R));
         Add("Edit", "edit.turnback", "Turn left", On(Key.R, shift: true));
         Add("Edit", "edit.find", "Find on the map", Cmd(Key.F));
+        Add("Edit", "edit.size", "Map size: tiles and levels added or cropped");
         Add("Edit", "edit.keys", "Hotkeys");
+        AddNudgeActions((section, id, title, keys) => Add(section, id, title, keys));
 
         for (int i = 0; i < EditorToolNames.Length; i++)
             Add("Tools", "tool." + EditorToolNames[i].ToLowerInvariant(), "Tool: " + EditorToolNames[i], On(Key.Key1 + i));
@@ -85,6 +87,7 @@ public partial class GameScene
         Add("View", "view.docks", "Shuttle docks");
         Add("View", "view.preview", "Preview of what the place tool places");
         Add("View", "view.arrows", "Arrows: the way things face");
+        Add("View", "view.hull", "Hull: the roof and the underside");
         foreach (string title in EditorPanels)
             Add("View", PanelAction(title), "Panel: " + title);
         Add("View", "play.start", "Play the map", On(Key.F5));
@@ -283,6 +286,7 @@ public partial class GameScene
                 _searchField.SelectAll();
                 break;
             case "edit.keys": EditorAskKeys(); break;
+            case "edit.size": EditorAskSize(); break;
             case "mode.next":
                 EditorSetMode((EditorPlaceMode)(((int)_editorPlaceMode + 1) % EditorPlaceModes.Length));
                 break;
@@ -307,8 +311,11 @@ public partial class GameScene
             case "view.docks": _editorDocksOn = !_editorDocksOn; break;
             case "view.preview": _editorPreviewOn = !_editorPreviewOn; break;
             case "view.arrows": _editorArrowsOn = !_editorArrowsOn; break;
+            case "view.hull": _editorHullOn = !_editorHullOn; break;
             case "play.start": EditorPlay(); break;
             default:
+                if (NudgeDo(action))
+                    break;
                 string name = action.Substring(action.IndexOf('.') + 1);
                 if (action.StartsWith("tool.", StringComparison.Ordinal))
                     _editorTool = Enum.Parse<EditorTool>(name, ignoreCase: true);
@@ -336,17 +343,22 @@ public partial class GameScene
         EditorNotice("Place: " + EditorPlaceModes[(int)mode].Tip, 4);
     }
 
-    // The turn's key: what is selected turns a quarter; with nothing selected, or with another tool than the select one, what the place tool
-    // places faces the next way (north, south, east, west and round again).
+    // The turn's key: a copy being pasted turns a quarter; what is selected turns a quarter; with nothing selected, or with another tool than the select one, what the place tool
+    // places turns a quarter (the type's own way first gives north; a diagonal stays a diagonal, as a corner decal turns).
     private void EditorTurn(bool clockwise)
     {
+        if (_editorPasting && _editorClip != null)
+        {
+            _editorClip = MapTurns.Turn(_editorClip, clockwise); // the copy that follows the mouse turns before it is pasted
+            return;
+        }
         if (_editorTool == EditorTool.Select && !_editorPasting && (_editorRegion != null || _editorSelected != null))
         {
             EditorRotate(clockwise);
             return;
         }
         int ways = DirNames.Length - 1;
-        _spawnDirIndex = clockwise ? _spawnDirIndex % ways + 1 : _spawnDirIndex <= 1 ? ways : _spawnDirIndex - 1;
+        _spawnDirIndex = _spawnDirIndex == 0 ? 1 : (_spawnDirIndex - 1 + (clockwise ? 2 : ways - 2)) % ways + 1;
         _editorBrush = null;
     }
 

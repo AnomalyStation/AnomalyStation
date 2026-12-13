@@ -222,6 +222,43 @@ public partial class client : datum
     {
         Waiting.Detach(__gvb_self_playtime(Dm.list()));
     }
+
+    // tg: code/modules/client/verbs/ooc.dm:308  GAME_VERB_PROC_DESC(/client, show_previous_roundend_report, "Your Last Round", ...): the body
+    public virtual async DmTask __gvb_show_previous_roundend_report(DmList structured_args = null)
+    {
+        await SSticker.show_roundend_report(this, report_type: datum_controller_subsystem_ticker.PERSONAL_LAST_ROUND);
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:308  the verb proc
+    public virtual void show_previous_roundend_report(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_show_previous_roundend_report(Dm.list()));
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:312  GAME_VERB_PROC_DESC(/client, show_servers_last_roundend_report, "Server's Last Round", ...): the body
+    public virtual async DmTask __gvb_show_servers_last_roundend_report(DmList structured_args = null)
+    {
+        await SSticker.show_roundend_report(this, report_type: datum_controller_subsystem_ticker.SERVER_LAST_ROUND);
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:312  the verb proc
+    public virtual void show_servers_last_roundend_report(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_show_servers_last_roundend_report(Dm.list()));
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:414  GAME_VERB_HIDDEN(/client, fix_stat_panel, "Fix Stat Panel"): the body
+    public virtual async DmTask __gvb_fix_stat_panel(DmList structured_args = null)
+    {
+        init_verbs();
+        await DmTask.CompletedTask;
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:414  the verb proc
+    public virtual void fix_stat_panel(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_fix_stat_panel(Dm.list()));
+    }
 }
 
 // tg: code/modules/client/verbs/ooc.dm:131 (interleaved types, rules 1.9; M10 slice F: the ticker turns OOC off at the round start)

@@ -6,6 +6,7 @@ using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Dev;
 using Anomaly.Client.Shared.Editor;
+using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.World;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
@@ -29,6 +30,7 @@ public partial class GameScene
         Place,
         Erase,
         Pick,
+        Wear,
     }
 
     // how the place tool puts the palette's type on what is clicked (5.8)
@@ -92,6 +94,7 @@ public partial class GameScene
     private bool _editorAbove; // the levels over the edited one are shown too (5.8)
     private bool _editorLevelLock; // the tools work on the edited level alone (5.17); off, on what is under the mouse on any level shown
     private bool _editorArrowsOn; // an arrow over every thing that has a way to face (5.19)
+    private bool _editorHullOn; // the station's outer skin: the roof over the top ceilings and the underside of the lowest floors and walls
     private const int EditorCeilingMember = -2; // _editorSelected's member for the ceiling over the tile (-1: the tile alone)
     private Func<float, float, int, bool> _editorInSight; // the things' part of the same rule, made once
     private EditorPlaceMode _editorPlaceMode;
@@ -104,6 +107,8 @@ public partial class GameScene
     private double _editorPreviewSince; // when the wanted preview last changed: it is given once it has stood a moment
     private readonly List<PickShape> _editorPreviewShapes = new();
     private readonly PreviewTint _editorTint = new(); // the preview's blue, by the shaders
+    private readonly PreviewTint _editorGhost = new("anomaly_ghost"); // a shuttle shown at its dock, see-through
+    private string _editorGhostKey; // the shown shuttles and the tool's tiles over them that the ghost's boxes were made for
     private readonly List<PreviewBox> _editorTintBoxes = new();
     private FacingArrows _editorArrows; // the arrows over the things that have a way to face
     private (long Tick, long Revision, int Level, bool Above, int Beat) _editorArrowsKey; // what they were found for
@@ -304,7 +309,7 @@ public partial class GameScene
             // (the select tool's is fainter: what is selected has its own mark, and the mouse's is not to be taken for it)
             bool faint = _editorTool == EditorTool.Select && !_editorPasting;
             _highlight.Strength = faint ? 0.45f : 1f;
-            PickShape around = thing ? _editorShape : previewed;
+            PickShape around = thing ? EditorWholeShape(_editorShape) : previewed;
             _highlight.Show(shown, around, camera.GlobalTransform.Basis, App.NowSeconds);
             // and a thin frame around it: the slab alone is lost on a thing as thin as a cable, and on a bright floor
             HoverHighlight.BoxOf(shown, around, camera.GlobalTransform.Basis, camera.GlobalPosition.Y, out Vector3 size, out Vector3 centre, out Basis turn);
@@ -760,6 +765,14 @@ public partial class GameScene
                 || !_editor.Feed.Replica.TryGet(id, out ReplicaEntity thing) || !EditorShuttleOnly(thing.State.X, thing.State.Y, thing.State.Z)), _editorTintBoxes);
         }
         _editorTint.Show(_editorTintBoxes);
+        // a shuttle shown at its dock is none of the map's: it is drawn see-through, but for a tile a tool previews on
+        string ghostKey = _editorShuttleCells.Count == 0 ? null
+            : _editorShuttleTiles.Key + "|" + string.Join(",", _editorPreviewTool.Where(_editorShuttleCells.Contains).Select(c => Inv($"{c.X}.{c.Y}.{c.Z}")));
+        if (ghostKey != _editorGhostKey)
+        {
+            _editorGhostKey = ghostKey;
+            _editorGhost.Show(ghostKey == null ? Array.Empty<PreviewBox>() : PreviewBoxes.OfTiles(_editorShuttleCells.Where(c => !_editorPreviewTool.Contains(c))));
+        }
     }
 
     // The shape of the previewed thing on the tile under the mouse, once the world shows it: the highlight is drawn around it, as around a thing the
@@ -1011,9 +1024,9 @@ public partial class GameScene
         {
             bool run = EditorDrawsRun();
             foreach (int level in EditorLevels(from.Z))
-                parts.Add((Inv($"shape {_editorDraw} {from} {to} {run} {level}"), () => MapShapes.Cells(_editorDraw, from.X, from.Y, to.X, to.Y, run), level, erasing ? MarkErased : MarkPlaced));
+                parts.Add((Inv($"shape {EditorShapeNow} {from} {to} {run} {level}"), () => MapShapes.Cells(EditorShapeNow, from.X, from.Y, to.X, to.Y, run), level, erasing ? MarkErased : MarkPlaced));
         }
-        else if (_editorDraw == MapShape.Zone && _editorOnMap && !_editorPasting && (erasing || _editorTool == EditorTool.Place && EditorBrush() != null))
+        else if (_editorDraw == MapShape.Zone && _editorOnMap && !_editorPasting && (erasing || _editorTool == EditorTool.Wear || _editorTool == EditorTool.Place && EditorBrush() != null))
         {
             (int x, int y, int z) = _editorCell;
             foreach (int level in EditorLevels(z))
@@ -1287,6 +1300,36 @@ public partial class GameScene
         bool wall = TurfStyle.Classify(MapEdits.TurfOf(_editor.Document[on.X, on.Y, on.Z])) == TurfKind.Closed;
         return new PickHit(wall ? PickSurface.Wall : PickSurface.Floor, TargetKind.Turf, 0, on.X, on.Y, on.Z, along, point.X, -point.Z, y - TileSpace.WorldY(z), 1, 1);
     }
+
+    // The box around every piece of the thing a shape is one piece of (a model's parts, a door's panels): the mouse marks the thing, not the piece
+    // the ray met. A picture stays its own shape, and so does a thing with a picture among its pieces.
+    private PickShape EditorWholeShape(PickShape shape)
+    {
+        if (shape == null || shape.Kind != PickShapeKind.Box)
+            return shape;
+        var key = (shape.EntityId, shape.TileX, shape.TileY, shape.TileZ, _editor.Feed.Tick);
+        if (key == _editorWholeKey)
+            return _editorWhole;
+        _editorWholeKey = key;
+        _editorWholeShapes.Clear();
+        _map.CollectStatic(shape.TileX, shape.TileY, shape.TileZ, _editorWholeShapes);
+        _entities.CollectPickShapes(_editorWholeShapes, 0);
+        PickShape whole = shape;
+        foreach (PickShape piece in _editorWholeShapes)
+        {
+            if (piece.EntityId != shape.EntityId || piece == shape)
+                continue;
+            if (piece.Kind != PickShapeKind.Box)
+                return _editorWhole = shape;
+            whole = PickShape.BoxOf(shape.EntityId, shape.Surface, shape.TileX, shape.TileY, shape.TileZ, Math.Min(whole.MinEast, piece.MinEast), Math.Min(whole.MinNorth, piece.MinNorth),
+                Math.Min(whole.MinUp, piece.MinUp), Math.Max(whole.MaxEast, piece.MaxEast), Math.Max(whole.MaxNorth, piece.MaxNorth), Math.Max(whole.MaxUp, piece.MaxUp), shape.WallHeight);
+        }
+        return _editorWhole = whole;
+    }
+
+    private (long, int, int, int, long) _editorWholeKey;
+    private PickShape _editorWhole;
+    private readonly List<PickShape> _editorWholeShapes = new();
 
     private void EditorPick(in PickRay ray)
     {
@@ -1583,6 +1626,18 @@ public partial class GameScene
                     EditorPickMember(map[picked.X, picked.Y, picked.Z].Members[picked.Member]);
                 }
                 break;
+            case EditorTool.Wear:
+                if (_editorDraw == MapShape.Zone)
+                {
+                    List<(int X, int Y)> zone = MapShapes.Zone(map, x, y, z);
+                    if (zone == null)
+                        EditorNotice(Inv($"The zone has more than {MapShapes.ZoneLimit} tiles: use a rectangle."));
+                    else
+                        EditorWearCells(zone, z);
+                }
+                else
+                    _editorDragFrom = _editorCell; // the release wears the shape
+                break;
             case EditorTool.Place when EditorBrush() != null:
             case EditorTool.Erase:
                 // (on a ceiling the place tool changes it with what makes one, or in the replace mode; anything else it places under it, as on any tile)
@@ -1641,7 +1696,10 @@ public partial class GameScene
         if (_editorDragFrom is { } from)
         {
             _editorDragFrom = null;
-            EditorShape(MapShapes.Cells(_editorDraw, from.X, from.Y, to.X, to.Y, EditorDrawsRun()), from.Z);
+            if (_editorTool == EditorTool.Wear)
+                EditorWearCells(MapShapes.Cells(EditorShapeNow, from.X, from.Y, to.X, to.Y, false), from.Z);
+            else
+                EditorShape(MapShapes.Cells(_editorDraw, from.X, from.Y, to.X, to.Y, EditorDrawsRun()), from.Z);
         }
         if (_editorBandFrom is { } band)
         {
@@ -1962,7 +2020,7 @@ public partial class GameScene
     }
 
     // The tile and the member of what is under the mouse: a thing's own member, else the tile's turf.
-    // (cycle: a click again on a floor whose decal or turf is selected selects the next of them, as the decals are drawn into the floor and are not hit)
+    // On a floor, the decal whose picture covers the clicked pixel, else the turf (DecalPick); cycle: a click again on that point takes the next of them.
     private (int X, int Y, int Z, int Member)? EditorMemberUnderMouse(bool cycle = false)
     {
         MapDocument map = _editor.Document;
@@ -1980,25 +2038,21 @@ public partial class GameScene
         // (from under a level: the tile laid under its plating is the ceiling of the tile under it; with none laid, the turf of the level above)
         if (_editorSlab && map.Contains(_editorRoom.X, _editorRoom.Y, _editorRoom.Z) && MapEdits.LaidCeiling(map[_editorRoom.X, _editorRoom.Y, _editorRoom.Z]) != null)
             return (_editorRoom.X, _editorRoom.Y, _editorRoom.Z, EditorCeilingMember);
-        IReadOnlyList<MapMember> members = map[cx, cy, cz].Members;
-        var choices = new List<int>();
-        for (int i = 0; i < members.Count; i++)
-        {
-            if (members[i].Path.StartsWith("/obj/effect/turf_decal", StringComparison.Ordinal))
-                choices.Add(i);
-        }
-        for (int i = 0; i < members.Count; i++)
-        {
-            if (MapEdits.IsTurf(members[i].Path))
-                choices.Add(i);
-        }
-        if (choices.Count == 0)
-            return (cx, cy, cz, -1);
-        // the turf first, the decals on it at the next clicks
-        choices.Insert(0, choices[^1]);
-        choices.RemoveAt(choices.Count - 1);
-        int at = cycle && _editorSelected is { } now && (now.X, now.Y, now.Z) == (cx, cy, cz) ? choices.IndexOf(now.Member) : -1;
-        return (cx, cy, cz, choices[(at + 1) % choices.Count]);
+        int? selected = cycle && _editorSelected is { } now && (now.X, now.Y, now.Z) == (cx, cy, cz) ? now.Member : null;
+        return (cx, cy, cz, DecalPick.Pick(map[cx, cy, cz].Members, EditorDecalPicture,
+            PickGrid.PixelIn(_editorHit.HitEast, cx), PickGrid.PixelIn(_editorHit.HitNorth, cy), selected));
+    }
+
+    // A decal's picture as its floor draws it: its icon state in its dir (tg's decal element, decal.dm:82); null while its icon loads.
+    private Raster EditorDecalPicture(MapMember decal)
+    {
+        SpawnEntry entry = _catalog?.Find(decal.Path);
+        if (entry == null || _icons == null || !_icons.TryGetIcon(entry.Icon, out IIcon icon))
+            return null;
+        string state = MapEdits.VarOf(decal, "icon_state") is { Length: > 1 } set ? set.Trim('"') : entry.IconState;
+        if (!icon.TryGetShown(state, out IIconState shown))
+            return null;
+        return shown.Get(ByondDir.Index((byte)XformInt(decal, "dir"), shown.Dirs), 0);
     }
 
     private string EditorBrushName() => EditorBrush() is { } brush ? (_catalog?.Find(brush.Path)?.Name ?? brush.Path) : string.Empty;
@@ -2082,7 +2136,8 @@ public partial class GameScene
     //   editor delete | editor find TEXT | editor layer under|markers|areas|border|preview on|off
     //   editor level N | editor above on|off | editor lock on|off | editor mode add|replace|attach | editor height N | editor setting KEY [VALUE] | editor ceiling VALUE | editor gas MIX|own|window
     //   editor key FUNCTION KEY|none|default | editor keys | editor do FUNCTION | editor autosave | editor restore [N] | editor state
-    //   editor checks | editor package ZIP | editor panel TITLE
+    //   editor checks | editor package ZIP | editor panel TITLE | editor size WEST EAST SOUTH NORTH BELOW ABOVE
+    //   editor wear rust|broken|burnt|plating|repair|clean|nextlook PERCENT [on|off: a new look on a worn tile]
     //   editor view X Y EYE YAW PITCH | editor top on|off | editor focus | editor home | editor look simple|lighting|shadows|dark|bloom on|off
     //   editor play [X Y [Z] | arrival | start] (and, in the round: editor stop)
     private bool EditorCommand(string command)
@@ -2149,6 +2204,23 @@ public partial class GameScene
                     break;
                 }
                 case "rotate": EditorRotate(clockwise: rest != "ccw"); break;
+                case "wear":
+                {
+                    string[] p = rest.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    _wearKind = Enum.Parse<WearKind>(p[0], ignoreCase: true);
+                    if (p.Length > 1)
+                        _wearShare = Math.Clamp(int.Parse(p[1], CultureInfo.InvariantCulture), 1, 100);
+                    if (p.Length > 2)
+                        _wearReroll = p[2] == "on";
+                    _wearShareSpin?.SetValueNoSignal(_wearShare);
+                    break;
+                }
+                case "size":
+                {
+                    int[] p = rest.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(word => int.Parse(word, CultureInfo.InvariantCulture)).ToArray();
+                    EditorResize(p[0], p[1], p[2], p[3], p[4], p[5]);
+                    break;
+                }
                 case "state":
                     // what the editor is at, for a scripted check: the level, the tool, what is selected and what the mouse is on
                     GD.Print(Inv($"[anomaly] editor: state level {_editorLevel} of {map.Levels}, tool {_editorTool}, mode {_editorPlaceMode}, shape {_editorDraw}, lock {(_editorLevelLock ? "on" : "off")}, above {(_editorAbove ? "on" : "off")}, shown to {(EditorHideAbove == 0 ? map.Levels : EditorHideAbove)}, camera {_rig.FreePosition.X:0.##} {_rig.FreePosition.Y:0.##} {_rig.FreePosition.Z:0.##}, arrows {(_editorArrowsOn ? _editorArrowList.Count : -1)}, title '{_editor.Title}', selected {(_editorSelected is { } s ? Inv($"{s.X},{s.Y},{s.Z},{s.Member}") : "none")}, regions {EditorRegions.Count()}, mouse {(_editorOnMap ? Inv($"{_editorHit.Kind} {_editorHit.Surface} at {_editorHit.X},{_editorHit.Y},{_editorHit.Z} cell {_editorCell.X},{_editorCell.Y},{_editorCell.Z}") : "off the map")}"));
@@ -2182,6 +2254,22 @@ public partial class GameScene
                 case "keys": EditorPrintKeys(); break;
                 case "do": EditorDo(_editorActionIds.ContainsKey(rest) ? rest : throw new ArgumentException("no such function: " + rest)); break; // a function by its id, as its key runs it
                 case "lock": _editorLevelLock = rest == "on"; break;
+                case "showshuttle":
+                {
+                    // editor showshuttle KEY|all on|off: a shuttle row's Show box (a slot's name, or "dock X,Y,Z,MEMBER" for a dock's own shuttle)
+                    int cut = rest.LastIndexOf(' ');
+                    string key = rest.Substring(0, cut);
+                    bool on = rest.Substring(cut + 1) == "on";
+                    _editorShuttleRows = default;
+                    foreach (ShuttleRow row in EditorShuttleRows().Where(row => key == "all" || row.Key == key))
+                    {
+                        if (!on)
+                            _editorShuttlesOn.Remove(row.Key);
+                        else if (row.Docked != null)
+                            _editorShuttlesOn.Add(row.Key);
+                    }
+                    break;
+                }
                 case "clipboard": _editorClipboard = rest == "on"; break;
                 case "copy": EditorCopy(cut: false); break;
                 case "cut": EditorCopy(cut: true); break;

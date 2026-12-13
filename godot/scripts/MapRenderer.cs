@@ -161,7 +161,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _tables = replica == null ? null : textures?.TablesOf(replica);
         // The overlays drawn as models on what they are stuck to (a C-4 charge) and those that stand in a model (a tray's plant) are left out of the pictures of
         // things drawn in 3D (Look).
-        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o));
+        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o) || IsPlumbingStub(o));
         _tables = _stripper ?? _tables;
         bool pictures = _tables != null && IconPaths.Exists;
         _pictures = pictures;
@@ -214,14 +214,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             {
                 (int page, int layer) = _tileKit.LayerOf(tile, map.TurfTypes);
                 list.Add((tile, page, layer, _tileKit.SideLayerOf(tile, page, layer), FaceLayers(tile, page, layer)));
-                if (_tileKit.TryUnderlayLayer(tile, out int underPage, out int underLayer))
-                {
-                    // the floor and the ceiling the diagonal wall's cut corner shows
-                    list.Add((tile with { Shape = TileShape.Floor }, underPage, underLayer, -1, default));
-                    TileCell roof = tile with { Shape = TileShape.Ceiling, Appearance = TableRef.None, Ceiling = Anomaly.Core.Motion.CeilingState.Of(Anomaly.Core.Motion.CeilingState.Plating) };
-                    (int roofPage, int roofLayer) = _tileKit.LayerOf(roof, map.TurfTypes);
-                    list.Add((roof, roofPage, roofLayer, -1, default));
-                }
+                AddUnderlayAndHull(list, tile, page, layer);
                 if (tile.Shape == TileShape.Wall)
                 {
                     WallCount++;
@@ -581,14 +574,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         {
             (int page, int layer) = _tileKit.LayerOf(tile, _replica.TurfTypes);
             tiles.Add((tile, page, layer, _tileKit.SideLayerOf(tile, page, layer), FaceLayers(tile, page, layer)));
-            if (_tileKit.TryUnderlayLayer(tile, out int underPage, out int underLayer))
-            {
-                // the floor and the ceiling the diagonal wall's cut corner shows
-                tiles.Add((tile with { Shape = TileShape.Floor }, underPage, underLayer, -1, default));
-                TileCell roof = tile with { Shape = TileShape.Ceiling, Appearance = TableRef.None, Ceiling = Anomaly.Core.Motion.CeilingState.Of(Anomaly.Core.Motion.CeilingState.Plating) };
-                (int roofPage, int roofLayer) = _tileKit.LayerOf(roof, _replica.TurfTypes);
-                tiles.Add((roof, roofPage, roofLayer, -1, default));
-            }
+            AddUnderlayAndHull(tiles, tile, page, layer);
         }
         _tileKit.Finish();
         if (_textures != null && _textures.Library.PendingMisses != misses)
@@ -609,6 +595,53 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (_atlas != null)
             AttachTurfs(key, chunk.Tiles, batch); // a charge planted on a wall or a floor, or gone
     }
+
+    // A tile's extra instances: the floor and the ceiling a diagonal wall's cut corner shows, and the station's outer skin (TileKitParts.Underside, Roof)
+    // where no turf of a linked level lies under a floor or a wall, or over a ceiling or a wall. Over a cut corner with its floor the underside and the roof are the
+    // whole tile's, so the wall's triangle of them is not drawn there too.
+    private void AddUnderlayAndHull(List<(TileCell Tile, int Page, int Layer, int Side, Color Faces)> list, TileCell tile, int page, int layer)
+    {
+        if (_tileKit.TryUnderlayLayer(tile, out int underPage, out int underLayer))
+        {
+            list.Add((tile with { Shape = TileShape.Floor }, underPage, underLayer, -1, default));
+            TileCell roof = tile with { Shape = TileShape.Ceiling, Appearance = TableRef.None, Ceiling = Anomaly.Core.Motion.CeilingState.Of(Anomaly.Core.Motion.CeilingState.Plating) };
+            (int roofPage, int roofLayer) = _tileKit.LayerOf(roof, _replica.TurfTypes);
+            list.Add((roof, roofPage, roofLayer, -1, default));
+            AddHull(list, roof, roofPage, roofLayer);
+            tile = tile with { Shape = TileShape.Floor };
+        }
+        AddHull(list, tile, page, layer);
+    }
+
+    private void AddHull(List<(TileCell Tile, int Page, int Layer, int Side, Color Faces)> list, TileCell tile, int page, int layer)
+    {
+        if (tile.Hatch)
+            return;
+        if (tile.Shape == TileShape.Ceiling)
+        {
+            // glass is drawn to both sides already
+            if (!tile.Ceiling.IsGlass && !TurfAbove(tile.X, tile.Y, tile.Z))
+                list.Add((tile with { Hull = HullFace.Roof }, page, layer, -1, default));
+            return;
+        }
+        // a wall has its ceiling too (CeilingSystem.DefaultPresent), drawn only as its roof: the wall's own top picture stayed in the hull's plating
+        if (tile.Shape == TileShape.Wall && !TurfAbove(tile.X, tile.Y, tile.Z) && _replica.CeilingAt(tile.X, tile.Y, tile.Z) is { Exists: true, IsGlass: false } ceiling)
+        {
+            TileCell over = new(tile.X, tile.Y, tile.Z, TileShape.Ceiling, _pictures ? _replica.CeilingLookAt(tile.X, tile.Y, tile.Z) : TableRef.None, tile.TypeIndex) { Ceiling = ceiling };
+            (int roofPage, int roofLayer) = _tileKit.LayerOf(over, _replica.TurfTypes);
+            list.Add((tile with { Hull = HullFace.Roof }, roofPage, roofLayer, -1, default));
+        }
+        if (TurfBelow(tile.X, tile.Y, tile.Z) || tile.Shape == TileShape.Floor && tile.TypeIndex >= 0 && tile.TypeIndex < _replica.TurfTypes.Count && TurfStyle.GlassFloor(_replica.TurfTypes[tile.TypeIndex]))
+            return;
+        // the underside is the plating a floor tile is laid on and a wall stands on (ChunkPlanner.UnderLevelAbove)
+        (int platingPage, int platingLayer) = _tileKit.LayerOf(ChunkPlanner.UnderLevelAbove(tile.X, tile.Y, tile.Z, tile.TypeIndex), _replica.TurfTypes);
+        list.Add((tile with { Hull = HullFace.Underside }, platingPage, platingLayer, -1, default));
+    }
+
+    // A turf of the linked level over or under level z at (x, y) that closes the tile off there (open space and space do not).
+    private bool TurfAbove(int x, int y, int z) => LevelAbove(z) && KindOf(_replica.TurfTypeIndexAt(x, y, z + 1)) != TurfKind.Void;
+
+    private bool TurfBelow(int x, int y, int z) => LevelAbove(z - 1) && KindOf(_replica.TurfTypeIndexAt(x, y, z - 1)) != TurfKind.Void;
 
     private TurfKind KindOf(int type)
     {
@@ -672,18 +705,20 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 Vector3 at = TileCenter(t.X, t.Y, t.Z);
                 // x: the layer of the tile's own picture, y: the part, z: the layer of a wall's side picture plus one (0: the sides show the own picture).
                 // M4v slice 2: an animated picture's tile shows the layer of the frame its picture is at now (StepTurfFrames moves it on).
-                int group = t.Shape == TileShape.Ceiling ? -1 : _tileKit.GroupOf(page.Key.Page, items[i].Layer);
+                int group = t.Shape == TileShape.Ceiling || t.Hull != HullFace.None ? -1 : _tileKit.GroupOf(page.Key.Page, items[i].Layer);
                 int layer = group >= 0 ? _tileKit.Frames.LayerNow(group) : items[i].Layer;
                 // a diagonal corner wall is the triangle part, turned a quarter per step (clockwise from above: Godot's yaw by -90 degrees each)
                 int turns = _tileKit.DiagonalTurnsOf(t);
                 float c = turns is 1 or 3 ? 0f : turns == 2 ? -1f : 1f, s = turns == 1 ? -1f : turns == 3 ? 1f : 0f;
                 (v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8]) = (c, 0f, s, 0f, 1f, 0f, -s, 0f, c);
-                float part = turns >= 0 ? TileKitParts.DiagonalWall : t.Hatch ? (t.Shape == TileShape.Ceiling ? TileKitParts.HatchCeiling : TileKitParts.HatchFloor) : (float)t.Shape;
+                float part = t.Hull == HullFace.Roof ? (turns >= 0 ? TileKitParts.DiagonalRoof : TileKitParts.Roof)
+                    : t.Hull == HullFace.Underside ? (turns >= 0 ? TileKitParts.DiagonalUnderside : TileKitParts.Underside)
+                    : turns >= 0 ? TileKitParts.DiagonalWall : t.Hatch ? (t.Shape == TileShape.Ceiling ? TileKitParts.HatchCeiling : TileKitParts.HatchFloor) : (float)t.Shape;
                 (v[9], v[10], v[11]) = (at.X, at.Y, at.Z);
                 // w: a ceiling's support (1, or -1 unsupported); a wet floor 2 (TileKit.IsWet); a wall with nothing over it 3 (its top at the full height, turf_kit.gdshader);
                 // a polished floor 4 (TurfStyle.Polished: it reflects the room); a floor or ceiling block that gives light glows, 5 (-5 unsupported; protocol 96)
                 bool glows = t.Shape is TileShape.Floor or TileShape.Ceiling && !_replica.TurfLightAt(t.X, t.Y, t.Z, t.Shape == TileShape.Ceiling).IsNone;
-                float condition = t.Shape == TileShape.Ceiling ? (t.Ceiling.Supported ? 1f : -1f) * (glows ? 5f : 1f) : glows ? 5f : _tileKit.IsWet(t) ? 2f : t.Roofless ? 3f
+                float condition = t.Hull != HullFace.None ? 0f : t.Shape == TileShape.Ceiling ? (t.Ceiling.Supported ? 1f : -1f) * (glows ? 5f : 1f) : glows ? 5f : _tileKit.IsWet(t) ? 2f : t.Roofless ? 3f
                     : t.Shape == TileShape.Floor && t.TypeIndex >= 0 && t.TypeIndex < _replica.TurfTypes.Count && TurfStyle.Polished(_replica.TurfTypes[t.TypeIndex]) ? 4f : 0f;
                 // colour: a wall's side picture of each face (FaceLayers); custom: as above
                 Color faces = items[i].Faces;
@@ -847,6 +882,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _tileKit?.SetParameter("ceilings", visible);
         _carpet?.SetCeilingVisible(visible); // DV916: the jelly blob's ceiling lining goes with the ceiling
     }
+
+    /// <summary>Shows the station's outer skin (TileKitParts.Underside, Roof): the roof over the top ceilings and the underside of the lowest floors and walls.</summary>
+    public void SetHullVisible(bool visible) => _tileKit?.SetParameter("hull", visible);
 
     // ---- the static-versus-moving rule ----
 
@@ -2579,6 +2617,18 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     (moved ??= new List<StaticRecord>()).Add(record);
                 continue;
             }
+            // DV533: a pulled thing follows its puller from the pull's start, before its own first step: drawn by its pose from then on
+            if (s.Mount != 0 && record.Placed.Kind != PlacedKind.Piece && !StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z))
+            {
+                if (record.Model == null)
+                {
+                    if (!_awaitingIcons.Contains(record))
+                        (moved ??= new List<StaticRecord>()).Add(record);
+                    continue;
+                }
+                if (!_carried.Contains(record))
+                    Carry(record, s);
+            }
             if (StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z))
             {
                 if (StaticPropRule.Replans(record.Placed.Kind == PlacedKind.Piece, record.Cell, s.X, s.Y, s.Z))
@@ -2732,6 +2782,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 }
             }
         }
+        HandOver(moved);
+    }
+
+    // Pictures of the batch that move are handed to the entity layer, which draws them by their poses.
+    private void HandOver(List<StaticRecord> moved)
+    {
         if (moved == null)
             return;
         foreach (StaticRecord record in moved)
@@ -2858,6 +2914,26 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     private void StepCarried(double renderTick)
     {
+        // DV535: what the own body presses on and will push is drawn by its pose from that first press, not from its first tile step: it stood
+        // still while the body walked into it, then jumped ahead of the body
+        (int, int, int)? pushed = Poses?.PushedCell;
+        if (pushed is { } pressed && _byCell.TryGetValue(pressed, out List<StaticRecord> there))
+        {
+            List<StaticRecord> pictures = null;
+            foreach (StaticRecord record in there.ToArray())
+            {
+                if (record.Placed.Kind == PlacedKind.Piece || (record.Entity.ServerState.Flags & EntityFlags.Pushable) == 0)
+                    continue;
+                if (record.Model != null)
+                {
+                    if (!_carried.Contains(record))
+                        Carry(record, record.Entity.State);
+                }
+                else if (!_awaitingIcons.Contains(record))
+                    (pictures ??= new List<StaticRecord>()).Add(record);
+            }
+            HandOver(pictures);
+        }
         if (_carried.Count == 0)
             return;
         List<StaticRecord> rested = null;
@@ -2881,7 +2957,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 z = glide.Z;
             }
             Placed p = record.Placed;
+            Vector3 before = record.CarryOffset;
             record.CarryOffset = new Vector3(TileSpace.WorldX(x) - TileSpace.WorldX(p.X), TileSpace.WorldY(z) - TileSpace.WorldY(p.Z) + rise, TileSpace.WorldZ(y) - TileSpace.WorldZ(p.Y));
+            MoveStanding(record, record.CarryOffset - before); // a tray's plant, a bed's sheet: nodes of their own, placed where the model was
             for (int i = 0; i < record.Instances.Count && i < record.CarryBase.Count; i++)
             {
                 if (record.Hinged.Any(h => ReferenceEquals(h.Instance, record.Instances[i])) || record.Spinning.Any(h => ReferenceEquals(h.Instance, record.Instances[i])))
@@ -2896,7 +2974,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 record.Batch.SetModelTransform(instance, HingeTransform(record, pivot, axis, degrees, move, flick, flickMove, openScale));
             foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float speed) in record.Spinning)
                 record.Batch.SetModelTransform(instance, SpinTransform(record, pivot, axis, speed));
-            if (x == s.X && y == s.Y && z == s.Z && rise == 0f && s.Ride.IsNone && s.Flight.IsNone)
+            if (x == s.X && y == s.Y && z == s.Z && rise == 0f && s.Ride.IsNone && s.Flight.IsNone && s.Mount == 0 // (a pulled one moves again with its puller's next step,
+                && !(pushed is { } now && now == record.Cell)) // a pressed one with the own body's)
                 (rested ??= new List<StaticRecord>()).Add(record);
         }
         if (rested == null)
@@ -2962,7 +3041,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     public bool DrawnByModel(long entityId) => _records.TryGetValue(entityId, out StaticRecord record) && (record.Model != null || record.ModelOverride != null);
 
     /// <summary>The third-person camera stops short of the cell: a wall, a full-tile window, a closed opaque door; outside the map too.</summary>
-    public bool StopsCamera(int x, int y, int z) => IsClosedAt(x, y, z) || _plan != null && _plan.Index.Windows.Contains((x, y, z)) || _replica == null || _replica.IsOpaque(x, y, z);
+    public bool StopsCamera(int x, int y, int z) => IsClosedAt(x, y, z) || _plan != null && _plan.Index.Windows.Contains((x, y, z)) || _replica == null || _replica.IsOpaque(x, y, z) && _replica.IsSolid(x, y, z); // opaque but passable (vines, curtains) does not stop it
 
     /// <summary>D325: true when a level stands on level <paramref name="z"/>.</summary>
     public bool LevelAbove(int z) => _replica != null && z >= 1 && z < _levels && _replica.IsLinkedBelow(z + 1);

@@ -129,8 +129,7 @@ public partial class datum_mind : datum
         if (Dm.truthy(new_character.client))
         {
             new_character.client.recent_examines = null; // LAZYCLEARLIST
-            // new_character.client.init_verbs(): the client's verbs of the character (the verb layer, M9)
-            Dm.Deferred("code/datums/mind/_mind.dm:220", "transfer_to: client.init_verbs(), the character's verbs (verbs, M10+)");
+            new_character.client.init_verbs(); // re-initialize character specific verbs
         }
 
         if (Dm.truthy(_listen_lookup?[COMSIG_MIND_TRANSFERRED]))
@@ -267,8 +266,7 @@ public partial class datum_mind : datum
 
         // if you manage to gain 90% resistance to death moodlets in one shift, you get an "achievement"
         if (deaths_witnessed * DESENSITIZED_REDUCTION_PER_DEATH >= (1.0f - DESENSITIZED_MINIMUM))
-            // tg: :561  current.client?.give_award(/datum/award/achievement/misc/desensitized, current)
-            Dm.Deferred("code/datums/mind/_mind.dm:561", "witnessed_death: the desensitized achievement (achievements, M10+)");
+            current.client?.give_award(typeof(datum_award_achievement_misc_desensitized), current);
     }
 
     /// Called when this mob is killed, but not gibbed or dusted

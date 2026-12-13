@@ -475,6 +475,7 @@ public sealed partial class ServerHost
             case DevVerb.FullHeal: return DevCommands.FullHeal(target);
             case DevVerb.Kill: return DevCommands.Kill(target);
             case DevVerb.Revive: return DevCommands.Revive(target);
+            case DevVerb.Vomit: return DevCommands.Vomit(target);
             case DevVerb.Knockdown: return DevCommands.Knockdown(target, dev.Number);
             case DevVerb.Stun: return DevCommands.Stun(target, dev.Number);
             case DevVerb.Blood: return DevCommands.Blood(target, dev.Number);
@@ -495,6 +496,7 @@ public sealed partial class ServerHost
             case DevVerb.Outfit: return DevCommands.Outfit(target, dev.TypePath);
             case DevVerb.Antag: return DevCommands.Antag(target, dev.TypePath);
             case DevVerb.Trauma: return DevCommands.Trauma(target, dev.TypePath);
+            case DevVerb.Quirk: return DevCommands.Quirk(target, dev.TypePath);
             case DevVerb.Robotize: return DevCommands.Robotize(target);
             case DevVerb.Aiize: return DevCommands.Aiize(target, dev.Mode != "here");
             case DevVerb.Paiize: return DevCommands.Paiize(target);

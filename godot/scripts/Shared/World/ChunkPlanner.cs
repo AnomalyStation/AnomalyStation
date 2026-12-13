@@ -44,6 +44,17 @@ public readonly record struct TileCell(int X, int Y, int Z, TileShape Shape, Tab
 
     /// <summary>DV397: a floor or a ceiling with a ladder hatch's opening cut out (<see cref="TileKitParts.HatchFloor"/>, <see cref="TileKitParts.HatchCeiling"/>).</summary>
     public bool Hatch { get; init; }
+
+    /// <summary>The station's outer skin of this tile (<see cref="TileKitParts.Underside"/>, <see cref="TileKitParts.Roof"/>): a floor's or a wall's underside, a ceiling's or a wall's roof.</summary>
+    public HullFace Hull { get; init; }
+}
+
+/// <summary>Which face of the station's outer skin a <see cref="TileCell"/> draws.</summary>
+public enum HullFace : byte
+{
+    None = 0,
+    Underside = 1,
+    Roof = 2,
 }
 
 /// <summary>How an entity is drawn.</summary>
@@ -580,7 +591,7 @@ public static class ChunkPlanner
             float floorLift = FloorLayers.TunedLift;
             if (look.Mode == WorldLookMode.Floor || look.Mode == WorldLookMode.Auto && FloorLayers.TryLift(e.Plane, e.Layer, e.TypePath, out floorLift, e.IconState))
             {
-                placed = new Placed(e.Id, PlacedKind.FloorDecal, RenderKind.Billboard, e.X, e.Y, e.Z, e.Dir, 0, floorLift,
+                placed = new Placed(e.Id, PlacedKind.FloorDecal, RenderKind.Billboard, e.X, e.Y, e.Z, e.Dir, 0, floorLift + FloorLayers.Tie(e.Id, e.TypePath),
                     Math.Clamp(offsetX, -MaxGroundOffset, MaxGroundOffset) + look.X, Math.Clamp(offsetY, -MaxGroundOffset, MaxGroundOffset) + look.Z, e.Appearance, e.Light, e.IconState,
                     Scale: look.Size);
                 return true;

@@ -35,9 +35,10 @@ public sealed class EditorSession : IDisposable
     private (MapSettings Settings, string Json) _savedSettings; // the settings and the json as the file has them: what differs is to be saved
     private bool _restored; // the document is a kept copy's (MapAutosave): its file holds an older map until a save
 
-    private EditorSession(MapDocument document, string filePath, bool onDisk, bool restored = false)
+    private EditorSession(MapDocument document, string filePath, bool onDisk, bool restored = false, bool fileIsOlder = false)
     {
         _restored = restored;
+        _shownSize = (document.Width, document.Height, document.Levels);
         Document = document;
         FilePath = filePath;
         OnDisk = onDisk;
@@ -55,20 +56,43 @@ public sealed class EditorSession : IDisposable
             _jsonText = null; // (its file is left as it is: SaveAs writes no json over one that could not be read)
         Settings = MapSettings.Read(_jsonText);
         _savedSettings = (Settings, _jsonText);
+        Template = IsTemplate(document);
         document.EmptyTile = EmptyOf;
-        Feed = new EditorFeed(document, onDisk ? filePath : null, Path.GetFileName(filePath), () => (JsonText, SkyImagePath), fileIsOlder: restored);
+        Feed = new EditorFeed(document, onDisk ? filePath : null, Path.GetFileName(filePath), () => (JsonText, SkyImagePath), fileIsOlder: restored || fileIsOlder);
     }
 
     private (string Json, MapModel[] Tiles) _empty; // the levels' empty tiles as the json has them
 
+    /// <summary>
+    /// True for a map loaded over another as a template, a shuttle's or a ruin's: its default tile is tg's noop tile, or it has noop tiles or a
+    /// shuttle's own docking port. Its empty tile is the noop tile. Told when the map is opened: a station a shuttle is pasted into stays a station.
+    /// </summary>
+    public bool Template { get; }
+
+    // (the file's default tile is its most common one: a converted shuttle's is its hull wall, which an erase is not to leave)
+    private static bool IsTemplate(MapDocument map)
+    {
+        var seen = new HashSet<MapModel>(ReferenceEqualityComparer.Instance);
+        for (int z = 1; z <= map.Levels; z++)
+            for (int y = 1; y <= map.Height; y++)
+                for (int x = 1; x <= map.Width; x++)
+                {
+                    if (seen.Add(map[x, y, z]) && map[x, y, z].Members.Any(m => m.Path == "/turf/template_noop" || MapDocks.IsMobile(m.Path)))
+                        return true;
+                }
+        return MapEdits.TurfOf(map.Default) == "/turf/template_noop";
+    }
+
     // A level's empty tile (docs/ai/specs/map-editor.md 5.17), which the tools leave where they take a tile away: the map's default tile with the level's
     // base turf (tg's Baseturf trait) for its turf, so that a tile emptied on a level over another is open space again and not plain space. Null (the
-    // default tile) for a level with no base turf, and for a shuttle's map, whose every empty tile is tg's noop tile.
+    // default tile) for a level with no base turf. A shuttle's or a ruin's map (Template) has tg's noop tile.
     private MapModel EmptyOf(int level)
     {
-        if (level < 1 || level > Document.Levels || MapEdits.TurfOf(Document.Default) == "/turf/template_noop")
+        if (Template)
+            return Document.Model(NewShuttleMembers);
+        if (level < 1 || level > Document.Levels)
             return null;
-        if (_empty.Tiles == null || !ReferenceEquals(_empty.Json, _jsonText))
+        if (_empty.Tiles == null || !ReferenceEquals(_empty.Json, _jsonText) || _empty.Tiles.Length != Document.Levels + 1)
             _empty = (_jsonText, new MapModel[Document.Levels + 1]);
         return _empty.Tiles[level] ??= LevelTrait(level, "Baseturf")?.Trim('"') is { } turf && MapEdits.IsTurf(turf)
             ? Document.Model(Document.Default.Members.Select(m => MapEdits.IsTurf(m.Path) ? new MapMember(turf, null) : m).ToList()) : Document.Default;
@@ -117,7 +141,14 @@ public sealed class EditorSession : IDisposable
         Document.Record(label, () => Restore(before), () => Restore(after), key, Clock?.Invoke() ?? 0);
     }
 
-    private void Restore((MapSettings Settings, string Json) state) => (Settings, _jsonText) = state;
+    // (the history's steps were made by this session: a session reopened from it after a resize is given the state too)
+    private void Restore((MapSettings Settings, string Json) state)
+    {
+        (Settings, _jsonText) = state;
+        _reopened?.Restore(state);
+    }
+
+    private EditorSession _reopened; // the session that took this one's document after a resize (Reopened)
 
     private bool SettingsDirty => Settings != _savedSettings.Settings || _jsonText != _savedSettings.Json;
 
@@ -274,6 +305,82 @@ public sealed class EditorSession : IDisposable
         return JsonSerializer.Serialize(new Dictionary<string, object> { ["version"] = 1, ["map_name"] = stem, ["map_path"] = ".", ["map_file"] = stem + ".dmm" });
     }
 
+    private readonly (int Width, int Height, int Levels) _shownSize; // the size the feed's world is made for
+
+    /// <summary>True when the map's size is no longer the one its world was made for (a resize, or its undo): <see cref="Reopened"/> shows it.</summary>
+    public bool Stale => _shownSize != (Document.Width, Document.Height, Document.Levels);
+
+    /// <summary>
+    /// Changes the map's size (docs/ai/specs/map-editor.md 5.26): columns and rows added on each side (negative: cropped away) and levels below
+    /// and above, as one step of the history with the levels' traits (tg's <c>traits</c>, one a level from the lowest), which move with their
+    /// levels. A new column or row is its level's empty tile; a new level is space under the map, and over it open space with that base turf,
+    /// as a new map's are. Its world is to be made again: <see cref="Stale"/>.
+    /// </summary>
+    public void Resize(int west, int east, int south, int north, int below, int above)
+    {
+        int levels = Document.Levels;
+        bool station = !Template;
+        MapModel Fill(int z)
+        {
+            int old = z - below;
+            if (old >= 1 && old <= levels)
+                return Document.Empty(old);
+            return station && old > levels ? Document.Model(NewMapUpperMembers) : null;
+        }
+        (MapSettings, string) before = (Settings, _jsonText);
+        string json = WithLevels(_jsonText ?? LeastJson(FilePath), levels, below, above, station);
+        string label = Invariant($"Map size {Document.Width + west + east} x {Document.Height + south + north} x {levels + below + above}");
+        Document.Resize(label, west, east, south, north, below, above, Fill, () => Restore(before), () => Restore((before.Item1, json)));
+    }
+
+    // A map json's text with its levels' traits moved as the levels are: the cropped levels' taken away, the added ones' put in (tg's default
+    // linkage, the base turf a new map's upper levels have). A json that names no traits and gets no upper level keeps naming none.
+    private static string WithLevels(string json, int levels, int below, int above, bool station)
+    {
+        var root = MapSettings.ParseObject(json);
+        if (root["traits"] is not JsonArray traits)
+        {
+            if (above <= 0 || !station)
+                return MapSettings.Default.Write(root.ToJsonString()); // (tg gives every level its default while a map names no traits)
+            root["traits"] = traits = new JsonArray();
+        }
+        while (traits.Count < levels)
+            traits.Add(new JsonObject { ["Linkage"] = "Cross" });
+        while (traits.Count > levels)
+            traits.RemoveAt(traits.Count - 1);
+        JsonNode Linkage(int at) => traits.Count > 0 && traits[Math.Clamp(at, 0, traits.Count - 1)] is JsonObject near && near["Linkage"] is { } linkage ? linkage.DeepClone() : "Cross";
+        for (int i = 0; i < -above && traits.Count > 0; i++)
+            traits.RemoveAt(traits.Count - 1);
+        for (int i = 0; i < -below && traits.Count > 0; i++)
+            traits.RemoveAt(0);
+        for (int i = 0; i < above; i++)
+        {
+            var level = new JsonObject { ["Linkage"] = Linkage(traits.Count - 1) };
+            if (station)
+                level["Baseturf"] = OpenSpace;
+            traits.Add(level);
+        }
+        for (int i = 0; i < below; i++)
+            traits.Insert(0, new JsonObject { ["Linkage"] = Linkage(0) });
+        if (traits.All(entry => entry is JsonObject { Count: 1 } only && only["Linkage"]?.ToJsonString() == "\"Cross\""))
+            root.Remove("traits");
+        return MapSettings.Default.Write(root.ToJsonString());
+    }
+
+    /// <summary>
+    /// The same map in a session of its own whose world is made anew (after <see cref="Resize"/>): its document with its history, its file, its
+    /// json and its settings as they are. The world loads the document's text, whatever the file holds.
+    /// </summary>
+    public EditorSession Reopened()
+    {
+        var next = new EditorSession(Document, FilePath, OnDisk, _restored, fileIsOlder: true)
+        {
+            _jsonText = _jsonText, Settings = Settings, _savedSettings = _savedSettings, JsonPath = JsonPath, JsonUnreadable = JsonUnreadable, Clock = Clock,
+        };
+        _reopened = next;
+        return next;
+    }
+
     /// <summary>Stops the world that shows the map.</summary>
     public void Dispose() => Feed.Dispose();
 
@@ -309,12 +416,15 @@ public sealed class EditorSession : IDisposable
     /// <summary>
     /// A new map of the given size, all space, that <see cref="Save"/> writes to <paramref name="filePath"/>. A station's levels above the first
     /// are open space (<see cref="NewMapUpperMembers"/>) and get tg's <c>Baseturf</c> trait of it, unless the file's json names traits already.
+    /// A new map has no random dirt (<see cref="MapSettings.RandomDirt"/>): its grime is the mapper's to place; a map that has a json keeps the json's.
     /// </summary>
     public static EditorSession New(string filePath, int width, int height, int levels, string members = NewMapMembers)
     {
         ArgumentException.ThrowIfNullOrEmpty(filePath);
         bool station = members == NewMapMembers;
         var session = new EditorSession(MapDocument.Create(width, height, levels, members, station ? NewMapUpperMembers : null), Placed(filePath), onDisk: false);
+        if (!File.Exists(session.JsonPath))
+            session.Settings = session.Settings with { RandomDirt = false }; // (no step of the history: the map is new with it)
         if (station && !session.JsonUnreadable && MapSettings.ParseObject(session._jsonText ?? LeastJson(session.FilePath))["traits"] == null)
         {
             // (no step of the history: the map is new with them)

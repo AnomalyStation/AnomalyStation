@@ -482,7 +482,7 @@ public sealed partial class Replicator : IReplicator
         {
             _animationScratch.Clear();
             foreach (long animatedId in _animations.Changed)
-                if (!_index.ContainsKey(animatedId) && !IsLiveScreenObject(animatedId) && !IsHudImageChild(animatedId)) _animationScratch.Add(animatedId);
+                if (!_index.ContainsKey(animatedId) && !IsLiveScreenObject(animatedId) && !IsHudImageChild(animatedId) && !IsLiveGamePlane(animatedId)) _animationScratch.Add(animatedId);
             foreach (long gone in _animationScratch)
             {
                 KeepTextChain(gone, tick);
@@ -791,6 +791,14 @@ public sealed partial class Replicator : IReplicator
             _pending.Add(new Candidate(id, FromHint));
             return NetField.None;
         }
+        if (known && movable is IShownAsType shown && !IsTypeIndex(shown.ShownType ?? movable.GetType(), _slots[slot].Type))
+        {
+            // DV1185: an atom drawn as another type changed the type it is drawn as (a morph took or dropped a disguise); the type is
+            // sent only at a spawn, so the entity is despawned and spawned again in the next read.
+            Despawn(id, slot);
+            _pending.Add(new Candidate(id, FromHint));
+            return NetField.None;
+        }
         if (!known)
         {
             Spawn(id, movable, on, tick, record: true, visual, visHost);
@@ -878,13 +886,19 @@ public sealed partial class Replicator : IReplicator
                 s.Posture = posture;
                 mask |= NetField.Posture;
             }
-            // version 103 (DV890): the mob it is buckled to, polled with the posture that says it is buckled
-            long mount = ReplicatedFields.WireMount(living);
-            if (mount != s.Mount)
+        }
+        // version 103 (DV890), 111: what carries it (what it is buckled to, else its puller). What a mob is buckled to names that mob's
+        // puller as its own, so it is read again when the mob's carrier changes.
+        long mount = ReplicatedFields.WireMount(movable);
+        if (mount != s.Mount)
+        {
+            if (movable is mob_living)
             {
-                s.Mount = mount;
-                mask |= NetField.Mount;
+                if (s.Mount != 0 && _index.ContainsKey(s.Mount)) _pending.Add(new Candidate(s.Mount, FromHint));
+                if (mount != 0 && _index.ContainsKey(mount)) _pending.Add(new Candidate(mount, FromHint));
             }
+            s.Mount = mount;
+            mask |= NetField.Mount;
         }
 
         // A capsule mob's continuous position and yaw. Once an entity has been a capsule it keeps sending Pos (the tile centre
@@ -1224,10 +1238,8 @@ public sealed partial class Replicator : IReplicator
         s.PosX = s.X * MotionMath.SubunitsPerTile;
         s.PosY = s.Y * MotionMath.SubunitsPerTile;
         if (movable is mob_living living)
-        {
             s.Posture = ReplicatedFields.WirePosture(living);
-            s.Mount = ReplicatedFields.WireMount(living); // version 103 (DV890)
-        }
+        s.Mount = ReplicatedFields.WireMount(movable); // version 103 (DV890), 111
         if (s.IsMob)
         {
             if (_locomotion.TryGetCapsule(_world, id, out MotionState state))
@@ -1306,6 +1318,9 @@ public sealed partial class Replicator : IReplicator
         else if (_interest == null)
             _delta.Despawned.Add(id);
     }
+
+    // True when the type table already holds the type at that index (an unknown type was never sent, so it differs).
+    private bool IsTypeIndex(Type type, int index) => _typeIndex.TryGetValue(type, out int known) && known == index;
 
     private int TypeIndexOf(Type type, bool record)
     {
@@ -2164,6 +2179,7 @@ public sealed partial class Replicator : IReplicator
             UpdateVerbs(player, full); // version 78
             UpdateRadials(player, full);
             UpdateUiWindows(player, full);
+            UpdateStatPanelShown(player);
             UpdateTooltip(player, full);
             UpdateCameraShake(owner, player);
             UpdateHeldMotion(owner, inputs.OwnEntity); // version 54
@@ -2539,6 +2555,9 @@ public sealed partial class Replicator : IReplicator
     // Version 11: a screen object's chain is kept for the private blocks, which read it after the tick's entities (SessionState.Update).
     private bool IsLiveScreenObject(long id) => _registry.TryGet(id, out object o) && o is atom_movable_screen { gc_destroyed: null };
 
+    // Version 110: a hud's game plane master controller, whose filter chains its player's private block reads (Replicator.GamePlane.cs).
+    private bool IsLiveGamePlane(long id) => _registry.TryGet(id, out object o) && o is atom_movable_plane_master_controller_game { gc_destroyed: null };
+
     // ---- the hint sink (inside the world: it records ids and nothing else) ----
 
     // The appearance sink the replicator wraps (presentation-seam.md 5): tg's update_light() becomes LightChanged, a hint for the
@@ -2595,7 +2614,12 @@ public sealed partial class Replicator : IReplicator
             _next = next;
         }
 
-        public void Changed(object atom, AppearanceAspect aspect) => _next.Changed(atom, aspect);
+        public void Changed(object atom, AppearanceAspect aspect)
+        {
+            if (aspect == AppearanceAspect.Filters && atom is atom_movable movable && movable.dm_id != 0)
+                _owner._animations.Refiltered(movable); // a filter's running chain follows it to its new place in the list
+            _next.Changed(atom, aspect);
+        }
 
         public void Animate(object target, DmList arguments)
         {

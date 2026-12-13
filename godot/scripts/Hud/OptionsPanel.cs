@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Linq;
 using Godot;
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Audio;
 using Anomaly.Client.Shared.Speech;
 using Anomaly.Client.Shared.World;
 using Anomaly.Client.Speech;
@@ -43,6 +44,9 @@ public partial class OptionsPanel : PanelContainer
     /// <summary>D309: Test pressed; true: as heard over the radio.</summary>
     public event Action<bool> VoiceTested;
 
+    /// <summary>The achievement sound was picked: play it once (tg's sound_achievement apply_to_client_updated).</summary>
+    public event Action<string> AchievementSoundTested;
+
     /// <summary>D310: the player asked to delete a model's downloaded files (the scene lets its engine go, then deletes them).</summary>
     public event Action<SpeechModel> ModelDeleteRequested;
 
@@ -70,13 +74,13 @@ public partial class OptionsPanel : PanelContainer
         camera.AddChild(Slider("Field of view", PlayOptions.MinFov, PlayOptions.MaxFov, 1, options.FovDegrees, v => options.FovDegrees = (float)v, " deg"));
         camera.AddChild(Check("Head bob", options.HeadBob, v => options.HeadBob = v));
         camera.AddChild(Check("Camera shake", options.CameraShake, v => options.CameraShake = v));
+        camera.AddChild(Check("Reduce screen effects (double vision, waves)", options.ReduceScreenEffects, v => options.ReduceScreenEffects = v));
         VBoxContainer views = Group(gameplay, "gameplay.zero_gravity", I18n.T("Zero gravity and third person"), false);
         views.AddChild(Level("Zero gravity: the eye floats", options.ZeroGBob, v => options.ZeroGBob = v));
         views.AddChild(Level("Zero gravity: the view leans into a glide", options.ZeroGRoll, v => options.ZeroGRoll = v));
         views.AddChild(Check("Third person: shade what your character cannot see", options.ThirdPersonFov, v => options.ThirdPersonFov = v));
         views.AddChild(Slider("Third person free look: face the aim after a shot", 0, PlayOptions.MaxAimFacingSeconds, 0.1, options.AimFacingSeconds, v => options.AimFacingSeconds = (float)v, " s"));
         VBoxContainer highlights = Group(gameplay, "gameplay.highlights", I18n.T("Highlights"), true);
-        highlights.AddChild(Check("Names over other players' heads", options.PlayerNames, v => options.PlayerNames = v));
         highlights.AddChild(Check("Outline the floor tile under the crosshair", options.HighlightTile, v => options.HighlightTile = v));
         highlights.AddChild(Check("Outline the thing under the crosshair", options.HighlightThing, v => options.HighlightThing = v));
         // D319: the chat translator, off until turned on; turning it on downloads the chosen language's models
@@ -145,13 +149,22 @@ public partial class OptionsPanel : PanelContainer
             ShowBindingRows();
         };
         controls.AddChild(bothModes);
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        VBoxContainer rows = controls;
+        string category = null;
+        foreach (PlayAction action in KeyBindings.AllActions)
         {
             if (action == PlayAction.BlobBlobbernaut) // DV918: the blob keys, a group of their own
                 controls.AddChild(Tip(Heading("Blob"), "Only while you are the blob's overmind, where they come before the keys above; they may share a key with what only a body does (drop, interact, quick equip, stop pulling, the belt bar)."));
+            // D430: tg's keybinding datums the game has no key of its own for, a folding group per tg category (the emotes are many: folded at first)
+            if (TgKeybindings.Of(action) is TgKeybinding kb && kb.Category != category)
+            {
+                category = kb.Category;
+                rows = Group(controls, "controls.tg." + category.ToLowerInvariant(), TgKeybindings.CategoryTitle(category), category != TgKeybindings.EmoteCategory);
+            }
             var row = new HBoxContainer();
             row.AddChild(new Label { Text = KeyBindings.TitleOf(action), CustomMinimumSize = new Vector2(240, 0), SizeFlagsHorizontal = SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
             var button = new Button { CustomMinimumSize = new Vector2(200, 0), Text = KeysText(action) };
+            button.SetMeta(KeyRowMeta, true); // a folded group counts its keys as settings
             PlayAction captured = action;
             button.Pressed += () => BeginCapture(captured);
             row.AddChild(button);
@@ -160,7 +173,7 @@ public partial class OptionsPanel : PanelContainer
             // two small buttons: back to the preset's own keys for this action, and no key at all
             row.AddChild(SmallButton("↺", "Restore this action's keys of the control preset", () => RestoreKeys(captured)));
             row.AddChild(SmallButton("✕", "Unbind: no key does this action", () => UnbindKeys(captured)));
-            controls.AddChild(row);
+            rows.AddChild(row);
         }
         _hint = new Label { Text = string.Empty };
         controls.AddChild(_hint);
@@ -234,6 +247,20 @@ public partial class OptionsPanel : PanelContainer
         volume.AddChild(Slider("Interface", 0, 100, 5, options.InterfaceVolumePercent, v => options.InterfaceVolumePercent = (int)v, "%"));
         volume.AddChild(Slider("OOC message ping (0: off)", 0, 100, 5, options.OocPingVolumePercent, v => options.OocPingVolumePercent = (int)v, "%"));
         volume.AddChild(Check("Room echo (reverb)", options.Reverb, v => options.Reverb = v));
+        var achievement = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        foreach (string choice in AchievementSounds.Choices)
+            achievement.AddItem(choice);
+        achievement.Selected = Math.Max(0, Array.IndexOf(AchievementSounds.Choices, options.AchievementSound));
+        achievement.ItemSelected += index => Apply(() =>
+        {
+            options.AchievementSound = AchievementSounds.Choices[index];
+            AchievementSoundTested?.Invoke(options.AchievementSound);
+        });
+        volume.AddChild(Row("Achievement sound", achievement));
+        audio.AddChild(Heading(I18n.T("Devices")));
+        VBoxContainer devices = Framed(audio);
+        devices.AddChild(Row("Output device", Devices(AudioServer.GetOutputDeviceList(), options.OutputDevice, v => options.OutputDevice = v)));
+        devices.AddChild(Row("Microphone (speech to text)", Devices(AudioServer.GetInputDeviceList(), options.InputDevice, v => options.InputDevice = v)));
 
         // D307: both are off until the player turns them on; turning one on downloads its model
         VBoxContainer speech = Tab(tabs, "TTS/STT");
@@ -354,6 +381,8 @@ public partial class OptionsPanel : PanelContainer
     // A named group of rows that folds: the header has the heading's look with ▾ (open) or ▸ (folded), takes a click across its full width and
     // turns gold under the pointer as a button does; folded, it says how many settings are inside. The rows go in the returned box.
     // The window remembers a group the player opened or folded against how it starts (PlayOptions.GroupsOpen, by the id).
+    private const string KeyRowMeta = "key_row";
+
     private VBoxContainer Group(VBoxContainer page, string id, string title, bool startsOpen)
     {
         bool open = _options.GroupsOpen.GetValueOrDefault(id, startsOpen);
@@ -369,7 +398,7 @@ public partial class OptionsPanel : PanelContainer
         page.AddChild(header);
         VBoxContainer body = Framed(page);
         var frame = (Control)body.GetParent();
-        static int Settings(Node node) => node is CheckButton or CheckBox or Godot.Range or OptionButton ? 1 : node.GetChildren().Sum(Settings);
+        static int Settings(Node node) => node is CheckButton or CheckBox or Godot.Range or OptionButton || node.HasMeta(KeyRowMeta) ? 1 : node.GetChildren().Sum(Settings);
         void Show()
         {
             name.Text = SettingsGroups.Title(title, open);
@@ -674,6 +703,17 @@ public partial class OptionsPanel : PanelContainer
         pick.Selected = Math.Max(0, Array.FindIndex(choices, c => c.Value == value));
         pick.ItemSelected += index => Apply(() => set(choices[(int)index].Value));
         return Row(text, pick);
+    }
+
+    // shortcut: the devices plugged in when the window is built; a device plugged in later shows after a restart
+    private OptionButton Devices(string[] names, string value, Action<string> set)
+    {
+        var pick = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        foreach (string name in names)
+            pick.AddItem(name);
+        pick.Selected = Math.Max(0, Array.IndexOf(names, value));
+        pick.ItemSelected += index => Apply(() => set(names[(int)index]));
+        return pick;
     }
 
     // Godot lists no monitor modes, so the common ones that fit the monitor (the owner, 2026-10-30)

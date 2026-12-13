@@ -1,0 +1,42 @@
+# Open notes: what to check by hand in the real client
+
+Found by the shot reviews of group 1's packages and not fixed; each is small. The owner checks or fixes them; a computer that
+fixes one removes its line.
+
+- The fireman carry (LO26): the carried body draws slightly above the carrier's head; from the side the flat body reads as from the front; a clipped
+  "Rew" label; the rider's head hides the carrier's name label.
+- The sleeper (LO27): the HUD's "ANOMALY STATION / TEST ROOM" title overlaps the minimap box; the Sleeper window is ~90 px taller than its content.
+- First-person pieces (LO28): the echoes fading after walking were not caught in a shot; riding-2 is much darker than riding-1; the raptor is barely seen
+  under the hearts; the arrows are olive, not grey; riding-east's arrows overlap the asteroids. `outline.gdshader` (D298) has the same
+  border-wrap sampling issue the echo shader had (dark, probably invisible).
+- The library, MIDI and the poster (LO29): the MIDI instruments' loudness next to the piano and guitar, and the resampled top violin notes, need a real-client listen;
+  a printed wanted poster needs a manual check (`spawn /obj/machinery/computer/records/security 3 6`, `give me
+  /obj/item/card/id/advanced/gold/captains_spare`, log in, pick a record, print a missing poster and hang it: it shows the
+  record's photo under the header); Meta server tests may shift seeds
+  (random books no longer roll tg's prob(5) apology).
+- The lipid extractor (LO30): running, its lamp reads olive under its own red light rather than green, and the smoke overlay
+  was not seen in the shot; check both in the real client (spawn it, feed a man to 1000 nutrition, shut him in). It has no 3D
+  model yet (required-models.md).
+- The wizard and blob sweep (A1): check in the real client the soul core's MODsuit sanity bar and crafting a core from a soulstone,
+  the midround wizard run from the Dynamic panel, the paper robe's tiny Summon Stickmen button, and the wish granter's avatar
+  window covering the view. The 224x224 reality tear is 14 m tall and the 2 m ceiling hides most of it (DV49). The Stat Panel
+  floats over the chat where tg docks it above (DV1311). The honk staff did not fire at a floor tile five tiles away, only at a mob.
+- The character and round leftovers (A3): the veteran cloak preference's checkbox and tooltip, and the Blood Brother's
+  preference picture, need a real-client look.
+- The quirks (A4): the Character Setup's Quirks and Personality page (the quirk cards, the balance, a positive quirk's
+  "You need a negative quirk" tooltip, Phobia's cog and dropdown) needs a real-client look; roundstart quirks are now on
+  (ROUNDSTART_TRAITS), so joined characters carry their quirks. The quirk items' shot shows them small three tiles off.
+- The creatures (A10): the morph's disguise needs a hand check (spawn a morph and a toolbox, possess the morph from the dev menu,
+  Shift+click the toolbox: a second toolbox lies on the morph's tile; another player's examine within three tiles adds "It doesn't
+  look quite right..."). In the meanie shot the player held a "Wand of nothing" that nothing in the script gave (a roundstart
+  station trait or event, not traced).
+- The negative quirks (A5): the shots show them working (the wheelchair, the eyepatch, the glasses, the quirk items, the
+  heirloom in the opened backpack, the junkie's craving). In the wheelchair shot the backrest overlay clips the sitter's name
+  label. The quirk-picking page with the 13 new preferences still needs a real-client look.
+- Persistence (A8): round one's shots need tg's photo customization dialog answered (a camera click asks first). Round two's
+  shots need the round to end before the reboot: the showroom has no escape shuttle, and there is no dev command for tg's End
+  Round admin verb yet (the persistence gameplay test sets force_ending itself).
+- Earlier: the disco floor draws one colour; the meateor eyeball is a flat disc; floor items drawn inconsistently; the WT-550's
+  bayonet overlay on the floor; FPS with binoculars (2.5x reach); the open sleeper's model; a not-translated runtime in the curse of
+  polymorph.
+- The piggyback rider's own eye sits above the ceiling (LO26G): the owner fixes it.

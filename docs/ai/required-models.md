@@ -182,10 +182,6 @@ the client draws meanwhile.
 - **Janicart** (gaps H4, `vehicles/pimpin_ride.dm`, `icons/mob/rideables/vehicles.dmi` state `pussywagon`, with tg's overlays
   `cart_garbage`, `cart_bluespace_garbage` and the upgrade's `janicart_upgrade`): the janitor's ridden cart, the rider seated on it
   (tg's rider offsets per direction), its hooked trash bag and the installed upgrade. Meanwhile the client draws tg's sprite.
-- **Janitorial cart's tools** (gaps H4, `structures/janitor.dm:359`, `icons/obj/service/janitor.dmi` overlays `cart_mop`, `cart_broom`,
-  `cart_garbage`, `cart_bluespace_garbage`, `cart_spray`, `cart_replacer`, `cart_sign1` to `cart_sign4`): the mop and push broom in
-  their clips, the trash bag, the spray bottle, the light replacer and up to four wet floor signs, at the cart model's anchor nodes.
-  Meanwhile `tools/models/make_cart_tools.py` draws them as box shapes in flat colours.
 - **Wet floor sign** (gaps H4, `suits/wetfloor.dm`, `icons/obj/clothing/suits/utility.dmi` state `caution`): the yellow A-frame sign
   standing on the floor. Meanwhile the client draws tg's sprite.
 
@@ -199,6 +195,11 @@ the client draws meanwhile.
 - **Organ harvester** (gaps MD3, `game/machinery/harvester.dm`, `icons/obj/machines/harvester.dmi` states `harvester`,
   `harvester-open`, `harvester-charging`, `harvester-active`, `harvester-o`): a body-sized pod whose lid opens, that charges and then
   works on the body inside. Meanwhile the client draws tg's sprites as a standing picture.
+
+- **Lipid extractor** (leftovers LO30, `game/machinery/fat_sucker.dm`, `icons/obj/machines/fat_sucker.dmi` state `fat` with the
+  overlays `fat_door_off`, `fat_door_on`, `fat_stack`, `fat_smoke`, `fat_green`, `fat_yellow`, `fat_red`, `fat_panel`): the kitchen's
+  body-sized pod with a hatch, its door shut or running, the fat stack and smoke while it drains, a green, yellow or red lamp and the
+  maintenance panel. Meanwhile the client draws tg's sprite with its overlays as a standing picture.
 
 - **Jukebox and radiant dance machine** (gaps H3, `game/machinery/dance_machine.dm`, `icons/obj/machines/music.dmi` states `jukebox`,
   `jukebox-active`, `disco`, `disco-active`): the bar's jukebox, its lights on while it plays, and the radiant dance machine, a disco
@@ -877,6 +878,9 @@ dye: a greyscale model tinted at run time).
   `moth_*`, `moth_wings.dmi` `m_moth_wings_<style>_FRONT/BEHIND`, `moth_antennae.dmi`, `moth_markings.dmi`): the fuzzy head, chest and
   limbs with their body markings, the large **wings** (about 25 styles, including the burnt-off one, opening and closing for the flap)
   and the feathery **antennae**; the wings are the part that matters in 3D (they show the drift in zero gravity). Meanwhile tg's sprites.
+- **Peg limbs** (A3, `surgery/bodyparts/ghetto_parts.dm`, `icons/mob/human/species/ghetto.dmi` states `peg_l_arm`, `peg_r_arm`,
+  `peg_l_leg`, `peg_r_leg`): the wooden peg arms and legs a player makes from planks and fits by hand, worn in place of the body's
+  limb (rough unpainted wood, one model per side) and lying as items when not worn. Meanwhile tg's sprites.
 - **Plasmaman body and envirosuits** (gaps SP2a, `species_parts/plasmaman_bodyparts.dm`, `icons/mob/human/species/plasmaman/bodyparts.dmi`;
   `icons/mob/clothing/under/plasmaman.dmi`, `icons/mob/clothing/head/plasmaman_head.dmi`): the skeleton's bones, one **envirosuit** and
   one **helmet** per job (with the welding visor, the torch light and the crayon smile overlay) and the envirogloves. Meanwhile tg's sprites.
@@ -1121,6 +1125,18 @@ Gaps CH1 (D339), `modules/religion`. Meanwhile tg's sprites.
   `icons/mob/nonhuman-player/cult.dmi` `shade_cult`, `shade_holy`, `shade_wizard`; the ectoplasm `icons/effects/magic.dmi`
   `ectoplasm`, `angelplasm`, `mysticplasm`): a red, blue or purple crystal shard, glowing when it holds a soul; the shade, a
   hooded, translucent spirit in the theme's colour; the ectoplasm a shapeless goo.
+- **The wizard's last staves, wands and the paper robe** (`projectiles/guns/magic/staff.dm`, `wand.dm`, `wands/wand_booze.dm`;
+  `icons/obj/weapons/guns/magic.dmi` states `honker`, `staffofflight`, `staffofnecropotence`, `staffofwipe`, `telewand`,
+  `beerwand`, `revivewand` with their charge states; `wiz_robe.dm`, `icons/obj/clothing/suits/wizard.dmi` `wizard-paper`): the
+  staff of the honkmother (a clown-horn headed staff), of flying, of necropotence and of possession; the wand of safety, the party
+  wand (a beer bottle on a stick) and the holy staff; the papier-mache robe, a wizard's robe of taped paper. Meanwhile the client
+  draws tg's sprites.
+- **The veil renders, the rend, the tear in reality and the wish granter** (`antagonists/wizard/equipment/artefact.dm`;
+  `icons/obj/weapons/khopesh.dmi` `bone_blade`, `banana_blade`; `icons/effects/effects.dmi` `rift`; `icons/effects/224x224.dmi`
+  `reality`; `game/machinery/wishgranter.dm`, `icons/obj/machines/beacon.dmi` `syndbeacon`): the veil render, a curved bone
+  khopesh, and the honk renders, the same blade in banana yellow; the rend, a floor-standing tear of swirling colour one tile
+  wide; the tear in reality, a vast (seven by seven tiles) churning hole in space whose edges pull inward, best as a shader on a
+  billboard or sphere like the singularity's; the wish granter, a tall dark beacon. Meanwhile the client draws tg's sprites.
 
 ## The tendrils, the necropolis and the elites
 The necropolis tendrils, the ice moon's nests, the necropolis chests' loot and Lavaland's elites with their tumor, all drawn as tg's
@@ -1230,10 +1246,8 @@ Gaps KT1 (D339), `food_and_drinks/restaurant/`. Meanwhile tg's sprites.
 ## Recreation
 Gaps RC1 (D339): the holodeck, the arcades, the slot machines, the roulette and the trading card game. The arcade cabinet, the slot
 machine and the computers (the holodeck console) have their models already. Meanwhile tg's sprites.
-- **The roulette table** (`machinery/roulette_machine.dm`, `icons/obj/machines/roulette.dmi` `idle`, `rolling`, `open`, the
-  `flick_up` and `flick_down` flicks, the number and colour overlays of its last spin): a green felt table with a sunken wheel that
-  rises on its piston to spin; the winning number lit on its rim. Its prize beacon (`icons/obj/machines/floor.dmi` `floor_beacon`) is a
-  small floor beacon.
+- **The roulette's prize beacon** (`machinery/roulette_machine.dm`, `icons/obj/machines/floor.dmi` `floor_beacon`): a small floor
+  beacon. The roulette table has its model; its wheel does not rise on tg's `flick_up` yet.
 - **The trading card holder** (`items/tcg/tcg_machines.dm`, `icons/obj/toys/tcgmisc.dmi` `card_holder_inactive`,
   `card_holder_active`, the red team's kind): a low floor plinth with a card slot that lights when a card is in.
 - **The summon hologram** (`tcg_machines.dm`, `icons/obj/toys/tcgsummons.dmi` `hologram`, with the card's own summon sprite on it): a
@@ -1344,12 +1358,6 @@ Gaps FI2 (D339), `fishing/fishing_rod.dm`, `fishing_equipment.dm`, `bait.dm`, `f
 ## Aquariums
 Gaps FI3 (D339), `fishing/aquarium/`, `gloves/special.dm`, `boxes/fishing_boxes.dm` (the tanks' states in `icons/obj/aquarium/tanks.dmi`,
 the kits' in `supplies.dmi`). Meanwhile tg's sprites, with the fish drawn into the tank's picture.
-- **The aquarium** (`aquarium_base`, with `aquarium_glass_water`, `_glass_air`, `_glass_water_broken`, `_glass_air_broken`,
-  `_glass_cracks`, `aquarium_borders`, `aquarium_panel`): a waist-high glass tank on a metal stand with a lid, the water inside, a
-  control panel that opens on the side; the fish and props swim and stand inside, behind the glass (the model needs an inner volume
-  the fish visuals are drawn in, and a cracked-glass state).
-- **The bioelectricity generator** (`bioelec_base` and its glass, borders and panel states): the aquarium with copper coils and
-  electrodes around the tank.
 - **The fish tank** (`fish_tank`, `fish_tank_water`, `fish_tank_air`, `fish_tank_borders`, `fish_tank_panel`, `_panel_open`;
   the bluespace tank `fish_tank_bluespace` and its states): a carriable rectangular plastic tank with a handle, the bluespace one
   smaller with a blue glow.
@@ -1390,9 +1398,8 @@ The null rod's forms (leftovers LO11, `jobs/job_types/chaplain/chaplain_nullrod.
 
 ## The off-station shuttles' fittings
 What the whiteship and the emergency catalogue's odd shuttles bring (`shuttle/misc/`), drawn as tg's 2D sprites until their models exist:
-- **Navigation gigabeacon** (`spaceship_navigation_beacon.dm`, `icons/obj/machines/navigation_beacon.dmi` `beacon_active`,
-  `beacon_locked`, folded `beacon_folded`): a waist-high beacon machine with its locked and active lights, and the folded case a
-  player carries and deploys.
+- **Folded navigation gigabeacon** (`spaceship_navigation_beacon.dm`, `icons/obj/machines/navigation_beacon.dmi` `beacon_folded`):
+  the folded case a player carries and deploys. The deployed beacon has its model.
 - **Shuttle remote** (`shuttle_remote.dm`, `icons/obj/devices/remote.dmi` `shuttleremote`): the handheld remote that sends a
   linked shuttle home or away.
 - **Wabbajack statue and altars** (`special.dm:30`, `icons/obj/machines/magic_emitter.dmi` `wabbajack_statue` with its open-eyed
@@ -1419,3 +1426,18 @@ What the space ruins' code brings (`spaceruin_code/`, `space_fauna/meteor_heart/
 - **The experimental cloner** (`machinery/experimental_cloner/`): the cloning pod, the scanner and the console.
 - **The minebot** (`basic/minebots/`): the drone with its colour overlays, its rocket, landmine and shield overlays, the remote
   control and the upgrade chips.
+
+## The morph and the jungle's creatures
+The morph (`space_fauna/morph.dm`) and the jungle's mega arachnid and seedling (`basic/jungle/`), drawn as tg's 2D sprites until their
+models exist:
+- **The morph** (`icons/mob/simple/animal.dmi` `morph`, `morph_dead`): a pulsating, glistening pile of green flesh, and its
+  collapsed corpse. Disguised, it is drawn as the thing it copied (DV1185), so it needs no disguise model of its own.
+- **The mega arachnid** (`icons/mob/simple/jungle/arachnid.dmi` `arachnid`, `arachnid_dead`, a 64 px sprite): a huge long-legged
+  jungle spider that hunts nearly invisible (alpha 40) until it aggroes. Its **fleshy snare** (`icons/obj/weapons/restraints.dmi`
+  `flesh_snare`, the projectile `icons/obj/weapons/guns/projectiles.dmi` `tentacle_end`): a sinewy loop round the legs; its **slippery
+  acid** (`icons/effects/acid.dmi` `default`): a green puddle on the floor.
+- **The seedling** (`icons/mob/simple/jungle/seedling.dmi` `seedling`, `seedling_charging`, `seedling_fire`, `seedling_dead`, with the
+  petal overlays `seedling_overlay`, `seedling_charging_overlay`, `seedling_fire_overlay`, `seedling_dead_overlay` tinted red, yellow,
+  olive or cyan, and `seedling_can_overlay`): a walking flower whose petals open as it charges and fires, holding a watering can. Its
+  **solar energy bolt** (`projectiles.dmi` `seedling`) and the **solar beam** (`icons/effects/beam.dmi` `solar_beam`: a column of
+  light stretching down onto the target tile).

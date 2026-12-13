@@ -43,8 +43,9 @@ public partial class GameScene
 
     private static readonly string[] GasOpNames = { "Add", "Remove", "Remove all", "Temperature", "Fill", "Ignite" };
     private static readonly string[] FillNames = { "Normal air", "Vacuum", "The gas, pure, at one atmosphere", "A gas string" };
-    private static readonly string[] DirNames = { "The type's own", "North", "South", "East", "West" };
-    private static readonly byte[] DirValues = { 0, ByondDir.North, ByondDir.South, ByondDir.East, ByondDir.West };
+    // the type's own, then the eight ways clockwise from north (a quarter turn is two steps)
+    private static readonly string[] DirNames = { "The type's own", "North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest" };
+    private static readonly byte[] DirValues = { 0, ByondDir.North, ByondDir.NorthEast, ByondDir.East, ByondDir.SouthEast, ByondDir.South, ByondDir.SouthWest, ByondDir.West, ByondDir.NorthWest };
     private static readonly string[] TabNames = { "Objects", "Turfs", "Mobs", "Areas" }; // the fourth is the map editor's (SpawnTab.Areas)
 
     // the dev menu's map tools at most 8 a second (the server's dev command bucket)
@@ -75,7 +76,9 @@ public partial class GameScene
     private void SpawnRowsOfList()
     {
         _spawnTree = string.IsNullOrWhiteSpace(_spawnQuery) && !_spawnFavouritesOnly ? new SpawnTree(_spawnList) : null;
-        if (_spawnTree == null)
+        if (_spawnTree == null && _spawnFavouritesOnly && string.IsNullOrWhiteSpace(_spawnQuery))
+            SpawnTree.Favourites(_spawnList, _favourites[(int)_spawnTab], _spawnOpen[(int)_spawnTab], _spawnRows);
+        else if (_spawnTree == null)
             SpawnTree.Flat(_spawnList, _spawnRows);
         else
             _spawnTree.Rows(_spawnOpen[(int)_spawnTab], _spawnRows);
@@ -87,7 +90,10 @@ public partial class GameScene
         HashSet<string> open = _spawnOpen[(int)_spawnTab];
         if (!open.Remove(path))
             open.Add(path);
-        _spawnTree?.Rows(open, _spawnRows);
+        if (_spawnTree != null)
+            _spawnTree.Rows(open, _spawnRows);
+        else
+            SpawnRowsOfList(); // (the favourites' folders)
     }
 
     // The branches over a type open, so that its row is in the list (a type picked off the map); false when its row was there already.
@@ -363,7 +369,7 @@ public partial class GameScene
         _spawnQuery = string.Empty;
         _spawnMapping |= entry.Mapping;
         _spawnAbstract |= entry.Abstract;
-        if (!_favourites[(int)entry.Tab].Contains(entry.Path)) _spawnFavouritesOnly = false;
+        if (!SpawnCatalog.IsFavourite(_favourites[(int)entry.Tab], entry.Path)) _spawnFavouritesOnly = false;
         _spawnScrollToSelected = true;
         _startTab = "Spawn";
     }

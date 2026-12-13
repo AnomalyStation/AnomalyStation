@@ -30,6 +30,10 @@ driver/enable_input=true
 
 App="*res://scripts/App.cs"
 
+[debug]
+
+file_logging/max_log_files=30
+
 [display]
 
 window/size/viewport_width=1920
@@ -163,6 +167,22 @@ anomaly_preview_min={
 "value": Vector3(0, 0, 0)
 }
 anomaly_preview_max={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+anomaly_ghost_boxes={
+"type": "sampler2D",
+"value": ""
+}
+anomaly_ghost_count={
+"type": "float",
+"value": 0.0
+}
+anomaly_ghost_min={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+anomaly_ghost_max={
 "type": "vec3",
 "value": Vector3(0, 0, 0)
 }

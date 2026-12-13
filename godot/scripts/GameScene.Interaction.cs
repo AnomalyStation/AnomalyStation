@@ -27,6 +27,7 @@ public partial class GameScene
     private Hud.TooltipView _tooltipView; // protocol version 19: tg's tooltip of the hovered HUD object
 
     /// <summary>M5 slice 3: a tgui window is open (the mouse is free for it, as for the dev menu).</summary>
+    private StatPanelWindow _statPanel;
     private bool TguiOpen => _tguiWindows?.AnyShown == true; // slice 4D-1: a withheld strip window holds no pointer, as a withheld storage window does not
     private readonly InventoryExpander _inventoryExpander = new(); // slice 4A: keeps tg's inventory expanded on the human HUD
     private readonly RadialModel _radialModel = new();
@@ -41,17 +42,10 @@ public partial class GameScene
     private ClickTarget _target;
     private readonly MouseOwner _mouse = new(); // D282: cursor mode and the pointer
     private bool _throwModeOn;
-    // SS14 faithful: until this time (ms) the throw mode Space may turn on throws at once, and Space's release waits for it, so a tap throws too
-    private ulong _levelKeyThrowsUntil;
-    private bool LevelKeyThrows => Time.GetTicksMsec() < _levelKeyThrowsUntil;
     private bool _radialSticky;
     // DV694: the inventory overlay (the inventory key), shown only while the cursor is free on the human HUD; Tab alone frees the cursor
     private bool _inventoryOpen;
     private bool InventoryShown => _inventoryOpen && _mouse.CursorMode && _hudLayer?.HumanHud == true;
-
-    // Whether a cursor-mode click off the HUD clicks the world under the pointer, as BYOND's mouse does: through a camera eye (the AI's),
-    // the overmind's (DV917), and with the Tab inventory open (D369: put a thing into a machine, open a door without closing the inventory).
-    private bool PointerClicksWorld => _cameraEye || _session.Overmind || InventoryShown;
     // DV694: the open sticky wheel is the inventory's right-click wheel on an item (_radialTarget), centred at the pointer; on the active hand's item
     private bool _inventoryMenu, _inventoryMenuHand;
     private bool _inventoryMenuWorld; // ui-overhaul.md 18: that wheel is the world wheel of an item lying in the world (the "Things here" grid's, the Nearby panel's)
@@ -178,9 +172,12 @@ public partial class GameScene
         _radial = new Radial { BindingsOf = () => _options.Bindings };
         ui.AddChild(_radial);
         _radial.Bind(_radialModel, replica, textures);
-        // protocol version 78: the own mob's command verbs (the AI's "AI Commands" tab)
-        var commands = new CommandsWindow();
-        commands.Bind(replica, path => _session?.RunVerb(path), ui, _options, SaveOptions, () => _hudLayer?.TopLeftRowRight(48f) ?? 0f);
+        // protocol version 108: tg's stat panel, its verb tabs the command verbs (the AI's "AI Commands" tab) among the others
+        var commands = new StatPanelWindow();
+        commands.Bind(replica, command => _session?.RunVerb(command), (action, parameters) => _session?.UiAct(Limits.StatPanelUiWindow, action, parameters),
+            href => _session?.Topic(href),
+            ui, _options, SaveOptions, () => _hudLayer?.TopLeftRowRight(48f) ?? 0f);
+        _statPanel = commands;
         commands.DockedIn = () => _hudLayer?.InfoHeading is HudRect head ? new Rect2(head.Left, head.Top, head.Width, head.Height) : null; // DV785
         commands.DockedFont = () => _hudLayer?.StripFontSize ?? 14; // DV790: as the Settings button beside it
         // protocol version 78 (DV387): the popup windows and the AI's multicamera windows
@@ -259,14 +256,6 @@ public partial class GameScene
         if (entry.Group != HudGroup.Hotkeys || !_feed.Replica.TryGetAppearance(entry.Appearance, out AppearanceEntry app))
             return;
         string state = _feed.Replica.ResolveString(app.IconState);
-        if (state == "act_throw_on" && !_throwModeOn && LevelKeyThrows)
-        {
-            // SS14 faithful: the server turned Space into throw mode (a mob that cannot change level), so the press throws at once, no click
-            _levelKeyThrowsUntil = 0;
-            ThrowAtCrosshair();
-            _session.Keybinding(KeybindingCode.ZLevelUp, up: true);
-            return;
-        }
         if (state is "act_throw" or "act_throw_on")
             _throwModeOn = state == "act_throw_on";
     }
@@ -867,11 +856,10 @@ public partial class GameScene
         if (_mouse.CursorMode)
         {
             PickHit hud = _hudPicker.PickScreen(GetViewport().GetMousePosition().X, GetViewport().GetMousePosition().Y);
-            // Off the HUD a click in cursor mode is nothing, so nothing is shot or hit while the mouse is free for the HUD (interaction.md 4.4);
-            // the Pull key ctrl-clicks the world pick there (DV422)
+            // Off the HUD a click in cursor mode clicks the world under the pointer, as BYOND's mouse does (D369, interaction.md 4.4)
             if (!hud.IsHit)
             {
-                PickHit world = PointerClicksWorld ? PointerWorldPick(_rig.Camera, out _) : default;
+                PickHit world = PointerWorldPick(_rig.Camera, out _);
                 if (world.IsHit)
                     SendClick(ClickTarget.Of(world), button, modifiers);
                 return;
@@ -1157,7 +1145,7 @@ public partial class GameScene
         switch (outcome)
         {
             case DragOutcome.Click:
-                if (DragModel.ClickIsSent(release, PointerClicksWorld))
+                if (DragModel.ClickIsSent(release))
                     SendClick(DragModel.SelfCtrlClickOnDoll(release.Source, release.Modifiers, _hudLayer.IsDoll, _feed.OwnEntity,
                         release.Source.Kind == TargetKind.Screen ? _hudLayer.DollZoneAt(release.Source.Id, release.Source.IconX, release.Source.IconY) : AimZone.None), release.Button, release.Modifiers);
                 break;
@@ -1882,8 +1870,6 @@ public partial class GameScene
             KeybindingCode.ViewPetCommands => PlayAction.ViewPetCommands,
             _ => PlayAction.Scoreboard,
         };
-        if (code == KeybindingCode.ZLevelUp && LevelKeyThrows)
-            return true; // the server's answer to Space is awaited (OnScreenEntry); let go after it, or once the wait ends
         foreach (string name in _options.Bindings.KeysOf(action))
         {
             if (!Enum.TryParse(name[(name.LastIndexOf('_') + 1)..], out Key key) || Input.IsPhysicalKeyPressed(key))
@@ -1919,7 +1905,7 @@ public partial class GameScene
         OnEmoteWheelKeyUp(key);
         if (_options.Bindings.Has(PlayAction.HoldThrow, key.PhysicalKeycode.ToString()))
             _session.Keybinding(KeybindingCode.HoldThrowMode, up: true);
-        if (_options.Bindings.Has(PlayAction.MoveUpLevel, key.PhysicalKeycode.ToString()) && !LevelKeyThrows)
+        if (_options.Bindings.Has(PlayAction.MoveUpLevel, key.PhysicalKeycode.ToString()))
             _session.Keybinding(KeybindingCode.ZLevelUp, up: true); // DV422: lets go of the throw mode Space held for a mob that cannot change level
         if (_options.Bindings.Has(PlayAction.Resist, key.PhysicalKeycode.ToString()))
             _session.Keybinding(KeybindingCode.Resist, up: true); // tg's resist/up: the resist button unlit
@@ -1927,6 +1913,12 @@ public partial class GameScene
             _session.Keybinding(KeybindingCode.ViewPetCommands, up: true);
         if (_options.Bindings.Has(PlayAction.Scoreboard, key.PhysicalKeycode.ToString()))
             _session.Keybinding(KeybindingCode.Scoreboard, up: true);
+        // D430: tg's up of a datum bound on the Controls page (block movement's release lets the mob move); the emotes have none
+        foreach (TgKeybinding kb in TgKeybindings.All)
+        {
+            if (kb.Category != TgKeybindings.EmoteCategory && _options.Bindings.Has(kb.Action, name))
+                _session.NamedKeybinding(kb.Name, up: true);
+        }
     }
 
     // DV782: the hold-to-free key was let go while a dock grip was dragged: the drag ends (and saves its width) before the mouse goes back to the view

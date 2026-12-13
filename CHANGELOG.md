@@ -13,8 +13,106 @@ client's top-right corner, in its window title and in the first line of the serv
 - Holding V shows a lost limb as a faint area in its zone's colour with a dashed outline, its tag reading "MISSING".
 - Xenomorph queens, praetorians and standing hunters are hit by body part (head, chest, arms, legs); holding V shows their zones. Other xenomorphs are still hit as a whole.
 
+### Fixed
+
+- Bitrunning domains set on Lavaland or the Ice Moon keep their planet's air under the open sky instead of venting it to space.
+- A thrown paper plane glides upright instead of tumbling end over end.
+- A crate mimic is drawn as the same 3D crate as the real ones, so it no longer stands out as a flat picture.
+- Magic bolts (the magicarp's, a wand's) fly as thick glowing bolts like a laser's instead of a flat picture.
+- Dead xenomorphs and other basic mobs whose corpse is drawn from above now lie on their side instead of standing upright, also on tables.
+
+## [1.25.0-pre-alpha] - 2026-12-12
+
+### Protocol
+
+- Network protocol 111: clients and servers older than 1.25.0-pre-alpha cannot connect to this version.
+
+### Added
+
+- Each release carries a Windows server beside the Linux one, with a signed manifest from which the launcher downloads the server for your system.
+- Drug trips move: the mushroom's colours turn and shimmer, the waves drift; cannabis, the plain high and stimulants each get their own look.
+- Being drunk or concussed doubles the picture in a turning circle, poisoning tints the view a pulsing sick green.
+- Dizziness sways the first-person view (and the aim with it); a drunk or confused walk weaves and drags instead of snapping sideways.
+- Settings, Camera: Reduce screen effects weakens the double vision, waves and streaking edges.
+- Throwing up pours a visible stream from the mouth for everyone, and bows your own first-person view to the floor.
+- Settings, Audio: pick the sound output device and the microphone used for speech to text.
+- The aquarium, the bioelectricity generator, the roulette table and the navigation gigabeacon are 3D models; the fish swim inside the tank.
+- Rounds keep things for the next: piggy bank money, framed photos, trophies, bottled messages, engravings, chem recipes and your scars.
+- Quirks: the Character Setup's Quirks page offers the neutral and positive quirks, and the round gives the ones picked, late joiners too.
+- The morph hides as any object it sees and eats the unwary; the jungle's mega arachnid lurks and snares, and seedlings tend the trays.
+- Negative quirks: from asthma, addictions and a wheelchair to a family heirloom, each with tg's effects; they balance the positive ones.
+- Veterans of 5,000 hours can don their gamer cloak, the uplink's blackouts and job shuffle virus are for sale, and peg limbs attach by hand.
+- The lipid extractor drains a well fed occupant's nutrition into meat (an emag lowers its limits), and animals bleed their own blood.
+- Achievements: tg's achievements and scores are kept between rounds, shown in the Achievements window and listed at the round end.
+- tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and the MC and Tickets tabs for admins.
+- Object verbs like Flip cap and Rename photo on the right-click wheel; the round-end report opens in a window you can reopen, also next round.
+- tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and clickable MC, Tickets and SDQL2 tabs for admins.
+- Achievements are now given in play, as in tg: from the swirlie and the vendor squish to the legendary miner and the Fishdex's catches.
+- Map editor: click or pick the floor decal under the mouse; the facing shows all eight ways on framed tiles; decals show their colour.
+- Map editor: a box in the view's corner turns the selected thing any of eight ways and moves it by pixels, with the numpad and arrow keys.
+- Map editor: change an open map's size: add or crop levels, columns and rows on any side, with undo.
+- Map editor: star a whole branch of the palette into a favourites folder; effects split into cleanables, debris, spawners, helpers; posters.
+- Map editor: a wear tool rusts walls and breaks, burns or tears up a chosen share of the floors with tg's own types.
+- Map editor: wearing a worn tile again changes its look, and the wear tool can repair tiles; it wears every tile by default.
+- Map editor: a view gizmo in the view's corner shows the axes and the compass; click an axis to look from that side.
+- Map editor: random dirt stays put while editing and a map can turn it off; the wear tool cleans grime, re-rolls worn looks (a New look box).
+- Map editor: a new map starts with random dirt off; broken tiling stays over the pipes under it after an edit.
+- Map editor: a pasted dock no longer leaves a shuttle behind that undo and the erase tool could not remove.
+- Map editor: a shuttle shown at its dock (the Show box) is drawn see-through, so it is not taken for part of the map.
+- Map editor: hovering a 3D model outlines the whole thing, not the piece of it under the mouse.
+- Map editor: walls, floors and ceilings of a shuttle's map can be erased again (an erase put the hull wall back).
+- Map editor: R or the Turn button turns a copy before it is pasted.
+- The station has an outer skin: floors and walls show their underside from below, the top ceilings a roof (the editor's Hull switch).
+- Map editor: a shuttle map opened alone joins its walls (a diagonal corner on the map's edge stopped the smoothing).
+- A duct joined to a plumbing machine runs on under it; holding a plumbing constructor, duct stack or plunger marks free inputs (red) and outputs (blue) with arrows.
+- The held-item hint strip shows Shift+Wheel to turn the RPD's next pipe while its ghost is on the floor.
+- Ghosts, the AI, the blob overmind and camera consoles see through the far third-person camera; the dev All four button turns it on too.
+
+### Fixed
+
+- A shot's hit flash on a body is drawn where the beam struck it, not off to the side of the arm or leg it hit.
+- Smart fridge: clicking an item takes one, a right click takes them all, in both the list and the grid.
+- Food with nothing in it, such as a strange plant that rolled no chemicals, no longer shows the Z Eat hint.
+- Ripe tower caps are harvested into logs again; the click did nothing before.
+- The plant analyzer shows mushrooms (tower caps and other fungi) grown instead of an ERROR icon.
+- Z with the eat-in-hand setting eats an apple again; only an apple with a worm in it pulls the worm out.
+- On multi-level maps the stars no longer light rooms under a roof: MetaStation Tall's maintenance is dark again.
+- Pulled things follow their puller's own path a tile behind, for every viewer, and settle on their tile when he stops.
+- A thing pushed and then pulled no longer crawls far behind or rides ahead of its puller; it settles on its tile after a second, smoothly.
+- The first push of a crate or locker is smooth: it no longer stands still and then jumps ahead.
+- The click that moves a pulled thing now glides it onto the tile instead of leaving it short or jumping.
+- A rider and his seat (wheelchair, chair, roller bed) move as one, in his own view too.
+- A hydroponics tray's plant and a bed's sheet move with the tray or bed when it is dragged.
+- Wind no longer shows crates and lockers blown into each other: they move by whole tiles.
+- Crafted structures (an aquarium, a chair) stand on the tile you aim at, never on the tile you stand on.
+- Speech shows over speakers again, vending machine slogans included, sized as in tg and in tg's own fonts.
+- The third-person camera passes through vines and curtains instead of stopping at them like a wall.
+- The stat panel no longer opens at join for players whose older save had it on; F7 or its button opens it.
+- Aiming at a machine no longer picks the pipe, cable or blood pool on the floor under it.
+- Alien resin floor that grows during a round no longer covers the items on it or shifts with the view direction.
+- Two puddles or stains on the same floor tile no longer flicker through each other.
+- Smashed bottles and glasses now look broken instead of keeping the whole bottle's sprite.
+- Rolling a rollie and adding ingredients to custom food (sandwiches, bowls, pizzas and the rest) did nothing.
+
+### Changed
+- Classic TG keys: tg's admin keys are on Shift with their F key (Shift+F3 admin say and so on); the plain F keys are the game's own again.
+- The game keeps the logs of its last 30 runs instead of 5, so the launcher's Logs tab can show them by day.
+- Guidebook: the wiki's guides download with their text, so search finds any of them at once; pictures per guide; a button deletes the wiki.
+
+- Names no longer float over other characters' heads, as in tg; admins can turn them on in the dev menu.
+- The stat panel starts closed; open it with F7 and it stays as you left it.
+- In cursor mode (Tab, the inventory, an open window) a click on the world clicks what is under the pointer.
+- The wires window names each wire in its own colour, has the Attach button for a signaler and fits its rows without resizing.
+- Machine windows take the interface theme's frame, button and hover colours, as Settings does.
+- In the SS14 faithful keys Space holds the throw mode until a click again, as before 1.24.0.
+- The Die of Fate works: roll it for one of twenty fates, from dust or a monkey's body to a free gun, a dice servant or becoming the wizard.
+- The cheese spellbook, Lesser Heal, the honk and flying staves, the party and safety wands and the paper robe's stickmen work.
+- The veil renders open rends that pour out cows, clowns or a tear in reality, and the cube ruin's wish granter grants its wish.
+- The wizard's MODsuit runs on its wearer's sanity through its soul shard core, and hosts can call a midround wizard from the ghosts.
+- Settings > Controls binds tg's other keys (targeting, emotes, robot and admin keys); alt-click an action button to bind it to a key.
 ### Changed
 
+- The smart fridge, the mop bucket and the janitorial cart have new models, and the cart carries real tools instead of box stand-ins.
 - The number keys now default to tg's bottom-bar slots, with hold-and-scroll to draw from the belt and backpack; servers can still choose the belt hotbar.
 - With an item in hand, the crosshair's prompt and the wheel no longer offer a generic left or right click on what you look at; tg's own lines and named actions such as loading a gun stay.
 

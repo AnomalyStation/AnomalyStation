@@ -62,6 +62,22 @@ public partial class client : datum
     // (rules 10.6: a proc-level static, its TgState field below)
     private static ref DmList is_localhost__localhost_addresses => ref TgState.Current.client__is_localhost__localhost_addresses;
 
+    // tg: code/modules/client/client_procs.dm:945
+    public virtual void add_verbs_from_config()
+    {
+        if (Dm.truthy(interviewee))
+            return;
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_see_own_notes))))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_self_notes)); // ASSIGN_GAME_VERB(src, /client, self_notes)
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_use_exp_tracking))))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_self_playtime)); // ASSIGN_GAME_VERB(src, /client, self_playtime)
+        if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_forbid_preferences_export))))
+        {
+            // tg: :953  ASSIGN_GAME_VERB(src, /client, export_preferences): the verb's body sends the savefile as a download (json_savefile.dm:90, ftp)
+            Dm.Deferred("code/modules/client/client_procs.dm:953", "add_verbs_from_config: the Export Preferences verb (the preferences file download, ftp)");
+        }
+    }
+
     //checks if a client is afk
     //3000 frames = 5 minutes
     // tg: code/modules/client/client_procs.dm:958  (M10x slice G6: the admin counts of the admin help)
@@ -161,9 +177,16 @@ public partial class client : datum
             persistent_client = Dm.@new<datum_persistent_client>(ckey);
         persistent_client.set_client(this);
 
-        // tg: :274-280  winset(src, null, list("browser-options" = "find,refresh")); stat_panel = new(src, "statbrowser") and
-        // its subscribe(src, PROC_REF(on_stat_panel_message)); tgui_panel = new(src, "browseroutput")
-        Dm.Deferred("code/modules/client/client_procs.dm:274", "client/New: the browser options, the stat panel, the tgui chat panel (the BYOND skin and tgui, M10+)");
+        // tg: :272  winset(src, null, list("browser-options" = "find,refresh")): BYOND's browser controls (the port's windows are its own)
+
+        // Instantiate stat panel
+        // tg: :275
+        stat_panel = Dm.@new<datum_tgui_window>(this, "statbrowser");
+        stat_panel.subscribe(this, nameof(on_stat_panel_message));
+
+        // Instantiate tgui panel
+        // tg: :279  tgui_panel = new(src, "browseroutput"): the tgui chat panel (the port's chat window, D366)
+        Dm.Deferred("code/modules/client/client_procs.dm:274", "client/New: the tgui chat panel (the port's chat window, D366)");
         tgui_say = Dm.@new<datum_tgui_say>(this, "tgui_say");
         // tg: :284  initialize_commandbar_spy(): the BYOND command bar's spy (the port has no command bar)
 
@@ -194,9 +217,11 @@ public partial class client : datum
         prefs.last_ip = address; //these are gonna be used for banning
         prefs.last_id = computer_id; //these are gonna be used for banning
 
-        // tg: :303-307  if(fexists(roundend_report_file())) ASSIGN_GAME_VERB(src, /client, show_previous_roundend_report);
-        // if(fexists("data/server_last_roundend_report.html")) ASSIGN_GAME_VERB(src, /client, show_servers_last_roundend_report)
-        Dm.Deferred("code/modules/client/client_procs.dm:303", "client/New: the verbs that show the last round-end reports (verbs and the round end, M10+)");
+        if (Dm.truthy(Dm.fexists(roundend_report_file())))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_show_previous_roundend_report)); // ASSIGN_GAME_VERB(src, /client, show_previous_roundend_report)
+
+        if (Dm.truthy(Dm.fexists("data/server_last_roundend_report.html")))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_show_servers_last_roundend_report)); // ASSIGN_GAME_VERB(src, /client, show_servers_last_roundend_report)
 
         string full_version = Dm.text("[].[]", byond_version, Dm.truthy(byond_build) ? (object)byond_build : "xxx");
         log_access(Dm.text("Login: [] from []-[] || BYOND v[]", key_name(this), Dm.truthy(address) ? address : "localhost", computer_id, full_version));
@@ -298,10 +323,15 @@ public partial class client : datum
             set_macros();
 
         // Initialize stat panel
-        // tg: :423-433  stat_panel.initialize(inline_html = file("html/statbrowser.html"), ...);
-        // addtimer(CALLBACK(src, PROC_REF(check_panel_loaded)), 30 SECONDS); INVOKE_ASYNC(src, PROC_REF(acquire_dpi));
-        // tgui_panel.initialize()
-        Dm.Deferred("code/modules/client/client_procs.dm:423", "client/New: the stat panel's initialization and its 30 s load check, the DPI query, the tgui chat panel (the BYOND skin and tgui, M10+)");
+        // tg: :423  the page (html/statbrowser.html, .js, .css) is the client's own stat panel window (DV44)
+        stat_panel.initialize();
+        _addtimer(Dm.@new<datum_callback>(this, nameof(check_panel_loaded)), 30 * SECONDS, file: "code/modules/client/client_procs.dm", line: 428);
+
+        // tg: :431  INVOKE_ASYNC(src, PROC_REF(acquire_dpi)): BYOND's window scale (the client scales its own windows)
+
+        // Initialize tgui panel
+        // tg: :434  tgui_panel.initialize(): the tgui chat panel (the port's chat window, D366)
+        Dm.Deferred("code/modules/client/client_procs.dm:423", "client/New: the tgui chat panel's initialization (the port's chat window, D366)");
         Waiting.Detach(tgui_say.initialize());
         // tg: :437
         Waiting.Detach(initialize_escape_menu());
@@ -420,8 +450,8 @@ public partial class client : datum
             if (!Dm.truthy(stealth_admin))
                 deadchat_broadcast(I18n.T(" has reconnected."), Dm.text("<b>[][]</b>", mob, mob.get_realname_string()), follow_target: mob, turf_target: get_turf(mob), message_type: DEADCHAT_LOGIN_LOGOUT, admin_only: Dm.truthy(announce_leave) ? FALSE : TRUE);
         }
-        // tg: :526  add_verbs_from_config()
-        Dm.Deferred("code/modules/client/client_procs.dm:526", "client/New: add_verbs_from_config (the verbs that the configuration enables, verbs, M10+)");
+        // tg: :516
+        add_verbs_from_config();
 
         // This needs to be before the client age from db is updated as it'll be updated by then.
         // tg: :529-536  the lastseen query and display_unread_notes(src, time_stamp): the host answers with the key's connection before this one
@@ -619,13 +649,8 @@ public partial class client : datum
     public virtual void update_special_keybinds(datum_preferences direct_prefs = null)
     {
         datum_preferences D = (prefs is var or__1 && Dm.truthy(or__1) ? or__1 : direct_prefs);
-        // DEVIATION(DV14): the preferences are not translated (M9: client/New's
-        // prefs is a deferred leaf), so D is null and tg would return here with no movement keys; until they are, the
-        // keybindings are tg's defaults, GLOB.default_hotkeys as init_keybindings builds them from the keybinding datums
-        // (_globalvars/lists/keybindings.dm:2-20), here only the four movement ones (datums/keybinding/movement.dm:5-31; the
-        // z-level keys bind no movement_keys entry).
-        // M10 slice F: the preferences exist, but their key_bindings stay empty (DV161: the port's client binds its own keys, so tg's
-        // deep_copy_list(GLOB.default_hotkeys) is not made); an empty list reads as these defaults.
+        // DEVIATION(DV14): a client without preferences or keybindings (a harness's) moves by tg's default movement hotkeys, the
+        // four movement entries of GLOB.default_hotkeys (datums/keybinding/movement.dm:5-31), where tg would return with no movement keys.
         DmList key_bindings = D != null && Dm.truthy(length(D.key_bindings)) ? D.key_bindings : Dm.list(
             Dm.kv("North", Dm.list("W", "North")),
             Dm.kv("South", Dm.list("S", "South")),
@@ -649,8 +674,8 @@ public partial class client : datum
                     movement_keys[key__1] = SOUTH;
                 else if (Dm.eq(sw__1, ADMIN_CHANNEL))
                 {
-                    // GAP(lead): tgui_say_create_open_command and winset (the UI seam) come with tgui say (M9).
-                    Dm.NotTranslated("code/modules/client/client_procs.dm:1052", "update_special_keybinds: the admin say channel macro (the admin tools, M10+)");
+                    // tg: :1053-1057  a BYOND skin macro on the key (winset "default-[REF(key)]") that opens tg's say modal in the admin
+                    // channel for a holder, and is emptied for anyone else. DEVIATION(DV1320): the port's client opens its own chat input.
                 }
             }
         }
@@ -681,6 +706,20 @@ public partial class client : datum
 
     /// compiles a full list of verbs and sends it to the browser
     ///Gives someone hearted status for OOC, from behavior commendations
+    ///Redirect proc that makes it easier to call the unlock achievement proc. Achievement type is the typepath to the award, user is the
+    ///mob getting the award, and value is an optional variable used for leaderboard value increments
+    // tg: code/modules/client/client_procs.dm:1113
+    public virtual object give_award(object achievement_type = null, mob user = null, object value = null, params object[] __extra)
+    {
+        persistent_client.achievements.unlock(achievement_type, user, value ?? 1, __extra);
+        return null;
+    }
+
+    ///Redirect proc that makes it easier to get the status of an achievement. Achievement type is the typepath to the award.
+    // tg: code/modules/client/client_procs.dm:1117
+    public virtual object get_award_status(object achievement_type = null)
+        => persistent_client.achievements.get_achievement_status(achievement_type);
+
     // tg: code/modules/client/client_procs.dm:1121  (gaps R5)
     public virtual void adjust_heart(float? duration = null)
     {
@@ -694,12 +733,67 @@ public partial class client : datum
         prefs.save_preferences();
     }
 
+    /// compiles a full list of verbs and sends it to the browser
     // tg: code/modules/client/client_procs.dm:1131
     public virtual void init_verbs()
     {
-        // tg: :1132-1150  if(IsAdminAdvancedProcCall()) return; the verbs of the client, its mob and the mob's contents, by
-        // category, into panel_tabs and the stat panel (stat_panel.send_message("init_verbs", ...))
-        Dm.Deferred("code/modules/client/client_procs.dm:1132", "init_verbs: the verb list of the stat panel (verbs and the stat panel, M10+)");
+        if (Dm.truthy(IsAdminAdvancedProcCall()))
+            return;
+        DmList verblist = Dm.list();
+        // verbs.Copy() + mob.verbs + each of mob.contents' verbs (BYOND's procpath vars: VerbPaths)
+        List<(datum Holder, string Path)> verbstoprocess = VerbPaths.OfClient(this);
+        panel_tabs.Cut(); // panel_tabs get reset in init_verbs on JS side anyway
+        foreach ((datum _, string verb_to_init) in verbstoprocess)
+        {
+            VerbPaths.Info procpath = VerbPaths.Of(verb_to_init);
+            if (procpath == null)
+                continue;
+            // a hidden verb has no category (VerbPaths)
+            if (!Dm.istext(procpath.Category))
+                continue;
+            Dm.combine(ref panel_tabs, procpath.Category);
+            verblist.Add(Dm.list(Dm.list(procpath.Category, procpath.Name)));
+        }
+        stat_panel.send_message("init_verbs", Dm.list(Dm.kv("panel_tabs", panel_tabs), Dm.kv("verblist", verblist)));
+        // tg: :1151-1161  the tgui chat panel's "verbs/init" (SSverbs.serialize_verb of each verb with metadata): the port's chat window
+        // has no verb list (the client has no tgui_panel)
+    }
+
+    // tg: code/modules/client/client_procs.dm:1164
+    public virtual void check_panel_loaded()
+    {
+        if (Dm.truthy(stat_panel.is_ready()))
+            return;
+        to_chat(this, span_userdanger(I18n.T("Statpanel failed to load, click <a href='byond://?src=[];reload_statbrowser=1'>here</a> to reload the panel ", REF(this))));
+    }
+
+    /**
+     * Handles incoming messages from the stat-panel TGUI.
+     */
+    // tg: code/modules/client/client_procs.dm:1201
+    public virtual object on_stat_panel_message(object type = null, object payload = null)
+    {
+        DmList data = payload as DmList;
+        switch (type)
+        {
+            case "Update-Verbs":
+                init_verbs();
+                break;
+            case "Remove-Tabs":
+                panel_tabs.Remove(data?["tab"]);
+                break;
+            case "Send-Tabs":
+                Dm.combine(ref panel_tabs, data?["tab"]);
+                break;
+            case "Reset-Tabs":
+                panel_tabs = Dm.list();
+                break;
+            case "Set-Tab":
+                stat_tab = data?["tab"];
+                SSstatpanels.immediate_send_stat_data(this);
+                break;
+        }
+        return null;
     }
 
     // tg: code/modules/client/client_procs.dm:1180

@@ -511,6 +511,55 @@ public partial class EntityLayer : Node3D
     /// shortcut: an attack image is the own one when the player clicked its target within <see cref="AimedHitSeconds"/> and it starts
     /// within a tile of the own mob (the wire does not name the attacker); a neighbour hitting the same target in that second loses theirs.
     /// </summary>
+    /// <summary>The type of the server's mark of a mob throwing up (the core's <c>ViewEffects.VomitStream</c>).</summary>
+    public const string VomitType = "/atom/movable/flick_visual/vomit";
+
+    /// <summary>The mouth's height as a share of the eye's (a human's mouth is about three sprite rows under its eyes).</summary>
+    public const float MouthShare = 0.9f;
+
+    /// <summary>DV1437: the own mob threw up: the first-person view bows over the floor.</summary>
+    public event Action OwnVomited;
+
+    // DV1437: the stream of the mob `host` throwing up, in the mark's colour: from its mouth forward and down. In first person the own
+    // stream starts just under the eye, along the view.
+    private void PourVomit(long host, ReplicaEntity mark)
+    {
+        if (host == 0 || !_entries.TryGetValue(host, out Entry h) || !h.HasPose)
+            return;
+        Color colour = new(0.64f, 0.66f, 0.23f);
+        if (_tables.TryGetAppearance(mark.State.Appearance, out AppearanceEntry look) && look.Rgba != 0xFFFFFFFF)
+            colour = new Color(((look.Rgba >> 24) & 0xFF) / 255f, ((look.Rgba >> 16) & 0xFF) / 255f, ((look.Rgba >> 8) & 0xFF) / 255f);
+        bool own = host == _ownId;
+        byte dir = h.Entity.State.Dir; // BYOND: north 1, south 2, east 4, west 8
+        var forward = new Vector3((TileSpace.WorldX(1) - TileSpace.WorldX(0)) * (((dir & 4) != 0 ? 1 : 0) - ((dir & 8) != 0 ? 1 : 0)), 0f,
+            (TileSpace.WorldZ(1) - TileSpace.WorldZ(0)) * (((dir & 1) != 0 ? 1 : 0) - ((dir & 2) != 0 ? 1 : 0)));
+        forward = forward.LengthSquared() > 0.0001f ? forward.Normalized() : Vector3.Forward;
+        // the mouth is just under the eye the first-person camera would have in this body (BodyEyes: by the picture's height, so a
+        // monkey, a dwarf or a large creature pours from its own head), lower when it lies
+        bool lying = PostureBits.IsLying(h.Entity.State.Posture);
+        float pictureTop = !lying && TryGetPictureTop(host, out float top) ? top : 0f;
+        int heightCut = _replica != null ? BodyEyes.HeightCut(_replica, h.Entity.State.Appearance) : 0;
+        float eye = BodyEyes.For(h.Entity.TypePath, pictureTop, true, heightCut) ?? CameraLayer.StandingEye;
+        if (lying)
+            eye = BodyEyes.Lying(eye);
+        Vector3 mouth = h.Node.GlobalPosition + Vector3.Up * (eye * MouthShare) + forward * Math.Min(0.18f, eye * 0.15f);
+        bool ownView = false;
+        if (own && _hideOwn && GetViewport()?.GetCamera3D() is Camera3D camera)
+        {
+            Vector3 ahead = -camera.GlobalBasis.Z;
+            ahead.Y = 0f;
+            if (ahead.LengthSquared() > 0.0001f)
+                forward = ahead.Normalized();
+            // the view bows to look steeply at the floor (CameraLayer.HeavePitchRadians), so a point ahead of the eye ends up above the
+            // view's middle; the stream starts almost straight under the eye, which is below the middle of the bowed view
+            mouth = camera.GlobalPosition + Vector3.Down * 0.4f + forward * 0.05f;
+            ownView = true;
+        }
+        Render.HitBurst.Stream(this, mouth, (ownView ? forward * 0.5f + Vector3.Down * 0.5f : forward * 0.75f + Vector3.Down * 0.25f).Normalized(), colour);
+        if (own && _hideOwn) // the first person only: a third-person camera stays where it is
+            OwnVomited?.Invoke();
+    }
+
     private bool IsOwnAttack(long target, Vector3 start, double now)
         => target != 0 && _aimedMelee.TryGetValue(target, out var clicked) && now - clicked.At <= AimedHitSeconds
             && _entries.TryGetValue(_ownId, out Entry own) && new Vector2(own.Node.Position.X - start.X, own.Node.Position.Z - start.Z).Length() < TileSpace.TileSize;
@@ -531,14 +580,15 @@ public partial class EntityLayer : Node3D
 
     /// <summary>
     /// M9 (DV160): the point over an entity's drawn picture where its runechat lines start (tg's maptext_height over the atom), and whether the
-    /// entity is drawn this frame; false for an entity the layer does not have.
+    /// entity is drawn this frame; a static thing the map draws (an anchored machine: a vending machine's slogans) is asked of the map; false for
+    /// an entity neither has.
     /// </summary>
     public bool TryGetChatPoint(long id, out Vector3 world, out bool shown)
     {
         world = default;
         shown = false;
         if (!_entries.TryGetValue(id, out Entry e) || e.Node == null || !e.Node.IsInsideTree())
-            return false;
+            return shown = MapHost?.TryChatPoint(id, out world) == true;
         float up = e.Entity.IsMob() ? TileSpace.EyeHeight + 0.45f : 0.85f;
         if (e.Billboard != null && e.Billboard.Visible && e.Billboard.Raster != null)
             up = e.Billboard.Position.Y + (float)e.Billboard.Rect.Top + 0.1f;
@@ -808,8 +858,16 @@ public partial class EntityLayer : Node3D
         }
         if (e.InModel)
         {
-            appearance = _insetLooks.WithoutIcon(appearance);
+            appearance = e.InTank ? _insetLooks.Blank(appearance) : _insetLooks.WithoutIcon(appearance);
             tables = _insetLooks;
+            if (e.InTank && _insets.TryGetValue(e.Entity.VisHost, out List<Entry> tank))
+            {
+                foreach (Entry inset in tank)
+                {
+                    if (Inset(inset, appearance, out TableRef withInset))
+                        appearance = withInset;
+                }
+            }
         }
         bool lying = PostureBits.IsLying(pose.Posture);
         // The type's own look (WorldLooks, the dev menu's world things): standing or flat, its size, its move. A thing of the floor's layers lies flat
@@ -818,6 +876,13 @@ public partial class EntityLayer : Node3D
         float flatLift = FloorLayers.TunedLift;
         bool liesFlat = !e.IsVisual && !e.OnSlot && (look.Mode == WorldLookMode.Floor || look.Mode == WorldLookMode.Auto && !e.Entity.IsMob()
             && _tables.TryGetAppearance(own, out AppearanceEntry layers) && FloorLayers.TryLift(layers.Plane, layers.Layer, e.Entity.TypePath, out flatLift));
+        // DEVIATION(DV1082): a dead basic mob lies on its side when its pose says so (PoseSource.DrawnPosture: taller than wide); its picture is turned by the posture's angle here
+        TableRef turned = BasicMobLying.TurnedLook(_insetLooks, tables, appearance, e.Entity.TypePath, pose.Posture, e.Entity.IsMob() && !liesFlat);
+        if (turned != appearance)
+        {
+            appearance = turned;
+            tables = _insetLooks;
+        }
         byte dir;
         // A lying mob is drawn like a standing one from the side it is seen from (its facing is the way it crawls, or the side it lies on).
         // The replicated yaw is the player's look: a body on the floor keeps the way it fell (LyingFacing). A conscious one lies face down (its back
@@ -906,7 +971,12 @@ public partial class EntityLayer : Node3D
         // D329: an item lies at its own point on the tile (put down anywhere, landed from a throw): its depth is its own, not its tile centre's
         // (pushed back along the eye's ray to the centre's depth, an item nearer than the centre sank into the floor or the table)
         bool looseItem = !e.IsVisual && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath);
-        e.Billboard.SetDepthRank(e.IsVisual ? DepthRank.Of(float.PositiveInfinity, e.Entity.Id) : DepthRank.Of(_tables.TryGetAppearance(own, out AppearanceEntry layered) ? layered.Layer : 0f, e.Entity.Id), !onMob && !looseItem);
+        // A flat thing is ordered by its height over the floor (flatLift), as the batch's floor decals are: the rank's pull toward the eye would lift
+        // it over the items and mobs on its tile (a floor-plane layer such as the alien weeds' ranks highest of all), by an amount that changes with the view
+        if (liesFlat)
+            e.Billboard.SetDepthRank(0f, false);
+        else
+            e.Billboard.SetDepthRank(e.IsVisual ? DepthRank.Of(float.PositiveInfinity, e.Entity.Id) : DepthRank.Of(_tables.TryGetAppearance(own, out AppearanceEntry layered) ? layered.Layer : 0f, e.Entity.Id), !onMob && !looseItem);
         // the owner (2026-11-20): a lying body faces the eye as an item does, tilted back about its lowest pixels; a standing one turns about the vertical
         e.Billboard.FacesEye = looseItem || lying && e.Entity.IsMob() && !e.IsVisual && e.Mount == null; // DV890: a carried body stands in its carrier's plane
         e.DrawnDir = dir;
@@ -962,7 +1032,7 @@ public partial class EntityLayer : Node3D
         }
         e.Billboard.ShiftAcross(across);
         if (liesFlat)
-            ground.Y = flatLift;
+            ground.Y = flatLift + FloorLayers.Tie(e.Entity.Id, e.Entity.TypePath);
         ground += new Vector3(look.X, look.Y, -look.Z);
         // protocol version 34: an impact a shot left stands with its picture's middle at the shot's height there
         if (e.Entity.Shot is ShotState impact && !e.OnSlot)
@@ -997,7 +1067,7 @@ public partial class EntityLayer : Node3D
         }
         ApplyThrow(e, picture, lying, now);
         ApplyLunge(e, picture, lying, scale, now);
-        if (!pointArrow)
+        if (!pointArrow && !e.InTank) // (the tank's picture has each helper's chain drawn into it already)
             ApplyAnimation(e, picture, lying, item, scale, hasRoot ? root : null);
         ApplyHit(e, now);
         UpdateParticles(e, tables, appearance, ground + new Vector3(0, (float)(e.Billboard.Rect.Bottom + e.Billboard.Rect.Top) / 2f, 0));
@@ -1177,18 +1247,29 @@ public partial class EntityLayer : Node3D
 
     // DV921: the cryo occupant visual of a cell drawn as a model is a billboard of its own at the model's occupant point, at the mob scale: tg's
     // 22-pixel lift onto the sprite's floor is the point's height, and its chain's bob (22 <-> 24 while the cell is on) lifts it from there.
-    private bool UpdateOccupant(Entry e, Vector3 feet, Vector3 eye, double now)
+    // DV1440: an aquarium drawn as a model: its fish and props are tg's picture of the tank's inside (the helpers drawn into one picture, each where its chain
+    // swims it now, Inset), shown by its first helper standing at the tank's point and turned to the eye; the others draw nothing.
+    private bool UpdateOccupant(Entry e, Vector3 feet, float scale, Vector3 eye, double now)
     {
         if (_hideOwn && new Vector2(eye.X - feet.X, eye.Z - feet.Z).Length() < OccupantEyeClearance)
+            return false;
+        e.InTank = IsPath(e.Entity.TypePath, AquariumVisualType);
+        if (e.InTank && (!_insets.TryGetValue(e.Entity.VisHost, out List<Entry> tank) || tank.Min(i => i.Entity.Id) != e.Entity.Id))
             return false;
         EntityState state = e.Entity.State;
         e.Node.Position = feet;
         e.Node.Rotation = Vector3.Zero;
         e.VisualFlat = false;
-        e.VisualScale = WorldScale.MobScale;
+        e.VisualScale = scale;
+        e.HostTrim = e.InTank ? 0 : null; // the tank's picture stands on its frame's bottom row, as tg's sprite on the tank's, not on its lowest drawn pixel
         e.InModel = true;
         if (!UpdateVisual(e, new RenderPose(state.X, state.Y, state.Z, state.Dir, 0, 0), feet, now, false, 0, 0))
             return false;
+        if (e.InTank)
+        {
+            e.Billboard.Position = Vector3.Zero;
+            return true;
+        }
         double bob = 0;
         if (e.Entity.Animation != null && _tables.TryGetAppearance(state.Appearance, out AppearanceEntry root)
             && AnimationPlayback.TryEvaluate(e.Entity.Animation, _renderTick, Anomaly.Core.Motion.MotionMath.TicksPerSecond, AnimatedBase.Of(root), out AnimatedLook moved, 255))
@@ -1268,9 +1349,10 @@ public partial class EntityLayer : Node3D
             long host = v.VisHost;
             if (IsVisualHelper(v.TypePath))
             {
-                // drawn into its host's picture (FindInsets); a host drawn as a model has no picture: the cryo cell's patient stands at its model's point
-                e.Node.Visible = host != 0 && map != null && !_entries.ContainsKey(host) && map.TryOccupantPoint(host, out Vector3 feet)
-                    && UpdateOccupant(e, feet, eye, now);
+                // drawn into its host's picture (FindInsets); a host drawn as a model has no picture: the cryo cell's patient stands at its model's point,
+                // an aquarium's fish and props are drawn together in its tank (UpdateOccupant)
+                e.Node.Visible = host != 0 && map != null && !_entries.ContainsKey(host) && map.TryOccupantPoint(host, out Vector3 feet, out float scale)
+                    && UpdateOccupant(e, feet, scale, eye, now);
                 continue;
             }
             // DV900: in the echolocation's view tg's colour matrix turns every private image on the game planes black (the view draws
@@ -1319,6 +1401,17 @@ public partial class EntityLayer : Node3D
                         e.Billboard.Position -= new Vector3(0f, Math.Min(over, look.PixelZ * m), 0f);
                 }
                 e.Node.Visible = drawn;
+                continue;
+            }
+            // DV1437: the mark of a mob throwing up is no picture: a stream pours from the mob's mouth once
+            if (v.TypePath == VomitType)
+            {
+                e.Node.Visible = false;
+                if (!e.Poured)
+                {
+                    e.Poured = true;
+                    PourVomit(host, v);
+                }
                 continue;
             }
             // A thing a model draws with this overlay as a variant of it (a button's success light): the model shows it, not a picture of its own.
@@ -2128,7 +2221,7 @@ public partial class EntityLayer : Node3D
         }
         if (e.Entity.State.Flight.IsNone) // DV416: a free motion's arc is the server's own (in the pose); D127's drawn arc only without one
             e.Billboard.Position += new Vector3(0, (float)ThrowVisual.Height(age), 0);
-        if (lying || quad == null)
+        if (lying || quad == null || !ThrowVisual.Spins(e.Entity.TypePath))
             return;
         _spinShader ??= GD.Load<Shader>("res://shaders/picture_billboard_spin.gdshader");
         e.SpinMaterial ??= new ShaderMaterial { Shader = _spinShader };
@@ -2513,8 +2606,8 @@ public partial class EntityLayer : Node3D
         e.Node.AddChild(e.Label);
     }
 
-    /// <summary>The other mobs' names over their heads (the options' "Names over other players' heads"; the owner, 2026-10-09).</summary>
-    public bool PlayerNames { get; set; } = true;
+    /// <summary>D443: the other mobs' names over their heads, the dev menu's admin view (tg draws no names over heads).</summary>
+    public bool PlayerNames { get; set; }
 
     /// <summary>
     /// The third-person view's line of sight (FovMask; null in the other views): a thing whose tile (x, y, z) is out of the own mob's
@@ -2640,6 +2733,7 @@ public partial class EntityLayer : Node3D
         public WalkSway Walk;
         public bool MeleeVisual;
         public double MeleeStart = -1;
+        public bool Poured; // DV1437: this vomit mark's stream has started
         public Vector3 AimOffset;
         public Vector3? PointSpot; // DV232: the arrow's aimed point (from the followed thing when PointFollow is set)
         public long PointFollow;
@@ -2691,6 +2785,7 @@ public partial class EntityLayer : Node3D
         public float VisualScale = 1f; // its host's scale (VisualAnchor)
         public int? HostTrim; // a data HUD image: its mob's dropped rows (Billboard.BottomTrim), so it keeps its rows in the mob's cell
         public bool InModel; // a visual helper drawn on its own in its host's model (UpdateOccupant), without its own icon
+        public bool InTank; // an aquarium's first helper drawn in its tank's model: the picture of every helper in it (UpdateOccupant)
         public long AbsorbedBy; // the static thing whose model draws this visual as its overlay (MapRenderer.TryAbsorbVisual), else 0
         public bool VisualFlat; // on a wall decal's face, not turned to the viewer
         public float EyeFade = 1f; // DV46: a particle effect's alpha near the own eye (NearEyeFade)

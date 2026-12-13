@@ -124,6 +124,16 @@ public static class DevCommands
     /// <c>revive</c>: tg's admin rejuvenate, <c>revive(ADMIN_HEAL_ALL)</c> (admin/verbs/debug.dm:475: the heal of everything
     /// and the getting up at once), with godmode lifted around it (<see cref="WithoutGodmode"/>).
     /// </summary>
+    /// <summary><c>vomit WHO</c>: tg's <c>vomit()</c> with <c>MOB_VOMIT_FORCE</c>, so an empty stomach throws up too.</summary>
+    public static string Vomit(mob_living target)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        if (target is not mob_living_carbon carbon)
+            return Inv($"{Label(target)} is no carbon: it cannot throw up");
+        Waiting.Detach(carbon.vomit(vomit_flags: Dm.num(Dm.bitor(MOB_VOMIT_MESSAGE, MOB_VOMIT_FORCE))));
+        return Inv($"{Label(target)}: vomit()");
+    }
+
     public static string Revive(mob_living target)
     {
         ArgumentNullException.ThrowIfNull(target);
@@ -787,6 +797,26 @@ public static class DevCommands
     }
 
     /// <summary>
+    /// <c>quirk WHO TYPE</c> is tg's admin "Add/Remove Quirks" (human.dm:774) with the quirk picked: a quirk WHO has is removed
+    /// (<c>remove_quirk</c>), any other added (<c>add_quirk</c>, with WHO's client as its source, so a quirk that reads the character's
+    /// preferences reads them).
+    /// </summary>
+    public static string Quirk(mob_living target, string typePath)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        Type type = DmTypes.FromPath(typePath);
+        if (type == null || !typeof(datum_quirk).IsAssignableFrom(type))
+            return Inv($"quirk: {typePath} is no /datum/quirk type of tg's");
+        if (Dm.truthy(target.has_quirk(type)))
+        {
+            target.remove_quirk(type);
+            return Inv($"{Label(target)}: {typePath} removed");
+        }
+        Waiting.Detach(target.add_quirk(type)); // an item quirk's give may sleep (the item's equip): the quirk is held before that
+        return Inv($"{Label(target)}: {typePath} {(Dm.truthy(target.has_quirk(type)) ? "added" : "refused by tg")}");
+    }
+
+    /// <summary>
     /// Silicons SI2 (D326): <c>robotize WHO</c> is tg's admin "Make Cyborg" (admin/verbs/debug.dm:16): a silicon is refused ("They are already a
     /// cyborg."), anyone else is turned into a cyborg by <c>Robotize</c> (INVOKE_ASYNC), who then picks a model with the module button.
     /// </summary>
@@ -1438,7 +1468,7 @@ public static class DevCommands
         return $"the emergency shuttle's times are {seconds} s";
     }
 
-    /// <summary><c>god</c>: fly, noclip and godmode on together; all three off when all three are on.</summary>
+    /// <summary><c>god</c>: fly, noclip, godmode and the far camera on together; all four off when all four are on.</summary>
     /// <summary>
     /// <c>up WHO</c> / <c>down WHO</c>: tg's Move Upwards and Move Downwards keys (keybinding/movement.dm zlevel_upwards: <c>mob.up()</c>, <c>down()</c>), which a flying
     /// mob (the dev fly) or one on a ladder uses to change level (the owner, 2026-11-10: fly from one level to another). With noclip (incorporeal) it passes the
@@ -1465,14 +1495,17 @@ public static class DevCommands
         bool fly = HAS_TRAIT_FROM(target, TRAIT_MOVE_FLYING, ADMIN_TRAIT);
         bool noclip = Dm.eq(target.incorporeal_move, INCORPOREAL_MOVE_BASIC);
         bool god = HAS_TRAIT_FROM(target, TRAIT_GODMODE, ADMIN_TRAIT);
-        bool off = fly && noclip && god;
+        bool far = HAS_TRAIT(target, TRAIT_DEV_FAR_CAMERA);
+        bool off = fly && noclip && god && far;
         if (fly == off)
             Fly(target);
         if (noclip == off)
             NoClip(target);
         if (god == off)
             GodMode(target);
-        return Inv($"{Label(target)}: god {(off ? "off (fly, noclip and godmode off)" : "on (fly, noclip and godmode on)")}");
+        if (far == off)
+            FarCamera(target);
+        return Inv($"{Label(target)}: god {(off ? "off (fly, noclip, godmode and far camera off)" : "on (fly, noclip, godmode and far camera on)")}");
     }
 
     /// <summary>
@@ -2230,7 +2263,7 @@ public static class DevCommands
             args.Add(ADMIN_TRAIT);
         else if (number.HasValue && firstParam is "duration" or "set_duration")
             args.Add(number.Value * SECONDS);
-        else if (number.HasValue && firstParam == "new_stacks")
+        else if (number.HasValue && firstParam is "new_stacks" or "drunk_value") // a drunk's N is its drunk value
             args.Add(number.Value);
         string ignored = number.HasValue && args.Count == 0 ? Inv($" (it takes no duration or stacks: {number.Value:0.##} ignored)") : string.Empty;
         // tg: code/datums/status_effects/_status_effect_helpers.dm:13 apply_status_effect(new_effect, ...)

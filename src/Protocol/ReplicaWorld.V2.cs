@@ -461,6 +461,7 @@ public sealed partial class ReplicaWorld
             if (block.GamePlaneChanged && !block.GamePlane.IsNone && !TryGetAppearance(block.GamePlane, out _))
                 throw Bad("the game plane names an appearance outside its table");
             GamePlane = block.GamePlaneChanged ? block.GamePlane : TableRef.None;
+            GamePlaneAnimation = block.GamePlaneChanged ? block.GamePlaneAnimation : null; // version 110
         }
         if (block.VisionChanged || isSnapshot) // version 31: a Snapshot's block names the vision or the mob sees as a person does
             OwnVision = block.VisionChanged ? block.Vision : VisionState.Normal;
@@ -595,7 +596,8 @@ public sealed partial class ReplicaWorld
             {
                 EntityState s = e.State;
                 // DV892: a mob riding a mob (its mount, version 103) moves with its mount, whose capsule stands for both
-                if (!s.HasPos || s.Id == exclude || s.Z != z || PostureBits.IsLying(s.Posture) || s.Mount != 0)
+                if (!s.HasPos || s.Id == exclude || s.Z != z || PostureBits.IsLying(s.Posture)
+                    || PostureBits.IsBuckled(s.Posture) && _world.TryGet(s.Mount, out ReplicaEntity mount) && mount.TypePath?.StartsWith("/mob", StringComparison.Ordinal) == true)
                     continue;
                 int px = s.PosX, py = s.PosY;
                 if (_frameTick != long.MinValue && _world.TramTrips.Count > 0)

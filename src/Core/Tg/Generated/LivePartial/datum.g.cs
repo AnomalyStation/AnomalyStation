@@ -91,15 +91,6 @@ public partial class datum_controller_subsystem_shuttle
 // tg: code/controllers/subsystem/tts.dm:5
 public partial class datum_controller_subsystem_tts
 {
-    // tg: code/controllers/subsystem/tts.dm:63
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Speech
-    [DmGeneratedStub]
-    public override object stat_entry(object msg = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/tts.dm:63", "stat_entry: the MC tab's line (the admin tools) (M10+)");
-        return default;
-    }
-
     // tg: code/controllers/subsystem/tts.dm:72
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Speech
     [DmGeneratedStub]
@@ -125,19 +116,6 @@ public partial class datum_controller_subsystem_tts
     {
         Dm.Deferred("code/controllers/subsystem/tts.dm:247", "fire: polls the HTTP requests and plays the audio: none (DV262), the subsystem has SS_NO_FIRE; its radio half is play_queued_radio (M10+)");
         return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/controllers/subsystem/verbs.dm:2
-public partial class datum_controller_subsystem_verbs
-{
-    // tg: code/controllers/subsystem/verbs.dm:77
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Silicons
-    [DmGeneratedStub]
-    public virtual object serialize_verb(procpath verb_path = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/verbs.dm:77", "serialize_verb: the tgui panel's entry of a verb (the port's stat panel is the replicated command verb list, ClientSeam.Verbs.cs) (M10+)");
-        return default;
     }
 }
 
@@ -272,30 +250,6 @@ public partial class datum_team_cult
     }
 }
 
-// tg: code/modules/jobs/job_types/bartender.dm:2
-public partial class datum_job_bartender
-{
-    // tg: code/modules/jobs/job_types/bartender.dm:38
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override void award_service(client winner = null, object award = null)
-    {
-        Dm.Deferred("code/modules/jobs/job_types/bartender.dm:38", "award_service: the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1) (M10+)");
-    }
-}
-
-// tg: code/modules/jobs/job_types/cook.dm:2
-public partial class datum_job_cook
-{
-    // tg: code/modules/jobs/job_types/cook.dm:56
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override void award_service(client winner = null, object award = null)
-    {
-        Dm.Deferred("code/modules/jobs/job_types/cook.dm:56", "award_service: the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1) (M10+)");
-    }
-}
-
 // tg: code/modules/events/space_vines/vine_controller.dm:15
 public partial class datum_spacevine_controller
 {
@@ -405,36 +359,6 @@ public partial class datum_parsed_map
     public virtual object check_for_errors()
     {
         Dm.Deferred("code/modules/mapping/verify.dm:66", "check_for_errors: the map verification report of the admin map loader (code/modules/mapping/verify.dm) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/photography/_pictures.dm:2
-public partial class datum_picture
-{
-    // tg: code/modules/photography/_pictures.dm:172
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void log_to_file()
-    {
-        Dm.Deferred("code/modules/photography/_pictures.dm:172", "log_to_file: the pictures' log on the disk (the picture has no image) (M10+)");
-    }
-
-    // tg: code/modules/photography/_pictures.dm:70
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object serialize_list(DmList options = null, DmList semvers = null)
-    {
-        Dm.Deferred("code/modules/photography/_pictures.dm:70", "serialize_list: the pictures kept between rounds (persistence, M10+) (M10+)");
-        return default;
-    }
-
-    // tg: code/modules/photography/_pictures.dm:85
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object deserialize_list(object json = null, DmList options = null)
-    {
-        Dm.Deferred("code/modules/photography/_pictures.dm:85", "deserialize_list: the pictures kept between rounds (persistence, M10+) (M10+)");
         return default;
     }
 }

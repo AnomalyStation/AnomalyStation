@@ -781,7 +781,17 @@ public static class TguiRender
                 s.SetBorderWidthAll(2);
                 s.BorderColor = TguiTheme.Named(node.StrokeColor) ?? TguiTheme.Hex(node.StrokeColor);
             }
-        Style(button, normal, hover, pressed, text, transparent ? TguiTheme.Text : text);
+        // DV740: an interface theme frames a plain button as its Settings menu does, the accent under the pointer
+        Color hoverText = transparent ? TguiTheme.Text : text;
+        if (TguiTheme.Current.ButtonRim is Color rim && TguiTheme.Current.ButtonHover is Color accent && !transparent && gradient == null && !node.Circular && node.StrokeColor == null && !node.Disabled)
+        {
+            foreach (StyleBoxFlat s in new[] { normal, hover, pressed })
+                s.SetBorderWidthAll(1);
+            normal.BorderColor = rim;
+            hover.BorderColor = pressed.BorderColor = accent;
+            hoverText = accent;
+        }
+        Style(button, normal, hover, pressed, text, hoverText);
         if (gradient != null) // tgui's style.background linear-gradient, left to right, under the button's own box
         {
             var offsets = new float[gradient.Length];
@@ -847,17 +857,7 @@ public static class TguiRender
         if (node.Fluid) button.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         if (node.OnClick != null && !node.Disabled)
             button.Pressed += node.OnClick;
-        if (node.OnClickWith != null && !node.Disabled)
-        {
-            // gaps package G1 (the loot panel): the click reads the keys held, a right click is its own
-            Action<UiClick> clicked = node.OnClickWith;
-            button.Pressed += () => clicked(new UiClick(Godot.Input.IsPhysicalKeyPressed(Key.Alt), Godot.Input.IsPhysicalKeyPressed(Key.Ctrl), Godot.Input.IsPhysicalKeyPressed(Key.Shift), false));
-            button.GuiInput += e =>
-            {
-                if (e is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true })
-                    clicked(new UiClick(false, false, false, true));
-            };
-        }
+        WireClickWith(button, node);
         if (node.OnDoubleClick != null && !node.Disabled)
         {
             Action twice = node.OnDoubleClick;
@@ -910,6 +910,20 @@ public static class TguiRender
         return area;
     }
 
+    // The click that reads the keys held (the loot panel, the smart fridge's rows); a right click is its own
+    private static void WireClickWith(Button button, UiNode node)
+    {
+        if (node.OnClickWith == null || node.Disabled)
+            return;
+        Action<UiClick> clicked = node.OnClickWith;
+        button.Pressed += () => clicked(new UiClick(Godot.Input.IsPhysicalKeyPressed(Key.Alt), Godot.Input.IsPhysicalKeyPressed(Key.Ctrl), Godot.Input.IsPhysicalKeyPressed(Key.Shift), false));
+        button.GuiInput += e =>
+        {
+            if (e is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true })
+                clicked(new UiClick(false, false, false, true));
+        };
+    }
+
     private static Control ImageButton(UiNode node, TguiRenderEnv env)
     {
         if (node.ButtonsAlt != null && !node.Fluid)
@@ -950,6 +964,7 @@ public static class TguiRender
         button.AddChild(inside);
         if (node.OnClick != null && !node.Disabled)
             button.Pressed += node.OnClick;
+        WireClickWith(button, node);
         row.AddChild(button);
         if (node.Buttons != null)
         {
@@ -1005,6 +1020,7 @@ public static class TguiRender
         button.AddChild(column);
         if (node.OnClick != null && !node.Disabled)
             button.Pressed += node.OnClick;
+        WireClickWith(button, node);
         if (node.Buttons != null)
         {
             Control sideButtons = Build(node.Buttons, env, false);

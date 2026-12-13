@@ -39,13 +39,38 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 222 | 191 | 0 | 0 | 5 | 418 |
-| `live-partial.txt` rows | 0 | 155 | 29 | 0 | 0 | 0 | 184 |
-| `not-translated.md` rows | 6 | 383 | 180 | 0 | 366 | 0 | 935 |
-| inert types of PORT-CHECKLIST rows, D356's items | 0 | 7 | 1 | 0 | 0 | 0 | 8 |
-| All | 6 | 767 | 401 | 0 | 366 | 5 | 1545 |
+| `Dm.Deferred` sites | 0 | 92 | 221 | 0 | 0 | 5 | 318 |
+| `live-partial.txt` rows | 0 | 85 | 28 | 0 | 0 | 0 | 113 |
+| `not-translated.md` rows | 2 | 284 | 216 | 0 | 199 | 0 | 701 |
+| inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
+| All | 2 | 466 | 466 | 0 | 199 | 5 | 1138 |
 
-Counted after LO1 to LO29 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+| `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
+| `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
+| `not-translated.md` rows | 2 | 311 | 215 | 0 | 219 | 0 | 747 |
+| inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
+| All | 2 | 535 | 465 | 0 | 219 | 5 | 1226 |
+
+| `Dm.Deferred` sites | 0 | 177 | 220 | 0 | 0 | 5 | 402 |
+| `live-partial.txt` rows | 0 | 95 | 29 | 0 | 0 | 0 | 124 |
+| `not-translated.md` rows | 3 | 356 | 211 | 1 | 254 | 0 | 825 |
+| inert types of PORT-CHECKLIST rows, D356's items | 0 | 7 | 1 | 0 | 0 | 0 | 8 |
+| All | 3 | 635 | 461 | 1 | 254 | 5 | 1359 |
+
+| `Dm.Deferred` sites | 3 | 175 | 220 | 0 | 0 | 5 | 403 |
+
+| `Dm.Deferred` sites | 0 | 175 | 220 | 0 | 0 | 5 | 400 |
+| `live-partial.txt` rows | 0 | 97 | 29 | 0 | 0 | 0 | 126 |
+| `not-translated.md` rows | 3 | 366 | 215 | 0 | 254 | 0 | 838 |
+| inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
+| All | 3 | 643 | 465 | 0 | 254 | 5 | 1370 |
+
+Counted after LO1 to LO29 (section 8), then recounted on 2026-12-09 against main after the campaigns that landed beside
+this one: the admin and debug tools (D362, AD1 to AD13), off-station (D367, OS0 to OS6), the wizard, the blob and the dwarf. 291
+items are gone (their sites, live-partial rows or register rows were translated or removed); 158 deferrals those campaigns and
+group 1's own packages left are added, classed by the milestone their register row names (76 C, 42 B for group 2, 7 for
+group 3, 15 for group 4, 18 SITE). Before the recount: A 6, B 767, C 401, SITE 366, X 5, 1,545 in all.
+LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
 even when it names several sites; a live-partial row is one proc. The A items left are in LO30 (LO21 and LO22 moved to
 group 2 by D359, section 4).
@@ -86,6 +111,9 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO27 | The sleeper (D359, revising D216) (**done**, section 8) | 3 | 3 h | yes |
 | LO28 | First-person design pieces: the psyker's echolocation, the riding minigame, Climb in's two steps, drags onto oneself (**done**, section 8) | 4 | 4 h | no |
 | LO29 | The library archive, the MIDI instruments' sound, the wanted poster's picture (**done**, section 8) | 3 | 3 h | yes |
+| LO30 | The fat sucker and the animal blood types (**done**, section 8) | 2 | 3 h | yes |
+| A1 | The sweep of the wizard and the blob (group 4) (**done**, section 8) | 13 | 31 h | yes |
+| A2 | The plan of group 3 | 3 | 0.5 d | yes |
 
 About 101 hours in all. LO26 to LO29 are the pieces the owner had deferred, allowed by D359; LO28 and LO29 each wait for an
 owner design choice, proposed in their entries.
@@ -489,11 +517,61 @@ Each needs an owner design choice for first person; the proposed answers:
 - **Sites and rows**:
   - not-translated.md rows (3): section 159: instrument_data/hardcoded.dm (the mid instruments), items.dm:131, :159, :190 (the MIDI instruments' sound (DV391; allowed by D359; a design choice)); section 198: effects/wanted_poster.dm:71 (DV498) (the wanted poster's picture size (DV498; allowed by D359)); section 204: library/random_books.dm:71-90 (the library archive without tg's SQL table (D332, D356 (3); allowed by D359; a storage choice))
 
+
+### LO30. The fat sucker and the animal blood types
+
+Two pieces found unassigned by LO23 (the fat sucker's emag, recounted in not-translated s134) and LO25 (the blood types the
+init skips), ported in two parts.
+
+- **The animal blood types** (`blood_types.dm:251-258`, `_globalvars/lists/mobs.dm:72`): `init_blood_types` took only the
+  written blood types (`typesof_written`), so the generated-only `/datum/blood_type/animal` and
+  `/datum/blood_type/universal/vampire` were never registered and every animal's `get_bloodtype` (`blood.dm:529`) was null: it
+  bled no blood and left no blood DNA. Both become written types and are registered as tg does.
+- **The fat sucker, whole** (`game/machinery/fat_sucker.dm`, the type inert until now): the machine and its occupant, the
+  nutrition it drains into its meat, the fat facts, its emag (`fat_sucker.dm:204`: it starts at 100 nutrition and drains to 0), its
+  icon states and overlays and its sounds (D142).
+- **Tests**: an animal bleeds with its type (Y-, "Animal DNA"); a mob in the fat sucker loses nutrition into meat; the emagged
+  fat sucker's effect; the lifecycle sweeps, RegenerationTests, the machinery, emag and blood tests.
+- **Sites and rows**:
+  - leftovers-inventory.tsv: not-translated s134, the fat sucker's emag_act (`fat_sucker.dm:204`).
+  - not-translated.md section 134: the fat sucker's part of the "2 `emag_act` procs of inert types" row.
+
+### A1. The sweep of the wizard and the blob (computer A, docs/ai/campaign/parallel.md)
+
+The wizard (#45) and the blob (#34, #35, #44, docs/ai/specs/blob.md) were ported on main by contributors, outside the campaign,
+yet group 4 still listed 58 items naming them. The audit (part 1) sorted each: 24 were live (rows removed, their register rows
+closed), 13 are portable now (class A, package A1), 10 wait for the blob plan's own packages (B5: the spores, zombies and
+blobbernauts; B7: the blob infection, the independent spore, the brain's `blob_act`), 2 the blob's port left out on purpose
+(the stat panel numbers, blob.md Q7, now group 2's; the victory's area recolour, Q8), 9 stay blocked by another system with
+their owner corrected (the cult's constructs and runes, the revenant, the other antagonists' rulesets and lazy templates, the
+ninja's outfit), and one is never reached in tg (space's `replace_floor`). The ports, on the wizard's code as it is on main
+(its spellbook, HUD and reworks stay), about a day each:
+- **Part 2, the Die of Fate** (8 h): `items/dice.dm:267-446` whole (the eight kinds, the twenty outcomes with the cold), the
+  servant spell (`summon_mob`, `summon_mob/dice`, `/datum/antagonist/magic_servant`), `make_wizard`, the random spellbook
+  (`_spell_granter.dm:61`).
+- **Part 3, the small pieces** (8 h): the true random spellbook and the Summon Cheese book with its spell (`conjure/cheese`),
+  Lesser Heal (`basic_heal`, the ability disk's), the seven inert staves and wands with the booze bolt, the paper robe's Summon
+  Stickmen, and wizarditis' dead not-ported guards (DV560 retired).
+- **Part 4, the veil renders and the wish granter** (8 h): `artefact.dm:6-160` (the veil, veal, honk and honk hulk renders, the
+  rend, the tear in reality and its sanity blow), `machinery/wishgranter.dm` with `/datum/antagonist/wishgranter` and the wish
+  granter's gift.
+- **Part 5, the soul shard core and the midround wizard** (7 h): `mod_core.dm:501-656` (lifting the enchanted suit's TEMPORARY
+  SEAM), `dynamic_ruleset_midround.dm:288` (weight 0, a host executes it: D380, as DV1016 gives the roundstart one).
+- **Sites and rows**: the inventory's class A rows of package A1 (13); the register rows say "the wizard sweep". The wizard
+  port's own untranslated pieces the audit found with no row got rows only (D380): not-translated.md section 311.
+
 ## 4. Blocked (B): for the later groups' campaigns
 
 The items wait for a system of a later group. Every item with its tg where is in the inventory (class B, the owner column).
+The tables are generated from the inventory (recount of 2026-12-09). Systems ported since keep the items their port left:
+the wizard's and the blob's items were sorted and their portable ones ported by the sweep A1 (section 3, done): those left in
+group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared rows, and the wizard port's own untranslated
+pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
+teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (423 items)
+### Group 2: the interface and the admin tools (231 items)
+
+### Group 2: the interface and the admin tools (347 items)
 
 D359 adds to this group: the chat window's leftovers and the tgui kit's (planned as LO21 and LO22 before D359: tg's chat page
 editor, the chat settings and highlights, the log kept across sessions, the lines' tooltips and links, the Radio list and
@@ -510,46 +588,43 @@ D359); the achievements (D332's, allowed by D359).
 
 | System | Items | Examples |
 |---|---|---|
-| interface: chat icons | 55 | `atom_examine.dm:202`, `cards_ids.dm:269`, `:273`, `_machine; `corgi.dm`, `poly.dm`, `runtime.dm`; `modules/emoji/emoji_parse.dm:7`, `:39`; `modules/emoji/emoji_parse.dm` ... |
-| admin: view variables | 46 | /datum/action/item_action vv_edit_var; /datum/admin_rank allow_mark_datum; /datum/admin_rank can_vv_mark; /datum/admin_rank vv_edit_var ... |
-| interface: achievements | 45 | /datum/job/bartender award_service; /datum/job/cook award_service; _onclick/item_attack.dm:252; `hand_items.dm:94`, `alert.dm:556` ... |
-| interface: the tgui kit and the client's presentation | 26 | (port) `DragGestures.Applies`; (port) `RadialExtras.Of`; `OperatingComputer.tsx` (the operations' search); `_onclick/hud/screen_objects/screen_objects.dm:636` ... |
-| admin verbs | 25 | admin/admin_verbs.dm (AdminCreateVirus, the give disease ver; admin/verbs/debug.dm:499, admin/topic.dm:1040; admin/verbs/jukebox_moderation.dm; check_antagonists.dm:98-117, :8, :10, :33 ... |
-| admin vv | 15 | _dynamic_ruleset.dm:120, dynamic_ruleset_latejoin.dm:11, _dy; `game/objects/effects/anomalies/_anomalies.dm:59`; `modules/mob/living/carbon/carbon.dm:955`, `:972`; `modules/projectiles/guns/ballistic.dm:256`, `objective_item ... |
-| admin: map export | 13 | /obj/item/photo get_save_vars; /obj/item/pipe get_save_vars; /obj/machinery/airalarm get_save_vars; /obj/machinery/atmospherics get_save_vars ... |
-| tg's stat panel | 11 | /datum/controller/subsystem/tts stat_entry; /datum/controller/subsystem/verbs serialize_verb; controllers/subsystem/ai_controllers.dm:66; controllers/subsystem/explosions.dm:47 ... |
-| interface: verbs | 9 | /obj/item/clothing/head/soft __gvb_flipcap; /obj/item/clothing/head/soft flipcap; /obj/item/photo __gvb_rename; /obj/item/photo rename ... |
-| admin: the path debugger's path maps | 8 | /datum/can_pass_info compare_against; /datum/controller/subsystem/pathfinder build_map; /datum/controller/subsystem/pathfinder can_pass_build_map; /datum/controller/subsystem/pathfinder get_valid_map ... |
-| minimap | 8 | _nuclear_bomb.dm:600-604; nuclear_authentication_disk.dm:30; game/objects/structures/stairs.dm:126-164, ladders.dm:200; gygax.dm:78, honker.dm:61, marauder.dm:196 (add_minimap_blip; implant_tacmap.dm ... |
-| admin ghost ai | 7 | _production.dm:458, autolathe.dm:448; budgetordering.dm:48; computer/records/records.dm:11; market_telepad.dm:275 ... |
-| interface: the chat window's leftovers | 6 | `modules/client/verbs/ooc.dm:77-93`, `modules/client/prefere; `tgui-panel/chat/ChatPageSettings.tsx`, `use-chat-pages.ts` ; `tgui-panel/chat/renderer.tsx` (`data-component` Tooltip, `l; `tgui-panel/chat/use-chat-persistence.ts`, `helpers.ts` `sav ... |
-| interface: the floor changer hud button | 6 | _onclick/hud/alien.dm:15; _onclick/hud/alien_larva.dm:7; _onclick/hud/ghost.dm:15; _onclick/hud/guardian.dm:4 ... |
-| admin | 5 | _nuclear_bomb.dm:676; `__HELPERS/hallucinations.dm:172`, `:225`, `:238`; brain_damage/imaginary_friend.dm:274, :366-373; clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm) ... |
-| admin: the event logger | 5 | /datum/ai_controller disable_evlogging; /datum/ai_controller enable_evlogging; /datum/ai_controller on_evlog_event_added; /datum/ai_controller on_pawn_evlogging_disabled ... |
-| admin: the atmos control panel | 4 | controllers/subsystem/air.dm:217; controllers/subsystem/air.dm:728; modules/atmospherics/environmental/LINDA_turf_tile.dm:555; modules/atmospherics/environmental/LINDA_turf_tile.dm:562 |
-| admin: the shuttle manipulator | 4 | /datum/controller/subsystem/shuttle ui_act; /datum/controller/subsystem/shuttle ui_data; /datum/controller/subsystem/shuttle ui_interact; /datum/controller/subsystem/shuttle ui_state |
-| interface: the navigate hud button | 4 | _onclick/hud/alien.dm:17; _onclick/hud/alien_larva.dm:12; _onclick/hud/pai.dm:9; _onclick/hud/robot.dm:9 |
-| admin: asay | 3 | datums/brain_damage/imaginary_friend.dm:234; modules/mob/living/living_say.dm:123; modules/tgui_input/say_modal/speech.dm:46 |
-| admin: sslag_switch | 3 | modules/mob/dead/observer/observer.dm:378; modules/mob/living/carbon/human/death.dm:44; modules/mob/living/death.dm:242 |
-| admin: the path debugger | 3 | /datum/controller/subsystem/pathfinder render_path_arrow; /datum/controller/subsystem/pathfinder render_path_images; /datum/controller/subsystem/pathfinder render_path_images_fu |
-| interface: other mobs' huds | 3 | _onclick/hud/living.dm:4; _onclick/hud/living.dm:6; _onclick/hud/soulscythe.dm |
-| interface: tg's keybinding datums | 3 | _globalvars/lists/keybindings.dm:2; modules/keybindings/bindings_client.dm:100; modules/keybindings/bindings_client.dm:70 |
-| verb panel/right-click verb menu | 3 | `game/machinery/pipe/construction.dm:220`; `modules/projectiles/guns/ballistic/revolver.dm:60`; `modules/reagents/reagent_containers/spray.dm:144`, `:147` |
-| admin shuttle manipulator | 2 | _maps/shuttles/emergency/emergency_pod.dmm, emergency_crampe; the shuttle manipulator (the shuttle purchases came with gap |
-| admin: datum serialization | 2 | /datum/memory serialize_list; datums/martial/_martial.dm:46 |
-| admin: dsay | 2 | datums/brain_damage/imaginary_friend.dm:238; modules/mob/living/living_say.dm:127 |
-| admin: fly shuttle | 2 | /obj/docking_port/mobile/arrivals admin_fly_shuttle; /obj/docking_port/mobile/emergency admin_fly_shuttle |
-| admin: interviews and requests | 2 | modules/client/client_procs.dm:288; modules/client/client_procs.dm:633 |
-| admin: mute | 2 | modules/client/client_procs.dm:210; modules/client/client_procs.dm:225 |
-| admin: the admin ghost's hotkeys | 2 | /mob/dead/observer CtrlClickOn; /mob/dead/observer CtrlShiftClickOn |
-| interface: the tgui chat panel's player info | 2 | datums/mind/_mind.dm:500; modules/mob/login.dm:132 |
-| minigames: basketball | 2 | datums/minigames_menu.dm:58; modules/basketball/controller.dm, basketball_map_loading.dm, |
-| minigames: ctf | 2 | capture_the_flag/ctf_equipment.dm, awaymissions/mission_stat; datums/minigames_menu.dm:52 |
-| minigames: deathmatch | 2 | datums/minigames_menu.dm:64; deathmatch_modifier.dm:600 |
-| stat panel | 2 | `modules/spells/spell.dm:112`, `:116`; controllers/subsystem/verbs.dm:77 |
-| one item each | 79 | admin ai event logger; admin ai tools; admin antag panel; admin filter editor; admin fly-shuttle verb and vv; admin ghost; admin ghost clicks and ai interaction; admin item; admin lag switch; admin logs, links and requests manager; admin mutes and bans; admin newscaster; admin path debugger; admin pod launcher; admin preferences; admin proc call; admin requests manager; admin speech tools; admin verbs and panels; admin vv, map export; admin vv, map saving, admin verbs and panels, debug items; admin: asay, dsay and puppet keys; admin: auto-deadmin; admin: dragging a ghost into a body; admin: follow; admin: logout notice; admin: messages; admin: ssban_cache; admin: the admin ghost's alt right click; admin: the admin ghost's closer look; admin: the atmos control panel's debug overlays; admin: the charter's reject link and admin message; admin: the fax request manager; admin: the forced event's admin setup; admin: the highlander event; admin: the map loader's verification report; admin: the mc overview window; admin: the permissions panel; admin: the player panel; admin: the type picker; admin: verbs; admin: verbs and memos; chat word filter config; command bar, ping, music widget; debug tooling; debug tools; debug verbs; debug windows; ghosts' doom list; hotkeys/keybinding preferences; hotkeys/keybinding preferences, motd, lobby music; hud cursor work; hud view bounds; interface: the action buttons' view bounds; interface: the chat filter; interface: the floor changer and area creator hud buttons; interface: the game preferences; interface: the ghost hud's scanner and data hud toggles; interface: the key-combo input window; interface: the motd; interface: the navigate and area creator hud buttons; interface: the pet customization; interface: the pet customization window; interface: the role policies; interface: the stat panel and the tgui chat panel at login; interface: verbs from config; minigames deathmatch modifier; navigate verb and hud button; other mobs' huds; round-end report action button and browser window; stat panel and verb menu; stat/verb panel; tg's stat panel and the tgui chat panel; tgui windows not drawn; the stat panel; tutorials; verb menu; verb panel/command bar argument picker; verbs |
+| admin VV | 23 | `code/modules/mob/living/carbon/carbon.d; `code/game/objects/effects/anomalies/_an; `code/modules/projectiles/guns/energy.dm; `code/modules/projectiles/guns/ballistic ... |
+| interface: the tgui kit and the client's presentation | 21 | `code/modules/mob/dead/observer/observer; tgui-core's `NumberInput` dragging (`ste; `tgui/packages/tgui/interfaces/common/Lo; `code/_onclick/item_attack.dm` (`flick`  ... |
+| admin: the admin campaign's leftovers | 15 | code/modules/admin/known_alts.dm:78; code/modules/client/client_procs.dm:289; `code/modules/admin/topic.dm:75`; `code/modules/admin/topic.dm:1218` ... |
+| admin verbs | 15 | pai/debug.dm:1; robot/robot.dm make_scottish, claymore.d; code/modules/transport/admin.dm; events/market_crash.dm, admin_verbs new_ ... |
+| admin: map export | 14 | /obj/machinery/door/airlock get_save_var; /obj/machinery/door/poddoor get_save_var; /obj/machinery/atmospherics get_save_var; /obj/machinery/atmospherics/components g ... |
+| interface: chat icons | 12 | code/game/objects/items/tcg/tcg.dm:69; code/game/objects/items/storage/wallets.; code/game/objects/effects/decals/crayon.; code/modules/antagonists/changeling/powe ... |
+| admin: the path debugger's path maps | 9 | /datum/can_pass_info compare_against; /datum/controller/subsystem/pathfinder s; /datum/controller/subsystem/pathfinder p; /datum/controller/subsystem/pathfinder b ... |
+| minimap | 9 | code/modules/mob/living/basic/space_faun; gygax.dm:78, honker.dm:61, marauder.dm:1; code/game/objects/structures/stairs.dm:1; portable_turret.dm:788, :789, :791 ... |
+| admin: view variables | 7 | code/modules/power/singularity/narsie.dm; code/modules/wiremod/core/admin_panel.dm; code/controllers/subsystem/dynamic/dynam; /datum/component/deadchat_control handle ... |
+| admin ghost AI | 7 | code/modules/transport/transport_module.; budgetordering.dm:48; market_telepad.dm:275; _production.dm:458, autolathe.dm:448 ... |
+| interface: achievements | 6 | code/modules/antagonists/wizard/equipmen; code/modules/antagonists/wizard/grand_ri; `antagonists/cult/cult_items.dm:668`, `c; `antagonists/heretic/heretic_knowledge.d ... |
+| interface: the floor changer HUD button | 6 | code/_onclick/hud/human.dm:12; code/_onclick/hud/robot.dm:27; code/_onclick/hud/ghost.dm:15; code/_onclick/hud/alien_larva.dm:7 ... |
+| interface: the chat window's leftovers | 5 | `code/modules/client/verbs/ooc.dm:77-93`; `tgui-panel/chat/ChatPageSettings.tsx`, ; `tgui-panel/settings` (font, font size, ; `tgui-panel/chat/use-chat-persistence.ts ... |
+| admin: asay | 4 | code/modules/tgui_input/say_modal/speech; code/modules/mob/dead/observer/observer_; code/modules/mob/living/living_say.dm:12; code/datums/brain_damage/imaginary_frien |
+| interface: the navigate HUD button | 4 | code/_onclick/hud/robot.dm:9; code/_onclick/hud/pai.dm:9; code/_onclick/hud/alien_larva.dm:12; code/_onclick/hud/alien.dm:17 |
+| interface: other mobs' HUDs | 3 | code/_onclick/hud/living.dm:4; code/_onclick/hud/living.dm:6; _onclick/hud/soulscythe.dm |
+| admin tools | 2 | brain_damage/imaginary_friend.dm:274, :3; clothing/outfits/ (standard.dm, ert.dm,  |
+| admin: datum serialization | 2 | code/datums/martial/_martial.dm:46; /datum/memory serialize_list |
+| admin: dsay | 2 | code/modules/mob/living/living_say.dm:12; code/datums/brain_damage/imaginary_frien |
+| minigames: basketball | 2 | code/datums/minigames_menu.dm:58; modules/basketball/controller.dm, basket |
+| minigames: deathmatch | 2 | code/datums/minigames_menu.dm:64; deathmatch_modifier.dm:600 |
+| admin tooling | 2 | `__HELPERS/hallucinations.dm:172`, `:225; devices/battle_royale.dm, implants/impla |
+| interface: the tgui chat panel at login | 2 | code/modules/client/client_procs.dm:274; code/modules/client/client_procs.dm:423 |
+| admin: the interviews | 2 | code/controllers/subsystem/statpanel.dm:; `code/controllers/subsystem/statpanel.dm |
+| admin: one item each | 28 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
+| interface: one item each | 10 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
+| debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2; `stat_entry` of SSaugury, SSipintel, SSp |
+| one item each | 13 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/_onclick/drag_drop.dm:128`, `:141`; the view's bounds of the HUD (screentip  ... |
 
-### Group 3: jobs and the character, the creatures, the round, off-station (103 items)
+| admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
+| interface: one item each | 14 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
+| debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; chem_recipe_debug.dm (/obj/machinery/che; procedural_mapping/mapGenerator.dm:139-2 |
+| one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
+
+### Group 3: jobs and the character, the creatures, the round, off-station (30 items; planned in `character-round.md`)
+
+### Group 3: jobs and the character, the creatures, the round, off-station (70 items; planned in `character-round.md`)
 
 D359 allows here what the owner had deferred: the quirks (the Quirks tab), the loadout and the personalities (jobs and the
 character); persistence between rounds (D332, the round: SSpersistence's paintings, photo albums and frames, trophy fish and
@@ -561,43 +636,45 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 
 | System | Items | Examples |
 |---|---|---|
-| round | 34 | /datum/picture deserialize_list; /datum/picture serialize_list; _persistence.dm; `controllers/subsystem/persistence/*.dm` but `counter_delami ... |
-| offstation | 29 | _maps/RandomRuins/SpaceRuins/abandonedzoo.dmm, dragoontomb.d; _maps/map_files/IceBoxStation, the ice moon's ruins; _maps/shuttles/emergency/emergency_arena.dmm, emergency.dm:1; _maps/shuttles/emergency/emergency_scrapheap.dmm, emergency. ... |
-| quirks | 16 | _sources.dm:43-209; _species.dm family_heirlooms, admin/topic.dm:824 species_coo; `datums/status_effects/debuffs/speech_debuffs.dm:113`; `negative_quirks/prosopagnosia.dm:1-20` ... |
-| personalities | 8 | __DEFINES/mood.dm:109 (landmarks.dm:577, :584); art/paintings.dm:651-654; art/statues.dm:416-419, :79, :94; datums/personality/ (every file), status_effects/neutral.dm: ... |
-| creatures | 4 | __HELPERS/mobs.dm:327 (create_random_mob); cell_lines/common.dm the tree, the mega arachnid; stabilized.dm:130; transformation.dm:299 (/datum/disease/transformation/morph) |
-| character | 2 | playtime_reward_cloak.dm:9, :15; the other species features (the hair, facial hair, underwear |
-| jobs | 2 | modules/jobs/job_types/_job.dm:388; modules/mob/living/basic/drone/drones_as_items.dm:42 |
-| one item each | 8 | duplicate of the row above; per inert type; per-type receivers; quirks and the hardcore random; quirks, personalities, dreams; species; species/organs; species/outfits |
+| personalities | 11 | code/modules/antagonists/nukeop/datums/o; fearful.dm:88; art/statues.dm:416-419, :79, :94; art/paintings.dm:651-654 ... |
+| offstation: away missions | 4 | the other consoles that show a map view ; `mail.dm:365`, `stationCollision.dm:87-1; mission_code/Cabin.dm:89-140; awaymissions/mission_code/heretic/naval_ |
+| round: the map rotation and vote | 2 | code/controllers/configuration/configura; code/controllers/subsystem/mapping.dm:10 |
+| round: map rotation and map vote | 2 | datums/votes/map_vote.dm, controllers/su; emergency.dm:245 |
+| offstation: one item each | 6 | structures/toiletbong.dm, museum.dm:174,; datums/mapgen/Cavegens/IcemoonCaves.dm, ; step_triggers.dm:47-190, :238-; code/controllers/subsystem/mapping.dm:15 ... |
+| one item each | 5 | the personalities (the skills came with ; the loadout, the personalities' half of ; `controllers/subsystem/persistence/*.dm`; `CharacterPreferences/QuirksPage.tsx` Qu ... |
 
-### Group 4: everything else, the antagonists last (231 items)
+| one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
+
+### Group 4: everything else, the antagonists last (203 items)
 
 | System | Items | Examples |
 |---|---|---|
-| antag: ninja | 40 | /mob/living/basic/bot ninjadrain_act; /mob/living/basic/bot/medbot ninjadrain_act; /mob/living/silicon/robot ninjadrain_act; /mob/living/silicon/robot ninjadrain_charge ... |
-| antag: wizard | 27 | /mob/living/basic/mimic/copy animate_atom_living; /obj/item/clothing/under/plasmaman/clown/magic Initialize; /obj/item/dice/d20/fate (8 types); /obj/item/food/pie/cream/magical ... |
-| antag: heretic | 25 | /obj/item/food/grown/flower/poppy/blessed; /obj/item/reagent_containers/cup/phylactery (eldritch flask); /obj/machinery/door/window rust_heretic_act; /turf/closed/wall rust_turf ... |
-| antag: cult | 23 | /datum/team/cult set_blood_target; /obj/item/reagent_containers/cup/beaker/unholywater; /obj/item/soulstone corrupt; /obj/machinery/door/airlock narsie_act ... |
-| antag: blob | 13 | /mob/living/basic blob_act; /obj/effect/decal blob_act; /obj/effect/decal/chempuff blob_act; /obj/effect/dummy/phased_mob can_blob_attack ... |
-| antag: abductors | 6 | abductor/equipment/glands/heal.dm, viral.dm; abductor/machinery/, abductor/abductor_structures.dm, abduct; abductor_ship.dm map; camera_advanced.dm:150; construction_console.dm ... |
-| antag: traitor stealing objectives | 6 | `game/gamemodes/objective_items.dm:143`, `:386`, `:823`; `game/gamemodes/objective_items.dm:267`, `:437`; `game/gamemodes/objective_items.dm:374`, `:805`, `:840`; `game/gamemodes/objective_items.dm:703` ... |
-| antag: pirates | 4 | antagonists/pirate/ silverscales, deathmatch/deathmatch_load; pirate_shuttle_equipment.dm:1-171, :423-end; pirates.dm map; structures/cannons/ (cannon.dm, cannonballs.dm, mounted_guns |
-| antag: revenant | 4 | `modules/mob/living/basic/space_fauna/revenant/_revenant.dm:; game/objects/structures/mirror.dm:68; modules/photography/camera/other.dm:12; revenant/revenant_abilities.dm:371-376 |
-| antag | 3 | dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, ; elements/nullrod_core.dm:39, living.dm:1747, zombie/organs.d; mod_types.dm (the ninja's, the wizard's, the syndicate's, th |
-| antag: brainwashed | 3 | modules/surgery/operations/operation_brainwash.dm:61; modules/surgery/operations/operation_lobotomy.dm:52; modules/surgery/operations/operation_organ_repair.dm:489 |
-| antag: cult constructs | 3 | modules/mob/living/basic/cult/constructs/_construct.dm:66; modules/mob/living/basic/cult/constructs/_construct.dm:67; modules/power/singularity/narsie.dm:153 |
-| antag: slaughter demon | 3 | game/objects/effects/decals/cleanable/food.dm; modules/reagents/chemistry/reagents/drinks/alcohol_reagents. |
-| antag: spiders | 3 | modules/reagents/chemistry/reagents/toxin_reagents.dm:1792; slime_extracts.dm:140 (slimemobspawn/spider); spiderwebs.dm:137-end, spider_abilities/web.dm:81-end |
-| antag: spy | 3 | guns/ballistic/shotgun.dm:121-190; spy_bounty.dm:228; uplink_items.dm:188-218 |
-| antag: wizard spells | 3 | datums/diseases/wizarditis.dm:101; datums/diseases/wizarditis.dm:61; datums/diseases/wizarditis.dm:96 |
-| antag: blood worms | 2 | antagonists/blood_worm/blood_worm_mob.dm:285; modules/antagonists/changeling/powers/expel_worm.dm:28 |
-| antag: cult and wizard constructs | 2 | /obj/item/soulstone check_menu; /obj/item/soulstone transfer_to_construct |
-| antag: nuclear operatives' minimap | 2 | modules/mob/living/basic/bots/medbot/medbot.dm:478; modules/research/xenobiology/xenobiology.dm:826 |
-| antag: nukies' battlecruiser | 2 | communications.dm:122-135; emags.dm:227-252, computer/communications.dm:122-135 |
-| antag: space dragon | 2 | dna_probe.dm:189-193; space_dragon.dm:112-127, meteor_deflection.dm:33, :61 |
-| per type | 2 | `controllers/subsystem/points_of_interest.dm` callers; `game/objects/effects/anomalies/anomalies_dimensional_themes |
-| the experimental cloner | 2 | experimental_cloning_record.dm:31, :66; game/machinery/experimental_cloner/experimental_cloner_scann |
-| one item each | 48 | antag' lazy templates; antag/events: morph, revenant, space dragon, demons, meteor ; antag: abductors, fugitive hunters; antag: chameleon kit; antag: cult barriers; antag: cult, heretic, wizard; antag: detomatix virus disks, rigged pda; antag: fugitive hunters; antag: fugitive hunters, cult; antag: fugitives; antag: heretic beams; antag: heretic rust; antag: heretic rust sower, clown ops' moustache grenade; antag: hop traitor objective, rust heretic on the spare id s; antag: nightmare; antag: ninja drain, nukies' battlecruiser card; antag: nuclear operatives; antag: pirates, heretics; antag: pirates, survivalists, blood worm, abductors; antag: revenant ectoplasm; antag: revolution; antag: space dragon, heretic; antag: spider ghost roles; antag: syndicate monkey agent, sentience helmet, monkey gun ; antag: the c4 suicide's syndicate cry; antag: the clown car; antag: traitor objectives; antag: void raptor's hull weakpoints; antag: voidwalker; antag: wizard animation; antag: wizard events; antag: wizard jaunt, nightmare shadow walk; antag: wizard smoke, blob foam; antag: wizard staves; antag: wizard, cult; antagonists and other hosts' memory callers; antagonists' and event outfits in outfit_sanity; antagonists' round-end data and report; antagonists' spells; antagonists, objectives, uplink, blob, wizard; dimensional reactive armour themes, antag: wizard conjure sp; martial arts; per inert result type; spiderlings/young spiders, supermatter sliver; the ballista; the cars come with the clown car; vehicles; vehicles: cars and golf cart |
+| antag: ninja | 40 | /obj/machinery/door/airlock ninjadrain_a; /obj/machinery/door/window ninjadrain_ac; /obj/structure/cable ninjadrain_act; /obj/structure/cable ninjadrain_charge ... |
+| antag: heretic | 26 | code/game/objects/items/grenades/_grenad; code/game/objects/items/devices/transfer; code/modules/hallucination/station_messa; code/modules/surgery/organs/internal/cyb ... |
+| antag: cult | 25 | code/game/turfs/open/floor/reinforced_fl; code/modules/library/bibles.dm:325; code/datums/elements/nullrod_core.dm:14; code/datums/elements/nullrod_core.dm:32 ... |
+| antag: abductors | 7 | camera_advanced.dm:150; construction_con; projectile/beams.dm:430; implants/implant_abductor.dm; abductor/equipment/glands/heal.dm, viral ... |
+| blob plan B5 | 7 | code/modules/antagonists/blob/structures; /mob/eye/blob create_spore; /mob/eye/blob create_blobbernaut; /mob/eye/blob pick_blobbernaut_candidate ... |
+| antag: traitor stealing objectives | 6 | `code/game/gamemodes/objective_items.dm:; `code/game/objects/items/weaponry/melee/ |
+| antag: revenant | 5 | code/game/objects/structures/mirror.dm:6; code/modules/photography/camera/other.dm; `code/modules/mob/living/basic/space_fau; mob_movement.dm:190-252 ... |
+| antag: wizard | 5 | `wizard.dm:450`; `wizard.dm:68`; `teleport_rod.dm:129`, `:171`, `:181`; `slaughter_antag.dm:45`, `:69` ... |
+| antag: pirates | 3 | pirate_shuttle_equipment.dm:1-171, :423-; antagonists/pirate/ silverscales, deathm; pirates.dm map |
+| antag: cult constructs | 3 | code/modules/power/singularity/narsie.dm; code/modules/mob/living/basic/cult/const |
+| antag: slaughter demon | 3 | code/modules/reagents/chemistry/reagents; game/objects/effects/decals/cleanable/fo |
+| antag: spiders | 3 | code/modules/reagents/chemistry/reagents; spiderwebs.dm:137-end, spider_abilities/; slime_extracts.dm:140 (slimemobspawn/spi |
+| antag: spy | 3 | uplink_items.dm:188-218; spy_bounty.dm:228; guns/ballistic/shotgun.dm:121-190 |
+| blob plan B7 | 3 | `code/modules/mob/living/brain/brain.dm:; cell_lines/common.dm blob spore, blobber; `code/modules/antagonists/blob/blob_anta |
+| antags | 2 | dynamic_ruleset_roundstart.dm, dynamic_r; mod_types.dm (the ninja's, the wizard's, |
+| antag: blood worms | 2 | code/modules/antagonists/changeling/powe; antagonists/blood_worm/blood_worm_mob.dm |
+| antag: nuclear operatives' minimap | 2 | code/modules/research/xenobiology/xenobi; code/modules/mob/living/basic/bots/medbo |
+| antag: nukies' battlecruiser | 2 | emags.dm:227-252, computer/communication; communications.dm:122-135 |
+| antag: space dragon | 2 | dna_probe.dm:189-193; space_dragon.dm:112-127, meteor_deflecti |
+| per type | 2 | `code/controllers/subsystem/points_of_in; `code/game/objects/effects/anomalies/ano |
+| the experimental cloner | 2 | experimental_cloning_record.dm:31, :66; game/machinery/experimental_cloner/exper |
+| the CTF minigame | 2 | `code/modules/admin/verbs/secrets.dm`; `code/modules/admin/verbs/debug.dm:658` |
+| the only inert gold_core_spawnable mobs are six giant spider subtypes, group 4's spiders | 2 | __HELPERS/mobs.dm:327 (create_random_mob; stabilized.dm:130 |
+| antag: nightmare | 2 | _sources.dm:43-209; modules/antagonists/nightmare/nightmare. |
+| antag: one item each | 33 | code/modules/antagonists/changeling/powe; code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls. ... |
+| one item each | 11 | `code/datums/elements/drag_activation.dm; `code/modules/mob/living/carbon/carbon_d; the products of the genes and mutations ; cannonball.dm:90-170 ... |
 
 ## 5. Never or not now (C)
 
@@ -1283,3 +1360,66 @@ trombone and the spectral instruments' doots are heard (DV391 retired). No row l
 committed renders); server `LibraryArchiveGameplayTests` (a book uploaded and found after a reboot), `WantedPosterGameplayTests`,
 `ProtocolV104ResourceTests`, `MidiInstrumentGameplayTests` (a violin's notes reach a listener as their `.mid` paths, which his index
 resolves to the renders).
+
+**LO30, the fat sucker and the animal blood types (2026-12-09).** In two parts; both pieces were found unassigned by LO23 and LO25.
+The animal blood types: `/datum/blood_type/animal` (Y-, "Animal DNA") and `/datum/blood_type/universal/vampire` (the hemovores' V)
+are written types and `init_blood_types` registers every concrete blood type as tg's `valid_subtypesof` does
+(`_globalvars/lists/mobs.dm:72`), so an animal bleeds and leaves its blood type and DNA (`blood.dm:529`, `_atom.dm:522`); DV25 no
+longer lists the init. The fat sucker (`game/machinery/fat_sucker.dm`) is live whole: the machine shuts a carbon in (anything else
+is put out), starts two seconds later when the subject is over 450 nutrition (else "Subject not fat enough." and a buzz), drains
+`bite_size` a second (7.5 plus 2.5 per micro laser tier) into its store with the microwave loop, a red light and a fat fact every
+ten processes with a chime, and opens at 150 nutrition (the microwave's end) or by a click when the hatch is free; the store comes
+out as slabs of the subject's meat and raw cutlets with mob-meat materials, a cookie in hand for twice a slab's worth. Alt-click
+locks the hatch for kitchen access, the breakout takes a minute, the screwdriver and crowbar act as tg's, and the emag
+(`fat_sucker.dm:204`) drops the access check and sets 100 and 0 as the thresholds. Its door, stack, smoke, lamp and panel overlays
+are drawn on tg's sprite (no model yet: required-models.md). Its gameplay test on MetaStation hit a timer bug of tg's (the microwave loop's start
+timer invoked twice among the station's machine loops): DV1100 puts looping client-time timers back after the walk. The not-translated s134 row keeps only the clown car's emag; no
+section 310 was needed. Tests: core `AnimalBloodTypeTests`, `FatSuckerTests` (seeds 18000-18011); server
+`FatSuckerGameplayTests` (two players on MetaStation: a player drained into meat and a cookie, then the emagged machine locked on
+a thin one and draining him to nothing).
+
+**A1, the sweep of the wizard and the blob: part 1, the audit (2026-12-09).** Docs only. Of the 58 group 4 items naming the
+wizard or the blob: 24 live now (removed: the summon rituals, the runic vendor, the wizard's events, the guardian deck and the
+time stop, the frog statue, the scrolls, the staves', wands' and bolts' bulk, the magic pie, the small supermatter, the blob's
+zap and chemical spray acts, the smoke and foam, and more; their not-translated rows closed), 13 class A for A1's parts 2-5
+(about 31 h, section 3), 10 kept B for the blob plan's B5 and B7, 2 kept B as the blob's port left them (Q7 moved to group 2's
+stat panel, Q8), 9 kept B with their owner corrected, 1 to C (space's `replace_floor`, unreachable in tg). Section 311 holds
+the midround wizard, the one item with no row. The stale fireman carry row of section 280 (live since LO26) closed too.
+
+**A1 part 2, the Die of Fate (2026-12-09).** `dice.dm:267-444` whole (the die and its one-use, cursed and stealth kinds: the
+cooldown, the human-only roll and pickup, the twenty outcomes), the servant summon (`spell_types/summon/servant.dm`, with its
+dice kind) and the magic servant antagonist, the mind's `make_wizard` and the random spellbook (`_spell_granter.dm:63`). The
+servant's poll runs detached from the grant (tg sleeps in it; the mind-transfer re-grant may not sleep). Inventory rows of the
+Die of Fate, its cold and `make_wizard` removed, the random spellbook's and the one-use die's parts of two rows dropped; their
+not-translated rows closed. Tests: `DieOfFateTests` (core), `DieOfFateGameplayTests` (server).
+
+**A1 part 3, the small pieces (2026-12-09).** The true random spellbook (`_spell_granter.dm:81`; it leaves out the spells still
+inert, DV1110) and the Summon Cheese book's recoil with its spell (`conjure/cheese.dm`: the ref-spelling invocation), Lesser Heal
+(`self/basic_heal.dm`; the ability disks' tier 1 programs are whole now), the staves of the honk, flying, necropotence and
+possession, the wands of safety (with its debug kind) and booze (`wands/wand_booze.dm`, with its bolt) and the holy staff's mimic
+(`wand.dm:378`), the paper robe's stickmen (`wiz_robe.dm:287-305`), and wizarditis' not-ported guards removed (DV560 retired).
+Inventory rows 342-344, 812, 1042, 1065, 1098, 1108 removed, the veil render row and the domains' maps row trimmed; their
+not-translated rows closed. Tests: `WizardSmallItemsTests` (core), `WizardSmallItemsGameplayTests` (server).
+
+**A1 part 4, the veil renders and the wish granter (2026-12-10).** `artefact.dm:3-160` whole: the veil, veal, honk and honk
+hulk renders' one blow, the rend that pours out its creatures while no mob stands in it (a null rod seals it; the singularity
+leaves it be), and the tear in reality, a stage-four singularity that eats within three tiles, whose telekinetic touch zeroes
+the sanity, gives every severe trauma and kills ten seconds later. The cube ruin's wish granter (`machinery/wishgranter.dm`: the
+stir, the wish, the antagonists spurned, the silence once spent), its avatar (`antagonists/wishgranter/wishgranter.dm`: the
+hijack objective, the hulk, X-ray, pressure adaptation and telekinesis) and the wish granter's gift (`buffs.dm:76`, which tg
+grants nowhere). The veil row of the inventory and its not-translated row closed. Tests: `VeilRenderAndWishGranterTests`
+(core), `VeilRenderAndWishGranterGameplayTests` (server).
+
+**A1 part 5, the soul shard core and the midround wizard (2026-12-10); the sweep done.** `mod_core.dm:501-656` whole: the soul
+shard core and its wizard kind draw on the wearer's sanity (a standard cell's charge is ten sanity), warn with a mood or torment
+a wearer the core's theme rejects (a cult or heretic core the ordinary crew, a holy core the cult, heretics and, less, the
+wizard; the cult's and heretic's checks read false while those antagonists are not ported), power nothing for the soulless,
+and take a crafted soulstone's theme, colour and description and eject its shade; the charge bar is red, blue, purple or green.
+The enchanted suit's TEMPORARY SEAM is lifted: the wizard's suit is made with its core and runs. The midround wizard
+(`dynamic_ruleset_midround.dm:288`) weighs 0 and a host executes it from the Dynamic panel (D380, DV1016): the ghost who signs
+up wakes as a wizard in the den. The wizard port's own untranslated pieces with no rows got rows in section 311 (8: two group 4
+reports, the minion's objectives, the flux particles, the roman outfit, and three never reached in tg: the academy wizard, the
+imp, the shuffle base). Tests: `SoulShardCoreAndMidroundWizardTests` (core), `SoulShardCoreGameplayTests` (server),
+`MidroundWizardGameplayTests` (server, Meta). A1 whole: of group 4's 58 wizard and blob items, 24 were live, 13 ported in
+parts 2-5 (about 31 h), 10 wait for the blob plan's B5 and B7, 2 stay as the blob's port left them, 9 stay blocked by other
+systems and 1 is never reached.

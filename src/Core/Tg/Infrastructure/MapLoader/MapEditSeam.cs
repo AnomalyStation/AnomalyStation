@@ -26,6 +26,8 @@ public static class MapEditSeam
         internal bool On;
         internal bool UnderFloor; // what the floor tiles cover is shown
         internal bool NoMarkers; // the landmarks, the spawners and the mapping helpers are hidden
+        internal bool Dirt; // tg's random dirt of the station's floors is shown
+        internal readonly List<datum> DirtMade = new(); // what the shown dirt put on the floors
     }
 
     private static SeamState State(World world) => world.GetExtension(static _ => new SeamState());
@@ -80,6 +82,69 @@ public static class MapEditSeam
         }
     }
 
+    /// <summary>
+    /// DEVIATION(DV1431): tg's random dirt (floor.dm's <c>MakeDirty</c> at mapload). True when the floor is not to roll it itself: on a map whose
+    /// settings turn it off (<see cref="MapSettings.RandomDirt"/>), and in a map editor's world, which would roll it anew every time a square of the
+    /// map is loaded again after an edit. The seam rolls it there only while the map has it (<see cref="ShowDirt"/>), from a stream of the tile's
+    /// own, so a tile's dirt stays the same through the edits.
+    /// </summary>
+    public static bool TakesDirt(turf_open_floor floor)
+    {
+        if (World.CurrentOrNull is not World world)
+            return false;
+        if (!State(world).On)
+            return !MapSettingsSeam.Current.RandomDirt;
+        if (State(world).Dirt)
+            RollDirt(floor);
+        return true;
+    }
+
+    /// <summary>Shows tg's random dirt on every floor, each tile rolled as it would be at mapload, or takes away what it put there; call in the world.</summary>
+    public static void ShowDirt(bool show)
+    {
+        SeamState state = State(World.Current);
+        if (state.Dirt == show)
+            return;
+        state.Dirt = show;
+        if (show)
+        {
+            foreach (turf_open_floor floor in Dm.each<turf_open_floor>(ALL_TURFS()))
+                RollDirt(floor);
+            return;
+        }
+        foreach (datum made in state.DirtMade)
+        {
+            if (!QDELETED(made))
+                qdel(made);
+        }
+        state.DirtMade.Clear();
+    }
+
+    // floor.dm:31-32 (prob(33), then MakeDirty) with the world's numbers drawn from the tile's own stream, then given back
+    private static void RollDirt(turf_open_floor floor)
+    {
+        Rng rng = World.Current.Rng;
+        ulong was = rng.State;
+        rng.State = Rng.Mix64(unchecked((ulong)floor.x * 0x9E3779B1UL ^ (ulong)floor.y * 0x85EBCA77UL << 20 ^ (ulong)floor.z * 0xC2B2AE3DUL << 40) ^ 0xD1B54A32D192ED03UL);
+        try
+        {
+            var before = new HashSet<atom_movable>(Dm.each<atom_movable>(floor.contents));
+            if (prob(33))
+                floor.MakeDirty();
+            List<datum> made = State(World.Current).DirtMade;
+            made.RemoveAll(QDELETED);
+            foreach (atom_movable thing in Dm.each<atom_movable>(floor.contents))
+            {
+                if (!before.Contains(thing))
+                    made.Add(thing);
+            }
+        }
+        finally
+        {
+            rng.State = was;
+        }
+    }
+
     private static bool IsMarker(obj_effect effect) => effect is obj_effect_landmark or obj_effect_spawner or obj_effect_mapping_helpers;
 
     // A marker's invisibility in an editor's world: a landmark is seen (tg hides it from everyone, INVISIBILITY_ABSTRACT), a spawner and a helper keep
@@ -93,6 +158,16 @@ public static class MapEditSeam
         var listener = Dm.@new<MapEditListener>();
         listener.RegisterSignal(SSdcs, COMSIG_GLOB_ATOM_AFTER_POST_INIT, nameof(MapEditListener.on_atom_initialized));
     }
+
+    // A changed tile of tg's "leave what is there" (a shuttle's or a ruin's map has them around its hull) is loaded as space: the loader skips such a
+    // tile, so a wall or a floor erased from the map would stay in the world. The map's first load shows them as space (the level's empty turf) too.
+    private static string Cleared(string tile) => !tile.Contains("_noop", StringComparison.Ordinal) ? tile
+        : string.Join(" | ", tile.Split(" | ").Select(member => member switch
+        {
+            "/turf/template_noop" => "/turf/open/space/basic",
+            "/area/template_noop" => "/area/space",
+            _ => member,
+        }));
 
     /// <summary>
     /// Gives tiles of the loaded map their new models; call in the world. Per square of the map: what stands on the changed tiles is deleted
@@ -112,7 +187,7 @@ public static class MapEditSeam
             int x0 = Math.Max(1, square.Min(t => t.X) - 1), x1 = Math.Min((int)Dm.world.maxx, square.Max(t => t.X) + 1);
             int y0 = Math.Max(1, square.Min(t => t.Y) - 1), y1 = Math.Min((int)Dm.world.maxy, square.Max(t => t.Y) + 1);
             MapDocument cut = MapDocument.Create(x1 - x0 + 1, y1 - y0 + 1, 1, Noop);
-            cut.Edit("cut", square.Select(t => (t.X - x0 + 1, t.Y - y0 + 1, 1, cut.Model(t.Model.Text))));
+            cut.Edit("cut", square.Select(t => (t.X - x0 + 1, t.Y - y0 + 1, 1, cut.Model(Cleared(t.Model.Text)))));
 
             foreach ((int x, int y, _, _) in square)
             {

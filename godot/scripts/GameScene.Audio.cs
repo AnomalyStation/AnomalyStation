@@ -25,10 +25,24 @@ public partial class GameScene
     // The Settings' Audio tab (D296, DV226).
     private void ApplyPlayAudio()
     {
-        if (_sound == null || _options == null) return;
+        if (_options == null) return;
+        // a device that is gone falls back to the system's in Godot; set only on a change, as setting reopens the device
+        if (Godot.AudioServer.OutputDevice != _options.OutputDevice)
+            Godot.AudioServer.OutputDevice = _options.OutputDevice;
+        if (Godot.AudioServer.InputDevice != _options.InputDevice)
+            Godot.AudioServer.InputDevice = _options.InputDevice;
+        if (_sound == null) return;
         _sound.SetVolumes(_options.MasterVolumePercent / 100f, _options.EffectsVolumePercent / 100f, _options.AmbienceVolumePercent / 100f,
             _options.ShipHumVolumePercent / 100f, _options.MusicVolumePercent / 100f, _options.InterfaceVolumePercent / 100f);
         _sound.Reverb = _options.Reverb;
+        _sound.AchievementSound = _options.AchievementSound;
+    }
+
+    // tg's sound_achievement apply_to_client_updated: the picked sound once
+    private void TestAchievementSound(string choice)
+    {
+        if (AchievementSounds.Of(choice) is { } sound)
+            _sound?.PlayOwn(sound.File, sound.Volume, vary: false);
     }
 
     private void ApplyAudioOptions(DevMenuOptions dev)

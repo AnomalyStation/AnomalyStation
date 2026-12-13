@@ -4047,6 +4047,27 @@ public static partial class TypeOrder
 28321	y/datum/computer_file/program/maintenance/spectre_meter
 28322	y/datum/computer_file/program/messenger
 28323	y/datum/computer_file/program/maintenance/camera
+#associated_typepath
+10441	n
+10442	y/datum/quirk/item_quirk/addict/junkie
+10443	y/datum/quirk/item_quirk/addict/smoker
+10444	y/datum/quirk/item_quirk/addict/alcoholic
+10445	y/datum/quirk/item_quirk/blindness
+10446	y/datum/quirk/csl
+10447	y/datum/quirk/item_quirk/food_allergic
+10448	y/datum/quirk/hemiplegic
+10449	y/datum/quirk/insanity
+10450	y/datum/quirk/item_quirk/nearsighted
+10451	y/datum/quirk/paraplegic
+10452	y/datum/quirk/prosthetic_limb
+10453	y/datum/quirk/prosthetic_organ
+10454	y/datum/quirk/item_quirk/scarred_eye
+10455	y/datum/quirk/phobia
+10456	y/datum/quirk/transhumanist
+10457	y/datum/quirk/bilingual
+10458	y/datum/quirk/chipped
+10459	y/datum/quirk/item_quirk/tagger
+10460	y/datum/quirk/spacer_born
 #athletics_boost_multiplier
 29788	f0.8
 29789	f0.25
@@ -5938,6 +5959,8 @@ public static partial class TypeOrder
 31901	sdouble
 31905	sdouble
 31906	sdouble
+#bite_size
+34467	f7.5
 #blackbox_key
 19100	n
 19101	smining_voucher_redeemed
@@ -6010,6 +6033,21 @@ public static partial class TypeOrder
 9884	f6
 #blood_regeneration_multiplier
 29634	f9
+#blood_type
+6106	n
+27760	n
+27762	y/datum/blood_type/human/a_plus
+27763	y/datum/blood_type/human/a_minus
+27764	y/datum/blood_type/human/b_plus
+27765	y/datum/blood_type/human/b_minus
+27766	y/datum/blood_type/human/o_plus
+27767	y/datum/blood_type/human/o_minus
+27768	y/datum/blood_type/lizard
+27769	y/datum/blood_type/ethereal
+27770	y/datum/blood_type/snail
+27771	y/datum/blood_type/water
+27772	y/datum/blood_type/slime
+27773	y/datum/blood_type/universal
 #bloodiness
 38128	f50
 38150	f0
@@ -6474,7 +6512,6 @@ public static partial class TypeOrder
 26876	f8
 #bodypart_overlay
 6203	n
-10369	n
 29642	y/datum/bodypart_overlay/mutant/tail/cat
 29643	y/datum/bodypart_overlay/mutant/tail/fish
 29644	y/datum/bodypart_overlay/mutant/tail/fish/cerulean
@@ -9526,6 +9563,19 @@ public static partial class TypeOrder
 23191	f1
 23195	f0
 23212	f0
+#can_assign_self_objectives
+10196	f0
+10215	f1
+10275	f1
+10277	f0
+10284	f1
+10285	f0
+10303	f1
+10306	f1
+10312	f1
+10324	f1
+10325	f0
+10327	f0
 #can_be_disabled
 26741	f0
 26768	f0
@@ -20128,7 +20178,6 @@ public static partial class TypeOrder
 10342	sYou are addicted to something that doesn't exist. Suffer.
 10343	sYou can't get enough of hard drugs.
 10344	sSometimes you just really want a smoke. Probably not great for your lungs.
-10345	sYou just can't live without alcohol. Your liver is a machine that turns ethanol into acetaldehyde.
 10346	sEver since you were a kid, you've been allergic to certain chemicals...
 10347	sFor some reason, you can't smell anything.
 10348	sYou suffer from asthma, an inflammatory disorder that causes your airpipe to squeeze shut! Be careful around smoke!
@@ -20152,8 +20201,6 @@ public static partial class TypeOrder
 10366	sYou have some great posters! Hang them up and make everyone have a great time.
 10367	sYou possess excellent communication skills in sign language.
 10368	sYou're an experienced artist. People will actually be impressed by your graffiti, and you can get twice as many uses out of drawing supplies in half the time.
-10369	sYou didn't get any sleep last night, and people can tell! You'll constantly be in a bad mood and will have a tendency to sleep longer. Stimulants or a nap might help, though.
-10370	sThanks to your poor posture, backpacks and other bags never sit right on your back. More evenly weighted objects are fine, though.
 10371	sYour body can't produce enough blood to sustain itself.
 10372	sYou believe your body is a temple and its natural form is an embodiment of perfection. Accordingly, you despise the idea of ever augmenting it with unnatural parts, cybernetic, prosthetic, or anything like it.
 10373	sYou are terrified of small spaces and certain jolly figures. If you are placed inside any container, locker, or machinery, a panic attack sets in and you struggle to breathe.
@@ -20193,7 +20240,6 @@ public static partial class TypeOrder
 10407	sYou dislike food that most people enjoy, and find delicious what they don't.
 10408	sWhere you would have a soul is but an ink-black void. While you are committed to maintaining your social standing, anyone who stares too long into your cold, uncaring eyes will know the truth. You are truly evil. There is nothing wrong with you. You chose to be evil, committed to it. Your ambitions come first above all.
 10409	sYou're not from around here. You don't know Galactic Common!
-10410	sYou are a hardcore gamer, and you have a need to game. You love winning and hate losing. You only like gamer food.
 10411	sOne of your eyes is a different color than the other!
 10412	sYou suffer from full colorblindness, and perceive nearly the entire world in blacks and whites.
 10413	sYou can't taste anything! Toxic food will still poison you.
@@ -31802,7 +31848,6 @@ public static partial class TypeOrder
 40137	sIt says that it has been 0 days since the last on-site accident.
 40138	sThis poster claims that in the modern age it is impossible to die of starvation. 'That feeling you get when you haven't eaten in a while isn't hunger, it's withdrawal.'
 40139	sDon't you know it's a holiday? What are you doing at work?
-40140	sA large piece of homemade space-resistant printed paper.
 40144	sA poster with a cat hanging on a branch. Just hang in there. When people read this poster they'll feel better!
 40145	sA poster depicting the Captains beloved Renault. He's ok. When people read this poster they'll feel better!
 40146	sA poster depicting a bike. Someday it WILL be yours! When people read this poster they'll feel better!
@@ -44732,6 +44777,55 @@ public static partial class TypeOrder
 17206	f2
 17207	f1
 17208	f3
+#hardcore_value
+10343	f4
+10344	f1
+10346	f3
+10348	f2
+10349	f15
+10350	f12
+10351	f12
+10352	f12
+10353	f1
+10354	f6
+10355	f1
+10357	f3
+10358	f8
+10359	f5
+10360	f2
+10371	f8
+10372	f3
+10373	f5
+10376	f8
+10377	f2
+10378	f3
+10379	f4
+10380	f4
+10381	f10
+10382	f3
+10383	f8
+10384	f2
+10385	f6
+10386	f3
+10387	f5
+10388	f4
+10389	f6
+10390	f4
+10391	f5
+10392	f6
+10393	f15
+10394	f4
+10395	f3
+10396	f5
+10397	f3
+10398	f3
+10399	f4
+10400	f5
+10401	f6
+10402	f4
+10404	f6
+10405	f9
+10406	f4
 #has_core_slot
 34699	f0
 34700	f1
@@ -45933,7 +46027,6 @@ public static partial class TypeOrder
 8972	n
 10343	sfa-pills
 10344	sfa-smoking
-10345	sfa-wine-glass
 10346	sfa-prescription-bottle
 10347	sfa-head-side-cough-slash
 10348	sfa-lungs-virus
@@ -45957,8 +46050,6 @@ public static partial class TypeOrder
 10366	sfa-tape
 10367	sfa-hands
 10368	sfa-spray-can
-10369	sfa-moon
-10370	sfa-hiking
 10371	sfa-tint
 10372	sfa-person-rays
 10373	sfa-box-open
@@ -45998,7 +46089,6 @@ public static partial class TypeOrder
 10407	sfa-grin-tongue-squint
 10408	sfa-hand-middle-finger
 10409	sfa-language
-10410	sfa-gamepad
 10411	sfa-eye-low-vision
 10412	sfa-adjust
 10413	sfa-meh-blank
@@ -50623,6 +50713,300 @@ public static partial class TypeOrder
 32133	stomato-dead
 32137	skillertomato-dead
 32138	stowercap-dead
+#icon_file
+2324	n
+2325	ricons/mob/simple/corgi_head.dmi
+2362	ricons/mob/simple/corgi_back.dmi
+8634	ricons/mob/human/species/misc/cerulean_modsuit_gen.dmi
+8636	ricons/mob/human/species/misc/cerulean_suit.dmi
+8637	ricons/effects/shimmer.dmi
+8638	ricons/obj/medical/organs/infuser_organs.dmi
+8639	ricons/obj/medical/organs/infuser_organs.dmi
+8640	ricons/obj/clothing/head/sombrero.dmi
+8648	ricons/obj/clothing/head/beret.dmi
+8650	ricons/obj/clothing/head/beret.dmi
+8652	ricons/obj/clothing/head/beanie.dmi
+8653	ricons/mob/clothing/head/beanie.dmi
+8654	ricons/obj/clothing/head/costume.dmi
+8655	ricons/mob/clothing/head/costume.dmi
+8656	ricons/obj/clothing/head/costume.dmi
+8657	ricons/mob/clothing/head/costume.dmi
+8658	ricons/obj/clothing/head/costume.dmi
+8659	ricons/mob/clothing/head/costume.dmi
+8660	ricons/obj/clothing/head/costume.dmi
+8661	ricons/mob/clothing/head/costume.dmi
+8662	ricons/obj/clothing/masks.dmi
+8663	ricons/mob/clothing/mask.dmi
+8664	ricons/mob/inhands/clothing/masks_lefthand.dmi
+8665	ricons/mob/inhands/clothing/masks_righthand.dmi
+8666	ricons/obj/clothing/masks.dmi
+8667	ricons/mob/clothing/mask.dmi
+8668	ricons/mob/inhands/clothing/masks_lefthand.dmi
+8669	ricons/mob/inhands/clothing/masks_righthand.dmi
+8670	ricons/obj/clothing/masks.dmi
+8671	ricons/mob/clothing/mask.dmi
+8672	ricons/mob/inhands/clothing/masks_lefthand.dmi
+8673	ricons/mob/inhands/clothing/masks_righthand.dmi
+8674	ricons/obj/clothing/masks.dmi
+8675	ricons/mob/clothing/mask.dmi
+8676	ricons/mob/inhands/clothing/masks_lefthand.dmi
+8677	ricons/mob/inhands/clothing/masks_righthand.dmi
+8678	ricons/obj/clothing/masks.dmi
+8679	ricons/mob/clothing/mask.dmi
+8680	ricons/obj/clothing/masks.dmi
+8681	ricons/mob/clothing/mask.dmi
+8682	ricons/obj/clothing/neck.dmi
+8683	ricons/mob/clothing/neck.dmi
+8684	ricons/obj/clothing/neck.dmi
+8685	ricons/mob/clothing/neck.dmi
+8686	ricons/obj/clothing/neck.dmi
+8687	ricons/mob/clothing/neck.dmi
+8688	ricons/obj/clothing/neck.dmi
+8689	ricons/mob/clothing/neck.dmi
+8690	ricons/mob/inhands/clothing/gloves_lefthand.dmi
+8691	ricons/mob/inhands/clothing/gloves_righthand.dmi
+8696	ricons/obj/clothing/under/color.dmi
+8697	ricons/mob/clothing/under/color.dmi
+8698	ricons/mob/inhands/clothing/suits_lefthand.dmi
+8699	ricons/mob/inhands/clothing/suits_righthand.dmi
+8700	ricons/obj/clothing/under/ethereal.dmi
+8701	ricons/mob/clothing/under/ethereal.dmi
+8702	ricons/obj/clothing/under/trek.dmi
+8703	ricons/mob/clothing/under/trek.dmi
+8704	ricons/obj/clothing/under/dress.dmi
+8705	ricons/mob/clothing/under/dress.dmi
+8706	ricons/obj/clothing/under/dress.dmi
+8707	ricons/mob/clothing/under/dress.dmi
+8708	ricons/obj/clothing/under/dress.dmi
+8709	ricons/mob/clothing/under/dress.dmi
+8710	ricons/obj/clothing/under/dress.dmi
+8711	ricons/mob/clothing/under/dress.dmi
+8712	ricons/obj/clothing/under/dress.dmi
+8713	ricons/mob/clothing/under/dress.dmi
+8714	ricons/obj/clothing/under/dress.dmi
+8715	ricons/mob/clothing/under/dress.dmi
+8716	ricons/obj/clothing/under/dress.dmi
+8717	ricons/mob/clothing/under/dress.dmi
+8718	ricons/obj/clothing/under/dress.dmi
+8719	ricons/mob/clothing/under/dress.dmi
+8720	ricons/obj/clothing/under/costume.dmi
+8721	ricons/mob/clothing/under/costume.dmi
+8722	ricons/mob/inhands/clothing/suits_lefthand.dmi
+8723	ricons/mob/inhands/clothing/suits_righthand.dmi
+8724	ricons/obj/clothing/under/shorts_pants_shirts.dmi
+8725	ricons/mob/clothing/under/shorts_pants_shirts.dmi
+8726	ricons/obj/clothing/under/shorts_pants_shirts.dmi
+8727	ricons/mob/clothing/under/shorts_pants_shirts.dmi
+8728	ricons/obj/clothing/under/shorts_pants_shirts.dmi
+8729	ricons/mob/clothing/under/shorts_pants_shirts.dmi
+8730	ricons/obj/clothing/under/shorts_pants_shirts.dmi
+8731	ricons/mob/clothing/under/shorts_pants_shirts.dmi
+8732	ricons/obj/clothing/under/shorts_pants_shirts.dmi
+8733	ricons/mob/clothing/under/shorts_pants_shirts.dmi
+8734	ricons/obj/clothing/under/shorts_pants_shirts.dmi
+8735	ricons/mob/clothing/under/shorts_pants_shirts.dmi
+8736	ricons/obj/clothing/under/shorts_pants_shirts.dmi
+8737	ricons/mob/clothing/under/shorts_pants_shirts.dmi
+8738	ricons/obj/clothing/suits/labcoat.dmi
+8739	ricons/mob/clothing/suits/labcoat.dmi
+8740	ricons/obj/clothing/suits/ctf.dmi
+8741	ricons/mob/clothing/suits/ctf.dmi
+8742	ricons/obj/clothing/suits/ctf.dmi
+8743	ricons/mob/clothing/suits/ctf.dmi
+8744	ricons/obj/clothing/suits/moth.dmi
+8745	ricons/mob/clothing/suits/moth.dmi
+8746	ricons/obj/clothing/suits/moth.dmi
+8747	ricons/mob/clothing/suits/moth.dmi
+8748	ricons/obj/clothing/suits/ethereal.dmi
+8749	ricons/mob/clothing/suits/ethereal.dmi
+8750	ricons/obj/clothing/suits/jacket.dmi
+8751	ricons/mob/clothing/suits/jacket.dmi
+8752	ricons/obj/clothing/suits/jacket.dmi
+8753	ricons/mob/clothing/suits/jacket.dmi
+8754	ricons/obj/clothing/suits/jacket.dmi
+8755	ricons/mob/clothing/suits/jacket.dmi
+8756	ricons/obj/clothing/suits/jacket.dmi
+8757	ricons/mob/clothing/suits/jacket.dmi
+8758	ricons/obj/clothing/suits/jacket.dmi
+8759	ricons/mob/clothing/suits/jacket.dmi
+8760	ricons/obj/clothing/suits/utility.dmi
+8761	ricons/mob/clothing/suits/utility.dmi
+8762	ricons/obj/clothing/shoes.dmi
+8763	ricons/mob/clothing/feet.dmi
+8764	ricons/mob/inhands/clothing/shoes_lefthand.dmi
+8765	ricons/mob/inhands/clothing/shoes_righthand.dmi
+8766	ricons/obj/clothing/shoes.dmi
+8767	ricons/mob/clothing/feet.dmi
+8768	ricons/mob/inhands/clothing/shoes_lefthand.dmi
+8769	ricons/mob/inhands/clothing/shoes_righthand.dmi
+8770	ricons/obj/clothing/shoes.dmi
+8771	ricons/obj/clothing/shoes.dmi
+8772	ricons/mob/clothing/feet.dmi
+8773	ricons/obj/clothing/shoes.dmi
+8774	ricons/mob/clothing/feet.dmi
+8775	ricons/obj/clothing/shoes.dmi
+8776	ricons/mob/clothing/feet.dmi
+8777	ricons/obj/clothing/belts.dmi
+8778	ricons/mob/clothing/suits/utility.dmi
+8779	ricons/obj/clothing/accessories.dmi
+8780	ricons/mob/clothing/accessories.dmi
+8781	ricons/obj/clothing/accessories.dmi
+8782	ricons/mob/clothing/accessories.dmi
+8783	ricons/mob/clothing/digi_template_equipment.dmi
+8784	ricons/mob/clothing/digi_template_underwear.dmi
+8785	ricons/obj/clothing/suits/wintercoat.dmi
+8786	ricons/mob/clothing/suits/wintercoat.dmi
+8787	ricons/obj/clothing/head/winterhood.dmi
+8788	ricons/mob/clothing/head/winterhood.dmi
+8789	ricons/obj/clothing/suits/armor.dmi
+8790	ricons/mob/clothing/suits/armor.dmi
+8791	ricons/obj/clothing/head/helmet.dmi
+8792	ricons/mob/clothing/head/helmet.dmi
+8793	ricons/obj/clothing/suits/wintercoat.dmi
+8794	ricons/mob/clothing/suits/wintercoat.dmi
+8795	ricons/obj/clothing/head/winterhood.dmi
+8796	ricons/mob/clothing/head/winterhood.dmi
+8797	ricons/obj/clothing/suits/wintercoat.dmi
+8798	ricons/mob/clothing/suits/wintercoat.dmi
+8799	ricons/obj/clothing/head/winterhood.dmi
+8800	ricons/mob/clothing/head/winterhood.dmi
+8801	ricons/obj/clothing/head/costume.dmi
+8802	ricons/mob/clothing/head/costume.dmi
+8803	ricons/obj/clothing/under/costume.dmi
+8804	ricons/mob/clothing/under/costume.dmi
+8805	ricons/obj/clothing/suits/costume.dmi
+8806	ricons/mob/clothing/suits/costume.dmi
+8807	ricons/obj/clothing/head/costume.dmi
+8808	ricons/mob/clothing/head/costume.dmi
+8809	ricons/obj/clothing/suits/jacket.dmi
+8810	ricons/mob/clothing/suits/jacket.dmi
+8811	ricons/obj/clothing/suits/costume.dmi
+8812	ricons/mob/clothing/suits/costume.dmi
+8813	ricons/obj/clothing/head/wizard.dmi
+8814	ricons/mob/clothing/head/wizard.dmi
+8815	ricons/obj/clothing/suits/costume.dmi
+8816	ricons/mob/clothing/suits/costume.dmi
+8821	ricons/obj/clothing/suits/costume.dmi
+8822	ricons/mob/clothing/suits/costume.dmi
+8823	ricons/obj/clothing/suits/costume.dmi
+8824	ricons/mob/clothing/suits/costume.dmi
+8825	ricons/obj/clothing/suits/costume.dmi
+8826	ricons/mob/clothing/suits/costume.dmi
+8827	ricons/obj/clothing/suits/costume.dmi
+8828	ricons/mob/clothing/suits/costume.dmi
+8829	ricons/obj/clothing/under/costume.dmi
+8830	ricons/mob/clothing/under/costume.dmi
+8831	ricons/obj/clothing/head/costume.dmi
+8832	ricons/mob/clothing/head/costume.dmi
+8833	ricons/obj/clothing/under/civilian.dmi
+8834	ricons/mob/clothing/under/civilian.dmi
+8835	ricons/obj/clothing/shoes.dmi
+8836	ricons/mob/clothing/feet.dmi
+8837	ricons/obj/clothing/head/costume.dmi
+8838	ricons/mob/clothing/head/costume.dmi
+8839	ricons/obj/clothing/under/civilian.dmi
+8840	ricons/mob/clothing/under/civilian.dmi
+8841	ricons/obj/clothing/head/costume.dmi
+8842	ricons/mob/clothing/head/costume.dmi
+8843	ricons/obj/clothing/head/hats.dmi
+8844	ricons/mob/clothing/head/hats.dmi
+8845	ricons/obj/clothing/under/costume.dmi
+8846	ricons/mob/clothing/under/costume.dmi
+8847	ricons/mob/inhands/clothing/suits_lefthand.dmi
+8848	ricons/mob/inhands/clothing/suits_righthand.dmi
+8849	ricons/obj/clothing/head/costume.dmi
+8850	ricons/mob/clothing/head/costume.dmi
+8851	ricons/mob/inhands/clothing/hats_lefthand.dmi
+8852	ricons/mob/inhands/clothing/hats_righthand.dmi
+8853	ricons/effects/96x96.dmi
+8854	ricons/obj/machines/big_manipulator_parts/big_manipulator_hand.dmi
+8855	ricons/obj/tools.dmi
+8856	ricons/obj/clothing/belt_overlays.dmi
+8857	ricons/mob/inhands/equipment/tools_lefthand.dmi
+8858	ricons/mob/inhands/equipment/tools_righthand.dmi
+8859	ricons/obj/tools.dmi
+8860	ricons/mob/inhands/equipment/tools_lefthand.dmi
+8861	ricons/mob/inhands/equipment/tools_righthand.dmi
+8862	ricons/obj/clothing/belt_overlays.dmi
+8863	ricons/mob/inhands/items_lefthand.dmi
+8864	ricons/mob/inhands/items_righthand.dmi
+8865	ricons/mob/clothing/belt.dmi
+8866	ricons/obj/weapons/cleric_mace.dmi
+8868	ricons/obj/weapons/cleric_mace.dmi
+8870	ricons/obj/weapons/cleric_mace.dmi
+8872	ricons/obj/weapons/cleric_mace.dmi
+8873	ricons/obj/weapons/cleric_mace.dmi
+8874	ricons/obj/weapons/ritual_weapon.dmi
+8875	ricons/obj/weapons/ritual_weapon.dmi
+8876	ricons/obj/weapons/ritual_weapon.dmi
+8877	ricons/obj/devices/modular_pda.dmi
+8887	ricons/obj/devices/circuitry_n_data.dmi
+8888	ricons/obj/devices/circuitry_n_data.dmi
+8889	ricons/obj/devices/circuitry_n_data.dmi
+8890	ricons/obj/devices/circuitry_n_data.dmi
+8891	ricons/obj/devices/circuitry_n_data.dmi
+8892	ricons/obj/devices/circuitry_n_data.dmi
+8893	ricons/obj/devices/circuitry_n_data.dmi
+8894	ricons/obj/devices/circuitry_n_data.dmi
+8895	ricons/obj/devices/circuitry_n_data.dmi
+8896	ricons/obj/devices/circuitry_n_data.dmi
+8897	ricons/obj/devices/tool.dmi
+8898	ricons/obj/toys/plushes.dmi
+8899	ricons/obj/pet_carrier.dmi
+8900	ricons/mob/inhands/items_lefthand.dmi
+8901	ricons/mob/inhands/items_righthand.dmi
+8902	ricons/obj/toys/plushes.dmi
+8903	ricons/obj/toys/plushes.dmi
+8904	ricons/obj/toys/plushes.dmi
+8905	ricons/obj/toys/plushes.dmi
+8906	ricons/obj/cigarettes.dmi
+8907	ricons/mob/clothing/mask.dmi
+8911	ricons/obj/tapes.dmi
+8912	ricons/obj/tapes.dmi
+8913	ricons/obj/tapes.dmi
+8914	ricons/obj/tapes.dmi
+8915	ricons/obj/tapes.dmi
+8916	ricons/obj/tapes.dmi
+8917	ricons/obj/devices/circuitry_n_data.dmi
+8918	ricons/obj/service/janicart_upgrade.dmi
+8920	ricons/obj/service/hydroponics/harvest.dmi
+8921	ricons/mob/clothing/head/hydroponics.dmi
+8922	ricons/obj/fluff/general.dmi
+8923	ricons/obj/clothing/modsuit/mod_construction.dmi
+8924	ricons/mob/simple/carp.dmi
+8926	ricons/mob/simple/carp.dmi
+8927	ricons/mob/simple/carp.dmi
+8928	ricons/mob/simple/broadMobs.dmi
+8929	ricons/mob/simple/garden_gnome.dmi
+8930	ricons/mob/simple/animal.dmi
+8931	ricons/mob/simple/lavaland/lavaland_monsters.dmi
+8932	ricons/obj/doors/airlocks/material/material.dmi
+8933	ricons/obj/machines/big_manipulator_parts/big_manipulator_core.dmi
+8934	ricons/obj/chairs_wide.dmi
+8935	ricons/obj/chairs_wide.dmi
+8936	ricons/obj/chairs_wide.dmi
+8937	ricons/obj/chairs_wide.dmi
+8938	ricons/obj/chairs_wide.dmi
+8939	ricons/obj/storage/wrapping.dmi
+8940	ricons/obj/storage/wrapping.dmi
+8941	ricons/obj/storage/wrapping.dmi
+8942	ricons/obj/storage/wrapping.dmi
+8943	ricons/obj/storage/wrapping.dmi
+8944	ricons/obj/storage/wrapping.dmi
+8945	ricons/obj/storage/wrapping.dmi
+8946	ricons/obj/storage/wrapping.dmi
+8947	ricons/obj/storage/wrapping.dmi
+8948	ricons/obj/stack_objects.dmi
+8949	ricons/obj/pipes_n_cables/canisters.dmi
+8955	ricons/obj/pipes_n_cables/stationary_canisters.dmi
+8956	ricons/obj/pipes_n_cables/stationary_canisters_misc.dmi
+8957	ricons/obj/pipes_n_cables/meter.dmi
+8958	ricons/obj/machines/atmospherics/thermomachine.dmi
+8967	n
+12099	n
+14057	n
+19256	ricons/ui/achievements/pda_themes.dmi
+39570	n
 #icon_greyscale
 26719	ricons/mob/human/species/ethereal/bodyparts.dmi
 26722	ricons/mob/human/species/lizard/bodyparts.dmi
@@ -71912,6 +72296,77 @@ public static partial class TypeOrder
 17471	s4
 28328	n
 43908	n
+#keybind_signal
+9143	skeybinding_admin_asay_down
+9144	skeybinding_admin_aghost_down
+9145	skeybinding_admin_jumptoghost_down
+9146	skeybinding_admin_playerpanelnew_down
+9147	skeybinding_admin_togglebuildmode_down
+9148	skeybinding_admin_stealthmodetoggle_down
+9149	skeybinding_admin_invisimintoggle_down
+9150	skeybinding_admin_dsay_down
+9151	skeybinding_admin_deadmin_down
+9152	skeybinding_admin_readmin_down
+9153	skeybinding_admin_viewtags_down
+9154	skeybinding_admin_verbpanel_down
+9156	skeybinding_silicon_reconnect_down
+9158	skeybinding_client_gethelp_down
+9159	skeybinding_client_screenshot_down
+9160	skeybinding_client_screenshot_as_down
+9161	skeybinding_client_fullscreen_down
+9162	skeybinding_client_minimalhud_down
+9163	skeybinding_client_closeui_down
+9165	skeybinding_client_say_down
+9166	skeybinding_client_radio_down
+9167	skeybinding_client_ooc_down
+9168	skeybinding_client_me_down
+9169	skeybinding_client_pray_down
+9170	skeybinding_emote_down
+9172	skeybinding_human_quickequip_down
+9173	skeybinding_human_quickequipbelt_down
+9174	skeybinding_human_bagequip_down
+9175	skeybinding_human_suitequip_down
+9176	skeybinding_human_lpocketequip_down
+9177	skeybinding_human_rpocketequip_down
+9179	skeybinding_living_resist_down
+9180	skeybinding_living_lookup_down
+9181	skeybinding_living_lookdown_down
+9184	skeybinding_living_enable_combat_down
+9185	skeybinding_living_disable_combat_down
+9188	skeybinding_living_togglethrowmode_down
+9189	skeybinding_living_holdthrowmode_down
+9190	skeybinding_living_giveitem_down
+9191	skeybinding_living_view_pet_commands
+9192	skeybinding_living_stop_interactions_down
+9194	skeybinding_mob_stoppulling_down
+9195	skeybinding_mob_swaphands_down
+9197	skeybinding_mob_selectrighthand_down
+9198	skeybinding_mob_selectlefthand_down
+9199	skeybinding_mob_activateinhand_down
+9200	skeybinding_mob_dropitem_down
+9201	skeybinding_mob_dropitem_down
+9203	skeybinding_mob_targetcyclehead_down
+9204	skeybinding_mob_targethead_down
+9205	skeybinding_mob_targeteyes_down
+9206	skeybinding_mob_targetmouth_down
+9207	skeybinding_mob_targetrightarm_down
+9208	skeybinding_mob_targetbodychest_down
+9209	skeybinding_mob_targetleftarm_down
+9210	skeybinding_mob_targetrightleg_down
+9211	skeybinding_mob_targetbodygroin_down
+9212	skeybinding_mob_targetleftleg_down
+9213	skeybinding_mob_blockmovement_down
+9215	skeybinding_movement_north_down
+9216	skeybinding_movement_south_down
+9217	skeybinding_movement_west_down
+9218	skeybinding_movement_east_down
+9219	skeybinding_mob_zlevel_moveup_down
+9220	skeybinding_mob_zlevel_movedown_down
+9222	skeybinding_silicon_togglemoduleone_down
+9223	skeybinding_silicon_togglemoduletwo_down
+9224	skeybinding_silicon_togglemodulethree_down
+9225	skeybinding_silicon_unequipmodule_down
+9226	skeybinding_silicon_undeploy_down
 #keylock
 31031	f2
 #known_trauma
@@ -75128,6 +75583,8 @@ public static partial class TypeOrder
 33038	f25
 33039	f200
 33040	f1E+31
+#max_disgust
+4232	f30
 #max_integrity
 21831	f15
 21833	f15
@@ -75852,7 +76309,6 @@ public static partial class TypeOrder
 10342	sPatient has a history with SOMETHING but he refuses to tell us what it is.
 10343	sPatient has a history of hard drugs.
 10344	sPatient is a current smoker.
-10345	sPatient is an alcoholic.
 10346	sPatient's immune system responds violently to certain chemicals.
 10347	sPatient has lost their sensation of smell.
 10348	sPatient suffers from asthma.
@@ -75876,8 +76332,6 @@ public static partial class TypeOrder
 10366	sPatient reports a desire to cover walls with homemade objects.
 10367	sPatient can communicate with sign language.
 10368	sPatient was recently seen for possible paint huffing incident.
-10369	sPatient appears to be suffering from sleep deprivation.
-10370	sPatient scans indicate severe and chronic back pain.
 10371	sPatient requires regular treatment for blood loss due to low production of blood.
 10372	sThis patient has disclosed an extreme hatred for unnatural bodyparts and augmentations.
 10373	sPatient demonstrates a fear of tight spaces.
@@ -75916,7 +76370,6 @@ public static partial class TypeOrder
 10407	sPatient demonstrates irregular nutrition preferences.
 10408	sPatient has passed all our social fitness tests with flying colours, but had trouble on the empathy tests.
 10409	sPatient does not speak Galactic Common and may require an interpreter.
-10410	sPatient has a severe video game addiction.
 10411	sPatient's irises are different colors.
 10412	sPatient is afflicted with almost complete color blindness.
 10413	sPatient suffers from ageusia and is incapable of tasting food or reagents.
@@ -82435,7 +82888,6 @@ public static partial class TypeOrder
 10342	sAddict
 10343	sJunkie
 10344	sSmoker
-10345	sAlcoholic
 10346	sExtreme Medicine Allergy
 10347	sAnosmia
 10348	sAsthma
@@ -82459,8 +82911,6 @@ public static partial class TypeOrder
 10366	sPoster Boy
 10367	sSigner
 10368	sTagger
-10369	sAll Nighter
-10370	sBad Back
 10371	sBlood Deficiency
 10372	sBody Purist
 10373	sClaustrophobia
@@ -82500,7 +82950,6 @@ public static partial class TypeOrder
 10407	sDeviant Tastes
 10408	sFundamentally Evil
 10409	sForeigner
-10410	sGamer
 10411	sHeterochromatic
 10412	sMonochromacy
 10413	sAgeusia
@@ -100963,7 +101412,6 @@ public static partial class TypeOrder
 40137	sWorkplace Safety Advisory
 40138	sThey Are Poisoning You
 40139	sWorking For The Holidays.
-40140	squirk poster
 40144	sHang In There
 40145	sCaptain's Pet
 40146	sSomeday...
@@ -103717,6 +104165,8 @@ public static partial class TypeOrder
 41112	f1
 41118	f1
 41131	f1
+#next_fact
+34467	f10
 #no_bonus_roll
 17756	f0
 #no_equip_flags
@@ -103748,6 +104198,8 @@ public static partial class TypeOrder
 1554	f2
 #number_of_hits
 6313	f15
+#nutrient_to_meat
+34467	f90
 #nutriment_factor
 12657	f1
 12658	f15
@@ -105270,6 +105722,11 @@ public static partial class TypeOrder
 32503	sGeneral
 32504	sGeneral
 32505	sGeneral
+#paralysis_type
+6039	n
+6040	slegs
+6042	sleft
+6043	sright
 #penlight_message
 29698	sglow a foggy red, sizzling under the light!
 29699	sare attached to fungal stalks
@@ -108834,7 +109291,6 @@ public static partial class TypeOrder
 #poster_item_desc
 40127	sThis hypothetical poster item should not exist, let's be honest here.
 40128	sThis poster comes with its own automatic adhesive mechanism, for easy pinning to any vertical surface. Its seditious themes are likely to demoralise Nanotrasen employees.
-40140	sA poster made with love, some people will enjoy seeing it.
 40142	sA poster made with love, everyone will enjoy seeing it.
 40161	sThis poster comes with its own automatic adhesive mechanism, for easy pinning to any vertical surface. Its vulgar themes have marked it as contraband aboard Nanotrasen space facilities.
 40762	sAn official Nanotrasen-issued poster to foster a compliant and obedient workforce. It comes with state-of-the-art adhesive backing, for easy pinning to any vertical surface.
@@ -108844,14 +109300,12 @@ public static partial class TypeOrder
 #poster_item_icon_state
 40127	srolled_poster
 40128	srolled_traitor
-40140	srolled_legit
 40161	srolled_poster
 40762	srolled_legit
 41130	srolled_abductor
 #poster_item_name
 40127	shypothetical poster
 40128	sseditious poster
-40140	shomemade poster
 40161	scontraband poster
 40762	smotivational poster
 41118	sgreenscreen
@@ -110477,7 +110931,6 @@ public static partial class TypeOrder
 10360	f5
 10361	f5
 10367	f5
-10369	f7
 10373	f17
 10374	f16
 10375	f8
@@ -110502,6 +110955,19 @@ public static partial class TypeOrder
 10433	f19
 10435	f5
 10437	f5
+#quirk_poster_department
+29900	i0
+29904	sCAR
+29905	sCAR
+29906	sENG
+29907	sENG
+29908	sMED
+29909	sMED
+29910	sSCI
+29911	sSCI
+29912	sSEC
+29913	sSRV
+29914	sSRV
 #quote
 19372	sHail Coderbus! Coderbus #1! Fuck the playerbase!
 19373	sNanotrasen Recommends!
@@ -115797,6 +116263,164 @@ public static partial class TypeOrder
 6055	salcohol-induced CNS impairment
 6056	scosmic neural pattern
 6057	sstable cosmic neural pattern
+#school
+925	sunset
+926	sconjuration
+928	sforbidden
+934	sconjuration
+935	sconjuration
+936	sconjuration
+937	sconjuration
+939	sconjuration
+940	sconjuration
+941	sconjuration
+943	smime
+944	smime
+946	sconjuration
+947	sconjuration
+948	sconjuration
+955	spsychic
+959	sforbidden
+962	sforbidden
+963	sforbidden
+966	sevocation
+968	smime
+969	sevocation
+970	sevocation
+971	sevocation
+972	sforbidden
+973	sforbidden
+974	sforbidden
+976	sforbidden
+977	sforbidden
+978	stransmutation
+979	sforbidden
+980	sforbidden
+981	sforbidden
+982	sforbidden
+983	sforbidden
+985	sconjuration
+987	spsychic
+988	sholy
+992	spsychic
+993	sholy
+994	sevocation
+995	stransmutation
+996	sevocation
+997	stransmutation
+998	stranslocation
+1001	sconjuration
+1004	sconjuration
+1006	sconjuration
+1009	smime
+1012	stransmutation
+1015	sevocation
+1016	sforbidden
+1017	sevocation
+1018	sforbidden
+1025	srestoration
+1026	sforbidden
+1027	sforbidden
+1028	sevocation
+1029	sforbidden
+1030	sconjuration
+1031	stransmutation
+1032	ssanguine
+1033	sevocation
+1034	sevocation
+1037	sforbidden
+1039	sforbidden
+1040	sforbidden
+1041	sforbidden
+1042	sevocation
+1053	stransmutation
+1054	stransmutation
+1055	sevocation
+1058	sevocation
+1060	sevocation
+1062	sforbidden
+1064	sforbidden
+1065	sunset
+1072	sforbidden
+1073	sforbidden
+1075	stransmutation
+1077	sforbidden
+1084	sforbidden
+1090	sforbidden
+1091	sforbidden
+1092	sevocation
+1093	sforbidden
+1097	sforbidden
+1103	sforbidden
+1104	sevocation
+1105	spsychic
+1106	sforbidden
+1108	sforbidden
+1111	sforbidden
+1112	sforbidden
+1113	sforbidden
+1114	sconjuration
+1115	sconjuration
+1116	sholy
+1119	stranslocation
+1121	stranslocation
+1125	stranslocation
+1128	stransmutation
+1129	spsychic
+1131	smime
+1132	srestoration
+1133	stransmutation
+1134	snecromancy
+1135	snecromancy
+1136	smime
+1137	stransmutation
+1139	stransmutation
+1140	ssanguine
+1141	snecromancy
+1142	sevocation
+1143	ssanguine
+1144	sforbidden
+1145	stransmutation
+1146	sunset
+1149	sconjuration
+10325	sdestruction
+24253	sevocation
+24258	sevocation
+24260	srestoration
+24263	snecromancy
+24265	stransmutation
+24266	stranslocation
+24267	stranslocation
+24269	stransmutation
+24277	sevocation
+24278	stransmutation
+24279	stransmutation
+24280	sconjuration
+24281	sevocation
+24282	sforbidden
+24283	stranslocation
+24284	srestoration
+24285	stransmutation
+24286	sconjuration
+24287	sconjuration
+24288	snecromancy
+24289	stranslocation
+24290	stranslocation
+24291	sconjuration
+24292	sevocation
+24294	stransmutation
+24296	sevocation
+24297	srestoration
+24299	sforbidden
+24302	stransmutation
+24303	sevocation
+24304	sevocation
+24305	stransmutation
+24306	sevocation
+24307	sforbidden
+24308	snecromancy
+24309	sforbidden
+24310	stransmutation
 #search_objects
 21542	f0
 #sechud_icon
@@ -117589,6 +118213,83 @@ public static partial class TypeOrder
 14636	f0
 14637	f0
 14638	f0
+#spawn_type
+877	y/mob/living/basic/hivelord_brood
+878	y/mob/living/basic/mining/legion_brood
+1166	y/mob/living/basic/bee/timed/short
+1167	y/mob/living/basic/mining/legion_brood
+1517	y/obj
+14531	y/mob/living/carbon/human
+14535	y/mob/living/silicon/ai
+14548	y/mob/living/silicon/robot
+14635	y/mob/living/basic/gorilla/cargorilla
+14637	y/mob/living/carbon/human/species/monkey/punpun
+26076	n
+26077	y/obj/item/food/donut/plain
+26078	y/obj/item/food/egg
+26079	y/obj/item/food/egg/fertile
+26080	y/obj/item/flashlight/flare/candle
+26081	y/obj/item/cigarette/space_cigarette
+26083	y/obj/item/cigarette/dromedary
+26085	y/obj/item/cigarette/uplift
+26087	y/obj/item/cigarette/robust
+26089	y/obj/item/cigarette/robustgold
+26091	y/obj/item/cigarette/greytide
+26093	y/obj/item/cigarette/carp
+26095	y/obj/item/cigarette/syndicate
+26097	y/obj/item/cigarette/rollie/nicotine
+26099	y/obj/item/cigarette/candy
+26101	y/obj/item/cigarette/shadyjims
+26103	y/obj/item/cigarette/xeno
+26105	y/obj/item/cigarette/rollie/cannabis
+26107	y/obj/item/cigarette/rollie/mindbreaker
+26109	y/obj/item/cigarette/flash_powder
+26110	y/obj/item/cigarette/cigar/premium
+26112	y/obj/item/cigarette/cigar/cohiba
+26114	y/obj/item/cigarette/cigar/havana
+26116	y/obj/item/rollingpaper
+26119	y/obj/item/food/nugget
+26121	y/obj/item/food/fried_chicken
+26122	y/obj/item/food/fries
+26123	y/obj/item/food/pickle
+26125	y/obj/item/coffee_cartridge
+26332	n
+26333	y/obj/item/reagent_containers/applicator/pill/multiver
+26335	y/obj/item/reagent_containers/applicator/pill/epinephrine
+26336	y/obj/item/reagent_containers/applicator/pill/mutadone
+26337	y/obj/item/reagent_containers/applicator/pill/potassiodide
+26338	y/obj/item/reagent_containers/applicator/pill/probital
+26339	y/obj/item/reagent_containers/applicator/pill/iron
+26340	y/obj/item/reagent_containers/applicator/pill/mannitol
+26341	y/obj/item/reagent_containers/applicator/pill/mannitol/braintumor
+26342	y/obj/item/reagent_containers/applicator/pill/stimulant
+26343	y/obj/item/reagent_containers/applicator/pill/sansufentanyl
+26344	y/obj/item/reagent_containers/applicator/patch/libital
+26345	y/obj/item/reagent_containers/applicator/pill/zoom
+26346	y/obj/item/reagent_containers/applicator/pill/happy
+26347	y/obj/item/reagent_containers/applicator/pill/lsd
+26348	y/obj/item/reagent_containers/applicator/pill/aranesp
+26349	y/obj/item/reagent_containers/applicator/pill/psicodine
+26350	y/obj/item/reagent_containers/applicator/pill/penacid
+26351	y/obj/item/reagent_containers/applicator/pill/neurine
+26352	y/obj/item/reagent_containers/applicator/pill/maintenance
+26354	y/obj/item/reagent_containers/applicator/pill/happinesspsych
+26355	y/obj/item/reagent_containers/applicator/pill/lsdpsych
+26356	y/obj/item/reagent_containers/applicator/pill/paxpsych
+26357	y/obj/item/food/bait/natural
+26358	y/obj/item/reagent_containers/applicator/patch/ondansetron
+26359	y/obj/item/reagent_containers/applicator/pill/spaceacillin
+26360	y/obj/item/reagent_containers/applicator/pill/prescription_stimulant
+26361	y/obj/item/reagent_containers/applicator/pill/sepsisillin
+29813	y/mob/living/basic/mining/legion
+31952	y/mob/living/carbon/human
+31954	y/mob/living/carbon/human/species/monkey
+32386	y/obj/tear_in_reality
+32387	y/mob/living/basic/cow
+32388	y/mob/living/basic/clown
+32389	y/mob/living/basic/clown/clownhulk
+37459	ssingle
+37460	sdouble
 #species
 12071	y/datum/species/human
 12080	y/datum/species/shadow/nightmare
@@ -119641,6 +120342,25 @@ public static partial class TypeOrder
 32925	stech
 32926	scarp
 32927	sminer
+#theme_id
+19256	n
+19257	sntos_cat
+19258	sntos_lightmode
+19259	sntos_spooky
+19260	shackerman
+19261	scardtable
+19262	sabductor
+#theme_name
+19256	n
+19257	sCat
+19258	sNtOS Light Mode
+19259	sEldritch
+19260	sHackerman
+19261	sRoulette Table
+19262	sAlien
+25940	n
+25941	swildcard
+25942	samerican
 #thermal_duration
 1020	f300
 #thermic_constant
@@ -122935,7 +123655,6 @@ public static partial class TypeOrder
 5085	n
 10343	f-6
 10344	f-4
-10345	f-4
 10346	f-6
 10347	f-2
 10348	f-4
@@ -122959,8 +123678,6 @@ public static partial class TypeOrder
 10366	f4
 10367	f4
 10368	f4
-10369	f-4
-10370	f-8
 10371	f-8
 10372	f-2
 10373	f-4
@@ -123000,7 +123717,6 @@ public static partial class TypeOrder
 10407	f0
 10408	f0
 10409	f0
-10410	f0
 10411	f0
 10412	f0
 10413	f0
@@ -126909,6 +127625,6 @@ public static partial class TypeOrder
 29842	shead
 #zone_on_open
 34204	n
-!0,1,2,3,4,5,6,7,12,14,17,20,21,23,32,35,39,42,45,47,49,55,56,63,66,68,70,71,80,82,84,101,108,110,125,127,145,146,147,569,570,572,1061,1511,1514,1516,1556,1567,1805,1807,1808,1832,1835,1840,1841,1842,1843,1844,1845,1850,1851,1852,1853,1854,1855,1856,1858,1859,1860,1864,1865,1866,1874,1880,1889,1904,1905,1906,1942,1943,1944,1945,1946,1947,1948,1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2016,2066,2067,2068,2069,2070,2071,2072,2076,2079,2083,2095,2098,2110,2119,2120,2121,2122,2123,2124,2148,2149,2150,2152,2157,2159,2161,2162,2171,2172,2173,2174,2177,2179,2180,2181,2182,2187,2188,2196,2198,2199,2216,2217,2222,2226,2286,2304,2305,2316,2317,2318,2322,2717,2840,2842,2843,2845,2929,2981,2982,2983,3375,3377,3379,3792,3796,3802,3844,3859,3994,3995,4015,4027,4098,4139,4169,4170,4171,4172,4175,4177,4178,4179,4180,4181,4214,4215,4243,4244,4245,4253,4257,4373,4416,4953,4963,4986,5030,5219,5220,5221,5222,5223,5225,5233,5234,5237,5240,5248,5254,5259,5260,5261,5266,5414,5906,5907,5908,5941,5944,5946,5971,6074,6097,6108,6133,6174,6215,6295,6300,6306,6421,6585,8158,8192,8223,8243,8325,8341,8395,8406,8418,8424,8428,8429,8436,8517,8518,8519,8520,8521,8522,8523,8524,8525,8526,8528,8529,8530,8531,8532,8535,8536,8537,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8549,8550,8551,8552,8553,8554,8555,8556,8557,8558,8559,8560,8561,8562,8563,8564,8565,8566,8567,8568,8633,8692,8693,8694,8695,8973,9009,9141,9178,9182,9183,9186,9187,9301,9390,9408,9430,9432,9849,10214,10340,10466,10469,10478,11142,11153,11472,11478,11504,12011,12030,12100,12101,12118,12427,12430,12435,12437,12441,12442,12445,12508,12526,12527,12528,12535,12571,13527,13687,13692,13911,14063,14065,14066,14067,14068,14069,14070,14071,14072,14073,14074,14075,14076,14077,14078,14079,14080,14081,14082,14083,14084,14085,14086,14087,14088,14453,15093,15290,15299,15317,15396,15397,15427,15428,15515,15703,15778,17416,17422,17423,17435,17436,17437,17438,17439,17440,17441,17442,17443,17444,17446,17453,17472,17477,17490,17510,17514,17515,17664,17665,17666,17667,17668,17669,17670,17671,17672,17673,17674,17675,17676,17677,17678,17679,17680,17681,17682,17683,17684,17685,17686,17687,17688,17689,17690,17691,17692,17693,17694,17695,17696,17697,17698,17699,17700,17701,17702,17703,17704,17705,17706,17707,17708,17709,17710,17711,17712,17713,17714,17715,17716,17717,17718,17719,17720,17721,17722,17723,17724,17725,17726,17727,17728,17729,17730,17731,17732,17761,17768,17813,19091,19099,19111,19115,19116,19117,19118,19119,19120,19121,19122,19123,19124,19210,19273,19291,19319,19383,19384,19385,19911,19912,19914,19916,19931,20301,20346,20364,20365,20367,20467,20468,20469,20470,20471,20472,20473,20474,20475,20476,20477,20491,20492,20493,20494,20502,20508,20683,20684,20685,20686,20687,20689,20691,20694,20792,20811,20818,20819,20820,20821,20851,20893,20904,20905,20906,20907,20909,20947,20978,20988,20991,21007,21013,21199,21288,21353,21588,21597,21598,21599,22264,22835,22860,23051,23052,23053,23054,23055,23056,23057,23058,23059,23060,23061,23062,23063,23064,23065,23066,23067,23068,23069,23070,23071,23072,23073,23074,23075,23076,23077,23078,23079,23080,23081,23082,23083,23084,23085,23086,23087,23088,23089,23090,23422,23596,23959,24018,24120,24342,24426,25678,26464,26581,26625,26711,26712,26739,26740,26767,26794,26818,26819,26848,27032,27794,28107,28123,28246,28866,29520,29521,29532,29551,29581,29600,29653,29670,29672,29693,29729,29737,30183,30396,30757,30854,30857,30893,31230,31242,31247,31273,32115,32161,32455,32462,32521,32557,32563,32604,32690,32726,32739,32962,33065,33515,33767,33793,33802,33813,33961,33967,34219,34282,34347,34358,34487,34575,34579,34659,34685,34870,36192,36193,36326,36340,36499,36539,36593,36625,36636,36650,36757,36787,36801,36813,36832,38099,38231,38238,38913,38962,38963,39065,39275,39784,40119,41860,42599,42616,42675,43280,43380,43514,43917,43957,43976,44050,44051,44108,44109,44220,44738,44739,44751,44752,44753,44754,44755,44756,44757,44758,44759,44760,44761,44762,44763,44764,44765,44766,44767,44768,44769,44770,44771,44772,44773,44774,44775,44919,44920,45421,45424,45595,45969,45970,45972,45973,45974,45976,45979,46039,46041,46042,46043,46044,46045,46046,46047,46048,46049,46050
+!0,1,2,3,4,5,6,7,12,14,17,20,21,23,32,35,39,42,45,47,49,55,56,63,66,68,70,71,80,82,84,101,108,110,125,127,145,146,147,569,570,572,1061,1511,1514,1516,1556,1567,1805,1807,1808,1832,1835,1840,1841,1842,1843,1844,1845,1850,1851,1852,1853,1854,1855,1856,1858,1859,1860,1864,1865,1866,1874,1880,1889,1904,1905,1906,1942,1943,1944,1945,1946,1947,1948,1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2016,2066,2067,2068,2069,2070,2071,2072,2076,2079,2083,2095,2098,2110,2119,2120,2121,2122,2123,2124,2148,2149,2150,2152,2157,2159,2161,2162,2171,2172,2173,2174,2177,2179,2180,2181,2182,2187,2188,2196,2198,2199,2216,2217,2222,2226,2286,2304,2305,2316,2317,2318,2322,2717,2840,2842,2843,2845,2929,2981,2982,2983,3375,3377,3379,3792,3796,3802,3844,3859,3994,3995,4015,4027,4098,4139,4169,4170,4171,4172,4175,4177,4178,4179,4180,4181,4214,4215,4243,4244,4245,4253,4257,4373,4416,4953,4963,4986,5030,5219,5220,5221,5222,5223,5225,5233,5234,5237,5240,5248,5254,5259,5260,5261,5266,5414,5906,5907,5908,5941,5944,5946,5971,6074,6097,6108,6133,6174,6215,6295,6300,6306,6421,6585,8158,8192,8223,8243,8325,8341,8395,8406,8418,8424,8428,8429,8436,8517,8518,8519,8520,8521,8522,8523,8524,8525,8526,8528,8529,8530,8531,8532,8535,8536,8537,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8549,8550,8551,8552,8553,8554,8555,8556,8557,8558,8559,8560,8561,8562,8563,8564,8565,8566,8567,8568,8633,8692,8693,8694,8695,8973,9009,9141,9178,9182,9183,9186,9187,9301,9390,9408,9430,9432,9849,10214,10340,10345,10369,10370,10410,10466,10469,10478,11142,11153,11472,11478,11504,12011,12030,12100,12101,12118,12427,12430,12435,12437,12441,12442,12445,12508,12526,12527,12528,12535,12571,13527,13687,13692,13911,14063,14065,14066,14067,14068,14069,14070,14071,14072,14073,14074,14075,14076,14077,14078,14079,14080,14081,14082,14083,14084,14085,14086,14087,14088,14453,15093,15290,15299,15317,15396,15397,15427,15428,15515,15703,15778,17416,17422,17423,17435,17436,17437,17438,17439,17440,17441,17442,17443,17444,17446,17453,17472,17477,17490,17510,17514,17515,17664,17665,17666,17667,17668,17669,17670,17671,17672,17673,17674,17675,17676,17677,17678,17679,17680,17681,17682,17683,17684,17685,17686,17687,17688,17689,17690,17691,17692,17693,17694,17695,17696,17697,17698,17699,17700,17701,17702,17703,17704,17705,17706,17707,17708,17709,17710,17711,17712,17713,17714,17715,17716,17717,17718,17719,17720,17721,17722,17723,17724,17725,17726,17727,17728,17729,17730,17731,17732,17761,17768,17813,19091,19099,19111,19115,19116,19117,19118,19119,19120,19121,19122,19123,19124,19210,19273,19291,19319,19383,19384,19385,19911,19912,19914,19916,19931,20301,20346,20364,20365,20367,20467,20468,20469,20470,20471,20472,20473,20474,20475,20476,20477,20491,20492,20493,20494,20502,20508,20683,20684,20685,20686,20687,20689,20691,20694,20792,20811,20818,20819,20820,20821,20851,20893,20904,20905,20906,20907,20909,20947,20978,20988,20991,21007,21013,21199,21288,21353,21588,21597,21598,21599,22264,22835,22860,23051,23052,23053,23054,23055,23056,23057,23058,23059,23060,23061,23062,23063,23064,23065,23066,23067,23068,23069,23070,23071,23072,23073,23074,23075,23076,23077,23078,23079,23080,23081,23082,23083,23084,23085,23086,23087,23088,23089,23090,23422,23596,23959,24018,24120,24342,24426,25678,26464,26581,26625,26711,26712,26739,26740,26767,26794,26818,26819,26848,27032,27794,28107,28123,28246,28866,29520,29521,29532,29551,29581,29600,29653,29670,29672,29693,29729,29737,30183,30396,30757,30854,30857,30893,31230,31242,31247,31273,32115,32161,32455,32462,32521,32557,32563,32604,32690,32726,32739,32962,33065,33515,33767,33793,33802,33813,33961,33967,34219,34282,34347,34358,34487,34575,34579,34659,34685,34870,36192,36193,36326,36340,36499,36539,36593,36625,36636,36650,36757,36787,36801,36813,36832,38099,38231,38238,38913,38962,38963,39065,39275,39784,40119,40140,41860,42599,42616,42675,43280,43380,43514,43917,43957,43976,44050,44051,44108,44109,44220,44738,44739,44751,44752,44753,44754,44755,44756,44757,44758,44759,44760,44761,44762,44763,44764,44765,44766,44767,44768,44769,44770,44771,44772,44773,44774,44775,44919,44920,45421,45424,45595,45969,45970,45972,45973,45974,45976,45979,46039,46041,46042,46043,46044,46045,46046,46047,46048,46049,46050
 """;
 }
