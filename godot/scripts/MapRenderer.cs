@@ -669,6 +669,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     // A turf of the linked level over or under level z at (x, y) that closes the tile off there (open space and space do not).
     private bool TurfAbove(int x, int y, int z) => LevelAbove(z) && KindOf(_replica.TurfTypeIndexAt(x, y, z + 1)) != TurfKind.Void;
 
+    // A floor open to the sky over a floor of the linked level under it (MetaStation Tall's plating over its one-level rooms): it is only that room's
+    // ceiling. A real upper storey's floor has a ceiling of its own and stays.
+    private bool IsRoof(int x, int y, int z) => LevelAbove(z - 1) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Open
+        && !_replica.CeilingAt(x, y, z).Exists && KindOf(_replica.TurfTypeIndexAt(x, y, z - 1)) == TurfKind.Open;
+
     private bool TurfBelow(int x, int y, int z) => LevelAbove(z - 1) && KindOf(_replica.TurfTypeIndexAt(x, y, z - 1)) != TurfKind.Void;
 
     private TurfKind KindOf(int type)
@@ -751,10 +756,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 // colour: a wall's side picture of each face (FaceLayers); custom: as above
                 Color faces = items[i].Faces;
                 (v[12], v[13], v[14], v[15]) = (faces.R, faces.G, faces.B, faces.A);
-                (v[16], v[17], v[18], v[19]) = (layer, part, items[i].Side + 1, condition);
+                // a floor's z is 1 where it is a roof (IsRoof): the far camera cuts it with the ceilings
+                float side = t.Shape == TileShape.Floor && t.Hull == HullFace.None ? (IsRoof(t.X, t.Y, t.Z) ? 1f : 0f) : items[i].Side + 1;
+                (v[16], v[17], v[18], v[19]) = (layer, part, side, condition);
                 MultiMeshBuffer.Write(buffer, i, v);
                 if (group >= 0)
-                    (slots ??= new List<TurfSlot>()).Add(new TurfSlot { Multi = multi, Index = i, Group = group, Part = part, Side = items[i].Side + 1, Condition = condition });
+                    (slots ??= new List<TurfSlot>()).Add(new TurfSlot { Multi = multi, Index = i, Group = group, Part = part, Side = side, Condition = condition });
             }
             multi.Buffer = buffer;
         }
@@ -910,6 +917,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _tileKit?.SetParameter("ceilings", visible);
         _carpet?.SetCeilingVisible(visible); // DV916: the jelly blob's ceiling lining goes with the ceiling
     }
+
+    /// <summary>Hides the roofs (IsRoof) over this height in metres: the far camera's levels above its own.</summary>
+    public void SetFloorsAbove(float y) => _tileKit?.SetParameter("floors_above", y);
 
     /// <summary>Shows the station's outer skin (TileKitParts.Underside, Roof): the roof over the top ceilings and the underside of the lowest floors and walls.</summary>
     public void SetHullVisible(bool visible) => _tileKit?.SetParameter("hull", visible);

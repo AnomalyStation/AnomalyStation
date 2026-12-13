@@ -11,6 +11,7 @@ uniform sampler2DArray pictures : source_color, filter_nearest_mipmap_anisotropi
 uniform float ceiling_dim = 0.55;
 uniform bool ceilings = true;
 uniform bool hull = true; // the station's outer skin: the undersides (6, 8) and the roofs (7, 9)
+uniform float floors_above = 1e9; // the far camera: roof floors (INSTANCE_CUSTOM.z 1, MapRenderer.IsRoof) over this height are not drawn, they are the ceilings of the rooms under them
 uniform float tile_glow = 1.6; // a glowing tile's own light over its picture (as a lit model piece's, prop_atlas): over 1 it blooms
 
 varying flat float v_layer;
@@ -49,7 +50,8 @@ void vertex() {
 		VERTEX.y += 0.02;
 	}
 	// D288: a hidden ceiling still shades the station from the sun (its shadow pass is the one drawn with an orthographic projection).
-	if (part != want || (kind == 1.0 && !ceilings && PROJECTION_MATRIX[3][3] < 0.5) || (kind > 5.5 && !hull)) {
+	bool cut = PROJECTION_MATRIX[3][3] < 0.5 && (kind == 1.0 && !ceilings || kind == 0.0 && INSTANCE_CUSTOM.z > 0.5 && (MODEL_MATRIX * vec4(VERTEX, 1.0)).y > floors_above);
+	if (part != want || cut || (kind > 5.5 && !hull)) {
 		// The other parts of the shared mesh collapse to a point: degenerate triangles are never drawn.
 		VERTEX = vec3(0.0);
 	}

@@ -740,6 +740,8 @@ public partial class GameScene : Node3D
         _map.SetCeilingVisible(ceilingShown);
         // the roof and the underside: with the ceilings in the game (the third person's view from above sees into the rooms), by the Hull switch in the editor
         _map.SetHullVisible(EditorOn ? _editorHullOn : ceilingShown);
+        // the far camera looks into every room of its own level: a one-level room's ceiling is the floor of the level above, cut with the ceilings
+        _map.SetFloorsAbove(_rig.Mode == CameraMode.Orbit && OrbitFar && !EditorOn && !ceilingShown ? TileSpace.WorldY(_ownZ) + WorldScale.WallHeight * 0.5f : 1e9f);
         _map.RenderTick = _session.RenderTick; // M4v: the static props' animate() chains play at the entities' render tick
         using (Dev.FrameProbe.Scope("GameScene/map.Update"))
             _map.Update(dt, _session?.RenderTick ?? double.NaN);
