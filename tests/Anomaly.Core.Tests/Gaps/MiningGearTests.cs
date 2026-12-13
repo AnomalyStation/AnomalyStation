@@ -1,4 +1,5 @@
 using System.IO;
+using System.Text.Json;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tests.M4bAudio;
@@ -120,6 +121,41 @@ public class MiningGearTests
             Assert.Same(locate(4, 10, 1), miner.loc);
         });
         Assert.Contains(r.Sounds.Heard, s => (s.File ?? "").EndsWith("phasein.ogg", StringComparison.Ordinal));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void An_unfolded_shelters_storage_hands_out_what_it_holds()
+    {
+        var r = Room(13003);
+        var miner = r.Join(4, 10, "Miner");
+        r.Step(Second);
+        var capsule = Held<obj_item_survivalcapsule>(r, miner);
+        r.In(() => Waiting.NoSleep(capsule.attack_self(miner)));
+        // tg turns throw mode on with the capsule's activation; the player throws it with the client's throw key, which leaves throw
+        // mode off again (a click in throw mode would be a throw, not the fridge's window)
+        r.Command(() => ClientSeam.Throw(miner.client, locate(10, 10, 1), ClientSeam.ClickParams("left")));
+        r.Step(5 * Second + 4);
+        r.In(() => Assert.Equal(THROW_MODE_DISABLED, ((mob_living)miner).throw_mode));
+        var fridge = r.In(() => Assert.Single(Dm.each<obj_machinery_smartfridge_survival_pod_preloaded>(Dm.world)));
+        r.Step(10 * Second); // the unfolding's smoke clears
+        r.In(() =>
+        {
+            turf_open front = Dm.each<turf>(orange(1, fridge)).OfType<turf_open>().First(t => (t.x == fridge.x || t.y == fridge.y)
+                && get_area(t) is area_misc_survivalpod && !Dm.truthy(t.density) && !Dm.each<atom_movable>(t).Any(a => Dm.truthy(a.density)));
+            Waiting.NoSleep(miner.forceMove(front));
+            Waiting.NoSleep(miner.drop_all_held_items());
+        });
+        r.Step(Second);
+        Take(miner);
+        Click(r, miner, fridge);
+        JsonElement payload = LastUpdate(Take(miner), out string window);
+        Assert.Equal("SmartVend", InterfaceOf(payload));
+        string path = payload.GetProperty("data").GetProperty("contents").EnumerateObject().Select(e => e.Value.GetProperty("path").GetString())
+            .First(p => p.StartsWith("/obj/item/food/donkpocket", StringComparison.Ordinal));
+        Act(r, miner, window, "Release", ("path", path), ("amount", 1));
+        r.In(() => Assert.IsType<obj_item_food_donkpocket_warm>(miner.get_active_held_item()));
+        r.In(() => Assert.Equal(4, Dm.each<obj_item_food_donkpocket_warm>(fridge).Count()));
         r.AssertNoRuntimes();
     }
 
