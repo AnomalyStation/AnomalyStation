@@ -222,6 +222,8 @@ public static partial class LocomotionSeam
     {
         if (ghost.loc is not turf from || (int)from.x != fromX || (int)from.y != fromY || (int)from.z != z)
             return Crossing.Elsewhere;
+        if (await ClimbOffStairs(ghost, dir))
+            return Crossing.Elsewhere; // DV1441: up the stairs (a placed blob's overmind cannot change levels: its can_z_move), it follows
         turf to = locate(toX, toY, z);
         return to != null && await GhostMove(ghost, to, dir) ? Crossing.Crossed : Crossing.Refused;
     }

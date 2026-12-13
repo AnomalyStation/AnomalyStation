@@ -315,7 +315,7 @@ public sealed class MotionPredictor
     // step's later events there
     public static void ApplyLevelShift(ref MotionState state, MotionEvents events, int first, in MotionParams parameters, ICollisionView view)
     {
-        if (state.Driver != MotionDriver.Grounded || parameters.NoClip)
+        if (state.Driver != MotionDriver.Grounded)
             return;
         for (int i = first; i < events.Count; i++)
         {
@@ -328,6 +328,8 @@ public sealed class MotionPredictor
             // needs the crossing
             if (shift == 0 || e.Kind == MotionEventKind.Pressing && shift < 0)
                 continue;
+            if (parameters.NoClip && (shift < 0 || e.Kind != MotionEventKind.Crossed))
+                continue; // DV1441: a ghost or a noclip mob crosses off the top stair and climbs; it neither presses nor falls
             if (e.Kind == MotionEventKind.Pressing)
                 MotionStep.Displace(ref state, e.ToX, e.ToY, state.Z + shift, 0); // the stairs' zMove onto the turf over the one ahead, as the capsule follows it
             else

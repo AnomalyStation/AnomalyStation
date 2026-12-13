@@ -118,6 +118,8 @@ public static partial class LocomotionSeam
                 turf from = e.Eye.loc as turf;
                 if (from == null || (int)from.x != ev.FromX || (int)from.y != ev.FromY)
                     break; // tg put it elsewhere: it follows
+                if (e.Eye is mob_eye_camera_ai aiEye && EyeUpStairs(aiEye, ev.Dir))
+                    break; // DV1441: up the stairs, it follows
                 turf to = locate(ev.ToX, ev.ToY, e.State.Z);
                 if (to != null)
                     e.Eye.setLoc(to);
@@ -130,6 +132,16 @@ public static partial class LocomotionSeam
             FollowEye(e);
             GlideHologram(world, e, bx, by, bz);
         }
+    }
+
+    // DEVIATION(DV1441): the AI's eye stepping off the top stair its way goes up onto the turf over the one ahead (LocomotionSeam.ClimbOffStairs),
+    // by its own setLoc; stair_ascend's fall check would refuse it (a camera eye ignores floors and does not fly), though it never falls.
+    internal static bool EyeUpStairs(mob_eye_camera eye, byte dir)
+    {
+        if (TopStairOut(eye, dir) is not obj_structure_stairs stairs || get_step_multiz(stairs, Dm.bitor(stairs.dir, Dm.UP)) is not turf up)
+            return false;
+        eye.setLoc(up);
+        return ReferenceEquals(eye.loc, up);
     }
 
     // DEVIATION(DV429): the hologram the AI projects stands where its eye flies and glides with it (tg's move_hologram still moves it a tile

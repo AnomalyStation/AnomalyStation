@@ -1,5 +1,6 @@
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Core.Tests.Tg.Boot;
 using Anomaly.Core.Tests.Tg.M3Maps.T2;
 using Anomaly.Core.Tg;
@@ -39,6 +40,33 @@ public class StairsAndLaddersTests
             Assert.Same(locate(3, 4, 2), bob.loc);
             Assert.Equal(FALSE, Dm.num(bob.currently_z_moving));
             Assert.Equal(before, Dm.num(bob.get_brute_loss()));
+            Assert.Empty(log.Runtimes);
+        }
+    }
+
+    [Fact]
+    public void AGhostANoclipMobAndACameraEyeSteppingOffTheTopStairClimbToo()
+    {
+        World world = Boot(out TgTestWorld.Log log);
+        using (world.Enter())
+        {
+            Dm.@new<obj_structure_stairs_north>(locate(3, 3, 1));
+            var ghost = Dm.@new<mob_dead_observer>(locate(3, 3, 1));
+            mob_living_carbon_human bob = Dm.@new<mob_living_carbon_human>(locate(3, 3, 1));
+            bob.incorporeal_move = INCORPOREAL_MOVE_BASIC; // the dev noclip
+            world.Step(2);
+
+            Assert.False(Waiting.NoSleep(LocomotionSeam.ClimbOffStairs(ghost, MotionDir.East))); // not the stairs' way
+            Assert.True(Waiting.NoSleep(LocomotionSeam.ClimbOffStairs(ghost, MotionDir.North)));
+            Assert.Same(locate(3, 4, 2), ghost.loc);
+            Assert.True(Waiting.NoSleep(LocomotionSeam.ClimbOffStairs(bob, MotionDir.North)));
+            Assert.Same(locate(3, 4, 2), bob.loc);
+
+            // a camera eye goes up by its own setLoc (stair_ascend's fall check refuses it)
+            var eye = Dm.@new<mob_eye_camera>(locate(3, 3, 1)); // (the AI's own setLoc wants its AI on a turf)
+            Assert.False(Waiting.NoSleep(LocomotionSeam.ClimbOffStairs(eye, MotionDir.North)));
+            Assert.True(LocomotionSeam.EyeUpStairs(eye, MotionDir.North));
+            Assert.Same(locate(3, 4, 2), eye.loc);
             Assert.Empty(log.Runtimes);
         }
     }

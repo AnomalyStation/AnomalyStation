@@ -301,7 +301,7 @@ public static partial class LocomotionSeam
                         break;
                     }
                     turf to = locate(e.ToX, e.ToY, z);
-                    if (!(parameters.NoClip ? await IncorporealMove(mob, to) : events.Drifting ? await DriftMove(mob, to, e.Dir) : await BridgeMove(c, to, e.Dir, c.Scaled(seam.SpeedScale), inertiaAngle)))
+                    if (!(parameters.NoClip ? await IncorporealMove(mob, to, e.Dir) : events.Drifting ? await DriftMove(mob, to, e.Dir) : await BridgeMove(c, to, e.Dir, c.Scaled(seam.SpeedScale), inertiaAngle)))
                     {
                         moving = false;
                         if (StandsOn(mob, e.FromX, e.FromY, z))
@@ -453,12 +453,37 @@ public static partial class LocomotionSeam
     // DEVIATION(DV29): an incorporeal capsule's crossing (the dev noclip): tg's Process_Incorpmove's INCORPOREAL_MOVE_BASIC
     // branch (mob_movement.dm:186-190), `forceMove(get_step(L, direct))`, without its setDir (DV15: dir follows the view).
     // True when the mob is on that turf after it.
-    private static async DmTask<bool> IncorporealMove(mob_living mob, turf to)
+    private static async DmTask<bool> IncorporealMove(mob_living mob, turf to, byte dir)
     {
         if (to == null)
             return false;
+        if (await ClimbOffStairs(mob, dir))
+            return false; // on the level above: the capsule follows it
         await mob.forceMove(to);
         return ReferenceEquals(mob.loc, to);
+    }
+
+    // DEVIATION(DV1441): tg's stairs carry no ghost (stairs.dm on_exit_stairs: !isobserver), and an incorporeal step (forceMove, the ghost's
+    // abstract_move, the AI eye's setLoc, the overmind's forceMove) sends no Exit for them to catch; such a mover stepping off the top stair its
+    // way goes on through the wall under the level above. Here it climbs as a walker does (stair_ascend: an incorporeal mob and a ghost ignore
+    // the floors on the way; a placed blob's overmind cannot change levels). True when it is on another level after it.
+    internal static async DmTask<bool> ClimbOffStairs(mob mover, byte dir)
+    {
+        if (TopStairOut(mover, dir) is not obj_structure_stairs stairs)
+            return false;
+        float z = stairs.z;
+        await stairs.stair_ascend(mover);
+        return mover.loc is turf now && now.z != z;
+    }
+
+    // The top stair of a flight going dir that the mover stands on, null for none.
+    internal static obj_structure_stairs TopStairOut(mob mover, byte dir)
+    {
+        if (mover.loc is turf here)
+            foreach (obj_structure_stairs stairs in Dm.each<obj_structure_stairs>(here.contents))
+                if (Dm.truthy(stairs.isTerminator()) && Dm.eq(stairs.dir, (float)dir))
+                    return stairs;
+        return null;
     }
 
     // DEVIATION(DV69): a drifting capsule's crossing is its drift loop's move (smooth_move's move, movement_types.dm:1038, with the
