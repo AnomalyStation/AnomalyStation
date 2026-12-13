@@ -162,7 +162,9 @@ internal sealed class RealHeadlessWorld : IDisposable
     public FeedPhase Connect(GameClient client, int maxTicks = 200)
     {
         client.Connect();
-        for (int i = 0; i < maxTicks && client.Phase != FeedPhase.Playing && client.Phase != FeedPhase.Closed; i++)
+        // a join held by work off the world (the VPN lookup on the thread pool) may outlast the ticks on a busy machine: keep going a while on the clock
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        for (int i = 0; (i < maxTicks || watch.Elapsed < TimeSpan.FromSeconds(15)) && client.Phase != FeedPhase.Playing && client.Phase != FeedPhase.Closed; i++)
             Step(session: false, extra: client);
         return client.Phase;
     }
