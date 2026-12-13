@@ -743,11 +743,11 @@ public partial class GameScene : Node3D
         _map.RenderTick = _session.RenderTick; // M4v: the static props' animate() chains play at the entities' render tick
         using (Dev.FrameProbe.Scope("GameScene/map.Update"))
             _map.Update(dt, _session?.RenderTick ?? double.NaN);
-        // The preset's view distance is for walking about, the third-person view's too (it hangs a few metres back); the free camera
-        // (inspection, screenshots) and a ghost's orbit see the whole map.
+        // D444: the preset's draw distance is for walking about, the third-person view's too, a ghost's and a camera eye's far camera included (it
+        // hangs back from the eye by its orbit); past it nothing is drawn. The free camera (inspection, screenshots) sees the whole map.
         if (_bench == null && _rig.Camera != null)
             _rig.Camera.Far = _rig.Mode == CameraMode.FirstPerson ? ScopeZoom.FarPlane(_viewDistance, _scopeZoom) // D361: a zoomed view sees further (last frame's zoom)
-                : _rig.Mode == CameraMode.Orbit && !ghostView ? _viewDistance + _rig.OrbitDistance + CameraRig.OrbitAimLead
+                : _rig.Mode == CameraMode.Orbit ? _viewDistance + _rig.OrbitDistance + CameraRig.OrbitAimLead
                 : Math.Max(_viewDistance, 700f);
         // the owner (2026-11-02): in hyperspace the view ends a little past the own ship, so the other ships and their gas on the
         // reserved level do not show through the tunnel (the sky is not clipped)
@@ -1345,6 +1345,7 @@ public partial class GameScene : Node3D
         _appliedGraphics = preset;
         _appliedQuality = preset.Name;
         _viewDistance = preset.ViewDistance;
+        _session?.SetObjectRange(preset.ObjectChunks);
         Quality.Apply(preset, GetViewport(), _rig.Camera, _light);
         ApplyLook();
     }

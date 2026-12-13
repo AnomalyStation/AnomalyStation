@@ -3787,3 +3787,15 @@ The client draws a buckled mob where it draws its mount, the own mob too (`PoseS
 drawn body (`PoseSource.Follow`). Only a mob buckled to a mob is left out of the capsule obstacles (`GatherCapsules`).
 
 Tests: `Integration/DragGroupTests`, `Integration/WheelchairGameplayTests`, `Integration/PullSmoothnessTests`.
+
+## 116. Version 112 (D444: the client's object distance)
+
+A new action kind, `ObjectRange` (34, client to server, Control): one byte after the kind, the object distance in chunks of 8 tiles,
+`ObjectRange.MinChunks` (2) to `ObjectRange.MaxChunks` (16); any other value, or the field on another action, is a protocol error. The
+client sends it once the game is playing and again whenever the Graphics page's Object distance changes (`PlaySession.SetObjectRange`).
+
+The server's interest (section 6 of multiplayer.md, `Replicator.Interest.cs`) uses it as that session's far radius, the reach of the rooms
+the eye sees, the lights and the doors, capped by its own `InterestOptions.FarTiles` (64 tiles); a session that never sends it keeps
+`FarTiles`. The near chunks around the eye are sent whatever it is. A server without interest ignores it.
+
+Tests: `Protocol/ProtocolV112Tests`, `Integration/InterestGameplayTests.The_clients_object_distance_is_the_far_radius_of_its_interest`.

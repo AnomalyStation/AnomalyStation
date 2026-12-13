@@ -144,7 +144,15 @@ public sealed class PlaySession
         _lastNow = now;
         _feed.Poll(now);
         if (_feed.Phase != FeedPhase.Playing)
+        {
+            _objectChunksSent = 0; // a new join's session starts at the server's own distance
             return;
+        }
+        if (_objectChunks != 0 && _objectChunks != _objectChunksSent)
+        {
+            _objectChunksSent = _objectChunks;
+            Send(Make(ActionKind.ObjectRange) with { ObjectChunks = _objectChunks });
+        }
         Hotbar.Apply(_feed.Hotbar, _feed.HotbarRefusals, _feed.HotbarRefusedCell, now); // version 100 also (DV693)
         Storages.Apply(_feed.Storages, _feed.StoragesRefusals, _feed.StoragesRefusedItem, now); // version 100 also (DV696)
         long newest = Math.Max(_feed.Tick, _replica.MotionTick); // version 42: a Motion runs ahead of a Delta the reliable channel holds back
@@ -903,6 +911,14 @@ public sealed class PlaySession
 
     /// <summary>Version 17: drops sent.</summary>
     public int DropsSent { get; private set; }
+
+    private int _objectChunks, _objectChunksSent;
+
+    /// <summary>
+    /// Protocol version 112: the object distance in chunks of 8 tiles (the Graphics page's setting): how far the server sends the rooms the view sees,
+    /// the lights and the doors. Sent when the game is playing and whenever it changes.
+    /// </summary>
+    public void SetObjectRange(int chunks) => _objectChunks = Math.Clamp(chunks, ObjectRange.MinChunks, ObjectRange.MaxChunks);
 
     private void Send(in ActionMessage message)
     {

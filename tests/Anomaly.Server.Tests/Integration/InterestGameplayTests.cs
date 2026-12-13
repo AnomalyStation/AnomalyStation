@@ -427,6 +427,29 @@ public class InterestGameplayTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void The_clients_object_distance_is_the_far_radius_of_its_interest()
+    {
+        // protocol version 112 (D444): the Graphics page's object distance, in chunks of 8 tiles, at most the server's own FarTiles
+        using var w = Room(new InterestOptions { FarLeaveTiles = 0 });
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        mob aliceMob = w.MobOf(alice);
+        var ids = Crowbars(w, 40, 40, 46, 46).Select(c => c.dm_id).ToHashSet(); // past the near chunks of (10, 10) and their leave margin
+        Put(w, aliceMob, Near(w, 10, 10));
+        w.Run(3 * Second);
+        ReplicaWorld sees = alice.Session.Replica;
+        int far = sees.Entities.Count(e => ids.Contains(e.Id));
+        Assert.True(far > 0, "the server's 64 tiles reach the far crowbars of the rooms the eye sees");
+
+        alice.Session.SetObjectRange(2);
+        w.Run(3 * Second); // past the 2 s hold
+        Assert.DoesNotContain(sees.Entities, e => ids.Contains(e.Id));
+
+        alice.Session.SetObjectRange(8);
+        w.Run(3 * Second);
+        Assert.Equal(far, sees.Entities.Count(e => ids.Contains(e.Id)));
+    }
+
+    [Fact]
     public void Walking_to_and_fro_over_a_chunk_border_does_not_send_the_near_column_again()
     {
         using var w = Room(new InterestOptions { FarTiles = 8, FarLeaveTiles = 0 }); // the far square as the near one: the near margin alone

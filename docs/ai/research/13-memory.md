@@ -305,3 +305,24 @@ sight reaches its level, and the entity scan for shuttle engines runs only in a 
 
 The heap did not shrink: that garbage was collected anyway. What holds it at 2.3 GB (1.1 GB live after the join) is still open;
 the worker threads allocate 2 GB in the 75 s (icon and model loads, `IconLibrary`'s background decodes), the next place to look.
+
+## Stage 5: the hitches of fast travel
+
+A scripted trip on MetaStation Tall (90 s: random walking and a teleport to the next level every 3 s through all 13 levels, twice) showed
+the same memory and the same hitches with the client from before this work, so they were not a regression of it. The graphics card was
+not the limit either (about 4 ms of GPU a frame, 630 MB of video memory): the frames over 40 ms were the main thread's.
+
+| Cause | Time in the frames over 40 ms | Fix |
+|---|---|---|
+| The anomalies' seven animated wave filters (`apply_wibbly_filters`), recomposed on the CPU every frame (2.5 ms each); their combined state never repeats, so the cache missed | 5.2 s | `FilterPlayback.SteppedTick`: a thing's filter animation is evaluated ten times a second, each thing at its own phase |
+| An anomaly's spawn composed every frame of its picture with the filters into the atlas before the scan handed it to the entity layer (30 to 60 ms each) | about 1 s | a picture whose filters animate goes to the entity layer at once (`BuildOwnInstances`) |
+| The first visit of a level: its light grid made and filled whole (`LightLayer.LevelFor`, about 100 ms) | about 1 s | open |
+| The interest's despawns, 300 a tick (18 ms) | small | `DespawnBudget` 100 |
+| Shader pipelines, JIT, GC pauses | under 0.4 s | none needed (the slow-frame line now names them) |
+
+Same trip after the fixes: frames over 40 ms 263 -> 77, time in them 17.3 -> 5.5 s, average FPS 46 -> 54, 95th and 99th percentile
+47/92 -> 30/52 ms; the working set 4.7-5.2 -> 4.5-4.6 GB. D444 adds the draw distance and the object distance in chunks (the latter is
+the server interest's far radius, protocol version 112).
+
+Open: the node count grows from about 6,000 to 16,000 over the trip (what keeps them is not yet looked at), and a level's first light
+grid.

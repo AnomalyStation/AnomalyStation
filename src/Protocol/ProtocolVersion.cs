@@ -259,7 +259,9 @@ public static class ProtocolVersion
     /// Version 111 (docs/ai/specs/protocol.md section 115; no new bytes): an entity's mount (<see cref="NetField.Mount"/>) names what carries
     /// it: the object a mob is buckled to as well as a mob (the posture's <see cref="PostureBits.Buckled"/> says it is buckled), else the mob
     /// that pulls it. The clients draw a rider where its seat is drawn and a pulled thing following its puller.
-    public const ushort Current = 111;
+    /// Version 112 (docs/ai/specs/protocol.md section 116; MessagesV112.cs): the <see cref="ActionKind.ObjectRange"/> action, the client's object distance in
+    /// chunks, which the server's interest uses as its far radius for that client.
+    public const ushort Current = 112;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

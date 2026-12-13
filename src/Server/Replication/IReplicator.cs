@@ -173,6 +173,9 @@ public interface IReplicator
     /// <summary>M10x slice G6 (DV216): the player closed the browse() window <paramref name="window"/>; nothing is sent for it again.</summary>
     void ForgetBrowse(int session, int window) { }
 
+    /// <summary>Version 112: the client's object distance in chunks of 8 tiles (the far radius of its interest); nothing without interest.</summary>
+    void SetObjectRange(int session, int chunks) { }
+
     /// <summary>
     /// Version 19 (DV47): the Tooltip message of a session's last <see cref="BuildPrivate"/> or join, or null: what tg's tooltip datum
     /// wrote into the player's client (client.dm_tooltip_output) when it changes what the client shows; a join shows the shown tooltip

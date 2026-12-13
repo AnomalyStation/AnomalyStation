@@ -570,6 +570,13 @@ public sealed partial class Replicator : IReplicator
     }
 
     /// <inheritdoc/>
+    /// <summary>Version 112: the client's object distance in chunks of 8 tiles: the far radius of its interest, at most <see cref="InterestOptions.FarTiles"/>.</summary>
+    public void SetObjectRange(int session, int chunks)
+    {
+        if (_sessions.TryGetValue(session, out SessionState state))
+            state.ObjectTiles = chunks * ObjectRange.ChunkTiles;
+    }
+
     public void ForgetBrowse(int session, int window)
     {
         if (_sessions.TryGetValue(session, out SessionState state))

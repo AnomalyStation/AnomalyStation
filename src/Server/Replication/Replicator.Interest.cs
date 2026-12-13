@@ -254,6 +254,7 @@ public sealed partial class Replicator
         private int _eyeX, _eyeY, _eyeZ;
         private long _roomsSeen = -1;
         private int _farTiles = -1; // the far radius the sets were last made with (it grows while the view is zoomed, D361)
+        internal int ObjectTiles; // version 112: the client's object distance in tiles (0: the server's FarTiles), at most FarTiles
         private float _seeWas = float.NaN, _see;
         private long _own;
         private long _eyeMob, _eyeMobWas; // DV382: the session's client.eye when it is a mob other than its own (a camera eye)
@@ -305,7 +306,7 @@ public sealed partial class Replicator
             int chunk = hasEye ? owner.ChunkOf((int)at.x, (int)at.y, (int)at.z) : int.MinValue;
             int areaNow = hasEye ? owner._tileArea[owner.CellIndex((int)at.x, (int)at.y, (int)at.z)] : int.MinValue;
             // D361: a zoomed first-person view (a scope, binoculars, farsight) draws its fog back by the zoom: the far radius grows by as much
-            int farTiles = FarTilesFor(options.FarTiles, viewer);
+            int farTiles = FarTilesFor(ObjectTiles > 0 ? Math.Min(ObjectTiles, options.FarTiles) : options.FarTiles, viewer);
             if (full || hasEye != _hasEye || chunk != _eyeChunk || areaNow != _eyeArea || owner._roomsVersion != _roomsSeen || farTiles != _farTiles)
             {
                 (_nearWas, _near) = (_near, _nearWas);
@@ -615,9 +616,9 @@ public sealed class InterestOptions
 
     /// <summary>
     /// P3.8: the held entities whose hold ran out a session's block despawns in a tick; the rest stay held for the next ticks (a room set
-    /// left whole is thousands at once, 119 ms of the client's frame). What the world deleted is despawned at once whatever the budget.
+    /// left whole is thousands at once, 119 ms of the client's frame; 300 still took 18 ms). What the world deleted is despawned at once whatever the budget.
     /// </summary>
-    public int DespawnBudget { get; init; } = 300;
+    public int DespawnBudget { get; init; } = 100;
 
     internal void Validate()
     {

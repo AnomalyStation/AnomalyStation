@@ -168,6 +168,8 @@ public static partial class Codec
             throw Bad("a say's fields on an action that is not a say");
         if (message.Kind != ActionKind.RadialPick && (message.RadialMenu != 0 || message.RadialElement != 0))
             throw Bad("a radial menu or element on an action that is not a radial pick");
+        if (message.Kind != ActionKind.ObjectRange && message.ObjectChunks != 0)
+            throw Bad("an object range on another action");
         if (message.Kind != ActionKind.UiAct && message.Kind != ActionKind.UiClose && (message.UiWindow != 0 || message.UiAction != null || message.UiParams != null))
             throw Bad("a UI window, action or params on an action that is not a UI act or close");
         if (message.Kind != ActionKind.HotbarPress && message.HotbarCell != 0)
@@ -323,6 +325,12 @@ public static partial class Codec
                 if (targetKind == TargetKind.Turf)
                     WriteTarget(ref w, targetKind, message.Target, message.TurfX, message.TurfY, message.TurfZ, "a named keybinding");
                 break;
+            case ActionKind.ObjectRange:
+                // version 112: the distance in chunks, one byte
+                if (!ObjectRange.IsValid(message.ObjectChunks))
+                    throw Bad("an object range out of range");
+                w.WriteByte((byte)message.ObjectChunks);
+                break;
             case ActionKind.KeyCombo:
                 // version 109: the key with its modifiers in tg's form
                 if (!KeybindingNames.IsValidKeyCombo(message.Text))
@@ -373,6 +381,7 @@ public static partial class Codec
             string text = null;
             long radialMenu = 0;
             int radialElement = 0;
+            int objectChunks = 0;
             var overKind = TargetKind.None;
             long overTarget = 0;
             int overX = 0, overY = 0, overZ = 0;
@@ -539,6 +548,11 @@ public static partial class Codec
                             throw Bad("a named keybinding whose target is not a turf");
                     }
                     break;
+                case ActionKind.ObjectRange:
+                    objectChunks = r.ReadByte(); // version 112
+                    if (!ObjectRange.IsValid(objectChunks))
+                        throw Bad("an object range out of range");
+                    break;
                 case ActionKind.KeyCombo:
                     text = r.ReadString(Limits.MaxKeyComboBytes); // version 109
                     if (!KeybindingNames.IsValidKeyCombo(text))
@@ -562,6 +576,7 @@ public static partial class Codec
                 KeyUp = keyUp,
                 RadialMenu = radialMenu,
                 RadialElement = radialElement,
+                ObjectChunks = objectChunks,
                 OverKind = overKind,
                 OverTarget = overTarget,
                 OverX = overX,

@@ -18,6 +18,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - On MetaStation Tall the client uses about 300 MB and the server about 800 MB less memory.
 - Floors changing on a level you are not on (a space ruin's anomalies) no longer cause hitches: they are redrawn when you get there.
 - Anomalies no longer make the game stutter: their wavy look updates ten times a second and they appear without a hitch.
+- Graphics: Draw distance and Object distance are set in chunks of 8 tiles; nothing is drawn past the draw distance, for ghosts too.
 - Changing levels stutters much less: the client works out a level's light on all the CPU cores.
 
 ### Fixed

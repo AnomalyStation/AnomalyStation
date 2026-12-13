@@ -56,8 +56,11 @@ public sealed record RenderPreset
     /// <summary>The 3D render scale in per cent; below 100 FSR upscales it.</summary>
     public int RenderScalePercent { get; init; } = 100;
 
-    /// <summary>The camera's far plane in metres.</summary>
-    public float ViewDistance { get; init; } = 100f;
+    /// <summary>The camera's far plane in metres (the draw distance: past it nothing is drawn, walls and floors neither), a whole number of 8-tile chunks.</summary>
+    public float ViewDistance { get; init; } = 96f;
+
+    /// <summary>The object distance in chunks of 8 tiles: how far the server sends the rooms the view sees, the lights and the doors (protocol version 112).</summary>
+    public int ObjectChunks { get; init; } = 6;
 
     /// <summary>The volumetric fog that shows the beams of light (DV62): 0 off, 1 a coarse froxel grid, 2 a fine one. Off in every preset (the owner, 2026-10-24).</summary>
     public int Fog { get; init; }
@@ -71,20 +74,20 @@ public sealed record RenderPreset
     public static readonly RenderPreset Low = new()
     {
         Name = "low", LightDistance = 12, ShadowedLights = 4, ShadowAtlas = 2048, ShadowFilter = 0, CubeShadows = false, SunShadow = 1, ObjectShadows = 0,
-        CharacterShadows = false, Msaa = 0, RenderScalePercent = 75, ViewDistance = 60f,
+        CharacterShadows = false, Msaa = 0, RenderScalePercent = 75, ViewDistance = 64f, ObjectChunks = 4,
     };
 
     public static readonly RenderPreset Medium = new() { Name = "medium", Ssao = 1 };
 
     public static readonly RenderPreset High = new()
     {
-        Name = "high", LightDistance = 24, ShadowedLights = 16, ShadowFilter = 3, SunShadow = 3, ObjectShadowLamps = 8, Ssao = 2, Reflections = true, Msaa = 4, ViewDistance = 200f,
+        Name = "high", LightDistance = 24, ShadowedLights = 16, ShadowFilter = 3, SunShadow = 3, ObjectShadowLamps = 8, Ssao = 2, Reflections = true, Msaa = 4, ViewDistance = 160f, ObjectChunks = 8,
     };
 
     public static readonly RenderPreset Max = new()
     {
         Name = "max", LightDistance = 32, ShadowedLights = 32, ShadowAtlas = 8192, ShadowFilter = 4, SunShadow = 4, ObjectShadows = 2, ObjectShadowLamps = 16, Ssao = 3, Ssil = true, Reflections = true, Msaa = 4,
-        ViewDistance = 300f,
+        ViewDistance = 256f, ObjectChunks = 8,
     };
 
     public static readonly RenderPreset[] All = { Low, Medium, High, Max };
@@ -104,6 +107,7 @@ public sealed record RenderPreset
 public sealed record GraphicsSetting(string Id, string Title, (string Label, int Value)[] Choices, Func<RenderPreset, int> Get, Func<RenderPreset, int, RenderPreset> Set)
 {
     private static readonly (string, int)[] OffOn = { ("off", 0), ("on", 1) };
+    private const int ChunkMetres = 16; // a chunk of 8 tiles of 2 m
     private static readonly (string, int)[] Levels = { ("off", 0), ("low", 1), ("medium", 2), ("high", 3) };
 
     public static readonly GraphicsSetting[] All =
@@ -132,8 +136,10 @@ public sealed record GraphicsSetting(string Id, string Title, (string Label, int
         new("msaa", "Anti-aliasing", new[] { ("off", 0), ("MSAA 2x", 2), ("MSAA 4x", 4), ("MSAA 8x", 8) }, p => p.Msaa, (p, v) => p with { Msaa = v }),
         new("render_scale", "Render scale", new[] { ("50% (FSR)", 50), ("67% (FSR)", 67), ("75% (FSR)", 75), ("100%", 100) },
             p => p.RenderScalePercent, (p, v) => p with { RenderScalePercent = v }),
-        new("view_distance", "View distance", new[] { ("60 m", 60), ("100 m", 100), ("150 m", 150), ("200 m", 200), ("300 m", 300) },
+        new("view_distance", "Draw distance", new[] { 4, 6, 8, 10, 12, 16 }.Select(n => ($"{n} chunks ({n * ChunkMetres} m)", n * ChunkMetres)).ToArray(),
             p => (int)p.ViewDistance, (p, v) => p with { ViewDistance = v }),
+        new("object_distance", "Object distance", new[] { 2, 3, 4, 6, 8 }.Select(n => ($"{n} chunks ({n * 8} tiles)", n)).ToArray(),
+            p => p.ObjectChunks, (p, v) => p with { ObjectChunks = v }),
     };
 
     /// <summary>The setting with this id, or null.</summary>

@@ -201,7 +201,8 @@ public sealed class PlannerSupportTests
         Assert.Equal(new[] { 4, 8, 16, 32 }, RenderPreset.All.Select(p => p.ShadowedLights));
         Assert.True(RenderPreset.Low.Fsr);
         Assert.Equal(0.75f, RenderPreset.Low.RenderScale);
-        Assert.Equal(new[] { 60f, 100f, 200f, 300f }, RenderPreset.All.Select(p => p.ViewDistance));
+        Assert.Equal(new[] { 64f, 96f, 160f, 256f }, RenderPreset.All.Select(p => p.ViewDistance)); // D444: 4, 6, 10 and 16 chunks of 8 tiles
+        Assert.Equal(new[] { 4, 6, 8, 8 }, RenderPreset.All.Select(p => p.ObjectChunks));
         Assert.True(RenderPreset.TryParse("MEDIUM", out RenderPreset medium));
         Assert.Same(RenderPreset.Medium, medium);
         Assert.False(RenderPreset.TryParse("ultra", out _));

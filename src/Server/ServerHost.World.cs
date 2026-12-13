@@ -136,7 +136,7 @@ public sealed partial class ServerHost
                 }
                 _queue.Enqueue(new QueuedCommand(applyTick, s.Ordinal, taken, CommandKind.Action, a.Text, Action: a.Kind, Target: a.Kind switch { ActionKind.HotbarPress => a.HotbarCell, ActionKind.InventoryMove => a.MoveItem, _ => a.Target }, Button: a.Button, Modifiers: a.Modifiers,
                     TargetKind: a.EffectiveTargetKind, TurfX: a.Kind == ActionKind.InventoryMove ? (int)a.MoveTo : a.TurfX, TurfY: a.Kind == ActionKind.InventoryMove ? a.MoveIndex : a.TurfY, TurfZ: a.TurfZ, IconX: a.IconX, IconY: a.IconY, Keybinding: a.Keybinding, KeyUp: a.KeyUp, AimZone: a.AimZone,
-                    RadialMenu: a.Kind == ActionKind.InventoryMove ? a.MoveStorage : a.RadialMenu, RadialElement: a.RadialElement,
+                    RadialMenu: a.Kind == ActionKind.InventoryMove ? a.MoveStorage : a.RadialMenu, RadialElement: a.Kind == ActionKind.ObjectRange ? a.ObjectChunks : a.RadialElement,
                     UiWindow: a.UiWindow, UiParams: a.UiParams?.ToJson(), OverKind: a.OverKind, OverTarget: a.OverTarget, OverX: a.OverX, OverY: a.OverY, OverZ: a.OverZ,
                     DragTime: a.DragTime, Aim: a.Aim, SayType: a.SayType, SayChannel: a.SayChannel, SayVisible: a.SayVisible) with { Text = a.Kind == ActionKind.UiAct ? a.UiAction : a.Text });
                 if (a.Kind is ActionKind.Click or ActionKind.Throw or ActionKind.PutDown) _clickStamps.Add(stamp);
@@ -498,6 +498,9 @@ public sealed partial class ServerHost
                 // version 109: a keybinding datum by name; its target is the crosshair's turf when the player may see it, else none
                 _clients.NamedKeybinding(s.Client, command.Text, !command.KeyUp, command.TargetKind == TargetKind.Turf && TryResolveTarget(s, command, out atom under) ? under as turf : null);
                 s.KeybindingsApplied++;
+                break;
+            case ActionKind.ObjectRange:
+                _replicator.SetObjectRange(s.Ordinal, command.RadialElement); // version 112: the distance rides in the element's field
                 break;
             case ActionKind.KeyCombo:
                 _clients.KeyCombo(s.Client, command.Text); // version 109: the action buttons bound to the key
