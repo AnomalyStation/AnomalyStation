@@ -19,8 +19,10 @@ public sealed partial class CeilingSystem
         // D304: a planet has its own air above an open roof (tg's planetary_atmos turfs share with it), not space: neither a
         // planetary turf nor anything on a planet's level (tg's mining trait, Lavaland) vents through a missing ceiling
         // D325: a turf with a level above vents into that level through open space (LINDA), not into space
+        // A planet's surface area loaded off the planet's level (a bitrunning domain's Lavaland or Ice Moon) keeps that planet's air too
         if (MapView.TurfAt(_world, x, y, z) is turf_open t and not turf_open_space && !At(x, y, z).Sealed && !HasLevelAbove(t)
-            && !Dm.truthy(t.planetary_atmos) && !Dm.truthy(SSmapping.level_trait(z, ZTRAIT_MINING)))
+            && !Dm.truthy(t.planetary_atmos) && !Dm.truthy(SSmapping.level_trait(z, ZTRAIT_MINING))
+            && t.loc is not (area_lavaland or area_icemoon))
             _exposed.Add((x, y, z));
         else _exposed.Remove((x, y, z));
     }
