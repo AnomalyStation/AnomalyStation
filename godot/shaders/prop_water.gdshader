@@ -23,10 +23,15 @@ float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+
 void vertex() {
 	v_local = VERTEX;
 	v_normal = NORMAL;
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 // Drops falling down an upright face: columns across the face, dashes running down each at its own pace.

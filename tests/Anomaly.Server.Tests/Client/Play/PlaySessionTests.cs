@@ -59,6 +59,34 @@ public class PlaySessionTests
         return (feed, new PlayRig(feed, 90));
     }
 
+    [Theory]
+    [InlineData(ClickButton.Left)]
+    [InlineData(ClickButton.Middle)]
+    public void WorldActionListEndsAnExistingMouseHoldExactlyOnce(ClickButton button)
+    {
+        (RecordingFeed feed, PlayRig rig) = Rig();
+        rig.Run(0.5);
+        var target = new ClickTarget(TargetKind.Entity, feed.OwnEntity, 0, 0, 0, 16, 16);
+        var menu = new RadialModel();
+        var self = new SelfDrag();
+        void MouseUp() => rig.Session.MouseUp(target, ClickModifiers.None, null);
+        rig.Session.MouseDown(target, button, ClickModifiers.None, null, 0.5);
+        menu.Press(0.6);
+        Assert.True(menu.Update(1));
+        menu.OpenSticky(RadialModel.Build(null, 0, true), asList: true);
+        Assert.True(menu.TakeListPointer(new DragModel(), self, MouseUp));
+        Assert.Equal(ClickButton.None, rig.Session.MouseHeld);
+        Assert.False(rig.Session.MouseDrag(target, ClickModifiers.None, null, 1.5));
+        menu.Reset();
+        MouseUp();
+        Assert.True(self.Press(target, feed.OwnEntity, false, ClickModifiers.None, 2));
+        menu.OpenSticky(RadialModel.Build(null, 0, true), asList: true);
+        Assert.True(menu.TakeListPointer(new DragModel(), self, MouseUp));
+        Assert.False(self.Holding);
+        Assert.Equal(new[] { ActionKind.MouseDown, ActionKind.MouseUp }, feed.Actions.Select(a => a.Kind));
+        Assert.All(feed.Actions, action => Assert.Equal(button, action.Button));
+    }
+
     [Fact]
     public void ActionsAreTaggedWithTheNewestFrameAndCarryTheirFields()
     {

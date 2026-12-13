@@ -9,10 +9,42 @@ namespace Anomaly.Client.Shared;
 /// </summary>
 public sealed class MinimapLayout
 {
+    /// <summary>The floating map's side on a 1080-line screen with both size settings at 100%.</summary>
+    public const float BaseSide = 200f;
+
+    /// <summary>The HUD supplies a rectangle for both a pane and a detached map. Only the pane has its own frame.</summary>
+    public static bool NeedsFrame(HudRect? place, HudArrangement arrangement)
+        => place == null || !arrangement.IsDocked(HudModule.Map);
+
+    /// <summary>The floating panel's side in screen pixels, limited by the viewport.</summary>
+    public static float FloatingSide(in HudMetrics metrics, int sizePercent)
+    {
+        var canvas = Canvas(metrics, sizePercent);
+        return canvas.Width * canvas.Scale;
+    }
+
+    /// <summary>The map's local drawing and pointer coordinates, and the one scale from them to the screen.</summary>
+    public static (float Width, float Height, float Scale) Canvas(in HudMetrics metrics, int sizePercent, HudRect? docked = null)
+    {
+        // DEVIATION(DV266): both layouts share one scale for map drawing and pointer coordinates.
+        // DEVIATION(DV1098): include the minimap adjustment once, independent of wheel zoom.
+        float scale = UiTokens.MinimapUnit(metrics);
+        if (scale <= 0f)
+            return (0f, 0f, 1f);
+        if (docked is HudRect place)
+        {
+            // A pane or a popped-out module already has its final rectangle in screen pixels.
+            (float width, float height) = HudFrame.DockedMapCanvas(place, scale);
+            return (width, height, scale);
+        }
+        float side = Math.Min(BaseSide * sizePercent / 100f, Math.Min(metrics.Width, metrics.Height) / scale);
+        return (side, side, scale);
+    }
+
     /// <summary>A department's label: its code on the area's cell (world tiles) nearest the area's middle, and the area's size.</summary>
     public readonly record struct Label(string Code, int X, int Y, int Cells, int Width, int Height);
 
-    /// <summary>The zoom steps of the mouse wheel, screen pixels a tile in per cent.</summary>
+    /// <summary>The zoom steps of the mouse wheel, local pixels per tile in per cent.</summary>
     public static readonly int[] ZoomSteps = { 100, 150, 200, 300, 400, 600, 800 };
 
     private readonly int[] _areas;

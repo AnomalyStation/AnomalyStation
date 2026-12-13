@@ -436,7 +436,7 @@ public sealed partial class ServerHost
             case ActionKind.InventoryMove: // version 100 also (DV696): the item and the target in range; whose they are is CarriedStorages.Move's check
                 if (action.MoveItem < 1 || !Codec.IsValidInventoryMoveTarget(action.MoveTo, action.MoveStorage, action.MoveIndex)) { why = "an inventory move out of range"; return false; }
                 return true;
-            case ActionKind.HotbarPress: // version 100 also (DV693): the cell; whether the mob has a hotbar and can act is BeltHotbar.Press's check
+            case ActionKind.HotbarPress: // DV693: validate legacy packets as before. Only replay dispatch can apply a press.
                 if (action.HotbarCell < 1 || action.HotbarCell > HotbarMessage.CellCount) { why = "a hotbar press of a cell out of range"; return false; }
                 return true;
             case ActionKind.UiAct: // version 16: the window, the action, the params; whether the window is the player's is tgui_Topic's check

@@ -10,12 +10,12 @@ namespace Anomaly.Client.Hud;
 
 // DEVIATION(DV387): BYOND's popup windows with a map (tg's create_popup, setup_popup: the AI's multicamera windows popped out, the
 // detective's spyglasses) and tg's picture-in-picture screen objects (the AI's multicamera windows) are the client's floating windows,
-// each with a second 3D view of the tiles the map shows (protocol version 78's view areas), seen from above under the level's
-// ceiling. A popup's close button sends tg's on-close command; a multicamera window's own buttons (close, bigger, smaller, pop out) are
+// each with a second 3D view of the tiles the map shows (protocol version 78's view areas).
+// A popup's close button sends tg's on-close command; a multicamera window's own buttons (close, bigger, smaller, pop out) are
 // clicks on tg's component buttons in its vis_contents, a click on its view a click on the window (it becomes the main one). The
 // windows keep their place in the options file, as the game's other windows.
 
-/// <summary>A second 3D view of a rectangle of tiles, from above (<see cref="ViewArea"/>).</summary>
+/// <summary>A second 3D view of a rectangle of tiles (<see cref="ViewArea"/>).</summary>
 public partial class AreaView : SubViewportContainer
 {
     private readonly SubViewport _viewport;
@@ -24,6 +24,9 @@ public partial class AreaView : SubViewportContainer
 
     /// <summary>The tiles to show; null shows tg's static (a dark screen).</summary>
     public ViewArea? Area { get; set; }
+    internal MulticamAim? Aim { get; set; }
+    internal CameraFeed Feed { get; private set; }
+    internal void BindFeed(Func<SubViewport, CameraFeed> create) => Feed = create?.Invoke(_viewport);
 
     /// <summary>A left press on the view.</summary>
     public event Action Clicked;
@@ -37,6 +40,7 @@ public partial class AreaView : SubViewportContainer
         MouseFilter = MouseFilterEnum.Stop;
         _viewport = new SubViewport { HandleInputLocally = false, RenderTargetUpdateMode = SubViewport.UpdateMode.Always };
         _camera = new Camera3D { Projection = Camera3D.ProjectionType.Orthogonal, Near = 0.05f, Current = true, KeepAspect = Camera3D.KeepAspectEnum.Height };
+        _camera.CullMask &= ~Anomaly.Client.Render.TargetFocus.Layer;
         _viewport.AddChild(_camera);
         AddChild(_viewport);
         _blank = new ColorRect { Color = new Color(0.07f, 0.08f, 0.09f), MouseFilter = MouseFilterEnum.Ignore };
@@ -51,7 +55,8 @@ public partial class AreaView : SubViewportContainer
 
     public override void _Process(double delta)
     {
-        if (Area is not ViewArea area)
+        var origin = Aim?.Origin(Area.GetValueOrDefault());
+        if (Area is not ViewArea area || Feed?.ShowArea(area, origin?.Hidden ?? 0, !Aim.HasValue) != true)
         {
             _blank.Visible = true;
             _viewport.RenderTargetUpdateMode = SubViewport.UpdateMode.Disabled;
@@ -59,6 +64,16 @@ public partial class AreaView : SubViewportContainer
         }
         _blank.Visible = false;
         _viewport.RenderTargetUpdateMode = SubViewport.UpdateMode.Always;
+        if (Aim is MulticamAim aim && origin is { } eye)
+        {
+            _camera.Projection = Camera3D.ProjectionType.Perspective;
+            _camera.Fov = 70f;
+            _camera.Far = 60f;
+            _camera.Position = new Vector3(eye.X, eye.Y, eye.Z);
+            _camera.Rotation = new Vector3(aim.Pitch, aim.Yaw, 0f);
+            return;
+        }
+        _camera.Projection = Camera3D.ProjectionType.Orthogonal;
         float x = (TileSpace.WorldX(area.X1) + TileSpace.WorldX(area.X2)) / 2f;
         float z = (TileSpace.WorldZ(area.Y1) + TileSpace.WorldZ(area.Y2)) / 2f;
         // under the level's ceiling, looking straight down: the ceiling is behind the camera
@@ -75,6 +90,10 @@ public partial class AreaView : SubViewportContainer
 /// <summary>The popup windows and the multicamera windows (<see cref="ReplicaWorld.Popups"/>, <see cref="ReplicaWorld.ViewAreas"/>).</summary>
 public partial class ViewWindows : Node
 {
+    internal Func<SubViewport, CameraFeed> CreateFeed { get; set; }
+    internal MulticamViews Views { get; set; }
+    internal Func<MulticamAim> CurrentAim { get; set; }
+    private readonly HashSet<long> _closing = new();
     private ReplicaWorld _replica;
     private CanvasLayer _layer;
     private PlayOptions _options;
@@ -96,6 +115,16 @@ public partial class ViewWindows : Node
     {
         if (_replica == null)
             return;
+        Views.SetOwner(_replica.OwnEntity);
+        if (_closing.Count != 0)
+            _closing.RemoveWhere(Closed);
+        bool Closed(long id)
+        {
+            if (_replica.Screen.ContainsKey(id))
+                return false;
+            Views.Closed(id);
+            return true;
+        }
         var wanted = new HashSet<string>();
         foreach (PopupWindow popup in _replica.Popups)
         {
@@ -103,7 +132,10 @@ public partial class ViewWindows : Node
             wanted.Add(key);
             var (_, view, _) = Ensure(key, popup.Title, new Vector2(popup.Width, popup.Height), () => _session()?.ClosePopup(popup.Name));
             view.Area = _replica.ViewAreas.FirstOrDefault(a => a.Map == popup.Name + "_map") is { Z: > 0 } area ? area : null;
+            long id = MulticamViews.PopupId(popup.Name);
+            view.Aim = id > 0 && view.Area is ViewArea shown ? Views.Resolve(id, shown, CurrentAim) : null;
         }
+        bool visible = false;
         foreach (ViewArea area in _replica.ViewAreas)
         {
             if (area.ScreenId == 0 || !_replica.Screen.TryGetValue(area.ScreenId, out ScreenEntry pip))
@@ -113,8 +145,12 @@ public partial class ViewWindows : Node
             long pipId = area.ScreenId;
             var (window, view, buttons) = Ensure(key, "Camera", new Vector2(240, 240), null, () => ClickScreen(pipId));
             view.Area = area;
+            visible = true;
+            view.Aim = Views.Resolve(pipId, area, CurrentAim);
             SyncButtons(buttons, pip);
         }
+        if (visible)
+            Views.AdvanceVisible(delta);
         foreach (string key in _windows.Keys.Where(k => !wanted.Contains(k)).ToList())
         {
             _windows[key].Window.QueueFree();
@@ -136,6 +172,7 @@ public partial class ViewWindows : Node
         var buttons = new HBoxContainer();
         column.AddChild(buttons);
         var view = new AreaView();
+        view.BindFeed(CreateFeed);
         if (clicked != null)
             view.Clicked += clicked;
         column.AddChild(view);
@@ -169,10 +206,14 @@ public partial class ViewWindows : Node
                 continue;
             long id = child.Id;
             var button = new Button { Text = label, FocusMode = Control.FocusModeEnum.None };
-            button.Pressed += () => ClickScreen(id);
+            button.Pressed += () =>
+            {
+                if (ClickScreen(id) && state == "x")
+                    _closing.Add(pip.Id);
+            };
             row.AddChild(button);
         }
     }
 
-    private void ClickScreen(long id) => _session()?.Click(new ClickTarget(TargetKind.Screen, id, 0, 0, 0), ClickButton.Left, ClickModifiers.None);
+    private bool ClickScreen(long id) => _session()?.Click(new ClickTarget(TargetKind.Screen, id, 0, 0, 0), ClickButton.Left, ClickModifiers.None) == true;
 }

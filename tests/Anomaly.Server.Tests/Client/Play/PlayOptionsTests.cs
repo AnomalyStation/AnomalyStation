@@ -7,6 +7,52 @@ namespace Anomaly.Server.Tests.Client.Play;
 /// <summary>M2 P8: the player's options and key bindings (D53, D70).</summary>
 public class PlayOptionsTests
 {
+    [Theory]
+    [InlineData("", false)]
+    [InlineData("target_hologram_scope=bodies", true)]
+    [InlineData("target_hologram_scope=off\ntarget_hologram=true", false)]
+    [InlineData("target_outline_scope=all", false)]
+    [InlineData("target_part_name=false\ntarget_hologram_scope=all", false)]
+    [InlineData("target_hologram=false\ntarget_part_name=true", true)]
+    public void BodyPartNameInheritsRedOnlyOnLoadingAnOlderSave(string settings, bool expected)
+    {
+        var errors = new List<string>();
+        var options = PlayOptions.Parse(settings, errors);
+        Assert.Equal(expected, options.TargetPartName);
+        options.TargetHologram = expected ? TargetScope.Off : TargetScope.All;
+        options.TargetOutline = options.TargetHologram;
+        Assert.Equal(expected, options.TargetPartName);
+        Assert.False(options.TrySet("target_part_name", "sometimes", out _));
+        var saved = PlayOptions.Parse(options.ToText(), errors);
+        Assert.Equal(expected, saved.TargetPartName);
+        saved.TargetPartName = !expected;
+        var changed = PlayOptions.Parse(saved.ToText(), errors);
+        Assert.Equal(!expected, changed.TargetPartName);
+        Assert.Equal(options.TargetHologram, changed.TargetHologram);
+        Assert.Equal(options.TargetOutline, changed.TargetOutline);
+        Assert.Empty(errors);
+    }
+
+    [Theory]
+    [InlineData("sans", UiTypeface.Sans)]
+    [InlineData("pixel", UiTypeface.Pixel)]
+    [InlineData("original", UiTypeface.Original)]
+    public void InterfaceFontAndCustomRightClickScaleSurviveSizeResets(string id, UiTypeface face)
+    {
+        var options = PlayOptions.Parse("radial_scale=155\n", null);
+        Assert.Equal(UiTypeface.Sans, options.Typeface);
+        Assert.True(options.TrySet("ui_font", id, out _));
+        Assert.False(options.TrySet("ui_font", "unknown", out _));
+        options.Sizes.Overall = 120;
+        Assert.Equal(1.86f, options.ListScale, 4);
+        Assert.Equal(1.55f, options.RadialScale);
+        options.Sizes.Reset();
+        var restored = PlayOptions.Parse(options.ToText(), null);
+        Assert.Equal(face, restored.Typeface);
+        Assert.Equal(155, restored.RadialScalePercent);
+        Assert.Equal(1.55f, restored.ListScale);
+    }
+
     private static string ShippedDefaults([System.Runtime.CompilerServices.CallerFilePath] string here = "")
     {
         string dir = Path.GetDirectoryName(here);
@@ -81,7 +127,7 @@ public class PlayOptionsTests
             // no default (V and Shift+V are free; the inventory key does the same)
             // DV722: Point has no default key (Shift with the middle click points)
             // DV792: the ability page keys have no default
-            if (action is not (PlayAction.HoldThrow or PlayAction.OpenBackpack or PlayAction.OpenBelt or PlayAction.Point or PlayAction.PreviousAbilityPage or PlayAction.NextAbilityPage or PlayAction.AdminHelp or PlayAction.CharacterMenu or PlayAction.EscapeMenu))
+            if (action is not (PlayAction.HoldThrow or PlayAction.OpenBackpack or PlayAction.OpenBelt or PlayAction.Point or PlayAction.PreviousAbilityPage or PlayAction.NextAbilityPage or PlayAction.AdminHelp or PlayAction.CharacterMenu or PlayAction.EscapeMenu or PlayAction.ChatCommand))
                 Assert.NotEmpty(keys.KeysOf(action));
             foreach (string key in keys.KeysOf(action))
             {
@@ -97,14 +143,12 @@ public class PlayOptionsTests
     public void ITogglesTheInventoryAndTheNumbersClickTheActionButtons()
     {
         KeyBindings keys = KeyBindings.Defaults();
-        keys.SlotKeysLive = false; // the belt hotbar's server, the digits are its cells (the lines below with the slot keys' server switch it on)
+        keys.SlotKeysLive = false; // legacy flag
         Assert.Equal(PlayAction.Inventory, keys.ActionOf("I"));
-        // ui-overhaul.md section 10: the numbers 1 to 0 are the belt hotbar's cells (the belt_hotbar server), 1 to 6 the bottom slots' with the slot keys' (the default)
-        // server; Shift and a number tg's action buttons either way
         Assert.Equal(PlayAction.ActionButton1, keys.ActionOf("Shift_Key1"));
         Assert.Equal(PlayAction.ActionButton9, keys.ActionOfPress("Key9", shift: true));
-        Assert.Equal(PlayAction.Hotbar1, keys.ActionOfPress("Key1", shift: false));
-        Assert.Equal(PlayAction.Hotbar9, keys.ActionOfPress("Kp9", shift: false));
+        Assert.Equal(PlayAction.SlotSuitStorage, keys.ActionOfPress("Key1", shift: false));
+        Assert.Null(keys.ActionOfPress("Kp9", shift: false));
         keys.SlotKeysLive = true;
         Assert.Equal(PlayAction.SlotSuitStorage, keys.ActionOfPress("Key1", shift: false));
         Assert.Equal(PlayAction.SlotRightPocket, keys.ActionOfPress("Kp6", shift: false));
@@ -310,6 +354,17 @@ public class PlayOptionsTests
     }
 
     [Fact]
+    public void TheVersionLineIsOnByDefaultAndSaved()
+    {
+        var options = new PlayOptions();
+        Assert.True(options.ShowVersionLine);
+        Assert.Contains("show_version_line=true", options.ToText());
+        options.ShowVersionLine = false;
+        Assert.Contains("show_version_line=false", options.ToText());
+        Assert.False(PlayOptions.Parse(options.ToText(), null).ShowVersionLine);
+    }
+
+    [Fact]
     public void ShiftEscapeClosesTheWindows()
     {
         // D292: the close-windows key is Shift+Esc; a plain Esc stays the menu's
@@ -415,6 +470,26 @@ public class PlayOptionsTests
         Assert.Equal(200, options.RadialScalePercent); // a bad value leaves it as it was
         // a factor kept from 0.5 to 2 whatever was set in code
         Assert.Equal((0.5f, 2f), (new PlayOptions { RadialScalePercent = 10 }.RadialScale, new PlayOptions { RadialScalePercent = 900 }.RadialScale));
+    }
+
+    [Fact]
+    public void InventoryListIsOptInAndIndependentOfControlPresetAndWheelSize()
+    {
+        var old = PlayOptions.Parse("radial_scale=155\n", null);
+        Assert.False(old.InventoryList);
+        Assert.DoesNotContain("inventory_list=", old.ToText());
+        Assert.True(old.TrySet("inventory_list", "true", out _));
+        foreach (ControlPreset preset in Enum.GetValues<ControlPreset>())
+        {
+            old.LoadControlPreset(preset);
+            var saved = PlayOptions.Parse(old.ToText(), null);
+            Assert.True(saved.InventoryList);
+            Assert.Equal(155, saved.RadialScalePercent);
+            Assert.False(saved.TrySet("inventory_list", "other", out _));
+            Assert.True(saved.InventoryList);
+            Assert.True(saved.TrySet("inventory_list", "false", out _));
+            Assert.False(saved.InventoryList);
+        }
     }
 
     [Fact]
@@ -629,6 +704,7 @@ public class PlayOptionsTests
         [PlayAction.AdminHelp] = new string[0], // DV871: unbound in the default keys
         [PlayAction.CharacterMenu] = new string[0],
         [PlayAction.EscapeMenu] = new string[0],
+        [PlayAction.ChatCommand] = new string[0], // DV871: Slash only in SS14 faithful
         [PlayAction.MoveUpLevel] = new[] { "Space" },
         [PlayAction.MoveDownLevel] = new[] { "Ctrl" },
         [PlayAction.CameraMode] = new[] { "F1" },
@@ -638,6 +714,7 @@ public class PlayOptionsTests
         [PlayAction.DevMenu] = new[] { "Backslash" },
         // not in the table, so unchanged
         [PlayAction.ChatWindow] = new[] { "Shift_T" },
+        [PlayAction.CycleChannel] = new[] { "Ctrl_T" },
         [PlayAction.PushToTalkTyping] = new[] { "Alt" },
         [PlayAction.HoldThrow] = Array.Empty<string>(), // DV422: Space is it for a mob that cannot change level
         // DV918: the blob overmind's keys, on the body's keys it has no use for
@@ -665,6 +742,38 @@ public class PlayOptionsTests
     }
 
     [Fact]
+    public void TheChannelButtonOptionIsOnByDefaultAndSavedInTheFile()
+    {
+        var options = new PlayOptions();
+        Assert.True(options.ChatChannelButton);
+        Assert.True(PlayOptions.Parse("").ChatChannelButton); // a file with no line keeps the button
+        options.ChatChannelButton = false;
+        Assert.Contains("chat_channel_button=false", options.ToText());
+        Assert.False(PlayOptions.Parse(options.ToText()).ChatChannelButton);
+        Assert.True(options.TrySet("chat_channel_button", "true", out _));
+        Assert.True(options.ChatChannelButton);
+        Assert.False(options.TrySet("chat_channel_button", "maybe", out string problem));
+        Assert.NotEmpty(problem);
+    }
+
+    [Fact]
+    public void AFileFromBeforeTheCycleKeyGetsItAndKeepsItsOwnKeys()
+    {
+        string old = OldKeyFiles.Of(new PlayOptions(), ControlPreset.Default);
+        string text = string.Join('\n', old.Split('\n').Where(l => !l.StartsWith("bind.cycle_channel=") && !l.StartsWith("chat_channel_button=")));
+        PlayOptions read = PlayOptions.Parse(text);
+        Assert.Equal(new[] { "Ctrl_T" }, read.Bindings.KeysOf(PlayAction.CycleChannel));
+        Assert.Equal(new[] { "Shift_T" }, read.Bindings.KeysOf(PlayAction.ChatWindow));
+        Assert.True(read.ChatChannelButton);
+        PlayOptions own = PlayOptions.Parse(text + "\nbind.cycle_channel=Ctrl_F11\n");
+        Assert.Equal(new[] { "Ctrl_F11" }, own.Bindings.KeysOf(PlayAction.CycleChannel));
+        PlayOptions taken = PlayOptions.Parse(text + "\nbind.say=Ctrl_T\n");
+        Assert.Equal(PlayAction.Say, taken.Bindings.ActionOf("Ctrl_T"));
+        Assert.Empty(taken.Bindings.KeysOf(PlayAction.CycleChannel));
+        Assert.Empty(PlayOptions.Parse(taken.ToText()).Bindings.KeysOf(PlayAction.CycleChannel));
+    }
+
+    [Fact]
     public void TheKeysTableNamesEveryAction()
     {
         Assert.Equal(Enum.GetValues<PlayAction>().OrderBy(a => a), KeysTable.Keys.OrderBy(a => a));
@@ -684,10 +793,10 @@ public class PlayOptionsTests
         Assert.Equal(PlayAction.ToggleMoveIntent, keys.ActionOfPress("Shift", shift: true, ctrl: true));
         // a key without a Ctrl binding does its own action
         Assert.Equal(PlayAction.MoveForward, keys.ActionOfPress("W", shift: false, ctrl: true));
-        Assert.Equal(PlayAction.Say, keys.ActionOfPress("T", shift: false, ctrl: true));
+        Assert.Equal(PlayAction.EmoteWheel, keys.ActionOfPress("Y", shift: false, ctrl: true));
         // Ctrl before Shift in a name; with both held the Ctrl pair comes first, then the Shift one
         Assert.Equal("Ctrl_Shift_T", KeyBindings.NameOf("T", true, true));
-        Assert.Equal(PlayAction.ChatWindow, keys.ActionOfPress("T", shift: true, ctrl: true));
+        Assert.Equal(PlayAction.CycleChannel, keys.ActionOfPress("T", shift: true, ctrl: true)); // Ctrl+T is a binding of its own, so it comes before Shift+T
         Assert.True(KeyBindings.IsValidKeyName("Ctrl_Shift_MouseMiddle"));
         // the clicks: Shift+left click examines, Ctrl+left click pulls (Ctrl-Shift too, tg's Ctrl-Shift-click), a plain one is the left click
         Assert.Equal(PlayAction.Examine, keys.ActionOfPress("MouseLeft", shift: true));
@@ -810,7 +919,7 @@ public class PlayOptionsTests
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
         // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key, DV722's point key and DV918's ten blob keys, and the
         // give and analyzer keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 2 - 2 - 3 - 1 - 1, lines); // less the two ability page keys and the three escape menu keys (DV871), which are unbound, and the stat panel key and the anatomical focus (section 20), which this old file has no line for
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 2 - 2 - 3 - 1 - 3, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus
         // slice 4E: quick equip stays on E there, as R is that file's throw key; the world interact key then has none
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.WorldInteract));

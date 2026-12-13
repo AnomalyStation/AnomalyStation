@@ -41,6 +41,7 @@ public partial class mob : atom_movable
         force_silence ??= FALSE;
         forced ??= FALSE;
         object param = message;
+        object typed = act; // DEVIATION(DV1089): the whole text, for the custom emote an unknown word becomes
         float custom_param = findtext(act, " "); // findchar(act, " "): a set of one character
         if (Dm.truthy(custom_param))
         {
@@ -54,7 +55,16 @@ public partial class mob : atom_movable
         if (!Dm.truthy(length(key_emotes)))
         {
             if (Dm.truthy(intentional) && !Dm.truthy(force_silence))
+            {
+                // DEVIATION(DV1089): a typed "*word" that is no emote is a custom emote with that text, as the me verb sends it (mob_say.dm:39), where tg
+                // answers that the emote does not exist; blank text still gets tg's answer. The text is already sanitized: check_emote's callers (say, a
+                // ghost's say, an imaginary friend's say) sanitize before it, the emote panel only sends keys of the emote list, and sanitizing again
+                // would encode "'" and "&" twice
+                object custom = trim(copytext_char(typed, 1, MAX_MESSAGE_LEN));
+                if (Dm.truthy(length(custom)))
+                    return await emote("me", NONE, custom, TRUE);
                 to_chat(this, span_notice(I18n.T("'[]' emote does not exist. Say *help for a list.", act)));
+            }
             return FALSE;
         }
         bool silenced = false;

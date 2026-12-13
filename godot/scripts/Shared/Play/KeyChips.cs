@@ -42,8 +42,8 @@ public static class KeyChips
     public const float PointerReach = 20f;
 
     /// <summary>
-    /// A binding name as a player reads it: <c>MouseLeft</c> is <c>LMB</c>, <c>Ctrl_Shift_T</c> is <c>Ctrl+Shift+T</c>, <c>Key1</c> and
-    /// <c>Kp1</c> are <c>1</c>, a punctuation key is its character, <c>Escape</c> is <c>Esc</c>; any other key keeps its Godot name.
+    /// A binding name as a player reads it: <c>MouseLeft</c> is <c>LMB</c>, <c>Ctrl_Shift_T</c> is <c>Ctrl+Shift+T</c>, <c>Key1</c> is
+    /// <c>1</c>, <c>Kp1</c> is <c>Num 1</c>, a punctuation key is its character, <c>Escape</c> is <c>Esc</c>.
     /// </summary>
     public static string Label(string binding)
     {
@@ -76,7 +76,7 @@ public static class KeyChips
         "Pageup" => "Page Up",
         "Pagedown" => "Page Down",
         _ when key.Length == 4 && key.StartsWith("Key", StringComparison.Ordinal) && char.IsAsciiDigit(key[3]) => key[3..],
-        _ when key.Length == 3 && key.StartsWith("Kp", StringComparison.Ordinal) && char.IsAsciiDigit(key[2]) => key[2..],
+        _ when key.Length == 3 && key.StartsWith("Kp", StringComparison.Ordinal) && char.IsAsciiDigit(key[2]) => "Num " + key[2],
         _ => key,
     };
 

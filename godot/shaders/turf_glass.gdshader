@@ -6,6 +6,7 @@ render_mode cull_disabled, diffuse_burley;
 
 #include "res://shaders/light_grid.gdshaderinc"
 #include "res://shaders/world_light.gdshaderinc"
+#include "res://shaders/ai_coverage.gdshaderinc"
 
 uniform sampler2DArray pictures : source_color, filter_nearest_mipmap_anisotropic, repeat_disable;
 uniform float ceiling_dim = 0.55;
@@ -28,7 +29,8 @@ void vertex() {
 	}
 	v_part = kind;
 	v_condition = INSTANCE_CUSTOM.w;
-	if (part != want || (kind == 1.0 && !ceilings)) {
+	bool hidden_tile = part == want && ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+	if (part != want || hidden_tile || (kind == 1.0 && !ceilings)) {
 		// The other parts of the shared mesh collapse to a point: degenerate triangles are never drawn.
 		VERTEX = vec3(0.0);
 	}

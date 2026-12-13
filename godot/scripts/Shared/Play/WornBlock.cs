@@ -27,27 +27,87 @@ public static class WornBlock
 
     private const int Columns = 3, Rows = 4;
 
+    // The tab and clothing slots share an icon setting. Leave space for hands even at the largest advanced scale.
+    internal static float Side(in HudMetrics metrics)
+    {
+        float cell = MathF.Round(UiTokens.HotbarSlot * UiTokens.BarUnit(metrics));
+        return Math.Min(LiveHud.IconSide(metrics.Sizes, "wear", cell), MathF.Floor(metrics.Height * 0.15f));
+    }
+
+    // Only the open block depends on the hand row. Both the row and the block can measure the tab first.
+    internal static HudRect UpstreamTab(in HudMetrics metrics)
+    {
+        HudRect toggle = ScreenLoc.Place(ToggleLoc, metrics, 32, 32, 0, 0, out _);
+        float cell = metrics.Sizes == null ? MathF.Round(UiTokens.HotbarSlot * LiveHud.BandUnit(metrics)) : Side(metrics);
+        float right = metrics.Sizes == null ? metrics.Width : MathF.Floor(LiveHud.CornerLeft(metrics));
+        return TabAt(metrics, MathF.Round(toggle.Left), MathF.Round(toggle.Bottom), cell, right);
+    }
+
+    // DV792: docked, the view's bottom left corner at the screen margin.
+    internal static HudRect DockedTab(in HudMetrics metrics, HudRect room, float cell)
+    {
+        float margin = MathF.Round(UiTokens.ScreenMargin * UiTokens.Unit(metrics));
+        return TabAt(metrics, room.Left + margin, room.Bottom - margin, cell, room.Right);
+    }
+
+    // Leave room for both hands and their margins on tall screens, even at the largest wearable preset.
+    private static HudRect TabAt(in HudMetrics metrics, float left, float bottom, float cell, float right)
+    {
+        if (metrics.Sizes != null)
+        {
+            float pad = MathF.Ceiling(UiTokens.ScreenMargin * UiTokens.HudUnit(metrics));
+            cell = Math.Min(cell, Math.Max(1f, right - left - 2 * pad - 2 * HudMetrics.IconPixels));
+        }
+        return new HudRect(left, bottom - cell, cell, cell);
+    }
+
+    internal static (HudRect Block, float Cell) Fit(HudRect tab, float gap, float panelGap, HudRect span, float top, float right)
+    {
+        float bottom = tab.Top - panelGap;
+        if (tab.Left + Columns * tab.Width + (Columns - 1) * gap + panelGap > span.Left)
+            bottom = Math.Min(bottom, span.Top - panelGap);
+        float cell = MathF.Floor(Math.Min(tab.Width, Math.Min((right - tab.Left - (Columns - 1) * gap) / Columns,
+            (bottom - top - panelGap - (Rows - 1) * gap) / Rows)));
+        if (cell <= 0f)
+            return default;
+        float height = Rows * cell + (Rows - 1) * gap;
+        return (new HudRect(tab.Left, bottom - height, Columns * cell + (Columns - 1) * gap, height), cell);
+    }
+
     /// <summary>
     /// The tab, a cell of the bar's size with its bottom left at tg's own place, and the block above it, left-aligned with it, while
-    /// <paramref name="open"/> (empty, with no cell, while closed): tg's clothing slots in cells of the bar's size a storage gap apart, at the bottom
-    /// row's unit (<see cref="LiveHud.BandUnit"/>), so the bar's scale sizes them with the hands. The block's cells are smaller where they would
+    /// <paramref name="open"/> (empty, with no cell, while closed): tg's clothing slots a storage gap apart at the wearable size.
+    /// Bare metrics use the native row's unit (<see cref="LiveHud.BandUnit"/>). The block's cells are smaller where they would
     /// reach the hands' row (its first slot cell or the left hand) or the top-left action row.
     /// </summary>
-    public static (HudRect Tab, HudRect Block, float Cell, float Gap, float Unit) Places(in HudMetrics metrics, bool open)
+    public static (HudRect Tab, HudRect Block, float Cell, float Gap, float Unit) Places(in HudMetrics metrics, bool open, bool actionBar = true)
     {
-        float u = LiveHud.BandUnit(metrics), cell = MathF.Round(UiTokens.HotbarSlot * u), gap = MathF.Round(UiTokens.StorageCellGap * u);
+        HudRect tab = UpstreamTab(metrics);
+        float cell = tab.Width;
+        float u = metrics.Sizes == null ? LiveHud.BandUnit(metrics) : cell / UiTokens.HotbarSlot;
+        float gap = MathF.Round(UiTokens.StorageCellGap * u);
         float panelGap = MathF.Round(UiTokens.StoragePanelGap * u);
-        HudRect toggle = ScreenLoc.Place(ToggleLoc, metrics, 32, 32, 0, 0, out _);
-        var tab = new HudRect(toggle.Left, toggle.Bottom - cell, cell, cell);
         if (!open)
             return (tab, default, 0f, gap, u);
         float a = UiTokens.ActionsUnit(metrics), actionsBottom = MathF.Round(UiTokens.ScreenMargin * a) + MathF.Round(UiTokens.HotbarSlot * a);
-        HandsLayout row = LiveHud.Hands(metrics, true, true);
+        HandsLayout row = LiveHud.Hands(metrics, true, true, wornTab: tab);
+        if (metrics.Sizes != null)
+        {
+            actionsBottom = ActionsMenu.TopBar(metrics, actionBar).Area.Bottom;
+            var fitted = Fit(tab, gap, panelGap, LiveHud.HintSpan(metrics, row), actionsBottom, metrics.Width);
+            return (tab, fitted.Block, fitted.Cell, gap, fitted.Cell / UiTokens.HotbarSlot);
+        }
         float rowLeft = Math.Min(row.Left.Left, row.Hotbar.Left); // ui-overhaul.md section 10: the bar's first slot cell stands left of the hands
-        float side = MathF.Floor(Math.Min(Math.Min(cell, (rowLeft - panelGap - tab.Left - (Columns - 1) * gap) / Columns),
-            (tab.Top - 2 * panelGap - actionsBottom - (Rows - 1) * gap) / Rows));
+        float bottom = tab.Top - panelGap;
+        float beside = (rowLeft - panelGap - tab.Left - (Columns - 1) * gap) / Columns;
+        if (beside < cell * 0.4f) // the wider inventory can leave too little room beside it
+        {
+            bottom = Math.Min(bottom, LiveHud.HintSpan(metrics, row).Top - panelGap);
+            beside = cell;
+        }
+        float side = MathF.Floor(Math.Min(Math.Min(cell, beside), (bottom - panelGap - actionsBottom - (Rows - 1) * gap) / Rows));
         (float width, float height) = (Columns * side + (Columns - 1) * gap, Rows * side + (Rows - 1) * gap);
-        return (tab, new HudRect(tab.Left, tab.Top - panelGap - height, width, height), side, gap, u * side / cell);
+        return (tab, new HudRect(tab.Left, bottom - height, width, height), side, gap, u * side / cell);
     }
 
     /// <summary>Where the block <paramref name="block"/> (cells of <paramref name="cell"/>, <paramref name="gap"/> apart) shows tg's worn slot <paramref name="slotId"/>; empty for another slot or a closed block.</summary>

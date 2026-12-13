@@ -46,7 +46,8 @@ public class BlobKeybindTests
         Assert.Equal(new[] { "H", "Delete" }, keys.KeysOf(PlayAction.StopPulling));
         Assert.Equal(new[] { "Key1", "Kp1" }, keys.KeysOf(PlayAction.Hotbar1));
         // and a saved file without the blob lines (one from before them) gets the defaults
-        PlayOptions read = PlayOptions.Parse(string.Concat(new PlayOptions().ToText().Split('\n').Where(l => !l.StartsWith("bind.blob_", StringComparison.Ordinal)).Select(l => l + "\n")));
+        string old = OldKeyFiles.Of(new PlayOptions(), ControlPreset.Default);
+        PlayOptions read = PlayOptions.Parse(string.Join('\n', old.Split('\n').Where(l => !l.StartsWith("bind.blob_", StringComparison.Ordinal))));
         foreach ((PlayAction action, string key, _, _) in Layout)
             Assert.Equal(new[] { key }, read.Bindings.KeysOf(action));
         Assert.Equal(new[] { "Q" }, read.Bindings.KeysOf(PlayAction.DropItem));
@@ -160,7 +161,7 @@ public class BlobKeybindTests
     public void AKeyIsTheBlobsOnlyForTheOvermindAndComesFirstThere()
     {
         KeyBindings keys = KeyBindings.Defaults();
-        keys.SlotKeysLive = false; // the belt hotbar's server first: the digits are its cells
+        keys.SlotKeysLive = false; // legacy flag
         foreach ((PlayAction action, string key, _, _) in Layout)
         {
             Assert.Equal(action, keys.ActionOf(key, overmind: true));
@@ -169,12 +170,12 @@ public class BlobKeybindTests
         }
         Assert.Equal(PlayAction.DropItem, keys.ActionOfPress("Q", shift: false));
         Assert.Equal(PlayAction.WorldInteract, keys.ActionOf("E"));
-        Assert.Equal(PlayAction.Hotbar1, keys.MatchPress("Key1", shift: false).Action);
+        Assert.Equal(PlayAction.SlotSuitStorage, keys.MatchPress("Key1", shift: false).Action);
         // the overmind's other keys are as before: moving, Shift and a digit, Ctrl+Q, the keypad
         Assert.Equal(PlayAction.MoveForward, keys.ActionOf("W", overmind: true));
         Assert.Equal(PlayAction.ActionButton1, keys.MatchPress("Key1", shift: true, overmind: true).Action);
         Assert.Equal(PlayAction.ThrowMode, keys.MatchPress("Q", shift: false, ctrl: true, overmind: true).Action);
-        Assert.Equal(PlayAction.Hotbar1, keys.ActionOf("Kp1", overmind: true));
+        Assert.Equal(PlayAction.SlotSuitStorage, keys.LiveActionOf("Kp1", overmind: true));
         // on a slot keys server the digits are the bottom slots' for another mob, and still the blob's for the overmind
         keys.SlotKeysLive = true;
         Assert.Equal(PlayAction.SlotSuitStorage, keys.MatchPress("Key1", shift: false).Action);

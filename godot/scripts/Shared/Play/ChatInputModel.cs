@@ -1,3 +1,4 @@
+using System.Linq;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared;
@@ -6,6 +7,8 @@ namespace Anomaly.Client.Shared;
 // The big chat window's input row: tg's say window's keys and messages (SayModel: the radio prefixes, the history, the typing indicator,
 // the force-say) on the window's channels, which add tg's whisper and the shout (D253) to the say window's: a whispered line goes out as
 // tg's "#" mode key, a shouted one with tg's "!!" yell ending. The text stays while the input is not focused (the player walks and reads).
+// As in SS14's chat box, the first typed character picks the channel: ";" the radio, "#" the whisper and "*" the emote (tg's mode keys); the
+// channel button shows the pick and the key is not part of the text, which goes out in the entry tg's server reads.
 
 public sealed class ChatInputModel
 {
@@ -15,7 +18,10 @@ public sealed class ChatInputModel
     /// <summary>tg's say mode key of a whisper (<c>#</c>, say.dm's get_message_mods).</summary>
     public const string WhisperKey = "#";
 
-    /// <summary>The channels Tab cycles, in the action row's order (Admin is not one: no admins yet).</summary>
+    /// <summary>tg's emote key (<c>*</c>, check_emote): the line goes out on the say channel with it first, so a known emote runs and the server makes an unknown word a custom emote (DV1089).</summary>
+    public const string EmoteKey = "*";
+
+    /// <summary>The chat window's main channels in cycling order.</summary>
     public static readonly IReadOnlyList<string> Channels = new[] { SayChannels.Say, Whisper, Shout, SayChannels.Radio, SayChannels.Me, SayChannels.Ooc, SayChannels.Pray };
 
     /// <summary>
@@ -36,12 +42,53 @@ public sealed class ChatInputModel
     // tg's ChannelIterator quiet channels: no typing indicator
     private static bool IsQuiet(string channel) => channel is SayChannels.Ooc or SayChannels.Pray;
 
+    /// <summary>DV871: keep SS14 faithful slash commands out of speech in both chat inputs. Forced speech and draft saves never submit a command.</summary>
+    public static bool HandleChatCommand(ControlPreset preset, in SayOut message, Action<string> run)
+    {
+        if (preset != ControlPreset.Ss14 || message.Channel is not (null or SayChannels.Say) || message.Entry is not ['/', ..])
+            return false;
+        if (message.Type == SayTypes.Entry && message.Entry[1..].Trim() is { Length: > 0 } command)
+            run(command);
+        return true;
+    }
+
     private readonly Action<SayOut> _send;
     private readonly SayChatHistory _history = new();
     private readonly SayModel.Throttle _typingMsg = new(4.0);
     private int _index;
+    private int? _keyFrom; // the channel before a first-character key picked another: it comes back when the key is deleted or the line is sent
 
-    public ChatInputModel(Action<SayOut> send) => _send = send ?? throw new ArgumentNullException(nameof(send));
+    public ChatInputModel(Action<SayOut> send, ChatDepartments departments = null)
+    {
+        _send = send ?? throw new ArgumentNullException(nameof(send));
+        Departments = departments ?? new ChatDepartments();
+    }
+
+    public ChatDepartments Departments { get; }
+    public IReadOnlyList<string> RadioPrefixes { get; private set; } = Array.Empty<string>();
+    // DEVIATION(DV1106): the pick is provisional until Enter submits a line. Keep the last destination in this session only.
+    private (string Channel, string Prefix)? _lastPick;
+    private enum Pick { None, Manual, Recalled, TypedDepartment }
+    private Pick _pick;
+    private bool _slashCommands;
+
+    // The lobby clears Prefix and a replacement headset can restore the department. Neither chooses a destination for a pending draft.
+    private bool HasDepartmentPick => _pick != Pick.None && Prefix is not (null or EmoteKey);
+    public bool DepartmentUnavailable { get; private set; }
+
+    public void SetRadioPrefixes(IReadOnlyList<string> prefixes)
+    {
+        RadioPrefixes = prefixes ?? Array.Empty<string>();
+        if (_lastPick?.Prefix is string remembered && !RadioPrefixes.Contains(remembered))
+            _lastPick = null;
+        if (!HasDepartmentPick || RadioPrefixes.Contains(Prefix))
+            return;
+        // Losing a recalled channel while waiting for the first keystroke must not silently target Common.
+        if (Value.Length == 0 && !(_pick == Pick.Recalled && Focused))
+            Select(SayChannels.Radio, null, Pick.None);
+        else
+            DepartmentUnavailable = true;
+    }
 
     public string Channel => Channels[_index];
 
@@ -54,12 +101,19 @@ public sealed class ChatInputModel
         get => _lobby;
         set
         {
+            if (_lobby == value) // SyncLobbyChat runs every frame. Keep a temporary mode key until the line ends.
+                return;
             _lobby = value;
+            _keyFrom = null;
+            _lastPick = null;
             if (!Allowed(Channel))
             {
+                if (HasDepartmentPick && Value.Length > 0)
+                    DepartmentUnavailable = true;
                 _index = IndexOf(SayChannels.Ooc);
                 Prefix = null;
             }
+            _pick = Pick.None;
         }
     }
 
@@ -71,15 +125,40 @@ public sealed class ChatInputModel
     /// <summary>The text typed (without a radio prefix, which <see cref="Prefix"/> holds).</summary>
     public string Value { get; private set; } = "";
 
-    /// <summary>The radio prefix typed first (":e "), or null.</summary>
+    /// <summary>The radio prefix (":e ") or <see cref="EmoteKey"/> typed first, or null.</summary>
     public string Prefix { get; private set; }
 
     /// <summary>The channel button's text: the history's place while it is walked, the prefix's channel, or the channel.</summary>
-    public string ButtonContent => !_history.IsAtLatest ? _history.Index.ToString(System.Globalization.CultureInfo.InvariantCulture)
+    public string ButtonContent => DepartmentUnavailable || _history.IsAtLatest ? Destination
+        : _history.Index.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    public string Destination => DepartmentUnavailable ? "Offline" : Prefix == EmoteKey ? "Emote"
         : Prefix != null ? SayModel.RadioPrefixes[Prefix] : Channel;
 
     /// <summary>The channel's colour theme (<see cref="SayColours"/>): whisper and shout are said, so Say's.</summary>
-    public string Theme => Prefix != null ? SayModel.RadioPrefixes[Prefix] : Channel is Whisper or Shout ? SayChannels.Say : Channel;
+    public string Theme => Prefix == EmoteKey ? SayChannels.Me : Prefix != null ? SayModel.RadioPrefixes[Prefix] : Channel is Whisper or Shout ? SayChannels.Say : Channel;
+
+    /// <summary>
+    /// The channel picker's lines, in the order Tab cycles, with all the worn headset's departments
+    /// under Radio: what each is called, the key that picks it by typing, its colour theme, and whether it can be picked and is the current pick now.
+    /// </summary>
+    public IReadOnlyList<ChannelChoice> Choices()
+    {
+        var choices = new List<ChannelChoice>();
+        foreach (string channel in Channels)
+        {
+            string hint = channel switch { Whisper => WhisperKey, SayChannels.Radio => ";", _ => "" };
+            choices.Add(new ChannelChoice(channel, hint, channel, null, channel is Whisper or Shout ? SayChannels.Say : channel, Allowed(channel), !DepartmentUnavailable && Prefix == null && Channel == channel));
+            if (channel != SayChannels.Radio)
+                continue;
+            foreach (string prefix in RadioPrefixes)
+            {
+                if (SayModel.RadioPrefixes.TryGetValue(prefix, out string name))
+                    choices.Add(new ChannelChoice(name, prefix.Trim(), SayChannels.Say, prefix, name, Allowed(SayChannels.Say), !DepartmentUnavailable && Prefix == prefix));
+            }
+        }
+        return choices;
+    }
 
     public int MaxLength { get; private set; } = Limits.MaxSayEntryChars;
 
@@ -121,14 +200,50 @@ public sealed class ChatInputModel
         _history.Reset();
     }
 
-    /// <summary>An action button: the channel is chosen (and the prefix dropped).</summary>
-    public void SetChannel(string channel)
+    // A closed log keeps the small say box and its history where possible. Only the full input can resume
+    // its draft, guard a department against headset changes, or show Whisper and Shout as named destinations.
+    public string SayBoxChannel(string requested)
+    {
+        if (requested != SayChannels.Say)
+            return requested;
+        if (DepartmentUnavailable || Value.Length != 0 || _lastPick?.Prefix != null || _lastPick?.Channel is Whisper or Shout)
+            return null;
+        return _lastPick?.Channel ?? requested;
+    }
+
+    internal void RememberMainChannel(string channel)
+    {
+        if (!Lobby && IndexOf(channel) >= 0)
+            _lastPick = channel == SayChannels.Say ? null : (channel, null);
+    }
+
+    /// <summary>Normal Say resumes a draft first. Dedicated keys select their own channel for this line.</summary>
+    public void SelectForSpeech(string channel, ControlPreset preset = ControlPreset.Default)
+    {
+        _slashCommands = preset == ControlPreset.Ss14;
+        if (DepartmentUnavailable || channel == SayChannels.Say && Value.Length != 0)
+            return;
+        if (channel == SayChannels.Say && _lastPick is { } last)
+            Select(last.Channel, last.Prefix, Pick.Recalled);
+        else
+            Select(channel, null, Pick.None);
+    }
+
+    /// <summary>An action button or a main channel picked by cycling.</summary>
+    public void SetChannel(string channel) => Select(channel, null, Pick.Manual);
+
+    private void Select(string channel, string prefix, Pick pick)
     {
         int index = IndexOf(channel);
         if (index < 0 || !Allowed(channel))
             return;
+        if (prefix != null && (!RadioPrefixes.Contains(prefix) || !SayModel.RadioPrefixes.ContainsKey(prefix)))
+            return;
         _index = index;
-        Prefix = null;
+        Prefix = prefix;
+        _pick = pick;
+        DepartmentUnavailable = false;
+        _keyFrom = null;
         Reopen();
     }
 
@@ -138,21 +253,45 @@ public sealed class ChatInputModel
     /// </summary>
     public void SetRadioPrefix(string prefix)
     {
-        if (!SayModel.RadioPrefixes.ContainsKey(prefix) || !Allowed(SayChannels.Say))
-            return;
-        _index = IndexOf(SayChannels.Say);
-        Prefix = prefix;
-        Reopen();
+        if (prefix != null)
+            Select(SayChannels.Say, prefix, Pick.Manual);
     }
 
-    /// <summary>Tab or a click on the channel button: the next channel.</summary>
+    /// <summary>
+    /// Tab and Ctrl+T follow the full menu order. Only the cycle skips unchecked departments.
+    /// </summary>
     public void IncrementChannel()
     {
-        do
-            _index = (_index + 1) % Channels.Count;
-        while (!Allowed(Channel));
-        Prefix = null;
-        Reopen();
+        IReadOnlyList<ChannelChoice> choices = Choices();
+        int at = -1;
+        for (int i = 0; i < choices.Count && at < 0; i++)
+        {
+            if (choices[i].Selected)
+                at = i;
+        }
+        if (at < 0) // Cycle from Radio if the previous headset lost a department, or from Say for an emote.
+            at = IndexOfChoice(choices, DepartmentUnavailable ? SayChannels.Radio : Channel);
+        for (int step = 1; step <= choices.Count; step++)
+        {
+            ChannelChoice next = choices[(at + step) % choices.Count];
+            if (!next.Enabled || next.Prefix != null && !Departments.Includes(next.Prefix))
+                continue;
+            if (next.Prefix != null)
+                SetRadioPrefix(next.Prefix);
+            else
+                SetChannel(next.Channel);
+            return;
+        }
+    }
+
+    private static int IndexOfChoice(IReadOnlyList<ChannelChoice> choices, string channel)
+    {
+        for (int i = 0; i < choices.Count; i++)
+        {
+            if (choices[i].Prefix == null && choices[i].Channel == channel)
+                return i;
+        }
+        return 0;
     }
 
     private static int IndexOf(string channel)
@@ -174,20 +313,43 @@ public sealed class ChatInputModel
         _send(new SayOut(SayTypes.Open, Channel: Outgoing));
     }
 
-    /// <summary>tg's handleInput: a radio prefix typed first moves to the button (on a said channel), and the typing indicator goes out on its throttle.</summary>
+    /// <summary>
+    /// tg's handleInput: a radio prefix typed first moves to the button (on a said channel), as does a mode key (<c>;</c> <c>#</c> <c>*</c>) typed first, and
+    /// the typing indicator goes out on its throttle.
+    /// </summary>
     public void Input(string newValue, double now)
     {
         newValue ??= "";
         if (newValue.Length > MaxLength)
             newValue = newValue.Substring(0, MaxLength);
+        if (DepartmentUnavailable)
+        {
+            Value = newValue;
+            if (Value.Length == 0)
+            {
+                _history.Reset(); // a discarded draft must not come back on a default channel via Down
+                Select(Lobby ? SayChannels.Ooc : SayChannels.Radio, null, Pick.None);
+            }
+            return;
+        }
+        // A one-line mode key overrides a recalled department, even though its prefix is already on the chip.
+        if (Value.Length == 0 && _pick == Pick.Recalled && Prefix != null && newValue is [';' or '#' or '*', ..])
+        {
+            Prefix = null;
+            _pick = Pick.None;
+        }
         string newPrefix = SayModel.GetPrefix(newValue);
-        if (newPrefix != null && newPrefix != Prefix && Channel is not (SayChannels.Me or SayChannels.Ooc or SayChannels.Pray))
+        if (newPrefix != null && (newPrefix != Prefix || _pick == Pick.Recalled) && Prefix != EmoteKey
+            && Channel is not (SayChannels.Me or SayChannels.Ooc or SayChannels.Pray))
         {
             Prefix = newPrefix;
+            _pick = RadioPrefixes.Contains(newPrefix) ? Pick.TypedDepartment : Pick.None; // tg also has prefixes outside the headset
             newValue = newValue.Substring(3);
             if (Channel == SayChannels.Radio)
                 _index = 0; // tg: a prefix sets the say channel
         }
+        else
+            newValue = TakeModeKey(newValue);
         if (Focused && newValue.Length > 0)
             OpenOnServer();
         if (Focused && !IsQuiet(Channel) && Prefix != ":b ")
@@ -195,13 +357,48 @@ public sealed class ChatInputModel
         Value = newValue;
     }
 
-    /// <summary>tg's handleBackspaceDelete: leaves the history, or drops the prefix of an empty text.</summary>
+    // The first character picks the channel: ";" the radio, "#" the whisper (both the channel itself) and "*" the emote (the say channel with the
+    // key kept as the line's first character, so tg's check_emote reads it as before). The key leaves the text; the channel before it comes back
+    // when the key is deleted or the line is sent. A channel chosen for quiet talk (Me, OOC, Pray) reads its text as typed, as with a radio prefix.
+    private string TakeModeKey(string text)
+    {
+        if (text.Length == 0 || Prefix != null || Channel is SayChannels.Me or SayChannels.Ooc or SayChannels.Pray)
+            return text;
+        string to = text[0] switch { ';' => SayChannels.Radio, '#' => Whisper, '*' => SayChannels.Say, _ => null };
+        if (to == null || !Allowed(to))
+            return text;
+        _pick = Pick.None;
+        if (to != Channel)
+        {
+            _keyFrom ??= _index;
+            _index = IndexOf(to);
+            Reopen();
+        }
+        if (text[0] == EmoteKey[0])
+            Prefix = EmoteKey;
+        return text.Substring(1);
+    }
+
+    // The channel a first-character key replaced comes back (Allowed: the lobby may have closed it meanwhile).
+    private void RestoreKeyChannel()
+    {
+        if (_keyFrom is int from && Allowed(Channels[from]))
+            _index = from;
+        _keyFrom = null;
+    }
+
+    /// <summary>tg's handleBackspaceDelete: leaves the history, or drops the prefix or the channel a first-character key chose from an empty text.</summary>
     public void BackspaceDelete()
     {
         if (!_history.IsAtLatest)
             _history.Reset();
-        else if (Prefix != null && Value.Length == 0)
+        else if (Value.Length == 0 && (Prefix != null || _keyFrom != null))
+        {
             Prefix = null;
+            _pick = Pick.None;
+            RestoreKeyChannel();
+            Reopen();
+        }
     }
 
     /// <summary>tg's handleArrowKeys: Up walks back through the sent lines, Down forward.</summary>
@@ -222,17 +419,34 @@ public sealed class ChatInputModel
     /// <summary>tg's handleEnter: a non-empty line under the cap goes out, shaped for its channel; the input is emptied and keeps the keyboard.</summary>
     public bool Enter()
     {
-        if (Value.Length == 0 || Value.Length >= MaxLength)
+        if (Value.Length == 0 || Value.Length >= MaxLength || DepartmentUnavailable)
             return false;
         _history.Add(Value);
-        _send(new SayOut(SayTypes.Entry, Channel: Outgoing, Entry: Shape(Channel, Prefix, Value)));
+        Submit(SayTypes.Entry);
+        if (_pick == Pick.Manual && !Lobby && !string.IsNullOrWhiteSpace(Value) && !Value.StartsWith('/'))
+        {
+            if (Prefix != null)
+                _lastPick = (Channel, Prefix);
+            else
+                RememberMainChannel(Channel);
+        }
         Value = "";
         Prefix = null;
+        _pick = Pick.None;
+        RestoreKeyChannel();
         _history.Reset();
         if (_serverOpen)
             _send(new SayOut(SayTypes.Close)); // sent: no indicator until the next line is typed
         _serverOpen = false;
         return true;
+    }
+
+    // DV871 must see the original slash before a recalled department, whisper or shout shapes the line.
+    private void Submit(string type)
+    {
+        _send(_pick == Pick.Recalled && _slashCommands && Value.StartsWith('/')
+            ? new SayOut(type, SayChannels.Say, Value)
+            : new SayOut(type, Outgoing, Shape(Channel, Prefix, Value)));
     }
 
     /// <summary>The entry a line sends: said ones carry the radio prefix; a whisper tg's "#" mode key, a shout tg's "!!" yell ending.</summary>
@@ -260,12 +474,45 @@ public sealed class ChatInputModel
                 MaxLength = message.MaxLength;
                 break;
             case SayModalCommand.Force:
-                if (!Focused || Value.Length == 0 || IsQuiet(Channel))
+                if (!Focused || Value.Length == 0 || IsQuiet(Channel) || DepartmentUnavailable)
                     return;
-                _send(new SayOut(SayTypes.Force, Channel: Outgoing, Entry: Shape(Channel, Prefix, Value)));
+                Submit(SayTypes.Force);
                 Value = "";
                 Prefix = null;
+                _pick = Pick.None;
+                RestoreKeyChannel();
                 break;
         }
+    }
+}
+
+/// <summary>One line of the channel picker (<see cref="ChatInputModel.Choices"/>): the channel (and radio prefix, for a department) it picks.</summary>
+public readonly record struct ChannelChoice(string Label, string Key, string Channel, string Prefix, string Theme, bool Enabled, bool Selected);
+
+/// <summary>The player's exceptions to cycling every available department. Keys are stable across headsets and list order.</summary>
+public sealed class ChatDepartments
+{
+    private readonly SortedSet<char> _skipped = new();
+    public string SkippedKeys => new(_skipped.ToArray());
+
+    public bool Includes(string prefix) => SayModel.RadioPrefixes.ContainsKey(prefix) && !_skipped.Contains(prefix[1]);
+
+    public void SetIncluded(string prefix, bool included)
+    {
+        if (!SayModel.RadioPrefixes.ContainsKey(prefix))
+            throw new ArgumentException("Expected a department radio prefix.", nameof(prefix));
+        if (included)
+            _skipped.Remove(prefix[1]);
+        else
+            _skipped.Add(prefix[1]);
+    }
+
+    public static bool TryParse(string keys, out ChatDepartments departments)
+    {
+        departments = new ChatDepartments();
+        foreach (char key in keys)
+            if (!SayModel.RadioPrefixes.ContainsKey($":{key} ") || !departments._skipped.Add(key))
+                return false;
+        return true;
     }
 }

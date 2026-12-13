@@ -3,6 +3,7 @@ using Godot;
 using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared.Light;
 using Anomaly.Client.Shared.Play;
 using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
@@ -43,6 +44,9 @@ public partial class EntityLayer : Node3D
     private readonly Dictionary<long, Entry> _entries = new();
     private readonly ParticleSources _particleSources = new(); // DV687: the particle sets of each picture, found once
     private readonly List<Entry> _list = new();
+    private readonly List<Entry> _flatPictures = new();
+    private readonly GroundSettling _settling = new();
+    private Func<(int, int, int), float> _decalHeight;
     private readonly HashSet<long> _seenOthers = new();
     private readonly HashSet<long> _movedOthers = new();
     private readonly Dictionary<long, Entry> _visuals = new(); // M4v slice 3 (protocol version 10): tg's short-lived visuals (NetField.VisHost)
@@ -71,6 +75,9 @@ public partial class EntityLayer : Node3D
 
     /// <summary>T5a: the first-person eye looks down at its own body (<see cref="LookDown.ShowsOwnBody"/>): the body is drawn whole, not as its shadow alone.</summary>
     public bool OwnBodyInView { get; set; }
+
+    /// <summary>DV127: support point under the centre of the own horizontal human picture this frame.</summary>
+    public (Vector3 Position, ProneOrbit Body)? ProneOrbitAnchor { get; private set; }
 
     /// <summary>
     /// shortcut: a mob farther than this from the mirror's own eye (tiles) keeps the main camera's facing in the mirror too (a long reach
@@ -138,7 +145,8 @@ public partial class EntityLayer : Node3D
     public delegate bool LieResolver(int x, int y, int z, out float height);
 
     /// <summary>The resolver of where lying bodies lie; null: on the floor.</summary>
-    public LieResolver LieOn { get; set; }
+    public delegate bool LieSupportResolver(int x, int y, int z, out float height, out (string Model, float Yaw, Vector3 Offset) support);
+    public LieSupportResolver LieOn { get; set; }
 
     /// <summary>D239: the resolver of where standing mobs stand (a table's or a crate's top: <see cref="MapRenderer.TryStandOn"/>); null: on the floor.</summary>
     public LieResolver StandOn { get; set; }
@@ -271,11 +279,12 @@ public partial class EntityLayer : Node3D
                 _selfTextures[i].Update(image);
             _selfPublishedSides[i] = _selfSides[i];
         }
-        RenderingServer.GlobalShaderParameterSet("anomaly_self_yaw", _selfYaw);
-        RenderingServer.GlobalShaderParameterSet("anomaly_self_sway", board.Sway);
         Vector3 at = board.GlobalPosition;
+        var plane = PlayerSpritePose.ReflectionPlane(at.Y, _selfYaw, board.LiesFlat, board.FlatYaw, board.SpriteDepth);
+        RenderingServer.GlobalShaderParameterSet("anomaly_self_yaw", plane.Yaw);
+        RenderingServer.GlobalShaderParameterSet("anomaly_self_sway", board.Sway);
         SpriteRect rect = board.Rect;
-        RenderingServer.GlobalShaderParameterSet("anomaly_self_at", new Vector4(at.X, at.Y, at.Z, 1f));
+        RenderingServer.GlobalShaderParameterSet("anomaly_self_at", new Vector4(at.X, plane.Height, at.Z, plane.Mode));
         RenderingServer.GlobalShaderParameterSet("anomaly_self_rect", new Vector4((float)rect.Left, (float)rect.Right, (float)rect.Bottom, (float)rect.Top));
         _selfPublished = true;
     }
@@ -303,6 +312,7 @@ public partial class EntityLayer : Node3D
         _renderTick = renderTick;
         _lastUpdateAt = nowSeconds;
         _ownId = ownId;
+        ProneOrbitAnchor = null;
         _hideOwn = hideOwn;
         Camera3D camera = GetViewport()?.GetCamera3D();
         double viewerX = 0, viewerY = 0;
@@ -320,9 +330,12 @@ public partial class EntityLayer : Node3D
         // DV46: where the own body is drawn and the own mob's server tile, for the particles of the own body (NearEyeFade.OwnShift).
         bool hasOwn = _entries.TryGetValue(ownId, out Entry ownEntry) && TryPose(ownEntry.Entity, renderTick, out _ownPose);
         FindInsets();
+        _flatPictures.Clear();
+        bool hasLoosePictures = false;
         int pictures = 0;
         foreach (Entry e in _list)
         {
+            e.DrawnProne = false;
             if (!TryPose(e.Entity, renderTick, out RenderPose pose))
                 continue;
             if (NearEyeFade.Applies(e.Entity.TypePath))
@@ -383,21 +396,26 @@ public partial class EntityLayer : Node3D
             }
             e.LastPosition = position;
             e.HasLast = true;
+            GroundMotion motion = e.Ground.Motion(e.Entity, renderTick);
+            e.GroundInFlight = motion == GroundMotion.Flight;
             // A thing at rest on a tile lies on what is there: a closet's shelf (its own offset is not used), a table's top.
             e.OnSlot = false;
             e.LiesOnTop = false;
-            if (Rest != null && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath) && (AtRest(pose, out int tx, out int ty) || RestsWhereLanded(e.Entity, pose, out tx, out ty))
-                && Rest(e.Entity.Id, tx, ty, (int)MathF.Round(pose.Z), out Vector3 rest, out bool onSlot))
+            e.Support = default;
+            var restCell = e.Entity.IsMob() && e.Mount == null && PostureBits.IsLying(pose.Posture)
+                ? PlayerSpritePose.SupportCell(e.Entity.TypePath, e.Entity.State, pose, e.Entity.FlightAt(renderTick))
+                : null;
+            e.CanRest = restCell.HasValue;
+            if (Rest != null && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)
+                && e.Ground.CanUseSupport(e.Entity.State, AtRest(pose, out int tx, out int ty), motion, out bool allowSlot)
+                && Rest(e.Entity.Id, tx, ty, pose.Z, out Vector3 rest, out bool onSlot) && (!onSlot || allowSlot))
             {
                 position = onSlot ? rest : new Vector3(position.X, rest.Y, position.Z);
                 e.OnSlot = onSlot;
             }
             // DEVIATION(DV127): a body lying on a bed, a stretcher or a table lies on its top (by the tile it is drawn over, so a patient wheeled on a stretcher stays on it)
             // (a buckled one by its server tile, its bed's: drawn with the bed mid-step, the tile it is drawn over may not be the bed's yet)
-            else if (LieOn != null && e.Entity.IsMob() && e.Mount == null && PostureBits.IsLying(pose.Posture)
-                && (PostureBits.IsBuckled(e.Entity.State.Posture)
-                    ? LieOn(e.Entity.State.X, e.Entity.State.Y, e.Entity.State.Z, out float lieHeight)
-                    : LieOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out lieHeight)))
+            else if (LieOn != null && restCell is { } lieCell && LieOn(lieCell.X, lieCell.Y, lieCell.Z, out float lieHeight, out e.Support))
             {
                 position += new Vector3(0f, lieHeight, 0f);
                 e.LiesOnTop = true;
@@ -424,7 +442,7 @@ public partial class EntityLayer : Node3D
             bool own = e.Entity.Id == ownId;
             // the own hidden body shows the side the mirror before it sees (MirrorViewer), not its back
             bool mirrored = own && hideOwn && !OwnBodyInView && MirrorViewer is Vector2;
-            // with no mirror it shows its front (its shadow's side); the windows and wet floors show the side each turns to (NoteSelfSides)
+            // With no mirror it shows its front for shadows. Glass traces its own view of the body (NoteSelfSides).
             (double eyeX, double eyeY) = mirrored ? (MirrorViewer.Value.X, MirrorViewer.Value.Y) : own && hideOwn && hasViewer ? FrontViewer(camera, viewerX, viewerY) : (viewerX, viewerY);
             bool shownAsPicture = UpdateVisual(e, pose, position, nowSeconds, hasViewer, eyeX, eyeY);
             if (shownAsPicture)
@@ -447,12 +465,18 @@ public partial class EntityLayer : Node3D
             if (e.Billboard != null)
             {
                 e.Billboard.ShadowOnly = own && hideOwn && !OwnBodyInView; // reset when no longer own: an exosuit the pilot left stayed shadow-only
-                e.Billboard.FacesBack = own && hideOwn && !e.Billboard.FacesEye; // T5a: its picture and its shadow, standing
+                e.Billboard.FacesBack = own && hideOwn && !e.Billboard.FacesEye && !e.Billboard.LiesFlat; // T5a: its picture and its shadow, standing
                 e.Billboard.ThroughWalls = throughWalls;
             }
             bool ownShadow = own && hideOwn && shownAsPicture; // its shadow, and its reflection in a mirror (Billboard.ShadowOnly)
             // DV374: a mob the own SEE_MOBS shows is drawn whatever the third-person sight hides
             e.Node.Visible = own ? !hideOwn || ownShadow : throughWalls || InSight == null || InSight(pose.X, pose.Y, (int)MathF.Round(pose.Z));
+            if (shownAsPicture && e.Billboard is { LiesFlat: true, Visible: true, Raster: not null }
+                && !e.Entity.IsMob() && !e.IsVisual && !e.OnSlot && !e.InModel)
+            {
+                _flatPictures.Add(e);
+                hasLoosePictures |= e.Billboard.SpriteDepth > 0f && !e.Ground.OnFloor;
+            }
             if (e.Label != null)
             {
                 bool label = showNames && !(own && hideOwn);
@@ -475,6 +499,8 @@ public partial class EntityLayer : Node3D
             }
         }
         UpdateVisuals(nowSeconds, camera);
+        if (hasLoosePictures)
+            SettlePictures();
         PublishSelfReflection(hasOwn && hideOwn ? ownEntry : null);
         PictureCount = pictures;
         if (!_placeholdersLogged && pictures > 0 && nowSeconds - _firstPictureAt > 4.0)
@@ -615,6 +641,17 @@ public partial class EntityLayer : Node3D
         return true;
     }
 
+    // Only a human resolved flat this frame has a surface. A missed pose, rider or upright
+    // replacement must never inherit a previous patient's position or bed offset.
+    internal FlashlightBeam.Source? ProneLightOrigin(ReplicaEntity holder, int level)
+    {
+        if (!_entries.TryGetValue(holder.Id, out Entry e) || e.Entity != holder || !e.DrawnProne || e.Pose.Z != level
+            || e.Billboard is not { LiesFlat: true, Visible: true, Raster: not null } board)
+            return null;
+        Vector3 at = board.GlobalPosition;
+        return FlashlightBeam.ProneSurface(at.X, at.Y, at.Z, e.BodyCentre, board.FlatYaw, board.SpriteDepth);
+    }
+
     public bool TryGetPose(long id, out EntityPose pose)
     {
         if (_entries.TryGetValue(id, out Entry e) && e.HasPose)
@@ -651,7 +688,11 @@ public partial class EntityLayer : Node3D
             Vector3 point;
             bool hit;
             if (e.Billboard != null && e.Billboard.Visible && e.Billboard.Raster != null)
+            {
+                if (e.Billboard.LiesFlat && !e.Entity.IsMob() && !DrawnFlatLayer(e, out _))
+                    continue;
                 hit = e.Billboard.TryPick(origin, direction, best, basis, out distance, out point);
+            }
             else
                 hit = PickPlaceholder(e, origin, direction, best, out distance, out point);
             if (hit && distance <= best)
@@ -873,9 +914,12 @@ public partial class EntityLayer : Node3D
         // The type's own look (WorldLooks, the dev menu's world things): standing or flat, its size, its move. A thing of the floor's layers lies flat
         // as the batch draws it (a gib that slid off its tile was handed here and stood up as a billboard).
         WorldLook look = e.IsVisual || e.OnSlot ? default : WorldLooks.Active.Find(e.Entity.TypePath);
-        float flatLift = FloorLayers.TunedLift;
-        bool liesFlat = !e.IsVisual && !e.OnSlot && (look.Mode == WorldLookMode.Floor || look.Mode == WorldLookMode.Auto && !e.Entity.IsMob()
-            && _tables.TryGetAppearance(own, out AppearanceEntry layers) && FloorLayers.TryLift(layers.Plane, layers.Layer, e.Entity.TypePath, out flatLift));
+        // DV1103: vines stay at the floor. Loose items settle on the resolved support after all pictures are known.
+        float groundDepth = e.Ground.RestingDepth(look.Mode, e.IsVisual || e.InModel, e.OnSlot, e.GroundInFlight, e.Entity.State);
+        float flatLift = groundDepth == 0f ? FloorLayers.TunedLift : e.Ground.OnFloor ? GroundSettling.Contact : 0f;
+        bool liesFlat = groundDepth > 0f || !e.GroundInFlight && !e.IsVisual && !e.OnSlot
+            && (look.Mode == WorldLookMode.Floor || look.Mode == WorldLookMode.Auto && !e.Entity.IsMob()
+                && _tables.TryGetAppearance(own, out AppearanceEntry layers) && FloorLayers.TryLift(layers.Plane, layers.Layer, e.Entity.TypePath, out flatLift));
         // DEVIATION(DV1082): a dead basic mob lies on its side when its pose says so (PoseSource.DrawnPosture: taller than wide); its picture is turned by the posture's angle here
         TableRef turned = BasicMobLying.TurnedLook(_insetLooks, tables, appearance, e.Entity.TypePath, pose.Posture, e.Entity.IsMob() && !liesFlat);
         if (turned != appearance)
@@ -891,7 +935,15 @@ public partial class EntityLayer : Node3D
         bool lyingBuckled = PostureBits.IsBuckled(e.Entity.State.Posture);
         bool? turnedFaceUp = PostureBits.TurnedFaceUp(e.Entity.State.Posture);
         byte yaw = e.Entity.IsMob() ? e.Facing.Update(lying, pose.Yaw, held: (pose.Posture & (PostureBits.Limp | PostureBits.Buckled)) != 0) : pose.Yaw;
-        if (liesFlat || (!e.Entity.HasPos && !e.Entity.IsMob()) || !hasViewer) // a mob with an AI has no capsule, only its dir, and is seen from each side too (its yaw is the dir's)
+        // DEVIATION(DV127): resolve the human picture once for its frame, mesh and matching pick shape.
+        bool playerBody = !e.IsVisual && e.Mount == null && PlayerSpritePose.IsHuman(e.Entity.TypePath, pose.Posture, e.Entity.State.Posture);
+        bool prone = playerBody && e.CanRest && (e.LiesOnTop || !lyingBuckled);
+        if (prone)
+        {
+            bool faceUp = turnedFaceUp ?? (e.LiesOnTop || PostureBits.IsLimp(pose.Posture));
+            dir = !faceUp && Textures.Directions(tables, appearance) > 1 ? ByondDir.North : ByondDir.South;
+        }
+        else if (liesFlat || (!e.Entity.HasPos && !e.Entity.IsMob()) || !hasViewer) // a mob with an AI has no capsule, only its dir, and is seen from each side too (its yaw is the dir's)
             dir = pose.Dir == 0 ? ByondDir.South : pose.Dir;
         else if (lying && e.Mount == null) // DV890: a body carried over the shoulders shows the side its carrier shows (tg turns it to his dir)
             dir = BillboardMath.ChooseLyingDir(yaw, pose.X, pose.Y, viewerX, viewerY, Textures.Directions(tables, appearance), PostureBits.IsLimp(pose.Posture), lyingBuckled, turnedFaceUp);
@@ -918,11 +970,11 @@ public partial class EntityLayer : Node3D
             e.Billboard.Visible = false;
             return true;
         }
-        // D121: a thing a hand can hold is drawn at the item scale, its drawn pixels resting on the floor (the same reading as the static items of the map renderer).
+        // D121: even a tile-sized plant rests on its bottom pixels, like the static items of the map renderer.
         bool pointArrow = e.Entity.TypePath != null && e.Entity.TypePath.StartsWith(PointArrowType, StringComparison.Ordinal);
         bool item = (!e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)) || pointArrow;
-        float scale = item ? WorldScale.ItemScale : e.Entity.IsMob() ? e.Entity.MobDrawScale() : 1f;
-        if (!item && !lying && !e.Entity.IsMob() && !e.IsVisual)
+        float scale = item ? PropKinds.ItemPictureScale(e.Entity.TypePath) : e.Entity.IsMob() ? e.Entity.MobDrawScale() : 1f;
+        if (groundDepth == 0f && !item && !lying && !e.Entity.IsMob() && !e.IsVisual)
         {
             scale = TallFit(e, raster, own);
             item = scale != 1f; // drawn about the bottom centre of its drawn pixels, as an item
@@ -941,8 +993,11 @@ public partial class EntityLayer : Node3D
         e.Billboard.OnTop = pointArrow || miningPing; // DV232: tg's POINT_PLANE; DV250: a mining scanner's ping shows through the rock it stands in
         if (miningPing)
             e.Billboard.Fullbright = 1f; // (the inside of a rock has no light)
-        e.Billboard.LiesFlat = liesFlat;
-        e.Billboard.SetPicture(raster, picture, lying, scale, e.IsVisual ? e.HostTrim : pointArrow ? PointArrowTrim : null);
+        e.Billboard.LiesFlat = liesFlat || prone;
+        e.Billboard.FlatYaw = prone ? PlayerSpritePose.Yaw(pose.Posture, yaw, e.Support.Model, e.Support.Yaw) : 0f;
+        e.Billboard.SpriteDepth = playerBody ? Billboard.BodyDepth : groundDepth;
+        e.Billboard.SetPicture(raster, picture, lying, scale, e.IsVisual ? e.HostTrim : pointArrow ? PointArrowTrim : null,
+            restAtTileScale: !e.IsVisual && item && PropKinds.IsPottedPlant(e.Entity.TypePath));
         // The mirrors' reflection (MirrorPass.cs): a mob or an item often faces a different side there than the main camera sees (the owner,
         // 2026-11-13), so it gets its own picture, chosen with the mirror's own eye instead of the real one. The own hidden body's whole
         // computation above already used it (nothing else sees that body), so its main picture is reused as is; everything else that reflects
@@ -954,7 +1009,7 @@ public partial class EntityLayer : Node3D
         if (MirrorViewer is Vector2 mirrorEye && reflectable
             && MathF.Abs(mirrorEye.X - pose.X) <= MirrorReflectRangeTiles && MathF.Abs(mirrorEye.Y - pose.Y) <= MirrorReflectRangeTiles)
         {
-            if (isOwnMob && _hideOwn && !OwnBodyInView)
+            if (prone || groundDepth > 0f || isOwnMob && _hideOwn && !OwnBodyInView)
                 e.Billboard.SetReflection(picture);
             else
             {
@@ -974,12 +1029,13 @@ public partial class EntityLayer : Node3D
         bool looseItem = !e.IsVisual && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath);
         // A flat thing is ordered by its height over the floor (flatLift), as the batch's floor decals are: the rank's pull toward the eye would lift
         // it over the items and mobs on its tile (a floor-plane layer such as the alien weeds' ranks highest of all), by an amount that changes with the view
-        if (liesFlat)
+        if (liesFlat || playerBody)
             e.Billboard.SetDepthRank(0f, false);
         else
             e.Billboard.SetDepthRank(e.IsVisual ? DepthRank.Of(float.PositiveInfinity, e.Entity.Id) : DepthRank.Of(_tables.TryGetAppearance(own, out AppearanceEntry layered) ? layered.Layer : 0f, e.Entity.Id), !onMob && !looseItem);
         // the owner (2026-11-20): a lying body faces the eye as an item does, tilted back about its lowest pixels; a standing one turns about the vertical
-        e.Billboard.FacesEye = looseItem || lying && e.Entity.IsMob() && !e.IsVisual && e.Mount == null; // DV890: a carried body stands in its carrier's plane
+        e.Billboard.FacesEye = (looseItem && groundDepth == 0f)
+            || lying && !prone && e.Entity.IsMob() && !e.IsVisual && e.Mount == null; // DV890: a carried body stands in its carrier's plane
         e.DrawnDir = dir;
         e.Billboard.Visible = true;
         // The root appearance's own pixel_x and pixel_y are not in the picture (M3 R2): they are the ground offset of the node's picture, east = +x,
@@ -1032,7 +1088,24 @@ public partial class EntityLayer : Node3D
             across = 0f;
         }
         e.Billboard.ShiftAcross(across);
-        if (liesFlat)
+        if (prone)
+        {
+            e.DrawnProne = true;
+            // Use the body mask so equipment and clear icon padding cannot shift the patient.
+            Raster body = BodyMaskOf(e) ?? raster.Image;
+            if (e.CentredBody != body || e.CentredRect != e.Billboard.Rect)
+            {
+                e.CentredBody = body;
+                e.CentredRect = e.Billboard.Rect;
+                e.BodyCentre = PlayerSpritePose.Centre(body, e.CentredRect, out e.BodyHalfSize);
+            }
+            float clearance = PlayerSpritePose.Clearance(e.Support.Model);
+            ground = e.Support.Offset + new Vector3(-e.BodyCentre.X, clearance, e.BodyCentre.Y).Rotated(Vector3.Up, e.Billboard.FlatYaw);
+            if (isOwnMob && !_hideOwn)
+                ProneOrbitAnchor = (position + e.Support.Offset, new ProneOrbit(position.Y - TileSpace.WorldY(pose.Z),
+                    e.Billboard.FlatYaw, e.BodyHalfSize, clearance + e.Billboard.SpriteDepth));
+        }
+        else if (liesFlat)
             ground.Y = flatLift + FloorLayers.Tie(e.Entity.Id, e.Entity.TypePath);
         ground += new Vector3(look.X, look.Y, -look.Z);
         // protocol version 34: an impact a shot left stands with its picture's middle at the shot's height there
@@ -1066,6 +1139,9 @@ public partial class EntityLayer : Node3D
             if (e.Glow.Set(middle, raster.Image))
                 e.Lens.SetHalo(e.Glow.LightColor);
         }
+        e.Billboard.PickTransform = Affine.Identity;
+        e.Billboard.PickUsesSpin = false;
+        e.Billboard.PickOpacity = 1f;
         ApplyThrow(e, picture, lying, now);
         ApplyLunge(e, picture, lying, scale, now);
         if (!pointArrow && !e.InTank) // (the tank's picture has each helper's chain drawn into it already)
@@ -1178,12 +1254,16 @@ public partial class EntityLayer : Node3D
         e.AnimateMaterial.SetShaderParameter("scissor", source.GetShaderParameter("scissor"));
         Affine t = look.Transform;
         e.AnimateMaterial.SetShaderParameter("affine", new Vector4((float)t.A, (float)t.B, (float)t.D, (float)t.E));
-        e.AnimateMaterial.SetShaderParameter("offset", e.MeleeVisual ? Vector2.Zero : new Vector2((float)(t.C + look.PixelW) * metresPerPixel, (float)t.F * metresPerPixel));
+        Vector2 offset = e.MeleeVisual ? Vector2.Zero : new Vector2((float)(t.C + look.PixelW) * metresPerPixel, (float)t.F * metresPerPixel);
+        e.AnimateMaterial.SetShaderParameter("offset", offset);
         SpriteRect rect = e.Billboard.Rect;
         Vector2 pivot = lying || item || e.VisualFlat
             ? new Vector2((float)(rect.Left + rect.Right) / 2f, (float)(rect.Bottom + rect.Top) / 2f)
             : new Vector2(0f, TileSpace.TileSize / 2f);
         e.AnimateMaterial.SetShaderParameter("pivot", pivot);
+        e.Billboard.PickTransform = Affine.Translate(-pivot.X, -pivot.Y).Then(new Affine(t.A, t.B, 0, t.D, t.E, 0))
+            .Then(Affine.Translate(pivot.X + offset.X, pivot.Y + offset.Y));
+        e.Billboard.PickOpacity = (float)Math.Min(look.Alpha, 1.0);
         e.AnimateMaterial.SetShaderParameter("fixed_plane", e.VisualFlat);
         e.AnimateMaterial.SetShaderParameter("modulate", new Vector4((float)look.Red, (float)look.Green, (float)look.Blue, (float)Math.Min(look.Alpha, 1.0)));
         quad.MaterialOverride = e.AnimateMaterial;
@@ -1378,7 +1458,7 @@ public partial class EntityLayer : Node3D
                 }
                 EntityState at = hostEntry.Entity.State;
                 Vector3 feet = hostEntry.Node.Position;
-                float scale = hostEntry.Entity.IsMob() ? hostEntry.Entity.MobDrawScale() : PropKinds.IsItem(hostEntry.Entity.TypePath) ? WorldScale.ItemScale : 1f;
+                float scale = hostEntry.Entity.IsMob() ? hostEntry.Entity.MobDrawScale() : PropKinds.IsItem(hostEntry.Entity.TypePath) ? PropKinds.ItemPictureScale(hostEntry.Entity.TypePath) : 1f;
                 VisualPlacement spot = VisualAnchor.OnBillboard(new System.Numerics.Vector3(feet.X, feet.Y, feet.Z), scale, viewer);
                 e.VisualScale = spot.Scale;
                 e.VisualFlat = false;
@@ -1452,7 +1532,7 @@ public partial class EntityLayer : Node3D
             if (host != 0 && _entries.TryGetValue(host, out Entry h) && h.HasPose)
             {
                 Vector3 feet = h.Node.Position;
-                float hostScale = h.Entity.IsMob() ? h.Entity.MobDrawScale() : PropKinds.IsItem(h.Entity.TypePath) ? WorldScale.ItemScale : 1f;
+                float hostScale = h.Entity.IsMob() ? h.Entity.MobDrawScale() : PropKinds.IsItem(h.Entity.TypePath) ? PropKinds.ItemPictureScale(h.Entity.TypePath) : 1f;
                 place = VisualAnchor.OnBillboard(new System.Numerics.Vector3(feet.X, feet.Y, feet.Z), hostScale, viewer);
                 // DV96: the smart SMG's lock reticle stands well in front of the mob its bullets home on, so the body never hides it
                 if (v.TypePath == SmartLockType)
@@ -2181,12 +2261,15 @@ public partial class EntityLayer : Node3D
         e.LungeSeen = dir != 0;
         MeshInstance3D quad = e.Billboard.GetChildCount() > 0 ? e.Billboard.GetChild(0) as MeshInstance3D : null;
         double age = e.LungeStart < 0 ? LungeVisual.Seconds : now - e.LungeStart;
+        if (e.Lunging && (age >= LungeVisual.Seconds || lying && e.Billboard.SpriteDepth > 0f))
+        {
+            if (!e.Spinning && quad != null)
+                quad.MaterialOverride = e.Billboard.PictureMaterial;
+            e.Lunging = false;
+        }
         if (age >= LungeVisual.Seconds)
         {
             e.LungeStart = -1;
-            if (e.Lunging && !e.Spinning && quad != null)
-                quad.MaterialOverride = e.Billboard.PictureMaterial;
-            e.Lunging = false;
             return;
         }
         (double east, double north) = LungeVisual.Offset(e.LungeDir, age);
@@ -2200,10 +2283,15 @@ public partial class EntityLayer : Node3D
         e.SpinMaterial.SetShaderParameter("picture", e.Billboard.DrawnTexture);
         e.SpinMaterial.SetShaderParameter("scissor", source.GetShaderParameter("scissor"));
         // BYOND turns clockwise; the shader's roll is counter-clockwise in the quad's plane
-        e.SpinMaterial.SetShaderParameter("spin", (float)(-LungeVisual.Turn(e.LungeTurn, age) * Math.PI / 180.0));
+        float spin = (float)(-LungeVisual.Turn(e.LungeTurn, age) * Math.PI / 180.0);
+        e.SpinMaterial.SetShaderParameter("spin", spin);
         SpriteRect rect = e.Billboard.Rect;
-        e.SpinMaterial.SetShaderParameter("pivot", new Vector2((float)(rect.Left + rect.Right) / 2f, (float)(rect.Bottom + rect.Top) / 2f));
+        var pivot = new Vector2((float)(rect.Left + rect.Right) / 2f, (float)(rect.Bottom + rect.Top) / 2f);
+        e.SpinMaterial.SetShaderParameter("pivot", pivot);
+        double c = Math.Cos(spin), s = Math.Sin(spin);
+        e.Billboard.PickTransform = Affine.Translate(-pivot.X, -pivot.Y).Then(new Affine(c, -s, 0, s, c, 0)).Then(Affine.Translate(pivot.X, pivot.Y));
         quad.MaterialOverride = e.SpinMaterial;
+        e.Billboard.PickUsesSpin = true; // the spin shader applies its own roll without walk sway
         e.Lunging = true;
     }
 
@@ -2295,8 +2383,16 @@ public partial class EntityLayer : Node3D
             }
             if (e.Billboard != null && e.Billboard.Visible && e.Billboard.Raster != null)
             {
+                if (e.Billboard.LiesFlat && !e.Entity.IsMob() && !DrawnFlatLayer(e, out _))
+                    continue;
                 Vector3 at = e.Billboard.GlobalPosition;
-                PickShape picture = PickShape.StandingPicture(e.Entity.Id, surface, tx, ty, z, at.X, -at.Z, at.Y - floor, e.Billboard.Rect, e.Billboard.Raster.Image, e.Billboard.Raster.OriginX, e.Billboard.Raster.OriginY);
+                ComposedRaster raster = e.Billboard.Raster;
+                PickShape picture = e.Billboard.LiesFlat
+                    ? PickShape.FlatPicture(e.Entity.Id, surface, tx, ty, z, at.X, -at.Z, at.Y - floor, e.Billboard.Rect, raster.Image, raster.OriginX, raster.OriginY, e.Billboard.FlatYaw, e.Billboard.SpriteDepth)
+                    : PickShape.StandingPicture(e.Entity.Id, surface, tx, ty, z, at.X, -at.Z, at.Y - floor, e.Billboard.Rect, raster.Image, raster.OriginX, raster.OriginY);
+                e.Billboard.SetPickGeometry(picture);
+                // A table must not yield to a vine or a live floor decal underneath it.
+                picture.OnFloor = e.Billboard.LiesFlat && (e.Ground.OnFloor || e.Billboard.SpriteDepth == 0f && e.Node.Position.Y == floor);
                 picture.OnTop = e.OnSlot; // a thing put on a rack's shelf is clicked over the rack (PickShape.OnTop)
                 picture.FacesEye = e.Billboard.FacesEye;
                 picture.FacesBack = e.Billboard.FacesBack;
@@ -2520,7 +2616,7 @@ public partial class EntityLayer : Node3D
             placeholder.AddChild(new MeshInstance3D { Mesh = _marker, MaterialOverride = grey, Position = new Vector3(0, 0.25f, 0) });
         }
         root.AddChild(placeholder);
-        var entry = new Entry { Entity = entity, Node = root, Placeholder = placeholder };
+        var entry = new Entry { Entity = entity, Node = root, Placeholder = placeholder, Ground = GroundSprite.For(entity.TypePath) };
         if (_namesBuilt)
             AttachLabel(entry);
         AddChild(root);
@@ -2669,19 +2765,42 @@ public partial class EntityLayer : Node3D
         return own ? $"{name} (you) #{entity.Id}" : $"{name} #{entity.Id}";
     }
 
-    // A thing whose pose is on a tile's centre (not moving between tiles): that tile.
-    // DV416: a thing resting where its free motion left it lies on what is on its tile (a table's top, a rack's shelf; on a bare floor nothing changes)
-    private static bool RestsWhereLanded(ReplicaEntity entity, RenderPose pose, out int x, out int y)
+    // ApplyAnimation writes PickOpacity after composing the raster. Use it for both clearance and picking.
+    private bool DrawnFlatLayer(Entry e, out AppearanceEntry look)
+        => _tables.TryGetAppearance(e.Entity.State.Appearance, out look) && !e.Billboard.ShadowOnly
+            && GroundSettling.LayerVisible(look.Alpha, e.Billboard.PickOpacity);
+
+    // DV1103: UpdateVisual has rebuilt each position from the pose and pixel offsets. Override images can hide
+    // a host in UpdateVisuals, so collect its footprint only now. The picker reads the same billboard transform.
+    private void SettlePictures()
     {
-        x = (int)MathF.Round(pose.X);
-        y = (int)MathF.Round(pose.Y);
-        Anomaly.Core.Motion.FlightArc arc = entity.State.Flight;
-        return !arc.IsNone && !arc.IsMoving;
+        _settling.Clear();
+        foreach (Entry e in _flatPictures)
+        {
+            if (!e.Node.Visible || !DrawnFlatLayer(e, out AppearanceEntry look))
+                continue;
+            int x = (int)Math.Round(e.Pose.X), y = (int)Math.Round(e.Pose.Y), z = e.Pose.Z;
+            float support = e.Node.Position.Y - TileSpace.WorldY(z);
+            Billboard board = e.Billboard;
+            if (board.SpriteDepth == 0f || e.Ground.OnFloor)
+            {
+                if (support == 0f)
+                    _settling.NoteFloor((x, y, z), board.Position.Y + board.SpriteDepth, board.Raster.Image);
+                continue;
+            }
+            Vector3 at = e.Node.Position + board.Position;
+            _settling.Add(e.Entity.Id, (x, y, z), support, at.X - TileSpace.WorldX(x), TileSpace.WorldZ(y) - at.Z,
+                board.Rect, board.Raster.Image, board.SpriteDepth, look.Layer);
+        }
+        _decalHeight ??= cell => MapHost?.GroundDecalHeight(cell) ?? 0f;
+        foreach (var offset in _settling.Resolve(_decalHeight))
+            _entries[offset.Id].Billboard.Position += new Vector3(offset.East, offset.Lift, -offset.North);
     }
 
     // The map renderer: the host, or the scene's map beside this layer.
     private MapRenderer MapHost => _host as MapRenderer ?? (_map ??= GetParent()?.GetNodeOrNull<MapRenderer>("Map"));
 
+    // The same drawn tile as CollectPickShapes and SettlePictures, even between tile centres.
     private static bool AtRest(RenderPose pose, out int x, out int y)
     {
         x = (int)MathF.Round(pose.X);
@@ -2694,6 +2813,15 @@ public partial class EntityLayer : Node3D
         public int ListIndex; // where it is in _list
         /// <summary>Drawn on a resting slot (a closet's shelf): its own pixel offset is not used.</summary>
         public bool OnSlot;
+        public GroundSprite Ground;
+        public bool GroundInFlight;
+        public (string Model, float Yaw, Vector3 Offset) Support;
+        public Raster CentredBody;
+        public SpriteRect CentredRect;
+        public (float X, float Y) BodyCentre;
+        public (float Length, float Width) BodyHalfSize;
+        public bool DrawnProne;
+        public bool CanRest;
         public bool LiesOnTop; // lying on a bed's or a table's top (DV127): tg's lying pixel_y is not its ground offset
         public Entry Mount; // DV890: the mob it rides this frame (version 103), null for none
         public float RiderLift; // DV890: how far its picture is raised on its mount (metres), 0 for none

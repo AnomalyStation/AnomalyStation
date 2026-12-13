@@ -22,7 +22,7 @@ public partial class GameScene
     private HashSet<AimZone> _focusMissing = new(); // the zones whose area is lost (their tags read MISSING)
 
     // Runs each frame from UpdateInteraction. aiming: the crosshair picks in view (not cursor mode); hit: what it picks.
-    private void UpdateAnatomicalFocus(Camera3D camera, bool aiming, PickHit hit)
+    private bool UpdateAnatomicalFocus(Camera3D camera, bool aiming, PickHit hit)
     {
         bool held = aiming && !_mouse.CursorMode && !KeyboardTaken && !PanelsOpen && FocusKeyHeld();
         _focusView.SetBanner(held, KeyLabel(PlayAction.AnatomicalFocus));
@@ -56,6 +56,7 @@ public partial class GameScene
                 _focusView.ClearFocus();
                 break;
         }
+        return held;
     }
 
     // The board of a step goes back to its own drawing (a board freed since it was painted is skipped).

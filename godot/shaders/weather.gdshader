@@ -47,7 +47,11 @@ float covered(vec3 p) {
     return texture(cells, uv).r;
 }
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+varying flat float v_ai_guard;
+
 void vertex() {
+    v_ai_guard = ai_main_eye(CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz) ? 1.0 : 0.0;
     POSITION = vec4(VERTEX.xy, 1.0, 1.0);
 }
 
@@ -68,6 +72,8 @@ void fragment() {
     for (int i = 0; i < STEPS; i++) {
         vec3 p = eye + ray * (step_len * (float(i) + jitter));
         if (p.y < floor_y || p.y > top)
+            continue;
+        if (v_ai_guard > 0.5 && !ai_tile_covered(p))
             continue;
         float c = covered(p);
         if (c <= 0.001)

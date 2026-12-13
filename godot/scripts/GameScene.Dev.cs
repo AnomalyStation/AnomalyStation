@@ -715,6 +715,8 @@ public partial class GameScene
             return;
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
         {
+            if (!_options.Bindings.Listed(action, bothModes: false))
+                continue;
             ImGui.TableNextRow();
             ImGui.TableSetColumnIndex(0);
             ImGui.TextUnformatted(KeyLabel(action));

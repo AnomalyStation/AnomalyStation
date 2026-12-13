@@ -45,18 +45,17 @@ public class InputScriptTests
     [Fact]
     public void TheSlotsNumberKeysCanBeScripted()
     {
-        // ui-overhaul.md section 10: with the default slot keys' server 1 to 6 press the bottom slots and 7 to 0 nothing; with the belt hotbar's
-        // server 1 to 0 press its cells. The engine's names (Key1 to Key0) are what the bindings name
+        // A stale direct-mode flag cannot change the number row supplied by scripted input.
         string script = string.Join(",", Enumerable.Range(0, 10).Select(n => $"{n + 1}:KEY{n}+,{n + 1}.1:KEY{n}-"));
         Assert.True(InputScript.TryParse(script, out List<ScriptedInput> steps, out string error), error);
         Assert.Equal(10, steps.Count(s => s.Action == ScriptAction.Press));
         KeyBindings slots = KeyBindings.Defaults();
         slots.SlotKeysLive = true;
         KeyBindings belt = KeyBindings.Defaults();
-        belt.SlotKeysLive = false; // the belt hotbar's server
+        belt.SlotKeysLive = false;
         for (int n = 0; n <= 9; n++)
         {
-            Assert.Equal(PlayAction.Hotbar1 + (byte)((n + 9) % 10), belt.ActionOfPress("Key" + n, shift: false));
+            Assert.Equal(slots.ActionOfPress("Key" + n, shift: false), belt.ActionOfPress("Key" + n, shift: false));
             Assert.Equal(n is >= 1 and <= SlotKeys.Count ? SlotKeys.ActionOf(n) : null, slots.ActionOfPress("Key" + n, shift: false));
         }
     }

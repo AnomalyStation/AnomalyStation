@@ -26,7 +26,7 @@ public class GuidebookGeneratedTests
     {
         KeyBindings keys = KeyBindings.Defaults();
         List<(string Action, string Keys, string Preset)> rows = ControlRows(GuidebookGenerated.Controls(keys, ControlPreset.Default));
-        PlayAction[] actions = Enum.GetValues<PlayAction>();
+        PlayAction[] actions = Enum.GetValues<PlayAction>().Where(a => HotbarModel.CellOf(a) == 0).ToArray();
         Assert.Equal(actions.Length, rows.Count);
         for (int i = 0; i < actions.Length; i++)
         {
@@ -68,7 +68,7 @@ public class GuidebookGeneratedTests
 
         // the default keys under the Classic tg preset differ wherever Classic tg moved a key
         GuidebookPage mixed = GuidebookGenerated.Controls(KeyBindings.Defaults(), ControlPreset.ClassicTg);
-        int differing = Enum.GetValues<PlayAction>().Count(a => GuidebookGenerated.IsChanged(KeyBindings.Defaults(), KeyBindings.ClassicTg(), a));
+        int differing = Enum.GetValues<PlayAction>().Count(a => HotbarModel.CellOf(a) == 0 && GuidebookGenerated.IsChanged(KeyBindings.Defaults(), KeyBindings.ClassicTg(), a));
         Assert.True(differing > 0);
         Assert.Equal(differing, ControlRows(mixed).Count(r => r.Keys.EndsWith("(changed)", StringComparison.Ordinal)));
     }

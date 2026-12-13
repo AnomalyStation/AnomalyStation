@@ -47,6 +47,7 @@ public partial class datum_storage_box_match : datum_storage_box
     {
         await base.New(__extra);
         set_holdable(typeof(obj_item_match));
+        quickdraw_on_click = true; // DEVIATION(DV1085)
     }
 }
 

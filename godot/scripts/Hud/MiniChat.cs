@@ -6,17 +6,18 @@ namespace Anomaly.Client.Hud;
 
 /// <summary>
 /// chat.md 7.2: the chat's recent lines while the say bar is open and the chat window is closed: the window's log alone, in the round's chat
-/// window's place and size (<see cref="ChatPlace.Mini"/>), at its log's font and size and its backing at the chat opacity, without its title bar,
+/// window's place and size (<see cref="ChatPlace.Mini"/>), at its log's font and size and its backing at the chat opacity, without its header,
 /// tabs, buttons, scroll bar or input. As many whole messages as fit, newest at the bottom (<see cref="ChatPlace.FirstFitting"/>); they do not fade.
 /// It takes no input.
 /// </summary>
 public sealed partial class MiniChat : Control
 {
-    private const float Inset = 4f; // the window's log box inside its frame (ChatWindow's column)
+    private const float Inset = ChatChrome.Inset; // the window's log inside its frame (ChatWindow's column)
 
     private Panel _frame, _logBox;
     private StyleBoxFlat _frameBg, _logBg;
     private Control _clip;
+    private bool _compact;
     private RichTextLabel _text;
     private bool _outlined;
     private readonly List<(ChatEntry Entry, string Plain, int Times, ChatHighlight Highlight)> _drawn = new();
@@ -33,12 +34,11 @@ public sealed partial class MiniChat : Control
         Name = "MiniChat";
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
-        // the chat window's frame and log box, in its theme's colours
+        // the chat window's backing, in its theme's colours
         _frameBg = TguiRender.Flat(TguiTheme.WindowBg, 0);
         _frameBg.SetBorderWidthAll(1);
         _frameBg.BorderColor = new Color(0, 0, 0, 0.6f);
         _frameBg.ShadowColor = new Color(0, 0, 0, 0.45f);
-        _frameBg.ShadowSize = 6;
         _frame = new Panel { MouseFilter = MouseFilterEnum.Ignore };
         _frame.AddThemeStyleboxOverride("panel", _frameBg);
         AddChild(_frame);
@@ -59,11 +59,18 @@ public sealed partial class MiniChat : Control
         Visible = false;
     }
 
+    public void SetCompactLayout(bool compact)
+    {
+        _compact = compact;
+        ApplyTheme();
+    }
+
     private void ApplyTheme()
     {
         TguiTheme.Palette p = UiPresentationPalette.For(InterfaceThemes.Current) is { } theme ? TguiTheme.OfPresentation(theme) : TguiTheme.Nanotrasen;
-        _frameBg.BgColor = p.WindowBg;
-        _logBg.BgColor = p.SectionBg;
+        _frameBg.BgColor = _compact ? p.WindowBg.Darkened(0.33f) : p.WindowBg;
+        _frameBg.ShadowSize = _compact ? 0 : 6;
+        _logBg.BgColor = _compact ? Colors.Transparent : p.SectionBg;
     }
 
     /// <summary>Hides the lines (the say bar closed or the chat window opened); they are drawn afresh when shown again.</summary>

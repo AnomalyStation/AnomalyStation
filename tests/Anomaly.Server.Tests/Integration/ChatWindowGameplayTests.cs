@@ -159,4 +159,192 @@ public class ChatWindowGameplayTests(ITestOutputHelper output)
 
         Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
     }
+
+    /// <summary>The emote key (DV1089): a known emote runs, an unknown word is a custom emote with its text, and the help list is tg's.</summary>
+    [MetaServerFact]
+    public void The_emote_key_runs_a_known_emote_and_makes_an_unknown_word_a_custom_one()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 97, TimeoutSteps = 20000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        RealHeadlessWorld.Player bob = w.Join("Bob");
+        var aliceMob = (mob_living_carbon_human)w.MobOf(alice);
+        var bobMob = (mob_living_carbon_human)w.MobOf(bob);
+        var logs = new Dictionary<string, ChatLog> { ["Alice"] = new(), ["Bob"] = new() };
+        double clock = 0;
+        foreach (RealHeadlessWorld.Player p in new[] { alice, bob })
+        {
+            ChatLog log = logs[p.Name];
+            p.Client.ServerTextReceived += t =>
+            {
+                if (t.Type != "balloon")
+                    log.Add(t.Type, t.Html, clock += 10);
+            };
+        }
+        var input = new ChatInputModel(message => alice.Session.Say(message));
+        alice.Client.SayModalReceived += m => input.OnServer(m);
+        w.Run(4 * Second);
+
+        turf row = In(w, Row);
+        Assert.NotNull(row);
+        Do(w, () =>
+        {
+            Waiting.NoSleep(aliceMob.forceMove(row));
+            Waiting.NoSleep(bobMob.forceMove(East(row, 2)));
+        });
+        w.Run(Second);
+        int bootRuntimes = w.World.RuntimeErrorCount;
+        void Send(string text)
+        {
+            input.SetChannel(SayChannels.Say);
+            input.Focus();
+            input.Input(text, w.World.Tick / (double)Second);
+            Assert.True(input.Enter());
+            w.Run(Second);
+        }
+
+        Send("*scream");
+        Assert.True(Shows(logs["Bob"], "screams"));
+        Assert.False(Shows(logs["Alice"], "does not exist"));
+
+        Send("*waggles happily");
+        Assert.True(Shows(logs["Bob"], "waggles happily"));
+        Assert.False(Shows(logs["Alice"], "does not exist"));
+
+        Send("*help");
+        Assert.True(Shows(logs["Alice"], "Available emotes"));
+
+        Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
+    }
+
+    /// <summary>The cycle key (Ctrl+T, Tab): each press goes on to the next channel of the list, and the line sent goes out on the channel it stopped at.</summary>
+    [MetaServerFact]
+    public void The_cycle_key_picks_the_channel_the_next_line_goes_out_on()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 96, TimeoutSteps = 20000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        RealHeadlessWorld.Player bob = w.Join("Bob");
+        RealHeadlessWorld.Player carol = w.Join("Carol");
+        RealHeadlessWorld.Player dave = w.Join("Dave");
+        var aliceMob = (mob_living_carbon_human)w.MobOf(alice);
+        var bobMob = (mob_living_carbon_human)w.MobOf(bob);
+        var carolMob = (mob_living_carbon_human)w.MobOf(carol);
+        var daveMob = (mob_living_carbon_human)w.MobOf(dave);
+        var logs = new Dictionary<string, ChatLog> { ["Bob"] = new(), ["Carol"] = new(), ["Dave"] = new() };
+        double clock = 0;
+        foreach (RealHeadlessWorld.Player p in new[] { bob, carol, dave })
+        {
+            ChatLog log = logs[p.Name];
+            p.Client.ServerTextReceived += t =>
+            {
+                if (t.Type != "balloon")
+                    log.Add(t.Type, t.Html, clock += 10);
+            };
+        }
+        var input = new ChatInputModel(message => alice.Session.Say(message));
+        alice.Client.SayModalReceived += m => input.OnServer(m);
+        w.Run(4 * Second);
+
+        turf row = In(w, Row);
+        Assert.NotNull(row);
+        Do(w, () =>
+        {
+            Waiting.NoSleep(aliceMob.forceMove(row));
+            Waiting.NoSleep(daveMob.forceMove(East(row, 1)));
+            Waiting.NoSleep(bobMob.forceMove(East(row, 3)));
+            Waiting.NoSleep(carolMob.forceMove(East(row, 10)));
+        });
+        w.Run(Second);
+        int bootRuntimes = w.World.RuntimeErrorCount;
+        void Cycle(string expected)
+        {
+            input.IncrementChannel();
+            Assert.Equal(expected, input.ButtonContent);
+        }
+
+        void Send(string text)
+        {
+            input.Focus();
+            input.Input(text, w.World.Tick / (double)Second);
+            Assert.True(input.Enter());
+            w.Run(Second);
+        }
+
+        // Say -> Whisper: Dave, one tile off, hears it in full; Bob, three off, does not.
+        Cycle(ChatInputModel.Whisper);
+        Send("the code is 1234");
+        Assert.True(Shows(logs["Dave"], "The code is 1234"));
+        Assert.False(Shows(logs["Bob"], "1234"));
+
+        // Whisper -> Shout: Carol, ten tiles off, hears the yell.
+        Cycle(ChatInputModel.Shout);
+        Send("Help me");
+        Assert.True(Shows(logs["Carol"], "Help me!!"));
+
+        // Shout -> Radio -> Me -> OOC: the OOC line is not said in the row, and Bob reads it on his OOC page.
+        Cycle(SayChannels.Radio);
+        Cycle(SayChannels.Me);
+        Cycle(SayChannels.Ooc);
+        Send("brb");
+        ChatLog bobLog = logs["Bob"];
+        bobLog.ChangePage(bobLog.Pages[1]);
+        Assert.False(Shows(bobLog, "brb"));
+        bobLog.ChangePage(bobLog.Pages[4]);
+        Assert.True(Shows(bobLog, "brb"));
+
+        // Pray -> Say: the cycle wraps and a said line is heard again.
+        Cycle(SayChannels.Pray);
+        Cycle(SayChannels.Say);
+        Send("Anyone there");
+        bobLog.ChangePage(bobLog.Pages[1]);
+        Assert.True(Shows(bobLog, "Anyone there"));
+
+        // Use the session's own slot and channel messages, including a replacement while a line is being typed.
+        ReplicaWorld replica = alice.Session.Replica;
+        input.SetRadioPrefixes(replica.RadioPrefixes);
+        alice.Client.RadioChannelsReceived += input.SetRadioPrefixes;
+        if (!replica.Screen.Values.Any(e => e.SlotId == Defines.ITEM_SLOT_EARS))
+        {
+            ScreenEntry toggle = replica.Screen.Values.Single(e => LiveHud.RoleOf(replica, e) == LiveHudRole.InventoryToggle);
+            alice.Session.Click(new ClickTarget(TargetKind.Screen, toggle.Id, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None);
+            w.Run(10);
+        }
+        long Wear(bool engineering)
+        {
+            long id = In(w, () =>
+            {
+                if (aliceMob.ears != null)
+                    GlobalProcs.qdel(aliceMob.ears);
+                turf floor = GlobalProcs.get_turf(aliceMob);
+                obj_item_radio_headset radio = engineering ? Dm.@new<obj_item_radio_headset_headset_eng>(floor) : Dm.@new<obj_item_radio_headset_headset_sec>(floor);
+                Assert.True(Dm.truthy(Waiting.NoSleep(aliceMob.equip_to_slot_if_possible(radio, Defines.ITEM_SLOT_EARS))));
+                return radio.dm_id;
+            });
+            w.Run(Second);
+            Assert.True(InventoryRules.CanChooseDepartments(id, replica.Screen, replica.RadioPrefixes));
+            Assert.Contains(InventoryRules.MenuEntries(null, false, screen: replica.Screen, item: id, radioPrefixes: replica.RadioPrefixes),
+                e => e.Kind == RadialKind.ChatDepartments);
+            return id;
+        }
+
+        long firstRadio = Wear(engineering: true);
+        input.SetChannel(SayChannels.Radio);
+        Cycle("Engi");
+        input.Input("unfinished", w.World.Tick / (double)Second);
+        input.Departments.SetIncluded(":e ", false);
+        Wear(engineering: false);
+        Assert.False(InventoryRules.CanChooseDepartments(firstRadio, replica.Screen, replica.RadioPrefixes));
+        Assert.True(input.DepartmentUnavailable);
+        Assert.False(input.Enter());
+        Cycle("Sec");
+        Assert.Equal("unfinished", input.Value);
+        Wear(engineering: true);
+        input.SetChannel(SayChannels.Radio);
+        Cycle(SayChannels.Me);
+        Assert.Contains(input.Choices(), c => c.Prefix == ":e " && c.Enabled);
+        alice.Client.RadioChannelsReceived -= input.SetRadioPrefixes;
+
+        Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
+    }
 }

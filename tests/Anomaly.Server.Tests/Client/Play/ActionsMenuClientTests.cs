@@ -22,6 +22,101 @@ public class ActionsMenuClientTests
     private static long[] Row(ActionSlots slots) => Enumerable.Range(1, ActionSlots.Count).Select(slots.ButtonIn).ToArray();
 
     [Theory]
+    [InlineData(1920, 1080)]
+    [InlineData(960, 540)]
+    public void MixedSlotsAndPagerUseTheSameBoundsForDrawingAndDrops(int width, int height)
+    {
+        var options = new PlayOptions();
+        options.Sizes.SetIconPercent("a0", 125);
+        options.Sizes.SetIconPercent("a1", 75);
+        options.Sizes.SetIconPercent("a8", 125);
+        HudMetrics metrics = options.HudMetricsAt(width, height);
+        ActionStrip top = ActionsMenu.TopBar(metrics, true);
+        float standard = width == 1920 ? 80f : 40f;
+        Assert.Equal(standard * 1.25f, top.Slots[0].Width);
+        Assert.Equal(standard * 0.75f, top.Slots[1].Width);
+        Assert.Equal(standard, top.Slots[2].Width);
+        Assert.Equal(standard * 1.25f, top.Slots[^1].Width);
+        Assert.Equal(default, ActionsMenu.TopBar(metrics, false));
+        Check(top.Slots, top.Pager, new HudRect(0, 0, width, height));
+
+        foreach (DockSide side in Enum.GetValues<DockSide>())
+        foreach (bool docked in new[] { false, true })
+        {
+            var arrangement = new HudArrangement();
+            if (docked)
+                arrangement = arrangement.WithDocked(HudModule.Actions);
+            DockedLayout dock = HudFrame.Docked(metrics, 0, 210, 0, side, arrangement: arrangement);
+            Assert.NotNull(dock);
+            Check(dock.ActionCells, dock.Pager, docked ? dock.Of(HudModule.Actions).Body : dock.World);
+        }
+
+        void Check(HudRect[] cells, HudRect pager, HudRect bounds)
+        {
+            Assert.Equal(9, cells.Length);
+            Assert.True(pager.Right <= bounds.Right && pager.Top >= bounds.Top && pager.Bottom <= bounds.Bottom);
+            Assert.Equal(0, ActionsMenu.SlotAt(cells, pager.Left, pager.Top));
+            var slots = Synced(10);
+            for (int i = 0; i < cells.Length; i++)
+            {
+                HudRect r = cells[i];
+                Assert.True(r.Left >= bounds.Left && r.Right <= bounds.Right && r.Top >= bounds.Top && r.Bottom <= bounds.Bottom);
+                Assert.True(r.Right <= pager.Left || r.Top >= pager.Bottom);
+                Assert.Equal(i + 1, ActionsMenu.SlotAt(cells, r.Left, r.Top));
+                int slot = ActionsMenu.SlotAt(cells, r.Right - 1, r.Bottom - 1);
+                Assert.Equal(i + 1, slot);
+                var mouse = new ActionsMenuInput();
+                mouse.Press(10, 0, 0);
+                mouse.Move(r.Right - 1, r.Bottom - 1);
+                mouse.Release(slot, slots);
+                Assert.Equal(10, slots.ButtonIn(slot));
+            }
+        }
+    }
+
+    [Fact]
+    public void NarrowActionListDoesNotPickClippedItemsOrSpillButtonsOutsideTheMenu()
+    {
+        var options = new PlayOptions();
+        options.Sizes.Actions = 135;
+        options.Sizes.Overall = 125;
+        options.Sizes.SetIconPercent("a0", 125);
+        HudMetrics metrics = options.HudMetricsAt(480, 720);
+        ActionStrip bar = ActionsMenu.TopBar(metrics, true);
+        Assert.True(bar.Pager.Right <= metrics.Width);
+        float unit = UiTokens.ActionsUnit(metrics);
+        ActionsMenuLayout menu = ActionsMenu.Layout(metrics, MathF.Round(UiTokens.HotbarSlot * unit), unit, 120, 1f);
+        Assert.True(menu.Window.Left >= 0 && menu.Window.Right <= metrics.Width);
+        Assert.True(menu.Slots[0].Width > menu.Slots[1].Width);
+        Assert.All(menu.Slots, r => Assert.True(r.Right <= menu.Window.Right && r.Bottom < menu.List.Top));
+        Assert.True(menu.Items[0].Top < menu.List.Top);
+        Assert.Equal(-1, ActionsMenu.ItemAt(menu, menu.Items[0].Left + 1, menu.List.Top + 1));
+    }
+
+    [Fact]
+    public void KeyLabelsFollowSavedBindingsAndOnlyTheKeyOverlayIsExcluded()
+    {
+        var options = new PlayOptions();
+        options.Bindings.Set(PlayAction.ActionButton2, "F7");
+        options.Bindings.Set(PlayAction.SlotId, "F8");
+        Assert.Equal("F7", ActionsMenu.SlotLabel(options, 2));
+        HotbarCellLook gear = LiveHud.SlotLook(2, options.Bindings, false, 1u);
+        Assert.Equal("F8", gear.WithKeyLabels(true).Cap);
+        options.Hud.ShowKeyLabels = false;
+        Assert.Null(ActionsMenu.SlotLabel(options, 2));
+        Assert.Equal(gear with { Cap = null }, gear.WithKeyLabels(false));
+        Assert.Equal(new[] { "F7" }, options.Bindings.KeysOf(PlayAction.ActionButton2));
+
+        var replica = new ReplicaWorld();
+        TableRef key = replica.LocalAppearance(new AppearanceEntry { Maptext = replica.LocalString("<span style='text-align: right'>ShiftF</span>") });
+        TableRef other = replica.LocalAppearance(new AppearanceEntry { Maptext = replica.LocalString("Ready") });
+        TableRef action = replica.LocalAppearance(new AppearanceEntry { Maptext = replica.LocalString("4"), Overlays = { other, key } });
+        Assert.Equal(key, ActionsMenu.KeyOverlay(replica, action));
+        Assert.Equal("ShiftF", ActionsMenu.KeyOf(replica, action));
+        Assert.Equal("4", ActionsMenu.CountOf(replica, action));
+    }
+
+    [Theory]
     [InlineData(PlayAction.PreviousAbilityPage, -1)]
     [InlineData(PlayAction.NextAbilityPage, 1)]
     public void PageKeysYieldToTextFocusWhilePointerCanStillPage(PlayAction action, int direction)
@@ -160,15 +255,12 @@ public class ActionsMenuClientTests
     public void ShiftAndADigitUseThatSlotWithTheMenuOpenOrClosed()
     {
         KeyBindings keys = KeyBindings.Defaults();
-        keys.SlotKeysLive = false; // the belt hotbar's server first
         ActionSlots slots = Synced(10, 20);
         slots.Assign(10, 2);
-        // the key: Shift+2 is slot 2's (the plain digits are the belt bar's), whatever the menu does; the slot names the button tg's click goes to
+        // Shift+2 uses action slot 2 while the plain key is the ID slot.
         PlayAction? pressed = keys.ActionOfPress("Key2", shift: true);
         Assert.Equal(PlayAction.ActionButton2, pressed);
         Assert.Equal(10, slots.ButtonIn(pressed.Value - PlayAction.ActionButton1 + 1));
-        Assert.Equal(PlayAction.Hotbar2, keys.ActionOfPress("Key2", shift: false)); // the belt hotbar's server
-        keys.SlotKeysLive = true;
         Assert.Equal(PlayAction.SlotId, keys.ActionOfPress("Key2", shift: false)); // the slot keys' server
         Assert.Equal(PlayAction.ActionButton2, keys.ActionOfPress("Key2", shift: true));
         var mouse = new ActionsMenuInput();
@@ -258,7 +350,7 @@ public class ActionsMenuClientTests
         Assert.Equal("actions_menu", KeyBindings.IdOf(PlayAction.ActionsMenu));
 
         // a version 6 file as the game wrote it: every action's keys, the scoreboard on K, the open keys on V and Shift+V
-        string old = PlayOptions.Parse(string.Empty).ToText().Replace("options_version=" + PlayOptions.FileVersion, "options_version=6")
+        string old = OldKeyFiles.Of(new PlayOptions(), ControlPreset.Default).Replace("options_version=" + PlayOptions.FileVersion, "options_version=6")
             .Replace("bind.scoreboard=Capslock", "bind.scoreboard=K").Replace("bind.open_backpack=\n", "bind.open_backpack=V\n")
             .Replace("bind.open_belt=\n", "bind.open_belt=Shift_V\n").Replace("bind.actions_menu=K\n", string.Empty);
         Assert.Contains("bind.scoreboard=K\n", old);
@@ -270,7 +362,7 @@ public class ActionsMenuClientTests
         Assert.Empty(upgraded.Bindings.KeysOf(PlayAction.OpenBackpack));
         Assert.Empty(upgraded.Bindings.KeysOf(PlayAction.OpenBelt));
         Assert.Equal(PlayOptions.FileVersion, upgraded.ReadVersion);
-        Assert.Contains("bind.actions_menu=K\n", upgraded.ToText());
+        Assert.DoesNotContain("bind.actions_menu=", upgraded.ToText()); // K is the menu's stock key
 
         // the player's own keys stay: the scoreboard moved to J keeps J, the open keys moved elsewhere keep theirs, and K free goes to the menu
         PlayOptions own = PlayOptions.Parse("options_version=6\nbind.scoreboard=J\nbind.open_backpack=Shift_O\n", errors);

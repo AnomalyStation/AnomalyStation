@@ -70,20 +70,10 @@ public partial class CameraRig : Node3D
     /// The third-person view (the owner, 2026-10-16: orbit is a play mode): it looks at a point this far ahead of the own mob along
     /// the view, so the crosshair aims at the floor in front of the mob, not at its head.
     /// </summary>
-    public const float OrbitAimLead = 1.5f;
-
-    /// <summary>
-    /// The owner (2026-10-16): looking straight down the mob stands in the middle of the view, at any other pitch the crosshair is above it. The lead is whole
-    /// down to this pitch (radians, about 45 degrees) and fades smoothly to nothing at the steepest the orbit looks (<see cref="OrbitMaxDown"/>).
-    /// </summary>
-    private const float OrbitLeadFadeFrom = 0.8f;
+    public const float OrbitAimLead = OrbitFraming.AimLead;
 
     /// <summary>How far ahead of the mob the view centres at <paramref name="down"/> radians below level: <see cref="OrbitAimLead"/>, fading out toward straight down.</summary>
-    public static float OrbitLeadAt(float down)
-    {
-        float t = Mathf.Clamp((down - OrbitLeadFadeFrom) / (OrbitMaxDown - OrbitLeadFadeFrom), 0f, 1f);
-        return OrbitAimLead * (1f - t * t * (3f - 2f * t));
-    }
+    public static float OrbitLeadAt(float down) => OrbitFraming.LeadAt(down);
 
     /// <summary>
     /// The third person is always the free look (F5): the camera turns on its own and the mob does not turn with it; the keys walk the mob
@@ -106,28 +96,30 @@ public partial class CameraRig : Node3D
     public void Zoom(float notches) => OrbitDistance = Mathf.Clamp(OrbitDistance * Mathf.Pow(1.12f, notches), OrbitMinDistance, Mathf.Max(OrbitMinDistance, OrbitMaxDistance));
 
     /// <summary>The orbit's look point above the floor, looking well down; at a shallower pitch it rises (<see cref="OrbitClearHead"/>).</summary>
-    public const float OrbitLookHeight = 0.6f;
+    public const float OrbitLookHeight = OrbitFraming.LookHeight;
 
     /// <summary>A level view looks at this height (over the drawn human's head, 1.45 m, and the 1.3 m eye), so the camera is well under the 2 m ceiling.</summary>
-    public const float OrbitLevelHeight = 1.6f;
+    public const float OrbitLevelHeight = OrbitFraming.LevelHeight;
 
     // The orbit turns from straight down to the level and a little up; the camera stops short of a wall, a floor or a ceiling
     // (OrbitBlocked) instead of hanging inside it.
     private const float OrbitMaxUp = 0.35f;
-    private const float OrbitMaxDown = 1.45f;
+    private const float OrbitMaxDown = OrbitFraming.MaxDown;
 
     /// <summary>
     /// The third-person view's walls: whether a world point is inside something the camera must not go into (a wall, a closed airlock,
     /// a floor or a ceiling). Null: nothing stops it.
     /// </summary>
     public Func<Vector3, bool> OrbitBlocked { get; set; }
+    public Vector3 OrbitArmStart { get; private set; }
 
     // The camera keeps OrbitProbe metres from anything that stops it. It eases in already when something comes within OrbitComfort of the
     // line from the side (turning past a corner), so it seldom has to be pushed in at once; it eases out again more slowly.
-    private const float OrbitProbe = 0.2f, OrbitComfort = 0.6f, OrbitComfortLead = 1.5f;
+    private const float OrbitProbe = OrbitFraming.Probe, OrbitComfort = 0.6f, OrbitComfortLead = 1.5f;
     private const float OrbitEaseIn = 7f, OrbitEaseOut = 2.5f;
 
     private float _orbitReach = -1f; // the eased distance behind the look point; below 0: none yet (placed at once)
+    private bool _steadyOrbit;
 
     public Camera3D Camera => _camera;
 
@@ -150,7 +142,7 @@ public partial class CameraRig : Node3D
         float max = OrbitDistance;
         if (OrbitBlocked == null)
             return (max, max);
-        const float Step = 0.1f;
+        const float Step = OrbitFraming.ProbeStep;
         float start = Mathf.Min(from, max), soft = max;
         bool leftClear = false, rightClear = false;
         for (float d = start; d <= max; d += Step)
@@ -172,6 +164,10 @@ public partial class CameraRig : Node3D
         }
         return (max, Mathf.Max(soft, max - OrbitComfortLead));
     }
+
+    // Only a blocked prone origin needs a search. Keep the probe callback out of the normal frame path.
+    private float ProneClearFraction(Vector3 centre, Vector3 look, Vector3 back, float fromMob)
+        => OrbitFraming.ClearFraction(t => OrbitProbeBlocked(centre.Lerp(look, t) + back * Mathf.Min(fromMob * t, OrbitDistance), OrbitProbe, true));
 
     // Whether anything stops the camera within r of p: along the level axes, and up and down too when vertical.
     private bool OrbitProbeBlocked(Vector3 p, float r, bool vertical)
@@ -255,9 +251,11 @@ public partial class CameraRig : Node3D
     /// <summary>
     /// Places the camera for this frame. <paramref name="ownFeet"/> is where the own capsule stands (floor height),
     /// <paramref name="hasOwn"/> says whether it exists; <paramref name="fly"/> is the free camera's wish (x right, y up,
-    /// z forward), each -1 to 1.
+    /// z forward), each -1 to 1. For a grounded prone orbit, <paramref name="ownFeet"/> follows the picture's
+    /// support and <paramref name="patient"/> describes the picture at that point.
     /// </summary>
-    public void UpdateRig(double delta, Vector3 ownFeet, bool hasOwn, Vector3 fly, bool fast, CameraOffsets offsets = default)
+    public void UpdateRig(double delta, Vector3 ownFeet, bool hasOwn, Vector3 fly, bool fast, CameraOffsets offsets = default, ProneOrbit? patient = null,
+        bool steadyOrbit = false)
     {
         float up = offsets.Up > 0f ? offsets.Up : TileSpace.EyeHeight;
         if (Mode == CameraMode.Orbit && hasOwn)
@@ -277,19 +275,18 @@ public partial class CameraRig : Node3D
                     GlobalPosition += Transform.Basis * new Vector3(0f, 0f, -offsets.Forward);
                 break;
             case CameraMode.Orbit when hasOwn:
-                // Behind and above the point ahead of the mob that the view centres on (straight above the mob when looking straight down).
+                // The same collision march and zoom apply when following a prone body.
                 float down = -Pitch;
                 Vector3 offset = OrbitOffset;
                 OrbitDistance = Mathf.Clamp(OrbitDistance, OrbitMinDistance, Mathf.Max(OrbitMinDistance, OrbitMaxDistance));
-                Vector3 ahead = new Basis(Vector3.Up, Yaw) * new Vector3(0, 0, -(OrbitLeadAt(down) + offset.Z));
-                float lookHeight = Mathf.Clamp(OrbitLevelHeight - OrbitAimLead * Mathf.Tan(down), OrbitLookHeight, OrbitLevelHeight + 0.3f) + offset.Y;
+                var (lead, lookHeight, shoulder) = OrbitFraming.Target(down, patient, (offset.X, offset.Y, offset.Z), Yaw, WorldScale.WallHeight);
+                Vector3 ahead = new Basis(Vector3.Up, Yaw) * new Vector3(0, 0, -lead);
                 // under a low ceiling over the mob the look point comes down below it, so the camera is not started inside it
-                for (int i = 0; i < 40 && lookHeight > 0.3f && OrbitBlocked?.Invoke(ownFeet + new Vector3(0, lookHeight + OrbitProbe, 0)) == true; i++)
+                for (int i = 0; !steadyOrbit && i < 40 && lookHeight > 0.3f && OrbitBlocked?.Invoke(ownFeet + new Vector3(0, lookHeight + OrbitProbe, 0)) == true; i++)
                     lookHeight -= 0.05f;
                 // and the side offset comes in where a wall stands beside the mob, so the line does not start in it
                 Vector3 side = GlobalTransform.Basis.X;
-                float shoulder = offset.X * OrbitLeadAt(down) / OrbitAimLead;
-                for (int i = 0; i < 40 && Mathf.Abs(shoulder) > 0.01f && OrbitBlocked?.Invoke(ownFeet + new Vector3(0, lookHeight, 0) + side * (shoulder + Mathf.Sign(shoulder) * OrbitProbe)) == true; i++)
+                for (int i = 0; !steadyOrbit && i < 40 && Mathf.Abs(shoulder) > 0.01f && OrbitBlocked?.Invoke(ownFeet + new Vector3(0, lookHeight, 0) + side * (shoulder + Mathf.Sign(shoulder) * OrbitProbe)) == true; i++)
                     shoulder -= Mathf.Sign(shoulder) * Mathf.Min(0.05f, Mathf.Abs(shoulder));
                 Vector3 look = ownFeet + ahead + new Vector3(0, lookHeight, 0) + side * shoulder;
                 Vector3 back = GlobalTransform.Basis.Z;
@@ -297,11 +294,28 @@ public partial class CameraRig : Node3D
                 // up to there may be in the wall the mob faces, and a camera stopped there would see through that wall
                 Vector3 backFlat = new(back.X, 0, back.Z), toMob = ownFeet - look;
                 float fromMob = Mathf.Max(0f, new Vector3(toMob.X, 0, toMob.Z).Dot(backFlat) / Mathf.Max(backFlat.LengthSquared(), 1e-4f));
-                (float hard, float soft) = OrbitReach(look, back, side, fromMob);
+                // The shoulder alone can clear a diagonal wall while the combined offsets put the first
+                // probe inside it. Contract the offsets and their projection onto the camera line together.
+                if (!steadyOrbit && patient.HasValue && OrbitBlocked != null && OrbitProbeBlocked(look + back * Mathf.Min(fromMob, OrbitDistance), OrbitProbe, true))
+                {
+                    Vector3 centre = ownFeet + new Vector3(0, lookHeight, 0);
+                    float fraction = ProneClearFraction(centre, look, back, fromMob);
+                    look = centre.Lerp(look, fraction);
+                    fromMob *= fraction;
+                }
+                // DV1107. A free camera eye keeps its requested framing even inside geometry.
+                // Discard any previous body's shortened arm, retaining normal wheel easing thereafter.
+                if (_steadyOrbit != steadyOrbit)
+                {
+                    _orbitReach = -1f;
+                    _steadyOrbit = steadyOrbit;
+                }
+                (float hard, float soft) = steadyOrbit ? (OrbitDistance, OrbitDistance) : OrbitReach(look, back, side, fromMob);
                 _orbitReach = _orbitReach < 0f ? soft
                     : _orbitReach + (soft - _orbitReach) * (1f - Mathf.Exp(-(soft < _orbitReach ? OrbitEaseIn : OrbitEaseOut) * (float)delta));
                 _orbitReach = Mathf.Min(_orbitReach, hard); // eased, but never into what stops it
                 GlobalPosition = look + back * _orbitReach;
+                OrbitArmStart = look + back * Mathf.Min(fromMob, _orbitReach);
                 break;
             default:
                 // Free, or nothing to follow yet.

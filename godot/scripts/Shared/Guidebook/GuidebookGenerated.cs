@@ -36,7 +36,7 @@ public static class GuidebookGenerated
     {
         KeyBindings stock = KeyBindings.Preset(preset);
         string presetName = PresetName(preset);
-        var actions = Enum.GetValues<PlayAction>();
+        var actions = Enum.GetValues<PlayAction>().Where(a => bindings.Listed(a, bothModes: false)).ToArray();
         int changed = actions.Count(a => IsChanged(bindings, stock, a));
         var text = new StringBuilder();
         text.Append("[b]Preset:[/b] ").Append(presetName).Append('\n');

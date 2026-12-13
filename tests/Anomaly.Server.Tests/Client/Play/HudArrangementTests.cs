@@ -309,6 +309,39 @@ public class HudArrangementTests
         }
     }
 
+    [Theory]
+    [InlineData(HudLayoutKind.Upstream, false)]
+    [InlineData(HudLayoutKind.Docked, false)]
+    [InlineData(HudLayoutKind.Docked, true)]
+    public void HiddenActionBarLeavesNoCellsOrPagerAndRestoresItsPlace(HudLayoutKind layout, bool docked)
+    {
+        var metrics = new HudMetrics(1920, 1080, 1f);
+        var arrangement = new HudArrangement();
+        if (docked)
+            arrangement = arrangement.WithDocked(HudModule.Actions);
+        DockedLayout Frame(bool visible) => layout == HudLayoutKind.Upstream ? null
+            : HudFrame.Docked(metrics, 0, 240, 0, arrangement: arrangement, actionBar: visible);
+        HudRect[] Row(bool visible) => ActionsMenu.Row(48f, 1f, visible, Frame(visible));
+        HudRect[] shown = Row(true);
+        Assert.Equal(ActionSlots.Count, shown.Length);
+        HudRect[] hidden = Row(false);
+        Assert.Empty(hidden);
+        for (int i = 0; i < shown.Length; i++)
+        {
+            float x = shown[i].Left + 1f, y = shown[i].Top + 1f;
+            Assert.Equal(i + 1, ActionsMenu.SlotAt(shown, x, y));
+            Assert.Equal(0, ActionsMenu.SlotAt(hidden, x, y));
+        }
+        if (Frame(false) is DockedLayout frame)
+        {
+            Assert.DoesNotContain(frame.Modules, m => m.Module == HudModule.Actions);
+            Assert.Equal(default, frame.Pager);
+            Assert.Empty(HudFrame.ActionGrid(frame.Actions, 48f, 1f));
+            Assert.Equal(docked, arrangement.IsDocked(HudModule.Actions));
+        }
+        Assert.Equal(shown, Row(true));
+    }
+
     // The right-hand dock at its reference size.
     [Theory]
     [InlineData(1.4f)]
@@ -592,11 +625,11 @@ public class HudArrangementTests
         PlayOptions read = PlayOptions.Parse(options.ToText() + "hud.key_buttons.hide=drop,jump\nhud.pane_tab=info\nhud.pane_tab=chat\nhud.vitals_size=large\nhud.vitals_size=huge\n"
             + "hud.belt_cells=shown\nhud.belt_cells=maybe\n", errors);
         Assert.Equal((true, 2, 3), (read.Hud.KeyButtons, read.Hud.KeyButtonsHidden.Count, errors.Count)); // the retired pane_tab line is read and ignored
-        Assert.Equal((VitalsSize.Large, (bool?)true), (read.Hud.VitalsSize, read.Hud.BeltCells));
+        Assert.Equal((VitalsSize.Large, (bool?)false), (read.Hud.VitalsSize, read.Hud.BeltCells));
         Assert.DoesNotContain("pane_tab", read.ToText());
-        // the belt's cells: shown by default in both layouts (DV791), the player's choice either way
-        Assert.Equal((true, true), (new HudOptions().BeltCellsShown, new HudOptions { Layout = HudLayoutKind.Docked }.BeltCellsShown));
-        Assert.False(new HudOptions { Layout = HudLayoutKind.Docked, BeltCells = false }.BeltCellsShown);
+        Assert.False(new HudOptions().BeltCellsShown);
+        Assert.False(new HudOptions { Layout = HudLayoutKind.Docked, BeltCells = true }.BeltCellsShown);
+        Assert.DoesNotContain("hud.belt_cells", read.ToText());
         Assert.DoesNotContain("hud.belt_cells", new PlayOptions().ToText());
     }
     // DV782, SPEC step 2d: the docked chat's text 16 px by default at 1080 lines and 125 % (32 at 4K), 12 to 24, saved as hud.chat_text
@@ -660,22 +693,88 @@ public class HudArrangementTests
         string at = $"{width}x{height} at {scale}";
         HudRect[] cells =
         {
-            LiveHud.RowStorageCell(row, 1u << 14), LiveHud.BarCell(row, 10), LiveHud.RowStorageCell(row, 1u << 9), LiveHud.RowStorageCell(row, 1u << 10),
-            row.Left, row.Right, LiveHud.BarCell(row, 8), LiveHud.BarCell(row, 9),
+            LiveHud.BarCell(row, 1), LiveHud.BarCell(row, 2), LiveHud.BarCell(row, 3), LiveHud.BarCell(row, 4),
+            row.Left, row.Right, LiveHud.BarCell(row, 5), LiveHud.BarCell(row, 6),
         };
         for (int i = 1; i < cells.Length; i++)
             Assert.True(cells[i - 1].Right <= cells[i].Left, $"{at}: {i - 1} {cells[i - 1]} then {cells[i]}");
         Assert.All(new[] { 0, 1, 2, 3, 6, 7 }, i => Assert.Equal(LiveHud.CellSide(row), cells[i].Width));
         Assert.InRange((row.Left.Right + row.Right.Left) / 2f - width / 2f, -1f, 1f);
-        Assert.All(Enumerable.Range(1, HotbarMessage.BeltCells), c => Assert.Equal(default, LiveHud.BarCell(row, c)));
+        Assert.All(Enumerable.Range(1, HotbarMessage.BeltCells), c => Assert.Equal(default, LiveHud.BeltCell(row, c)));
         var picked = new List<HudDrawn>();
         LiveHud.BeltDrawn(row, picked);
         Assert.Empty(picked);
         Assert.True(row.Hotbar.Left <= cells[0].Left && row.Hotbar.Right >= cells[^1].Right && Inside(row.Hotbar, new HudRect(0, 0, width, height)), $"{at}: {row.Hotbar}");
     }
 
-    // MinimapPanel.Side (a Godot class) at the options' default size, 200 %, on a 1080-line screen
+    // A 200% floating map at 100% HUD scale on a 1080-line screen.
     private const float MinimapSide = 200f * 2f;
+
+    [Theory]
+    [InlineData(DockSide.Left, false)]
+    [InlineData(DockSide.Right, false)]
+    [InlineData(DockSide.Left, true)]
+    [InlineData(DockSide.Right, true)]
+    public void MapFillsWideAndTightPanesWithoutChangingTheHeightSplit(DockSide side, bool legacy)
+    {
+        var options = legacy ? PlayOptions.Parse("options_version=11\nui_scale=125\nhud.layout=docked\n") : new PlayOptions();
+        options.Sizes.Minimap = 125;
+        foreach (int width in new[] { 1920, 800 })
+        {
+            var metrics = options.HudMetricsAt(width, width == 800 ? 600 : 1080);
+            float u = UiTokens.Unit(metrics), pad = MathF.Round(HudFrame.SectionPad * u);
+            float bar = 820 + 2 * MathF.Round(UiTokens.ScreenMargin * u);
+            float floating = MinimapLayout.FloatingSide(metrics, options.MinimapSizePercent);
+            foreach (bool automatic in new[] { true, false })
+            {
+                DockedLayout Layout(int map = 0, int chat = 0) => HudFrame.Docked(metrics, automatic ? 0 : bar, 180, floating, side,
+                    keys: true, mapHeightPercent: map, chatHeightPercent: chat, chatPreferredWidth: automatic ? 820 : 0);
+                var dock = Layout();
+                Assert.NotNull(dock);
+                Assert.Equal(Math.Min(bar, HudFrame.Most(width)), dock.Bar.Width);
+                var split = Layout(25, 42);
+                foreach (var layout in new[] { dock, split })
+                {
+                    DockModule pane = layout.Of(HudModule.Pane);
+                    HudRect body = pane.Body;
+                    Assert.Equal(new HudRect(body.Left + pad, body.Top + pad, body.Width - 2 * pad, body.Height - 2 * pad), layout.Minimap);
+                    Assert.True(layout.Minimap.Top >= pane.Heading.Bottom && layout.Minimap.Height > 0);
+                    Assert.True(Inside(layout.Minimap, layout.Bar) && layout.Minimap.Bottom < layout.Status.Top);
+                    Assert.False(Overlaps(layout.Minimap, layout.Chat) || Overlaps(layout.Minimap, HudFrame.DockGrip(layout, side)));
+                }
+                if (width == 1920)
+                {
+                    Assert.Equal(820f, dock.Of(HudModule.Pane).Body.Width);
+                    float target = legacy ? (automatic ? MathF.Round(370f * 1.25f) : 810f) : 450f;
+                    Assert.Equal(target, dock.Minimap.Height + dock.MapCut);
+                    Assert.Equal(454f, split.Chat.Height);
+                }
+            }
+        }
+    }
+
+    [Theory]
+    [InlineData(1f, 150, 300f)]
+    [InlineData(1.5f, 150, 450f)]
+    [InlineData(2f, 300, 1016f)] // leaves a 32-pixel margin above and below
+    public void PoppedOutMapScalesOnceAndFitsBesideTheBar(float scale, int size, float expected)
+    {
+        var metrics = new HudMetrics(3840, 1080, scale);
+        var arrangement = new HudArrangement();
+        Assert.True(arrangement.PopOut(HudModule.Map));
+        float side = MinimapLayout.FloatingSide(metrics, size);
+        foreach (DockSide edge in Enum.GetValues<DockSide>())
+        {
+            DockedLayout dock = HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth, side, edge, arrangement: arrangement);
+            Assert.NotNull(dock);
+            Assert.True(Inside(dock.Minimap, dock.World));
+            Assert.Equal((expected, expected), (dock.Minimap.Width, dock.Minimap.Height));
+            var canvas = MinimapLayout.Canvas(metrics, size, dock.Minimap);
+            Assert.Equal(scale, canvas.Scale);
+            Assert.Equal(expected, canvas.Width * canvas.Scale, 3);
+            Assert.Equal(canvas.Width, canvas.Height);
+        }
+    }
 
     // DV782, DV790: the docked map fills the tabbed pane's inner place at every HUD scale, minimap size and window (a wide 2000 x 805 and
     // 1896 x 1071 among them): under the tab strip, inside the bar, clear of Status and the view; the size setting moves nothing; the map's canvas at
@@ -697,15 +796,17 @@ public class HudArrangementTests
             HudRect? first = null;
             foreach (int percent in new[] { 25, 50, 100, 200, 300 })
             {
-                DockedLayout dock = HudFrame.Docked(metrics, 0f, chat, 200f * percent / 100f * height / 1080f, side, centring, keys: true, vitals: vitals, arrangement: arrangement);
+                float requested = MinimapLayout.FloatingSide(metrics, percent);
+                DockedLayout dock = HudFrame.Docked(metrics, 0f, chat, requested, side, centring, keys: true, vitals: vitals, arrangement: arrangement);
                 if (dock == null)
                     break;
                 HudRect map = dock.Minimap, pane = dock.Of(HudModule.Pane).Body, strip = dock.Of(HudModule.Pane).Heading;
                 Assert.True(map.Width > 0f && map.Height > 0f && Inside(map, pane) && Inside(map, dock.Bar) && map.Top >= strip.Bottom, $"{at}, {percent} %: map {map} pane {pane} strip {strip}");
                 Assert.False(Overlaps(map, dock.Status) || Overlaps(map, dock.World) || Overlaps(map, dock.Chat), $"{at}, {percent} %: map {map} status {dock.Status}");
                 Assert.Equal(first ??= map, map);
-                (float canvasWidth, float canvasHeight) = HudFrame.DockedMapCanvas(map, height / 1080f);
-                Assert.True(MathF.Abs(canvasWidth * height / 1080f - map.Width) < 0.01f && MathF.Abs(canvasHeight * height / 1080f - map.Height) < 0.01f, $"{at}: canvas {canvasWidth}x{canvasHeight}");
+                var canvas = MinimapLayout.Canvas(metrics, percent, map);
+                Assert.Equal(height / 1080f * scale, canvas.Scale, 5);
+                Assert.True(MathF.Abs(canvas.Width * canvas.Scale - map.Width) < 0.01f && MathF.Abs(canvas.Height * canvas.Scale - map.Height) < 0.01f, $"{at}: canvas {canvas.Width}x{canvas.Height}");
                 // DV790: one tidy strip: the tabs side by side from its left, one size, one baseline; Settings a pad in from its right and Commands a pad
                 // left of it, as tall as each other, off the pane's frame, clear of the tabs (their widths as the strip font draws them, about 4.4 and 5.6
                 // of its size)
@@ -901,15 +1002,18 @@ public class HudArrangementTests
     public void DockedOptionsSurviveLayoutAndBeltChanges()
     {
         var errors = new List<string>();
-        var options = PlayOptions.Parse("hud.layout=docked\nhud.dock_hands=split\nhud.dock_storage_slots=off\nhud.dock_worn_tab=off\n", errors);
+        Assert.True(new HudOptions().StorageSlots);
+        var options = PlayOptions.Parse("hud.layout=docked\nhud.dock_hands=split\nhud.dock_storage_slots=off\nhud.dock_worn_tab=off\nhud.storage_slots=off\n", errors);
         var saved = PlayOptions.Parse(options.ToText(), errors).Hud;
         Assert.Empty(errors);
         Assert.False(saved.DockStorageSlots);
         Assert.False(saved.WornTabShown);
-        Assert.Equal(HandsArrangement.Split, saved.HandsShown); // the belt cells are shown by default (DV791)
+        Assert.Equal(HandsArrangement.Split, saved.HandsShown);
         saved.BeltCells = false;
+        Assert.Equal(HandsArrangement.Split, saved.HandsShown);
+        saved.DockEquipment = false;
         Assert.Equal(HandsArrangement.Together, saved.HandsShown);
-        saved.BeltCells = true;
+        saved.DockEquipment = true;
         Assert.Equal(HandsArrangement.Split, saved.HandsShown);
         saved.Layout = HudLayoutKind.Upstream;
         Assert.False(saved.WornTab);
@@ -1104,9 +1208,9 @@ public class HudArrangementTests
         Assert.Equal(square.FloorChanger.Height, none.UtilitySquare(LiveHudRole.Language).Top - square.UtilitySquare(LiveHudRole.Language).Top);
     }
 
-    // the changer moves outward with the zone selector past a floating Status, and is not in the key row
+    // the changer stands on the zone selector beside the bar with a floating Status, which keeps off them, and is not in the key row
     [Fact]
-    public void TheFloorChangerFollowsTheZoneSelectorPastAFloatingStatusAndLeavesTheKeyRow()
+    public void TheFloorChangerStaysOnTheZoneSelectorBesideTheBarWithAFloatingStatusAndLeavesTheKeyRow()
     {
         var metrics = new HudMetrics(1920, 1080, 1.25f);
         var floating = new HudArrangement();
@@ -1114,6 +1218,7 @@ public class HudArrangementTests
         var withFloor = new HashSet<TgKeyButton> { TgKeyButton.Run, TgKeyButton.Pull, TgKeyButton.Throw, TgKeyButton.FloorChanger };
         DockedLayout dock = HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth * 0.8f, MinimapSide, arrangement: floating, keys: true, visibleKeys: withFloor);
         Assert.Equal(dock.ZoneSelector.Left, dock.FloorChanger.Left);
+        Assert.Equal(HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth * 0.8f, MinimapSide, keys: true, visibleKeys: withFloor).ZoneSelector, dock.ZoneSelector);
         Assert.False(Overlaps(dock.FloorChanger, dock.Status));
         Assert.False(Overlaps(dock.ZoneSelector, dock.Status));
 
@@ -1127,6 +1232,222 @@ public class HudArrangementTests
         Dictionary<TgKeyButton, HudRect> places = HudFrame.KeyRowPlaces(docked, art);
         Assert.Equal(docked.FloorChanger, places[TgKeyButton.FloorChanger]);
         Assert.True(places[TgKeyButton.Throw].Right <= docked.Keys.Right);
+    }
+
+    // DV793: a floating Status never pushes the zone selector: the selector keeps its place by the bar wherever the pane stands (and however it is
+    // sized), and the pane keeps off the selector's column instead, on the side away from the bar
+    [Theory]
+    [InlineData(DockSide.Right, 1300, 850)] // over the hands and the hotbar's side of the view
+    [InlineData(DockSide.Right, 1480, 700)] // against the bar
+    [InlineData(DockSide.Right, 100, 900)] // far from it, at the view's bottom left
+    [InlineData(DockSide.Left, 80, 850)]
+    [InlineData(DockSide.Left, 300, 700)]
+    [InlineData(DockSide.Left, 1700, 900)]
+    public void AFloatingStatusNeverMovesTheZoneSelectorAndKeepsOffItsColumn(DockSide side, int x, int y)
+    {
+        var metrics = new HudMetrics(1920, 1080, 1.25f);
+        var visible = new HashSet<TgKeyButton> { TgKeyButton.Run, TgKeyButton.Pull, TgKeyButton.Throw, TgKeyButton.FloorChanger };
+        DockedLayout docked = HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth * 0.8f, MinimapSide, side, keys: true, visibleKeys: visible, chips: 3);
+        foreach (bool sized in new[] { false, true })
+        {
+            var floating = new HudArrangement();
+            Assert.True(floating.PopOut(HudModule.Status, (x, y)));
+            if (sized)
+                floating.Resize(HudModule.Status, (260, 520));
+            DockedLayout dock = HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth * 0.8f, MinimapSide, side, arrangement: floating, keys: true, visibleKeys: visible, chips: 3);
+            Assert.Equal((docked.ZoneSelector, docked.FloorChanger), (dock.ZoneSelector, dock.FloorChanger));
+            float gap = side == DockSide.Right ? dock.Bar.Left - dock.ZoneSelector.Right : dock.ZoneSelector.Left - dock.Bar.Right;
+            Assert.True(gap > 0f && gap < dock.ZoneSelector.Width, "the selector stands beside the bar's chip column, not across the view");
+            HudRect column = dock.ZoneSelector with { Top = dock.FloorChanger.Top - dock.ZoneSelector.Height, Height = dock.ZoneSelector.Bottom - dock.FloorChanger.Top + dock.ZoneSelector.Height };
+            Assert.False(Overlaps(dock.Status, column));
+            Assert.False(Overlaps(dock.Status, dock.Bar));
+            Assert.True(dock.Status.Left >= 0f && dock.Status.Right <= metrics.Width && dock.Status.Top >= 0f && dock.Status.Bottom <= metrics.Height);
+        }
+    }
+
+    // DV793: the pane's default place is off the zone column too, with the pane docked or floating at its own size
+    [Theory]
+    [InlineData(DockSide.Right)]
+    [InlineData(DockSide.Left)]
+    public void TheDefaultFloatingStatusPlaceIsOffTheZoneSelectorsColumn(DockSide side)
+    {
+        var metrics = new HudMetrics(1920, 1080, 1.25f);
+        var floating = new HudArrangement();
+        Assert.True(floating.PopOut(HudModule.Status));
+        var visible = new HashSet<TgKeyButton> { TgKeyButton.Run, TgKeyButton.FloorChanger };
+        DockedLayout dock = HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth * 0.8f, MinimapSide, side, arrangement: floating, keys: true, visibleKeys: visible);
+        Assert.False(Overlaps(dock.Status, dock.ZoneSelector) || Overlaps(dock.Status, dock.FloorChanger));
+        foreach (LiveHudRole role in new[] { LiveHudRole.Crafting, LiveHudRole.Language, LiveHudRole.AreaCreator })
+            Assert.False(Overlaps(dock.Status, dock.UtilitySquare(role) with { Left = dock.ZoneSelector.Left, Width = dock.ZoneSelector.Width }));
+    }
+
+    // DV793: the selector's hop past what is in its way never leaves the view, whatever the width, side, centring and clutter
+    [Theory]
+    [InlineData(DockSide.Right, ViewCentring.Free)]
+    [InlineData(DockSide.Right, ViewCentring.Screen)]
+    [InlineData(DockSide.Left, ViewCentring.Free)]
+    [InlineData(DockSide.Left, ViewCentring.Screen)]
+    public void TheZoneSelectorStaysInsideTheView(DockSide side, ViewCentring centring)
+    {
+        foreach (int width in new[] { 1920, 1600, 1366, 1280, 1100, 900 })
+        {
+            var metrics = new HudMetrics(width, width * 9 / 16, 1.25f);
+            var visible = new HashSet<TgKeyButton> { TgKeyButton.Run, TgKeyButton.Pull, TgKeyButton.Throw, TgKeyButton.FloorChanger };
+            DockedLayout dock = HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth * 0.8f, MinimapSide, side, centring, chips: LiveHud.MaxChips, wornOpen: true, keys: true, visibleKeys: visible);
+            if (dock == null)
+                continue;
+            Assert.True(dock.ZoneSelector.Left >= dock.World.Left && dock.ZoneSelector.Right <= dock.World.Right, $"width {width}");
+        }
+    }
+
+    // DV793: squares wrap one at a time into rows to fit the width, each centred on its row; one wider than the room stands alone
+    [Fact]
+    public void WrapPlacesSquaresRowByRowToFitTheWidth()
+    {
+        var squares = new List<(float Side, float Gap)> { (40f, 0f), (40f, 4f), (40f, 4f), (20f, 4f), (30f, 4f) };
+        (HudRect[] places, float height) = HudFrame.Wrap(squares, 10f, 100f, 100f, 6f);
+        // 40 + 4 + 40 = 84 fits, the third 40 would end at 132 > 100: it wraps, the 20 and the 30 follow it
+        Assert.Equal(new[] { 10f, 54f, 10f, 54f, 78f }, places.Select(p => p.Left));
+        Assert.Equal(new[] { 100f, 100f, 146f, 156f, 151f }, places.Select(p => p.Top)); // the 20 and the 30 centred on the second row's 40
+        Assert.Equal(40f + 6f + 40f, height);
+        // one at a time down a narrow column; a wide square alone on its row
+        (HudRect[] column, float tall) = HudFrame.Wrap(squares, 0f, 0f, 30f, 6f);
+        Assert.Equal(new[] { 0f, 46f, 92f, 138f, 164f }, column.Select(p => p.Top));
+        Assert.Equal(40f * 3 + 20f + 30f + 4 * 6f, tall);
+        Assert.Equal(0f, HudFrame.Wrap(new List<(float, float)>(), 0f, 0f, 100f, 6f).Height);
+    }
+
+    // DV793: a floating Status the player has resized, tall and narrow or wide and short, lays its icons, toggle and key columns out in the squares' order
+    // inside its own body, none over another, as many to a row as fit, and is never shorter than they need
+    [Fact]
+    public void AResizedFloatingStatusWrapsItsSquaresToItsSize()
+    {
+        var metrics = new HudMetrics(1920, 1080, 1.25f);
+        var visible = new HashSet<TgKeyButton> { TgKeyButton.Run, TgKeyButton.Pull, TgKeyButton.Throw, TgKeyButton.Rest, TgKeyButton.Resist };
+        DockedLayout Lay(int width, int height)
+        {
+            var a = new HudArrangement();
+            Assert.True(a.PopOut(HudModule.Status, (200, 150)));
+            a.Resize(HudModule.Status, (width, height));
+            return HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth * 0.8f, MinimapSide, arrangement: a, keys: true, visibleKeys: visible);
+        }
+        static List<HudRect> Squares(DockedLayout d) => new[] { d.Vitals.Doll, d.Vitals.Health, d.Vitals.Mood, d.Vitals.Stamina, d.Combat }
+            .Concat(d.KeyCells.OrderBy(k => k.Key).Select(k => k.Value)).ToList();
+
+        DockedLayout tall = Lay(40, 900); // narrower than one square: the least width, a square to a row
+        List<HudRect> column = Squares(tall);
+        Assert.Equal(8, column.Count);
+        Assert.Equal(column.Count, column.Select(s => s.Top).Distinct().Count());
+        Assert.Equal(column.OrderBy(s => s.Top), column);
+        Assert.All(column, s => Assert.True(s.Left >= tall.Status.Left && s.Right <= tall.Status.Right && s.Top >= tall.Status.Top && s.Bottom <= tall.Status.Bottom));
+        Assert.True(tall.Status.Height > tall.Status.Width);
+
+        DockedLayout wide = Lay(900, 10); // wide: one row, the pane no taller than its row of squares needs
+        List<HudRect> row = Squares(wide);
+        Assert.Single(row.Select(s => MathF.Round(s.Top + s.Height / 2f)).Distinct());
+        Assert.Equal(row.OrderBy(s => s.Left), row);
+        Assert.All(row, s => Assert.True(s.Left >= wide.Status.Left && s.Right <= wide.Status.Right));
+        Assert.True(wide.Status.Height < tall.Status.Height);
+        for (int i = 6; i < row.Count; i++) // the icons share their transparent margins, so only the toggle and the key squares are held apart
+            Assert.False(Overlaps(row[i - 1], row[i]));
+        Assert.Equal(900f, wide.Status.Width);
+
+        // asked past the view: held to the most the layout allows (the grip's drag stops growing there too), within the view's margins
+        DockedLayout huge = Lay(4000, 4000);
+        Assert.Equal(huge.StatusMost.Width, huge.Status.Width);
+        Assert.Equal(huge.StatusMost.Height, huge.Status.Height);
+        Assert.False(Overlaps(huge.Status, huge.ZoneSelector));
+        Assert.True(huge.StatusMost.Width <= metrics.Width && huge.StatusMost.Height <= metrics.Height);
+        Assert.True(tall.Status.Width <= tall.StatusMost.Width && tall.Status.Height <= tall.StatusMost.Height);
+        Assert.Equal(default, HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth * 0.8f, MinimapSide).StatusMost); // docked, or floating at its own size: none
+
+        // in between: rows of more than one and fewer than all
+        DockedLayout mid = Lay(300, 10);
+        int rows = Squares(mid).Select(s => s.Top + s.Height / 2f).Distinct().Count();
+        Assert.InRange(rows, 2, 7);
+
+        // the key buttons' art sits in its column's square
+        var art = visible.ToDictionary(k => k, _ => (32f, 32f));
+        Dictionary<TgKeyButton, HudRect> places = HudFrame.KeyRowPlaces(mid, art);
+        foreach (KeyValuePair<TgKeyButton, HudRect> place in places)
+            Assert.True(mid.KeyCells.Values.Any(cell => place.Value.Left >= cell.Left && place.Value.Right <= cell.Right && place.Value.Top >= cell.Top && place.Value.Bottom <= cell.Bottom), place.Key.ToString());
+    }
+
+    // DV793: the size is saved with the arrangement, per centring mode, and read back; a bad one is refused with the problem; docking keeps it for the next float
+    [Theory]
+    [InlineData(DockSide.Left)]
+    [InlineData(DockSide.Right)]
+    public void ResizingStatusKeepsTheHeadingAndEverySquareOnScreenAndClearsTheZoneColumn(DockSide side)
+    {
+        var metrics = new HudMetrics(1920, 1080, 1.5f);
+        var visible = new HashSet<TgKeyButton> { TgKeyButton.Run, TgKeyButton.Pull, TgKeyButton.Rest, TgKeyButton.Drop, TgKeyButton.FloorChanger };
+        DockedLayout Lay(int width, int height)
+        {
+            var a = new HudArrangement();
+            Assert.True(a.PopOut(HudModule.Status, (side == DockSide.Right ? 1900 : 0, 1050)));
+            a.Resize(HudModule.Status, (width, height));
+            return HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth * 0.8f, MinimapSide, side, arrangement: a,
+                keys: true, vitals: VitalsSize.Large, visibleKeys: visible);
+        }
+        DockedLayout narrow = Lay(40, 900), huge = Lay(4000, 4000), wide = Lay(4000, 10);
+        Assert.True(wide.Status.Width > huge.Status.Width);
+        Assert.True(wide.Status.Bottom <= wide.FloorChanger.Top - wide.ZoneSelector.Height);
+        foreach (DockedLayout dock in new[] { narrow, huge, wide })
+        {
+            Assert.Equal(4, dock.KeyCells.Count);
+            Assert.True(dock.Of(HudModule.Status).Heading.Top >= 0f);
+            Assert.True(dock.Status.Left >= 0f && dock.Status.Right <= metrics.Width && dock.Status.Bottom <= metrics.Height);
+            Assert.True(dock.Status.Width <= dock.StatusMost.Width && dock.Status.Height <= dock.StatusMost.Height);
+            Assert.False(Overlaps(dock.Status, dock.Bar));
+            Assert.False(Overlaps(dock.Status, dock.ZoneSelector));
+            Assert.False(Overlaps(dock.Status, dock.FloorChanger));
+            var squares = new[] { dock.Vitals.Doll, dock.Vitals.Health, dock.Vitals.Mood, dock.Vitals.Stamina, dock.Combat };
+            Assert.All(squares.Concat(dock.KeyCells.Values), r =>
+                Assert.True(r.Left >= dock.Status.Left && r.Right <= dock.Status.Right && r.Top >= dock.Status.Top && r.Bottom <= dock.Status.Bottom));
+        }
+    }
+
+    [Fact]
+    public void AFloatingStatusSizeIsSavedAndRead()
+    {
+        var options = PlayOptions.Parse("hud.layout=docked\n");
+        HudArrangement free = options.Hud.ArrangementFor(ViewCentring.Free);
+        Assert.True(free.PopOut(HudModule.Status, (100, 200)));
+        free.Resize(HudModule.Status, (320, 640));
+        string text = options.ToText();
+        Assert.Contains("hud.size.free.status=320,640\n", text);
+        Assert.DoesNotContain("hud.size.screen", text);
+        PlayOptions read = PlayOptions.Parse(text);
+        Assert.Equal((320, 640), read.Hud.ArrangementFor(ViewCentring.Free).FloatSizes[HudModule.Status]);
+        Assert.Empty(read.Hud.ArrangementFor(ViewCentring.Screen).FloatSizes);
+        HudArrangement copy = free.Copy();
+        Assert.Equal((320, 640), copy.FloatSizes[HudModule.Status]);
+        var errors = new List<string>();
+        PlayOptions.Parse("hud.size.free.status=0,50\nhud.size.free.status=a,b\nhud.size.free.map=10,10\nhud.size.free.status=10\n", errors);
+        Assert.Equal(4, errors.Count(e => e.Contains("size")));
+        // a docked Status takes no size; reset forgets it
+        HudArrangement fresh = new();
+        fresh.Resize(HudModule.Status, (100, 100));
+        Assert.Empty(fresh.FloatSizes);
+        free.Reset();
+        Assert.Empty(free.FloatSizes);
+    }
+
+    // DV793: even with the readout visible, the heading can reach the top edge without moving off screen.
+    [Theory]
+    [InlineData(DockSide.Right)]
+    [InlineData(DockSide.Left)]
+    public void AFloatingStatusCanReachTheTopEdgeWithItsHandleVisible(DockSide side)
+    {
+        var metrics = new HudMetrics(1920, 1080, 1.25f);
+        var floating = new HudArrangement();
+        Assert.True(floating.PopOut(HudModule.Status, (side == DockSide.Right ? 1300 : 200, 0)));
+        DockedLayout dock = HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth * 0.8f, MinimapSide, side, arrangement: floating, keys: true);
+        Assert.Equal(0f, dock.Of(HudModule.Status).Heading.Top);
+        Assert.Equal(MathF.Round(HudFrame.SectionHeading * UiTokens.Unit(metrics)), dock.Status.Top);
+        Assert.Equal(default, dock.Info); // the line is not in the pane: it stays at the view's top right
+        HudRect version = HudFrame.VersionRoom(dock);
+        Assert.Equal((dock.World.Right, 0f, 0f), (version.Right, version.Top, version.Height));
     }
 
     // DV782: a grip hidden mid-drag ends the drag as a release (the save of the width or height hangs on it) and stops following the pointer

@@ -29,6 +29,7 @@ public partial class GameScene
         ui.MoveChild(_runechat, 0); // under the HUD's windows and panels
 
         _sayModel = new SayModel(Say); // D319: see GameScene.ChatTranslation
+        _sayModel.PickedChannelSent += channel => _chatInput?.RememberMainChannel(channel);
         _sayWindow = new SayWindow();
         ui.AddChild(_sayWindow);
         _sayWindow.Bind(_sayModel, SavedShare(SayWindowName));
@@ -78,19 +79,20 @@ public partial class GameScene
     private bool OnSpeechKey(PlayAction? action)
     {
         string channel = ChatInputModel.ChannelOfKey(action);
-        if (channel == null || _sayWindow == null)
+        if (channel == null || _sayWindow == null || _chatInput == null)
             return false;
-        if (ChatWindowOpen)
+        string small = _chatInput.SayBoxChannel(channel);
+        if (ChatWindowOpen || small == null)
         {
-            // the chat window stays open while playing; the speech keys type into it, on their channel (ui-overhaul.md 5)
-            _chatWindow.FocusInput(channel);
+            // DV1106: the same input owns the draft, its department access checks and the last manual destination.
+            _chatWindow.FocusSpeech(channel, _options.ControlPreset);
             GetViewport().SetInputAsHandled();
             return true;
         }
-        if (channel == ChatInputModel.Whisper)
+        if (small == ChatInputModel.Whisper)
             _sayWindow.Open(SayChannels.Say, ChatInputModel.WhisperKey); // slice 4E: tg's say window has no whisper channel; tg's # mode key does it
         else
-            _sayWindow.Open(channel);
+            _sayWindow.Open(small, recalled: small != channel, preset: _options.ControlPreset);
         GetViewport().SetInputAsHandled();
         return true;
     }

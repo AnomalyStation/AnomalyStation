@@ -1,6 +1,7 @@
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Protocol;
+using Anomaly.Server.Tests.Client.Render;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
@@ -376,29 +377,342 @@ public class LiveHudTests
     private static readonly long[] BarSlotIds = { SuitStorageId, IdSlotId, BeltSlotId, BackSlotId, LeftPocketId, RightPocketId };
     private static readonly long[] WornSlotIds = { 2010, GlovesSlotId };
 
-    // ui-overhaul.md section 10: with the belt hotbar's server only the pockets and the ID slot are bar cells, its 8, 9 and 10 (HudLayer files them by
-    // cell - 1 in either mode); suit storage, the belt and the back are worn slots, the character panel's (or the row's ends, DV780)
     [Fact]
-    public void WithTheBeltHotbarThePocketsAndTheIdAreCellsEightToTenAndTheOtherBottomSlotsAreWornSlots()
+    public void StaleDirectFlagKeepsAllSixEquipmentSlotsAndTheirTabRoles()
     {
         (_, ReplicaWorld world) = Start();
-        long[] barred = { LeftPocketId, RightPocketId, IdSlotId };
-        Assert.Equal(new[] { 8, 9, 10 }, barred.Select(id => LiveHud.BarCellOfSlot(world.Screen[id].SlotId, belt: true)));
-        Assert.Equal(new[] { 5, 6, 2 }, barred.Select(id => LiveHud.BarCellOfSlot(world.Screen[id].SlotId, belt: false)));
-        foreach (long id in barred)
+        Assert.Equal(Enumerable.Range(1, 6), BarSlotIds.Select(id => LiveHud.BarCellOfSlot(world.Screen[id].SlotId, belt: true)));
+        foreach (long id in BarSlotIds)
             Assert.Equal(LiveHudRole.BarSlot, LiveHud.RoleOf(world, world.Screen[id], belt: true));
         foreach (long id in new[] { SuitStorageId, BeltSlotId, BackSlotId })
         {
-            Assert.Equal(0, LiveHud.BarCellOfSlot(world.Screen[id].SlotId, belt: true));
-            Assert.Equal(LiveHudRole.WornSlot, LiveHud.RoleOf(world, world.Screen[id], belt: true));
             Assert.Equal(LiveHudRole.BarSlot, LiveHud.RoleOf(world, world.Screen[id], belt: false));
             Assert.True(TabInventory.CellOf(world.Screen[id].SlotId) >= 0); // a cell of the character panel
         }
-        // the cells the belt hotbar's row draws them in stand right of the seven belt cells, never over them
-        HandsLayout row = LiveHud.Hands(new HudMetrics(1920, 1080, 1f) { BeltHotbar = true }, true, false);
-        HudRect lastBelt = LiveHud.BarCell(row, HotbarMessage.BeltCells);
-        foreach (long id in barred)
-            Assert.True(LiveHud.BarCell(row, LiveHud.BarCellOfSlot(world.Screen[id].SlotId, belt: true)).Left >= lastBelt.Right);
+        var metrics = new HudMetrics(1920, 1080, 1f);
+        HandsLayout row = LiveHud.Hands(metrics with { BeltHotbar = true }, true, false);
+        Assert.Equal(LiveHud.Hands(metrics, true, false), row);
+        for (int i = 7; i <= 10; i++)
+            Assert.Equal(default, LiveHud.BarCell(row, i));
+    }
+
+    [Theory]
+    [InlineData(HudLayoutKind.Upstream, false)]
+    [InlineData(HudLayoutKind.Upstream, true)]
+    [InlineData(HudLayoutKind.Docked, false)]
+    [InlineData(HudLayoutKind.Docked, true)]
+    public void OnlyEquipmentIsDrawnAndPickedEvenWithStaleBeltData(HudLayoutKind layout, bool direct)
+    {
+        CheckCombinedRow(layout, direct, false);
+        CheckCombinedRow(layout, direct, true);
+    }
+
+    private static void CheckCombinedRow(HudLayoutKind layout, bool direct, bool mixed)
+    {
+        (_, ReplicaWorld world) = Start();
+        // Keep the earlier 64 px mixed preset and exercise the new 80 px default alongside it.
+        var options = mixed ? PlayOptions.Parse("options_version=12\nsizes.legacy=false\nsizes.icon.left=125\n") : new PlayOptions();
+        options.Hud.Layout = layout;
+        options.Bindings.SlotKeysLive = !direct;
+        if (mixed)
+        {
+            options.Sizes.SetIconPercent("left", 125);
+            options.Sizes.SetIconPercent("right", 75);
+            options.Sizes.SetIconPercent("g1", 75);
+            options.Sizes.SetIconPercent("g2", 125);
+            options.Sizes.SetIconPercent("g5", 125);
+        }
+        var (storages, bar) = StorageColumnTests.CarriedWithBar(beltItems: 7, slotKeys: !direct);
+        CarriedStorage storage = storages.Single(s => s.Place == StoragePlace.Belt);
+        HotbarCellLook first = LiveHud.SlotLook(1, options.Bindings, true);
+        Assert.Equal(first with { Cap = null }, first.WithKeyLabels(false));
+        Assert.Equal(first, first.WithKeyLabels(true));
+        foreach (HandsArrangement placement in Enum.GetValues<HandsArrangement>())
+        foreach (DockSide side in Enum.GetValues<DockSide>())
+        {
+            options.Hud.Hands = options.Hud.DockHands = placement;
+            HudMetrics metrics = options.HudMetricsAt(1920, 1080);
+            HudRect room = layout == HudLayoutKind.Docked ? HudFrame.Docked(metrics, 0, 240, 200, side).HandsRoom : new HudRect(0, 0, 1920, 1080);
+            HudRect within = layout == HudLayoutKind.Docked ? room : default;
+            HandsLayout row = LiveHud.Hands(metrics, true, false, within: within);
+            var drawn = new List<HudDrawn>();
+            LiveHud.BeltDrawn(row, drawn, bar: bar, storage: storage);
+            Assert.Empty(drawn);
+            Assert.Equal(default, row.BeltItems);
+            var stale = metrics with { BeltHotbar = true, Inventory = options.Hud.RowFor(true) with { Contents = true, Storage = false } };
+            Assert.Equal(row, LiveHud.Hands(stale, true, false, within: within));
+            var equipment = new List<HudRect>();
+            foreach (long id in BarSlotIds)
+            {
+                uint slot = world.Screen[id].SlotId;
+                int cell = LiveHud.BarCellOfSlot(slot, direct);
+                Assert.InRange(cell, 1, 6);
+                LiveHud.BarSlotDrawn(row, id, cell, null, drawn);
+                Assert.Equal(LiveHud.CellPicture(drawn[^2].Rect), drawn[^1].Rect);
+                equipment.Add(drawn[^2].Rect);
+            }
+            if (mixed)
+            {
+                Assert.Equal(new[] { 64f, 48f, 80f, 64f, 64f, 80f }, equipment.Select(r => r.Width));
+                Assert.Equal(120f, row.Left.Width);
+                HandsLayout swapped = LiveHud.Hands(metrics, false, true, within: within);
+                Assert.Equal(72f, swapped.Right.Width);
+                Assert.Equal(row.Left.Right, swapped.Left.Right);
+                Assert.Equal(row.Right.Left, swapped.Right.Left);
+                for (int i = 1; i <= 6; i++)
+                    Assert.Equal(equipment[i - 1], LiveHud.BarCell(swapped, i));
+            }
+            var ordered = equipment.ToList();
+            if (placement == HandsArrangement.Together)
+                ordered.InsertRange(4, new[] { row.Left, row.Right });
+            else
+            {
+                ordered.Insert(0, row.Left);
+                ordered.Add(row.Right);
+            }
+            Assert.Equal(8, ordered.Count);
+            Assert.All(ordered, rect => Assert.True(rect.Width > 0 && Inside(rect, room) && rect.Bottom == row.Hotbar.Bottom));
+            for (int i = 1; i < ordered.Count; i++)
+                Assert.True(ordered[i - 1].Right <= ordered[i].Left, $"{placement}: {ordered[i - 1]} before {ordered[i]}");
+
+            var picker = new HudPicker(new StubSurface(drawn));
+            long Pick(HudRect rect) => picker.PickScreen(rect.Left + rect.Width / 2f, rect.Top + rect.Height / 2f).Id;
+            Assert.Equal(BarSlotIds, equipment.Select(Pick));
+            foreach (HudDrawn slot in drawn.Where((_, i) => i % 2 == 0))
+                Assert.Equal(slot.EntryId, picker.PickScreen(slot.Rect.Right - 1, slot.Rect.Top + 1).Id);
+            for (int i = 1; i <= 7; i++)
+            {
+                Assert.Equal(default, LiveHud.BeltCell(row, i));
+                var target = new ClickTarget(TargetKind.Screen, -i, 0, 0, 0, 16, 16);
+                Assert.Equal(0, LiveHud.BeltCellOf(target));
+                Assert.Equal(InvKind.None, InventoryRules.Resolve(target, world.Screen, null).Kind);
+            }
+            drawn.Clear();
+            LiveHud.BeltDrawn(row, drawn, hidden: true, bar: bar, storage: storage);
+            Assert.Empty(drawn);
+        }
+    }
+
+    [Theory]
+    [InlineData(false, false, false)]
+    [InlineData(false, true, false)]
+    [InlineData(true, false, false)]
+    [InlineData(true, true, false)]
+    [InlineData(false, false, true)]
+    [InlineData(false, true, true)]
+    [InlineData(true, false, true)]
+    [InlineData(true, true, true)]
+    public void NarrowDockKeepsHandAndSlotPicksClearOfTheWearableTab(bool equipment, bool contents, bool tuned)
+    {
+        var options = tuned ? PlayOptions.Parse("options_version=12\nsizes.legacy=false\nsizes.inventory=135\n") : new PlayOptions();
+        options.Hud.Layout = HudLayoutKind.Docked;
+        options.Hud.DockEquipment = equipment;
+        options.Hud.BeltCells = contents;
+        options.Bindings.SlotKeysLive = true;
+        options.Sizes.Overall = 125;
+        options.Sizes.Inventory = 135;
+        options.Sizes.SetIconPercent("wear", 125);
+        foreach (DockSide side in Enum.GetValues<DockSide>())
+        foreach (HandsArrangement placement in Enum.GetValues<HandsArrangement>())
+        {
+            options.Hud.DockHands = placement;
+            HudMetrics metrics = options.HudMetricsAt(1000, 1080);
+            DockedLayout dock = HudFrame.Docked(metrics, 550, 210, 0, side, ViewCentring.Free, wornTab: true);
+            Assert.NotNull(dock);
+            Assert.Equal(450f, dock.World.Width);
+            // The fresh 135 px slot requests 169 px with the preset, capped at 15% of 1080.
+            HudRect tab = tuned ? new HudRect(dock.World.Left + 30, 915, 135, 135)
+                : new HudRect(dock.World.Left + 30, 888, 162, 162);
+            Assert.Equal(tab, dock.WornTab);
+            HandsLayout left = LiveHud.Hands(metrics, true, false, within: dock.HandsRoom, wornTab: dock.WornTab);
+            HandsLayout right = LiveHud.Hands(metrics, false, true, within: dock.HandsRoom, wornTab: dock.WornTab);
+            Assert.Equal(left, LiveHud.Hands(metrics, true, false, within: dock.HandsRoom));
+            Assert.Equal(left.Left.Right, right.Left.Right);
+            Assert.Equal(left.Right.Left, right.Right.Left);
+            Assert.Equal(left.Hotbar, right.Hotbar);
+            Assert.Equal(left.BeltItems, right.BeltItems);
+            if (!equipment && !contents)
+            {
+                DockedLayout hidden = HudFrame.Docked(metrics, 550, 210, 0, side, ViewCentring.Free, wornTab: false);
+                Assert.Equal(default, hidden.WornTab);
+                HandsLayout centered = LiveHud.Hands(metrics, true, false, within: hidden.HandsRoom, wornTab: hidden.WornTab);
+                // The fitted 41 px gap starts at round(225 - 20.5) = 204. Both edges stay on whole pixels.
+                Assert.Equal(tuned ? 36f : 41f, centered.Right.Left - centered.Left.Right);
+                Assert.Equal(tuned ? hidden.ViewMiddleX : hidden.ViewMiddleX - 0.5f, (centered.Left.Right + centered.Right.Left) / 2f);
+                Assert.True(centered.Left.Width > left.Left.Width);
+            }
+            foreach (HandsLayout row in new[] { left, right })
+            {
+                var drawn = new List<HudDrawn>();
+                LiveHud.BeltDrawn(row, drawn);
+                Assert.Empty(drawn);
+                for (int i = 0; i < BarSlotIds.Length; i++)
+                    LiveHud.BarSlotDrawn(row, BarSlotIds[i], i + 1, null, drawn);
+                Assert.Equal(equipment ? 12 : 0, drawn.Count);
+                HudPicker picker = CheckHandPicks(row, dock.World, dock.WornTab, drawn);
+                Assert.Equal(WornBlock.TabId, picker.PickScreen(dock.World.Left + 160, 1020).Id);
+            }
+        }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void PortraitUpstreamUsesTheVisibleTabEdgeForBothHandPicks(bool open)
+    {
+        var options = new PlayOptions { UiScalePercent = 225 };
+        options.Hud.Layout = HudLayoutKind.Upstream;
+        options.Hud.WornTab = true;
+        options.Hud.UpstreamEquipment = false;
+        options.Sizes.Inventory = 135;
+        options.Sizes.SetIconPercent("wear", 125);
+        HudMetrics metrics = options.HudMetricsAt(960, 1920);
+        HudRect tab = WornBlock.Places(metrics, open).Tab;
+        Assert.Equal(new HudRect(54, 1587, 288, 288), tab);
+        foreach (bool activeLeft in new[] { true, false })
+        {
+            HandsLayout row = LiveHud.Hands(metrics, activeLeft, !activeLeft, wornTab: tab);
+            Assert.Equal(row, LiveHud.Hands(metrics, activeLeft, !activeLeft));
+            Assert.True(row.Left.Left >= tab.Right && row.Right.Right <= LiveHud.CornerLeft(metrics));
+            HudPicker picker = CheckHandPicks(row, new HudRect(0, 0, metrics.Width, metrics.Height), tab, new());
+            Assert.Equal(WornBlock.TabId, picker.PickScreen(330, 1820).Id);
+        }
+    }
+
+    [Theory]
+    [InlineData(DockSide.Left)]
+    [InlineData(DockSide.Right)]
+    public void HiddenWearablesCannotShiftScreenCenteredHands(DockSide side)
+    {
+        var options = new PlayOptions();
+        options.Hud.Layout = HudLayoutKind.Docked;
+        options.Hud.ViewCentre = ViewCentring.Screen;
+        options.Hud.DockEquipment = false;
+        options.Hud.BeltCells = false;
+        options.Hud.DockWornTab = false;
+        HandsLayout? reference = null;
+        foreach (int wear in new[] { 100, 125, 75 })
+        {
+            options.Sizes.SetIconPercent("wear", wear);
+            HudMetrics metrics = options.HudMetricsAt(1920, 1080);
+            DockedLayout dock = HudFrame.Docked(metrics, 780, 210, 0, side, options.Hud.ViewCentre, wornTab: options.Hud.DockWornTab);
+            Assert.NotNull(dock);
+            Assert.Equal(default, dock.WornTab);
+            Assert.Equal(new HudRect(780, 0, 360, 1080), dock.HandsRoom);
+            HandsLayout row = LiveHud.Hands(metrics, true, false, within: dock.HandsRoom, wornTab: dock.WornTab);
+            Assert.InRange((row.Left.Right + row.Right.Left) / 2f, 959f, 961f);
+            reference ??= row;
+            Assert.Equal(reference.Value, row);
+            CheckHandPicks(row, dock.World, dock.WornTab, new());
+        }
+    }
+
+    private static HudPicker CheckHandPicks(HandsLayout row, HudRect world, HudRect tab, List<HudDrawn> drawn)
+    {
+        LiveHud.SlotCellDrawn(row.Left, row.LeftUnit, HandLeftId, null, drawn);
+        LiveHud.SlotCellDrawn(row.Right, row.RightUnit, HandRightId, null, drawn);
+        // HudLayer.Collect puts the wearable tab above the hands, so even a one-pixel overlap steals a click.
+        if (tab.Width > 0f)
+            drawn.Add(new HudDrawn(WornBlock.TabId, tab, null, 0, 0));
+        var picker = new HudPicker(new StubSurface(drawn));
+        foreach (HudDrawn part in drawn)
+        {
+            HudRect r = part.Rect;
+            Assert.True(Inside(r, world));
+            if (part.EntryId != WornBlock.TabId && tab.Width > 0f)
+                Assert.False(Overlaps(r, tab));
+            Assert.Equal(part.EntryId, picker.PickScreen(r.Left, r.Top).Id);
+            Assert.Equal(part.EntryId, picker.PickScreen(r.Left, r.Bottom - 1).Id);
+            Assert.Equal(part.EntryId, picker.PickScreen(r.Right - 1, r.Bottom - 1).Id);
+        }
+        return picker;
+    }
+
+    [Fact]
+    public void HudLabelFontsRoundOnceAndKeepCompactHintPicturesAtTheirOriginalSize()
+    {
+        Assert.Equal(1, UiTokens.HudLabelFont(0.1f, 75));
+        Assert.Equal(13, UiTokens.HudLabelFont(9.4f, 135));
+        Assert.Equal((10, 12), UiTokens.HudHintFonts(1f, 75));
+        Assert.Equal((13, 16), UiTokens.HudHintFonts(1f, 100));
+        Assert.Equal((17, 22), UiTokens.HudHintFonts(1f, 135));
+        var metrics = new HudMetrics(1920, 1080, 1f);
+        LiveHudLayout column = LiveHud.Layout(metrics, human: true);
+        HandsLayout row = LiveHud.Hands(metrics, true, false, column, 300f);
+        HudRect wider = UiTokens.HintLabelBounds(metrics, row, column, 345f, 80f);
+        Assert.Equal(437f, wider.Width); // measured keys and verbs, one gap and the name
+        Assert.Equal(row.Hint.Height, wider.Height);
+        Assert.Equal(32f, LiveHud.HintPictureSquare(wider, 1f, row.HintShare).Width);
+        Assert.Equal(576f, UiTokens.HintLabelBounds(metrics, row, column, 350f, 800f).Width);
+        HandsLayout compact = LiveHud.Hands(metrics, true, false, column, 760f);
+        Assert.InRange(compact.HintShare, 0.75f, 0.76f);
+        Assert.Equal(compact.Hint, UiTokens.HintLabelBounds(metrics, compact, column, 900f, 80f));
+        Assert.Equal(default, UiTokens.HintLabelBounds(metrics, LiveHud.Hands(metrics, true, false), column, 240f, 0f));
+    }
+
+    [Theory]
+    [InlineData(75, false, 15)]
+    [InlineData(100, false, 20)]
+    [InlineData(135, false, 27)]
+    [InlineData(75, true, 12)]
+    [InlineData(100, true, 16)]
+    [InlineData(135, true, 22)]
+    public void HudLabelSizePreservesActionInventoryAndHandTargets(int percent, bool tuned, int expected)
+    {
+        var options = tuned ? PlayOptions.Parse("options_version=12\nsizes.legacy=false\nsizes.icon.a1=75\n") : new PlayOptions();
+        options.LoadControlPreset(ControlPreset.Ss14);
+        options.Bindings.SlotKeysLive = true;
+        options.Hud.Layout = HudLayoutKind.Upstream;
+        options.Hud.UpstreamEquipment = true;
+        options.Bindings.Set(PlayAction.SlotBelt, "Shift_Key1");
+        options.Hud.ShowKeyLabels = true;
+        options.Sizes.SetIconPercent("a1", 75);
+        foreach (HandsArrangement placement in Enum.GetValues<HandsArrangement>())
+        {
+            options.Hud.Hands = placement;
+            options.Sizes.HudLabels = 100;
+            HudMetrics before = options.HudMetricsAt(1920, 1080);
+            ActionStrip bar = ActionsMenu.TopBar(before, true);
+            HandsLayout hands = LiveHud.Hands(before, true, false);
+            options.Sizes.HudLabels = percent;
+            HudMetrics after = options.HudMetricsAt(1920, 1080);
+            ActionStrip resized = ActionsMenu.TopBar(after, true);
+            Assert.Equal(bar.Slots, resized.Slots);
+            Assert.Equal(bar.Pager, resized.Pager);
+            Assert.Equal(hands, LiveHud.Hands(after, true, false));
+            Assert.Equal(expected, UiTokens.HudLabelFont(UiTokens.SwapCapFont * UiTokens.ActionsUnit(after), options.Sizes.HudLabels));
+            string[] labels = { ActionsMenu.SlotLabel(options, 1), LiveHud.SlotLook(3, options.Bindings, true).Cap, LiveHud.SlotLook(1, options.Bindings, true).Cap };
+            Assert.Equal(new[] { "1", "Shift+1", "Num 1" }, labels);
+            foreach (HudRect slot in new[] { resized.Slots[0], resized.Slots[1], LiveHud.BarCell(hands, 5), LiveHud.BarCell(hands, 1) })
+            {
+                float unit = slot.Width / UiTokens.HotbarSlot;
+                int requested = UiTokens.HudLabelFont(UiTokens.SwapCapFont * unit, percent);
+                foreach (string label in labels)
+                {
+                    static float Measure(string value, int size) => value.Length * size * 0.6f;
+                    float padding = 2 * UiTokens.SwapCapInset * unit;
+                    HudRect cap = LiveHud.CellCap(slot, unit, Measure(label, requested) + padding);
+                    (string text, int fitted) = LiveHud.CapLabel(label, cap.Width - padding, requested, Measure);
+                    Assert.Contains(text, new[] { label, label.Replace("Shift+", "Sh+").Replace("Num ", "Num") });
+                    Assert.True(Measure(text, fitted) <= cap.Width - padding);
+                    HudRect grown = UiTokens.FitLabelCap(cap, slot, 1.25f * fitted);
+                    Assert.Equal(cap.Top, grown.Top);
+                    Assert.True(Inside(grown, slot));
+                    if (slot == resized.Slots[1])
+                        Assert.Equal(2, ActionsMenu.SlotAt(resized.Slots, grown.Right - 1, grown.Bottom - 1));
+                }
+            }
+            HudRect swap = LiveHud.SwapCap(hands, true, false, 45f);
+            HudRect tall = UiTokens.FitLabelCap(swap, hands.Right, 2 * hands.Right.Height);
+            Assert.True(tall.Height > swap.Height && Inside(tall, hands.Right));
+            Assert.Equal(placement == HandsArrangement.Together ? swap.Bottom : swap.Top,
+                placement == HandsArrangement.Together ? tall.Bottom : tall.Top);
+            HudPicker picker = CheckHandPicks(hands, new HudRect(0, 0, 1920, 1080), default, new());
+            Assert.Equal(HandRightId, picker.PickScreen(tall.Left, tall.Bottom - 1).Id);
+        }
+        options.Hud.ShowKeyLabels = false;
+        Assert.Null(ActionsMenu.SlotLabel(options, 1));
+        Assert.Null(LiveHud.SlotLook(2, options.Bindings, true).WithKeyLabels(options.Hud.ShowKeyLabels).Cap);
     }
 
     [Fact]
@@ -1134,6 +1448,71 @@ public class LiveHudTests
         Assert.Equal(80f, LiveHud.HintNameWidth(metrics, named, 300f, 79.4f)); // whole pixels
     }
 
+    [RealIconsFact]
+    public void TheFlashlightFacesRightAndTakesThePointerOnItsLensInEitherHand()
+    {
+        const string lighting = "icons/obj/lighting.dmi";
+        const long itemId = 400123;
+        var world = new ReplicaWorld();
+        world.Apply(new Snapshot { Tick = 1, Resources = { lighting } });
+        var tables = new WorldTables(world);
+        IconLibrary library = RealIcons.NewLibrary();
+        var compositor = new AppearanceCompositor(library);
+        Assert.True(library.TryGetIcon(lighting, out IIcon icon));
+        foreach (string state in new[] { "flashlight", "flashlight-on" })
+        {
+            TableRef item = world.LocalAppearance(new AppearanceEntry
+            {
+                Icon = TableRef.Public(1), IconState = world.LocalString(state), Dir = ByondDir.West,
+            });
+            Assert.True(icon.TryGetState(state, out IIconState frames));
+            Raster east = frames.Get(2, 0); // lighting.dmi stores south, north, east, west
+            foreach (bool left in new[] { true, false })
+            {
+                var hand = new ScreenEntry(left ? HandLeftId : HandRightId, TableRef.None, "") { HandIndex = (byte)(left ? 1 : 2) };
+                byte dir = LiveHud.SlotItemDirection(world, hand, item);
+                Assert.True(compositor.TryCompose(tables, item, dir, 0, out ComposedRaster picture, rootOffset: true));
+                Assert.Equal((east.Width, east.Height), (picture.Image.Width, picture.Image.Height));
+                for (int y = 0; y < east.Height; y++)
+                for (int x = 0; x < east.Width; x++)
+                {
+                    uint pixel = east.Get(x, y);
+                    Assert.Equal((pixel & 0xff) == 0 ? 0u : pixel, picture.Image.Get(x, y));
+                }
+
+                HandsLayout hands = LiveHud.Hands(new HudMetrics(1920, 1080, 1f), left, !left);
+                HudRect box = left ? hands.Left : hands.Right;
+                HudRect square = LiveHud.HandPicture(box, hands.Unit);
+                var drawn = new List<HudDrawn>();
+                var child = new HudChildDrawn(itemId, picture.Image, picture.OriginX, picture.OriginY);
+                LiveHud.SlotCellDrawn(box, hands.Unit, hand.Id, new[] { child }, drawn);
+                var picker = new HudPicker(new StubSurface(drawn));
+                // Raster (23,21) is the lens on the right. (14,10) only has pixels when facing down.
+                var lens = PixelCentre(square, 24, 11);
+                var clear = PixelCentre(square, 15, 22);
+                Assert.Equal(itemId, picker.PickScreen(lens.X, lens.Y).Id);
+                Assert.Equal(hand.Id, picker.PickScreen(clear.X, clear.Y).Id);
+            }
+        }
+    }
+
+    [Fact]
+    public void OtherSlotsAndOtherPicturesKeepTheirUsualDirection()
+    {
+        var world = new ReplicaWorld();
+        world.Apply(new Snapshot { Tick = 1, Resources = { "icons/obj/lighting.dmi", "icons/obj/other.dmi" } });
+        var hand = new ScreenEntry(HandLeftId, TableRef.None, "") { HandIndex = 1 };
+        TableRef Item(uint icon, string state) => world.LocalAppearance(new AppearanceEntry
+            { Icon = TableRef.Public(icon), IconState = world.LocalString(state) });
+        TableRef light = Item(1, "flashlight");
+        Assert.Equal(ByondDir.East, LiveHud.SlotItemDirection(world, hand, light));
+        Assert.Equal(ByondDir.South, LiveHud.SlotItemDirection(world, hand with { HandIndex = 0 }, light));
+        Assert.Equal(ByondDir.South, LiveHud.SlotItemDirection(world, hand with { HandIndex = 3 }, light));
+        Assert.Equal(ByondDir.South, LiveHud.SlotItemDirection(world, hand with { Group = HudGroup.Storage }, light));
+        Assert.Equal(ByondDir.South, LiveHud.SlotItemDirection(world, hand, Item(1, "seclite")));
+        Assert.Equal(ByondDir.South, LiveHud.SlotItemDirection(world, hand, Item(2, "flashlight")));
+    }
+
     [Theory]
     [InlineData(1920, 1080, 1f, true)]
     [InlineData(1280, 720, 1.5f, false)]
@@ -1543,8 +1922,8 @@ public class LiveHudTests
         {
             ("pull", LiveHudRole.Pull), ("pull0", LiveHudRole.Pull), ("act_resist", LiveHudRole.Resist), ("act_rest", LiveHudRole.Rest),
             ("act_rest_on", LiveHudRole.Rest), ("act_throw", LiveHudRole.KeyButton), ("act_throw_on", LiveHudRole.KeyButton), ("running", LiveHudRole.MoveIntent),
-            ("walking", LiveHudRole.MoveIntent), ("act_drop", LiveHudRole.KeyButton), ("act_swap", LiveHudRole.KeyButton), ("floor_change", LiveHudRole.KeyButton),
-            ("floor_change_v", LiveHudRole.KeyButton), ("craft", LiveHudRole.Crafting), ("talk_wheel", LiveHudRole.Language), ("navigate", LiveHudRole.Navigate),
+            ("walking", LiveHudRole.MoveIntent), ("act_drop", LiveHudRole.KeyButton), ("act_swap", LiveHudRole.KeyButton), ("floor_change", LiveHudRole.FloorChanger),
+            ("floor_change_v", LiveHudRole.FloorChanger), ("craft", LiveHudRole.Crafting), ("talk_wheel", LiveHudRole.Language), ("navigate", LiveHudRole.Navigate),
             ("memories", LiveHudRole.Memories), ("area_edit", LiveHudRole.AreaCreator), ("act_sleep", LiveHudRole.Sleep), ("act_sleep_on", LiveHudRole.Sleep),
         })
         {
@@ -1561,11 +1940,48 @@ public class LiveHudTests
         Assert.Equal(LiveHudRole.Navigate, LiveHud.RoleOf(world, world.Screen[FakeServer.NavigateId]));
         Assert.Equal(LiveHudRole.Memories, LiveHud.RoleOf(world, world.Screen[FakeServer.MemoriesId]));
         Assert.Equal(LiveHudRole.AreaCreator, LiveHud.RoleOf(world, world.Screen[FakeServer.AreaCreatorId]));
-        Assert.Equal(LiveHudRole.KeyButton, LiveHud.RoleOf(world, world.Screen[FakeServer.FloorChangerId]));
+        Assert.Equal(LiveHudRole.FloorChanger, LiveHud.RoleOf(world, world.Screen[FakeServer.FloorChangerId]));
         Assert.Equal(LiveHudRole.Resist, LiveHud.RoleOf(world, world.Screen[FakeServer.ResistId]));
         Assert.Equal(LiveHudRole.Rest, LiveHud.RoleOf(world, world.Screen[FakeServer.RestId]));
         Assert.Equal(LiveHudRole.Pull, LiveHud.RoleOf(world, world.Screen[FakeServer.PullButtonId]));
         Assert.Equal(LiveHudRole.MoveIntent, LiveHud.RoleOf(world, world.Screen[FakeServer.IntentId]));
+    }
+
+    private sealed class FloorSurface(HudDrawn button) : IHudSurface
+    {
+        public void Collect(List<HudDrawn> drawn) => drawn.Add(button);
+    }
+
+    [Theory]
+    [InlineData(1920, 1080, 1.25f)]
+    [InlineData(1280, 720, 1f)]
+    [InlineData(1024, 768, 1f)]
+    public void TheHumanFloorChangerIsVisibleAndPicksBothDirectionsAboveTheZoneSelector(int width, int height, float scale)
+    {
+        (_, ReplicaWorld world) = Start();
+        ScreenEntry entry = world.Screen[FakeServer.FloorChangerId];
+        LiveHudRole role = LiveHud.RoleOf(world, entry);
+        LiveHudRole placed = LiveHud.Placed(role, humanHud: true, vitals: true);
+        Assert.True(LiveHud.Shown(placed, cursorMode: false));
+        Assert.True(LiveHud.Shown(placed, cursorMode: true));
+        Assert.True(LiveHud.InCorner(placed));
+        Assert.Equal(LiveHudRole.Tg, LiveHud.Placed(role, humanHud: false));
+        // Only the key places draw it in Docked. Turning its shortcut off must not reveal a duplicate.
+        Assert.Equal(LiveHudRole.Hidden, LiveHud.Placed(role, humanHud: true, docked: true));
+
+        var metrics = new HudMetrics(width, height, scale);
+        LiveHudLayout layout = LiveHud.Layout(metrics, human: true);
+        HudRect zone = LiveHud.CornerSquare(LiveHudRole.ZoneSelector, metrics, layout).Value;
+        HudRect floor = LiveHud.CornerSquare(placed, metrics, layout).Value;
+        Assert.Equal((zone.Left, zone.Top), (floor.Left, floor.Bottom));
+        Assert.True(floor.Left >= 0 && floor.Top >= 0 && floor.Right <= width && floor.Bottom <= height);
+        Assert.False(Overlaps(floor, layout.Stack));
+        var picker = new HudPicker(new FloorSurface(new HudDrawn(entry.Id, floor, null, 0, 0)));
+        float x = floor.Left + floor.Width / 2;
+        PickHit up = picker.PickScreen(x, floor.Top + floor.Height / 4);
+        PickHit down = picker.PickScreen(x, floor.Top + floor.Height * 3 / 4);
+        Assert.Equal((entry.Id, (byte)24), (up.Id, up.IconY));
+        Assert.Equal((entry.Id, (byte)8), (down.Id, down.IconY));
     }
 
     [Fact]

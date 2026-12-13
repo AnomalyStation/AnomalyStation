@@ -15,12 +15,16 @@ uniform float self_light = 0.18;
 uniform float dark_over_light = 0.42; // how dark the streak gets over a white background (a share of its colour)
 
 varying vec3 v_world;
+#include "res://shaders/ai_coverage.gdshaderinc"
+varying flat float v_ai_guard;
 
 void vertex() {
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_ai_guard = ai_main_eye(CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz) ? 1.0 : 0.0;
 }
 
 void fragment() {
+	if (v_ai_guard > 0.5 && !ai_tile_covered(v_world)) { discard; }
 	float across = 1.0 - abs(UV.y * 2.0 - 1.0);
 	float edge = smoothstep(0.0, 0.75, across);
 	vec3 light = max(anomaly_grid_light(v_world), vec3(self_light));

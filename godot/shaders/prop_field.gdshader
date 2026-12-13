@@ -12,8 +12,13 @@ uniform float opacity = 0.45; // its glTF alpha
 
 varying vec3 v_world;
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+
 void vertex() {
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 void fragment() {

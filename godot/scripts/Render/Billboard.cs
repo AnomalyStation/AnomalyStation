@@ -1,5 +1,6 @@
 using Godot;
 using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.World;
 
 namespace Anomaly.Client.Render;
@@ -20,6 +21,7 @@ public partial class Billboard : Node3D
     private bool _lying;
     private float _itemScale = 1f;
     private int? _hostTrim;
+    private bool _restAtTileScale;
     private SpriteRect _unshifted;
     private float _across;
 
@@ -68,6 +70,10 @@ public partial class Billboard : Node3D
             AddChild(_throughWalls); // after the picture's own instance: EntityLayer reads the quad as the first child
         }
         ((ShaderMaterial)_throughWalls.MaterialOverride).SetShaderParameter("picture", _pictureTexture);
+        _throughWalls.Mesh = _instance.Mesh;
+        _throughWalls.SetInstanceShaderParameter("sprite_volume", _spriteDepth > 0f);
+        _throughWalls.SetInstanceShaderParameter("lie_flat", _flat && _spriteDepth > 0f);
+        _throughWalls.SetInstanceShaderParameter("flat_yaw", _flatYaw);
         _throughWalls.SetInstanceShaderParameter("depth_rank", _depthRank);
         _throughWalls.SetInstanceShaderParameter("depth_snap", _depthSnap);
         _throughWalls.Visible = true;
@@ -209,14 +215,18 @@ public partial class Billboard : Node3D
             _Ready();
         if (_reflection == null)
         {
-            _reflection = new MeshInstance3D { Name = "Reflection", Mesh = _quad, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Layers = Anomaly.Client.Light.LightLayer.MirrorOnlyLayer };
+            _reflection = new MeshInstance3D { Name = "Reflection", Mesh = _instance.Mesh, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Layers = Anomaly.Client.Light.LightLayer.MirrorOnlyLayer };
             AddChild(_reflection); // after the picture's own instance: EntityLayer reads the quad as the first child
         }
         _reflection.Visible = true;
         _reflection.MaterialOverride = picture.Standing;
+        _reflection.Mesh = _spriteDepth > 0f ? ProneSpriteMesh.Of(picture.Source, Rect, _spriteDepth) : _quad;
+        _reflection.SetInstanceShaderParameter("sprite_volume", _spriteDepth > 0f);
         _reflection.SetInstanceShaderParameter("depth_rank", _depthRank);
         _reflection.SetInstanceShaderParameter("depth_snap", _depthSnap);
         _reflection.SetInstanceShaderParameter("face_eye", _facesEye);
+        _reflection.SetInstanceShaderParameter("lie_flat", _flat);
+        _reflection.SetInstanceShaderParameter("flat_yaw", _flatYaw);
     }
     private float _depthRank;
     private bool _depthSnap;
@@ -281,10 +291,45 @@ public partial class Billboard : Node3D
     }
 
     private bool _flat;
+    private float _flatYaw;
+    private float _spriteDepth;
+    public const float BodyDepth = 0.075f;
+    public Affine PickTransform { get; set; } = Affine.Identity;
+    public bool PickUsesSpin { get; set; }
+    public float PickOpacity { get; set; } = 1f;
+    private bool _translucent;
+
+    public float SpriteDepth
+    {
+        get => _spriteDepth;
+        set
+        {
+            if (value == _spriteDepth)
+                return;
+            _spriteDepth = value;
+            _instance?.SetInstanceShaderParameter("sprite_volume", value > 0f);
+            if (_raster != null)
+                Place();
+        }
+    }
+
+    public float FlatYaw
+    {
+        get => _flatYaw;
+        set
+        {
+            if (value == _flatYaw)
+                return;
+            if (_instance == null)
+                _Ready();
+            _flatYaw = value;
+            _instance.SetInstanceShaderParameter("flat_yaw", value);
+            _throughWalls?.SetInstanceShaderParameter("flat_yaw", value);
+        }
+    }
 
     /// <summary>
-    /// The picture lies flat on the floor, its up pointing north, about the icon square's centre (the shaders' <c>lie_flat</c>): a type tuned so
-    /// (WorldLooks) or a thing of the floor's layers that moved (a gib that slid), as the batch draws a floor decal.
+    /// The picture lies horizontally about the icon square's centre. Its up points north at zero <see cref="FlatYaw"/>.
     /// </summary>
     public bool LiesFlat
     {
@@ -311,7 +356,7 @@ public partial class Billboard : Node3D
     {
         trim = 0;
         return _flat ? SpriteRect.OfFlat(_raster.Image.Width, _raster.Image.Height, _raster.OriginX, _raster.OriginY).Times(_itemScale)
-            : AtlasBuilder.PictureRect(_raster, _lying, _itemScale, _hostTrim, out trim);
+            : AtlasBuilder.PictureRect(_raster, _lying, _itemScale, _hostTrim, out trim, _restAtTileScale);
     }
 
     /// <summary>Its place in its tile's draw order (<see cref="DepthRank"/>), at its tile's centre (<paramref name="snap"/>: an item) or where it stands (a mob).</summary>
@@ -346,17 +391,20 @@ public partial class Billboard : Node3D
     /// Sets <paramref name="picture"/> (the composed <paramref name="raster"/>); lying or standing. A lying mob and a standing ITEM (D121) are drawn with
     /// their drawn pixels' bottom on the floor; <paramref name="itemScale"/> below 1 draws the item at that share of the tile scale. <paramref name="hostTrim"/>:
     /// an image hanging on a mob drops its host's clear rows instead of its own (<see cref="AtlasBuilder.PictureRect"/>).
+    /// A moved plant keeps its full size and rests on its drawn pixels (<paramref name="restAtTileScale"/>).
     /// </summary>
-    public void SetPicture(ComposedRaster raster, GodotPicture picture, bool lying, float itemScale = 1f, int? hostTrim = null)
+    public void SetPicture(ComposedRaster raster, GodotPicture picture, bool lying, float itemScale = 1f, int? hostTrim = null, bool restAtTileScale = false)
     {
         if (_instance == null)
             _Ready();
-        if (ReferenceEquals(raster, _raster) && lying == _lying && itemScale == _itemScale && hostTrim == _hostTrim)
+        if (ReferenceEquals(raster, _raster) && lying == _lying && itemScale == _itemScale && hostTrim == _hostTrim && restAtTileScale == _restAtTileScale)
             return;
         _raster = raster;
+        _translucent = picture.Translucent;
         _lying = lying;
         _itemScale = itemScale;
         _hostTrim = hostTrim;
+        _restAtTileScale = restAtTileScale;
         _unshifted = Unshifted(out int trim);
         BottomTrim = trim;
         Place();
@@ -374,6 +422,8 @@ public partial class Billboard : Node3D
         _plainMaterial = picture.Standing;
         _zonedFor = null;
         _instance.MaterialOverride = _plainMaterial;
+        if (picture.Translucent)
+            _instance.SetInstanceShaderParameter("sprite_volume", _spriteDepth > 0f);
     }
 
     // ui-overhaul.md section 20: the picture's own material (SetPicture's), the same material over the zoned texture (ShowZones) and what it shows
@@ -384,6 +434,8 @@ public partial class Billboard : Node3D
 
     /// <summary>ui-overhaul.md section 20: whether the picture is drawn with its body zones painted over it (<see cref="ShowZones"/>).</summary>
     public bool ZonesShown => _zonedFor != null;
+
+    internal ShaderMaterial PlainMaterial => _plainMaterial;
 
     /// <summary>
     /// ui-overhaul.md section 20 (anatomical focus): draws the picture <paramref name="source"/> as <paramref name="painted"/>, the same pixels with the
@@ -447,6 +499,18 @@ public partial class Billboard : Node3D
         Rect = rect;
         _quad.Size = new Vector2((float)rect.Width, (float)rect.Height);
         _quad.CenterOffset = new Vector3((float)(rect.Left + rect.Right) / 2f, (float)(rect.Bottom + rect.Top) / 2f, 0);
+        _instance.Mesh = _spriteDepth > 0f ? ProneSpriteMesh.Of(_raster.Image, rect, _spriteDepth) : _quad;
+        if (_wantThroughWalls)
+            SyncThroughWalls();
+    }
+
+    public void SetPickGeometry(PickShape shape)
+    {
+        shape.SpriteDepth = _spriteDepth;
+        shape.SpriteSway = PickUsesSpin ? 0f : _sway;
+        shape.SpriteTransform = PickTransform;
+        shape.SpriteOpacity = PickOpacity;
+        shape.SpriteBlended = _translucent && !PickUsesSpin;
     }
 
     /// <summary>Shows nothing.</summary>
@@ -481,8 +545,27 @@ public partial class Billboard : Node3D
         right *= 1 / length;
         var feet = new Vec3(here.X, here.Y, here.Z);
         bool found;
+        if (_spriteDepth > 0f)
+        {
+            var ray = new PickRay(origin.X, -origin.Z, origin.Y, 0, direction.X, -direction.Z, direction.Y, maxDistance,
+                -camera.Z.X, camera.Z.Z, -camera.Z.Y, camera.X.X, -camera.X.Z);
+            PickShape shape = _flat
+                ? PickShape.FlatPicture(0, PickSurface.Billboard, 0, 0, 0, here.X, -here.Z, here.Y, Rect, _raster.Image, _raster.OriginX, _raster.OriginY, _flatYaw, _spriteDepth)
+                : PickShape.StandingPicture(0, PickSurface.Billboard, 0, 0, 0, here.X, -here.Z, here.Y, Rect, _raster.Image, _raster.OriginX, _raster.OriginY);
+            shape.FacesEye = _facesEye;
+            shape.FacesBack = _facesBack;
+            SetPickGeometry(shape);
+            if (!shape.TryHit(ray, maxDistance, out double t, out double east, out double north, out double up, out _, out _))
+                return false;
+            distance = (float)t;
+            point = new Vector3((float)east, (float)up, -(float)north);
+            return true;
+        }
         if (_flat)
-            found = BillboardMath.RayPlane(from, dir, maxDistance, feet, new Vec3(1, 0, 0), new Vec3(0, 0, -1), Rect, _raster.Image, out hit); // (east, north)
+        {
+            double c = Math.Cos(_flatYaw), s = Math.Sin(_flatYaw);
+            found = BillboardMath.RayPlane(from, dir, maxDistance, feet, new Vec3(c, 0, -s), new Vec3(-s, 0, -c), Rect, _raster.Image, out hit);
+        }
         else if (_facesEye)
         {
             // the shader's up: the camera's back x the ground right, flat on the floor past straight down

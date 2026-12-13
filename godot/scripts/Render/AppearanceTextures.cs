@@ -9,6 +9,7 @@ public sealed class GodotPicture
 {
     /// <summary>The texture (nearest filtering needs no mipmaps).</summary>
     public ImageTexture Texture;
+    public Raster Source;
 
     /// <summary>A see-through picture (<see cref="Raster.IsTranslucent"/>): drawn blended by its alpha, not cut by the scissor.</summary>
     public bool Translucent;
@@ -113,7 +114,7 @@ public sealed class AppearanceTextures : IAppearanceTextures
         picture = raster.Tag as GodotPicture;
         if (picture == null)
         {
-            picture = new GodotPicture { Texture = ImageTexture.CreateFromImage(ToImage(raster.Image)), Translucent = raster.Image.IsTranslucent() };
+            picture = new GodotPicture { Texture = ImageTexture.CreateFromImage(ToImage(raster.Image)), Source = raster.Image, Translucent = raster.Image.IsTranslucent() };
             raster.Tag = picture;
         }
         return true;

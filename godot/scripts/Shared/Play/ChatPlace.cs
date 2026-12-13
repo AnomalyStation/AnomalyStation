@@ -4,11 +4,67 @@ namespace Anomaly.Client.Shared;
 // The round's chat window and the chat lines keep clear of the bottom row (the hands' row and the hint strip over it, LiveHud.Hands); the
 // window is see-through while the player is not typing and shows its buttons and input only while the player types.
 
+/// <summary>DV1101: the same window can use its saved place, a bar pane or the temporary inventory column.</summary>
+public readonly record struct ChatPlacement(bool Floating, bool InBar, HudRect? Column)
+{
+    // DEVIATION(DV1101): Upstream starts with the same passive window as a floating chat beside the dock.
+    public static bool UsesWindow(HudOptions hud) => hud.Layout == HudLayoutKind.Upstream || hud.FloatChat;
+
+    public static ChatPlacement For(HudOptions hud, bool round, bool bar, HudRect? column)
+    {
+        if (!round || !hud.ShowChat)
+            return default;
+        bool floating = UsesWindow(hud);
+        // Opening the inventory replaces the bar. Its column never changes the player's placement choice.
+        if (column is not { Width: > 0f, Height: > 0f } || bar && floating)
+            column = null;
+        return new ChatPlacement(floating, bar && column != null, column);
+    }
+
+    // An open say box keeps its draft and defers the transition until it closes.
+    public bool Deferred(bool sayOpen) => Floating && sayOpen;
+
+    // Open once at round entry or on switching to a window. A manual close survives frames and inventory changes.
+    public bool OpensAfter(ChatPlacement previous) => Floating && !previous.Floating;
+}
+
+/// <summary>The paragraph being read and how far into it the view starts, independent of line wrapping.</summary>
+public readonly record struct ChatScrollAnchor(int Paragraph, double Fraction)
+{
+    // The offset after the last paragraph is the content height.
+    public static ChatScrollAnchor Capture(double y, int count, Func<int, float> offset)
+    {
+        if (count <= 0)
+            return default;
+        int low = 0, high = count - 1;
+        while (low < high)
+        {
+            int mid = (low + high + 1) / 2;
+            if (offset(mid) <= y)
+                low = mid;
+            else
+                high = mid - 1;
+        }
+        float top = offset(low);
+        return new(low, Math.Clamp((y - top) / Math.Max(1f, offset(low + 1) - top), 0, 1));
+    }
+
+    public double Position(Func<int, float> offset)
+    {
+        float top = offset(Paragraph);
+        return top + Fraction * Math.Max(0f, offset(Paragraph + 1) - top);
+    }
+}
+
 /// <summary>Where the round's chat window and the chat lines stand against the bottom row, and how see-through the window is.</summary>
 public static class ChatPlace
 {
     /// <summary>The chat window's least size, at its scale 1.</summary>
     public const float MinWidth = 360f, MinHeight = 240f;
+
+    /// <summary>One passive log at a time. Lobby chat keeps its own visibility when the gameplay feed is off.</summary>
+    public static bool Recent(bool showChat, bool lobby, bool windowOpen, bool docked)
+        => !windowOpen && (lobby || showChat && !docked);
 
     /// <summary>The round's chat window's default place and size as shares of the screen: at the bottom left (its top's share applies where no part of the bottom row stands under it).</summary>
     public const float RoundLeft = 0.006f, RoundTop = 0.631f, RoundWidth = 0.39f, RoundHeight = 0.319f;
@@ -23,9 +79,9 @@ public static class ChatPlace
         HandsLayout row = LiveHud.Hands(metrics, leftActive: true, rightActive: true);
         HudRect strip = LiveHud.HintSpan(metrics, row);
         float top = metrics.Height;
-        foreach (HudRect part in new[] { row.Left, row.Hotbar, row.Right, strip })
+        foreach (HudRect part in new[] { row.Left, row.Hotbar, row.Right, row.BeltItems, strip })
         {
-            if (left < part.Right && part.Left < right)
+            if (part.Width > 0f && left < part.Right && part.Left < right)
                 top = Math.Min(top, part.Top);
         }
         return top < metrics.Height ? top - MathF.Round(UiTokens.ChatRowGap * UiTokens.Unit(metrics)) : null;
@@ -52,11 +108,12 @@ public static class ChatPlace
     /// <summary>
     /// Where the chat window stands, screen pixels: at the place (<paramref name="share"/>: its top left as a share of the screen) and size
     /// (<paramref name="size"/>, at scale 1, times <paramref name="scale"/>) the player gave it, each where there is one, else at
-    /// <paramref name="fallback"/>'s; its top left moved as little as keeps it on the screen.
+    /// <paramref name="fallback"/>'s. Fit the current viewport without changing the saved size or position.
     /// </summary>
     public static HudRect Placed(HudRect fallback, float screenWidth, float screenHeight, float scale, (float X, float Y)? share, (float Width, float Height)? size)
     {
-        float width = size.HasValue ? size.Value.Width * scale : fallback.Width, height = size.HasValue ? size.Value.Height * scale : fallback.Height;
+        float width = Math.Min(screenWidth, size.HasValue ? size.Value.Width * scale : fallback.Width);
+        float height = Math.Min(screenHeight, size.HasValue ? size.Value.Height * scale : fallback.Height);
         float left = share.HasValue ? share.Value.X * screenWidth : fallback.Left, top = share.HasValue ? share.Value.Y * screenHeight : fallback.Top;
         return new HudRect(Math.Clamp(left, 0, Math.Max(0, screenWidth - width)), Math.Clamp(top, 0, Math.Max(0, screenHeight - height)), width, height);
     }
@@ -238,4 +295,58 @@ public enum ChatResume : byte
 
     /// <summary>Another control took the keyboard: the take-back is dropped and the rows hide.</summary>
     Dropped,
+}
+
+/// <summary>
+/// The compact chat layout has a small header holding only the window's options, then the tabs, the log
+/// and the input row, all on the window's one backing; a narrow pane (the docked bar's Chat) drops the Send button and shrinks the channel chip.
+/// </summary>
+public static class ChatChrome
+{
+    // DEVIATION(DV1098): the original action buttons wrap, while compact needs just its header and chip.
+    public const int LogFontSize = 13;
+    private static float ControlsWidth(bool compact) => compact ? 210f : CompactWidth;
+
+    public static float PreferredWidth(float textPixels, bool compact) => MathF.Ceiling(ControlsWidth(compact) * textPixels / LogFontSize);
+
+    /// <summary>Fit the buttons and input in a fixed pane. The log uses the remaining scale inside that frame.</summary>
+    public static (float Frame, float Log) Fit(float scale, bool compact, HudRect? pane, float width, float height)
+    {
+        float requested = Math.Max(0.5f, scale);
+        float available = pane is HudRect box
+            ? Math.Min(box.Width / ControlsWidth(compact), box.Height / (compact ? LeastHeight + InputHeight : ChatPlace.MinHeight))
+            : Math.Min(width / ChatPlace.MinWidth, height / ChatPlace.MinHeight);
+        float frame = Math.Clamp(available, 0.1f, requested);
+        return (frame, requested / frame);
+    }
+
+    /// <summary>The header's, the tabs row's and the input row's heights, the space between rows and around them, and the least log height, at the window's scale 1.</summary>
+    public const float HeaderHeight = 20f, TabsHeight = 22f, InputHeight = 26f, Gap = 3f, Inset = 4f, MinLogHeight = 60f;
+
+    /// <summary>The channel chip's width, and its width in a narrow pane.</summary>
+    public const float ChipWidth = 78f, ChipCompactWidth = 58f;
+
+    /// <summary>Below this width (the window's, at scale 1) the input row has no Send button: Enter sends.</summary>
+    public const float CompactWidth = 300f;
+
+    /// <summary>The options the header holds: the emote panel, the PDA's messenger, and, in a window of its own, its close button.</summary>
+    public enum HeaderOption { Emotes, Message, Close }
+
+    public const string Emotes = "Emotes", Message = "Message";
+
+    public static bool HeaderEnabled(HeaderOption option, ChatInputModel input) => option switch
+    {
+        HeaderOption.Emotes => input.Allowed(Emotes),
+        HeaderOption.Message => input.Allowed(Message),
+        HeaderOption.Close => true,
+        _ => false,
+    };
+
+    public static IReadOnlyList<HeaderOption> HeaderOptions(bool inBar)
+        => inBar ? new[] { HeaderOption.Emotes, HeaderOption.Message } : new[] { HeaderOption.Emotes, HeaderOption.Message, HeaderOption.Close };
+
+    public static bool Compact(float width) => width < CompactWidth;
+
+    /// <summary>The window's height at which its log has just <see cref="MinLogHeight"/> between the header, the tabs and the input row.</summary>
+    public static float LeastHeight => 2 * Inset + HeaderHeight + TabsHeight + MinLogHeight + InputHeight + 3 * Gap;
 }

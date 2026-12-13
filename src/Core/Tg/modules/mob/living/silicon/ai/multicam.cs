@@ -361,7 +361,9 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     // tg: code/modules/mob/living/silicon/ai/multicam.dm:252
     public virtual void refresh_multicam()
     {
-        Waiting.NoSleep(reset_perspective(GLOB.ai_camera_room_landmark));
+        // DEVIATION(DV1113): leave the main lens in place while showing independent windows.
+        if (_lens == null)
+            Waiting.NoSleep(reset_perspective(GLOB.ai_camera_room_landmark));
         if (client != null)
         {
             foreach (atom_movable_screen_movable_pic_in_pic P in Dm.each<atom_movable_screen_movable_pic_in_pic>(multicam_screens))
@@ -388,6 +390,8 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     // tg: code/modules/mob/living/silicon/ai/multicam.dm:272
     public virtual void select_main_multicam_window(atom_movable_screen_movable_pic_in_pic_ai P = null)
     {
+        if (P != null && _lens != null)
+            StopLens();
         if (master_multicam == P)
             return;
 

@@ -89,7 +89,7 @@ public static class TabInventory
         float split = MathF.Round(UiTokens.OverlayLeftShare * metrics.Width), end = MathF.Round(UiTokens.OverlayRightShare * metrics.Width);
         float firstRow = MathF.Ceiling(ScreenLoc.Place(ActionPalette, metrics, 32, 32, 0, 0, out _).Bottom);
         // the bottom row's top line: the active hand's box, whichever hand is active, so nothing moves with a swap
-        float rowTop = MathF.Floor(hands.Hotbar.Bottom - MathF.Round(UiTokens.HandActive * hands.Unit));
+        float rowTop = MathF.Floor(hands.Top);
         float half = metrics.Height / 2f;
 
         // whatever else stands on the screen: tg's entries still drawn, the vitals and every place a chip can take (a portrait screen's chips left of
@@ -137,7 +137,7 @@ public static class TabInventory
             return new TabInventoryLayout(chat, default, 0, null, 0f, column) { Both = both };
 
         // the panel at TabPanelGrowth of the bar's size, stepping down from there where it does not fit
-        float full = MathF.Round(LiveHud.BarCell(hands, 1).Width * UiTokens.TabPanelGrowth);
+        float full = MathF.Round(LiveHud.CellSide(hands) * UiTokens.TabPanelGrowth);
         int first = Math.Max(1, (int)Math.Round(UiTokens.TabSpritePixels * UiTokens.TabPanelGrowth * UiTokens.Unit(metrics), MidpointRounding.AwayFromZero));
         // on a lower screen the whole panel steps down: the sprite a tg pixel at a time and the cells with it, in the same proportion
         for (int s = first; s >= 1; s--)

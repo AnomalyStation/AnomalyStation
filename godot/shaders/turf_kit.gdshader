@@ -6,6 +6,7 @@ render_mode cull_back, diffuse_burley;
 
 #include "res://shaders/light_grid.gdshaderinc"
 #include "res://shaders/world_light.gdshaderinc"
+#include "res://shaders/ai_coverage.gdshaderinc"
 
 uniform sampler2DArray pictures : source_color, filter_nearest_mipmap_anisotropic, repeat_disable;
 uniform float ceiling_dim = 0.55;
@@ -13,11 +14,18 @@ uniform bool ceilings = true;
 uniform bool hull = true; // the station's outer skin: the undersides (6, 8) and the roofs (7, 9)
 uniform float floors_above = 1e9; // the far camera: roof floors (INSTANCE_CUSTOM.z 1, MapRenderer.IsRoof) over this height are not drawn, they are the ceilings of the rooms under them
 uniform float tile_glow = 1.6; // a glowing tile's own light over its picture (as a lit model piece's, prop_atlas): over 1 it blooms
+uniform int ai_wall_count = 0;
+uniform vec4 ai_wall_fades[24];
+uniform bool ai_binary = false;
+uniform sampler2D ai_binary_glyphs : filter_nearest, repeat_enable;
+uniform float ai_binary_scroll;
 
 varying flat float v_layer;
 varying flat float v_part;
 varying flat float v_condition;
 varying vec3 v_world;
+varying flat float v_ai_fade;
+varying flat float v_ai_binary;
 
 void vertex() {
 	// INSTANCE_CUSTOM: x = layer in the array, y = part (0 floor, 1 ceiling, 2 wall), z = the layer of a wall's SIDE picture plus one (0: none). M3 R3 (D121): the side faces of
@@ -43,15 +51,30 @@ void vertex() {
 		UV = vec2(turned.x * 0.5 + 0.5, turned.z * 0.5 + 0.5);
 	}
 	v_part = kind;
+	v_ai_fade = 0.0;
+	v_ai_binary = 0.0;
+	// DV1107: only the main eye view dissolves and styles walls. Keep the original shadow and auxiliary views.
+	bool main_eye = part == want && ai_main_eye(CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+	bool hidden_tile = main_eye && !ai_tile_covered(MODEL_MATRIX[3].xyz);
+	if (main_eye && !hidden_tile && kind > 1.5 && kind < 3.5) {
+		if (ai_binary) { v_ai_binary = 1.0; }
+		for (int i = 0; i < ai_wall_count; i++) {
+			if (distance(MODEL_MATRIX[3].xyz, ai_wall_fades[i].xyz) < 0.05) {
+				v_ai_fade = ai_wall_fades[i].w;
+				break;
+			}
+		}
+	}
 	v_condition = INSTANCE_CUSTOM.w;
 	// A wall with nothing over it (w = 3) has its top at the full height, level with its sides: sunk TopSink (WorldGeometry.TopSink) the sides of the walls beside it
 	// stood over it as lines between the blocks (the owner, 2026-11-10); the sink only keeps the top under the floor of a level above.
 	if (kind > 1.5 && kind < 3.5 && floor(UV2.y + 0.5) < 0.5 && v_condition > 2.5 && NORMAL.y > 0.5) {
-		VERTEX.y += 0.02;
+		// Keep the AI depth sample just inside this wall's own storey at an exposed cap.
+		VERTEX.y += main_eye ? 0.01 : 0.02;
 	}
 	// D288: a hidden ceiling still shades the station from the sun (its shadow pass is the one drawn with an orthographic projection).
 	bool cut = PROJECTION_MATRIX[3][3] < 0.5 && (kind == 1.0 && !ceilings || kind == 0.0 && INSTANCE_CUSTOM.z > 0.5 && (MODEL_MATRIX * vec4(VERTEX, 1.0)).y > floors_above);
-	if (part != want || cut || (kind > 5.5 && !hull)) {
+	if (part != want || hidden_tile || cut || (kind > 5.5 && !hull)) {
 		// The other parts of the shared mesh collapse to a point: degenerate triangles are never drawn.
 		VERTEX = vec3(0.0);
 	}
@@ -59,6 +82,11 @@ void vertex() {
 }
 
 void fragment() {
+	if (v_ai_fade > 0.0) {
+		// Screen-door fade keeps the surviving wall pixels in the opaque depth pass.
+		float threshold = fract(dot(floor(FRAGCOORD.xy), vec2(0.754877666, 0.569840291)));
+		if (threshold < v_ai_fade) { discard; }
+	}
 	// One whole sprite per face: uv 0..1, clamped (no wrap, so no mipmap bleed from the opposite edge).
 	// Mesa's Intel driver makes a nearest filter with anisotropy a linear one: a texel's centre reads the same under both, and the
 	// unsnapped uv's gradients keep the mipmap and anisotropy choice.
@@ -95,5 +123,14 @@ void fragment() {
 	// the grid's light is emission, which no specular sees: the water's sheen grows towards a grazing view (Schlick's fresnel)
 	if (wet) { EMISSION += grid * 0.55 * pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0); }
 	if (glows) { EMISSION += c.rgb * tile_glow; }
+	if (v_ai_binary > 0.5) {
+		vec3 axis = abs(wn);
+		vec2 plane = axis.y > 0.5 ? v_world.xz : vec2(axis.x > axis.z ? v_world.z : v_world.x, -v_world.y);
+		float digit = step(0.20, texture(ai_binary_glyphs, plane / 2.0 + vec2(0.0, ai_binary_scroll)).g);
+		vec3 tint = mix(vec3(0.006, 0.013, 0.010), vec3(0.005, 0.115, 0.014), digit);
+		float amount = mix(0.48, 0.67, digit) * smoothstep(0.15, 1.5, length(VERTEX)) * (1.0 - v_ai_fade);
+		ALBEDO *= 1.0 - amount;
+		EMISSION = mix(EMISSION, tint, amount);
+	}
 	anomaly_sun_share = anomaly_sun_share_at(p, wn, length(VERTEX));
 }

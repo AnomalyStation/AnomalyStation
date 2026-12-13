@@ -147,11 +147,20 @@ public sealed class ServerConfig
     public const float DefaultSpreadScale = 0.5f;
 
     /// <summary>
-    /// ui-overhaul.md section 10, DV693: how the number keys reach a human's inventory (key <c>inventory_keys</c>, <c>--inventory-keys</c>): the belt hotbar
-    /// (<c>slot_keys</c>, the default) or the belt hotbar (<c>belt_hotbar</c>); the world's <c>InventoryKeys</c>, told to
-    /// the clients in the Hotbar message (protocol.md section 110).
+    /// DEVIATION(DV693): live games always use equipment slots. Only a recorded command log can select the old belt cells.
     /// </summary>
-    public Anomaly.Core.Tg.InventoryKeyMode InventoryKeys { get; init; } = Anomaly.Core.Tg.InventoryKeyMode.SlotKeys;
+    public Anomaly.Core.Tg.InventoryKeyMode InventoryKeys { get => _inventoryKeys; init => _inventoryKeys = value; }
+    private Anomaly.Core.Tg.InventoryKeyMode _inventoryKeys = Anomaly.Core.Tg.InventoryKeyMode.SlotKeys;
+
+    internal ServerConfig ForSession(CommandLog replay)
+    {
+        var mode = replay?.InventoryKeys ?? Anomaly.Core.Tg.InventoryKeyMode.SlotKeys;
+        if (mode == InventoryKeys)
+            return this;
+        var config = (ServerConfig)MemberwiseClone();
+        config._inventoryKeys = mode;
+        return config;
+    }
 
     /// <summary>
     /// DEVIATION(DV263): the walking capsules' speed ramp and slower backward and sideways speeds (the owner, 2026-11-03); the dev command
@@ -467,7 +476,6 @@ public sealed class ServerConfig
         + "  --move-speed-scale F  D106: the scale of every capsule's speed, tg's tiles per second times F (default 1; 0 to 4, above 0)\n"
         + "  --wall-height M       the height of every level's walls and ceiling in metres, 2 to 4 (default 2); the clients build their world with it\n"
         + "  --spread-scale F      the share of tg's gun spread an aimed shot keeps, 0 to 2 (default 0.5; 1 is tg's)\n"
-        + "  --inventory-keys M    the number keys: slot_keys (default: tg's bottom slots) or belt_hotbar (the belt's seven items, the pockets and the ID)\n"
         + "  --run-delay D        tg's RUN_DELAY: the run speed's move delay in deciseconds (default 1.5, tg's game_options.txt)\n"
         + "  --walk-delay D        tg's WALK_DELAY: the walk speed's move delay in deciseconds (default 4)\n"
         + "  --dev-commands        let players send dev commands (damage, heal, kill, gas, ...); the default is on only for a loopback bind\n"
@@ -761,17 +769,11 @@ public sealed class ServerConfig
             error = string.Create(CultureInfo.InvariantCulture, $"--spread-scale expects a number from {Anomaly.Core.Tg.ShotSpread.MinScale} to {Anomaly.Core.Tg.ShotSpread.MaxScale}, got '{spreadText}'");
             return null;
         }
-        Anomaly.Core.Tg.InventoryKeyMode inventoryKeys = d.InventoryKeys;
-        if (values.TryGetValue("inventory_keys", out string keysText))
+        // Accept both historical spellings in old launchers and config files, without enabling direct belt access.
+        if (values.TryGetValue("inventory_keys", out string keysText) && keysText.ToLowerInvariant() is not ("slot_keys" or "belt_hotbar"))
         {
-            switch (keysText.ToLowerInvariant())
-            {
-                case "belt_hotbar": inventoryKeys = Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar; break;
-                case "slot_keys": inventoryKeys = Anomaly.Core.Tg.InventoryKeyMode.SlotKeys; break;
-                default:
-                    error = $"--inventory-keys expects belt_hotbar or slot_keys, got '{keysText}'";
-                    return null;
-            }
+            error = $"--inventory-keys expects slot_keys, got '{keysText}'";
+            return null;
         }
         float runDelay = d.RunDelay, walkDelay = d.WalkDelay;
         if (!Delay(values, "run_delay", ref runDelay, out error)) return null;
@@ -883,7 +885,6 @@ public sealed class ServerConfig
             SpreadScale = spreadScale,
             BoilRules = Entries<Anomaly.Core.Tg.BoilRule>(repeated["boil_rule"], "BOIL_RULE", Anomaly.Core.Tg.BoilRule.Parse, warnings),
             BoilVessels = Entries<Type>(repeated["boil_vessel"], "BOIL_VESSEL", Anomaly.Core.Tg.BoilTable.ParseVessel, warnings),
-            InventoryKeys = inventoryKeys,
             RunDelay = runDelay,
             WalkDelay = walkDelay,
             DevCommands = devCommands,

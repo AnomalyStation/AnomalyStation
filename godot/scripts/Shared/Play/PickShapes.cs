@@ -64,6 +64,24 @@ public sealed class PickShape
     // DEVIATION(DV983): a full powder pile takes the underlying floor or fitting even through a transparent sprite pixel.
     public bool CoversFloor, BelowPowder;
 
+    // DV127: dimensions and animation of the mesh in its own plane. Zero depth keeps the original picture tests.
+    public double FlatYaw, SpriteDepth, SpriteSway;
+    public Affine SpriteTransform = Affine.Identity;
+    public float SpriteOpacity = 1f;
+    public bool SpriteBlended;
+
+    // Apply the appearance animation before walking sway, as in the vertex shaders.
+    public Affine SpritePlacement
+    {
+        get
+        {
+            if (SpriteSway == 0)
+                return SpriteTransform;
+            double c = Math.Cos(SpriteSway), s = Math.Sin(SpriteSway);
+            return SpriteTransform.Then(new Affine(c, -s, 0, s, c, 0));
+        }
+    }
+
     /// <summary>The entity's tile (what a hit reports as its cell).</summary>
     public int TileX, TileY, TileZ;
 
@@ -133,9 +151,24 @@ public sealed class PickShape
         return shape;
     }
 
+    /// <summary>A hand-held item faces the eye on its shelf. A potted plant stands upright at the size and height of its foliage.</summary>
+    public static PickShape ShelfPicture(in Placed placed, double east, double north, double shelfUp, WorldLook look, SpriteRect rect, ComposedRaster raster)
+    {
+        if (placed.Kind == PlacedKind.Resting)
+        {
+            shelfUp += look.Y;
+            rect = rect.Times(placed.Scale);
+        }
+        var shape = StandingPicture(placed.EntityId, PickSurface.StaticProp, placed.X, placed.Y, placed.Z, east, north, shelfUp,
+            rect, raster.Image, raster.OriginX, raster.OriginY);
+        shape.OnTop = true;
+        shape.FacesEye = placed.Kind == PlacedKind.Item;
+        return shape;
+    }
+
     /// <summary>A picture lying flat at height <paramref name="up"/>.</summary>
-    public static PickShape FlatPicture(long id, PickSurface surface, int tileX, int tileY, int z, double east, double north, double up, SpriteRect rect, Raster image, int originX, int originY)
-        => new() { EntityId = id, Surface = surface, Kind = PickShapeKind.Flat, TileX = tileX, TileY = tileY, TileZ = z, East = east, North = north, Up = up, Rect = rect, Image = image, OriginX = originX, OriginY = originY };
+    public static PickShape FlatPicture(long id, PickSurface surface, int tileX, int tileY, int z, double east, double north, double up, SpriteRect rect, Raster image, int originX, int originY, double yaw = 0, double depth = 0)
+        => new() { EntityId = id, Surface = surface, Kind = PickShapeKind.Flat, FlatYaw = yaw, SpriteDepth = depth, TileX = tileX, TileY = tileY, TileZ = z, East = east, North = north, Up = up, Rect = rect, Image = image, OriginX = originX, OriginY = originY };
 
     /// <summary>A box.</summary>
     public static PickShape BoxOf(long id, PickSurface surface, int tileX, int tileY, int z, double minEast, double minNorth, double minUp, double maxEast, double maxNorth, double maxUp, double wallHeight)
@@ -161,7 +194,9 @@ public sealed class PickShape
             (pictureX, pictureY) = (iconX, iconY);
             return box;
         }
-        bool hit = Kind == PickShapeKind.Standing
+        bool hit = SpriteDepth > 0
+            ? HitSpriteVolume(ray, maxT, out t, out east, out north, out up, out pictureX, out pictureY)
+            : Kind == PickShapeKind.Standing
             ? HitStanding(ray, maxT, out t, out east, out north, out up, out pictureX, out pictureY)
             : HitFlat(ray, maxT, out t, out east, out north, out up, out pictureX, out pictureY);
         iconX = hit ? (byte)Math.Clamp(pictureX, 1, 32) : (byte)0;
@@ -254,8 +289,128 @@ public sealed class PickShape
         east = ray.OriginEast + ray.DirEast * t;
         north = ray.OriginNorth + ray.DirNorth * t;
         up = Up;
-        return Inside(east - East, north - North, out pictureX, out pictureY);
+        double x = east - East, y = north - North;
+        double c = Math.Cos(FlatYaw), s = Math.Sin(FlatYaw);
+        return Inside(c * x + s * y, c * y - s * x, out pictureX, out pictureY);
     }
+
+    // The mesh lives in its shader's right/up/back frame. Undo the in-plane animation before
+    // intersecting the cap and the same exposed source-pixel edges that build the mesh.
+    private bool HitSpriteVolume(in PickRay ray, double maxT, out double t, out double east, out double north, out double up, out int pictureX, out int pictureY)
+    {
+        t = east = north = up = 0;
+        pictureX = pictureY = 0;
+        if (Image == null || SpriteOpacity * 255 < BillboardMath.PickAlpha || !SpritePlacement.TryInvert(out Affine inverse))
+            return false;
+
+        Vec3 right, vertical, back;
+        if (Kind == PickShapeKind.Flat)
+        {
+            double c = Math.Cos(FlatYaw), s = Math.Sin(FlatYaw);
+            right = new Vec3(c, 0, -s);
+            vertical = new Vec3(-s, 0, -c);
+            back = new Vec3(0, 1, 0);
+        }
+        else
+        {
+            right = new Vec3(ray.RightEast, 0, -ray.RightNorth);
+            if (right.Length < 1e-9)
+                right = new Vec3(ray.DirNorth, 0, ray.DirEast);
+            if (right.Length < 1e-9)
+                return false;
+            right *= 1 / right.Length;
+            vertical = new Vec3(0, 1, 0);
+            if (FacesEye)
+            {
+                bool hasView = ray.ViewEast != 0 || ray.ViewNorth != 0 || ray.ViewUp != 0;
+                var cameraBack = hasView
+                    ? new Vec3(-ray.ViewEast, -ray.ViewUp, ray.ViewNorth)
+                    : new Vec3(-ray.DirEast, -ray.DirUp, ray.DirNorth);
+                vertical = Cross(cameraBack, right);
+                vertical = vertical with { Y = Math.Max(0, vertical.Y) };
+                if (vertical.Length < 1e-9)
+                    return false;
+                vertical *= 1 / vertical.Length;
+            }
+            if (FacesBack)
+                right *= -1;
+            back = Cross(right, vertical);
+        }
+
+        var origin = new Vec3(ray.OriginEast - East, ray.OriginUp - Up, North - ray.OriginNorth);
+        var direction = new Vec3(ray.DirEast, ray.DirUp, -ray.DirNorth);
+        (double u, double v) = inverse.Apply(origin.Dot(right), origin.Dot(vertical));
+        double du = inverse.A * direction.Dot(right) + inverse.B * direction.Dot(vertical);
+        double dv = inverse.D * direction.Dot(right) + inverse.E * direction.Dot(vertical);
+        double w = origin.Dot(back), dw = direction.Dot(back);
+        // Most rays miss the entire picture. Reject them before walking the source pixel boundaries.
+        double enter = 0, leave = maxT;
+        if (!Clip(w, dw, 0, SpriteDepth) || !Clip(u, du, Rect.Left, Rect.Right) || !Clip(v, dv, Rect.Bottom, Rect.Top))
+            return false;
+
+        bool Clip(double start, double delta, double min, double max)
+        {
+            if (Math.Abs(delta) < 1e-9)
+                return start >= min && start <= max;
+            double a = (min - start) / delta, b = (max - start) / delta;
+            enter = Math.Max(enter, Math.Min(a, b));
+            leave = Math.Min(leave, Math.Max(a, b));
+            return enter <= leave;
+        }
+
+        double best = double.PositiveInfinity;
+        int px = 0, py = 0;
+
+        void Check(double at, int edgeX = 0, int edgeY = 0)
+        {
+            if (at <= 0 || at > maxT || at >= best)
+                return;
+            bool side = edgeX != 0 || edgeY != 0;
+            double depth = w + dw * at;
+            if (side && (depth < 0 || depth > SpriteDepth))
+                return;
+
+            double inside = side ? at + 1e-7 : at;
+            double x = u + du * inside, y = v + dv * inside;
+            int col = (int)Math.Floor((x - Rect.Left) / Rect.PixelSize);
+            int row = Image.Height - 1 - (int)Math.Floor((y - Rect.Bottom) / Rect.PixelSize);
+            int source = AlphaAt(row, col);
+            if (side && (source < BillboardMath.SpriteEdgeAlpha || AlphaAt(row + edgeY, col + edgeX) >= BillboardMath.SpriteEdgeAlpha))
+                return;
+            int visible = SpriteBlended || SpriteOpacity < 0.999f ? BillboardMath.PickAlpha : BillboardMath.SpriteEdgeAlpha;
+            // Only a body mask can supply an absent zone or DV910's narrow gap. Plain transparent pixels stay clear.
+            bool bodyReach = !side && source == 0 && (HitMask != null || FacesBack);
+            if ((!bodyReach && source * SpriteOpacity < visible) || !Inside(x, y, out int iconX, out int iconY))
+                return;
+            (best, px, py) = (at, iconX, iconY);
+        }
+
+        if (Math.Abs(dw) > 1e-9)
+            Check(((dw < 0 ? SpriteDepth : 0) - w) / dw);
+        if (double.IsPositiveInfinity(best))
+        {
+            if (Math.Abs(du) > 1e-9)
+                for (int col = 0; col <= Image.Width; col++)
+                    Check((Rect.Left + col * Rect.PixelSize - u) / du, edgeX: -Math.Sign(du));
+            if (Math.Abs(dv) > 1e-9)
+                for (int row = 0; row <= Image.Height; row++)
+                    Check((Rect.Bottom + row * Rect.PixelSize - v) / dv, edgeY: Math.Sign(dv));
+        }
+        if (double.IsPositiveInfinity(best))
+            return false;
+        t = best;
+        east = ray.OriginEast + ray.DirEast * t;
+        north = ray.OriginNorth + ray.DirNorth * t;
+        up = ray.OriginUp + ray.DirUp * t;
+        (pictureX, pictureY) = (px, py);
+        return true;
+    }
+
+    private int AlphaAt(int row, int col)
+        => row >= 0 && row < Image.Height && col >= 0 && col < Image.Width ? Image.Pixels[(row * Image.Width + col) * 4 + 3] : 0;
+
+    private static Vec3 Cross(Vec3 a, Vec3 b)
+        => new(a.Y * b.Z - a.Z * b.Y, a.Z * b.X - a.X * b.Z, a.X * b.Y - a.Y * b.X);
 
     // (u, v) in metres in the picture's own frame: the rectangle and the picture's opaque pixel decide, and tg's pixel within the icon square follows.
     private bool Inside(double u, double v, out int pictureX, out int pictureY)

@@ -66,6 +66,23 @@ public sealed class WorldPicker : IWorldPicker
     public PickShape LastShape { get; private set; }
     public bool PickEmptyCeilings { get; set; }
 
+    // DEVIATION(DV1108): the station AI aims at drawn surfaces in camera coverage. A missed
+    // ray must not fabricate a turf at eye level over the open shaft it just passed through.
+    public Func<int, int, int, TargetKind, bool> AiCameraTarget { get; set; }
+    public bool CeilingsHidden { get; set; }
+
+    private bool CeilingAt(int x, int y, int z)
+        => AiCameraTarget == null ? PickEmptyCeilings || _world.HasCeiling(x, y, z)
+            : !CeilingsHidden && _world.HasCeiling(x, y, z);
+
+    private PickHit Covered(PickHit hit)
+    {
+        if (AiCameraTarget == null || !hit.IsHit || AiCameraTarget(hit.X, hit.Y, hit.Z, hit.Kind))
+            return hit;
+        LastShape = null;
+        return PickHit.None;
+    }
+
     /// <summary>
     /// DV356: while the T-ray shows what is inside the walls, the flat things in the wall cell the ray hits (the pipes, valves and meters tg draws over
     /// the wall) are picked through the wall's face or top, up to where the ray leaves the cell; the wall itself is the hit when the ray misses them.
@@ -85,13 +102,13 @@ public sealed class WorldPicker : IWorldPicker
         PickRay own = OnOwnLevel(ray);
         PickHit hit = Pick(own, exclude, 0, entitiesOnly, 0);
         if (SeatTile == default || LastShape is not { Yields: true } seat || (seat.TileX, seat.TileY, seat.TileZ) != SeatTile)
-            return hit;
+            return Covered(hit);
         // only a thing of another tile: what lies under the seat on its own tile never takes the click from it (a click on the seat unbuckles)
         PickHit past = Pick(own, exclude, seat.EntityId, true, 0);
         if (past.IsHit && (past.X, past.Y, past.Z) != SeatTile)
-            return past;
+            return Covered(past);
         LastShape = seat;
-        return hit;
+        return Covered(hit);
     }
 
     // DEVIATION(DV976): the server marks a residue's appearance for this viewer using their live held item and the pile's coverage.
@@ -107,10 +124,10 @@ public sealed class WorldPicker : IWorldPicker
             return surface;
         PickHit under = Pick(OnOwnLevel(ray with { MaxMetres = surface.Distance + PickGrid.Tile }), exclude, surface.Id, false, 0);
         if (under.Kind is TargetKind.Entity or TargetKind.Turf && (under.X, under.Y, under.Z) == (surface.X, surface.Y, surface.Z))
-            return under;
+            return Covered(under);
         LastShape = null;
-        return new PickHit(PickSurface.Floor, TargetKind.Turf, 0, surface.X, surface.Y, surface.Z, surface.Distance,
-            surface.HitEast, surface.HitNorth, 0, PickGrid.PixelIn(surface.HitEast, surface.X), PickGrid.PixelIn(surface.HitNorth, surface.Y));
+        return Covered(new PickHit(PickSurface.Floor, TargetKind.Turf, 0, surface.X, surface.Y, surface.Z, surface.Distance,
+            surface.HitEast, surface.HitNorth, 0, PickGrid.PixelIn(surface.HitEast, surface.X), PickGrid.PixelIn(surface.HitNorth, surface.Y)));
     }
 
     // D325: a ray whose eye is over its level's ceiling (the third-person camera, the free one) starts in the linked level the eye is in, so the walls and floors
@@ -332,7 +349,7 @@ public sealed class WorldPicker : IWorldPicker
                 if (limitSurface == PickSurface.Floor && z > 1 && _world.OpenBelow(fx, fy, z))
                     return Pick(ray with { Z = z - 1, OriginUp = ray.OriginUp + _world.LevelHeight }, exclude, skip, entitiesOnly, depth + 1);
                 // (a ceiling tool wants the empty ceiling itself, not what is above it: on a lower level the pick went on up to the next level's turf)
-                if (limitSurface == PickSurface.Ceiling && !PickEmptyCeilings && z < _world.Levels && !_world.HasCeiling(fx, fy, z) && _world.LevelAbove(fx, fy, z))
+                if (limitSurface == PickSurface.Ceiling && z < _world.Levels && !CeilingAt(fx, fy, z) && _world.LevelAbove(fx, fy, z))
                 {
                     if (_world.OpenBelow(fx, fy, z + 1))
                         return Pick(ray with { Z = z + 1, OriginUp = ray.OriginUp - _world.LevelHeight }, exclude, skip, entitiesOnly, depth + 1);
@@ -359,7 +376,7 @@ public sealed class WorldPicker : IWorldPicker
             int fx = PickGrid.CellOf(e), fy = PickGrid.CellOf(n);
             if (fx < 1 || fy < 1 || fx > _world.Width || fy > _world.Height || _world.IsWallCell(fx, fy, z))
                 return PickHit.None;
-            if (limitSurface == PickSurface.Ceiling && !_world.HasCeiling(fx, fy, z) && !PickEmptyCeilings)
+            if (limitSurface == PickSurface.Ceiling && !CeilingAt(fx, fy, z))
                 return PickHit.None;
             return new PickHit(limitSurface, limitSurface == PickSurface.Ceiling ? TargetKind.Ceiling : TargetKind.Turf, 0, fx, fy, z, tLimit, e, n, limitSurface == PickSurface.Floor ? 0 : wall, PickGrid.PixelIn(e, fx), PickGrid.PixelIn(n, fy));
         }
@@ -443,7 +460,7 @@ public sealed class WorldPicker : IWorldPicker
     {
         var longRay = ray with { MaxMetres = range };
         PickHit hit = Pick(longRay, exclude);
-        if (hit.IsHit)
+        if (hit.IsHit || AiCameraTarget != null)
             return hit;
         double t = range;
         if (ray.DirUp < -1e-9)

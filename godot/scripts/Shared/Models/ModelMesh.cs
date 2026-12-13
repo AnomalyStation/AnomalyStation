@@ -2,6 +2,7 @@ using System.Linq;
 using System.IO;
 using System.Globalization;
 using System.Numerics;
+using Anomaly.Client.Shared.World;
 
 namespace Anomaly.Client.Shared.Models;
 
@@ -247,6 +248,8 @@ public static class ModelMesh
         }
         if (nodeRanges.Count > 0)
             data.PickBoxes = PickBoxesOf(data.Positions, nodeRanges);
+        if (entry.Id == "gateway")
+            FitGatewayPart(data, part.Node, sx);
         if (notches is { Count: > 0 })
             data = CutNotches(data, notches, half * entry.Footprint, half + JoinOverlap);
         if (entry.SpriteTop && topCell != null && kit && junction >= 0)
@@ -255,6 +258,106 @@ public static class ModelMesh
     }
 
     private const int AllSides = ModelRules.North | ModelRules.East | ModelRules.South | ModelRules.West;
+
+    // tg centres the gateway's 96px picture with -32 on each axis. Replace the planner's clamped shift with just the authored displacement.
+    public static float GatewayShift(int pixels)
+    {
+        static float Shift(int px) => Math.Clamp(px * (TileSpace.TileSize / SpritePixels), -ChunkPlanner.MaxGroundOffset, ChunkPlanner.MaxGroundOffset);
+        return Shift(pixels + SpritePixels) - Shift(pixels);
+    }
+
+    // The feet to crown span 80 source pixels (5 m). Fit up to three tiles, leaving the pick margin below the roof.
+    // Check each linked opening across the turned rim, including any displacement from the centre of its tile.
+    public static float GatewayScale(float east, float north, int z, float lift, float yaw, float wall, Func<int, int, int, bool> openAbove)
+    {
+        const float limit = 3 * TileSpace.TileSize;
+        float c = MathF.Abs(MathF.Cos(yaw)), s = MathF.Abs(MathF.Sin(yaw));
+        float height = MathF.Max(0f, wall - lift - .05f);
+        for (int level = z; height < limit - .05f; level++)
+        {
+            float next = MathF.Min(height + wall, limit - .05f);
+            // The trimmed overlays reach 40px from centre. The feet reach 0.48m behind the face.
+            float dx = (2.5f * c + .48f * s) * next / 5f, dy = (2.5f * s + .48f * c) * next / 5f;
+            for (int x = PickGrid.CellOf(east - dx); x <= PickGrid.CellOf(east + dx); x++)
+                for (int y = PickGrid.CellOf(north - dy); y <= PickGrid.CellOf(north + dy); y++)
+                    if (!openAbove(x, y, level))
+                        return height / 5f;
+            height = next;
+        }
+        return height / 5f;
+    }
+
+    // Index the transformed boxes once when the anchored gate is built. WorldPicker walks each deck separately.
+    public static Dictionary<(int, int, int), List<PickShape>> GatewayPickCells(IEnumerable<PickShape> boxes)
+    {
+        var cells = new Dictionary<(int, int, int), List<PickShape>>();
+        foreach (PickShape box in boxes)
+        {
+            for (int dz = 0; dz < 3 && dz * box.WallHeight < box.MaxUp; dz++)
+            {
+                double floor = dz * box.WallHeight;
+                if (box.MinUp >= floor + box.WallHeight)
+                    continue;
+                PickShape local = PickShape.BoxOf(box.EntityId, box.Surface, box.TileX, box.TileY, box.TileZ + dz,
+                    box.MinEast, box.MinNorth, Math.Max(0, box.MinUp - floor),
+                    box.MaxEast, box.MaxNorth, Math.Min(box.WallHeight, box.MaxUp - floor), box.WallHeight);
+                local.Yields = box.Yields;
+                for (int x = PickGrid.CellOf(box.MinEast); x <= PickGrid.CellOf(box.MaxEast); x++)
+                    for (int y = PickGrid.CellOf(box.MinNorth); y <= PickGrid.CellOf(box.MaxNorth); y++)
+                    {
+                        var key = (x, y, local.TileZ);
+                        if (!cells.TryGetValue(key, out var list))
+                            cells[key] = list = new();
+                        list.Add(local);
+                    }
+            }
+        }
+        return cells;
+    }
+
+    // The catalog drops the square art by 12px. Trim the transparent margins on the two overlay quads
+    // (12 below, 4 above and 8 on either side) without stretching their atlas frames over the new rectangle.
+    private static void TrimGatewayFrame(ModelMeshData data)
+    {
+        Vector2 min = data.Uvs.Aggregate(Vector2.Min), max = data.Uvs.Aggregate(Vector2.Max);
+        for (int i = 0; i < data.Positions.Length; i++)
+        {
+            Vector3 p = data.Positions[i];
+            p.X = Math.Clamp(p.X, -2.5f, 2.5f);
+            p.Y = Math.Clamp(p.Y, 0f, 5f);
+            data.Positions[i] = p;
+            data.Uvs[i] = min + (max - min) * new Vector2(p.X + 3f, p.Y + .75f) / 6f;
+        }
+    }
+
+    private static void FitGatewayPart(ModelMeshData data, string node, float scale)
+    {
+        float centre = 2.75f * scale;
+        if (node is "Ready_Lights_Frame_0" or "Transit_Surface_Frame_0")
+            TrimGatewayFrame(data);
+        if (node == "Ready_Lights_Frame_0")
+            data.PickBoxes = new(); // Highlights on the rim, transparent across the opening.
+        if (node == "Transit_Surface_Frame_0")
+        {
+            var middle = new Vector3(0, centre, data.Positions[0].Z);
+            var radius = new Vector3(1.25f * scale, 1.25f * scale, 0); // 20px on the active face.
+            data.PickBoxes = new() { (middle - radius, middle + radius) };
+        }
+        if (node != "Original_Pixel_Contour_Ring")
+            return;
+
+        // Bound short arcs of the actual contour once at import. A single mesh box would intercept clicks through the hole.
+        var arcs = new Dictionary<int, (Vector3 Min, Vector3 Max)>();
+        for (int i = 0; i < data.Indices.Length; i += 3)
+        {
+            Vector3 a = data.Positions[data.Indices[i]], b = data.Positions[data.Indices[i + 1]], c = data.Positions[data.Indices[i + 2]];
+            Vector3 at = (a + b + c) / 3;
+            int arc = (int)MathF.Floor(MathF.Atan2(at.Y - centre, at.X) * 8 / MathF.PI);
+            Vector3 min = Vector3.Min(a, Vector3.Min(b, c)), max = Vector3.Max(a, Vector3.Max(b, c));
+            arcs[arc] = arcs.TryGetValue(arc, out var box) ? (Vector3.Min(box.Min, min), Vector3.Max(box.Max, max)) : (min, max);
+        }
+        data.PickBoxes = arcs.Values.ToList();
+    }
 
     // ModelEntry.PickApart: the bounds of each box's vertices (a node's range runs to the next node's start).
     private static List<(Vector3 Min, Vector3 Max)> PickBoxesOf(Vector3[] positions, List<(int Box, int Start)> ranges)

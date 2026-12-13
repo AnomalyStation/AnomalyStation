@@ -32,7 +32,11 @@ public sealed class WorldPickAdapter : IPickWorld
 
     public double WallHeight => WorldScale.WallHeight;
 
-    public bool IsWallCell(int x, int y, int z) => WallOverride?.Invoke(x, y, z) ?? _map.IsWallCell(x, y, z);
+    // DV1107: keep prop and entity intersections when the AI camera clears a wall turf.
+    public List<Vector3I> AiFadedWalls { get; set; }
+
+    public bool IsWallCell(int x, int y, int z) => WallOverride?.Invoke(x, y, z)
+        ?? (AiFadedWalls?.Contains(new Vector3I(x, y, z)) != true && _map.IsWallCell(x, y, z));
 
     /// <summary>
     /// The map editor's preview (docs/ai/specs/map-editor.md 5.9) is drawn by the world but is not there for a pick: a thing this names is no hit, and
@@ -123,6 +127,13 @@ public partial class HoverHighlight : Node3D
     // The drawn pixels' rectangle of a picture (the icon square is mostly clear for a small item), cached per picture.
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Raster, int[]> Trims = new();
 
+    private static void TransformSprite(PickShape shape, ref Vector3 origin, ref Vector3 right, ref Vector3 up)
+    {
+        Affine t = shape.SpritePlacement;
+        origin += right * (float)t.C + up * (float)t.F;
+        (right, up) = (right * (float)t.A + up * (float)t.D, right * (float)t.B + up * (float)t.E);
+    }
+
     private static SpriteRect TightRect(PickShape shape)
     {
         SpriteRect r = shape.Rect;
@@ -176,7 +187,7 @@ public partial class HoverHighlight : Node3D
         if (shape != null && shape.Kind == PickShapeKind.Standing)
         {
             SpriteRect r = TightRect(shape);
-            size = new Vector3((float)r.Width + 0.04f, (float)r.Height + 0.04f, 0.03f);
+            size = new Vector3((float)r.Width + 0.04f, (float)r.Height + 0.04f, (float)shape.SpriteDepth + 0.03f);
             var feet = new Vector3((float)shape.East, floor + (float)shape.Up, -(float)shape.North);
             Vector3 right = new Vector3(camera.X.X, 0, camera.X.Z).Normalized();
             // (picture_billboard.gdshader's face_eye: the camera's back x the ground right)
@@ -184,15 +195,24 @@ public partial class HoverHighlight : Node3D
             if (shape.FacesBack)
                 right = -right; // T5b: the own body for its own eye is laid out along the view's left (face_back), so its drawn pixels are there
             up = (up with { Y = Mathf.Max(up.Y, 0f) }).Normalized(); // (flat on the floor past straight down, T5a)
-            turn = new Basis(right, up, right.Cross(up));
-            centre = feet + right * (float)(r.Left + r.Right) / 2f + up * (float)(r.Bottom + r.Top) / 2f;
+            Vector3 back = right.Cross(up);
+            if (shape.SpriteDepth > 0)
+                TransformSprite(shape, ref feet, ref right, ref up);
+            turn = new Basis(right, up, back);
+            centre = feet + right * (float)(r.Left + r.Right) / 2f + up * (float)(r.Bottom + r.Top) / 2f + turn.Z * (float)(shape.SpriteDepth / 2);
         }
         else if (shape != null && shape.Kind == PickShapeKind.Flat)
         {
             // (the drawn pixels, as a standing picture's: a cable or a pipe under the floor is a line across its tile, not the tile)
             SpriteRect r = TightRect(shape);
-            size = new Vector3((float)r.Width + 0.04f, 0.03f, (float)r.Height + 0.04f);
-            centre = new Vector3((float)(shape.East + (r.Left + r.Right) / 2), floor + (float)shape.Up, -(float)(shape.North + (r.Bottom + r.Top) / 2));
+            size = new Vector3((float)r.Width + 0.04f, (float)shape.SpriteDepth + 0.03f, (float)r.Height + 0.04f);
+            turn = new Basis(Vector3.Up, (float)shape.FlatYaw);
+            centre = new Vector3((float)shape.East, floor + (float)(shape.Up + shape.SpriteDepth / 2), -(float)shape.North);
+            Vector3 right = turn.X, up = -turn.Z;
+            if (shape.SpriteDepth > 0)
+                TransformSprite(shape, ref centre, ref right, ref up);
+            turn = new Basis(right, Vector3.Up, -up);
+            centre += right * (float)(r.Left + r.Right) / 2f + up * (float)(r.Bottom + r.Top) / 2f;
         }
         else if (shape != null)
         {

@@ -57,6 +57,8 @@ vec4 metric(int id, int k) {
 	return texelFetch(metrics, ivec2(t % 2048, t / 2048), 0);
 }
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+
 void vertex() {
 	float mode = floor(COLOR.r * 8.0 + 0.5);
 	float want = floor(COLOR.g * 32.0 + 0.5);
@@ -224,6 +226,11 @@ void vertex() {
 		VERTEX = vec3(0.0); // no glass on this face: its triangles collapse and are never drawn
 	}
 #endif
+	// DV1113: MapRenderer.SetMainLens marks just the selected camera quad.
+	if ((mode < 1.5 && INSTANCE_CUSTOM.z >= 512.0 && ai_main_eye(CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz))
+			|| ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 void fragment() {
@@ -231,6 +238,11 @@ void fragment() {
 	// the picture's down. The lookup stays inside the stored rectangle (a hair from its edges), so nearest filtering never reads a
 	// neighbour's pixel in the atlas.
 	vec2 local = vec2(v_tex.x, 1.0 - v_tex.y) * v_rect.zw;
+#ifdef ANOMALY_TARGET_FOCUS
+	// Differentiate before the clamp and clip. Only picture quads map the entire atlas cell.
+	mat2 footprint = mat2(dFdx(local), dFdy(local));
+	vec2 slope = vec2(dFdx(FRAGCOORD.z), dFdy(FRAGCOORD.z));
+#endif
 	// A model's face whose UVs have no extent on an axis (an extruded pixel's side: the builders map it to one texel edge or corner) is read
 	// a thousandth of a texel off that edge, so the interpolation's rounding does not flip its pixels between the neighbouring texels (the
 	// owner, 2026-11-11: speckled faces on the gravity generator's coils, the tank holders and other models).
@@ -289,6 +301,29 @@ void fragment() {
 	// the editor's preview: a picture turned to the eye (modes 0, 3, 5) is asked where it stands and a floor decal (4) where it lies, 0.3 m under v_world
 	vec3 previewed_at = v_mode < 0.5 || v_mode > 2.5 && v_mode < 5.5 ? v_world - vec3(0.0, 0.3, 0.0) : v_world;
 	if (anomaly_ghosted(previewed_at, FRAGCOORD.xy)) { discard; } // a shuttle the editor shows at its dock
+#ifdef ANOMALY_TARGET_FOCUS
+	float edge = 0.0;
+	if (focus_outline) {
+		if (v_mode > 5.5 || (v_mode > 1.5 && v_mode < 2.5)) {
+			edge = focus_mesh_edge(SCREEN_UV, VIEWPORT_SIZE, FRAGCOORD.z, slope);
+		} else {
+			ivec2 origin = ivec2(v_rect.xy - vec2(0.0, page * atlas_size.y));
+			float threshold = v_modulate.a < 0.999 || v_mode > 3.5 && v_mode < 4.5 ? max(noise, 0.004) : scissor;
+			for (int i = 0; i < 12; i++) {
+				vec2 tap = floor(local + footprint * focus_offset(i));
+				ivec2 cell = ivec2(clamp(tap, vec2(0.0), v_rect.zw - vec2(1.0)));
+				if (focus_outside(tap, v_rect.zw) || texelFetch(atlas, ivec3(origin + cell, int(page)), 0).a * v_modulate.a < threshold) {
+					edge = 1.0;
+					break;
+				}
+			}
+		}
+	}
+	vec4 ink = focus_ink(edge, FRAGCOORD.y, true, SCREEN_UV, OUTPUT_IS_SRGB);
+	ALBEDO = ink.rgb;
+	ALPHA = ink.a;
+	anomaly_sun_share = 0.0;
+#else
 	c.rgb = anomaly_previewed(c.rgb, previewed_at, 0.0);
 	ALBEDO = c.rgb;
 	ROUGHNESS = 1.0;
@@ -389,6 +424,7 @@ void fragment() {
 		EMISSION = (EMISSION * ALPHA + self_seen.rgb * self_k) / max(covered, 0.001);
 		ALPHA = covered;
 	}
+#endif
 #endif
 	anomaly_wrap = v_mode < 0.5 || v_mode > 2.5 && v_mode < 3.5 || v_mode > 4.5 && v_mode < 5.5 ? 0.5 : 0.0;
 }

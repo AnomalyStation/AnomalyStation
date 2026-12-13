@@ -10,6 +10,20 @@ namespace Anomaly.Server.Tests.Client.Play;
 /// </summary>
 public class InventoryRulesTests
 {
+    [Fact]
+    public void StaleCellTargetsDoNotResolveToItemsEvenWithLegacyBeltData()
+    {
+        long[] items = { 201, 202, 203, 204, 205, 206, 207 };
+        for (int cell = 1; cell <= items.Length; cell++)
+        {
+            var target = new ClickTarget(TargetKind.Screen, -cell, 0, 0, 0, 16, 16);
+            Assert.Equal(InvKind.None, InventoryRules.Resolve(target, null, null, belt: 200, beltItems: items).Kind);
+            var retired = new InvPlace(InvKind.Belt, items[cell - 1], cell, 200, cell);
+            Assert.Equal(InvSend.Nothing, InventoryRules.Drop(retired, HandActive, 1));
+            Assert.Equal(InvSend.Nothing, InventoryRules.Drop(HandActive, retired, 1));
+        }
+    }
+
     private const uint Gloves = 1u << 2, LeftPocket = 1u << 15, Back = 1u << 10;
     private const int Active = 1, Other = 2;
 
@@ -180,16 +194,41 @@ public class InventoryRulesTests
         Assert.Equal(InvSend.Move(11, InventoryTarget.Storage, 100, 0), InventoryRules.Click(emptyCell, ClickModifiers.None, Active, held: 11));
         Assert.Equal(InvSend.Move(11, InventoryTarget.Storage, 300, 0), InventoryRules.Click(new InvPlace(InvKind.Panel, Storage: 300), ClickModifiers.None, Active, held: 11));
         Assert.Equal(InvSend.Nothing, InventoryRules.Click(emptyCell, ClickModifiers.None, Active, held: 0));
-        // Shift alone on a panel's item: tg's Shift+click on it (its examine); on an empty cell or a header nothing; any other modifier nothing
+        // Shift alone examines a panel's item. An empty cell, a header or mixed modifiers do nothing.
         Assert.Equal(new InvSend(InvSendKind.Examine, 102), InventoryRules.Click(PanelCell, ClickModifiers.Shift, Active, held: 0));
         Assert.Equal(new InvSend(InvSendKind.Examine, 102), InventoryRules.Click(PanelCell, ClickModifiers.Shift, Active, held: 11));
         Assert.Equal(InvSend.Nothing, InventoryRules.Click(emptyCell, ClickModifiers.Shift, Active, held: 11));
         Assert.Equal(InvSend.Nothing, InventoryRules.Click(new InvPlace(InvKind.Panel, Storage: 300), ClickModifiers.Shift, Active, held: 11));
         Assert.Equal(InvSend.Nothing, InventoryRules.Click(PanelCell, ClickModifiers.Shift | ClickModifiers.Ctrl, Active, held: 0));
-        Assert.Equal(InvSend.Nothing, InventoryRules.Click(PanelCell, ClickModifiers.Alt, Active, held: 0));
+        Assert.Equal(InvSend.Nothing, InventoryRules.Click(PanelCell, ClickModifiers.Ctrl, Active, held: 0));
         // a click anywhere else stays what it was (tg's click on a hand or a slot, the sprite)
         foreach (InvPlace other in new[] { HandActive, Pocket, Worn, new InvPlace(InvKind.Sprite), new InvPlace(InvKind.Hud) })
             Assert.Null(InventoryRules.Click(other, ClickModifiers.None, Active, held: 11));
+    }
+
+    [Fact]
+    public void AltClickAndAltInteractTargetOnlyTheItemInAnOccupiedStorageCell()
+    {
+        List<StoragePanel> panels = StorageColumn.Panels(StorageColumnTests.Carried(9, 9));
+        InvPlace At(ClickTarget pick) => InventoryRules.Resolve(pick, Screen(), panels);
+        ClickTarget cell = Screen(StorageColumn.CellId(0, 1));
+        var expected = new InvSend(InvSendKind.StoredClick, 102, Modifiers: ClickModifiers.Alt);
+        Assert.Equal(expected, InventoryRules.Click(At(cell), ClickModifiers.Alt, Active, held: 0));
+        Assert.Equal(expected, InventoryRules.Click(At(cell), ClickModifiers.Alt, Active, held: 11));
+        Assert.Equal(PlayAction.AltInteract, KeyBindings.Ss14().ActionOfPress("E", shift: false, alt: true));
+        Assert.Equal(Screen(102), InventoryRules.AltInteractTarget(cell, At(cell), false, false));
+
+        ClickTarget empty = Screen(StorageColumn.CellId(0, 10));
+        Assert.Equal(InvSend.Nothing, InventoryRules.Click(At(empty), ClickModifiers.Alt, Active, held: 11));
+        Assert.Equal(InvSend.Nothing, InventoryRules.Click(At(Screen(StorageColumn.PanelId(0))), ClickModifiers.Alt, Active, held: 11));
+        Assert.False(InventoryRules.AltInteractTarget(empty, At(empty), false, false).IsSet);
+        foreach (ClickModifiers extra in new[] { ClickModifiers.Shift, ClickModifiers.Ctrl, ClickModifiers.Shift | ClickModifiers.Ctrl })
+        {
+            Assert.Equal(InvSend.Nothing, InventoryRules.Click(At(cell), ClickModifiers.Alt | extra, Active, held: 11));
+            Assert.False(InventoryRules.AltInteractTarget(cell, At(cell), (extra & ClickModifiers.Shift) != 0, (extra & ClickModifiers.Ctrl) != 0).IsSet);
+        }
+        // An ordinary hand box still receives the original pick, even when it shows an item.
+        Assert.Equal(Screen(1), InventoryRules.AltInteractTarget(Screen(1), At(Screen(1)), false, false));
     }
 
     [Fact]
@@ -229,6 +268,77 @@ public class InventoryRulesTests
         };
 
     private static ClickTarget Screen(long id) => new(TargetKind.Screen, id, 0, 0, 0, 16, 16);
+
+    [Fact]
+    public void OnlyTheCurrentWornRadioOffersTheDepartmentChecklist()
+    {
+        const uint ears = 1u << 4;
+        var screen = new Dictionary<long, ScreenEntry> { [1] = Entry(1, slot: ears, child: 12), [2] = Entry(2, hand: 1, child: 13) };
+        string[] prefixes = { ":e " };
+        List<RadialEntry> entries = InventoryRules.MenuEntries(null, false, screen: screen, item: 12, radioPrefixes: prefixes);
+        Assert.Equal(new[] { RadialKind.ChatDepartments, RadialKind.Examine }, entries.Select(e => e.Kind));
+        Assert.True(InventoryRules.DepartmentsCurrent(12, screen, prefixes, prefixes));
+        // Even an identical replacement message invalidates an open menu. Its indices belong to the earlier list.
+        Assert.False(InventoryRules.DepartmentsCurrent(12, screen, prefixes, prefixes.ToArray()));
+        Assert.False(InventoryRules.DepartmentsCurrent(12, screen, prefixes, new[] { ":c ", ":s " }));
+        Assert.False(InventoryRules.CanChooseDepartments(13, screen, prefixes));
+        Assert.False(InventoryRules.CanChooseDepartments(12, screen, Array.Empty<string>()));
+        Assert.False(InventoryRules.CanChooseDepartments(12, screen, new[] { ":0 " }));
+        screen[1] = Entry(1, slot: ears, child: 14);
+        Assert.False(InventoryRules.DepartmentsCurrent(12, screen, prefixes, prefixes));
+        Assert.False(InventoryRules.CanChooseDepartments(12, screen, prefixes));
+        Assert.True(InventoryRules.CanChooseDepartments(14, screen, prefixes));
+        screen[1] = Entry(1, slot: ears);
+        Assert.False(InventoryRules.CanChooseDepartments(14, screen, prefixes));
+    }
+
+    [Fact]
+    public void InventoryListRejectsMovedItemsAndChangedHands()
+    {
+        var source = new ItemMenuSource(default, PanelCell, Active, 11);
+        Assert.True(source.Current(PanelCell, Active, 11));
+        Assert.False(source.Current(PanelCell with { Item = 12 }, Active, 11));
+        Assert.False(source.Current(PanelCell with { Storage = 400 }, Active, 11));
+        Assert.False(source.Current(PanelCell with { Index = 3 }, Active, 11));
+        Assert.False(source.Current(PanelCell, Active, 0));
+        Assert.False(source.Current(PanelCell, Other, 11));
+        Assert.False(source.Current(default, Active, 11));
+        Assert.False(new ItemMenuSource(default, HandActive, Active, 11).Current(HandOther, Other, 12));
+    }
+
+    [Fact]
+    public void HeadsetMenuUsesTheEarsCellInTheInventoryAndBothWornBlocks()
+    {
+        const uint ears = 1u << 4;
+        var metrics = new HudMetrics(1920, 1080, 1f);
+        var panel = TabInventory.Layout(metrics, LiveHud.Hands(metrics, true, false, tab: true), LiveHud.Layout(metrics, true), Array.Empty<HudRect>());
+        Check(panel.CellAt(TabInventory.CellOf(ears)));
+        var block = WornBlock.Places(metrics, open: true);
+        Check(WornBlock.CellOf(block.Block, block.Cell, block.Gap, ears));
+        foreach (DockSide side in new[] { DockSide.Left, DockSide.Right })
+        {
+            var dock = HudFrame.Docked(metrics, 0, 288, 200, side, wornOpen: true);
+            Check(WornBlock.CellOf(dock.Worn, dock.WornCell, dock.WornGap, ears));
+        }
+
+        void Check(HudRect slot)
+        {
+            Assert.True(slot.Width > 0);
+            HudRect menu = InventoryRules.MenuBeside(slot, 600, 400, 160, 200, metrics.Width, metrics.Height);
+            Assert.Equal(slot.Right + 4, menu.Left);
+            Assert.Equal(Math.Min(slot.Top, metrics.Height - menu.Height), menu.Top);
+        }
+    }
+
+    [Fact]
+    public void HeadsetMenuFlipsClampsAndFallsBackToTheOriginalInventoryPress()
+    {
+        HudRect Place(HudRect slot) => InventoryRules.MenuBeside(slot, 24, 32, 180, 100, 800, 600);
+        Assert.Equal(new HudRect(28, 32, 180, 100), Place(default));
+        Assert.Equal(new HudRect(576, 500, 180, 100), Place(new HudRect(760, 560, 40, 40)));
+        Assert.Equal(new HudRect(44, 0, 180, 100), Place(new HudRect(0, -5, 40, 40)));
+        Assert.Equal(new HudRect(0, 0, 120, 80), InventoryRules.MenuBeside(default, 90, 30, 180, 100, 120, 80));
+    }
 
     [Fact]
     public void AHudPickNamesTheInventoryPlaceAndTheItemItShows()

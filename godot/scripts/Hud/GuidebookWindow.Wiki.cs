@@ -43,7 +43,7 @@ public partial class GuidebookWindow
         _wikiNote.Visible = false;
         column.AddChild(_wikiNote);
         _wikiButton = new Button { FocusMode = FocusModeEnum.None };
-        _wikiButton.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _wikiButton.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _wikiButton.AddThemeFontSizeOverride("font_size", 13);
         _wikiButton.Pressed += () =>
         {
@@ -55,7 +55,7 @@ public partial class GuidebookWindow
         };
         column.AddChild(_wikiButton);
         _wikiDelete = new Button { FocusMode = FocusModeEnum.None, Flat = true, Visible = false };
-        _wikiDelete.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _wikiDelete.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _wikiDelete.AddThemeFontSizeOverride("font_size", 12);
         _wikiDelete.Pressed += () =>
         {
@@ -87,7 +87,7 @@ public partial class GuidebookWindow
         _pageNote.Visible = false;
         column.AddChild(_pageNote);
         _pageButton = new Button { FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
-        _pageButton.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _pageButton.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _pageButton.AddThemeFontSizeOverride("font_size", 15);
         _pageButton.Pressed += () =>
         {
@@ -106,7 +106,7 @@ public partial class GuidebookWindow
     private static Label WikiLabel(float width = SideWidth - 24)
     {
         var label = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(width, 0) };
-        label.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        label.AddThemeFontOverride("font", MenuStyle.BodyFont);
         label.AddThemeFontSizeOverride("font_size", 12);
         return label;
     }

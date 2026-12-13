@@ -13,7 +13,11 @@ instance uniform float gone = 0.0;
 const float SOFT = 0.6; // the part of the ribbon the fade from clear to full takes
 instance uniform float width = 0.03; // metres (ShotLook.Trail)
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+varying flat float v_ai_guard;
+
 void vertex() {
+	v_ai_guard = ai_main_eye(CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz) ? 1.0 : 0.0;
 	vec3 axis = (MODELVIEW_MATRIX * vec4(0.0, VERTEX.y, 0.0, 1.0)).xyz;
 	vec3 along = normalize((MODELVIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
 	// the eye is at the view space's origin: the side is across both the line and the way to the eye
@@ -27,6 +31,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (v_ai_guard > 0.5 && !ai_tile_covered((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz)) { discard; }
 	float grey = dot(tint.rgb, vec3(0.299, 0.587, 0.114));
 	vec3 rim = clamp(mix(vec3(grey), tint.rgb, 1.5), 0.0, 1.0);
 	float across = abs(UV.x * 2.0 - 1.0);

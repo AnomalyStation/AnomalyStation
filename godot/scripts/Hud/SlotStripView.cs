@@ -16,6 +16,7 @@ public partial class SlotStripView : Control
     private string _label;
     private Vector2 _labelAt;
     private float _unit;
+    private int _labelPercent;
     private bool _shown;
 
     public SlotStripView()
@@ -25,11 +26,12 @@ public partial class SlotStripView : Control
     }
 
     /// <summary>The strip this frame: its cells (each drawn as a bar cell), the label and where its middle top stands, at <paramref name="unit"/>.</summary>
-    public void Show(IReadOnlyList<LiveHudView.CellScene> cells, string label, Vector2 labelAt, float unit)
+    public void Show(IReadOnlyList<LiveHudView.CellScene> cells, string label, Vector2 labelAt, float unit, int labelPercent)
     {
         _cells.Clear();
         _cells.AddRange(cells);
         (_label, _labelAt, _unit, _shown) = (label, labelAt, unit, true);
+        _labelPercent = labelPercent;
         QueueRedraw();
     }
 
@@ -46,16 +48,21 @@ public partial class SlotStripView : Control
     {
         if (!_shown)
             return;
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.BodyFont;
         foreach (LiveHudView.CellScene cell in _cells)
-            LiveHudView.DrawCellOn(this, font, cell, _unit, _frame);
+            LiveHudView.DrawCellOn(this, font, cell, _unit, _frame, _labelPercent);
         if (string.IsNullOrEmpty(_label))
             return;
-        int size = Math.Max(1, (int)Math.Round(UiTokens.PromptFont * _unit * UiTokens.HintShare));
-        float width = font.GetStringSize(_label, HorizontalAlignment.Left, -1, size).X;
         int outline = Math.Max(1, (int)Math.Round(2f * _unit));
+        int size = LiveHudView.HeadingFont(font, UiTokens.PromptFont * _unit * UiTokens.HintShare, _labelPercent, Size.Y - _labelAt.Y - outline);
+        float Measure(string value) => font.GetStringSize(value, HorizontalAlignment.Left, -1, size).X;
+        float room = 2 * (Math.Min(_labelAt.X, Size.X - _labelAt.X) - outline);
+        string label = _labelPercent != 100 && Measure(_label) > room ? LiveHud.HintName(_label, room, Measure) : _label;
+        if (string.IsNullOrEmpty(label))
+            return;
+        float width = Measure(label);
         var at = new Vector2(_labelAt.X - width / 2f, _labelAt.Y + font.GetAscent(size));
-        DrawStringOutline(font, at, _label, HorizontalAlignment.Left, -1, size, outline, new Color(0f, 0f, 0f, 0.8f));
-        DrawString(font, at, _label, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(UiTokens.LocalText));
+        DrawStringOutline(font, at, label, HorizontalAlignment.Left, -1, size, outline, new Color(0f, 0f, 0f, 0.8f));
+        DrawString(font, at, label, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(UiTokens.LocalText));
     }
 }

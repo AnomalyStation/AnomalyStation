@@ -27,6 +27,11 @@ public partial class obj_item_storage_fancy : obj_item_storage
         }
     }
 
+    // The port's hook for the lid flip of attack_self: the fancy base does nothing with it.
+    protected virtual async DmTask lid_flipped(mob user)
+    {
+    }
+
     // tg: code/game/objects/items/storage/fancy.dm:41
     public override async DmTask<object> update_icon_state(params object[] __extra)
     {
@@ -56,6 +61,7 @@ public partial class obj_item_storage_fancy : obj_item_storage
             open_status = FANCY_CONTAINER_CLOSED;
 
         update_appearance();
+        await lid_flipped(user);
         object dot = await base.attack_self(user, modifiers, __extra);
         if (Dm.truthy(Dm.length(contents)))
             return dot;
@@ -104,6 +110,27 @@ public partial class obj_item_storage_fancy_donut_box : obj_item_storage_fancy
     {
         await base.PopulateContents();
         update_appearance();
+    }
+
+    /// <summary>DV1084: opens or shuts the lid with the box's panel (<see cref="datum_storage_donut_box"/>).</summary>
+    public void set_lid(bool open)
+    {
+        float status = open ? FANCY_CONTAINER_OPEN : FANCY_CONTAINER_CLOSED;
+        if (open_status == status)
+            return;
+        open_status = status;
+        update_appearance();
+    }
+
+    // DEVIATION(DV1084): for a player on the SS14 faithful preset, tg's use in hand flips the lid, and with it the panel: the lid shut closes the panel, the lid open opens it (a box with something in it)
+    protected override async DmTask lid_flipped(mob user)
+    {
+        if (!ClientSeam.Ss14Faithful(user))
+            return;
+        if (open_status == FANCY_CONTAINER_CLOSED)
+            atom_storage.close_all();
+        else if (Dm.truthy(Dm.length(contents)))
+            await atom_storage.open_storage(user);
     }
 
     // tg: code/game/objects/items/storage/fancy.dm:108

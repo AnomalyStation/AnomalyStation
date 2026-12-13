@@ -282,9 +282,26 @@ public partial class obj_item_radio_headset : obj_item_radio
         return ITEM_INTERACT_SUCCESS;
     }
 
+    // DEVIATION(DV1092): the headset remembers disabled departments even while a key is out.
+    private DmList _disabledDepartments;
+
+    private static bool IsStationDepartment(object channel) => channel is RADIO_CHANNEL_COMMAND or RADIO_CHANNEL_SECURITY
+        or RADIO_CHANNEL_ENGINEERING or RADIO_CHANNEL_SCIENCE or RADIO_CHANNEL_MEDICAL or RADIO_CHANNEL_SUPPLY or RADIO_CHANNEL_SERVICE;
+
     // tg: code/game/objects/items/devices/radio/headset.dm:468
     public override void recalculateChannels()
     {
+        // The base clears the old list before reading the keys. Save only exceptions to the headset default.
+        foreach (object channel in Dm.each(channels))
+        {
+            if (!IsStationDepartment(channel))
+                continue;
+            if (Dm.truthy(channels[channel]))
+                LAZYREMOVE(ref _disabledDepartments, channel);
+            else
+                LAZYOR(ref _disabledDepartments, channel);
+        }
+
         base.recalculateChannels();
         if (keyslot2 is obj_item_encryptionkey key2)
         {
@@ -298,6 +315,13 @@ public partial class obj_item_radio_headset : obj_item_radio
 
             foreach (object ch_name in Dm.each(channels))
                 LAZYSET(ref secure_radio_connections, ch_name, add_radio(this, GLOB.default_radio_channels[ch_name]));
+        }
+
+        // Keep both keys' order and access. Only the station departments they supply start enabled.
+        foreach (object channel in Dm.each(channels))
+        {
+            if (IsStationDepartment(channel))
+                channels[channel] = Dm.not(LAZYFIND(_disabledDepartments, channel));
         }
 
         // Updates radio languages entirely for the mob wearing the headset

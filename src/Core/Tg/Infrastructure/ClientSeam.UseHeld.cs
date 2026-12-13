@@ -14,6 +14,8 @@ public enum HeldUse
     Open,
     /// <summary>tg's click on oneself with the item: eating it, drinking from it.</summary>
     OnSelf,
+    /// <summary>DV1086: put on held clothing with no action in hand, exchanging plain garments if necessary.</summary>
+    Equip,
 }
 
 public static partial class ClientSeam
@@ -27,8 +29,8 @@ public static partial class ClientSeam
     /// <summary>
     /// DV723: the SS14-style use in hand of the active hand's item, decided here by tg's own types and vars at the moment it runs: held food
     /// or an open cup whose own use in hand would do nothing is tg's click on oneself (<see cref="HeldUseOf"/>); a held storage whose use in hand does nothing in tg is tg's Alt-click, which opens it;
-    /// anything else, and an empty hand, is tg's activate-in-hand keybinding. Each goes through the same entry point the client's own click
-    /// or key would, so tg's cooldowns, do-afters and checks all apply.
+    /// SS14 faithful can equip or exchange clothing with no action in hand (DV1086). Everything else, including an empty hand, gets tg's
+    /// activate-in-hand keybinding.
     /// </summary>
     public static void UseHeld(client player)
     {
@@ -36,8 +38,11 @@ public static partial class ClientSeam
         if (!player.dm_connected || player.gc_destroyed != null || player.mob == null)
             return;
         obj_item item = player.mob.get_active_held_item() as obj_item;
-        switch (item == null || QDELETED(item) ? HeldUse.InHand : HeldUseOf(item))
+        switch (item == null || QDELETED(item) ? HeldUse.InHand : HeldUseOf(item, Ss14Faithful(player.mob), player.use_held_equips))
         {
+            case HeldUse.Equip:
+                EquipHeldClothing(player, (obj_item_clothing)item);
+                break;
             case HeldUse.Open:
                 Click(player, item, ClickParams(LEFT_CLICK, false, false, true, ICON_SIZE_PIXELS / 2, ICON_SIZE_PIXELS / 2));
                 break;
@@ -53,16 +58,18 @@ public static partial class ClientSeam
     /// <summary>
     /// DV723: what the SS14-style use in hand does with <paramref name="item"/>. A storage: tg's use in hand where it acts (locked or hidden
     /// contents, quick empty, an empty box's folding, the type's own <c>attack_self</c> or another listener of it), else opening it; a
-    /// non-empty box opens (its <c>attack_self</c> only refuses to fold). Not a storage: food (<c>IS_EDIBLE</c>) and a drink (<see cref="DrinksFrom"/>)
+    /// non-empty box opens (its <c>attack_self</c> only refuses to fold). In SS14 faithful a non-empty fancy box whose only action is the lid flip
+    /// opens too. Not a storage: food (<c>IS_EDIBLE</c>) and a drink (<see cref="DrinksFrom"/>)
     /// that can be drunk from (<c>is_drainable</c>: a closed can or a lidded cup keeps tg's use in hand, which opens it) on oneself, but only where tg's
     /// own use in hand would do nothing for it now: no <c>attack_self</c> of its own below the item base, no other listener of it, no
     /// interface of its own that the base <c>attack_self</c> opens (a crayon's decal menu). An unlit cigarette's own <c>attack_self</c> does
     /// nothing (it only puts a lit one out), so it is eaten; so is an apple's with no worm in it (it only pulls the worm out). A cup (with no lid assembly) is drunk from only once drainable, and then a cup
     /// type's own <c>attack_self</c> has nothing left: each one opens a sealed cup (a can, a corked bottle, an ampoule) and otherwise falls to
     /// the cup base, whose transfer-amount cycle counts as nothing; except where it still acts on an open one (<see cref="ActsOpen"/>).
+    /// In SS14 faithful with <paramref name="equips"/> enabled (DV1086), clothing with a slot and no action of its own can be put on.
     /// Else tg's use in hand.
     /// </summary>
-    public static HeldUse HeldUseOf(obj_item item)
+    public static HeldUse HeldUseOf(obj_item item, bool ss14Faithful = false, bool equips = false)
     {
         if (item.atom_storage is datum_storage storage)
         {
@@ -70,6 +77,9 @@ public static partial class ClientSeam
                 return HeldUse.InHand;
             if (item is obj_item_storage_box)
                 return item.contents.len == 0 ? HeldUse.InHand : HeldUse.Open;
+            // DEVIATION(DV723): a fancy box opens in SS14 faithful unless it can fold or has its own use beyond flipping the lid.
+            if (ss14Faithful && item is obj_item_storage_fancy)
+                return item.contents.len == 0 || OwnUseInHand(item, storage, typeof(obj_item_storage_fancy)) ? HeldUse.InHand : HeldUse.Open;
             return OwnUseInHand(item, storage, typeof(obj_item)) ? HeldUse.InHand : HeldUse.Open;
         }
         obj_item_reagent_containers_cup cup = item as obj_item_reagent_containers_cup;
@@ -78,6 +88,14 @@ public static partial class ClientSeam
         Type floor = cup == null ? typeof(obj_item) : ActsOpen(cup) ? typeof(obj_item_reagent_containers_cup) : null;
         if (consumed && !OwnUseInHand(item, null, floor) && !OwnInterface(item.GetType()))
             return HeldUse.OnSelf;
+        // DEVIATION(DV1086): equip only after storage, consumption and the item's own in-hand actions have had priority.
+        if (ss14Faithful && equips && item is obj_item_clothing && Dm.truthy(item.slot_flags))
+        {
+            // The shoe base only fastens shoes. Slip-ons skip it, but a subtype's own action still wins (_shoes.dm:292).
+            Type equipBase = item is obj_item_clothing_shoes { fastening_type: SHOES_SLIPON } ? typeof(obj_item_clothing_shoes) : typeof(obj_item);
+            if (!OwnUseInHand(item, null, equipBase) && !OwnInterface(item.GetType()))
+                return HeldUse.Equip;
+        }
         return HeldUse.InHand;
     }
 

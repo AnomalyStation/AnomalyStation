@@ -610,11 +610,12 @@ public static class ChunkPlanner
                 return true;
             }
             // The root's pixel offset is a ground offset (east = +x, north = -z in the renderer), kept inside the tile; the picture does not carry it.
-            // A thing that shares its tile with a table stands on the table top, as tg draws it. An item is drawn at the item scale (D121); its offset
+            // A thing that shares its tile with a table stands on the table top, as tg draws it. Potted plants keep tile scale (D121). An item's offset
             // is where tg put it on the tile, not scaled (D329: the place a hand put it on a table is where it lies).
             float lift = probe.IsTable != null && PropKinds.StandsOnTable(e.TypePath) && probe.IsTable(e.X, e.Y, e.Z) ? WorldGeometry.TableTop : 0f;
             bool item = PropKinds.IsItem(e.TypePath);
-            PlacedKind standing = item ? PlacedKind.Item : lift > 0f || PropKinds.RestsOnFloor(e.TypePath) ? PlacedKind.Resting : PlacedKind.Billboard;
+            PlacedKind standing = PropKinds.IsPottedPlant(e.TypePath) ? PlacedKind.Resting
+                : item ? PlacedKind.Item : lift > 0f || PropKinds.RestsOnFloor(e.TypePath) ? PlacedKind.Resting : PlacedKind.Billboard;
             // A cobweb hangs under the ceiling: in a room open to the levels above (open space over its tile) it goes up with the ceiling.
             if (probe.OverOpenSpace != null && PropKinds.Is(e.TypePath, CobwebType))
                 for (int up = e.Z + 1; probe.OverOpenSpace(e.X, e.Y, up); up++)

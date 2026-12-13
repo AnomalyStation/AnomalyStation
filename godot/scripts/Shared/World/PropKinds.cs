@@ -160,10 +160,14 @@ public static class PropKinds
     public static bool IsGrille(string path) => Is(path, "/obj/structure/grille");
 
     /// <summary>
-    /// A thing a hand can hold (D121, the owner: <c>/obj/item</c>): drawn at <see cref="WorldScale.ItemScale"/> of the tile scale, its picture's bottom on its support. A wall-mounted
-    /// item (an intercom) is a decal first and never reaches the item rule.
+    /// A thing a hand can hold (D121, <c>/obj/item</c>). A wall-mounted item (an intercom) is a decal first and never reaches the item rule.
     /// </summary>
     public static bool IsItem(string path) => Is(path, "/obj/item");
+
+    /// <summary>Potted plants keep their tile-sized sprite even though tg lets a player pick them up.</summary>
+    public static bool IsPottedPlant(string path) => Is(path, "/obj/item/kirbyplants");
+
+    public static float ItemPictureScale(string path) => IsPottedPlant(path) ? 1f : WorldScale.ItemScale;
 
     /// <summary>D323, D365: the items drawn by their 3D model (the codex gigas, an open laptop); every other item lying about is a billboard (D104).</summary>
     public static bool ItemHasModel(string path) => Is(path, "/obj/item/book/codex_gigas") || Is(path, "/obj/item/modular_computer/laptop");

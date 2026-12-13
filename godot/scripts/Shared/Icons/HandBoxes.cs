@@ -24,13 +24,16 @@ public static class HandBoxes
         (int Left, int Right)? rightLetter = resource.EndsWith("_operative.dmi", StringComparison.Ordinal) ? null
             : resource.EndsWith("_trasenknox.dmi", StringComparison.Ordinal) ? (4, 11) : (4, 8);
         (int Left, int Right)? leftLetter = rightLetter is var (l, r) ? (Size - 1 - r, Size - 1 - l) : null;
+        // DEVIATION(DV212): Graphite Ember's active corner runs above the letter. Flip back only the glyph rows so the highlight stays intact.
+        (int Top, int Bottom)? activeLetterRows = resource == HudArt.GraphiteEmberSheet ? (4, 10) : null;
         MirrorState(sheet, pixels, "hand_l", leftLetter, (8, 24));
-        MirrorState(sheet, pixels, "lhandactive", leftLetter, (8, 24));
+        MirrorState(sheet, pixels, "lhandactive", leftLetter, (8, 24), activeLetterRows);
         MirrorState(sheet, pixels, "hand_r", rightLetter, (7, 23));
-        MirrorState(sheet, pixels, "rhandactive", rightLetter, (7, 23));
+        MirrorState(sheet, pixels, "rhandactive", rightLetter, (7, 23), activeLetterRows);
     }
 
-    private static void MirrorState(IconSheet sheet, Raster pixels, string name, (int Left, int Right)? letter, (int Left, int Right)? hand)
+    private static void MirrorState(IconSheet sheet, Raster pixels, string name, (int Left, int Right)? letter, (int Left, int Right)? hand,
+        (int Top, int Bottom)? letterRows = null)
     {
         IconState state = sheet.Find(name);
         if (state == null)
@@ -41,7 +44,10 @@ public static class HandBoxes
                 continue;
             Flip(pixels, x, x + Size - 1, y, y + Size - 1);
             if (letter is var (left, right))
-                Flip(pixels, x + Size - 1 - right, x + Size - 1 - left, y, y + 12); // the mirrored letter's columns, flipped back where they now stand
+            {
+                (int top, int bottom) = letterRows ?? (0, 12);
+                Flip(pixels, x + Size - 1 - right, x + Size - 1 - left, y + top, y + bottom);
+            }
             if (hand is var (handLeft, handRight))
                 TurnHandUp(pixels, x, y, handLeft, handRight, letter);
         }

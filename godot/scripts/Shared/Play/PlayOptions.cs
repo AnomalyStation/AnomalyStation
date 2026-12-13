@@ -5,6 +5,9 @@ using Anomaly.Client.Shared.World;
 
 namespace Anomaly.Client.Shared;
 
+// DEVIATION(DV1112): one client preference for ordinary interface text, independent of sizing.
+public enum UiTypeface : byte { Sans, Pixel, Original }
+
 // Owner: M2 P8 (client play). Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
 
 /// <summary>What a key or a mouse button can be bound to (D53, D70: every key is remappable).</summary>
@@ -14,6 +17,14 @@ public enum RadioSpeech : byte
     All,
     Departmental,
     Off,
+}
+
+/// <summary>DV1105. Bodies are pictures with a targetable body map.</summary>
+public enum TargetScope : byte
+{
+    Off,
+    Bodies,
+    All,
 }
 
 public enum PlayAction : ushort // D430: tg's keybinding datums are actions past the named ones (TgKeybindings.FirstAction)
@@ -156,9 +167,7 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     Inventory,
 
     /// <summary>
-    /// ui-overhaul.md section 10 (DV693, protocol version 100's HotbarPress): the ten hotbar cells [1 to 9 and 0, the number row and the keypad]: 1 to 7
-    /// the belt, 8 and 9 the pockets, 0 (Hotbar10) the ID slot. A press is sent to the server, which decides what it does (tg has no such keys). Live
-    /// only with the belt hotbar's server (<see cref="KeyBindings.SlotKeysLive"/>); they share their keys with the slot keys.
+    /// DEVIATION(DV693): historical binding IDs for file migration. Direct cells are never live.
     /// </summary>
     Hotbar1,
     Hotbar2,
@@ -175,7 +184,6 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     /// ui-overhaul.md section 10 (DV693): the bottom bar's slot keys, in tg's order left to right (__DEFINES/hud.dm ui_sstore1 to ui_storage2) [1 to 6,
     /// the number row and the keypad]: suit storage, the ID, the belt, the back, the left and the right pocket. A press is tg's click on that slot
     /// with the active hand; with an empty hand a slot that holds a storage is held for the scroll strip (<see cref="SlotKeys"/>) (tg has no such keys).
-    /// Live only with the slot keys' server (<see cref="KeyBindings.SlotKeysLive"/>).
     /// </summary>
     SlotSuitStorage,
     SlotId,
@@ -185,8 +193,7 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     SlotRightPocket,
 
     /// <summary>
-    /// Shift and the number keys click the shown item action buttons at the top left, in reading order [Shift+1 to Shift+9; the plain number keys
-    /// are the hotbar's or the bottom slots', ui-overhaul.md section 10] (tg has no such keys).
+    /// The number keys click the shown item action buttons in reading order (Shift+1 to Shift+9, or 1 to 9 in SS14 faithful).
     /// </summary>
     ActionButton1,
     ActionButton2,
@@ -206,7 +213,7 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
 
     /// <summary>
     /// D325, DV422 (the owner, 2026-11-13): tg's <c>/datum/keybinding/movement/zlevel_upwards</c> [Space]: <c>mob.up()</c> for a ghost, the AI, a
-    /// flyer, a jetpack without gravity, one on a ladder; for any other mob the server takes it as tg's hold throw mode.
+    /// flyer, a jetpack without gravity, one on a ladder. Otherwise it holds throw mode except in SS14 faithful (DV1091).
     /// </summary>
     MoveUpLevel,
 
@@ -303,6 +310,12 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
 
     /// <summary>tg's skin button "Toggle Stat Panel" (its toggle_stat_panel verb, which docks the stat panel or takes it out) [F7].</summary>
     StatPanel,
+
+    /// <summary>DV871 (SS14's FocusConsoleChatWindow) [/ in SS14 faithful; unbound elsewhere]: opens the say bar with a / typed, a line that runs as a console command when sent, as in SS14's console channel.</summary>
+    ChatCommand,
+
+    /// <summary>[Ctrl+T] Advance the chat window's channel in any preset.</summary>
+    CycleChannel,
 
     /// <summary>
     /// ui-overhaul.md section 20 (package 6a): the anatomical focus, held [V; SS14's faithful preset gives V to the backpack, which leaves this unbound there]:
@@ -430,6 +443,7 @@ public sealed class KeyBindings
         b.Set(PlayAction.Pray, "P");
         b.Set(PlayAction.EmoteWheel, "Y");
         b.Set(PlayAction.ChatWindow, "Shift_T");
+        b.Set(PlayAction.CycleChannel, "Ctrl_T");
         b.Set(PlayAction.CraftingMenu, "G");
         b.Set(PlayAction.LanguageMenu, "L");
         b.Set(PlayAction.Navigate, "M");
@@ -488,9 +502,9 @@ public sealed class KeyBindings
     /// <summary>
     /// DEVIATION(DV871): the SS14 faithful preset: the keys of Space Station 14's (Wizden's) default keybindings, audited against its
     /// source, for every action the game has. WASD only for moving, H stops pulling, Shift+F, Shift+G and Shift+H the first pocket, the second pocket and suit
-    /// storage, V and Shift+V open the backpack and the belt, F11 is fullscreen, T and . open Say, / also opens the console, and the number row 1 to 9 (not the
-    /// keypad, nor 0) uses the ability on that position of the row showing (DEVIATION(DV792): the row is a page of nine); Shift+1 and Shift+2 turn the page back
-    /// and on. There is no belt hotbar on the number row. A deliberate difference from SS14: no direct keys for positions 10 to 20, so the numbers stay the same as the pages
+    /// storage, V and Shift+V open the backpack and the belt, F11 is fullscreen, T and . open Say, / starts a chat command (a line typed after it runs in the console), the dev menu is on Ctrl+\, and the number row 1 to 9 (not the
+    /// keypad, nor 0) uses the ability on that position of the row showing (DEVIATION(DV792): the row is a page of nine). The pager and rebindable page keys
+    /// turn the row. There are no direct keys for ability positions 10 to 20, so the numbers stay the same as the pages
     /// change. F1, U and F10 reach the escape menu's admin ticket, Character entry and the menu itself. SS14's actions with no counterpart in the game (reverse hand swap, screenshots, orbit) are not here.
     /// </summary>
     public static KeyBindings Ss14()
@@ -513,13 +527,16 @@ public sealed class KeyBindings
         b.Claim(PlayAction.CharacterMenu, "U"); // SS14's OpenCharacterMenu; the dev flashlight loses U
         b.Claim(PlayAction.EscapeMenu, "F10"); // SS14's ShowEscapeMenu; Settings loses F10 (SS14 has no separate options key), Esc still works
         b.Claim(PlayAction.Say, "T", "Period");
-        b.Set(PlayAction.Console, "Quoteleft", "Slash");
-        for (int slot = 1; slot <= 10; slot++)
-            b.Set(PlayAction.Hotbar1 + (byte)(slot - 1));
+        b.Set(PlayAction.Console, "Quoteleft");
+        b.Claim(PlayAction.ChatCommand, "Slash"); // SS14's FocusConsoleChatWindow; the console keeps the backquote
+        b.Claim(PlayAction.DevMenu, "Ctrl_Backslash"); // SS14's \ is FocusDeadChatWindow, which the game has no use for; the dev menu keeps a key with a modifier
+        // DEVIATION(DV1097): retain shifted chords to prevent fallback to a plain ability. Equipment uses the keypad.
         for (int n = 1; n <= 9; n++)
+        {
             b.Claim(PlayAction.ActionButton1 + (byte)(n - 1), "Key" + n);
-        b.Claim(PlayAction.PreviousAbilityPage, "Shift_Key1");
-        b.Claim(PlayAction.NextAbilityPage, "Shift_Key2");
+            b.Claim(PlayAction.Hotbar1 + (byte)(n - 1), "Shift_Key" + n);
+        }
+        b.Unbind(PlayAction.Hotbar10); // 0 stays free in SS14 faithful
         b.Unbind(PlayAction.QuickTransfer); // the port's own Tab-inventory shortcut shared Ctrl+click with SS14's pull; SS14 has no such key
         return b;
     }
@@ -599,7 +616,7 @@ public sealed class KeyBindings
     /// <summary>
     /// Slice 4B-2: whether two actions may hold the same key, since they act in different places: <see cref="PlayAction.Pull"/> (tg's Ctrl-click on
     /// the world and the HUD) and <see cref="PlayAction.QuickTransfer"/> (on an item of the Tab inventory only); ui-overhaul.md section 10: a hotbar key and a
-    /// slot key, of which only the server's mode is live (<see cref="SlotKeysLive"/>). Every other key serves one action.
+    /// slot key may share a saved binding for migration. Only the slot key is live.
     /// </summary>
     public static bool SharesKeys(PlayAction a, PlayAction b) => (a, b) is (PlayAction.Pull, PlayAction.QuickTransfer) or (PlayAction.QuickTransfer, PlayAction.Pull)
         || IsHotbarKey(a) && SlotKeys.CellOf(b) > 0 || SlotKeys.CellOf(a) > 0 && IsHotbarKey(b)
@@ -608,25 +625,13 @@ public sealed class KeyBindings
     // one of the belt hotbar's ten keys
     private static bool IsHotbarKey(PlayAction action) => action is >= PlayAction.Hotbar1 and <= PlayAction.Hotbar10;
 
-    /// <summary>
-    /// ui-overhaul.md section 10: the server runs the slot keys (the Hotbar message's flag, <see cref="HotbarModel.SlotKeys"/>): a press finds the slot keys'
-    /// actions, never the hotbar's; without it (the belt hotbar's server) the other way round (<see cref="MatchPress"/>, <see cref="LiveActionOf"/>).
-    /// Set by the game each frame; not saved. True until then: the slot keys are the default mode.
-    /// </summary>
-    public bool SlotKeysLive { get; set; } = true;
+    /// <summary>DEVIATION(DV693): tolerate an old mode assignment without changing live keys.</summary>
+    public bool SlotKeysLive { get => true; set { } }
 
-    // an action a press may find now: not the other mode's inventory keys
-    private bool Live(PlayAction action) => SlotKeysLive ? !IsHotbarKey(action) : SlotKeys.CellOf(action) == 0;
+    public bool Listed(PlayAction action, bool bothModes) => !IsHotbarKey(action);
 
     /// <summary>
-    /// Whether the keys page lists <paramref name="action"/>: every action once, but the inventory keys of the mode the server is not running
-    /// (<see cref="SlotKeysLive"/>: the belt hotbar's ten, or the slot keys' six), which do nothing now, unless <paramref name="bothModes"/>. They stay
-    /// bound and reachable by that switch, and by the mode changing.
-    /// </summary>
-    public bool Listed(PlayAction action, bool bothModes) => bothModes || Live(action);
-
-    /// <summary>
-    /// The first live action (<see cref="SlotKeysLive"/>) <paramref name="key"/> is bound to, or null. DV918: the blob keys (<see cref="IsBlob"/>) only
+    /// The first live action <paramref name="key"/> is bound to, or null. DV918: the blob keys (<see cref="IsBlob"/>) only
     /// for the <paramref name="overmind"/>, and then before any other action on the same key; for any other mob they are not there.
     /// </summary>
     public PlayAction? LiveActionOf(string key, bool overmind = false)
@@ -634,7 +639,7 @@ public sealed class KeyBindings
         PlayAction? other = null;
         foreach (PlayAction action in KeyBindings.AllActions)
         {
-            if (!Live(action) || !_keys[action].Contains(key))
+            if (IsHotbarKey(action) || !_keys[action].Contains(key))
                 continue;
             if (IsBlob(action) == overmind)
                 return action;
@@ -649,7 +654,7 @@ public sealed class KeyBindings
     {
         foreach (PlayAction other in KeyBindings.AllActions)
         {
-            if (other != action && !SharesKeys(action, other) && _keys[other].Contains(key))
+            if (other != action && (IsHotbarKey(action) || !IsHotbarKey(other)) && !SharesKeys(action, other) && _keys[other].Contains(key))
                 return false;
         }
         return true;
@@ -746,19 +751,34 @@ public sealed class KeyBindings
     /// </summary>
     public (PlayAction? Action, bool Shift, bool Ctrl) MatchPress(string key, bool shift, bool ctrl = false, bool alt = false, bool overmind = false)
     {
+        // DV1097: a shifted belt shortcut on a slot key server must not fire the plain key's ability.
+        // Still try every live chord, including shared slot and overmind bindings.
+        bool skippedBelt = false;
+        PlayAction? TryChord(bool s, bool c, bool a = false)
+        {
+            string name = NameOf(key, s, c, a);
+            PlayAction? live = LiveActionOf(name, overmind);
+            if (s && live == null && ActionOf(name) is PlayAction bound && IsHotbarKey(bound))
+                skippedBelt = true;
+            return live;
+        }
+
         (bool Shift, bool Ctrl)[] tries = shift && ctrl ? new[] { (true, true), (false, true), (true, false), (false, false) } : new[] { (shift, ctrl), (false, false) };
         if (alt && key != "Alt")
         {
             foreach ((bool s, bool c) in tries)
             {
-                if (LiveActionOf(NameOf(key, s, c, alt: true), overmind) is PlayAction action)
+                if (TryChord(s, c, true) is PlayAction action)
                     return (action, s && key != "Shift", c && key != "Ctrl");
             }
         }
         foreach ((bool s, bool c) in tries)
         {
-            if (LiveActionOf(NameOf(key, s, c), overmind) is PlayAction action)
-                return (action, s && key != "Shift", c && key != "Ctrl");
+            if (TryChord(s, c) is not PlayAction action)
+                continue;
+            if (skippedBelt && !s && !c && action is >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9)
+                return (null, false, false);
+            return (action, s && key != "Shift", c && key != "Ctrl");
         }
         return (null, false, false);
     }
@@ -926,7 +946,9 @@ public sealed class KeyBindings
         PlayAction.SlotRightPocket => "Slot: right pocket",
         >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9 => "Action button " + (action - PlayAction.ActionButton1 + 1),
         PlayAction.ChatWindow => "Chat window",
+        PlayAction.CycleChannel => "Cycle chat channel",
         PlayAction.Console => "Dev console",
+        PlayAction.ChatCommand => "Chat command",
         PlayAction.Options => "Settings",
         PlayAction.AdminHelp => "Admin help (create an admin ticket)",
         PlayAction.CharacterMenu => "Character menu",
@@ -944,7 +966,7 @@ public sealed class KeyBindings
         PlayAction.Flashlight => "Dev flashlight",
         PlayAction.PushToTalk => "Push to talk (speech to text)",
         PlayAction.PushToTalkTyping => "Push to talk while typing in the chat",
-        PlayAction.MoveUpLevel => "Up a level (flying; else throw mode while held)",
+        PlayAction.MoveUpLevel => "Up a level (otherwise hold throw except in SS14 faithful)",
         PlayAction.MoveDownLevel => "Down a level (flying)",
         PlayAction.Pull => "Pull what the crosshair points at",
         PlayAction.Scoreboard => "Scoreboard (deathmatch, while held)",
@@ -996,29 +1018,63 @@ public sealed class KeyBindings
 /// </summary>
 public sealed class PlayOptions
 {
+    public PlayOptions() => Sizes = new HudSizes(ResetAdvancedSizes);
+
+    /// <summary>DV1098: the player's size adjustments, independent of the selected layout and key preset.</summary>
+    public HudSizes Sizes { get; }
+
+    private const int DefaultMinimapSize = 100, DefaultChatScale = 50, DefaultChatLinesScale = 40;
+    internal const int DefaultBarScale = 125, DefaultActionsScale = 140;
+    internal bool HasDefaultSizeBases => UiScalePercent == DefaultUiScale && BarScalePercent == DefaultBarScale
+        && ActionsScalePercent == DefaultActionsScale && MinimapSizePercent == DefaultMinimapSize
+        && ChatScalePercent == DefaultChatScale && ChatLinesScalePercent == DefaultChatLinesScale && Hud.ChatText == HudOptions.DefaultChatText;
+
+    // Reset the inputs to the five size controls. Leave zoom, labels, window placements and visibility alone.
+    private void ResetAdvancedSizes()
+    {
+        UiScalePercent = DefaultUiScale;
+        BarScalePercent = DefaultBarScale;
+        ActionsScalePercent = DefaultActionsScale;
+        MinimapSizePercent = DefaultMinimapSize;
+        ChatScalePercent = DefaultChatScale;
+        ChatLinesScalePercent = DefaultChatLinesScale;
+        Hud.ChatText = HudOptions.DefaultChatText;
+    }
+
     /// <summary>The camera bobs while walking (D70: off switch).</summary>
     public bool HeadBob { get; set; } = true;
 
-    /// <summary>D315: the minimap of the own level (tg's minimap picture), on by default; Settings > View turns it off.</summary>
+    /// <summary>D315: the minimap of the own level (tg's minimap picture), on by default. Settings > HUD turns it off.</summary>
     public bool Minimap { get; set; } = true;
 
-    /// <summary>D315: the minimap's zoom, screen pixels a tile in per cent (100 to 800; the mouse wheel over it in cursor mode).</summary>
+    /// <summary>D315: the minimap's zoom, local pixels per tile in per cent (100 to 800, the mouse wheel over it in cursor mode).</summary>
     public int MinimapZoomPercent { get; set; } = 200;
 
-    /// <summary>D315: the minimap's size, per cent of its 200 x 200 pixels on a 1080-line screen (50 to 300; Settings > View; 200 by default, the owner).</summary>
-    public int MinimapSizePercent { get; set; } = 100;
+    /// <summary>D315: the floating minimap's size before HUD scaling, 50 to 300 per cent of <see cref="MinimapLayout.BaseSide"/>.</summary>
+    public int MinimapSizePercent { get; set; } = DefaultMinimapSize;
 
-    /// <summary>The minimap's area codes and hover text, per cent of their size (50 to 400; Settings > Interface): in a small window they shrink with the panel (a player's report, 2026-11-14).</summary>
+    /// <summary>The minimap's area codes and hover text, per cent of their size (50 to 400; Settings > Sizes): in a small window they shrink with the panel (a player's report, 2026-11-14).</summary>
     public int MinimapTextPercent { get; set; } = 100;
 
     /// <summary>D138: the FPS and the connection's numbers at the top right (F4, the dev menu's View tab); on by default (the owner, 2026-10-18).</summary>
     public bool ShowStats { get; set; } = true;
+
+    /// <summary>Whether the version line ("Anomaly Station, Development Build" and the build stamp) shows over the game's top right corner. The build is also in the window title and the log.</summary>
+    public bool ShowVersionLine { get; set; } = true;
 
     /// <summary>The floor or wall tile under the crosshair is outlined (the owner, 2026-10-09: off by default).</summary>
     public bool HighlightTile { get; set; }
 
     /// <summary>The thing under the crosshair is outlined (the owner, 2026-10-13: off by default, as for tiles).</summary>
     public bool HighlightThing { get; set; }
+
+    // DV1105: the former combined switch is a fallback for either absent choice, in either file order.
+    private TargetScope _legacyTarget;
+    private TargetScope? _targetHologram, _targetOutline;
+    public TargetScope TargetHologram { get => _targetHologram ?? _legacyTarget; set => _targetHologram = value; }
+    public TargetScope TargetOutline { get => _targetOutline ?? _legacyTarget; set => _targetOutline = value; }
+    private bool? _targetPartName;
+    public bool TargetPartName { get => _targetPartName ?? false; set => _targetPartName = value; }
 
     /// <summary>The port status overlay: a ball over every thing coloured by how much of it is ported, and the window of its procs (the owner, 2026-10-28: off by default).</summary>
     public bool PortStatus { get; set; }
@@ -1088,10 +1144,10 @@ public sealed class PlayOptions
     /// bottom bar (hands and hotbar), the top-left action buttons, the bottom-right vitals stack and buttons, the status effect chips and the tooltip beside the
     /// crosshair (<see cref="HudMetricsAt"/>).
     /// </summary>
-    public int BarScalePercent { get; set; } = 125;
+    public int BarScalePercent { get; set; } = DefaultBarScale;
 
     /// <inheritdoc cref="BarScalePercent"/>
-    public int ActionsScalePercent { get; set; } = 140;
+    public int ActionsScalePercent { get; set; } = DefaultActionsScale;
 
     /// <inheritdoc cref="BarScalePercent"/>
     public int VitalsScalePercent { get; set; } = 70;
@@ -1111,9 +1167,10 @@ public sealed class PlayOptions
     /// <summary>The range of the HUD elements' own scales (<see cref="BarScalePercent"/> and the others).</summary>
     public const int MinPartScale = 50, MaxPartScale = 200;
 
-    /// <summary>The HUD's screen of <paramref name="width"/> x <paramref name="height"/> pixels at <see cref="UiScale"/> with the HUD elements' own scales.</summary>
-    public HudMetrics HudMetricsAt(float width, float height) => new(width, height, UiScale)
+    /// <summary>Includes the overall adjustment once in <see cref="HudMetrics.Scale"/>. Each part then applies its own adjustment.</summary>
+    public HudMetrics HudMetricsAt(float width, float height) => new(width, height, UiScale * (Sizes.Overall / 100f))
     {
+        Sizes = Sizes,
         BarScale = Part(BarScalePercent),
         ActionsScale = Part(ActionsScalePercent),
         VitalsScale = Part(VitalsScalePercent),
@@ -1122,7 +1179,8 @@ public sealed class PlayOptions
         TipScale = Part(TipScalePercent),
         PromptLines = Hints == HintMode.All ? KeyChips.MaxAllLines : KeyChips.MaxPromptLines, // DV760
         StatsScale = Part(StatsScalePercent),
-        BeltHotbar = !Bindings.SlotKeysLive, // ui-overhaul.md section 10: the server's mode, as the game set it this frame
+        BeltHotbar = false,
+        Inventory = Hud.RowFor(false),
     };
 
     private static float Part(int percent) => Math.Clamp(percent, MinPartScale, MaxPartScale) / 100f;
@@ -1134,13 +1192,13 @@ public sealed class PlayOptions
     public int WindowScalePercent { get; set; } = 85;
 
     /// <summary>The owner (2026-11-06): the chat window's own scale, apart from <see cref="WindowScalePercent"/> (<see cref="ChatWindowScaleFor"/>), the same range.</summary>
-    public int ChatScalePercent { get; set; } = 50;
+    public int ChatScalePercent { get; set; } = DefaultChatScale;
 
     /// <summary>
     /// The owner (2026-11-19): the size of the chat lines drawn over the view while the chat window is closed (Hud/ChatLines.cs), a share of the
     /// HUD's text size, apart from the chat window's <see cref="ChatScalePercent"/>, 25 to 200.
     /// </summary>
-    public int ChatLinesScalePercent { get; set; } = 40;
+    public int ChatLinesScalePercent { get; set; } = DefaultChatLinesScale;
 
     /// <summary>The range of <see cref="ChatLinesScalePercent"/>.</summary>
     public const int MinChatLinesScale = 25, MaxChatLinesScale = 200;
@@ -1166,6 +1224,26 @@ public sealed class PlayOptions
 
     /// <summary><see cref="ChatOpacityPercent"/> as a factor.</summary>
     public float ChatOpacity => Math.Clamp(ChatOpacityPercent, 0, 100) / 100f;
+
+    /// <summary>Use the compact header and channel list in place of the chat window's title and action row.</summary>
+    public bool CompactChat { get; set; } = true;
+
+    /// <summary>Show the channel button in either chat layout. Otherwise the input names the channel.</summary>
+    public bool ChatChannelButton { get; set; } = true;
+
+    private const string SkippedDepartments = "chat_skip_departments.";
+    private readonly SortedDictionary<string, ChatDepartments> _chatDepartments = new(StringComparer.Ordinal);
+
+    /// <summary>Local to the connection name across characters, control presets and headset changes.</summary>
+    public ChatDepartments ChatDepartmentsFor(string playerName)
+    {
+        // A fixed-length key keeps names and options-file delimiters out of the settings.
+        string canonical = ReconnectTokens.KeyOf("", playerName);
+        string key = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(canonical)));
+        if (!_chatDepartments.TryGetValue(key, out ChatDepartments departments))
+            _chatDepartments.Add(key, departments = new ChatDepartments());
+        return departments;
+    }
 
     private bool _chatOpacityRead; // a chat_opacity line was read: the file's window_opacity is not taken for it
 
@@ -1268,6 +1346,8 @@ public sealed class PlayOptions
 
     /// <summary>D298: the bloom's strength, 0 to 300 per cent of the scene's own.</summary>
     public int BloomPercent { get; set; } = 50;
+    public bool AiWallCrossing { get; set; }
+    public bool AiBinaryMesons { get; set; }
 
     /// <summary>D298: the bloom's threshold in per cent of full white (<see cref="PostLook.BloomThresholds"/>).</summary>
     public int BloomThresholdPercent { get; set; } = 130;
@@ -1277,6 +1357,9 @@ public sealed class PlayOptions
 
     /// <summary>D298: the edge outlines' strength, 0 to 100 per cent.</summary>
     public int OutlinePercent { get; set; } = 40;
+
+    // DEVIATION(DV1096): the original inventory setting also covers world actions. The wheel is the default in every preset.
+    public bool InventoryList { get; set; }
 
     /// <summary>The owner (2026-10-30): how opaque the radial menus' backgrounds and buttons are, 10 to 100 per cent; 85 by default. Their text and icons stay solid.</summary>
     public int RadialOpacityPercent { get; set; } = 85;
@@ -1290,6 +1373,8 @@ public sealed class PlayOptions
 
     /// <summary><see cref="RadialScalePercent"/> as a factor, kept from 0.5 to 2.</summary>
     public float RadialScale => Math.Clamp(RadialScalePercent, 50, 200) / 100f;
+
+    public float ListScale => RadialScale * (Sizes.Overall / 100f);
 
     /// <summary>DV760: the mode the hints start in, one constant: Classic, upstream's hints, until a player picks another.</summary>
     public const HintMode DefaultHintMode = HintMode.Classic;
@@ -1377,6 +1462,18 @@ public sealed class PlayOptions
     /// <summary>DV723: the verb path of the server's SS14-style alt use in hand (the core's <c>ClientSeam.AltUseHeldVerb</c>; a test keeps the two equal).</summary>
     public const string AltUseHeldVerb = "/mob/proc/alt_use_held";
 
+    /// <summary>DV1083: the verbs that turn the server's tool click fallback on and off for this player (the core's <c>ClientSeam.ToolClickFallbackOnVerb</c> and <c>ToolClickFallbackOffVerb</c>; a test keeps the pairs equal).</summary>
+    public const string ToolClickFallbackOnVerb = "/mob/proc/tool_click_fallback_on", ToolClickFallbackOffVerb = "/mob/proc/tool_click_fallback_off";
+
+    /// <summary>DV1086: the verbs that set the server's use-in-hand equip rule for this player.</summary>
+    public const string UseHeldEquipsOnVerb = "/mob/proc/use_held_equips_on", UseHeldEquipsOffVerb = "/mob/proc/use_held_equips_off";
+
+    /// <summary>DV1086: use in hand can quick equip clothing in SS14 faithful while the fill-in is enabled.</summary>
+    public bool UseHeldEquips => ControlPreset == ControlPreset.Ss14 && UseInHandOnSelf;
+
+    /// <summary>DV1083–1085, DV1091: the per-player SS14 faithful rules for tools, boxes and the level key.</summary>
+    public bool ToolClickFallback => ControlPreset == ControlPreset.Ss14;
+
     /// <summary>DV720: the preset in use; <see cref="Bindings"/> is its layout, with the player's own changes.</summary>
     public ControlPreset ControlPreset { get; private set; }
 
@@ -1400,8 +1497,7 @@ public sealed class PlayOptions
             _walkHold = preset != ControlPreset.Default;
     }
 
-    // DV720: each preset's layout: the default one is the file's bind.* lines, as before the presets; Classic TG's its classic_tg_bind.* lines,
-    // made from its stock keys the first time it is chosen
+    // DV720, DV871: each preset starts with its own stock keys. The file holds the changes to each layout separately.
     private KeyBindings _defaultKeys = KeyBindings.Defaults(), _classicKeys, _ss14Keys;
 
     /// <summary>DV723, DV724: whether a preset turns its fill-ins on.</summary>
@@ -1446,6 +1542,7 @@ public sealed class PlayOptions
 
     /// <summary>DV740: the interface theme; Classic (the default) changes nothing.</summary>
     public UiTheme Theme { get; set; }
+    public UiTypeface Typeface { get; set; }
 
     /// <summary>The key bindings.</summary>
     public KeyBindings Bindings
@@ -1553,6 +1650,34 @@ public sealed class PlayOptions
     public float ChatWindowScaleFor(float screenHeight)
         => screenHeight / 540f * Math.Clamp(ChatScalePercent, MinWindowScale, MaxWindowScale) / 100f;
 
+    /// <summary>Final log font size for docked chat, the floating window or the lines over the view.</summary>
+    public float ChatTextPixels(float screenHeight, bool docked, bool window = false)
+    {
+        float factor = Sizes.Overall / 100f * (Sizes.Chat / 100f);
+        if (Sizes.Legacy)
+        {
+            // ChatWindow uses a 13 px log font. ChatLines draws 15 px at the capped HUD text scale.
+            if (docked)
+                return Hud.DockedChatScale(1f, screenHeight, UiScale) * factor;
+            if (window)
+                return 13f * ChatWindowScaleFor(screenHeight) * factor;
+            return 15f * new HudMetrics(0, screenHeight, UiScale).TextScale * ChatLinesScale * factor;
+        }
+
+        // Keep each advanced control relative to its old default, including the floating window's independence from UiScale.
+        float hud = UiScale / (DefaultUiScale / 100f);
+        float advanced = docked ? hud * (Hud.ChatText / (float)HudOptions.DefaultChatText)
+            : window ? Math.Clamp(ChatScalePercent, MinWindowScale, MaxWindowScale) / (float)DefaultChatScale
+            : hud * (ChatLinesScale / (DefaultChatLinesScale / 100f));
+        // Lift the small-screen baseline before applying adjustments. A player's deliberate
+        // reduction can still go below 14 px, down to the existing readability floor.
+        float basis = 18f * (screenHeight / HudMetrics.TextReferenceHeight);
+        if (Sizes.Calibrated)
+            basis = Math.Max(basis, Math.Min(14f, 14f * screenHeight / 720f));
+        float pixels = basis * factor * advanced;
+        return Math.Max(11f, MathF.Round(pixels, MidpointRounding.AwayFromZero));
+    }
+
     /// <summary>The dev windows' scale as a factor of their M1 size.</summary>
     public float DevUiScale => Math.Clamp(DevUiScalePercent, 50, 400) / 100f;
 
@@ -1560,13 +1685,13 @@ public sealed class PlayOptions
     public const float MaxFov = 110f;
 
     /// <summary>
-    /// The options file's version (<c>options_version</c>): 12 since the anatomical focus took V (<see cref="UpgradeTo12"/>), 11 since Classic TG's admin keys moved, 10 since D430's tg keybinding datums, 9 since DV918's blob keys, 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
+    /// The options file's version (<c>options_version</c>): 13 for HUD size migration (DV1098), 12 since the anatomical focus took V (<see cref="UpgradeTo12"/>), 11 since Classic TG's admin keys moved, 10 since D430's tg keybinding datums, 9 since DV918's blob keys, 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
     /// minimap size, 3 since D157, 2 since D137). A file without it (or older) that still has a default that was changed since gets the new one: the
     /// eye height of D120 (1.2 m) or D137 (1.5 m) becomes D157's 1.3 m, the dev menu on F8 moves to the | key, the minimap's first size (100 per cent)
     /// becomes 200, quick equip on E moves to R and the action buttons on the plain digits to Shift and the digits (<see cref="UpgradeTo6"/>), the
     /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>), and the blob keys get their defaults where nothing they clash with holds them (<see cref="UpgradeTo9"/>), and Classic TG's admin keys move from tg's plain F keys to Shift (<see cref="UpgradeTo11"/>), and the anatomical focus gets V only where no other action of the file holds it (<see cref="UpgradeTo12"/>).
     /// </summary>
-    public const int FileVersion = 12;
+    public const int FileVersion = 13;
 
     /// <summary>The version the file was read with (<see cref="FileVersion"/> when new).</summary>
     public int ReadVersion { get; private set; } = FileVersion;
@@ -1576,8 +1701,7 @@ public sealed class PlayOptions
     private bool IsOnly(PlayAction action, string key) => Bindings.KeysOf(action) is [var only] && only == key;
 
     // ui-overhaul.md section 10 (the slot keys beside the belt hotbar): in each layout the file has (the default one, and Classic TG's once chosen)
-    // the N-th slot key takes the keys hotbar cell N (1 to 6) has after the older upgrades (CopyHotbarKeys), so a player's own number keys serve
-    // whichever mode the server runs.
+    // the N-th slot key takes the keys hotbar cell N (1 to 6) has after the older upgrades (CopyHotbarKeys).
     private void UpgradeTo8()
     {
         CopyHotbarKeys(_defaultKeys);
@@ -1638,6 +1762,8 @@ public sealed class PlayOptions
             UpgradeTo11();
         if (ReadVersion < 12)
             UpgradeTo12();
+        if (ReadVersion < 13)
+            Sizes.UpgradeTo13();
         ReadVersion = FileVersion;
     }
 
@@ -1677,7 +1803,7 @@ public sealed class PlayOptions
     {
         PlayAction[] all = KeyBindings.AllActions;
         foreach (PlayAction added in all.Where(which))
-            bindings.Set(added, stock.KeysOf(added).Where(key => !all.Any(other => other != added && !KeyBindings.SharesKeys(added, other) && bindings.Has(other, key))).ToArray());
+            bindings.Set(added, stock.KeysOf(added).Where(key => bindings.FreeFor(added, key)).ToArray());
     }
 
     // D430: a file from before tg's keybinding datums names none of them; in Classic TG's layout each takes back the tg keys that no other action
@@ -1780,12 +1906,16 @@ public sealed class PlayOptions
             sb.Append("interact_to_sit=").Append(_interactToSit ? "true" : "false").Append('\n');
         sb.Append("head_bob=").Append(HeadBob ? "true" : "false").Append('\n');
         sb.Append("show_stats=").Append(ShowStats ? "true" : "false").Append('\n');
+        sb.Append("show_version_line=").Append(ShowVersionLine ? "true" : "false").Append('\n');
         sb.Append("minimap=").Append(Minimap ? "true" : "false").Append('\n');
         sb.Append("minimap_zoom=").Append(MinimapZoomPercent.ToString(c)).Append('\n');
         sb.Append("minimap_size=").Append(MinimapSizePercent.ToString(c)).Append('\n');
         sb.Append("minimap_text=").Append(MinimapTextPercent.ToString(c)).Append('\n');
         sb.Append("highlight_tile=").Append(HighlightTile ? "true" : "false").Append('\n');
         sb.Append("highlight_thing=").Append(HighlightThing ? "true" : "false").Append('\n');
+        sb.Append("target_hologram_scope=").Append(TargetHologram.ToString().ToLowerInvariant()).Append('\n');
+        sb.Append("target_outline_scope=").Append(TargetOutline.ToString().ToLowerInvariant()).Append('\n');
+        sb.Append("target_part_name=").Append(TargetPartName ? "true" : "false").Append('\n');
         sb.Append("port_status=").Append(PortStatus ? "true" : "false").Append('\n');
         sb.Append("third_person_fov=").Append(ThirdPersonFov ? "true" : "false").Append('\n');
         sb.Append("aim_facing=").Append(AimFacingSeconds.ToString("0.##", c)).Append('\n');
@@ -1811,13 +1941,22 @@ public sealed class PlayOptions
         sb.Append("hud_stats_scale=").Append(StatsScalePercent.ToString(c)).Append('\n');
         sb.Append("hud_tooltip_scale=").Append(TipScalePercent.ToString(c)).Append('\n');
         sb.Append("window_scale=").Append(WindowScalePercent.ToString(c)).Append('\n');
+        if (Typeface != UiTypeface.Sans)
+            sb.Append("ui_font=").Append(Typeface == UiTypeface.Pixel ? "pixel" : "original").Append('\n');
         if (Theme != UiTheme.Classic)
             sb.Append("ui_theme=").Append(InterfaceColors.IdOf(Theme)).Append('\n'); // DV740: the default writes no line
         sb.Append("chat_scale=").Append(ChatScalePercent.ToString(c)).Append('\n');
         sb.Append("chat_lines_scale=").Append(ChatLinesScalePercent.ToString(c)).Append('\n');
         sb.Append("window_opacity=").Append(WindowOpacityPercent.ToString(c)).Append('\n');
         sb.Append("chat_opacity=").Append(ChatOpacityPercent.ToString(c)).Append('\n');
+        sb.Append("compact_chat=").Append(CompactChat ? "true" : "false").Append('\n');
+        sb.Append("chat_channel_button=").Append(ChatChannelButton ? "true" : "false").Append('\n');
+        foreach ((string key, ChatDepartments departments) in _chatDepartments)
+            if (departments.SkippedKeys is { Length: > 0 } skipped)
+                sb.Append(SkippedDepartments).Append(key).Append('=').Append(skipped).Append('\n');
         sb.Append("hud_text_opacity=").Append(HudTextOpacityPercent.ToString(c)).Append('\n');
+        if (InventoryList)
+            sb.Append("inventory_list=true\n");
         sb.Append("radial_opacity=").Append(RadialOpacityPercent.ToString(c)).Append('\n');
         sb.Append("radial_scale=").Append(RadialScalePercent.ToString(c)).Append('\n');
         sb.Append("hints=").Append(Hints.ToString().ToLowerInvariant()).Append('\n');
@@ -1855,6 +1994,8 @@ public sealed class PlayOptions
         sb.Append("grain=").Append(GrainPercent.ToString(c)).Append('\n');
         sb.Append("vignette=").Append(VignettePercent.ToString(c)).Append('\n');
         sb.Append("bloom=").Append(BloomPercent.ToString(c)).Append('\n');
+        sb.Append("ai_wall_crossing=").Append(AiWallCrossing ? "true" : "false").Append('\n');
+        sb.Append("ai_binary_mesons=").Append(AiBinaryMesons ? "true" : "false").Append('\n');
         sb.Append("bloom_threshold=").Append(BloomThresholdPercent.ToString(c)).Append('\n');
         sb.Append("outline=").Append(OutlineWidth.ToString(c)).Append('\n');
         sb.Append("outline_strength=").Append(OutlinePercent.ToString(c)).Append('\n');
@@ -1871,6 +2012,7 @@ public sealed class PlayOptions
         sb.Append("mouse_sensitivity=").Append(MouseSensitivity.ToString("0.#####", c)).Append('\n');
         Dev.AppendTo(sb);
         Hud.AppendTo(sb);
+        Sizes.AppendTo(sb);
         Highlights.AppendTo(sb);
         Guidebook.AppendTo(sb);
         if (WindowScreen.Width > 0 && WindowScreen.Height > 0)
@@ -1883,15 +2025,29 @@ public sealed class PlayOptions
             sb.Append("window_scale.").Append(window.Key).Append('=').Append(window.Value.ToString(c)).Append('\n');
         if (GroupsOpen.Count > 0)
             sb.Append("settings_groups=").Append(string.Join(',', GroupsOpen.OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => (g.Value ? "+" : "-") + g.Key))).Append('\n');
-        foreach (PlayAction action in KeyBindings.AllActions)
-            sb.Append("bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _defaultKeys.KeysOf(action))).Append('\n');
-        if (_classicKeys != null) // DV720: Classic TG's layout, once it was chosen
-            foreach (PlayAction action in KeyBindings.AllActions)
-                sb.Append("classic_tg_bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _classicKeys.KeysOf(action))).Append('\n');
-        if (_ss14Keys != null) // DV871: the SS14 faithful layout, once it was chosen
-            foreach (PlayAction action in KeyBindings.AllActions)
-                sb.Append("ss14_bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _ss14Keys.KeysOf(action))).Append('\n');
+        AppendChangedBindings(sb, "bind.", _defaultKeys, ControlPreset.Default);
+        AppendChangedBindings(sb, "classic_tg_bind.", _classicKeys, ControlPreset.ClassicTg);
+        AppendChangedBindings(sb, "ss14_bind.", _ss14Keys, ControlPreset.Ss14);
         return sb.ToString();
+    }
+
+    /// <summary>Leave unchanged rows to the preset so later fixes to its keys reach players who saved before.</summary>
+    private static void AppendChangedBindings(StringBuilder sb, string prefix, KeyBindings keys, ControlPreset preset)
+    {
+        if (keys == null) // never chosen
+            return;
+        KeyBindings stock = KeyBindings.Preset(preset);
+        foreach (PlayAction action in KeyBindings.AllActions)
+        {
+            IReadOnlyList<string> own = keys.KeysOf(action), original = stock.KeysOf(action);
+            if (own.SequenceEqual(original))
+                continue;
+            // Claim removes a key from its old action on load, even when the new action comes later in the file.
+            // Only skip the old row if that accounts for all its changes, including the order of the remaining keys.
+            if (own.Count < original.Count && own.SequenceEqual(original.Where(key => keys.FreeFor(action, key))))
+                continue;
+            sb.Append(prefix).Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', own)).Append('\n');
+        }
     }
 
     /// <summary>Reads a file's text over the defaults; a line that is not understood is added to <paramref name="errors"/> (when given) and skipped.</summary>
@@ -1921,7 +2077,10 @@ public sealed class PlayOptions
         }
         if (!options._chatOpacityRead)
             options.ChatOpacityPercent = options.WindowOpacityPercent; // chat.md 7.1: the chat keeps the opacity it had before its own option
+        // DV1105: a previous save showed a part name whenever red was enabled. Inherit once, after both legacy and explicit scopes.
+        options._targetPartName ??= options.TargetHologram != TargetScope.Off;
         options.Upgrade();
+        options.Sizes.ResolveCalibration(options);
         if (preset != null && !options.TrySet("control_preset", preset, out string presetProblem))
             errors?.Add($"'{presetLine}': {presetProblem}");
         return options;
@@ -1949,6 +2108,8 @@ public sealed class PlayOptions
                 return true; // retired: tg draws no names over heads; the dev menu's admin toggle took its place (D443)
             case "show_stats":
                 return TryBool(value, v => ShowStats = v, out problem);
+            case "show_version_line":
+                return TryBool(value, v => ShowVersionLine = v, out problem);
             case "minimap":
                 return TryBool(value, v => Minimap = v, out problem);
             case "minimap_zoom":
@@ -1979,6 +2140,29 @@ public sealed class PlayOptions
                 return TryBool(value, v => HighlightTile = v, out problem);
             case "highlight_thing":
                 return TryBool(value, v => HighlightThing = v, out problem);
+            case "target_part_name":
+                return TryBool(value, v => TargetPartName = v, out problem);
+            case "target_hologram":
+                return TryBool(value, v => _legacyTarget = v ? TargetScope.All : TargetScope.Off, out problem);
+            case "target_hologram_scope":
+            case "target_outline_scope":
+                TargetScope? scope = value.ToLowerInvariant() switch
+                {
+                    "off" => TargetScope.Off,
+                    "bodies" => TargetScope.Bodies,
+                    "all" => TargetScope.All,
+                    _ => null,
+                };
+                if (!scope.HasValue)
+                {
+                    problem = "expected off, bodies or all";
+                    return false;
+                }
+                if (name == "target_hologram_scope")
+                    TargetHologram = scope.Value;
+                else
+                    TargetOutline = scope.Value;
+                return true;
             case "port_status":
                 return TryBool(value, v => PortStatus = v, out problem);
             case "third_person_fov":
@@ -2090,6 +2274,14 @@ public sealed class PlayOptions
                 }
                 problem = $"expected {MinWindowScale} to {MaxWindowScale}";
                 return false;
+            case "ui_font":
+                if (value is "sans" or "pixel" or "original")
+                {
+                    Typeface = value switch { "pixel" => UiTypeface.Pixel, "original" => UiTypeface.Original, _ => UiTypeface.Sans };
+                    return true;
+                }
+                problem = "expected sans, pixel or original";
+                return false;
             case "ui_theme":
                 foreach (UiTheme theme in Enum.GetValues<UiTheme>())
                 {
@@ -2135,6 +2327,10 @@ public sealed class PlayOptions
                 return false;
             case "chat_opacity":
                 return TryPercent(value, v => (ChatOpacityPercent, _chatOpacityRead) = (v, true), out problem);
+            case "compact_chat":
+                return TryBool(value, v => CompactChat = v, out problem);
+            case "chat_channel_button":
+                return TryBool(value, v => ChatChannelButton = v, out problem);
             case "master_volume":
                 return TryPercent(value, v => MasterVolumePercent = v, out problem);
             case "effects_volume":
@@ -2241,12 +2437,18 @@ public sealed class PlayOptions
                 return TryPercent(value, v => VignettePercent = v, out problem);
             case "bloom":
                 return TryRange(value, 0, 300, v => BloomPercent = v, out problem);
+            case "ai_wall_crossing":
+                return TryBool(value, v => AiWallCrossing = v, out problem);
+            case "ai_binary_mesons":
+                return TryBool(value, v => AiBinaryMesons = v, out problem);
             case "bloom_threshold":
                 return TryChoice(value, PostLook.BloomThresholds.Select(x => x.Percent), v => BloomThresholdPercent = v, out problem);
             case "outline":
                 return TryChoice(value, PostLook.Outlines.Select(x => x.Width), v => OutlineWidth = v, out problem);
             case "outline_strength":
                 return TryPercent(value, v => OutlinePercent = v, out problem);
+            case "inventory_list":
+                return TryBool(value, v => InventoryList = v, out problem);
             case "radial_scale":
                 if (int.TryParse(value, NumberStyles.None, c, out int radialScale) && radialScale >= 50 && radialScale <= 200)
                 {
@@ -2409,6 +2611,17 @@ public sealed class PlayOptions
                 problem = "expected a number from 0.0002 to 0.05";
                 return false;
         }
+        if (name.StartsWith(SkippedDepartments, StringComparison.Ordinal))
+        {
+            string key = name[SkippedDepartments.Length..];
+            if (key.Length != 64 || !key.All(Uri.IsHexDigit) || !ChatDepartments.TryParse(value, out ChatDepartments departments))
+            {
+                problem = "expected a player key and department radio keys";
+                return false;
+            }
+            _chatDepartments[key.ToUpperInvariant()] = departments;
+            return true;
+        }
         if (name.StartsWith("bind.", StringComparison.Ordinal))
             return TrySetBinding(name.Substring(5), value, out problem);
         if (name.StartsWith("classic_tg_bind.", StringComparison.Ordinal)) // DV720
@@ -2419,6 +2632,8 @@ public sealed class PlayOptions
             return Dev.TrySet(name.Substring(4), value, out problem);
         if (name.StartsWith("hud.", StringComparison.Ordinal))
             return Hud.TrySet(name.Substring(4), value, out problem);
+        if (name.StartsWith("sizes.", StringComparison.Ordinal))
+            return Sizes.TrySet(name[6..], value, out problem);
         if (name.StartsWith("guidebook.", StringComparison.Ordinal))
             return Guidebook.TrySet(name.Substring(10), value, out problem);
         if (name.StartsWith("highlight.", StringComparison.Ordinal))
@@ -2506,7 +2721,7 @@ public sealed class PlayOptions
 
     public bool TrySetBinding(string id, string keys, out string problem) => TrySetBinding(id, keys, out problem, Bindings);
 
-    private static bool TrySetBinding(string id, string keys, out string problem, KeyBindings bindings)
+    private bool TrySetBinding(string id, string keys, out string problem, KeyBindings bindings)
     {
         problem = null;
         PlayAction? action = KeyBindings.ActionOfId(id);
@@ -2527,7 +2742,12 @@ public sealed class PlayOptions
             }
             list.Add(part);
         }
-        bindings.Claim(action.Value, list.ToArray());
+        // DV693: after the v7 migration these rows are historical. An old override must not take a key
+        // from a current action (including an SS14 ability on the number row).
+        if (ReadVersion >= 8 && HotbarModel.CellOf(action.Value) != 0)
+            bindings.Set(action.Value, list.ToArray());
+        else
+            bindings.Claim(action.Value, list.ToArray());
         return true;
     }
 
@@ -2622,7 +2842,7 @@ public sealed class PlayOptions
         return false;
     }
 
-    private static bool TryBool(string value, Action<bool> set, out string problem)
+    internal static bool TryBool(string value, Action<bool> set, out string problem)
     {
         problem = null;
         switch (value)

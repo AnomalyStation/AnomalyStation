@@ -10,8 +10,13 @@ uniform vec4 colour : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform float width = 0.0625; // metres
 uniform float brightness = 3.0;
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+
 void vertex() {
 	VERTEX += NORMAL * width;
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 void fragment() {

@@ -45,7 +45,9 @@ public static class StaticPropRule
     /// A crate mimic is the one mob that is: drawn as a billboard it gave itself away among the crates' models.
     /// </summary>
     public static bool IsCandidate(string typePath, bool hasPos)
-        => !hasPos && !(typePath != null && (typePath.StartsWith("/mob", StringComparison.Ordinal) && !typePath.StartsWith(MimicCratePrefix, StringComparison.Ordinal) || typePath == HotspotType || typePath == BlastType
+        // DV1103: the entity layer owns the same solid picture and hit geometry before and after a move.
+        => !hasPos && GroundSprite.For(typePath).Depth == 0f
+            && !(typePath != null && (typePath.StartsWith("/mob", StringComparison.Ordinal) && !typePath.StartsWith(MimicCratePrefix, StringComparison.Ordinal) || typePath == HotspotType || typePath == BlastType
             || typePath.StartsWith(ParticlePrefix, StringComparison.Ordinal) || typePath.StartsWith(PointArrowPrefix, StringComparison.Ordinal) || typePath == MiningPingType || typePath == HologramType || ShotLook.KindOf(typePath) != ShotKind.None
             || typePath.StartsWith(FoamedMetalPrefix, StringComparison.Ordinal) || typePath.StartsWith(WoodenBarricadePrefix, StringComparison.Ordinal)
             || typePath.StartsWith("/obj/structure/barricade/security", StringComparison.Ordinal)

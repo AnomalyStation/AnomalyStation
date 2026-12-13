@@ -156,6 +156,11 @@ public sealed class SayModel
 
     public SayModel(Action<SayOut> send) => _send = send ?? throw new ArgumentNullException(nameof(send));
 
+    // DV1106: only a submitted pick by Tab or the channel button changes what normal Say recalls.
+    public event Action<string> PickedChannelSent;
+    private bool _pickedChannel;
+    private bool _recalledWithCommands;
+
     public bool IsOpen { get; private set; }
 
     public string Value { get; private set; } = "";
@@ -188,6 +193,7 @@ public sealed class SayModel
             if (_iterator.Lobby == value)
                 return;
             _iterator.Lobby = value;
+            _pickedChannel = false;
             if (CurrentPrefix == null)
                 ButtonContent = _iterator.Current;
         }
@@ -203,8 +209,10 @@ public sealed class SayModel
     }
 
     /// <summary>tg's key opens the window on <paramref name="channel"/> (handleOpen, windowOpen).</summary>
-    public void Open(string channel)
+    public void Open(string channel, bool recalled = false, ControlPreset preset = ControlPreset.Default)
     {
+        _recalledWithCommands = recalled && preset == ControlPreset.Ss14;
+        _pickedChannel = false;
         _iterator.Set(channel);
         CurrentPrefix = null;
         ButtonContent = _iterator.Current;
@@ -226,6 +234,9 @@ public sealed class SayModel
         Value = "";
     }
 
+    // Keep DV871's command filter ahead of a recalled channel for entries, draft saves and forced speech.
+    private string EntryChannel(string text) => _recalledWithCommands && text.StartsWith('/') ? SayChannels.Say : _iterator.Current;
+
     /// <summary>tg's handleEnter: sends a non-empty entry shorter than the cap, then closes.</summary>
     public void Enter()
     {
@@ -233,7 +244,10 @@ public sealed class SayModel
         if (Value.Length > 0 && Value.Length < MaxLength)
         {
             _history.Add(Value);
-            _send(new SayOut(SayTypes.Entry, Channel: _iterator.Current, Entry: _iterator.IsSay ? prefix + Value : Value));
+            _send(new SayOut(SayTypes.Entry, Channel: EntryChannel(Value), Entry: _iterator.IsSay ? prefix + Value : Value));
+            if (_pickedChannel && !Lobby && CurrentPrefix == null && !string.IsNullOrWhiteSpace(Value)
+                && Value[0] is not ('/' or ';' or '#' or '*'))
+                PickedChannelSent?.Invoke(_iterator.Current);
         }
         Close();
     }
@@ -242,6 +256,8 @@ public sealed class SayModel
     public void IncrementChannel(double now)
     {
         _iterator.Next();
+        _recalledWithCommands = false;
+        _pickedChannel = true;
         ButtonContent = _iterator.Current;
         CurrentPrefix = null;
         bool visible = _iterator.IsVisible;
@@ -298,6 +314,7 @@ public sealed class SayModel
         // Handles switching prefixes
         if (newPrefix != null && newPrefix != CurrentPrefix)
         {
+            _recalledWithCommands = false;
             ButtonContent = RadioPrefixes[newPrefix];
             CurrentPrefix = newPrefix;
             newValue = newValue.Substring(3);
@@ -310,7 +327,7 @@ public sealed class SayModel
         if (_iterator.IsVisible && newPrefix != ":b ")
         {
             _typingMsg.Call(now, () => _send(new SayOut(SayTypes.Typing)));
-            string channel = _iterator.Current, entry = newValue;
+            string channel = EntryChannel(newValue), entry = newValue;
             _saveText.Call(now, () => _send(new SayOut(SayTypes.Save, Channel: channel, Entry: entry)));
         }
 
@@ -331,7 +348,7 @@ public sealed class SayModel
                 if (!IsOpen || Value.Length == 0 || !_iterator.IsVisible)
                     return;
                 string grunt = _iterator.IsSay ? (CurrentPrefix ?? "") + Value : Value;
-                string channel = _iterator.Current;
+                string channel = EntryChannel(Value);
                 _forceSayMsg.Call(now, () => _send(new SayOut(SayTypes.Force, Channel: channel, Entry: grunt)));
                 Close();
                 break;
@@ -339,7 +356,7 @@ public sealed class SayModel
                 // handleSaveText
                 if (!IsOpen || Value.Length == 0 || !_iterator.IsVisible)
                     return;
-                string saveChannel = _iterator.Current, value = Value;
+                string saveChannel = EntryChannel(Value), value = Value;
                 _saveText.Call(now, () => _send(new SayOut(SayTypes.Save, Channel: saveChannel, Entry: value)));
                 break;
             case SayModalCommand.Close:

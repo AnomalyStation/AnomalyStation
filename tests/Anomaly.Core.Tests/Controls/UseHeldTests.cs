@@ -3,6 +3,7 @@ using Anomaly.Core.Kernel;
 using Anomaly.Core.Tests.M4bAudio;
 using Anomaly.Core.Tg;
 using static Anomaly.Core.Tg.Builtins;
+using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tests.Controls;
@@ -93,6 +94,64 @@ public class UseHeldTests
     }
 
     [Fact]
+    public void ADonutBoxWithADonutOpensAndAnEmptyOneFolds()
+    {
+        var (r, bob) = Room();
+        var box = Hold<obj_item_storage_fancy_donut_box>(r, bob);
+        r.Step(2);
+        Assert.True(r.In(() => box.contents.len > 0));
+        Assert.Equal(HeldUse.InHand, Choice(r, box)); // by default tg flips the lid
+        Assert.Equal(HeldUse.Open, r.In(() => ClientSeam.HeldUseOf(box, ss14Faithful: true)));
+        r.Command(() => ClientSeam.RunVerb(bob.client, ClientSeam.ToolClickFallbackOnVerb));
+        UseHeld(r, bob);
+        Assert.True(Showing(r, box, bob));
+        Assert.Equal((float)FANCY_CONTAINER_OPEN, r.In(() => box.open_status)); // DV1084: the lid follows the panel
+
+        r.In(() => { foreach (obj_item donut in Dm.each<obj_item>(box.contents).ToList()) qdel(donut); });
+        r.Step(2);
+        Assert.Equal(HeldUse.InHand, Choice(r, box));
+        Assert.Equal(HeldUse.InHand, r.In(() => ClientSeam.HeldUseOf(box, ss14Faithful: true)));
+        UseHeld(r, bob);
+        r.In(() =>
+        {
+            Assert.True(QDELETED(box));
+            Assert.IsType<obj_item_stack_sheet_cardboard>(bob.get_active_held_item());
+        });
+        r.AssertNoRuntimes();
+    }
+
+    // DV1086: the equip rule of the SS14 faithful preset; without it clothing keeps tg's use in hand
+    [Fact]
+    public void ClothingIsPutOnByTheEquipRuleOnlyWhenItsOwnUseInHandDoesNothing()
+    {
+        var (r, bob) = Room();
+        var jumpsuit = Hold<obj_item_clothing_under_color_grey>(r, bob);
+        Assert.Equal(HeldUse.InHand, Choice(r, jumpsuit));
+        Assert.Equal(HeldUse.InHand, r.In(() => ClientSeam.HeldUseOf(jumpsuit, ss14Faithful: true)));
+        Assert.Equal(HeldUse.InHand, r.In(() => ClientSeam.HeldUseOf(jumpsuit, equips: true)));
+        Assert.Equal(HeldUse.Equip, r.In(() => ClientSeam.HeldUseOf(jumpsuit, ss14Faithful: true, equips: true)));
+        r.In(() => qdel(jumpsuit));
+        foreach ((Type type, HeldUse expected) in new[]
+        {
+            (typeof(obj_item_clothing_gloves_color_black), HeldUse.Equip),
+            (typeof(obj_item_clothing_head_helmet), HeldUse.Equip),
+            (typeof(obj_item_clothing_head_soft_grey), HeldUse.Equip), // a cap flips on Alt-click, not on its use in hand
+            (typeof(obj_item_clothing_head_utility_hardhat), HeldUse.InHand), // the lamp's switch
+            (typeof(obj_item_clothing_shoes_sandal), HeldUse.Equip), // slip-on: no laces to tie
+            (typeof(obj_item_clothing_shoes_laceup), HeldUse.InHand), // laced: tg's use in hand ties them
+            (typeof(obj_item_clothing_shoes_sandal_alt_velcro), HeldUse.InHand),
+            (typeof(obj_item_flashlight), HeldUse.InHand),
+            (typeof(obj_item_wrench), HeldUse.InHand), // it has a slot, but is not clothing
+        })
+        {
+            obj_item thing = r.In(() => (obj_item)Dm.@new(type, bob.loc));
+            Assert.Equal(expected, r.In(() => ClientSeam.HeldUseOf(thing, ss14Faithful: true, equips: true)));
+            r.In(() => qdel(thing));
+        }
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void ACigarettePacketFlipsItsLid()
     {
         var (r, bob) = Room();
@@ -134,8 +193,10 @@ public class UseHeldTests
         var (r, bob) = Room();
         var apple = Hold<obj_item_food_grown_apple>(r, bob);
         Assert.Equal(HeldUse.OnSelf, Choice(r, apple)); // tg's own attack_self only pulls a worm out
+        Assert.Equal(HeldUse.OnSelf, r.In(() => ClientSeam.HeldUseOf(apple, ss14Faithful: true, equips: true)));
         r.In(() => apple.appleworm = Dm.@new<obj_item_food_bait_worm>(apple));
         Assert.Equal(HeldUse.InHand, Choice(r, apple));
+        Assert.Equal(HeldUse.InHand, r.In(() => ClientSeam.HeldUseOf(apple, ss14Faithful: true, equips: true)));
         r.AssertNoRuntimes();
     }
 
@@ -147,6 +208,7 @@ public class UseHeldTests
         var plant = Hold<obj_item_food_grown_random>(r, bob);
         r.In(() => Waiting.NoSleep(((datum_reagents)plant.reagents).clear_reagents()));
         Assert.Equal(HeldUse.InHand, Choice(r, plant));
+        Assert.Equal(HeldUse.InHand, r.In(() => ClientSeam.HeldUseOf(plant, ss14Faithful: true, equips: true)));
         Assert.Null(r.In(() => HintExtras.Held(bob).Use));
         r.AssertNoRuntimes();
     }

@@ -2,15 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Client.Shared;
+using Anomaly.Protocol;
+using static Anomaly.Server.Tests.Client.Play.OldKeyFiles;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
 /// <summary>DV720, DV721: the control presets. Default is the port's own keys, untouched; Classic TG (tg's own default keys) is loaded by choice.</summary>
 public class ControlPresetTests
 {
-    private static Dictionary<string, string> KeysById(KeyBindings keys) =>
-        Enum.GetValues<PlayAction>().ToDictionary(KeyBindings.IdOf, action => string.Join(',', keys.KeysOf(action)));
-
     [Fact]
     public void ANewPlayerHasTheDefaultKeysAndNoPresetLines()
     {
@@ -31,7 +30,7 @@ public class ControlPresetTests
         // such a file has every bind.* line of its time and no preset line; the player's own key is among them
         var before = new PlayOptions();
         before.Bindings.Bind(PlayAction.Rest, "Apostrophe");
-        string saved = string.Concat(before.ToText().Split('\n').Where(line => line != "bind.point=").Select(line => line + "\n"));
+        string saved = OldKeyFiles.Of(before, ControlPreset.Default).Replace("bind.point=\n", string.Empty);
         var errors = new List<string>();
         PlayOptions read = PlayOptions.Parse(saved, errors);
         Assert.Empty(errors);
@@ -84,10 +83,10 @@ public class ControlPresetTests
         foreach (PlayAction action in KeyBindings.AllActions)
             foreach (string key in classic.KeysOf(action))
                 Assert.True(seen.TryAdd(key, action) || KeyBindings.SharesKeys(seen[key], action), key + " is bound twice"); // DV918: a blob key may share a body key
-        // a press finds tg's action: Ctrl+1 is the left pocket, not the hotbar's cell 1, and the plain key is still the cell (the belt hotbar's server)
+        // Ctrl+1 is the left pocket, plain 1 is suit storage even under a stale flag.
         classic.SlotKeysLive = false;
         Assert.Equal(PlayAction.QuickEquipLeftPocket, classic.ActionOfPress("Key1", shift: false, ctrl: true));
-        Assert.Equal(PlayAction.Hotbar1, classic.ActionOfPress("Key1", shift: false));
+        Assert.Equal(PlayAction.SlotSuitStorage, classic.ActionOfPress("Key1", shift: false));
         Assert.Equal(PlayAction.Examine, classic.ActionOfPress("MouseLeft", shift: true));
         Assert.Equal(PlayAction.PrimaryClick, classic.ActionOfPress("MouseLeft", shift: false));
     }
@@ -125,28 +124,16 @@ public class ControlPresetTests
         Assert.Empty(KeyBindings.Defaults().KeysOf(PlayAction.Point)); // still unbound by default
     }
 
-    // the keys page lists every action once, and the inventory keys of the server's mode only (the belt hotbar's ten or the slot keys' six), the other
-    // mode's staying bound and reachable by the page's switch
     [Fact]
-    public void TheKeysPageListsTheInventoryKeysOfTheModeInUseAndEveryActionIsReachable()
+    public void OnlyCurrentActionsAreListedEvenWithLegacyFlags()
     {
         KeyBindings keys = KeyBindings.Defaults();
         keys.SlotKeysLive = false;
-        Assert.True(keys.Listed(PlayAction.Hotbar1, bothModes: false));
-        Assert.True(keys.Listed(PlayAction.Hotbar10, bothModes: false));
-        Assert.False(keys.Listed(PlayAction.SlotBelt, bothModes: false));
-        Assert.True(keys.Listed(PlayAction.SlotBelt, bothModes: true));
-        Assert.True(keys.Listed(PlayAction.Point, bothModes: false)); // any other action, always
-        keys.SlotKeysLive = true;
-        Assert.False(keys.Listed(PlayAction.Hotbar1, bothModes: false));
-        Assert.True(keys.Listed(PlayAction.SlotBelt, bothModes: false));
-        Assert.True(keys.Listed(PlayAction.Hotbar1, bothModes: true));
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
         {
-            keys.SlotKeysLive = false;
-            bool first = keys.Listed(action, bothModes: false);
-            keys.SlotKeysLive = true;
-            Assert.True(first || keys.Listed(action, bothModes: false), action.ToString()); // listed in one mode or the other
+            bool visible = HotbarModel.CellOf(action) == 0;
+            Assert.Equal(visible, keys.Listed(action, bothModes: false));
+            Assert.Equal(visible, keys.Listed(action, bothModes: true));
         }
     }
 
@@ -261,7 +248,7 @@ public class ControlPresetTests
         var before = new PlayOptions();
         before.Bindings.Bind(PlayAction.Rest, "Apostrophe");
         before.MouseSensitivity = 0.004f;
-        string saved = string.Concat(before.ToText().Split('\n').Where(line => line != "bind.point=").Select(line => line + "\n"));
+        string saved = OldKeyFiles.Of(before, ControlPreset.Default).Replace("bind.point=\n", string.Empty);
         PlayOptions read = PlayOptions.Parse(saved);
         Assert.Equal(before.ToText(), read.ToText());
         Assert.Equal(ControlPreset.Default, read.ControlPreset);
@@ -320,7 +307,7 @@ public class ControlPresetTests
         Assert.Equal(new[] { "U" }, read.Bindings.KeysOf(PlayAction.Rest));
         read.LoadControlPreset(ControlPreset.Default);
         Assert.Equal(new[] { "MouseMiddle" }, read.Bindings.KeysOf(PlayAction.Point)); // the other preset untouched
-        Assert.Equal(text.Replace("classic_tg_bind.rest=Apostrophe", "classic_tg_bind.rest=U").Replace("control_preset=classic_tg\n", ""), read.ToText());
+        Assert.Equal(text.Replace("classic_tg_bind.rest=Apostrophe\n", "").Replace("control_preset=classic_tg\n", ""), read.ToText()); // Rest is back on its stock key
     }
 
     // DV723, DV724: a switch set by hand stays as the player set it across preset changes; one not touched follows the preset
@@ -364,18 +351,111 @@ public class ControlPresetTests
         Assert.Equal(new[] { "H" }, b.KeysOf(PlayAction.StopPulling));
         Assert.Equal(new[] { "V" }, b.KeysOf(PlayAction.OpenBackpack));
         Assert.Equal(new[] { "Shift_V" }, b.KeysOf(PlayAction.OpenBelt));
-        Assert.Equal("Shift_Key1", b.KeysOf(PlayAction.PreviousAbilityPage).Single());
-        Assert.Equal("Shift_Key2", b.KeysOf(PlayAction.NextAbilityPage).Single());
+        Assert.Empty(b.KeysOf(PlayAction.PreviousAbilityPage));
+        Assert.Empty(b.KeysOf(PlayAction.NextAbilityPage));
         for (int n = 1; n <= 9; n++)
         {
             Assert.Equal(PlayAction.ActionButton1 + (byte)(n - 1), b.ActionOf("Key" + n));
             Assert.Equal(new[] { "Key" + n }, b.KeysOf(PlayAction.ActionButton1 + (byte)(n - 1)));
+            Assert.Equal(new[] { "Shift_Key" + n }, b.KeysOf(PlayAction.Hotbar1 + (byte)(n - 1)));
         }
-        for (int slot = 0; slot < 10; slot++)
-            Assert.Empty(b.KeysOf(PlayAction.Hotbar1 + (byte)slot));
+        Assert.Empty(b.KeysOf(PlayAction.Hotbar10));
         foreach (string key in new[] { "Shift_F", "Shift_G", "Shift_H", "Shift_V", "V", "H", "Shift_Key1", "Shift_Key2" })
             Assert.Equal(1, Enum.GetValues<PlayAction>().Count(a => !KeyBindings.IsBlob(a) && b.KeysOf(a).Contains(key))); // DV918: a blob key shares a body key
         Assert.True(PlayOptions.FillInsOf(ControlPreset.Ss14));
+    }
+
+    // DV871: the SS14 faithful keys after the controls pass: no Delete for the pull release, the dev menu on a key with a modifier, / the chat command
+    [Fact]
+    public void Ss14FaithfulHasNoDeleteForThePullReleaseTheDevMenuOnCtrlBackslashAndSlashStartsAChatCommand()
+    {
+        KeyBindings b = KeyBindings.Ss14();
+        Assert.Equal(new[] { "H" }, b.KeysOf(PlayAction.StopPulling));
+        Assert.Null(b.ActionOf("Delete"));
+        Assert.Equal(new[] { "Ctrl_Backslash" }, b.KeysOf(PlayAction.DevMenu));
+        Assert.Null(b.ActionOf("Backslash")); // SS14's own key for it is the dead chat, which the game has none of
+        Assert.Equal(new[] { "Slash" }, b.KeysOf(PlayAction.ChatCommand));
+        Assert.Equal(new[] { "Quoteleft" }, b.KeysOf(PlayAction.Console)); // the console keeps the backquote
+        Assert.Equal(PlayAction.ChatCommand, b.MatchPress("Slash", shift: false, ctrl: false, alt: false).Action);
+        Assert.Equal(PlayAction.DevMenu, b.MatchPress("Backslash", shift: false, ctrl: true, alt: false).Action);
+
+        // the other presets keep their keys: Delete still releases a pull, the dev menu stays on \, no key starts a chat command
+        foreach (KeyBindings other in new[] { KeyBindings.Defaults(), KeyBindings.ClassicTg() })
+        {
+            Assert.Contains("Delete", other.KeysOf(PlayAction.StopPulling));
+            Assert.Equal(new[] { "Backslash" }, other.KeysOf(PlayAction.DevMenu));
+            Assert.Empty(other.KeysOf(PlayAction.ChatCommand));
+            Assert.DoesNotContain("Slash", other.KeysOf(PlayAction.Console));
+        }
+        Assert.Equal(new[] { PlayAction.ChatCommand }, KeyBindings.AllActions.Where(a => b.Has(a, "Slash")));
+
+        // the layout is saved and read back with the new action
+        var options = new PlayOptions();
+        options.LoadControlPreset(ControlPreset.Ss14);
+        PlayOptions read = PlayOptions.Parse(options.ToText());
+        Assert.Equal(ControlPreset.Ss14, read.ControlPreset);
+        Assert.Equal(new[] { "Slash" }, read.Bindings.KeysOf(PlayAction.ChatCommand));
+        Assert.Equal(new[] { "Ctrl_Backslash" }, read.Bindings.KeysOf(PlayAction.DevMenu));
+    }
+
+    [Fact]
+    public void OnlySubmittedSs14SayCommandsReachTheConsole()
+    {
+        var commands = new List<string>();
+        var line = new SayOut(SayTypes.Entry, SayChannels.Say, "/help");
+        Assert.True(ChatInputModel.HandleChatCommand(ControlPreset.Ss14, line, commands.Add));
+        Assert.Equal("help", Assert.Single(commands));
+        commands.Clear();
+        Assert.True(ChatInputModel.HandleChatCommand(ControlPreset.Ss14, line with { Type = SayTypes.Force }, commands.Add));
+        Assert.True(ChatInputModel.HandleChatCommand(ControlPreset.Ss14, line with { Type = SayTypes.Save }, commands.Add));
+        Assert.True(ChatInputModel.HandleChatCommand(ControlPreset.Ss14, line with { Entry = "/" }, commands.Add));
+        Assert.False(ChatInputModel.HandleChatCommand(ControlPreset.Default, line, commands.Add));
+        Assert.False(ChatInputModel.HandleChatCommand(ControlPreset.ClassicTg, line, commands.Add));
+        Assert.False(ChatInputModel.HandleChatCommand(ControlPreset.Ss14, line with { Channel = SayChannels.Ooc }, commands.Add));
+        Assert.False(ChatInputModel.HandleChatCommand(ControlPreset.Ss14, line with { Entry = "hello" }, commands.Add));
+        Assert.Empty(commands);
+    }
+
+    [Fact]
+    public void Ss14KeepsLevelMovementAndExplicitThrowAsSeparateBindings()
+    {
+        var options = new PlayOptions();
+        options.LoadControlPreset(ControlPreset.Ss14);
+        Assert.Equal(PlayAction.MoveUpLevel, options.Bindings.ActionOf("Space"));
+        Assert.Equal(PlayAction.MoveDownLevel, options.Bindings.ActionOf("Ctrl"));
+        Assert.Equal(PlayAction.ThrowMode, options.Bindings.ActionOfPress("Q", shift: false, ctrl: true));
+        Assert.Empty(options.Bindings.KeysOf(PlayAction.HoldThrow));
+
+        options.Bindings.Bind(PlayAction.MoveUpLevel, "Apostrophe");
+        options.Bindings.Bind(PlayAction.HoldThrow, "Space");
+        PlayOptions read = PlayOptions.Parse(options.ToText());
+        Assert.Equal(PlayAction.MoveUpLevel, read.Bindings.ActionOf("Apostrophe"));
+        Assert.Equal(PlayAction.HoldThrow, read.Bindings.ActionOf("Space"));
+        read.LoadControlPreset(ControlPreset.Default);
+        Assert.Equal(PlayAction.MoveUpLevel, read.Bindings.ActionOf("Space"));
+        Assert.Empty(read.Bindings.KeysOf(PlayAction.HoldThrow));
+        read.LoadControlPreset(ControlPreset.ClassicTg);
+        Assert.Equal(PlayAction.MoveUpLevel, read.Bindings.ActionOf("Pageup"));
+        Assert.Equal(PlayAction.HoldThrow, read.Bindings.ActionOf("Space"));
+    }
+
+    // DV1083: only the SS14 faithful preset asks the server for the tool click fallback
+    [Fact]
+    public void OnlyTheSs14FaithfulPresetAsksForTheToolClickFallback()
+    {
+        var options = new PlayOptions();
+        Assert.False(options.ToolClickFallback);
+        Assert.False(options.UseHeldEquips); // DV1086: the same preset puts on clothing with the use-in-hand key
+        options.LoadControlPreset(ControlPreset.Ss14);
+        Assert.True(options.ToolClickFallback);
+        Assert.True(options.UseHeldEquips);
+        options.UseInHandOnSelf = false;
+        Assert.False(options.UseHeldEquips);
+        Assert.True(options.ToolClickFallback);
+        options.UseInHandOnSelf = true;
+        options.LoadControlPreset(ControlPreset.ClassicTg);
+        Assert.False(options.ToolClickFallback);
+        Assert.False(options.UseHeldEquips);
     }
 
     // the Keybinds page's per-row buttons
@@ -405,6 +485,19 @@ public class ControlPresetTests
         var options = new PlayOptions();
         options.Bindings.Unbind(PlayAction.Say);
         Assert.Empty(PlayOptions.Parse(options.ToText()).Bindings.KeysOf(PlayAction.Say)); // an unbound action stays unbound in the file
+    }
+
+    [Fact]
+    public void CtrlTCyclesTheChatChannelInEveryPresetAndShiftTStaysTheChatWindow()
+    {
+        foreach (KeyBindings layout in new[] { KeyBindings.Defaults(), KeyBindings.ClassicTg(), KeyBindings.Ss14() })
+        {
+            Assert.Equal(new[] { "Ctrl_T" }, layout.KeysOf(PlayAction.CycleChannel));
+            Assert.Equal(new[] { "Shift_T" }, layout.KeysOf(PlayAction.ChatWindow));
+            Assert.Equal(PlayAction.CycleChannel, layout.ActionOfPress("T", shift: false, ctrl: true));
+            Assert.Equal(PlayAction.ChatWindow, layout.ActionOfPress("T", shift: true));
+            Assert.Equal(PlayAction.Say, layout.ActionOfPress("T", shift: false));
+        }
     }
 
     // DV871: the keys for the escape menu's entries, and the walk key's hold

@@ -13,6 +13,7 @@ tg references: the compact say window `tgui/packages/tgui-say` (DM side `code/mo
 | M | compact bar, Me | tg `me` [M] |
 | O | compact bar, OOC | tg `ooc` [O] |
 | Shift+T | the big chat window | owner (D247) |
+| Ctrl+T | the next channel (the chat window opens with its input on it) | SS14's Tab in the chat box; Tab itself is the cursor-mode key here (DV224) |
 | J | the emote wheel | D256: tg has no emote key; G was tg's `give` (offering an item, M9), so J, a letter tg leaves free |
 | G | the crafting menu (was give; the offer is the radial's "Offer item" since the UI overhaul's package 2, slice E) | Space Station 14's `OpenCraftingMenu` [G] |
 | P | compact bar, Pray | tg `pray` [P] |
@@ -34,12 +35,20 @@ Opening the compact bar closes the big window and the other way round (D247). Al
 
 ## 3. The big chat window
 
-- Opened and closed with Shift+T; opening it hides the fading feed (D252). Movable by its title bar, **resizable** by any edge or corner; minimum about 360×240. Size and position are saved in the options. Everything inside follows the size (Godot containers): the log takes the free space, the button rows wrap onto a second line when narrow.
+- With Show chat enabled, Upstream opens the floating log at round entry without focusing its input. An open Say bar defers this until it closes. Closing the log keeps it closed across inventory changes. Docked follows the chosen placement (DV1101).
+- Shift+T opens and closes the window. Drag the header to move it or any edge or corner to resize it. Both layouts share the window's saved size and position, tabs, log, selection, links, input, Mic and Send. The docked bar's Chat has no close button.
+- **Compact chat layout (default).** Settings → Chat → Layout and appearance → Compact chat layout (`compact_chat`) uses a smaller header holding Emotes, Message and close. The frame provides a single backing. The channel button opens a list in channel colors with departments under Radio. Below 300 units wide the button shrinks and Enter takes the place of Send.
+- **Original layout.** Turn off Compact chat layout to use the title, log backing and action row. An existing `compact_chat=false` keeps this layout. Use the row to pick Say, Whisper, Shout, Radio (Common and the worn headset's departments), Me or OOC, or open Emotes or Message. The channel button cycles.
 - **Top: tabs** as tg's chat pages: All, Local (speech and emotes), Radio, Combat, OOC, Messages. *Proposal*: tg's own page editor (custom tabs with type filters) comes later.
 - **Middle: the log**: everything said, heard, seen and done to you, in tg's colours and styles; up to 2500 lines kept; text can be selected and copied; when you scroll up, new lines do not pull you down and a "↓ new messages" button appears.
-- **Bottom: the action row**: Say, Whisper, Shout, Radio ▾ (lists the channels your headset has), Me, Emotes ▾ (the full emote list), OOC, Message (opens your PDA's messenger, D251). A click picks the channel and puts the caret in the input.
-- **Bottom: the input row**: the channel button, a multi-line input (tg's 1024 characters), Send. Same keys as the compact bar; Tab here also reaches Whisper and Shout (tg has no LOOC).
-- The cursor is visible while the window is open. With the input not focused the game keeps its keys (you can walk and read); Esc leaves the input; the close button or Shift+T closes the window (D282: a second Esc opens the menu).
+- Say resumes a draft first. Otherwise it recalls the last channel selected from the list or by cycling and used to send a message this round. Dedicated keys and one-line overrides leave that choice alone. Losing a department clears its memory and blocks its draft until you choose a destination (DV1106).
+- With SS14 controls, typing `/help` after Say recalls a radio channel runs the command and preserves the channel choice. This applies to both chat inputs.
+- The input accepts up to tg's 1024 characters. Ctrl+T opens the input on the next channel in either layout. Tab in the input follows the same order (Shift+Tab where plain Tab leaves the input). Say, Whisper, Shout, Radio, Me, OOC and Pray stay in the cycle whenever available. The lobby permits only OOC and Pray.
+- The worn headset's active departments follow Radio. Each headset starts with all station departments supplied by its encryption keys enabled (DV1092). Switching a department off in the Radio window stops sending and receiving on it. It leaves the chat list and cycle until switched on. The headset remembers the choice when its keys change.
+- Right-click the headset and pick **Chat cycle departments** to choose which active departments to cycle (DV1090). All start checked. Exceptions are saved locally by the connection name and department key. Replacing a headset invalidates the old checklist. If a headset change or the lobby makes a selected department unavailable mid-draft, Enter opens the full list. The draft needs an explicit channel choice even after returning to the round or restoring the department.
+- **Channel button in chat** in Settings → Chat → Layout and appearance (`chat_channel_button`, on by default) hides or shows the input button. With it hidden the placeholder names the channel and the field border shows its color. Right-click the input and pick **Choose chat channel** for the full list, including unchecked departments. The checklist does not change radio access or typed prefixes.
+- **The first character picks the channel** (SS14's chat box on tg's mode keys; the channel button shows it, the key is not in the text, and the channel goes back after the line is sent or the key is deleted): `;` the radio, `#` a whisper, `*` an emote (the say channel with tg's `*` kept, so a known emote runs and an unknown word is a custom emote with that text, DV1089). A radio prefix (`:e `) still moves to the button. On Me, OOC and Pray the keys are text. The T bar (tg's tgui-say) does not read them, as in tg.
+- Opening the log at round entry leaves the game in control of movement and the pointer. Esc leaves the input. Use the close button or Shift+T to close the floating log.
 - Done in M9 slice C (D259): the tabs are All, Local, Radio, Combat and OOC (Messages comes with the PDA, slice E; the Radio list too, D260:
   one protocol change with the PDA); a whisper goes out with tg's `#`, a shout with tg's `!!`; the binding is `Shift_T` (a key with Shift held).
   Slice E (D262): the Messages tab (the PDA's lines, DV171), the Radio list (protocol 40) and the Message button.
@@ -75,12 +84,13 @@ of one side of the screen" in SS13 and SS14, which "feels weird in first person 
 
 ### 7.1 Chat background opacity
 
-- A slider of its own in Settings > Interface, "Chat background opacity", 0 to 100 % in steps of 5, saved as
-  `chat_opacity`. Today the chat takes "Windows and chat opacity" (`window_opacity`, D290), shared with tgui windows;
-  from now on that slider is "Windows opacity" and sets the tgui windows alone.
+- Settings > Chat > Layout and appearance has "Chat background opacity", 0 to 100 % in steps of 5, saved as
+  `chat_opacity`. Settings > HUD > Opacity has "Windows opacity" (`window_opacity`, D290) for tgui windows.
+- Change placement under Chat and visibility under HUD > Details. Sizes has the shared chat text adjustment and
+  a "Chat text sizes" group for the docked log, floating window and recent lines. Translation is under Chat.
 - With no `chat_opacity` line in the options file it takes the file's `window_opacity`, so nobody's chat changes until
   the slider is moved.
-- It sets the chat window's backing where `window_opacity` set it before (the frame, the log's backing, the title bar,
+- It sets the chat window's backing where `window_opacity` set it before (the frame, any log backing, the header,
   the buttons); the resting and typing strengths keep their ratio (`ChatPlace.BackingAlpha`: a third at rest, whole
   while typing or hovered under Tab). At 0 % the window has no backing at all; its text keeps the dark outline.
 - The window keeps the place and size the player drags it to (already so: `window.chat_round`,
@@ -92,7 +102,7 @@ of one side of the screen" in SS13 and SS14, which "feels weird in first person 
 
 - While the say bar (T, tg's tgui-say) is open, the chat's recent lines are shown in the chat window's own place and
   size (its saved geometry, or its default), as many lines as fit, newest at the bottom, in the window's log font and
-  size, with the window's backing at the chat background opacity, and without the window's title bar, tabs, buttons,
+  size, with the window's backing at the chat background opacity, and without the window's header, tabs, buttons,
   scroll bar or input. Lines do not fade while the say bar is open.
 - When the say bar closes, the lines go back to what they do today.
 
@@ -131,7 +141,7 @@ of one side of the screen" in SS13 and SS14, which "feels weird in first person 
 ### 7.5 The owner's decision (D366)
 
 - D290 changes: the chat's backing no longer follows `window_opacity`; it has its own `chat_opacity` (0 to 100 %, in
-  Settings > Interface, starting at the player's `window_opacity`), and the windows' slider is now "Windows opacity".
+  Settings > Chat, starting at the player's `window_opacity`), and the windows' slider is now "Windows opacity".
 - D252 changes: while the say bar is open, the chat window's log stands in the window's place and does not fade; the
   fading lines are unchanged otherwise.
 - A protocol change: version 105's PlayerInfo (protocol.md section 109), tg's `send_player_info`; a release follows.

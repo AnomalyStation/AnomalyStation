@@ -45,6 +45,9 @@ public static partial class LocomotionSeam
     /// </summary>
     public static bool FlyAiEye(mob_living_silicon_ai ai)
     {
+        // DEVIATION(DV1113): consume stale movement frames while the main eye is on a lens.
+        if (ai?.LensActive == true)
+            return true;
         World world = World.CurrentOrNull;
         mob_eye_camera_ai eye = ai?.eyeobj;
         if (world == null || eye == null || QDELETED(eye) || eye.loc is not turf here)
@@ -93,6 +96,11 @@ public static partial class LocomotionSeam
     // After the capsules' steps (their gates granted this tick's flights): each eye flies, its crossings tg's setLoc.
     private static void RunAiEyes(World world, Seam seam)
     {
+        // A stationary lens needs the same loss check as a moving one, even before its first flight.
+        DmList ais = TgState.Of(world).GLOB?.ai_list;
+        for (int i = 1; ais != null && i <= ais.Count; i++)
+            if (ais[(float)i] is mob_living_silicon_ai ai && ai.LensActive && !ai.LensValid)
+                ai.StopLens();
         if (seam.Eyes.Count == 0)
             return;
         foreach (long id in new List<long>(seam.Eyes.Keys))
@@ -105,7 +113,7 @@ public static partial class LocomotionSeam
             }
             FollowEye(e);
             (int bx, int by, int bz) = (e.State.X, e.State.Y, e.State.Z);
-            bool granted = e.GrantTick == world.Tick;
+            bool granted = e.GrantTick == world.Tick && e.Eye is not mob_eye_camera_ai { ai.LensActive: true };
             MotionInput frame = granted ? e.Frame : MotionInput.Idle(e.Frame.Seq, e.Frame.Yaw);
             var parameters = new MotionParams(e.Speed, MotionMath.DefaultRadius, granted, 1, NoClip: true);
             var events = new MotionEvents();

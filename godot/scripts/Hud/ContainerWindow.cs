@@ -251,7 +251,7 @@ public partial class ContainerWindow : Control, IHudSurface
     {
         if (!Visible || _rects.Count == 0)
             return;
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.BodyFont;
         DrawRect(_frame, new Color(0.04f, 0.05f, 0.08f, 0.82f));
         DrawRect(_frame, new Color(0.7f, 0.78f, 0.9f, 0.9f), false, 2f);
         DrawString(font, _frame.Position + new Vector2(10, 17), Title, HorizontalAlignment.Left, -1, 14, new Color(0.85f, 0.92f, 1f));

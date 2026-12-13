@@ -10,13 +10,14 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV422 (the owner, 2026-11-13) on tg's multi-z debug map through the real server: Space and Ctrl are tg's Move Upwards and Move Downwards for a
-/// mob that can change level (a flyer, a ghost), and for one that cannot Space holds tg's throw mode and Ctrl does nothing.
+/// DV422, DV1091 on tg's multi-z debug map through the real server. Only the fallback for a walker depends on the preset.
 /// </summary>
 public class LevelKeyGameplayTests
 {
-    [Fact]
-    public void SpaceAndCtrlTakeAFlyerAndAGhostBetweenLevelsAndAWalkersSpaceHoldsThrowMode()
+    [Theory]
+    [InlineData(ControlPreset.Default, true)]
+    [InlineData(ControlPreset.Ss14, false)]
+    public void SpaceAndCtrlMoveFlyersAndGhostsAndWalkersUseTheirPresetsThrowRule(ControlPreset preset, bool holdsThrow)
     {
         string maps = MultizDebugBreachTests.RepoMaps();
         if (maps == null)
@@ -34,11 +35,11 @@ public class LevelKeyGameplayTests
         }
         w.Run(20);
 
-        // a walker: Space holds throw mode while held, Ctrl does nothing
+        p.Session.Options.LoadControlPreset(preset);
         p.Session.Keybinding(KeybindingCode.ZLevelUp);
         w.Run(4);
         using (w.World.Enter())
-            Assert.NotEqual(THROW_MODE_DISABLED, Dm.num(body.throw_mode));
+            Assert.Equal(holdsThrow, Dm.num(body.throw_mode) != THROW_MODE_DISABLED);
         p.Session.Keybinding(KeybindingCode.ZLevelUp, up: true);
         p.Session.Keybinding(KeybindingCode.ZLevelDown);
         w.Run(40);
@@ -46,7 +47,7 @@ public class LevelKeyGameplayTests
             Assert.Equal(THROW_MODE_DISABLED, Dm.num(body.throw_mode));
         Assert.Equal(7, Z(body));
 
-        // a flyer: Space goes up through the open space after tg's second, Ctrl back down
+        // A flyer goes up through the open space and back down in either preset.
         using (w.World.Enter())
             DevCommands.Fly(body);
         p.Session.Keybinding(KeybindingCode.ZLevelUp);

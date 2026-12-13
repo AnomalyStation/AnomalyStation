@@ -10,6 +10,14 @@ namespace Anomaly.Client;
 // members of theirs that the game's code reads stand here, inert: EditorOn is false, so none of the rest is reached.
 public partial class GameScene
 {
+    // Exports omit GameScene.EditorUi.cs and its window notifications. The game still
+    // needs to cancel pending input when the release may go to another application.
+    public override void _Notification(int what)
+    {
+        if (what == NotificationApplicationFocusOut || what == NotificationWMWindowFocusOut)
+            OnFocusLost();
+    }
+
     private enum EditorCamera { Fly }
 
     private const float EditorSmallPartRange = 0f;

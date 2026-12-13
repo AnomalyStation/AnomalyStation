@@ -23,6 +23,7 @@ public partial class TooltipView : Control
     private TooltipBox _box;
     private string _laidText, _laidTheme;
     private float _laidScale;
+    private UiTypeface _laidTypeface;
 
     public TooltipView()
     {
@@ -48,8 +49,9 @@ public partial class TooltipView : Control
 
         scale = Mathf.Max(0.5f, scale);
         string theme = HudArt.TooltipTheme(tooltip.Theme); // DV741: the interface theme's style, while it is one of tg's
-        if (_box == null || tooltip.Text != _laidText || theme != _laidTheme || !Mathf.IsEqualApprox(scale, _laidScale))
+        if (_box == null || tooltip.Text != _laidText || theme != _laidTheme || !Mathf.IsEqualApprox(scale, _laidScale) || _laidTypeface != MenuStyle.Typeface)
         {
+            _laidTypeface = MenuStyle.Typeface;
             _box = TooltipLayout.Place(tooltip.Text, theme, new ScaledMetrics(_fonts, scale));
             _laidText = tooltip.Text;
             _laidTheme = theme;
@@ -81,7 +83,7 @@ public partial class TooltipView : Control
         foreach (PlacedText placed in _box.Text.Items)
         {
             MaptextStyle style = placed.Style;
-            Font font = _fonts.Get(style.Font, style.Bold, style.Italic);
+            Font font = TipFace(_fonts, style);
             int fontSize = MaptextFonts.ScreenSize(style.SizePx, s);
             var pos = new Vector2(Mathf.Round(origin.X + placed.X * s), Mathf.Round(origin.Y + placed.Baseline * s));
             Color color = ToColor(style.Rgba);
@@ -93,6 +95,11 @@ public partial class TooltipView : Control
 
     private static Color ToColor(uint rgba)
         => new(((rgba >> 24) & 0xFF) / 255f, ((rgba >> 16) & 0xFF) / 255f, ((rgba >> 8) & 0xFF) / 255f, (rgba & 0xFF) / 255f);
+
+    // Only the tooltip page's ordinary sans follows the UI. Explicit families and world maptext are independent.
+    private static Font TipFace(MaptextFonts fonts, in MaptextStyle style) =>
+        style.Font == MaptextFont.Sans && MenuStyle.Typeface != UiTypeface.Original
+            ? MenuStyle.Styled(style.Bold, style.Italic) : fonts.Get(style.Font, style.Bold, style.Italic);
 
     // The fonts' measurements at the drawn size, in CSS pixels: the box is laid out with the widths the text is drawn with.
     private sealed class ScaledMetrics : IMaptextMetrics
@@ -106,7 +113,7 @@ public partial class TooltipView : Control
             _scale = scale;
         }
 
-        private Font Font(in MaptextStyle style) => _fonts.Get(style.Font, style.Bold, style.Italic);
+        private Font Font(in MaptextStyle style) => TipFace(_fonts, style);
 
         private int Size(in MaptextStyle style) => MaptextFonts.ScreenSize(style.SizePx, _scale);
 

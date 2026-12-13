@@ -37,7 +37,7 @@ public partial class MirrorPass : Node3D
         _camera = new Camera3D
         {
             Projection = Camera3D.ProjectionType.Frustum, KeepAspect = Camera3D.KeepAspectEnum.Height, Size = GlassSize.Y, Far = 60f, Current = true,
-            CullMask = 0xFFFFF & ~(LightLayer.MainViewLayer | LightLayer.HeldLayer | LightLayer.MirrorHiddenLayer),
+            CullMask = 0xFFFFF & ~(LightLayer.MainViewLayer | LightLayer.HeldLayer | LightLayer.MirrorHiddenLayer | TargetFocus.Layer),
         };
         _viewport.AddChild(_camera);
         var material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/mirror_surface.gdshader") };

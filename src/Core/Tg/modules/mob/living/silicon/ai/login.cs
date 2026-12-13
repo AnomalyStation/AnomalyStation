@@ -35,6 +35,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     // tg: code/modules/mob/living/silicon/ai/logout.dm:1
     public override async DmTask<object> Logout()
     {
+        EndCameraSession();
         await base.Logout();
         set_eyeobj_visible(FALSE);
         await view_core();

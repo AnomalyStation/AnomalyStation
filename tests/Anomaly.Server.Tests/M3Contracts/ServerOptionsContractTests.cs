@@ -97,7 +97,10 @@ public class ServerOptionsContractTests
         Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.SlotKeys, Parse(new[] { "--ticks", "1" }, "ROOM_LAYOUT classic\n", out _).InventoryKeys);
         Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.SlotKeys, Parse(new[] { "--ticks", "1", "--inventory-keys", "slot_keys" }, null, out _).InventoryKeys);
         Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.SlotKeys, Parse(new[] { "--ticks", "1" }, "INVENTORY_KEYS slot_keys\n", out _).InventoryKeys);
-        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar, Parse(new[] { "--ticks", "1", "--inventory-keys", "belt_hotbar" }, "INVENTORY_KEYS slot_keys\n", out _).InventoryKeys);
+        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.SlotKeys, Parse(new[] { "--ticks", "1", "--inventory-keys", "belt_hotbar" }, "INVENTORY_KEYS slot_keys\n", out _).InventoryKeys);
+        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.SlotKeys, Parse(new[] { "--ticks", "1" }, "INVENTORY_KEYS belt_hotbar\n", out _).InventoryKeys);
+        Assert.DoesNotContain("--inventory-keys", ServerConfig.Usage);
+        Assert.DoesNotContain("belt_hotbar", ServerConfig.Usage);
         Assert.Null(Parse(new[] { "--ticks", "1", "--inventory-keys", "hotbar" }, null, out string error));
         Assert.Contains("--inventory-keys", error);
 
@@ -106,7 +109,11 @@ public class ServerOptionsContractTests
         Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.SlotKeys, CommandLog.Parse(text, out error).ReplayConfig().InventoryKeys);
         // a log of the belt hotbar, or from before the setting, has no line and replays the belt hotbar
         Assert.DoesNotContain("inventorykeys", CommandLog.For(new ServerConfig { InventoryKeys = Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar }).ToText());
-        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar, CommandLog.Parse(text.Replace("inventorykeys slot_keys\n", ""), out error).ReplayConfig().InventoryKeys);
+        var legacy = CommandLog.Parse(text.Replace("inventorykeys slot_keys\n", ""), out error);
+        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar, legacy.ReplayConfig().InventoryKeys);
+        using var replay = new ServerHost(new ServerConfig { Empty = true }, replay: legacy);
+        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar, replay.Config.InventoryKeys);
+        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar, replay.Log.InventoryKeys);
     }
 
     [Fact]

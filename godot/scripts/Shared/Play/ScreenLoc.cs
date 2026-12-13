@@ -41,6 +41,9 @@ public readonly record struct HudRect(float Left, float Top, float Width, float 
 /// <param name="Scale">The player's HUD scale (1 is normal).</param>
 public readonly record struct HudMetrics(float Width, float Height, float Scale)
 {
+    /// <summary>Player adjustments from <see cref="PlayOptions.HudMetricsAt"/>. Bare metrics keep the original units.</summary>
+    public HudSizes Sizes { get; init; }
+
     /// <summary>The tiles of tg's view, which the HUD grid is: 15 x 15 (<c>hud.dm</c>: "in our case 15x15").</summary>
     public const int GridTiles = 15;
 
@@ -88,11 +91,11 @@ public readonly record struct HudMetrics(float Width, float Height, float Scale)
     /// <summary>The ping and FPS chip's and the debug lines' (the top right corner) own factor on top of <see cref="Scale"/>.</summary>
     public float StatsScale { get; init; } = 1f;
 
-    /// <summary>
-    /// ui-overhaul.md section 10: the server runs the belt hotbar (the Hotbar message without its slot keys' flag): the bottom row is the belt hotbar's ten
-    /// cells between the hands (<see cref="LiveHud.Hands"/>); false, the slot keys' six slots round them.
-    /// </summary>
+    /// <summary>The server enables direct belt presses instead of equipment keys.</summary>
     public bool BeltHotbar { get; init; }
+
+    /// <summary>The player's bottom row. Bare metrics use the server's native row.</summary>
+    public InventoryRow? Inventory { get; init; }
 }
 
 /// <summary>

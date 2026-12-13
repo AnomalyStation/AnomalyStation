@@ -49,20 +49,63 @@ public class HudOptionsTests
         Assert.Empty(errors);
     }
 
-    // DV791: belt cells show by default in Docked and the default writes no line; hiding them writes one, and upstream's row has no cells to hide
     [Fact]
-    public void BeltCellsAreShownInDockedUnlessHidden()
+    public void HidingTheActionBarPreservesEmptySlotsAndInventoryVisibility()
     {
         var errors = new List<string>();
-        PlayOptions options = PlayOptions.Parse("hud.layout=docked\n", errors);
-        Assert.True(options.Hud.BeltCellsShown);
-        Assert.DoesNotContain("hud.belt_cells", options.ToText());
-
-        PlayOptions hidden = PlayOptions.Parse("hud.layout=docked\nhud.belt_cells=hidden\n", errors);
-        Assert.False(hidden.Hud.BeltCellsShown);
-        Assert.Contains("hud.belt_cells=hidden", hidden.ToText());
+        PlayOptions options = PlayOptions.Parse("hud.action_row=all\n", errors);
+        Assert.True(options.Hud.ActionBar);
+        options.Hud.ActionBar = false;
+        PlayOptions saved = PlayOptions.Parse(options.ToText(), errors);
         Assert.Empty(errors);
-        Assert.True(PlayOptions.Parse("hud.belt_cells=hidden\n", errors).Hud.BeltCellsShown); // upstream: not a Docked option
+        Assert.False(saved.Hud.ActionBar);
+        Assert.True(saved.Hud.ActionRow);
+        Assert.True(saved.Hud.RowFor(false).Equipment);
+        Assert.False(saved.Hud.BeltCellsShown);
+        saved.Hud.ActionBar = true;
+        Assert.DoesNotContain("hud.action_bar", saved.ToText());
+    }
+
+    [Theory]
+    [InlineData(HudLayoutKind.Upstream)]
+    [InlineData(HudLayoutKind.Docked)]
+    public void IgnoringTheRetiredBeltSwitchPreservesTheEquipmentAndActionChoices(HudLayoutKind layout)
+    {
+        var errors = new List<string>();
+        var options = new PlayOptions();
+        options.Hud.Layout = layout;
+        options.Hud.SetBeltContents(true, beltHotbar: false);
+        HudOptions saved = PlayOptions.Parse(options.ToText(), errors).Hud;
+        Assert.Empty(errors);
+        Assert.False(saved.BeltCellsShown);
+        Assert.True(saved.ActionBar);
+        Assert.True(saved.RowFor(false).Equipment);
+        Assert.True(saved.RowFor(true).Equipment);
+        saved.Layout = layout == HudLayoutKind.Upstream ? HudLayoutKind.Docked : HudLayoutKind.Upstream;
+        Assert.False(saved.BeltCellsShown);
+    }
+
+    [Theory]
+    [InlineData("shown")]
+    [InlineData("hidden")]
+    public void RetiredContentsPreferencesDoNotOverrideEquipment(string old)
+    {
+        var errors = new List<string>();
+        var options = PlayOptions.Parse($"hud.belt_cells={old}\nhud.upstream_belt_cells={old}\n", errors);
+        Assert.DoesNotContain("belt_cells=", options.ToText());
+        foreach (HudLayoutKind layout in new[] { HudLayoutKind.Upstream, HudLayoutKind.Docked })
+        {
+            options.Hud.Layout = layout;
+            Assert.True(options.Hud.RowFor(false).Equipment);
+            Assert.False(options.Hud.RowFor(true).Contents);
+            Assert.Equal(options.Hud.RowFor(false), options.Hud.RowFor(true));
+        }
+        options.Hud.DockEquipment = options.Hud.UpstreamEquipment = false;
+        var saved = PlayOptions.Parse(options.ToText(), errors).Hud;
+        Assert.Empty(errors);
+        Assert.False(saved.RowFor(true).Equipment);
+        saved.Layout = HudLayoutKind.Upstream;
+        Assert.False(saved.RowFor(false).Equipment);
     }
 
     // the retired public dock saved its own lines; they load without an error and nothing of them is kept

@@ -188,6 +188,33 @@ public class HudArtTests
         }
     }
 
+    [Theory]
+    [InlineData("lhandactive", 23, 4)]
+    [InlineData("rhandactive", 4, 23)]
+    public void Graphite_Ember_keeps_the_active_corners_and_readable_letters(string state, int sourceLetter, int drawnLetter)
+    {
+        var library = new IconLibrary(new MemoryIconFiles());
+        Assert.True(library.TryGetIcon(HudArt.GraphiteEmberSheet, out IIcon icon));
+        var sheet = Assert.IsType<IconSheet>(icon);
+        Assert.True(sheet.TryGetState(state, out IIconState frames));
+        Raster drawn = frames.Get(0, 0);
+        using Stream png = typeof(IconLibrary).Assembly.GetManifestResourceStream("screen_graphite_ember.png");
+        using var bytes = new MemoryStream();
+        png.CopyTo(bytes);
+        Raster source = PngDecoder.Decode(bytes.ToArray());
+        var (left, top, width, height) = sheet.Find(state).Rects[0];
+        Assert.Equal((32, 32), (width, height));
+        // Compare directly with the PNG. The five letter columns keep their reading order.
+        // Every other pixel, including the whole top highlight and its gaps, is reflected.
+        for (int y = 0; y < height; y++)
+        for (int x = 0; x < width; x++)
+        {
+            int offset = x - drawnLetter;
+            int sourceX = y is >= 4 and <= 10 && offset is >= 0 and < 5 ? sourceLetter + offset : width - 1 - x;
+            Assert.Equal(source.Get(left + sourceX, top + y), drawn.Get(x, y));
+        }
+    }
+
     [RealIconsFact]
     public void Retro_keeps_its_native_storage_grid()
     {

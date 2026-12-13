@@ -177,16 +177,16 @@ public sealed class AtlasBuilder
 
     /// <summary>
     /// The rectangle a billboard draws a composed picture in, standing or lying, at <paramref name="scale"/> of the tile scale. At the tile scale
-    /// standing it is <see cref="SpriteRect.Of"/>; else (a lying mob, an item, a mob at the mob scale) its drawn pixels rest on the floor (<see cref="SpriteRect.AsItem"/>),
+    /// standing it is <see cref="SpriteRect.Of"/> unless <paramref name="restAtTileScale"/> is set. Otherwise its drawn pixels rest on their support (<see cref="SpriteRect.AsItem"/>),
     /// <paramref name="trimBottomRows"/> clear rows under them dropped. <paramref name="hostTrimBottomRows"/> drops the host's instead: an image that
     /// hangs on a mob (a data HUD's bar, tg's icon rows over the head) keeps its rows in the mob's icon square, as tg draws it in the mob's cell.
     /// </summary>
-    public static SpriteRect PictureRect(ComposedRaster raster, bool lying, double scale, int? hostTrimBottomRows, out int trimBottomRows)
+    public static SpriteRect PictureRect(ComposedRaster raster, bool lying, double scale, int? hostTrimBottomRows, out int trimBottomRows, bool restAtTileScale = false)
     {
         int width = raster.Image.Width, height = raster.Image.Height;
         SpriteRect rect = SpriteRect.Of(width, height, raster.OriginX, raster.OriginY);
         trimBottomRows = 0;
-        if (!lying && scale == 1)
+        if (!lying && scale == 1 && !restAtTileScale)
             return rect;
         if (hostTrimBottomRows is int host)
             trimBottomRows = host;

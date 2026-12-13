@@ -23,6 +23,7 @@ public partial class ActionsView : Control
     private readonly List<long> _buttons = new();
     private IReadOnlyList<HudRect> _row = Array.Empty<HudRect>();
     private float _unit = 1f, _cell = 48f, _scroll;
+    private float _dragSide;
     private HudMetrics _metrics;
     private ActionsMenuLayout _layout;
     private double _tick, _seconds;
@@ -38,8 +39,13 @@ public partial class ActionsView : Control
     /// <summary>DV795: the row draws all nine slots, the empty ones too (the HUD option); set by the scene each frame.</summary>
     public bool AllSlots { get; set; }
 
-    /// <summary>A click on an action: tg's click on its button (the screen object's id).</summary>
+    /// <summary>A click on an action: tg's click on its button (the screen object's id), or the client-made entry's input (<see cref="ClientActions"/>).</summary>
     public event Action<long> Use;
+
+    /// <summary>Whether combat mode is on (the combat entry's highlight), and the HUD sheet's picture of the combat toggle in its state now (null: the entry shows its name).</summary>
+    public bool CombatOn { get; set; }
+
+    public Texture2D CombatPicture { get; set; }
 
     /// <summary>DV792: the page control's place at the row's end (empty: none) and the theme's arrow pictures (null: drawn as triangles).</summary>
     public HudRect Pager { get; set; }
@@ -61,9 +67,9 @@ public partial class ActionsView : Control
     // the arrow under a point on the page control: -1 the up arrow (the page before), 1 the down arrow (the next), 0 the number or elsewhere
     private int ArrowAt(float x, float y)
     {
-        if (!PagerShown || x < Pager.Left || x >= Pager.Right || y < Pager.Top || y >= Pager.Bottom)
+        if (!PagerShown || !ActionsMenu.Inside(Pager, x, y) || Layout != null && ActionsMenu.Inside(Layout.Window, x, y))
             return 0;
-        float third = Pager.Height * 0.3f;
+        float third = MathF.Round(Pager.Height * 0.3f);
         return y < Pager.Top + third ? -1 : y >= Pager.Bottom - third ? 1 : 0;
     }
 
@@ -100,9 +106,16 @@ public partial class ActionsView : Control
         _message = replica?.Actions ?? ActionsMessage.None;
         _buttons.Clear();
         _buttons.AddRange(ActionSlots.Drawable(_message, replica?.Screen));
+        _buttons.AddRange(ClientActions.All);
         if (Mouse.Dragging && !_buttons.Contains(Mouse.Dragged))
             Mouse.Cancel(); // the dragged action went away
         _layout = Open ? ActionsMenu.Layout(metrics, cell, unit, _buttons.Count, _scroll) : null;
+        if (_layout != null)
+        {
+            (_cell, _unit) = (_layout.Cell, _layout.Unit);
+            Vector2 point = GetLocalMousePosition();
+            _hovered = ButtonAt(point.X, point.Y);
+        }
         _scroll = _layout?.Scroll ?? 0f;
         if (slots != null && slots.LandedAway != _landedSeen) // DV792: an action landed on a page not showing: the number flashes once
             (_landedSeen, _flashUntil) = (slots.LandedAway, seconds + FlashSeconds);
@@ -131,19 +144,21 @@ public partial class ActionsView : Control
     {
         if (PagerShown && point.X >= Pager.Left && point.X < Pager.Right && point.Y >= Pager.Top && point.Y < Pager.Bottom)
             return true; // DV792: the page control, in cursor mode
+        if (ClientSlotAt(point.X, point.Y) != 0)
+            return true; // a client-made entry in the row is clicked as the menu's: tg has no button of it
         if (!Open || _layout == null)
             return false;
         if (ActionsMenu.Inside(_layout.Window, point.X, point.Y))
             return true;
         int slot = ActionsMenu.SlotAt(_row, point.X, point.Y);
-        return slot != 0 && _slots.Drawn(slot, Mouse.Dragging);
+        return slot != 0 && _slots.Drawn(slot, Mouse.Dragging, AllSlots);
     }
 
     public override void _GuiInput(InputEvent @event)
     {
         // DV792: the page control: an arrow's click, or the wheel over it, turns the page
-        if (_slots != null && @event is InputEventMouseButton { Pressed: true } pager && PagerShown && pager.Position.X >= Pager.Left && pager.Position.X < Pager.Right
-            && pager.Position.Y >= Pager.Top && pager.Position.Y < Pager.Bottom)
+        if (_slots != null && @event is InputEventMouseButton { Pressed: true } pager && PagerShown && ActionsMenu.Inside(Pager, pager.Position.X, pager.Position.Y)
+            && (Layout == null || !ActionsMenu.Inside(Layout.Window, pager.Position.X, pager.Position.Y)))
         {
             int by = pager.ButtonIndex switch
             {
@@ -154,6 +169,12 @@ public partial class ActionsView : Control
             };
             if (by != 0)
                 Turn(by);
+            AcceptEvent();
+            return;
+        }
+        if (!Open && @event is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } row && ClientSlotAt(row.Position.X, row.Position.Y) is long entry and not 0)
+        {
+            Use?.Invoke(entry);
             AcceptEvent();
             return;
         }
@@ -172,7 +193,12 @@ public partial class ActionsView : Control
                 break;
             case InputEventMouseButton { ButtonIndex: MouseButton.Left } left:
                 if (left.Pressed)
+                {
+                    int slot = SlotUnder(left.Position.X, left.Position.Y);
+                    _dragSide = slot == 0 ? _cell : ActionsMenu.Inside(_layout.Window, left.Position.X, left.Position.Y)
+                        ? _layout.Slots[slot - 1].Width : _row[slot - 1].Width;
                     Mouse.Press(ButtonAt(left.Position.X, left.Position.Y), left.Position.X, left.Position.Y);
+                }
                 else
                 {
                     (ActionsMenuOutcome outcome, long button) = Mouse.Release(SlotUnder(left.Position.X, left.Position.Y), _slots);
@@ -188,11 +214,18 @@ public partial class ActionsView : Control
         }
     }
 
+    // The client-made entry in the row's slot under the point (0 for none)
+    private long ClientSlotAt(float x, float y)
+    {
+        int slot = _slots == null ? 0 : ActionsMenu.SlotAt(_row, x, y);
+        long button = slot == 0 ? 0 : _slots.ButtonIn(slot);
+        return ClientActions.Is(button) ? button : 0;
+    }
+
     // The slot under the point: the menu's or the row's.
     private int SlotUnder(float x, float y)
     {
-        int slot = ActionsMenu.SlotAt(_layout.Slots, x, y);
-        return slot != 0 ? slot : ActionsMenu.SlotAt(_row, x, y);
+        return ActionsMenu.Inside(_layout.Window, x, y) ? ActionsMenu.SlotAt(_layout.Slots, x, y) : ActionsMenu.SlotAt(_row, x, y);
     }
 
     // The action under the point: a slot's, or a cell's of the list.
@@ -205,6 +238,8 @@ public partial class ActionsView : Control
         return item >= 0 && item < _buttons.Count ? _buttons[item] : 0;
     }
 
+    private string NameOf(long button) => ClientActions.NameOf(button) ?? _message.Find(button)?.Name;
+
     private static Rect2 R(HudRect r) => new(r.Left, r.Top, r.Width, r.Height);
 
     private static int FontPx(float referencePixels, float u) => Math.Max(1, (int)Math.Round(referencePixels * u));
@@ -213,8 +248,9 @@ public partial class ActionsView : Control
     {
         if (_slots == null)
             return;
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.BodyFont;
         bool dragging = Mouse.Dragging;
+        int labelPercent = _options?.Sizes.HudLabels ?? 100;
         // the row: over tg's pictures each slot's states and key cap; while dragging the empty slots too (DV795: or always, with the option)
         for (int slot = 1; slot <= ActionSlots.Count && slot <= _row.Count; slot++)
         {
@@ -225,15 +261,15 @@ public partial class ActionsView : Control
             if (button == 0)
                 EmptyCell(cell, rim: dragging);
             else
-                States(cell, button, font, picture: false);
-            Cap(font, cell, slot, button == 0 ? UiTokens.HotbarEmptyCapAlpha : 1f);
+                States(cell, button, font, picture: ClientActions.Is(button), rowSlot: slot); // tg's own entry is drawn in the row by the HUD, a client-made one here
+            Cap(font, cell, slot, button == 0 ? UiTokens.HotbarEmptyCapAlpha : 1f, labelPercent);
         }
         if (PagerShown)
-            DrawPager(font);
+            DrawPager(font, labelPercent);
         if (Open && _layout != null)
             DrawMenu(font, dragging);
         if (dragging)
-            Picture(new HudRect(Mouse.X - _cell / 2f, Mouse.Y - _cell / 2f, _cell, _cell), Mouse.Dragged, 0.8f);
+            Picture(new HudRect(Mouse.X - _dragSide / 2f, Mouse.Y - _dragSide / 2f, _dragSide, _dragSide), Mouse.Dragged, 0.8f);
     }
 
     private void DrawMenu(Font font, bool dragging)
@@ -243,21 +279,21 @@ public partial class ActionsView : Control
         _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * _unit)));
         DrawStyleBox(_back, R(l.Window));
         int titleSize = FontPx(UiTokens.StorageHeaderFont, _unit);
-        string title = _hovered != 0 ? _message.Find(_hovered)?.Name ?? ActionsTitle : ActionsTitle;
+        string title = _hovered != 0 ? NameOf(_hovered) ?? ActionsTitle : ActionsTitle;
         title = LiveHud.HintName(title, l.Title.Width, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, titleSize).X);
         float baseline = l.Title.Top + (l.Title.Height + font.GetAscent(titleSize) - font.GetDescent(titleSize)) / 2f;
         if (!string.IsNullOrEmpty(title))
             DrawString(font, new Vector2(l.Title.Left, baseline), title, HorizontalAlignment.Left, -1, titleSize, ChatLines.Rgba(UiTokens.LocalText));
-        // the nine slots: an empty one only while dragging, as in the row
+        // The menu and bar show the same empty targets, including all nine while dragging.
         for (int slot = 1; slot <= ActionSlots.Count; slot++)
         {
             HudRect cell = l.Slots[slot - 1];
             long button = _slots.ButtonIn(slot);
             if (button != 0)
                 States(cell, button, font, picture: true);
-            else if (dragging)
-                EmptyCell(cell);
-            if (button != 0 || dragging)
+            else if (dragging || AllSlots)
+                EmptyCell(cell, rim: dragging);
+            if (button != 0 || dragging || AllSlots)
                 Cap(font, cell, slot, button == 0 ? UiTokens.HotbarEmptyCapAlpha : 1f);
         }
         // the list, cut at its rectangle, each action's picture and its name under it
@@ -276,7 +312,7 @@ public partial class ActionsView : Control
             if (cell.Top < l.List.Top || cell.Bottom + l.NameHeight > l.List.Bottom)
                 continue; // a row cut by the edge is not drawn half: the list scrolls by whole rows
             States(cell, _buttons[i], font, picture: true);
-            string name = _message.Find(_buttons[i])?.Name;
+            string name = NameOf(_buttons[i]);
             float pitch = cell.Width + MathF.Round(UiTokens.ActionCellGap * _unit);
             string cut = LiveHud.HintName(name, pitch, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, nameSize).X);
             if (!string.IsNullOrEmpty(cut))
@@ -317,17 +353,15 @@ public partial class ActionsView : Control
     }
 
     // An action's square: its picture (in the menu; the row's is tg's own entry), a toggle's highlight, a cooldown's wheel and tg's count
-    private void States(HudRect cell, long button, Font font, bool picture)
+    private void States(HudRect cell, long button, Font font, bool picture, int rowSlot = 0)
     {
         ActionButtonState? state = _message.Find(button);
         if (picture)
         {
-            _back.BgColor = ChatLines.Rgba(UiTokens.StoragePanelBack);
-            _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.ChipRadius * _unit)));
-            DrawStyleBox(_back, R(cell));
-            Picture(cell, button, 1f);
+            EmptyCell(cell, rim: false);
+            Picture(cell, button, 1f, rowSlot);
         }
-        if (state?.Active == true)
+        if (ClientActions.Is(button) ? button == ClientActions.Combat && CombatOn : state?.Active == true)
         {
             DrawRect(R(cell), ChatLines.Rgba(UiTokens.ActionActiveFill));
             Rim(cell, UiTokens.ActionActiveRim, Math.Max(1, (int)Math.Round(UiTokens.ActionActiveRimWidth * _unit)));
@@ -342,7 +376,8 @@ public partial class ActionsView : Control
             DrawStringOutline(font, new Vector2(cell.Left + inset, cell.Bottom - inset), count, HorizontalAlignment.Left, -1, size, Math.Max(1, (int)Math.Round(3 * _unit)), Colors.Black);
             DrawString(font, new Vector2(cell.Left + inset, cell.Bottom - inset), count, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(UiTokens.LocalText));
         }
-        if (picture && _replica != null && _replica.Screen.TryGetValue(button, out ScreenEntry keyed) && ActionsMenu.KeyOf(_replica, keyed.Appearance) is string boundKey)
+        if (picture && _options?.Hud.ShowKeyLabels == true && _replica != null && _replica.Screen.TryGetValue(button, out ScreenEntry keyed)
+            && ActionsMenu.KeyOf(_replica, keyed.Appearance) is string boundKey)
         {
             // tg's update_keybind_maptext: the key bound through the key-combo window, right-aligned at the button's top
             int size = FontPx(UiTokens.SwapCapFont, _unit);
@@ -381,7 +416,7 @@ public partial class ActionsView : Control
     }
 
     // DV792: the page control: the theme's up arrow, the page's number in the HUD's text colour (flashing once when an action lands away), the down arrow
-    private void DrawPager(Font font)
+    private void DrawPager(Font font, int labelPercent)
     {
         float arrow = MathF.Round(Pager.Height * 0.3f);
         var up = new HudRect(Pager.Left, Pager.Top, Pager.Width, arrow);
@@ -397,31 +432,63 @@ public partial class ActionsView : Control
                 DrawColoredPolygon(new[] { new Vector2(cx, tip), new Vector2(cx + half, foot), new Vector2(cx - half, foot) }, ChatLines.Rgba(HudChrome.StorageText));
             }
         }
-        int size = FontPx(UiTokens.StorageHeaderFont, _unit);
         Color ink = ChatLines.Rgba(HudChrome.StorageText);
         if (_seconds < _flashUntil && (int)((_flashUntil - _seconds) * 10) % 2 == 0)
             ink = ChatLines.Rgba(UiTokens.ActionActiveRim);
         string page = _slots.Page.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        int size = LiveHudView.HeadingFont(font, UiTokens.StorageHeaderFont * (Pager.Height / UiTokens.HotbarSlot),
+            labelPercent, Pager.Height - 2 * arrow, page, Pager.Width);
         float baseline = Pager.Top + (Pager.Height + font.GetAscent(size) - font.GetDescent(size)) / 2f;
         DrawString(font, new Vector2(Pager.Left, baseline), page, HorizontalAlignment.Center, Pager.Width, size, ink);
     }
 
-    // Slot N's key (Shift+N by default) as the bar's key cap in the cell's top left corner
-    private void Cap(Font font, HudRect cell, int slot, float alpha)
+    // The actions menu keeps its original type. Only the live row supplies a HUD percentage.
+    private void Cap(Font font, HudRect cell, int slot, float alpha, int labelPercent = 100)
     {
-        IReadOnlyList<string> keys = _options?.Bindings.KeysOf(PlayAction.ActionButton1 + (byte)(slot - 1));
-        if (keys == null || keys.Count == 0)
+        string label = ActionsMenu.SlotLabel(_options, slot);
+        if (string.IsNullOrEmpty(label))
             return;
-        string label = KeyChips.Label(keys[0]);
-        int size = FontPx(UiTokens.SwapCapFont, _unit);
-        HudRect cap = LiveHud.CellCap(cell, _unit, font.GetStringSize(label, HorizontalAlignment.Left, -1, size).X + 2 * UiTokens.SwapCapInset * _unit);
-        if (cap.Width > 0f)
-            LiveHudView.DrawCap(this, font, cap, label, size, _unit, alpha);
+        float unit = cell.Width / UiTokens.HotbarSlot;
+        LiveHudView.DrawCellCap(this, font, cell, label, unit, alpha, labelPercent);
+    }
+
+    // A client-made entry has no tg picture: combat mode draws the HUD sheet's combat toggle, an emote its name
+    private void ClientPicture(HudRect cell, long button, float alpha, int rowSlot)
+    {
+        if (button == ClientActions.Combat && CombatPicture != null)
+        {
+            HudRect at = ScreenLoc.FitIcon(cell, CombatPicture.GetWidth(), CombatPicture.GetHeight(), 0, 0);
+            DrawTextureRect(CombatPicture, R(at), false, new Color(1f, 1f, 1f, alpha));
+            return;
+        }
+        Font font = MenuStyle.BodyFont;
+        int labelPercent = rowSlot == 0 ? 100 : _options?.Sizes.HudLabels ?? 100;
+        float unit = cell.Width / UiTokens.HotbarSlot;
+        int size = UiTokens.HudLabelFont(UiTokens.SwapCapFont * unit, labelPercent);
+        // Keep the name below a larger key cap even when the name itself fills the slot width.
+        float top = cell.Top, height = cell.Height;
+        if (labelPercent != 100 && !string.IsNullOrEmpty(ActionsMenu.SlotLabel(_options, rowSlot)))
+        {
+            HudRect cap = LiveHud.CellCap(cell, unit, cell.Width);
+            top = Math.Max(top, UiTokens.FitLabelCap(cap, cell, font.GetHeight(size)).Bottom);
+            height = cell.Bottom - top;
+            while (size > 1 && font.GetHeight(size) > height)
+                size--;
+        }
+        string name = LiveHud.HintName(ClientActions.NameOf(button), cell.Width, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, size).X);
+        if (!string.IsNullOrEmpty(name))
+            DrawString(font, new Vector2(cell.Left, top + (height + font.GetAscent(size) - font.GetDescent(size)) / 2f), name, HorizontalAlignment.Center, cell.Width, size,
+                ChatLines.Rgba(UiTokens.LocalText, alpha));
     }
 
     // tg's button picture (its background, icon and overlays, tinted red while unavailable) fitted to the square as the HUD fits an icon
-    private void Picture(HudRect cell, long button, float alpha)
+    private void Picture(HudRect cell, long button, float alpha, int rowSlot = 0)
     {
+        if (ClientActions.Is(button))
+        {
+            ClientPicture(cell, button, alpha, rowSlot);
+            return;
+        }
         if (_replica == null || _textures == null || !_replica.Screen.TryGetValue(button, out ScreenEntry entry)
             || !_textures.TryCompose(_replica, entry.Appearance, 2, _seconds, out ComposedAppearance composed))
             return;

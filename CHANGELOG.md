@@ -7,6 +7,78 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- In Settings → Sizes, resize the HUD as you play or adjust action buttons, hands, inventory, minimap, chat text and individual icons.
+- Choose icon sizes by HUD area and adjust menu text, HUD labels and chat text independently.
+- Compare HUD sizes at five resolutions in Settings, preview both HUD layouts and try the headset menu.
+- In Settings → Chat, switch between docked and floating chat without losing your draft.
+- In Gameplay → Highlights, show the body part name above the crosshair independently of the red shading and inverted outline.
+- Set each effect to Off, Bodies or All targets. The outline appears only within reach. Both effects have stronger contrast.
+- In Settings → Sizes, choose Sans (chat), Game pixel or Original and resize the right-click list, wheel and Things here together.
+- As station AI, choose **Look through a camera…** in Cameras. Tap a movement key to switch to a nearby camera in that direction.
+- Use the mouse to look around and aim the selected camera’s light. Other players can see the beam move.
+- In Graphics → Picture, the station AI can fade walls in the camera’s way and show scrolling binary on walls in camera coverage.
+- Hide chat, key labels or status shortcuts in Settings → HUD and choose Docked shortcuts and the floor changer separately.
+- Search Controls by action or key, see inactive shortcuts, and resolve conflicts before rebinding or restoring a key.
+- A potted plant holds one small item that you can retrieve by right-clicking the plant and clicking the item in its window.
+- On SS14 faithful controls, left-click a potted plant with an empty hand to take the item hidden inside.
+- Chat defaults to compact (Settings → Chat). Both layouts use `;`, `#` and `*` for channels and unknown `*word` for custom emotes.
+- Ctrl+T cycles chat channels in either layout. Right-click your worn headset to choose which departments to include.
+- Drag combat mode and emotes from the actions menu to the action bar. Scream starts in the first free slot.
+- Resize floating Status in the Docked HUD and drag it to the top edge. The zone selector stays beside the bar.
+- Hide the version line during play in Settings → HUD → Details.
+- Use the floor changer above the human HUD's zone selector to climb a ladder or fly between levels. Click the arrow for the direction you want.
+- In Settings → HUD → Menus and interaction, choose a right-click list for the world, inventory, Nearby and Things here.
+- Hide the top action bar in either HUD layout while keeping the actions menu and shortcuts available.
+- Both HUD layouts show six equipment slots by default. Hiding the slots keeps their shortcuts.
+
+### Fixed
+
+- The station AI no longer highlights a floating tile when aiming through an opening and missing the room below.
+- Security consoles and SecurEye show each camera’s own view and refresh it when the signal returns or the range changes.
+- The AI view keeps its distance when moving past walls and doors.
+- The station AI can look through a camera without the camera itself blocking the view.
+- AI multicamera windows and pop-outs keep the direction you were looking when you placed them.
+- The gateway stands upright and scales to the space under the ceiling. You can click through the opening while the portal is inactive.
+- Chat highlight switches keep their labels when the window is narrow or the text is large.
+- Docked Status wraps icons and shortcut pairs to fit the bar, even when chat takes up most of the height.
+- Third person keeps prone characters in view, and carried lights follow their bodies when they lie down.
+- Flat items stay flat as you pull them across a floor or table and let go.
+- The docked map has one frame, with pan and zoom controls across the full map area.
+- Shortcut labels distinguish the number row from the numeric keypad and shorten to fit small HUD slots.
+- Potted plants are drawn and picked at their full tile size instead of half of it.
+- Alt-click and Alt+E now target the item under the pointer in an open inventory storage panel.
+- The orange corner above the active hand's letter in Graphite Ember no longer has a one-pixel gap.
+- When a blast tears up carpet, any fire it starts now burns on the exposed plating.
+- Worn slots in the inventory keep their normal size when the equipment row is hidden.
+
+### Changed
+
+- New HUD layouts have larger slots and more readable chat at low resolutions. Custom sizes keep their earlier scale until reset.
+- Size sliders cover a wider range. Reset sizes keeps your font, right-click size and window scale.
+- Settings now groups the former Interface options under HUD, Sizes and Chat and keeps controls together on wide screens.
+- Drag the divider on wide windows to resize the Settings preview, or turn the preview off.
+- Upstream chat opens at round entry when enabled, leaving movement keys free until you type.
+- Say remembers the last channel you chose and used this round. Drafts keep their original destination.
+- The Settings preview fits the full HUD over the lobby artwork and shows the current map when available.
+- Human characters have visible depth, lie flat on floors and beds, and can be selected along their visible edges.
+- Spacevines hug the floor, while paper bins, stationery, cards, disks and circuit boards lie flat on floors and tables.
+- Overlapping loose items spread slightly when they land so you can click their exposed edges.
+- In SS14 faithful, a left click with a tool tries the right-click action if the target has no left-click action for it.
+- In SS14 faithful, / starts a chat command and Ctrl+\ opens the dev menu.
+- In SS14 faithful, Space still moves you up a level when possible and no longer puts you in throw mode.
+- World Interact (E) opens storage on the floor or a table, even with a full hand.
+- In SS14 faithful, Z opens a nonempty fancy box, the donut box lid follows its panel, and right click or Alt+click draws a donut or match.
+- In SS14 faithful with use in hand enabled, Z equips clothing with no action of its own and can swap a worn garment into your hand.
+- Saved controls now keep only your changes to each preset, so untouched actions follow later updates to the preset.
+- In SS14 faithful, use 1 to 9 for abilities, the arrows to change ability pages and keypad 1 to 6 for equipment.
+- The regular flashlight points right in either hand on the HUD, whether on or off.
+- Headsets start with all keyed departments on. Turn one off in Radio to stop sending and receiving on it and skip it when cycling chat channels.
+- In SS14 faithful with use in hand enabled, Z closes only the container view it opened and a donut box stays open while you browse it.
+- The belt contents bar and its switches are gone. Hold the worn belt’s slot key with an empty hand and scroll to choose an item.
+- The minimap follows HUD scale in both layouts and keeps its own floating size and text settings.
+
 ## [1.26.0-pre-alpha] - 2026-12-13
 
 ### Protocol

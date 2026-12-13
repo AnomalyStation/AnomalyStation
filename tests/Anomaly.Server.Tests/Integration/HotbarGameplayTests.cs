@@ -49,7 +49,6 @@ public class HotbarGameplayTests
 
     private static Rig Make(ulong seed, Action<mob_living_carbon_human> dress = null)
     {
-        // the slot keys' server (inventory_keys=slot_keys; the belt hotbar's are BeltHotbarGameplayTests)
         var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 9000 }, SlotKeysConfig);
         RealHeadlessWorld.Player alice = w.Join("Alice");
         var body = (mob_living_carbon_human)w.MobOf(alice);
@@ -77,7 +76,7 @@ public class HotbarGameplayTests
         Assert.True(bar.Bar && bar.SlotKeys && !bar.BeltWorn);
         Assert.All(bar.Cells, c => Assert.Equal(HotbarCellState.Empty, c.State));
         var keys = KeyBindings.Defaults();
-        keys.SlotKeysLive = bar.SlotKeys; // as the game sets it each frame: 1 is the suit storage slot's key, 7 nothing
+        keys.SlotKeysLive = bar.SlotKeys;
         Assert.Equal(PlayAction.SlotSuitStorage, keys.ActionOfPress("Key1", shift: false));
         Assert.Null(keys.ActionOfPress("Key7", shift: false));
         Assert.False(g.Session.HotbarPress(3)); // the client sends none

@@ -19,6 +19,8 @@ public partial class GameScene
     // the player's own lines, kept a while so their echo in the chat is not translated
     private void Say(SayOut message)
     {
+        if (ChatInputModel.HandleChatCommand(_options.ControlPreset, message, OnConsoleSubmitted))
+            return;
         if (!string.IsNullOrEmpty(message.Entry))
         {
             _sentLines.Add(message.Entry);

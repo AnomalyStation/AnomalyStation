@@ -47,6 +47,12 @@ public sealed class HudArrangement
 
     public Dictionary<HudModule, (int X, int Y)> Floating { get; } = new();
 
+    /// <summary>The modules whose floating size the player sets (only the Status pane): width and height in pixels of the 1920 x 1080 reference screen. A module with none floats at its own size.</summary>
+    public Dictionary<HudModule, (int Width, int Height)> FloatSizes { get; } = new();
+
+    /// <summary>Whether <paramref name="module"/> floats at a size the player sets.</summary>
+    public static bool Resizes(HudModule module) => module == HudModule.Status;
+
     // where a module was last docked (its index), for the tab's dock button; just above Chat when it has none
     private readonly Dictionary<HudModule, int> _lastDocked = new();
 
@@ -59,6 +65,7 @@ public sealed class HudArrangement
         Docked.Clear();
         Docked.AddRange(DefaultDocked);
         Floating.Clear();
+        FloatSizes.Clear();
         _lastDocked.Clear();
     }
 
@@ -82,6 +89,13 @@ public sealed class HudArrangement
     {
         if (Floats(module) && !IsDocked(module))
             Floating[module] = at;
+    }
+
+    /// <summary>Sets a floating module's size (reference pixels).</summary>
+    public void Resize(HudModule module, (int Width, int Height) size)
+    {
+        if (Resizes(module) && !IsDocked(module))
+            FloatSizes[module] = size;
     }
 
     /// <summary>
@@ -123,6 +137,8 @@ public sealed class HudArrangement
         copy.Docked.AddRange(Docked);
         foreach (KeyValuePair<HudModule, (int X, int Y)> f in Floating)
             copy.Floating[f.Key] = f.Value;
+        foreach (KeyValuePair<HudModule, (int Width, int Height)> f in FloatSizes)
+            copy.FloatSizes[f.Key] = f.Value;
         foreach (KeyValuePair<HudModule, int> d in _lastDocked)
             copy._lastDocked[d.Key] = d.Value;
         return copy;
@@ -136,6 +152,9 @@ public sealed class HudArrangement
         Floating.Clear();
         foreach (KeyValuePair<HudModule, (int X, int Y)> f in other.Floating)
             Floating[f.Key] = f.Value;
+        FloatSizes.Clear();
+        foreach (KeyValuePair<HudModule, (int Width, int Height)> f in other.FloatSizes)
+            FloatSizes[f.Key] = f.Value;
     }
 
     /// <summary>A screen point (<paramref name="x"/>, <paramref name="y"/>, a piece <paramref name="width"/> wide) as the saved reference place, unmirrored for a bar on the left.</summary>
@@ -161,9 +180,12 @@ public sealed class HudArrangement
         foreach (KeyValuePair<HudModule, (int X, int Y)> f in Floating.OrderBy(f => f.Key))
             sb.Append("hud.float.").Append(mode).Append('.').Append(Name(f.Key)).Append('=')
                 .Append(f.Value.X.ToString(CultureInfo.InvariantCulture)).Append(',').Append(f.Value.Y.ToString(CultureInfo.InvariantCulture)).Append('\n');
+        foreach (KeyValuePair<HudModule, (int Width, int Height)> f in FloatSizes.OrderBy(f => f.Key))
+            sb.Append("hud.size.").Append(mode).Append('.').Append(Name(f.Key)).Append('=')
+                .Append(f.Value.Width.ToString(CultureInfo.InvariantCulture)).Append(',').Append(f.Value.Height.ToString(CultureInfo.InvariantCulture)).Append('\n');
     }
 
-    /// <summary>Reads <c>dock</c> (the docked list) or <c>float.MODULE</c> (a place); false with the problem when it is wrong.</summary>
+    /// <summary>Reads <c>dock</c> (the docked list), <c>float.MODULE</c> (a place) or <c>size.MODULE</c> (a floating size); false with the problem when it is wrong.</summary>
     public bool TrySet(string name, string value, out string problem)
     {
         problem = null;
@@ -191,6 +213,18 @@ public sealed class HudArrangement
             return true;
         }
         string[] xy = value.Split(',');
+        if (name.StartsWith("size.", StringComparison.Ordinal))
+        {
+            if (Enum.TryParse(name[5..], ignoreCase: true, out HudModule sized) && Enum.IsDefined(sized) && Resizes(sized) && xy.Length == 2
+                && int.TryParse(xy[0], NumberStyles.None, CultureInfo.InvariantCulture, out int width) && int.TryParse(xy[1], NumberStyles.None, CultureInfo.InvariantCulture, out int height)
+                && width is >= 1 and <= 4000 && height is >= 1 and <= 4000)
+            {
+                FloatSizes[sized] = (width, height);
+                return true;
+            }
+            problem = "expected size.status=width,height";
+            return false;
+        }
         if (name.StartsWith("float.", StringComparison.Ordinal) && Enum.TryParse(name[6..], ignoreCase: true, out HudModule floating) && Enum.IsDefined(floating)
             && Floats(floating) && xy.Length == 2 && int.TryParse(xy[0], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int x)
             && int.TryParse(xy[1], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int y) && x is >= -10000 and <= 10000 && y is >= -10000 and <= 10000)

@@ -105,6 +105,9 @@ public static class BillboardMath
     /// <summary>The alpha above which a picture's pixel counts as the thing (a ray through a clear pixel misses).</summary>
     public const int PickAlpha = 40;
 
+    /// <summary>Minimum source alpha that contributes an extruded sprite edge.</summary>
+    public const int SpriteEdgeAlpha = 128;
+
     /// <summary>
     /// The compass bearing in degrees, clockwise from north, of the viewer as seen from the mob (BYOND tile coordinates: x east, y north).
     /// </summary>

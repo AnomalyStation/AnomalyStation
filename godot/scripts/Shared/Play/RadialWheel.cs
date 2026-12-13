@@ -151,6 +151,33 @@ public readonly record struct WheelLabel(int Index, float Left, float Top, float
 /// <summary>A wheel as <see cref="RadialWheel.Fit"/> lays it out: the size it fits at, its centre, its label boxes.</summary>
 public readonly record struct WheelFit(WheelSizes Sizes, float X, float Y, WheelLabel[] Labels);
 
+/// <summary>DV1096: a title followed by visible rows of the same context actions. Drawing and picking share these screen pixels.</summary>
+public readonly record struct ItemListLayout(IReadOnlyList<RadialEntry> Entries, HudRect Bounds, float RowHeight, int First, int Rows)
+{
+    public static ItemListLayout Place(IReadOnlyList<RadialEntry> entries, float x, float y, float width, float height, float size, int first)
+    {
+        // DV1112: scrolling lists don't need to reserve space for a ring and two columns of wheel labels.
+        float scale = Math.Min(Math.Max(0.8f, height / 720f * Math.Clamp(size, 0.5f, 2f)), Math.Min(width / 248f, height / (5 * 28f)));
+        float row = Math.Min(MathF.Round(28f * scale), Math.Max(1f, MathF.Floor(height / 2f)));
+        int rows = Math.Min(entries.Count, Math.Clamp((int)(height / row) - 1, 1, 12));
+        var bounds = InventoryRules.MenuBeside(default, x, y, MathF.Round(248f * scale), (rows + 1) * row, width, height);
+        return new ItemListLayout(entries, bounds, row, Math.Clamp(first, 0, entries.Count - rows), rows);
+    }
+
+    public int IndexAt(float x, float y)
+        => x >= Bounds.Left && x < Bounds.Right && y >= Bounds.Top + RowHeight && y < Bounds.Bottom
+            ? First + (int)((y - Bounds.Top) / RowHeight) - 1 : -1;
+
+    // DV1112: reserve space for the action even when a custom key name or a wider face needs more room.
+    public static (string Label, string Chord, float ChordWidth) FitRow(string label, string chord, float room, float gap,
+        Func<string, float> measureLabel, Func<string, float> measureKey)
+    {
+        string key = RadialWheel.Ellipsized(chord, room / 2, measureKey);
+        float width = key.Length == 0 ? 0 : measureKey(key);
+        return (RadialWheel.Ellipsized(label, room - (width > 0 ? width + gap : 0), measureLabel), key, width);
+    }
+}
+
 /// <summary>The wheel's geometry: sector angles, the label boxes, the centre that keeps a wheel and its labels on the screen.</summary>
 public static class RadialWheel
 {

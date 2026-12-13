@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Client.Shared;
+using Anomaly.Protocol;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
@@ -27,6 +28,73 @@ public class HandsRowTests
     }
 
     private static bool Over(HudRect a, HudRect b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
+
+    [Theory]
+    [InlineData(1280, 720)]
+    [InlineData(1920, 1080)]
+    [InlineData(2560, 1440)]
+    [InlineData(3840, 2160)]
+    public void CalibratedRowsStayInsideTheWorldAtDefaultAndExtremeSizes(int width, int height)
+    {
+        foreach (var layout in new[] { HudLayoutKind.Upstream, HudLayoutKind.Docked })
+        foreach (var (overall, fine) in new[] { (60, 60), (100, 100), (150, 160) })
+        {
+            var options = new PlayOptions();
+            options.Hud.Layout = layout;
+            options.Bindings.SlotKeysLive = true;
+            options.Sizes.Overall = overall;
+            options.Sizes.Inventory = options.Sizes.Actions = options.Sizes.Minimap = fine;
+            var metrics = options.HudMetricsAt(width, height);
+            float map = MinimapLayout.FloatingSide(metrics, options.MinimapSizePercent);
+            var dock = layout == HudLayoutKind.Docked
+                ? HudFrame.Docked(metrics, 0, options.Hud.DockedChatMinimumWidth, map, keys: true, beltCells: true)
+                : null;
+            if (layout == HudLayoutKind.Docked && overall == 100)
+                Assert.NotNull(dock);
+            HudRect world = dock?.World ?? new HudRect(0, 0, width, height);
+            var row = LiveHud.Hands(metrics, true, false, within: dock?.HandsRoom ?? default, wornTab: dock?.WornTab);
+            var pieces = Pieces(row);
+            Assert.Equal(default, row.BeltItems);
+            var actions = dock?.ActionCells ?? ActionsMenu.TopBar(metrics, true, map).Slots;
+            Assert.Equal(9, actions.Length);
+            pieces.AddRange(actions);
+            for (int i = 0; i < pieces.Count; i++)
+            {
+                var r = pieces[i];
+                Assert.True(r.Width > 0 && r.Height > 0 && r.Left >= world.Left && r.Right <= world.Right && r.Top >= 0 && r.Bottom <= height);
+                Assert.DoesNotContain(pieces.Skip(i + 1), other => Over(r, other));
+            }
+        }
+    }
+
+    [Theory]
+    [InlineData(HandsArrangement.Together)]
+    [InlineData(HandsArrangement.Split)]
+    public void NarrowMixedRowsKeepHitBoxesInOrder(HandsArrangement placement)
+    {
+        var options = new PlayOptions();
+        options.Hud.Hands = placement;
+        options.Sizes.Inventory = 135;
+        options.Sizes.Overall = 125;
+        options.Sizes.SetIconPercent("left", 75);
+        options.Sizes.SetIconPercent("right", 125);
+        options.Sizes.SetIconPercent("g0", 125);
+        HudMetrics metrics = options.HudMetricsAt(960, 540);
+        var room = new HudRect(140, 0, 480, 540);
+        HandsLayout row = LiveHud.Hands(metrics, true, false, within: room, thirdHand: true, fourthHand: true);
+        Assert.Equal(default, row.BeltItems);
+        Assert.True(row.Top > row.ExtraLeft.Bottom && row.Top > row.ExtraRight.Bottom);
+        Assert.True(LiveHud.BarCell(row, 1).Width > LiveHud.BarCell(row, 2).Width);
+        var pieces = Pieces(row);
+        pieces.Add(row.ExtraLeft);
+        pieces.Add(row.ExtraRight);
+        for (int i = 0; i < pieces.Count; i++)
+        {
+            HudRect r = pieces[i];
+            Assert.True(r.Left >= room.Left && r.Right <= room.Right && r.Top >= 0f && r.Bottom <= room.Bottom);
+            Assert.DoesNotContain(pieces.Skip(i + 1), other => Over(r, other));
+        }
+    }
 
     [Fact]
     public void TheBoxesStandTogetherOnTheScreensMiddleWithTgsFourSlotsLeftAndThePocketsRight()
@@ -144,6 +212,75 @@ public class HandsRowTests
         }
     }
 
+    [Theory]
+    [InlineData(DockSide.Left)]
+    [InlineData(DockSide.Right)]
+    public void AMaximizedDockKeepsTheRowInViewWhenTheScreenCenterIsBehindTheDock(DockSide side)
+    {
+        var options = new PlayOptions();
+        options.Hud.Layout = HudLayoutKind.Docked;
+        HudMetrics metrics = options.HudMetricsAt(1280, 720);
+        DockedLayout dock = HudFrame.Docked(metrics, HudFrame.Most(metrics.Width), 210, 0, side, ViewCentring.Screen);
+        Assert.NotNull(dock);
+        var row = LiveHud.Hands(metrics, true, true, within: dock.HandsRoom);
+        foreach (HudRect part in new[] { row.Left, row.Right, row.Hotbar })
+        {
+            Assert.True(part.Width > 0f && part.Left >= dock.World.Left && part.Right <= dock.World.Right);
+            Assert.False(Over(dock.WornTab, part));
+        }
+    }
+
+    [Theory]
+    [InlineData(HandsArrangement.Together)]
+    [InlineData(HandsArrangement.Split)]
+    public void NarrowRoomKeepsTheThirdAndFourthHandsClear(HandsArrangement placement)
+    {
+        var options = new PlayOptions();
+        options.Hud.Hands = placement;
+        HudMetrics metrics = options.HudMetricsAt(1280, 720);
+        var room = new HudRect(220f, 0f, 400f, 720f);
+        HandsLayout row = LiveHud.Hands(metrics, true, false, within: room, thirdHand: true, fourthHand: true);
+        Assert.Equal(default, row.BeltItems);
+        var all = Pieces(row);
+        all.Add(row.ExtraLeft);
+        all.Add(row.ExtraRight);
+        for (int i = 0; i < all.Count; i++)
+        {
+            HudRect part = all[i];
+            Assert.True(part.Width > 0f && part.Left >= room.Left && part.Right <= room.Right && part.Top >= 0f && part.Bottom <= room.Bottom);
+            Assert.DoesNotContain(all.Skip(i + 1), other => Over(part, other));
+        }
+    }
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void OnlyVisibleGroupsSupplyDrawnCells(bool contents, bool equipment)
+    {
+        foreach (bool direct in new[] { true, false })
+        {
+            var options = new PlayOptions();
+            options.Bindings.SlotKeysLive = !direct;
+            options.Hud.UpstreamEquipment = equipment;
+            options.Hud.UpstreamBeltCells = contents;
+            HudMetrics metrics = options.HudMetricsAt(1920, 1080);
+            HandsLayout row = LiveHud.Hands(metrics, true, false);
+            HandsLayout swapped = LiveHud.Hands(metrics, false, true);
+            Assert.Equal(row.Hotbar, swapped.Hotbar);
+            Assert.Equal(row.BeltItems, swapped.BeltItems);
+            Assert.True(row.Left.Right < row.Right.Left);
+            var drawn = new List<HudDrawn>();
+            LiveHud.BeltDrawn(row, drawn);
+            Assert.Empty(drawn);
+            for (int cell = 1; cell <= LiveHud.BarCells; cell++)
+                LiveHud.BarSlotDrawn(row, cell, cell, null, drawn);
+            Assert.Equal(equipment ? 12 : 0, drawn.Count);
+            Assert.Equal(equipment, LiveHud.BarCell(row, 3).Width > 0);
+        }
+    }
+
     [Fact]
     public void TheOptionsRoundTripTheRetiredStorageSlotsLineIsReadAndRefuseOtherValues()
     {
@@ -151,9 +288,9 @@ public class HandsRowTests
         PlayOptions options = PlayOptions.Parse("hud.hands=together\nhud.storage_slots=on\n", errors);
         Assert.Empty(errors);
         Assert.Equal(HandsArrangement.Together, options.Hud.Hands);
-        Assert.True(options.Hud.StorageSlots); // the belt hotbar's row ends (the slot keys' bar always shows them)
+        Assert.True(options.Hud.StorageSlots);
         Assert.Contains("hud.storage_slots=on\n", options.ToText());
-        Assert.DoesNotContain("storage_slots", PlayOptions.Parse("hud.hands=together\n", errors).ToText()); // off by default: no line
+        Assert.DoesNotContain("storage_slots", PlayOptions.Parse("hud.hands=together\n", errors).ToText());
         PlayOptions back = PlayOptions.Parse(options.ToText(), errors);
         Assert.Empty(errors);
         Assert.Equal(options.ToText(), back.ToText());
@@ -177,7 +314,8 @@ public class HandsRowTests
             var room = new HudRect(0f, 0f, width - 420f * Math.Min(1f, width / 1920f), height);
             HandsLayout row = LiveHud.Hands(metrics, true, false, arrangement: HandsArrangement.Together, storageEnds: beltHotbar, within: room, beltCells: cellsShown);
             string at = $"{width}x{height} at {scale}, belt hotbar {beltHotbar}, cells {cellsShown}";
-            Assert.Equal(!cellsShown, row.Condensed);
+            Assert.False(row.Condensed);
+            Assert.Equal(default, row.BeltItems);
             Assert.False(Over(row.Left, row.Right), at);
             Assert.InRange((row.Left.Right + row.Right.Left) / 2f - room.Width / 2f, -1f, 1f);
             List<HudRect> pieces = Pieces(row).Where(r => r.Width > 0f).ToList();
@@ -185,8 +323,7 @@ public class HandsRowTests
             for (int i = 0; i < pieces.Count; i++)
             for (int j = i + 1; j < pieces.Count; j++)
                 Assert.False(Over(pieces[i], pieces[j]), $"{at}: {pieces[i]} over {pieces[j]}");
-            // hidden, the row draws no bar cell of the first six; shown, it draws them (the belt hotbar's condensed cells are drawn by their own slots)
-            Assert.Equal(cellsShown, pieces.Count > 2);
+            Assert.Equal(8, pieces.Count);
         }
     }
 }

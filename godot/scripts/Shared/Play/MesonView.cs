@@ -26,7 +26,7 @@ public static class MesonView
     public const int Radius = 11;
 
     /// <summary>The cells of the square of <see cref="Radius"/> round (<paramref name="x"/>, <paramref name="y"/>) on level <paramref name="z"/>, row after row from the south-west.</summary>
-    public static MesonCell[] Plan(ReplicaWorld replica, int x, int y, int z, int radius = Radius)
+    public static MesonCell[] Plan(ReplicaWorld replica, int x, int y, int z, int radius = Radius, bool mainAi = false)
     {
         int side = radius * 2 + 1;
         var cells = new MesonCell[side * side];
@@ -34,7 +34,8 @@ public static class MesonView
             return cells;
         for (int dy = -radius; dy <= radius; dy++)
             for (int dx = -radius; dx <= radius; dx++)
-                cells[(dy + radius) * side + dx + radius] = At(replica, x + dx, y + dy, z);
+                if (!mainAi || AiWallCrossing.Covered(replica.StaticChunks, x + dx, y + dy, z))
+                    cells[(dy + radius) * side + dx + radius] = At(replica, x + dx, y + dy, z);
         return cells;
     }
 
@@ -45,5 +46,22 @@ public static class MesonView
         if (type == null || type.StartsWith("/turf/open/space", StringComparison.Ordinal))
             return MesonCell.None;
         return replica.IsOpaque(x, y, z) ? MesonCell.Wall : MesonCell.Floor;
+    }
+
+    // One byte per eight-tile camera row, with missing chunks left uncovered.
+    public static void PackCameraCoverage(IReadOnlyDictionary<(int X, int Y, int Z), ulong> chunks, int width, int chunkRows, Span<byte> texels,
+        Func<int, bool> visibleLevel = null)
+    {
+        texels.Clear();
+        int levels = texels.Length / (width * chunkRows);
+        foreach (var ((x, y, z), obscured) in chunks)
+        {
+            int column = x / 8 * 8, row = y / 8;
+            if (column >= width || row >= chunkRows || z < 1 || z > levels || visibleLevel?.Invoke(z) == false)
+                continue;
+            int index = ((z - 1) * chunkRows + row) * width + column;
+            for (int i = 0; i < 8; i++)
+                texels[index + i] = (byte)(~obscured >> (8 * i));
+        }
     }
 }

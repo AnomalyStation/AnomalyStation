@@ -24,6 +24,11 @@ namespace Anomaly.Core.Tg;
 [DmPath("/datum/storage")]
 public partial class datum_storage : datum
 {
+    /// <summary>DV1085: for a player on the SS14 faithful preset, a right click or an Alt+click with an empty hand on this storage's item takes the first thing in it instead of opening it (the donut box, the matchbox); not tg's own <c>quickdraw</c>, which every way of opening follows.</summary>
+    public bool quickdraw_on_click;
+
+    // DV1085: the mob whose click-open (open_by_click) is running, read once by open_storage; null otherwise
+    private mob click_draw_by;
 }
 
 // tg: code/datums/storage/storage.dm:135
@@ -1057,7 +1062,7 @@ public partial class datum_storage : datum
     // tg: code/datums/storage/storage.dm:948
     public virtual object open_storage_on_signal(datum source = null, mob to_show = null)
     {
-        Waiting.Detach(open_storage(to_show));
+        Waiting.Detach(open_by_click(to_show));
         if (Dm.truthy(display_contents))
             return COMPONENT_NO_AFTERATTACK;
         return null;
@@ -1071,6 +1076,22 @@ public partial class datum_storage : datum
             return null;
 
         return Dm.truthy(open_storage_on_signal(source, user)) ? CLICK_ACTION_SUCCESS : NONE;
+    }
+
+    // DEVIATION(DV1085): the right click and the Alt+click open the storage, or take its first item where quickdraw_on_click is set and the player is on the SS14 faithful preset
+    private async DmTask<object> open_by_click(mob to_show)
+    {
+        if (quickdraw_on_click && ClientSeam.Ss14Faithful(to_show))
+            click_draw_by = to_show;
+        try
+        {
+            return await open_storage(to_show);
+        }
+        finally
+        {
+            if (click_draw_by == to_show)
+                click_draw_by = null;
+        }
     }
 
     /// Opens the storage to the mob, showing them the contents to their UI.
@@ -1103,13 +1124,14 @@ public partial class datum_storage : datum
         }
 
         // If we're quickdrawing boys
-        if (Dm.truthy(quickdraw) && !Dm.truthy(living_to_show.get_active_held_item()))
+        if ((Dm.truthy(quickdraw) || click_draw_by == living_to_show) && !Dm.truthy(living_to_show.get_active_held_item()))
         {
             obj_item to_remove = Dm.locate<obj_item>(real_location);
-            if (!Dm.truthy(to_remove))
+            if (!Dm.truthy(to_remove) && Dm.truthy(quickdraw))
                 return TRUE;
 
-            if (Dm.truthy(await remove_single(living_to_show, to_remove)))
+            // DEVIATION(DV1085): a click draw from an empty storage goes on to open it
+            if (Dm.truthy(to_remove) && Dm.truthy(await remove_single(living_to_show, to_remove)))
             {
                 Waiting.Detach(put_in_hands_async(living_to_show, to_remove));
                 if (!Dm.truthy(silent))

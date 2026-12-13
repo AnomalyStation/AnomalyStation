@@ -194,10 +194,26 @@ public partial class App : Node
         UpdateVersionTag();
     }
 
+    private bool _versionTagShown = true, _versionTagOptionOn = true;
+
     /// <summary>Whether the version tag is shown: the map editor, whose bars are in that corner, names the build in its status bar instead.</summary>
     public bool VersionTagShown
     {
-        set => _versionTag.Visible = value;
+        set
+        {
+            _versionTagShown = value;
+            _versionTag.Visible = _versionTagShown && _versionTagOptionOn;
+        }
+    }
+
+    /// <summary>The player's Settings choice for the version line while a round runs (<see cref="PlayOptions.ShowVersionLine"/>); the game scene sets it every frame and puts it back on leaving, so every other screen shows the line.</summary>
+    public bool VersionTagOptionOn
+    {
+        set
+        {
+            _versionTagOptionOn = value;
+            _versionTag.Visible = _versionTagShown && _versionTagOptionOn;
+        }
     }
 
     /// <summary>DV782: the width the version tag fits in (the docked Status pane's Info band), screen pixels, its font made smaller to fit; 0: its own size.</summary>

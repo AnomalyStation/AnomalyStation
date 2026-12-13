@@ -281,7 +281,8 @@ public partial class datum_thrownthing : datum
         }
         if (!Dm.truthy(hit))
         {
-            foreach (atom_movable obstacle in Dm.each_cast<atom_movable>(get_turf(thrownthing))) //looking for our target on the turf we land on.
+            turf ground = get_turf(thrownthing);
+            foreach (atom_movable obstacle in Dm.each_cast<atom_movable>(ground)) //looking for our target on the turf we land on.
             {
                 if (obstacle == target)
                 {
@@ -294,7 +295,9 @@ public partial class datum_thrownthing : datum
             }
             if (!Dm.truthy(hit))
             {
-                thrownthing.throw_impact(get_turf(thrownthing), this);  // we haven't hit something yet and we still must, let's hit the ground.
+                // A throw can end in nullspace. There is no ground to hit, but the callback and cleanup still run.
+                if (ground != null)
+                    thrownthing.throw_impact(ground, this);
                 if (QDELETED(thrownthing)) //throw_impact can delete things, such as glasses smashing
                     return; //deletion should already be handled by on_thrownthing_qdel()
                 await thrownthing.newtonian_move(delta_to_angle__local(dist_x, dist_y), drift_force: drift_force);

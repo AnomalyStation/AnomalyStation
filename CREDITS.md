@@ -35,6 +35,7 @@ The Wizard spellbook displays the same tgstation action icons as the granted HUD
   `ANOMALY_SKIP_NC=1` leaves them out, as any commercial release must. No sound without a license is shipped: tg's lobby
   tracks `title1.mod`, `title2.ogg` and `title3.ogg`, `music/elevator/robocop-short.ogg`, `announcer/alarm/clownops.ogg`
   and `announcer/alarm/airraid.ogg` are left out.
+- The optional station AI meson view adapts the tgstation contributors' `binary` state from `icons/turf/floors.dmi`, under CC BY-SA 3.0.
 - **The legacy instruments' MIDI notes** (the violin, saxophone, recorder, accordion, glockenspiel, xylophone, harmonica
   and trombone, tg's `sound/runtime/instruments/**/*.mid`) are the one exception: the game plays them as Ogg Vorbis
   renders committed in `tools/Anomaly.Tools.Sounds/rendered/`, made once with the

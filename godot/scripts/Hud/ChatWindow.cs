@@ -10,31 +10,35 @@ namespace Anomaly.Client.Hud;
 /// <summary>
 /// M9 slice C (D247, D259, chat.md 3): the big chat window, tg's chat panel (tgui-panel: its tabs with their unread counts, the log in tg's
 /// dark chat colours with the "xN" badge of a repeated line, "Scroll to bottom" while scrolled up) drawn by the client over
-/// <see cref="ChatLog"/>, with the action row (Say, Whisper, Shout, Radio, Me, Emotes, OOC) and the input row (<see cref="ChatInputModel"/>:
-/// the channel button, the text, Send). Its title bar moves it, any edge or corner resizes it; it follows the windows' scale. The log's text
-/// can be selected and copied; tg's links in it are clicked as in the feed.
+/// <see cref="ChatLog"/>. The original title and action row or the compact header and channel list share one log and input
+/// (<see cref="ChatInputModel"/>). In either layout the first character can pick the channel. The header moves
+/// the window, any edge or corner resizes it; it follows the windows' scale. The log's text can be selected and copied; tg's links in it are
+/// clicked as in the feed.
 /// In the round (ui-overhaul.md section 13, <see cref="Round"/>) it is see-through while the player is not typing (<see cref="ChatPlace.BackingAlpha"/>;
-/// the log's text whole, outlined) and shows its action row and input row only while the player types (<see cref="ChatInputRows"/>).
+/// the log's text whole, outlined) and shows its input row only while the player types (<see cref="ChatInputRows"/>).
 /// </summary>
 public sealed partial class ChatWindow : Control
 {
     public static readonly Vector2 MinSize = new(ChatPlace.MinWidth, ChatPlace.MinHeight);
     private const float Edge = 6f;
     /// <summary>tg's chat font size (settings/atoms.ts), before the window's scale.</summary>
-    public const int LogFontSize = 13;
+    public const int LogFontSize = ChatChrome.LogFontSize;
 
     private static readonly string[] ActionChannels = { SayChannels.Say, ChatInputModel.Whisper, ChatInputModel.Shout, SayChannels.Radio, SayChannels.Me, EmotesButton, SayChannels.Ooc, MessageButton };
-    private const string EmotesButton = "Emotes";
-    private const string MessageButton = "Message"; // M9 slice E (D251): the PDA's messenger
+    private const string EmotesButton = ChatChrome.Emotes;
+    private const string MessageButton = ChatChrome.Message; // M9 slice E (D251): the PDA's messenger
 
-    // M9 slice E: the Radio list (chat.md 3): Common and the worn headset's departments, by their tg radio prefixes (protocol 40)
-    private IReadOnlyList<string> _radioPrefixes = Array.Empty<string>();
-    private PopupMenu _radioMenu;
+    private IReadOnlyList<string> _radioMenuPrefixes;
 
     private ChatLog _log;
     private ChatInputModel _input;
     private Panel _frame;
-    private Control _bar, _logBox, _actionRow, _inputRow;
+    private Control _header, _logBox, _actionRow, _inputRow;
+    private VBoxContainer _column;
+    private Label _title;
+    private bool _compact;
+    private readonly Dictionary<string, Button> _actionButtons = new(StringComparer.Ordinal);
+    private PopupMenu _radioMenu;
     private readonly ChatInputRows _rows = new();
     private bool _outlined;
     private Vector2? _pressAt; // where a left press in the window went down, for a click in it under Tab
@@ -54,21 +58,40 @@ public sealed partial class ChatWindow : Control
     /// <summary>Whether the pointer is free (cursor mode, Tab): a click in the window types, the pointer over it shows it whole. Set by the scene each frame.</summary>
     public bool CursorMode { get; set; }
 
+    private bool _actionListOpen;
+
+    // DV1096: opening a list can interrupt a press already in the log. Its release
+    // must not focus the input or activate a link, even after the list closes.
+    public void SetActionListOpen(bool open)
+    {
+        _actionListOpen = open;
+        _pressAt = null;
+        _pressedLink = null;
+    }
+
     /// <summary>chat.md 7.1: how opaque the window's backgrounds are (PlayOptions.ChatOpacity, 0: none); the text stays solid.</summary>
     public float Opacity { get; set; } = 1f;
     private HBoxContainer _tabs;
     private RichTextLabel _text;
     private Button _scrollButton;
-    private readonly Dictionary<string, Button> _actionButtons = new(StringComparer.Ordinal);
-    private Button _channel;
-    private Button _mic;
+    private Button _cycleButton, _channel, _mic, _send;
+    private Label _destination;
 
     /// <summary>The keys the input's placeholder and the mic button's tooltip name, from the player's bindings (<see cref="SettingsHints"/>).</summary>
     public void SetKeyHints(KeyBindings bindings)
     {
-        _edit.PlaceholderText = SettingsHints.ChatPlaceholder(bindings);
+        _bindings = bindings;
         _mic.TooltipText = SettingsHints.Mic(bindings);
+        SyncPlaceholder();
     }
+
+    private KeyBindings _bindings = KeyBindings.Defaults();
+
+    // the placeholder names the channel when the chip is off
+    private void SyncPlaceholder()
+        => _edit.PlaceholderText = SettingsHints.ChatPlaceholder(_bindings, _channelButton || _input == null ? null : _input.ButtonContent);
+
+    private bool _channelButton = true;
     private InputTextEdit _edit;
     private float _scale = 1f;
     private Vector2? _position; // the top left's share of the screen: it keeps it when the game's window is resized
@@ -93,8 +116,14 @@ public sealed partial class ChatWindow : Control
     /// <summary>M9 slice E (D251): the Message button: the carried PDA's messenger.</summary>
     public event Action MessengerRequested;
 
-    /// <summary>M9 slice E: the radio prefixes of the worn headset's channels (the server's RadioChannels), listed under the Radio button.</summary>
-    public void SetRadioPrefixes(IReadOnlyList<string> prefixes) => _radioPrefixes = prefixes ?? Array.Empty<string>();
+    /// <summary>M9 slice E: the radio prefixes of the worn headset's channels (the server's RadioChannels), listed under Radio in the channel list.</summary>
+    public void SetRadioPrefixes(IReadOnlyList<string> prefixes)
+    {
+        _input.SetRadioPrefixes(prefixes);
+        _radioMenu.Hide();
+        _picker.Hide();
+        SyncInput();
+    }
 
     /// <summary>A tg link in the log was clicked: its href.</summary>
     public event Action<string> LinkClicked;
@@ -109,25 +138,60 @@ public sealed partial class ChatWindow : Control
 
     /// <summary>The input row has the keyboard: the game gets no keys.</summary>
     public bool Typing => Visible && _edit.HasFocus();
+    public bool ChoosingChannel => _picker.Visible || _radioMenu.Visible;
 
     // DV740: the chat's chrome, retinted when the interface theme changes; message colours keep their meaning
-    private StyleBoxFlat _frameBg, _barBg, _field, _fieldFocus;
-    private Label _title;
+    private StyleBoxFlat _frameBg, _logBg, _headerRule, _field, _fieldFocus, _chipBg, _chipHover, _pickerBg;
+    private readonly Dictionary<ChatChrome.HeaderOption, Button> _headerButtons = new();
     private Button _close;
+    private PopupPanel _picker;
+    private VBoxContainer _pickerList;
+    private string _chipKey;
 
-    // DV740: the window's frame, title bar, title, close button and input in the interface theme's colours; Classic is tgui's default theme, as
-    // the chat was drawn before (its colours were read from tgui's default palette)
+    // Keep the same text field, scroll position and log selection when changing layouts.
+    public void SetLayout(bool compact, bool channelButton)
+    {
+        _channelButton = channelButton;
+        _compact = compact;
+        _column.AddThemeConstantOverride("separation", compact ? (int)ChatChrome.Gap : 4);
+        _title.Text = compact ? "" : "  Chat";
+        _header.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.HeaderHeight : (float)TguiWindows.TitleBarHeight);
+        foreach (Button button in _headerButtons.Values)
+            if (button != _close)
+                button.Visible = compact;
+        _close.CustomMinimumSize = new Vector2(compact ? 24 : 32, 0);
+        _tabsRow.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.TabsHeight : 0);
+        _logBox.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.MinLogHeight : 0);
+        FitLog(_text.Scale.X);
+        _inputRow.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.InputHeight : 0);
+        _cycleButton.Visible = channelButton && !compact;
+        _channel.Visible = channelButton && compact;
+        ApplyRows();
+        ApplyTheme();
+    }
+
+    // DV740: the compact layout folds the log's shade into the window backing.
     private void ApplyTheme()
     {
         TguiTheme.Palette p = UiPresentationPalette.For(InterfaceThemes.Current) is { } theme ? TguiTheme.OfPresentation(theme) : TguiTheme.Nanotrasen;
-        _frameBg.BgColor = p.WindowBg;
-        _barBg.BgColor = p.TitleBarBg;
+        _frameBg.BgColor = _compact ? p.WindowBg.Darkened(0.33f) : p.WindowBg;
+        _frameBg.ShadowSize = _compact ? 0 : 6;
+        _logBg.BgColor = _compact ? Colors.Transparent : TguiTheme.SectionBg;
+        _headerRule.BgColor = _compact ? Colors.Transparent : p.TitleBarBg;
+        _headerRule.BorderWidthBottom = _compact ? 1 : 0;
+        _headerRule.BorderColor = p.Divider;
         _title.AddThemeColorOverride("font_color", p.TitleText);
-        _close.AddThemeColorOverride("font_color", p.TitleText);
+        foreach (Button button in _headerButtons.Values)
+            button.AddThemeColorOverride("font_color", p.TitleText);
         _field.BgColor = _fieldFocus.BgColor = p.InputBg;
         _field.BorderColor = p.InputBorder.Darkened(0.35f);
         _fieldFocus.BorderColor = p.InputBorder;
+        _field.SetBorderWidthAll(1);
+        _fieldFocus.SetBorderWidthAll(1);
+        _chipKey = null; // the chip and the input's channel colour are drawn again
         _edit.AddThemeColorOverride("font_color", p.Text);
+        _pickerBg.BgColor = p.WindowBg with { A = 1f };
+        _pickerBg.BorderColor = p.InputBorder;
     }
 
     public override void _EnterTree() => InterfaceThemes.Changed += ApplyTheme;
@@ -145,37 +209,42 @@ public sealed partial class ChatWindow : Control
         bg.SetBorderWidthAll(1);
         bg.BorderColor = new Color(0, 0, 0, 0.6f);
         bg.ShadowColor = new Color(0, 0, 0, 0.45f);
-        bg.ShadowSize = 6;
         _frame.AddThemeStyleboxOverride("panel", bg);
         _frame.GuiInput += OnFrameInput;
         AddChild(_frame);
 
-        var column = new VBoxContainer();
-        column.AddThemeConstantOverride("separation", 4);
+        var column = _column = new VBoxContainer();
         column.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
-        column.OffsetLeft = column.OffsetTop = Edge - 2;
-        column.OffsetRight = column.OffsetBottom = -(Edge - 2);
+        column.OffsetLeft = column.OffsetTop = ChatChrome.Inset;
+        column.OffsetRight = column.OffsetBottom = -ChatChrome.Inset;
         _frame.AddChild(column);
 
-        // tgui's title bar: the title and the close button; dragging it moves the window.
-        var bar = new PanelContainer { MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.Move, CustomMinimumSize = new Vector2(0, (float)TguiWindows.TitleBarHeight) };
-        bar.AddThemeStyleboxOverride("panel", _barBg = TguiRender.Flat(TguiTheme.TitleBarBg, 0));
-        bar.GuiInput += OnTitleInput;
-        _bar = bar;
-        var titleRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        Label title = _title = TguiRender.Text("  Chat", null, false, 14, null);
-        title.AddThemeColorOverride("font_color", TguiTheme.TitleText);
-        title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        title.MouseFilter = MouseFilterEnum.Ignore;
-        titleRow.AddChild(title);
-        var close = _close = new Button { Text = "✕", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = "Close" };
-        close.AddThemeColorOverride("font_color", TguiTheme.TitleText);
-        close.AddThemeColorOverride("font_hover_color", TguiTheme.Hex("#ff6060"));
-        TguiRender.BareCloseButton(close);
-        close.Pressed += () => CloseRequested?.Invoke();
-        titleRow.AddChild(close);
-        bar.AddChild(titleRow);
-        column.AddChild(bar);
+        var header = new PanelContainer { MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.Move };
+        header.AddThemeStyleboxOverride("panel", _headerRule = TguiRender.Flat(TguiTheme.TitleBarBg, 0));
+        header.GuiInput += OnHeaderInput;
+        _header = header;
+        var options = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
+        options.AddThemeConstantOverride("separation", 2);
+        _title = TguiRender.Text("  Chat", null, false, 14, null);
+        _title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        _title.MouseFilter = MouseFilterEnum.Ignore;
+        options.AddChild(_title);
+        foreach (ChatChrome.HeaderOption option in ChatChrome.HeaderOptions(inBar: false))
+        {
+            Button button = option switch
+            {
+                ChatChrome.HeaderOption.Emotes => OptionButton(EmotesButton, "Emote panel", () => OnAction(EmotesButton)),
+                ChatChrome.HeaderOption.Message => OptionButton(MessageButton, "PDA messenger", () => OnAction(MessageButton)),
+                _ => _close = OptionButton("✕", "Close", () => CloseRequested?.Invoke()),
+            };
+            _headerButtons.Add(option, button);
+            options.AddChild(button);
+        }
+        TguiRender.BareCloseButton(_close);
+        _close.Flat = true;
+        _close.AddThemeColorOverride("font_hover_color", TguiTheme.Hex("#ff6060"));
+        header.AddChild(options);
+        column.AddChild(header);
 
         // tg's ChatTabs
         _tabs = new HBoxContainer();
@@ -187,7 +256,7 @@ public sealed partial class ChatWindow : Control
 
         // tg's ChatPanel: the log, and "Scroll to bottom" while it is scrolled up
         var logBox = new Panel { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore };
-        logBox.AddThemeStyleboxOverride("panel", TguiRender.Flat(TguiTheme.SectionBg, 0));
+        logBox.AddThemeStyleboxOverride("panel", _logBg = TguiRender.Flat(TguiTheme.SectionBg, 0));
         column.AddChild(logBox);
         _logBox = logBox;
         _text = new RichTextLabel
@@ -201,7 +270,6 @@ public sealed partial class ChatWindow : Control
         };
         _text.GetVScrollBar().FocusMode = FocusModeEnum.None;
         _text.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
-        _text.OffsetLeft = _text.OffsetTop = 4;
         _text.OffsetRight = _text.OffsetBottom = -2;
         ChatText.Style(_text, LogFontSize);
         _text.AddThemeColorOverride("font_outline_color", ChatLines.Rgba(UiTokens.TextOutline));
@@ -240,11 +308,13 @@ public sealed partial class ChatWindow : Control
         _radioMenu = new PopupMenu();
         _radioMenu.IdPressed += id =>
         {
+            if (!ReferenceEquals(_radioMenuPrefixes, _input.RadioPrefixes))
+                return;
             if (id == 0)
                 OnAction(SayChannels.Radio); // Common: tg's ";" radio channel
-            else if (id - 1 < _radioPrefixes.Count)
+            else if (id > 0 && id <= _radioMenuPrefixes.Count)
             {
-                _input?.SetRadioPrefix(_radioPrefixes[(int)id - 1]);
+                _input.SetRadioPrefix(_radioMenuPrefixes[(int)id - 1]);
                 StartTyping();
                 SyncInput();
             }
@@ -253,24 +323,50 @@ public sealed partial class ChatWindow : Control
         column.AddChild(actions);
         _actionRow = actions;
 
-        // The input row: the channel button, the text, Send.
+        // The channel list: the chip opens it, a click picks the channel and puts the caret in the input (chat.md 3).
+        _pickerBg = TguiRender.Flat(TguiTheme.WindowBg, 2);
+        _pickerBg.SetBorderWidthAll(1);
+        _pickerBg.SetContentMarginAll(3);
+        _picker = new PopupPanel();
+        _picker.AddThemeStyleboxOverride("panel", _pickerBg);
+        _picker.PopupHide += OnChannelMenuClosed;
+        _radioMenu.PopupHide += OnChannelMenuClosed;
+        _pickerList = new VBoxContainer();
+        _pickerList.AddThemeConstantOverride("separation", 1);
+        _picker.AddChild(_pickerList);
+        AddChild(_picker);
+
+        // The original button cycles on click. The compact one opens the full list.
         var inputRow = new HBoxContainer();
         inputRow.AddThemeConstantOverride("separation", 4);
-        _channel = MakeButton(SayChannels.Say, false);
-        _channel.CustomMinimumSize = new Vector2(64, 0);
-        _channel.ClipText = true;
-        _channel.Pressed += () =>
-        {
-            _input?.IncrementChannel();
-            StartTyping();
-            SyncInput();
-        };
+        _cycleButton = MakeButton(SayChannels.Say, false);
+        _cycleButton.CustomMinimumSize = new Vector2(64, 0);
+        _cycleButton.ClipText = true;
+        _cycleButton.Pressed += CycleChannel;
+        inputRow.AddChild(_cycleButton);
+        _chipBg = new StyleBoxFlat();
+        _chipBg.SetBorderWidthAll(1);
+        _chipBg.SetCornerRadiusAll(2);
+        _chipBg.ContentMarginLeft = _chipBg.ContentMarginRight = 6;
+        _chipHover = (StyleBoxFlat)_chipBg.Duplicate();
+        _channel = new Button { Text = SayChannels.Say, FocusMode = FocusModeEnum.None, ClipText = true, TooltipText = "Channel: where this line goes (click for the list; ; # * first also pick one)", CustomMinimumSize = new Vector2(ChatChrome.ChipWidth, 0) };
+        _channel.SetMeta(KeepSolid, true);
+        _channel.AddThemeStyleboxOverride("normal", _chipBg);
+        _channel.AddThemeStyleboxOverride("pressed", _chipBg);
+        _channel.AddThemeStyleboxOverride("hover", _chipHover);
+        _channel.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
+        _channel.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
+        _channel.Pressed += OpenPicker;
         inputRow.AddChild(_channel);
+        // With the chip disabled the placeholder disappears while typing. Keep a read-only destination beside the draft.
+        _destination = new Label { Visible = false, MouseFilter = MouseFilterEnum.Ignore };
+        _destination.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
+        inputRow.AddChild(_destination);
         _edit = new InputTextEdit
         {
             Owner_ = this,
             WrapMode = TextEdit.LineWrappingMode.Boundary,
-            ScrollFitContentHeight = true,
+            ScrollFitContentHeight = false, // grow up to the available rows, then scroll inside the field
             ContextMenuEnabled = true,
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
             CustomMinimumSize = new Vector2(0, 24),
@@ -286,7 +382,6 @@ public sealed partial class ChatWindow : Control
         _edit.AddThemeStyleboxOverride("focus", focus);
         _edit.AddThemeColorOverride("font_color", TguiTheme.Text);
         _edit.AddThemeFontSizeOverride("font_size", LogFontSize);
-        ApplyTheme(); // DV740: the theme already chosen
         _edit.TextChanged += OnTextChanged;
         _edit.FocusEntered += () =>
         {
@@ -303,22 +398,51 @@ public sealed partial class ChatWindow : Control
                 _rows.LostWhileHidden();
                 return;
             }
+            if (_picker.Visible || _radioMenu.Visible)
+                return; // the channel list took the keyboard: the input row stays for the pick
             _rows.Leave(); // sent, cancelled or a click elsewhere: the round's rows hide
             ApplyRows();
         };
         inputRow.AddChild(_edit);
+        // Keep the full list available even with the button hidden, alongside the native copy and paste commands.
+        const int channelsId = 1000;
+        PopupMenu editMenu = _edit.GetMenu();
+        editMenu.AboutToPopup += () =>
+        {
+            if (editMenu.GetItemIndex(channelsId) < 0)
+                editMenu.AddItem("Choose chat channel…", channelsId);
+        };
+        editMenu.IdPressed += id =>
+        {
+            if (id == channelsId)
+            {
+                StartTyping();
+                OpenPicker();
+            }
+        };
         Button mic = _mic = MakeButton("Mic", false);
         mic.TooltipText = SettingsHints.Mic(KeyBindings.Defaults());
         mic.ButtonDown += () => MicHeld?.Invoke(true);
         mic.ButtonUp += () => MicHeld?.Invoke(false);
         inputRow.AddChild(mic);
-        Button send = MakeButton("Send", false);
+        Button send = _send = MakeButton("Send", false);
         send.Pressed += Send;
         inputRow.AddChild(send);
         column.AddChild(inputRow);
         _inputRow = inputRow;
 
+        SetLayout(compact: false, channelButton: true);
         Visible = false;
+    }
+
+    // A small header button (no backing of its own: it sits on the window's)
+    private Button OptionButton(string text, string tooltip, Action pressed)
+    {
+        Button button = MakeButton(text, false, transparent: true);
+        button.TooltipText = tooltip;
+        button.CustomMinimumSize = new Vector2(0, ChatChrome.HeaderHeight - 2);
+        button.Pressed += pressed;
+        return button;
     }
 
     /// <summary>
@@ -338,7 +462,7 @@ public sealed partial class ChatWindow : Control
         {
             if (InBar == value)
                 return;
-            _close.Visible = !value;
+            _close.Visible = ChatChrome.HeaderOptions(value).Contains(ChatChrome.HeaderOption.Close);
             _tabsRow.HorizontalScrollMode = value ? ScrollContainer.ScrollMode.ShowNever : ScrollContainer.ScrollMode.Disabled;
             if (value)
             {
@@ -349,7 +473,8 @@ public sealed partial class ChatWindow : Control
             else if (_openedForBar)
             {
                 _openedForBar = false;
-                Close();
+                if (!Typing && !ChoosingChannel)
+                    Close();
             }
         }
     }
@@ -377,6 +502,7 @@ public sealed partial class ChatWindow : Control
     /// <summary>The floating window's open state for the lobby or round. While docked, restore that state on leaving the bar.</summary>
     public void SetPlaceOpen(bool open)
     {
+        _returnToFeed = false;
         if (InBar)
             _openedForBar = !open;
         else if (open)
@@ -385,14 +511,12 @@ public sealed partial class ChatWindow : Control
             Close();
     }
 
-    public void Open()
-    {
-        Visible = true;
-        _generation = -1; // drawn afresh
-    }
+    // SyncLog consumes changes accumulated while closed. Keep the existing label and its scroll position.
+    public void Open() => Visible = true;
 
     public void Close()
     {
+        _returnToFeed = false;
         if (_edit.HasFocus())
             _edit.ReleaseFocus();
         _rows.Leave();
@@ -400,7 +524,22 @@ public sealed partial class ChatWindow : Control
         Visible = false;
     }
 
-    /// <summary>Focuses the input (showing the round's rows); with <paramref name="channel"/> (a speech key's, ui-overhaul.md section 5) it is selected first, as its action button does.</summary>
+    private bool _returnToFeed;
+
+    /// <summary>DV1106: borrow the full input for a closed log's draft or remembered destination.</summary>
+    public void FocusSpeech(string channel, ControlPreset preset)
+    {
+        if (!Visible)
+        {
+            _returnToFeed = true;
+            Open();
+        }
+        _input.SelectForSpeech(channel, preset);
+        StartTyping();
+        SyncInput();
+    }
+
+    /// <summary>Focus an existing draft or explicitly open a channel for a command.</summary>
     public void FocusInput(string channel = null)
     {
         if (channel != null)
@@ -423,15 +562,31 @@ public sealed partial class ChatWindow : Control
         }
     }
 
+    /// <summary>The cycle key: the line's channel goes on to the next one in the channel list's order, and the input takes the keyboard, showing the pick (the chip, or the input's own naming).</summary>
+    public void CycleChannel()
+    {
+        _input?.IncrementChannel();
+        StartTyping();
+        SyncInput();
+    }
+
     private void ApplyRows()
     {
-        if (_actionRow != null)
-            _actionRow.Visible = _inputRow.Visible = _rows.Shown;
+        if (_inputRow != null)
+        {
+            _actionRow.Visible = !_compact && _rows.Shown;
+            _inputRow.Visible = _rows.Shown;
+        }
     }
 
     // Enter or Send: the line goes; in the round the input then lets the keyboard go and the rows hide, in the lobby it keeps it for the next line
     private void Send()
     {
+        if (_input?.DepartmentUnavailable == true)
+        {
+            OpenPicker();
+            return;
+        }
         _input?.Enter();
         SyncInput();
         if (_rows.Sent() && _edit.HasFocus())
@@ -450,7 +605,7 @@ public sealed partial class ChatWindow : Control
             GetViewport().SetInputAsHandled();
             return;
         }
-        if (!Visible || !Round || e is not InputEventMouseButton { ButtonIndex: MouseButton.Left } button)
+        if (_actionListOpen || !Visible || !Round || e is not InputEventMouseButton { ButtonIndex: MouseButton.Left } button)
             return;
         if (button.Pressed)
         {
@@ -474,7 +629,7 @@ public sealed partial class ChatWindow : Control
     // between the press and the release drops: a press on a link starts no selection, its release on the same link clicks it
     private void OnLogInput(InputEvent e)
     {
-        if (e is not InputEventMouseButton { ButtonIndex: MouseButton.Left } button)
+        if (_actionListOpen || e is not InputEventMouseButton { ButtonIndex: MouseButton.Left } button)
             return;
         if (button.Pressed)
             _pressedLink = _hoveredLink;
@@ -497,7 +652,7 @@ public sealed partial class ChatWindow : Control
 
     private void ClickIn()
     {
-        if (Visible && _rows.Click(CursorMode, OnBody()))
+        if (!_actionListOpen && Visible && _rows.Click(CursorMode, OnBody()))
             StartTyping();
     }
 
@@ -542,12 +697,23 @@ public sealed partial class ChatWindow : Control
                 ApplyRows();
                 break;
         }
-        _scale = Math.Max(0.5f, scale);
-        // section 13: the round's backing (the panel, the title bar, the tabs) at its rest share unless typed in or hovered under Tab; the log's text whole
+        if (_returnToFeed)
+        {
+            if (!Round || InBar)
+                _returnToFeed = false;
+            else if (!_rows.Shown && !ChoosingChannel)
+            {
+                Close();
+                return;
+            }
+        }
+        Vector2 screen = GetViewportRect().Size;
+        (_scale, float logScale) = ChatChrome.Fit(scale, _compact, Docked, screen.X, screen.Y);
+        // section 13: the round's backing (the panel, the header, the tabs) at its rest share unless typed in or hovered under Tab; the log's text whole
         float backing = Round && Docked == null ? ChatPlace.BackingAlpha(_edit.HasFocus(), CursorMode, CursorMode && _frame.GetGlobalRect().HasPoint(GetViewport().GetMousePosition())) : 1f;
         _frame.SelfModulate = _logBox.SelfModulate = new Color(1, 1, 1, Opacity * backing);
-        _bar.SelfModulate = new Color(1, 1, 1, Opacity);
-        _bar.Modulate = _tabs.Modulate = new Color(1, 1, 1, backing);
+        _header.SelfModulate = new Color(1, 1, 1, Opacity);
+        _header.Modulate = _tabs.Modulate = new Color(1, 1, 1, backing);
         if (_outlined != ChatPlace.TextOutlined(Opacity, backing))
         {
             _outlined = ChatPlace.TextOutlined(Opacity, backing);
@@ -559,13 +725,56 @@ public sealed partial class ChatWindow : Control
             s_buttonOpacity = Opacity;
             FadeButtons(_frame);
         }
+        // On a switch between the bar, floating window and inventory the same paragraph can move by many lines.
+        bool changedPlace = _lastPlace != (InBar, Docked.HasValue);
+        _lastPlace = (InBar, Docked.HasValue);
+        ChatScrollAnchor? anchor = changedPlace && !_log.ScrollTracking && _generation == _log.Generation && _paragraphs.Count > 0
+            ? ChatScrollAnchor.Capture(_text.GetVScrollBar().Value, _paragraphs.Count, EntryTop) : null;
         Place();
+        if (_text.Scale.X != logScale)
+            FitLog(logScale);
+        if (_inputRow.Visible)
+        {
+            int rows = 1 + _edit.GetLineWrapCount(0);
+            float height = Math.Min(_frame.Size.Y * 0.25f, rows * _edit.GetLineHeight() + 6f);
+            _edit.CustomMinimumSize = new Vector2(0f, Math.Max(24f, height));
+        }
+        bool narrow = _compact && ChatChrome.Compact(_frame.Size.X);
+        _send.Visible = !narrow;
+        _channel.CustomMinimumSize = new Vector2(narrow ? ChatChrome.ChipCompactWidth : ChatChrome.ChipWidth, 0);
         SyncTabs();
         SyncLog();
-        bool tracking = IsAtBottom();
+        if (anchor is ChatScrollAnchor saved)
+            RestoreAfterLayout(saved, _generation);
+        bool tracking = anchor == null && IsAtBottom();
         _log.SetScrollTracking(tracking);
         _scrollButton.Visible = !tracking;
         SyncInput();
+    }
+
+    private (bool Bar, bool Fixed) _lastPlace;
+
+    private float EntryTop(int index) => index < _paragraphs.Count ? _text.GetParagraphOffset(_paragraphs[index]) : _text.GetContentHeight();
+
+    private void RestoreAfterLayout(ChatScrollAnchor anchor, int generation)
+    {
+        Callable.From(() =>
+        {
+            if (IsInsideTree() && Visible && generation == _generation && anchor.Paragraph < _paragraphs.Count)
+                _text.GetVScrollBar().Value = anchor.Position(EntryTop);
+        }).CallDeferred();
+    }
+
+    // Scale the existing label, preserving its selection, links and scroll state. Inverse anchors
+    // keep its drawn edges and pointer coordinates inside the log after the VBox has finished layout.
+    private void FitLog(float scale)
+    {
+        _text.Scale = Vector2.One * scale;
+        _text.AnchorRight = _text.AnchorBottom = 1f / scale;
+        float inset = _compact ? 2f : 4f;
+        _text.OffsetLeft = _text.OffsetTop = inset;
+        _text.OffsetRight = _text.OffsetBottom = inset - (inset + 2f) / scale;
+        _edit.AddThemeFontSizeOverride("font_size", (int)MathF.Round(LogFontSize * scale));
     }
 
     // the place and size, screen pixels, of a window with no saved place or size
@@ -748,15 +957,26 @@ public sealed partial class ChatWindow : Control
         _text.ScrollFollowing = true;
     }
 
+    private void OnChannelMenuClosed()
+    {
+        if (!_edit.HasFocus())
+        {
+            _rows.Leave();
+            ApplyRows();
+        }
+    }
+
     // The Radio list under its button: Common, then the headset's departments by tg's say window labels (SayModel.RadioPrefixes).
     private void OpenRadioMenu(Control under)
     {
         _radioMenu.Clear();
         _radioMenu.AddItem("Common", 0);
-        for (int i = 0; i < _radioPrefixes.Count; i++)
+        _radioMenuPrefixes = _input.RadioPrefixes;
+        for (int i = 0; i < _radioMenuPrefixes.Count; i++)
         {
-            string prefix = _radioPrefixes[i];
-            _radioMenu.AddItem(SayModel.RadioPrefixes.TryGetValue(prefix, out string label) ? label + " (" + prefix.Trim() + ")" : prefix.Trim(), i + 1);
+            string prefix = _radioMenuPrefixes[i];
+            if (SayModel.RadioPrefixes.TryGetValue(prefix, out string label))
+                _radioMenu.AddItem(label + " (" + prefix.Trim() + ")", i + 1);
         }
         Rect2 rect = under.GetGlobalRect();
         _radioMenu.Popup(new Rect2I((int)rect.Position.X, (int)rect.End.Y, 0, 0));
@@ -764,6 +984,8 @@ public sealed partial class ChatWindow : Control
 
     private void OnAction(string channel)
     {
+        if (_input == null || !_input.Allowed(channel))
+            return;
         if (channel == EmotesButton)
         {
             EmotesRequested?.Invoke();
@@ -779,6 +1001,68 @@ public sealed partial class ChatWindow : Control
         SyncInput();
     }
 
+    // The channel list over the chip: each channel in its colour, the current one filled, the worn headset's departments under Radio.
+    private void OpenPicker()
+    {
+        if (_input == null)
+            return;
+        foreach (Node old in _pickerList.GetChildren())
+        {
+            _pickerList.RemoveChild(old);
+            old.QueueFree();
+        }
+        int font = (int)MathF.Round(TguiRender.FontSize * _scale);
+        foreach (ChannelChoice choice in _input.Choices())
+            _pickerList.AddChild(PickerButton(choice, font));
+        Rect2 chip = _channel.Visible ? _channel.GetGlobalRect() : _edit.GetGlobalRect();
+        Vector2 size = _pickerList.GetCombinedMinimumSize() + Vector2.One * 6;
+        int width = (int)MathF.Max(size.X, ChatChrome.ChipWidth * _scale), top = (int)(chip.Position.Y - size.Y);
+        _picker.Popup(new Rect2I((int)chip.Position.X, top >= 0 ? top : (int)chip.End.Y, width, (int)size.Y));
+    }
+
+    private Button PickerButton(ChannelChoice choice, int font)
+    {
+        (float r, float g, float b) = SayColours.Of(choice.Theme);
+        var edge = new Color(r, g, b);
+        (r, g, b) = SayColours.Of(choice.Theme, -20f);
+        var fill = new Color(r, g, b);
+        string indent = choice.Prefix != null ? "   " : "";
+        var button = new Button
+        {
+            Text = indent + choice.Label + (choice.Key.Length > 0 ? "   " + choice.Key : ""),
+            Alignment = HorizontalAlignment.Left,
+            FocusMode = FocusModeEnum.None,
+            Disabled = !choice.Enabled, // M10x slice A: in the lobby only OOC and Pray reach anyone
+            CustomMinimumSize = new Vector2(0, 20 * _scale),
+        };
+        StyleBoxFlat normal = TguiRender.Flat(choice.Selected ? fill : new Color(0, 0, 0, 0), 2);
+        normal.SetBorderWidthAll(choice.Selected ? 1 : 0);
+        normal.BorderColor = edge;
+        normal.ContentMarginLeft = normal.ContentMarginRight = 6;
+        StyleBoxFlat hover = (StyleBoxFlat)normal.Duplicate();
+        hover.BgColor = fill.Lightened(0.1f);
+        button.AddThemeStyleboxOverride("normal", normal);
+        button.AddThemeStyleboxOverride("disabled", normal);
+        button.AddThemeStyleboxOverride("hover", hover);
+        button.AddThemeStyleboxOverride("pressed", hover);
+        button.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
+        button.AddThemeFontSizeOverride("font_size", font);
+        foreach (string name in new[] { "font_color", "font_hover_color", "font_pressed_color" })
+            button.AddThemeColorOverride(name, choice.Selected ? Colors.White : edge);
+        button.AddThemeColorOverride("font_disabled_color", edge with { A = 0.4f });
+        button.Pressed += () =>
+        {
+            _picker.Hide();
+            if (choice.Prefix != null)
+                _input?.SetRadioPrefix(choice.Prefix);
+            else
+                _input?.SetChannel(choice.Channel);
+            StartTyping();
+            SyncInput();
+        };
+        return button;
+    }
+
     // The input model's state into the controls.
     private void SyncInput()
     {
@@ -786,6 +1070,8 @@ public sealed partial class ChatWindow : Control
             return;
         foreach ((string channel, Button button) in _actionButtons)
             button.Disabled = !_input.Allowed(channel); // M10x slice A: in the lobby only OOC and Pray reach anyone
+        foreach ((ChatChrome.HeaderOption option, Button button) in _headerButtons)
+            button.Disabled = !ChatChrome.HeaderEnabled(option, _input);
         if (_edit.Text != _input.Value)
         {
             _syncing = true;
@@ -794,13 +1080,34 @@ public sealed partial class ChatWindow : Control
             _edit.SetCaretColumn(_edit.GetLine(_edit.GetLineCount() - 1).Length);
             _syncing = false;
         }
-        if (_channel.Text != _input.ButtonContent)
+        _destination.Visible = !_channelButton && _input.Value.Length > 0;
+        string chip = _input.ButtonContent + "|" + _input.Theme + "|" + _input.Destination;
+        if (chip != _chipKey)
         {
-            _channel.Text = _input.ButtonContent;
-            (float r, float g, float b) = SayColours.Of(_input.Theme);
-            var colour = new Color(r, g, b);
+            // the chip names the channel the line goes to, in its colour: a pick by key shows here as a pick by click does
+            _chipKey = chip;
+            _destination.Text = _input.Destination;
+            _cycleButton.Text = _input.ButtonContent;
+            _channel.Text = _input.ButtonContent + " ▾";
+            (float r, float g, float b) = SayColours.Of(_input.Theme, -20f);
+            var fill = new Color(r, g, b);
+            (r, g, b) = SayColours.Of(_input.Theme);
+            _chipBg.BgColor = fill;
+            _chipHover.BgColor = fill.Lightened(0.12f);
+            _chipBg.BorderColor = _chipHover.BorderColor = new Color(r, g, b);
+            _destination.AddThemeColorOverride("font_color", _chipBg.BorderColor);
             foreach (string name in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_focus_color" })
-                _channel.AddThemeColorOverride(name, colour);
+            {
+                _cycleButton.AddThemeColorOverride(name, _chipBg.BorderColor);
+                _channel.AddThemeColorOverride(name, Colors.White);
+            }
+            if (!_channelButton)
+            {
+                _field.BorderColor = _fieldFocus.BorderColor = _chipBg.BorderColor;
+                _field.SetBorderWidthAll(2);
+                _fieldFocus.SetBorderWidthAll(2);
+            }
+            SyncPlaceholder();
         }
     }
 
@@ -818,6 +1125,12 @@ public sealed partial class ChatWindow : Control
     {
         if (_input == null)
             return false;
+        if (key.CtrlPressed && key.Keycode != Godot.Key.C &&
+            _bindings.MatchPress(key.PhysicalKeycode.ToString(), key.ShiftPressed, true, key.AltPressed) is (PlayAction.CycleChannel, _, true))
+        {
+            CycleChannel(); // the cycle key is a chord with Ctrl: it is no text
+            return true;
+        }
         switch (key.Keycode)
         {
             case Godot.Key.Up:
@@ -836,8 +1149,7 @@ public sealed partial class ChatWindow : Control
                 Send();
                 return true;
             case Godot.Key.Tab: // Shift+Tab (D292, DV224): the game takes a plain Tab first (back to the game) unless cursor mode is bound elsewhere
-                _input.IncrementChannel();
-                SyncInput();
+                CycleChannel();
                 return true;
             case Godot.Key.Escape:
                 _edit.ReleaseFocus();
@@ -862,7 +1174,7 @@ public sealed partial class ChatWindow : Control
             GeometryChanged?.Invoke(_frame.Position / GetViewportRect().Size, Size1);
     }
 
-    private void OnTitleInput(InputEvent e)
+    private void OnHeaderInput(InputEvent e)
     {
         if (Docked != null) // slice 4A: docked, it keeps the Tab inventory's column
         {
@@ -944,13 +1256,14 @@ public sealed partial class ChatWindow : Control
 
     private static float s_buttonOpacity = 1f; // what the buttons' backgrounds are faded to (Opacity), for the ones built later too
     private static readonly StringName BaseAlpha = "chat_base_alpha"; // a button background's own alpha, so a fade to 0 can be undone
+    private static readonly StringName KeepSolid = "chat_keep_solid"; // the channel chip: it is drawn whole, whatever the chat opacity
 
     // the buttons' backgrounds at their own alpha times s_buttonOpacity
     private static void FadeButtons(Node node)
     {
         foreach (Node child in node.GetChildren())
         {
-            if (child is Button button)
+            if (child is Button button && !button.HasMeta(KeepSolid))
             {
                 foreach (string state in new[] { "normal", "hover", "pressed" })
                 {

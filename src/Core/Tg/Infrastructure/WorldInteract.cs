@@ -14,13 +14,16 @@ namespace Anomaly.Core.Tg;
 
 public static class WorldInteract
 {
-    /// <summary>The key's own refusals (before tg's click gates): false on a mob while in combat mode, and on an item lying elsewhere while the active hand is full.</summary>
+    // An item with a storage that shows its contents, lying on a turf (the floor or a table): the key opens it where it lies.
+    private static bool IsLooseStorage(atom target) => target is obj_item { loc: turf, atom_storage: { } storage } && Dm.truthy(storage.display_contents);
+
+    /// <summary>The key's own refusals (before tg's click gates): false on a mob while in combat mode, and on an item lying elsewhere while the active hand is full, except a loose storage.</summary>
     public static bool Acts(mob_living user, atom target)
-        => !(target is mob && Dm.truthy(user.combat_mode)) && !(target is obj_item item && user.get_active_held_item() != null && !Dm.truthy(user.is_holding(item)));
+        => !(target is mob && Dm.truthy(user.combat_mode)) && !(target is obj_item item && user.get_active_held_item() != null && !Dm.truthy(user.is_holding(item)) && !IsLooseStorage(item));
 
     /// <summary>
     /// The player pressed the world interact key on <paramref name="target"/>: only a connected client's own living mob; never on a mob while
-    /// in combat mode (the key never hits), never on an item while the active hand is full (tg's pick-up would drop it at the feet). Runs
+    /// in combat mode (the key never hits), never picking up a loose item while the active hand is full (tg's pick-up would drop it at the feet). Runs
     /// detached with usr the mob, as BYOND runs a click.
     /// </summary>
     public static void Use(client player, atom target)
@@ -81,6 +84,12 @@ public static class WorldInteract
             await user.UnarmedAttack(item_atom, Dm.TRUE, modifiers); // as tg's ClickOn, which goes on to the reach test after it
         if (!Dm.truthy(await A.IsReachableBy(user, null)))
             return;
+        // DEVIATION(DV697): E opens a reachable loose storage through the normal storage gates, where tg's click would pick it up.
+        if (IsLooseStorage(A))
+        {
+            await A.atom_storage.open_storage(user);
+            return;
+        }
         if (ismob(A))
             user.changeNext_move(CLICK_CD_MELEE);
         await user.UnarmedAttack(A, Dm.TRUE, modifiers);

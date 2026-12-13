@@ -328,13 +328,16 @@ public class FloraST1Tests
         var (r, feed, bob) = Room(7308);
         var plant = Place<obj_item_kirbyplants_organic_plant3>(r, 5, 4);
         r.In(() => Assert.Equal("plant-03", plant.icon_state));
-        Hold<obj_item_knife_kitchen>(r, bob);
+        var knife = Hold<obj_item_knife_kitchen>(r, bob);
 
-        // without the skill nothing is trimmed
+        // Without the skill the plant stores the tool (DV1087). Retrieve it for the trim.
         Use(r, bob, plant);
         r.Step(3 * Second + 5);
         Assert.False(feed.Any("You start trimming"), Diag(feed, r));
         r.In(() => Assert.Equal("plant-03", plant.icon_state));
+        r.In(() => Assert.Same(plant, knife.loc));
+        r.In(() => Waiting.NoSleep(bob.put_in_hands(knife)));
+        r.In(() => Assert.Same(knife, bob.get_active_held_item()));
 
         r.In(() => ADD_TRAIT(bob, TRAIT_BONSAI, "test"));
         Use(r, bob, plant);
@@ -345,6 +348,7 @@ public class FloraST1Tests
         {
             Assert.Equal("plant-04", Dm.str(plant.base_icon_state));
             Assert.Equal("plant-04", plant.icon_state);
+            Assert.Same(knife, bob.get_active_held_item());
         });
         r.AssertNoRuntimes();
     }
@@ -368,6 +372,7 @@ public class FloraST1Tests
         r.In(() =>
         {
             Assert.True(QDELETED(seeds));
+            Assert.Empty(Dm.each<obj_item>(plant.contents)); // DV1087: planting consumes the seed without filling the slot.
             Assert.Equal(0f, plant.dead);
             Assert.NotEqual("plant-25", plant.icon_state);
             Assert.Equal(plant.icon_state, Dm.str(plant.base_icon_state));

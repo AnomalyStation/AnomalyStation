@@ -46,6 +46,7 @@ public partial class GameScene : Node3D
     private int _viewLevel; // the own mob's level, 0 without one
     private readonly FovMask _fov = new();
     private FovShadow _fovShadow;
+    private CameraStatic _cameraStatic;
     private bool _fovOn;
     private float _scopeZoom = 1f; // the scope's field of view zoom now (ScopeZoom, DV98)
     private bool _handsShown; // D285: the held things are drawn (ViewModel)
@@ -97,6 +98,94 @@ public partial class GameScene : Node3D
     private const float FarCameraReach = 10f;
 
     private bool OrbitInRoom => OrbitCollides && !OrbitFar;
+
+    // DEVIATION(DV1107): dissolve only camera-covered wall turfs along the station AI's own orbit.
+    private bool _aiWallCrossing, _aiWallFadeActive, _aiLensObstructed;
+    private readonly Vector4[] _aiWallFades = new Vector4[24];
+    private readonly Dictionary<Vector3I, float> _aiCrossingWalls = new();
+    private readonly HashSet<(int X, int Y, int Z)> _aiWallTargets = new();
+    private Func<int, int, int, bool> _aiWallFilter;
+    private readonly List<Vector3I> _aiWallKeys = new();
+
+    private static bool AiCameraCovered(ReplicaWorld replica, int x, int y, int z)
+        => AiWallCrossing.Covered(replica.StaticChunks, x, y, z);
+
+    private bool CanFadeAiWall(int x, int y, int z)
+        => _feed.Replica.SameStack(z, _ownZ) && _map.IsWallCell(x, y, z) && AiCameraCovered(_feed.Replica, x, y, z);
+
+    // Back faces are culled and a ray starting inside a wall has no entry face. Guard the
+    // lens itself, never the intervening arm. Only submitted, pick-through fades count.
+    private bool AiLensInsideSolid(Vector3 lens)
+    {
+        var (x, y, z) = AiWallCrossing.LensCell(new(lens.X, lens.Y, lens.Z));
+        if (z < 1 || z > _map.Size.Levels || !_feed.Replica.SameStack(z, _ownZ))
+            return false;
+        return _map.IsWallCell(x, y, z) && !_aiWallKeys.Contains(new Vector3I(x, y, z))
+            || _map.InsideDoorLeaf(lens, x, y, z);
+    }
+
+    private void UpdateAiWallFade(double delta)
+    {
+        if (!_aiWallCrossing && !_aiWallFadeActive)
+            return;
+        _aiWallTargets.Clear();
+        Vector3 lens = _rig.Camera.GlobalPosition;
+        if (_aiWallCrossing && _rig.Mode == CameraMode.Orbit)
+        {
+            Vector3 armStart = _rig.OrbitArmStart;
+            AiWallCrossing.Collect(new(lens.X, lens.Y, lens.Z), new(armStart.X, armStart.Y, armStart.Z),
+                _aiWallFilter ??= CanFadeAiWall, _aiWallTargets);
+        }
+
+        _aiWallKeys.Clear();
+        _aiWallKeys.AddRange(_aiCrossingWalls.Keys);
+        foreach (Vector3I cell in _aiWallKeys)
+        {
+            if (!_aiWallCrossing || !CanFadeAiWall(cell.X, cell.Y, cell.Z))
+                _aiCrossingWalls.Remove(cell);
+            else if (!_aiWallTargets.Contains((cell.X, cell.Y, cell.Z)))
+            {
+                float opacity = Mathf.MoveToward(_aiCrossingWalls[cell], 0, (float)delta * 5);
+                if (opacity == 0)
+                    _aiCrossingWalls.Remove(cell);
+                else
+                    _aiCrossingWalls[cell] = opacity;
+            }
+        }
+        foreach (var (x, y, z) in _aiWallTargets)
+        {
+            var cell = new Vector3I(x, y, z);
+            _aiCrossingWalls.TryGetValue(cell, out float fade);
+            _aiCrossingWalls[cell] = Mathf.MoveToward(fade, 1, (float)delta * 12);
+        }
+
+        int count = 0;
+        _aiWallKeys.Clear();
+        // A fast move can put the lens in a newly covered wall before it has faded in.
+        // Reserve its slot now, even if old fades still occupy the entire shader budget.
+        var at = AiWallCrossing.LensCell(new(lens.X, lens.Y, lens.Z));
+        var lensCell = new Vector3I(at.X, at.Y, at.Z);
+        if (_aiWallTargets.Contains(at))
+        {
+            _aiCrossingWalls[lensCell] = 1f;
+            _aiWallFades[count++] = new Vector4(TileSpace.WorldX(at.X), TileSpace.WorldY(at.Z), TileSpace.WorldZ(at.Y), 1f);
+            _aiWallKeys.Add(lensCell);
+        }
+        foreach (var pair in _aiCrossingWalls)
+        {
+            if (count == _aiWallFades.Length)
+                break;
+            Vector3I cell = pair.Key;
+            if (cell == lensCell)
+                continue;
+            _aiWallFades[count++] = new Vector4(TileSpace.WorldX(cell.X), TileSpace.WorldY(cell.Z), TileSpace.WorldZ(cell.Y), pair.Value);
+            if (pair.Value >= 0.70f)
+                _aiWallKeys.Add(cell);
+        }
+        _map.SetAiWallFades(_aiWallFades, count);
+        _pickWorld.AiFadedWalls = _aiWallKeys.Count > 0 ? _aiWallKeys : null;
+        _aiWallFadeActive = count > 0;
+    }
 
     // The third-person camera stays inside the own mob's room: a wall, a full-tile window or a closed opaque door of whatever level of the
     // own stack the point is on stops it, and so do a floor between levels (open space lets it through), a ceiling and the floor under the mob.
@@ -214,6 +303,7 @@ public partial class GameScene : Node3D
 
         ClientArgs args = app.Args;
         _options = LoadOptions(args);
+        MenuStyle.SetTypeface(_options.Typeface);
         // D119 (revised by the owner, 2026-11-20): the one wall and ceiling height, the server's (protocol 91), before anything is built from it
         // (the meshes, the mounts, the lamps), so the server's shots meet the ceiling this client draws
         float wallHeight = (_feed.Map?.WallHeightMillimetres ?? MapGrid.MinWallHeightMillimetres) / 1000f;
@@ -286,6 +376,7 @@ public partial class GameScene : Node3D
         // The grid's strength and ambient, tuned on MetaStation's pictures (P7 tuned its defaults on a dev room); ANOMALY_LIGHT_STRENGTH and ANOMALY_LIGHT_AMBIENT override them for tuning.
         _light = new LightLayer { Name = "Light", Strength = EnvFloat("ANOMALY_LIGHT_STRENGTH", MetaLightStrength), Ambient = Vector3.One * EnvFloat("ANOMALY_LIGHT_AMBIENT", MetaLightAmbient) };
         _light.Poses = _session.Poses;
+        _light.ProneLightOrigin = _entities.ProneLightOrigin;
         _light.Dynamic = System.Environment.GetEnvironmentVariable("ANOMALY_LIGHT_GRID") != "1"; // ANOMALY_LIGHT_GRID=1: start on the old grid, for side-by-side shots
         // D288's energies, tuned on MetaStation's pictures; ANOMALY_LAMP, ANOMALY_SUN and ANOMALY_SKY override them for tuning
         _light.LampStrength = EnvFloat("ANOMALY_LAMP", _light.LampStrength);
@@ -298,9 +389,9 @@ public partial class GameScene : Node3D
         AddChild(_gasFog);
         _gasFog.Bind(_feed.Replica, _gasLayer, _rig.Camera);
         // DV386: the AI camera net's static over the tiles no camera sees, for a camera eye's viewer (protocol version 78)
-        var cameraStatic = new CameraStatic { Name = "CameraStatic" };
-        AddChild(cameraStatic);
-        cameraStatic.Bind(_feed.Replica);
+        _cameraStatic = new CameraStatic { Name = "CameraStatic" };
+        AddChild(_cameraStatic);
+        _cameraStatic.Bind(_feed.Replica);
         _light.GasAt = _gasFog.At;
         _light.DoorFaceAt = _map.DoorFaceAt; // a closed door's cell is lit by its sides (DoorCellLight)
         if (ReplicaHasLightState(_feed.Replica))
@@ -392,6 +483,7 @@ public partial class GameScene : Node3D
         effects.AddChild(_screenEffects);
         _hudLayer = new HudLayer { Name = "HealthHud", Layer = 2 };
         AddChild(_hudLayer);
+        MenuStyle.StyleLayer(_hudLayer);
         // tg's sprites through the same atlas that draws the pictures; without converted icons the flat stand-in shapes.
         IAppearanceTextures textures = app.Textures ?? (IconPaths.Exists && _entities.Textures != null ? _entities.Textures : new PlaceholderTextures());
         _hudLayer.Bind(_feed.Replica, textures, _options);
@@ -413,6 +505,7 @@ public partial class GameScene : Node3D
 
         var ui = new CanvasLayer { Name = "Ui", Layer = 3 };
         AddChild(ui);
+        MenuStyle.StyleLayer(ui);
         _interfaceLayers.Add(ui);
         _bodyMarker = new Hud.BodyMarker { Name = "BodyMarker" };
         ui.AddChild(_bodyMarker);
@@ -447,6 +540,8 @@ public partial class GameScene : Node3D
         _optionsPanel = new OptionsPanel();
         ui.AddChild(_optionsPanel);
         _optionsPanel.Bind(_options, new WindowChrome(_optionsPanel, "settings", _options, SaveOptions));
+        _optionsPanel.PreviewMap = () => !_leaving && !_interfaceHiddenNow && _cover == null && !EditorOn
+            && _feed?.Phase == FeedPhase.Playing && !InLobby ? _minimap.VisibleMap(_viewLevel) : default;
         _optionsPanel.DockMapHeightChanged += _hudLayer.SetMapHeightFromSettings;
         _hudLayer.DockFitChanged += _optionsPanel.SetDockFallback;
         _optionsPanel.Changed += OnOptionsChanged;
@@ -471,6 +566,7 @@ public partial class GameScene : Node3D
     {
         var layer = new CanvasLayer { Name = "Menu", Layer = 10 };
         AddChild(layer);
+        MenuStyle.StyleLayer(layer);
         _optionsPanel.Reparent(layer); // the Settings window opens over the lobby and the tgui windows, under the menu
         _console.Reparent(layer); // the owner (2026-11-02): the dev console over every window, the chat too
         _guidebook = new GuidebookWindow(); // over the game and Settings, under the Esc menu
@@ -478,7 +574,8 @@ public partial class GameScene : Node3D
         _guidebook.Bind(_options, new WindowChrome(_guidebook, "guidebook", _options, SaveOptions), () => _optionsPanel.DescribedSettings(), SaveOptions);
         _escMenu = new EscMenu();
         layer.AddChild(_escMenu);
-        _escMenu.Build((path, loop) => _sound?.Library?.Get(path, loop));
+        _escMenu.Build((path, loop) => _sound?.Library?.Get(path, loop), _options.Sizes);
+        _optionsPanel.Changed += _escMenu.RefreshMenuText;
         _escMenu.Act = (action, parameters) => _session?.UiAct(Limits.EscapeMenuUiWindow, action, parameters);
         _escMenu.Settings = () => _optionsPanel.Visible = true;
         _escMenu.Guidebook = () => _guidebook.Open();
@@ -551,7 +648,7 @@ public partial class GameScene : Node3D
         if (App.Instance.Args.Automated || DisplayServer.GetName() == "headless" || !GetWindow().HasFocus())
             return;
         // the map editor: the pointer is free but while the right mouse button turns the view
-        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PanelsOpen || DevMenuHasMouse || _things.IsOpen)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PanelsOpen || DevMenuHasMouse || _things.IsOpen || _heldList)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
         if (Input.MouseMode != want)
             Input.MouseMode = want;
     }
@@ -573,6 +670,7 @@ public partial class GameScene : Node3D
             _themedTextures.Library.SheetAlias = null; // the app's shared textures read every sheet as named outside a round
         App.Instance.VersionTagWidth = 0f;
         App.Instance.VersionTagInset = Vector2.Zero;
+        App.Instance.VersionTagOptionOn = true; // the other screens always name the build
         App.Instance.HudTextScale = null; // the version tag goes back to the screen's own size
         _playJoining?.Dispose(); // a round the map editor was starting
         _playStarting?.Dispose();
@@ -657,6 +755,7 @@ public partial class GameScene : Node3D
         // the keys are polled, so a field of the dev menu being typed in (ImGui's) is a UI that holds them too
         bool uiOpen = PanelsOpen || _imgui?.WantsText == true || _tguiHost?.Typing == true || SayOpen || ChatTyping;
         MoveKeys keys = _rig.Mode == CameraMode.Free || uiOpen ? MoveKeys.None : (_walker != null ? WalkerKeys(now) : ReadMoveKeys());
+        keys = LensMovement(keys, uiOpen, now);
         bool controlling = _rig.Mode != CameraMode.Free && !uiOpen;
         if (_feed.Replica is { } turnReplica && turnReplica.Own.HasMotion && !_session.Ghosting) // DV703: Turn around turns the own view
         {
@@ -792,7 +891,9 @@ public partial class GameScene : Node3D
             else if (_session.Prediction.Params.OnClimbable && !_session.Prediction.Params.NoClip && !PostureBits.IsLying(pose.Posture) && _map.TryStandOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float h))
                 standHeight = Math.Clamp(h, 0f, WorldScale.WallHeight - (WorldScale.MinWallHeight - WorldScale.MaxEyeHeight) - WorldScale.EyeHeight);
             // DV127: lying on a bed or a table the eye rises with the body drawn on its top (EntityLayer's LieOn)
-            else if (PostureBits.IsLying(pose.Posture) && _map.TryLieOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float lie))
+            else if (PostureBits.IsLying(pose.Posture) && _session.Poses.DrawnMount(ownEntity)?.IsMob() != true
+                && PlayerSpritePose.SupportCell(ownEntity.TypePath, ownEntity.State, pose, ownEntity.FlightAt(_session.RenderTick)) is { } lieCell
+                && _map.TryLieOn(lieCell.X, lieCell.Y, lieCell.Z, out float lie))
                 standHeight = lie;
         }
         else if (own != 0 && _session.Predicting)
@@ -814,6 +915,10 @@ public partial class GameScene : Node3D
         // DEVIATION(DV382): a camera eye (a navigation computer's) is seen from a ghost's orbit, turned by the mouse, the keys moving it the
         // way they point from the camera
         bool cameraEye = observing && ObserverVision.IsCameraEye(eyeEntity.TypePath);
+        // DV386: keep the guard active even when blinded, zoomed out or both picture options are off.
+        bool aiView = cameraEye && !ghost && !EditorOn && _feed.Replica.TryGet(own, out ReplicaEntity aiOwner)
+            && AiWallCrossing.MainEye(aiOwner.TypePath, eyeEntity.TypePath, false);
+        bool stationAiEye = aiView && (_feed.Replica.OwnVision.Sight & SightFlags.Blind) == 0;
         if (observing != _observing || cameraEye != _cameraEye)
         {
             if (observing && !_observing)
@@ -830,7 +935,12 @@ public partial class GameScene : Node3D
             else
                 _rig.SetMode(_modeBeforeObserving);
         }
+        if (_aiWallFadeActive && (!stationAiEye || _eyePose.Z != eyePose.Z
+            || new Vector2(_eyePose.X - eyePose.X, _eyePose.Y - eyePose.Y).LengthSquared() > 6.25f))
+            _aiCrossingWalls.Clear();
         _eyePose = eyePose;
+        bool throughLens = UpdateLens(own, cameraEye && !ghost);
+        _map.SetMainLens(throughLens ? _lensView.Camera : 0);
         if (observing)
         {
             pose = eyePose;
@@ -840,7 +950,6 @@ public partial class GameScene : Node3D
 
         // Third-person play: what the own mob cannot see is shaded and not drawn (not for a ghost, nor in the free camera).
         _ownZ = pose.Z;
-        _minimap.Follow(_feed, hasOwn, pose.Z, pose.X, pose.Y, _rig.Yaw, _minimapMobs ? _feed.MinimapMobs : null); // D315
         _fovOn = _rig.Mode == CameraMode.Orbit && hasOwn && !ghost && !cameraEye && _options.ThirdPersonFov;
         StepPlumbingMarkers(pose, hasOwn && !ghost);
         // the light and the gas fog are the own level's, whatever height the camera hangs at (third person and the free camera rise above the walls, a level's height);
@@ -920,7 +1029,20 @@ public partial class GameScene : Node3D
         }
         Vector3 feet = hasOwn ? new Vector3(TileSpace.WorldX(pose.X), TileSpace.WorldY(pose.Z) + standHeight + pose.Rise, TileSpace.WorldZ(pose.Y)) : Vector3.Zero; // DV371: a level change's rise
         bool typing = _imgui?.WantsText == true || _tguiHost?.Typing == true || SayOpen;
-        _rig.UpdateRig(delta, feet, hasOwn, typing ? Vector3.Zero : FlyWish(), !typing && (EditorOn ? EditorHeld("cam.fast") : Input.IsPhysicalKeyPressed(Key.Shift)), offsets);
+        // DV127: follow the same support as the drawn patient, including the offset of an extended tray.
+        var proneAnchor = _rig.Mode == CameraMode.Orbit && onTurf && !ghost && !observing && !EditorOn ? _entities.ProneOrbitAnchor : null;
+        bool steadyOrbit = aiView && !throughLens && _rig.Mode == CameraMode.Orbit;
+        bool aiOrbit = steadyOrbit && stationAiEye;
+        _aiWallCrossing = aiOrbit && _options.AiWallCrossing;
+        _rig.UpdateRig(delta, proneAnchor?.Position ?? feet, hasOwn, typing ? Vector3.Zero : FlyWish(), !typing && (EditorOn ? EditorHeld("cam.fast") : Input.IsPhysicalKeyPressed(Key.Shift)),
+            offsets, proneAnchor?.Body, steadyOrbit);
+        if (throughLens)
+        {
+            _rig.GlobalPosition = _lensPosition;
+            _rig.Rotation = new Vector3(_lensView.Pitch, _lensView.Yaw, 0f);
+        }
+        UpdateAiWallFade(delta);
+        _aiLensObstructed = aiOrbit && AiLensInsideSolid(_rig.Camera.GlobalPosition);
         Vector2 window = GetViewport().GetVisibleRect().Size; // DV786: the docked bar pushes the view (last frame's layout; the HUD is laid out after)
         float offset = HudLayer.ViewMiddle is Vector2 middle ? middle.X - window.X / 2f : 0f;
         _rig.SetLensShift(window.Y > 0f ? offset / window.Y : 0f);
@@ -935,7 +1057,10 @@ public partial class GameScene : Node3D
         _handsShown = _rig.Mode == CameraMode.FirstPerson && hasOwn && !ghost && !observing && !limp && _scopeZoom < 1.01f;
         _viewBlur.Reduced = _options.ReduceScreenEffects;
         _viewBlur.Update(corpse ? null : _feed.Replica, _session.RenderTick);
-        _mesonLayer.Update(_feed.Replica, pose.X, pose.Y, (int)pose.Z, hasOwn && ObserverVision.Mesons(vision, ghost, posture), delta);
+        _cameraStatic.SetMainEye(aiView ? pose.Z : 0, stationAiEye, _map, _aiLensObstructed);
+        bool mesons = hasOwn && !_aiLensObstructed && (!aiView || stationAiEye) && ObserverVision.Mesons(vision, ghost, posture);
+        bool binaryMesons = _map.UpdateAiBinaryWalls(mesons && aiOrbit && _options.AiBinaryMesons, delta);
+        _mesonLayer.Update(_feed.Replica, pose.X, pose.Y, (int)pose.Z, mesons && !binaryMesons, delta, aiView);
         // DV900: the echolocation's view: black but for the pale outlines of what the echo reaches round the eye
         if (EditorOn || !hasOwn)
             _echoView.Update(null, 0, 0, 0, now);
@@ -957,34 +1082,16 @@ public partial class GameScene : Node3D
         // M5 slice 3: tg's windows; while one is open the mouse is free for it (as for the dev menu), and captured again after the last.
         // The owner (2026-10-16): the windows and the tooltips follow the screen's height and their own scale, not the HUD's.
         float windowScale = _options.WindowScaleFor(GetViewport().GetVisibleRect().Size.Y);
-        // Godot rasterizes a scaled Control's text at its unscaled size; the viewport's oversampling draws the glyphs at the windows' scale, so
-        // their text stays sharp (the text drawn at its own size is not blurred by it).
-        float chatScale = _options.ChatWindowScaleFor(GetViewport().GetVisibleRect().Size.Y);
-        if (_hudLayer?.Dock != null) // DV782: in the docked bar the chat's text is its own option, the window's scale not
-            chatScale = _options.Hud.DockedChatScale(ChatWindow.LogFontSize, GetViewport().GetVisibleRect().Size.Y, _options.UiScale);
-        float oversampling = Math.Max(1f, Math.Max(windowScale, chatScale));
-        if (!Mathf.IsEqualApprox(GetViewport().OversamplingOverride, oversampling))
-            GetViewport().OversamplingOverride = oversampling;
         SyncLobbyChat();
         _screenEffects?.Update(InLobby ? null : _feed.Replica, _options.FullscreenStrength, (float)delta);
         if (_tguiHost != null)
             _tguiHost.Opacity = _options.WindowOpacity;
-        if (_chatWindow != null)
-        {
-            _chatWindow.Opacity = _options.ChatOpacity; // chat.md 7.1: the chat's own opacity, apart from the tgui windows'
-            _chatWindow.CursorMode = _mouse.CursorMode;
-            _chatWindow.Docked = InLobby ? null : _hudLayer.ChatDock; // slice 4A: the left column of the Tab inventory
-            // DV782: the docked bar's Chat section is the bar's, not a window: always open (the X, Esc and Shift+T do not close it there)
-            _chatWindow.InBar = !InLobby && _hudLayer.Dock?.Chat.Width > 0f;
-        }
         using (Dev.FrameProbe.Scope("GameScene/tgui.Update"))
             _tguiHost?.Update(_feed.Replica, windowScale);
         UpdateSpeech(now, windowScale, _chatLines?.TextScale ?? 1f);
         UpdateMic();
         UpdateWalkHold();
         UpdateTextToSpeech();
-        _chatWindow?.Update(chatScale);
-        UpdateMiniChat(chatScale);
         UpdateEmoteWheel(now);
         // Protocol version 19: the tooltip under the pointer, while the pointer is free (cursor mode hovers the HUD).
         _tooltipView?.Show(HudTooltip(_feed.Replica?.Tooltip), GetViewport().GetMousePosition(), GetViewport().GetVisibleRect().Size, windowScale, _mouse.CursorMode || WindowsOpen);
@@ -1012,6 +1119,11 @@ public partial class GameScene : Node3D
             _cursorHint.Position = _cursorHint.Position with { X = HudLayer.ViewCentre(GetViewport()).X - _cursorHint.Size.X / 2f }; // DV786: over the view's middle
         }
         long interactionStart = System.Diagnostics.Stopwatch.GetTimestamp();
+        // DV1108: keep the coverage gate installed even while blind. The gate then rejects every world hit.
+        bool aiAim = cameraEye && !ghost && !EditorOn && _feed.Replica.TryGet(own, out ReplicaEntity aimOwner)
+            && AiWallCrossing.MainEye(aimOwner.TypePath, eyeEntity.TypePath, false);
+        _picker.CeilingsHidden = !ceilingShown;
+        _picker.AiCameraTarget = aiAim ? (_aiTargetCheck ??= AiTargetVisible) : null;
         UpdateInteraction(now);
         _interactionTicks += System.Diagnostics.Stopwatch.GetTimestamp() - interactionStart;
         _interactionMax = Math.Max(_interactionMax, System.Diagnostics.Stopwatch.GetTimestamp() - interactionStart);
@@ -1022,15 +1134,7 @@ public partial class GameScene : Node3D
         _hudLayer.InventoryOpen = InventoryShown; // DV694: the inventory overlay (the inventory key), never for cursor mode alone
         _hudLayer.SelfDrag = _selfDrag.Holding; // DV695: the hint strip reads "Yourself" while the own body is dragged
         _hudLayer.SelfDragPicture = _selfDrag.HintPicture(_feed.Replica); // with the own body's picture, as the drag mark shows it
-        // ui-overhaul.md section 10: the server's inventory key mode (protocol 106): only its keys are live, and the HUD's bottom row follows it
-        if (_options.Bindings.SlotKeysLive != _session.Hotbar.SlotKeys)
-        {
-            _options.Bindings.SlotKeysLive = _session.Hotbar.SlotKeys;
-            _optionsPanel.RefreshHandSettings();
-        }
-        if (!_session.Hotbar.SlotKeys)
-            _slotKeys.Cancel();
-        _hudLayer.Hotbar = _session.Hotbar; // ui-overhaul.md section 10: the belt hotbar's cells, the held items' names, the mode
+        _hudLayer.Hotbar = _session.Hotbar; // DV693: the names of the held items
         _hudLayer.Storages = _session.Storages; // slice 4B-2: the right column's panels
         _hudLayer.SlotKeys = _slotKeys; // ui-overhaul.md section 10: the held slot key's scroll strip
         UpdateActionSlots(); // section 15: the slots follow the server's action buttons; the row draws the slotted ones
@@ -1041,6 +1145,10 @@ public partial class GameScene : Node3D
         _hudLayer.HeldBuildTurns = _feed.BuildPreview?.IsSet == true; // only the RPD sends a build ghost, and Shift with the wheel turns it
         using (Dev.FrameProbe.Scope("GameScene/hud.Update"))
             _hudLayer.Update(now);
+        // Use this frame's rectangles for both display and input, including during a live pane drag.
+        _minimap.Docked = _hudLayer.Dock is DockedLayout dock ? new Rect2(dock.Minimap.Left, dock.Minimap.Top, dock.Minimap.Width, dock.Minimap.Height) : null;
+        _minimap.Follow(_feed, hasOwn, pose.Z, pose.X, pose.Y, _rig.Yaw, _minimapMobs ? _feed.MinimapMobs : null);
+        UpdateChatWindow(windowScale);
         _session.HandsNow(_hudLayer.ActiveHand, _hudLayer.HeldItem, _hudLayer.CombatOn); // a new held item or combat mode: fresh hints without a new look
         FrameActionsMenu(now); // section 15: over the row the HUD laid out this frame
         ExpandInventory(); // slice 4A: tg's worn slots kept on the screen for the Tab inventory
@@ -1196,6 +1304,8 @@ public partial class GameScene : Node3D
     // The action of a key press (key: the physical key's name), or of a lone Ctrl or Shift let go (ModifierTap).
     private void RunKeyAction(PlayAction? action, string key)
     {
+        if (_lensView is { Camera: > 0 } && !LensInputBlocked)
+            _lensView.Press(action);
         _pressKey = key; // ui-overhaul.md section 10: the physical key a slot key's hold ends on
         if (action is PlayAction bound && TgKeybindings.Of(bound) is TgKeybinding kb)
         {
@@ -1228,7 +1338,7 @@ public partial class GameScene : Node3D
                 break;
             case PlayAction.MoveUpLevel:
             case PlayAction.MoveDownLevel:
-                // DV422 (version 83): tg's Move Upwards and Move Downwards; the server decides whether the mob can change level (else Space holds throw mode)
+                // DV422, DV1091: the server decides whether the mob can change level and whether Space falls back to hold throw.
                 _session.Keybinding(action == PlayAction.MoveUpLevel ? KeybindingCode.ZLevelUp : KeybindingCode.ZLevelDown);
                 break;
             case PlayAction.Console:
@@ -1237,6 +1347,21 @@ public partial class GameScene : Node3D
                 break;
             case PlayAction.DevMenu:
                 ToggleDevMenu();
+                break;
+            case PlayAction.ChatCommand:
+                if (_options.ControlPreset != ControlPreset.Ss14 || KeyboardTaken || ChatTyping)
+                    break; // a key typed into a text field is text, not a command
+                if (ChatWindowOpen)
+                {
+                    // Leave a saved draft and its channel intact. Never put a command into lobby OOC.
+                    if (_chatInput.Value.Length != 0 || !_chatInput.Allowed(SayChannels.Say))
+                        break;
+                    _chatWindow.FocusInput(SayChannels.Say);
+                    _chatWindow.AppendInput("/");
+                }
+                else
+                    _sayWindow?.Open(SayChannels.Say, "/");
+                GetViewport().SetInputAsHandled();
                 break;
             case PlayAction.CloseWindows:
                 CloseAllWindows();
@@ -1285,7 +1410,7 @@ public partial class GameScene : Node3D
                 _light.ToggleFlashlight();
                 break;
             default:
-                if (!OnSpeechKey(action) && !OnEmoteWheelKey(action) && !OnChatWindowKey(action))
+                if (!OnSpeechKey(action) && !OnEmoteWheelKey(action) && !OnChatWindowKey(action) && !OnChatChannelKey(action))
                     OnInteractionKey(action);
                 break;
         }
@@ -1381,6 +1506,8 @@ public partial class GameScene : Node3D
     // the bindings, rewritten whenever the options change (KeyChips, SettingsHints).
     private void ApplyKeyHints()
     {
+        _chatWindow?.SetLayout(_options.CompactChat, _options.ChatChannelButton);
+        _miniChat?.SetCompactLayout(_options.CompactChat);
         _chatWindow?.SetKeyHints(_options.Bindings);
         if (_thingsView != null)
             (_thingsView.PrimaryKey, _thingsView.SecondaryKey) = (KeyChips.MouseButtonOf(_options.Bindings, PlayAction.PrimaryClick), KeyChips.MouseButtonOf(_options.Bindings, PlayAction.SecondaryClick));
@@ -1388,6 +1515,7 @@ public partial class GameScene : Node3D
 
     private void OnOptionsChanged()
     {
+        MenuStyle.SetTypeface(_options.Typeface);
         ApplyKeyHints(); // the texts that name a key follow the bindings
         InterfaceThemes.Current = _options.Theme; // DV740: the surfaces that follow it retint at once
         ApplyQuality(_options.Graphics);
@@ -1663,6 +1791,7 @@ public partial class GameScene : Node3D
         Vector2 view = GetViewport().GetVisibleRect().Size;
         var metrics = _options.HudMetricsAt(view.X, view.Y);
         App.Instance.HudTextScale = metrics.TextScale;
+        App.Instance.VersionTagOptionOn = _options.ShowVersionLine;
         // DV782, DV790: in the docked layout the version tag and the numbers stay in the Status pane's Info band, or the view's top right while Status floats
         HudRect info = _hudLayer?.Dock is DockedLayout dock ? HudFrame.VersionRoom(dock) : default;
         App.Instance.VersionTagWidth = Math.Max(0f, info.Width - 2 * MathF.Round(HudFrame.SectionPad * UiTokens.Unit(metrics))); // inside the section's frame

@@ -129,7 +129,8 @@ public partial class GameScene
         if (item < 0)
             return true; // off the cells: nothing
         ReplicaEntity thing = _things.Items[item];
-        if (button.ButtonIndex == MouseButton.Left)
+        PlayAction? action = PointerAction(button.ButtonIndex);
+        if (action == PlayAction.PrimaryClick)
         {
             var modifiers = ClickModifiers.None;
             if (button.ShiftPressed) modifiers |= ClickModifiers.Shift;
@@ -137,7 +138,7 @@ public partial class GameScene
             if (button.AltPressed) modifiers |= ClickModifiers.Alt;
             ClickPileItem(item, modifiers);
         }
-        else if (button.ButtonIndex == MouseButton.Right)
+        else if (action == PlayAction.SecondaryClick)
         {
             (float x, float y) = _things.CellCentre(item);
             OpenItemWheel(thing.Id, true, false, new Vector2(x, y), string.IsNullOrEmpty(thing.State.Name) ? "thing #" + thing.Id : thing.State.Name);

@@ -12,21 +12,15 @@ namespace Anomaly.Client.Hud;
 
 /// <summary>
 /// The Settings window (D70, D53; D282: the client's own options only, in tabs, opened by F10, the Esc menu and the lobby's Settings):
-/// Gameplay (the camera, the highlights, the chat translator), Controls (the mouse and the keys: click an action, press the new key;
-/// Escape cancels), Graphics (the display, the quality preset, the post-processing), Audio (D296), TTS/STT, Interface (the HUD, the
-/// windows and their scales), Accessibility (the colourblind palette of the health HUD, the zone labels and the hatching, the strength
+/// HUD, Sizes and Controls share a live preview. The other tabs cover Gameplay, Graphics, Audio, TTS/STT, Chat,
+/// Accessibility (the colourblind palette of the health HUD, zone labels and hatching, the strength
 /// limit of fullscreen effects) and Developer, as most games group them (the owner, 2026-11-08). Changes apply at once and are announced with
 /// <see cref="Changed"/> so that the scene can save the file. It is moved, resized and closed as every window (<see cref="WindowChrome"/>).
 /// </summary>
 public partial class OptionsPanel : PanelContainer
 {
     private PlayOptions _options;
-    private PlayAction? _capturing;
     private readonly ModifierTap _modifierCapture = new(); // ui-overhaul.md section 5: a Shift or Ctrl binds itself only when it was alone
-    private readonly Dictionary<PlayAction, Button> _bindButtons = new();
-    private readonly Dictionary<PlayAction, Control> _bindRows = new();
-    private bool _bothKeyModes; // the keys page also lists the inventory keys of the mode the server is not running
-    private Label _hint;
     // the rows whose explanation names a key: rewritten when the bindings change (RefreshKeyTips)
     private (Control Eat, Control Sit, Control Walk, Control Preset, Control Cursor, Control ActionRow) _keyTipRows;
     private Label _ttsStatus;
@@ -63,14 +57,15 @@ public partial class OptionsPanel : PanelContainer
         _building = true;
         AddThemeStyleboxOverride("panel", PanelStyle.Dark());
         Theme = MenuStyle.Theme; // the Esc menu's look (the owner, 2026-10-28)
-        chrome.MinSize = new Vector2(420, 300);
+        chrome.MinSize = new Vector2(SettingsLayout.MinimumWidth, SettingsLayout.MinimumHeight);
         var column = new VBoxContainer();
         AddChild(column);
         column.AddChild(_titleBar = MenuStyle.Restyle(chrome.TitleBar("Settings", () => Visible = false))); // DV740: retinted with the theme
-        var tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
-        column.AddChild(tabs);
+        TabContainer tabs = SettingsNavigation(column, options);
         column.AddChild(ResetRow());
         column.AddChild(chrome.Grip());
+        AddHudRows(Tab(tabs, "HUD"), options);
+        BuildSizesTab(Tab(tabs, "Sizes"), options);
 
         // the owner (2026-11-08): the tabs of most games, each setting in its own one
         VBoxContainer gameplay = Tab(tabs, "Gameplay");
@@ -86,109 +81,25 @@ public partial class OptionsPanel : PanelContainer
         views.AddChild(Slider("Third person free look: face the aim after a shot", 0, PlayOptions.MaxAimFacingSeconds, 0.1, options.AimFacingSeconds, v => options.AimFacingSeconds = (float)v, " s"));
         VBoxContainer highlights = Group(gameplay, "gameplay.highlights", I18n.T("Highlights"), true);
         highlights.AddChild(Check("Outline the floor tile under the crosshair", options.HighlightTile, v => options.HighlightTile = v));
-        highlights.AddChild(Check("Outline the thing under the crosshair", options.HighlightThing, v => options.HighlightThing = v));
-        // D319: the chat translator, off until turned on; turning it on downloads the chosen language's models
-        VBoxContainer chat = Group(gameplay, "gameplay.chat_translation", I18n.T("Chat translation"), false);
-        chat.AddChild(Check("Translate other players' chat lines, the original under the translation (Tencent's Hy-MT3 model, Apache-2.0)", options.ChatTranslation, v =>
+        highlights.AddChild(Check(I18n.T("Show a translucent box around the target"), options.HighlightThing, v => options.HighlightThing = v));
+        var scopes = new[]
         {
-            options.ChatTranslation = v;
-            if (v)
-                EnsureTranslation();
-        }));
-        var translation = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        foreach ((string code, string name) in ChatTranslation.Targets)
-        {
-            translation.AddItem(name);
-            translation.SetItemMetadata(translation.ItemCount - 1, code);
-            if (code == options.ChatTranslationLanguage)
-                translation.Selected = translation.ItemCount - 1;
-        }
-        translation.ItemSelected += index => Apply(() => options.ChatTranslationLanguage = translation.GetItemMetadata((int)index).AsString());
-        chat.AddChild(Row("Translate the chat into", translation));
-        chat.AddChild(_translationStatus = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart });
-        _translationDelete = new Button { Text = "Delete the downloaded translation files", FocusMode = FocusModeEnum.None, Visible = false, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
-        _translationDelete.Pressed += () =>
-        {
-            if (SpeechDownloads.CanDelete(ChatTranslation.Model))
-                ModelDeleteRequested?.Invoke(ChatTranslation.Model);
+            (I18n.T("Off"), (int)TargetScope.Off),
+            (I18n.T("Bodies"), (int)TargetScope.Bodies),
+            (I18n.T("All targets"), (int)TargetScope.All),
         };
-        chat.AddChild(_translationDelete);
+        string bodiesTip = I18n.T("Choose Bodies for characters with targetable body parts, even when lying down. Choose All targets to include objects and other creatures.");
+        highlights.AddChild(Tip(Choice(I18n.T("Red hologram"), scopes, (int)options.TargetHologram,
+            v => options.TargetHologram = (TargetScope)v),
+            I18n.T("Shade the target in red. On a body, shade just the part under the crosshair.") + "\n" + bodiesTip));
+        highlights.AddChild(Tip(Choice(I18n.T("Inverted target outline"), scopes, (int)options.TargetOutline,
+            v => options.TargetOutline = (TargetScope)v),
+            I18n.T("Trace the visible edge of targets within reach. The outline inverts colors and boosts contrast on gray.") + "\n" + bodiesTip));
+        highlights.AddChild(Tip(Check(I18n.T("Show body part name"), options.TargetPartName, v => options.TargetPartName = v),
+            I18n.T("Show the name of the body part above the crosshair, even when both highlights are off.")));
 
         VBoxContainer controls = Tab(tabs, "Controls");
-        controls.AddChild(Slider("Mouse sensitivity", 1, 60, 1, options.MouseSensitivity * 10000, v => options.MouseSensitivity = (float)(v / 10000.0), string.Empty));
-        // DV720: a preset loads its keys over the player's, as "Default keys" does; Default is the port's own keys
-        var preset = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        preset.AddItem("SS14-style (default)");
-        preset.AddItem("Classic TG");
-        preset.AddItem("SS14 faithful"); // DV871
-        preset.Selected = (int)options.ControlPreset;
-        // DV723, DV724: the SS14-style preset's fill-ins; a preset sets them, the player may change them after
-        CheckButton eat = Tip(Check("Use in hand: eat, drink, open", options.UseInHandOnSelf, v => options.UseInHandOnSelf = v), SettingsHints.UseInHand(options.Bindings));
-        CheckButton sit = Tip(Check("Interact to sit", options.InteractToSit, v => options.InteractToSit = v), SettingsHints.InteractToSit(options.Bindings));
-        _keyTipRows.Eat = eat;
-        _keyTipRows.Sit = sit;
-        CheckButton walkHold = Tip(Check("Hold to switch walk and run", options.WalkHold, v => options.WalkHold = v), SettingsHints.WalkHold(options.Bindings));
-        _keyTipRows.Walk = walkHold;
-        preset.ItemSelected += index => Apply(() =>
-        {
-            options.LoadControlPreset((ControlPreset)index);
-            eat.SetPressedNoSignal(options.UseInHandOnSelf);
-            sit.SetPressedNoSignal(options.InteractToSit);
-            walkHold.SetPressedNoSignal(options.WalkHold);
-            RefreshBindings();
-        });
-        controls.AddChild(_keyTipRows.Preset = Tip(Row("Control preset", preset), SettingsHints.Presets()));
-        controls.AddChild(walkHold);
-        controls.AddChild(eat);
-        controls.AddChild(sit);
-        controls.AddChild(_keyTipRows.Cursor = Tip(Check("Hold for free cursor", options.FreeCursorHold, v => options.FreeCursorHold = v), SettingsHints.FreeCursor(options.Bindings))); // DV721
-
-        controls.AddChild(Heading("Keys: click an action, then press a key or a mouse button"));
-        // the belt hotbar's ten keys and the slot keys' six are one function in two server modes; the page lists the mode in use (the Hotbar keys with
-        // the belt hotbar, the Slot keys with the slot keys), and this lists both
-        var bothModes = new CheckButton { Text = I18n.T("Also list the other inventory key mode"), TooltipText = I18n.T("The server runs either the belt hotbar (Hotbar 1 to 0) or the slot keys (Slot: ...); only the keys of the one running are listed. Turn this on to see and change the other's too.") };
-        bothModes.Toggled += pressed =>
-        {
-            _bothKeyModes = pressed;
-            ShowBindingRows();
-        };
-        controls.AddChild(bothModes);
-        VBoxContainer rows = controls;
-        string category = null;
-        foreach (PlayAction action in KeyBindings.AllActions)
-        {
-            if (action == PlayAction.BlobBlobbernaut) // DV918: the blob keys, a group of their own
-                controls.AddChild(Tip(Heading("Blob"), "Only while you are the blob's overmind, where they come before the keys above; they may share a key with what only a body does (drop, interact, quick equip, stop pulling, the belt bar)."));
-            // D430: tg's keybinding datums the game has no key of its own for, a folding group per tg category (the emotes are many: folded at first)
-            if (TgKeybindings.Of(action) is TgKeybinding kb && kb.Category != category)
-            {
-                category = kb.Category;
-                rows = Group(controls, "controls.tg." + category.ToLowerInvariant(), TgKeybindings.CategoryTitle(category), category != TgKeybindings.EmoteCategory);
-            }
-            var row = new HBoxContainer();
-            row.AddChild(new Label { Text = KeyBindings.TitleOf(action), CustomMinimumSize = new Vector2(240, 0), SizeFlagsHorizontal = SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
-            var button = new Button { CustomMinimumSize = new Vector2(200, 0), Text = KeysText(action) };
-            button.SetMeta(KeyRowMeta, true); // a folded group counts its keys as settings
-            PlayAction captured = action;
-            button.Pressed += () => BeginCapture(captured);
-            row.AddChild(button);
-            _bindButtons[action] = button;
-            _bindRows[action] = row;
-            // two small buttons: back to the preset's own keys for this action, and no key at all
-            row.AddChild(SmallButton("↺", "Restore this action's keys of the control preset", () => RestoreKeys(captured)));
-            row.AddChild(SmallButton("✕", "Unbind: no key does this action", () => UnbindKeys(captured)));
-            rows.AddChild(row);
-        }
-        _hint = new Label { Text = string.Empty };
-        controls.AddChild(_hint);
-        var defaults = new Button { Text = "Default keys", SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
-        defaults.Pressed += () =>
-        {
-            _options.Bindings = KeyBindings.Preset(_options.ControlPreset);
-            RefreshBindings();
-            Changed?.Invoke();
-        };
-        controls.AddChild(defaults);
+        BuildControlsTab(controls, options);
 
         // D288: a preset sets every setting under it; changing one of them makes the player's own set, custom
         VBoxContainer graphics = Tab(tabs, "Graphics");
@@ -229,6 +140,8 @@ public partial class OptionsPanel : PanelContainer
         VBoxContainer picture = Group(graphics, "graphics.picture", I18n.T("Picture"), true);
         picture.AddChild(Choice("Tonemapping", PostLook.Tonemaps, options.Tonemap, v => options.Tonemap = v));
         picture.AddChild(Slider("Bloom strength", 0, 300, 10, options.BloomPercent, v => options.BloomPercent = (int)v, "%"));
+        picture.AddChild(Check("Station AI: fade walls at the camera", options.AiWallCrossing, v => options.AiWallCrossing = v));
+        picture.AddChild(Check("Station AI: dim binary meson walls", options.AiBinaryMesons, v => options.AiBinaryMesons = v));
         VBoxContainer effects = Group(graphics, "graphics.effects", I18n.T("Color and effects"), false);
         effects.AddChild(Slider("Saturation", 0, 200, 5, options.SaturationPercent, v => options.SaturationPercent = (int)v, "%"));
         effects.AddChild(Slider("Contrast", 50, 150, 5, options.ContrastPercent, v => options.ContrastPercent = (int)v, "%"));
@@ -337,7 +250,6 @@ public partial class OptionsPanel : PanelContainer
         voiced.AddChild(languages);
         FillRecognitionLanguages(options);
 
-        BuildInterfaceTab(Tab(tabs, "Interface"), options); // OptionsPanel.Interface.cs: its sections and each feature's rows
         BuildChatTab(Tab(tabs, "Chat"), options); // OptionsPanel.Highlights.cs: tg's chat panel settings (chat.md 7.3)
 
         VBoxContainer access = Tab(tabs, "Accessibility");
@@ -355,13 +267,15 @@ public partial class OptionsPanel : PanelContainer
 
         VBoxContainer developer = Tab(tabs, "Developer");
         developer.AddChild(Check("Port status: what you aim at (type, sprite) and coloured port balls", options.PortStatus, v => options.PortStatus = v));
-        developer.AddChild(Slider("Dev windows scale", 50, 400, 10, options.DevUiScalePercent, v => options.DevUiScalePercent = (int)v, "%"));
+        developer.AddChild(_developerSizeLink);
 
-        Vector2 screen = GetViewportRect().Size;
-        var size = new Vector2(600, 620);
-        chrome.Place((screen - size) / 2f, size);
+        AttachSettingsPreview(options);
         ApplyInterfaceTheme(); // DV740: the theme already in use (a later round of the same run raises no change)
         _groupHeaders.ForEach(show => show());
+        SetAnchorsPreset(LayoutPreset.TopLeft);
+        _settingsScale = Scale.X;
+        GetViewport().SizeChanged += PlaceSettings;
+        PlaceSettings();
         _building = false;
     }
 
@@ -386,11 +300,41 @@ public partial class OptionsPanel : PanelContainer
         return row;
     }
 
+    private void AddChatTranslation(VBoxContainer page, PlayOptions options)
+    {
+        // D319: the chat translator, off until turned on; turning it on downloads the chosen language's models
+        VBoxContainer chat = Group(page, "gameplay.chat_translation", I18n.T("Chat translation"), false);
+        chat.AddChild(Check("Translate other players' chat lines, the original under the translation (Tencent's Hy-MT3 model, Apache-2.0)", options.ChatTranslation, v =>
+        {
+            options.ChatTranslation = v;
+            if (v)
+                EnsureTranslation();
+        }));
+        var translation = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        foreach ((string code, string name) in ChatTranslation.Targets)
+        {
+            translation.AddItem(name);
+            translation.SetItemMetadata(translation.ItemCount - 1, code);
+            if (code == options.ChatTranslationLanguage)
+                translation.Selected = translation.ItemCount - 1;
+        }
+        translation.ItemSelected += index => Apply(() => options.ChatTranslationLanguage = translation.GetItemMetadata((int)index).AsString());
+        chat.AddChild(Row("Translate the chat into", translation));
+        chat.AddChild(_translationStatus = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart });
+        _translationDelete = new Button { Text = "Delete the downloaded translation files", FocusMode = FocusModeEnum.None, Visible = false, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _translationDelete.Pressed += () =>
+        {
+            if (SpeechDownloads.CanDelete(ChatTranslation.Model))
+                ModelDeleteRequested?.Invoke(ChatTranslation.Model);
+        };
+        chat.AddChild(_translationDelete);
+    }
+
     // A tab of the window: its page scrolls when the window is smaller than it.
     private VBoxContainer Tab(TabContainer tabs, string title)
     {
         (_describeTab, _describeGroup) = (title, ""); // the guidebook's Settings page (OptionsPanel.Guidebook.cs)
-        var scroll = new WheelScrollContainer { Name = title.Replace('/', ' '), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; // a node name has no '/'
+        var scroll = new WheelScrollContainer { Name = title.Replace('/', ' '), FollowFocus = true }; // a node name has no '/'
         var margin = new MarginContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         foreach (string side in new[] { "margin_left", "margin_top", "margin_right", "margin_bottom" })
             margin.AddThemeConstantOverride(side, 8);
@@ -399,7 +343,12 @@ public partial class OptionsPanel : PanelContainer
         box.AddThemeConstantOverride("separation", 6);
         margin.AddChild(box);
         tabs.AddChild(scroll);
-        tabs.SetTabTitle(tabs.GetTabCount() - 1, title);
+        if (title == "Controls")
+            tabs.MoveChild(scroll, 2);
+        tabs.SetTabTitle(tabs.GetTabIdxFromControl(scroll), title);
+        _settingsPages.Add(title, scroll);
+        if (!SettingsLayout.HasPreview(title))
+            box.AddChild(Heading(I18n.T(title)));
         return box;
     }
 
@@ -409,43 +358,46 @@ public partial class OptionsPanel : PanelContainer
     private const string KeyRowMeta = "key_row";
 
     private VBoxContainer Group(VBoxContainer page, string id, string title, bool startsOpen)
+        => Group(page, id, title, startsOpen, out _);
+
+    private VBoxContainer Group(VBoxContainer page, string id, string title, bool startsOpen, out Action expand)
     {
         bool open = _options.GroupsOpen.GetValueOrDefault(id, startsOpen);
         _describeGroup = title;
         if (page.GetChildCount() > 0)
             page.AddChild(new Control()); // one more separation: 12 above a header that follows rows
-        var header = new HBoxContainer { MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.PointingHand };
-        Label name = Heading(string.Empty);
-        var count = new Label();
-        count.AddThemeColorOverride("font_color", MenuStyle.Dim);
-        header.AddChild(name);
-        header.AddChild(count);
+        var header = new Button
+        {
+            Flat = true, Alignment = HorizontalAlignment.Left, AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            MouseDefaultCursorShape = CursorShape.PointingHand,
+        };
+        header.AddThemeFontSizeOverride("font_size", 17);
         page.AddChild(header);
         VBoxContainer body = Framed(page);
         var frame = (Control)body.GetParent();
-        static int Settings(Node node) => node is CheckButton or CheckBox or Godot.Range or OptionButton || node.HasMeta(KeyRowMeta) ? 1 : node.GetChildren().Sum(Settings);
+        int Settings(Node node) => node is CheckButton or CheckBox or Godot.Range or OptionButton || node.HasMeta(KeyRowMeta)
+            || node is Control control && _described.ContainsKey(control) ? 1 : node.GetChildren().Sum(Settings);
         void Show()
         {
-            name.Text = SettingsGroups.Title(title, open);
-            count.Text = " " + SettingsGroups.Count(Settings(body));
-            count.Visible = !open;
+            header.Text = SettingsGroups.Title(title, open) + (open ? "" : "  " + SettingsGroups.Count(Settings(body)));
             frame.Visible = open;
         }
-        header.GuiInput += input =>
+        // A link can reveal a group. Only an explicit header click saves a fold preference.
+        expand = () =>
         {
-            if (input is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
-                return;
+            open = true;
+            Show();
+        };
+        header.Pressed += () =>
+        {
             open = !open;
             if (open == startsOpen)
                 _options.GroupsOpen.Remove(id);
             else
                 _options.GroupsOpen[id] = open;
             Show();
-            header.AcceptEvent();
             Changed?.Invoke();
         };
-        header.MouseEntered += () => name.AddThemeColorOverride("font_color", MenuStyle.Accent);
-        header.MouseExited += () => name.AddThemeColorOverride("font_color", MenuStyle.Heading);
         _groupHeaders.Add(Show); // the count is known once the rows are in
         return body;
     }
@@ -469,10 +421,7 @@ public partial class OptionsPanel : PanelContainer
         // ui-overhaul.md section 5: a capture's modifier no longer down (its release went elsewhere, the window lost the focus) is dropped, so the next tap binds
         _modifierCapture.Frame(0, _modifierCapture.Waiting is string waiting && Enum.TryParse(waiting, out Key held) && Input.IsPhysicalKeyPressed(held));
         if (Visible)
-        {
             RefreshAutoWords(); // chat.md 7.3: the server's player info may come while the window is open
-            ShowBindingRows(); // the server's inventory key mode may change while it is open
-        }
         if (!Visible || _ttsStatus == null)
             return;
         _ttsStatus.Text = SpeechDownloads.Status(SpeechModel.Tts);
@@ -495,128 +444,11 @@ public partial class OptionsPanel : PanelContainer
         return button;
     }
 
-    public override void _Input(InputEvent @event)
-    {
-        if (_capturing == null || !Visible)
-            return;
-        string name = null;
-        if (@event is InputEventKey { Echo: false, PhysicalKeycode: Key.Shift or Key.Ctrl or Key.Alt } modifier)
-        {
-            // M9 slice C: Shift or Ctrl (slice 4E: or Alt) held with a key or a mouse button binds the pair (Shift_T, Ctrl_Q, Ctrl_MouseLeft, Alt_E); let go it binds itself,
-            // only when it was alone (ui-overhaul.md section 5, ModifierTap: no other modifier down as it went down, nothing pressed while held,
-            // a refused mouse press included); else the panel keeps waiting
-            string own = modifier.PhysicalKeycode.ToString();
-            if (modifier.Pressed)
-                _modifierCapture.Arm(own, ModifierTap.OtherModifiers(own, modifier.ShiftPressed, modifier.CtrlPressed, modifier.AltPressed, modifier.MetaPressed), 0);
-            if (modifier.Pressed || !_modifierCapture.ReleaseAlone(own))
-            {
-                GetViewport().SetInputAsHandled();
-                return;
-            }
-            name = own;
-        }
-        else if (@event is InputEventKey { Pressed: true, Echo: false } key)
-        {
-            _modifierCapture.AnyPress(key.PhysicalKeycode.ToString());
-            if (key.PhysicalKeycode == Key.Escape)
-            {
-                EndCapture("Cancelled.");
-                GetViewport().SetInputAsHandled();
-                return;
-            }
-            name = KeyBindings.NameOf(key.PhysicalKeycode.ToString(), key.ShiftPressed, key.CtrlPressed, key.AltPressed); // slice 4E: Alt too (Alt_E)
-            if (PlayOptions.IsWindowScalePair(key.PhysicalKeycode.ToString(), key.CtrlPressed))
-            {
-                GetViewport().SetInputAsHandled(); // the game takes Ctrl with =, - and 0 before the bindings (the window scale): the panel keeps waiting
-                return;
-            }
-        }
-        else if (@event is InputEventMouseButton { Pressed: true } mouse)
-        {
-            _modifierCapture.AnyPress("Mouse" + mouse.ButtonIndex); // any button and a wheel notch, a refused press too: a Shift or Ctrl held meanwhile does not bind itself
-            name = mouse.ButtonIndex switch
-            {
-                MouseButton.Left => "MouseLeft",
-                MouseButton.Right => "MouseRight",
-                MouseButton.Middle => "MouseMiddle",
-                _ => null,
-            };
-            if (name == null)
-                return; // the wheel and the other buttons: the panel scrolls
-            // ui-overhaul.md section 5: only a press the game acts on for this action (KeyBindings.MouseBindingName)
-            name = KeyBindings.MouseBindingName(_capturing.Value, name, mouse.ShiftPressed, mouse.CtrlPressed);
-            if (name == null)
-            {
-                GetViewport().SetInputAsHandled(); // not taken: the panel keeps waiting for a key (Escape cancels)
-                return;
-            }
-        }
-        if (name == null || !KeyBindings.IsValidKeyName(name))
-            return;
-        PlayAction action = _capturing.Value;
-        EndCapture(KeyBindings.BoundMessage(name, action, _options.Bindings.Bind(action, name)));
-        RefreshBindings();
-        Changed?.Invoke();
-        GetViewport().SetInputAsHandled();
-    }
-
     private static Button SmallButton(string text, string tip, Action pressed)
     {
         var button = new Button { Text = text, TooltipText = tip, CustomMinimumSize = new Vector2(32, 0), FocusMode = FocusModeEnum.None };
         button.Pressed += pressed;
         return button;
-    }
-
-    private void RestoreKeys(PlayAction action)
-    {
-        if (_capturing != null)
-            EndCapture("Cancelled.");
-        List<PlayAction> losers = _options.Bindings.RestoreStock(action, KeyBindings.Preset(_options.ControlPreset));
-        _hint.Text = losers.Count == 0 ? $"'{KeyBindings.TitleOf(action)}' is back on its keys." : $"'{KeyBindings.TitleOf(action)}' is back on its keys; unbound: {string.Join(", ", losers.Select(KeyBindings.TitleOf))}.";
-        RefreshBindings();
-        Changed?.Invoke();
-    }
-
-    private void UnbindKeys(PlayAction action)
-    {
-        if (_capturing != null)
-            EndCapture("Cancelled.");
-        _options.Bindings.Unbind(action);
-        _hint.Text = $"'{KeyBindings.TitleOf(action)}' is unbound.";
-        RefreshBindings();
-        Changed?.Invoke();
-    }
-
-    private void BeginCapture(PlayAction action)
-    {
-        _capturing = action;
-        _modifierCapture.Drop(); // a modifier held from before the capture does not bind itself on its release
-        _bindButtons[action].Text = "press a key...";
-        _hint.Text = $"Press the new key for '{KeyBindings.TitleOf(action)}' (Escape cancels).";
-    }
-
-    private void EndCapture(string message)
-    {
-        _capturing = null;
-        _hint.Text = message;
-        RefreshBindings();
-    }
-
-    private void ShowBindingRows()
-    {
-        foreach ((PlayAction action, Control row) in _bindRows)
-        {
-            bool listed = _options.Bindings.Listed(action, _bothKeyModes);
-            if (row.Visible != listed)
-                row.Visible = listed;
-        }
-    }
-
-    private void RefreshBindings()
-    {
-        foreach (var pair in _bindButtons)
-            pair.Value.Text = KeysText(pair.Key);
-        RefreshKeyTips();
     }
 
     // DV795: the action row's explanation names its keys (SettingsHints.ActionRowKeys)
@@ -636,12 +468,6 @@ public partial class OptionsPanel : PanelContainer
         SetTip(_keyTipRows.Cursor, SettingsHints.FreeCursor(_options.Bindings));
         if (_keyTipRows.ActionRow != null)
             SetTip(_keyTipRows.ActionRow, ActionRowTip(_options.Bindings));
-    }
-
-    private string KeysText(PlayAction action)
-    {
-        IReadOnlyList<string> keys = _options.Bindings.KeysOf(action);
-        return keys.Count == 0 ? "(unbound)" : string.Join(" / ", keys);
     }
 
     private void Apply(Action change)
@@ -680,7 +506,7 @@ public partial class OptionsPanel : PanelContainer
     // a switch, which reads as on or off on the dark panel (the theme's empty check box hardly shows there)
     private CheckButton Check(string text, bool value, Action<bool> set)
     {
-        var box = new CheckButton { Text = text, ButtonPressed = value };
+        var box = new CheckButton { Text = text, ButtonPressed = value, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         box.Toggled += pressed => Apply(() => set(pressed));
         Describe(box, text, () => "on or off");
         return box;
@@ -712,7 +538,7 @@ public partial class OptionsPanel : PanelContainer
 
     private Control Row(string text, Control control)
     {
-        var row = new HBoxContainer();
+        var row = AdaptiveRow();
         row.AddChild(RowLabel(text));
         row.AddChild(control);
         Describe(row, text, Choices(control));
@@ -766,7 +592,7 @@ public partial class OptionsPanel : PanelContainer
     // M4c slice 7 (D70): a zero-gravity camera effect's level, off, reduced or on.
     private Control Level(string text, ZeroGLevel value, Action<ZeroGLevel> set)
     {
-        var row = new HBoxContainer();
+        var row = AdaptiveRow();
         row.AddChild(RowLabel(text));
         var pick = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         pick.AddItem("off", (int)ZeroGLevel.Off);
@@ -781,8 +607,9 @@ public partial class OptionsPanel : PanelContainer
 
     private Control Slider(string text, double min, double max, double step, double value, Action<double> set, string unit)
     {
-        var row = new HBoxContainer();
-        var label = new Label { CustomMinimumSize = new Vector2(LabelWidth, 0), SizeFlagsHorizontal = SizeFlags.ExpandFill }; // the label and the slider share the row
+        var row = AdaptiveRow();
+        var label = RowLabel(text);
+        label.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         string Format(double v) => text + ": " + v.ToString(max <= 60 && step < 1 ? "0.0" : "0", CultureInfo.InvariantCulture) + unit;
         label.Text = Format(value);
         var slider = new HSlider { MinValue = min, MaxValue = max, Step = step, Value = value, CustomMinimumSize = new Vector2(240, 24), SizeFlagsHorizontal = SizeFlags.ExpandFill };

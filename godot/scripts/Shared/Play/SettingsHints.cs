@@ -20,7 +20,7 @@ public static class SettingsHints
 
     /// <summary>The "Interact to sit" switch's explanation.</summary>
     public static string InteractToSit(KeyBindings bindings)
-        => $"The interact key ({Key(bindings, PlayAction.WorldInteract)}), or a click with your hand empty, on a free chair, stool or bed sits you in it, as Buckle in the right-click wheel does "
+        => $"The interact key ({Key(bindings, PlayAction.WorldInteract)}), or a click with your hand empty, on a free chair, stool or bed sits you in it, as Buckle in the right-click menu does "
         + "(a click in combat mode does not); the same key or a click on the seat you sit in gets you up. Things with their own empty-hand use keep it. On with SS14-style and SS14 faithful, off with Classic TG.";
 
     /// <summary>The "Hold to switch walk and run" switch's explanation.</summary>
@@ -48,13 +48,20 @@ public static class SettingsHints
             + $"({K(PlayAction.Rest)} rests, {K(PlayAction.ToggleMoveIntent)} switches walk and run, {K(PlayAction.ThrowMode)} throws, {K(PlayAction.QuickEquip)} quick equips, "
             + $"{K(PlayAction.QuickEquipLeftPocket)} and {K(PlayAction.QuickEquipRightPocket)} the pockets, {K(PlayAction.MoveUpLevel)} and {K(PlayAction.MoveDownLevel)} change level, "
             + $"{K(PlayAction.Fullscreen)} is fullscreen, {K(PlayAction.HideInterface)} hides the HUD). "
-            + "SS14 faithful is Space Station 14's keys: WASD only, Shift+F, Shift+G and Shift+H for the pockets and suit storage, 1 to 9 use the abilities on the row showing, Shift+1 and Shift+2 turn the row. "
+            + "SS14 faithful uses WASD only for movement, Shift+F, Shift+G and Shift+H for the pockets and suit storage, and 1 to 9 for the visible abilities. "
+            + "Num 1 to Num 6 select equipment slots. Use the arrows to change ability pages. "
             + "'Default keys' puts back the stock keys of the set in use only. The switches below follow the set unless you change them yourself.";
     }
 
-    /// <summary>The chat input's placeholder: the cursor-mode key returns to the game; Shift+Tab (the chat's own) switches the channel.</summary>
-    public static string ChatPlaceholder(KeyBindings bindings)
-        => $"Type here; Enter sends, {Key(bindings, PlayAction.CursorMode)} or Esc returns to the game, Shift+Tab: channel";
+    /// <summary>
+    /// The chat input's placeholder: the cursor-mode key returns to the game; Shift+Tab (the chat's own) and the cycle key switch the channel.
+    /// With <paramref name="channel"/> (the channel button is off) it begins with the channel the line goes to.
+    /// </summary>
+    public static string ChatPlaceholder(KeyBindings bindings, string channel = null)
+    {
+        string cycle = KeyChips.KeyOf(bindings, PlayAction.CycleChannel);
+        return $"{(channel == null ? "" : channel + ": ")}Type here; Enter sends, {Key(bindings, PlayAction.CursorMode)} or Esc returns to the game, Shift+Tab{(cycle == null ? "" : " or " + cycle)}: channel";
+    }
 
     /// <summary>The chat window's mic button tooltip.</summary>
     public static string Mic(KeyBindings bindings)

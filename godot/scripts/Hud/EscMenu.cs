@@ -38,6 +38,9 @@ public partial class EscMenu : Control
     private AudioStreamPlayer _oneShot;
     private Font _titleFont;
     private Font _textFont;
+    private HudSizes _sizes;
+    private int _menuText;
+    private Control _corner;
     private PanelContainer _panel;
     private Label _station;
     private VBoxContainer _page;
@@ -60,13 +63,15 @@ public partial class EscMenu : Control
     public bool IsOpen => Visible;
 
     /// <param name="streams">tg's sound path to its stream (a looping copy when asked), or null.</param>
-    public void Build(Func<string, bool, AudioStream> streams)
+    /// <param name="sizes">The client's menu font preference, applied before the normal window fit.</param>
+    public void Build(Func<string, bool, AudioStream> streams, HudSizes sizes)
     {
         Name = "EscMenu";
         Visible = false;
         MouseFilter = MouseFilterEnum.Stop; // the clicks around the panel are the menu's, not the world's
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         _streams = streams;
+        _sizes = sizes;
         _titleFont = MenuStyle.TitleFont;
         _textFont = MenuStyle.TextFont;
         // audio.ts: the one-shots at 0.6 (DEVIATION(DV208): tg's esc_middle ambient loop is not played, the dim is darker than tg's)
@@ -91,7 +96,29 @@ public partial class EscMenu : Control
         _details = Text("", _textFont, 15, new Color(0.65f, 0.65f, 0.65f));
         stack.AddChild(_details);
         BuildBugForm();
+        RefreshMenuText();
         ShowPage("home");
+    }
+
+    internal void RefreshMenuText()
+    {
+        if (_menuText == _sizes.MenuText)
+            return;
+        _menuText = _sizes.MenuText;
+        MenuStyle.ApplyText(_panel, _sizes);
+        if (_corner != null)
+        {
+            MenuStyle.ApplyText(_corner, _sizes);
+            _corner.ResetSize();
+        }
+        if (_bugForm.IsInsideTree())
+            RefreshReportMenus();
+    }
+
+    private void RefreshReportMenus()
+    {
+        foreach (PopupMenu menu in new[] { _bugTitle.GetMenu(), _bugWhat.GetMenu(), _bugSteps.GetMenu() })
+            menu.AddThemeFontSizeOverride("font_size", _sizes.MenuPixels(16));
     }
 
     /// <summary>The server's escape menu data changed (the window's merged state).</summary>
@@ -208,6 +235,7 @@ public partial class EscMenu : Control
                 break;
             case "bug_report":
                 _page.AddChild(_bugForm);
+                RefreshReportMenus();
                 _bugStatus.Text = "";
                 ShowThumb();
                 break;
@@ -256,6 +284,9 @@ public partial class EscMenu : Control
                 _page.AddChild(resources);
                 break;
         }
+        // Server refreshes rebuild the page. The report form is detached between visits.
+        if (_sizes.MenuText != 100 || name == "bug_report")
+            MenuStyle.ApplyText(_page, _sizes);
         _panel.ResetSize();
     }
 
@@ -336,6 +367,8 @@ public partial class EscMenu : Control
             button.CustomMinimumSize = new Vector2(0, 34);
             corner.AddChild(button);
         }
+        _corner = corner;
+        MenuStyle.ApplyText(corner, _sizes);
         return corner;
     }
 

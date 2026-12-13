@@ -20,7 +20,7 @@ public static class FlashlightBeam
     /// <summary>The height (metres above the floor) of a flashlight in a standing holder's hand.</summary>
     public const float HandHeight = 1.15f;
 
-    /// <summary>The height of a flashlight in a lying holder's hand.</summary>
+    /// <summary>Fallback height for a lying holder without a horizontal human picture.</summary>
     public const float LyingHeight = 0.35f;
 
     /// <summary>The height of a flashlight lying on the floor.</summary>
@@ -110,5 +110,32 @@ public static class FlashlightBeam
             return (x, y, FloorHeight);
         (float hx, float hy) = Heading(yawByte);
         return (x + hx * Ahead, y + hy * Ahead, lying ? LyingHeight : HandHeight);
+    }
+
+    /// <summary>Horizontal tile coordinates for gas sampling, absolute height in metres for the light.</summary>
+    public readonly record struct Source(float TileX, float TileY, float WorldHeight);
+
+    // DEVIATION(DV62): the horizontal human's light follows the upper face of the drawn body.
+    // Undo the rotated mask-centre offset applied to the picture origin by EntityLayer. The picture
+    // already includes the support, clearance, level and any motion. Keep the lens 1 cm clear of it.
+    public static Source ProneSurface(float worldX, float worldY, float worldZ, (float X, float Y) centre, float flatYaw, float depth)
+    {
+        (float sin, float cos) = MathF.SinCos(flatYaw);
+        float east = worldX + centre.X * cos - centre.Y * sin;
+        float north = -worldZ + centre.X * sin + centre.Y * cos;
+        return new Source(east / TileSpace.TileSize + 0.5f, north / TileSpace.TileSize + 0.5f, worldY + depth + 0.01f);
+    }
+
+    // A carried omni (no heading) and a spot with its child glare share the same prone point.
+    // The spot still aims along its heading, even when the patient is aligned to a bed instead.
+    public static Source DrawnOrigin(float x, float y, int z, float rise, float? beamYaw, bool carried, bool lying, Source? prone)
+    {
+        if (carried && lying && prone is { } surface)
+            return surface;
+        float floor = TileSpace.WorldY(z) + rise;
+        if (beamYaw is null && carried)
+            return new Source(x, y, floor + (lying ? LyingHeight : HandHeight));
+        var origin = Origin(x, y, beamYaw ?? 0f, carried, lying);
+        return new Source(origin.X, origin.Y, floor + origin.Height);
     }
 }

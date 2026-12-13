@@ -1,6 +1,7 @@
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tests.Tg.M2Locomotion.T2;
+using Anomaly.Core.Tests.Tg.Wave4.Integration;
 using Anomaly.Core.Tg;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
@@ -130,6 +131,69 @@ public class EquipAndThrowTests
             Assert.Equal(THROW_MODE_DISABLED, bob.throw_mode); // throw_item turns throw mode off
         });
         r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void DeletingAnItemInFlightCancelsItsThrow()
+    {
+        var r = new T2Room(4306);
+        r.In(() =>
+        {
+            var pen = Dm.@new<obj_item_pen>(locate(3, 8, 1));
+            Waiting.NoSleep(pen.throw_at(locate(8, 8, 1), 7, 2));
+            datum_thrownthing flight = pen.throwing;
+            Assert.NotNull(flight);
+            qdel(pen);
+            Assert.True(QDELETED(flight));
+            Assert.False(Dm.@in(pen, SSthrowing.processing));
+        });
+        r.Step(5);
+        r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AThrowFinishesOnceWithOrWithoutGround(bool leaveMap)
+    {
+        var r = new T2Room(4307);
+        var pen = r.In(() => Dm.@new<obj_item_pen>(locate(3, 8, 1)));
+        turf target = r.In(() => locate(8, 8, 1));
+        var counter = r.In(() => Dm.@new<datum_test_integration_check>());
+        var impacts = new List<object>();
+        var callbacksAtLanding = new List<float>();
+        int turfLandings = 0;
+        datum_thrownthing flight = r.In(() =>
+        {
+            Toy.On(pen, COMSIG_MOVABLE_PRE_IMPACT, "impact", act: a => impacts.Add(a[1]));
+            Toy.On(pen, COMSIG_MOVABLE_THROW_LANDED, "landed", act: _ => callbacksAtLanding.Add(counter.polls));
+            Toy.On(target, COMSIG_TURF_MOVABLE_THROW_LANDED, "ground", act: _ => turfLandings++);
+            var callback = Dm.@new<datum_callback>(counter, nameof(counter.check));
+            Waiting.NoSleep(pen.throw_at(target, 7, 2, callback: callback));
+            Assert.NotNull(pen.throwing);
+            Assert.Same(pen.throwing, SSthrowing.processing[pen]);
+            return pen.throwing;
+        });
+
+        if (leaveMap)
+            r.In(() => Waiting.NoSleep(pen.moveToNullspace()));
+        r.Step(30);
+        r.AssertNoRuntimes();
+        r.In(() =>
+        {
+            Assert.Same(leaveMap ? null : target, pen.loc);
+            if (leaveMap)
+                Assert.Empty(impacts);
+            else
+                Assert.Same(target, Assert.Single(impacts));
+            Assert.Equal(1f, Assert.Single(callbacksAtLanding));
+            Assert.Equal(1f, counter.polls);
+            Assert.Equal(leaveMap ? 0 : 1, turfLandings);
+            Assert.Null(pen.throwing);
+            Assert.True(QDELETED(flight));
+            Assert.False(Dm.@in(pen, SSthrowing.processing));
+            Assert.False(Dm.@in(pen, SSthrowing.currentrun));
+        });
     }
 
     [Fact]
