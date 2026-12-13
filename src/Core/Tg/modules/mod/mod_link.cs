@@ -26,7 +26,7 @@ public static partial class GlobalProcs
         obj_effect_overlay link_visual = Dm.@new<obj_effect_overlay>();
         link_visual.name = I18n.T("holocall ([])", mod_link.id);
         link_visual.mouse_opacity = MOUSE_OPACITY_TRANSPARENT;
-        LAZYADD(ref mod_link.holder.update_on_z, link_visual);
+        LAZYADD(ref mod_link.holder.dm_atom_cold.update_on_z, link_visual);
         link_visual.appearance_flags = Dm.num(Dm.bitor(link_visual.appearance_flags, KEEP_TOGETHER));
         link_visual.makeHologram(0.75f);
         mod_link.visual_overlays = Dm.sub(user.overlays, user.active_thinking_indicator) as DmList;
@@ -59,7 +59,7 @@ public static partial class GlobalProcs
     public static void delete_link_visual_generic(datum_mod_link mod_link = null, mob_living old_user = null)
     {
         playsound((mod_link.get_other() as datum_mod_link).holder, Dm.resource("sound/machines/terminal/terminal_processing.ogg"), 50, vary: TRUE, frequency: -1);
-        LAZYREMOVE(ref mod_link.holder.update_on_z, mod_link.visual);
+        LAZYREMOVE(ref mod_link.holder.dm_atom_cold.update_on_z, mod_link.visual);
         mod_link.holder.lose_hearing_sensitivity(REF(mod_link) as string);
         mod_link.holder.UnregisterSignal(old_user, Dm.list(COMSIG_CARBON_APPLY_OVERLAY, COMSIG_CARBON_REMOVE_OVERLAY, COMSIG_ATOM_DIR_CHANGE));
         QDEL_NULL(ref mod_link.visual);

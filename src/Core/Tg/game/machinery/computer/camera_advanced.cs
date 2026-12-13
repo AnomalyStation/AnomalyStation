@@ -646,7 +646,7 @@ public partial class obj_item_circuit_component_advanced_camera_intercept : obj_
         {
             // TIMER_COOLDOWN_START (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
             atom_movable cd_source = parent.shell;
-            LAZYSET(ref cd_source.cooldowns, COOLDOWN_CIRCUIT_TARGET_INTERCEPT, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_TARGET_INTERCEPT), 1 * SECONDS, file: "code/game/machinery/computer/camera_advanced.dm", line: 485));
+            LAZYSET(ref cd_source.dm_datum_cold.cooldowns, COOLDOWN_CIRCUIT_TARGET_INTERCEPT, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_TARGET_INTERCEPT), 1 * SECONDS, file: "code/game/machinery/computer/camera_advanced.dm", line: 485));
         }
         return TRUE;
     }

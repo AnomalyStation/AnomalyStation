@@ -89,7 +89,7 @@ public partial class datum_admin_ai_template : datum
             return;
         }
 
-        QDEL_NULL(ref target.ai_controller);
+        QDEL_NULL(ref target.dm_atom_cold.ai_controller);
         target.ai_controller = Dm.@new(controller_type, target);
 
         if (Dm.truthy(make_hostile))
@@ -504,7 +504,7 @@ public partial class datum_admin_ai_template_reset : datum_admin_ai_template
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:437
     public override async DmTask apply_controller(mob_living target = null, client user = null)
     {
-        QDEL_NULL(ref target.ai_controller);
+        QDEL_NULL(ref target.dm_atom_cold.ai_controller);
         object controller_type = Dm.initial(target, nameof(atom.ai_controller));
         // tg builds it with `src` (this template) as the pawn, which cannot run; the mob is the pawn
         if (ispath(controller_type))
@@ -526,7 +526,7 @@ public partial class datum_admin_ai_template_clear : datum_admin_ai_template
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:449
     public override async DmTask apply_controller(mob_living target = null, client user = null)
     {
-        QDEL_NULL(ref target.ai_controller);
+        QDEL_NULL(ref target.dm_atom_cold.ai_controller);
         await DmTask.CompletedTask;
     }
 }

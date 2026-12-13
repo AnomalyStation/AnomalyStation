@@ -624,7 +624,7 @@ public partial class datum_reagent_medicine_c2_synthflesh : datum_reagent_medici
                 if (Dm.truthy(TIMER_COOLDOWN_RUNNING(carbies, REF(carbies))))
                     return;
                 // TIMER_COOLDOWN_START(carbies, REF(carbies), 16 SECONDS) (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
-                LAZYSET(ref carbies.cooldowns, REF(carbies), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), carbies, REF(carbies)), 16 * SECONDS, file: "code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm", line: 562));
+                LAZYSET(ref carbies.dm_datum_cold.cooldowns, REF(carbies), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), carbies, REF(carbies)), 16 * SECONDS, file: "code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm", line: 562));
                 carbies.visible_message(span_boldnotice(I18n.T("The liquid fails to properly stick on []. There isn't enough to unhusk!", carbies)));
             }
             else

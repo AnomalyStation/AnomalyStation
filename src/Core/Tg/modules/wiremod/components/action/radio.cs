@@ -118,7 +118,7 @@ public partial class obj_item_circuit_component_radio : obj_item_circuit_compone
             add_to_signaler_investigate_log(loggable_string);
             // TIMER_COOLDOWN_START (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
             obj_item_integrated_circuit cd_source = parent;
-            LAZYSET(ref cd_source.cooldowns, COOLDOWN_SIGNALLER_SEND, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_SIGNALLER_SEND), signal_cooldown_time, file: "code/modules/wiremod/components/action/radio.dm", line: 98));
+            LAZYSET(ref cd_source.dm_datum_cold.cooldowns, COOLDOWN_SIGNALLER_SEND, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_SIGNALLER_SEND), signal_cooldown_time, file: "code/modules/wiremod/components/action/radio.dm", line: 98));
 
             datum_signal signal = Dm.@new<datum_signal>(Dm.list(Dm.kv("code", signal_code), Dm.kv("key", parent?.owner_id)), Dm.named("logging_data", loggable_string));
             radio_connection.post_signal(this, signal);

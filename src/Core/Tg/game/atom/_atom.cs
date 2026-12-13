@@ -52,24 +52,24 @@ public partial class atom : datum
     public float receive_ricochet_chance_mod = 1;
     ///When a projectile ricochets off this atom, it deals the normal damage * this modifier to this atom
     // tg: code/game/atom/_atom.dm:26
-    public float receive_ricochet_damage_coeff = 0.33f;
+    public float receive_ricochet_damage_coeff { get => _atom_cold is { } c ? c.receive_ricochet_damage_coeff : 0.33f; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, 0.33f)) dm_atom_cold.receive_ricochet_damage_coeff = value; } }
 
     ///Reagents holder
     // tg: code/game/atom/_atom.dm:29  (object, rules 3.2: subtypes set a typepath that Initialize replaces with the holder,
     // modules/plumbing/plumbers/simple_machines.dm:20)
-    public object reagents = null;
+    public object reagents { get => _atom_cold is { } c ? c.reagents : null; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, null)) dm_atom_cold.reagents = value; } }
 
     ///all of this atom's HUD (med/sec, etc) images. Associative list of the form: list(hud category = hud image or images for that category).
     ///most of the time hud category is associated with a single image, sometimes its associated with a list of images.
     ///not every hud in this list is actually used. for ones available for others to see, look at active_hud_list.
     // tg: code/game/atom/_atom.dm:34
-    public DmList hud_list = null;
+    public DmList hud_list { get => _atom_cold is { } c ? c.hud_list : null; set { if (_atom_cold != null || !EqualityComparer<DmList>.Default.Equals(value, null)) dm_atom_cold.hud_list = value; } }
     ///all of this atom's HUD images which can actually be seen by players with that hud
     // tg: code/game/atom/_atom.dm:36
-    public DmList active_hud_list = null;
+    public DmList active_hud_list { get => _atom_cold is { } c ? c.active_hud_list : null; set { if (_atom_cold != null || !EqualityComparer<DmList>.Default.Equals(value, null)) dm_atom_cold.active_hud_list = value; } }
     ///HUD images that this atom can provide.
     // tg: code/game/atom/_atom.dm:38
-    public DmList hud_possible;
+    public DmList hud_possible { get => _atom_cold is { } c ? c.hud_possible : default; set { if (_atom_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_atom_cold.hud_possible = value; } }
 
     ///How much this atom resists explosions by, in the end
     // tg: code/game/atom/_atom.dm:41
@@ -77,25 +77,25 @@ public partial class atom : datum
 
     ///vis overlays managed by SSvis_overlays to automaticaly turn them like other overlays.
     // tg: code/game/atom/_atom.dm:44
-    public DmList managed_vis_overlays;
+    public DmList managed_vis_overlays { get => _atom_cold is { } c ? c.managed_vis_overlays : default; set { if (_atom_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_atom_cold.managed_vis_overlays = value; } }
 
     /// Lazylist of all images (or atoms, I'm sorry) (hopefully attached to us) to update when we change z levels
     /// You will need to manage adding/removing from this yourself, but I'll do the updating for you
     // tg: code/game/atom/_atom.dm:48
-    public DmList update_on_z;
+    public DmList update_on_z { get => _atom_cold is { } c ? c.update_on_z : default; set { if (_atom_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_atom_cold.update_on_z = value; } }
 
     /// Lazylist of all overlays attached to us to update when we change z levels
     /// You will need to manage adding/removing from this yourself, but I'll do the updating for you
     /// Oh and note, if order of addition is important this WILL break that. so mind yourself
     // tg: code/game/atom/_atom.dm:53
-    public DmList update_overlays_on_z;
+    public DmList update_overlays_on_z { get => _atom_cold is { } c ? c.update_overlays_on_z : default; set { if (_atom_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_atom_cold.update_overlays_on_z = value; } }
 
     ///Cooldown tick timer for buckle messages
     // tg: code/game/atom/_atom.dm:56
-    public float buckle_message_cooldown = 0;
+    public float buckle_message_cooldown { get => _atom_cold is { } c ? c.buckle_message_cooldown : 0; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_atom_cold.buckle_message_cooldown = value; } }
     ///Last fingerprints to touch this atom
     // tg: code/game/atom/_atom.dm:58
-    public object fingerprintslast;
+    public object fingerprintslast { get => _atom_cold is { } c ? c.fingerprintslast : default; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, default)) dm_atom_cold.fingerprintslast = value; } }
 
     /// Radiation insulation types
     // tg: code/game/atom/_atom.dm:61
@@ -103,14 +103,14 @@ public partial class atom : datum
 
     /// The icon state intended to be used for the acid component. Used to override the default acid overlay icon state.
     // tg: code/game/atom/_atom.dm:64
-    public object custom_acid_overlay = null;
+    public object custom_acid_overlay { get => _atom_cold is { } c ? c.custom_acid_overlay : null; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, null)) dm_atom_cold.custom_acid_overlay = value; } }
 
     // tg: code/game/atom/_atom.dm:66
-    public datum_wires wires = null;
+    public datum_wires wires;
 
     ///Light systems, both shouldn't be active at the same time.
     // tg: code/game/atom/_atom.dm:69
-    public float light_system = COMPLEX_LIGHT;
+    public float light_system { get => _atom_cold is { } c ? c.light_system : COMPLEX_LIGHT; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, COMPLEX_LIGHT)) dm_atom_cold.light_system = value; } }
     ///Range of the light in tiles. Zero means no light.
     // tg: code/game/atom/_atom.dm:71
     public float light_range = 0;
@@ -125,21 +125,21 @@ public partial class atom : datum
     public float light_on = TRUE;
     ///Bitflags to determine lighting-related atom properties.
     // tg: code/game/atom/_atom.dm:79
-    public float light_flags = NONE;
+    public float light_flags { get => _atom_cold is { } c ? c.light_flags : NONE; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, NONE)) dm_atom_cold.light_flags = value; } }
 
     // OVERLAY_LIGHT only values
     /// An optional render_source to apply to this atom's light overlay
     // tg: code/game/atom/_atom.dm:83
-    public string light_render_source = "";
+    public string light_render_source { get => _atom_cold is { } c ? c.light_render_source : ""; set { if (_atom_cold != null || !EqualityComparer<string>.Default.Equals(value, "")) dm_atom_cold.light_render_source = value; } }
 
     // COMPLEX_LIGHT only values
     /// Angle of light to show in light_dir
     /// 360 is a circle, 90 is a cone, etc.
     // tg: code/game/atom/_atom.dm:88
-    public float light_angle = 360;
+    public float light_angle { get => _atom_cold is { } c ? c.light_angle : 360; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, 360)) dm_atom_cold.light_angle = value; } }
     /// What angle to project light in
     // tg: code/game/atom/_atom.dm:90
-    public float light_dir = NORTH;
+    public float light_dir { get => _atom_cold is { } c ? c.light_dir : NORTH; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, NORTH)) dm_atom_cold.light_dir = value; } }
     /// How many tiles "up" this light is. 1 is typical, should only really change this if it's a floor light
     // tg: code/game/atom/_atom.dm:92
     public float light_height = LIGHTING_HEIGHT;
@@ -152,28 +152,28 @@ public partial class atom : datum
 
     /// Last name used to calculate a color for the chatmessage overlays
     // tg: code/game/atom/_atom.dm:99
-    public object chat_color_name;
+    public object chat_color_name { get => _atom_cold is { } c ? c.chat_color_name : default; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, default)) dm_atom_cold.chat_color_name = value; } }
     /// Last color calculated for the the chatmessage overlays
     // tg: code/game/atom/_atom.dm:101
-    public object chat_color;
+    public object chat_color { get => _atom_cold is { } c ? c.chat_color : default; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, default)) dm_atom_cold.chat_color = value; } }
     /// A luminescence-shifted value of the last color calculated for chatmessage overlays
     // tg: code/game/atom/_atom.dm:103
-    public object chat_color_darkened;
+    public object chat_color_darkened { get => _atom_cold is { } c ? c.chat_color_darkened : default; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, default)) dm_atom_cold.chat_color_darkened = value; } }
 
     // Use SET_BASE_PIXEL(x, y) to set these in typepath definitions, it'll handle pixel_x and y for you
     ///Default pixel x shifting for the atom's icon.
     // tg: code/game/atom/_atom.dm:107
-    public float base_pixel_x = 0;
+    public float base_pixel_x { get => _atom_cold is { } c ? c.base_pixel_x : 0; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_atom_cold.base_pixel_x = value; } }
     ///Default pixel y shifting for the atom's icon.
     // tg: code/game/atom/_atom.dm:109
-    public float base_pixel_y = 0;
+    public float base_pixel_y { get => _atom_cold is { } c ? c.base_pixel_y : 0; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_atom_cold.base_pixel_y = value; } }
     // Use SET_BASE_VISUAL_PIXEL(x, y) to set these in typepath definitions, it'll handle pixel_w and z for you
     ///Default pixel w shifting for the atom's icon.
     // tg: code/game/atom/_atom.dm:112
-    public float base_pixel_w = 0;
+    public float base_pixel_w { get => _atom_cold is { } c ? c.base_pixel_w : 0; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_atom_cold.base_pixel_w = value; } }
     ///Default pixel z shifting for the atom's icon.
     // tg: code/game/atom/_atom.dm:114
-    public float base_pixel_z = 0;
+    public float base_pixel_z { get => _atom_cold is { } c ? c.base_pixel_z : 0; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_atom_cold.base_pixel_z = value; } }
     ///Used for changing icon states for different base sprites.
     // tg: code/game/atom/_atom.dm:116
     public object base_icon_state;
@@ -194,35 +194,35 @@ public partial class atom : datum
 
     ///AI controller that controls this atom. type on init, then turned into an instance during runtime
     // tg: code/game/atom/_atom.dm:128  (object, rules 3.2: a typepath until Initialize, then the controller)
-    public object ai_controller;
+    public object ai_controller { get => _atom_cold is { } c ? c.ai_controller : default; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, default)) dm_atom_cold.ai_controller = value; } }
 
     /// forensics datum, contains fingerprints, fibres, blood_dna and hiddenprints on this atom
     // tg: code/game/atom/_atom.dm:131
-    public datum_forensics forensics = null;
+    public datum_forensics forensics { get => _atom_cold is { } c ? c.forensics : null; set { if (_atom_cold != null || !EqualityComparer<datum_forensics>.Default.Equals(value, null)) dm_atom_cold.forensics = value; } }
     /// Cached color for all blood on us to avoid doing constant math
     // tg: code/game/atom/_atom.dm:133
-    public object cached_blood_color = null;
+    public object cached_blood_color { get => _atom_cold is { } c ? c.cached_blood_color : null; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, null)) dm_atom_cold.cached_blood_color = value; } }
     /// Cached emissive alpha for all blood on us to avoid doing constant math
     // tg: code/game/atom/_atom.dm:135
-    public object cached_blood_emissive = null;
+    public object cached_blood_emissive { get => _atom_cold is { } c ? c.cached_blood_emissive : null; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, null)) dm_atom_cold.cached_blood_emissive = value; } }
 
     /// How this atom should react to having its astar blocking checked
     // tg: code/game/atom/_atom.dm:138
-    public float can_astar_pass = CANASTARPASS_DENSITY;
+    public float can_astar_pass { get => _atom_cold is { } c ? c.can_astar_pass : CANASTARPASS_DENSITY; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, CANASTARPASS_DENSITY)) dm_atom_cold.can_astar_pass = value; } }
     ///whether ghosts can see screentips on it
     // tg: code/game/atom/_atom.dm:140
-    public float ghost_screentips = FALSE;
+    public float ghost_screentips { get => _atom_cold is { } c ? c.ghost_screentips : FALSE; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_atom_cold.ghost_screentips = value; } }
 
     /// Flags to check for in can_perform_action. Used in alt-click & ctrl-click checks
     // tg: code/game/atom/_atom.dm:143
-    public float interaction_flags_click = NONE;
+    public float interaction_flags_click { get => _atom_cold is { } c ? c.interaction_flags_click : NONE; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, NONE)) dm_atom_cold.interaction_flags_click = value; } }
     /// Flags to check for in can_perform_action for mouse drag & drop checks. To bypass checks see interaction_flags_atom mouse drop flags
     // tg: code/game/atom/_atom.dm:145
-    public float interaction_flags_mouse_drop = NONE;
+    public float interaction_flags_mouse_drop { get => _atom_cold is { } c ? c.interaction_flags_mouse_drop : NONE; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, NONE)) dm_atom_cold.interaction_flags_mouse_drop = value; } }
 
     /// Generally for niche objects, atoms blacklisted can spawn if enabled by spawner.
     // tg: code/game/atom/_atom.dm:148
-    public float spawn_blacklisted = FALSE;
+    public float spawn_blacklisted { get => _atom_cold is { } c ? c.spawn_blacklisted : FALSE; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_atom_cold.spawn_blacklisted = value; } }
 
     /// What color this shows up as on the tactical map
     // tg: code/game/atom/_atom.dm:151
@@ -251,13 +251,13 @@ public partial class atom : datum
         }
 
         if (Dm.truthy(reagents))
-            QDEL_NULL(ref reagents);
+            QDEL_NULL(ref dm_atom_cold.reagents);
 
         if (Dm.truthy(forensics))
-            QDEL_NULL(ref forensics);
+            QDEL_NULL(ref dm_atom_cold.forensics);
 
         if (Dm.truthy(atom_storage))
-            QDEL_NULL(ref atom_storage);
+            QDEL_NULL(ref dm_atom_cold.atom_storage);
 
         if (Dm.truthy(wires))
             QDEL_NULL(ref wires);
@@ -274,7 +274,7 @@ public partial class atom : datum
         if (ispath(ai_controller) && InertSeam.IsInert(this))
             ai_controller = null;
         if (Dm.truthy(ai_controller))
-            QDEL_NULL(ref ai_controller);
+            QDEL_NULL(ref dm_atom_cold.ai_controller);
         if (Dm.truthy(light))
             QDEL_NULL(ref light);
         if (Dm.truthy(length(light_sources)))

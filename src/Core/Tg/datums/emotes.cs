@@ -84,10 +84,10 @@ public partial class datum_emote : datum
                     return FALSE;
             }
             // TIMER_COOLDOWN_START (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
-            LAZYSET(ref user.cooldowns, MANUAL_SPECIFIC_EMOTE_AUDIO_COOLDOWN(type), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), user, MANUAL_SPECIFIC_EMOTE_AUDIO_COOLDOWN(type)), manual_specific_emote_audio_cooldown, file: "code/datums/emotes.dm", line: 137));
-            LAZYSET(ref user.cooldowns, MANUAL_GENERAL_EMOTE_AUDIO_COOLDOWN, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), user, MANUAL_GENERAL_EMOTE_AUDIO_COOLDOWN), manual_general_emote_audio_cooldown, file: "code/datums/emotes.dm", line: 138));
-            LAZYSET(ref user.cooldowns, FORCED_SPECIFIC_EMOTE_AUDIO_COOLDOWN(type), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), user, FORCED_SPECIFIC_EMOTE_AUDIO_COOLDOWN(type)), forced_specific_emote_audio_cooldown, file: "code/datums/emotes.dm", line: 139));
-            LAZYSET(ref user.cooldowns, FORCED_GENERAL_EMOTE_AUDIO_COOLDOWN, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), user, FORCED_GENERAL_EMOTE_AUDIO_COOLDOWN), forced_general_emote_audio_cooldown, file: "code/datums/emotes.dm", line: 140));
+            LAZYSET(ref user.dm_datum_cold.cooldowns, MANUAL_SPECIFIC_EMOTE_AUDIO_COOLDOWN(type), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), user, MANUAL_SPECIFIC_EMOTE_AUDIO_COOLDOWN(type)), manual_specific_emote_audio_cooldown, file: "code/datums/emotes.dm", line: 137));
+            LAZYSET(ref user.dm_datum_cold.cooldowns, MANUAL_GENERAL_EMOTE_AUDIO_COOLDOWN, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), user, MANUAL_GENERAL_EMOTE_AUDIO_COOLDOWN), manual_general_emote_audio_cooldown, file: "code/datums/emotes.dm", line: 138));
+            LAZYSET(ref user.dm_datum_cold.cooldowns, FORCED_SPECIFIC_EMOTE_AUDIO_COOLDOWN(type), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), user, FORCED_SPECIFIC_EMOTE_AUDIO_COOLDOWN(type)), forced_specific_emote_audio_cooldown, file: "code/datums/emotes.dm", line: 139));
+            LAZYSET(ref user.dm_datum_cold.cooldowns, FORCED_GENERAL_EMOTE_AUDIO_COOLDOWN, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), user, FORCED_GENERAL_EMOTE_AUDIO_COOLDOWN), forced_general_emote_audio_cooldown, file: "code/datums/emotes.dm", line: 140));
 
             object frequency = null;
             // D310: the speaker's TTS pitch shifts the emote's sound, as tg's with TTS on

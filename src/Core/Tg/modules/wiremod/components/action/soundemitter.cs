@@ -100,7 +100,7 @@ public partial class obj_item_circuit_component_soundemitter : obj_item_circuit_
 
         // TIMER_COOLDOWN_START (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
         atom_movable cd_source = parent.shell;
-        LAZYSET(ref cd_source.cooldowns, COOLDOWN_CIRCUIT_SOUNDEMITTER, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_SOUNDEMITTER), sound_cooldown, file: "code/modules/wiremod/components/action/soundemitter.dm", line: 114));
+        LAZYSET(ref cd_source.dm_datum_cold.cooldowns, COOLDOWN_CIRCUIT_SOUNDEMITTER, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_SOUNDEMITTER), sound_cooldown, file: "code/modules/wiremod/components/action/soundemitter.dm", line: 114));
         return null;
     }
 }

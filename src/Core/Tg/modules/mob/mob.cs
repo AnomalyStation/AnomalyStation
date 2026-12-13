@@ -214,7 +214,7 @@ public partial class atom : datum
         if (!istext(hud_category) || !Dm.truthy(hud_list?[hud_category]) || Dm.truthy(active_hud_list?[hud_category]))
             return FALSE;
 
-        LAZYSET(ref active_hud_list, hud_category, hud_list[hud_category]);
+        LAZYSET(ref dm_atom_cold.active_hud_list, hud_category, hud_list[hud_category]);
 
         if (!Dm.truthy(update_huds))
             return TRUE;
@@ -240,7 +240,7 @@ public partial class atom : datum
 
         if (!Dm.truthy(update_huds))
         {
-            LAZYREMOVE(ref active_hud_list, hud_category);
+            LAZYREMOVE(ref dm_atom_cold.active_hud_list, hud_category);
             return TRUE;
         }
 
@@ -252,7 +252,7 @@ public partial class atom : datum
                 hud_to_update.remove_single_hud_category_on_atom(this, hud_category);
         }
 
-        LAZYREMOVE(ref active_hud_list, hud_category);
+        LAZYREMOVE(ref dm_atom_cold.active_hud_list, hud_category);
 
         return TRUE;
     }

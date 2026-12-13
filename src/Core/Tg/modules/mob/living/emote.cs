@@ -244,7 +244,7 @@ public partial class datum_emote_living_point : datum_emote_living
     // rules 11.1 (f)); tg starts it on the emote datum (src) in three of the four branches, as here
     private static void PointCooldown(datum source, float time, int line)
     {
-        LAZYSET(ref source.cooldowns, "point_verb_emote_cooldown", _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), source, "point_verb_emote_cooldown"), time, file: "code/modules/mob/living/emote.dm", line: line));
+        LAZYSET(ref source.dm_datum_cold.cooldowns, "point_verb_emote_cooldown", _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), source, "point_verb_emote_cooldown"), time, file: "code/modules/mob/living/emote.dm", line: line));
     }
 }
 
@@ -434,7 +434,7 @@ public partial class datum_emote_living_yawn : datum_emote_living
         if (!Dm.truthy(TIMER_COOLDOWN_RUNNING(user, COOLDOWN_YAWN_PROPAGATION)))
         {
             // TIMER_COOLDOWN_START (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
-            LAZYSET(ref user.cooldowns, COOLDOWN_YAWN_PROPAGATION, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), user, COOLDOWN_YAWN_PROPAGATION), cooldown * 3, file: "code/modules/mob/living/emote.dm", line: 706));
+            LAZYSET(ref user.dm_datum_cold.cooldowns, COOLDOWN_YAWN_PROPAGATION, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), user, COOLDOWN_YAWN_PROPAGATION), cooldown * 3, file: "code/modules/mob/living/emote.dm", line: 706));
         }
 
         if (Dm.truthy(Dm.bitand((user as mob_living_carbon)?.obscured_slots, HIDEFACE)))

@@ -208,9 +208,9 @@ internal static class DmBinder
     {
         MethodInfo best = null;
         int bestCount = -1;
-        foreach (MethodInfo method in holder.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly))
+        foreach (MethodInfo method in holder.GetMember(name, MemberTypes.Method, BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly))
         {
-            if (method.Name != name || !IsWorldExtension(method) || !IsBindable(method) || !DmProcAllowList.PermitsWorld(method)) continue;
+            if (!IsWorldExtension(method) || !IsBindable(method) || !DmProcAllowList.PermitsWorld(method)) continue;
             int count = method.GetParameters().Length;
             if (best == null || count > bestCount || (count == bestCount && method.MetadataToken < best.MetadataToken))
             {
@@ -238,9 +238,11 @@ internal static class DmBinder
         {
             MethodInfo best = null;
             int bestCount = -1;
-            foreach (MethodInfo method in level.GetMethods(flags))
+            // By name: GetMethods would fill the runtime's reflection cache with every inherited method of every level
+            // (about a million method objects over the port's types), where a lookup by name caches only the matches.
+            foreach (MethodInfo method in level.GetMember(name, MemberTypes.Method, flags))
             {
-                if (method.Name != name || !IsBindable(method)) continue;
+                if (!IsBindable(method)) continue;
                 if (kind == BindingFlags.Static && IsWorldExtension(method)) continue; // a /world proc is no global proc
                 if (kind == BindingFlags.Static ? !DmProcAllowList.PermitsGlobal(method) : !DmProcAllowList.PermitsInstance(method, type)) continue;
                 int count = method.GetParameters().Length;

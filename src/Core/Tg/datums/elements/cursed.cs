@@ -42,7 +42,7 @@ public partial class datum_element_cursed : datum_element
     {
         object dot = base.Detach(source, __extra);
         var master = (obj_item)source;
-        QDEL_NULL(ref master.ai_controller);
+        QDEL_NULL(ref master.dm_atom_cold.ai_controller);
         REMOVE_TRAIT(master, TRAIT_MOVE_FLYING, ELEMENT_TRAIT(type));
         master.RemoveElement(typeof(datum_element_movetype_handler));
         return dot;

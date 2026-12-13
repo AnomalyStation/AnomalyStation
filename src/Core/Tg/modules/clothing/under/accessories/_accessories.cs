@@ -154,7 +154,7 @@ public partial class obj_item_clothing_accessory : obj_item_clothing
             // Ensure void items do not stick around
             detach_from.atom_storage.close_all();
             // And clean up the storage we made
-            QDEL_NULL(ref detach_from.atom_storage);
+            QDEL_NULL(ref detach_from.dm_atom_cold.atom_storage);
         }
 
         UnregisterSignal(detach_from, Dm.list(COMSIG_ITEM_EQUIPPED, COMSIG_ITEM_DROPPED, COMSIG_CLOTHING_UNDER_ADJUSTED, COMSIG_ATOM_UPDATE_OVERLAYS));

@@ -28,6 +28,7 @@ public static class FrameProbe
         private readonly string _name;
         private readonly string _what;
         private readonly long _start;
+        private readonly long _allocated;
         private readonly Tracy.Zone _zone;
 
         public Section(string name, string what = null)
@@ -35,6 +36,7 @@ public static class FrameProbe
             _name = name;
             _what = what;
             _start = Stopwatch.GetTimestamp();
+            _allocated = On ? GC.GetAllocatedBytesForCurrentThread() : 0;
             _zone = Tracy.Begin(name);
             if (what != null)
                 Tracy.Text(_zone, what);
@@ -48,6 +50,8 @@ public static class FrameProbe
             if (!On)
                 return;
             double ms = Stopwatch.GetElapsedTime(_start).TotalMilliseconds;
+            RunAllocated.TryGetValue(_name, out long bytes);
+            RunAllocated[_name] = bytes + GC.GetAllocatedBytesForCurrentThread() - _allocated;
             if (_what != null)
             {
                 Item(_name, _what, ms);
@@ -216,12 +220,20 @@ public static class FrameProbe
     private static readonly List<float> FrameGpuMs = new(), FrameRenderCpuMs = new();
     private static readonly List<long> FramePrimitives = new();
 
+    // The bytes each section allocated since the world was shown (nested sections count in their parents too), and the process's
+    // and the main thread's totals at that moment: where the garbage of a steady round comes from.
+    private static readonly Dictionary<string, long> RunAllocated = new();
+    private static long _allocatedAtShow, _mainAllocatedAtShow;
+
     /// <summary>The world was shown (the loading screen gone): the summary counts the frames from here.</summary>
     public static void Restart()
     {
         if (!On)
             return;
         GD.Print($"[frameprobe] the world is shown after {_frame} frames of loading; the summary counts from here");
+        RunAllocated.Clear();
+        _allocatedAtShow = GC.GetTotalAllocatedBytes();
+        _mainAllocatedAtShow = GC.GetAllocatedBytesForCurrentThread();
         FrameMs.Clear();
         FrameDraws.Clear();
         FrameGpuMs.Clear();
@@ -260,7 +272,25 @@ public static class FrameProbe
         string sections = string.Join(" ", RunSections.Where(kv => !kv.Key.Contains(' ')).OrderByDescending(kv => kv.Value).Take(14)
             .Select(kv => string.Create(c, $"{kv.Key}={kv.Value / ms.Count:0.00}")));
         return string.Create(c,
-            $"frames={ms.Count} seconds={seconds:0.0} avg_fps={ms.Count / seconds:0.0} p50_ms={At(0.5):0.0} p95_ms={At(0.95):0.0} p99_ms={At(0.99):0.0} max_ms={ms[^1]:0.0} over33={Over(33)} over50={Over(50)} over100={Over(100)} draws_p50={draws[draws.Count / 2]} draws_max={draws[^1]} gpu_p50_ms={Median(FrameGpuMs):0.00} render_cpu_p50_ms={Median(FrameRenderCpuMs):0.00} primitives_p50={Median(FramePrimitives)} first60_max_ms={first:0.0} | per frame: {sections}");
+            $"frames={ms.Count} seconds={seconds:0.0} avg_fps={ms.Count / seconds:0.0} p50_ms={At(0.5):0.0} p95_ms={At(0.95):0.0} p99_ms={At(0.99):0.0} max_ms={ms[^1]:0.0} over33={Over(33)} over50={Over(50)} over100={Over(100)} draws_p50={draws[draws.Count / 2]} draws_max={draws[^1]} gpu_p50_ms={Median(FrameGpuMs):0.00} render_cpu_p50_ms={Median(FrameRenderCpuMs):0.00} primitives_p50={Median(FramePrimitives)} first60_max_ms={first:0.0} {Memory()} | per frame: {sections} | {Allocated()}");
+    }
+
+    // MB allocated since the world was shown: by the whole process, by the main thread, and by the sections that allocated most.
+    private static string Allocated()
+    {
+        const double mb = 1024 * 1024;
+        var c = System.Globalization.CultureInfo.InvariantCulture;
+        return string.Create(c, $"allocated_mb total={(GC.GetTotalAllocatedBytes() - _allocatedAtShow) / mb:0} main={(GC.GetAllocatedBytesForCurrentThread() - _mainAllocatedAtShow) / mb:0} gen2={GC.CollectionCount(2)} ")
+            + string.Join(" ", RunAllocated.OrderByDescending(kv => kv.Value).Take(14).Select(kv => string.Create(c, $"{kv.Key}={kv.Value / mb:0}")));
+    }
+
+    // The memory at the run's end, in MB: the process's private bytes, the .NET heap and what the GC holds committed, Godot's own allocations and the video memory.
+    private static string Memory()
+    {
+        using var process = Process.GetCurrentProcess();
+        const double mb = 1024 * 1024;
+        return string.Create(System.Globalization.CultureInfo.InvariantCulture,
+            $"private_mb={process.PrivateMemorySize64 / mb:0} gc_heap_mb={GC.GetGCMemoryInfo().HeapSizeBytes / mb:0} gc_committed_mb={GC.GetGCMemoryInfo().TotalCommittedBytes / mb:0} godot_static_mb={Performance.GetMonitor(Performance.Monitor.MemoryStatic) / mb:0} video_mb={Performance.GetMonitor(Performance.Monitor.RenderVideoMemUsed) / mb:0}");
     }
 
     /// <summary>

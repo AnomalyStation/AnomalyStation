@@ -83,14 +83,14 @@ public partial class atom_movable : atom
         Dm.append(thought_bubble.overlays, point_visual);
 
         add_overlay(thought_bubble);
-        LAZYADD(ref update_overlays_on_z, thought_bubble);
+        LAZYADD(ref dm_atom_cold.update_overlays_on_z, thought_bubble);
         _addtimer(Dm.@new<datum_callback>(this, nameof(clear_point_bubble), thought_bubble), POINT_TIME, file: "code/modules/point/point.dm", line: 64);
     }
 
     // tg: code/modules/point/point.dm:66
     public virtual void clear_point_bubble(mutable_appearance thought_bubble = null)
     {
-        LAZYREMOVE(ref update_overlays_on_z, thought_bubble);
+        LAZYREMOVE(ref dm_atom_cold.update_overlays_on_z, thought_bubble);
         cut_overlay(thought_bubble);
     }
 }

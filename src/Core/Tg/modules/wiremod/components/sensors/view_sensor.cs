@@ -90,7 +90,7 @@ public partial class obj_item_circuit_component_view_sensor : obj_item_circuit_c
         result.set_output(object_list);
         // TIMER_COOLDOWN_START (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
         atom_movable cd_source = parent.shell;
-        LAZYSET(ref cd_source.cooldowns, COOLDOWN_CIRCUIT_VIEW_SENSOR, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_VIEW_SENSOR), view_cooldown, file: "code/modules/wiremod/components/sensors/view_sensor.dm", line: 72));
+        LAZYSET(ref cd_source.dm_datum_cold.cooldowns, COOLDOWN_CIRCUIT_VIEW_SENSOR, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_VIEW_SENSOR), view_cooldown, file: "code/modules/wiremod/components/sensors/view_sensor.dm", line: 72));
         return null;
     }
 }

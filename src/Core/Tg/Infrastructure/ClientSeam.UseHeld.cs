@@ -154,10 +154,12 @@ public static partial class ClientSeam
     // tg's base attack_self calls interact, which opens ui_interact: an item type below obj_item that overrides either has a use in hand
     private static bool OwnInterface(Type type) => OwnInterfaces.GetOrAdd(type, static t =>
     {
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.DeclaredOnly;
         for (; t != null && t != typeof(obj_item); t = t.BaseType)
-            foreach (System.Reflection.MethodInfo m in t.GetMethods(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.DeclaredOnly))
-                if (m.Name is "interact" or "ui_interact" && m.GetBaseDefinition() != m)
-                    return true;
+            foreach (string name in (ReadOnlySpan<string>)["interact", "ui_interact"])
+                foreach (System.Reflection.MethodInfo m in t.GetMember(name, System.Reflection.MemberTypes.Method, flags)) // by name: see DmBinder.FindMethod
+                    if (m.GetBaseDefinition() != m)
+                        return true;
         return false;
     });
 }

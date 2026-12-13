@@ -186,7 +186,7 @@ public partial class turf : atom
     // tg: code/modules/lighting/lighting_turf.dm:125
     public virtual void add_opacity_source(atom_movable new_source = null)
     {
-        LAZYADD(ref opacity_sources, new_source);
+        LAZYADD(ref dm_turf_cold.opacity_sources, new_source);
         if (Dm.truthy(opacity))
             return;
         recalculate_directional_opacity();
@@ -196,7 +196,7 @@ public partial class turf : atom
     // tg: code/modules/lighting/lighting_turf.dm:133
     public virtual void remove_opacity_source(atom_movable old_source = null)
     {
-        LAZYREMOVE(ref opacity_sources, old_source);
+        LAZYREMOVE(ref dm_turf_cold.opacity_sources, old_source);
         if (Dm.truthy(opacity)) //Still opaque, no need to worry on updating.
             return;
         recalculate_directional_opacity();

@@ -173,7 +173,7 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
     /// <summary>BYOND <c>text</c>: the text-mode symbol (text mode is not ported; BYOND's default, the name's first letter, is not computed).</summary>
     public string text;
     /// <summary>BYOND <c>suffix</c>.</summary>
-    public string suffix;
+    public string suffix { get => _atom_cold is { } c ? c.suffix : default; set { if (_atom_cold != null || !EqualityComparer<string>.Default.Equals(value, default)) dm_atom_cold.suffix = value; } }
     /// <summary>BYOND <c>density</c> (default 0; 1 for mobs, set by the /mob engine part).</summary>
     public float density;
     /// <summary>BYOND <c>luminosity</c> (default 0; 1 for areas, set by the /area engine part).</summary>
@@ -181,19 +181,21 @@ public partial class atom : datum, IDmAtom, IDmListOwner, IDmAppearance
     /// <summary>BYOND <c>mouse_opacity</c> (default 1).</summary>
     public float mouse_opacity = 1;
     /// <summary>BYOND <c>infra_luminosity</c>.</summary>
-    public float infra_luminosity;
+    public float infra_luminosity { get => _atom_cold is { } c ? c.infra_luminosity : default; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, default)) dm_atom_cold.infra_luminosity = value; } }
     /// <summary>
     /// BYOND <c>mouse_drag_pointer</c> (default <c>MOUSE_INACTIVE_POINTER</c>, 0; BYOND ref
     /// <c>/atom/var/mouse_drag_pointer</c>): how the mouse looks while dragging the atom, a purely visual hint (W4.0:
     /// tg's /mob overrides it, mob_defines.dm:16).
     /// </summary>
-    public object mouse_drag_pointer = MOUSE_INACTIVE_POINTER;
+    public object mouse_drag_pointer = InactivePointer;
     /// <summary>BYOND <c>mouse_over_pointer</c> (default <c>MOUSE_INACTIVE_POINTER</c>, 0): how the mouse looks held over the atom, a purely visual hint (M2 contracts: tg's screen objects set it).</summary>
-    public object mouse_over_pointer = MOUSE_INACTIVE_POINTER;
+    public object mouse_over_pointer { get => _atom_cold is { } c ? c.mouse_over_pointer : InactivePointer; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, InactivePointer)) dm_atom_cold.mouse_over_pointer = value; } }
     /// <summary>BYOND <c>mouse_drop_pointer</c> (default <c>MOUSE_ACTIVE_POINTER</c>, 1): how the mouse looks dragging the atom over a drop zone, a visual hint (M2 contracts).</summary>
-    public object mouse_drop_pointer = MOUSE_ACTIVE_POINTER;
+    public object mouse_drop_pointer { get => _atom_cold is { } c ? c.mouse_drop_pointer : ActivePointer; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, ActivePointer)) dm_atom_cold.mouse_drop_pointer = value; } }
+    // One box for the defaults of the pointer vars: boxing the constant in each field initializer would cost every atom three objects.
+    private static readonly object InactivePointer = MOUSE_INACTIVE_POINTER, ActivePointer = MOUSE_ACTIVE_POINTER;
     /// <summary>BYOND <c>mouse_drop_zone</c> (default 0): whether the atom shows as a site to drop things on, "a purely visual effect" (M2 contracts: tg's carbons set it).</summary>
-    public float mouse_drop_zone;
+    public float mouse_drop_zone { get => _atom_cold is { } c ? c.mouse_drop_zone : default; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, default)) dm_atom_cold.mouse_drop_zone = value; } }
 
     // ---- visibility (presentation-seam.md section 5: VisibilityChanged) ----
 

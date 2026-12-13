@@ -27,21 +27,21 @@ public partial class turf : atom
     public float heat_capacity = INFINITY; //This should be opt in rather then opt out
     ///Archived version of the temperature on a turf
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:7
-    public object temperature_archived;
+    public object temperature_archived { get => _turf_cold is { } c ? c.temperature_archived : default; set { if (_turf_cold != null || !EqualityComparer<object>.Default.Equals(value, default)) dm_turf_cold.temperature_archived = value; } }
     ///All currently stored conductivities changes
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:9
-    public DmList thermal_conductivities;
+    public DmList thermal_conductivities { get => _turf_cold is { } c ? c.thermal_conductivities : default; set { if (_turf_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_turf_cold.thermal_conductivities = value; } }
 
     ///list of turfs adjacent to us that air can flow onto
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:12
     public DmList atmos_adjacent_turfs;
     ///bitfield of dirs in which we are superconducitng
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:14
-    public float atmos_supeconductivity = NONE;
+    public float atmos_supeconductivity { get => _turf_cold is { } c ? c.atmos_supeconductivity : NONE; set { if (_turf_cold != null || !EqualityComparer<float>.Default.Equals(value, NONE)) dm_turf_cold.atmos_supeconductivity = value; } }
 
     ///used to determine whether we should archive
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:17
-    public float archived_cycle = 0;
+    public float archived_cycle { get => _turf_cold is { } c ? c.archived_cycle : 0; set { if (_turf_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_turf_cold.archived_cycle = value; } }
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:18
     public float current_cycle = 0;
 
@@ -61,27 +61,27 @@ public partial class turf_open : turf
     //used for spacewind
     ///Pressure difference between two turfs
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:31
-    public float pressure_difference = 0;
+    public float pressure_difference { get => _turf_open_cold is { } c ? c.pressure_difference : 0; set { if (_turf_open_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_turf_open_cold.pressure_difference = value; } }
     ///Where the difference come from (from higher pressure to lower pressure)
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:33
-    public float pressure_direction = 0;
+    public float pressure_direction { get => _turf_open_cold is { } c ? c.pressure_direction : 0; set { if (_turf_open_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_turf_open_cold.pressure_direction = value; } }
     /// <summary>DEVIATION(DV34): UP or DOWN when the share that set <see cref="pressure_direction"/> was vertical (tg's get_dir ignores z and
     /// leaves it 0, so nothing is pushed); only the airflow streams read it, to draw the air going through open space.</summary>
-    public int airflow_vertical;
+    public int airflow_vertical { get => _turf_open_cold is { } c ? c.airflow_vertical : default; set { if (_turf_open_cold != null || !EqualityComparer<int>.Default.Equals(value, default)) dm_turf_open_cold.airflow_vertical = value; } }
 
     ///Excited group we are part of
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:36
-    public datum_excited_group excited_group;
+    public datum_excited_group excited_group { get => _turf_open_cold is { } c ? c.excited_group : default; set { if (_turf_open_cold != null || !EqualityComparer<datum_excited_group>.Default.Equals(value, default)) dm_turf_open_cold.excited_group = value; } }
     ///Are we active?
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:38
-    public float excited = FALSE;
+    public float excited { get => _turf_open_cold is { } c ? c.excited : FALSE; set { if (_turf_open_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_turf_open_cold.excited = value; } }
     ///Our gas mix
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:40
     public datum_gas_mixture air;
 
     ///If there is an active hotspot on us store a reference to it here
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:43
-    public obj_effect_hotspot active_hotspot;
+    public obj_effect_hotspot active_hotspot { get => _turf_open_cold is { } c ? c.active_hotspot : default; set { if (_turf_open_cold != null || !EqualityComparer<obj_effect_hotspot>.Default.Equals(value, default)) dm_turf_open_cold.active_hotspot = value; } }
     /// air will slowly revert to initial_gas_mix
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:45
     public float planetary_atmos = FALSE;
@@ -92,12 +92,12 @@ public partial class turf_open : turf
 
     ///gas IDs of current active gas overlays
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:51
-    public DmList atmos_overlay_types;
+    public DmList atmos_overlay_types { get => _turf_open_cold is { } c ? c.atmos_overlay_types : default; set { if (_turf_open_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_turf_open_cold.atmos_overlay_types = value; } }
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:52
-    public float significant_share_ticker = 0;
+    public float significant_share_ticker { get => _turf_open_cold is { } c ? c.significant_share_ticker : 0; set { if (_turf_open_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_turf_open_cold.significant_share_ticker = value; } }
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:54  COOLDOWN_DECLARE(fire_puff_cooldown)
     // (__DEFINES/cooldowns.dm: var/fire_puff_cooldown = 0)
-    public float fire_puff_cooldown = 0;
+    public float fire_puff_cooldown { get => _turf_open_cold is { } c ? c.fire_puff_cooldown : 0; set { if (_turf_open_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_turf_open_cold.fire_puff_cooldown = value; } }
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:55-57  #ifdef TRACK_MAX_SHARE ... #endif not
     // translated (inactive in production)
 }
@@ -139,7 +139,7 @@ public partial class turf_open : turf
     public override object Destroy(float? force = null)
     {
         if (Dm.truthy(active_hotspot))
-            QDEL_NULL(ref active_hotspot);
+            QDEL_NULL(ref dm_turf_open_cold.active_hotspot);
         // Adds the adjacent turfs to the current atmos processing
         foreach (object near_turf in Dm.each(atmos_adjacent_turfs))
             SSair.add_to_active(near_turf as turf); // gaps BR1: a closed neighbour too, as tg passes it (the typed arg is no cast in DM)

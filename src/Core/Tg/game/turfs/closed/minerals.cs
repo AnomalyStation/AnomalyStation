@@ -168,7 +168,7 @@ public partial class turf_closed_mineral : turf_closed
             return ITEM_INTERACT_BLOCKING;
 
         // TIMER_COOLDOWN_START(src, REF(user), tool_mine_speed) (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
-        LAZYSET(ref cooldowns, REF(user), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, REF(user)), tool_mine_speed, file: "code/game/turfs/closed/minerals.dm", line: 245));
+        LAZYSET(ref dm_datum_cold.cooldowns, REF(user), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, REF(user)), tool_mine_speed, file: "code/game/turfs/closed/minerals.dm", line: 245));
         // TURF-IDENTITY: tg's src after the wait is the turf at this cell
         float cell_x = x, cell_y = y, cell_z = z;
         // DEVIATION(DV348): the digger holds the button, the tool strikes the rock over and over and the rock cracks
@@ -248,7 +248,7 @@ public partial class turf_closed_mineral : turf_closed
             return null;
         float mining_speed = mining_arms ? tool_mine_speed : hand_mine_speed;
         // TIMER_COOLDOWN_START(src, REF(user), mining_speed) (inline, rules 11.1 (f))
-        LAZYSET(ref cooldowns, REF(user), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, REF(user)), mining_speed, file: "code/game/turfs/closed/minerals.dm", line: 264));
+        LAZYSET(ref dm_datum_cold.cooldowns, REF(user), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, REF(user)), mining_speed, file: "code/game/turfs/closed/minerals.dm", line: 264));
         object skill_modifier = (user.mind?.get_skill_modifier(typeof(datum_skill_mining), SKILL_SPEED_MODIFIER) is var or__1 && Dm.truthy(or__1) ? or__1 : 1);
         balloon_alert(user, I18n.T("pulling out pieces..."));
         // TURF-IDENTITY: tg's src after the wait is the turf at this cell

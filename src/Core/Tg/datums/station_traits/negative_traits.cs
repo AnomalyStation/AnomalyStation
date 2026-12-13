@@ -223,7 +223,7 @@ public partial class datum_station_trait_revenge_of_pun_pun : datum_station_trai
         Waiting.NoSleep(punpun.add_mob_blood(punpun));
 
         if (punpun.ai_controller != null) // In case punpun somehow lacks AI
-            QDEL_NULL(ref punpun.ai_controller);
+            QDEL_NULL(ref punpun.dm_atom_cold.ai_controller);
 
         Dm.@new<datum_ai_controller_monkey_angry>(punpun);
 

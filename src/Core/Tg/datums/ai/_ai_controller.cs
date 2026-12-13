@@ -372,7 +372,7 @@ public partial class datum_ai_controller : datum
             await UnpossessPawn(FALSE);
 
         if (new_pawn.ai_controller is datum_ai_controller) //Existing AI, kill it.
-            QDEL_NULL(ref new_pawn.ai_controller);
+            QDEL_NULL(ref new_pawn.dm_atom_cold.ai_controller);
 
         if (Dm.truthy(Dm.bitand(await TryPossessPawn(new_pawn), AI_CONTROLLER_INCOMPATIBLE)))
         {

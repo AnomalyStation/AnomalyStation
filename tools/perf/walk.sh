@@ -9,7 +9,7 @@
 #   tools/perf/walk.sh --at 45,133              start the walk and fly the bench at another tile (default the centre, 131,127)
 #
 # Output: DIR (default tools/perf/results/<UTC stamp>/), summary.txt is the file to read: the join's build time, the walk's
-# frames (the frame probe's summary line: p50/p95/p99/max frame time, frames over 33/50/100 ms, draw calls) and one bench line
+# frames (the frame probe's summary line: p50/p95/p99/max frame time, frames over 33/50/100 ms, draw calls, memory at the end) and one bench line
 # per preset (the first preset overlaps the join's streaming: read the second). The client is the editor's Debug build.
 #
 # bash 3.2 (macOS's /bin/bash) compatible.

@@ -50,7 +50,7 @@ public partial class obj_projectile
 public partial class turf_open
 {
     /// <summary>DEVIATION(DV577): the shots' dents on the cell's floor and on its top (<see cref="ShotGeometry.DentSurface"/>), as a wall's <c>dent_decals</c>.</summary>
-    public DmList dm_dent_decals;
+    public DmList dm_dent_decals { get => _turf_open_cold is { } c ? c.dm_dent_decals : default; set { if (_turf_open_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_turf_open_cold.dm_dent_decals = value; } }
 }
 
 public partial class obj_effect
@@ -304,7 +304,7 @@ public static class ShotGeometry
         if (Dm.truthy(LAZYLEN(holder.dm_dent_decals)))
         {
             holder.cut_overlay(holder.dm_dent_decals);
-            Dm.append(ref holder.dm_dent_decals, decal);
+            Dm.append(ref holder.dm_turf_open_cold.dm_dent_decals, decal);
         }
         else
             holder.dm_dent_decals = Dm.list(decal);

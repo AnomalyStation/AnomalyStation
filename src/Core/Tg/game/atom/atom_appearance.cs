@@ -23,7 +23,7 @@ public partial class atom : datum
     /// The icon state that will be switched to during initialization.
     /// Mostly intended for things that have a special map icon.
     // tg: code/game/atom/atom_appearance.dm:6
-    public object post_init_icon_state;
+    public object post_init_icon_state { get => _atom_cold is { } c ? c.post_init_icon_state : default; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, default)) dm_atom_cold.post_init_icon_state = value; } }
 
     /**
      * Updates the appearence of the icon

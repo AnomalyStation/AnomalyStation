@@ -31,7 +31,7 @@ public static partial class GlobalProcs
     public static object TIMER_COOLDOWN_RUNNING(object cd_source, object cd_index) => LAZYACCESS(((datum)cd_source).cooldowns, cd_index);
 
     // tg: code/__DEFINES/cooldowns.dm:85
-    public static void TIMER_COOLDOWN_END(object cd_source, object cd_index) => LAZYREMOVE(ref ((datum)cd_source).cooldowns, cd_index);
+    public static void TIMER_COOLDOWN_END(object cd_source, object cd_index) => LAZYREMOVE(ref ((datum)cd_source).dm_datum_cold.cooldowns, cd_index);
 
     // tg: code/__DEFINES/cooldowns.dm:98
     public static object S_TIMER_COOLDOWN_TIMELEFT(object cd_source, object cd_index) => timeleft(TIMER_COOLDOWN_RUNNING(cd_source, cd_index));

@@ -101,7 +101,7 @@ public partial class datum_component_proficient_miner : datum_component
 
         float mining_delay = mineral_wall.tool_mine_speed * mining_speed;
         // TIMER_COOLDOWN_START(mineral_wall, REF(user), mining_delay) (inline, rules 11.1 (f))
-        LAZYSET(ref mineral_wall.cooldowns, REF(user), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), mineral_wall, REF(user)), mining_delay, file: "code/datums/components/proficient_miner.dm", line: 71));
+        LAZYSET(ref mineral_wall.dm_datum_cold.cooldowns, REF(user), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), mineral_wall, REF(user)), mining_delay, file: "code/datums/components/proficient_miner.dm", line: 71));
         DmList mine_sounds = TgState.Current.datum_component_proficient_miner__slow_mine__mine_sounds ??= Dm.list(Dm.resource("sound/effects/pickaxe/picaxe1.ogg"), Dm.resource("sound/effects/pickaxe/picaxe2.ogg"), Dm.resource("sound/effects/pickaxe/picaxe3.ogg"));
         playsound(user, pick(mine_sounds), 50);
 

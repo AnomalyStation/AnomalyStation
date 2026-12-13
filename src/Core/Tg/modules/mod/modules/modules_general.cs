@@ -56,7 +56,7 @@ public partial class obj_item_mod_module_storage : obj_item_mod_module
         deleting ??= FALSE;
         await base.on_uninstall(deleting);
         atom_storage.set_locked(STORAGE_FULLY_LOCKED);
-        QDEL_NULL(ref mod.atom_storage);
+        QDEL_NULL(ref mod.dm_atom_cold.atom_storage);
         if (!Dm.truthy(deleting))
             await atom_storage.remove_all(mod.drop_location() as atom);
         obj_item_clothing suit = mod.get_part_from_slot(ITEM_SLOT_OCLOTHING) as obj_item_clothing;

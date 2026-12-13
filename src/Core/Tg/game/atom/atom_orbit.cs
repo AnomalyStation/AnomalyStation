@@ -17,7 +17,7 @@ public partial class atom : datum
 {
     ///The orbiter component, if there's anything orbiting this atom
     // tg: code/game/atom/atom_orbit.dm:5
-    public datum_component_orbiter orbiters;
+    public datum_component_orbiter orbiters { get => _atom_cold is { } c ? c.orbiters : default; set { if (_atom_cold != null || !EqualityComparer<datum_component_orbiter>.Default.Equals(value, default)) dm_atom_cold.orbiters = value; } }
 }
 
 // tg: code/game/atom/atom_orbit.dm:16

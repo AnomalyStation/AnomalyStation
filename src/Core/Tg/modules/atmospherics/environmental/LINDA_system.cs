@@ -66,16 +66,16 @@ public partial class turf_open : turf
             //the direction and open/closed are already checked on can_atmos_pass() so there are no arguments
             if (Dm.truthy(checked_object.block_superconductivity()))
             {
-                Dm.combine(ref atmos_supeconductivity, direction);
-                Dm.combine(ref target_turf.atmos_supeconductivity, opposite_direction);
+                Dm.combine(ref dm_turf_cold.atmos_supeconductivity, direction);
+                Dm.combine(ref target_turf.dm_turf_cold.atmos_supeconductivity, opposite_direction);
                 return FALSE; //no need to keep going, we got all we asked (Is this even faster? fuck you it's soul)
             }
         }
 
         //Superconductivity is a bitfield of directions we can't conduct with
         //Yes this is really weird. Fuck you
-        Dm.mask(ref atmos_supeconductivity, Dm.bitnot(direction));
-        Dm.mask(ref target_turf.atmos_supeconductivity, Dm.bitnot(opposite_direction));
+        Dm.mask(ref dm_turf_cold.atmos_supeconductivity, Dm.bitnot(direction));
+        Dm.mask(ref target_turf.dm_turf_cold.atmos_supeconductivity, Dm.bitnot(opposite_direction));
 
         return can_pass;
     }

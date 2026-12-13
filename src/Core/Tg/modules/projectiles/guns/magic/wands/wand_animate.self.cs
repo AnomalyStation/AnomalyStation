@@ -34,7 +34,7 @@ public partial class obj_item_gun_magic_wand_animate : obj_item_gun_magic_wand
     {
         await DmTask.CompletedTask;
         var living_wand = Dm.@new<mob_living_basic_mimic_copy_ranged>(drop_location(), this, owner, FALSE, TRUE); // It's already got eyes
-        QDEL_NULL(ref living_wand.ai_controller);
+        QDEL_NULL(ref living_wand.dm_atom_cold.ai_controller);
         living_wand.ai_controller = Dm.@new<datum_ai_controller_basic_controller_mimic_copy_gun_animator>(living_wand);
         return living_wand;
     }

@@ -359,6 +359,12 @@ DM:  . = amount + 1                 C#: dot = Dm.num(amount) + 1;     (null coun
 
 DM vars are public C# **fields**: tg macros assign the caller's var and need `ref` (`QDEL_NULL(ref x)`, `LAZYADD(ref L, x)`). `VAR_PRIVATE` / `VAR_PROTECTED` / `VAR_FINAL` keep the field `public` and add `[DmPrivate]` / `[DmProtected]` / `[DmFinal]` markers. The only properties are BYOND builtin vars with engine behaviour (`tag`, `loc`, `x`, `y`, `z`, `contents`, `icon_state`...), declared in the Builtin parts and listed in `docs/ai/specs/object-model.md`.
 
+Exception, for memory: the vars of `/datum`, `/atom`, `/turf` and `/turf/open` that keep their default on nearly every instance
+are properties over a side object made on first write (`Builtin/ColdVars.cs`, one per level: `_atom_cold` and so on), with the
+same name, type and default. Reading and assigning them is unchanged; a translator who needs one by `ref` (a lazy-list macro)
+writes `ref x.dm_atom_cold.name` (the side object is made there), or moves the var back to a field when it turns out not to be
+rare. The list came from a field profile of a MetaStation Tall round (`docs/ai/research/13-memory.md`).
+
 ### 3.9 Culture
 
 Every number-to-text and text-to-number conversion in `src/Core` goes through the shim (`Dm.str`, `Dm.text`, `num2text`, `text2num`), which uses `CultureInfo.InvariantCulture` and DM's format. Translated code never calls `ToString()`, `string.Format`, `$"{x}"`, `float.Parse` or `Convert` on numbers. Reason: the core also runs inside the Godot client, where the process culture applies (`InvariantGlobalization` only covers executables built here); on a `pl-PL` machine `0.5f.ToString()` is `"0,5"`. A shim test sets `CultureInfo.CurrentCulture = new("pl-PL")` and checks `Dm.str(0.5f) == "0.5"` and `text2num("0.5") == 0.5f`.

@@ -28,7 +28,7 @@ public partial class atom : datum
     // tg: code/game/atom/atom_defense.dm:9
     public float max_integrity = 500;
     // tg: code/game/atom/atom_defense.dm:10
-    public float integrity_failure = 0; //0 if we have no special broken behavior, otherwise is a percentage of at what point the atom breaks. 0.5 being 50%
+    public float integrity_failure { get => _atom_cold is { } c ? c.integrity_failure : 0; set { if (_atom_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_atom_cold.integrity_failure = value; } } //0 if we have no special broken behavior, otherwise is a percentage of at what point the atom breaks. 0.5 being 50%
     ///Damage under this value will be completely ignored
     // tg: code/game/atom/atom_defense.dm:12
     public float damage_deflection = 0;

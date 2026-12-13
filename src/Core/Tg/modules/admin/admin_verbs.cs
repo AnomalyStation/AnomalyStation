@@ -294,7 +294,7 @@ public partial class datum_admin_verb_create_mob_worm : datum_admin_verb
                 continue;
             }
             ADD_TRAIT(segment, TRAIT_PERMANENTLY_MORTAL, INNATE_TRAIT);
-            QDEL_NULL(ref segment.ai_controller);
+            QDEL_NULL(ref segment.dm_atom_cold.ai_controller);
             await segment.AddComponent(typeof(datum_component_mob_chain), Dm.named("front", previous));
             previous = segment;
         }

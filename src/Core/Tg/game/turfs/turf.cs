@@ -51,7 +51,7 @@ public partial class turf : atom
     ///what /mob/oranges_ear instance is already assigned to us as there should only ever be one.
     ///used for guaranteeing there is only one oranges_ear per turf when assigned, speeds up view() iteration
     // tg: code/game/turfs/turf.dm:14
-    public mob_oranges_ear assigned_oranges_ear;
+    public mob_oranges_ear assigned_oranges_ear { get => _turf_cold is { } c ? c.assigned_oranges_ear : default; set { if (_turf_cold != null || !EqualityComparer<mob_oranges_ear>.Default.Equals(value, default)) dm_turf_cold.assigned_oranges_ear = value; } }
 
     /// Turf bitflags, see code/__DEFINES/flags.dm
     // tg: code/game/turfs/turf.dm:17
@@ -65,7 +65,7 @@ public partial class turf : atom
     public float underfloor_accessibility = UNDERFLOOR_HIDDEN;
     /// If there is a lattice underneat this turf. Used for the attempt_lattice_replacement proc to determine if it should place lattice.
     // tg: code/game/turfs/turf.dm:24
-    public float lattice_underneath = TRUE;
+    public float lattice_underneath { get => _turf_cold is { } c ? c.lattice_underneath : TRUE; set { if (_turf_cold != null || !EqualityComparer<float>.Default.Equals(value, TRUE)) dm_turf_cold.lattice_underneath = value; } }
 
     // baseturfs can be either a list or a single turf type.
     // In class definition like here it should always be a single type.
@@ -81,10 +81,10 @@ public partial class turf : atom
     public float temperature = T20C;
     ///Used for fire, if a melting temperature was reached, it will be destroyed
     // tg: code/game/turfs/turf.dm:35
-    public float to_be_destroyed = 0;
+    public float to_be_destroyed { get => _turf_cold is { } c ? c.to_be_destroyed : 0; set { if (_turf_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_turf_cold.to_be_destroyed = value; } }
     ///The max temperature of the fire which it was subjected to, determines the melting point of turf
     // tg: code/game/turfs/turf.dm:37
-    public float max_fire_temperature_sustained = 0;
+    public float max_fire_temperature_sustained { get => _turf_cold is { } c ? c.max_fire_temperature_sustained : 0; set { if (_turf_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_turf_cold.max_fire_temperature_sustained = value; } }
 
     // tg: code/game/turfs/turf.dm:39
     public float blocks_air = FALSE;
@@ -94,20 +94,20 @@ public partial class turf : atom
     public float init_air = TRUE;
 
     // tg: code/game/turfs/turf.dm:44
-    public DmList blueprint_data; //for the station blueprints, images of objects eg: pipes
+    public DmList blueprint_data { get => _turf_cold is { } c ? c.blueprint_data : default; set { if (_turf_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_turf_cold.blueprint_data = value; } } //for the station blueprints, images of objects eg: pipes
 
     // tg: code/game/turfs/turf.dm:46
-    public DmList explosion_throw_details;
+    public DmList explosion_throw_details { get => _turf_cold is { } c ? c.explosion_throw_details : default; set { if (_turf_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_turf_cold.explosion_throw_details = value; } }
 
     // tg: code/game/turfs/turf.dm:48
-    public object requires_activation; //add to air processing after initialize?
+    public object requires_activation { get => _turf_cold is { } c ? c.requires_activation : default; set { if (_turf_cold != null || !EqualityComparer<object>.Default.Equals(value, default)) dm_turf_cold.requires_activation = value; } } //add to air processing after initialize?
     // tg: code/game/turfs/turf.dm:49
-    public float changing_turf = FALSE;
+    public float changing_turf { get => _turf_cold is { } c ? c.changing_turf : FALSE; set { if (_turf_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_turf_cold.changing_turf = value; } }
 
     // tg: code/game/turfs/turf.dm:51
     public object bullet_bounce_sound = Dm.resource("sound/items/weapons/gun/general/mag_bullet_remove.ogg"); //sound played when a shell casing is ejected ontop of the turf.
     // tg: code/game/turfs/turf.dm:52
-    public float bullet_sizzle = FALSE; //used by ammo_casing/bounce_away() to determine if the shell casing should make a sizzle sound when it's ejected over the turf
+    public float bullet_sizzle { get => _turf_cold is { } c ? c.bullet_sizzle : FALSE; set { if (_turf_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_turf_cold.bullet_sizzle = value; } } //used by ammo_casing/bounce_away() to determine if the shell casing should make a sizzle sound when it's ejected over the turf
     //IE if the turf is supposed to be water, set TRUE.
 
     // tg: code/game/turfs/turf.dm:55
@@ -115,7 +115,7 @@ public partial class turf : atom
 
     ///Icon-smoothing variable to map a diagonal wall corner with a fixed underlay.
     // tg: code/game/turfs/turf.dm:58
-    public DmList fixed_underlay;
+    public DmList fixed_underlay { get => _turf_cold is { } c ? c.fixed_underlay : default; set { if (_turf_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_turf_cold.fixed_underlay = value; } }
 
     ///Bool, whether this turf will always be illuminated no matter what area it is in
     ///Makes it look blue, be warned
@@ -127,7 +127,7 @@ public partial class turf : atom
 
     ///Our lighting object.
     // tg: code/game/turfs/turf.dm:67
-    public atom_movable_lighting_object lighting_object;
+    public atom_movable_lighting_object lighting_object { get => _turf_cold is { } c ? c.lighting_object : default; set { if (_turf_cold != null || !EqualityComparer<atom_movable_lighting_object>.Default.Equals(value, default)) dm_turf_cold.lighting_object = value; } }
     ///Lighting Corner datums.
     // tg: code/game/turfs/turf.dm:69
     public datum_lighting_corner lighting_corner_NE;
@@ -144,11 +144,11 @@ public partial class turf : atom
     public float directional_opacity = NONE;
     ///Lazylist of movable atoms providing opacity sources.
     // tg: code/game/turfs/turf.dm:78
-    public DmList opacity_sources;
+    public DmList opacity_sources { get => _turf_cold is { } c ? c.opacity_sources : default; set { if (_turf_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_turf_cold.opacity_sources = value; } }
 
     ///the holodeck can load onto this turf if TRUE
     // tg: code/game/turfs/turf.dm:81
-    public float holodeck_compatible = FALSE;
+    public float holodeck_compatible { get => _turf_cold is { } c ? c.holodeck_compatible : FALSE; set { if (_turf_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_turf_cold.holodeck_compatible = value; } }
 
     /// If this turf contained an RCD'able object (or IS one, for walls)
     /// but is now destroyed, this will preserve the value.
@@ -166,7 +166,7 @@ public partial class turf : atom
     /// How pathing algorithm will check if this turf is passable by itself (not including content checks). By default it's just density check.
     /// WARNING: Currently to use a density shortcircuiting this does not support dense turfs with special allow through function
     // tg: code/game/turfs/turf.dm:95
-    public float pathing_pass_method = TURF_PATHING_PASS_DENSITY;
+    public float pathing_pass_method { get => _turf_cold is { } c ? c.pathing_pass_method : TURF_PATHING_PASS_DENSITY; set { if (_turf_cold != null || !EqualityComparer<float>.Default.Equals(value, TURF_PATHING_PASS_DENSITY)) dm_turf_cold.pathing_pass_method = value; } }
 
     // tg: code/game/turfs/turf.dm:98-102  #if defined(UNIT_TESTS) || defined(SPACEMAN_DMM) ... #endif not translated
     // (inactive in production): var/area/in_contents_of
@@ -176,7 +176,7 @@ public partial class turf : atom
     /// This would either be expensive, or impossible to manage. Let's just avoid it yes?
     /// Never directly access this, use get_explosive_block() instead
     // tg: code/game/turfs/turf.dm:108
-    public float inherent_explosive_resistance = -1;
+    public float inherent_explosive_resistance { get => _turf_cold is { } c ? c.inherent_explosive_resistance : -1; set { if (_turf_cold != null || !EqualityComparer<float>.Default.Equals(value, -1)) dm_turf_cold.inherent_explosive_resistance = value; } }
 
     ///The typepath we use for lazy fishing on turfs, to save on world init time.
     // tg: code/game/turfs/turf.dm:111
@@ -1018,7 +1018,7 @@ public partial class turf : atom
         I.loc = this;
         I.dir = AM.dir; // I.setDir(AM.dir): /image/proc/setDir is `dir = newdir` (__HELPERS/icons.dm:829)
         I.alpha = 128;
-        LAZYADD(ref blueprint_data, I);
+        LAZYADD(ref dm_turf_cold.blueprint_data, I);
     }
 
     // tg: code/game/turfs/turf.dm:622

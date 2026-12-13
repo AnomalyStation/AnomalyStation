@@ -312,7 +312,7 @@ public partial class datum_action_vehicle_ridden_wheelchair_bell : datum_action_
         if (Dm.truthy(TIMER_COOLDOWN_RUNNING(this, nameof(bell_cooldown))))
             return dot;
         // TIMER_COOLDOWN_START(src, bell_cooldown, 0.5 SECONDS) (it expands addtimer: inline, rules 11.1 (f))
-        LAZYSET(ref cooldowns, nameof(bell_cooldown), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, nameof(bell_cooldown)), 0.5f * SECONDS, file: "code/modules/vehicles/vehicle_actions.dm", line: 347));
+        LAZYSET(ref dm_datum_cold.cooldowns, nameof(bell_cooldown), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, nameof(bell_cooldown)), 0.5f * SECONDS, file: "code/modules/vehicles/vehicle_actions.dm", line: 347));
         playsound(vehicle_ridden_target, Dm.resource("sound/machines/microwave/microwave-end.ogg"), 70);
         vehicle_ridden_target.SEND_SIGNAL(COMSIG_WHEELCHAIR_BELL_RANG, Dm.list(vehicle_ridden_target, owner));
         return dot;

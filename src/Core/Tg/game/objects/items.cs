@@ -1527,7 +1527,7 @@ public partial class obj_item : obj
             playsound(target, played_sound, volume, TRUE); // tg: code/game/objects/items.dm:1297
             // TIMER_COOLDOWN_START(src, COOLDOWN_TOOL_SOUND, 4 SECONDS) (__DEFINES/cooldowns.dm:77, it expands addtimer: inline,
             // rules 11.1 (f)) //based on our longest sound clip
-            LAZYSET(ref cooldowns, COOLDOWN_TOOL_SOUND, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_TOOL_SOUND), 4 * SECONDS, file: "code/game/objects/items.dm", line: 1298));
+            LAZYSET(ref dm_datum_cold.cooldowns, COOLDOWN_TOOL_SOUND, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_TOOL_SOUND), 4 * SECONDS, file: "code/game/objects/items.dm", line: 1298));
         }
     }
 

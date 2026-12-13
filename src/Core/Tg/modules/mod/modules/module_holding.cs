@@ -96,7 +96,7 @@ public partial class obj_item_mod_module_storage_holding : obj_item_mod_module_s
     // tg: code/modules/mod/modules/module_holding.dm:64
     public virtual void on_core_removed()
     {
-        QDEL_NULL(ref atom_storage);
+        QDEL_NULL(ref dm_atom_cold.atom_storage);
         storage_type = null;
         REMOVE_TRAIT(this, TRAIT_BLUESPACE_INTERFERENCE, TRAIT_GENERIC);
     }

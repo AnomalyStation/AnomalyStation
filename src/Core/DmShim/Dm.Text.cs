@@ -27,7 +27,14 @@ public static partial class Dm
     /// rendered by <see cref="str"/>, text macros (<c>\the</c>, <c>\a</c>, <c>\he</c>, <c>\proper</c>, ...) applied,
     /// <c>\[</c> kept literal.
     /// </summary>
-    public static string text(string template, params object[] args) => DmTextRender.Template(template, args);
+    public static string text(string template, params object[] args)
+        => args is { Length: 0 } && template != null && ReferenceEquals(string.IsInterned(template), template)
+            ? s_literalTexts.GetOrAdd(template, static t => DmTextRender.Template(t, []))
+            : DmTextRender.Template(template, args);
+
+    // A literal template without arguments renders the same every time (a type's name such as "\proper space", set by its
+    // constructor on each instance): one copy per literal. Only interned (literal) templates, so the cache stays bounded.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> s_literalTexts = new(StringComparer.Ordinal);
 
     /// <summary>DM <c>length(E)</c> (BYOND ref <c>/proc/length</c>): text length in UTF-16 code units (DV4), list length, 0 for null and every other value.</summary>
     public static float length(object E) => E switch

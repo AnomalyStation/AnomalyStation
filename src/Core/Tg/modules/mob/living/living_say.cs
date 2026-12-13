@@ -637,14 +637,14 @@ public partial class mob_living : mob
         SET_PLANE_EXPLICIT(say_popup, ABOVE_GAME_PLANE, this);
         say_popup.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA;
         Waiting.DetachSync(() => flick_overlay_global(say_popup, speech_bubble_recipients, 3 * SECONDS));
-        LAZYADD(ref update_on_z, say_popup);
+        LAZYADD(ref dm_atom_cold.update_on_z, say_popup);
         _addtimer(Dm.@new<datum_callback>(this, nameof(clear_saypopup), say_popup), 3.5f * SECONDS, file: "code/modules/mob/living/living_say.dm", line: 478);
     }
 
     // tg: code/modules/mob/living/living_say.dm:491
     public virtual void clear_saypopup(image say_popup = null)
     {
-        LAZYREMOVE(ref update_on_z, say_popup);
+        LAZYREMOVE(ref dm_atom_cold.update_on_z, say_popup);
     }
 
     /**

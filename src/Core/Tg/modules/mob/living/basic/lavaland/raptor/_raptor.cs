@@ -498,7 +498,7 @@ public partial class mob_living_basic_raptor : mob_living_basic
             DmList friends = (ai_controller as datum_ai_controller)?.blackboard[BB_FRIENDS_LIST] as DmList;
             if (friends != null)
                 friends = friends.Copy();
-            QDEL_NULL(ref ai_controller);
+            QDEL_NULL(ref dm_atom_cold.ai_controller);
             ai_controller = Dm.@new<datum_ai_controller_basic_controller_baby_raptor>(this);
             foreach (object old_friend in Dm.each(friends))
                 (ai_controller as datum_ai_controller).insert_blackboard_key_lazylist(BB_FRIENDS_LIST, old_friend);
@@ -516,7 +516,7 @@ public partial class mob_living_basic_raptor : mob_living_basic
                 DmList friends = (ai_controller as datum_ai_controller)?.blackboard[BB_FRIENDS_LIST] as DmList;
                 if (friends != null)
                     friends = friends.Copy();
-                QDEL_NULL(ref ai_controller);
+                QDEL_NULL(ref dm_atom_cold.ai_controller);
                 ai_controller = Dm.@new(color.ai_controller, this);
                 foreach (object old_friend in Dm.each(friends))
                     (ai_controller as datum_ai_controller).insert_blackboard_key_lazylist(BB_FRIENDS_LIST, old_friend);

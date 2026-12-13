@@ -81,7 +81,7 @@ public partial class obj_item_book_bible : obj_item_book
             GLOB.bible_icon_state = "shot"; // New symbol of your religion if you hadn't picked one
         if (atom_storage != null)
             await atom_storage.remove_all(get_turf(this));
-        QDEL_NULL(ref atom_storage);
+        QDEL_NULL(ref dm_atom_cold.atom_storage);
     }
 
     // tg: code/modules/library/bibles.dm:109

@@ -45,15 +45,15 @@ public partial class turf_open : turf
     // tg: code/game/turfs/open/_open.dm:14
     public object damaged_dmi;
     // tg: code/game/turfs/open/_open.dm:15
-    public float broken = FALSE;
+    public float broken { get => _turf_open_cold is { } c ? c.broken : FALSE; set { if (_turf_open_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_turf_open_cold.broken = value; } }
     /// Are broken overlays smoothed? if they are we have to change a little bit about how we render them
     // tg: code/game/turfs/open/_open.dm:17
-    public float smooth_broken = FALSE;
+    public float smooth_broken { get => _turf_open_cold is { } c ? c.smooth_broken : FALSE; set { if (_turf_open_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_turf_open_cold.smooth_broken = value; } }
     // tg: code/game/turfs/open/_open.dm:18
-    public float burnt = FALSE;
+    public float burnt { get => _turf_open_cold is { } c ? c.burnt : FALSE; set { if (_turf_open_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_turf_open_cold.burnt = value; } }
     /// Are burnt overlays smoothed? if they are we have to change a little bit about how we render them
     // tg: code/game/turfs/open/_open.dm:20
-    public float smooth_burnt = FALSE;
+    public float smooth_burnt { get => _turf_open_cold is { } c ? c.smooth_burnt : FALSE; set { if (_turf_open_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_turf_open_cold.smooth_burnt = value; } }
 
     /// Custom destination for mirages
     // tg: code/game/turfs/open/_open.dm:23
@@ -67,7 +67,7 @@ public partial class turf_open : turf
 
     /// If TRUE, humans walking in and out of this turf will leave behind footprints, applied as a generic overlay
     // tg: code/game/turfs/open/_open.dm:30
-    public float leave_footprints = FALSE;
+    public float leave_footprints { get => _turf_open_cold is { } c ? c.leave_footprints : FALSE; set { if (_turf_open_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_turf_open_cold.leave_footprints = value; } }
     /// Lazylist of all shoe types that have walked over this turf
     // tg: code/game/turfs/open/_open.dm:32  VAR_PRIVATE/list/footprint_shoe_types
     [DmPrivate]
@@ -87,7 +87,7 @@ public partial class turf_open : turf
 
     // DEVIATION(DV1430): which of the broken or burnt states shows, 1-based and wrapping over the turf's list, as the map
     // editor's wear tool sets it on the helpers; 0 is tg's random pick
-    public float damage_pick = 0;
+    public float damage_pick { get => _turf_open_cold is { } c ? c.damage_pick : 0; set { if (_turf_open_cold != null || !EqualityComparer<float>.Default.Equals(value, 0)) dm_turf_open_cold.damage_pick = value; } }
 
     private object DamageState(DmList states) => damage_pick >= 1 && states.len > 0 ? states[(int)(damage_pick - 1) % (int)states.len + 1] : pick(states);
 

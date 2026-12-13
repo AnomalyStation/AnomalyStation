@@ -13,6 +13,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - Holding V shows a lost limb as a faint area in its zone's colour with a dashed outline, its tag reading "MISSING".
 - Xenomorph queens, praetorians and standing hunters are hit by body part (head, chest, arms, legs); holding V shows their zones. Other xenomorphs are still hit as a whole.
 
+### Changed
+
+- On MetaStation Tall the client uses about 300 MB and the server about 800 MB less memory.
+
 ### Fixed
 
 - Bitrunning domains set on Lavaland or the Ice Moon keep their planet's air under the open sky instead of venting it to space.

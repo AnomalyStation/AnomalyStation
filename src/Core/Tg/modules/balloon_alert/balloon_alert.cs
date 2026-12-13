@@ -93,6 +93,6 @@ public partial class atom : datum
     // tg: code/modules/balloon_alert/balloon_alert.dm:105
     public virtual void forget_balloon_alert(image balloon_alert = null)
     {
-        LAZYREMOVE(ref update_on_z, balloon_alert);
+        LAZYREMOVE(ref dm_atom_cold.update_on_z, balloon_alert);
     }
 }

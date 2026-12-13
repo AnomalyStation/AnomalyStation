@@ -55,7 +55,7 @@ public partial class datum_merger : datum
         UnregisterSignal(thing, COMSIG_QDELETING);
         if (thing.mergers == null)
             return;
-        Dm.remove(ref thing.mergers, id);
+        Dm.remove(ref thing.dm_atom_cold.mergers, id);
         if (Dm.truthy(clean) && !Dm.truthy(Dm.length(thing.mergers)))
             thing.mergers = null;
         Dm.remove(ref members, thing);

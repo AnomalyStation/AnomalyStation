@@ -793,7 +793,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
     // TIMER_COOLDOWN_START(src, index, time) (__DEFINES/cooldowns.dm:77, it expands addtimer)
     internal void timer_cooldown_start(object cd_index, object cd_time)
     {
-        LAZYSET(ref cooldowns, cd_index, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, cd_index), Dm.num(cd_time), TIMER_STOPPABLE, file: "code/modules/vehicles/mecha/_mecha.dm", line: 744));
+        LAZYSET(ref dm_datum_cold.cooldowns, cd_index, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, cd_index), Dm.num(cd_time), TIMER_STOPPABLE, file: "code/modules/vehicles/mecha/_mecha.dm", line: 744));
     }
 
     // tg: code/modules/vehicles/mecha/_mecha.dm:746

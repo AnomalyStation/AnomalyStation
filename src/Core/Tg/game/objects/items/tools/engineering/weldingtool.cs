@@ -155,9 +155,9 @@ public partial class obj_item_weldingtool : obj_item
         object dot = null;
         object sparks = mutable_appearance(Dm.resource("icons/effects/welding_effect.dmi"), "welding_sparks", GASFIRE_LAYER, this, ABOVE_LIGHTING_PLANE);
         target.add_overlay(sparks);
-        LAZYADD(ref target.update_overlays_on_z, sparks);
+        LAZYADD(ref target.dm_atom_cold.update_overlays_on_z, sparks);
         dot = await base.use_tool(target, user, delay, amount, volume, extra_checks, timed_action_flags);
-        LAZYREMOVE(ref target.update_overlays_on_z, sparks);
+        LAZYREMOVE(ref target.dm_atom_cold.update_overlays_on_z, sparks);
         target.cut_overlay(sparks);
         return dot;
     }

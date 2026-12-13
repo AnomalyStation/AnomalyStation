@@ -9,12 +9,6 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// tg: code/datums/datum.dm:18 (the vars the hand-written class does not declare)
-public partial class datum
-{
-    public DmList tgui_shared_states; // tg: code/modules/tgui/external.dm:146
-}
-
 // tg: code/__DEFINES/tgs.dm:196
 [DmPath("/datum/tgs_revision_information"), DmGeneratedOnly]
 public partial class datum_tgs_revision_information : datum

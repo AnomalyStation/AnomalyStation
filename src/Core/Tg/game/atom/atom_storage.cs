@@ -17,7 +17,7 @@ public partial class atom : datum
 {
     /// the datum handler for our contents - see create_storage() for creation method
     // tg: code/game/atom/atom_storage.dm:3
-    public datum_storage atom_storage;
+    public datum_storage atom_storage { get => _atom_cold is { } c ? c.atom_storage : default; set { if (_atom_cold != null || !EqualityComparer<datum_storage>.Default.Equals(value, default)) dm_atom_cold.atom_storage = value; } }
 }
 
 // tg: code/game/atom/atom_storage.dm:6
@@ -29,7 +29,7 @@ public partial class atom : datum
     {
         storage_type ??= typeof(datum_storage);
         if (Dm.truthy(atom_storage))
-            QDEL_NULL(ref atom_storage);
+            QDEL_NULL(ref dm_atom_cold.atom_storage);
 
         atom_storage = await Dm.new_async(storage_type, this, max_slots, max_specific_storage, max_total_storage, rustle_sound, remove_rustle_sound) as datum_storage;
 
@@ -48,7 +48,7 @@ public partial class atom : datum
     public virtual async DmTask<object> clone_storage(datum_storage cloning = null)
     {
         if (Dm.truthy(atom_storage))
-            QDEL_NULL(ref atom_storage);
+            QDEL_NULL(ref dm_atom_cold.atom_storage);
 
         atom_storage = await Dm.new_async(cloning.type, this, cloning.max_slots, cloning.max_specific_storage, cloning.max_total_storage) as datum_storage;
 

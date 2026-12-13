@@ -50,6 +50,10 @@ public static partial class Dm
     public static DmResource resource(string path)
     {
         if (string.IsNullOrEmpty(path)) throw new DmRuntimeException("resource(): empty path");
-        return new DmResource(path);
+        // One instance per path, as BYOND keeps one cache entry per file: a type's constructor makes its icon for every instance.
+        // shortcut: never evicted; the paths are the game's files plus the few an admin types in, upgrade if that ever grows.
+        return s_resources.GetOrAdd(path, static p => new DmResource(p));
     }
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, DmResource> s_resources = new(StringComparer.Ordinal);
 }

@@ -93,7 +93,7 @@ public partial class obj_item_circuit_component_reagent_injector : obj_item_circ
         {
             if (Dm.truthy(((datum_reagents)shell_item.reagents).total_volume))
                 await ((datum_reagents)shell_item.reagents).trans_to(this, ((datum_reagents)shell_item.reagents).total_volume);
-            QDEL_NULL(ref shell_item.reagents);
+            QDEL_NULL(ref shell_item.dm_atom_cold.reagents);
         }
         shell_item = null;
     }

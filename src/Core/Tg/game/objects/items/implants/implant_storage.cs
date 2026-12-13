@@ -37,7 +37,7 @@ public partial class obj_item_implant_storage : obj_item_implant
         await atom_storage.remove_all();
         implantee.visible_message(span_warning(I18n.T("A bluespace pocket opens around [] as it exits [], spewing out its contents and rupturing the surrounding tissue!", this, implantee)));
         await implantee.apply_damage(20, BRUTE, BODY_ZONE_CHEST);
-        QDEL_NULL(ref atom_storage);
+        QDEL_NULL(ref dm_atom_cold.atom_storage);
         return await base.removed(source, silent, special);
     }
 

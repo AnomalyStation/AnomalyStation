@@ -616,7 +616,7 @@ public partial class datum_timedevent : datum
             throw Dm.CRASH(Dm.text("Invalid timer state: Timer created that would require a backtrack to run (addtimer would never let this happen): []", SStimer.get_timer_debug_string(this)), "code/controllers/subsystem/timer.dm", 418);
 
         if (!Dm.eq(callBack.@object, GLOBAL_PROC) && !QDESTROYING(callBack.@object))
-            LAZYADD(ref ((datum)callBack.@object)._active_timers, this);
+            LAZYADD(ref ((datum)callBack.@object).dm_datum_cold._active_timers, this);
 
         bucketJoin();
     }
@@ -631,8 +631,8 @@ public partial class datum_timedevent : datum
 
         if (Dm.truthy(callBack) && Dm.truthy(callBack.@object) && !Dm.eq(callBack.@object, GLOBAL_PROC) && Dm.truthy(((datum)callBack.@object)._active_timers))
         {
-            Dm.remove(ref ((datum)callBack.@object)._active_timers, this);
-            UNSETEMPTY(ref ((datum)callBack.@object)._active_timers);
+            Dm.remove(ref ((datum)callBack.@object).dm_datum_cold._active_timers, this);
+            UNSETEMPTY(ref ((datum)callBack.@object).dm_datum_cold._active_timers);
         }
 
         callBack = null;

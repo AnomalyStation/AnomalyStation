@@ -145,7 +145,7 @@ public sealed class ModelDirRules
         => Dm.truthy(a._listen_lookup?[signal]) || Overridden(a.GetType(), proc);
 
     private static bool Overridden(Type type, string name)
-        => type.GetMethods().Where(m => m.Name == name).Any(m => m.DeclaringType != m.GetBaseDefinition().DeclaringType);
+        => type.GetMember(name, System.Reflection.MemberTypes.Method, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Static).Cast<System.Reflection.MethodInfo>().Any(m => m.DeclaringType != m.GetBaseDefinition().DeclaringType);
 
     private static float AwayFromWall(atom a)
     {

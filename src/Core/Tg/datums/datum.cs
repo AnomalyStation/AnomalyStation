@@ -29,16 +29,16 @@ public partial class datum
       * a hard del by the GC subsystme, or to be autocollected (if it has no references)
       */
     // tg: code/datums/datum.dm:18
-    public object gc_destroyed;
+    public object gc_destroyed { get => _datum_cold is { } c ? c.gc_destroyed : default; set { if (_datum_cold != null || !EqualityComparer<object>.Default.Equals(value, default)) dm_datum_cold.gc_destroyed = value; } }
 
     /// Open uis owned by this datum
     /// Lazy, since this case is semi rare
     // tg: code/datums/datum.dm:22
-    public DmList open_uis;
+    public DmList open_uis { get => _datum_cold is { } c ? c.open_uis : default; set { if (_datum_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_datum_cold.open_uis = value; } }
 
     /// Active timers with this datum as the target
     // tg: code/datums/datum.dm:25
-    public DmList _active_timers;
+    public DmList _active_timers { get => _datum_cold is { } c ? c._active_timers : default; set { if (_datum_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_datum_cold._active_timers = value; } }
     /// Status traits attached to this datum. associative list of the form: list(trait name (string) = list(source1, source2, source3,...))
     // tg: code/datums/datum.dm:27
     public DmList _status_traits;
@@ -67,7 +67,7 @@ public partial class datum
 
     /// A weak reference to another datum
     // tg: code/datums/datum.dm:48
-    public datum_weakref weak_reference;
+    public datum_weakref weak_reference { get => _datum_cold is { } c ? c.weak_reference : default; set { if (_datum_cold != null || !EqualityComparer<datum_weakref>.Default.Equals(value, default)) dm_datum_cold.weak_reference = value; } }
 
     /*
     * Lazy associative list of currently active cooldowns.
@@ -76,28 +76,28 @@ public partial class datum
     * add_timer() returns the truthy value of -1 when not stoppable, and else a truthy numeric index
     */
     // tg: code/datums/datum.dm:56
-    public DmList cooldowns;
+    public DmList cooldowns { get => _datum_cold is { } c ? c.cooldowns : default; set { if (_datum_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_datum_cold.cooldowns = value; } }
 
     /// List for handling persistent filters.
     // tg: code/datums/datum.dm:59
-    public DmList filter_data;
+    public DmList filter_data { get => _datum_cold is { } c ? c.filter_data : default; set { if (_datum_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_datum_cold.filter_data = value; } }
     /// An accursed beast of a list that contains our filters. Why? Because var/list/filters on atoms/images isn't actually a list
     /// but a snowflaked skinwalker pretending to be one, which doesn't support half the list procs/operations and the other half behaves weirdly
     /// so we cut down on filter creation and appearance update costs by editing *this* list, and then assigning ours to it
     // tg: code/datums/datum.dm:63
-    public DmList filter_cache;
+    public DmList filter_cache { get => _datum_cold is { } c ? c.filter_cache : default; set { if (_datum_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_datum_cold.filter_cache = value; } }
 
     // tg: #ifdef REFERENCE_TRACKING ... #endif not translated (inactive in production)
 
     // If we have called dump_harddel_info already. Used to avoid duped calls (since we call it immediately in some cases on failure to process)
     // Create and destroy is weird and I wanna cover my bases
     // tg: code/datums/datum.dm:80
-    public float harddel_deets_dumped = FALSE;
+    public float harddel_deets_dumped { get => _datum_cold is { } c ? c.harddel_deets_dumped : FALSE; set { if (_datum_cold != null || !EqualityComparer<float>.Default.Equals(value, FALSE)) dm_datum_cold.harddel_deets_dumped = value; } }
 
     // tg: #ifdef DATUMVAR_DEBUGGING_MODE ... #endif not translated (inactive in production)
     ///The layout pref we take from the player looking at this datum's UI to know what layout to give.
     // tg: code/datums/datum.dm:86
-    public Type layout_prefs_used = typeof(datum_preference_choiced_tgui_layout);
+    public Type layout_prefs_used { get => _datum_cold is { } c ? c.layout_prefs_used : typeof(datum_preference_choiced_tgui_layout); set { if (_datum_cold != null || !EqualityComparer<Type>.Default.Equals(value, typeof(datum_preference_choiced_tgui_layout))) dm_datum_cold.layout_prefs_used = value; } }
 
     /**
      * Parent types.
@@ -299,8 +299,8 @@ public partial class datum
         update ??= TRUE;
         if (!(isatom(this) || isimage(this))) throw Dm.CRASH(assertion_message("code/datums/datum.dm", 335, "isatom(src) || isimage(src)"), "code/datums/datum.dm", 335);
         var atom_cast = (atom)this; // filters only work with images or atoms.
-        LAZYINITLIST(ref filter_data);
-        LAZYINITLIST(ref filter_cache);
+        LAZYINITLIST(ref dm_datum_cold.filter_data);
+        LAZYINITLIST(ref dm_datum_cold.filter_cache);
         DmList copied_parameters = @params.Copy();
         copied_parameters["name"] = name;
         copied_parameters["priority"] = priority;
@@ -309,8 +309,8 @@ public partial class datum
             var filter_info = filter_data[index] as DmList;
             if (!Dm.eq(filter_info["name"], name))
                 continue;
-            Dm.remove(ref filter_data, Dm.list(filter_info));
-            Dm.remove(ref filter_cache, filter_cache[index]);
+            Dm.remove(ref dm_datum_cold.filter_data, Dm.list(filter_info));
+            Dm.remove(ref dm_datum_cold.filter_cache, filter_cache[index]);
             break;
         }
 
@@ -379,7 +379,7 @@ public partial class datum
     {
         if (!(isatom(this) || isimage(this))) throw Dm.CRASH(assertion_message("code/datums/datum.dm", 375, "isatom(src) || isimage(src)"), "code/datums/datum.dm", 375);
         var atom_cast = (atom)this; // filters only work with images or atoms.
-        LAZYINITLIST(ref filter_cache); // DEVIATION: tg runtimes on the Cut below when filter_data was set whole and no cache exists yet (null.Cut()); the port makes the list
+        LAZYINITLIST(ref dm_datum_cold.filter_cache); // DEVIATION: tg runtimes on the Cut below when filter_data was set whole and no cache exists yet (null.Cut()); the port makes the list
         if (Dm.truthy(start_index))
             filter_cache.Cut(Dm.num(start_index));
         else
@@ -399,11 +399,11 @@ public partial class datum
                 Dm.remove(ref current, filter_info["name"]); // We're trapped in the belly of this horrible machine
                 atom_cast.filters = current;
             }
-            Dm.append(ref filter_cache, Dm.filter(Dm.arglist(arguments))); // And the machine is bleeding to death
+            Dm.append(ref dm_datum_cold.filter_cache, Dm.filter(Dm.arglist(arguments))); // And the machine is bleeding to death
         }
 
         atom_cast.filters = filter_cache;
-        UNSETEMPTY(ref filter_data);
+        UNSETEMPTY(ref dm_datum_cold.filter_data);
     }
 }
 

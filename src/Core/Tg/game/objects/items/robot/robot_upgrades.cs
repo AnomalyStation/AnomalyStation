@@ -382,7 +382,7 @@ public partial class obj_item_borg_upgrade_selfrepair : obj_item_borg_upgrade
             if (!Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_BORG_SELF_REPAIR))) // TIMER_COOLDOWN_FINISHED
             {
                 // TIMER_COOLDOWN_START(src, COOLDOWN_BORG_SELF_REPAIR, 200 SECONDS) (inline, rules 11.1 (f))
-                LAZYSET(ref cooldowns, COOLDOWN_BORG_SELF_REPAIR, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_BORG_SELF_REPAIR), 200 * SECONDS, file: "code/game/objects/items/robot/robot_upgrades.dm", line: 384));
+                LAZYSET(ref dm_datum_cold.cooldowns, COOLDOWN_BORG_SELF_REPAIR, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_BORG_SELF_REPAIR), 200 * SECONDS, file: "code/game/objects/items/robot/robot_upgrades.dm", line: 384));
                 string msgmode = "standby";
                 if (Dm.num(cyborg.health) < 0)
                     msgmode = "critical";

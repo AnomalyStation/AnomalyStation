@@ -48,7 +48,7 @@ public partial class obj_item_circuit_component_speech : obj_item_circuit_compon
             atom_movable shell = parent.shell;
             Waiting.NoSleep(shell.say(message.value, forced: Dm.text("circuit speech | []", parent.get_creator()), message_range: Dm.gt(quietmode.value, 0) ? WHISPER_RANGE : MESSAGE_RANGE));
             // TIMER_COOLDOWN_START (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
-            LAZYSET(ref shell.cooldowns, COOLDOWN_CIRCUIT_SPEECH, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), shell, COOLDOWN_CIRCUIT_SPEECH), speech_cooldown, file: "code/modules/wiremod/components/action/speech.dm", line: 38));
+            LAZYSET(ref shell.dm_datum_cold.cooldowns, COOLDOWN_CIRCUIT_SPEECH, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), shell, COOLDOWN_CIRCUIT_SPEECH), speech_cooldown, file: "code/modules/wiremod/components/action/speech.dm", line: 38));
         }
         return null;
     }

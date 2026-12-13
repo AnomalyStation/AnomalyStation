@@ -281,7 +281,7 @@ public partial class obj_machinery_computer_cargo_express : obj_machinery_comput
                         return dot;
 
                     // TIMER_COOLDOWN_START(src, COOLDOWN_EXPRESSPOD_CONSOLE, 10 SECONDS) (__DEFINES/cooldowns.dm:77, inline, rules 11.1 (f))
-                    LAZYSET(ref cooldowns, COOLDOWN_EXPRESSPOD_CONSOLE, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_EXPRESSPOD_CONSOLE), 10 * SECONDS, file: "code/modules/cargo/expressconsole.dm", line: 195));
+                    LAZYSET(ref dm_datum_cold.cooldowns, COOLDOWN_EXPRESSPOD_CONSOLE, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_EXPRESSPOD_CONSOLE), 10 * SECONDS, file: "code/modules/cargo/expressconsole.dm", line: 195));
                     order.generateRequisition(get_turf(this));
                     for (int i = 1; i <= MAX_EMAG_ROCKETS; i++)
                     {
@@ -313,7 +313,7 @@ public partial class obj_machinery_computer_cargo_express : obj_machinery_comput
                     return dot;
 
                 // TIMER_COOLDOWN_START(src, COOLDOWN_EXPRESSPOD_CONSOLE, 5 SECONDS) (__DEFINES/cooldowns.dm:77, inline, rules 11.1 (f))
-                LAZYSET(ref cooldowns, COOLDOWN_EXPRESSPOD_CONSOLE, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_EXPRESSPOD_CONSOLE), 5 * SECONDS, file: "code/modules/cargo/expressconsole.dm", line: 221));
+                LAZYSET(ref dm_datum_cold.cooldowns, COOLDOWN_EXPRESSPOD_CONSOLE, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_EXPRESSPOD_CONSOLE), 5 * SECONDS, file: "code/modules/cargo/expressconsole.dm", line: 221));
                 if (pack.special_pod != null)
                     Dm.@new<obj_effect_pod_landingzone>(landing_turf, pack.special_pod, order);
                 else

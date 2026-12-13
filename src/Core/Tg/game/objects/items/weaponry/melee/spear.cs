@@ -303,7 +303,7 @@ public partial class obj_item_wireprod : obj_item
 
         obj_item_spear spear = Dm.@new<obj_item_spear>(drop_location());
         datum_material rod_material = await get_master_material() as datum_material;
-        Dm.combine(ref spear.material_flags, MATERIAL_ADD_PREFIX);
+        Dm.combine(ref spear.dm_atom_cold.material_flags, MATERIAL_ADD_PREFIX);
         await spear.set_material_slot(typeof(datum_material_slot_handle_spear), await get_master_material());
         await spear.set_material_slot(typeof(datum_material_slot_weapon_head_speartip), shard_mat);
         await spear.set_custom_materials(Dm.list(Dm.kv(rod_material, custom_materials[rod_material]), Dm.kv(shard_mat, tool.custom_materials[shard_mat])));
@@ -558,7 +558,7 @@ public partial class datum_action_item_action_skybulge : datum_action_item_actio
         }
         playsound(owner, Dm.resource("sound/effects/footstep/heavy1.ogg"), 50, 1);
         // S_TIMER_COOLDOWN_START(target, COOLDOWN_SKYBULGE_JUMP, jump_cooldown_time) (__DEFINES/cooldowns.dm:94, it expands addtimer: inline, rules 11.1 (f))
-        LAZYSET(ref target.cooldowns, COOLDOWN_SKYBULGE_JUMP, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), target, COOLDOWN_SKYBULGE_JUMP), jump_cooldown_time, TIMER_STOPPABLE, file: "code/game/objects/items/weaponry/melee/spear.dm", line: 593));
+        LAZYSET(ref target.dm_datum_cold.cooldowns, COOLDOWN_SKYBULGE_JUMP, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), target, COOLDOWN_SKYBULGE_JUMP), jump_cooldown_time, TIMER_STOPPABLE, file: "code/game/objects/items/weaponry/melee/spear.dm", line: 593));
         Dm.@new<obj_effect_temp_visual_telegraphing_exclamation_following>(get_turf(owner), 2.5f * SECONDS, owner);
 
         RegisterSignal(target, COMSIG_ITEM_ATTACK, nameof(on_attack_during_jump));

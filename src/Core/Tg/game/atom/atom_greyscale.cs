@@ -17,10 +17,10 @@ public partial class atom : datum
 {
     ///The config type to use for greyscaled sprites. Both this and greyscale_colors must be assigned to work.
     // tg: code/game/atom/atom_greyscale.dm:3
-    public object greyscale_config;
+    public object greyscale_config { get => _atom_cold is { } c ? c.greyscale_config : default; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, default)) dm_atom_cold.greyscale_config = value; } }
     ///A string of hex format colors to be used by greyscale sprites, ex: "#0054aa#badcff"
     // tg: code/game/atom/atom_greyscale.dm:5
-    public object greyscale_colors;
+    public object greyscale_colors { get => _atom_cold is { } c ? c.greyscale_colors : default; set { if (_atom_cold != null || !EqualityComparer<object>.Default.Equals(value, default)) dm_atom_cold.greyscale_colors = value; } }
 
     /// Handles updates to greyscale value updates.
     /// The colors argument can be either a list or the full color string.

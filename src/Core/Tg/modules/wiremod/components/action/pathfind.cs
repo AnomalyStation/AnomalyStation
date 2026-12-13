@@ -100,7 +100,7 @@ public partial class obj_item_circuit_component_pathfind : obj_item_circuit_comp
                 // Restart the cooldown since we don't need a new path ( TIMER_COOLDOWN_START might restart the timer by itself and i dont need to call TIMER_COOLDOWN_END, but better safe than sorry )
                 TIMER_COOLDOWN_END(parent, COOLDOWN_CIRCUIT_PATHFIND_SAME);
                 // TIMER_COOLDOWN_START (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
-                LAZYSET(ref cd_source.cooldowns, COOLDOWN_CIRCUIT_PATHFIND_SAME, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_PATHFIND_SAME), same_path_cooldown, file: "code/modules/wiremod/components/action/pathfind.dm", line: 90));
+                LAZYSET(ref cd_source.dm_datum_cold.cooldowns, COOLDOWN_CIRCUIT_PATHFIND_SAME, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_PATHFIND_SAME), same_path_cooldown, file: "code/modules/wiremod/components/action/pathfind.dm", line: 90));
             }
         }
         else // Either we're not going to the same place or the cooldown is over. Either way, we need a new path
@@ -126,12 +126,12 @@ public partial class obj_item_circuit_component_pathfind : obj_item_circuit_comp
             else
             {
                 // TIMER_COOLDOWN_START (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
-                LAZYSET(ref cd_source.cooldowns, COOLDOWN_CIRCUIT_PATHFIND_DIF, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_PATHFIND_DIF), different_path_cooldown, file: "code/modules/wiremod/components/action/pathfind.dm", line: 108));
+                LAZYSET(ref cd_source.dm_datum_cold.cooldowns, COOLDOWN_CIRCUIT_PATHFIND_DIF, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_PATHFIND_DIF), different_path_cooldown, file: "code/modules/wiremod/components/action/pathfind.dm", line: 108));
                 next_turf = get_turf(path[1]);
                 output.set_output(next_turf);
             }
             // TIMER_COOLDOWN_START (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
-            LAZYSET(ref cd_source.cooldowns, COOLDOWN_CIRCUIT_PATHFIND_SAME, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_PATHFIND_SAME), same_path_cooldown, file: "code/modules/wiremod/components/action/pathfind.dm", line: 111));
+            LAZYSET(ref cd_source.dm_datum_cold.cooldowns, COOLDOWN_CIRCUIT_PATHFIND_SAME, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), cd_source, COOLDOWN_CIRCUIT_PATHFIND_SAME), same_path_cooldown, file: "code/modules/wiremod/components/action/pathfind.dm", line: 111));
         }
     }
 }

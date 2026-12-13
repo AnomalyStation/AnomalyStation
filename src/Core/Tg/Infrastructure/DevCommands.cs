@@ -1205,7 +1205,7 @@ public static class DevCommands
         target.remove_from_all_data_huds();
         target.SetInvisibility(INVISIBILITY_OBSERVER, INVISIBILITY_SOURCE_INVISIMIN, INVISIBILITY_PRIORITY_ADMIN);
         target.alpha = InvisiminAlpha;
-        QDEL_NULL(ref target.orbiters);
+        QDEL_NULL(ref target.dm_atom_cold.orbiters);
         return Inv($"{Label(target)}: invisimin on (only ghosts and esp see you)");
     }
 

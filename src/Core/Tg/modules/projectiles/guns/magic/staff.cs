@@ -251,7 +251,7 @@ public partial class obj_item_gun_magic_staff_animate : obj_item_gun_magic_staff
     {
         await DmTask.CompletedTask;
         var living_staff = Dm.@new<mob_living_basic_mimic_copy_ranged>(drop_location(), this, owner);
-        QDEL_NULL(ref living_staff.ai_controller);
+        QDEL_NULL(ref living_staff.dm_atom_cold.ai_controller);
         living_staff.ai_controller = Dm.@new<datum_ai_controller_basic_controller_mimic_copy_gun_animator>(living_staff);
         return living_staff;
     }

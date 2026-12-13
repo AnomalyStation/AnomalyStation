@@ -364,7 +364,7 @@ public partial class mob_eye_imaginary_friend : mob_eye
         SET_PLANE_EXPLICIT(bubble, ABOVE_GAME_PLANE, this);
         bubble.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA;
         Waiting.DetachSync(() => flick_overlay_global(bubble, speech_bubble_recipients, 3 * SECONDS));
-        LAZYADD(ref update_on_z, bubble);
+        LAZYADD(ref dm_atom_cold.update_on_z, bubble);
         _addtimer(Dm.@new<datum_callback>(this, nameof(clear_saypopup), bubble), 3.5f * SECONDS, file: "code/datums/brain_damage/imaginary_friend.dm", line: 285);
 
         turf center_turf = get_turf(this);
@@ -391,7 +391,7 @@ public partial class mob_eye_imaginary_friend : mob_eye
     // tg: code/datums/brain_damage/imaginary_friend.dm:301
     public virtual void clear_saypopup(image say_popup = null)
     {
-        LAZYREMOVE(ref update_on_z, say_popup);
+        LAZYREMOVE(ref dm_atom_cold.update_on_z, say_popup);
     }
 
     // tg: code/datums/brain_damage/imaginary_friend.dm:304

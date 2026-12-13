@@ -62,7 +62,7 @@ public class LightTests
                     string raw = TgLightData.Lookup(parsed, rel, name);
                     if (raw == null) continue; // tg does not set it on this type: its root default, checked on the base
                     object expected = TgLightData.Resolve(raw);
-                    object actual = PortValue(lamp.GetType().GetField(name)?.GetValue(lamp));
+                    object actual = PortValue(lamp.GetType().GetField(name)?.GetValue(lamp) ?? lamp.GetType().GetProperty(name)?.GetValue(lamp)); // a rarely set var is a property (Builtin/ColdVars.cs)
                     bool same = expected is double e && actual is double a ? Math.Abs(e - a) < 1e-4 : Equals(expected, actual);
                     if (!same) wrong.Add($"/obj/machinery/light{rel} {name}: tg {expected} port {actual}");
                 }

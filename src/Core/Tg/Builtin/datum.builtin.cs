@@ -194,6 +194,14 @@ internal static class DmFieldHasher
                 // state (the snapshot's own hash is .NET's randomized HashCode, not stable across runs).
                 HashAppearance(appearance, ref hasher, visiting);
                 return;
+            case ColdVars cold:
+                // a class's rarely set vars (Builtin/ColdVars.cs) hash as the owner's own fields
+                foreach (FieldInfo field in cold.GetType().GetFields(InstanceFields))
+                {
+                    hasher.Add(field.Name);
+                    HashValue(field.GetValue(cold), ref hasher, visiting);
+                }
+                return;
             case IDmObject obj when obj.dm_id != 0:
                 // Every path of the port that removes a datum from the world registry (SSgarbage.Queue, HardDelete, the
                 // QDEL_HINT_IWILLGC branch of qdel) sets gc_destroyed first, so a referenced datum is deleted exactly

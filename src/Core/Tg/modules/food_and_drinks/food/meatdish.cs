@@ -236,7 +236,7 @@ public partial class obj_item_food_fishmeat : obj_item_food
     {
         await base.OnCreatedFromProcessing(user, work_tool, chosen_option, original_atom);
         name = I18n.T("[]", replacetext(fillet_name, "%NAME", original_atom.name));
-        Dm.mask(ref material_flags, Dm.bitnot(MATERIAL_ADD_PREFIX)); //don't double down on material prefixes
+        Dm.mask(ref dm_atom_cold.material_flags, Dm.bitnot(MATERIAL_ADD_PREFIX)); //don't double down on material prefixes
     }
 }
 

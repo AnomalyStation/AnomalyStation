@@ -216,7 +216,7 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
             return dot;
 
         // Stop all automated behavior.
-        QDEL_NULL(ref ai_controller);
+        QDEL_NULL(ref dm_atom_cold.ai_controller);
         return dot;
     }
 

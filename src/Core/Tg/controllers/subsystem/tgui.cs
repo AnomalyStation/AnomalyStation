@@ -409,7 +409,7 @@ public partial class datum_controller_subsystem_tgui : datum_controller_subsyste
             Dm.combine(ref ui.user.tgui_open_uis, ui);
         // LAZYOR(ui.src_object.open_uis, ui)
         ui.src_object.open_uis ??= Dm.list();
-        Dm.combine(ref ui.src_object.open_uis, ui);
+        Dm.combine(ref ui.src_object.dm_datum_cold.open_uis, ui);
         Dm.combine(ref all_uis, ui);
     }
 
@@ -436,7 +436,7 @@ public partial class datum_controller_subsystem_tgui : datum_controller_subsyste
             // LAZYREMOVE(ui.src_object.open_uis, ui)
             if (ui.src_object.open_uis != null)
             {
-                Dm.remove(ref ui.src_object.open_uis, ui);
+                Dm.remove(ref ui.src_object.dm_datum_cold.open_uis, ui);
                 if (ui.src_object.open_uis.Count == 0)
                     ui.src_object.open_uis = null;
             }

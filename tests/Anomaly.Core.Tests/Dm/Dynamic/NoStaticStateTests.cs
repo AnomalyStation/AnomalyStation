@@ -37,6 +37,9 @@ public class NoStaticStateTests
         (typeof(VerbPaths), "s_declared"),
         // DV723: whether an item type has an interface of its own for the use in hand, computed from the types alone
         (typeof(ClientSeam), "OwnInterfaces"),
+        // one immutable resource per file path and one rendered text per literal template: keyed by the code's own literals, no world state
+        (typeof(Dm), "s_resources"),
+        (typeof(Dm), "s_literalTexts"),
     };
 
     [Fact]

@@ -112,7 +112,7 @@ public partial class atom : datum
         animate(Dm.named("pixel_z", 64), Dm.named("alpha", 0), Dm.named("time", Dm.num(duration) * 0.15f), Dm.named("easing", SINE_EASING));
         // We use this list to update plane values on parent z change, which is why we need the timer too
         // I'm sorry :(
-        LAZYADD(ref update_on_z, exclamation);
+        LAZYADD(ref dm_atom_cold.update_on_z, exclamation);
         // Intentionally less time then the flick so we don't get weird shit
         _addtimer(Dm.@new<datum_callback>(this, nameof(forget_alert), exclamation), max(0.05f * SECONDS, Dm.num(duration) - 0.1f * SECONDS), TIMER_CLIENT_TIME, file: "code/game/objects/structures/crates_lockers/closets/cardboardbox.dm", line: 109);
     }
@@ -120,6 +120,6 @@ public partial class atom : datum
     // tg: code/game/objects/structures/crates_lockers/closets/cardboardbox.dm:111
     public virtual void forget_alert(atom_movable_flick_visual exclamation = null)
     {
-        LAZYREMOVE(ref update_on_z, exclamation);
+        LAZYREMOVE(ref dm_atom_cold.update_on_z, exclamation);
     }
 }

@@ -129,7 +129,7 @@ public partial class obj_item_assembly_signaler : obj_item_assembly
                     return dot;
                 }
                 // TIMER_COOLDOWN_START(src, COOLDOWN_SIGNALLER_SEND, cooldown_length) (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
-                LAZYSET(ref cooldowns, COOLDOWN_SIGNALLER_SEND, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_SIGNALLER_SEND), cooldown_length, file: "code/modules/assembly/signaler.dm", line: 104));
+                LAZYSET(ref dm_datum_cold.cooldowns, COOLDOWN_SIGNALLER_SEND, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_SIGNALLER_SEND), cooldown_length, file: "code/modules/assembly/signaler.dm", line: 104));
             }
             Waiting.Detach(signal()); // INVOKE_ASYNC
             balloon_alert(ui.user, I18n.T("signaled"));
@@ -189,7 +189,7 @@ public partial class obj_item_assembly_signaler : obj_item_assembly
             return dot;
         }
         // TIMER_COOLDOWN_START(src, COOLDOWN_SIGNALLER_SEND, 1 SECONDS) (inline, rules 11.1 (f))
-        LAZYSET(ref cooldowns, COOLDOWN_SIGNALLER_SEND, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_SIGNALLER_SEND), 1 * SECONDS, file: "code/modules/assembly/signaler.dm", line: 147));
+        LAZYSET(ref dm_datum_cold.cooldowns, COOLDOWN_SIGNALLER_SEND, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_SIGNALLER_SEND), 1 * SECONDS, file: "code/modules/assembly/signaler.dm", line: 147));
         Waiting.Detach(signal()); // INVOKE_ASYNC
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }

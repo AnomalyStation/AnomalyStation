@@ -12,19 +12,8 @@ namespace Anomaly.Core.Tg;
 // tg: code/controllers/subsystem/overlays.dm:142 (the vars the hand-written class does not declare)
 public partial class atom
 {
-    public DmList realized_overlays; // tg: code/controllers/subsystem/overlays.dm:142
-    public DmList realized_underlays; // tg: code/controllers/subsystem/overlays.dm:145
     public DmList atom_colours; // tg: code/game/atom/atom_color.dm:17
-    public DmList cached_color_filter; // tg: code/game/atom/atom_color.dm:19
     public Type armor_type = typeof(datum_armor_none); // tg: code/game/atom/atom_defense.dm:5
-    public datum_armor armor; // tg: code/game/atom/atom_defense.dm:6
-    public object article; // tg: code/game/atom/atom_examine.dm:3
-    public string examine_thats = "That's"; // tg: code/game/atom/atom_examine.dm:5
     public DmList invisibility_sources; // tg: code/game/atom/atom_invisibility.dm:6
     public float current_invisibility_priority = -1E+31f; // tg: code/game/atom/atom_invisibility.dm:7
-    public float material_flags = 0; // tg: code/game/atom/atom_materials.dm:6
-    public float material_modifier = 1; // tg: code/game/atom/atom_materials.dm:8
-    public DmList material_slots; // tg: code/game/atom/atom_materials.dm:10
-    public DmList mergers; // tg: code/game/atom/atom_merger.dm:3
-    public atom orbit_target; // tg: code/game/atom/atom_orbit.dm:3
 }

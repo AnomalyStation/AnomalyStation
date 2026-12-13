@@ -32,7 +32,7 @@ public partial class datum_controller_global_vars
 public partial class atom : datum
 {
     // tg: code/game/atom/alternate_appearance.dm:4
-    public DmList alternate_appearances;
+    public DmList alternate_appearances { get => _atom_cold is { } c ? c.alternate_appearances : default; set { if (_atom_cold != null || !EqualityComparer<DmList>.Default.Equals(value, default)) dm_atom_cold.alternate_appearances = value; } }
 }
 
 // tg: code/game/atom/alternate_appearance.dm:5
@@ -168,7 +168,7 @@ public partial class datum_atom_hud_alternate_appearance : datum_atom_hud
         object dot = base.add_atom_to_hud(A, __extra);
         if (Dm.truthy(dot))
         {
-            LAZYINITLIST(ref A.alternate_appearances);
+            LAZYINITLIST(ref A.dm_atom_cold.alternate_appearances);
             A.alternate_appearances[appearance_key] = this;
         }
         return dot;
@@ -179,7 +179,7 @@ public partial class datum_atom_hud_alternate_appearance : datum_atom_hud
     {
         object dot = base.remove_atom_from_hud(A);
         if (Dm.truthy(dot))
-            LAZYREMOVE(ref A.alternate_appearances, appearance_key);
+            LAZYREMOVE(ref A.dm_atom_cold.alternate_appearances, appearance_key);
         return dot;
     }
 
@@ -208,7 +208,7 @@ public partial class datum_atom_hud_alternate_appearance_basic : datum_atom_hud_
         transfer_overlays = Dm.bitand(options, AA_MATCH_TARGET_OVERLAYS);
         alt_image = I;
         target = (atom)I.loc;
-        LAZYADD(ref target.update_on_z, alt_image);
+        LAZYADD(ref target.dm_atom_cold.update_on_z, alt_image);
         if (Dm.truthy(transfer_overlays))
             I.copy_overlays(target);
 
@@ -230,7 +230,7 @@ public partial class datum_atom_hud_alternate_appearance_basic : datum_atom_hud_
     public override object Destroy(float? force = null)
     {
         object dot = base.Destroy(force);
-        LAZYREMOVE(ref target.update_on_z, alt_image);
+        LAZYREMOVE(ref target.dm_atom_cold.update_on_z, alt_image);
         alt_image = null;
         target = null;
         if (ghost_appearance != null)
@@ -254,7 +254,7 @@ public partial class datum_atom_hud_alternate_appearance_basic : datum_atom_hud_
     // tg: code/game/atom/alternate_appearance.dm:147
     public override object add_atom_to_hud(atom A = null, params object[] __extra)
     {
-        LAZYINITLIST(ref A.hud_list);
+        LAZYINITLIST(ref A.dm_atom_cold.hud_list);
         A.hud_list[appearance_key] = alt_image;
         return base.add_atom_to_hud(A, __extra);
     }
@@ -263,7 +263,7 @@ public partial class datum_atom_hud_alternate_appearance_basic : datum_atom_hud_
     public override object remove_atom_from_hud(atom A = null)
     {
         object dot = base.remove_atom_from_hud(A);
-        LAZYREMOVE(ref A.hud_list, appearance_key);
+        LAZYREMOVE(ref A.dm_atom_cold.hud_list, appearance_key);
         A.set_hud_image_inactive(appearance_key);
         if (Dm.truthy(dot) && !QDELETED(this))
             qdel(this);

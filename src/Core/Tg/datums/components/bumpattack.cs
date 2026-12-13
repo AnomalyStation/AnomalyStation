@@ -98,7 +98,7 @@ public partial class datum_component_bumpattack : datum_component
         if (!Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_BUMP_ATTACK))) // TIMER_COOLDOWN_FINISHED
         {
             // TIMER_COOLDOWN_START(src, COOLDOWN_BUMP_ATTACK, attack_cooldown) (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
-            LAZYSET(ref cooldowns, COOLDOWN_BUMP_ATTACK, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_BUMP_ATTACK), attack_cooldown, file: "code/datums/components/bumpattack.dm", line: 68));
+            LAZYSET(ref dm_datum_cold.cooldowns, COOLDOWN_BUMP_ATTACK, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_BUMP_ATTACK), attack_cooldown, file: "code/datums/components/bumpattack.dm", line: 68));
             Waiting.Detach(target.attackby(our_weapon, bumper));
             bumper.visible_message(span_danger(I18n.T("[] charges into [], attacking with []!", bumper, target, our_weapon)), span_danger(I18n.T("You charge into [], attacking with []!", target, our_weapon)), vision_distance: COMBAT_MESSAGE_RANGE);
         }
