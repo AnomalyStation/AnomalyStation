@@ -23,6 +23,34 @@ public partial class datum_storage_donut_box : datum_storage
     {
         await base.New(__extra);
         set_holdable(typeof(obj_item_food_donut));
+        quickdraw_on_click = true; // DEVIATION(DV1085)
+    }
+
+    // DV1084: the lid was opened by a panel shown to a player on the SS14 faithful preset, so the last panel shut closes it
+    private bool lid_opened_by_panel;
+
+    // DEVIATION(DV1084): for a player on the SS14 faithful preset the box's lid follows its panel: shown to someone, the lid is open; shown to no one, it is shut
+    public override async DmTask<object> show_contents(mob to_show = null)
+    {
+        object shown = await base.show_contents(to_show);
+        if (Dm.truthy(shown) && ClientSeam.Ss14Faithful(to_show) && parent is obj_item_storage_fancy_donut_box box)
+        {
+            lid_opened_by_panel = true;
+            box.set_lid(open: true);
+        }
+        return shown;
+    }
+
+    // DEVIATION(DV1084)
+    public override object hide_contents(mob to_hide = null)
+    {
+        object hidden = base.hide_contents(to_hide);
+        if (lid_opened_by_panel && !Dm.truthy(LAZYLEN(is_using)) && parent is obj_item_storage_fancy_donut_box box && !QDELETED(box))
+        {
+            lid_opened_by_panel = false;
+            box.set_lid(open: false);
+        }
+        return hidden;
     }
 }
 

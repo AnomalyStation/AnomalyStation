@@ -10,18 +10,13 @@ namespace Anomaly.Client.Hud;
 /// </summary>
 public static class ChatText
 {
-    private static Font _bold, _italic, _boldItalic;
     private static Font _mono, _monoBold, _monoItalic, _monoBoldItalic;
 
     private static void LoadFonts()
     {
-        if (_bold != null)
+        if (_mono != null)
             return;
-        Font font = ThemeDB.FallbackFont;
         var slant = new Transform2D(new Vector2(1, 0), new Vector2(0.2f, 1), Vector2.Zero);
-        _bold = new FontVariation { BaseFont = font, VariationEmbolden = 0.6f };
-        _italic = new FontVariation { BaseFont = font, VariationTransform = slant };
-        _boldItalic = new FontVariation { BaseFont = font, VariationEmbolden = 0.6f, VariationTransform = slant };
         // a browser's monospace (code, pre, tt): the system's, as the browser's is
         var mono = new SystemFont { FontNames = new[] { "Consolas", "Courier New", "DejaVu Sans Mono", "Liberation Mono", "monospace" } };
         _mono = mono;
@@ -68,7 +63,7 @@ public static class ChatText
             return (FamilyFont(style.Font, style.Bold, style.Italic), (int)MathF.Round(fontSize * style.Scale));
         Font face = style.Mono
             ? style.Bold && style.Italic ? _monoBoldItalic : style.Bold ? _monoBold : style.Italic ? _monoItalic : _mono
-            : style.Bold && style.Italic ? _boldItalic : style.Bold ? _bold : style.Italic ? _italic : null;
+            : style.Bold || style.Italic ? MenuStyle.Styled(style.Bold, style.Italic) : null;
         return (face, (int)MathF.Round(fontSize * style.Scale));
     }
 
@@ -94,7 +89,7 @@ public static class ChatText
         void Walk(string text, ChatStyle style)
         {
             (Font face, int size) = FontFor(style, fontSize);
-            face ??= ThemeDB.FallbackFont;
+            face ??= MenuStyle.BodyFont;
             foreach (string piece in SplitKeep(text))
             {
                 if (piece == "\n")
@@ -236,6 +231,7 @@ public static class ChatText
     /// <summary>The label's look: the font sizes, tg's line height and its base colour.</summary>
     public static void Style(RichTextLabel text, int fontSize)
     {
+        text.AddThemeFontOverride("normal_font", MenuStyle.BodyFont);
         foreach (string name in new[] { "normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size" })
             text.AddThemeFontSizeOverride(name, fontSize);
         text.AddThemeConstantOverride("line_separation", 3); // tg's line height 1.2

@@ -88,6 +88,62 @@ public class TabInventoryTests
         Assert.True(two.Chat.Top > tab.Chat.Top && two.Chat.Bottom == tab.Chat.Bottom, $"{two.Chat}");
     }
 
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void ChangingEquipmentVisibilityKeepsWornSlotsAndHeadsetAtReferenceSize(bool direct, bool hideEquipment)
+    {
+        var options = PlayOptions.Parse("options_version=11\nui_scale=100\nhud_bar_scale=100\n");
+        Assert.True(options.Sizes.Legacy);
+        options.Bindings.SlotKeysLive = !direct;
+        foreach (HudLayoutKind layout in Enum.GetValues<HudLayoutKind>())
+        {
+            options.Hud.Layout = layout;
+            options.Hud.DockEquipment = options.Hud.UpstreamEquipment = !hideEquipment;
+            HudMetrics metrics = options.HudMetricsAt(1920, 1080);
+            HandsLayout hands = LiveHud.Hands(metrics, true, false, tab: true);
+            Assert.Equal(!hideEquipment, LiveHud.BarCell(hands, 1).Width > 0f);
+            Assert.Equal(default, LiveHud.BeltCell(hands, 1));
+            Assert.Equal(48f, LiveHud.CellSide(hands));
+            LiveHudLayout vitals = LiveHud.Layout(metrics, human: true);
+            TabInventoryLayout tab = TabInventory.Layout(metrics, hands, vitals, TgDrawn(metrics, vitals, 1).Select(t => t.Rect).ToList());
+            Assert.True(tab.Shown);
+            Assert.Equal(1.5f, tab.CellUnit);
+            Assert.Equal(TabInventory.CellCount, tab.Cells.Length);
+            Assert.All(tab.Cells, cell => Assert.Equal((72f, 72f), (cell.Width, cell.Height)));
+            Assert.Equal(new HudRect(775, 265, 72, 72), tab.CellAt(TabInventory.CellOf(1u << 4))); // ears
+        }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void FreshInventoryUsesTheBaseCellEvenWhenTheFirstIconIsScaledOrBothGroupsAreHidden(bool direct)
+    {
+        var options = new PlayOptions();
+        options.Hud.Layout = HudLayoutKind.Upstream;
+        options.Bindings.SlotKeysLive = !direct;
+        options.Sizes.SetIconPercent("g0", 75);
+        var metrics = options.HudMetricsAt(1920, 1080);
+        var vitals = LiveHud.Layout(metrics, human: true);
+        var obstacles = TgDrawn(metrics, vitals, 1).Select(t => t.Rect).ToList();
+        HandsLayout shown = LiveHud.Hands(metrics, true, false, tab: true);
+        Assert.Equal(80f, LiveHud.CellSide(shown));
+        float firstIconWidth = LiveHud.BarCell(shown, 1).Width;
+        Assert.Equal(60f, firstIconWidth);
+        TabInventoryLayout reference = TabInventory.Layout(metrics, shown, vitals, obstacles);
+        Assert.True(reference.Shown);
+        Assert.True(reference.CellAt(TabInventory.CellOf(1u << 4)).Width > firstIconWidth);
+        options.Hud.UpstreamEquipment = false;
+        metrics = options.HudMetricsAt(1920, 1080);
+        HandsLayout hidden = LiveHud.Hands(metrics, true, false, tab: true);
+        Assert.Equal(default, LiveHud.BarCell(hidden, 1));
+        Assert.Equal(80f, LiveHud.CellSide(hidden));
+        Assert.Equal(reference.Cells, TabInventory.Layout(metrics, hidden, vitals, obstacles).Cells);
+    }
+
     [Fact]
     public void EachWornSlotHasItsCellAndThePocketsAndTheIdSlotStayBarCells()
     {

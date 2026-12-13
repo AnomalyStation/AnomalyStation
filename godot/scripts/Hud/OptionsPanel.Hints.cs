@@ -5,7 +5,7 @@ namespace Anomaly.Client.Hud;
 
 public partial class OptionsPanel
 {
-    // DV760: the hints beside the crosshair and over the hands, under the Interface tab's Hints heading
+    // DV760: hints beside the crosshair and over the hands, under HUD.
     private void AddHintRows(VBoxContainer ui, PlayOptions options)
     {
         var hintMode = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };

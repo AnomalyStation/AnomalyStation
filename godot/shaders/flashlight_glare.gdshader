@@ -14,6 +14,8 @@ uniform float toward_eye = 0.25; // metres: drawn this much nearer the eye, so t
 varying vec2 v_p;
 varying float v_facing;
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+
 void vertex() {
 	v_p = VERTEX.xy * 2.0; // -1 .. 1
 	vec3 origin = MODEL_MATRIX[3].xyz;
@@ -25,6 +27,9 @@ void vertex() {
 	float size = mix(lens_metres, dazzle_metres, v_facing);
 	vec3 world = origin + eye_dir * toward_eye + (INV_VIEW_MATRIX[0].xyz * VERTEX.x + INV_VIEW_MATRIX[1].xyz * VERTEX.y) * size;
 	VERTEX = (VIEW_MATRIX * vec4(world, 1.0)).xyz;
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 void fragment() {

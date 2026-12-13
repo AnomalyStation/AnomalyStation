@@ -27,10 +27,13 @@ public partial class GameScene
     /// <summary>DV792: the PDA's own action (tg's /datum/action/item_action/toggle_computer_light, datums/actions/items/toggles.dm).</summary>
     private const string PdaLightAction = "Toggle Flashlight";
 
-    // tg's click on the action button (action_button/Click: the server checks it is the player's and usable)
+    // tg's click on the action button (action_button/Click: the server checks it is the player's and usable); a client-made entry sends its own
+    // input, the combat toggle or the emote
     private void UseAction(long button)
     {
-        if (button != 0)
+        if (ClientActions.Is(button))
+            ClientActions.Use(button, _session);
+        else if (button != 0)
             _session?.Click(new ClickTarget(TargetKind.Screen, button, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None);
     }
 
@@ -56,8 +59,20 @@ public partial class GameScene
         // DV792: the PDA's light (tg's toggle_computer_light, "Toggle Flashlight") takes slot 1 of page 1 when it comes, only in the docked layout:
         // the upstream layout keeps its nine slots, filled in tg's order
         bool docked = _options.Hud.Layout == HudLayoutKind.Docked;
-        _actionSlots.Reserved = docked ? replica.Actions?.Buttons.FirstOrDefault(b => b.Name == PdaLightAction).Button ?? 0 : 0;
-        _actionSlots.Sync(ActionSlots.Drawable(replica.Actions, replica.Screen));
+        ActionSlots slots = _actionSlots;
+        if (!slots.Restored)
+            slots.Restore(docked ? _options.Hud.DockedClientActions : _options.Hud.UpstreamClientActions);
+        slots.Reserved = docked ? replica.Actions?.Buttons.FirstOrDefault(b => b.Name == PdaLightAction).Button ?? 0 : 0;
+        slots.Sync(ActionSlots.Drawable(replica.Actions, replica.Screen));
+        slots.PlaceDefaults();
+        if (slots.TakePlacesChanged())
+        {
+            if (docked)
+                _options.Hud.DockedClientActions = slots.Places;
+            else
+                _options.Hud.UpstreamClientActions = slots.Places;
+            SaveOptions();
+        }
         _hudLayer.Actions = replica.Actions;
         _hudLayer.ActionSlots = _actionSlots;
     }
@@ -69,6 +84,7 @@ public partial class GameScene
             return;
         Vector2 size = GetViewport().GetVisibleRect().Size;
         _actionsView.AllSlots = _options.Hud.ActionRow; // DV795
+        (_actionsView.CombatOn, _actionsView.CombatPicture) = (_hudLayer.CombatOn, _hudLayer.CombatArt());
         // DV792: the page control at the row's end
         _actionsView.Pager = _hudLayer.ActionPager;
         (_actionsView.EmptySlotArt, _actionsView.PagerUp, _actionsView.PagerDown) = _hudLayer.ActionRowArt;

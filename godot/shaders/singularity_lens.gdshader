@@ -15,11 +15,16 @@ uniform float halo_strength = 0.0;
 
 varying vec2 centre_screen;
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+
 void vertex() {
 	// a billboard: the quad faces the camera, at the node's place
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
 	vec4 c = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0);
 	centre_screen = (c.xy / c.w) * 0.5 + 0.5;
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 void fragment() {

@@ -8,6 +8,171 @@ namespace Anomaly.Server.Tests.Client.Play;
 /// <summary>DV809: the compact container view (<see cref="CompactContainer"/>, <see cref="StorageColumn.Compact"/>) and its option.</summary>
 public class CompactContainerTests
 {
+    private static StoragesModel Hands(params long[] items)
+    {
+        var model = new StoragesModel();
+        var held = items.Select((id, i) => StorageColumnTests.Storage(id, StoragePlace.Hand, "kit", 7, 1, 14,
+            new[] { StorageColumnTests.Item(id + 1) }, hand: (byte)(i + 1))).ToArray();
+        model.Apply(new StoragesMessage { Storages = held }, 0, 0, 0);
+        return model;
+    }
+
+    [Fact]
+    public void OnlySs14FaithfulWithUseInHandOnTracksHeldWindows()
+    {
+        var options = new PlayOptions();
+        foreach (var preset in new[] { ControlPreset.Ss14, ControlPreset.Default, ControlPreset.ClassicTg })
+        {
+            options.LoadControlPreset(preset);
+            options.UseInHandOnSelf = true;
+            Assert.Equal(preset == ControlPreset.Ss14, HeldStorageView.Enabled(options, true));
+            Assert.False(HeldStorageView.Enabled(options, false));
+            options.UseInHandOnSelf = false;
+            Assert.False(HeldStorageView.Enabled(options, true));
+        }
+        var view = new HeldStorageView();
+        Assert.Equal(new StorageWindowChange(Open: 10, Close: 80), view.Update(Hands(10), 10, false, false, 0, 10, 80, 0));
+        Assert.Equal(default, view.Update(Hands(10), 10, false, false, 0, 10, 80, 1)); // already sent
+        Assert.Equal(default, view.Update(Hands(10), 10, true, false, 0, 0, 81, 2)); // world window
+    }
+
+    [Theory]
+    [InlineData(true, 0)]
+    [InlineData(false, 10)]
+    [InlineData(true, 20)]
+    public void APreviouslyOpenViewIsNeverOwnedByTheHeldKey(bool inventory, long compact)
+    {
+        var model = Hands(10, 20);
+        var view = new HeldStorageView();
+        Assert.False(view.TryUse(model, 10, false, inventory, compact, 0, out _));
+        Assert.Equal(default, view.Update(model, 10, true, inventory, compact, 10, 80, 0.1));
+        Assert.Equal(0, view.Owned);
+        Assert.False(view.TryUse(model, 10, false, inventory, compact, 1, out _));
+        Assert.Equal(default, view.Update(model, 10, true, inventory, compact, 10, 81, 1.1));
+        Assert.Equal(new StorageWindowChange(Close: 81), view.Update(model, 10, true, false, 0, 10, 81, 2));
+    }
+
+    [Fact]
+    public void LateAnswersCannotReopenTheFirstHandOrTakeOverTheSecond()
+    {
+        var model = Hands(10, 20);
+        var view = new HeldStorageView();
+        Assert.False(view.TryUse(model, 10, false, false, 0, 0, out _));
+        Assert.False(view.TryUse(model, 20, false, false, 0, 0.1, out _));
+        Assert.Equal(new StorageWindowChange(Close: 80), view.Update(model, 20, true, false, 0, 10, 80, 0.2));
+        Assert.Equal(new StorageWindowChange(Open: 20), view.Update(model, 20, true, false, 0, 20, 81, 0.3));
+        Assert.Equal(default, view.Update(model, 20, true, false, 20, 20, 82, 0.4)); // new button after refresh
+        Assert.True(view.TryUse(model, 20, false, false, 20, 1, out var close));
+        Assert.Equal(new StorageWindowChange(Dismiss: 20, Close: 82), close);
+        Assert.Equal(default, view.Update(model, 20, true, false, 0, 20, 82, 1.1));
+        Assert.False(view.TryUse(model, 10, false, false, 0, 2, out _));
+        view.CancelRequest();
+        Assert.Equal(new StorageWindowChange(Close: 83), view.Update(model, 10, true, false, 0, 10, 83, 2.1));
+        Assert.False(view.TryUse(model, 20, false, false, 0, 3, out _));
+        Assert.Equal(new StorageWindowChange(Close: 84), view.Update(model, 20, true, false, 0, 20, 84, 3 + InventoryRules.ActedOnSeconds));
+    }
+
+    [Fact]
+    public void EarlyRepeatCancelsThePanelAndARealReplacementKeepsItsOwnCloseButton()
+    {
+        var model = Hands(10, 20);
+        var view = new HeldStorageView();
+        Assert.False(view.TryUse(model, 10, false, false, 0, 0, out _));
+        Assert.False(view.TryUse(model, 10, false, false, 0, 0.1, out _));
+        Assert.Equal(new StorageWindowChange(Close: 80), view.Update(model, 10, true, false, 0, 10, 80, 0.2));
+        Assert.Equal(new StorageWindowChange(Close: 81), view.Update(model, 10, true, false, 0, 10, 81, 0.3));
+        Assert.False(view.TryUse(model, 10, true, false, 0, 1, out _));
+        Assert.Equal(new StorageWindowChange(Open: 10), view.Update(model, 10, true, false, 0, 10, 82, 1.1));
+        Assert.False(view.TryUse(model, 20, false, true, 0, 2, out _));
+        Assert.Equal(new StorageWindowChange(Open: 20, Dismiss: 10), view.Update(model, 20, true, true, 0, 20, 83, 2.1));
+        Assert.Equal(new StorageWindowChange(Dismiss: 20), view.Update(model, 20, true, true, 0, 0, 84, 3)); // world storage
+    }
+
+    [Fact]
+    public void ACompactPanelSurvivesInventoryAndTransfersToFullWhenRoomRunsOut()
+    {
+        var model = Hands(10);
+        var view = new HeldStorageView();
+        Assert.False(view.TryUse(model, 10, false, false, 0, 0, out _));
+        Assert.Equal(new StorageWindowChange(Open: 10), view.Update(model, 10, true, false, 0, 10, 80, 0.1));
+        Assert.Equal(default, view.Update(model, 10, true, true, 10, 10, 80, 1));
+        Assert.Equal(default, view.Update(model, 10, true, false, 10, 10, 80, 2));
+        Assert.True(view.TransferCompact(10, inventoryShown: false));
+        Assert.Equal(default, view.Update(model, 10, true, true, 0, 10, 80, 3));
+        Assert.True(view.TryUse(model, 10, false, true, 0, 4, out var change));
+        Assert.Equal(new StorageWindowChange(Dismiss: 10, Close: 80), change);
+    }
+
+    [Fact]
+    public void RemovingCompactUnderAnIndependentInventoryCannotDismissItOnViewerLoss()
+    {
+        var model = Hands(10);
+        var view = new HeldStorageView();
+        Assert.False(view.TryUse(model, 10, false, false, 0, 0, out _));
+        Assert.Equal(new StorageWindowChange(Open: 10), view.Update(model, 10, true, false, 0, 10, 80, 0.1));
+        Assert.Equal(default, view.Update(model, 10, true, true, 10, 10, 80, 1));
+        Assert.Equal(10, view.Owned);
+        Assert.False(view.TransferCompact(10, inventoryShown: true));
+        Assert.Equal(0, view.Owned);
+        Assert.Equal(default, view.Update(model, 10, true, true, 0, 0, 0, 2));
+    }
+
+    [Fact]
+    public void ScrollToTheActiveHandWhenBothHandsHoldStorage()
+    {
+        var panels = StorageColumn.Panels(Hands(10, 20).Storages);
+        var column = new HudRect(0, 0, 200, 140);
+        var fits = StorageColumn.Layout(column, 40, 1f, panels, 0);
+        Assert.Equal(0f, fits.MaxScroll);
+        Assert.Equal(0f, StorageColumn.ScrollTo(fits, panels, StoragePlace.Hand, 10));
+        Assert.Equal(0f, StorageColumn.ScrollTo(fits, panels, StoragePlace.Hand, 20));
+
+        // The full inventory reserves a Nearby row even when there are no items on the floor.
+        var layout = StorageColumn.Layout(column, 40, 1f, panels, 0, nearby: 0);
+        Assert.True(layout.MaxScroll > 0f);
+        Assert.True(layout.Panels[1].Backing.Bottom > layout.Column.Bottom);
+        Assert.Equal(0f, StorageColumn.ScrollTo(layout, panels, StoragePlace.Hand, 10));
+        float? second = StorageColumn.ScrollTo(layout, panels, StoragePlace.Hand, 20);
+        Assert.NotNull(second);
+        Assert.Equal(layout.MaxScroll, second.Value);
+        var scrolled = StorageColumn.Layout(column, 40, 1f, panels, second.Value, nearby: 0);
+        Assert.True(scrolled.Panels[1].Backing.Top >= scrolled.Column.Top);
+        Assert.Equal(scrolled.Column.Bottom, scrolled.Panels[1].Backing.Bottom);
+        Assert.Equal(0f, StorageColumn.ScrollTo(scrolled, panels, StoragePlace.Hand, 10));
+    }
+
+    [Fact]
+    public void AHandChangeReleasesTheToggleAndDroppingTheBoxClosesOnlyItsOwnWindow()
+    {
+        var model = Hands(10, 20);
+        var view = new HeldStorageView();
+        Assert.False(view.TryUse(model, 10, false, false, 0, 0, out _));
+        Assert.Equal(new StorageWindowChange(Open: 10), view.Update(model, 10, true, false, 0, 10, 80, 0.1));
+        Assert.Equal(default, view.Update(model, 20, true, false, 10, 10, 80, 1)); // still in the other hand
+        Assert.False(view.TryUse(model, 10, false, false, 10, 2, out _));
+        var dropped = StorageColumnTests.Storage(10, StoragePlace.Other, "kit", 7, 1, 14, new[] { StorageColumnTests.Item(11) });
+        model.Apply(new StoragesMessage { Storages = new[] { dropped } }, 0, 0, 2.1);
+        Assert.Equal(new StorageWindowChange(Dismiss: 10, Close: 80), view.Update(model, 0, true, false, 10, 0, 80, 2.1));
+        Assert.Equal(default, view.Update(model, 0, true, false, 0, 0, 80, 2.2));
+        view.Clicked(10); // a subsequent world interaction is independent
+        Assert.Equal(default, view.Update(model, 0, true, false, 0, 0, 81, 3));
+    }
+
+    [Fact]
+    public void ABoxEmptiedWhileOpenStillGetsItsOwnUseInHand()
+    {
+        var model = Hands(10);
+        var view = new HeldStorageView();
+        Assert.False(view.TryUse(model, 10, false, false, 0, 0, out _));
+        Assert.Equal(new StorageWindowChange(Open: 10), view.Update(model, 10, true, false, 0, 10, 80, 0.1));
+        var empty = StorageColumnTests.Storage(10, StoragePlace.Hand, "box", 7, 0, 14, hand: 1);
+        model.Apply(new StoragesMessage { Storages = new[] { empty } }, 0, 0, 3);
+        Assert.Equal(10, view.EmptyTarget(model, 0));
+        Assert.Equal(default, view.Update(model, 10, true, false, 10, 10, 81, 3));
+        Assert.False(view.TryUse(model, 10, false, false, 10, 3.1, out _));
+        Assert.Equal(new StorageWindowChange(Dismiss: 10), view.Update(Hands(), 0, true, false, 10, 0, 0, 3.2));
+    }
+
     private static bool Overlaps(HudRect a, HudRect b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
 
     private static bool Inside(HudRect inner, HudRect outer) =>
@@ -109,7 +274,7 @@ public class CompactContainerTests
     public void ACompactlyOpenedContainerTakesADragFromAHandIntoTheAimedCell()
     {
         CarriedStorage box = StorageColumnTests.Storage(900, StoragePlace.Other, "box", 7, 2, 14, new[] { StorageColumnTests.Item(901), StorageColumnTests.Item(902) });
-        List<StoragePanel> panels = StorageColumn.Panels(new[] { box }, new long[HotbarMessage.BeltCells]);
+        List<StoragePanel> panels = StorageColumn.Panels(new[] { box });
         var metrics = new HudMetrics(1920, 1080, 1.25f);
         HandsLayout hands = LiveHud.Hands(metrics, true, false, LiveHud.Layout(metrics, human: true), tab: true);
         StorageColumnLayout layout = StorageColumn.Compact(CompactContainer.Bounds(metrics, hands, KeyChips.SightReach(false, 0f, 70f, 1080, 2f), new List<HudRect>()), LiveHud.BarCell(hands, 1).Width, hands.Unit, panels[0], 0f);
@@ -120,7 +285,7 @@ public class CompactContainerTests
         HudDrawn hit = drawn.Last(d => d.Rect.Left <= aimed.Left + aimed.Width / 2f && aimed.Left + aimed.Width / 2f < d.Rect.Right
             && d.Rect.Top <= aimed.Top + aimed.Height / 2f && aimed.Top + aimed.Height / 2f < d.Rect.Bottom);
         Assert.Equal(StorageColumn.CellId(0, 4), hit.EntryId);
-        InvPlace over = InventoryRules.Resolve(new ClickTarget(TargetKind.Screen, hit.EntryId, 0, 0, 0, 16, 16), new Dictionary<long, ScreenEntry>(), panels, belt: 0, beltItems: new long[HotbarMessage.BeltCells]);
+        InvPlace over = InventoryRules.Resolve(new ClickTarget(TargetKind.Screen, hit.EntryId, 0, 0, 0, 16, 16), new Dictionary<long, ScreenEntry>(), panels);
         Assert.Equal(new InvPlace(InvKind.Cell, 0, 4, 900, 0), over);
         Assert.Equal(InvSend.Move(11, InventoryTarget.Storage, 900, 0), InventoryRules.Drop(new InvPlace(InvKind.Hand, 11, 1), over, 1));
     }
@@ -131,8 +296,8 @@ public class CompactContainerTests
     public void TheCompactViewStaysOpenThroughTheInventoryAndClosesWhenItsStorageGoes()
     {
         CarriedStorage box = StorageColumnTests.Storage(900, StoragePlace.Other, "box", 7, 2, 14, new[] { StorageColumnTests.Item(901) });
-        List<StoragePanel> listed = StorageColumn.Panels(new[] { box }, new long[HotbarMessage.BeltCells]);
-        List<StoragePanel> gone = StorageColumn.Panels(Array.Empty<CarriedStorage>(), new long[HotbarMessage.BeltCells]);
+        List<StoragePanel> listed = StorageColumn.Panels(new[] { box });
+        List<StoragePanel> gone = StorageColumn.Panels(Array.Empty<CarriedStorage>());
         long kept = CompactContainer.Kept(900, listed, humanHud: true);
         Assert.Equal(900, kept);
         Assert.True(CompactContainer.Shown(kept, inventoryOpen: false));
@@ -177,14 +342,13 @@ public class CompactContainerTests
         Assert.DoesNotContain("dock_containers", PlayOptions.Parse("hud.layout=docked\n").ToText()); // the compact panel writes no line
     }
 
-    // a worn belt opened with Compact on shows all its slots in the view, though with the belt hotbar the inventory lists only those past the bar's
-    // seven cells (the bar is the rest); a storage whose contents tg hides has no panel and opens the inventory as without the option
+    // Both the compact panel and the full inventory always show the entire worn belt.
     [Fact]
     public void AStorageWithoutAPanelOpensTheInventoryInsteadAndABeltOpensInFull()
     {
         (List<CarriedStorage> storages, HotbarModel bar) = StorageColumnTests.CarriedWithBar(beltSlots: 7);
         Assert.True(CompactContainer.HasPanel(storages, bar, 200));
-        Assert.DoesNotContain(StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar)), p => p.Storage == 200); // the inventory's column still leaves it to the bar
+        Assert.Equal(7, StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar)).Single(p => p.Storage == 200).Cells.Length);
         foreach (long opened in new long[] { 100, 200, 300 })
             Assert.True(CompactContainer.Opens(ContainerView.Compact, opened, inventoryShown: false, humanHud: true, room: true, storages, bar));
         Assert.False(CompactContainer.HasPanel(storages, bar, 400)); // its contents hidden by tg

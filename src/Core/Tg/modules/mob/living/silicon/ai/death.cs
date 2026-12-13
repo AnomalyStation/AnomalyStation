@@ -18,6 +18,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     [DmParams("gibbed", "drop_mmi")]
     public override async DmTask<object> death(object gibbed = null, params object[] __extra)
     {
+        EndCameraSession();
         object drop_mmi = __extra.Length > 0 ? __extra[0] : TRUE;
         if (stat == DEAD)
             return null;

@@ -30,11 +30,20 @@ public partial class Radial : Control
     private float[] _lift = System.Array.Empty<float>(); // each sector's lift, 0 to 1 (RadialWheel.Ease)
     private ulong _drawnAt;
     private readonly StyleBoxFlat _box = new();
-    private FontVariation _bold;
+    private static Font Bold => MenuStyle.Styled(true, false);
     private static readonly Dictionary<UiTheme, Palette> Palettes = new();
 
     /// <summary>The player's bindings, so a click entry shows the key that does it (<see cref="RadialWheel.ChordOf(in RadialEntry, KeyBindings)"/>); null: tg's words.</summary>
     public Func<KeyBindings> BindingsOf { get; set; }
+
+    // Only a client action list owns pointer input. Ordinary wheels keep the scene's controls.
+    public Action<InputEvent> ListInput { get; set; }
+
+    public override void _Input(InputEvent input)
+    {
+        if (_model?.ActionList == true && IsVisibleInTree())
+            ListInput?.Invoke(input);
+    }
 
     /// <summary>The target's name, shown in the centre disc.</summary>
     public string Title { get; set; } = string.Empty;
@@ -44,9 +53,35 @@ public partial class Radial : Control
 
     /// <summary>ui-overhaul.md 18: the client's wheel's own size (PlayOptions.RadialScale), not the UI scale.</summary>
     public float WheelSize { get; set; } = 1f;
+    public Func<float> ListSize { get; set; }
 
     /// <summary>The owner (2026-10-30): how opaque the backgrounds and buttons are (PlayOptions.RadialOpacity); text and icons stay solid.</summary>
     public float Opacity { get; set; } = 1f;
+
+    // DV1096: client action lists share the same drawn and picked rows.
+    private int _listFirst;
+    private ItemListLayout _drawnList;
+
+    private ItemListLayout ListLayout(int first)
+    {
+        Vector2 screen = GetViewportRect().Size;
+        Vector2 at = _openedAt.GetValueOrDefault();
+        return ItemListLayout.Place(_model.Entries, at.X, at.Y, screen.X, screen.Y, ListSize?.Invoke() ?? WheelSize, first);
+    }
+
+    public void ScrollList(int by) => _listFirst = ListLayout(_listFirst + by).First;
+
+    public void AimPointer(Vector2 pointer, bool confirming = false)
+    {
+        if (_model.ActionList)
+        {
+            ItemListLayout layout = ListLayout(_listFirst);
+            // If a scroll, resize or hint update hasn't been drawn yet, the old row cannot select a new action.
+            _model.AimList(confirming && layout != _drawnList ? default : layout, pointer.X, pointer.Y);
+        }
+        else if (Centre is Vector2 wheel)
+            _model.AimAt(pointer.X - wheel.X, pointer.Y - wheel.Y);
+    }
 
     /// <summary>
     /// DV694: where the client's own wheel is centred (the inventory's right-click wheel: opened at the pointer); null: the screen's centre, the
@@ -62,13 +97,18 @@ public partial class Radial : Control
             WheelFit fit = Layout();
             return new Vector2(fit.X, fit.Y);
         }
-        set => _openedAt = value;
+        set
+        {
+            _openedAt = value;
+            _listFirst = 0;
+            _drawnList = default;
+        }
     }
 
     private Vector2? _openedAt;
 
     // The layout follows the entries, screen and size option, and the pointer or docked view it opened on.
-    private (IReadOnlyList<RadialEntry> Entries, Vector2 Screen, float Size, Vector2? OpenedAt, Vector2? ViewMiddle) _fitFor;
+    private (IReadOnlyList<RadialEntry> Entries, Vector2 Screen, float Size, Vector2? OpenedAt, Vector2? ViewMiddle, UiTypeface Typeface) _fitFor;
     private WheelFit _fit;
 
     // ui-overhaul.md 18: the wheel at the largest size not above the option's at which every label box fits (RadialWheel.Fit), made again only
@@ -78,8 +118,8 @@ public partial class Radial : Control
         Vector2 screen = GetViewportRect().Size;
         IReadOnlyList<RadialEntry> entries = _model?.Entries ?? (IReadOnlyList<RadialEntry>)System.Array.Empty<RadialEntry>();
         Vector2? viewMiddle = _openedAt == null ? HudLayer.ViewMiddle : null;
-        var key = (entries, screen, WheelSize, _openedAt, viewMiddle);
-        if (_fit.Labels != null && ReferenceEquals(_fitFor.Entries, entries) && _fitFor.Screen == screen && _fitFor.Size == WheelSize && _fitFor.OpenedAt == _openedAt && _fitFor.ViewMiddle == viewMiddle)
+        var key = (entries, screen, WheelSize, _openedAt, viewMiddle, MenuStyle.Typeface);
+        if (_fit.Labels != null && _fitFor == key)
             return _fit;
         _fitFor = key;
         _fit = RadialWheel.Fit(WheelSizes.For(screen.X, screen.Y, WheelSize), screen.X, screen.Y, _openedAt is Vector2 at ? (at.X, at.Y) : null, s => BoxWidths(s).Boxes,
@@ -90,7 +130,7 @@ public partial class Radial : Control
     // Each entry's label box width (its label, its chord and the padding) and its label's own width, at the sizes `s`.
     private (float[] Boxes, float[] Labels) BoxWidths(WheelSizes s)
     {
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.BodyFont;
         int labelSize = Mathf.RoundToInt(s.LabelFont), chordSize = Mathf.RoundToInt(s.ChordFont);
         IReadOnlyList<RadialEntry> entries = _model?.Entries ?? (IReadOnlyList<RadialEntry>)System.Array.Empty<RadialEntry>();
         var boxes = new float[entries.Count];
@@ -124,6 +164,7 @@ public partial class Radial : Control
     public void Refresh()
     {
         bool open = _model != null && _model.Phase == RadialPhase.Open;
+        MouseFilter = open && _model.ActionList ? MouseFilterEnum.Stop : MouseFilterEnum.Ignore;
         if (open || Visible)
             QueueRedraw();
         if (!open)
@@ -154,12 +195,16 @@ public partial class Radial : Control
             DrawServer();
             return;
         }
+        if (_model.ActionList)
+        {
+            DrawActionList();
+            return;
+        }
         WheelFit fit = Layout(); // ui-overhaul.md 18: the size, centre and label boxes that fit the screen
         Vector2 c = new(fit.X, fit.Y);
         WheelSizes s = fit.Sizes;
         Palette t = PaletteOf(InterfaceThemes.Current);
-        Font font = ThemeDB.FallbackFont;
-        _bold ??= new FontVariation { BaseFont = font, VariationEmbolden = 0.4f };
+        Font font = MenuStyle.BodyFont;
         IReadOnlyList<RadialEntry> entries = _model.Entries;
         int n = entries.Count;
         int hi = _model.Highlight;
@@ -200,10 +245,7 @@ public partial class Radial : Control
             float size = Mathf.Clamp(span * rm * 0.62f, 13f * s.Scale, 26f * s.Scale);
             Vector2 at = c + new Vector2(Mathf.Cos(mid), Mathf.Sin(mid)) * rm;
             Color ink = p > 0.5f ? t.Ink : t.Text;
-            bool drawn = (entry.Kind == RadialKind.Item || entry.Kind == RadialKind.Extra && !entry.Icon.IsNone) // an item's action: its button's picture
-                && DrawPicture(entry.Icon, at, size * 1.4f / 32f, seconds);
-            if (!drawn && FontAwesomeFont.Glyph(entry.IconName ?? "hand-pointer") is string glyph)
-                Centred(font, glyph, at, Mathf.RoundToInt(size), ink);
+            DrawEntryIcon(entry, font, at, size, seconds, ink);
         }
 
         // the labels outside the ring
@@ -265,9 +307,9 @@ public partial class Radial : Control
         if (hi < 0 || hi >= n)
         {
             int titleSize = Mathf.RoundToInt(s.TitleFont), hintSize = Mathf.RoundToInt(s.HintFont);
-            List<string> lines = RadialWheel.Wrap(Title, inner - 26f * s.Scale, text => _bold.GetStringSize(text, HorizontalAlignment.Left, -1, titleSize).X);
+            List<string> lines = RadialWheel.Wrap(Title, inner - 26f * s.Scale, text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, titleSize).X);
             for (int k = 0; k < lines.Count; k++)
-                Centred(_bold, lines[k], c + new Vector2(0f, (-8f + (k - (lines.Count - 1) / 2f) * 18f) * s.Scale), titleSize, t.Text);
+                Centred(Bold, lines[k], c + new Vector2(0f, (-8f + (k - (lines.Count - 1) / 2f) * 18f) * s.Scale), titleSize, t.Text);
             Centred(font, "release to cancel", c + new Vector2(0f, (8f + lines.Count * 9f + 6f) * s.Scale), hintSize, t.Dim);
         }
         else
@@ -276,22 +318,76 @@ public partial class Radial : Control
             int nameSize = Mathf.RoundToInt(s.NameFont), aimedSize = Mathf.RoundToInt(s.AimedFont), chipSize = Mathf.RoundToInt(s.HintFont);
             // cut by whole characters (an emoji in a name is never split)
             string name = RadialWheel.Ellipsized((Title ?? string.Empty).ToUpperInvariant(), inner - 30f * s.Scale,
-                text => _bold.GetStringSize(text, HorizontalAlignment.Left, -1, nameSize).X);
-            Centred(_bold, name, c + new Vector2(0f, -30f * s.Scale), nameSize, t.Dim);
-            List<string> lines = RadialWheel.Wrap(entry.Label, inner - 22f * s.Scale, text => _bold.GetStringSize(text, HorizontalAlignment.Left, -1, aimedSize).X);
+                text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, nameSize).X);
+            Centred(Bold, name, c + new Vector2(0f, -30f * s.Scale), nameSize, t.Dim);
+            List<string> lines = RadialWheel.Wrap(entry.Label, inner - 22f * s.Scale, text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, aimedSize).X);
             for (int k = 0; k < lines.Count; k++)
-                Centred(_bold, lines[k], c + new Vector2(0f, (-2f + (k - (lines.Count - 1) / 2f) * 19f) * s.Scale), aimedSize, t.Text);
+                Centred(Bold, lines[k], c + new Vector2(0f, (-2f + (k - (lines.Count - 1) / 2f) * 19f) * s.Scale), aimedSize, t.Text);
             string chord = RadialWheel.ChordOf(entry, BindingsOf?.Invoke());
             if (chord.Length > 0)
             {
                 bool tg = entry.Kind == RadialKind.Hint;
-                float w = _bold.GetStringSize(chord, HorizontalAlignment.Left, -1, chipSize).X + 14f * s.Scale;
+                float w = Bold.GetStringSize(chord, HorizontalAlignment.Left, -1, chipSize).X + 14f * s.Scale;
                 float y = c.Y + (24f + (lines.Count - 1) * 9f) * s.Scale;
                 _box.BgColor = tg ? t.Teal with { A = 0.18f } : t.Control;
                 _box.BorderColor = tg ? t.Teal : t.Border;
                 DrawStyleBox(_box, new Rect2(c.X - w / 2f, y - 9f * s.Scale, w, 18f * s.Scale));
-                Centred(_bold, chord, new Vector2(c.X, y), chipSize, t.Text);
+                Centred(Bold, chord, new Vector2(c.X, y), chipSize, t.Text);
             }
+        }
+    }
+
+    private void DrawEntryIcon(RadialEntry entry, Font font, Vector2 at, float size, double seconds, Color ink)
+    {
+        bool drawn = (entry.Kind == RadialKind.Item || entry.Kind == RadialKind.Extra && !entry.Icon.IsNone)
+            && DrawPicture(entry.Icon, at, size * 1.4f / 32f, seconds);
+        if (!drawn && FontAwesomeFont.Glyph(entry.IconName ?? "hand-pointer") is string glyph)
+            Centred(font, glyph, at, Mathf.RoundToInt(size), ink);
+    }
+
+    // DV1096: the same entries, pictures and key names as the wheel. The title stays put while long lists scroll.
+    private void DrawActionList()
+    {
+        _drawnList = ListLayout(_listFirst);
+        _listFirst = _drawnList.First;
+        HudRect box = _drawnList.Bounds;
+        float row = _drawnList.RowHeight, scale = row / 28f, pad = 9f * scale;
+        int labelSize = Mathf.Max(1, Mathf.RoundToInt(14f * scale)), keySize = Mathf.Max(1, Mathf.RoundToInt(11f * scale));
+        Palette t = PaletteOf(InterfaceThemes.Current);
+        Font font = MenuStyle.BodyFont;
+        var bindings = BindingsOf?.Invoke();
+        double seconds = Time.GetTicksMsec() / 1000.0;
+        _box.SetBorderWidthAll(1);
+        _box.SetCornerRadiusAll(Mathf.RoundToInt(4f * scale));
+        _box.BgColor = t.Background with { A = Opacity };
+        _box.BorderColor = t.Border;
+        DrawStyleBox(_box, new Rect2(box.Left, box.Top, box.Width, box.Height));
+        float y = box.Top + row;
+        string title = RadialWheel.Ellipsized(Title, box.Width - 2 * pad, text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, labelSize).X);
+        Baseline(Bold, title, new Vector2(box.Left + pad, y - row / 2), labelSize, t.Text);
+        DrawLine(new Vector2(box.Left + 1, y), new Vector2(box.Right - 1, y), t.Border);
+        for (int i = 0; i < _drawnList.Rows; i++, y += row)
+        {
+            int index = _listFirst + i;
+            RadialEntry entry = _model.Entries[index];
+            bool lit = index == _model.Highlight;
+            if (lit)
+                DrawRect(new Rect2(box.Left + 2, y + 1, box.Width - 4, row - 2), t.Accent);
+            Color ink = lit ? t.Ink : t.Text;
+            float middle = y + row / 2;
+            DrawEntryIcon(entry, font, new Vector2(box.Left + row / 2 + 2, middle), 15 * scale, seconds, ink);
+            float left = box.Left + row + 5 * scale, right = box.Right - pad;
+            var fitted = ItemListLayout.FitRow(entry.Label, RadialWheel.ChordOf(entry, bindings), right - left, pad,
+                text => font.GetStringSize(text, HorizontalAlignment.Left, -1, labelSize).X,
+                text => font.GetStringSize(text, HorizontalAlignment.Left, -1, keySize).X);
+            if (fitted.ChordWidth > 0)
+                Baseline(font, fitted.Chord, new Vector2(right - fitted.ChordWidth, middle), keySize, lit ? t.Ink : t.Dim);
+            Baseline(font, fitted.Label, new Vector2(left, middle), labelSize, ink);
+        }
+        if (_drawnList.Rows < _model.Entries.Count)
+        {
+            float step = row * _drawnList.Rows / _model.Entries.Count;
+            DrawRect(new Rect2(box.Right - 5, box.Top + row + _listFirst * step, 3, _drawnList.Rows * step), t.Dim);
         }
     }
 
@@ -359,7 +455,7 @@ public partial class Radial : Control
     private void DrawServer()
     {
         Vector2 centre = HudLayer.ViewCentre(GetViewport()); // DV786
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.BodyFont;
         float scale = 2f * Mathf.Max(0.5f, UiScale);
         IReadOnlyList<RadialEntry> entries = _model.Entries;
         // tg's ring: radius 32 pixels for 8 slices of 32; a page of more slices keeps them apart.

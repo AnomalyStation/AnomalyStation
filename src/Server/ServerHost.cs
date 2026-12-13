@@ -114,7 +114,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
         Func<SessionToken> newToken = null,
         ILocomotionEntryPoints locomotion = null)
     {
-        _config = config ?? throw new ArgumentNullException(nameof(config));
+        ArgumentNullException.ThrowIfNull(config);
+        _config = config = config.ForSession(replay);
         if (config.JoinAt is { } at)
             _joinAt = new[] { new SpawnPoint(at.X, at.Y, at.Z) };
         if (replay != null && transport != null) throw new ArgumentException("a replay runs without a transport", nameof(transport));
@@ -373,7 +374,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             LevelHeight.Of(world).Set(_config.WallHeight); // the owner (2026-11-20): the one wall height, the clients' too (MapGrid, protocol 91)
             ShotSpread.Of(world).Set(_config.SpreadScale); // DV96: the share of tg's spread aimed shots keep
             BoilTable.Of(world).Set(_config.BoilRules, _config.BoilVessels); // DV961, DV962: what boils off, before any cup initializes
-            InventoryKeys.Of(world).Mode = _config.InventoryKeys; // DV693: the belt hotbar or the slot keys (ui-overhaul.md section 10)
+            InventoryKeys.Of(world).Mode = _config.InventoryKeys; // DV693: only historical replays can select belt cells
             if (!_replay)
                 PresentationSinks.Of(world).Messages = new ChatRouter(this);
             _sounds?.Attach(world); // version 13: tg's SEND_SOUND for the sessions (a replay has no transport, so no feed)

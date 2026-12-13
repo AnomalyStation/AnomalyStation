@@ -16,6 +16,7 @@ public class SettingsHintsTests
         Assert.Contains("interact key (unbound)", SettingsHints.InteractToSit(classic)); // E is quick equip there
         Assert.Equal("Shift+1 to Shift+9", SettingsHints.ActionRowKeys(stock));
         Assert.Equal("Shift+1 to Shift+9", SettingsHints.ActionRowKeys(classic)); // tg has no keys there: the action row keeps Shift
+        Assert.Equal("1 to 9", SettingsHints.ActionRowKeys(KeyBindings.Ss14()));
         var own = KeyBindings.Defaults();
         own.Set(PlayAction.ActivateInHand, "Apostrophe");
         own.Set(PlayAction.CursorMode);
@@ -24,8 +25,11 @@ public class SettingsHintsTests
         Assert.Contains("use-in-hand key (')", SettingsHints.UseInHand(own));
         Assert.Contains("cursor-mode key (unbound)", SettingsHints.FreeCursor(own));
         Assert.Equal("F7 to unbound", SettingsHints.ActionRowKeys(own));
-        Assert.StartsWith("Type here; Enter sends, Tab or Esc returns to the game, Shift+Tab: channel", SettingsHints.ChatPlaceholder(stock));
+        Assert.StartsWith("Type here; Enter sends, Tab or Esc returns to the game, Shift+Tab or Ctrl+T: channel", SettingsHints.ChatPlaceholder(stock));
+        Assert.StartsWith("Radio: Type here;", SettingsHints.ChatPlaceholder(stock, "Radio"));
         Assert.StartsWith("Type here; Enter sends, unbound or Esc", SettingsHints.ChatPlaceholder(own));
+        own.Unbind(PlayAction.CycleChannel);
+        Assert.EndsWith("Shift+Tab: channel", SettingsHints.ChatPlaceholder(own));
         Assert.Contains("Alt does it too", SettingsHints.Mic(stock));
         own.Set(PlayAction.PushToTalkTyping, "F8");
         Assert.Contains("F8 does it too", SettingsHints.Mic(own));
@@ -35,6 +39,8 @@ public class SettingsHintsTests
     public void ThePresetBlurbReadsClassicTgsKeysFromTheLayout()
     {
         string text = SettingsHints.Presets();
+        Assert.Contains("Num 1 to Num 6 select equipment slots", text);
+        Assert.DoesNotContain("belt hotbar", text);
         Assert.Contains("U rests, C switches walk and run, R throws, E quick equips, Ctrl+1 and Ctrl+2 the pockets, Page Up and Page Down change level, F11 is fullscreen, F12 hides the HUD", text);
     }
 

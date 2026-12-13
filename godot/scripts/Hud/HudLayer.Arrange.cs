@@ -8,7 +8,7 @@ namespace Anomaly.Client.Hud;
 // DEVIATION(DV787): arranging the docked HUD's modules in cursor mode (HudArrangement). A docked section's header has a pop-out button at its right
 // end (not Chat's) and drags up or down the bar to reorder, or out past its inner edge to float; a floating piece, and the Status pane while the map's
 // pane stands over it (it has no header then), has a name tab over its top left with a Float or Dock button, and drags by the tab; dropped on the bar it
-// docks where a line shows. A dock that would leave the chat under half the bar is refused (ArrangeRefused). DV790: the map's tab (PlaceTabs): its
+// docks where a line shows. A dock that would leave visible chat under half the bar is refused (ArrangeRefused). DV790: the map's tab (PlaceTabs): its
 // Float button and a drag of it off the bar float the map. Out of cursor mode nothing shows and nothing moves.
 public partial class HudLayer
 {
@@ -264,7 +264,8 @@ public partial class HudLayer
     private void TryDock(HudModule module, int? index)
     {
         HudArrangement arrangement = _options.Hud.Arrangement, candidate = arrangement.WithDocked(module, index);
-        string refusal = arrangement.IsDocked(module) ? null : HudFrame.DockRefusal(DockFor(_dockMetrics, candidate), module, DockFor(_dockMetrics, new HudArrangement())?.MapCut ?? 0f);
+        string refusal = arrangement.IsDocked(module) ? null : HudFrame.DockRefusal(DockFor(_dockMetrics, candidate),
+            module, DockFor(_dockMetrics, new HudArrangement())?.MapCut ?? 0f, showChat: _options.Hud.DockChatShown);
         if (refusal != null)
         {
             ArrangeRefused?.Invoke(I18n.T(refusal));

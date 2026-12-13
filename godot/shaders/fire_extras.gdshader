@@ -36,6 +36,8 @@ float bolt_frame(float tick) {
 	return t < 1.0 ? 0.0 : t < 2.0 ? 1.0 : t < 52.0 ? -1.0 : t < 53.0 ? 3.0 : t < 54.0 ? 4.0 : t < 55.0 ? 5.0 : t < 75.0 ? -1.0 : t < 76.0 ? 7.0 : -1.0;
 }
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+
 void vertex() {
 	vec3 tile = MODEL_MATRIX[3].xyz;
 	float kind = floor(COLOR.g * 255.0 + 0.5); // 0 sparkle, 1 dash, 2 bolt segment
@@ -96,6 +98,9 @@ void vertex() {
 	VERTEX = mix(a, b, UV.x) + across * (UV.y * 2.0 - 1.0);
 	if (brightness <= 0.0)
 		VERTEX = vec3(0.0);
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 void fragment() {

@@ -61,7 +61,8 @@ internal static class HudPictures
             Raster image = null;
             int originX = 0, originY = 0;
             float fit = 0f;
-            if (textures.TryCompose(replica, c.Appearance, 2, seconds, out ComposedAppearance composed))
+            byte dir = LiveHud.SlotItemDirection(replica, entry, c.Appearance);
+            if (textures.TryCompose(replica, c.Appearance, dir, seconds, out ComposedAppearance composed))
             {
                 image = RasterOf(composed.Texture);
                 originX = composed.OriginX;

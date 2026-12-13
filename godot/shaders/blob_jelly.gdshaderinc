@@ -221,7 +221,11 @@ float jelly_length(vec3 eye, vec3 dir, float t0, float t1, int level, bool fog, 
 	return inside;
 }
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+varying flat float v_ai_guard;
+
 void vertex() {
+	v_ai_guard = ai_main_eye(CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz) ? 1.0 : 0.0;
 	v_layer = floor(UV2.x + 0.5) + blob_frame();
 	v_strong = UV2.x > 95.5 ? 1.0 : 0.0;
 	v_reflective = UV2.x > 191.5 ? 1.0 : 0.0;
@@ -243,6 +247,8 @@ void vertex() {
 }
 
 void fragment() {
+	// A single jelly block spans many tiles. Stay just inside its shell and on the block's own level.
+	if (v_ai_guard > 0.5 && !ai_tile_covered(vec3(v_world.x - v_wnormal.x * 0.002, v_floor, v_world.z - v_wnormal.z * 0.002))) { discard; }
 	vec3 eye = CAMERA_POSITION_WORLD;
 	vec3 ray = v_world - eye;
 	float t_hit = length(ray);

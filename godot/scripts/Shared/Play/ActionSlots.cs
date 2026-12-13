@@ -12,6 +12,8 @@ namespace Anomaly.Client.Shared;
 /// goes to the dropped one's old slot, or out of the row when the dropped one came from the list). DEVIATION(DV792): the slots are pages of nine, up to
 /// <see cref="Pages"/>; the slot numbers name the page showing (<see cref="Page"/>). A new button takes the first empty slot of the page showing, else
 /// of the lowest page with room; the PDA's light (<see cref="Reserved"/>) takes slot 1 of page 1 when that is free, and the others then start at slot 2.
+/// The client-made entries (<see cref="ClientActions"/>: combat mode and the emotes) sit in slots as well, are never taken away with the server's actions,
+/// and come only by a drop or <see cref="PlaceDefaults"/>; where they stand is kept in the options (<see cref="Places"/>).
 /// </summary>
 public sealed class ActionSlots
 {
@@ -41,6 +43,68 @@ public sealed class ActionSlots
 
     /// <summary>DV792: the button that takes slot 1 of page 1 when it first comes (the PDA's light); 0: none.</summary>
     public long Reserved { get; set; }
+
+    private bool _placesChanged, _placed;
+
+    /// <summary>Whether the client-made entries' places were restored from the options (or nothing was saved yet, and <see cref="PlaceDefaults"/> may place the first).</summary>
+    public bool Restored { get; private set; }
+
+    /// <summary>Where the client-made entries stand, as the options keep them: <c>slot=name</c> pairs from 1 (page 1 slot 1) up, or "none".</summary>
+    public string Places
+    {
+        get
+        {
+            var parts = new List<string>();
+            for (int i = 0; i < _slots.Length; i++)
+            {
+                if (ClientActions.Is(_slots[i]))
+                    parts.Add((i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) + "=" + ClientActions.TokenOf(_slots[i]));
+            }
+            return parts.Count == 0 ? "none" : string.Join(',', parts);
+        }
+    }
+
+    /// <summary>Whether a client-made entry moved since the last call (the places are to be saved); the call clears it.</summary>
+    public bool TakePlacesChanged()
+    {
+        bool changed = _placesChanged;
+        _placesChanged = false;
+        return changed;
+    }
+
+    /// <summary>
+    /// Puts the client-made entries back where <paramref name="saved"/> (<see cref="Places"/>) had them, ignoring a slot out of range, taken or twice named; null
+    /// when nothing was saved. Saved places, even none, mean the player has arranged them: <see cref="PlaceDefaults"/> then places nothing.
+    /// </summary>
+    public void Restore(string saved)
+    {
+        Restored = true;
+        if (saved == null)
+            return;
+        _placed = true;
+        foreach (string part in saved.Split(','))
+        {
+            int eq = part.IndexOf('=');
+            if (eq > 0 && int.TryParse(part[..eq], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int at)
+                && at >= 1 && at <= Count * PageLimit && ClientActions.FromToken(part[(eq + 1)..]) is long id and not 0
+                && _slots[at - 1] == 0 && Array.IndexOf(_slots, id) < 0)
+                _slots[at - 1] = id;
+        }
+    }
+
+    /// <summary>The emote on the bar from the start (<see cref="ClientActions.DefaultEmote"/>): once, in the first free slot, unless the places were restored.</summary>
+    public void PlaceDefaults()
+    {
+        if (_placed)
+            return;
+        _placed = true;
+        int free = NextFree();
+        if (free >= 0)
+        {
+            _slots[free] = ClientActions.EmoteId(ClientActions.DefaultEmote);
+            _placesChanged = true;
+        }
+    }
 
     public static int KeyPageStep(PlayAction action, bool keyboardTaken) => (action, keyboardTaken) switch
     {
@@ -107,25 +171,43 @@ public sealed class ActionSlots
         var present = new HashSet<long>(now);
         for (int i = 0; i < _slots.Length; i++)
         {
-            if (_slots[i] != 0 && !present.Contains(_slots[i]))
+            if (_slots[i] != 0 && !present.Contains(_slots[i]) && !ClientActions.Is(_slots[i]))
                 _slots[i] = 0;
         }
         _known.IntersectWith(present);
-        if (Reserved != 0 && present.Contains(Reserved) && _slots[0] == 0 && _known.Add(Reserved))
+        // the PDA's light takes slot 1 from a client-made entry that stood there; the entry moves on to the next free slot
+        if (Reserved != 0 && present.Contains(Reserved) && (_slots[0] == 0 || ClientActions.Is(_slots[0])) && _known.Add(Reserved))
+        {
+            long displaced = _slots[0];
             _slots[0] = Reserved;
+            if (displaced != 0)
+            {
+                _placesChanged = true;
+                int next = NextFree();
+                if (next >= 0)
+                    _slots[next] = displaced;
+            }
+        }
         foreach (long button in now)
         {
             if (button == 0 || !_known.Add(button) || PageOf(button) != 0)
                 continue;
-            int free = FreeSlot(Page);
-            for (int page = 1; free < 0 && page <= PageLimit; page++)
-                free = FreeSlot(page);
+            int free = NextFree();
             if (free < 0)
                 continue;
             _slots[free] = button;
             if (free / Count + 1 != Page)
                 LandedAway++;
         }
+    }
+
+    // the first empty slot of the page showing, else of the lowest page with room, -1 for none
+    private int NextFree()
+    {
+        int free = FreeSlot(Page);
+        for (int page = 1; free < 0 && page <= PageLimit; page++)
+            free = FreeSlot(page);
+        return free;
     }
 
     // the first empty slot of `page`, -1 for none; with the PDA's light present, slot 1 of page 1 is kept for it
@@ -146,10 +228,11 @@ public sealed class ActionSlots
     /// </summary>
     public void Assign(long button, int slot)
     {
-        if (slot is < 1 or > Count || !_known.Contains(button))
+        if (slot is < 1 or > Count || !_known.Contains(button) && !ClientActions.Is(button))
             return;
         int from = Array.IndexOf(_slots, button), to = Index(Page, slot);
         long there = _slots[to];
+        _placesChanged |= ClientActions.Is(button) || ClientActions.Is(there);
         _slots[to] = button;
         if (from >= 0 && from != to)
             _slots[from] = there;
@@ -158,8 +241,10 @@ public sealed class ActionSlots
     /// <summary>Empties slot <paramref name="slot"/> of the page showing (a right click on it); its action stays in the list.</summary>
     public void Clear(int slot)
     {
-        if (slot is >= 1 and <= Count)
-            _slots[Index(Page, slot)] = 0;
+        if (slot is not (>= 1 and <= Count))
+            return;
+        _placesChanged |= ClientActions.Is(_slots[Index(Page, slot)]);
+        _slots[Index(Page, slot)] = 0;
     }
 
     /// <summary>
@@ -272,7 +357,26 @@ public sealed class ActionsMenuInput
 /// <param name="NameHeight">The height of the name line under each cell.</param>
 /// <param name="Scroll">How far the list is scrolled (0 to <paramref name="MaxScroll"/>).</param>
 /// <param name="MaxScroll">How far it can be scrolled.</param>
-public sealed record ActionsMenuLayout(HudRect Window, HudRect Title, HudRect[] Slots, HudRect List, HudRect[] Items, float NameHeight, float Scroll, float MaxScroll);
+public sealed record ActionsMenuLayout(HudRect Window, HudRect Title, HudRect[] Slots, HudRect List, HudRect[] Items, float NameHeight, float Scroll, float MaxScroll)
+{
+    public float Cell { get; init; }
+    public float Unit { get; init; }
+}
+
+/// <summary>The action slots and their page arrows, measured together so a drag or dock move keeps both on screen.</summary>
+public readonly record struct ActionStrip(HudRect[] Slots, HudRect Area, HudRect Pager)
+{
+    public float Width => Math.Max(Area.Width, Pager.Right - Area.Left);
+
+    public ActionStrip At(float left, float top)
+    {
+        if (Slots == null)
+            return default;
+        float x = left - Area.Left, y = top - Area.Top;
+        HudRect Move(HudRect rect) => rect with { Left = rect.Left + x, Top = rect.Top + y };
+        return new ActionStrip(Array.ConvertAll(Slots, Move), Move(Area), Move(Pager));
+    }
+}
 
 /// <summary>The actions menu's layout and the top-left row of slots (ui-overhaul.md section 15).</summary>
 public static class ActionsMenu
@@ -283,12 +387,74 @@ public static class ActionsMenu
     /// <summary>The share of the screen's height the window may take at most; a longer list scrolls.</summary>
     public const float MaxHeightShare = 0.7f;
 
+    private static readonly string[] SlotIds = { "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8" };
+
+    public static string SlotLabel(PlayOptions options, int slot) => options?.Hud.ShowKeyLabels == true && slot is >= 1 and <= Columns
+        ? KeyChips.KeyOf(options.Bindings, PlayAction.ActionButton1 + (byte)(slot - 1)) : null;
+
+    // DEVIATION(DV1098): the floating bar fits one line. The dock packs rows into its pane, keeping
+    // the pager on the first and limiting total height so large individual icons cannot displace chat.
+    public static ActionStrip Bar(in HudMetrics metrics, float available, int columns = Columns)
+    {
+        bool floating = columns == Columns;
+        float unit = UiTokens.ActionsUnit(metrics);
+        float maxHeight = metrics.Height * (floating ? 0.2f : 0.3f);
+        var slots = new HudRect[Columns];
+        while (true)
+        {
+            float cell = Math.Max(1f, MathF.Round(UiTokens.HotbarSlot * unit));
+            float gap = MathF.Round(UiTokens.ActionCellGap * unit), pager = Math.Max(1f, MathF.Round(cell / 2f));
+            float x = 0f, y = 0f, width = 0f, height = cell;
+            int across = 0;
+            HudRect arrows = default;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                float side = LiveHud.IconSide(metrics.Sizes, SlotIds[i], cell);
+                if (across > 0 && (across == columns || (!floating || metrics.Sizes == null) && x + side + gap + pager > available))
+                {
+                    if (y == 0f)
+                        arrows = new HudRect(x, y, pager, cell);
+                    x = 0f;
+                    y += height + gap;
+                    height = 0f;
+                    across = 0;
+                }
+                slots[i] = new HudRect(x, y, side, side);
+                width = Math.Max(width, x + side);
+                height = Math.Max(height, side);
+                x += side + gap;
+                across++;
+            }
+            if (y == 0f)
+                arrows = new HudRect(x, y, pager, cell);
+            var bar = new ActionStrip(slots, new HudRect(0f, 0f, width, y + height), arrows);
+            if (metrics.Sizes == null || unit <= 0.1f || bar.Width <= available && bar.Area.Height <= maxHeight)
+                return bar;
+            // A narrower dock cell can fit another column. Step down one pixel until it does.
+            float fit = floating ? Math.Min(available / bar.Width, maxHeight / bar.Area.Height) : 1f;
+            unit = Math.Max(0.1f, Math.Min(unit - 1f / UiTokens.HotbarSlot, unit * fit));
+        }
+    }
+
+    public static ActionStrip TopBar(in HudMetrics metrics, bool visible, float mapSide = 0f)
+    {
+        if (!visible)
+            return default;
+        float margin = MathF.Round(UiTokens.ScreenMargin * UiTokens.ActionsUnit(metrics));
+        float available = Math.Max(metrics.Width / 3f, metrics.Width - 2 * margin - mapSide);
+        return Bar(metrics, available).At(margin, margin);
+    }
+
     /// <summary>
     /// The nine slots of the top-left row in first person: cells of <paramref name="cell"/> pixels, <see cref="UiTokens.ActionCellGap"/> apart, from
     /// <see cref="UiTokens.ScreenMargin"/> in from the screen's top left corner, at <paramref name="unit"/> screen pixels per reference pixel.
     /// </summary>
-    public static HudRect[] Row(float cell, float unit)
+    public static HudRect[] Row(float cell, float unit, bool visible = true, DockedLayout dock = null)
     {
+        if (!visible)
+            return Array.Empty<HudRect>();
+        if (dock != null)
+            return dock.ActionCells ?? HudFrame.ActionGrid(dock.Actions, cell, unit);
         float margin = MathF.Round(UiTokens.ScreenMargin * unit), gap = MathF.Round(UiTokens.ActionCellGap * unit);
         var row = new HudRect[ActionSlots.Count];
         for (int i = 0; i < row.Length; i++)
@@ -305,29 +471,48 @@ public static class ActionsMenu
     /// </summary>
     public static ActionsMenuLayout Layout(in HudMetrics metrics, float cell, float unit, int actions, float scroll)
     {
-        float pad = MathF.Round(UiTokens.StoragePanelPad * unit * 2f), gap = MathF.Round(UiTokens.ActionCellGap * unit);
+        var slots = new HudRect[ActionSlots.Count];
+        float pad, gap, width, slotHeight;
+        while (true)
+        {
+            pad = MathF.Round(UiTokens.StoragePanelPad * unit * 2f);
+            gap = MathF.Round(UiTokens.ActionCellGap * unit);
+            float x = 0f;
+            slotHeight = 0f;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                float side = LiveHud.IconSide(metrics.Sizes, SlotIds[i], cell);
+                slots[i] = new HudRect(x, 0f, side, side);
+                x += side + gap;
+                slotHeight = Math.Max(slotHeight, side);
+            }
+            width = 2 * pad + Math.Max(x - gap, Columns * cell + (Columns - 1) * gap);
+            if (metrics.Sizes == null || unit <= 0.1f || width <= metrics.Width && cell * 4f <= metrics.Height)
+                break;
+            float fit = Math.Min(metrics.Width / width, metrics.Height / (cell * 4f));
+            unit = Math.Max(0.1f, Math.Min(unit - 1f / UiTokens.HotbarSlot, unit * fit));
+            cell = MathF.Round(UiTokens.HotbarSlot * unit);
+        }
         float title = MathF.Round(UiTokens.StorageHeaderFont * unit * 1.6f), name = MathF.Round(UiTokens.SwapCapFont * unit * 1.5f);
-        float width = 2 * pad + Columns * cell + (Columns - 1) * gap;
         int rows = Math.Max(1, (actions + Columns - 1) / Columns);
         float pitch = cell + name + gap;
         float content = rows * pitch;
-        float fixedPart = pad + title + cell + 3 * gap + pad;
+        float fixedPart = pad + title + slotHeight + 3 * gap + pad;
         float height = Math.Min(fixedPart + content, Math.Max(fixedPart + pitch, MathF.Floor(metrics.Height * MaxHeightShare)));
         float left = MathF.Round((metrics.Width - width) / 2f), top = MathF.Round((metrics.Height - height) / 2f);
         var window = new HudRect(left, top, width, height);
         var titleRect = new HudRect(left + pad, top + pad, width - 2 * pad, title);
-        var slots = new HudRect[ActionSlots.Count];
         float slotTop = titleRect.Bottom;
         for (int i = 0; i < slots.Length; i++)
-            slots[i] = new HudRect(left + pad + i * (cell + gap), slotTop, cell, cell);
-        float listTop = slotTop + cell + 3 * gap;
+            slots[i] = slots[i] with { Left = left + pad + slots[i].Left, Top = slotTop };
+        float listTop = slotTop + slotHeight + 3 * gap;
         var list = new HudRect(left + pad, listTop, width - 2 * pad, Math.Max(0f, window.Bottom - pad - listTop));
         float max = Math.Max(0f, content - list.Height);
         scroll = Math.Clamp(scroll, 0f, max);
         var items = new HudRect[Math.Max(0, actions)];
         for (int i = 0; i < items.Length; i++)
             items[i] = new HudRect(list.Left + i % Columns * (cell + gap), listTop + i / Columns * pitch - scroll, cell, cell);
-        return new ActionsMenuLayout(window, titleRect, slots, list, items, name, scroll, max);
+        return new ActionsMenuLayout(window, titleRect, slots, list, items, name, scroll, max) { Cell = cell, Unit = unit };
     }
 
     /// <summary>The slot (1 to 9) of <paramref name="slots"/> under the point, 0 for none.</summary>
@@ -349,6 +534,8 @@ public static class ActionsMenu
         for (int i = 0; i < layout.Items.Length; i++)
         {
             HudRect r = layout.Items[i];
+            if (r.Top < layout.List.Top || r.Bottom + layout.NameHeight > layout.List.Bottom)
+                continue; // the view omits partially clipped rows
             if (x >= r.Left && x < r.Right && y >= r.Top && y < r.Bottom + layout.NameHeight)
                 return i;
         }
@@ -373,15 +560,23 @@ public static class ActionsMenu
     /// </summary>
     public static string KeyOf(ReplicaWorld replica, TableRef appearance)
     {
+        TableRef source = KeyOverlay(replica, appearance);
+        return !source.IsNone && replica.TryGetAppearance(source, out AppearanceEntry over)
+            ? HtmlText.ToPlain(replica.ResolveString(over.Maptext))?.Trim() : null;
+    }
+
+    // tg's update_keybind_maptext adds a right-aligned overlay. Leave the button's count and any other overlays alone.
+    public static TableRef KeyOverlay(ReplicaWorld replica, TableRef appearance)
+    {
         if (replica == null || !replica.TryGetAppearance(appearance, out AppearanceEntry look) || look.OverlayCount == 0)
-            return null;
+            return TableRef.None;
         foreach (TableRef overlay in look.Overlays)
         {
             if (replica.TryGetAppearance(overlay, out AppearanceEntry over) && !over.Maptext.IsNone
-                && HtmlText.ToPlain(replica.ResolveString(over.Maptext))?.Trim() is { Length: > 0 } key)
-                return key;
+                && replica.ResolveString(over.Maptext)?.Contains("<span style='text-align: right'>", StringComparison.Ordinal) == true)
+                return overlay;
         }
-        return null;
+        return TableRef.None;
     }
 
     /// <summary>Whether the point is in <paramref name="r"/> (its left and top edges in, its right and bottom out).</summary>

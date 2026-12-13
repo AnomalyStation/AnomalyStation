@@ -7,8 +7,8 @@ using Anomaly.Client.Shared.Maptext;
 namespace Anomaly.Client.Hud;
 
 /// <summary>
-/// The Esc menu's look (D282), which Settings, the bug report and the changelog share (the owner, 2026-10-28): tg's Pixellari for
-/// titles, tabs and buttons, Grand9K Pixel for text, the dark blue panel with the menu's gold hover. Each font falls back to the
+/// The Esc menu's look (D282), which Settings, the bug report and the changelog share. Original uses tg's Pixellari for
+/// titles, tabs and buttons, Grand9K Pixel for text. Each font falls back to the
 /// default one, so icons (Font Awesome is its fallback) and symbols such as the close button's still draw.
 /// </summary>
 internal static class MenuStyle
@@ -31,22 +31,92 @@ internal static class MenuStyle
         return box;
     }
 
-    private static Font _title, _text;
-    private static readonly System.Collections.Generic.Dictionary<UiTheme, Theme> Themes = new();
+    // DV1112: existing labels, menu themes and formatted log runs hold these resources.
+    // Changing the base in place keeps focus, selection, scroll and the existing control tree.
+    private static FontVariation Face() => new()
+    {
+        BaseFont = ThemeDB.FallbackFont,
+        Fallbacks = new Godot.Collections.Array<Font> { ThemeDB.FallbackFont },
+    };
 
-    public static Font TitleFont => _title ??= WithFallback(MaptextRenderer.Shared.Fonts.Get(MaptextFont.Pixellari, false, false));
+    private static readonly FontVariation Title = Face(), TextFace = Face(), Body = Face();
+    private static readonly FontVariation Bold = Face(), Italic = Face(), BoldItalic = Face();
+    private static readonly Theme GameTheme = new() { DefaultFont = Body };
+    public static UiTypeface Typeface { get; private set; }
 
-    public static Font TextFont => _text ??= WithFallback(MaptextRenderer.Shared.Fonts.Get(MaptextFont.Grand9K, false, false));
+    static MenuStyle()
+    {
+        Bold.VariationEmbolden = BoldItalic.VariationEmbolden = 0.6f;
+        Italic.VariationTransform = BoldItalic.VariationTransform = new Transform2D(new Vector2(1, 0), new Vector2(0.2f, 1), Vector2.Zero);
+        GameTheme.SetFont("normal_font", "RichTextLabel", Body);
+        GameTheme.SetFont("bold_font", "RichTextLabel", Bold);
+        GameTheme.SetFont("italics_font", "RichTextLabel", Italic);
+        GameTheme.SetFont("bold_italics_font", "RichTextLabel", BoldItalic);
+    }
+
+    public static void SetTypeface(UiTypeface typeface)
+    {
+        if (Typeface == typeface)
+            return;
+        Typeface = typeface;
+        Font sans = ThemeDB.FallbackFont;
+        Font pixel = typeface == UiTypeface.Sans ? sans : MaptextRenderer.Shared.Fonts.Get(MaptextFont.Grand9K, false, false);
+        TextFace.BaseFont = pixel;
+        Title.BaseFont = typeface == UiTypeface.Original ? MaptextRenderer.Shared.Fonts.Get(MaptextFont.Pixellari, false, false) : pixel;
+        Body.BaseFont = Bold.BaseFont = Italic.BaseFont = BoldItalic.BaseFont = typeface == UiTypeface.Pixel ? pixel : sans;
+        GameTheme.EmitChanged();
+    }
+
+    // CanvasLayer breaks theme inheritance. Include future top-level controls and leave custom themes intact.
+    public static void StyleLayer(CanvasLayer layer) => layer.ChildEnteredTree += child =>
+    {
+        if (child is Control control)
+            control.Theme ??= GameTheme;
+    };
+
+    public static Font BodyFont => Body;
+
+    public static Font Styled(bool bold, bool italic) =>
+        bold && italic ? BoldItalic : bold ? Bold : italic ? Italic : Body;
+
+    private static readonly System.Collections.Generic.Dictionary<(UiTheme, int), Theme> Themes = new();
+
+    public static Font TitleFont => Title;
+
+    public static Font TextFont => TextFace;
 
     /// <summary>The Godot theme of a window in this look: set it on the window's root.</summary>
     public static Theme Theme => ThemeFor(UiTheme.Classic);
 
     /// <summary>DV740: <see cref="Theme"/> in an interface theme's colours (its text, accent, dim text and control colour; Classic: this look's own).</summary>
-    public static Theme ThemeFor(UiTheme theme)
+    public static Theme ThemeFor(UiTheme theme, HudSizes sizes = null)
     {
-        if (!Themes.TryGetValue(theme, out Theme made))
-            Themes[theme] = made = BuildTheme(ColorsOf(theme));
+        var key = (theme, sizes?.MenuText ?? 100);
+        if (!Themes.TryGetValue(key, out Theme made))
+            Themes[key] = made = BuildTheme(ColorsOf(theme), sizes);
         return made;
+    }
+
+    // DEVIATION(DV1102): labels, headings and key buttons can override the inherited theme.
+    // Remember their original pixels on the control so repeated edits and retints never compound.
+    private const string BaseFontPixels = "_menu_base_font_pixels";
+
+    public static void ApplyText(Control root, HudSizes sizes)
+    {
+        if (root.HasThemeFontSizeOverride("font_size"))
+        {
+            int current = root.GetThemeFontSize("font_size");
+            if (!root.HasMeta(BaseFontPixels))
+                root.SetMeta(BaseFontPixels, current);
+            int target = sizes.MenuPixels(root.GetMeta(BaseFontPixels).AsInt32());
+            if (target != current)
+                root.AddThemeFontSizeOverride("font_size", target);
+        }
+        if (root.GetChildCount() == 0)
+            return;
+        foreach (Node child in root.GetChildren())
+            if (child is Control control)
+                ApplyText(control, sizes);
     }
 
     /// <summary>DV740: the colours a window in this look is drawn in: this look's own, or an interface theme's.</summary>
@@ -121,16 +191,21 @@ internal static class MenuStyle
         };
     }
 
-    private static Font WithFallback(Font face) => new FontVariation { BaseFont = face, Fallbacks = new Godot.Collections.Array<Font> { ThemeDB.FallbackFont } };
-
-    private static Theme BuildTheme(Look look)
+    private static Theme BuildTheme(Look look, HudSizes sizes)
     {
-        var theme = new Theme { DefaultFont = TextFont, DefaultFontSize = 16 };
+        int Pixels(int original) => sizes?.MenuPixels(original) ?? original;
+        var theme = new Theme { DefaultFont = TextFont, DefaultFontSize = Pixels(16) };
         theme.SetColor("font_color", "Label", look.Text);
+        if (sizes is { MenuText: not 100 })
+        {
+            foreach (string type in new[] { "Label", "LineEdit", "TextEdit", "PopupMenu", "TooltipLabel" })
+                theme.SetFontSize("font_size", type, Pixels(16));
+            theme.SetFontSize("font_separator_size", "PopupMenu", Pixels(16));
+        }
         foreach (string type in new[] { "Button", "TabContainer", "TabBar" })
         {
             theme.SetFont("font", type, TitleFont);
-            theme.SetFontSize("font_size", type, 19);
+            theme.SetFontSize("font_size", type, Pixels(19));
         }
         theme.SetColor("font_color", "Button", look.Text);
         theme.SetColor("font_hover_color", "Button", look.Accent);

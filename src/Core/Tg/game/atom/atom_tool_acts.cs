@@ -174,7 +174,13 @@ public partial class atom : datum
         }
 
         if (!Dm.truthy(act_result))
+        {
+            // DEVIATION(DV1083): a player on the SS14 faithful preset whose left click's tool act did nothing gets the target's right-click act,
+            // as in SS14, where a tool click is one click; the right-click act is run through this proc as the player's right click would.
+            if (Dm.truthy(is_left_clicking) && user.client is { tool_click_fallback: true })
+                return await tool_act(user, tool, Dm.list(Dm.kv(RIGHT_CLICK, "1"), Dm.kv(BUTTON, RIGHT_CLICK)));
             return NONE;
+        }
 
         // A tooltype_act has completed successfully
         if (Dm.truthy(is_left_clicking))

@@ -26,11 +26,21 @@ public partial class OptionsPanel
 
     private void BuildChatTab(VBoxContainer page, PlayOptions options)
     {
+        var common = Group(page, "chat.layout", I18n.T("Layout and appearance"), true);
+        AddChatPlacement(common, options);
+        common.AddChild(Check("Compact chat layout", options.CompactChat, v => options.CompactChat = v));
+        common.AddChild(Check("Channel button in chat (when hidden, the input names the channel)", options.ChatChannelButton, v => options.ChatChannelButton = v));
+        common.AddChild(Slider("Chat background opacity", 0, 100, 5, options.ChatOpacityPercent, v => options.ChatOpacityPercent = (int)v, "%"));
+        common.AddChild(_chatSizeLink);
+
         ChatHighlightOptions highlights = options.Highlights;
         VBoxContainer text = Group(page, "chat.highlights", I18n.T("Text highlights"), true);
         _highlightList = new VBoxContainer();
         _highlightList.AddThemeConstantOverride("separation", 8);
         text.AddChild(_highlightList);
+        // Describe the stable list once. Individual rule controls are rebuilt when rules change.
+        Describe(_highlightList, I18n.T("Highlight rule switches"),
+            () => string.Join(" / ", SettingsLayout.HighlightSwitches.Select(flag => I18n.T(flag.Label))));
         var add = new Button { Text = "+ Add highlight setting", FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         add.Pressed += () =>
         {
@@ -39,7 +49,7 @@ public partial class OptionsPanel
         };
         _highlightWarning = new Label { Text = "Large amounts of highlights can potentially cause performance issues!", AutowrapMode = TextServer.AutowrapMode.WordSmart };
         _highlightWarning.AddThemeColorOverride("font_color", new Color(1f, 0.35f, 0.35f));
-        var addRow = new HBoxContainer();
+        var addRow = AdaptiveRow();
         addRow.AddChild(add);
         addRow.AddChild(_highlightWarning);
         text.AddChild(addRow);
@@ -49,7 +59,7 @@ public partial class OptionsPanel
         applyNote.AddThemeColorOverride("font_color", MenuStyle.Dim);
         applyNote.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         applyNote.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        var applyRow = new HBoxContainer();
+        var applyRow = AdaptiveRow();
         applyRow.AddChild(apply);
         applyRow.AddChild(applyNote);
         text.AddChild(applyRow);
@@ -67,6 +77,28 @@ public partial class OptionsPanel
         _autoWords.AddThemeColorOverride("font_color", MenuStyle.Dim);
         auto.AddChild(_autoWords);
         RefreshAutoWords();
+        AddChatTranslation(page, options);
+    }
+
+    private void AddChatPlacement(VBoxContainer page, PlayOptions options)
+    {
+        HudOptions hud = options.Hud;
+        var placement = HudPair(I18n.T("Chat placement"), I18n.T("Docked"), I18n.T("Floating"),
+            () => hud.FloatChat, floating => hud.FloatChat = floating, label: true);
+        page.AddChild(placement);
+        Label hint = HudNote("");
+        page.AddChild(hint);
+
+        void RefreshChat()
+        {
+            placement.Visible = hud.Layout == HudLayoutKind.Docked;
+            string key = SettingsHints.Key(options.Bindings, PlayAction.ChatWindow);
+            hint.Text = !hud.ShowChat ? I18n.T("Show chat is off. Enable it on the HUD page to show your chosen placement.")
+                : !placement.Visible ? I18n.T("Chat floats in Upstream. Choose Docked on the HUD page to put chat in the side bar. Chat window key · []", key)
+                : !hud.FloatChat ? I18n.T("Chat stays in the side bar. Choose Floating to move and resize it.")
+                : I18n.T("Drag the title bar to move chat or an edge to resize it. Chat window key · []", key);
+        }
+        _refreshHandSettings += RefreshChat;
     }
 
     // the settings' rows, made again when one is added or deleted
@@ -91,15 +123,24 @@ public partial class OptionsPanel
         rows.AddThemeConstantOverride("separation", 4);
         frame.AddChild(rows);
 
+        // Flow between complete switches. Wrapping inside each CheckButton lets Godot
+        // measure just the toggle, squeezing the text to a tall, unreadable column.
         var switches = new HFlowContainer();
-        switches.AddChild(Check("Enabled", s.Enabled, v => s.Enabled = v));
-        switches.AddChild(Tip(Check("Whole message", s.WholeMessage, v => s.WholeMessage = v), "If this option is selected, the entire message will be highlighted."));
-        switches.AddChild(Tip(Check("Exact", s.MatchWord, v => s.MatchWord = v), "If this option is selected, only exact matches (no extra letters before or after) will trigger. Not compatible with punctuation. Overriden if regex is used."));
-        switches.AddChild(Tip(Check("Case", s.MatchCase, v => s.MatchCase = v), "If this option is selected, the highlight will be case-sensitive."));
-        switches.AddChild(Tip(Check("Sound", s.PlaySound, v => s.PlaySound = v), "If this option is selected, a sound will play when the highlight is triggered."));
+        switches.AddThemeConstantOverride("h_separation", 12);
+        switches.AddThemeConstantOverride("v_separation", 6);
+        foreach (var flag in SettingsLayout.HighlightSwitches)
+        {
+            var toggle = new CheckButton
+            {
+                Text = I18n.T(flag.Label), TooltipText = I18n.T(flag.Tip), ButtonPressed = flag.Read(s),
+                AutowrapMode = TextServer.AutowrapMode.Off, SizeFlagsHorizontal = SizeFlags.ShrinkBegin,
+            };
+            toggle.Toggled += value => Apply(() => flag.Write(s, value));
+            switches.AddChild(toggle);
+        }
         rows.AddChild(switches);
 
-        var sound = new HBoxContainer();
+        var sound = new HFlowContainer();
         var pick = new OptionButton { FocusMode = FocusModeEnum.None };
         foreach ((string label, string _) in ChatHighlightOptions.Sounds)
             pick.AddItem(label);
@@ -113,16 +154,19 @@ public partial class OptionsPanel
             volume.Text = (int)v + "%";
             Apply(() => s.SoundVolumePercent = (int)v);
         };
-        sound.AddChild(slider);
-        sound.AddChild(volume);
+        var level = new HBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        level.AddChild(slider);
+        level.AddChild(volume);
+        sound.AddChild(level);
         sound.AddChild(ColourButton(s.Color, HighlightSetting.DefaultColor, c => s.Color = c));
         rows.AddChild(sound);
 
-        var filters = new HBoxContainer();
+        var filters = new HFlowContainer();
         filters.AddChild(CharacterFilter(s));
         var jobs = new LineEdit
         {
             Text = s.JobFilter, PlaceholderText = "Job titles, e.g. (Captain, Assistant)", MaxLength = ChatHighlightOptions.MaxJobFilterChars,
+            CustomMinimumSize = new Vector2(160, 0),
             SizeFlagsHorizontal = SizeFlags.ExpandFill, TooltipText = "Jobs: empty for all; the setting works only while you play one of these jobs.",
         };
         void CommitJobs()

@@ -15,6 +15,8 @@ float hash13(vec3 p) {
 	return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
 }
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+
 void vertex() {
 	v_local = VERTEX;
 	if (look > 0.5 && look < 1.5) {
@@ -23,6 +25,9 @@ void vertex() {
 		VERTEX *= 0.6 + 0.8 * hash13(floor(VERTEX * 8.0) + frame);
 	} else if (look > 1.5 && look < 2.5) {
 		VERTEX *= 1.0 + 0.15 * sin(TIME * 25.0);
+	}
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
 	}
 }
 

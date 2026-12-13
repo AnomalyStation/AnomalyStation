@@ -88,6 +88,8 @@ public partial class datum_computer_file_program_secureye : datum_computer_file_
             camera["name"] = active_camera.c_tag;
             camera["ref"] = REF(active_camera);
             camera["status"] = active_camera.camera_enabled;
+            // DEVIATION(DV1109): the same CameraConsole map control and turf list as the security console.
+            camera["feedCells"] = cam_screen?.FeedCells() ?? "";
             data["activeCamera"] = camera;
         }
         return data;
@@ -205,28 +207,22 @@ public partial class datum_computer_file_program_secureye : datum_computer_file_
     {
         obj_machinery_camera active_camera = camera_ref?.resolve() as obj_machinery_camera;
         // Show static if can't use the camera
-        if (!Dm.truthy(active_camera?.can_use()))
+        turf new_cam_turf = Dm.truthy(active_camera?.can_use()) ? get_turf(active_camera) : null;
+        if (new_cam_turf == null)
         {
+            last_camera_turf = null;
             cam_screen.show_camera_static();
             return;
         }
 
-        DmList visible_turfs = Dm.list();
-
-        // Get the camera's turf to correctly gather what's visible from its turf, in case it's located in a moving object (borgs / mechs)
-        turf new_cam_turf = get_turf(active_camera) as turf;
-
-        // If we're not forcing an update for some reason and the cameras are in the same location,
-        // we don't need to update anything.
-        // Most security cameras will end here as they're not moving.
-        if (last_camera_turf == new_cam_turf)
+        // DEVIATION(DV1109): only reuse a populated screen for the same camera, turf and optics.
+        bool xray = Dm.truthy(active_camera.isXRay(ignore_malf_upgrades: TRUE));
+        var source = (active_camera.dm_id, active_camera.view_range, xray);
+        if (last_camera_turf == new_cam_turf && cam_screen.FeedSource == source && cam_screen.vis_contents.Count > 0)
             return;
 
-        // Cameras that get here are moving, and are likely attached to some moving atom such as cyborgs.
-        last_camera_turf = new_cam_turf;
-
-        //Here we gather what's visible from the camera's POV based on its view_range and xray modifier if present
-        DmList visible_things = Dm.truthy(active_camera.isXRay(ignore_malf_upgrades: TRUE)) ? range(active_camera.view_range, new_cam_turf) : view(active_camera.view_range, new_cam_turf);
+        DmList visible_turfs = Dm.list();
+        DmList visible_things = xray ? range(active_camera.view_range, new_cam_turf) : view(active_camera.view_range, new_cam_turf);
 
         foreach (turf visible_turf in Dm.each<turf>(visible_things))
             visible_turfs.Add(visible_turf);
@@ -237,6 +233,8 @@ public partial class datum_computer_file_program_secureye : datum_computer_file_
         float size_y = Dm.num(bbox[4]) - Dm.num(bbox[2]) + 1;
 
         cam_screen.show_camera(visible_turfs, size_x, size_y);
+        last_camera_turf = new_cam_turf;
+        cam_screen.FeedSource = source;
         cam_screen.set_display(active_camera);
     }
 }

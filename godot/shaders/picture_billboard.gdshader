@@ -23,6 +23,7 @@ instance uniform float fullbright = 0.0;
 instance uniform bool face_eye = false;
 // a thing tuned to lie on the floor (WorldLooks' floor mode; a floor-layer thing that moved): flat, its picture's up pointing north
 instance uniform bool lie_flat = false;
+instance uniform float flat_yaw = 0.0;
 instance uniform float depth_rank = 0.0;
 instance uniform bool depth_snap = false;
 // DV434: a walking mob's tilt about its feet in the picture's plane (radians, Billboard.Sway; Shared/Play/WalkSway.cs)
@@ -32,6 +33,8 @@ instance uniform float sway = 0.0;
 instance uniform bool face_back = false;
 
 varying vec3 v_world;
+
+#include "res://shaders/ai_coverage.gdshaderinc"
 
 void vertex() {
 	VERTEX.xy = mat2(vec2(cos(sway), sin(sway)), vec2(-sin(sway), cos(sway))) * VERTEX.xy;
@@ -45,8 +48,8 @@ void vertex() {
 	}
 	vec3 back = cross(right, up);
 	if (lie_flat) {
-		right = vec3(1.0, 0.0, 0.0);
-		up = vec3(0.0, 0.0, -1.0);
+		right = vec3(cos(flat_yaw), 0.0, -sin(flat_yaw));
+		up = vec3(-sin(flat_yaw), 0.0, -cos(flat_yaw));
 		back = vec3(0.0, 1.0, 0.0);
 	}
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(right, 0.0), vec4(up, 0.0), vec4(back, 0.0), MODEL_MATRIX[3]);
@@ -55,6 +58,9 @@ void vertex() {
 	NORMAL = vec3(0.0, 0.0, 1.0);
 	// The grid is a floor grid (the light of the tile under the feet, blended over its corners); a picture reads it where it stands.
 	v_world = MODEL_MATRIX[3].xyz + vec3(0.0, 0.3, 0.0);
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 void fragment() {

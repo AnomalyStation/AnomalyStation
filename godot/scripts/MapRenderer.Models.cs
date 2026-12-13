@@ -115,7 +115,11 @@ public partial class MapRenderer
     /// </summary>
     // DEVIATION(DV127): a lying body on a bed's, a stretcher's or a table's tile is drawn on its top
     public bool TryLieOn(int x, int y, int z, out float height)
+        => TryLieOn(x, y, z, out height, out _);
+
+    public bool TryLieOn(int x, int y, int z, out float height, out (string Model, float Yaw, Vector3 Offset) support)
     {
+        support = default;
         height = 0f;
         if (_byCell.TryGetValue((x, y, z), out List<StaticRecord> here))
         {
@@ -123,7 +127,13 @@ public partial class MapRenderer
             {
                 if (record.Model is { RestOnTop: true } && record.Instances.Count > 0 && _models.TopOf(record.Model) > 0f)
                 {
-                    height = record.ModelOrigin.Y - TileCenter(x, y, z).Y + _models.LieTopOf(record.Model);
+                    Vector3 tile = TileCenter(x, y, z);
+                    height = record.ModelOrigin.Y - tile.Y + _models.LieTopOf(record.Model);
+                    Vector3 centre = record.ModelOrigin;
+                    // The sliding tray's offset is baked into its fitted mesh, away from the tile centre.
+                    if (record.Model.Id == "morgue_tray" && record.Instances[0] is { Mesh: >= 0 } tray)
+                        centre = tray.Transform * ModelMeshAt(tray.Mesh).GetAabb().GetCenter();
+                    support = (record.Model.Id, record.ModelYaw, new Vector3(centre.X - tile.X, 0, centre.Z - tile.Z));
                     return true;
                 }
             }

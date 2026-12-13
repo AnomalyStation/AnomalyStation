@@ -41,6 +41,9 @@ public static class TileSpace
     /// <summary>Godot Y of the floor of BYOND level <paramref name="z"/> (levels start at 1).</summary>
     public static float WorldY(int z) => (z - 1) * LevelHeight;
 
+    /// <summary>The storey containing a world height, including its floor.</summary>
+    public static int LevelAt(float worldY) => (int)MathF.Floor(worldY / LevelHeight) + 1;
+
     /// <summary>
     /// The Godot yaw (rotation about +Y in radians, counter-clockwise seen from above, 0 faces -Z = north) that faces the
     /// BYOND direction <paramref name="dir"/> (NORTH 1, SOUTH 2, EAST 4, WEST 8 and their sums; 0 or an impossible mix gives 0).

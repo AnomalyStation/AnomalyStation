@@ -32,6 +32,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private readonly Dictionary<long, StaticRecord> _records = new();
     // M4a P7: the static records by cell, for the world pick (CollectStatic).
     private readonly Dictionary<(int, int, int), List<StaticRecord>> _byCell = new();
+    private readonly Dictionary<StaticRecord, Dictionary<(int, int, int), List<PickShape>>> _gatewayCells = new();
     private readonly List<StaticRecord> _doors = new();
     private readonly HashSet<StaticRecord> _animated = new(); // D142: the things whose picture animates or flicks now (StepAnimations)
     private readonly HashSet<StaticRecord> _looks = new(); // M4v: the things an animate() chain may move or tint now (StepLooks)
@@ -40,6 +41,14 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private bool[] _wall, _open;
     private int _width, _height, _levels;
     private TileKit _tileKit;
+    private ImageTexture _aiBinaryGlyphs, _aiBinaryCoverage;
+    private byte[] _aiBinaryTexels;
+    private int _aiBinaryVersion = -1;
+    private int _aiCoverageLevel;
+    private bool _aiBinaryActive;
+    private double _aiBinaryScroll;
+    private HashSet<(int, int, int)> _aiOccludersHidden = new();
+    private HashSet<(int, int, int)> _aiOccludersNext = new();
     private PropAtlas _atlas;
     private ModelLibrary _models;
     private BlobCarpetLayer _carpet; // DV916: the blob tiles' carpet of flesh (the carpet alone draws the normal, strong and reflective blobs)
@@ -194,6 +203,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _pieceMesh = WorldMeshes.Pieces();
         ArrayMesh tileMesh = _tileMesh = WorldMeshes.TileKit();
         _tileKit = new TileKit(pictures ? textures : null, pictures ? _tables : null) { Stripper = _stripper };
+        _aiBinaryActive = false;
+        _aiBinaryGlyphs = null;
+        _aiBinaryCoverage = null;
+        _aiCoverageLevel = 0;
+        _aiBinaryVersion = -1;
+        _aiOccludersHidden.Clear();
+        _aiOccludersNext.Clear();
         _atlas = props ? new PropAtlas(textures) : null;
         // The 3D models that replace tg's pictures (docs/ai/specs/models.md); their meshes and textures are made on first use.
         _models = _atlas != null ? new ModelLibrary(_atlas) : null;
@@ -438,6 +454,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             }
             RestackWindows(x, y, z);
         }
+        // A new floor or ceiling above the rim changes the room available to this instance.
+        if (_gatewayCells.Count != 0)
+            foreach (var gate in _gatewayCells.Keys.ToArray())
+                if (cells.Any(c => c.Z >= gate.Cell.Z && c.Z <= gate.Cell.Z + 2 && Math.Abs(c.X - gate.Cell.X) <= 2 && Math.Abs(c.Y - gate.Cell.Y) <= 2))
+                    BuildInstances(gate);
     }
 
     // The chunks of (x, y, z) and of its four neighbours.
@@ -700,9 +721,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         return faces == null ? default : new Color(faces[0] + 1, faces[1] + 1, faces[2] + 1, faces[3] + 1);
     }
 
-    private void AddTiles(Node3D root, List<(TileCell Tile, int Page, int Layer, int Side, Color Faces)> tiles, ArrayMesh mesh, Aabb bounds, (int, int, int) key)
+    private int _feedTileVersion;
+
+    private void AddTiles(Node3D root, List<(TileCell Tile, int Page, int Layer, int Side, Color Faces)> tiles, ArrayMesh mesh, Aabb bounds, (int, int, int)? key)
     {
-        _turfSlots.Remove(key); // a rebuilt chunk's tiles are new instances
+        // DV1109: a feed has private batches and never replaces a main-world animation slot.
+        if (key.HasValue)
+        {
+            _turfSlots.Remove(key.Value);
+            _feedTileVersion++;
+        }
         List<TurfSlot> slots = null;
         var used = new HashSet<string>();
         Span<float> v = stackalloc float[MultiMeshBuffer.Stride];
@@ -760,7 +788,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 float side = t.Shape == TileShape.Floor && t.Hull == HullFace.None ? (IsRoof(t.X, t.Y, t.Z) ? 1f : 0f) : items[i].Side + 1;
                 (v[16], v[17], v[18], v[19]) = (layer, part, side, condition);
                 MultiMeshBuffer.Write(buffer, i, v);
-                if (group >= 0)
+                if (group >= 0 && key.HasValue)
                     (slots ??= new List<TurfSlot>()).Add(new TurfSlot { Multi = multi, Index = i, Group = group, Part = part, Side = side, Condition = condition });
             }
             multi.Buffer = buffer;
@@ -772,8 +800,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             stale.Multimesh.InstanceCount = 0;
             stale.Visible = false;
         }
-        if (slots != null)
-            _turfSlots[key] = slots;
+        if (slots != null && key.HasValue)
+            _turfSlots[key.Value] = slots;
     }
 
     // M4v slice 2 (D143): the tiles of an animated turf picture (TileKit.GroupOf), per chunk, whose layer StepTurfFrames moves on.
@@ -821,10 +849,97 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             if (node == null)
                 root.AddChild(node = new OccluderInstance3D { Name = "Occluder" });
             node.Occluder = WorldMeshes.Occluder(OccluderPlanner.Merge(walls, chunk.Z));
+            node.Visible = !_aiOccludersHidden.Contains(at);
         }
         else if (node != null)
             node.Occluder = null;
         old?.Dispose();
+    }
+
+    // DEVIATION(DV1107): put the AI's Bitrunning digits on the covered wall turf the main camera actually draws.
+    public bool UpdateAiBinaryWalls(bool enabled, double delta)
+    {
+        if (_tileKit == null || _replica == null)
+            return false;
+        if (enabled && _aiBinaryGlyphs == null)
+        {
+            if (_textures?.Library is not { } icons || !icons.TryGetIconNow("icons/turf/floors.dmi", out IIcon sheet, out _)
+                || !sheet.TryGetState("binary", out IIconState state))
+                return false;
+            using Image frame = AppearanceTextures.ToImage(state.Get(0, 0));
+            _aiBinaryGlyphs = ImageTexture.CreateFromImage(frame);
+            _tileKit.SetParameter("ai_binary_glyphs", _aiBinaryGlyphs);
+        }
+        if (_aiBinaryActive != enabled)
+        {
+            _aiBinaryActive = enabled;
+            _tileKit.SetParameter("ai_binary", enabled);
+        }
+        if (!enabled)
+            return false;
+
+        _aiBinaryScroll = (_aiBinaryScroll + delta * 0.075) % 1.0;
+        _tileKit.SetParameter("ai_binary_scroll", (float)_aiBinaryScroll);
+        return true;
+    }
+
+    // One positive visibility mask shared by the main camera guard and optional wall treatment.
+    internal ImageTexture CameraCoverage(int level)
+    {
+        if (_tileKit == null || _replica == null || _levels < 1 || _width < 1 || _height < 1)
+            return null;
+        if (level == 0)
+        {
+            _aiCoverageLevel = 0;
+            return null;
+        }
+        if (_aiBinaryVersion != _replica.StaticVersion || _aiCoverageLevel != level)
+        {
+            _aiCoverageLevel = level;
+            _aiBinaryVersion = _replica.StaticVersion;
+            int width = _width / 8 * 8 + 8, rows = _height / 8 + 1, height = rows * _levels;
+            if (_aiBinaryTexels?.Length != width * height)
+                _aiBinaryTexels = new byte[width * height];
+            MesonView.PackCameraCoverage(_replica.StaticChunks, width, rows, _aiBinaryTexels, z => _replica.SameStack(z, level));
+            using Image image = Image.CreateFromData(width, height, false, Image.Format.R8, _aiBinaryTexels);
+            if (_aiBinaryCoverage == null)
+                _aiBinaryCoverage = ImageTexture.CreateFromImage(image);
+            else
+                _aiBinaryCoverage.Update(image);
+        }
+        return _aiBinaryCoverage;
+    }
+
+    public void SetAiWallFades(Vector4[] fades, int count)
+    {
+        _tileKit?.SetParameter("ai_wall_count", count);
+        if (count > 0)
+            _tileKit?.SetParameter("ai_wall_fades", Variant.From(fades));
+
+        // The render mesh still depth-tests its opaque pixels. Keep the coarse chunk occluder from
+        // culling equipment through the wall pixels we deliberately remove.
+        _aiOccludersNext.Clear();
+        for (int i = 0; i < count; i++)
+        {
+            Vector4 wall = fades[i];
+            int x = FovMask.Cell(wall.X / TileSpace.TileSize + 0.5f);
+            int y = FovMask.Cell(-wall.Z / TileSpace.TileSize + 0.5f);
+            int z = (int)MathF.Round(wall.Y / TileSpace.LevelHeight) + 1;
+            _aiOccludersNext.Add((ChunkPlanner.ChunkIndex(x), ChunkPlanner.ChunkIndex(y), z));
+        }
+        foreach (var chunk in _aiOccludersHidden)
+            if (!_aiOccludersNext.Contains(chunk))
+                SetOccluder(chunk, true);
+        foreach (var chunk in _aiOccludersNext)
+            if (!_aiOccludersHidden.Contains(chunk))
+                SetOccluder(chunk, false);
+        (_aiOccludersHidden, _aiOccludersNext) = (_aiOccludersNext, _aiOccludersHidden);
+
+        void SetOccluder((int, int, int) key, bool visible)
+        {
+            if (_turfNodes.TryGetValue(key, out Node3D root) && root.GetNodeOrNull<OccluderInstance3D>("Occluder") is { } node)
+                node.Visible = visible;
+        }
     }
 
     private static Vector3 TileCenter(int x, int y, int z) => new(TileSpace.WorldX(x), TileSpace.WorldY(z), TileSpace.WorldZ(y));
@@ -1391,6 +1506,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     private void ClearInstances(StaticRecord record)
     {
+        if (record.Model?.Id == "gateway")
+            _gatewayCells.Remove(record);
         ClearMaptext(record);
         DetachFromRecord(record);
         ClearModelLights(record);
@@ -1506,7 +1623,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             // swung down with it) and moved up by hand.
             float across = AcrossOf(record) * p.Scale;
             WorldLook look = WorldLooks.Active.Find(record.Entity.TypePath);
-            Vector3 rest = p.Kind == PlacedKind.Item && TryShelf(record, out Vector3 shelf) ? shelf
+            Vector3 rest = (p.Kind == PlacedKind.Item || PropKinds.IsPottedPlant(record.Entity.TypePath)) && TryShelf(record, out Vector3 shelf) ? shelf
                 : center + new Vector3(across == 0f ? p.OffsetX : look.X, p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z) : p.Height, -p.OffsetY);
             rest.Y += look.Y;
             instance = new PropInstance
@@ -1983,9 +2100,17 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             origin += new Vector3(0f, wp.Height, 0f)
                       + (wp.Face is ByondDirConst.North or ByondDirConst.South ? new Vector3(wp.OffsetX, 0f, 0f) : new Vector3(0f, 0f, -wp.OffsetX));
         }
+        // Strip the gateway's sprite padding before yaw, retaining WorldLook and map offsets.
+        float gatewayScale = 1f;
+        if (model.Id == "gateway")
+        {
+            origin += new Vector3(ModelMesh.GatewayShift(entry.PixelX), 0f, -ModelMesh.GatewayShift(entry.PixelY));
+            gatewayScale = ModelMesh.GatewayScale(origin.X, -origin.Z, record.Cell.Z, record.Placed.Height, parts[0].Yaw,
+                WorldScale.WallHeight, (x, y, z) => OpenBelow(x, y, z + 1) && !_replica.CeilingAt(x, y, z).Exists);
+        }
         // The catalog's offset, in the model's own frame (a firelock beside its tile's airlock, a windoor on the tile's edge, a lamp on the wall's face).
         if (!onDesk)
-            origin += new Basis(Vector3.Up, parts[0].Yaw) * new Vector3(model.Offset.X, model.Offset.Y, model.Offset.Z);
+            origin += new Basis(Vector3.Up, parts[0].Yaw) * new Vector3(model.Offset.X, model.Offset.Y, model.Offset.Z) * gatewayScale;
         // A thing bigger than its tile (ModelEntry.SpanWidth) stands in the middle of the tiles its sprite covers, east and north of its own, unturned.
         origin += new Vector3((model.SpanWidth - 1) * TileSpace.TileSize / 2f, 0f, -(model.SpanHeight - 1) * TileSpace.TileSize / 2f);
         // A door that is not one of the door animation's (a firelock) slides by its own state (SlideByState).
@@ -2024,6 +2149,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 Mesh = mesh,
                 Wall = PieceParts.BlocksLight(record.Placed.Shape, record.Entity.TypePath),
             };
+            if (gatewayScale != 1f)
+                instance.Transform = new Transform3D(instance.Transform.Basis * Basis.FromScale(Vector3.One * gatewayScale), origin);
             // a solar panel's or tracker's head, built about its tilt pivot, shows the aim it is turning through (StepSunHeads)
             if (sun != null && spec?.Pivot == true)
             {
@@ -2092,6 +2219,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.Model = model;
         record.ModelOrigin = origin;
         record.ModelYaw = parts[0].Yaw;
+        if (model.Id == "gateway")
+        {
+            var boxes = new List<PickShape>();
+            AddModelBoxes(record, WorldScale.WallHeight, boxes);
+            _gatewayCells[record] = ModelMesh.GatewayPickCells(boxes);
+        }
         foreach (var part in parts.GroupBy(p => p.Spec).Select(g => g.First()))
             if (part.Spec?.Light != null)
                 AddModelLight(record, part.Spec, part.Pivot);
@@ -3110,6 +3243,56 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// <summary>M4a P7: true for a closed turf (a wall); a wall face is a hit of the world pick and stops its ray.</summary>
     public bool IsWallCell(int x, int y, int z) => IsClosedAt(x, y, z);
 
+    // DV1107. Only a free AI lens needs this test. SplitAcrossGlass can put a shutter
+    // just inside an adjacent cell. The drawn transforms include its copies and rotation.
+    internal bool InsideDoorLeaf(Vector3 lens, int x, int y, int z)
+    {
+        if (Intersects(x, y))
+            return true;
+        foreach (var (dx, dy) in Neighbours)
+            if (Intersects(x + dx, y + dy))
+                return true;
+        return false;
+
+        bool Intersects(int cx, int cy)
+        {
+            if (!_byCell.TryGetValue((cx, cy, z), out var records))
+                return false;
+            foreach (StaticRecord record in records)
+            {
+                Placed p = record.Placed;
+                if (cx == x && cy == y && p.Shape == RenderKind.FalseWall && IsBlock(p))
+                    return true; // open false walls are pictures
+                if (p.Kind != PlacedKind.Piece || p.Shape is not (RenderKind.Airlock or RenderKind.PodDoor or RenderKind.Firelock or RenderKind.FirelockBorder))
+                    continue;
+                foreach (PropInstance instance in record.Instances)
+                {
+                    float open = instance.Color.A;
+                    bool rollsUp = instance.Custom.B > 0.5f;
+                    if (instance.Mesh >= 0)
+                    {
+                        // A frame's bounding box contains the empty doorway. Only moving leaves count.
+                        var slide = _models.SlideAt(instance.Mesh);
+                        if (slide == default)
+                            continue;
+                        Aabb bounds = ModelMeshAt(instance.Mesh).GetAabb();
+                        if (AiWallCrossing.InsideSlidingLeaf(LocalPoint(instance), Point(bounds.Position), Point(bounds.End), slide, open, rollsUp))
+                            return true;
+                    }
+                    else if (record.IsDoor || !ModelRules.SlidesOpen(record.SeenState))
+                    {
+                        if (AiWallCrossing.InsidePanel(LocalPoint(instance), Mathf.RoundToInt(instance.Color.G * 32f), open, rollsUp))
+                            return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        System.Numerics.Vector3 LocalPoint(PropInstance instance) => Point(instance.Transform.AffineInverse() * lens);
+        static System.Numerics.Vector3 Point(Vector3 v) => new(v.X, v.Y, v.Z);
+    }
+
     /// <summary>M4a P7: true when the cell is an open floor, which has a ceiling over it (space gets none, D116).</summary>
     public bool HasCeilingAt(int x, int y, int z) => _replica?.CeilingAt(x, y, z).Exists ?? (InMap(x, y, z) && _drawnCeiling != null && _drawnCeiling[CellIndex(x, y, z)].Exists);
 
@@ -3139,6 +3322,37 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// <summary>As <see cref="EntityLayer.EffectsClickThrough"/>, for the batched things.</summary>
     public bool EffectsClickThrough { get; set; } = true;
 
+    // DV1113: only the main AI lens looks through its own housing. Two full turns in
+    // the quad's facing channel mark that instance without changing secondary views.
+    private long _mainLens;
+    internal void SetMainLens(long camera)
+    {
+        bool changed = false;
+        if (_mainLens != 0 && _mainLens != camera)
+            Mark(_mainLens, false);
+        _mainLens = camera;
+        if (camera != 0)
+            Mark(camera, true); // a rebuilt chunk may have replaced the instance
+        if (changed)
+            ChunkBatch.UploadPending();
+
+        void Mark(long id, bool selected)
+        {
+            if (!_records.TryGetValue(id, out var record) || !PropKinds.IsWallFin(record.Entity.TypePath)
+                || record.Model != null || record.Placed.Kind is not (PlacedKind.Billboard or PlacedKind.WallDecal))
+                return;
+            foreach (var part in record.Instances)
+            {
+                Color color = part.Custom;
+                if ((color.B >= 512f) == selected)
+                    continue;
+                color.B += selected ? 512f : -512f;
+                record.Batch.SetQuadCustom(part, color);
+                changed = true;
+            }
+        }
+    }
+
     /// <summary>
     /// M4a P7 (interaction.md 4.1): the pick shapes of the static things in cell (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>):
     /// a prop's picture as a standing quad at its scale on its support (the picture's alpha decides a hit), a wall decal as a thin slab on its face, a
@@ -3148,6 +3362,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     {
         if (_replica != null)
             _carpet?.CollectPick(x, y, z, into);
+        // The walk visits only cells along the ray, and starts a new walk with local heights on every open level.
+        // Include the turned rim even for a ray that never crosses the anchor cell.
+        foreach (var cells in _gatewayCells.Values)
+            if (cells.TryGetValue((x, y, z), out var boxes))
+                into.AddRange(boxes);
         if (_replica == null || !_byCell.TryGetValue((x, y, z), out List<StaticRecord> here))
             return;
         // a moving bedsheet laid on a bed here (TrySheetOnBed): over the bed, as tg's sheet layer is over it
@@ -3163,6 +3382,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         foreach (StaticRecord record in here)
         {
+            if (record.Model?.Id == "gateway")
+                continue; // already collected across its span
+            if (_mainLens != 0 && record.Entity?.Id == _mainLens)
+                continue;
             if (EffectsClickThrough && ClickThrough.IsType(record.Entity?.TypePath))
                 continue; // a temp visual that stands still is batched here: as mouse-transparent as in the entity layer
             Placed p = record.Placed;
@@ -3236,11 +3459,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     // Pipes, cables, vents, scrubbers and the other things lying flat (D122) are picked on their own pixels at their layer's height,
                     // as drawn (their own dir, the picture's up pointing north), so the crosshair finds them over the floor (the owner's play test
                     // 2026-10-14: they could not be aimed at, clicked or deleted).
-                    if (_textures != null && _tables != null && _textures.TryGet(_tables, Look(record), p.Dir, 0, out ComposedRaster flat, out _))
-                    {
-                        _replica.TryGetAppearance(record.Entity?.State.Appearance ?? p.Appearance, out AppearanceEntry floorLook);
+                    if (_textures != null && _tables != null && TryDrawnDecal(record, out AppearanceEntry floorLook, out _)
+                        && _textures.TryGet(_tables, Look(record), p.Dir, 0, out ComposedRaster flat, out _))
                         into.Add(PickShape.FloorDecal(p, cx, cy, flat, record.Entity?.TypePath, floorLook));
-                    }
                     break;
                 default:
                     if (_textures != null && _tables != null && _textures.TryGet(_tables, Look(record), ByondDir.South, 0, out ComposedRaster raster, out _))
@@ -3254,12 +3475,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                         }
                         // Picked where it is drawn (BuildInstances): an item on a rack's or a closet's shelf there, over the rack (PickShape.OnTop), so it can be
                         // taken (the owner's report, 2026-10-19: a rack's items were picked on the floor under it); a thing on a table at the table model's top.
-                        if (p.Kind == PlacedKind.Item && TryShelf(record, out Vector3 shelf))
+                        if ((p.Kind == PlacedKind.Item || PropKinds.IsPottedPlant(record.Entity.TypePath)) && TryShelf(record, out Vector3 shelf))
                         {
-                            PickShape onShelf = PickShape.StandingPicture(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, shelf.X, -shelf.Z, shelf.Y - TileSpace.WorldY(p.Z), rect, image, raster.OriginX, raster.OriginY);
-                            onShelf.OnTop = true;
-                            onShelf.FacesEye = true;
-                            into.Add(onShelf);
+                            WorldLook look = p.Kind == PlacedKind.Item ? default : WorldLooks.Active.Find(record.Entity.TypePath);
+                            into.Add(PickShape.ShelfPicture(p, shelf.X, -shelf.Z, shelf.Y - TileSpace.WorldY(p.Z), look, rect, raster));
                         }
                         else
                         {

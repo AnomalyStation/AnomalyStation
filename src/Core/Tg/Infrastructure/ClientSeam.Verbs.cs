@@ -291,6 +291,16 @@ public static partial class ClientSeam
             AltUseHeld(player); // DV723: the SS14-style alt use in hand (a smokable on the mouth), likewise
             return;
         }
+        if (path is UseHeldEquipsOnVerb or UseHeldEquipsOffVerb)
+        {
+            player.use_held_equips = path == UseHeldEquipsOnVerb; // DV1086: the player's preset, a port verb the stat panel does not list
+            return;
+        }
+        if (path is ToolClickFallbackOnVerb or ToolClickFallbackOffVerb)
+        {
+            player.tool_click_fallback = path == ToolClickFallbackOnVerb; // DV1083: the player's preset, a port verb the stat panel does not list
+            return;
+        }
         if (!CommandVerbs.For(holder).Any(v => string.Equals(v.Path, path, StringComparison.Ordinal)))
             return;
         World world = World.Current;

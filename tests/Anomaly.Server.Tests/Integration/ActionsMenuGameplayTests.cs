@@ -15,6 +15,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// their action buttons in the server's Actions message with their names; the client's slots fill by themselves, the tank's action is dragged onto
 /// slot 2 by the menu's rules and Shift+2 opens the internals (tg's click on the button: the server's effect, and the button's active state comes
 /// back); the flashlight's action dragged onto slot 2 swaps with it and Shift+2 turns the light on; the tank put down leaves its slot empty.
+/// The bar's client-made entries: combat mode and Scream placed by a drop, or Scream by default, send the combat toggle and the emote as the keys and the
+/// wheel do, so the server's combat mode flips and the emote's line reaches the player.
 /// </summary>
 public class ActionsMenuGameplayTests
 {
@@ -153,6 +155,70 @@ public class ActionsMenuGameplayTests
             Assert.Empty(In(w, () => Dm.each_cast<datum_action>(body.actions).ToList()));
             Assert.NotSame(ActionsMessage.None, replica.Actions); // a message came: the empty list
             Assert.Empty(replica.Actions.Buttons);
+        }
+    }
+
+    // Shift and the digit of a slot, as the game scene runs it for a client-made entry: the key's action, the slot's entry, the input it sends
+    private static bool FireShiftDigit(RealHeadlessWorld.Player p, KeyBindings keys, ActionSlots slots, int digit)
+    {
+        PlayAction? action = keys.ActionOfPress("Key" + digit, shift: true);
+        Assert.Equal(PlayAction.ActionButton1 + (byte)(digit - 1), action);
+        long entry = slots.ButtonIn(action.Value - PlayAction.ActionButton1 + 1);
+        Assert.True(ClientActions.Is(entry));
+        return ClientActions.Use(entry, p.Session);
+    }
+
+    [Fact]
+    public void Combat_mode_and_Scream_on_the_bar_send_the_toggle_and_the_emote_as_the_normal_inputs()
+    {
+        var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 1503, TimeoutSteps = 9000 });
+        using (w)
+        {
+            RealHeadlessWorld.Player alice = w.Join("Alice");
+            var body = (mob_living_carbon_human)w.MobOf(alice);
+            ReplicaWorld replica = alice.Session.Replica;
+            var chat = new List<string>();
+            alice.Client.ServerTextReceived += t => chat.Add(t.Html);
+            int runtimes = w.World.RuntimeErrorCount;
+            w.Run(Second);
+            KeyBindings keys = KeyBindings.Defaults();
+
+            // as a player's first round: Scream is on the bar already, among the actions the server gave
+            var slots = new ActionSlots();
+            slots.Restore(null);
+            slots.Sync(ActionSlots.Drawable(replica.Actions, replica.Screen));
+            slots.PlaceDefaults();
+            int scream = slots.SlotOf(ClientActions.EmoteId("scream"));
+            Assert.NotEqual(0, scream);
+            Assert.True(slots.TakePlacesChanged());
+
+            // combat mode dropped onto slot 7 from the actions menu's list
+            Drag(slots, ClientActions.Combat, 7);
+            Assert.True(slots.TakePlacesChanged());
+            Assert.False(In(w, () => Dm.truthy(body.combat_mode)));
+            Assert.True(FireShiftDigit(alice, keys, slots, 7));
+            w.Run(Second);
+            Assert.True(In(w, () => Dm.truthy(body.combat_mode)), "the key's toggle turned combat mode on");
+            Assert.True(FireShiftDigit(alice, keys, slots, 7));
+            w.Run(Second);
+            Assert.False(In(w, () => Dm.truthy(body.combat_mode)), "and off again");
+
+            // Scream's slot: the emote's line comes back as it does from the wheel
+            chat.Clear();
+            Assert.True(FireShiftDigit(alice, keys, slots, scream));
+            w.Run(Second);
+            Assert.Contains(chat, t => t.Contains("screams!", StringComparison.Ordinal));
+
+            // the places saved and put back in a later round: the same slots do the same
+            var later = new ActionSlots();
+            later.Restore(slots.Places);
+            later.Sync(ActionSlots.Drawable(replica.Actions, replica.Screen));
+            later.PlaceDefaults();
+            Assert.Equal((ClientActions.Combat, ClientActions.EmoteId("scream")), (later.ButtonIn(7), later.ButtonIn(scream)));
+            Assert.True(FireShiftDigit(alice, keys, later, 7));
+            w.Run(Second);
+            Assert.True(In(w, () => Dm.truthy(body.combat_mode)));
+            Assert.Equal(runtimes, w.World.RuntimeErrorCount);
         }
     }
 }

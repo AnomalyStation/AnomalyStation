@@ -104,6 +104,72 @@ public class FireTests
         r.AssertNoRuntimes();
     }
 
+    [Theory]
+    [InlineData(EXPLODE_LIGHT, typeof(turf_open_floor_carpet))]
+    [InlineData(EXPLODE_HEAVY, typeof(turf_open_floor_carpet))]
+    [InlineData(EXPLODE_LIGHT, typeof(turf_open_floor_iron))]
+    public void FireStartsOnTheFloorLeftByBreakTile(int severity, Type floorType)
+    {
+        var r = new T2Room(4308);
+        var floor = r.In(() => (turf_open_floor)Waiting.NoSleep(locate(8, 8, 1).ChangeTurf(
+            floorType, Dm.list(typeof(turf_open_space), typeof(turf_open_floor_plating)))));
+        r.Step(Second);
+        SetAir(r, 8, 8, PlasmaAir);
+        var live = r.In(() =>
+        {
+            var originalArea = Assert.IsAssignableFrom<area>(floor.loc);
+            var item = Dm.@new<obj_item_wrench>(floor);
+            item.resistance_flags = FIRE_PROOF;
+
+            // Replay a draw that reaches break_tile in floor.dm:48, including the heavy branch without a direct scrape.
+            for (int i = 0; i < 512; i++)
+            {
+                ulong state = r.World.Rng.State;
+                if (severity == EXPLODE_LIGHT ? prob(50) : rand(1, 3) == 3 && !prob(80))
+                {
+                    r.World.Rng.State = state;
+                    floor.ex_act(severity);
+                    break;
+                }
+            }
+            Assert.True(Dm.truthy(floor.broken), "the blast reached break_tile");
+            var here = (turf_open)locate(8, 8, 1);
+            if (floor is turf_open_floor_carpet)
+            {
+                Assert.IsType<turf_open_floor_plating>(here);
+                Assert.Null(floor.active_hotspot);
+                Assert.False(Dm.@in(floor, SSair.active_turfs));
+            }
+            else
+                Assert.Same(floor, here);
+
+            Assert.Same(originalArea, here.loc);
+            Assert.Same(here, item.loc);
+            Assert.Equal(82f, Dm.num(here.air.moles[typeof(datum_gas_nitrogen)]), 2);
+            Assert.True(here.air.temperature > FIRE_MINIMUM_TEMPERATURE_TO_EXIST);
+            var fire = Assert.Single(Dm.each<obj_effect_hotspot>(SSair.hotspots));
+            Assert.Same(fire, here.active_hotspot);
+            Assert.Same(here, fire.loc);
+            Assert.Same(here, get_turf(fire));
+            Assert.True(Dm.@in(fire, here.contents));
+            return here;
+        });
+
+        float fired = r.In(() => SSair.times_fired);
+        r.Step(3 * Second);
+        r.AssertNoRuntimes();
+        r.In(() =>
+        {
+            Assert.True(SSair.times_fired >= fired + 2);
+            Assert.Same(live, locate(8, 8, 1));
+            turf neighbor = locate(9, 8, 1);
+            Assert.True(Dm.@in(neighbor, live.atmos_adjacent_turfs));
+            Assert.True(Dm.@in(live, neighbor.atmos_adjacent_turfs));
+            foreach (obj_effect_hotspot fire in Dm.each<obj_effect_hotspot>(SSair.hotspots))
+                Assert.Same(Assert.IsAssignableFrom<turf_open>(get_turf(fire)), fire.loc);
+        });
+    }
+
     [Fact]
     public void PlasmaBurnsSpreadsAndBurnsOut()
     {

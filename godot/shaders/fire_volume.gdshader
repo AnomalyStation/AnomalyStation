@@ -29,9 +29,14 @@ instance uniform float alpha = 1.0; // tg's alpha of the hotspot (update_color):
 varying vec3 v_world;
 varying vec3 v_centre;
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+
 void vertex() {
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_centre = MODEL_MATRIX[3].xyz;
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 // The partition of the overlap: 1 inside the tile, falling to 0 at the box's edge, and two neighbours' weights sum to 1.

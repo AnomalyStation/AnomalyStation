@@ -85,6 +85,7 @@ public class CompactContainerGameplayTests
         w.Run(10);
         Assert.False(In(w, () => Dm.truthy(Dm.@in(body, backpack.atom_storage.is_using))), "tg's window closed");
         long[] beltItems = StorageColumn.BeltOnBar(session.Hotbar);
+        Assert.Null(beltItems);
         List<StoragePanel> all = StorageColumn.Panels(session.Storages.Storages, beltItems);
         long kept = CompactContainer.Kept(listed, all, humanHud: true);
         Assert.Equal(backpack.dm_id, kept);

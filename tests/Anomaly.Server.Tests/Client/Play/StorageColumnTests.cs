@@ -141,26 +141,64 @@ public class StorageColumnTests
         Assert.Equal(Row(1241, 337, 9), l.Panels[1].Cells);
     }
 
-    // DV809: the belt the compact view has open is a panel of all its slots: the bar's seven cells first, in the bar's order, each wishing for its cell,
-    // then the items no cell shows
     [Fact]
-    public void TheOpenBeltOfTheBeltHotbarShowsAllItsSlotsTheBarsCellsFirst()
+    public void StaleQuickAssignmentsCannotHideOrReorderStorageItems()
+    {
+        var (storages, bar) = CarriedWithBar(beltItems: 7);
+        Assert.Null(StorageColumn.BeltOnBar(bar));
+        long[] stale = { 205, 302, 0, 201, 202, 203, 204 };
+        foreach (long open in new long[] { 0, 100, 200 })
+        foreach (bool visible in new[] { true, false })
+        {
+            StoragePanel belt = StorageColumn.Panels(storages, stale, open, visible).Single(p => p.Place == StoragePlace.Belt);
+            Assert.Equal(Enumerable.Range(201, 7).Select(id => (long)id), belt.Cells.Select(c => c.Entity));
+            Assert.Equal(Enumerable.Range(1, 7), belt.Wishes);
+        }
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void HiddenLockedAndRemovedBeltsHaveNoPicturesOrPressTargets(bool slotKeys)
+    {
+        var options = new PlayOptions();
+        options.Bindings.SlotKeysLive = slotKeys;
+        var (_, bar) = CarriedWithBar(slotKeys: slotKeys);
+        HandsLayout row = LiveHud.Hands(options.HudMetricsAt(1920, 1080), true, false);
+        var items = new[] { Item(201, look: 201) };
+        foreach (CarriedStorage storage in new[] { Storage(200, StoragePlace.Belt, "locked", 7, 1, 7, items, locked: true),
+            Storage(200, StoragePlace.Belt, "hidden", 7, 1, 7, items, hidden: true), null })
+        {
+            var drawn = new List<HudDrawn>();
+            LiveHud.BeltDrawn(row, drawn, bar: bar, storage: storage);
+            Assert.Empty(drawn);
+            for (int cell = 1; cell <= 7; cell++)
+            {
+                HotbarCellLook look = LiveHud.CellLook(bar, cell, options.Bindings, 0, storage);
+                Assert.True(look.Picture.IsNone);
+                Assert.Null(look.Cap);
+                var target = new ClickTarget(TargetKind.Screen, -cell, 0, 0, 0, 16, 16);
+                Assert.True(LiveHud.IsOurs(target));
+                Assert.Equal(0, LiveHud.BeltCellOf(target));
+            }
+        }
+    }
+
+    [Fact]
+    public void BeltPanelsKeepStorageOrderAndEmptyDropTargets()
     {
         (List<CarriedStorage> storages, HotbarModel bar) = CarriedWithBar(beltSlots: 7, beltItems: 3);
         StoragePanel belt = StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar), open: 200).Single(p => p.Place == StoragePlace.Belt);
         Assert.Equal(new long[] { 201, 202, 203, 0, 0, 0, 0 }, belt.Cells.Select(c => c.Entity));
-        Assert.Equal(Enumerable.Range(1, 7), belt.Wishes); // dropped on an empty cell, an item goes to that bar cell
+        Assert.Equal(new[] { 1, 2, 3, 0, 0, 0, 0 }, belt.Wishes);
         Assert.Equal("toolbelt", belt.Title);
 
-        // a belt of 10 holding 9: the seven on the bar, the other two after them wishing for no cell, a free slot last
         (storages, bar) = CarriedWithBar(beltSlots: 10, beltItems: 9);
         belt = StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar), open: 200).Single(p => p.Place == StoragePlace.Belt);
         Assert.Equal(new long[] { 201, 202, 203, 204, 205, 206, 207, 208, 209, 0 }, belt.Cells.Select(c => c.Entity));
-        Assert.Equal(new[] { 1, 2, 3, 4, 5, 6, 7, 0, 0, 0 }, belt.Wishes);
-
-        // any other storage is as before, and a belt not open keeps only its slots past the bar
-        Assert.DoesNotContain(StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar), open: 100), p => p.Place == StoragePlace.Belt && p.Cells.Length == 10);
-        Assert.Equal(3, StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar)).Single(p => p.Place == StoragePlace.Belt).Cells.Length);
+        Assert.Equal(new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 0 }, belt.Wishes);
+        Assert.Equal(belt.Cells, StorageColumn.Panels(storages, open: 100).Single(p => p.Place == StoragePlace.Belt).Cells);
+        Assert.Equal(belt.Cells, StorageColumn.Panels(storages).Single(p => p.Place == StoragePlace.Belt).Cells);
     }
 
     // a belt of fewer than seven slots: with another cell's item out in a hand, the bar's reconcile can put an item in cell 6, past the belt's slots;
@@ -176,8 +214,8 @@ public class StorageColumnTests
         var storages = new List<CarriedStorage> { Storage(200, StoragePlace.Belt, "security belt", 5, 4, 21, new[] { Item(201, look: 201), Item(206, look: 206) }) };
         StoragePanel belt = StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar), open: 200).Single();
         Assert.Contains(206, belt.Cells.Select(c => c.Entity));
-        Assert.Equal(new long[] { 201, 0, 0, 0, 0, 206 }, belt.Cells.Select(c => c.Entity));
-        Assert.Equal(new[] { 1, 2, 3, 4, 5, 0 }, belt.Wishes); // the extra item wishes for no cell
+        Assert.Equal(new long[] { 201, 206, 0, 0, 0 }, belt.Cells.Select(c => c.Entity));
+        Assert.Equal(new[] { 1, 2, 0, 0, 0 }, belt.Wishes);
     }
 
     [Fact]

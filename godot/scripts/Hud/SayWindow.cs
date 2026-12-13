@@ -66,11 +66,11 @@ public sealed partial class SayWindow : Control
     }
 
     /// <summary>Opens the window on <paramref name="channel"/> with the text field focused (tg's key: the window's open).</summary>
-    public void Open(string channel)
+    public void Open(string channel, bool recalled = false, ControlPreset preset = ControlPreset.Default)
     {
         if (_model == null)
             return;
-        _model.Open(channel);
+        _model.Open(channel, recalled, preset);
         Sync();
         _text.GrabFocus();
     }

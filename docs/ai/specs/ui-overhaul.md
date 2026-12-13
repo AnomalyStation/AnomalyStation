@@ -1,5 +1,10 @@
 # UI overhaul for first person (ROADMAP stage 11)
 
+**Current inventory controls (2026-12-13).** Section 10 describes the six equipment slots in live play.
+The original wireframes, dated milestones and earlier package notes record previous designs. Their quick-access belt cells,
+server mode choice and belt visibility switches are retired. The worn belt is an equipment slot and opens as ordinary storage.
+See [Controls](../../running.md#controls) for the current presets.
+
 The interface is reworked to fit first-person play. The design has two source documents, both copied here from the
 contributor who owns the design (the project's UI designer):
 
@@ -576,7 +581,7 @@ Keys (`PlayOptions`):
   from L to U.
 
 Offer item (server; a wheel entry beyond tg's, like Pull and Strip, DV139):
-- The right-click wheel on a living mob beside the player has "Offer item", after Strip, exactly when tg's
+- The right-click menu on a living mob beside the player has "Offer item", after Strip, exactly when tg's
   `/mob/living/proc/give(offered)` would go through to the offer: the player is not incapacitated, is not already
   offering, holds in the active hand an item `give` accepts; the mob is not the player, is not incapacitated and
   can hold items (`TRAIT_CAN_HOLD_ITEMS`). Picking it calls tg's `give` with that mob, which checks everything
@@ -1375,7 +1380,10 @@ strong for antagonists: a wizard drew a belt wand instantly by number. The desig
 that still takes some skill, as clicking does in SS13, the number keys on the slots tg shows along the bottom of the screen, and
 the belt shown in the inventory like the backpack.
 
-### Two modes, a server option (the owner's review of the pull request, 2026-12-05)
+### Historical two-mode playtest (2026-12-05, superseded)
+
+The following describes that playtest only. Live servers now use equipment slots even with an old configuration.
+The original belt mode is retained only to reproduce recorded command logs.
 
 The owner asked for the change to be optional, for a playtest of both with players. The server chooses (`ServerConfig.InventoryKeys`,
 the key `inventory_keys` or `--inventory-keys`):
@@ -1394,12 +1402,12 @@ the same in both modes. Tests: `Integration/BeltHotbarGameplayTests` (the belt h
 Core `UiOverhaul/BeltHotbarPressTests` and `BeltHotbarTests`, `M3Contracts/ServerOptionsContractTests`,
 `Protocol/ProtocolV100HotbarTests`.
 
-### Design
+### Current live controls and layout (2026-12-13)
 
-Keys (rebindable in Settings, Keybindings; human HUD only, another HUD's keys do nothing):
-- The number row and the keypad are tg's bottom-bar slots in tg's left-to-right order (`code/__DEFINES/hud.dm:219-226`):
-  **1 suit storage, 2 ID, 3 belt, 4 back, 5 left pocket, 6 right pocket**. 7, 8, 9 and 0 are free. Shift+1 to Shift+9 stay the
-  action slots (section 15). tg's own smart-equip keys stay (Shift+E, B, F, G, H).
+Rebind equipment in Settings → Controls. These actions apply to the human HUD.
+- The default number row and keypad follow tg’s slot order (`code/__DEFINES/hud.dm:219-226`).
+  **1 suit storage, 2 ID, 3 worn belt, 4 back, 5 left pocket, 6 right pocket**. Default and Classic TG use Shift+1 to Shift+9
+  for abilities. Classic TG keeps its keypad targeting keys. SS14 faithful uses 1 to 9 for abilities and keypad 1 to 6 for equipment.
 - A press acts as an SS13 click on that slot with the active hand, through tg's own code (the client sends tg's click on the
   slot's screen object; the server's checks apply):
   - an item in the active hand goes into that slot; into the belt or the back it goes into the worn storage (tg: a click on a
@@ -1416,20 +1424,19 @@ Keys (rebindable in Settings, Keybindings; human HUD only, another HUD's keys do
   in view, as the open-belt and open-backpack keys do. Esc or the right button cancels. An empty storage shows "empty", a
   locked one "Locked", and the release does nothing. Every draw needs its own hold and release (and a scroll to reach past the
   first item): no key repeats a draw, and with the drawn item in hand the next press is tg's click, which stows it.
-- Old settings files (options version 8): the keys a file gave the belt hotbar's cells 1 to 6 go to the six slot keys in order, in the
-  default layout and in Classic TG's alike; the slots the file names lose their default keys first, so swapped cells keep their keys; a key
-  another action has stays its own; the keys of cells 7 to 0 are left free.
+- When upgrading settings older than version 8, the first six hotbar bindings migrate to the six slots in order for Default
+  and Classic TG. Later hotbar overrides cannot displace a slot or ability. A retired shifted chord cannot activate the
+  plain ability underneath it. An assigned live chord still takes priority.
 - A hold ends on the release of the physical key that started it, whatever modifiers are held (a slot bound to Shift+3), and is
   cancelled, nothing taken, when the window loses the focus. A slot bound to a lone modifier (Shift, Ctrl) acts on that key's release, as a
   tap: it opens the container's panel, or clicks the slot; holding for the strip needs a key that is no modifier.
 
-The bottom bar (human HUD): tg's six slots as cells of 48 laid out as tg lays them round the hands: suit storage, ID, belt and
-back left of the two hand boxes, the left and the right pocket right of them; the two boxes side by side facing each other on
-the screen's middle. Each cell is tg's own slot entry re-placed (tg's slot picture, the item in it, tg's clicks, drags and
-tooltip) with its key cap from the live binding in the top left corner, dim on an empty slot. The cells are drawn under Tab too.
-DV780's option that put the backpack, belt and suit storage beside the hands is retired (they are always on the bar; an old
-file's line is read and ignored); its hands option now only sizes the other hand's box ("Active larger", upstream's sizes, or
-"Nearly even", DV780's together sizes).
+The bottom row in both layouts shows all six equipment slots by default. Under Settings → HUD → Bottom row,
+Equipment slots hides or shows the row without changing its shortcuts. Hand placement puts both hands between
+the first four slots and the pockets or splits them between the ends. Docked keeps hands together when the row is hidden.
+Each slot uses tg’s picture, item and interactions. Its key cap follows the live binding.
+The ability bar has its own visibility setting. Both HUD previews use the same equipment bindings as play.
+The old belt contents preferences are read and ignored. Controls and the HUD offer no way to restore those cells.
 
 The inventory (I): the belt has a full panel in the storage column like the backpack, every item in tg's order; a move onto a
 belt cell wishes for that place in tg's contents, as any storage's. The back, suit storage and belt are shown in their cells round the sprite as
@@ -1543,7 +1550,7 @@ not hte players sprite. can also use scrolling for our storages if there are too
   someone else moves it.
 - Alt+click is tg's alt-click (the alternative interaction), in the world and on an item in the inventory, as
   Space Station 14's `AltActivateItemInWorld`. Ctrl+click in the inventory is the quick transfer; tg's own
-  Ctrl-click actions on a carried item go to the right-click wheel there.
+  Ctrl-click actions on a carried item go to the right-click menu there.
 - Space Station 14's bindings were read in full (`Resources/keybinds.yml` of the fork checkout, 2026-11-26). Those
   this package takes, to confirm with the designer: E `ActivateItemInWorld` (world interact, its own action);
   Alt+left click and Alt+E `AltActivateItemInWorld`; Alt+Z `AltActivateItemInHand`; Shift+B, Shift+E, Shift+G,
@@ -1653,6 +1660,8 @@ Settled design (client only; built as its own slice right after the bar, shown t
   panel opens on entering the round with its input shown).
 
 ## 14. The belt slot's own item on the bar (found by the designer, 2026-11-27)
+
+Historical layout. Section 10 supersedes the direct belt cells described here.
 
 Superseded 2026-12-04 by section 10's bottom slots: the belt key is tg's click on the belt slot, whatever it holds.
 
@@ -1772,6 +1781,8 @@ Human HUD only, in cursor mode (Tab; the inventory key I does the same as Tab). 
 
 ## 16. tg's own slot sprites on the bottom row (asked for by the designer, 2026-11-27)
 
+Historical layout. The six current equipment slots still use tg’s slot sprites. See section 10 for live placement.
+
 "sidenote, can you use the og hand slot sprites and pocket slot sprites in the hotbar, scale them acordingly".
 
 Settled design (client only; built right after slice 4A, since both touch the same drawing code):
@@ -1828,7 +1839,7 @@ What the player gets:
 - Ctrl+click on an item (the quick transfer; its own rebindable action, default Ctrl+left click): in a storage
   panel, a bar cell or a worn slot: to the active hand if it is empty, otherwise refused; in a hand box: into the
   backpack as tg's own "put in bag" key does, or refused with tg's message. In the inventory tg's own Ctrl-click
-  action of a carried item is reached from the right-click wheel.
+  action of a carried item is reached from the right-click menu.
 - Tooltips and the hint strip name the item under the pointer in a panel as they do for the bar.
 
 The wire (protocol 100, unreleased, so no new version number), for 4B-1:
@@ -2239,7 +2250,7 @@ Supersedes the points above where they differ.
   quarter of their 32 x 32 icon in every HUD style (it packs four to a tile), so each icon square is placed with
   its quarter in the grid (`LiveHud.QuarterButton`, `LiveHud.DrawnPart`: what keeps clear of tg's entries keeps
   clear of the quarter only; the pick is per opaque pixel, so the overlapping transparent parts take no clicks).
-- Per-element scales on top of the HUD scale (50 to 200 %, the Interface tab's framed group): the bottom bar and
+- Per-element scales on top of the HUD scale (50 to 200 %, under Settings > Sizes) cover the bottom bar and
   hint strip, the top-left action row, the bottom-right vitals stack, the bottom-right buttons, the status chips,
   the prompt block and the ping/FPS corner (`HudMetrics.BarScale` and the others, `UiTokens.BarUnit` and the
   others; a larger ping chip grows the top room, `UiTokens.TopRoom`).
@@ -2291,18 +2302,18 @@ branch, laid out for a window 720 lines high.
   height. The aimed entry's box fills with the accent colour. No entry ever shrinks or is hidden.
 - **Aiming is unchanged.** `RadialModel.IndexAt` still picks by direction alone, so `radial=LABEL`, the number keys of
   tg's server menus, the inventory wheel's pointer aim and every test step keep working. `DeadZone` and `MaxReach` stay.
-- **Colours follow Settings > Interface > Interface theme** (DV740's `InterfaceColors`): panel background, border,
+- **Colours follow Settings > HUD > Interface theme** (DV740's `InterfaceColors`): panel background, border,
   control, text, dim text, accent and danger from the theme's roles; the ink on the accent dark where the accent is
   light (luminance above 0.55), white otherwise. Classic, which has no theme colours, uses the wheel's own: background
   `#10151c`, border `#5b6b80`, control `#1b2430`, text `#eef2f6`, dim `#9aa7b5`, accent `#f2d94d` (today's amber),
-  danger `#d9534f`. The teal rim is `#58c7a6` in every theme. The "Wheel opacity" option (Settings > Interface,
+  danger `#d9534f`. The teal rim is `#58c7a6` in every theme. The "Wheel opacity" option (Settings > HUD > Opacity,
   renamed from "Radial menu opacity"; still `radial_opacity`, 10 to 100 %, 85 % by default) scales the backgrounds:
   the centre disc is filled as a resting sector is (alpha 0.86 times the option), text and icons stay solid, and the
   crosshair is hidden while one of the client's wheels is open so it never shows through the disc.
 - **Size.** It keeps its share of the screen at every resolution; at 720 lines and 100 %: centre disc radius 70, ring
   80 to 146, lift 10, labels 20 px outside the ring, label text 14 px, chord 11 px. Its scale is its own option, not
   the HUD's UI scale (the designer, on seeing W1 at the default 150 % UI scale: "the wheel and things menu look really
-  big"): Settings > Interface, "Wheel and Things here size", beside "Wheel opacity", 50 to 200 % in steps of 5,
+  big"): Settings > Sizes > Crosshair, tooltips, minimap text and menus, "Wheel and Things here size", 50 to 200 % in steps of 5,
   100 % by default, saved as `radial_scale`; one slider sizes the wheels (world, inventory, emote, a grid cell's) and
   the "Things here" grid together. The Tab inventory's Nearby panel keeps the inventory's own size. As built, the
   size is also capped so a full wheel's margins fit the screen: on a 16:9 screen the wheel reaches at most about

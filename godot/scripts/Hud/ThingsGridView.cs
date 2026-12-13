@@ -18,7 +18,7 @@ public partial class ThingsGridView : Control
     private ReplicaWorld _replica;
     private IAppearanceTextures _textures;
     private readonly StyleBoxFlat _box = new();
-    private FontVariation _bold;
+    private static Font Bold => MenuStyle.Styled(true, false);
 
     /// <summary>The panel this frame (null: hidden).</summary>
     public ThingsGridLayout? Layout { get; private set; }
@@ -69,8 +69,7 @@ public partial class ThingsGridView : Control
         if (Layout is not ThingsGridLayout l)
             return;
         WheelColors t = WheelColors.Of(InterfaceThemes.Current);
-        Font font = ThemeDB.FallbackFont;
-        _bold ??= new FontVariation { BaseFont = font, VariationEmbolden = 0.4f };
+        Font font = MenuStyle.BodyFont;
         float s = l.Scale, line = Mathf.Max(1f, MathF.Round(s));
         Vector2 middle = GetViewportRect().Size / 2f;
         HudRect p = l.Panel;
@@ -87,7 +86,7 @@ public partial class ThingsGridView : Control
         float headerMid = l.Header.Top + l.Header.Height / 2f;
         if (FontAwesomeFont.Glyph("boxes") is string boxes)
             Centred(font, boxes, new Vector2(p.Left + 18f * s, headerMid), Px(13f * s), C(t.Dim));
-        Left(_bold, "Things here", new Vector2(p.Left + 34f * s, headerMid), Px(13f * s), C(t.Text));
+        Left(Bold, "Things here", new Vector2(p.Left + 34f * s, headerMid), Px(13f * s), C(t.Text));
         string count = l.Count.ToString(CultureInfo.InvariantCulture);
         int countSize = Px(12f * s);
         Left(font, count, new Vector2(p.Right - 12f * s - font.GetStringSize(count, HorizontalAlignment.Left, -1, countSize).X, headerMid), countSize, C(t.Dim));
@@ -110,7 +109,7 @@ public partial class ThingsGridView : Control
             if (number > 0)
             {
                 int size = Px(10f * s);
-                DrawString(_bold, new Vector2(cell.Left + 4f * s, cell.Top + 3f * s + _bold.GetAscent(size)), number.ToString(CultureInfo.InvariantCulture),
+                DrawString(Bold, new Vector2(cell.Left + 4f * s, cell.Top + 3f * s + Bold.GetAscent(size)), number.ToString(CultureInfo.InvariantCulture),
                     HorizontalAlignment.Left, -1, size, lit ? C(t.Accent) : C(t.Dim));
             }
         }
@@ -126,8 +125,8 @@ public partial class ThingsGridView : Control
         if (_aimed >= 0 && _aimed < _items.Count)
         {
             int nameSize = Px(14f * s);
-            string name = LiveHud.HintName(_items[_aimed].Name ?? string.Empty, p.Width - 24f * s, text => _bold.GetStringSize(text, HorizontalAlignment.Left, -1, nameSize).X);
-            Left(_bold, name, new Vector2(p.Left + 12f * s, f.Top + 15f * s), nameSize, C(t.Text));
+            string name = LiveHud.HintName(_items[_aimed].Name ?? string.Empty, p.Width - 24f * s, text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, nameSize).X);
+            Left(Bold, name, new Vector2(p.Left + 12f * s, f.Top + 15f * s), nameSize, C(t.Text));
         }
         float x = p.Left + 12f * s, chipY = f.Top + 37f * s;
         int chipSize = Px(11f * s);
@@ -135,12 +134,12 @@ public partial class ThingsGridView : Control
         {
             if (key == null)
                 continue; // that click has no mouse button bound
-            float w = Mathf.Max(18f * s, _bold.GetStringSize(key, HorizontalAlignment.Left, -1, chipSize).X + 10f * s);
+            float w = Mathf.Max(18f * s, Bold.GetStringSize(key, HorizontalAlignment.Left, -1, chipSize).X + 10f * s);
             _box.BgColor = C(t.Control);
             _box.BorderColor = C(t.Border);
             _box.SetBorderWidthAll((int)line);
             DrawStyleBox(_box, new Rect2(x + 14f * s - w / 2f, chipY - 9f * s, w, 18f * s));
-            Centred(_bold, key, new Vector2(x + 14f * s, chipY), chipSize, C(t.Dim));
+            Centred(Bold, key, new Vector2(x + 14f * s, chipY), chipSize, C(t.Dim));
             x += Mathf.Max(28f * s, w) + 4f * s;
             Left(font, what, new Vector2(x, chipY), chipSize, C(t.Dim));
             x += font.GetStringSize(what, HorizontalAlignment.Left, -1, chipSize).X + 12f * s;

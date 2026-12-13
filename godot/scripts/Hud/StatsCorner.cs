@@ -59,7 +59,7 @@ public partial class StatsCorner : Control
 
     public override void _Draw()
     {
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.BodyFont;
         Vector2 size = GetViewportRect().Size;
         int fontSize = Px(11);
         float u = Unit;

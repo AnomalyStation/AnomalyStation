@@ -1,7 +1,9 @@
+using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
+using FlightArc = Anomaly.Core.Motion.FlightArc;
 
 namespace Anomaly.Server.Tests.Client.Interaction;
 
@@ -9,6 +11,68 @@ namespace Anomaly.Server.Tests.Client.Interaction;
 public class WorldPickerTests
 {
     private const double Eye = 1.2;
+
+    [Fact]
+    public void AiCameraMissThroughTallOpeningDoesNotInventAFloorAtEyeLevel()
+    {
+        var world = new PickFixture { Levels = 2 };
+        world.Open.Add((7, 3, 2));
+        // Cross the opening at 12.5 m. The room's floor would be 32.5 m away.
+        var ray = new PickRay(1, 5, 1.25, 2, Math.Sqrt(0.99), 0, -0.1, WorldPicker.ViewRange);
+        var picker = new WorldPicker(world) { AiCameraTarget = (_, _, _, _) => true };
+        Assert.False(picker.PickToRangeFrom(ray, 0, WorldPicker.ViewRange).IsHit);
+        Assert.False(picker.PickPoint(ray, 0).IsHit);
+        Assert.False(ClickTarget.Of(picker.PickInView(ray, 0)).IsSet);
+
+        picker.AiCameraTarget = null; // other eyes keep the usual ranged click
+        PickHit ordinary = picker.PickInView(ray, 0);
+        Assert.Equal(PickSurface.Floor, ordinary.Surface);
+        Assert.Equal((7, 3, 2), (ordinary.X, ordinary.Y, ordinary.Z));
+    }
+
+    [Fact]
+    public void AiCameraChecksTheHitLevelAndDoesNotPickPastAnUncoveredBlocker()
+    {
+        var world = new PickFixture { Levels = 3 };
+        world.Open.Add((3, 3, 3));
+        world.Open.Add((3, 3, 2));
+        world.AddStatic(PickShape.BoxOf(30, PickSurface.StaticProp, 3, 3, 1, 4.2, 4.2, 0, 5.8, 5.8, 1, 2));
+        var ray = new PickRay(5, 5, 1, 3, 0, 0, -1, WorldPicker.DefaultRange);
+        var covered = new HashSet<(int, int, int)> { (3, 3, 1), (3, 3, 3) };
+        var picker = new WorldPicker(world) { AiCameraTarget = (x, y, z, _) => covered.Contains((x, y, z)) };
+        Assert.Equal(30L, picker.Pick(ray, 0).Id);
+        covered.Remove((3, 3, 1));
+        Assert.False(picker.PickInView(ray, 0).IsHit);
+        Assert.Null(picker.LastShape);
+        covered.Add((3, 3, 1));
+        world.Open.Remove((3, 3, 2));
+        Assert.False(picker.PickPoint(ray, 0).IsHit);
+        covered.Add((3, 3, 2));
+        PickHit floor = picker.Pick(ray, 0);
+        Assert.Equal(PickSurface.Floor, floor.Surface);
+        Assert.Equal(2, floor.Z);
+        world.Walls.Add((3, 3, 2));
+        Assert.Equal(PickSurface.Wall, picker.Pick(ray, 0).Surface);
+    }
+
+    [Fact]
+    public void OnlyTheAiWithHiddenCeilingsIgnoresTheCeilingAndAltPlane()
+    {
+        var world = new PickFixture { Levels = 2 };
+        world.Open.Add((3, 3, 2));
+        world.AddStatic(PickShape.BoxOf(31, PickSurface.StaticProp, 3, 3, 2, 4.2, 4.2, 0.2, 5.8, 5.8, 1, 2));
+        var ray = new PickRay(5, 5, 1, 1, 0, 0, 1, WorldPicker.DefaultRange);
+        var picker = new WorldPicker(world) { CeilingsHidden = true, PickEmptyCeilings = true };
+        Assert.Equal(PickSurface.Ceiling, picker.Pick(ray, 0).Surface);
+        picker.AiCameraTarget = (_, _, _, _) => true;
+        Assert.Equal(31L, picker.Pick(ray, 0).Id);
+        picker.CeilingsHidden = false;
+        Assert.Equal(PickSurface.Ceiling, picker.Pick(ray, 0).Surface);
+        world.NoCeiling.Add((3, 3, 1));
+        Assert.Equal(31L, picker.Pick(ray, 0).Id);
+        picker.AiCameraTarget = null;
+        Assert.Equal(PickSurface.Ceiling, picker.Pick(ray, 0).Surface);
+    }
 
     [Theory]
     [InlineData(1.2, 5)] // Captured mouse, level crosshair.
@@ -509,6 +573,375 @@ public class WorldPickerTests
         Assert.Equal((25, 21), (hit.IconX, hit.IconY)); // 0.52 m east of the middle is 8.3 pixels past 16 (pixel 25); 0.27 m north 4.3 pixels past 16 (21)
     }
 
+    [Theory]
+    [InlineData(0d)]
+    [InlineData(Math.PI / 2)]
+    public void FlatPatientPicksBothEndsAboveTheTable(double yaw)
+    {
+        var world = new PickFixture();
+        double east = PickFixture.CentreOf(4), north = PickFixture.CentreOf(3);
+        const double tableTop = 0.75, depth = 0.075, patientHeight = tableTop + FloorLayers.BaseLift + depth;
+        world.AddStatic(PickShape.BoxOf(20, PickSurface.Piece, 4, 3, 1, east - 0.9, north - 0.5, 0, east + 0.9, north + 0.5, tableTop, WorldScale.WallHeight));
+        SpriteRect rect = SpriteRect.OfFlat(32, 32, 0, 0);
+        world.Moving.Add(PickShape.FlatPicture(10, PickSurface.Billboard, 4, 3, 1, east, north, patientHeight - depth,
+            rect, Raster.Solid(32, 32, 0xFFFFFFFF), 0, 0, yaw, depth));
+        var picker = new WorldPicker(world);
+
+        double c = Math.Cos(yaw), s = Math.Sin(yaw);
+        PickHit firstEnd = picker.Pick(PickFixture.RayTo(3, 3, east - 0.52 * c - 0.03 * s, north - 0.52 * s + 0.03 * c, patientHeight), exclude: 1);
+        PickHit secondEnd = picker.Pick(PickFixture.RayTo(5, 3, east + 0.52 * c - 0.03 * s, north + 0.52 * s + 0.03 * c, patientHeight), exclude: 1);
+        Assert.Equal((10L, 8, 17), (firstEnd.Id, firstEnd.IconX, firstEnd.IconY));
+        Assert.Equal((10L, 25, 17), (secondEnd.Id, secondEnd.IconX, secondEnd.IconY));
+    }
+
+    [Fact]
+    public void RotatedPatientSilhouetteCanBePickedFromMattressHeight()
+    {
+        Raster body = Raster.Solid(32, 32, 0);
+        body.Pixels[(15 * 32 + 7) * 4 + 3] = 255;
+        var rect = SpriteRect.OfFlat(32, 32, 0, 0);
+        var shape = PickShape.FlatPicture(10, PickSurface.Billboard, 4, 3, 1, 0, 0, 0.75, rect, body, 0, 0, Math.PI / 2, 0.075);
+
+        var side = new PickRay(-0.03125, -2, 0.80, 1, 0, 1, 0, 5);
+        Assert.True(shape.TryHit(side, 5, out _, out _, out _, out _, out byte x, out byte y));
+        Assert.Equal(((byte)8, (byte)17), (x, y));
+        Assert.False(shape.TryHit(side with { OriginUp = 0.85 }, 5, out _, out _, out _, out _, out _, out _));
+        Assert.False(shape.TryHit(side with { OriginEast = 0.03125 }, 5, out _, out _, out _, out _, out _, out _));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SpriteDepthUsesTheSameCapAndExposedEdgePixelsAcrossPoses(bool flat)
+    {
+        Raster image = Raster.Solid(32, 32, 0);
+        image.Pixels[(10 * 32 + 8) * 4 + 3] = 255;
+        image.Pixels[(11 * 32 + 8) * 4 + 3] = 100;
+        SpriteRect rect = SpriteRect.OfFlat(32, 32, 0, 0);
+        PickShape shape = flat
+            ? PickShape.FlatPicture(10, PickSurface.Billboard, 4, 3, 1, 0, 0, 0, rect, image, 0, 0, depth: 0.075)
+            : PickShape.StandingPicture(10, PickSurface.Billboard, 4, 3, 1, 0, 0, 0, rect, image, 0, 0);
+        shape.SpriteDepth = 0.075;
+        shape.SpriteBlended = true;
+
+        const double x = -0.46875, head = 0.34375, partial = 0.28125, gap = 0.21875;
+        PickRay Cap(double y) => flat
+            ? new PickRay(x, y, 2, 1, 0, 0, -1, 5)
+            : new PickRay(x, -2, y, 1, 0, 1, 0, 5, RightEast: 1);
+        PickRay Side(double y) => flat
+            ? new PickRay(-2, y, 0.035, 1, 1, 0, 0, 5)
+            : new PickRay(-2, -0.035, y, 1, 1, 0, 0, 5, RightEast: 1);
+
+        Assert.True(shape.TryHit(Cap(head), 5, out double cap, out _, out _, out _, out byte cx, out byte cy));
+        Assert.Equal(1.925, cap, 6);
+        Assert.Equal(((byte)9, (byte)22), (cx, cy));
+        Assert.True(shape.TryHit(Side(head), 5, out double edge, out _, out _, out _, out byte sx, out byte sy));
+        Assert.Equal((cx, cy), (sx, sy));
+        Assert.False(shape.TryHit(Side(head), edge - 0.01, out _, out _, out _, out _, out _, out _));
+        Assert.True(shape.TryHit(Cap(partial), 5, out _, out _, out _, out _, out _, out _));
+        Assert.False(shape.TryHit(Side(partial), 5, out _, out _, out _, out _, out _, out _));
+        image.Pixels[(11 * 32 + 8) * 4 + 3] = BillboardMath.SpriteEdgeAlpha;
+        Assert.True(shape.TryHit(Side(partial), 5, out _, out _, out _, out _, out sx, out sy));
+        Assert.Equal(((byte)9, (byte)21), (sx, sy));
+        Assert.False(shape.TryHit(Cap(gap), 5, out _, out _, out _, out _, out _, out _));
+        Assert.False(shape.TryHit(Side(gap), 5, out _, out _, out _, out _, out _, out _));
+    }
+
+    [Fact]
+    public void MovingLungeUsesTheSpinOnlyEdgeWhenTheWalkIsSwaying()
+    {
+        Raster image = Raster.Solid(32, 32, 0);
+        image.Pixels[(10 * 32 + 8) * 4 + 3] = 255;
+        var rect = new SpriteRect(-1, 1, 0, 2, SpriteRect.MetresPerPixel);
+        PickShape shape = PickShape.StandingPicture(10, PickSurface.Billboard, 4, 3, 1, 0, 0, 0, rect, image, 0, 0);
+        shape.SpriteDepth = 0.075;
+        const double spin = 0.08;
+        double c = Math.Cos(spin), s = Math.Sin(spin);
+        shape.SpriteTransform = Affine.Translate(0, -1).Then(new Affine(c, -s, 0, s, c, 0)).Then(Affine.Translate(0, 1));
+        (double east, double up) = shape.SpriteTransform.Apply(-0.4395, 1.34375);
+        var ray = new PickRay(east, -2, up, 1, 0, 1, 0, 5, RightEast: 1);
+
+        Assert.True(shape.TryHit(ray, 5, out _, out _, out _, out _, out byte x, out byte y));
+        Assert.Equal(((byte)9, (byte)22), (x, y));
+
+        // The spin material does not apply this ordinary run sway.
+        shape.SpriteSway = 0.025725;
+        Assert.False(shape.TryHit(ray, 5, out _, out _, out _, out _, out _, out _));
+    }
+
+    [Fact]
+    public void HumanPoseLeavesOtherMobsAndHelpersAlone()
+    {
+        const string human = "/mob/living/carbon/human";
+        Assert.True(PlayerSpritePose.IsHuman(human, 0));
+        Assert.True(PlayerSpritePose.IsHuman(human + "/species/lizard", PostureBits.Lying));
+        Assert.False(PlayerSpritePose.IsHuman(human, PostureBits.Incorporeal));
+        Assert.False(PlayerSpritePose.IsHuman(human, 0, PostureBits.Incorporeal)); // local prediction omits noclip
+        Assert.False(PlayerSpritePose.IsHuman(human + "oid", 0));
+        Assert.False(PlayerSpritePose.IsHuman("/mob/living/carbon/alien", 0));
+        Assert.False(PlayerSpritePose.IsHuman("/obj/item", 0));
+        Assert.False(PlayerSpritePose.IsHuman(null, 0));
+    }
+
+    [Theory]
+    [InlineData(3)] // clear ground
+    [InlineData(4)] // the neighbouring tray
+    public void TheDrawnFlightSkipsSupportUntilLanding(int tile)
+    {
+        const string human = "/mob/living/carbon/human";
+        byte lying = PostureBits.Encode(true, 90);
+        var pose = new RenderPose(tile, 5, 1, 0, 0, lying, Rise: 0.6f);
+        var moving = new FlightArc(12, 3, 5, 1, 4, 1, 0, 1, 2);
+        FlightArc landed = FlightArc.Rest(14, tile, 5, 1, 0);
+        // The newest snapshot may already contain a rest point while the renderer still samples the throw.
+        var state = new EntityState { X = tile, Y = 5, Z = 1, Posture = lying, Flight = landed };
+        Assert.Null(PlayerSpritePose.SupportCell(human, state, pose, moving));
+        Assert.Null(PlayerSpritePose.SupportCell(human, state, pose, landed));
+        pose = pose with { Rise = 0 };
+        Assert.Null(PlayerSpritePose.SupportCell(human, state, pose, moving));
+        Assert.Equal((tile, 5, 1), PlayerSpritePose.SupportCell(human, state, pose, landed).Value);
+        Assert.Equal((tile, 5, 1), PlayerSpritePose.SupportCell(human, state, pose, FlightArc.None).Value);
+        Assert.Null(PlayerSpritePose.SupportCell(human, state with { Posture = PostureBits.Incorporeal }, pose, landed));
+    }
+
+    [Fact]
+    public void TheBuckledPatientFollowsTheStretcherBeforeCrossingTheTileBoundary()
+    {
+        const string human = "/mob/living/carbon/human";
+        var patient = new EntityState { X = 5, Y = 3, Z = 1, Posture = PostureBits.Encode(true, 270, buckled: true) };
+        var pose = new RenderPose(4.25f, 3, 1, 0, 0, PostureBits.Encode(true, 270));
+        Assert.Equal((5, 3, 1), PlayerSpritePose.SupportCell(human, patient, pose, FlightArc.None).Value);
+        Assert.Null(PlayerSpritePose.SupportCell(human, patient, pose with { Posture = 0 }, FlightArc.None));
+    }
+
+    [Fact]
+    public void TheOrbitRestoresStandingLeadAndKeepsThePlayersOffsets()
+    {
+        var offset = (X: .25f, Y: -.2f, Z: .4f);
+        (float Ahead, float Height, float Shoulder) Target(float down, ProneOrbit? body)
+            => OrbitFraming.Target(down, body, offset, 0, WorldScale.DefaultWallHeight);
+        var standing = Target(.7f, null);
+        Assert.Equal((1.5f + offset.Z, .6f + offset.Y, offset.X), standing);
+        var patient = new ProneOrbit(.55f, 0f, (.725f, .4f), .09f);
+        var bed = Target(.7f, patient);
+        Assert.Equal((offset.Z, .24f + offset.Y, offset.X), bed);
+        var endOn = OrbitFraming.Target(.7f, patient, offset, MathF.PI / 2, WorldScale.DefaultWallHeight);
+        Assert.True(endOn.Ahead < bed.Ahead);
+        var floor = Target(.7f, patient with { Support = 0f });
+        Assert.True(floor.Height > OrbitFraming.Probe); // the first collision sample still clears the floor
+        Assert.Equal(standing, Target(.7f, null));
+        Assert.Equal(1.6f + offset.Y, Target(0f, null).Height);
+        Assert.Equal(offset.Z, Target(OrbitFraming.MaxDown, null).Ahead);
+        Assert.Equal(0f, Target(OrbitFraming.MaxDown, patient).Shoulder);
+    }
+
+    [Fact]
+    public void TheProneOrbitRetractsTheCombinedOriginAtADiagonalWall()
+    {
+        var patient = new ProneOrbit(0f, MathF.PI / 2, (.725f, .4f), .079f);
+        var target = OrbitFraming.Target(.7f, patient, (.4f, -.1f, 0f), 0f, WorldScale.DefaultWallHeight);
+        const float wall = .5f;
+        float towardWall = target.Shoulder * .5f - target.Ahead * MathF.Sqrt(.75f);
+        bool Blocked(float fraction) => towardWall * fraction + OrbitFraming.Probe >= wall;
+        Assert.True((target.Shoulder + OrbitFraming.Probe) * .5f < wall); // shoulder alone clears it
+        Assert.True(Blocked(1f));
+        float fraction = OrbitFraming.ClearFraction(Blocked);
+        Assert.True(fraction > 0f);
+        Assert.False(Blocked(fraction));
+        Assert.True(wall - fraction * towardWall >= OrbitFraming.Probe);
+        Assert.Equal(0f, OrbitFraming.ClearFraction(_ => true));
+    }
+
+    [Theory]
+    [InlineData("station_bed", .55f, .625f)]
+    [InlineData("emergency_stretcher", .76f, .835f)]
+    public void APatientClearsTheSheetAndPillowWithoutRaisingOtherPoses(string model, float mattress, float pillow)
+    {
+        float bottom = mattress + PlayerSpritePose.Clearance(model);
+        Assert.InRange(bottom - (mattress + .005f), .009f, .011f);
+        Assert.InRange(bottom + .075f - pillow, .014f, .016f);
+        Assert.Equal(FloorLayers.BaseLift, PlayerSpritePose.Clearance(null));
+        Assert.Equal(FloorLayers.BaseLift, PlayerSpritePose.Clearance("morgue_tray"));
+        Assert.Equal(FloorLayers.BaseLift, PlayerSpritePose.Clearance("operating_table"));
+    }
+
+    [Theory]
+    [InlineData(null, 0f)]
+    [InlineData("station_bed", .55f)]
+    [InlineData("emergency_stretcher", .76f)]
+    public void TheProneOrbitFramesTheOccupiedPixelsUnderALowCeiling(string model, float support)
+    {
+        // A 29-pixel patient with asymmetric padding, wider at the shoulders.
+        var image = Raster.Solid(32, 32, 0);
+        for (int x = 1; x <= 29; x++)
+        {
+            int half = x < 12 ? 4 : x < 22 ? 8 : 5;
+            for (int y = 14 - half; y < 14 + half; y++)
+                image.Set(x, y, uint.MaxValue);
+        }
+        var rect = SpriteRect.OfFlat(32, 32, 0, 0).Times(WorldScale.MobScale);
+        var centre = PlayerSpritePose.Centre(image, rect, out var halfSize);
+        Assert.Equal(.725f, halfSize.Length, 5);
+        Assert.Equal(.4f, halfSize.Width, 5);
+        double bottom = PlayerSpritePose.Clearance(model), top = bottom + .075;
+        for (int degrees = -90; degrees <= 90; degrees += 5)
+        {
+            // Sweep between the ends. Use the actual occupied edges independently of the framing bounds.
+            float angle = degrees * MathF.PI / 180f;
+            double c = Math.Cos(angle), s = Math.Sin(angle);
+            double near = double.PositiveInfinity, far = double.NegativeInfinity;
+            for (int y = 0; y < image.Height; y++)
+                for (int x = 0; x < image.Width; x++)
+                    if ((image.Get(x, y) & 255) != 0)
+                    {
+                        double u = rect.Left + (x + .5) * rect.PixelSize - centre.X;
+                        double v = rect.Top - (y + .5) * rect.PixelSize - centre.Y;
+                        double half = (Math.Abs(c) + Math.Abs(s)) * rect.PixelSize / 2;
+                        near = Math.Min(near, u * s + v * c - half);
+                        far = Math.Max(far, u * s + v * c + half);
+                    }
+            bool axial = degrees % 90 == 0;
+            if (axial)
+            {
+                Assert.Equal(angle == 0 ? .4 : .725, far, 5);
+                Assert.Equal(-near, far, 5);
+            }
+            if (degrees == -60)
+                Assert.Equal(-(.725 * Math.Sqrt(.75) + .25 * .5), near, 5);
+            var shape = PickShape.FlatPicture(10, PickSurface.Billboard, 0, 0, 1,
+                -centre.X * c + centre.Y * s, -centre.X * s - centre.Y * c, support + bottom, rect, image, 0, 0, angle, .075);
+            foreach (float zoom in new[] { 2.6f, 3.6f })
+            {
+                // On the stretcher the next probe hits the ceiling between these two pitches.
+                CheckView(angle, near, far, shape, zoom, 1.1f);
+                CheckView(angle, near, far, shape, zoom, 1.125f);
+                if (axial)
+                {
+                    CheckView(angle, near, far, shape, zoom, .4f);
+                    CheckView(angle, near, far, shape, zoom, .7f);
+                    CheckView(angle, near, far, shape, zoom, OrbitFraming.MaxDown);
+                }
+            }
+        }
+
+        void CheckView(float angle, double near, double far, PickShape shape, float zoom, float down)
+        {
+            var patient = new ProneOrbit(support, angle, halfSize, (float)top);
+            var target = OrbitFraming.Target(down, patient, (.4f, -.1f, 0f), 0f, WorldScale.DefaultWallHeight);
+            double sin = Math.Sin(down), cos = Math.Cos(down);
+            // Match the rig's last clear probe below the ceiling. With no forward lead the march starts at zero.
+            float reach = zoom;
+            for (float d = 0; d <= zoom; d += OrbitFraming.ProbeStep)
+                if (support + target.Height + d * (float)sin + OrbitFraming.Probe >= WorldScale.DefaultWallHeight)
+                {
+                    reach = d - OrbitFraming.ProbeStep;
+                    break;
+                }
+            double north = target.Ahead - reach * cos, up = target.Height + reach * sin;
+            if (model == "emergency_stretcher" && (down == 1.1f || down == 1.125f))
+                Assert.Equal(down == 1.1f ? 1f : .9f, reach, 5);
+            double ScreenY(double forward, double height)
+            {
+                double depth = (forward - north) * cos + (up - height) * sin;
+                return .5 + ((up - height) * cos - (forward - north) * sin) / (2 * depth * Math.Tan(75 * Math.PI / 360));
+            }
+            Assert.InRange(ScreenY(0, top), angle == 0 ? .48 : .37, .59);
+            // Nearly vertical over the stretcher the 1.45 m picture needs almost the entire 75 degree view.
+            double lowest = angle == 0 ? .85 : down == OrbitFraming.MaxDown ? 1 : down > 1.1f ? .97 : .90;
+            foreach (double edge in new[] { near, far })
+                foreach (double height in new[] { bottom, top })
+                    Assert.InRange(ScreenY(edge, height), 0d, lowest);
+            // A pointer ray to the torso still intersects the raised picture from the offset shoulder.
+            double length = Math.Sqrt(target.Shoulder * target.Shoulder + north * north + (up - top) * (up - top));
+            var ray = new PickRay(target.Shoulder, north, support + up, 1, -target.Shoulder / length, -north / length, (top - up) / length, 5);
+            Assert.True(shape.TryHit(ray, 5, out double hit, out _, out _, out _, out _, out _));
+            Assert.Equal(length, hit, 5);
+        }
+    }
+
+    [Fact]
+    public void GlassUsesTheHorizontalTopAndYawThenRestoresTheStandingCard()
+    {
+        const float yaw = MathF.PI / 2, facing = .29f, depth = .075f, support = .75f;
+        var plane = PlayerSpritePose.ReflectionPlane(support, facing, true, yaw, depth);
+        Assert.Equal((support + depth, yaw, 2f), plane);
+        var frame = Raster.Solid(32, 32, 0);
+        frame.Pixels[(10 * 32 + 8) * 4 + 3] = 255;
+        PickShape shape = PickShape.FlatPicture(10, PickSurface.Billboard, 4, 3, 1, 0, 0, support,
+            SpriteRect.OfFlat(32, 32, 0, 0), frame, 0, 0, yaw, depth);
+        var reflected = new PickRay(1.65625, -.46875, plane.Height + 1.5, 1, -.8, 0, -.6, 6);
+        Assert.True(shape.TryHit(reflected, 6, out double t, out _, out _, out _, out byte x, out byte y));
+        Assert.Equal((plane.Height - reflected.OriginUp) / reflected.DirUp, t, 5);
+        Assert.Equal(((byte)9, (byte)22), (x, y));
+        Assert.Equal((0f, facing, 1f), PlayerSpritePose.ReflectionPlane(0, facing, false, yaw, depth));
+    }
+
+    [Fact]
+    public void TheGlassShaderKeepsBothPlaneIntersections()
+    {
+        string dir = AppContext.BaseDirectory;
+        while (dir != null && !File.Exists(Path.Combine(dir, "AnomalyStation.sln")))
+            dir = Path.GetDirectoryName(dir);
+        Assert.NotNull(dir);
+        string shader = File.ReadAllText(Path.Combine(dir, "godot", "shaders", "self_reflection.gdshaderinc"));
+        Assert.Contains("anomaly_self_at.w > 1.5", shader);
+        Assert.Contains("(at.y - o.y) / d.y", shader);
+        Assert.Contains("dot(delta, vec2(cy, -sy))", shader);
+        Assert.Contains("dot(delta, vec2(-sy, -cy))", shader);
+        Assert.Contains("hit.y - at.y", shader);
+    }
+
+    [Theory]
+    [InlineData("station_bed", 0)]
+    [InlineData("operating_table", 0)]
+    [InlineData("emergency_stretcher", 2)]
+    [InlineData("morgue_tray", 1)]
+    public void EitherLyingAnglePutsTheHeadAtTheSameSupportEnd(string model, int quarterTurns)
+    {
+        const float modelYaw = 0.38f;
+        float expected = modelYaw + quarterTurns * MathF.PI / 2;
+        foreach (int angle in new[] { 90, 270 })
+        {
+            byte posture = PostureBits.Encode(true, angle);
+            float yaw = PlayerSpritePose.Yaw(posture, 64, model, modelYaw);
+            Assert.Equal(expected, yaw - (angle == 270 ? MathF.PI : 0f), 5);
+            // On open ground the same player faces east, independent of the previous support.
+            Assert.Equal(angle == 270 ? MathF.PI : 0f, PlayerSpritePose.Yaw(posture, 64, null, modelYaw), 5);
+        }
+    }
+
+    [Fact]
+    public void TheBodyCentreIgnoresClearPaddingAndRespectsScale()
+    {
+        var body = Raster.Solid(32, 32, 0);
+        body.Pixels[(10 * 32 + 8) * 4 + 3] = 255;
+        body.Pixels[(13 * 32 + 11) * 4 + 3] = 255;
+        var rect = SpriteRect.OfFlat(32, 32, 0, 0).Times(0.5);
+        Assert.Equal((-0.1875f, 0.125f), PlayerSpritePose.Centre(body, rect));
+    }
+
+    [Fact]
+    public void TheMaskStillSelectsNarrowGapsAndAbsentZonesButLeavesClearSpaceAlone()
+    {
+        Raster image = Raster.Solid(32, 32, 0);
+        Raster mask = Raster.Solid(32, 32, 0);
+        foreach (int col in new[] { 8, 10 })
+            image.Pixels[(10 * 32 + col) * 4 + 3] = mask.Pixels[(10 * 32 + col) * 4 + 3] = 255;
+        mask.Pixels[(10 * 32 + 20) * 4 + 3] = 255; // BodyZoneAim also marks an absent limb's zone.
+        PickShape shape = PickShape.FlatPicture(10, PickSurface.Billboard, 4, 3, 1, 0, 0, 0,
+            SpriteRect.OfFlat(32, 32, 0, 0), image, 0, 0, depth: 0.075);
+        PickRay At(int col) => new((col + .5) / 16 - 1, .34375, 2, 1, 0, 0, -1, 5);
+        Assert.False(shape.TryHit(At(9), 5, out _, out _, out _, out _, out _, out _));
+        shape.HitMask = mask;
+        Assert.True(shape.TryHit(At(9), 5, out _, out _, out _, out _, out byte x, out byte y));
+        Assert.Equal(((byte)9, (byte)22), (x, y));
+        Assert.True(shape.TryHit(At(20), 5, out _, out _, out _, out _, out x, out _));
+        Assert.Equal((byte)21, x);
+        Assert.False(shape.TryHit(At(15), 5, out _, out _, out _, out _, out _, out _));
+        shape.SpriteOpacity = 0;
+        Assert.False(shape.TryHit(At(8), 5, out _, out _, out _, out _, out _, out _));
+    }
+
     [Fact]
     public void PieceBoxesTurnWithTheirFace()
     {
@@ -554,6 +987,7 @@ public class WorldPickerTests
     [InlineData(0)] // an item drawn on the map as a picture
     [InlineData(1)] // an item somebody moved onto the table (a billboard)
     [InlineData(2)] // an item the map draws from its model (a box)
+    [InlineData(3)] // an upright potted plant at tile scale
     public void AnItemOnATableTopTakesTheClickFromEverySide(int kind)
     {
         // A table nearer the crosshair must not take the click from an item standing on its top, seen from a low angle. The table is a yielding
@@ -567,9 +1001,10 @@ public class WorldPickerTests
         }
         else
         {
-            item = PickShape.StandingPicture(40, kind == 0 ? PickSurface.StaticProp : PickSurface.Billboard, 4, 3, 1, east, north, top,
-                SpriteRect.Of(32, 32, 0, 0).AsItem(0.5, 8), Raster.Solid(32, 32, 0xFFFFFFFF), 0, 0);
-            item.FacesEye = true;
+            bool plant = kind == 3;
+            item = PickShape.StandingPicture(40, kind == 1 ? PickSurface.Billboard : PickSurface.StaticProp, 4, 3, 1, east, north, top,
+                SpriteRect.Of(32, 32, 0, 0).AsItem(plant ? 1.0 : 0.5, 8), Raster.Solid(32, 32, 0xFFFFFFFF), 0, 0);
+            item.FacesEye = !plant;
         }
         var world = new PickFixture();
         world.AddPiece(30, RenderKind.Table, 4, 3, 0);

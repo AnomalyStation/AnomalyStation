@@ -53,9 +53,12 @@ Unzip it anywhere and keep its folders together.
 
 The defaults, Space Station 14's where it has the same function; F10 rebinds them. A settings file saved before keeps its
 own keys, except some old defaults: quick equip left on E moves to R (E is interact) when R is free, action buttons left on the
-plain digits move to Shift and the digits, which go back to the belt bar, the scoreboard left on K moves to Caps Lock (K is the
-actions menu), V and Shift+V left on opening the backpack and the belt are unbound, and the bottom slots' keys take the belt bar's keys
-for 1 to 6.
+plain digits move to Shift plus a digit. The scoreboard moves from K to Caps Lock (K opens the actions menu).
+The old V and Shift+V shortcuts for opening the backpack and belt are cleared. In files older than version 8,
+the first six old hotbar assignments migrate to the six equipment slots for Default and Classic TG.
+
+Both HUD layouts show the six equipment slots by default. Hiding them in Settings → HUD keeps their keys active.
+Open the belt like any other storage to see all its contents. The retired belt shortcuts cannot be enabled by a server or a saved binding.
 
 | Input | Action |
 |---|---|
@@ -66,9 +69,9 @@ for 1 to 6.
 | Q / Ctrl+Q / R / Z | drop / throw the held item at the crosshair / quick equip / use the held item (tg's activate in hand) |
 | E / Alt+E or Alt+left click / Alt+Z | use what is under the crosshair with an empty hand, even while holding something (a mob only out of combat mode) / alt-click it / alt-click the held item |
 | Shift+B / Shift+E / Shift+G / Shift+H / Shift+F | quick equip into or out of the backpack / belt / left pocket / right pocket / suit storage |
-| 1 to 9, 0 / Shift+1 to 9 | on a server with `inventory_keys=belt_hotbar`: the belt bar (1 to 7 the belt, 8 and 9 the pockets, 0 the ID slot) / the action slots at the top left |
-| 1 to 6 / Shift+1 to 9 | on the default server (`inventory_keys=slot_keys`) instead of the belt bar: the bottom slots, as tg lays them out: 1 suit storage, 2 ID, 3 belt, 4 back, 5 left pocket, 6 right pocket / the action slots at the top left |
-| 1 to 6 with an item in hand / with an empty hand (the slot keys) | put it into that slot (into the belt or backpack worn there) / take the slot's item; on a belt, backpack or other storage, hold the key: the mouse wheel picks from its items under the crosshair and letting go takes that one, a quick tap opens the inventory there, Esc or right click cancels |
+| 1 to 6 or keypad 1 to 6 / Shift+1 to 9 | Default equipment slots in order (suit storage, ID, worn belt, back, left pocket, right pocket) / abilities |
+| 1 to 9 / keypad 1 to 6 | SS14 faithful abilities / equipment slots in the same order. Classic TG uses the number row for equipment and keeps its keypad targeting keys. |
+| Equipment slot key | With an item in hand, put it into the slot or its storage. With an empty hand, take the item. For storage, tap to open it or hold, scroll and release to draw an item. Esc or right-click cancels. |
 | as the blob's overmind: 1 to 6 / Q / E / R / H | blobbernaut, resource blob, factory blob, node blob, readapt strain, relocate core (the HUD's bottom row from the left) / jump to core / jump to node / place the core / the blob's information window: each presses that HUD button, in place of the keys above (the "Blob" group in the options) |
 | K | the actions menu: click an action to use it, drag it onto a slot to put it on Shift and that digit, right click a slot to empty it |
 | I | the inventory |
@@ -85,6 +88,16 @@ for 1 to 6.
 | F1 / F2 / F3 / F4 | camera (first person, free fly, orbit) / ceiling / debug HUD / names |
 | Shift+F4 / F11 | hide the interface / fullscreen |
 | F9 / F10 | the health analyzer panel / options |
+
+### Station AI cameras
+
+1. Find **Cameras** at the bottom left. It’s the fourth button, a plain blue camera between **?** and the stacked windows.
+2. Choose the first option, **Look through a camera…**, then select a camera. Move the mouse to look around.
+3. Close any prompts and tap a movement key (W, A, S or D by default) to switch to a nearby camera in that direction
+   relative to your view. Use the camera list to change levels. Open **Cameras** and choose **Return to free eye** to leave.
+
+For a second view, use the stacked windows button for **Multicamera Mode**. Aim first, then press **New Camera**.
+The window keeps the direction you were looking when you placed it, including when you pop it out.
 
 ## Commands
 

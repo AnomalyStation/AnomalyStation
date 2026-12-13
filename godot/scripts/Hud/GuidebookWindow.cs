@@ -25,6 +25,7 @@ public partial class GuidebookWindow : PanelContainer
     private const float SideWidth = 250, TocWidth = 200;
 
     private PlayOptions _options;
+    private int _menuText;
     private Func<List<GuidebookSetting>> _settings;
     private string _loadError;
     private GuidebookData _data;
@@ -109,7 +110,8 @@ public partial class GuidebookWindow : PanelContainer
         _side = new PanelContainer { CustomMinimumSize = new Vector2(SideWidth, 0) };
         var sideColumn = new VBoxContainer();
         _side.AddChild(sideColumn);
-        _searchBox = new Button { Text = "Search the guidebook    Ctrl K", Alignment = HorizontalAlignment.Left, FocusMode = FocusModeEnum.None, MouseDefaultCursorShape = CursorShape.Ibeam };
+        _searchBox = new Button { Text = "Search the guidebook    Ctrl K", Alignment = HorizontalAlignment.Left,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart, FocusMode = FocusModeEnum.None, MouseDefaultCursorShape = CursorShape.Ibeam };
         _searchBox.Pressed += () => OpenPalette("");
         sideColumn.AddChild(_searchBox);
         _tree = new Tree { HideRoot = true, SizeFlagsVertical = SizeFlags.ExpandFill, FocusMode = FocusModeEnum.None, SelectMode = Tree.SelectModeEnum.Single };
@@ -132,8 +134,8 @@ public partial class GuidebookWindow : PanelContainer
         header.AddChild(_pageTitle);
         header.AddChild(BuildStar());
         page.AddChild(header);
-        _meta = new Label();
-        _meta.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _meta = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _meta.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _meta.AddThemeFontSizeOverride("font_size", 13);
         page.AddChild(_meta);
         page.AddChild(BuildPagePanel());
@@ -157,7 +159,7 @@ public partial class GuidebookWindow : PanelContainer
         var footRow = new HBoxContainer();
         _footPanel.AddChild(footRow);
         _foot = new Label { SizeFlagsHorizontal = SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart };
-        _foot.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _foot.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _foot.AddThemeFontSizeOverride("font_size", 12);
         footRow.AddChild(_foot);
         footRow.AddChild(chrome.Grip());
@@ -174,6 +176,8 @@ public partial class GuidebookWindow : PanelContainer
 
     public void Open()
     {
+        if (_menuText != _options.Sizes.MenuText)
+            ApplyMenuText();
         Visible = true;
         if (_wiki.Loading == null && _data == null)
             StartLoading();
@@ -207,6 +211,8 @@ public partial class GuidebookWindow : PanelContainer
 
     public override void _Process(double delta)
     {
+        if (Visible && _menuText != _options.Sizes.MenuText)
+            ApplyMenuText();
         StepSearch();
         StepReading();
         StepDownload();
@@ -360,7 +366,7 @@ public partial class GuidebookWindow : PanelContainer
             child.QueueFree();
         }
         var tocTitle = new Label { Text = "ON THIS PAGE" };
-        tocTitle.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        tocTitle.AddThemeFontOverride("font", MenuStyle.BodyFont);
         tocTitle.AddThemeFontSizeOverride("font_size", 11);
         tocTitle.AddThemeColorOverride("font_color", _look.Dim);
         _toc.AddChild(tocTitle);
@@ -379,7 +385,7 @@ public partial class GuidebookWindow : PanelContainer
             any = true;
             int at = s;
             var entry = new Button { Text = section.Heading, Flat = true, Alignment = HorizontalAlignment.Left, FocusMode = FocusModeEnum.None, ClipText = true, TooltipText = section.Heading };
-            entry.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+            entry.AddThemeFontOverride("font", MenuStyle.BodyFont);
             entry.AddThemeFontSizeOverride("font_size", 13);
             entry.AddThemeColorOverride("font_color", _look.Dim);
             entry.AddThemeColorOverride("font_hover_color", _look.Ink);
@@ -389,6 +395,7 @@ public partial class GuidebookWindow : PanelContainer
             entry.Pressed += () => ScrollToSection(at);
             _toc.AddChild(entry);
         }
+        MenuStyle.ApplyText(_toc, _options.Sizes);
         _tocPanel.Visible = any;
         int target = _nav.Section;
         _find = new GuidebookFind(_blocks);
@@ -550,7 +557,7 @@ public partial class GuidebookWindow : PanelContainer
         _paletteBox.AddChild(column);
         var input = new HBoxContainer();
         _query = new LineEdit { PlaceholderText = "Search pages, sections and text…", SizeFlagsHorizontal = SizeFlags.ExpandFill, Flat = true, CaretBlink = true, MaxLength = 200 };
-        _query.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _query.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _query.AddThemeFontSizeOverride("font_size", 18);
         _query.TextChanged += _ => RequestSearch(false);
         _query.GuiInput += OnQueryKey;
@@ -562,8 +569,8 @@ public partial class GuidebookWindow : PanelContainer
         _results.AddThemeConstantOverride("separation", 0);
         _resultsScroll.AddChild(_results);
         column.AddChild(_resultsScroll);
-        var foot = new HBoxContainer();
-        foot.AddThemeConstantOverride("separation", 16);
+        var foot = new HFlowContainer();
+        foot.AddThemeConstantOverride("h_separation", 16);
         foot.AddChild(Small("↑ ↓ choose"));
         foot.AddChild(Small("Enter open"));
         foot.AddChild(Small("Esc close"));
@@ -575,10 +582,14 @@ public partial class GuidebookWindow : PanelContainer
 
     private void PlacePalette()
     {
-        float width = Mathf.Min(760, _overlay.Size.X - 32);
+        float width = Mathf.Clamp(_overlay.Size.X - 32, 0, 760);
+        float top = Mathf.Round(_overlay.Size.Y * 0.08f);
+        _resultsScroll.CustomMinimumSize = Vector2.Zero;
         _paletteBox.Size = new Vector2(width, 0);
-        _paletteBox.Position = new Vector2((_overlay.Size.X - width) / 2f, Mathf.Round(_overlay.Size.Y * 0.08f));
-        _resultsScroll.CustomMinimumSize = new Vector2(0, Mathf.Max(120, _overlay.Size.Y * 0.6f));
+        // Allow for the actual input and wrapping footer before reserving the scrolling results.
+        float room = Mathf.Max(0, _overlay.Size.Y - top - _paletteBox.GetCombinedMinimumSize().Y - 8);
+        _resultsScroll.CustomMinimumSize = new Vector2(0, Mathf.Min(room, _overlay.Size.Y * 0.6f));
+        _paletteBox.Position = new Vector2((_overlay.Size.X - _paletteBox.Size.X) / 2f, top);
     }
 
     public bool PaletteOpen => _overlay.Visible;
@@ -667,6 +678,12 @@ public partial class GuidebookWindow : PanelContainer
 
     private void ShowResults()
     {
+        BuildResults();
+        MenuStyle.ApplyText(_results, _options.Sizes);
+    }
+
+    private void BuildResults()
+    {
         foreach (Node child in _results.GetChildren())
         {
             _results.RemoveChild(child);
@@ -682,7 +699,7 @@ public partial class GuidebookWindow : PanelContainer
         {
             var empty = new VBoxContainer();
             var text = new Label { Text = "Type what you want to know. Pages, sections and the text inside them are searched; spelling mistakes are fine.", AutowrapMode = TextServer.AutowrapMode.WordSmart };
-            text.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+            text.AddThemeFontOverride("font", MenuStyle.BodyFont);
             text.AddThemeColorOverride("font_color", _look.Dim);
             empty.AddChild(text);
             var tries = new HFlowContainer();
@@ -713,7 +730,8 @@ public partial class GuidebookWindow : PanelContainer
                 title.Append(" [color=#").Append(accent).Append("]› ").Append(GuidebookData.Escape(section.Heading)).Append("[/color]");
             if (hit.Via != null)
                 title.Append(" [color=#").Append(accent).Append("](also \"").Append(GuidebookData.Escape(hit.Via)).Append("\")[/color]");
-            title.Append("   [color=#").Append(dim).Append("][font_size=12]").Append(GuidebookData.Escape(info.Group)).Append("[/font_size][/color]");
+            title.Append("   [color=#").Append(dim).Append("][font_size=").Append(_options.Sizes.MenuPixels(12)).Append(']')
+                .Append(GuidebookData.Escape(info.Group)).Append("[/font_size][/color]");
             lines.AddChild(Rich(title.ToString(), 15));
             lines.AddChild(Rich(Marked(hit.Excerpt, hit.Marks, accent), 13, _look.Dim));
             row.AddChild(lines);
@@ -825,16 +843,28 @@ public partial class GuidebookWindow : PanelContainer
 
     // ---- the look
 
+    // The guidebook's controls follow Settings. Its article keeps the reader's own text-size shortcuts.
+    private void ApplyMenuText()
+    {
+        _menuText = _options.Sizes.MenuText;
+        Theme = MenuStyle.ThemeFor(InterfaceThemes.Current, _options.Sizes);
+        MenuStyle.ApplyText(this, _options.Sizes);
+        if (_overlay.Visible)
+        {
+            ShowResults();
+            PlacePalette();
+        }
+    }
+
     private void ApplyTheme()
     {
         UiTheme theme = InterfaceThemes.Current;
         _look = LookOf(theme);
         AddThemeStyleboxOverride("panel", Box(_look.Window, _look.Line, 1, 0));
         MenuStyle.Restyle(_titleBar, theme);
-        Theme = MenuStyle.ThemeFor(theme);
         _bar.AddThemeStyleboxOverride("panel", Box(_look.Window.Lightened(0.04f), _look.Line, 0, 6, bottom: 1));
         _crumbs.AddThemeColorOverride("font_color", _look.Dim);
-        _crumbs.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _crumbs.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _crumbs.AddThemeFontSizeOverride("font_size", 13);
         _side.AddThemeStyleboxOverride("panel", Box(_look.Side, _look.Line, 0, 6, right: 1));
         _tocPanel.AddThemeStyleboxOverride("panel", Box(_look.Window, _look.Line, 0, 12, left: 1));
@@ -844,7 +874,7 @@ public partial class GuidebookWindow : PanelContainer
         _meta.AddThemeColorOverride("font_color", _look.Dim);
         _pageTitle.AddThemeColorOverride("font_color", _look.Ink);
 
-        _searchBox.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _searchBox.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _searchBox.AddThemeFontSizeOverride("font_size", 13);
         _searchBox.AddThemeColorOverride("font_color", _look.Dim);
         _searchBox.AddThemeColorOverride("font_hover_color", _look.Ink);
@@ -857,7 +887,7 @@ public partial class GuidebookWindow : PanelContainer
         _tree.AddThemeStyleboxOverride("selected", Box(_look.Selected, _look.Selected, 0, 0, radius: 4));
         _tree.AddThemeStyleboxOverride("selected_focus", Box(_look.Selected, _look.Selected, 0, 0, radius: 4));
         _tree.AddThemeStyleboxOverride("hovered", Box(_look.Selected with { A = 0.45f }, _look.Selected, 0, 0, radius: 4));
-        _tree.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _tree.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _tree.AddThemeFontSizeOverride("font_size", 13);
         _tree.AddThemeColorOverride("font_color", _look.Dim);
         _tree.AddThemeColorOverride("font_hovered_color", _look.Ink);
@@ -874,12 +904,10 @@ public partial class GuidebookWindow : PanelContainer
         _findCount.AddThemeColorOverride("font_color", _look.Dim);
         _findBox.AddThemeColorOverride("font_color", _look.Ink);
         _findBox.AddThemeColorOverride("font_placeholder_color", _look.Dim);
-        Font body = ThemeDB.FallbackFont;
-        var slant = new Transform2D(new Vector2(1, 0), new Vector2(0.2f, 1), Vector2.Zero);
-        _body.AddThemeFontOverride("normal_font", body);
-        _body.AddThemeFontOverride("bold_font", new FontVariation { BaseFont = body, VariationEmbolden = 0.6f });
-        _body.AddThemeFontOverride("italics_font", new FontVariation { BaseFont = body, VariationTransform = slant });
-        _body.AddThemeFontOverride("bold_italics_font", new FontVariation { BaseFont = body, VariationEmbolden = 0.6f, VariationTransform = slant });
+        _body.AddThemeFontOverride("normal_font", MenuStyle.BodyFont);
+        _body.AddThemeFontOverride("bold_font", MenuStyle.Styled(true, false));
+        _body.AddThemeFontOverride("italics_font", MenuStyle.Styled(false, true));
+        _body.AddThemeFontOverride("bold_italics_font", MenuStyle.Styled(true, true));
         _body.AddThemeFontOverride("mono_font", new SystemFont { FontNames = new[] { "Consolas", "DejaVu Sans Mono", "Menlo", "monospace" } });
         _body.AddThemeColorOverride("default_color", _look.Ink);
         _body.AddThemeColorOverride("table_border", _look.Line);
@@ -896,10 +924,9 @@ public partial class GuidebookWindow : PanelContainer
         _query.AddThemeColorOverride("font_placeholder_color", _look.Dim);
         foreach (Node node in _paletteBox.FindChildren("*", "Label", true, false))
             ((Label)node).AddThemeColorOverride("font_color", _look.Dim);
+        ApplyMenuText();
         if (_nav?.Page >= 0)
             ShowPage();
-        if (_overlay.Visible)
-            ShowResults();
     }
 
     public override void _EnterTree()
@@ -939,7 +966,7 @@ public partial class GuidebookWindow : PanelContainer
     private Label Small(string text, bool wrap = false)
     {
         var label = new Label { Text = text, MouseFilter = MouseFilterEnum.Ignore, AutowrapMode = wrap ? TextServer.AutowrapMode.WordSmart : TextServer.AutowrapMode.Off };
-        label.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        label.AddThemeFontOverride("font", MenuStyle.BodyFont);
         label.AddThemeFontSizeOverride("font_size", 12);
         label.AddThemeColorOverride("font_color", _look.Dim);
         return label;
@@ -957,7 +984,7 @@ public partial class GuidebookWindow : PanelContainer
     private Button SmallButton(string text, Action pressed)
     {
         var button = new Button { Text = text, FocusMode = FocusModeEnum.None };
-        button.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        button.AddThemeFontOverride("font", MenuStyle.BodyFont);
         button.AddThemeFontSizeOverride("font_size", 12);
         button.Pressed += pressed;
         return button;
@@ -967,9 +994,9 @@ public partial class GuidebookWindow : PanelContainer
     {
         var label = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false, MouseFilter = MouseFilterEnum.Ignore, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         foreach (string name in new[] { "normal_font_size", "bold_font_size" })
-            label.AddThemeFontSizeOverride(name, size);
-        label.AddThemeFontOverride("normal_font", ThemeDB.FallbackFont);
-        label.AddThemeFontOverride("bold_font", new FontVariation { BaseFont = ThemeDB.FallbackFont, VariationEmbolden = 0.6f });
+            label.AddThemeFontSizeOverride(name, _options.Sizes.MenuPixels(size));
+        label.AddThemeFontOverride("normal_font", MenuStyle.BodyFont);
+        label.AddThemeFontOverride("bold_font", MenuStyle.Styled(true, false));
         label.AddThemeColorOverride("default_color", color ?? _look.Ink);
         label.AppendText(bbcode);
         return label;

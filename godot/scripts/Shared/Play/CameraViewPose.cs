@@ -1,4 +1,5 @@
 using System.Globalization;
+using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared;
 
@@ -9,6 +10,51 @@ namespace Anomaly.Client.Shared;
 /// </summary>
 public static class CameraViewPose
 {
+    // DV1109: parse only the screen's turfs on the camera's current level. A stale position, a malformed
+    // or missing list, and a camera that has just moved off the old list must all show static.
+    public static HashSet<(int X, int Y, int Z)> FeedCells(string encoded, int x, int y, int z, MapGrid map)
+    {
+        var cells = new HashSet<(int, int, int)>();
+        if (map == null || string.IsNullOrEmpty(encoded) || !encoded.EndsWith(';'))
+            return cells;
+        foreach (string tile in encoded.Split(';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            string[] coords = tile.Split(',');
+            if (coords.Length != 3 || !int.TryParse(coords[0], out int tx) || !int.TryParse(coords[1], out int ty)
+                || !int.TryParse(coords[2], out int tz) || tx < 1 || ty < 1 || tz < 1 || tx > map.Width || ty > map.Height || tz > map.Levels)
+                return new();
+            if (tz == z)
+                cells.Add((tx, ty, tz));
+        }
+        if (!cells.Contains((x, y, z)))
+            cells.Clear();
+        return cells;
+    }
+
+    // A move into or out of this view can leave the interpolated picture across its boundary for a tick.
+    public static bool ContainsActor(HashSet<(int X, int Y, int Z)> cells, EntityPose drawn, EntityState current)
+        => cells.Contains((FovMask.Cell(drawn.X), FovMask.Cell(drawn.Y), drawn.Z))
+            && cells.Contains((current.X, current.Y, current.Z));
+
+    // DV387: a popup or AI PiP carries an area instead of a camera REF. The camera net's static
+    // must cut holes in that area even though its main-world overlay is not in the viewport.
+    public static HashSet<(int X, int Y, int Z)> AreaCells(ViewArea area, MapGrid map,
+        IReadOnlyDictionary<(int X, int Y, int Z), ulong> chunks, Func<int, int, int, bool> obscured)
+    {
+        var cells = new HashSet<(int, int, int)>();
+        if (map == null || area.Z < 1 || area.Z > map.Levels || area.X1 < 1 || area.Y1 < 1
+            || area.X2 > map.Width || area.Y2 > map.Height)
+            return cells;
+        // picture_in_picture.cs names its popped-out map camera-[ref]_map. Ordinary map
+        // popups (the detective's spyglasses) have no camera-network masks.
+        bool camera = area.ScreenId != 0 || area.Map?.StartsWith("camera-", StringComparison.Ordinal) == true;
+        for (int y = area.Y1; y <= area.Y2; y++)
+            for (int x = area.X1; x <= area.X2; x++)
+                if (!camera || chunks.ContainsKey((ReplicaWorld.ChunkCoord(x), ReplicaWorld.ChunkCoord(y), area.Z)) && !obscured(x, y, area.Z))
+                    cells.Add((x, y, area.Z));
+        return cells;
+    }
+
     /// <summary>How far from the tile's centre toward its wall the lens is, in metres (the tile is 2 m: just off the wall).</summary>
     public const float WallOffset = 0.8f;
 
@@ -29,6 +75,15 @@ public static class CameraViewPose
         return (wx, wy, wz, TileSpace.DirYaw(Opposite(dir)), dir == 0 ? 0f : Pitch);
     }
 
+    // DEVIATION(DV1113): the AI looks from the front of the housing. Stay on the mount's own
+    // covered turf even when panning. The console view and physical light still use Of.
+    public static (float X, float Y, float Z, float Yaw, float Pitch) AiLens(int x, int y, int z, byte dir)
+    {
+        var mount = Of(x, y, z, dir);
+        const float forward = 0.32f;
+        return (mount.X - forward * MathF.Sin(mount.Yaw), mount.Y, mount.Z - forward * MathF.Cos(mount.Yaw), mount.Yaw, mount.Pitch);
+    }
+
     /// <summary>BYOND's opposite direction (north and south, east and west swapped).</summary>
     public static byte Opposite(byte dir)
         => (byte)(((dir & 1) << 1) | ((dir & 2) >> 1) | ((dir & 4) << 1) | ((dir & 8) >> 1));
@@ -40,4 +95,83 @@ public static class CameraViewPose
             return 0;
         return long.TryParse(reference.AsSpan(3, reference.Length - 4), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out long id) ? id : 0;
     }
+}
+
+// DEVIATION(DV1109): a secondary AI eye keeps its own aim. A physical lens is identified
+// only by the active main lens at placement, never by searching nearby camera props.
+public readonly record struct MulticamAim(float Yaw, float Pitch, long Mount = 0, int X = 0, int Y = 0, int Z = 0, byte Dir = 0)
+{
+    // Invert picture_in_picture.get_visible_turfs: lower-left = centre - floor(size / 2).
+    internal static (int X, int Y, int Z) Centre(ViewArea area) =>
+        (area.X1 + (area.X2 - area.X1 + 1) / 2, area.Y1 + (area.Y2 - area.Y1 + 1) / 2, area.Z);
+
+    public (float X, float Y, float Z, long Hidden) Origin(ViewArea area)
+    {
+        var centre = Centre(area);
+        if (Mount > 0 && centre == (X, Y, Z))
+        {
+            var lens = CameraViewPose.AiLens(X, Y, Z, Dir);
+            return (lens.X, lens.Y, lens.Z, Mount);
+        }
+        float height = Math.Clamp(WorldScale.EyeHeight, .1f, TileSpace.LevelHeight - .1f);
+        return (TileSpace.WorldX(centre.X), TileSpace.WorldY(area.Z) + height, TileSpace.WorldZ(centre.Y), 0);
+    }
+}
+
+// New Camera can be clicked while the windows are hidden. The screen ids appear in creation
+// order when multicam is shown. A pop-out's REF is that same id in hexadecimal.
+public sealed class MulticamViews
+{
+    private const int MaxEyes = 6; // tg ai_defines.dm max_multicams
+    private readonly List<(MulticamAim Aim, double Deadline)> _pending = new();
+    private double _visibleSeconds;
+    private readonly Dictionary<long, MulticamAim> _placed = new();
+    private long _owner;
+
+    public static long PopupId(string name)
+        => name?.StartsWith("camera-", StringComparison.Ordinal) == true ? CameraViewPose.IdOfRef(name[7..]) : 0;
+
+    public void SetOwner(long owner)
+    {
+        if (_owner == owner)
+            return;
+        _owner = owner;
+        _pending.Clear();
+        _placed.Clear();
+    }
+
+    public void Place(MulticamAim aim)
+    {
+        if (_pending.Count + _placed.Count < MaxEyes)
+            _pending.Add((aim, _visibleSeconds + 3));
+    }
+
+    // Only a replicated PiP on the HUD proves that multicam is on. A pop-out alone
+    // can persist while new placements are deliberately hidden by the server.
+    public void AdvanceVisible(double delta)
+    {
+        _visibleSeconds += delta;
+        while (_pending.Count > 0 && _pending[0].Deadline <= _visibleSeconds)
+            _pending.RemoveAt(0);
+    }
+
+    public MulticamAim Resolve(long id, ViewArea area, Func<MulticamAim> current)
+    {
+        if (!_placed.TryGetValue(id, out var aim))
+        {
+            var centre = MulticamAim.Centre(area);
+            int index = _pending.FindIndex(p => (p.Aim.X, p.Aim.Y, p.Aim.Z) == centre);
+            if (index < 0)
+                index = _pending.FindIndex(p => p.Aim.Z == 0);
+            // Rejoining a round has no placement history. Don't identify a pre-existing
+            // eye as a physical lens merely because the main view now uses one.
+            aim = index >= 0 ? _pending[index].Aim : (current() with { Mount = 0 });
+            if (index >= 0)
+                _pending.RemoveAt(index);
+            _placed[id] = aim;
+        }
+        return aim;
+    }
+
+    public void Closed(long id) => _placed.Remove(id);
 }

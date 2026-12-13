@@ -368,6 +368,9 @@ public sealed class UiNode
     /// <summary>M10 slice D: the REF of the atom a ByondUi map is drawn from (<c>"[0x1f]"</c>), null for static.</summary>
     public string MapFrom { get; set; }
 
+    /// <summary>DV1109: the camera control's exact turf list. Null is a different ByondUi control.</summary>
+    public string FeedCells { get; set; }
+
     /// <summary>
     /// M10x slice E2 (D284): a ByondUi map with no turfs (tg's CharacterPreview): its screen objects (those whose screen_loc names
     /// <see cref="MapRef"/>) drawn as one 2D picture, each facing its appearance's dir, instead of a second 3D view.

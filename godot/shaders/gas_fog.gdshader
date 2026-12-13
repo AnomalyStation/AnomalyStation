@@ -9,6 +9,7 @@ shader_type spatial;
 render_mode unshaded, cull_front, depth_draw_never, depth_test_disabled, blend_mix, shadows_disabled, fog_disabled;
 
 #include "res://shaders/light_grid.gdshaderinc"
+#include "res://shaders/ai_coverage.gdshaderinc"
 
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform sampler3D noise_tex : repeat_enable, filter_linear;
@@ -29,6 +30,9 @@ void vertex() {
 	v_min = min(a, b);
 	v_max = max(a, b);
 	v_gas = INSTANCE_CUSTOM;
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 void fragment() {

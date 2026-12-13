@@ -11,7 +11,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// The Tab inventory's click on an item in a bag with an item in the active hand, through a real server and a headless client: the client sends
+/// Alt-click and Alt interact use the stored item's own action. With an item held, a plain click through a real server and a headless client sends
 /// tg's click on that stored item (InventoryRules.Click's StoredClick, a screen-target click on its entity), and tg uses the held item on it
 /// (ClickOn reaching inside the storage, melee_attack_chain): a lit lighter lights a cigarette in the backpack, a stack of iron sheets merges into
 /// the stack in the backpack, and a pen on a screwdriver does nothing; everything stays where it was but what tg itself moves.
@@ -48,6 +48,76 @@ public class StoredItemClickGameplayTests
         w.Run(Second / 2);
         Assert.True(In(w, () => who.get_active_held_item() == item), typeof(T).Name + " is in the active hand");
         return item;
+    }
+
+    [Fact]
+    public void Alt_click_and_Alt_interact_adjust_a_stored_jumpsuit_but_leave_a_flashlight_alone()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7263, TimeoutSteps = 9000 });
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        var me = (mob_living_carbon_human)w.MobOf(alice);
+        obj_item_storage_backpack bag = null;
+        obj_item_clothing_under_color_grey suit = null, hidden = null;
+        obj_item_flashlight light = null;
+        In(w, () =>
+        {
+            foreach (obj_item item in new[] { me.back, me.get_active_held_item() as obj_item })
+                if (item != null)
+                    qdel(item);
+            bag = Dm.@new<obj_item_storage_backpack>(me.loc);
+            Assert.True(Dm.truthy(Waiting.NoSleep(me.equip_to_slot_if_possible(bag, ITEM_SLOT_BACK))));
+            suit = Dm.@new<obj_item_clothing_under_color_grey>(bag);
+            light = Dm.@new<obj_item_flashlight>(bag);
+            hidden = Dm.@new<obj_item_clothing_under_color_grey>(Dm.@new<obj_item_storage_box>(bag));
+            return 0;
+        });
+        w.Run(2 * Second);
+        int runtimes = w.World.RuntimeErrorCount;
+        Session server = w.Host.Sessions.Single(s => s.Client?.mob == me);
+        int rejected = server.ClicksRejected;
+        PlaySession session = alice.Session;
+        void AltClick(obj_item item, bool keyboard)
+        {
+            List<StoragePanel> panels = StorageColumn.Panels(session.Storages.Storages);
+            int panel = panels.FindIndex(p => p.Storage == bag.dm_id);
+            Assert.True(panel >= 0);
+            int cell = Array.FindIndex(panels[panel].Cells, c => c.Entity == item.dm_id);
+            Assert.True(cell >= 0);
+            var pick = new ClickTarget(TargetKind.Screen, StorageColumn.CellId(panel, cell), 0, 0, 0, 16, 16);
+            InvPlace place = InventoryRules.Resolve(pick, session.Replica.Screen, panels);
+            if (keyboard)
+            {
+                ClickTarget target = InventoryRules.AltInteractTarget(pick, place, false, false);
+                Assert.True(session.Click(target, ClickButton.Left, ClickModifiers.Alt));
+            }
+            else
+            {
+                InvSend send = InventoryRules.Click(place, ClickModifiers.Alt, 1, held: 0) ?? InvSend.Nothing;
+                Assert.Equal(InvSendKind.StoredClick, send.Kind);
+                Assert.True(session.Click(InventoryRules.MenuTarget(send.Item), ClickButton.Left, send.Modifiers));
+            }
+            w.Run(Second);
+        }
+
+        Assert.Equal((float)NORMAL_STYLE, In(w, () => suit.adjusted));
+        foreach ((bool keyboard, float style) in new[] { (false, (float)ALT_STYLE), (true, (float)NORMAL_STYLE) })
+        {
+            AltClick(suit, keyboard);
+            Assert.Equal(style, In(w, () => suit.adjusted));
+            AltClick(light, keyboard);
+            Assert.False(In(w, () => Dm.truthy(light.light_on)));
+            Assert.Same(bag, In(w, () => suit.loc));
+            Assert.Same(bag, In(w, () => light.loc));
+            Assert.Null(In(w, () => me.get_active_held_item()));
+        }
+        Assert.Equal(rejected, server.ClicksRejected);
+
+        // A suit one level deeper is not a listed item, even if the client names it directly.
+        Assert.True(session.Click(InventoryRules.MenuTarget(hidden.dm_id), ClickButton.Left, ClickModifiers.Alt));
+        w.Run(Second);
+        Assert.Equal(rejected + 1, server.ClicksRejected);
+        Assert.Equal((float)NORMAL_STYLE, In(w, () => hidden.adjusted));
+        Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
 
     [Fact]

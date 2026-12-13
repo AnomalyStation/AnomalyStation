@@ -4,7 +4,7 @@ using I18n = Anomaly.Core.DmShim.I18n;
 
 namespace Anomaly.Client.Hud;
 
-// The HUD's own options (HudOptions) under Interface, HUD: short labels, the explanation as hover text.
+// The HUD page and layout-specific controls on Sizes.
 public partial class OptionsPanel
 {
     private Action _refreshHandSettings;
@@ -26,135 +26,95 @@ public partial class OptionsPanel
             _dockFallback.Visible = visible;
     }
 
+    // DEVIATION(DV1098): the three primary pages share live options. Refresh in place on edits.
     partial void AddHudRows(VBoxContainer ui, PlayOptions options)
     {
         HudOptions hud = options.Hud;
         bool Docked() => hud.Layout == HudLayoutKind.Docked;
-        var upstream = new VBoxContainer { Visible = !Docked() };
-        var dock = new VBoxContainer { Visible = Docked() };
-        ui.AddChild(Tip(Choice(I18n.T("HUD layout"), new[] { (I18n.T("Upstream"), (int)HudLayoutKind.Upstream), (I18n.T("Docked"), (int)HudLayoutKind.Docked) },
-            (int)hud.Layout, value =>
+
+        Section(ui, I18n.T("HUD layout"), () =>
+        {
+            ui.AddChild(Tip(HudPair(I18n.T("HUD layout"), I18n.T("Upstream"), I18n.T("Docked"), Docked,
+                dock => hud.Layout = dock ? HudLayoutKind.Docked : HudLayoutKind.Upstream),
+                I18n.T("Docked puts the map, Info and Status in a side bar. Chat can stay in the bar or float. In cursor mode, drag headers to move panes and dividers to resize them.")));
+            _dockFallback = HudNote(I18n.T("Docked needs more room at this HUD scale. Using the Upstream arrangement until it fits."));
+            _dockFallback.Visible = false;
+            ui.AddChild(_dockFallback);
+            var side = HudPair(I18n.T("Dock side"), I18n.T("Left"), I18n.T("Right"),
+                () => hud.BarSide == DockSide.Right, right => hud.BarSide = right ? DockSide.Right : DockSide.Left, true);
+            ui.AddChild(side);
+            _refreshHandSettings += () =>
             {
-                hud.Layout = (HudLayoutKind)value;
-                (upstream.Visible, dock.Visible) = (!Docked(), Docked());
+                side.Visible = Docked();
                 if (!Docked())
                     SetDockFallback(false);
-                _refreshHandSettings?.Invoke();
-            }),
-            I18n.T("Docked puts the map, Info, Status and chat in one bar at a side of the screen. In cursor mode, drag pane headers to move them and their dividers to resize them.")));
-        ui.AddChild(_dockFallback = new Label
-        {
-            Visible = false, AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            Text = I18n.T("Docked needs more room at this HUD scale. Using the Upstream arrangement until it fits."),
+            };
+            AddThemeRows(ui, options);
         });
 
-        var placement = Tip(Choice(I18n.T("Hand placement"), new[]
-        {
-            (I18n.T("Split"), (int)HandsArrangement.Split), (I18n.T("Together"), (int)HandsArrangement.Together)
-        }, (int)hud.Hands, value => hud.SetBeltHandPlacement((HandsArrangement)value)),
-            I18n.T("Split puts one hand on each side of the belt hotbar. Together puts both hands in the middle, with belt cells on each side."));
-        var size = Tip(Choice(I18n.T("Hand box size"), new[]
-        {
-            (I18n.T("Active larger"), (int)HandsArrangement.Split), (I18n.T("Nearly even"), (int)HandsArrangement.Together)
-        }, (int)hud.HandBoxSize(false), value => hud.SlotHandSize = (HandsArrangement)value),
-            I18n.T("In slot-key mode the hands stay side by side in the middle. Active larger makes the active hand clearly bigger. Nearly even makes their sizes closer and moves the swap key label to the inactive hand's corner."));
-        // DV782: the docked bar's own hands and storage choices (the belt hotbar's placement, or the slot keys' sizing, by the server's mode)
-        var dockPlacement = Tip(Choice(I18n.T("Hand placement"), new[]
-        {
-            (I18n.T("Split"), (int)HandsArrangement.Split), (I18n.T("Together"), (int)HandsArrangement.Together)
-        }, (int)hud.DockHands, value => hud.DockHands = (HandsArrangement)value),
-            I18n.T("Split puts one hand on each side of the belt cells. Together puts both hands in the middle. Needs the belt cells shown."));
-        var dockSize = Tip(Choice(I18n.T("Hand box size"), new[]
-        {
-            (I18n.T("Active larger"), (int)HandsArrangement.Split), (I18n.T("Nearly even"), (int)HandsArrangement.Together)
-        }, (int)hud.DockHands, value => hud.DockHands = (HandsArrangement)value),
-            I18n.T("In slot-key mode the hands stay side by side in the middle. Active larger makes the active hand clearly bigger. Nearly even makes their sizes closer."));
-        var dockStorage = Tip(Check(I18n.T("Backpack, belt and suit storage slots beside the hands"), hud.DockStorageSlots, v => hud.DockStorageSlots = v),
-            I18n.T("With the belt hotbar: your worn backpack and belt at the left end of the bottom row and your suit storage at its right end, used as in the inventory. "
-                + "The slot keys' bar always shows them."));
-        void RefreshHands()
-        {
-            bool slotKeys = options.Bindings.SlotKeysLive;
-            placement.Visible = !slotKeys;
-            size.Visible = slotKeys;
-            dockPlacement.Visible = !slotKeys;
-            dockSize.Visible = slotKeys;
-            dockStorage.Visible = !slotKeys;
-            // splitting the hands needs the belt cells shown: with them hidden the hands stay together whatever is picked
-            foreach (Control row in new[] { dockPlacement, dockSize })
-                foreach (Node child in row.GetChildren())
-                    if (child is OptionButton pick)
-                        pick.Disabled = !hud.BeltCellsShown;
-        }
-        _refreshHandSettings = RefreshHands;
-        RefreshHands();
-        upstream.AddChild(placement);
-        upstream.AddChild(size);
-        // DV780, the belt hotbar's mode: tg's worn storage slots at the row's ends (the slot keys' bar always has them)
-        upstream.AddChild(Tip(Check(I18n.T("Backpack, belt and suit storage slots beside the hands"), hud.StorageSlots, v => hud.StorageSlots = v),
-            I18n.T("With the belt hotbar: your worn backpack and belt at the left end of the bottom row and your suit storage at its right end, used as in the inventory. "
-                + "The row is drawn a little smaller to make room, so nothing around it moves. The slot keys' bar always shows them.")));
-        // DV789: tg's inventory button at the bottom left, opening the worn clothing slots above it
-        upstream.AddChild(Tip(Check(I18n.T("Worn slots tab"), hud.WornTab, v => hud.WornTab = v),
-            I18n.T("tg's inventory button at the bottom left of the screen: click it in cursor mode to open your worn clothing slots above it, and again to close them. "
-                + "While open, the slots stand over the lower left of the chat lines.")));
-        // DV809: an opened container in the inventory or in a compact panel over the hands
-        upstream.AddChild(Tip(Choice(I18n.T("Open containers"), new[] { (I18n.T("In the inventory"), (int)ContainerView.Inventory), (I18n.T("Compact panel"), (int)ContainerView.Compact) },
-            (int)hud.Containers, v => hud.Containers = (ContainerView)v),
-            I18n.T("Where a bag, box or kit you open shows its contents. In the inventory: the full inventory screen opens on it. "
-                + "Compact panel: just its slots, above your hands, with the world still in view; Esc closes it. The inventory key still opens the full inventory, "
-                + "and a screen with no room for the panel (a small window with a large HUD) uses the inventory instead.")));
-        ui.AddChild(upstream);
+        var abilities = Group(ui, "hud.abilities", I18n.T("Abilities"), true);
+        abilities.AddChild(Tip(HudSwitch(I18n.T("Top action bar"), () => hud.ActionBar, v => hud.ActionBar = v),
+            I18n.T("The keys and actions menu still work with the bar hidden.")));
+        abilities.AddChild(HudNote(I18n.T("Emotes, spells and item abilities.")));
+        var empty = HudSwitch(I18n.T("Show empty action slots"), () => hud.ActionRow, v => hud.ActionRow = v);
+        var indent = new MarginContainer();
+        indent.AddThemeConstantOverride("margin_left", 16);
+        indent.AddChild(_keyTipRows.ActionRow = Tip(empty, ActionRowTip(options.Bindings)));
+        abilities.AddChild(indent);
+        _refreshHandSettings += () => empty.Disabled = !hud.ActionBar;
 
-        ui.AddChild(dock);
-        VBoxContainer docked = Group(dock, "interface.docked", I18n.T("Docked HUD"), true);
-        AddDockedRows(docked, hud, dockPlacement, dockSize, dockStorage, RefreshHands);
-
-        // DV795: the top-left action row with its empty slots too
-        ui.AddChild(_keyTipRows.ActionRow = Tip(Check(I18n.T("Show all nine action slots"), hud.ActionRow, v => hud.ActionRow = v), ActionRowTip(options.Bindings)));
-    }
-
-    // DV782 to DV794: the one Docked HUD group
-    private void AddDockedRows(VBoxContainer ui, HudOptions hud, Control placement, Control size, Control storage, Action refreshHands)
-    {
-        ui.AddChild(Tip(Check(I18n.T("Worn slots tab"), hud.DockWornTab, v => hud.DockWornTab = v),
-            I18n.T("tg's inventory button at the bottom left of the view: click it in cursor mode to open your worn clothing slots above it, and again to close them.")));
-        // DV809: the Docked layout's own choice, the compact panel by default
-        ui.AddChild(Tip(Choice(I18n.T("Open containers"), new[] { (I18n.T("In the inventory"), (int)ContainerView.Inventory), (I18n.T("Compact panel"), (int)ContainerView.Compact) },
-            (int)hud.DockContainers, v => hud.DockContainers = (ContainerView)v),
-            I18n.T("Where a bag, box or kit you open shows its contents. In the inventory: the full inventory screen opens on it. "
-                + "Compact panel: just its slots, in the side bar's Container section, with the world still in view; Esc closes it. The inventory key still opens the full inventory, "
-                + "and a screen with no room for the panel (a small window with a large HUD) uses the inventory instead.")));
-        ui.AddChild(storage);
-        ui.AddChild(Tip(Check(I18n.T("Show belt cells"), hud.BeltCellsShown, v =>
+        var bottom = Group(ui, "hud.bottom", I18n.T("Bottom row"), true);
+        bottom.AddChild(Tip(HudSwitch(I18n.T("Equipment slots"), () => hud.RowFor(false).Equipment, shown =>
+        {
+            if (Docked())
+                hud.DockEquipment = shown;
+            else
+                hud.UpstreamEquipment = shown;
+        }), I18n.T("Hiding slots keeps their shortcuts.")));
+        bottom.AddChild(HudNote(I18n.T("Suit storage, ID, worn belt, back and pockets.")));
+        bottom.AddChild(Tip(HudPair(I18n.T("Hand placement"), I18n.T("Together"), I18n.T("Split"),
+            () => (Docked() ? hud.DockHands : hud.Hands) == HandsArrangement.Split, split =>
             {
-                hud.BeltCells = v;
-                refreshHands();
-            }),
-            I18n.T("Belt hotbar: the belt's cells beside the hands. Slot keys: the six bar slots beside the hands. Hiding them leaves the hands and their storage; the keys still work. "
-                + "Splitting the hands needs the cells shown.")));
-        ui.AddChild(placement);
-        ui.AddChild(size);
-        ui.AddChild(Choice(I18n.T("Bar side"), new[] { (I18n.T("Right"), (int)DockSide.Right), (I18n.T("Left"), (int)DockSide.Left) },
-            (int)hud.BarSide, v => hud.BarSide = (DockSide)v));
-        ui.AddChild(Tip(Choice(I18n.T("Centre the view in"), new[] { (I18n.T("Free space"), (int)ViewCentring.Free), (I18n.T("Screen middle"), (int)ViewCentring.Screen) },
-            (int)hud.ViewCentre, v => hud.ViewCentre = (ViewCentring)v),
-            I18n.T("Free space centres the view, the crosshair and the wheels in what the bar leaves. Screen middle keeps them on the screen's middle, and the bar covers the view's edge.")));
-        ui.AddChild(Tip(Slider(I18n.T("Chat text size"), HudOptions.MinChatText, HudOptions.MaxChatText, 1, hud.ChatText, v => hud.ChatText = (int)v, " px"),
-            I18n.T("Reference size at 1080 lines and a 125% HUD scale.")));
-        ui.AddChild(Choice(I18n.T("Status icon size"), new[]
+                var placement = split ? HandsArrangement.Split : HandsArrangement.Together;
+                if (Docked())
+                    hud.DockHands = placement;
+                else
+                    SettingsLayout.PlaceHands(hud, placement);
+            }, true), I18n.T("Put both hands in the middle or one at each end. Docked keeps them together when there are no surrounding slots.")));
+        bottom.AddChild(HudSwitch(I18n.T("Wearables button"), () => hud.WornTabShown, shown =>
         {
-            (I18n.T("Compact"), (int)VitalsSize.Compact), (I18n.T("Normal"), (int)VitalsSize.Normal), (I18n.T("Large"), (int)VitalsSize.Large)
-        }, (int)hud.VitalsSize, v => hud.VitalsSize = (VitalsSize)v));
-        ui.AddChild(Tip(Choice(I18n.T("Equipment inspection (strip menu)"), new[]
+            if (Docked())
+                hud.DockWornTab = shown;
+            else
+                hud.WornTab = shown;
+        }));
+        Label wear = HudNote("");
+        bottom.AddChild(wear);
+        var headset = new Button { Text = I18n.T("Try the headset menu →"), Flat = true };
+        headset.Pressed += () =>
         {
-            (I18n.T("Layout default"), 0), (I18n.T("In the inventory"), 1), (I18n.T("Separate window"), 2)
-        }, hud.StripMenu switch { null => 0, StripMenuView.Inventory => 1, _ => 2 },
-            v => hud.StripMenu = v switch { 1 => StripMenuView.Inventory, 2 => StripMenuView.Tg, _ => null }),
-            I18n.T("Where another character's worn equipment opens. The layout default is a separate window in Docked and the inventory in Upstream.")));
+            SetPreviewOnly(true);
+            OpenHeadsetPreview();
+        };
+        bottom.AddChild(headset);
+        _refreshHandSettings += () =>
+        {
+            wear.Text = !hud.WornTabShown ? I18n.T("Show the bag at the bottom left of this HUD.")
+                : hud.WornOpen ? I18n.T("Click the bottom-left bag again to close worn slots.")
+                : I18n.T("Click the bottom-left bag in cursor mode to show clothing.");
+        };
 
-        var ticks = new HFlowContainer { Visible = hud.KeyButtons };
-        ui.AddChild(Check(I18n.T("Show status shortcuts"), hud.KeyButtons, v => { hud.KeyButtons = v; ticks.Visible = v; }));
+        var details = Group(ui, "hud.details", I18n.T("Details"), true);
+        details.AddChild(HudSwitch(I18n.T("Show status shortcuts"), () => Docked() ? hud.KeyButtons : hud.ShowStatusShortcuts, shown =>
+        {
+            if (Docked())
+                hud.KeyButtons = shown;
+            else
+                hud.ShowStatusShortcuts = shown;
+        }));
+        var dockOptions = new VBoxContainer();
+        details.AddChild(dockOptions);
+        var ticks = Group(dockOptions, "hud.shortcuts", I18n.T("Choose Docked shortcuts"), false);
         (TgKeyButton Key, string Text)[] shortcuts =
         {
             (TgKeyButton.Run, I18n.T("Run / walk")), (TgKeyButton.Pull, I18n.T("Pull")), (TgKeyButton.Throw, I18n.T("Throw")),
@@ -162,12 +122,100 @@ public partial class OptionsPanel
             (TgKeyButton.Swap, I18n.T("Swap hands")),
         };
         foreach ((TgKeyButton key, string text) in shortcuts)
-            ticks.AddChild(ShortcutTick(hud, key, text));
-        ui.AddChild(ticks);
-        ui.AddChild(Tip(ShortcutTick(hud, TgKeyButton.FloorChanger, I18n.T("Floor changer")),
-            I18n.T("tg's up and down button over the view, above the body-targeting display, where the server offers it. It does not need the status shortcuts.")));
+        {
+            var tick = ShortcutTick(hud, key, text);
+            ticks.AddChild(tick);
+            _refreshHandSettings += () => tick.Disabled = !hud.KeyButtons;
+        }
+        _describeGroup = I18n.T("Details");
+        dockOptions.AddChild(Tip(ShortcutTick(hud, TgKeyButton.FloorChanger, I18n.T("Show floor changer")),
+            I18n.T("The floor button appears above body targeting where the server offers it, even with status shortcuts hidden.")));
+        _refreshHandSettings += () => dockOptions.Visible = Docked();
+        details.AddChild(HudSwitch(I18n.T("Show key labels"), () => hud.ShowKeyLabels, shown => hud.ShowKeyLabels = shown));
+        details.AddChild(HudSwitch(I18n.T("Show chat"), () => hud.ShowChat, shown => hud.ShowChat = shown));
+        details.AddChild(Tip(Check(I18n.T("Show minimap"), options.Minimap, v => options.Minimap = v),
+            I18n.T("Drag the map to look around, drag the edge to move it and use the wheel to zoom.")));
+        details.AddChild(Tip(Check(I18n.T("Show version line"), options.ShowVersionLine, v => options.ShowVersionLine = v),
+            I18n.T("Show the build name and stamp in the corner. The window title and log always keep them.")));
+        details.AddChild(PageLink("Chat", I18n.T("Chat placement and highlights →")));
+        AddInteractionRows(Group(ui, "hud.interaction", I18n.T("Menus and interaction"), true), options);
+        var dock = new VBoxContainer();
+        ui.AddChild(dock);
+        // Keep the saved fold choice from the former docked group.
+        AddDockedRows(Group(dock, "interface.docked", I18n.T("Docked layout"), false), hud);
+        _refreshHandSettings += () => dock.Visible = Docked();
+        AddHintRows(Group(ui, "hud.hints", I18n.T("Hints"), false), options);
+        AddOpacityRows(Group(ui, "hud.opacity", I18n.T("Opacity"), false), options);
+    }
 
-        ui.AddChild(Check(I18n.T("Lock resize grips"), hud.PanesLocked, v => hud.PanesLocked = v));
+    private static Label HudNote(string text)
+    {
+        var label = new Label { Text = text, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        label.AddThemeFontSizeOverride("font_size", 14);
+        return label;
+    }
+
+    private CheckButton HudSwitch(string title, Func<bool> read, Action<bool> set)
+    {
+        CheckButton button = Check(title, read(), set);
+        _refreshHandSettings += () => button.SetPressedNoSignal(read());
+        return button;
+    }
+
+    private Control HudPair(string title, string first, string second, Func<bool> read, Action<bool> set, bool label = false)
+    {
+        var row = new HBoxContainer();
+        if (label)
+            row.AddChild(new Label { Text = title, AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        foreach (bool choice in new[] { false, true })
+        {
+            var button = new Button { Text = choice ? second : first, ToggleMode = true, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+            button.AddThemeFontSizeOverride("font_size", 16);
+            button.Pressed += () => Apply(() => set(choice));
+            _refreshHandSettings += () => button.SetPressedNoSignal(read() == choice);
+            row.AddChild(button);
+        }
+        Describe(row, title, () => first + " / " + second);
+        return row;
+    }
+
+    private void AddDockedRows(VBoxContainer ui, HudOptions hud)
+    {
+        ui.AddChild(Tip(Choice(I18n.T("Centre the view in"), new[] { (I18n.T("Free space"), (int)ViewCentring.Free), (I18n.T("Screen middle"), (int)ViewCentring.Screen) },
+            (int)hud.ViewCentre, v => hud.ViewCentre = (ViewCentring)v),
+            I18n.T("Free space centres the view, the crosshair and the wheels in what the bar leaves. Screen middle keeps them on the screen's middle, and the bar covers the view's edge.")));
+        ui.AddChild(Tip(Choice(I18n.T("Equipment inspection (strip menu)"), new[]
+        {
+            (I18n.T("Layout default"), 0), (I18n.T("In the inventory"), 1), (I18n.T("Separate window"), 2)
+        }, hud.StripMenu switch { null => 0, StripMenuView.Inventory => 1, _ => 2 },
+            v => hud.StripMenu = v switch { 1 => StripMenuView.Inventory, 2 => StripMenuView.Tg, _ => null }),
+            I18n.T("Where another character's worn equipment opens. The layout default is a separate window in Docked and the inventory in Upstream.")));
+
+        var locked = Check(I18n.T("Lock resize grips"), hud.PanesLocked, v => hud.PanesLocked = v);
+        ui.AddChild(locked);
+        RefreshDockControls += () => locked.SetPressedNoSignal(hud.PanesLocked);
+        var reset = new Button { Text = I18n.T("Reset pane positions and order") };
+        reset.Pressed += () => Apply(() => hud.Arrangement.Reset());
+        ui.AddChild(reset);
+    }
+
+    private void AddLayoutSizes(VBoxContainer page, PlayOptions options, VBoxContainer details)
+    {
+        HudOptions hud = options.Hud;
+        var size = Tip(Choice(I18n.T("Hand box size"), new[]
+        {
+            (I18n.T("Active larger"), (int)HandsArrangement.Split), (I18n.T("Nearly even"), (int)HandsArrangement.Together)
+        }, (int)hud.HandBoxSize(false), value => ChangeSize(() => hud.SlotHandSize = (HandsArrangement)value)),
+            I18n.T("Choose how much larger the active hand looks when using equipment keys."));
+        details.AddChild(size);
+
+        var dock = new VBoxContainer();
+        page.AddChild(dock);
+        var ui = Group(dock, "sizes.docked", I18n.T("Docked icons and pane heights"), false);
+        ui.AddChild(Choice(I18n.T("Status icon size"), new[]
+        {
+            (I18n.T("Compact"), (int)VitalsSize.Compact), (I18n.T("Normal"), (int)VitalsSize.Normal), (I18n.T("Large"), (int)VitalsSize.Large)
+        }, (int)hud.VitalsSize, v => ChangeSize(() => hud.VitalsSize = (VitalsSize)v)));
         AddHeight(ui, I18n.T("Map pane height"), () => hud.MapHeightPercent, value =>
         {
             if (DockMapHeightChanged is { } resize)
@@ -176,14 +224,21 @@ public partial class OptionsPanel
                 hud.MapHeightPercent = value;
         });
         AddHeight(ui, I18n.T("Status pane height"), () => hud.StatusHeightPercent, v => hud.StatusHeightPercent = v);
-        AddHeight(ui, I18n.T("Chat pane height"), () => hud.ChatHeightPercent, v => hud.ChatHeightPercent = v);
-        var reset = new Button { Text = I18n.T("Reset pane positions and order") };
-        reset.Pressed += () => Apply(() => hud.Arrangement.Reset());
-        ui.AddChild(reset);
+        var chatHeight = new VBoxContainer();
+        ui.AddChild(chatHeight);
+        AddHeight(chatHeight, I18n.T("Chat pane height"), () => hud.ChatHeightPercent, v => hud.ChatHeightPercent = v);
+        _refreshHandSettings += () =>
+        {
+            var visible = SettingsLayout.SizeControls(options);
+            size.Visible = visible.HandBox;
+            size.GetChild<OptionButton>(1).Selected = hud.HandBoxSize(false) == HandsArrangement.Split ? 0 : 1;
+            dock.Visible = visible.Docked;
+            chatHeight.Visible = visible.ChatHeight;
+        };
     }
 
     private CheckButton ShortcutTick(HudOptions hud, TgKeyButton key, string text)
-        => Check(text, !hud.KeyButtonsHidden.Contains(key), on =>
+        => HudSwitch(text, () => !hud.KeyButtonsHidden.Contains(key), on =>
         {
             if (on)
                 hud.KeyButtonsHidden.Remove(key);
@@ -194,10 +249,11 @@ public partial class OptionsPanel
     // a pane's share of the bar, percent (0 is automatic), and a button for automatic; a divider dragged elsewhere moves the slider (RefreshDockOptions)
     private void AddHeight(VBoxContainer ui, string label, Func<int> read, Action<int> set)
     {
-        Control row = Slider(label, 0, 100, 1, read(), value => { set((int)value); RefreshDockOptions(); }, "%");
+        void Resize(int value) => ChangeSize(() => { set(value); RefreshDockOptions(); });
+        Control row = Slider(label, 0, 100, 1, read(), value => Resize((int)value), "%");
         HSlider slider = row.GetChild<HSlider>(1);
         var automatic = new Button { Text = I18n.T("Automatic"), TooltipText = I18n.T("Fit this pane automatically.") };
-        automatic.Pressed += () => Apply(() => { set(0); RefreshDockOptions(); });
+        automatic.Pressed += () => Apply(() => Resize(0));
         row.AddChild(automatic);
         row.TooltipText = I18n.T("Manual height requests a share of the bar. Available room can limit the result.");
         RefreshDockControls += () =>

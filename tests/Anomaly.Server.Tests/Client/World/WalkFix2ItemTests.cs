@@ -30,6 +30,10 @@ public sealed class WalkFix2ItemTests : WalkFixBase
         {
             Assert.True(WorldScale.SetItemScale(0.4f));
             Assert.Equal(0.4f, WorldScale.ItemScale);
+            Assert.Equal(0.4f, PropKinds.ItemPictureScale("/obj/item/pen"));
+            Assert.Equal(0.4f, PropKinds.ItemPictureScale("/obj/item/kirbyplants_fake"));
+            Assert.Equal(1f, PropKinds.ItemPictureScale("/obj/item/kirbyplants"));
+            Assert.Equal(1f, PropKinds.ItemPictureScale("/obj/item/kirbyplants/organic/applebush"));
             Assert.False(WorldScale.SetItemScale(0.05f));
             Assert.False(WorldScale.SetItemScale(1.5f));
             Assert.False(WorldScale.SetItemScale(float.NaN));
@@ -86,6 +90,8 @@ public sealed class WalkFix2ItemTests : WalkFixBase
             Thing(7, "/mob/living/basic/mouse", 6, 4),  // a mob is the entity layer's, but a planned one is a billboard
             Thing(8, "/obj/structure/showcase/machinery/tv", 4, 4), // the newsfeed TV on its desk, not through it
             Thing(9, "/obj/machinery/hydroponics/soil/rich", 6, 3), // a soil plot's picture on the floor, not mid-air
+            Thing(10, "/obj/item/kirbyplants/random", 4, 4),
+            Thing(11, "/obj/item/kirbyplants/organic/applebush", 5, 4),
         };
         Dictionary<long, Placed> placed = ChunkPlanner.Plan(grid, null, entities).Chunks.SelectMany(c => c.Placed).ToDictionary(p => p.EntityId);
         Assert.Equal((PlacedKind.Resting, WorldGeometry.TableTop), (placed[8].Kind, placed[8].Height));
@@ -99,6 +105,52 @@ public sealed class WalkFix2ItemTests : WalkFixBase
         Assert.Equal((PlacedKind.Resting, 0f), (placed[5].Kind, placed[5].Height));
         Assert.Equal((PlacedKind.Billboard, 0f), (placed[6].Kind, placed[6].Height));
         Assert.Equal(PlacedKind.Billboard, placed[7].Kind);
+        Assert.Equal((PlacedKind.Resting, WorldGeometry.TableTop), (placed[10].Kind, placed[10].Height));
+        Assert.Equal((PlacedKind.Resting, 0f), (placed[11].Kind, placed[11].Height));
+    }
+
+    [Fact]
+    public void APlantSetDownOnASupportRestsOnItsLowestPixelsAtTileScale()
+    {
+        const string plant = "/obj/item/kirbyplants/organic/applebush";
+        var raster = new ComposedRaster { Image = new Raster(32, 32) };
+        raster.Image.Set(16, 30, 0xFFFFFFFF); // one clear row under the pot
+        SpriteRect moved = AtlasBuilder.PictureRect(raster, false, PropKinds.ItemPictureScale(plant), null, out int trim,
+            restAtTileScale: PropKinds.IsPottedPlant(plant));
+        Assert.Equal(1, trim);
+        Assert.Equal(SpriteRect.MetresPerPixel, moved.PixelSize);
+        foreach (double support in new[] { 0d, WorldGeometry.TableTop, 0.75d })
+        {
+            PickShape picked = PickShape.StandingPicture(1, PickSurface.Billboard, 3, 3, 1, 5, 5, support, moved, raster.Image, 0, 0);
+            Assert.Equal(support, picked.Up + picked.Rect.Bottom + picked.Rect.PixelSize, 9);
+        }
+
+        // A regular item at full scale still keeps its frame. At half scale it still drops the clear row.
+        SpriteRect frame = SpriteRect.Of(32, 32, 0, 0);
+        bool rest = PropKinds.IsPottedPlant("/obj/item/pen");
+        Assert.Equal(frame, AtlasBuilder.PictureRect(raster, false, 1, null, out _, restAtTileScale: rest));
+        Assert.Equal(frame.AsItem(0.5, 1), AtlasBuilder.PictureRect(raster, false, 0.5, null, out _, restAtTileScale: rest));
+    }
+
+    [Fact]
+    public void OnlyThePlantUsesItsCatalogSizeAndLiftForPickingOnAShelf()
+    {
+        var raster = new ComposedRaster { Image = Raster.Solid(32, 32, 0xFFFFFFFF) };
+        var look = new WorldLook(Scale: 1.25f, Y: 0.125f);
+        SpriteRect frame = SpriteRect.Of(32, 32, 0, 0);
+        var placed = new Placed { Kind = PlacedKind.Resting, Scale = look.Scale };
+        PickShape plant = PickShape.ShelfPicture(placed, 5, 5, 0.5, look, frame, raster);
+        Assert.Equal(0.625, plant.Up);
+        Assert.Equal(frame.Times(1.25), plant.Rect);
+        Assert.True(plant.OnTop);
+        Assert.False(plant.FacesEye);
+
+        SpriteRect small = frame.AsItem(0.5, 0);
+        PickShape item = PickShape.ShelfPicture(placed with { Kind = PlacedKind.Item }, 5, 5, 0.5, look, small, raster);
+        Assert.Equal(0.5, item.Up);
+        Assert.Equal(small, item.Rect);
+        Assert.True(item.OnTop);
+        Assert.True(item.FacesEye);
     }
 
     [Fact]
@@ -244,8 +296,10 @@ public sealed class WalkFix2ItemTests : WalkFixBase
                 continue;
             bool onTable = tableCells.Contains((e.X, e.Y)) && PropKinds.StandsOnTable(e.TypePath);
             Assert.Equal(onTable ? WorldGeometry.TableTop : 0f, p.Height);
-            Assert.Equal(PropKinds.IsItem(e.TypePath), p.Kind == PlacedKind.Item);
-            Assert.Equal(p.Kind == PlacedKind.Resting, !PropKinds.IsItem(e.TypePath) && (onTable || PropKinds.RestsOnFloor(e.TypePath)));
+            bool plant = PropKinds.IsPottedPlant(e.TypePath);
+            bool item = PropKinds.IsItem(e.TypePath);
+            Assert.Equal(item && !plant, p.Kind == PlacedKind.Item);
+            Assert.Equal(plant || !item && (onTable || PropKinds.RestsOnFloor(e.TypePath)), p.Kind == PlacedKind.Resting);
             standing++;
             if (p.Kind == PlacedKind.Item)
                 items++;

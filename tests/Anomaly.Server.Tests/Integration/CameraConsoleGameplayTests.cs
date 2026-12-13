@@ -114,6 +114,41 @@ public class CameraConsoleGameplayTests(ITestOutputHelper output)
         Assert.Equal(camera.dm_id, CameraViewPose.IdOfRef(cameraRef));
         Assert.True(sees.TryGet(camera.dm_id, out _), "the camera itself, drawn from");
         Assert.True(sees.TryGet(bobMob.dm_id, out _), "Bob in front of the camera reaches Alice through it");
+        UiNode view = Assert.Single(tree.Walk(), n => n.Kind == UiKind.ByondUi && n.MapFrom == cameraRef);
+        var cells = CameraViewPose.FeedCells(view.FeedCells, (int)camera.x, (int)camera.y, (int)camera.z, sees.Map);
+        Assert.Contains(((int)spot.x, (int)spot.y, (int)spot.z), cells);
+        Assert.Equal(In(w, () => Dm.each<turf>(console.cam_screen.vis_contents).Count()), cells.Count);
+
+        // Keep the same window and turf. A lost signal empties the map control; reselecting the
+        // recovered camera must repopulate both its actual vis_contents and the transmitted list.
+        UiNode Reselect()
+        {
+            Shown(windows, sees, state.Window).Walk().First(n => n.Key == "camera:" + cameraRef).OnClick();
+            w.Run(2 * Second);
+            return Assert.Single(Shown(windows, sees, state.Window).Walk(), n => n.Kind == UiKind.ByondUi);
+        }
+
+        Do(w, () => camera.camera_enabled = 0);
+        Assert.Empty(Reselect().FeedCells);
+        Assert.Equal(0, In(w, () => console.cam_screen.vis_contents.Count));
+        Do(w, () => camera.camera_enabled = 1);
+        UiNode restored = Reselect();
+        Assert.Equal(cameraRef, restored.MapFrom);
+        var recovered = CameraViewPose.FeedCells(restored.FeedCells, (int)camera.x, (int)camera.y, (int)camera.z, sees.Map);
+        Assert.Contains(((int)spot.x, (int)spot.y, (int)spot.z), recovered);
+        Assert.True(In(w, () => recovered.SetEquals(Dm.each<turf>(console.cam_screen.vis_contents)
+            .Select(t => ((int)t.x, (int)t.y, (int)t.z)))));
+
+        float originalRange = In(w, () => camera.view_range);
+        Do(w, () => camera.setViewRange(1));
+        var near = CameraViewPose.FeedCells(Reselect().FeedCells, (int)camera.x, (int)camera.y, (int)camera.z, sees.Map);
+        Assert.NotEmpty(near);
+        Assert.All(near, t => Assert.True(Math.Abs(t.X - camera.x) <= 1 && Math.Abs(t.Y - camera.y) <= 1));
+        Do(w, () => camera.setViewRange(originalRange));
+        var expanded = CameraViewPose.FeedCells(Reselect().FeedCells, (int)camera.x, (int)camera.y, (int)camera.z, sees.Map);
+        Assert.Contains(((int)spot.x, (int)spot.y, (int)spot.z), expanded);
+        Assert.True(In(w, () => expanded.SetEquals(Dm.each<turf>(console.cam_screen.vis_contents)
+            .Select(t => ((int)t.x, (int)t.y, (int)t.z)))));
 
         // closing the window: the second eye goes, and Bob with it after the hold
         alice.Session.UiClose(state.Window);

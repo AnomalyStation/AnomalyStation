@@ -559,8 +559,9 @@ public sealed partial class ServerHost
                 _clients.ClosePopup(s.Client, command.Text);
                 break;
             case ActionKind.HotbarPress:
-                // version 100 also (DV693): a hotbar cell's press, the cell in the command's target field (QueuedCommand)
-                _clients.HotbarPress(s.Client, (int)command.Target);
+                // DEVIATION(DV693): keep the old wire and log action, but dispatch it only during historical playback.
+                if (_replay && InventoryKeys.BeltHotbarIn(World))
+                    _clients.HotbarPress(s.Client, (int)command.Target);
                 break;
             case ActionKind.InventoryMove:
                 // version 100 also (DV696): the item in the target field, the storage in the radial menu field, the target kind and the index in the turf

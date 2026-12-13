@@ -15,11 +15,70 @@ public static class UiTokens
     /// </summary>
     public static float Unit(HudMetrics metrics) => metrics.TextScale / 2f;
 
-    /// <summary><see cref="Unit"/> of the bottom bar, the top-left action row, the status chips and the prompt block: times its own factor.</summary>
-    public static float BarUnit(HudMetrics metrics) => Unit(metrics) * metrics.BarScale;
+    // DEVIATION(DV1102): label size is applied to the final text measurement, never to the unit
+    // that places the button, its picture, padding or hit area. Round once, even for tiny slots.
+    public static int HudLabelFont(float pixels, int percent) => Math.Max(1, (int)MathF.Round(pixels * (percent / 100f)));
 
-    /// <inheritdoc cref="BarUnit"/>
-    public static float ActionsUnit(HudMetrics metrics) => Unit(metrics) * metrics.ActionsScale;
+    public static (int Key, int Verb) HudHintFonts(float unit, int percent)
+    {
+        float compact = unit * HintShare;
+        return (HudLabelFont(ChipFont * compact, percent), HudLabelFont(PromptFont * compact, percent));
+    }
+
+    // The hint can use more of its reserved span, but keep the original picture and margins.
+    // A compact strip already fills the row. A wider strip must still clear the other HUD elements.
+    public static HudRect HintLabelBounds(in HudMetrics metrics, in HandsLayout row, in LiveHudLayout column, float width, float name)
+    {
+        if (row.HintShare != 1f || row.Hint.Width <= 0f)
+            return row.Hint;
+        float wanted = width + (name > 0f ? HintGap * BarUnit(metrics) + name : 0f);
+        float limit = LiveHud.HintSpan(metrics, row).Width;
+        HudRect fitted = LiveHud.HintBy(metrics, row, column, Math.Min(MathF.Ceiling(wanted), limit), out float share);
+        return share == 1f ? fitted : row.Hint;
+    }
+
+    // Keep the cap against the same edge when taller type needs more backing. Together hands
+    // have their cap at the bottom. All other caps start at the top.
+    public static HudRect FitLabelCap(HudRect cap, HudRect cell, float lineHeight)
+    {
+        float above = cap.Top - cell.Top, below = cell.Bottom - cap.Bottom;
+        float grow = Math.Min(MathF.Ceiling(lineHeight) - cap.Height, Math.Abs(below - above));
+        if (grow <= 0f || cap.Width <= 0f)
+            return cap;
+        return cap with { Top = above > below ? cap.Top - grow : cap.Top, Height = cap.Height + grow };
+    }
+
+    // DV1098: new reference dimensions follow the full screen height. Scale already includes Overall.
+    private static float ReferenceUnit(HudMetrics metrics) => HeightUnit(metrics) / (PlayOptions.DefaultUiScale / 100f);
+
+    /// <summary>Reference dimensions for the selected base, including the old height cap on earlier saves.</summary>
+    public static float HudUnit(HudMetrics metrics) => metrics.Sizes is { Legacy: false }
+        ? ReferenceUnit(metrics)
+        : Unit(metrics);
+
+    /// <summary>Hands and inventory, including their advanced scale and the Inventory adjustment.</summary>
+    public static float BarUnit(HudMetrics metrics) =>
+        SlotUnit(metrics, metrics.BarScale, PlayOptions.DefaultBarScale, metrics.Sizes?.Inventory ?? 100);
+
+    /// <summary>Action buttons, including their advanced scale and the Actions adjustment.</summary>
+    public static float ActionsUnit(HudMetrics metrics) =>
+        SlotUnit(metrics, metrics.ActionsScale, PlayOptions.DefaultActionsScale, metrics.Sizes?.Actions ?? 100);
+
+    private static float SlotUnit(HudMetrics metrics, float scale, int defaultPercent, int fine)
+    {
+        // New players start at 80 px per 48 reference pixels. Preserve both previous size bases.
+        float unit = metrics.Sizes is { Legacy: false }
+            ? ReferenceUnit(metrics) * ((metrics.Sizes.Calibrated ? 80f : 64f) / HotbarSlot) * (scale / (defaultPercent / 100f))
+            : Unit(metrics) * scale;
+        return unit * (fine / 100f);
+    }
+
+    /// <summary>Map size before the floating map's own size setting. Zoom and label size remain independent.</summary>
+    public static float MinimapUnit(HudMetrics metrics)
+    {
+        float unit = metrics.Sizes is { Legacy: false } ? ReferenceUnit(metrics) : HeightUnit(metrics);
+        return unit * ((metrics.Sizes?.Minimap ?? 100) / 100f);
+    }
 
     /// <summary>
     /// Screen pixels per reference pixel in proportion to the screen's height at every height (the HUD scale at 1080 lines, more above, less

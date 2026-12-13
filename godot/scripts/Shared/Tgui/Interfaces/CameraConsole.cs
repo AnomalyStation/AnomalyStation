@@ -128,6 +128,7 @@ public static class CameraConsole
                 Key = "map:" + mapRef,
                 MapRef = mapRef,
                 MapFrom = live ? activeCamera.Str("ref") : null,
+                FeedCells = live ? activeCamera.Str("feedCells") : "",
                 Width = "100%",
                 Height = "100%",
             })));

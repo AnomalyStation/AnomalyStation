@@ -18,6 +18,45 @@ public class WornBlockTests
 
     private static bool OnScreen(HudRect r, in HudMetrics m) => r.Left >= 0f && r.Top >= 0f && r.Right <= m.Width && r.Bottom <= m.Height;
 
+    [Theory]
+    [InlineData(1920, 1080, 100, 100, 125, false, 100)]
+    [InlineData(1920, 1080, 125, 125, 75, false, 94)]
+    [InlineData(1280, 720, 125, 120, 125, false, 100)]
+    [InlineData(1920, 1080, 100, 100, 125, true, 80)]
+    [InlineData(1920, 1080, 125, 125, 75, true, 75)]
+    [InlineData(1280, 720, 125, 120, 125, true, 80)]
+    public void WearablesHaveTheirOwnPresetAndTheHeadsetUsesTheFittedCell(int width, int height, int overall, int inventory, int wear, bool tuned, int side)
+    {
+        var options = tuned ? PlayOptions.Parse("options_version=12\nsizes.legacy=false\nsizes.icon.wear=125\n") : new PlayOptions();
+        options.Sizes.Overall = overall;
+        options.Sizes.Inventory = inventory;
+        options.Sizes.SetIconPercent("wear", wear);
+        HudMetrics metrics = options.HudMetricsAt(width, height);
+        var upstream = WornBlock.Places(metrics, true);
+        Check(upstream.Tab, upstream.Block, upstream.Cell, upstream.Gap, default);
+        foreach (DockSide dockSide in Enum.GetValues<DockSide>())
+        {
+            DockedLayout dock = HudFrame.Docked(metrics, 0, 210, 0, dockSide, wornOpen: true);
+            Assert.NotNull(dock);
+            Check(dock.WornTab, dock.Worn, dock.WornCell, dock.WornGap, dock.HandsRoom);
+        }
+
+        void Check(HudRect tab, HudRect block, float cell, float gap, HudRect room)
+        {
+            Assert.Equal((float)side, tab.Width);
+            Assert.InRange(cell, 1f, tab.Width);
+            Assert.True(OnScreen(tab, metrics) && OnScreen(block, metrics));
+            HudRect headset = WornBlock.CellOf(block, cell, gap, 1u << 4);
+            Assert.Equal(new HudRect(block.Left + 2 * (cell + gap), block.Top + cell + gap, cell, cell), headset);
+            HandsLayout row = LiveHud.Hands(metrics, true, true, within: room);
+            foreach (HudRect piece in new[] { row.Left, row.Right, row.Hotbar, row.BeltItems })
+            {
+                Assert.False(Over(tab, piece));
+                Assert.False(Over(block, piece));
+            }
+        }
+    }
+
     // from 100 to 300 percent: the tab and the open block on the screen, clear of the hands' row in every arrangement, of the top-left action row and
     // of the bottom-right vitals and buttons
     [Fact]

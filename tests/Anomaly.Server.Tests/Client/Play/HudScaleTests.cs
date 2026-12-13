@@ -306,12 +306,9 @@ public class HudScaleTests
         Assert.True(inGroup > 0 && seen1600 > 0, $"{inGroup} {seen1600}");
     }
 
-    // ui-overhaul.md section 10: with the belt hotbar's server (HudMetrics.BeltHotbar) the bottom row is its ten cells between the hands, split or
-    // together, with or without tg's storage slots at its ends (DV780); on the three common screens at every HUD scale and every element's own scale
-    // its cells, boxes and end slots stand on the screen, clear of each other, of the bottom-right group's buttons, the vitals, the chips' places
-    // and the Tab row, which keeps clear of the row's right end
+    // Stale direct flags cannot change the equipment row or its clearance at any scale.
     [Fact]
-    public void TheBeltHotbarsRowStandsClearOfTheGroupTheVitalsAndTheTabRowAtEveryScale()
+    public void TheEquipmentRowStandsClearOfTheGroupTheVitalsAndTheTabRowAtEveryScale()
     {
         int checkedRows = 0;
         foreach ((int w, int h) in new[] { (1280, 720), (1600, 900), (1920, 1080) })
@@ -335,11 +332,12 @@ public class HudScaleTests
                 foreach (bool ends in new[] { false, true })
                 {
                     HandsLayout row = LiveHud.Hands(metrics, l, r, vitals, tab: true, arrangement: arrangement, storageEnds: ends);
-                    Assert.True(row.Belt && row.StorageEnds == ends, at);
+                    Assert.False(row.Belt);
+                    Assert.Equal(LiveHud.Hands(plain, l, r, vitals, tab: true, arrangement: arrangement), row);
                     var parts = new List<(string Name, HudRect Rect)> { ("left hand", row.Left), ("right hand", row.Right) };
-                    parts.AddRange(Enumerable.Range(1, HotbarMessage.CellCount).Select(c => ($"cell {c}", LiveHud.BarCell(row, c))));
-                    parts.AddRange(LiveHud.StorageLeft.Concat(LiveHud.StorageRight).Select(s => ($"end slot {s}", LiveHud.RowStorageCell(row, s))).Where(p => p.Item2.Width > 0));
-                    Assert.Equal(ends ? 15 : 12, parts.Count); // two boxes, ten cells and the backpack, belt and suit storage
+                    parts.AddRange(Enumerable.Range(1, LiveHud.BarCells).Select(c => ($"cell {c}", LiveHud.BarCell(row, c))));
+                    Assert.Equal(8, parts.Count);
+                    Assert.All(parts, part => Assert.True(part.Rect.Width > 0));
                     checkedRows++;
                     for (int i = 0; i < parts.Count; i++)
                     {

@@ -251,6 +251,10 @@ public sealed class ModelLibrary
     /// <summary>The meshes so far, by index (a chunk's model MultiMesh draws one).</summary>
     public Mesh MeshAt(int index) => _meshes[index];
 
+    // DV1107. The same fitted displacement that prop_atlas reads from the leaf's UV2.
+    private readonly Dictionary<int, System.Numerics.Vector2> _slides = new();
+    internal System.Numerics.Vector2 SlideAt(int index) => _slides.GetValueOrDefault(index);
+
     /// <summary>A mesh's pick boxes in its own frame (<see cref="ModelEntry.PickApart"/>); null: its bounds.</summary>
     public List<(System.Numerics.Vector3 Min, System.Numerics.Vector3 Max)> PickBoxesAt(int index) => _pickBoxes.GetValueOrDefault(index);
 
@@ -323,6 +327,8 @@ public sealed class ModelLibrary
             }
             mesh = _meshes.Count;
             _meshes.Add(ToMesh(data));
+            if (spec.Slide != default && data.Uv2.Length > 0)
+                _slides[mesh] = ModelMeshData.SlideOf(data.Uv2[0]);
             if (data.PickBoxes != null)
                 _pickBoxes[mesh] = data.PickBoxes;
             pivot = new Vector3(data.Pivot.X, data.Pivot.Y, data.Pivot.Z);
@@ -626,6 +632,8 @@ public sealed class ModelLibrary
         int mesh = _meshes.Count;
         using (Anomaly.Client.Dev.FrameProbe.Measure("arraymesh", entry.Id + "/" + part))
             _meshes.Add(ToMesh(data));
+        if (spec.Slide != default && data.Uv2.Length > 0)
+            _slides[mesh] = ModelMeshData.SlideOf(data.Uv2[0]);
         if (data.PickBoxes != null)
             _pickBoxes[mesh] = data.PickBoxes;
         if (spec.Shader != null)

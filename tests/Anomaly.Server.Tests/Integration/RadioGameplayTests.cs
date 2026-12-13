@@ -97,6 +97,97 @@ public class RadioGameplayTests(ITestOutputHelper output)
     }
 
     [MetaServerFact]
+    public void The_captains_radio_controls_speech_and_reception_independently_of_the_chat_cycle()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 93, TimeoutSteps = 20000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        RealHeadlessWorld.Player bob = w.Join("Bob");
+        var captain = (mob_living_carbon_human)w.MobOf(alice);
+        var engineer = (mob_living_carbon_human)w.MobOf(bob);
+        var heardByAlice = new List<string>();
+        var heardByBob = new List<string>();
+        alice.Client.ServerTextReceived += t => heardByAlice.Add(t.Html);
+        bob.Client.ServerTextReceived += t => heardByBob.Add(t.Html);
+        Assert.True(alice.Session.Options.TrySet("compact_chat", "true", out _));
+        Assert.True(bob.Session.Options.TrySet("compact_chat", "false", out _));
+        Assert.True(alice.Session.Options.CompactChat);
+        Assert.False(bob.Session.Options.CompactChat);
+        var input = new ChatInputModel(message => alice.Session.Say(message), alice.Session.Options.ChatDepartmentsFor(alice.Name));
+        alice.Client.RadioChannelsReceived += input.SetRadioPrefixes;
+        w.Run(4 * Second);
+        int runtimes = w.World.RuntimeErrorCount;
+        Do(w, () =>
+        {
+            Waiting.NoSleep(engineer.forceMove(Far(get_turf(captain), 40)));
+            Wear(engineer, Dm.@new<obj_item_radio_headset_headset_eng>(get_turf(engineer)));
+            var headset = Dm.@new<obj_item_radio_headset_heads_captain_alt>(get_turf(captain));
+            Wear(captain, headset);
+            Waiting.Detach(headset.ui_interact(captain));
+        });
+        w.Run(Second);
+        string[] all = { ":c ", ":s ", ":e ", ":n ", ":m ", ":u ", ":v " };
+        Assert.Equal(all, alice.Session.Replica.RadioPrefixes);
+        Assert.Equal(new[] { ":e " }, bob.Session.Replica.RadioPrefixes);
+        input.SetChannel(SayChannels.Radio);
+        foreach (string prefix in all)
+        {
+            input.IncrementChannel();
+            Assert.Equal(prefix, input.Prefix);
+        }
+        input.IncrementChannel();
+        Assert.Equal(SayChannels.Me, input.Channel);
+
+        var windows = new TguiWindows
+        {
+            SendAct = (window, action, parameters) => alice.Session.UiAct(window, action, parameters),
+            SendClose = window => alice.Session.UiClose(window),
+        };
+        int radio = WindowOf(alice, "Radio");
+        UiNode Engineering() => Shown(w, windows, alice, radio).Walk().Single(n => n.Key == "channel" && n.Text == "Engineering");
+        UiNode toggle = Engineering();
+        Assert.True(toggle.Selected);
+        toggle.OnClick();
+        toggle = Engineering();
+        Assert.False(toggle.Selected);
+        Assert.Equal(all.Where(p => p != ":e "), input.RadioPrefixes);
+        Assert.DoesNotContain(input.Choices(), c => c.Prefix == ":e ");
+        input.SetRadioPrefix(":s ");
+        input.IncrementChannel();
+        Assert.Equal(":n ", input.Prefix);
+        Assert.True(input.Departments.Includes(":e "));
+        Say(alice, ":e Check the turbine");
+        w.Run(Second);
+        Say(bob, ":e Read the gauges");
+        w.Run(3 * Second);
+        Assert.DoesNotContain(heardByBob, t => t.Contains("Check the turbine", StringComparison.Ordinal));
+        Assert.DoesNotContain(heardByAlice, t => t.Contains("Read the gauges", StringComparison.Ordinal));
+
+        toggle.OnClick();
+        Assert.True(Engineering().Selected);
+        Assert.Equal(all, input.RadioPrefixes);
+        input.SetRadioPrefix(":s ");
+        input.IncrementChannel();
+        Assert.Equal(":e ", input.Prefix);
+        input.Departments.SetIncluded(":e ", false);
+        input.SetRadioPrefix(":s ");
+        input.IncrementChannel();
+        Assert.Equal(":n ", input.Prefix);
+        Assert.Contains(input.Choices(), c => c.Prefix == ":e " && c.Enabled);
+        input.SetRadioPrefix(":e ");
+        input.Focus();
+        input.Input("The turbine is running", w.World.Tick / (double)Second);
+        Assert.True(input.Enter());
+        w.Run(Second);
+        Say(bob, ":e The gauges are steady");
+        w.Run(3 * Second);
+        Assert.Contains(heardByBob, t => t.Contains("The turbine is running", StringComparison.Ordinal) && t.Contains("[Engineering]", StringComparison.Ordinal));
+        Assert.Contains(heardByAlice, t => t.Contains("The gauges are steady", StringComparison.Ordinal) && t.Contains("[Engineering]", StringComparison.Ordinal));
+        alice.Client.RadioChannelsReceived -= input.SetRadioPrefixes;
+        Assert.Equal(runtimes, w.World.RuntimeErrorCount);
+    }
+
+    [MetaServerFact]
     public void A_headset_line_crosses_the_station_until_telecomms_goes_dark()
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 93, TimeoutSteps = 20000 },

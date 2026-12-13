@@ -9,6 +9,248 @@ namespace Anomaly.Server.Tests.Client.Play;
 /// </summary>
 public class RadialWheelTests
 {
+    [Theory]
+    [InlineData(640, 360)]
+    [InlineData(1280, 720)]
+    [InlineData(1920, 1080)]
+    [InlineData(800, 1440)]
+    public void ListFitsTheScreenAndUsesTheDrawnRowsAcrossScaleLimits(int width, int height)
+    {
+        var entries = Enumerable.Range(0, 24).Select(i => new RadialEntry(RadialKind.Extra, $"Action {i}")).ToList();
+        ItemListLayout Place(float scale) => ItemListLayout.Place(entries, width - 1, height - 1, width, height, scale, 100);
+        Assert.Equal(Place(0.5f), Place(0.3f));
+        Assert.Equal(Place(2f), Place(3f));
+        Assert.True(Place(2f).RowHeight > Place(0.5f).RowHeight);
+        foreach (float scale in new[] { 0.3f, 1f, 1.5f, 2f, 3f })
+        {
+            var list = Place(scale);
+            Assert.InRange(list.Bounds.Right, 0, width);
+            Assert.InRange(list.Bounds.Bottom, 0, height);
+            Assert.Equal(-1, list.IndexAt(list.Bounds.Left, list.Bounds.Top));
+            for (int i = 0; i < list.Rows; i++)
+                Assert.Equal(list.First + i, list.IndexAt(list.Bounds.Right - 1, list.Bounds.Top + (1.5f + i) * list.RowHeight));
+            Assert.Equal(entries.Count - 1, list.IndexAt(list.Bounds.Left, list.Bounds.Bottom - 1));
+            Assert.Equal(-1, list.IndexAt(list.Bounds.Right, list.Bounds.Bottom - 1));
+        }
+    }
+
+    [Fact]
+    public void ListRemeasuresTheActionAndShortcutForWiderText()
+    {
+        const string action = "Open inventory", chord = "Ctrl+Shift+LMB";
+        static float Narrow(string text) => text.Length * 4;
+        static float Wide(string text) => text.Length * 9;
+        var small = ItemListLayout.FitRow(action, chord, 150, 8, Narrow, Narrow);
+        Assert.Equal((action, chord, Narrow(chord)), small);
+        var large = ItemListLayout.FitRow(action, chord, 150, 8, Wide, Wide);
+        Assert.EndsWith("…", large.Label);
+        Assert.EndsWith("…", large.Chord);
+        Assert.Equal(Wide(large.Chord), large.ChordWidth);
+        Assert.True(Wide(large.Label) + large.ChordWidth + 8 <= 150);
+        Assert.Equal(action, ItemListLayout.FitRow(action, "", 150, 8, Wide, Wide).Label);
+    }
+
+    [Fact]
+    public void WorldHoldListKeepsTheChairActionsUntilASeparatePrimaryPress()
+    {
+        var options = new PlayOptions { InventoryList = true };
+        options.Bindings.Bind(PlayAction.PrimaryClick, "MouseMiddle");
+        options.Bindings.Bind(PlayAction.SecondaryClick, "MouseLeft");
+        var hints = new ContextHintsMessage();
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, "Rotate", ContextHintAction.Extra));
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, "Buckle", ContextHintAction.DropSelf));
+        var entries = RadialModel.Build(hints, pileCount: 2, targetIsEntity: true);
+        Assert.Contains(entries, e => e.Kind == RadialKind.Examine);
+        Assert.Contains(entries, e => e.Kind == RadialKind.ThingsHere);
+        var model = new RadialModel();
+        var mouse = new MouseOwner();
+        model.Press(0);
+        Assert.False(model.Update(0.05));
+        Assert.Equal(RadialOutcome.Tap, model.Release(0.1, out _));
+        foreach (RadialEntry entry in entries)
+        {
+            model.Press(1);
+            Assert.True(model.Update(1 + RadialModel.HoldSeconds));
+            model.OpenSticky(entries, asList: options.InventoryList);
+            Assert.True(mouse.Free(model.ActionList));
+            Assert.False(mouse.CursorMode);
+            var list = ItemListLayout.Place(model.Entries, 640, 360, 1280, 720, 1, 0);
+            model.AimList(list, list.Bounds.Left + 8, list.Bounds.Top + (1.5f + entries.IndexOf(entry)) * list.RowHeight);
+            Assert.Equal(RadialOutcome.None, model.Release(1.5, out _));
+            Assert.Equal(RadialPhase.Open, model.Phase);
+            Assert.Equal(RadialOutcome.Choice, model.PickSticky(options.Bindings.ActionOf("MouseMiddle"), out RadialEntry picked));
+            Assert.Equal(entry, picked);
+            Assert.False(mouse.Free(model.ActionList));
+            Assert.Equal(RadialOutcome.None, model.PickSticky(PlayAction.PrimaryClick, out _));
+        }
+        model.OpenSticky(entries, asList: true);
+        Assert.Equal(RadialOutcome.Cancel, model.PickSticky(options.Bindings.ActionOf("MouseLeft"), out _));
+        Assert.False(model.ActionList);
+        model.Press(2);
+        Assert.True(model.Update(2.5));
+        model.SetEntries(entries);
+        Assert.True(model.AimAtLabel("Rotate"));
+        Assert.Equal(RadialOutcome.Choice, model.Release(3, out var wheel));
+        Assert.Equal(entries[0], wheel);
+    }
+
+    [Fact]
+    public void WorldListRejectsStaleHandsMovedGridItemsAndChangedCrosshairTargets()
+    {
+        var world = new ReplicaWorld();
+        var hand = new ScreenEntry(10, TableRef.Public(2), "WEST,SOUTH") { HandIndex = 1 };
+        world.Apply(new Snapshot
+        {
+            Tick = 1, OwnEntity = 1, Types = { "/mob", "/obj/item/pen" }, Strings = { "lhandactive" },
+            Appearances = { new AppearanceEntry { IconState = TableRef.Public(1) }, new AppearanceEntry { Overlays = { TableRef.Public(1) } } },
+            Entities = { new EntityState(1, 0, 2, 2, 1, 2, "Owner", 0, 1), new EntityState(2, 1, 3, 2, 1, 2, "Pen", 0, 1) },
+            Own = new OwnBlock { ScreenAdded = { hand } },
+        });
+        var grid = new ThingsHereState();
+        Assert.True(grid.Open((3, 2, 1), world, 1, 1280, 720, 1));
+        ClickTarget target = grid.TargetOf(0);
+        WorldMenuSource source = WorldMenuSource.Capture(world, target);
+        Assert.True(source.Current(world, target with { IconX = 8 }));
+        Assert.False(source.Current(world, target with { Id = 1 }));
+        var nearby = new InvPlace(InvKind.Nearby, 2, 0);
+        var cell = new ItemMenuSource(default, nearby, 1, 0);
+        Assert.True(cell.Current(nearby, 1, 0));
+        Assert.False(cell.Current(nearby with { Item = 9 }, 1, 0));
+        world.GuessScreen(hand with { VisChildren = new ScreenChildren { Items = new[] { new ScreenChild(7, default) { IsItem = true } } } });
+        Assert.False(source.Current(world, target));
+        world.ClearScreenGuess(hand.Id);
+        world.GuessHidden(2);
+        Assert.False(source.Current(world, target));
+        world.ClearHidden(2);
+        Assert.True(source.Current(world, target));
+        world.Apply(new Delta { Tick = 2, OwnEntity = 1, Changed = { new EntityChange { Id = 2, Mask = NetField.X, X = 4 } } });
+        Assert.False(source.Current(world, target));
+        var turf = new ClickTarget(TargetKind.Turf, 0, 3, 2, 1);
+        WorldMenuSource floor = WorldMenuSource.Capture(world, turf);
+        Assert.True(floor.Current(world, turf));
+        Assert.False(floor.Current(world, turf with { Kind = TargetKind.Ceiling }));
+        Assert.False(floor.Current(world, turf with { X = 4 }));
+    }
+
+    [Fact]
+    public void AWorldListCannotDispatchAnUnseenHintOrSurviveDismissal()
+    {
+        var model = new RadialModel();
+        model.Press(0);
+        model.Reset(); // focus left before the hold threshold
+        Assert.False(model.Update(1));
+        Assert.Equal(RadialOutcome.None, model.Release(1, out _));
+        model.OpenSticky(RadialModel.Build(null, 0, true), asList: true);
+        var before = ItemListLayout.Place(model.Entries, 240, 120, 800, 600, 1, 0);
+        var hints = new ContextHintsMessage();
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.Alt, "Rotate"));
+        model.SetEntries(RadialModel.Build(hints, 0, true));
+        model.AimList(before, before.Bounds.Left + 10, before.Bounds.Top + 1.5f * before.RowHeight);
+        Assert.Equal(RadialOutcome.Cancel, model.PickSticky(PlayAction.PrimaryClick, out _));
+        model.OpenSticky(RadialModel.Build(hints, 0, true), asList: true);
+        model.Reset();
+        Assert.False(model.ActionList);
+        Assert.Equal(RadialOutcome.None, model.Release(1, out _));
+        Assert.Equal(RadialOutcome.None, model.PickSticky(PlayAction.PrimaryClick, out _));
+    }
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void ListEntryCancelsBagAndNearbyPressesEvenWhenEscapePrecedesRelease(bool moved, bool escape)
+    {
+        foreach (long cell in new[] { StorageColumn.CellId(0, 1), StorageColumn.StripCellId(0) })
+        foreach (bool list in new[] { true, false })
+        {
+            var model = new RadialModel();
+            var drag = new DragModel();
+            var source = new ClickTarget(TargetKind.Screen, cell, 0, 0, 0);
+            var other = new ClickTarget(TargetKind.Screen, StorageColumn.CellId(1, 2), 0, 0, 0);
+            Assert.True(drag.Press(source, ClickButton.Left, ClickModifiers.Ctrl, 10, 10, 0));
+            if (moved)
+                Assert.True(drag.Move(100, 100));
+            model.OpenSticky(RadialModel.Build(null, 0, true), asList: list);
+            bool ended = false;
+            Assert.Equal(list, model.TakeListPointer(drag, new SelfDrag(), () => ended = true));
+            Assert.Equal(list, ended);
+            if (escape)
+                model.Reset();
+            Assert.Equal(!list, drag.Pressed);
+            Assert.Equal(!list && moved, drag.Dragging);
+            DragOutcome expected = list ? DragOutcome.None : moved ? DragOutcome.Drop : DragOutcome.Click;
+            Assert.Equal(expected, drag.Release(other, 1, out _));
+        }
+    }
+
+    [Fact]
+    public void TheInventoryListSelectsExactlyTheShownEntriesAndCancelsOffTheRows()
+    {
+        var hints = new ContextHintsMessage();
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.Alt, "Loud mode on"));
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, "Toggle", ContextHintAction.Extra));
+        var entries = InventoryRules.MenuEntries(hints, inActiveHand: true);
+        var model = new RadialModel();
+        foreach (var (x, y) in new[] { (0, 0), (1279, 719), (640, 360) })
+        {
+            foreach (float scale in Sizes)
+            {
+                for (int row = -1; row < entries.Count; row++)
+                {
+                    model.OpenSticky(entries);
+                    var list = ItemListLayout.Place(model.Entries, x, y, 1280, 720, scale, 0);
+                    Assert.InRange(list.Bounds.Left, 0, 1280 - list.Bounds.Width);
+                    Assert.InRange(list.Bounds.Top, 0, 720 - list.Bounds.Height);
+                    float rowY = list.Bounds.Top + (row + 1.5f) * list.RowHeight;
+                    model.AimList(list, list.Bounds.Left + 12, rowY);
+                    Assert.Equal(row, model.Highlight);
+                    Assert.Equal(row < 0 ? RadialOutcome.Cancel : RadialOutcome.Choice, model.Confirm(out var picked));
+                    if (row >= 0)
+                        Assert.Equal(entries[row], picked);
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void AnInventoryListCannotPickAnEntryOnAReplacementServerWheel()
+    {
+        var model = new RadialModel();
+        model.OpenSticky(InventoryRules.MenuEntries(null, inActiveHand: false), asList: true);
+        var list = ItemListLayout.Place(model.Entries, 100, 100, 1280, 720, 1, 0);
+        var server = new RadialMenuMessage { Kind = RadialMenuKind.Open, MenuId = 7, Page = 1, Pages = 1 };
+        server.Elements.Add(new RadialSlice("Choice", RadialElementFlags.None, default, default, default));
+        model.OpenServer(server);
+        Assert.False(model.ActionList);
+        Assert.Equal(RadialOutcome.None, model.PickSticky(PlayAction.PrimaryClick, out _));
+        Assert.True(model.SelectNumber(1));
+        model.AimList(list, 0, 0);
+        Assert.Equal(RadialOutcome.Choice, model.Confirm(out var picked));
+        Assert.Equal(RadialKind.ServerChoice, picked.Kind);
+        Assert.Equal("Choice", picked.Label);
+    }
+
+    [Fact]
+    public void InventoryListScrollsToTheLastRowAndNeverConfirmsAnUnseenReplacement()
+    {
+        var model = new RadialModel();
+        var entries = Enumerable.Range(0, Limits.MaxContextHints).Select(i => new RadialEntry(RadialKind.Extra, $"Action {i}")).ToList();
+        model.OpenSticky(entries);
+        var list = ItemListLayout.Place(model.Entries, 635, 345, 640, 360, 2f, 100);
+        Assert.True(list.First > 0);
+        Assert.Equal(entries.Count, list.First + list.Rows);
+        model.AimList(list, list.Bounds.Left + 12, list.Bounds.Bottom - 1);
+        Assert.Equal(entries.Count - 1, model.Highlight);
+        model.AimList(list, list.Bounds.Right, list.Bounds.Bottom - 1);
+        Assert.Equal(-1, model.Highlight);
+        model.AimList(list, list.Bounds.Left, list.Bounds.Bottom);
+        Assert.Equal(-1, model.Highlight);
+        model.SetEntries(entries.AsEnumerable().Reverse());
+        model.AimList(list, list.Bounds.Left + 12, list.Bounds.Bottom - 1);
+        Assert.Equal(RadialOutcome.Cancel, model.Confirm(out _));
+    }
+
     // tg's labels and chords as a full wheel shows them: a mob's clicks and extras, then the fixed entries, longer ones mixed in
     private static readonly (string Label, string Chord)[] Words =
     {

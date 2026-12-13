@@ -7,9 +7,8 @@ using Anomaly.Protocol;
 namespace Anomaly.Client;
 
 // M9 slice C (D247, D252, D259): the big chat window (Hud/ChatWindow over Shared/Play/ChatLog and ChatInputModel). Shift+T opens and
-// closes it; it and the say window close each other; the fading feed is hidden while it is open; the pointer is free while it is open,
-// and the game keeps its keys unless the window's input has them. Its place and size are kept in the options, the lobby's apart from
-// the round's; it opens on entering the lobby and starts closed in the round.
+// closes it. The open log replaces the fading feed. In a round it starts open when shown, leaving the game its keys and pointer
+// until the player starts typing. The lobby and round keep separate saved positions and sizes.
 public partial class GameScene
 {
     private const string ChatRoundName = "chat_round", ChatLobbyName = "chat_lobby";
@@ -22,6 +21,51 @@ public partial class GameScene
     private readonly ChatLog _chatLog = new();
     private ChatInputModel _chatInput;
     private ChatWindow _chatWindow;
+    private PopupMenu _departmentMenu;
+    private long _departmentHeadset;
+    private IReadOnlyList<string> _departmentPrefixes;
+
+    // Each RadioChannels update replaces the list. Check both the list and the item, since two headsets can
+    // share the same channels and a single headset can change its active set without moving.
+    private bool DepartmentMenuCurrent => !InLobby && InventoryRules.DepartmentsCurrent(_departmentHeadset,
+        _feed.Replica?.Screen, _departmentPrefixes, _feed.Replica?.RadioPrefixes);
+
+    private void OpenChatDepartments(long item, IReadOnlyList<string> offered, Vector2 anchor)
+    {
+        _departmentHeadset = item;
+        _departmentPrefixes = offered;
+        if (!DepartmentMenuCurrent)
+            return;
+        _departmentMenu.Clear();
+        for (int i = 0; i < _departmentPrefixes.Count; i++)
+        {
+            string prefix = _departmentPrefixes[i];
+            if (!SayModel.RadioPrefixes.TryGetValue(prefix, out string name))
+                continue;
+            _departmentMenu.AddCheckItem($"{name} ({prefix.Trim()})", i);
+            _departmentMenu.SetItemChecked(_departmentMenu.ItemCount - 1, _chatInput.Departments.Includes(prefix));
+        }
+        // DV1090: the pointer is now over the chosen action, possibly far from the headset.
+        Vector2 view = GetViewport().GetVisibleRect().Size;
+        _departmentMenu.ResetSize();
+        Vector2I size = _departmentMenu.Size;
+        HudRect at = InventoryRules.MenuBeside(_hudLayer.HeadsetRect(item), anchor.X, anchor.Y, size.X, size.Y, view.X, view.Y);
+        _departmentMenu.Popup(new Rect2I((int)at.Left, (int)at.Top, (int)at.Width, (int)at.Height));
+    }
+
+    private void ToggleChatDepartment(long id)
+    {
+        if (!DepartmentMenuCurrent || id < 0 || id >= _departmentPrefixes.Count)
+        {
+            _departmentMenu.Hide();
+            return;
+        }
+        string prefix = _departmentPrefixes[(int)id];
+        bool include = !_chatInput.Departments.Includes(prefix);
+        _chatInput.Departments.SetIncluded(prefix, include);
+        _departmentMenu.SetItemChecked(_departmentMenu.GetItemIndex((int)id), include);
+        SaveOptions();
+    }
 
     private bool ChatWindowOpen => _chatWindow?.IsOpen == true;
 
@@ -33,7 +77,9 @@ public partial class GameScene
 
     private void BuildChatWindow(CanvasLayer ui)
     {
-        _chatInput = new ChatInputModel(Say); // D319: through Say, which keeps the line so its echo is not translated
+        string player = (_feed as GameClient)?.PlayerName ?? App.Instance.Args.Name;
+        _chatInput = new ChatInputModel(Say, _options.ChatDepartmentsFor(player));
+        _chatInput.SetRadioPrefixes(_feed.Replica?.RadioPrefixes); // join can precede the scene's subscriptions
         _chatWindow = new ChatWindow();
         ui.AddChild(_chatWindow);
         _chatWindow.Bind(_chatLog, _chatInput);
@@ -60,13 +106,50 @@ public partial class GameScene
     // chat.md 7.2: while the say bar is open (the chat window is closed then), the chat's recent lines stand in the round's chat window's place and size
     private MiniChat _miniChat;
 
-    private bool MiniChatShown => SayOpen && !ChatWindowOpen;
+    private bool _chatHudShown = true;
+    private ChatPlacement _appliedPlacement;
+
+    private void UpdateChatWindow(float windowScale)
+    {
+        if (_chatWindow == null)
+            return;
+        bool shown = InLobby || _options.Hud.ShowChat;
+        _chatWindow.Opacity = _options.ChatOpacity;
+        _chatWindow.CursorMode = _mouse.CursorMode;
+        // DV1098: switching off the HUD hides the idle log. The chat keys can still open a window.
+        if (!shown && _chatHudShown && !ChatTyping && !_chatWindow.ChoosingChannel)
+            _chatWindow.Close();
+        _chatHudShown = shown;
+        ChatPlacement next = ChatPlacement.For(_options.Hud, _chatPlace == ChatRoundName && !InLobby,
+            _hudLayer?.Dock != null, _hudLayer?.ChatDock);
+        // Open without focusing the editor. Set the open state before detaching from the bar.
+        if (!next.Deferred(SayOpen))
+        {
+            if (next.OpensAfter(_appliedPlacement))
+                _chatWindow.SetPlaceOpen(true);
+            _appliedPlacement = next;
+        }
+        _chatWindow.Docked = next.Column;
+        _chatWindow.InBar = next.InBar;
+        // UpdateInteraction prepares the feed before this frame's HUD rectangles are available.
+        if (ChatWindowOpen && _chatLines?.Lines.Count > 0)
+            _chatLines.Lines = new();
+        float scale = _options.ChatTextPixels(GetViewport().GetVisibleRect().Size.Y, _chatWindow.InBar, window: true) / ChatWindow.LogFontSize;
+        // Oversample text at its drawn size so the scaled controls stay sharp.
+        float oversampling = Math.Max(1f, Math.Max(windowScale, scale));
+        if (!Mathf.IsEqualApprox(GetViewport().OversamplingOverride, oversampling))
+            GetViewport().OversamplingOverride = oversampling;
+        _chatWindow.Update(scale);
+        UpdateMiniChat(scale);
+    }
+
+    private bool ShowRecentChat => ChatPlace.Recent(_options.Hud.ShowChat, InLobby, ChatWindowOpen, _chatWindow?.InBar == true);
 
     private void UpdateMiniChat(float scale)
     {
         if (_miniChat == null)
             return;
-        if (!MiniChatShown)
+        if (!SayOpen || !ShowRecentChat)
         {
             if (_miniChat.Visible)
                 _miniChat.Close();
@@ -88,6 +171,8 @@ public partial class GameScene
     private void SyncLobbyChat()
     {
         bool lobby = InLobby;
+        if (_departmentMenu?.Visible == true && !DepartmentMenuCurrent)
+            _departmentMenu.Hide();
         PlaceChat(lobby ? ChatLobbyName : _feed?.OwnEntity > 0 ? ChatRoundName : _chatPlace);
         if (_sayModel != null)
             _sayModel.Lobby = lobby;
@@ -119,8 +204,7 @@ public partial class GameScene
             _chatWindow.FocusInput();
     }
 
-    // Entering the lobby or the round: the chat window takes that one's place and size, open in the lobby and closed in the round (a line
-    // being typed keeps it open).
+    // Preserve an active input across the lobby transition. UpdateChatWindow applies the round placement once the HUD is ready.
     private void PlaceChat(string place)
     {
         if (place == _chatPlace || place == null || _chatWindow == null)
@@ -179,6 +263,19 @@ public partial class GameScene
             _chatWindow.Open();
             _chatWindow.FocusInput();
         }
+        GetViewport().SetInputAsHandled();
+        return true;
+    }
+
+    /// <summary>Ctrl+T: the chat window opens (closing the say window) on the next channel in its list, with the input ready; the pick shows in the chip, or in the input when the chip is off.</summary>
+    private bool OnChatChannelKey(PlayAction? action)
+    {
+        if (action != PlayAction.CycleChannel || _chatWindow == null)
+            return false;
+        _sayModel?.Close();
+        if (!ChatWindowOpen)
+            _chatWindow.Open();
+        _chatWindow.CycleChannel();
         GetViewport().SetInputAsHandled();
         return true;
     }

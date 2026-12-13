@@ -68,6 +68,7 @@ public class MalfGameplayTests(ITestOutputHelper output)
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 84, TimeoutSteps = 40000 },
             MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        World round = w.World;
         var (player, ai) = BuyFromHud(w, "Doomsday Device", role =>
         {
             role.malf_picker.processing_time = 130;
@@ -95,25 +96,37 @@ public class MalfGameplayTests(ITestOutputHelper output)
 
         int secondsRemaining = (int)In(w, () => device.seconds_remaining());
         Assert.InRange(secondsRemaining, 1, 450);
+        // Objectives arrive in Mira's round-end browser page. Waiting for them in chat can run past reboot.
+        static bool IsReport(UiWindowState window) =>
+            window.Interface == Limits.BrowseUiInterface && window.Merged.Get("width")?.Number == 800;
+        Assert.Same(round, w.World);
         for (int i = 0; i < (secondsRemaining + 60) * Second; i++)
         {
-            if (aiText.Any(line => line.Contains("Objective #", StringComparison.Ordinal)))
+            if (player.Session.Replica.UiWindows.Values.Any(IsReport))
                 break;
             w.Run(1);
+            Assert.Same(round, w.World);
         }
+        var report = Assert.Single(player.Session.Replica.UiWindows.Values, IsReport);
+        string objectiveReport = string.Concat(report.Merged.Get("html").Items.Select(i => i.Text));
         // The blast dusts the crewman, who is deleted 1.3 s later (death.dm dust: QDEL_IN DUST_ANIMATION_TIME). The round
         // ends on SSticker's next fire after the blast, which can come first, depending on SSticker's random first-fire offset.
-        for (int t = 0; t < 2 * Second && !In(w, () => QDELETED(crewMob)); t++)
+        // display_report also precedes the round-end chat announcement.
+        static bool RoundEnded(string line) => line.Contains("The round has ended.", StringComparison.Ordinal);
+        for (int t = 0; t < 2 * Second && (!In(w, () => QDELETED(crewMob)) || !aiText.Any(RoundEnded)); t++)
+        {
             w.Run(1);
+            Assert.Same(round, w.World);
+        }
 
         const string detonation = "cleansed the station of life";
         Assert.True(In(w, () => QDELETED(crewMob)), "the dusted crewman is deleted within 2 s of the round-end report");
         Assert.Contains(crewText, line => line.Contains("blast wave", StringComparison.Ordinal));
         Assert.Contains(aiText, line => line.Contains(detonation, StringComparison.Ordinal));
         Assert.Contains(crewText, line => line.Contains(detonation, StringComparison.Ordinal));
-        Assert.Contains(aiText, line => line.Contains("The round has ended.", StringComparison.Ordinal));
+        Assert.Contains(aiText, RoundEnded);
         Assert.Equal(GAME_STATE_FINISHED, In(w, () => Dm.num(SSticker.current_state)));
-        var objectiveReport = Assert.Single(aiText, line => line.Contains("Objective #", StringComparison.Ordinal));
+        Assert.Contains("Objective #", objectiveReport, StringComparison.Ordinal);
         Assert.Matches("Prevent your own deactivation[^<]*[.]? <span[^>]*>Success!", objectiveReport);
     }
 

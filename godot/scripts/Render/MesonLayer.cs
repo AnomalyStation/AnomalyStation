@@ -20,6 +20,7 @@ public partial class MesonLayer : Node3D
     private MesonCell[] _drawn;
     private (int X, int Y, int Z) _at;
     private double _poll;
+    private int _coverageVersion = -1;
 
     /// <summary>Whether the layer is drawing now.</summary>
     public bool Active => Visible;
@@ -56,8 +57,16 @@ public partial class MesonLayer : Node3D
     }
 
     /// <summary>Follows the own mob's sight in <paramref name="replica"/> and the tile it stands on.</summary>
-    public void Update(ReplicaWorld replica, float tileX, float tileY, int z, bool hasOwn, double delta)
+    public void Update(ReplicaWorld replica, float tileX, float tileY, int z, bool hasOwn, double delta, bool mainAi = false)
     {
+        int version = mainAi && replica != null ? replica.StaticVersion : -1;
+        if (version != _coverageVersion)
+        {
+            if (mainAi != (_coverageVersion >= 0))
+                _wallFaces.Layers = _wallEdges.Layers = _floorFaces.Layers = _floorEdges.Layers = mainAi ? TargetFocus.Layer : 1u;
+            _coverageVersion = version;
+            _drawn = null;
+        }
         bool on = hasOwn && replica != null && replica.OwnVision.SeesTurfs;
         Visible = on;
         if (!on)
@@ -70,7 +79,7 @@ public partial class MesonLayer : Node3D
         if (_drawn != null && at == _at && _poll < 0.5)
             return;
         _poll = 0;
-        MesonCell[] plan = MesonView.Plan(replica, at.Item1, at.Item2, at.Item3);
+        MesonCell[] plan = MesonView.Plan(replica, at.Item1, at.Item2, at.Item3, mainAi: mainAi);
         if (_drawn != null && at == _at && plan.AsSpan().SequenceEqual(_drawn))
             return;
         _drawn = plan;

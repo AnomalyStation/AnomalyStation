@@ -37,18 +37,19 @@ public partial class HudLayer
     /// <summary>DV786: <see cref="ViewMiddle"/> or, without a docked view, the middle of <paramref name="viewport"/>.</summary>
     public static Vector2 ViewCentre(Viewport viewport) => ViewMiddle ?? viewport.GetVisibleRect().Size / 2f;
 
-    private ResizeGrip _grip;
+    private ResizeGrip _grip, _statusGrip;
     private readonly Dictionary<HudModule, ResizeGrip> _paneGrips = new();
 
     /// <summary>The window lost focus mid-drag: the button-up will never arrive, so any grip being dragged ends with its release (its width or height saved).</summary>
     public void CancelDrags()
     {
         _grip?.Cancel();
+        _statusGrip?.Cancel();
         foreach (ResizeGrip grip in _paneGrips.Values)
             grip.Cancel();
     }
 
-    public bool ResizingDock => _grip?.Dragging == true || _paneGrips.Values.Any(grip => grip.Dragging);
+    public bool ResizingDock => _grip?.Dragging == true || _statusGrip?.Dragging == true || _paneGrips.Values.Any(grip => grip.Dragging);
     private int _chipsShown; // previous frame while arranging the alert column
 
     // DV785: the screen tg's anchored entries are laid out on: the view's width, its left edge added after (HudFrame.Docked's world)
@@ -69,8 +70,8 @@ public partial class HudLayer
             DockFitChanged?.Invoke(needsRoom);
         }
         // DV783, DV789: tg's inventory button and the worn block: the docked layout's, or the upstream layout's at tg's own place when its option is on
-        _worn = Dock != null ? (Dock.WornTab, Dock.Worn, Dock.WornCell, Dock.WornGap, UiTokens.Unit(metrics))
-            : hud.WornTab && _humanHud && !InventoryOpen && _root.Visible ? WornBlock.Places(metrics, hud.WornOpen) : default;
+        _worn = Dock != null ? (Dock.WornTab, Dock.Worn, Dock.WornCell, Dock.WornGap, Dock.WornCell / UiTokens.HotbarSlot)
+            : hud.WornTab && _humanHud && !InventoryOpen && _root.Visible ? WornBlock.Places(metrics, hud.WornOpen, hud.ActionBar) : default;
         ViewMiddle = Dock == null ? null : new Vector2(Dock.ViewMiddleX, Dock.World.Top + Dock.World.Height / 2f);
         bool hadDock = _view.Dock != null;
         _view.Dock = Dock;
@@ -90,6 +91,7 @@ public partial class HudLayer
         _grip.MouseDefaultCursorShape = _grip.Inert ? Control.CursorShape.Arrow : Control.CursorShape.Hsize;
         _grip.TooltipText = _grip.Inert ? I18n.T("The panes are locked. Unlock them with the lock on the map pane's header, or in Settings.") : I18n.T("Drag to resize the bar");
         PlacePaneGrips();
+        PlaceStatusGrip();
         if (Dock != null)
         {
             HudRect edge = HudFrame.DockGrip(Dock, hud.BarSide);
@@ -126,25 +128,26 @@ public partial class HudLayer
     {
         HudOptions hud = _options.Hud;
         return HudFrame.Docked(metrics, hud.PanelWidth, hud.DockedChatMinimumWidth,
-            _options.Minimap ? MinimapPanel.Side * _options.MinimapSizePercent / 100f * metrics.Height / 1080f : 0f, hud.BarSide, hud.ViewCentre,
+            _options.Minimap ? MinimapLayout.FloatingSide(metrics, _options.MinimapSizePercent) : 0f, hud.BarSide, hud.ViewCentre,
             _options.ShowStats, _chipsShown, hud.DockWornTab && hud.WornOpen, arrangement, CompactShown,
-            _dockKeys.Any(key => key != TgKeyButton.FloorChanger), hud.VitalsSize, hud.BeltCellsShown,
-            hud.MapHeightPercent, hud.StatusHeightPercent, hud.ChatHeightPercent, _dockKeys, _dockVitals, hud.HandsShown, hud.DockStorageSlots, hud.DockWornTab,
-            _floorSquare);
+            _dockKeys.Any(key => key != TgKeyButton.FloorChanger), hud.VitalsSize, false,
+            hud.MapHeightPercent, hud.StatusHeightPercent, hud.DockChatHeightPercent, _dockKeys, _dockVitals, hud.HandsShown, hud.DockStorageSlots, hud.DockWornTab,
+            _floorSquare, hud.ActionBar, showChat: hud.DockChatShown,
+            chatPreferredWidth: metrics.Sizes is { Legacy: false }
+                ? ChatChrome.PreferredWidth(_options.ChatTextPixels(metrics.Height, true), _options.CompactChat) : 0f);
     }
 
     public void SetMapHeightFromSettings(int percent)
     {
         HudOptions hud = _options.Hud;
-        DockedLayout map = percent != 0 && hud.ChatHeightPercent != 0 && _dockMetrics.Height > 0f
+        DockedLayout map = percent != 0 && hud.DockChatHeightPercent != 0 && _dockMetrics.Height > 0f
             ? DockFor(_dockMetrics, hud.Arrangement) : null;
         float? mapAndChat = map?.PaneShowing == HudModule.Map ? map.Of(HudModule.Pane).Body.Height + map.Chat.Height : null;
         hud.ResizeMap(_dockMetrics, percent, mapAndChat);
     }
 
     /// <summary>DV792: where the ability slots' page control stands: half a cell wide and one tall at the end of the slots' first row.</summary>
-    public HudRect ActionPager => Dock?.Pager ?? (_actionRow.Length > 0
-        ? new HudRect(_actionRow[^1].Right + MathF.Round(UiTokens.ActionCellGap * ActionUnit), _actionRow[^1].Top, MathF.Round(ActionCell / 2f), ActionCell) : default);
+    public HudRect ActionPager { get; private set; }
 
     /// <summary>The empty action slot and pager arrows from the current HUD sheet, when available.</summary>
     public (Texture2D Empty, Texture2D Up, Texture2D Down) ActionRowArt => LiveHud.BlankSlotArt(_replica, _styled) is (string icon, _)
@@ -158,12 +161,10 @@ public partial class HudLayer
     private TgKeyButton? DockKeyOf(Item item)
     {
         if (item.Hidden || !item.HasSpec
-            || item.Role is not (LiveHudRole.KeyButton or LiveHudRole.Resist or LiveHudRole.Rest or LiveHudRole.Pull or LiveHudRole.MoveIntent)
+            || item.Role is not (LiveHudRole.KeyButton or LiveHudRole.FloorChanger or LiveHudRole.Resist or LiveHudRole.Rest or LiveHudRole.Pull or LiveHudRole.MoveIntent)
             || !_replica.TryGetAppearance(item.Entry.Appearance, out AppearanceEntry look)
             || HudFrame.KeyButtonOf(_replica.ResolveString(look.IconState)) is not TgKeyButton kind
-            // the floor changer stands over the view, on its own check: the key row's toggle leaves it alone
-            || !_options.Hud.KeyButtons && kind != TgKeyButton.FloorChanger
-            || _options.Hud.KeyButtonsHidden.Contains(kind) || !LiveHud.IndicatorShown(_replica, item.Entry, StateExists))
+            || !HudFrame.KeyShown(_options.Hud, kind) || !LiveHud.IndicatorShown(_replica, item.Entry, StateExists))
             return null;
         return kind;
     }
@@ -244,6 +245,47 @@ public partial class HudLayer
         return grip;
     }
 
+    // DEVIATION(DV793): a floating Status pane is resized freely by a grip at its bottom right corner in cursor mode; its squares wrap to fit (HudFrame.Wrap).
+    private void PlaceStatusGrip()
+    {
+        if (_statusGrip == null)
+        {
+            Vector2? dragSize = null;
+            _statusGrip = new ResizeGrip { Name = "ResizeFloatingStatus", Visible = false, TooltipText = I18n.T("Drag to resize") };
+            _statusGrip.Dragged += delta =>
+            {
+                DockModule status = Dock?.Of(HudModule.Status) ?? default;
+                if (Dock == null || Locked || status.Docked || status.Body.Width <= 0f)
+                    return;
+                // the layout holds the pane between the least size its squares need and the most the view allows: the drag stays inside that, so the pane follows the cursor back
+                var shown = new Vector2(status.Body.Width, status.Body.Height);
+                // a pane not yet resized has no recorded most: the view's size bounds the first drag
+                var most = Dock.StatusMost.Width > 0f ? new Vector2(Dock.StatusMost.Width, Dock.StatusMost.Height) : new Vector2(_dockMetrics.Width, _dockMetrics.Height);
+                Vector2 size = ((dragSize?.Max(shown) ?? shown) + delta).Clamp(Vector2.One, most);
+                dragSize = size;
+                HudArrangement arrangement = _options.Hud.Arrangement;
+                // the pane's top left stays where it is, whichever side the bar is on
+                arrangement.Move(HudModule.Status, HudArrangement.ToReference(status.Body.Left, status.Body.Top, size.X, _dockMetrics, _options.Hud.BarSide));
+                arrangement.Resize(HudModule.Status, ((int)MathF.Round(size.X * HudArrangement.ReferenceWidth / _dockMetrics.Width),
+                    (int)MathF.Round(size.Y * HudArrangement.ReferenceHeight / _dockMetrics.Height)));
+            };
+            _statusGrip.Released += () =>
+            {
+                dragSize = null;
+                Changed();
+                DockGripReleased?.Invoke();
+            };
+            _root.AddChild(_statusGrip);
+        }
+        DockModule place = Dock?.Of(HudModule.Status) ?? default;
+        _statusGrip.Visible = CursorMode && !Locked && Dock != null && !place.Docked && place.Body.Width > 0f;
+        if (_statusGrip.Visible)
+        {
+            _statusGrip.Position = new Vector2(place.Body.Right - 16f, place.Body.Bottom - 16f);
+            _statusGrip.Size = new Vector2(16f, 16f);
+        }
+    }
+
     // DEVIATION(DV790): cursor-mode grips resize the map, status and chat in the optional Docked layout.
     private void PlacePaneGrips()
     {
@@ -260,7 +302,7 @@ public partial class HudLayer
                     if (Dock == null || Locked)
                         return;
                     HudOptions hud = _options.Hud;
-                    if (dragHeight == null && module == HudModule.Pane && hud.ChatHeightPercent != 0)
+                    if (dragHeight == null && module == HudModule.Pane && hud.DockChatHeightPercent != 0)
                         mapAndChat = Dock.Of(HudModule.Pane).Body.Height + Dock.Chat.Height;
                     dragHeight = Math.Clamp((dragHeight ?? Dock.Of(module).Body.Height) + delta.Y * (module == HudModule.Chat ? -1 : 1), 0f, Dock.Bar.Height);
                     int percent = Math.Clamp((int)MathF.Round(dragHeight.Value * 100f / Dock.Bar.Height), 1, 100);

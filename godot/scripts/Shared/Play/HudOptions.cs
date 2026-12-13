@@ -4,17 +4,19 @@ using System.Text;
 namespace Anomaly.Client.Shared;
 
 /// <summary>
-/// How the two hand boxes are sized on the hands' row (<see cref="LiveHud.Hands"/>), which stand side by side in its middle with the bottom slots round
-/// them either way (ui-overhaul.md section 10). The file's words (<c>hud.hands=split</c>, <c>together</c>) are kept from when they placed the boxes.
+/// The hands' position in the bottom row. Slot-key players can set their relative sizes separately.
 /// </summary>
 public enum HandsArrangement : byte
 {
-    /// <summary>The other hand's box upstream's size, clearly smaller than the active one.</summary>
+    /// <summary>One hand at each end, or a clearly smaller inactive box for the size setting.</summary>
     Split,
 
-    /// <summary>DEVIATION(DV780): the other hand's box only a little smaller (<see cref="LiveHud.TogetherEmphasis"/>), the swap cap at its bottom corner.</summary>
+    /// <summary>Both hands in the middle, or nearly even sizes for the size setting (DV780).</summary>
     Together,
 }
+
+/// <summary>Bottom-row choices shared by drawing, picking and the surrounding HUD's fit calculations.</summary>
+public readonly record struct InventoryRow(bool Contents, bool Equipment, bool Storage, HandsArrangement Placement, HandsArrangement Size);
 
 /// <summary>Where a container the player opens shows its cells.</summary>
 public enum ContainerView : byte
@@ -105,8 +107,9 @@ public sealed class HudOptions
         Hands = placement;
     }
 
-    /// <summary>DV780: tg's worn backpack, belt and suit storage slots at the hands' row's ends (<c>hud.storage_slots</c>), off by default; with the belt hotbar only (the slot keys' bar has them).</summary>
-    public bool StorageSlots { get; set; }
+    // A previously saved on/off choice still applies to these three slots on direct belt servers.
+    private bool? _storageSlots;
+    public bool StorageSlots { get => _storageSlots ?? true; set => _storageSlots = value; }
 
     /// <summary>DV789: tg's inventory button at the bottom left, opening the worn clothing slots above it (<c>hud.worn_tab</c>), off by default.</summary>
     public bool WornTab { get; set; }
@@ -114,8 +117,17 @@ public sealed class HudOptions
     /// <summary>DV789: the worn tab's block is open (<c>hud.worn_open</c>, saved only while <see cref="WornTab"/> is on), kept across rounds.</summary>
     public bool WornOpen { get; set; }
 
+    // DEVIATION(DV1094): hide the action bar independently of the inventory, keeping its assignments, menu and keys.
+    public bool ActionBar { get; set; } = true;
+
     /// <summary>DV795: the top-left action row shows all nine slots, the empty ones too (<c>hud.action_row=all</c>); off, only the slots holding an action.</summary>
     public bool ActionRow { get; set; }
+
+    /// <summary>Where combat mode and the emotes stand on the action bar, per layout (<c>hud.client_actions_docked</c>, <c>hud.client_actions_upstream</c>; <see cref="ActionSlots.Places"/>); null: never arranged.</summary>
+    public string DockedClientActions { get; set; }
+
+    /// <inheritdoc cref="DockedClientActions"/>
+    public string UpstreamClientActions { get; set; }
 
     /// <summary>DV809: where an opened container shows (<c>hud.containers</c>), in the inventory by default.</summary>
     public ContainerView Containers { get; set; } = ContainerView.Inventory;
@@ -132,12 +144,14 @@ public sealed class HudOptions
     public int MapHeightPercent { get; set; }
     public int StatusHeightPercent { get; set; }
     public int ChatHeightPercent { get; set; }
+    // Automatic map sizing reads the split before the frame allocates any chat space.
+    public int DockChatHeightPercent => DockChatShown ? ChatHeightPercent : 0;
     public bool PanesLocked { get; set; }
 
     /// <summary>Set Map's height while preserving Automatic and, for a manual split, updating Chat's complementary share.</summary>
     public void ResizeMap(in HudMetrics metrics, int percent, float? mapAndChat)
     {
-        if (percent == 0 || ChatHeightPercent == 0 || mapAndChat == null)
+        if (percent == 0 || DockChatHeightPercent == 0 || mapAndChat == null)
             MapHeightPercent = percent;
         else
             (MapHeightPercent, ChatHeightPercent) = HudFrame.ResizeMapSplit(metrics, mapAndChat.Value, metrics.Height * percent / 100f);
@@ -152,11 +166,11 @@ public sealed class HudOptions
     /// <summary>DV790: the docked Status row's size (<c>hud.vitals_size</c>).</summary>
     public VitalsSize VitalsSize { get; set; } = VitalsSize.Normal;
 
-    /// <summary>
-    /// DV791: the bottom row's belt cells (<c>hud.belt_cells</c>): null for the default, shown in both layouts. With the belt hotbar they are its seven
-    /// belt cells, with the slot keys the bar's six slot cells; hidden, the docked row keeps the hands only.
-    /// </summary>
-    public bool? BeltCells { get; set; }
+    // DEVIATION(DV1094): old callers and files cannot opt back into quick belt contents.
+    public bool? BeltCells { get => false; set { } }
+    public bool UpstreamBeltCells { get => false; set { } }
+    public bool UpstreamEquipment { get; set; } = true;
+    public bool? DockEquipment { get; set; }
 
     /// <summary>DV794: where a strip shows (<c>hud.strip_menu</c>): null for the layout's default, <see cref="DockedStripMenu"/> docked and upstream's otherwise.</summary>
     public StripMenuView? StripMenu { get; set; }
@@ -167,8 +181,16 @@ public sealed class HudOptions
     /// <summary>DV794: where a strip shows now.</summary>
     public StripMenuView StripMenuShown => StripMenu ?? (Layout == HudLayoutKind.Docked ? DockedStripMenu : StripMenuView.Inventory);
 
-    /// <summary>DV791: whether the bottom row shows the belt cells now.</summary>
-    public bool BeltCellsShown => Layout != HudLayoutKind.Docked || (BeltCells ?? true);
+    public bool BeltCellsShown => false;
+    public void SetBeltContents(bool shown, bool beltHotbar) { }
+
+    // Both layouts use tg's six equipment slots even with a stale direct-bar message.
+    public InventoryRow RowFor(bool beltHotbar)
+    {
+        bool docked = Layout == HudLayoutKind.Docked;
+        bool equipment = docked ? DockEquipment ?? true : UpstreamEquipment;
+        return new InventoryRow(false, equipment, true, HandsShown, docked ? HandsShown : HandBoxSize(false));
+    }
 
     /// <summary>DV782: the docked bar's chat text, pixels at 1080 lines and 125 % (scaling with the screen's height and the HUD scale), <see cref="MinChatText"/> to <see cref="MaxChatText"/>.</summary>
     public int ChatText { get; set; } = DefaultChatText;
@@ -186,6 +208,14 @@ public sealed class HudOptions
 
     /// <summary>Whether the selected layout shows tg's inventory button.</summary>
     public bool WornTabShown => Layout == HudLayoutKind.Docked ? DockWornTab : WornTab;
+
+    // DV1098: visibility across layouts. Keep the dock's button choices, including the floor control, independently.
+    public bool ShowChat { get; set; } = true;
+    // DEVIATION(DV1101): chat placement is independent of visibility and the saved pane split.
+    public bool FloatChat { get; set; }
+    public bool DockChatShown => ShowChat && !FloatChat;
+    public bool ShowKeyLabels { get; set; } = true;
+    public bool ShowStatusShortcuts { get; set; } = true;
 
     /// <summary>DV788, DV790: the docked Status row shows tg's key buttons (<c>hud.key_buttons</c>), on by default; the upstream layout never does.</summary>
     public bool KeyButtons { get; set; } = true;
@@ -205,8 +235,8 @@ public sealed class HudOptions
 
     private static string ModeName(ViewCentring centring) => centring == ViewCentring.Screen ? "screen" : "free";
 
-    /// <summary>The condensed docked row keeps the hands together while its belt cells are hidden.</summary>
-    public HandsArrangement HandsShown => Layout == HudLayoutKind.Docked ? (BeltCellsShown ? DockHands : HandsArrangement.Together) : Hands;
+    public HandsArrangement HandsShown => Layout == HudLayoutKind.Docked
+        ? (DockEquipment == false ? HandsArrangement.Together : DockHands) : Hands;
 
     public HandsArrangement DockHands { get; set; } = HandsArrangement.Together;
     public bool DockStorageSlots { get; set; } = true;
@@ -232,14 +262,20 @@ public sealed class HudOptions
             sb.Append(size == HandsArrangement.Together ? "hud.slot_hand_size=nearly_even\n" : "hud.slot_hand_size=active_larger\n");
         if (Hands == HandsArrangement.Together)
             sb.Append("hud.hands=together\n");
-        if (StorageSlots)
-            sb.Append("hud.storage_slots=on\n");
+        if (_storageSlots is bool storage)
+            sb.Append(storage ? "hud.storage_slots=on\n" : "hud.storage_slots=off\n");
         if (WornTab)
             sb.Append("hud.worn_tab=on\n");
         if (WornTabShown && WornOpen) // the block's state means nothing without the tab, so the tab off writes no line
             sb.Append("hud.worn_open=on\n");
+        if (!ActionBar)
+            sb.Append("hud.action_bar=hidden\n");
         if (ActionRow)
             sb.Append("hud.action_row=all\n");
+        if (DockedClientActions != null)
+            sb.Append("hud.client_actions_docked=").Append(DockedClientActions).Append('\n');
+        if (UpstreamClientActions != null)
+            sb.Append("hud.client_actions_upstream=").Append(UpstreamClientActions).Append('\n');
         if (Containers == ContainerView.Compact)
             sb.Append("hud.containers=compact\n");
         if (Layout == HudLayoutKind.Docked)
@@ -257,14 +293,24 @@ public sealed class HudOptions
             sb.Append("hud.view_centre=screen\n");
         if (ChatText != DefaultChatText)
             sb.Append("hud.chat_text=").Append(ChatText.ToString(System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
+        if (!ShowChat)
+            sb.Append("hud.show_chat=off\n");
+        if (FloatChat)
+            sb.Append("hud.float_chat=on\n");
+        if (!ShowKeyLabels)
+            sb.Append("hud.show_key_labels=off\n");
+        if (!ShowStatusShortcuts)
+            sb.Append("hud.show_status_shortcuts=off\n");
         if (!KeyButtons)
             sb.Append("hud.key_buttons=off\n");
         if (KeyButtonsHidden.Count > 0)
             sb.Append("hud.key_buttons.hide=").Append(string.Join(",", KeyButtonsHidden.OrderBy(b => b).Select(KeyName))).Append('\n');
         if (VitalsSize != VitalsSize.Normal)
             sb.Append("hud.vitals_size=").Append(VitalsSize.ToString().ToLowerInvariant()).Append('\n');
-        if (BeltCells is bool belt)
-            sb.Append("hud.belt_cells=").Append(belt ? "shown" : "hidden").Append('\n');
+        if (!UpstreamEquipment)
+            sb.Append("hud.upstream_equipment=hidden\n");
+        if (DockEquipment is bool gear)
+            sb.Append("hud.dock_equipment=").Append(gear ? "shown" : "hidden").Append('\n');
         if (StripMenu is StripMenuView strip)
             sb.Append("hud.strip_menu=").Append(strip == StripMenuView.Tg ? "tg" : "inventory").Append('\n');
         foreach (ViewCentring centring in Enum.GetValues<ViewCentring>())
@@ -285,9 +331,19 @@ public sealed class HudOptions
                 return ArrangementFor(centring).TrySet("dock", value, out problem);
             if (name.StartsWith("float." + mode + ".", StringComparison.Ordinal))
                 return ArrangementFor(centring).TrySet("float." + name[(mode.Length + 7)..], value, out problem);
+            if (name.StartsWith("size." + mode + ".", StringComparison.Ordinal))
+                return ArrangementFor(centring).TrySet("size." + name[(mode.Length + 6)..], value, out problem);
         }
         switch (name)
         {
+            case "show_chat":
+                return PlayOptions.TryBool(value, v => ShowChat = v, out problem);
+            case "float_chat":
+                return PlayOptions.TryBool(value, v => FloatChat = v, out problem);
+            case "show_key_labels":
+                return PlayOptions.TryBool(value, v => ShowKeyLabels = v, out problem);
+            case "show_status_shortcuts":
+                return PlayOptions.TryBool(value, v => ShowStatusShortcuts = v, out problem);
             case "dock_hands" when value is "split" or "together":
                 DockHands = value == "split" ? HandsArrangement.Split : HandsArrangement.Together;
                 return true;
@@ -330,11 +386,28 @@ public sealed class HudOptions
             case "worn_tab" or "worn_open":
                 problem = "expected on or off";
                 return false;
+            case "action_bar" when value is "shown" or "hidden":
+                ActionBar = value == "shown";
+                return true;
+            case "action_bar":
+                problem = "expected shown or hidden";
+                return false;
             case "action_row" when value is "all" or "filled":
                 ActionRow = value == "all";
                 return true;
             case "action_row":
                 problem = "expected all or filled";
+                return false;
+            case "client_actions_docked" or "client_actions_upstream":
+                if (value.Length <= 1024 && value.All(c => c is (>= 'a' and <= 'z') or (>= '0' and <= '9') or '_' or ':' or '=' or ','))
+                {
+                    if (name == "client_actions_docked")
+                        DockedClientActions = value;
+                    else
+                        UpstreamClientActions = value;
+                    return true;
+                }
+                problem = "expected none or slot=name pairs";
                 return false;
             case "containers" when value is "inventory" or "compact":
                 Containers = value == "compact" ? ContainerView.Compact : ContainerView.Inventory;
@@ -409,10 +482,17 @@ public sealed class HudOptions
                 problem = "expected compact, normal or large";
                 return false;
 
-            case "belt_cells":
+            case "belt_cells" or "upstream_belt_cells" or "upstream_equipment" or "dock_equipment":
                 if (value is "shown" or "hidden")
                 {
-                    BeltCells = value == "shown";
+                    bool shown = value == "shown";
+                    switch (name)
+                    {
+                        case "belt_cells":
+                        case "upstream_belt_cells": break; // Valid retired preferences, never written back.
+                        case "upstream_equipment": UpstreamEquipment = shown; break;
+                        case "dock_equipment": DockEquipment = shown; break;
+                    }
                     return true;
                 }
                 problem = "expected shown or hidden";

@@ -17,11 +17,16 @@ uniform float brightness = 2.2;
 
 varying vec2 v_px;
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+
 void vertex() {
 	// a unit quad (-0.5 .. 0.5) facing the eye, as wide as the rays reach
 	v_px = VERTEX.xy * 2.0 * size;
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
 	VERTEX.xy *= 2.0 * size * metres_per_pixel;
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 // The 2D client's hash (AppearanceCompositor.Hash): 0..1 from a ray cell and a whole time.

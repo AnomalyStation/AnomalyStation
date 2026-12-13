@@ -196,6 +196,8 @@ public partial class LightLayer : Node3D
     /// <summary>The drawn poses of the entities (the session's), so another holder's beam follows its drawn body; null: the replica's tiles.</summary>
     public IPoseSource Poses { get; set; }
 
+    internal Func<ReplicaEntity, int, FlashlightBeam.Source?> ProneLightOrigin { get; set; }
+
     /// <summary>The gases' optics of a cell (DV62, <c>GasFog.At</c>): a beam through gas is tinted and shortened; null: no gas.</summary>
     public Func<int, int, int, CellOptics> GasAt { get; set; }
 
@@ -646,7 +648,7 @@ public partial class LightLayer : Node3D
         foreach (ReplicaEntity e in _feed.Entities)
         {
             if (e.State.Z == z)
-                sources.Add((e.Id, e.State.X, e.State.Y, GridLight(Presented(e))));
+                sources.Add((e.Id, e.State.X, e.State.Y, GridLight(Presented(e), e.TypePath)));
         }
 
         foreach (TurfLightChange t in _replica.TurfLights)
@@ -690,12 +692,24 @@ public partial class LightLayer : Node3D
         if (_lit.TryGetValue(e.Id, out var old) && (old.Z != s.Z) && _byZ.TryGetValue(old.Z, out Level oldLevel))
             oldLevel.Grid.RemoveSource(e.Id);
         if (_byZ.TryGetValue(s.Z, out Level level))
-            level.Grid.SetSource(e.Id, s.X, s.Y, GridLight(light));
+            level.Grid.SetSource(e.Id, s.X, s.Y, GridLight(light, e.TypePath));
         bool live = !light.IsNone && light.On && light.Power != 0f && TgLightMath.OnGrid(light.System);
         if (live)
             _lit[e.Id] = (s.X, s.Y, s.Z, light, ShadowedLightSelector.UsesCornerLightOnly(e.TypePath));
         else
             _lit.Remove(e.Id);
+        if (CameraBeam.Applies(e.TypePath, light))
+        {
+            // Free eye can already have an omni on this camera. Retire it immediately.
+            RemoveLamp(e.Id);
+            foreach (Slot slot in _slots)
+                if (slot.Key == e.Id)
+                {
+                    slot.Key = long.MinValue;
+                    slot.Light.Visible = false;
+                }
+            return;
+        }
         LampChanged(e.Id);
     }
 
@@ -723,7 +737,10 @@ public partial class LightLayer : Node3D
     private static bool IsTurfKey(long id) => (id & TurfKeyBit) != 0;
 
     // D288: while the Godot lights draw the sources a flashlight is its spot alone: in the grid (the lamps' bounce) its light would fill its own shadows
-    private LightState GridLight(in LightState light) => _dynamic && FlashlightBeam.IsBeam(light) ? LightState.None : light;
+    // A moving camera spot stays out of the grid even in legacy mode. Each new emitter
+    // position would otherwise cache a separate falloff sheet for the life of the level.
+    private LightState GridLight(in LightState light, string path = null) =>
+        (_dynamic && FlashlightBeam.IsBeam(light)) || CameraBeam.Applies(path, light) ? LightState.None : light;
 
     // An entity's light as the grid has it: a flashlight's as FlashlightBeam presents it; DV67: none for the singularity, whose shadowed light is its own (SingularityGlow).
     private static LightState Presented(ReplicaEntity e) =>
@@ -1419,7 +1436,8 @@ public partial class LightLayer : Node3D
             lying = (pose.Posture & PostureBits.Lying) != 0;
             rise = pose.Rise; // DV371
         }
-        lamp.Light.Position = new Vector3(TileSpace.WorldX(x), TileSpace.WorldY(z) + rise + (lying ? FlashlightBeam.LyingHeight : FlashlightBeam.HandHeight), TileSpace.WorldZ(y));
+        var source = FlashlightBeam.DrawnOrigin(x, y, z, rise, null, true, lying, lying ? ProneLightOrigin?.Invoke(e, z) : null);
+        lamp.Light.Position = new Vector3(TileSpace.WorldX(source.TileX), source.WorldHeight, TileSpace.WorldZ(source.TileY));
     }
 
     // ---- D288: the sun and the light of space ----
@@ -1732,19 +1750,32 @@ public partial class LightLayer : Node3D
             rise = pose.Rise; // DV371
         }
 
-        float heading = FlashlightBeam.YawByte(hasYaw, yaw, light, e.State.Dir);
-        bool carried = e.IsMob();
-        (float ox, float oy, float h) = FlashlightBeam.Origin(x, y, heading, carried, lying);
-        (float hx, float hy) = FlashlightBeam.Heading(heading);
-        Tint(spot, light, ox, oy, z, hx, hy);
+        FlashlightBeam.Source source;
+        float rotation, pitch, hx, hy;
+        if (CameraBeam.Applies(e.TypePath, light))
+        {
+            (source, rotation, pitch) = CameraBeam.Pose(x, y, z, rise, e.State.Dir, light);
+            hx = -MathF.Sin(rotation);
+            hy = MathF.Cos(rotation);
+        }
+        else
+        {
+            float heading = FlashlightBeam.YawByte(hasYaw, yaw, light, e.State.Dir);
+            bool carried = e.IsMob();
+            source = FlashlightBeam.DrawnOrigin(x, y, z, rise, heading, carried, lying, carried && lying ? ProneLightOrigin?.Invoke(e, z) : null);
+            (hx, hy) = FlashlightBeam.Heading(heading);
+            rotation = -heading * (2f * MathF.PI / 256f);
+            pitch = carried ? -FlashlightBeam.Tilt : 0f;
+        }
+        Tint(spot, light, source.TileX, source.TileY, z, hx, hy);
         if (spot.GetChildCount() > 0 && spot.GetChild(0) is MeshInstance3D glare)
         {
             glare.SetInstanceShaderParameter("tint", spot.LightColor);
             glare.SetInstanceShaderParameter("strength", Math.Clamp(light.Power, 0.5f, 2f));
         }
-        spot.Position = new Vector3(TileSpace.WorldX(ox), TileSpace.WorldY(z) + rise + h, TileSpace.WorldZ(oy));
+        spot.Position = new Vector3(TileSpace.WorldX(source.TileX), source.WorldHeight, TileSpace.WorldZ(source.TileY));
         // A spot shines along its -Z; the yaw byte is clockwise from north (-Z), Godot's yaw counter-clockwise.
-        spot.Rotation = new Vector3(carried ? -FlashlightBeam.Tilt : 0f, -heading * (2f * MathF.PI / 256f), 0f);
+        spot.Rotation = new Vector3(pitch, rotation, 0f);
     }
 
     private bool _ownBeamFromBody;

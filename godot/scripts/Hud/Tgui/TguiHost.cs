@@ -27,6 +27,7 @@ public partial class TguiHost : Control
         public TguiWindow Window; // the window its handlers act on
         public float ButtonOpacity = -1f; // TguiHost.Opacity its buttons were built with
         public UiTheme Theme; // DV740: the interface theme it was built in
+        public UiTypeface Typeface;
         public PanelContainer Root;
         public StyleBoxFlat Background;
         public PanelContainer Bar;
@@ -62,6 +63,7 @@ public partial class TguiHost : Control
     private readonly PanelContainer _tip = new() { MouseFilter = MouseFilterEnum.Ignore, Visible = false, ZIndex = (int)RenderingServer.CanvasItemZMax };
     private readonly Label _tipText = TguiRender.Text("", null, false, 14, null);
     private double _tipWait;
+    private UiTypeface _tipTypeface;
     private readonly List<Action> _afterLayout = new(); // a rebuild's, for the next frame
 
     /// <summary>D282: the lobby's Settings button opens the client's Settings window (the client's own options; tg's game preferences are not ported).</summary>
@@ -178,8 +180,9 @@ public partial class TguiHost : Control
                 frame = MakeFrame(window);
                 _frames[window.Index] = frame;
             }
-            if (frame.Version != window.Version || frame.ButtonOpacity != Opacity || frame.Theme != InterfaceThemes.Current)
+            if (frame.Version != window.Version || frame.ButtonOpacity != Opacity || frame.Theme != InterfaceThemes.Current || frame.Typeface != MenuStyle.Typeface)
             {
+                frame.Typeface = MenuStyle.Typeface;
                 frame.ButtonOpacity = TguiRender.ButtonOpacity = Opacity;
                 frame.Theme = InterfaceThemes.Current; // DV740: a change in Settings redraws the open windows
                 Rebuild(window, frame);
@@ -210,9 +213,10 @@ public partial class TguiHost : Control
             _tipWait = text == null ? 0 : _tipWait;
             return;
         }
-        bool fresh = _tipText.Text != text || !_tip.Visible;
+        bool fresh = _tipText.Text != text || !_tip.Visible || _tipTypeface != MenuStyle.Typeface;
         if (fresh)
         {
+            _tipTypeface = MenuStyle.Typeface;
             _tipText.Text = text;
             float width = _tipText.GetThemeFont("font").GetMultilineStringSize(text, fontSize: _tipText.GetThemeFontSize("font_size")).X;
             _tipText.CustomMinimumSize = new Vector2(Math.Min(width + 1, TipMaxWidth), 0);
@@ -552,6 +556,8 @@ public partial class TguiHost : Control
 
     // M10 slice D: the 3D view of a ByondUi map, one per map id and window, made once and reused by every rebuild; M10x slice E2
     // (D284): a map with no turfs (UiNode.MapPicture) is a 2D picture of its screen objects.
+    internal Func<SubViewport, CameraFeed> CreateFeed { get; set; }
+
     private Control MapViewFor(Frame frame, UiNode node, HashSet<string> used)
     {
         string key = node.MapRef ?? "";
@@ -562,7 +568,11 @@ public partial class TguiHost : Control
         }
         used.Add(key);
         if (view is TguiMapView map)
+        {
             map.From = node.MapFrom;
+            if (node.FeedCells != null)
+                map.SetFeed(node.FeedCells, CreateFeed);
+        }
         return view;
     }
 }

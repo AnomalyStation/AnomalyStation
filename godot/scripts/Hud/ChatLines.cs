@@ -52,7 +52,7 @@ public partial class ChatLines : Control
     /// </summary>
     public float TextScale { get; set; } = 2f;
 
-    /// <summary>The chat lines' own share of <see cref="TextScale"/> (the options' <see cref="PlayOptions.ChatLinesScale"/>), set by the scene every frame.</summary>
+    /// <summary>The chat lines' share of <see cref="TextScale"/> for the current chat text size, set by the scene every frame.</summary>
     public float ChatScale { get; set; } = 0.5f;
 
     private int Px(float px) => Math.Max(1, (int)Math.Round(px * TextScale));
@@ -79,7 +79,7 @@ public partial class ChatLines : Control
     {
         Vector2 size = GetViewportRect().Size;
         Vector2 centre = size / 2f;
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.BodyFont;
         float k = TextScale, kc = k * ChatScale; // the chat block's own scale (kc); the screentip, the balloon and the bars below keep the HUD's
         // Chat: the newest at the bottom, above the hands' row and clear of the bottom row in the round (ChatPlace.LinesBottom).
         _links.Clear();
@@ -262,7 +262,7 @@ public partial class ChatLines : Control
         Bars.Clear();
         if (bars.Count == 0)
             return;
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.BodyFont;
         int size = Px(ProgressBarLayout.FontSize);
         Bars.AddRange(ProgressBarLayout.Place(bars, ownEntity, TextScale, GetViewportRect().Size.X, font.GetHeight(size), buttonOf,
             text => font.GetStringSize(text, HorizontalAlignment.Left, -1, size).X));
@@ -284,8 +284,6 @@ public partial class ChatLines : Control
 
     private readonly record struct Run(string Text, Vector2 At, float Width, string Href, ChatStyle Style, float Baseline = 0);
 
-    private Font _bold, _italic, _boldItalic;
-
     // tg's bold and italic chat text: the chat font emboldened or slanted.
     private Font FaceOf(Font font, ChatStyle style)
     {
@@ -293,10 +291,7 @@ public partial class ChatLines : Control
             return own; // the chat sheet's families (sans, papyrus, robot, the clown's) and code's monospace
         if (!style.Bold && !style.Italic)
             return font;
-        _bold ??= new FontVariation { BaseFont = font, VariationEmbolden = 0.6f };
-        _italic ??= new FontVariation { BaseFont = font, VariationTransform = new Transform2D(new Vector2(1, 0), new Vector2(0.2f, 1), Vector2.Zero) };
-        _boldItalic ??= new FontVariation { BaseFont = font, VariationEmbolden = 0.6f, VariationTransform = new Transform2D(new Vector2(1, 0), new Vector2(0.2f, 1), Vector2.Zero) };
-        return style.Bold && style.Italic ? _boldItalic : style.Bold ? _bold : _italic;
+        return MenuStyle.Styled(style.Bold, style.Italic);
     }
 
     private static Color ToColor(uint rgba, float alpha) =>

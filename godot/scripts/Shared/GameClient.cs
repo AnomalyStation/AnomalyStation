@@ -94,6 +94,9 @@ public sealed class GameClient : IWorldFeed, IDisposable
 
     public string Description => $"{_host}:{_port} as {_name}";
 
+    /// <summary>The name entered for this connection, independent of the current character.</summary>
+    public string PlayerName => _name;
+
     /// <summary>The session's ordinal from <see cref="Protocol.Welcome"/> (0 before it).</summary>
     public int Session => _welcome?.Session ?? 0;
 

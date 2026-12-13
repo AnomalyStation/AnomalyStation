@@ -248,6 +248,7 @@ public sealed partial class Replicator : IReplicator
         _areaIndex.Clear();
         _cameraChains.Clear();
         _cameraChainTicks.Clear();
+        _lensLights.Clear();
         _flicks.Clear();
         _pending.Clear();
         _candidates.Clear();
@@ -269,6 +270,7 @@ public sealed partial class Replicator : IReplicator
         HeldMotionSeam.Install(world, HeldMotionSink); // version 54: the own gun's reload (DV213)
 
         // The full scan: every entity present, in id order (so the type table starts in id order).
+        ReadLensLights(initial: true);
         _watermark = _registry.HighestId;
         long cursor = 0;
         while (_registry.TryGetNextLive(cursor, out long id, out object obj))
@@ -390,6 +392,7 @@ public sealed partial class Replicator : IReplicator
             if (id != 0) _candidates.Add(new Candidate(id, FromSweep));
         }
         _polled = 0;
+        ReadLensLights(initial: false);
         for (int i = 0; i < _mobSlots.Count; i++)
         {
             ref Shadow m = ref _slots[_mobSlots[i]];
@@ -951,7 +954,7 @@ public sealed partial class Replicator : IReplicator
         }
 
         // The light source (version 3).
-        LightState light = ReplicatedFields.WireLight(movable);
+        LightState light = ReplicatedFields.WireLight(movable, _lensLights);
         if (light != s.Light)
         {
             s.Light = light;
@@ -1259,7 +1262,7 @@ public sealed partial class Replicator : IReplicator
             s.MobListIndex = _mobSlots.Count;
             _mobSlots.Add(slot);
         }
-        s.Light = ReplicatedFields.WireLight(movable);
+        s.Light = ReplicatedFields.WireLight(movable, _lensLights);
         s.Flags = ReplicatedFields.WireFlags(movable);
         if ((s.Flags & ~EntityFlags.Pushable) != EntityFlags.None) _flagged.Add(id);
         _animations.TryTake(id, tick, null, out s.OwnAnimation); // a chain that ran as it appeared (an item dropped from a hand glides down)

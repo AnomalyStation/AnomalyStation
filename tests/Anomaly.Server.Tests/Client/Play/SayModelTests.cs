@@ -64,7 +64,7 @@ public class SayModelTests
         var input = new ChatInputModel(_sent.Add);
         foreach (PlayAction key in new[] { PlayAction.Radio, PlayAction.Ooc, PlayAction.Me, PlayAction.Say, PlayAction.Pray, PlayAction.Say })
         {
-            input.SetChannel(ChatInputModel.ChannelOfKey(key)); // what ChatWindow.FocusInput(channel) does before it focuses
+            input.SelectForSpeech(ChatInputModel.ChannelOfKey(key));
             Assert.Equal(ChatInputModel.ChannelOfKey(key), input.Channel);
         }
         // the default keys reach them: ;, [ and Shift+'

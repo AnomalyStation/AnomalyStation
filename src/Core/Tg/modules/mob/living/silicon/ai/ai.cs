@@ -217,6 +217,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     // tg: code/modules/mob/living/silicon/ai/ai.dm:160
     public override object Destroy(float? force = null)
     {
+        EndCameraSession();
         GLOB.ai_list.Remove(this);
         GLOB.shuttle_caller_list.Remove(this);
         SSshuttle?.autoEvac(); // a host-built room without the Master has no SSshuttle (rules 10.6)
@@ -713,6 +714,8 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     // tg: code/modules/mob/living/silicon/ai/ai.dm:506
     public virtual bool switchCamera(obj_machinery_camera C = null)
     {
+        if (_lens != null)
+            return SelectLens(C);
         if (QDELETED(C))
             return false;
 
@@ -972,13 +975,8 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         if (!Dm.truthy(camera_light_on))
         {
             to_chat(this, I18n.T("Camera lights deactivated."));
-
-            foreach (obj_machinery_camera C in Dm.each<obj_machinery_camera>(lit_cameras))
-            {
-                Waiting.NoSleep(C.set_light(0));
-                lit_cameras = Dm.list();
-            }
-
+            // DEVIATION(DV1113): free eyes and lenses may share the same physical lamp.
+            SetSingleCameraLight(null);
             return;
         }
 
@@ -1005,6 +1003,12 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     // tg: code/modules/mob/living/silicon/ai/ai.dm:747
     public virtual void light_cameras()
     {
+        // DEVIATION(DV1113): a lens illuminates only its own camera. Keep tg's shared light ownership.
+        if (_lens != null)
+        {
+            SetSingleCameraLight(Dm.truthy(camera_light_on) ? LensCamera : null);
+            return;
+        }
         DmList visible = Dm.list();
         foreach (datum_camerachunk chunk in Dm.each<datum_camerachunk>(eyeobj.visibleCameraChunks))
         {
@@ -1023,10 +1027,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         DmList remove = Dm.sub(lit_cameras, visible) as DmList;
 
         foreach (obj_machinery_camera C in Dm.each<obj_machinery_camera>(remove))
-        {
-            Dm.remove(ref lit_cameras, C); //Removed from list before turning off the light so that it doesn't check the AI looking away.
-            C.Togglelight(0);
-        }
+            ReleaseCameraLight(C);
         foreach (obj_machinery_camera C in Dm.each<obj_machinery_camera>(add))
         {
             C.Togglelight(1);
@@ -1441,9 +1442,24 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     public virtual async DmTask show_camera_list()
     {
         DmList cameras = SScameras.get_available_camera_by_tag_list(network);
-        object camera_tag = await tgui_input_list(this, "Choose which camera you want to view", "Cameras", cameras);
-        if (camera_tag == null)
+        // DEVIATION(DV1113): keep normal list jumps and make lens mode explicitly reversible.
+        string mode = _lens == null ? I18n.T("Look through a camera…") : I18n.T("Return to free eye");
+        while (Dm.@in(mode, cameras))
+            mode += " ·";
+        var previous = _lens;
+        object initial = cameras.Count > 0 ? cameras[1] : mode;
+        cameras.Insert(1, mode);
+        object camera_tag = await tgui_input_list(this, "Choose which camera you want to view", "Cameras", cameras, initial);
+        if (camera_tag == null || previous != _lens)
             return;
+        if (Dm.eq(camera_tag, mode))
+        {
+            if (_lens != null)
+                StopLens();
+            else
+                await ChooseLens();
+            return;
+        }
 
         obj_machinery_camera chosen_camera = cameras[camera_tag] as obj_machinery_camera;
         if (chosen_camera == null)

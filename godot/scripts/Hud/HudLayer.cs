@@ -116,8 +116,6 @@ void fragment() {
     private BodyZoneMap _spriteMap;
     private TableRef _spriteMapLook;
     private int _spriteMapSnapshots;
-    private readonly MaptextNode[] _cellTexts = new MaptextNode[HotbarMessage.CellCount]; // the belt hotbar's mode: a stack's amount on its cell's item
-    private bool _beltMode; // the server runs the belt hotbar (HudMetrics.BeltHotbar), as the last frame drew it; false until the first frame: the slot keys are the default
 
     /// <summary>The Hotbar message as the server last sent it: the names of the held items, which the hint strip leads with. Set by the scene each frame.</summary>
     public HotbarModel Hotbar { get; set; }
@@ -185,8 +183,6 @@ void fragment() {
     private float _otherScroll, _stripScroll; // slice 4C-2: the pinned panel's rows (back to the top for another container) and the strip's row
     private long _otherSeen;
     private List<StorageItem> _nearby = new(); // slice 4C-2: the items lying round the player, under Tab on the human HUD (NearbyItems)
-    private long _belt; // the belt hotbar's mode: the worn belt's storage (0: none) and the item each belt cell of the bar shows (null with the slot keys)
-    private long[] _beltItems;
     private long _blink; // the item whose cell blinks red now (InventoryRules.Blinking)
     private InvPlace _over; // the inventory place a drag is over now
     private Item _left, _right;
@@ -196,7 +192,7 @@ void fragment() {
 
     /// <summary>Slice 4B-2: the inventory place a HUD pick's <paramref name="target"/> names (<see cref="InventoryRules.Resolve"/>), against this frame's panels.</summary>
     public InvPlace PlaceOf(in ClickTarget target)
-        => InventoryRules.Resolve(target, _replica?.Screen, _panels, _humanHud, _column.Strip != null ? _nearby : null, _stripShown, _belt, _beltItems);
+        => InventoryRules.Resolve(target, _replica?.Screen, _panels, _humanHud, _column.Strip != null ? _nearby : null, _stripShown);
 
     /// <summary>Slice 4D-1: tg's strip window the strip view would show (the last opened; null: none). Set by the scene each frame.</summary>
     public StripModel Strip { get; set; }
@@ -239,7 +235,7 @@ void fragment() {
         }
         foreach (CarriedStorage s in Storages?.Storages ?? Array.Empty<CarriedStorage>())
         {
-            if ((place.Kind == InvKind.Cell || place.Kind == InvKind.Belt) && place.Item != 0 && s.Entity == place.Storage)
+            if (place.Kind == InvKind.Cell && place.Item != 0 && s.Entity == place.Storage)
             {
                 foreach (StorageItem i in s.Items)
                 {
@@ -305,7 +301,7 @@ void fragment() {
     {
         get
         {
-            float top = Math.Min(_hands.Left.Top, Math.Min(_hands.Right.Top, _hands.Hotbar.Top));
+            float top = _hands.Top;
             if (_hands.ExtraLeft.Width > 0f)
                 top = Math.Min(top, _hands.ExtraLeft.Top);
             if (_hands.ExtraRight.Width > 0f)
@@ -345,7 +341,8 @@ void fragment() {
 
     // the role an item is drawn in this frame: the hands, the bottom slots and the alerts only on the human HUD, tg's right-column indicators
     // only with its full vitals stack (slices D and E); section 15: an action button or palette object is never re-placed as anything else
-    private LiveHudRole RoleNow(Item item) => IsActionEntry(item) || _keyPlaces.ContainsKey(item.Entry.Id) ? LiveHudRole.Tg : LiveHud.Placed(item.Role, _humanHud, _layout.Vitals); // DV788
+    private LiveHudRole RoleNow(Item item) => IsActionEntry(item) || _keyPlaces.ContainsKey(item.Entry.Id)
+        ? LiveHudRole.Tg : LiveHud.Placed(item.Role, _humanHud, _layout.Vitals, Dock != null, _options.Hud.ShowStatusShortcuts);
 
     /// <summary>DV786: the pointer is inside the window (false: the view's middle stands for it).</summary>
     public bool PointerAvailable { get; set; } = true;
@@ -487,8 +484,6 @@ void fragment() {
     {
         if (_root.Visible && Dock != null) // DV782: the bar under everything on it, ours: a click or a drop there is on the HUD, never the world
             bottomToTop.Add(new HudDrawn(DockPanelId, Dock.Bar, null, 0, 0));
-        if (_view.Hands.Shown) // the belt hotbar's mode: the belt's cells are ours, a click on one is its press (PlaySession.Click)
-            LiveHud.BeltDrawn(_hands, bottomToTop, hidden: !_root.Visible);
         if (_root.Visible) // slice 4B-2: the storage panels' backings and cells, ours, cut at the column's edges
             StorageColumn.Drawn(_column, bottomToTop);
         if (_root.Visible) // slice 4D-1: the strip panel's backing, sprite, slots and X, ours, cut at the panel
@@ -524,7 +519,8 @@ void fragment() {
             {
                 // slice C: the drawn box is tg's hand box for clicks and drags, the held item's own pixels in its picture square the item's
                 HudRect box = item.Role == LiveHudRole.LeftHand ? _hands.Left : _hands.Right;
-                LiveHud.SlotCellDrawn(box, _hands.Unit, item.Entry.Id, HudPictures.ChildrenOf(_replica, _textures, item.Entry, _lastNow), bottomToTop);
+                float handUnit = item.Role == LiveHudRole.LeftHand ? _hands.LeftUnit : _hands.RightUnit;
+                LiveHud.SlotCellDrawn(box, handUnit, item.Entry.Id, HudPictures.ChildrenOf(_replica, _textures, item.Entry, _lastNow), bottomToTop);
             }
             else if (RoleNow(item) == LiveHudRole.BarSlot && item.Cell >= 1)
             {
@@ -573,8 +569,13 @@ void fragment() {
                 && (ActionSlotOf(item) > 0 || item.LastRect.Top < band && item.LastRect.Left < band * 6)) // section 15: the whole row of slots
                 right = Mathf.Max(right, item.LastRect.Right);
         }
-        if (_options.Hud.ActionRow && _actionRow.Length > 0) // DV795: the row's empty slots are drawn too
-            right = Mathf.Max(right, _actionRow[^1].Right);
+        if (ActionSlots?.PagerShown(false) == true)
+            right = Mathf.Max(right, ActionPager.Right);
+        for (int slot = 1; slot <= _actionRow.Length; slot++) // a client-made entry in the row is drawn by the actions view
+        {
+            if (_options.Hud.ActionRow || ClientActions.Is(ActionSlots?.ButtonIn(slot) ?? 0))
+                right = Mathf.Max(right, _actionRow[slot - 1].Right);
+        }
         return right;
     }
 
@@ -598,7 +599,7 @@ void fragment() {
     private ActionsMessage _actionsSeen;
 
     // Section 15: the slot (1 to 9) whose top-left row draws this entry, 0 for none
-    private int ActionSlotOf(Item item) => ActionSlots?.SlotOf(item.Entry.Id) ?? 0;
+    private int ActionSlotOf(Item item) => _actionRow.Length == 0 ? 0 : ActionSlots?.SlotOf(item.Entry.Id) ?? 0;
 
     // Section 15: an action button or a palette object of tg's (the row draws the slotted buttons, the menu lists them all; none is at tg's place)
     private bool IsActionEntry(Item item)
@@ -658,13 +659,7 @@ void fragment() {
         _lastNow = nowSeconds;
         Vector2 size = GetViewport().GetVisibleRect().Size;
         var metrics = _options.HudMetricsAt(size.X, size.Y);
-        if (metrics.BeltHotbar != _beltMode)
-        {
-            // ui-overhaul.md section 10: the server's mode changed (its first Hotbar message): the belt, back and suit storage slots change role
-            _beltMode = metrics.BeltHotbar;
-            foreach (Item changed in _order)
-                changed.Analyze = true;
-        }
+        _view.LabelPercent = _options.Sizes.HudLabels;
         if (_sortDirty)
         {
             _order.Sort((a, b) => a.Layer != b.Layer ? a.Layer.CompareTo(b.Layer) : a.Entry.Id.CompareTo(b.Entry.Id));
@@ -700,24 +695,30 @@ void fragment() {
     // DV789: the worn tab and its block this frame; empty without the option, off the human HUD and under Tab
     private (HudRect Tab, HudRect Block, float Cell, float Gap, float Unit) _worn;
 
-    // A worn slot's cell: the character panel's while it shows (slice 4A); DV789: else the worn tab's open block's; DV780: else, with the belt hotbar,
-    // the hands' row's at its ends on the human HUD (empty for any other slot, or without either option)
+    // DV1090: use the same cell we drew and picked, whether in the character panel or the open worn block.
+    public HudRect HeadsetRect(long itemId)
+    {
+        foreach (Item item in _wornSlots)
+            if (item.Entry.SlotId == InventoryRules.EarsSlot && InventoryRules.ItemIn(item.Entry) == itemId && !item.Hidden && item.Container.Visible)
+                return WornRect(item);
+        return default;
+    }
+
+    // A worn slot appears in the character panel or in the open clothing block.
     private HudRect WornRect(Item item)
     {
         if (_panel.Shown)
             return _panel.CellAt(item.Cell);
         if (!_humanHud)
             return default;
-        HudRect block = WornBlock.CellOf(_worn.Block, _worn.Cell, _worn.Gap, item.Entry.SlotId);
-        return block.Width > 0f ? block : LiveHud.RowStorageCell(_hands, item.Entry.SlotId); // DV780: the belt hotbar's row ends
+        return WornBlock.CellOf(_worn.Block, _worn.Cell, _worn.Gap, item.Entry.SlotId);
     }
 
     // ui-overhaul.md section 10: a bar slot's cell round the sprite while the character panel shows (the back, suit storage, belt: TabInventory.CellOf),
     // empty for the ID and the pockets, which the panel has no cell for
     private HudRect BarSlotPanelRect(Item item) => _panel.Shown && _humanHud ? _panel.CellAt(TabInventory.CellOf(item.Entry.SlotId)) : default;
 
-    private float WornUnit(Item item)
-        => _panel.Shown ? _panel.CellUnit : WornBlock.CellOf(_worn.Block, _worn.Cell, _worn.Gap, item.Entry.SlotId).Width > 0f ? _worn.Unit : _hands.Unit;
+    private float WornUnit(Item item) => _panel.Shown ? _panel.CellUnit : _worn.Unit;
 
     // DV789: tg's own inventory button from the HUD style's sheet (the icon file of tg's toggle entry), in its open or closed state by the option:
     // tg's own toggle stays expanded behind the scenes (InventoryExpander), so its entry is not drawn
@@ -788,7 +789,7 @@ void fragment() {
                     _wornSlots.Add(item);
                     break;
                 case LiveHudRole.BarSlot:
-                    item.Cell = LiveHud.BarCellOfSlot(item.Entry.SlotId, _beltMode); // 1 to 6, or the belt hotbar's 8 to 10
+                    item.Cell = LiveHud.BarCellOfSlot(item.Entry.SlotId);
                     if (item.Cell >= 1)
                         _barSlots[item.Cell - 1] = item;
                     break;
@@ -811,7 +812,14 @@ void fragment() {
         ActionUnit = UiTokens.ActionsUnit(metrics);
         ActionCell = MathF.Round(UiTokens.HotbarSlot * ActionUnit);
         UpdateDock(metrics);
-        _actionRow = Dock != null ? HudFrame.ActionGrid(Dock.Actions, ActionCell, ActionUnit) : ActionsMenu.Row(ActionCell, ActionUnit);
+        if (Dock != null)
+            (_actionRow, ActionPager) = (Dock.ActionCells, Dock.Pager);
+        else
+        {
+            float map = _options.Minimap ? MinimapLayout.FloatingSide(metrics, _options.MinimapSizePercent) : 0f;
+            ActionStrip bar = ActionsMenu.TopBar(metrics, _options.Hud.ActionBar, map);
+            (_actionRow, ActionPager) = (bar.Slots ?? Array.Empty<HudRect>(), bar.Pager);
+        }
         _layout = Dock?.Vitals ?? LiveHud.Layout(metrics, human); // DV785: the docked Status row
         // slice D: on the human HUD tg's alerts are chips by the vitals, in tg's order, and with the full stack slice E's status chips (hunger,
         // stamina, internals, suit cell, any other entry of tg's right status column, sleep) follow them while tg draws them
@@ -836,9 +844,9 @@ void fragment() {
         bool selfDrag = SelfDrag && !CursorMode;
         string heldName = selfDrag ? Shared.SelfDrag.HintName : leftActive ? Hotbar?.LeftHand : rightActive ? Hotbar?.RightHand : null;
         float named = 0f, hint = human && (selfDrag || _options.HeldStrip) ? HintNatural(UiTokens.BarUnit(metrics), heldName, selfDrag, out named) : 0f;
-        _hands = LiveHud.Hands(metrics, leftActive, rightActive, human ? (Dock == null ? _layout : LiveHud.Layout(metrics, true)) : default, hint, named, CursorMode,
-            Dock == null ? _options.Hud.HandBoxSize(metrics.BeltHotbar) : _options.Hud.HandsShown, Dock == null ? _options.Hud.StorageSlots : _options.Hud.DockStorageSlots,
-            Dock?.HandsRoom ?? default, Dock == null || _options.Hud.BeltCellsShown, human && thirdHand, human && fourthHand); // DV780, DV1013
+        LiveHudLayout hintColumn = human ? (Dock == null ? _layout : LiveHud.Layout(metrics, true)) : default;
+        _hands = LiveHud.Hands(metrics, leftActive, rightActive, hintColumn, hint, named, CursorMode,
+            within: Dock?.HandsRoom ?? default, thirdHand: human && thirdHand, fourthHand: human && fourthHand, wornTab: _worn.Tab);
         UpdatePanel(metrics, human);
         UpdateColumn(metrics, human);
         UpdateStrip();
@@ -850,7 +858,6 @@ void fragment() {
         scene.Shown = human && (left != null || right != null);
         if (!scene.Shown)
         {
-            HideCellTexts();
             _view.ShowHands();
             return;
         }
@@ -860,7 +867,7 @@ void fragment() {
         scene.RightActive = rightActive;
         scene.HasLeft = left != null;
         scene.HasRight = right != null;
-        HudRect leftSquare = LiveHud.HandPicture(_hands.Left, _hands.Unit), rightSquare = LiveHud.HandPicture(_hands.Right, _hands.Unit);
+        HudRect leftSquare = LiveHud.HandPicture(_hands.Left, _hands.LeftUnit), rightSquare = LiveHud.HandPicture(_hands.Right, _hands.RightUnit);
         HudRect leftArt = LiveHud.SlotArtSquare(_hands.Left), rightArt = LiveHud.SlotArtSquare(_hands.Right);
         // section 16: tg's hand slot picture with its active mark fills the box, the held items stay in its picture square, tg's marks over them
         SlotPictures(left, leftArt, scene.LeftArt, active: true);
@@ -869,7 +876,7 @@ void fragment() {
         Pictures(right, rightSquare, scene.Right);
         Overlays(left, leftArt, leftSquare, scene.LeftOverlays);
         Overlays(right, rightArt, rightSquare, scene.RightOverlays);
-        scene.Swap = LiveHud.SwapKey(_options.Bindings);
+        scene.Swap = _options.Hud.ShowKeyLabels ? LiveHud.SwapKey(_options.Bindings) : null;
         scene.LeftMarked = left != null && LiveHud.HandMarked(_replica, left.Entry);
         scene.RightMarked = right != null && LiveHud.HandMarked(_replica, right.Entry);
         scene.LeftRim = HandRim(left);
@@ -881,7 +888,11 @@ void fragment() {
         scene.Hint = _hands.Hint;
         scene.HintShare = _hands.HintShare;
         scene.HintUnit = UiTokens.BarUnit(metrics);
-        HudRect hintSquare = LiveHud.HintPictureSquare(_hands.Hint, scene.HintUnit, _hands.HintShare);
+        scene.HintFonts = UiTokens.HudHintFonts(scene.HintUnit * scene.HintShare, 100);
+        float nameRoom = _hands.HintName;
+        if (_view.LabelPercent != 100 && scene.Hint.Width > 0f)
+            nameRoom = FitHintLabels(scene, metrics, hintColumn, heldName);
+        HudRect hintSquare = LiveHud.HintPictureSquare(scene.Hint, scene.HintUnit, scene.HintShare);
         Pictures(_hands.Hint.Width > 0f && !selfDrag ? active : null, hintSquare, scene.HintPictures);
         if (selfDrag && _hands.Hint.Width > 0f && !SelfDragPicture.IsNone && _textures.TryCompose(_replica, SelfDragPicture, 2, _lastNow, out ComposedAppearance own))
         {
@@ -891,7 +902,7 @@ void fragment() {
         }
         scene.HintShown = scene.HintPictures.Count > 0 || selfDrag && _hands.Hint.Width > 0f;
         // package 3: the name, cut to the width the layout left it
-        scene.HintName = _hands.HintName > 0f ? LiveHud.HintName(heldName, _hands.HintName, _measureVerb) : null;
+        scene.HintName = nameRoom > 0f ? LiveHud.HintName(heldName, nameRoom, _measureVerb) : null;
         _view.ShowHands();
     }
 
@@ -900,9 +911,7 @@ void fragment() {
     private void UpdateInventoryState()
     {
         IReadOnlyList<CarriedStorage> storages = Storages?.Storages ?? Array.Empty<CarriedStorage>();
-        _beltItems = StorageColumn.BeltOnBar(Hotbar); // the belt hotbar's mode: which belt items the bar shows (null with the slot keys)
-        _belt = _beltItems == null ? 0 : Storages?.At(StoragePlace.Belt)?.Entity ?? 0;
-        _panels = _allPanels = StorageColumn.Panels(storages, _beltItems, CompactStorage);
+        _panels = _allPanels = StorageColumn.Panels(storages);
         // DV809: the compact view's panel alone is this frame's column, so a pick's panel index names it
         CompactStorage = CompactContainer.Kept(CompactStorage, _allPanels, _humanHud);
         _compact = CompactContainer.Shown(CompactStorage, InventoryOpen) ? _allPanels.Find(p => p.Storage == CompactStorage) : null;
@@ -957,8 +966,8 @@ void fragment() {
         float unit = _hands.Unit;
         _column = compact ? StorageColumn.Compact(compactBounds, LiveHud.CellSide(_hands), unit, _compact, _scroll)
             : StorageColumn.Layout(_panel.Column, LiveHud.CellSide(_hands), unit, _panels, _scroll, _nearby.Count, _otherScroll, _stripScroll);
-        // slice 4E: the open-backpack or open-belt key's panel brought into view on its first frame (none when that storage has no panel)
-        if (ScrollToPlace is StoragePlace wanted && StorageColumn.ScrollTo(_column, _panels, wanted) is float to && to != _column.Scroll)
+        // DV1093: both hands may carry storage. Bring the one used into view, just as for a worn storage shortcut.
+        if (ScrollToPlace is StoragePlace wanted && StorageColumn.ScrollTo(_column, _panels, wanted, wanted == StoragePlace.Hand ? HeldItem : 0) is float to && to != _column.Scroll)
             _column = StorageColumn.Layout(_panel.Column, LiveHud.CellSide(_hands), unit, _panels, to, _nearby.Count, _otherScroll, _stripScroll);
         ScrollToPlace = null;
         (_scroll, _otherScroll, _stripScroll) = (_column.Scroll, _column.PinnedScroll, _column.Strip?.Scroll ?? 0f);
@@ -1009,7 +1018,7 @@ void fragment() {
             FillCells(scene, panel.Cells, panel.Storage, InvKind.Cell, _column.Column, view, _ownTexts, blank, unit);
             _panelsShown.Add(scene);
         }
-        view.Show(_column.Column, _panelsShown, _column.Thumb, unit);
+        view.Show(_column.Column, _panelsShown, _column.Thumb, unit, _view.LabelPercent);
         ShowOne(_view.Pinned, _column.Pinned >= 0 ? _column.Panels[_column.Pinned].Backing : default, _pinnedBack, unit);
         ShowOne(_view.PinnedCells, _column.Pinned >= 0 ? _column.PinnedClip : default, _pinnedCells, unit);
         // the Nearby panel (ui-overhaul.md 18): its title and count, a cell for each item lying near (one empty cell, the drop target, when none), and
@@ -1043,7 +1052,7 @@ void fragment() {
         _shownScratch.Clear();
         if (clip.Width > 0f && clip.Height > 0f)
             _shownScratch.Add(scene);
-        view.Show(clip, _shownScratch, thumb, unit);
+        view.Show(clip, _shownScratch, thumb, unit, _view.LabelPercent);
     }
 
     // Slice 4B-2: a panel's cells (the scene's rects) drawn as the bar's: tg's blank slot picture, the item, its stack's count (a maptext node, a child of
@@ -1121,10 +1130,16 @@ void fragment() {
         if (human && InventoryOpen)
         {
             _tgDrawn.Clear();
+            // Include client actions, visible empty frames and the actual pager as well as server entries.
+            for (int slot = 1; slot <= _actionRow.Length; slot++)
+                if (ActionSlots?.Drawn(slot, false, _options.Hud.ActionRow) == true)
+                    _tgDrawn.Add(_actionRow[slot - 1]);
+            if (ActionPager.Width > 0f && ActionSlots?.PagerShown(false) == true)
+                _tgDrawn.Add(ActionPager);
             foreach (Item item in _order)
             {
                 LiveHudRole role = RoleNow(item);
-                bool tg = role == LiveHudRole.Tg || LiveHud.InCorner(role);
+                bool tg = role == LiveHudRole.Tg && !IsActionEntry(item) || LiveHud.InCorner(role);
                 // what tg draws now: a picture made at least once, or one of tg's entries in the bottom-right group
                 if (!tg || !item.HasSpec || item.Hidden || item.Splash || item.Fullscreen || (item.Whole?.Texture == null && !LiveHud.InCorner(role)))
                     continue;
@@ -1209,6 +1224,7 @@ void fragment() {
             return;
         }
         LiveHudView.StripScene scene = _stripScene;
+        scene.LabelPercent = _view.LabelPercent;
         float unit = _hands.Unit;
         (scene.Panel, scene.Title, scene.Close, scene.TitleText, scene.Unit) = (_strip.Panel, _strip.Title, _strip.Close, _stripShown.Title, unit);
         SquarePicture(StripTarget, _strip.Sprite, out _, out _, out scene.Sprite, out scene.SpriteAt, out scene.SpriteFrom, out _);
@@ -1276,7 +1292,7 @@ void fragment() {
     }
 
     private readonly List<LiveHudView.CellScene> _panelCells = new(), _panelScenes = new(); // the cells shown this frame; every scene made so far
-    private readonly Item[] _barSlots = new Item[HotbarMessage.CellCount]; // tg's bottom-bar slots by bar cell (1 to 6; the belt hotbar's pockets and ID slot, 8 to 10)
+    private readonly Item[] _barSlots = new Item[LiveHud.BarCells];
     private readonly List<ScreenEntry> _styled = new();
 
     // ui-overhaul.md section 10: the scroll strip of the held slot key's storage under the crosshair (SlotKeys.StripCells): one row of the bottom bar's
@@ -1321,7 +1337,7 @@ void fragment() {
         }
         string label = highlight >= 0 ? LiveHud.HintName(items[highlight].Name, float.PositiveInfinity, _ => 0f) : storage?.Locked == true ? Anomaly.Core.DmShim.I18n.T("Locked") : Anomaly.Core.DmShim.I18n.T("empty");
         float top = cells.Length > 0 ? cells[0].Bottom + MathF.Round(4f * unit) : MathF.Round(metrics.Height / 2f + UiTokens.SlotStripDrop * unit);
-        _slotStrip.Show(_stripShownCells, label, new Vector2(metrics.Width / 2f, top), unit);
+        _slotStrip.Show(_stripShownCells, label, new Vector2(metrics.Width / 2f, top), unit, _view.LabelPercent);
     }
 
     // ui-overhaul.md section 10: the bar's six cells, each tg's slot entry drawn as a hand box draws it (section 16: tg's slot picture filling the
@@ -1341,14 +1357,10 @@ void fragment() {
         if (right != null)
             _styled.Add(right.Entry);
         Texture2D blank = StatePicture(LiveHud.BlankSlotArt(_replica, _styled));
-        if (_hands.Belt)
-        {
-            UpdateBeltCells(scene, blank);
+        foreach (LiveHudView.CellScene display in scene.Cells)
+            display.Rect = default;
+        if (!_hands.Equipment)
             return;
-        }
-        HideCellTexts();
-        for (int cell = LiveHud.BarCells + 1; cell <= scene.Cells.Length; cell++)
-            scene.Cells[cell - 1].Rect = default; // the belt hotbar's last four, not drawn
         for (int cell = 1; cell <= LiveHud.BarCells; cell++)
         {
             HudRect rect = LiveHud.BarCell(_hands, cell);
@@ -1357,8 +1369,8 @@ void fragment() {
             uint rim = slot == null ? 0u : RimOf(worn, new InvPlace(InvKind.Slot, worn, (int)slot.Entry.SlotId));
             LiveHudView.CellScene shown = scene.Cells[cell - 1];
             shown.Rect = rect;
-            shown.Look = LiveHud.SlotLook(cell, _options.Bindings, worn == 0, rim);
-            HudRect art = LiveHud.SlotArtSquare(rect), square = LiveHud.HandPicture(rect, _hands.Unit);
+            shown.Look = LiveHud.SlotLook(cell, _options.Bindings, worn == 0, rim).WithKeyLabels(_options.Hud.ShowKeyLabels);
+            HudRect art = LiveHud.SlotArtSquare(rect), square = LiveHud.CellPicture(rect);
             if (slot != null)
                 SlotPictures(slot, art, shown.Art, active: false);
             else
@@ -1372,73 +1384,6 @@ void fragment() {
         }
     }
 
-    // The belt hotbar's mode (ui-overhaul.md section 10): the bar's ten cells as the hotbar model says (LiveHud.CellLook), each item drawn as a hand
-    // box draws its item, with a stack's amount (its maptext) on the item's square; tg's pocket and ID slots are only their cells' click areas
-    // (Collect). Section 16: under each, tg's slot picture filling the cell: a pocket's or the ID slot's own, the belt cells' the blank state of the
-    // same HUD style.
-    private void UpdateBeltCells(LiveHudView.HandsScene scene, Texture2D blank)
-    {
-        HotbarModel bar = Hotbar ?? NoHotbar;
-        var real = _textures as AppearanceTextures;
-        for (int cell = 1; cell <= HotbarMessage.CellCount; cell++)
-        {
-            HudRect rect = LiveHud.BarCell(_hands, cell);
-            HotbarCellLook look = LiveHud.CellLook(bar, cell, _options.Bindings, _lastNow);
-            LiveHudView.CellScene shown = scene.Cells[cell - 1];
-            shown.Rect = rect;
-            Item slot = cell <= HotbarMessage.BeltCells ? null : _barSlots[cell - 1];
-            if (look.Rim == 0u) // slice 4B-2: a refused move's blink on the cell of its item, a drag's rim
-            {
-                InvPlace place = cell <= HotbarMessage.BeltCells ? new InvPlace(InvKind.Belt, _beltItems?[cell - 1] ?? 0, cell, _belt)
-                    : slot != null ? new InvPlace(InvKind.Slot, InventoryRules.ItemIn(slot.Entry), (int)slot.Entry.SlotId) : default;
-                look = look with { Rim = place.Kind == InvKind.None ? 0u : RimOf(place.Item, place) };
-            }
-            shown.Look = look;
-            HudRect art = LiveHud.SlotArtSquare(rect);
-            if (slot == null)
-            {
-                shown.Art.Clear();
-                if (blank != null) // no entry of tg's: white at the cell's opacity
-                    shown.Art.Add(new LiveHudView.Picture(blank, new Rect2(art.Left, art.Top, art.Width, art.Height), LiveHud.SlotTint(_replica, null, look.Alpha)));
-            }
-            else
-                SlotPictures(slot, art, shown.Art, active: false, look.Alpha);
-            shown.Pictures.Clear();
-            shown.Overlays.Clear();
-            HudRect square = LiveHud.HandPicture(rect, _hands.Unit);
-            if (!look.Picture.IsNone && _textures.TryCompose(_replica, look.Picture, 2, _lastNow, out ComposedAppearance composed))
-            {
-                HudRect at = LiveHud.ChildPicture(square, composed.PixelWidth, composed.PixelHeight, composed.OriginX, composed.OriginY);
-                shown.Pictures.Add(new LiveHudView.Picture(composed.Texture, new Rect2(at.Left, at.Top, at.Width, at.Height)));
-            }
-            MaptextNode text = _cellTexts[cell - 1] ??= NewCellText(cell);
-            if (real == null || look.Picture.IsNone || rect.Width <= 0f) // DV791: no text on a belt cell a condensed row leaves out
-                text.Visible = false;
-            else
-            {
-                text.SetText(MaptextRenderer.Shared, real, _replica, look.Picture, new Vector2(square.Left, square.Bottom), square.Width / 32f);
-                text.Modulate = new Color(1f, 1f, 1f, look.Alpha * look.PictureAlpha);
-            }
-        }
-    }
-
-    private static readonly HotbarModel NoHotbar = new();
-
-    private MaptextNode NewCellText(int cell)
-    {
-        var text = new MaptextNode { Name = "Cell" + cell + "Maptext" };
-        _view.AddChild(text); // over the view's own drawing (the cells), under tg's pictures
-        return text;
-    }
-
-    private void HideCellTexts()
-    {
-        foreach (MaptextNode text in _cellTexts)
-        {
-            if (text != null)
-                text.Visible = false;
-        }
-    }
 
     // Slice D: the hint strip's entries (use, drop, throw with their bound keys) and the widths of their key caps and verbs at the compact size, at
     // the HUD's unit: the strip's natural width (LiveHud.HintWidth), which the hands' layout fits over the row; package 3: the held item's name
@@ -1446,9 +1391,35 @@ void fragment() {
     private float HintNatural(float unit, string name, bool selfDrag, out float named)
     {
         _hintLines = selfDrag ? Shared.SelfDrag.HintLines(_options.Bindings) : KeyChips.WithKeys(LiveHud.HintLines(_options.Bindings, HeldHints, HeldBuildTurns), _options.HintKeys); // DV760: the keys can be left out
-        Font font = ThemeDB.FallbackFont;
+        return MeasureHint(unit, UiTokens.HudHintFonts(unit, 100), name, out named);
+    }
+
+    // DV1102: the original strip decides visibility and icon size. Refit only the text, letting the
+    // strip widen where the same collision check permits it. On compact rows the verbs take priority.
+    private float FitHintLabels(LiveHudView.HandsScene scene, in HudMetrics metrics, in LiveHudLayout column, string name)
+    {
+        float unit = scene.HintUnit * scene.HintShare;
+        Font font = MenuStyle.BodyFont;
+        var fonts = UiTokens.HudHintFonts(unit, _view.LabelPercent);
+        while (fonts.Verb > 1 && font.GetHeight(fonts.Verb) > scene.Hint.Height)
+            fonts = (Math.Max(1, fonts.Key - 1), fonts.Verb - 1);
+        float width = MeasureHint(unit, fonts, name, out float named);
+        float gap = UiTokens.HintGap * unit;
+        scene.Hint = UiTokens.HintLabelBounds(metrics, _hands, column, width, named);
+        while (width > scene.Hint.Width && fonts.Verb > 1)
+        {
+            fonts = (Math.Max(1, fonts.Key - 1), fonts.Verb - 1);
+            width = MeasureHint(unit, fonts, null, out _);
+        }
+        scene.HintFonts = fonts;
+        return Math.Max(0f, scene.Hint.Width - width - gap);
+    }
+
+    private float MeasureHint(float unit, (int Key, int Verb) fonts, string name, out float named)
+    {
+        Font font = MenuStyle.BodyFont;
         float k = unit * UiTokens.HintShare;
-        int capSize = Math.Max(1, (int)Math.Round(UiTokens.ChipFont * k)), verbSize = Math.Max(1, (int)Math.Round(UiTokens.PromptFont * k));
+        (int capSize, int verbSize) = fonts;
         _hintWidths.Clear();
         foreach (PromptLine line in _hintLines)
             _hintWidths.Add((line.Key == null ? 0f : font.GetStringSize(line.Key, HorizontalAlignment.Left, -1, capSize).X + (_options.HintTextOnly ? 0f : 2 * UiTokens.ChipPadX * k), font.GetStringSize(line.Text, HorizontalAlignment.Left, -1, verbSize).X));
@@ -1491,6 +1462,9 @@ void fragment() {
             item.ArtKnown = false;
     }
 
+    /// <summary>The HUD sheet's picture of tg's combat toggle in its state now (<c>combat</c> or <c>combat_off</c>), for the action bar's combat entry; null while the sheet loads.</summary>
+    public Texture2D CombatArt() => LiveHud.BlankSlotArt(_replica, _styled) is (string icon, _) ? StatePicture((icon, CombatOn ? "combat" : "combat_off")) : null;
+
     // An icon state's first picture facing south (a slot's picture is one frame, one direction), made once; null while its icon file is loading or
     // when it has no such state.
     private Texture2D StatePicture((string Icon, string State)? art)
@@ -1515,7 +1489,8 @@ void fragment() {
         (int shiftX, int shiftY) = _replica.TryGetAppearance(hand.Entry.Appearance, out AppearanceEntry holder) ? (holder.PixelX, holder.PixelY) : (0, 0);
         foreach (TableRef overlay in LiveHud.HandOverlays(_replica, hand.Entry))
         {
-            if (!_textures.TryCompose(_replica, overlay, 2, _lastNow, out ComposedAppearance composed))
+            byte dir = LiveHud.SlotItemDirection(_replica, hand.Entry, overlay);
+            if (!_textures.TryCompose(_replica, overlay, dir, _lastNow, out ComposedAppearance composed))
                 continue;
             HudRect at = LiveHud.ChildPicture(LiveHud.IsSlotMark(_replica, overlay) ? art : square, composed.PixelWidth, composed.PixelHeight, composed.OriginX, composed.OriginY, shiftX, shiftY);
             into.Add(new LiveHudView.Picture(composed.Texture, new Rect2(at.Left, at.Top, at.Width, at.Height)));
@@ -1532,7 +1507,8 @@ void fragment() {
         (int shiftX, int shiftY) = _replica.TryGetAppearance(hand.Entry.Appearance, out AppearanceEntry holder) ? (holder.PixelX, holder.PixelY) : (0, 0);
         foreach (ScreenChild child in children)
         {
-            if (!_textures.TryCompose(_replica, child.Appearance, 2, _lastNow, out ComposedAppearance composed))
+            byte dir = LiveHud.SlotItemDirection(_replica, hand.Entry, child.Appearance);
+            if (!_textures.TryCompose(_replica, child.Appearance, dir, _lastNow, out ComposedAppearance composed))
                 continue;
             HudRect at = LiveHud.ChildPicture(square, composed.PixelWidth, composed.PixelHeight, composed.OriginX, composed.OriginY, shiftX, shiftY);
             into.Add(new LiveHudView.Picture(composed.Texture, new Rect2(at.Left, at.Top, at.Width, at.Height)));
@@ -1688,18 +1664,28 @@ void fragment() {
         }
         string lines = text.ToString().TrimEnd('\n');
         float left = _zoneRects.Min(r => r.Left), top = _zoneRects.Min(r => r.Top), bottom = _zoneRects.Max(r => r.Bottom);
-        int fontSize = Mathf.Clamp(Mathf.RoundToInt(metrics.Tile * 0.2f), 11, 30);
+        // The column ends a gap left of the vitals (ui-overhaul.md 6).
+        float right = _dollShown ? Math.Min(LiveHud.LeftOfVitals(_layout, metrics), LiveHud.LeftOfAlerts(_chips, metrics)) : left - 6f;
+        float y = _dollShown ? _layout.Doll.Top : top;
+        int original = Mathf.Clamp(Mathf.RoundToInt(metrics.Tile * 0.2f), 11, 30);
+        int fontSize = UiTokens.HudLabelFont(original, _view.LabelPercent);
+        Font font = _labels.GetThemeFont("font");
+        while (fontSize > original)
+        {
+            Vector2 bounds = font.GetMultilineStringSize(lines, HorizontalAlignment.Right, -1, fontSize);
+            if (bounds.X <= right && bounds.Y <= metrics.Height - y)
+                break;
+            fontSize--;
+        }
         _labels.AddThemeFontSizeOverride("font_size", fontSize);
         _labels.Visible = true;
         if (_labels.Text != lines)
             _labels.Text = lines;
         _labels.Size = new Vector2(metrics.Tile * 2.6f, Mathf.Max(bottom - top, 1f));
-        // the column ends a gap left of the vitals (ui-overhaul.md 6)
-        float right = _dollShown ? Math.Min(LiveHud.LeftOfVitals(_layout, metrics), LiveHud.LeftOfAlerts(_chips, metrics)) : left - 6f; // slice D: before alert chips left of them
-        _labels.Position = new Vector2(right - _labels.Size.X, _dollShown ? _layout.Doll.Top : top);
+        _labels.Position = new Vector2(right - _labels.Size.X, y);
         if (_dollShown && Dock == null) // the prompts beside the crosshair end before the labels too (DV785: not with the docked Status row)
         {
-            float textWidth = _labels.GetThemeFont("font").GetMultilineStringSize(lines, HorizontalAlignment.Right, -1, fontSize).X;
+            float textWidth = font.GetMultilineStringSize(lines, HorizontalAlignment.Right, -1, fontSize).X;
             PanelLeftEdge = Math.Min(PanelLeftEdge, right - textWidth - UiTokens.DollPanelGap * UiTokens.Unit(metrics));
         }
         _labels.HorizontalAlignment = HorizontalAlignment.Right;
@@ -1761,10 +1747,10 @@ void fragment() {
                 item.Whole.Visible = false;
             foreach (TextureRect big in item.Fitted)
                 big.Visible = false;
-            if (!_hands.Belt)
+            if (_hands.Equipment)
                 ShowMaptext(item, metrics, item.Entry.Appearance, HudLook.None);
             else if (item.Text != null)
-                item.Text.Visible = false; // the belt hotbar's cell draws its item's amount (UpdateBeltCells)
+                item.Text.Visible = false;
             return;
         }
         // M4v slice 4 (protocol version 11): the entry's flick plays over its picture, and its animate() chains move, turn, tint and fade it.
@@ -1860,12 +1846,12 @@ void fragment() {
         // DEVIATION(DV918): an overmind's HUD button shows its blob key in its top left corner, as the action slots show theirs; on the information
         // action button (the help key's) in the top right one, as its slot's own key is in the top left
         bool overmind = _replica.TryGet(_replica.OwnEntity, out ReplicaEntity ownMob) && ObserverVision.IsOvermind(ownMob.TypePath);
-        if (LiveHud.BlobCap(_replica, item.Entry, _options.Bindings, overmind) is string cap)
+        if (_options.Hud.ShowKeyLabels && LiveHud.BlobCap(_replica, item.Entry, _options.Bindings, overmind) is string cap)
         {
             item.Cap ??= new LiveHudView.KeyCap();
             if (item.Cap.GetParent() == null)
                 item.Container.AddChild(item.Cap);
-            item.Cap.Set(rect, cap, UiTokens.ActionsUnit(metrics), right: action);
+            item.Cap.Set(rect, cap, action ? rect.Width / UiTokens.HotbarSlot : UiTokens.ActionsUnit(metrics), _view.LabelPercent, right: action);
             item.Cap.Visible = true;
         }
         else if (item.Cap != null)
@@ -1953,14 +1939,16 @@ void fragment() {
             square = extraHand;
         HudRect tile = square ?? Place(item, metrics, 32, 32, 0, 0, out _);
         item.Text.Modulate = item.Whole != null && !IsHand(role) ? item.Whole.Modulate : Colors.White;
-        item.Text.SetText(renderer, real, _replica, shown, new Vector2(tile.Left + moved.MoveX, tile.Top + tile.Height + moved.MoveY), square is HudRect s ? s.Width / 32f : metrics.PixelScale);
+        TableRef hiddenKey = actionSlot > 0 && !_options.Hud.ShowKeyLabels ? ActionsMenu.KeyOverlay(_replica, shown) : TableRef.None;
+        item.Text.SetText(renderer, real, _replica, shown, new Vector2(tile.Left + moved.MoveX, tile.Top + tile.Height + moved.MoveY),
+            square is HudRect s ? s.Width / 32f : metrics.PixelScale, hiddenKey);
     }
 
     // The appearance is read again whenever its entry changed: does it hold the doll's zones?
     private void Analyze(Item item)
     {
         item.Analyze = false;
-        item.Role = LiveHud.RoleOf(_replica, item.Entry, _beltMode);
+        item.Role = LiveHud.RoleOf(_replica, item.Entry);
         var found = new List<FoundZone>();
         item.Indicator = HudReader.Collect(_replica, item.Entry.Appearance, found);
         // Rebuild the zone rects only when the set of zones changed.
@@ -1989,8 +1977,8 @@ void fragment() {
 
     private void UpdateZones(Item item, in HudMetrics metrics, double now, ref int total)
     {
-        float cell = Mathf.Max(2f, item.Role == LiveHudRole.Doll ? _layout.DollScale : metrics.PixelScale); // the hatching's cell: one of the doll's tg pixels
         item.IconSquare = Place(item, metrics, 32, 32, 0, 0, out _);
+        float cell = Mathf.Max(2f, item.Role == LiveHudRole.Doll ? item.IconSquare.Width / HudMetrics.IconPixels : metrics.PixelScale);
         // Version 26 (D156): the doll's limbs' filter chains (tg's wound outline pulsing, screen_objects.dm:1023), carried in the doll's entry
         var real = _textures as AppearanceTextures;
         ReplicaTables tables = real?.TablesOf(_replica);

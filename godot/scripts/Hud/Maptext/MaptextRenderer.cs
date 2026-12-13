@@ -51,10 +51,12 @@ public sealed class MaptextRenderer
     /// text is drawn in a clip of its box, as BYOND draws it (<see cref="MaptextClip"/>): <paramref name="boxes"/> holds the clipping canvas items
     /// (the caller's, begun and ended around the draw).
     /// </summary>
-    public void Draw(CanvasItem target, AppearanceTextures textures, ReplicaWorld replica, TableRef appearance, Vector2 iconLowerLeft, float scale, MaptextBoxes boxes)
+    public void Draw(CanvasItem target, AppearanceTextures textures, ReplicaWorld replica, TableRef appearance, Vector2 iconLowerLeft, float scale, MaptextBoxes boxes,
+        TableRef excludedSource = default)
     {
         foreach (MaptextItem item in Items(textures, replica, appearance))
-            DrawItem(boxes, item, iconLowerLeft, scale);
+            if (excludedSource.IsNone || item.Source != excludedSource)
+                DrawItem(boxes, item, iconLowerLeft, scale);
     }
 
     /// <summary>Gaps W1 (protocol version 74): draws one text box with its top left at the target's origin, <paramref name="scale"/> target pixels a map pixel (a world text's page).</summary>
@@ -176,6 +178,7 @@ public partial class MaptextNode : Control
     private AppearanceTextures _textures;
     private ReplicaWorld _replica;
     private TableRef _appearance;
+    private TableRef _excludedSource;
     private Vector2 _lowerLeft;
     private float _scale;
     private bool _dirty = true;
@@ -191,18 +194,26 @@ public partial class MaptextNode : Control
     public int ItemCount { get; private set; }
 
     /// <summary>Sets what to draw and where; redraws only when something changed.</summary>
-    public void SetText(MaptextRenderer renderer, AppearanceTextures textures, ReplicaWorld replica, TableRef appearance, Vector2 iconLowerLeft, float scale)
+    public void SetText(MaptextRenderer renderer, AppearanceTextures textures, ReplicaWorld replica, TableRef appearance, Vector2 iconLowerLeft, float scale,
+        TableRef excludedSource = default)
     {
-        if (_dirty == false && _appearance == appearance && _lowerLeft == iconLowerLeft && Mathf.IsEqualApprox(_scale, scale) && ReferenceEquals(_replica, replica) && Visible)
+        if (_dirty == false && _appearance == appearance && _excludedSource == excludedSource && _lowerLeft == iconLowerLeft
+            && Mathf.IsEqualApprox(_scale, scale) && ReferenceEquals(_replica, replica) && Visible)
             return;
         _renderer = renderer;
         _textures = textures;
         _replica = replica;
         _appearance = appearance;
+        _excludedSource = excludedSource;
         _lowerLeft = iconLowerLeft;
         _scale = scale;
         _dirty = false;
-        ItemCount = renderer.Items(textures, replica, appearance).Length;
+        MaptextItem[] items = renderer.Items(textures, replica, appearance);
+        ItemCount = items.Length;
+        if (!excludedSource.IsNone)
+            foreach (MaptextItem item in items)
+                if (item.Source == excludedSource)
+                    ItemCount--;
         Visible = ItemCount > 0;
         QueueRedraw();
     }
@@ -211,7 +222,7 @@ public partial class MaptextNode : Control
     {
         _boxes.Begin(GetCanvasItem());
         if (_renderer != null && Visible)
-            _renderer.Draw(this, _textures, _replica, _appearance, _lowerLeft, _scale, _boxes);
+            _renderer.Draw(this, _textures, _replica, _appearance, _lowerLeft, _scale, _boxes, _excludedSource);
         _boxes.End();
     }
 

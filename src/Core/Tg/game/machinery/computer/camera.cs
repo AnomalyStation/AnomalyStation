@@ -111,6 +111,8 @@ public partial class obj_machinery_computer_security : obj_machinery_computer
             camera["name"] = active_camera.c_tag;
             camera["ref"] = REF(active_camera);
             camera["status"] = active_camera.camera_enabled;
+            // DEVIATION(DV1109): carry the map control's actual turfs alongside its camera, including an empty signal.
+            camera["feedCells"] = cam_screen?.FeedCells() ?? "";
             data["activeCamera"] = camera;
         }
         return data;
@@ -158,28 +160,22 @@ public partial class obj_machinery_computer_security : obj_machinery_computer
     public virtual void update_active_camera_screen()
     {
         // Show static if can't use the camera
-        if (!Dm.truthy(active_camera?.can_use()))
+        turf new_cam_turf = Dm.truthy(active_camera?.can_use()) ? get_turf(active_camera) : null;
+        if (new_cam_turf == null)
         {
+            last_camera_turf = null;
             cam_screen.show_camera_static();
             return;
         }
 
-        DmList visible_turfs = Dm.list();
-
-        // Get the camera's turf to correctly gather what's visible from its turf, in case it's located in a moving object (borgs / mechs)
-        turf new_cam_turf = get_turf(active_camera) as turf;
-
-        // If we're not forcing an update for some reason and the cameras are in the same location,
-        // we don't need to update anything.
-        // Most security cameras will end here as they're not moving.
-        if (last_camera_turf == new_cam_turf)
+        // DEVIATION(DV1109): only reuse a populated screen for the same camera, turf and optics.
+        bool xray = Dm.truthy(active_camera.isXRay(ignore_malf_upgrades: TRUE));
+        var source = (active_camera.dm_id, active_camera.view_range, xray);
+        if (last_camera_turf == new_cam_turf && cam_screen.FeedSource == source && cam_screen.vis_contents.Count > 0)
             return;
 
-        // Cameras that get here are moving, and are likely attached to some moving atom such as cyborgs.
-        last_camera_turf = new_cam_turf;
-
-        //Here we gather what's visible from the camera's POV based on its view_range and xray modifier if present
-        DmList visible_things = Dm.truthy(active_camera.isXRay(ignore_malf_upgrades: TRUE)) ? range(active_camera.view_range, new_cam_turf) : view(active_camera.view_range, new_cam_turf);
+        DmList visible_turfs = Dm.list();
+        DmList visible_things = xray ? range(active_camera.view_range, new_cam_turf) : view(active_camera.view_range, new_cam_turf);
 
         foreach (turf visible_turf in Dm.each<turf>(visible_things))
             visible_turfs.Add(visible_turf);
@@ -190,6 +186,8 @@ public partial class obj_machinery_computer_security : obj_machinery_computer
         float size_y = Dm.num(bbox[4]) - Dm.num(bbox[2]) + 1;
 
         cam_screen.show_camera(visible_turfs, size_x, size_y);
+        last_camera_turf = new_cam_turf;
+        cam_screen.FeedSource = source;
     }
 
     // tg: code/game/machinery/computer/camera.dm:148
@@ -217,6 +215,18 @@ public partial class obj_machinery_computer_security : obj_machinery_computer
 // tg: code/game/machinery/computer/camera.dm:164
 public partial class atom_movable_screen_map_view_camera : atom_movable_screen_map_view
 {
+    internal (long Id, float Range, bool XRay) FeedSource;
+
+    // DEVIATION(DV1109): the receiver has a whole map and a union of each eye's entities. Only this
+    // screen knows which tiles belong in this particular feed. Never infer them from a radius or box.
+    internal string FeedCells()
+    {
+        var cells = new System.Text.StringBuilder();
+        foreach (turf cell in Dm.each<turf>(vis_contents))
+            cells.Append((int)cell.x).Append(',').Append((int)cell.y).Append(',').Append((int)cell.z).Append(';');
+        return cells.ToString();
+    }
+
     private const int DEFAULT_MAP_SIZE = 15; // tg: camera.dm:1
 
     // tg: code/game/machinery/computer/camera.dm:168
@@ -253,6 +263,7 @@ public partial class atom_movable_screen_map_view_camera : atom_movable_screen_m
     // tg: code/game/machinery/computer/camera.dm:188
     public virtual void show_camera_static()
     {
+        FeedSource = default;
         vis_contents.Cut();
         cam_background.icon_state = "scanline2";
         cam_background.fill_rect(1, 1, DEFAULT_MAP_SIZE, DEFAULT_MAP_SIZE);

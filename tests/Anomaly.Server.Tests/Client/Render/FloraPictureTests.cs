@@ -1,4 +1,6 @@
+using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared.World;
 using Anomaly.Core.DmShim;
 using Anomaly.Protocol;
 
@@ -12,6 +14,47 @@ namespace Anomaly.Server.Tests.Client.Render;
 /// </summary>
 public class FloraPictureTests
 {
+    [RealIconsFact]
+    public void PottedPlantFoliageIsPickableAtTileScaleAboveItsSupport()
+    {
+        const string path = "/obj/item/kirbyplants/organic/applebush";
+        var tables = new TestTables();
+        var compositor = new AppearanceCompositor(RealIcons.NewLibrary());
+        TableRef appearance = tables.Add("icons/obj/fluff/flora/plants.dmi", "applebush");
+        Assert.True(compositor.TryCompose(tables, appearance, ByondDir.South, 0, out ComposedRaster raster));
+        var plant = new PlanEntity(1, path, 3, 3, 1, 2, appearance, 0, 0, LightState.None, "applebush");
+        Assert.True(ChunkPlanner.TryPlace(plant, (x, y, z) => false, out Placed placed));
+        Assert.Equal(PlacedKind.Resting, placed.Kind);
+        Assert.Equal(0f, placed.Height);
+
+        Raster image = raster.Image;
+        AtlasBuilder.TrimBounds(image, out int left, out int top, out int width, out int height);
+        int padding = image.Height - (top + height);
+        SpriteRect full = SpriteRect.Of(image.Width, image.Height, raster.OriginX, raster.OriginY).AsItem(1, padding);
+        SpriteRect moved = AtlasBuilder.PictureRect(raster, false, PropKinds.ItemPictureScale(path), null, out int trim, restAtTileScale: PropKinds.IsPottedPlant(path));
+        Assert.Equal(padding, trim);
+        Assert.Equal(full, moved);
+        int pixel = Enumerable.Range(left, width).First(x => image.Pixels[4 * (top * image.Width + x) + 3] >= 128);
+        double east = 5 + full.Left + (pixel + 0.5) * full.PixelSize;
+        foreach (double support in new[] { 0d, WorldGeometry.TableTop })
+        {
+            var ray = new PickRay(east, 3, support + full.Top - (top + 0.5) * full.PixelSize, 1, 0, 1, 0, 4);
+            PickShape shape = PickShape.StandingPicture(1, PickSurface.StaticProp, 3, 3, 1, 5, 5, support, full, image, raster.OriginX, raster.OriginY);
+            Assert.True(shape.TryHit(ray, 4, out _, out _, out _, out _, out _, out _));
+            shape.Rect = full.Times(0.5);
+            Assert.False(shape.TryHit(ray, 4, out _, out _, out _, out _, out _, out _));
+        }
+        const float lift = 0.25f;
+        double shelf = WorldGeometry.TableTop;
+        var liftedRay = new PickRay(east, 3, shelf + lift + full.Top - (top + 0.5) * full.PixelSize, 1, 0, 1, 0, 4);
+        PickShape lifted = PickShape.ShelfPicture(placed, 5, 5, shelf, new WorldLook(Y: lift), full, raster);
+        Assert.True(lifted.OnTop);
+        Assert.False(lifted.FacesEye);
+        Assert.True(lifted.TryHit(liftedRay, 4, out _, out _, out _, out _, out _, out _));
+        PickShape stock = PickShape.ShelfPicture(placed, 5, 5, shelf, default, full, raster);
+        Assert.False(stock.TryHit(liftedRay, 4, out _, out _, out _, out _, out _, out _));
+    }
+
     private static IEnumerable<string> Numbered(string prefix, int from, int to, string suffix = "")
         => Enumerable.Range(from, to - from + 1).Select(i => prefix + i.ToString(System.Globalization.CultureInfo.InvariantCulture) + suffix);
 

@@ -50,6 +50,14 @@ occlusion_culling/use_occlusion_culling=true
 
 [shader_globals]
 
+anomaly_ai_coverage={
+"type": "sampler2D",
+"value": ""
+}
+anomaly_ai_map={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
 anomaly_light_grid={
 "type": "sampler2D",
 "value": ""

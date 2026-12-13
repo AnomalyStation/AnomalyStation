@@ -13,8 +13,8 @@ namespace Anomaly.Core.Tg;
 // up to hide behind (tactical), beautiful (beauty 500), with their pickup and drop sounds; a random plant picks its look at init, a
 // plastic one among the four plastic looks; someone with the bonsai skill trims a plant with a sharp item into the next look; a dead
 // plant shows its withered state until a seed is planted in it; Potty's light toggles with its action; the neglected fern is
-// swabbable. The organic and synthetic plants (organic_plants.dm,
-// synthetic_plants.dm) are var-only. The var blocks are generated (D111).
+// swabbable. Each plant also holds one small item (DV1087). A player on SS14 faithful can retrieve it with a left click (DV1088).
+// The organic and synthetic plants (organic_plants.dm, synthetic_plants.dm) are var-only. The var blocks are generated (D111).
 
 // tg: code/game/objects/items/kirby_plants/kirbyplants.dm:1
 public partial class obj_item_kirbyplants : obj_item
@@ -29,10 +29,31 @@ public partial class obj_item_kirbyplants : obj_item
         Waiting.NoSleep(AddComponent(typeof(datum_component_tactical)));
         Waiting.NoSleep(AddComponent(typeof(datum_component_two_handed), Dm.named("require_twohands", TRUE), Dm.named("force_unwielded", 10), Dm.named("force_wielded", 10)));
         Waiting.NoSleep(AddElement(typeof(datum_element_beauty), 500));
+        // DEVIATION(DV1087): a potted plant can hide one small item.
+        Waiting.NoSleep(create_storage(max_slots: 1, max_specific_storage: WEIGHT_CLASS_SMALL, max_total_storage: WEIGHT_CLASS_SMALL));
         if (icon_state != Dm.str(base_icon_state) && icon_state != "plant-25") //mapedit support
             base_icon_state = icon_state;
         update_appearance();
         return dot;
+    }
+
+    // DEVIATION(DV1088): only an empty-hand left click on SS14 faithful draws the hidden item.
+    // The Pick up verb also reaches attack_hand, without a mouse button.
+    public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
+    {
+        if (ClientSeam.Ss14Faithful(user) && loc != user && Dm.truthy(LAZYACCESS(modifiers, LEFT_CLICK))
+            && user.get_active_held_item() == null && Dm.locate<obj_item>(this) is { } hidden
+            && Dm.truthy(await atom_storage.remove_single(user, hidden)))
+        {
+            Waiting.Detach(atom_storage.put_in_hands_async(user, hidden));
+            // remove_single without a destination is silent. Use the same rustle as attempt_remove.
+            object rustle = Dm.truthy(atom_storage.remove_rustle_sound) ? atom_storage.remove_rustle_sound : atom_storage.rustle_sound;
+            if (Dm.truthy(atom_storage.do_rustle) && Dm.truthy(rustle))
+                playsound(this, rustle, 50, TRUE, -5);
+            to_chat(user, span_notice(I18n.T("You draw [] from [].", hidden, this)));
+            return TRUE;
+        }
+        return await base.attack_hand(user, modifiers, __extra);
     }
 
     // tg: code/game/objects/items/kirby_plants/kirbyplants.dm:34
@@ -80,6 +101,8 @@ public partial class obj_item_kirbyplants : obj_item
                 return ITEM_INTERACT_BLOCKING;
             to_chat(user, span_notice(I18n.T("You finish trimming [].", this)));
             change_visual();
+            // DEVIATION(DV1087): finishing a trim must leave the tool in hand.
+            return ITEM_INTERACT_SUCCESS;
         }
 
         if (Dm.truthy(dead) && tool is obj_item_seeds)
@@ -90,6 +113,8 @@ public partial class obj_item_kirbyplants : obj_item
             qdel(tool);
             dead = FALSE;
             update_appearance();
+            // DEVIATION(DV1087): stop before storage tries to take the consumed seed.
+            return ITEM_INTERACT_SUCCESS;
         }
 
         return NONE;

@@ -9,10 +9,15 @@ instance uniform float turn = 0.0; // radians: each flash's rays at their own an
 
 varying vec2 v_p;
 
+#include "res://shaders/ai_coverage.gdshaderinc"
+
 void vertex() {
 	v_p = VERTEX.xy * 2.0; // -1 .. 1
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0] * length(MODEL_MATRIX[0].xyz), INV_VIEW_MATRIX[1] * length(MODEL_MATRIX[1].xyz),
 		INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
+	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 void fragment() {

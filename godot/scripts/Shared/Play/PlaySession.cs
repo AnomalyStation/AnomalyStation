@@ -311,18 +311,11 @@ public sealed class PlaySession
     /// <summary>
     /// M4a (interaction.md 2): a click on <paramref name="target"/> (an entity, a turf by its cell or a screen entry) with tg's pixel inside the clicked icon.
     /// Version 34: <paramref name="aim"/> is the camera's ray (<see cref="AimOf"/>) of a click on the world, so a shot flies along the crosshair (DV94).
-    /// False, and nothing sent, when there is no target or no button. Package 3 (ui-overhaul.md section 10): a belt cell of the bar
-    /// (<see cref="LiveHud.BeltCellOf"/>) is ours, not a tg entry: a plain left click on it is that cell's <see cref="HotbarPress"/>, as its key
-    /// is, and no click goes out (false).
+    /// False, and nothing sent, for local HUD targets (including stale belt cells), missing targets or missing buttons.
     /// </summary>
     public bool Click(in ClickTarget target, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null)
     {
-        if (LiveHud.BeltCellOf(target) is int cell and > 0)
-        {
-            if (button == ClickButton.Left && modifiers == ClickModifiers.None)
-                HotbarPress(cell);
-            return false;
-        }
+        SyncToolClickFallback();
         if (!target.IsSet || button == ClickButton.None || LiveHud.IsOurs(target)) // slice 4A: any other of ours (the own sprite) is never sent
             return false;
         Send(MakeTargeted(ActionKind.Click, target, button, modifiers, aim));
@@ -466,6 +459,7 @@ public sealed class PlaySession
     {
         if (code == KeybindingCode.None || code > KeybindingCode.Last)
             return;
+        SyncToolClickFallback();
         if (up)
             _heldKeybindings.Remove(code);
         else if (HasRelease(code))
@@ -536,12 +530,33 @@ public sealed class PlaySession
         });
     }
 
+    // DV1083–1085, DV1091: send the SS14 faithful switch before the first click, interact, key or verb after a preset change.
+    private bool _toolClickFallbackSent;
+
+    private void SyncToolClickFallback()
+    {
+        if (_feed.Phase != FeedPhase.Playing || Options.ToolClickFallback == _toolClickFallbackSent)
+            return;
+        _toolClickFallbackSent = Options.ToolClickFallback;
+        RunVerb(Options.ToolClickFallback ? PlayOptions.ToolClickFallbackOnVerb : PlayOptions.ToolClickFallbackOffVerb);
+    }
+
     /// <summary>Protocol version 78: run the command verb <paramref name="path"/> of the own mob (a <see cref="VerbEntry.Path"/> the server listed).</summary>
     public void RunVerb(string path)
     {
-        if (!string.IsNullOrEmpty(path))
-            Send(Make(ActionKind.Verb, text: path));
+        if (string.IsNullOrEmpty(path) || _feed.Phase != FeedPhase.Playing)
+            return;
+        if (path is not (PlayOptions.ToolClickFallbackOnVerb or PlayOptions.ToolClickFallbackOffVerb))
+            SyncToolClickFallback();
+        if (path == PlayOptions.UseHeldVerb && Options.UseHeldEquips != _useHeldEquipsSent) // DV1086: send a changed equip rule before the use.
+        {
+            _useHeldEquipsSent = Options.UseHeldEquips;
+            Send(Make(ActionKind.Verb, text: _useHeldEquipsSent ? PlayOptions.UseHeldEquipsOnVerb : PlayOptions.UseHeldEquipsOffVerb));
+        }
+        Send(Make(ActionKind.Verb, text: path));
     }
+
+    private bool _useHeldEquipsSent;
 
     /// <summary>Protocol version 78 (DV387): the player closed the popup window <paramref name="name"/> (tg's on-close command).</summary>
     public void ClosePopup(string name)
@@ -811,20 +826,11 @@ public sealed class PlaySession
     /// <summary>Version 16: tgui window closes sent.</summary>
     public int UiClosesSent { get; private set; }
 
-    /// <summary>Version 100 also (DV693): the own hotbar as the server last sent it (the cells, the held names, the last refused press).</summary>
+    /// <summary>DV693: names of the held items and the human HUD flag.</summary>
     public HotbarModel Hotbar { get; } = new();
 
-    /// <summary>
-    /// Version 100 also (DV693, ui-overhaul.md section 10): a press of hotbar cell <paramref name="cell"/> (1 to 10), sent as it is; the server decides
-    /// what it does (nothing is predicted). False, and nothing sent, for a cell out of range or with the slot keys' server (version 106).
-    /// </summary>
-    public bool HotbarPress(int cell)
-    {
-        if (cell is < 1 or > HotbarMessage.CellCount || Hotbar.SlotKeys)
-            return false; // version 106: a server running the slot keys has no cells to press
-        Send(new ActionMessage(Prediction.NewestSeq, ActionKind.HotbarPress, 0, ClickButton.None, ClickModifiers.None, null) { HotbarCell = cell });
-        return true;
-    }
+    /// <summary>DEVIATION(DV693): stale callers cannot send a direct cell press, even after a legacy feed update.</summary>
+    public bool HotbarPress(int cell) => false;
 
     /// <summary>Version 100 also (DV696): the own carried storages as the server last sent them (their items, the last refused move).</summary>
     public StoragesModel Storages { get; } = new();
@@ -865,6 +871,7 @@ public sealed class PlaySession
     {
         if (!target.IsSet || target.Kind is not (TargetKind.Entity or TargetKind.Turf))
             return false;
+        SyncToolClickFallback();
         Send(MakeTargeted(ActionKind.Interact, target, ClickButton.None, ClickModifiers.None));
         return true;
     }

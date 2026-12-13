@@ -48,7 +48,7 @@ public partial class PhotoCamera : Node
             Fov = fov,
             Near = eye.Near,
             Far = eye.Far,
-            CullMask = eye.CullMask,
+            CullMask = eye.CullMask & ~TargetFocus.Layer,
             Environment = eye.Environment,
             Attributes = eye.Attributes,
             Position = at,

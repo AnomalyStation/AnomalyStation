@@ -7,8 +7,7 @@ namespace Anomaly.Client.Hud;
 
 /// <summary>
 /// The live HUD's own boxes (ui-overhaul.md section 6, wireframes Mockup 1): slice C's two hand boxes with the held items' pictures, the active
-/// one larger, the swap-hands key on the inactive one, a red border on a cuffed or missing hand; the belt hotbar's ten cells between them or tg's six
-/// bottom-bar slots round them
+/// one larger, the swap-hands key on the inactive one, a red border on a cuffed or missing hand, and tg's six equipment slots
 /// (ui-overhaul.md section 10); section 16: the boxes and cells drawn with tg's own slot pictures of the player's HUD style; slice D's alert chips by
 /// the vitals and the held-item hint strip over the hands; slice 4A's character panel under Tab (its cells and the own sprite). It only draws: <see cref="HudLayer"/> places it first in its root, so tg's pictures (the
 /// alerts in their chips) stand over it and it hides with the interface, and reports the hand boxes' rectangles to the HUD pick under their
@@ -36,12 +35,13 @@ public partial class LiveHudView : Control
         public bool HintShown; // slice D: the held-item hint strip over the row
         public HudRect Hint;
         public float HintShare, HintUnit;
+        public (int Key, int Verb) HintFonts;
         public List<PromptLine> HintLines = new();
         public float HintAlpha = 1f; // DV760: the options' hint opacity
         public bool HintTextOnly; // DV760: no fill, no chips
         public readonly List<Picture> HintPictures = new();
         public string HintName; // package 3: the held item's name at the strip's head, cut to fit (null: none)
-        public readonly CellScene[] Cells = Enumerable.Range(0, HotbarMessage.CellCount).Select(_ => new CellScene()).ToArray(); // ui-overhaul.md section 10: the bar's ten belt hotbar cells or six slots (the rest empty)
+        public readonly CellScene[] Cells = Enumerable.Range(0, LiveHud.BarCells).Select(_ => new CellScene()).ToArray();
     }
 
     /// <summary>
@@ -57,6 +57,8 @@ public partial class LiveHudView : Control
 
     /// <summary>Slice C: the hands; slice D: the hint strip.</summary>
     public HandsScene Hands { get; } = new();
+
+    public int LabelPercent { get; set; } = 100;
 
     /// <summary>DV789: tg's inventory button at the bottom left, the worn tab (null: not shown).</summary>
     public Picture? WornTab { get; set; }
@@ -131,7 +133,17 @@ public partial class LiveHudView : Control
 
     private static Rect2 R(HudRect r) => new(r.Left, r.Top, r.Width, r.Height);
 
-    private static int FontPx(float referencePixels, float u) => Math.Max(1, (int)Math.Round(referencePixels * u));
+    // Preserve the original font at 100. Larger headings can use the spare room in their
+    // existing rectangles, without moving buttons or changing the module layout.
+    internal static int HeadingFont(Font font, float pixels, int percent, float height, string title = null, float width = 0f)
+    {
+        int size = UiTokens.HudLabelFont(pixels, percent);
+        int original = UiTokens.HudLabelFont(pixels, 100);
+        while (size > original && (font.GetHeight(size) > height ||
+            title != null && font.GetStringSize(title, HorizontalAlignment.Left, -1, size).X > width))
+            size--;
+        return size;
+    }
 
     private DockedLayout _dock;
 
@@ -158,7 +170,7 @@ public partial class LiveHudView : Control
 
     public override void _Draw()
     {
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.BodyFont;
         if (_dock != null)
         {
             Color back = ChatLines.Rgba(HudChrome.DockBack), edge = ChatLines.Rgba(HudChrome.DockEdge);
@@ -167,19 +179,23 @@ public partial class LiveHudView : Control
             DrawRect(new Rect2(_dock.Bar.Left < _dock.World.Left ? _dock.Bar.Right - 2f : _dock.Bar.Left, 0f, 2f, _dock.Bar.Height), edge);
             // DV784: each section's frame and its heading on a tab over the frame's top left
             Color ink = ChatLines.Rgba(HudChrome.StorageText);
-            int line = Math.Max(1, (int)Math.Round(DockUnit)), size = HudFrame.StripFont(DockUnit);
+            int line = Math.Max(1, (int)Math.Round(DockUnit));
             float inset = MathF.Round(HudFrame.SectionPad * DockUnit);
             // a section's heading: a box round its title at the heading's left; DV790: a pane tab fills its own place, its title centred
             void Tab(HudRect heading, string title, bool showing, bool fill)
             {
                 title = Anomaly.Core.DmShim.I18n.T(title);
+                int size = HeadingFont(font, HudFrame.StripFont(DockUnit), LabelPercent, heading.Height, title, heading.Width - 2 * inset);
                 float textWidth = font.GetStringSize(title, HorizontalAlignment.Left, -1, size).X;
                 var box = new Rect2(heading.Left, heading.Top, fill ? heading.Width : textWidth + 2 * inset, heading.Height + line);
                 if (showing) // DV790: the tab the pane shows, filled in the edge's colour
                     DrawRect(box, edge with { A = edge.A * 0.35f });
                 DrawRect(box, edge, false, line);
                 float x = fill ? MathF.Round(heading.Left + (heading.Width - textWidth) / 2f) : heading.Left + inset;
-                DrawString(font, new Vector2(x, heading.Bottom - (heading.Height - font.GetAscent(size)) / 2f), title, HorizontalAlignment.Left, -1, size, ink);
+                float baseline = heading.Bottom - (heading.Height - font.GetAscent(size)) / 2f;
+                if (size > HudFrame.StripFont(DockUnit))
+                    baseline -= font.GetDescent(size) / 2f;
+                DrawString(font, new Vector2(x, baseline), title, HorizontalAlignment.Left, -1, size, ink);
             }
             foreach (DockSection s in DockSections)
             {
@@ -223,7 +239,7 @@ public partial class LiveHudView : Control
             DrawStyleBox(_panelBackStyle, R(_panelBack));
         }
         foreach (CellScene cell in _panelCells)
-            DrawCell(font, cell, _panelUnit);
+            DrawCell(font, cell, cell.Rect.Width / UiTokens.HotbarSlot);
         if (_sprite != null)
             DrawTextureRectRegion(_sprite, _spriteAt, _spriteFrom);
     }
@@ -233,23 +249,23 @@ public partial class LiveHudView : Control
     private void DrawHands(Font font)
     {
         HandsScene h = Hands;
-        float k = h.Layout.Unit;
         if (h.HasLeft)
-            DrawHand(h.Layout.Left, h.LeftMarked, h.LeftArt, h.Left, h.LeftOverlays, k, h.LeftRim);
+            DrawHand(h.Layout.Left, h.LeftMarked, h.LeftArt, h.Left, h.LeftOverlays, h.Layout.LeftUnit, h.LeftRim);
         if (h.HasRight)
-            DrawHand(h.Layout.Right, h.RightMarked, h.RightArt, h.Right, h.RightOverlays, k, h.RightRim);
+            DrawHand(h.Layout.Right, h.RightMarked, h.RightArt, h.Right, h.RightOverlays, h.Layout.RightUnit, h.RightRim);
         if (h.Swap != null && (h.LeftActive ? h.HasRight : h.HasLeft))
         {
-            int capSize = FontPx(UiTokens.SwapCapFont, k);
+            float k = h.LeftActive ? h.Layout.RightUnit : h.Layout.LeftUnit;
+            int capSize = UiTokens.HudLabelFont(UiTokens.SwapCapFont * k, LabelPercent);
             float capWidth = font.GetStringSize(h.Swap, HorizontalAlignment.Left, -1, capSize).X + 2 * UiTokens.SwapCapInset * k;
             HudRect cap = LiveHud.SwapCap(h.Layout, h.LeftActive, h.RightActive, capWidth);
             if (cap.Width > 0f) // over the corner of the item's picture
-                DrawCap(this, font, cap, h.Swap, capSize, k, 1f);
+                DrawCap(this, font, cap, h.Swap, capSize, k, 1f, h.LeftActive ? h.Layout.Right : h.Layout.Left, LabelPercent);
         }
         foreach (CellScene cell in h.Cells)
         {
-            if (cell.Rect.Width > 0f) // the slot keys' bar leaves the last four empty
-                DrawCell(font, cell, k);
+            if (cell.Rect.Width > 0f)
+                DrawCell(font, cell, cell.Rect.Width / UiTokens.HotbarSlot);
         }
         if (!h.HintShown)
             return;
@@ -266,9 +282,11 @@ public partial class LiveHudView : Control
         }
         foreach (Picture p in h.HintPictures)
             DrawTextureRect(p.Texture, p.Rect, false, new Color(1f, 1f, 1f, a));
-        int hintCap = FontPx(UiTokens.ChipFont, t), verbSize = FontPx(UiTokens.PromptFont, t);
+        (int hintCap, int verbSize) = h.HintFonts;
         float x = LiveHud.HintPictureSquare(h.Hint, h.HintUnit, h.HintShare).Right;
         float chipHeight = Math.Min(h.Hint.Height, UiTokens.ChipHeight * t);
+        if (LabelPercent > 100)
+            chipHeight = Math.Min(h.Hint.Height, Math.Max(chipHeight, font.GetHeight(hintCap)));
         float baseline = h.Hint.Top + (h.Hint.Height + font.GetAscent(verbSize) - font.GetDescent(verbSize)) / 2f;
         if (!string.IsNullOrEmpty(h.HintName)) // package 3: the held item's name leads the line
         {
@@ -298,12 +316,12 @@ public partial class LiveHudView : Control
     // empty cell); the whole cell at its look's opacity.
     private void DrawCell(Font font, CellScene cell, float k)
     {
-        if (cell.Rect.Width > 0f) // DV791: a condensed row leaves the belt's cells out
-            DrawCellOn(this, font, cell, k, _frameStyle);
+        if (cell.Rect.Width > 0f)
+            DrawCellOn(this, font, cell, k, _frameStyle, LabelPercent);
     }
 
     // the same on any canvas (slice 4B-2: the storage panels' clipped view; ui-overhaul.md section 10: the slot keys' strip), with its own frame style
-    public static void DrawCellOn(CanvasItem canvas, Font font, CellScene cell, float k, StyleBoxFlat frame)
+    public static void DrawCellOn(CanvasItem canvas, Font font, CellScene cell, float k, StyleBoxFlat frame, int labelPercent = 100)
     {
         HotbarCellLook look = cell.Look;
         var whole = new Color(1f, 1f, 1f, look.Alpha);
@@ -318,20 +336,27 @@ public partial class LiveHudView : Control
             FrameOn(canvas, frame, cell.Rect, look.Rim, look.Alpha, Math.Max(1, (int)Math.Round(k)), k);
         if (look.Cap == null)
             return;
-        int capSize = FontPx(UiTokens.SwapCapFont, k);
-        HudRect cap = LiveHud.CellCap(cell.Rect, k, font.GetStringSize(look.Cap, HorizontalAlignment.Left, -1, capSize).X + 2 * UiTokens.SwapCapInset * k);
+        DrawCellCap(canvas, font, cell.Rect, look.Cap, k, look.Alpha * look.CapAlpha, labelPercent);
+    }
+
+    public static void DrawCellCap(CanvasItem canvas, Font font, HudRect cell, string label, float k, float alpha, int labelPercent)
+    {
+        int capSize = UiTokens.HudLabelFont(UiTokens.SwapCapFont * k, labelPercent);
+        HudRect cap = LiveHud.CellCap(cell, k, font.GetStringSize(label, HorizontalAlignment.Left, -1, capSize).X + 2 * UiTokens.SwapCapInset * k);
         if (cap.Width > 0f)
-            DrawCap(canvas, font, cap, look.Cap, capSize, k, look.Alpha * look.CapAlpha);
+            DrawCap(canvas, font, cap, label, capSize, k, alpha, cell, labelPercent);
     }
 
     /// <summary>
     /// A key cap (a cell's, the swap-hands cap, an action button's) in <paramref name="cap"/>: its label at <paramref name="size"/>, or smaller
     /// and then cut where it does not fit the cap's inner width (<see cref="LiveHud.CapLabel"/>), never past the cap.
     /// </summary>
-    public static void DrawCap(CanvasItem canvas, Font font, HudRect cap, string label, int size, float k, float alpha)
+    private static void DrawCap(CanvasItem canvas, Font font, HudRect cap, string label, int size, float k, float alpha, HudRect cell, int labelPercent)
     {
         (string text, int fitted) = LiveHud.CapLabel(label, cap.Width - 2 * UiTokens.SwapCapInset * k, size,
             (t, s) => font.GetStringSize(t, HorizontalAlignment.Left, -1, s).X);
+        if (labelPercent > 100)
+            cap = UiTokens.FitLabelCap(cap, cell, font.GetHeight(fitted));
         ChatLines.DrawChip(canvas, font, R(cap), text, fitted, k, alpha);
     }
 
@@ -339,27 +364,30 @@ public partial class LiveHudView : Control
     public sealed partial class KeyCap : Control
     {
         private HudRect _cap;
+        private HudRect _button;
+        private int _labelPercent, _size;
         private string _label;
         private float _unit;
 
         public KeyCap() => MouseFilter = MouseFilterEnum.Ignore;
 
         /// <summary>The cap for <paramref name="label"/> in the button <paramref name="button"/> at <paramref name="unit"/> screen pixels per reference pixel; in its top right corner when <paramref name="right"/> (DV918, LiveHud.RightCap).</summary>
-        public void Set(HudRect button, string label, float unit, bool right = false)
+        public void Set(HudRect button, string label, float unit, int labelPercent, bool right = false)
         {
-            int size = FontPx(UiTokens.SwapCapFont, unit);
-            float width = ThemeDB.FallbackFont.GetStringSize(label, HorizontalAlignment.Left, -1, size).X + 2 * UiTokens.SwapCapInset * unit;
+            int size = UiTokens.HudLabelFont(UiTokens.SwapCapFont * unit, labelPercent);
+            float width = MenuStyle.BodyFont.GetStringSize(label, HorizontalAlignment.Left, -1, size).X + 2 * UiTokens.SwapCapInset * unit;
             HudRect cap = right ? LiveHud.RightCap(button, unit, width) : LiveHud.CellCap(button, unit, width);
-            if (cap == _cap && label == _label && unit == _unit)
+            if (cap == _cap && label == _label && unit == _unit && button == _button && labelPercent == _labelPercent)
                 return;
             (_cap, _label, _unit) = (cap, label, unit);
+            (_button, _labelPercent, _size) = (button, labelPercent, size);
             QueueRedraw();
         }
 
         public override void _Draw()
         {
             if (_label != null && _cap.Width > 0f)
-                DrawCap(this, ThemeDB.FallbackFont, _cap, _label, FontPx(UiTokens.SwapCapFont, _unit), _unit, 1f);
+                DrawCap(this, MenuStyle.BodyFont, _cap, _label, _size, _unit, 1f, _button, _labelPercent);
         }
     }
 
@@ -410,6 +438,7 @@ public partial class LiveHudView : Control
     /// </summary>
     public sealed partial class ColumnView : Control
     {
+        private int _labelPercent = 100;
         private readonly StyleBoxFlat _back = new(), _frame = new() { DrawCenter = false };
         private readonly List<PanelScene> _panels = new();
         private float _unit;
@@ -426,7 +455,7 @@ public partial class LiveHudView : Control
         /// <paramref name="unit"/> screen pixels per reference pixel; none hides the view. Slice 4C-2: a panel with an empty backing is drawn without
         /// one, and one with no title without its header's text.
         /// </summary>
-        public void Show(HudRect clip, List<PanelScene> panels, HudRect thumb, float unit)
+        public void Show(HudRect clip, List<PanelScene> panels, HudRect thumb, float unit, int labelPercent = 100)
         {
             bool shown = panels.Count > 0 && clip.Width > 0f && clip.Height > 0f;
             if (!shown && _panels.Count == 0)
@@ -435,7 +464,7 @@ public partial class LiveHudView : Control
                 return;
             }
             Visible = shown;
-            (_thumb, _unit) = (thumb, unit);
+            (_thumb, _unit, _labelPercent) = (thumb, unit, labelPercent);
             _panels.Clear();
             if (shown)
                 _panels.AddRange(panels);
@@ -447,9 +476,8 @@ public partial class LiveHudView : Control
         public override void _Draw()
         {
             DrawSetTransform(-Position); // drawn in the screen's pixels, cut at this view's rectangle
-            Font font = ThemeDB.FallbackFont;
+            Font font = MenuStyle.BodyFont;
             float k = _unit;
-            int size = FontPx(UiTokens.StorageHeaderFont, k);
             _back.BgColor = ChatLines.Rgba(HudChrome.StorageBack);
             _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * k)));
             foreach (PanelScene p in _panels)
@@ -459,21 +487,23 @@ public partial class LiveHudView : Control
                 HudRect header = p.Rects.Header;
                 if (p.Header is Picture picture)
                     DrawTextureRect(picture.Texture, picture.Rect, false);
+                float left = p.Rects.Picture.Width > 0f ? p.Rects.Picture.Right + MathF.Round(UiTokens.StoragePanelPad * k) : header.Left;
+                int size = HeadingFont(font, UiTokens.StorageHeaderFont * k, _labelPercent, header.Height, p.Room, header.Right - left);
                 float baseline = header.Top + (header.Height + font.GetAscent(size) - font.GetDescent(size)) / 2f;
                 float room = p.Room == null ? 0f : font.GetStringSize(p.Room, HorizontalAlignment.Left, -1, size).X;
                 if (p.Room != null)
                     DrawString(font, new Vector2(header.Right - room, baseline), p.Room, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(HudChrome.StorageText));
-                float left = p.Rects.Picture.Width > 0f ? p.Rects.Picture.Right + MathF.Round(UiTokens.StoragePanelPad * k) : header.Left;
                 float width = header.Right - room - MathF.Round(UiTokens.StoragePanelPad * 2 * k) - left;
                 string title = p.Title == null ? null : LiveHud.HintName(p.Title, width, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, size).X);
                 if (!string.IsNullOrEmpty(title) && width > 0f)
                     DrawString(font, new Vector2(left, baseline), title, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(HudChrome.StorageText));
                 foreach (CellScene cell in p.Cells)
-                    DrawCellOn(this, font, cell, k, _frame);
+                    DrawCellOn(this, font, cell, k, _frame, _labelPercent);
                 // ui-overhaul.md 18: the Nearby panel's footer, a line under its rows and the name of the item the pointer is over
                 HudRect footer = p.FooterRect;
                 if (footer.Width > 0f)
                 {
+                    size = HeadingFont(font, UiTokens.StorageHeaderFont * k, _labelPercent, footer.Height);
                     DrawRect(new Rect2(footer.Left, footer.Top - MathF.Ceiling(UiTokens.StoragePanelPad * k / 2f), footer.Width, Math.Max(1f, MathF.Round(k))), ChatLines.Rgba(HudChrome.StorageLine));
                     string name = p.Footer == null ? null : LiveHud.HintName(p.Footer, footer.Width, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, size).X);
                     if (!string.IsNullOrEmpty(name))
@@ -528,6 +558,7 @@ public partial class LiveHudView : Control
     /// <summary>Slice 4D-1: the strip panel this frame: its backing, the title and the X, the target's sprite and the slots.</summary>
     public sealed class StripScene
     {
+        public int LabelPercent = 100;
         public HudRect Panel, Title, Close;
         public string TitleText;
         public float Unit;
@@ -578,12 +609,12 @@ public partial class LiveHudView : Control
                 return;
             DrawSetTransform(-Position); // drawn in the screen's pixels, cut at this view's rectangle
             StripScene s = _scene;
-            Font font = ThemeDB.FallbackFont;
+            Font font = MenuStyle.BodyFont;
             float k = s.Unit;
             _back.BgColor = ChatLines.Rgba(HudChrome.CharacterBack); // opaque, so the target stands out from the room
             _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * k)));
             DrawStyleBox(_back, R(s.Panel));
-            int size = FontPx(UiTokens.StorageHeaderFont, k);
+            int size = HeadingFont(font, UiTokens.StorageHeaderFont * k, s.LabelPercent, s.Title.Height);
             float baseline = s.Title.Top + (s.Title.Height + font.GetAscent(size) - font.GetDescent(size)) / 2f;
             float width = (s.Close.Width > 0f ? s.Close.Left - MathF.Round(UiTokens.StoragePanelPad * k) : s.Title.Right) - s.Title.Left;
             string title = LiveHud.HintName(s.TitleText, width, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, size).X);
@@ -602,7 +633,7 @@ public partial class LiveHudView : Control
             double seconds = Time.GetTicksMsec() / 1000.0;
             foreach (StripCellScene c in s.Cells)
             {
-                DrawCellOn(this, font, c.Cell, k, _frame);
+                DrawCellOn(this, font, c.Cell, k, _frame, s.LabelPercent);
                 HudRect r = c.Cell.Rect;
                 string mark = c.Mark switch
                 {

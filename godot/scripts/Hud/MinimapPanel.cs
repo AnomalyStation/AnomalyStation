@@ -9,19 +9,17 @@ namespace Anomaly.Client.Hud;
 /// north up and centred on the own mob, with an arrow of the view's heading; the departments' codes on their areas and the area's name
 /// under the cursor (tg's hover text); with the dev trackers (the dev menu's View tab) a dot per living mob of the level and its name under
 /// the cursor. In cursor mode the left button drags the map to look around (the view comes back to the mob once it moves, MinimapView),
-/// its edge moves the panel anywhere, and the wheel zooms; it has no title bar and no close button (Settings > View turns it off and sizes
-/// it; it keeps its share of the screen at every resolution). It redraws only when the mob moves or turns, the map is dragged or the zoom
-/// changes: one textured rectangle, a few labels and the arrow.
+/// its edge moves the floating panel and the wheel zooms. Settings > HUD controls visibility and Settings > Sizes adjusts map and text sizes.
 /// </summary>
 public partial class MinimapPanel : Control
 {
-    // the area codes' and the hover text's sizes, scaled by Settings > Interface > Minimap text size
+    // the area codes' and the hover text's sizes, scaled by Settings > Sizes > Minimap text size
     private int LabelFontSize => Math.Max(1, 9 * _options.MinimapTextPercent / 100);
     private int HoverFontSize => Math.Max(1, 11 * _options.MinimapTextPercent / 100);
     private const float EdgeBand = 10f; // the frame that moves the panel, in its own pixels
 
     /// <summary>The side in pixels at 100 per cent on a 1080-line screen.</summary>
-    public const float Side = 200;
+    public const float Side = MinimapLayout.BaseSide;
     private static readonly Color Background = new(0.05f, 0.06f, 0.08f, 0.8f);
     private static readonly Color Border = new(0.35f, 0.4f, 0.5f, 0.9f);
     private static readonly Color Edge = new(0.35f, 0.4f, 0.5f, 0.25f);
@@ -41,7 +39,7 @@ public partial class MinimapPanel : Control
     private PlayOptions _options;
     private Action _saved;
     private readonly Dictionary<int, (MinimapLayout Layout, ImageTexture Texture)> _levels = new();
-    private readonly Dictionary<(string Code, int Size), float> _labelWidths = new();
+    private readonly Dictionary<(string Code, int Size, UiTypeface Typeface), float> _labelWidths = new();
     private (MinimapLayout Layout, ImageTexture Texture) _shown;
     private Vector2 _mob; // the own mob, world tiles
     private Vector2 _centre; // the view's centre of the last draw, world tiles
@@ -49,13 +47,25 @@ public partial class MinimapPanel : Control
     private Vector2? _panFrom; // the pointer of a drag of the map, while the left button is down
     private float _heading = float.NaN; // radians clockwise from north
     private Vector2? _hover;
+    private int _textPercent;
     private MinimapMobsMessage _mobs; // the dev trackers, or null
+
+    // Settings may reuse only the displayed deck. Keep tracker, hover, pan and feed access here.
+    internal readonly record struct Preview(MinimapLayout Layout, Texture2D Texture, Vector2 Player, float Heading);
+
+    internal Preview VisibleMap(int level)
+    {
+        if (!SettingsPreviewDeck.Available(_shown.Layout?.Map, level, _options.Minimap && IsVisibleInTree(), _mob.X, _mob.Y, _heading)
+            || _shown.Texture == null || !GodotObject.IsInstanceValid(_shown.Texture))
+            return default;
+        return new Preview(_shown.Layout, _shown.Texture, _mob, _heading);
+    }
 
     /// <summary>DV782: the place the docked layout gives the minimap (screen pixels; null: its own window place, which it keeps).</summary>
     public Rect2? Docked { get; set; }
 
-
-    private Vector2? _undocked;
+    private Vector2? _undockedShare;
+    private bool _drawFrame;
 
     public void Bind(PlayOptions options, WindowChrome chrome, Action saved)
     {
@@ -83,31 +93,47 @@ public partial class MinimapPanel : Control
     public void Follow(IWorldFeed feed, bool hasOwn, int z, float x, float y, float yaw, MinimapMobsMessage mobs)
     {
         (MinimapLayout Layout, ImageTexture Texture) level = default;
-        Visible = _options.Minimap && hasOwn && (Docked == null || Docked.Value.Size.X > 0f) && TryLevel(feed, z, out level);
+        Visible = _options.Minimap && hasOwn && (Docked == null || Docked.Value.Size.X > 0f && Docked.Value.Size.Y > 0f) && TryLevel(feed, z, out level);
         if (!Visible)
+        {
+            _hover = _panFrom = null;
             return;
-        // the size of Settings > View at 1080 lines, scaled so it keeps its share of the screen at every resolution (as the chat window)
-        Vector2 size = Vector2.One * (Side * _options.MinimapSizePercent / 100f), scale = Vector2.One * (GetViewportRect().Size.Y / 1080f);
+        }
+        Vector2 screen = GetViewportRect().Size;
+        var metrics = _options.HudMetricsAt(screen.X, screen.Y);
+        Vector2 before = Position;
+        HudRect? place = null;
         if (Docked is Rect2 dock)
         {
-            // DV782: exactly the docked layout's place, at the floating map's scale, so the size setting (the floating map's) changes nothing here;
-            // DV790: a place cut shorter than square (the tabbed pane on a short screen) shows the band of the map round the player, never squashed.
-            // It goes back to its own place when undocked
-            _undocked ??= Position;
-            (float width, float height) = HudFrame.DockedMapCanvas(new HudRect(dock.Position.X, dock.Position.Y, dock.Size.X, dock.Size.Y), scale.Y);
-            size = new Vector2(width, height);
+            // DV790: a short pane shows a band around the player without squashing the picture.
+            _undockedShare ??= Position / screen.Max(Vector2.One);
+            place = new HudRect(dock.Position.X, dock.Position.Y, dock.Size.X, dock.Size.Y);
             if (Position != dock.Position)
                 Position = dock.Position;
         }
-        else if (_undocked is Vector2 back)
-            (Position, _undocked) = (back, null);
-        if (Size != size)
+        else if (_undockedShare is Vector2 back)
+            (Position, _undockedShare) = (back * screen, null);
+        (float width, float height, float scale) = MinimapLayout.Canvas(metrics, _options.MinimapSizePercent, place);
+        var size = new Vector2(width, height);
+        if (place == null)
+            Position = Position.Clamp(Vector2.Zero, (screen - size * scale).Max(Vector2.Zero));
+        bool drawFrame = MinimapLayout.NeedsFrame(place, _options.Hud.Arrangement);
+        if (Size != size || Scale != Vector2.One * scale || Position != before || drawFrame != _drawFrame)
         {
-            Size = size; // over the window frame's own share of a resized screen: the scale does it
+            _drawFrame = drawFrame;
+            Size = size;
+            Scale = Vector2.One * scale;
+            if (_hover != null)
+                _hover = GetLocalMousePosition();
+            if (_panFrom != null)
+                _panFrom = GetLocalMousePosition();
             QueueRedraw();
         }
-        if (Scale != scale)
-            Scale = scale;
+        if (_textPercent != _options.MinimapTextPercent)
+        {
+            _textPercent = _options.MinimapTextPercent;
+            QueueRedraw();
+        }
         var mob = new Vector2(x, y);
         if (level.Layout == _shown.Layout && mobs == _mobs && mob.DistanceSquaredTo(_mob) < 1e-4f && Mathf.Abs(Mathf.AngleDifference(_heading, -yaw)) < 0.01f)
             return;
@@ -182,13 +208,16 @@ public partial class MinimapPanel : Control
             DrawArrow();
             DrawHover(layout, ppt);
         }
-        DrawRect(new Rect2(Vector2.Zero, Size), Themed(Edge, c => c.PanelBorder), false, EdgeBand); // the frame that moves the panel
-        DrawRect(new Rect2(Vector2.Zero, Size), Themed(Border, c => c.PanelBorder), false, 1f);
+        if (_drawFrame)
+        {
+            DrawRect(new Rect2(Vector2.Zero, Size), Themed(Edge, c => c.PanelBorder), false, EdgeBand);
+            DrawRect(new Rect2(Vector2.Zero, Size), Themed(Border, c => c.PanelBorder), false, 1f);
+        }
     }
 
     private void DrawLabels(MinimapLayout layout, float ppt)
     {
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.BodyFont;
         float height = font.GetHeight(LabelFontSize);
         var panel = new Rect2(Vector2.Zero, Size);
         foreach (MinimapLayout.Label label in layout.Visible(ppt, LabelWidth, height))
@@ -205,8 +234,8 @@ public partial class MinimapPanel : Control
 
     private float LabelWidth(string code)
     {
-        if (!_labelWidths.TryGetValue((code, LabelFontSize), out float width))
-            _labelWidths[(code, LabelFontSize)] = width =ThemeDB.FallbackFont.GetStringSize(code, HorizontalAlignment.Left, -1, LabelFontSize).X;
+        if (!_labelWidths.TryGetValue((code, LabelFontSize, MenuStyle.Typeface), out float width))
+            _labelWidths[(code, LabelFontSize, MenuStyle.Typeface)] = width = MenuStyle.BodyFont.GetStringSize(code, HorizontalAlignment.Left, -1, LabelFontSize).X;
         return width;
     }
 
@@ -232,11 +261,16 @@ public partial class MinimapPanel : Control
         Vector2 mid = ToPanel(_mob.X, _mob.Y);
         if (!new Rect2(Vector2.Zero, Size).HasPoint(mid))
             return; // the map was dragged away from the mob
+        DrawHeading(this, mid, _heading, 1);
+    }
+
+    internal static void DrawHeading(Control canvas, Vector2 mid, float heading, float scale)
+    {
         Vector2[] points = { new(0, -8), new(5.5f, 6), new(0, 3), new(-5.5f, 6) };
         for (int i = 0; i < points.Length; i++)
-            points[i] = mid + points[i].Rotated(_heading);
-        DrawColoredPolygon(points, Arrow);
-        DrawPolyline([.. points, points[0]], Colors.Black, 1.5f, true);
+            points[i] = mid + points[i].Rotated(heading) * scale;
+        canvas.DrawColoredPolygon(points, Arrow);
+        canvas.DrawPolyline([.. points, points[0]], Colors.Black, 1.5f * scale, true);
     }
 
     // tg's hover text: the name of the area under the cursor, beside it
@@ -249,7 +283,7 @@ public partial class MinimapPanel : Control
         string name = (_mobs?.Z == layout.Map.Z ? MinimapLayout.MobAt(_mobs, x, y) : null) ?? layout.AreaNameAt(x, y); // tg's hover: a blip first
         if (string.IsNullOrEmpty(name))
             return;
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.BodyFont;
         Vector2 size = font.GetStringSize(name, HorizontalAlignment.Left, -1, HoverFontSize);
         var box = new Rect2(at + new Vector2(10, -size.Y - 4), size + new Vector2(8, 4));
         box.Position = new Vector2(Mathf.Clamp(box.Position.X, 0, Mathf.Max(0, Size.X - box.Size.X)), Mathf.Clamp(box.Position.Y, 0, Mathf.Max(0, Size.Y - box.Size.Y)));

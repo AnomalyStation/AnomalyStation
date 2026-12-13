@@ -52,13 +52,13 @@ public partial class GuidebookWindow
         row.AddThemeConstantOverride("separation", 6);
         _findBar.AddChild(row);
         _findBox = new LineEdit { PlaceholderText = "Find in this page", SizeFlagsHorizontal = SizeFlags.ExpandFill, MaxLength = GuidebookFind.MaxQuery, CaretBlink = true };
-        _findBox.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _findBox.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _findBox.AddThemeFontSizeOverride("font_size", 14);
         _findBox.TextChanged += _ => OnFindText();
         _findBox.GuiInput += OnFindKey;
         row.AddChild(_findBox);
         _findCount = new Label { CustomMinimumSize = new Vector2(90, 0), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
-        _findCount.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _findCount.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _findCount.AddThemeFontSizeOverride("font_size", 13);
         row.AddChild(_findCount);
         Button previous = SmallButton("↑", () => FindStep(-1)), next = SmallButton("↓", () => FindStep(1)), close = SmallButton("×", CloseFind);
@@ -326,7 +326,7 @@ public partial class GuidebookWindow
         _picture = new TextureRect { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore };
         _pictureView.AddChild(_picture);
         _pictureCaption = new Label { HorizontalAlignment = HorizontalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
-        _pictureCaption.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _pictureCaption.AddThemeFontOverride("font", MenuStyle.BodyFont);
         _pictureCaption.AddThemeFontSizeOverride("font_size", 13);
         _pictureView.AddChild(_pictureCaption);
         AddChild(_pictureView);

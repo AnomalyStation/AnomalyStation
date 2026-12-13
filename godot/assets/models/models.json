@@ -14102,15 +14102,17 @@
       "states": ["portal_frame"],
       "rule": "single",
       "texture": "model",
-      "offset": [0, 0, -1.0],
+      "offset": [0, 0, 2.5],
+      "tip": 90,
+      "pickApart": ["Ring_Support"],
       "overlayFrames": true,
-      "source": {"width": 2.0, "height": 2.0},
-      "fit": {"width": "tile", "height": 2.0},
+      "source": {"width": 6.0, "height": 6.0},
+      "fit": {"width": "uniform", "height": 6.0},
       "parts": {
-        "model": {"file": "machines/transport_wave/gateway_low_profile.glb", "node": "Original_Pixel_Contour_Ring"},
-        "Ring_Support": {"file": "machines/transport_wave/gateway_low_profile.glb", "node": "Ring_Support"},
-        "Ready_Lights_Frame_0": {"file": "machines/transport_wave/gateway_low_profile.glb", "node": "Ready_Lights_Frame_0", "overlays": ["portal_light"]},
-        "Transit_Surface_Frame_0": {"file": "machines/transport_wave/gateway_low_profile.glb", "node": "Transit_Surface_Frame_0", "overlays": ["portal_effect"]}
+        "model": {"file": "machines/transport_wave/gateway_low_profile.glb", "node": "Original_Pixel_Contour_Ring", "nodeScale": [1, 1, 1.5], "offset": [0, 0, 0.75]},
+        "Ring_Support": {"file": "machines/transport_wave/gateway_low_profile.glb", "node": "Ring_Support", "nodeScale": [1, 1, 4.75], "offset": [0, 0, 1.575]},
+        "Ready_Lights_Frame_0": {"file": "machines/transport_wave/gateway_low_profile.glb", "node": "Ready_Lights_Frame_0", "nodeScale": [1, 1, 1.5], "offset": [0, 0, 0.75], "overlays": ["portal_light"]},
+        "Transit_Surface_Frame_0": {"file": "machines/transport_wave/gateway_low_profile.glb", "node": "Transit_Surface_Frame_0", "nodeScale": [1, 1, 1.5], "offset": [0, 0, 0.75], "overlays": ["portal_effect"]}
       }
     },
     {

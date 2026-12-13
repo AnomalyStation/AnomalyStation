@@ -366,6 +366,9 @@ internal sealed class ChunkBatch
         WriteColor(NodeOf(instance), instance, 16, custom);
     }
 
+    internal MultiMeshInstance3D FocusSource(PropInstance instance) =>
+        instance.Mesh < 0 && Mathf.RoundToInt(instance.Color.R * 8) != PieceParts.ModePiece ? _quads : NodeOf(instance);
+
     // The MultiMesh a piece or model instance is drawn by.
     private MultiMeshInstance3D NodeOf(PropInstance instance)
         => instance.Mesh >= 0 ? (_models.TryGetValue(instance.Mesh, out ModelGroup group) ? (instance.Wall ? group.WallNode : group.Node) : null)

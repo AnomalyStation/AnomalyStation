@@ -73,7 +73,7 @@ public static class ReplicatedFields
         new(NetField.Yaw, "the high byte of the capsule's MotionState.Yaw (a buckled mob's dir as a yaw, DV126)", "polled with Pos"),
         new(NetField.Posture, "mob_living.body_position, lying_angle and stat != CONSCIOUS (PostureBits); a dead basic mob is sent lying (DEVIATION(DV1082))", "appearance changed (tg's update_transform and update_appearance), polled for capsule mobs"),
         new(NetField.Appearance, "the atom's builtin appearance vars and its overlays and underlays (IDmAppearance), interned in the run's public appearance table", "appearance changed (every aspect but Dir, Glide and Name)"),
-        new(NetField.Light, "the atom's light_range, light_power, light_color, light_on, light_angle, light_dir, light_height, the visual offset and light_system (tg's light vars, read raw), none while range or power is 0; or the brightest light it carries (an overlay light shown on it, a COMPLEX_LIGHT in its contents; DV61)", "light changed (tg's update_light() and an overlay light's show and hide as IAppearanceSink.LightChanged, on the atom and its loc), the sweep, a visibility hint, creation"),
+        new(NetField.Light, "the atom's light_range, light_power, light_color, light_on, light_angle, light_dir, light_height, the visual offset and light_system (tg's light vars, read raw), none while range or power is 0; a selected camera's lamp follows the lens (DV1111); or the brightest light it carries (an overlay light shown on it, a COMPLEX_LIGHT in its contents; DV61)", "light changed (tg's update_light() and an overlay light's show and hide as IAppearanceSink.LightChanged, on the atom and its loc), lens selection and aim sampled each tick, the sweep, a visibility hint, creation"),
         new(NetField.Flags, "atom_movable.throwing != null (tg's throwing datum is set: EntityFlags.Thrown); a dense, unanchored obj whose move_resist a mob's MOVE_FORCE_DEFAULT pushes (EntityFlags.Pushable, version 56), read raw", "moved (SSthrowing moves the item each tick), appearance changed (a closet's density follows its door), the sweep (an anchored var set raw), polled every tick while a flag but Pushable is set (a throw can end without a move)"),
         new(NetField.Flick, "BYOND flick(state, atom): the atom's appearance with the flicked icon state (or icon) in its place, interned in the public table when the entity is next read, and that tick", "flick (IAppearanceSink.Flick)"),
         new(NetField.Animation, "BYOND animate(): the atom's running chains (the steps' time, delay, easing, flags, loop and the pixel_x, pixel_y, pixel_z, pixel_w, alpha, color and transform they name, as tg gave them) and the vars' values before the call (AnimationRecorder); not tg's attack lunge (Flags) nor the lying turn (Posture)", "animate (IAppearanceSink.AnimateStep), polled when the chain ends (sent as none)"),
@@ -272,11 +272,13 @@ public static class ReplicatedFields
     /// per entity: the one with the largest range times power wins (DV61). An overlay light's directional cast is its offset
     /// (<see cref="OverlayLight"/>).
     /// </summary>
-    public static LightState WireLight(atom_movable a)
+    public static LightState WireLight(atom_movable a, LensLights lenses = null)
     {
         LightState own = OwnLight(a);
         if (a.light_system != COMPLEX_LIGHT && Shown(a) is datum_component_overlay_lighting self)
             own = OverlayLight(a, self, a);
+        if (a is obj_machinery_camera && lenses != null)
+            own = lenses.Project(a.dm_id, WireDir(a.dir), own);
         LightState best = Live(own) ? own : LightState.None;
         DmList shown = a.affected_dynamic_lights;
         if (shown != null)

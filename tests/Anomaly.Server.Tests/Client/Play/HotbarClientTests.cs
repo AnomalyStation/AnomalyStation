@@ -19,6 +19,127 @@ public class HotbarClientTests
         Items = locked || hidden ? Array.Empty<StorageItem>() : Enumerable.Range(1, items).Select(i => new StorageItem(500 + i, "tool " + i, new TableRef((uint)i, true), 0)).ToArray(),
     };
 
+    [Theory]
+    [InlineData(ControlPreset.Default, false)]
+    [InlineData(ControlPreset.ClassicTg, false)]
+    [InlineData(ControlPreset.Ss14, true)]
+    public void EquipmentAndAbilityCapsMatchTheNumberRowInEachPreset(ControlPreset preset, bool ss14)
+    {
+        var options = new PlayOptions();
+        options.LoadControlPreset(preset);
+        KeyBindings keys = options.Bindings;
+        keys.SlotKeysLive = false;
+        var box = new HudRect(100, 200, 48, 48);
+        for (int n = 1; n <= 9; n++)
+        {
+            PlayAction ability = PlayAction.ActionButton1 + (byte)(n - 1);
+            Assert.Equal(ability, keys.ActionOfPress("Key" + n, shift: !ss14));
+            string abilityCap = KeyChips.KeyOf(keys, ability);
+            Assert.Equal((ss14 ? "" : "Shift+") + n, Cap(box, 1f, abilityCap).Text);
+        }
+        Assert.Null(keys.ActionOfPress("Key0", shift: false));
+        Assert.Null(keys.ActionOfPress("Kp0", shift: false));
+        Assert.False(options.HudMetricsAt(1280, 720).BeltHotbar);
+        for (int n = 1; n <= 9; n++)
+        {
+            PlayAction? slot = n <= SlotKeys.Count ? SlotKeys.ActionOf(n) : null;
+            if (preset == ControlPreset.Ss14)
+                Assert.Null(keys.ActionOfPress("Key" + n, shift: true));
+            else
+                Assert.Equal(slot, keys.ActionOfPress("Key" + n, shift: false));
+            if (preset != ControlPreset.ClassicTg) // Classic TG uses the keypad for body zones
+                Assert.Equal(slot, keys.ActionOfPress("Kp" + n, shift: false));
+        }
+    }
+
+    [Fact]
+    public void DockedSs14KeepsAbilitiesAndEquipmentAfterReloadWithEitherWireFlag()
+    {
+        var saved = new PlayOptions();
+        saved.LoadControlPreset(ControlPreset.Ss14);
+        saved.Hud.Layout = HudLayoutKind.Docked;
+        saved.Hud.ActionBar = saved.Hud.ActionRow = true;
+        saved.Hud.DockEquipment = true;
+        string text = saved.ToText();
+        PlayOptions options = PlayOptions.Parse(text);
+        Assert.Equal(HudLayoutKind.Docked, options.Hud.Layout);
+        Assert.True(options.Hud.ActionRow);
+        KeyBindings keys = options.Bindings;
+        CarriedStorage belt = Belt(7);
+        var bar = new HotbarModel();
+        foreach (bool slots in new[] { true, false })
+        {
+            bar.Apply(new HotbarMessage { Bar = !slots, BeltWorn = true, SlotKeys = slots }, 0, 0, 0);
+            keys.SlotKeysLive = bar.SlotKeys;
+            HudMetrics metrics = options.HudMetricsAt(3220, 1220);
+            DockedLayout dock = HudFrame.Docked(metrics, 0, 210, 0, beltCells: true, actionBar: options.Hud.ActionBar);
+            Assert.NotNull(dock);
+            Assert.Equal(9, dock.ActionCells.Length);
+            HandsLayout row = LiveHud.Hands(metrics, true, false, within: dock.HandsRoom);
+            Assert.False(row.Belt);
+            Assert.True(row.Equipment);
+            for (int n = 1; n <= 9; n++)
+            {
+                Assert.True(dock.ActionCells[n - 1].Width > 0);
+                Assert.Equal(n.ToString(), ActionsMenu.SlotLabel(options, n));
+                Assert.Equal(PlayAction.ActionButton1 + (byte)(n - 1), keys.ActionOfPress("Key" + n, shift: false));
+                Assert.Null(LiveHud.CellLook(bar, n, keys, 0, belt).Cap);
+                Assert.Null(keys.ActionOfPress("Key" + n, shift: true));
+                if (n <= SlotKeys.Count)
+                {
+                    Assert.True(LiveHud.BarCell(row, n).Width > 0);
+                    Assert.Equal("Num " + n, LiveHud.SlotLook(n, keys, false).Cap);
+                    Assert.Equal(SlotKeys.ActionOf(n), keys.ActionOfPress("Kp" + n, shift: false));
+                }
+            }
+            Assert.Null(keys.ActionOfPress("Key0", shift: false));
+            Assert.Null(keys.ActionOfPress("Kp0", shift: false));
+            Assert.Equal(text, options.ToText());
+        }
+    }
+
+    [Fact]
+    public void AnInactiveShiftedBeltKeyOnlyBlocksFallbackToAPlainAbility()
+    {
+        KeyBindings keys = KeyBindings.Ss14();
+        keys.Claim(PlayAction.ActionButton3, "J");
+        keys.Claim(PlayAction.Hotbar9, "Shift_J", "Shift_C", "Ctrl_Alt_Shift_Key9");
+        keys.SlotKeysLive = true;
+        Assert.Null(keys.MatchPress("J", shift: true).Action);
+        Assert.Null(keys.ActionOfPress("Key9", shift: true, ctrl: true, alt: true));
+        Assert.Equal(PlayAction.ActionButton3, keys.ActionOfPress("J", shift: false));
+        Assert.Equal(PlayAction.Rest, keys.ActionOfPress("C", shift: true)); // ordinary fallback
+        Assert.Equal(PlayAction.ActionButton9, keys.ActionOfPress("Key9", shift: true)); // shifted key freed
+        keys.SlotKeysLive = false;
+        Assert.Null(keys.ActionOfPress("J", shift: true));
+        Assert.Null(keys.ActionOfPress("Key9", shift: true, ctrl: true, alt: true));
+    }
+
+    [Fact]
+    public void LiveSlotBlobAndExplicitKeysStillWinOverTheInactiveBelt()
+    {
+        KeyBindings keys = KeyBindings.Ss14();
+        keys.Claim(PlayAction.SlotBelt, "Shift_Key1");
+        keys.Claim(PlayAction.BlobFactory, "Shift_Key2");
+        keys.Claim(PlayAction.PreviousAbilityPage, "Shift_Key3");
+        keys.Claim(PlayAction.ActionButton8, "Shift_Key4");
+        keys.Claim(PlayAction.Hotbar6, "Ctrl_Shift_Key5");
+        keys.Claim(PlayAction.NextAbilityPage, "Ctrl_Key5");
+        keys.SlotKeysLive = true;
+        Assert.Equal(PlayAction.SlotBelt, keys.ActionOfPress("Key1", shift: true));
+        Assert.Null(keys.MatchPress("Key2", shift: true).Action);
+        Assert.Equal(PlayAction.BlobFactory, keys.MatchPress("Key2", shift: true, overmind: true).Action);
+        Assert.Equal(PlayAction.PreviousAbilityPage, keys.ActionOfPress("Key3", shift: true));
+        Assert.Equal(PlayAction.ActionButton8, keys.ActionOfPress("Key4", shift: true));
+        Assert.Equal(PlayAction.NextAbilityPage, keys.ActionOfPress("Key5", shift: true, ctrl: true));
+        keys.SlotKeysLive = false;
+        Assert.Equal(PlayAction.SlotBelt, keys.ActionOfPress("Key1", shift: true));
+        Assert.Null(keys.ActionOfPress("Key2", shift: true));
+        Assert.Equal(PlayAction.NextAbilityPage, keys.ActionOfPress("Key5", shift: true, ctrl: true));
+        Assert.Equal(PlayAction.BlobFactory, keys.MatchPress("Key2", shift: true, overmind: true).Action);
+        Assert.Equal(PlayAction.PreviousAbilityPage, keys.ActionOfPress("Key3", shift: true));
+    }
+
     [Fact]
     public void ASlotCellsKeyCapIsItsBoundKeyDimOnAnEmptySlot()
     {
@@ -49,6 +170,23 @@ public class HotbarClientTests
         HudRect cap = LiveHud.CellCap(box, k, Measure(label, size) + 2 * UiTokens.SwapCapInset * k);
         (string text, int fitted) = LiveHud.CapLabel(label, cap.Width - 2 * UiTokens.SwapCapInset * k, size, Measure);
         return (cap, text, fitted);
+    }
+
+    [Fact]
+    public void NarrowCapsRetainTheDigitAndItsModifiersBeforeEllipsizing()
+    {
+        string Fit(string key, float width) => LiveHud.CapLabel(KeyChips.Label(key), width, 12, Measure).Text;
+        Assert.Equal("Shift+1", Fit("Shift_Key1", 34));
+        Assert.Equal("Num 1", Fit("Kp1", 25));
+        Assert.Equal("Sh+1", Fit("Shift_Key1", 20));
+        Assert.Equal("Num1", Fit("Kp1", 20));
+        Assert.Equal("Sh+Num9", Fit("Shift_Kp9", 34));
+        Assert.Equal("Ctrl+Num0", Fit("Ctrl_Kp0", 44));
+        Assert.Equal("Alt+Sh+3", Fit("Alt_Shift_Key3", 39));
+        Assert.Equal("1", Fit("Key1", 20));
+        Assert.Equal("Ctrl+4", Fit("Ctrl_Key4", 30));
+        Assert.Equal("Alt+5", Fit("Alt_Key5", 25));
+        Assert.Equal("…", Fit("Shift_Key1", 5));
     }
 
     [Fact]
@@ -118,7 +256,7 @@ public class HotbarClientTests
         }
         keys.SlotKeysLive = false;
         for (int n = 1; n <= 10; n++)
-            Assert.Equal(PlayAction.Hotbar1 + (byte)(n - 1), keys.ActionOfPress("Key" + n % 10, shift: false)); // the belt hotbar's server: its ten cells
+            Assert.Equal(n <= SlotKeys.Count ? SlotKeys.ActionOf(n) : null, keys.ActionOfPress("Key" + n % 10, shift: false));
         keys.SlotKeysLive = true;
         for (int n = 1; n <= 9; n++)
         {
@@ -166,7 +304,7 @@ public class HotbarClientTests
         Assert.Empty(errors);
         for (int n = 1; n <= SlotKeys.Count; n++)
             Assert.Equal(new[] { "Key" + n, "Kp" + n }, options.Bindings.KeysOf(SlotKeys.ActionOf(n)));
-        // the hotbar keeps its keys (the belt hotbar's server); 7 to 0 have no slot key, so the slot keys' server leaves them free
+        // Retired rows remain readable for migration. Only the six equipment keys are live.
         options.Bindings.SlotKeysLive = true;
         foreach (string free in new[] { "Key7", "Key8", "Key9", "Key0", "Kp7", "Kp8", "Kp9", "Kp0" })
         {
@@ -175,8 +313,11 @@ public class HotbarClientTests
         }
         string saved = options.ToText();
         Assert.Contains("options_version=" + PlayOptions.FileVersion + "\n", saved);
-        Assert.Contains("bind.slot_belt=Key3,Kp3\n", saved);
-        Assert.Contains("bind.hotbar3=Key3,Kp3\n", saved);
+        Assert.DoesNotContain("bind.slot_belt=", saved); // Key3,Kp3 are the stock keys for both rows
+        Assert.DoesNotContain("bind.hotbar3=", saved);
+        PlayOptions read = PlayOptions.Parse(saved);
+        Assert.Equal(new[] { "Key3", "Kp3" }, read.Bindings.KeysOf(PlayAction.SlotBelt));
+        Assert.Equal(new[] { "Key3", "Kp3" }, read.Bindings.KeysOf(PlayAction.Hotbar3));
         // a rebound cell keeps the player's key, and its slot takes it too; a key another action has stays that action's
         PlayOptions own = PlayOptions.Parse("options_version=7\nbind.hotbar3=F7\nbind.hotbar4=Key4,Kp4\nbind.flashlight=Kp4\n", errors);
         Assert.Empty(errors);
@@ -200,13 +341,13 @@ public class HotbarClientTests
         var errors = new List<string>();
         PlayOptions options = PlayOptions.Parse(old, errors);
         Assert.Empty(errors);
-        options.Bindings.SlotKeysLive = false; // the belt hotbar's server: the plain digits are its cells, until the slot keys' part below
+        options.Bindings.SlotKeysLive = false; // stale flag
         for (int n = 1; n <= 9; n++)
             Assert.Equal(new[] { "Shift_Key" + n }, options.Bindings.KeysOf(PlayAction.ActionButton1 + (byte)(n - 1)));
         for (int n = 1; n <= SlotKeys.Count; n++)
             Assert.Equal(new[] { "Key" + n, "Kp" + n }, options.Bindings.KeysOf(SlotKeys.ActionOf(n)));
         Assert.Equal(PlayAction.Hotbar7, options.Bindings.ActionOf("Key7")); // the belt hotbar's digits back too
-        Assert.Equal(PlayAction.Hotbar1, options.Bindings.ActionOfPress("Key1", shift: false));
+        Assert.Equal(PlayAction.SlotSuitStorage, options.Bindings.ActionOfPress("Key1", shift: false));
         options.Bindings.SlotKeysLive = true;
         Assert.Null(options.Bindings.LiveActionOf("Key7"));
         Assert.Equal(PlayAction.SlotSuitStorage, options.Bindings.ActionOfPress("Key1", shift: false));
@@ -463,15 +604,17 @@ public class HotbarClientTests
     [Fact]
     public void TheHotbarMessageNowGivesTheClientTheHeldNamesOnly()
     {
-        // the slot keys' server (protocol 106's flag): the held names and the mode, no cells; a message without the flag is the belt hotbar's
         var model = new HotbarModel();
         model.Apply(new HotbarMessage { Bar = true, SlotKeys = true, LeftHand = "wrench" }, 0, 0, 0);
         Assert.True(model.Bar && model.SlotKeys);
         Assert.Equal("wrench", model.LeftHand);
         Assert.Null(model.RightHand);
         Assert.All(model.Cells, c => Assert.Equal(HotbarCellState.Empty, c.State));
-        model.Apply(new HotbarMessage { Bar = true, SlotKeys = false }, 0, 0, 0);
-        Assert.False(model.SlotKeys); // a message without the flag is the belt hotbar's
+        model.Apply(new HotbarMessage { Bar = true, SlotKeys = false, BeltWorn = true, RightHand = "pen" }, 1, 3, 1);
+        Assert.True(model.SlotKeys);
+        Assert.False(model.BeltWorn);
+        Assert.Equal(0, model.RefusedCell);
+        Assert.Equal("pen", model.RightHand);
         Assert.Null(model.LeftHand);
     }
 
@@ -487,6 +630,36 @@ public class HotbarClientTests
         replica.Apply(new HotbarMessage { Bar = true, SlotKeys = false });
         model.Apply(replica.Hotbar, replica.HotbarRefusals, replica.HotbarRefusedCell, 0);
         Assert.True(model.Bar);
-        Assert.False(model.SlotKeys); // the server's own flag decides once it has spoken
+        Assert.False(replica.Hotbar.SlotKeys);
+        Assert.True(model.SlotKeys);
+    }
+
+    [Fact]
+    public void ObsoleteOverridesCannotDisplaceAnAbilityOrRestoreDirectAccess()
+    {
+        var options = PlayOptions.Parse($"options_version={PlayOptions.FileVersion}\ncontrol_preset=ss14\nss14_bind.hotbar1=Key1\n");
+        Assert.Equal(PlayAction.ActionButton1, options.Bindings.ActionOfPress("Key1", shift: false));
+        Assert.Equal(PlayAction.SlotSuitStorage, options.Bindings.ActionOfPress("Kp1", shift: false));
+        Assert.Equal(PlayAction.ActionButton1, PlayOptions.Parse(options.ToText()).Bindings.LiveActionOf("Key1"));
+    }
+
+    [Fact]
+    public void FakeFeedAndSessionIgnoreLegacyPressesAndLocalCellClicks()
+    {
+        var feed = new FakeFeed("Tester", seed: 1, size: 32, bots: 0, inventory: true);
+        var rig = new PlayRig(feed);
+        rig.Run(0.5);
+        for (int cell = 1; cell <= 7; cell++)
+        {
+            var target = new ClickTarget(TargetKind.Screen, -cell, 0, 0, 0, 16, 16);
+            Assert.False(rig.Session.Click(target, ClickButton.Left, ClickModifiers.None));
+            Assert.False(rig.Session.HotbarPress(cell));
+            feed.SendAction(new ActionMessage(rig.Session.Prediction.NewestSeq, ActionKind.HotbarPress,
+                0, ClickButton.None, ClickModifiers.None, null) { HotbarCell = cell });
+        }
+        rig.Run(0.5);
+        Assert.True(feed.Hotbar.SlotKeys);
+        Assert.All(feed.Hotbar.Cells, c => Assert.Equal(HotbarCellState.Empty, c.State));
+        Assert.Equal(0, feed.HotbarRefusals);
     }
 }

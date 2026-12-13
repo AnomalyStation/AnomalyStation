@@ -58,6 +58,9 @@ public enum RadialKind : byte
 
     /// <summary>DV694: the inventory wheel's "Use in hand" on the active hand's item: tg's activate-in-hand keybinding (the Z key's).</summary>
     UseInHand = 16,
+
+    /// <summary>Choose the worn headset's departments for the local chat cycle.</summary>
+    ChatDepartments = 17,
 }
 
 /// <summary>One entry of the radial.</summary>
@@ -168,6 +171,33 @@ public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickBu
     }
 }
 
+/// <summary>DV1096: a world action list belongs to one target and the hand that opened it. A grid or
+/// Nearby item must also stay on its tile, even if a different item takes its place.</summary>
+public readonly record struct WorldMenuSource(ClickTarget Target, long Owner, (int Hand, long Item) Hand,
+    ReplicaEntity Subject, (int X, int Y, int Z) Tile)
+{
+    public static WorldMenuSource Capture(ReplicaWorld replica, in ClickTarget target)
+    {
+        if (replica == null)
+            return default;
+        ReplicaEntity subject = null;
+        if (target.Kind == TargetKind.Entity)
+            replica.TryGet(target.Id, out subject);
+        return new(target, replica.OwnEntity, SlotKeys.ActiveHand(replica), subject,
+            subject == null ? default : (subject.State.X, subject.State.Y, subject.State.Z));
+    }
+
+    public bool Current(ReplicaWorld replica, in ClickTarget now)
+    {
+        if (replica == null || replica.OwnEntity != Owner || !Target.SameThing(now) || SlotKeys.ActiveHand(replica) != Hand)
+            return false;
+        if (Target.Kind != TargetKind.Entity)
+            return Target.Kind is TargetKind.None or TargetKind.Turf or TargetKind.Ceiling;
+        return replica.TryGet(Target.Id, out ReplicaEntity entity) && ReferenceEquals(entity, Subject)
+            && Tile == (entity.State.X, entity.State.Y, entity.State.Z);
+    }
+}
+
 /// <summary>Where the right button is.</summary>
 public enum RadialPhase : byte
 {
@@ -218,6 +248,9 @@ public sealed class RadialModel
 
     public RadialPhase Phase { get; private set; }
 
+    /// <summary>DEVIATION(DV1096): a client action list waits for a separate click, even after a world hold.</summary>
+    public bool ActionList { get; private set; }
+
     /// <summary>The entries now (empty until the scene sets them when the radial opens).</summary>
     public IReadOnlyList<RadialEntry> Entries => _entries;
 
@@ -246,6 +279,7 @@ public sealed class RadialModel
     /// <summary>The right button went down at <paramref name="now"/>.</summary>
     public void Press(double now)
     {
+        ActionList = false;
         ServerMenu = 0;
         Phase = RadialPhase.Pressed;
         _pressedAt = now;
@@ -291,6 +325,13 @@ public sealed class RadialModel
         Highlight = IndexAt(_x, _y, _entries.Count, DeadZone);
     }
 
+    /// <summary>DV1096: a late hover answer may have replaced the entries since the list was drawn. Never confirm an unseen row.</summary>
+    public void AimList(in ItemListLayout shown, float x, float y)
+    {
+        if (Phase == RadialPhase.Open && ServerMenu == 0)
+            Highlight = ReferenceEquals(shown.Entries, _entries) ? shown.IndexAt(x, y) : -1;
+    }
+
     /// <summary>Version 15: aims at a point (pixels from the centre, y down), the pointer of cursor mode; the same clamp and pick as <see cref="Motion"/>.</summary>
     public void AimAt(double x, double y)
     {
@@ -321,6 +362,8 @@ public sealed class RadialModel
     public RadialOutcome Release(double now, out RadialEntry choice)
     {
         choice = default;
+        if (ActionList)
+            return RadialOutcome.None;
         RadialPhase was = Phase;
         Phase = RadialPhase.Closed;
         if (was == RadialPhase.Closed)
@@ -340,11 +383,24 @@ public sealed class RadialModel
     }
 
     /// <summary>Opens a list that stays open without the button held (the pile: "Things here"); <see cref="Confirm"/> or <see cref="Reset"/> ends it.</summary>
-    public void OpenSticky(IEnumerable<RadialEntry> entries)
+    public void OpenSticky(IEnumerable<RadialEntry> entries, bool asList = false)
     {
+        ActionList = asList;
         ServerMenu = 0;
         Phase = RadialPhase.Open;
         SetEntries(entries, pile: true);
+    }
+
+    /// <summary>DV1096: discard uncommitted presses and end any mouse hold already sent to the server.
+    /// The physical release can arrive after the action list itself has closed.</summary>
+    public bool TakeListPointer(DragModel drag, SelfDrag selfDrag, Action endMouseHold)
+    {
+        if (!ActionList)
+            return false;
+        drag.Cancel();
+        selfDrag.Cancel();
+        endMouseHold();
+        return true;
     }
 
     /// <summary>
@@ -355,6 +411,7 @@ public sealed class RadialModel
     public void OpenServer(RadialMenuMessage menu)
     {
         ArgumentNullException.ThrowIfNull(menu);
+        ActionList = false;
         bool samePage = Phase == RadialPhase.Open && ServerMenu == menu.MenuId;
         (double x, double y) = (_x, _y);
         Phase = RadialPhase.Open;
@@ -395,6 +452,7 @@ public sealed class RadialModel
     public RadialOutcome Confirm(out RadialEntry choice)
     {
         choice = default;
+        ActionList = false;
         if (Phase != RadialPhase.Open)
             return RadialOutcome.None;
         Phase = RadialPhase.Closed;
@@ -406,9 +464,22 @@ public sealed class RadialModel
         return RadialOutcome.Cancel;
     }
 
+    /// <summary>Only a fresh primary press can choose a row or sticky slice. A server replacement owns its own input.</summary>
+    public RadialOutcome PickSticky(PlayAction? action, out RadialEntry choice)
+    {
+        choice = default;
+        if (Phase != RadialPhase.Open || ServerMenu != 0)
+            return RadialOutcome.None;
+        if (action == PlayAction.PrimaryClick)
+            return Confirm(out choice);
+        Reset();
+        return RadialOutcome.Cancel;
+    }
+
     /// <summary>Closes without an outcome (the window lost focus, the mouse was released by Esc).</summary>
     public void Reset()
     {
+        ActionList = false;
         ServerMenu = 0;
         Phase = RadialPhase.Closed;
         Highlight = -1;

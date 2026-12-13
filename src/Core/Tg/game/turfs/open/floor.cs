@@ -103,8 +103,8 @@ public partial class turf_open_floor : turf_open
     {
         dot.Value = base.ex_act(severity, target, __extra);
 
-        // TURF-IDENTITY: tg's src after a ScrapeAway is the turf it left; the new turf is taken from its result (or, after
-        // attempt_lattice_replacement, which returns none, from the cell)
+        // TURF-IDENTITY: tg's src is the turf left by ScrapeAway or attempt_lattice_replacement.
+        // Even break_tile can replace a carpet with plating before the fire starts.
         float cell_x = x, cell_y = y, cell_z = z;
         turf src = this;
         if (target == this)
@@ -144,7 +144,10 @@ public partial class turf_open_floor : turf_open
                         if (prob(80))
                             src = await ScrapeAway(flags: CHANGETURF_INHERIT_AIR) as turf ?? src; // TURF-IDENTITY
                         else
+                        {
                             src.break_tile();
+                            src = (turf)turf.dm_identity(src); // TURF-IDENTITY
+                        }
                         src.hotspot_expose(1000, CELL_VOLUME);
                         if (prob(33))
                             Dm.@new<obj_item_stack_sheet_iron>(src);
@@ -155,6 +158,7 @@ public partial class turf_open_floor : turf_open
                 if (prob(50))
                 {
                     src.break_tile();
+                    src = (turf)turf.dm_identity(src); // TURF-IDENTITY
                     src.hotspot_expose(1000, CELL_VOLUME);
                 }
                 break;
