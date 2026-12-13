@@ -229,7 +229,7 @@ the list but is not shown in it, and a file that is gone is not shown either.
 first line counts the shown things, the frames a second, the draw calls and the lamps drawn as lights, its second is
 the camera as `--view` has it), section 5.5's `tool NAME`, `shape NAME`, `brush MEMBER`,
 `region X0 Y0 X1 Y1 [Z]`, `copy`, `cut`, `paste X Y [Z]`, `move DX DY`, `delete`, `find TEXT`,
-`layer under|markers|areas|border|preview on|off`, section 5.8's `level N`, `above on|off`, `mode add|replace|attach`,
+`layer under|markers|areas|ceilings|border|preview on|off`, section 5.8's `level N`, `above on|off`, `mode add|replace|attach`,
 `height N` and `home`, section 5.13's `checks` and `package ZIP`, section 5.12's `ceiling none|lattice|catwalk|TYPE|rule`, section 5.10's `setting KEY [VALUE]`, section 5.11's `newshuttle PATH W H` and `layer docks on|off`, and section 5.6's `view X Y EYE YAW PITCH` (the camera over a tile: its height in
 metres, its yaw and pitch in degrees), `top on|off`, `focus`, `look simple|lighting|shadows|dark|bloom on|off`, and
 section 5.7's `play [X Y [Z]]` (again while the round starts: given up) and, in the round, `editor stop`; section 5.14's

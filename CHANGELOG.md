@@ -20,6 +20,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Anomalies no longer make the game stutter: their wavy look updates ten times a second and they appear without a hitch.
 - Graphics: Draw distance and Object distance are set in chunks of 8 tiles; nothing is drawn past the draw distance, for ghosts too.
 - Changing levels stutters much less: the client works out a level's light on all the CPU cores.
+- The map editor's green and blue ceiling marks are off by default: View, Ceilings shows them.
 
 ### Fixed
 

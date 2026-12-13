@@ -189,6 +189,7 @@ public partial class GameScene
     private readonly List<MapMember> _editorRunPieces = new(); // and the piece it placed on each
     private EditorCells _editorMarks, _editorAreaMarks, _editorFoundMarks, _editorCeilingMarks;
     private bool _editorAreas; // the layer of the areas: a colour over every tile of an area
+    private bool _editorCeilingsOn; // the layer of the ceilings the map sets: green for a ceiling, blue for one open to the sky
     private bool _editorBorderOn = true; // the map's edge is drawn: a box of lines around all its tiles, level by level
     private MeshInstance3D _editorBorder;
     private (int Width, int Height, int Levels, int Level) _editorBorderShown;
@@ -1067,7 +1068,10 @@ public partial class GameScene
         else
             _editorFoundMarks.Clear();
         // the tiles whose ceiling the map sets (5.12): the ones open to the sky in blue, the others in green
-        _editorCeilingMarks.Show(Inv($"ceilings {map.Revision} {_editorLevel}"), () => EditorCeilingCells(map, _editorLevel));
+        if (_editorCeilingsOn)
+            _editorCeilingMarks.Show(Inv($"ceilings {map.Revision} {_editorLevel}"), () => EditorCeilingCells(map, _editorLevel));
+        else
+            _editorCeilingMarks.Clear();
         UpdateEditorBorder(map);
         UpdateEditorDocks();
     }
@@ -2133,7 +2137,7 @@ public partial class GameScene
     //   editor save | editor saveas PATH | editor open PATH | editor new PATH W H Z | editor import DMM [PATH]
     //   editor log [LINES] | editor undo | editor redo | editor place X Y Z MEMBER | editor erase X Y Z INDEX | editor set X Y Z INDEX VAR [LITERAL] | editor select X Y Z [INDEX]
     //   editor tool NAME | editor shape NAME | editor brush MEMBER | editor region X0 Y0 X1 Y1 [Z] | editor copy | editor cut | editor paste X Y [Z] | editor move DX DY
-    //   editor delete | editor find TEXT | editor layer under|markers|areas|border|preview on|off
+    //   editor delete | editor find TEXT | editor layer under|markers|areas|ceilings|border|preview on|off
     //   editor level N | editor above on|off | editor lock on|off | editor mode add|replace|attach | editor height N | editor setting KEY [VALUE] | editor ceiling VALUE | editor gas MIX|own|window
     //   editor key FUNCTION KEY|none|default | editor keys | editor do FUNCTION | editor autosave | editor restore [N] | editor state
     //   editor checks | editor package ZIP | editor panel TITLE | editor size WEST EAST SOUTH NORTH BELOW ABOVE
@@ -2354,6 +2358,8 @@ public partial class GameScene
                         _editor.Feed.Markers = on;
                     else if (p[0] == "areas")
                         _editorAreas = on;
+                    else if (p[0] == "ceilings")
+                        _editorCeilingsOn = on;
                     else if (p[0] == "border")
                         _editorBorderOn = on;
                     else if (p[0] == "preview")

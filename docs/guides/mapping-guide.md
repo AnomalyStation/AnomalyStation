@@ -215,7 +215,9 @@ indoors), none (open to the sky), glass, a catwalk, any floor.
 - **Hull** (view bar): the station's outer skin as the game draws it: the roof over the rooms and walls with no level above
   them, and the underside of the floors and walls with nothing under them. Off (the default), you look into the rooms
   from above and from below.
-- **View, Markers**: the landmarks, spawners and mapping helpers. **Areas**: a colour over each area.
+- **View, Markers**: the landmarks, spawners and mapping helpers. **Areas**: a colour over each area. **Ceilings**:
+  the tiles whose ceiling the map sets itself (the Tile panel's `Ceiling`), green for a ceiling and blue for `none`,
+  open to the sky; off by default.
   **Shuttle docks**: where a docked shuttle stands.
 - **Search** (Edit, Find on the map): type words of a type's name or path, or a var the map sets
   (`airlock command`, `name = "Bridge"`). Every find is boxed on the map, through the walls; a row goes to its tile.

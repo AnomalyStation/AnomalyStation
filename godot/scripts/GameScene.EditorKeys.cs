@@ -83,6 +83,7 @@ public partial class GameScene
         Add("View", "view.under", "T-ray: under the floor");
         Add("View", "view.markers", "Markers");
         Add("View", "view.areas", "Areas");
+        Add("View", "view.ceilings", "Ceilings the map sets: green a ceiling, blue open to the sky");
         Add("View", "view.border", "Map border");
         Add("View", "view.docks", "Shuttle docks");
         Add("View", "view.preview", "Preview of what the place tool places");
@@ -307,6 +308,7 @@ public partial class GameScene
             case "view.under": _editor.Feed.UnderFloor = !_editor.Feed.UnderFloor; break;
             case "view.markers": _editor.Feed.Markers = !_editor.Feed.Markers; break;
             case "view.areas": _editorAreas = !_editorAreas; break;
+            case "view.ceilings": _editorCeilingsOn = !_editorCeilingsOn; break;
             case "view.border": _editorBorderOn = !_editorBorderOn; break;
             case "view.docks": _editorDocksOn = !_editorDocksOn; break;
             case "view.preview": _editorPreviewOn = !_editorPreviewOn; break;

@@ -538,6 +538,7 @@ public partial class GameScene
         _editor.Feed.UnderFloor = _editorSettings.Bool("view", "under_floor", false);
         _editor.Feed.Markers = _editorSettings.Bool("view", "markers", true);
         _editorAreas = _editorSettings.Bool("view", "areas", false);
+        _editorCeilingsOn = _editorSettings.Bool("view", "ceilings", false);
         _editorBorderOn = _editorSettings.Bool("view", "border", true);
         _editorPreviewOn = _editorSettings.Bool("view", "preview", true);
         _editorDocksOn = _editorSettings.Bool("view", "docks", true);
@@ -568,7 +569,7 @@ public partial class GameScene
         if (now < _editorSettingsNextAt)
             return;
         _editorSettingsNextAt = now + 1;
-        string kept = Inv($"{_shell.LayoutSignature()}|{_editorSimple}|{_favouritesVersion}|{_editor.Feed.UnderFloor}|{_editor.Feed.Markers}|{_editorAreas}|{_editorBorderOn}|{_editorPreviewOn}|{_editorDocksOn}|{string.Join(' ', _editorLook)}|{_editorFlySpeed}|{_editorKeysVersion}|{_editorLevelLock}|{_editorArrowsOn}|{_editorHullOn}|{_playArrive}|{_playAtStart}");
+        string kept = Inv($"{_shell.LayoutSignature()}|{_editorSimple}|{_favouritesVersion}|{_editor.Feed.UnderFloor}|{_editor.Feed.Markers}|{_editorAreas}|{_editorCeilingsOn}|{_editorBorderOn}|{_editorPreviewOn}|{_editorDocksOn}|{string.Join(' ', _editorLook)}|{_editorFlySpeed}|{_editorKeysVersion}|{_editorLevelLock}|{_editorArrowsOn}|{_editorHullOn}|{_playArrive}|{_playAtStart}");
         if (kept == _editorSettingsKept)
             return;
         _editorSettingsKept = kept;
@@ -585,6 +586,7 @@ public partial class GameScene
         _editorSettings.Set("view", "under_floor", _editor.Feed.UnderFloor);
         _editorSettings.Set("view", "markers", _editor.Feed.Markers);
         _editorSettings.Set("view", "areas", _editorAreas);
+        _editorSettings.Set("view", "ceilings", _editorCeilingsOn);
         _editorSettings.Set("view", "border", _editorBorderOn);
         _editorSettings.Set("view", "preview", _editorPreviewOn);
         _editorSettings.Set("view", "docks", _editorDocksOn);
@@ -1070,7 +1072,7 @@ public partial class GameScene
     {
         foreach ((string action, bool on) in new[]
         {
-            ("view.simple", _editorSimple), ("view.top", _editorTop), ("view.under", _editor.Feed.UnderFloor), ("view.markers", _editor.Feed.Markers), ("view.areas", _editorAreas),
+            ("view.simple", _editorSimple), ("view.top", _editorTop), ("view.under", _editor.Feed.UnderFloor), ("view.markers", _editor.Feed.Markers), ("view.areas", _editorAreas), ("view.ceilings", _editorCeilingsOn),
             ("view.border", _editorBorderOn), ("view.docks", _editorDocksOn), ("view.preview", _editorPreviewOn), ("view.arrows", _editorArrowsOn), ("view.hull", _editorHullOn), ("level.above", _editorAbove), ("level.lock", _editorLevelLock),
         })
             _menuView.SetItemChecked(ItemIndex(_menuView, action), on);
