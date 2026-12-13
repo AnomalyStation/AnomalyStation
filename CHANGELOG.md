@@ -31,6 +31,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Dead xenomorphs and other basic mobs whose corpse is drawn from above now lie on their side instead of standing upright, also on tables.
 - The far camera now sees into one-level rooms on MetaStation Tall too: the floor of the level above no longer covers them.
 - A ghost, an admin in noclip, the AI's eye or the blob's overmind going up the stairs now reaches the level above instead of passing under its floor.
+- Broken flooring lies flat on the floor, and a held broom sits right in the hand.
 
 ## [1.25.0-pre-alpha] - 2026-12-12
 

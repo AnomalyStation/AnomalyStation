@@ -316,6 +316,11 @@
   "icons/obj/service/hydroponics/harvest.dmi:sugarcane": {
     "scale": 0.6
   },
+  "icons/obj/service/janitor.dmi:broom0": {
+    "roll": 8,
+    "scale": 1.38,
+    "flip_x": 1
+  },
   "icons/obj/service/janitor.dmi:bucket": {
     "scale": 1.4,
     "x": -0.066,

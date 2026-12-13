@@ -130,6 +130,9 @@
     "scale": 0.41,
     "y": 0.067
   },
+  "/obj/structure/broken_flooring": {
+    "mode": "floor"
+  },
   "/obj/structure/flora/bush/ferny/style_random": {
     "scale": 0.86,
     "y": -0.241
