@@ -7,6 +7,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.27.0-pre-alpha] - 2026-12-13
+
 ### Added
 
 - In Settings → Sizes, resize the HUD as you play or adjust action buttons, hands, inventory, minimap, chat text and individual icons.
