@@ -329,6 +329,27 @@ public class SpeciesSP2cTests
     }
 
     [Fact]
+    public void A_legless_cerulean_stands_up_and_loses_the_limbless_slowdown_in_zero_gravity()
+    {
+        var (r, feed, bob) = Room(9910);
+        Become(r, bob, typeof(datum_species_human_cerulean));
+        r.In(() =>
+        {
+            Assert.True(HAS_TRAIT_FROM(bob, TRAIT_FLOORED, LACKING_LOCOMOTION_APPENDAGES_TRAIT));
+            ADD_TRAIT(bob, TRAIT_MOVE_FLOATING, NO_GRAVITY_TRAIT);
+            Assert.False(HAS_TRAIT(bob, TRAIT_FLOORED));
+            Assert.Null(bob.has_movespeed_modifier(typeof(datum_movespeed_modifier_limbless)));
+            Waiting.NoSleep(bob.set_resting(FALSE, instant: TRUE));
+            Assert.Equal(STANDING_UP, bob.body_position);
+            // gravity back: floored and slowed again
+            REMOVE_TRAIT(bob, TRAIT_MOVE_FLOATING, NO_GRAVITY_TRAIT);
+            Assert.True(HAS_TRAIT_FROM(bob, TRAIT_FLOORED, LACKING_LOCOMOTION_APPENDAGES_TRAIT));
+            Assert.NotNull(bob.has_movespeed_modifier(typeof(datum_movespeed_modifier_limbless)));
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void A_cerulean_torn_tail_hurts_and_the_skeletal_tail_does_not_bleed()
     {
         var (r, feed, bob) = Room(9907);
