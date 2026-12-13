@@ -50,6 +50,9 @@ public partial class OptionsPanel : PanelContainer
     /// <summary>D310: the player asked to delete a model's downloaded files (the scene lets its engine go, then deletes them).</summary>
     public event Action<SpeechModel> ModelDeleteRequested;
 
+    /// <summary>Reset all settings was confirmed: the scene deletes the player's settings and starts the game again.</summary>
+    public event Action ResetRequested;
+
     public bool IsOpen => Visible;
 
     public void Bind(PlayOptions options, WindowChrome chrome)
@@ -66,6 +69,7 @@ public partial class OptionsPanel : PanelContainer
         column.AddChild(_titleBar = MenuStyle.Restyle(chrome.TitleBar("Settings", () => Visible = false))); // DV740: retinted with the theme
         var tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         column.AddChild(tabs);
+        column.AddChild(ResetRow());
         column.AddChild(chrome.Grip());
 
         // the owner (2026-11-08): the tabs of most games, each setting in its own one
@@ -359,6 +363,27 @@ public partial class OptionsPanel : PanelContainer
         ApplyInterfaceTheme(); // DV740: the theme already in use (a later round of the same run raises no change)
         _groupHeaders.ForEach(show => show());
         _building = false;
+    }
+
+    // Under the tabs, on every one: back to the shipped settings, after a confirmation, as the game starts again.
+    private Control ResetRow()
+    {
+        var confirm = new ConfirmationDialog
+        {
+            Title = "Reset all settings",
+            DialogText = "Every setting and key binding goes back to its default, and the game restarts (you leave the round you are in).\n"
+                + "Your admin keys, downloaded speech files and map editor files stay.",
+            OkButtonText = "Reset and restart",
+        };
+        confirm.Confirmed += () => ResetRequested?.Invoke();
+        AddChild(confirm);
+        var reset = new Button { Text = "Reset all settings...", FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
+        reset.Pressed += () => confirm.PopupCentered();
+        var row = new MarginContainer();
+        row.AddThemeConstantOverride("margin_left", 8);
+        row.AddThemeConstantOverride("margin_top", 4);
+        row.AddChild(reset);
+        return row;
     }
 
     // A tab of the window: its page scrolls when the window is smaller than it.

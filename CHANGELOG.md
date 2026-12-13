@@ -12,6 +12,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Holding V (anatomical focus) shows the body zones of the person you look at, each coloured and named, with the one you aim at outlined; animals and cyborgs show one "whole body" tag.
 - Holding V shows a lost limb as a faint area in its zone's colour with a dashed outline, its tag reading "MISSING".
 - Xenomorph queens, praetorians and standing hunters are hit by body part (head, chest, arms, legs); holding V shows their zones. Other xenomorphs are still hit as a whole.
+- Settings: Reset all settings puts every setting and key binding back to its default and restarts the game.
 
 ### Changed
 

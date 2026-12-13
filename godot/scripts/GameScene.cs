@@ -450,6 +450,7 @@ public partial class GameScene : Node3D
         _optionsPanel.DockMapHeightChanged += _hudLayer.SetMapHeightFromSettings;
         _hudLayer.DockFitChanged += _optionsPanel.SetDockFallback;
         _optionsPanel.Changed += OnOptionsChanged;
+        _optionsPanel.ResetRequested += ResetSettings;
         _optionsPanel.AchievementSoundTested += TestAchievementSound;
         _optionsPanel.PlayerInfo = () => _feed?.PlayerInfo; // chat.md 7.3: the character filter's names and the automatic entry's words
         _optionsPanel.HighlightsApplied += RehighlightChat;
@@ -1838,7 +1839,7 @@ public partial class GameScene : Node3D
 
     private void SaveOptions()
     {
-        if (App.Instance.Args.Automated || EditorOn) // the map editor's look is its own: it never writes the game's options
+        if (App.Instance.Args.Automated || EditorOn || _optionsReset) // the map editor's look is its own: it never writes the game's options
             return;
         using FileAccess file = FileAccess.Open(OptionsPath, FileAccess.ModeFlags.Write);
         if (file == null)
@@ -1847,6 +1848,25 @@ public partial class GameScene : Node3D
             return;
         }
         file.StoreString(_options.ToText());
+    }
+
+    private bool _optionsReset; // Reset all settings was done: nothing writes the options back before the restart
+
+    // Settings, Reset all settings: the options file and the dev windows' layout are deleted and the game starts again with the
+    // same command line, from the shipped settings (a new player's). The admin keys, the speech models and the map editor's files stay.
+    private void ResetSettings()
+    {
+        _optionsReset = true;
+        Dev.ImGuiLayer.StopSavingLayout();
+        foreach (string path in new[] { OptionsPath, "user://imgui.ini" })
+        {
+            if (FileAccess.FileExists(path) && DirAccess.RemoveAbsolute(ProjectSettings.GlobalizePath(path)) != Error.Ok)
+                GD.PrintErr($"[anomaly] settings reset: could not delete {path}");
+        }
+        GD.Print("[anomaly] settings reset: restarting with the default settings");
+        string[] user = OS.GetCmdlineUserArgs();
+        OS.SetRestartOnExit(true, user.Length == 0 ? OS.GetCmdlineArgs() : [.. OS.GetCmdlineArgs(), "--", .. user]);
+        App.Instance.Quit(0);
     }
 
     private static bool IsLoopback(string host)

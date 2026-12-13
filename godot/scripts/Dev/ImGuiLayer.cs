@@ -111,6 +111,13 @@ public partial class ImGuiLayer : CanvasLayer
         RenderingServer.CanvasItemSetParent(_root, GetCanvas());
     }
 
+    /// <summary>Settings, Reset all settings: the dev windows' layout is no longer written, so its deleted file stays deleted.</summary>
+    public static unsafe void StopSavingLayout()
+    {
+        if (ImGui.GetCurrentContext() != IntPtr.Zero)
+            ImGui.GetIO().NativePtr->IniFilename = null;
+    }
+
     public override void _ExitTree()
     {
         foreach (Rid item in _items)
