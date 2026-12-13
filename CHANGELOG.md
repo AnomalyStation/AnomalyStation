@@ -52,6 +52,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The orange corner above the active hand's letter in Graphite Ember no longer has a one-pixel gap.
 - When a blast tears up carpet, any fire it starts now burns on the exposed plating.
 - Worn slots in the inventory keep their normal size when the equipment row is hidden.
+- A wheelchair rider who flies up a level without gravity takes the chair along, instead of rising alone and hanging stuck in the air.
 
 ### Changed
 

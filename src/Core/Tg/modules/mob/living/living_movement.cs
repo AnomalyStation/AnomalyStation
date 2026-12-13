@@ -9,9 +9,6 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M2 P1 (the living core): the file is translated except zMove of living mobs (:117-129, multi-z and
-// riding, later milestones: their /atom/movable roots run until then) and /mob/set_currently_z_moving (:155, buckled
-// z-moves).
 
 // tg: code/modules/mob/living/living_movement.dm:1
 public partial class mob_living : mob
@@ -195,6 +192,35 @@ public partial class mob_living : mob
         remove_movespeed_modifier(typeof(datum_movespeed_modifier_bulky_drag));
     }
 
+    /**
+     * We want to relay the zmovement to the buckled atom when possible
+     * and only run what we can't have on buckled.zMove() or buckled.can_z_move() here.
+     * This way we can avoid esoteric bugs, copypasta and inconsistencies.
+     */
+    // tg: code/modules/mob/living/living_movement.dm:117
+    public override async DmTask<object> zMove(object dir = null, turf target = null, float? z_move_flags = null, params object[] __extra)
+    {
+        z_move_flags ??= ZMOVE_FLIGHT_FLAGS;
+        if (Dm.truthy(buckled))
+        {
+            if (Dm.truthy(buckled.currently_z_moving))
+                return FALSE;
+            if (!Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_ALLOW_BUCKLED)))
+                await buckled.unbuckle_mob(this, force: TRUE, can_fall: FALSE);
+            else
+            {
+                if (!Dm.truthy(target))
+                {
+                    target = can_z_move(dir, get_turf(this), null, z_move_flags, this) as turf;
+                    if (!Dm.truthy(target))
+                        return FALSE;
+                }
+                return await buckled.zMove(dir, target, z_move_flags); // Return value is a loc.
+            }
+        }
+        return await base.zMove(dir, target, z_move_flags, __extra);
+    }
+
     // tg: code/modules/mob/living/living_movement.dm:131
     public override object can_z_move(object direction = null, turf start = null, turf destination = null, float? z_move_flags = null, mob_living rider = null)
     {
@@ -234,5 +260,17 @@ public partial class mob_living : mob
         if (!Dm.truthy(Dm.bitand(mobility_flags, MOBILITY_MOVE)))
             return;
         await base.keybind_face_direction(direction);
+    }
+}
+
+// tg: code/modules/mob/living/living_movement.dm:155 (interleaved types, rules 1.9)
+public partial class mob : atom_movable
+{
+    // tg: code/modules/mob/living/living_movement.dm:155
+    public override object set_currently_z_moving(object new_z_moving_value = null, float? forced = null)
+    {
+        if (Dm.truthy(buckled))
+            return buckled.set_currently_z_moving(new_z_moving_value);
+        return base.set_currently_z_moving(new_z_moving_value, forced);
     }
 }
