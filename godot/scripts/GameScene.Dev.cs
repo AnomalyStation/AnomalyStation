@@ -41,6 +41,9 @@ public partial class GameScene
 
     private void BuildDevUi(IconLibrary icons)
     {
+        _zoneIcons = icons; // the zone painter's sheets (GameScene.ZonePainter.cs)
+        // ANOMALY_ZONE_PAINTER=1: the zone painter open from the start (scripted shots)
+        if (System.Environment.GetEnvironmentVariable("ANOMALY_ZONE_PAINTER") == "1") SetZonePainterOpen(true);
         _gasLayer = new GasLayer { Name = "Gas" };
         AddChild(_gasLayer);
         _gasLayer.Bind(_feed.Replica, icons);
@@ -344,6 +347,8 @@ public partial class GameScene
             else
                 DrawToolTooltip();
         }
+        if (_zonePainterOpen)
+            DrawZonePainter();
         if (_gasOverlayOn)
             DrawInspector(s);
         DrawPortInspector(s);
