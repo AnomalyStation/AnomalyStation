@@ -5,6 +5,8 @@ using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
+[assembly: DmPortType(typeof(Anomaly.Core.Tg.datum_ai_lens))]
+
 namespace Anomaly.Core.Tg;
 
 // DEVIATION(DV1113): the optional station AI lens uses the normal camera list and main eye.
