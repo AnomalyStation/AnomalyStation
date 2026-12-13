@@ -23,6 +23,8 @@ public class NearEyeFadeTests
         Assert.Equal(1f, NearEyeFade.Alpha(-3f, 2f));
         Assert.False(StaticPropRule.IsCandidate("/obj/effect/particle_effect/ion_trails", false));
         Assert.True(StaticPropRule.IsCandidate("/obj/item/crowbar", false));
+        Assert.False(StaticPropRule.IsCandidate("/mob/living/basic/carp", false));
+        Assert.True(StaticPropRule.IsCandidate("/mob/living/basic/mimic/crate", false)); // drawn as the crate model it pretends to be
         Assert.False(StaticPropRule.IsCandidate(StaticPropRule.BlastType, false)); // D303: a burst of puffs, not a flat sprite on the walls
         Assert.False(StaticPropRule.IsCandidate("/obj/effect/temp_visual/point", false)); // DV232: the arrow stands on the pointed point
         Assert.False(StaticPropRule.IsCandidate("/obj/effect/temp_visual/point/holo", false));
