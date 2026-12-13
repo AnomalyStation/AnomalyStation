@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.26.0-pre-alpha] - 2026-12-13
+
+### Protocol
+
+- Network protocol 112: clients and servers older than 1.26.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - Holding V (anatomical focus) shows the body zones of the person you look at, each coloured and named, with the one you aim at outlined; animals and cyborgs show one "whole body" tag.
