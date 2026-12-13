@@ -902,7 +902,8 @@ public partial class EntityLayer : Node3D
         // Version 26 (D156): its filters' animate() chains (tg's high gravity blurs a mob, life.dm:129) recompose the picture as they play.
         Dictionary<AppearanceEntry, IReadOnlyList<FilterEntry>> filterLooks = null;
         if (e.Entity.Animation != null)
-            FilterPlayback.TryEvaluate(tables, appearance, e.Entity.Animation, _renderTick, Anomaly.Core.Motion.MotionMath.TicksPerSecond, out filterLooks);
+            FilterPlayback.TryEvaluate(tables, appearance, e.Entity.Animation,
+                FilterPlayback.SteppedTick(_renderTick, Anomaly.Core.Motion.MotionMath.TicksPerSecond, e.Entity.Id), Anomaly.Core.Motion.MotionMath.TicksPerSecond, out filterLooks);
         if (!Textures.TryGet(tables, appearance, dir, seconds, out ComposedRaster raster, out GodotPicture picture, rootOpaque: e.IsVisual, filterLooks: filterLooks))
         {
             e.Billboard.Visible = false;

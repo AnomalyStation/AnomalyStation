@@ -631,6 +631,7 @@ public partial class LightLayer : Node3D
     {
         if (_byZ.TryGetValue(z, out Level level))
             return level;
+        using var probe = Anomaly.Client.Dev.FrameProbe.Scope("light/new level");
         level = new Level { Grid = new LightGrid(_cells, z), Seen = new byte[(_cells.MaxX + 1) * (_cells.MaxY + 1)] };
         _byZ[z] = level;
         if (_replica != null)
@@ -641,15 +642,16 @@ public partial class LightLayer : Node3D
     // The first fill of a level: its lit entities and its starlit cells (the replica's flags).
     private void FillLevel(Level level, int z)
     {
+        var sources = new List<(long, int, int, LightState)>();
         foreach (ReplicaEntity e in _feed.Entities)
         {
             if (e.State.Z == z)
-                level.Grid.SetSource(e.Id, e.State.X, e.State.Y, GridLight(Presented(e)));
+                sources.Add((e.Id, e.State.X, e.State.Y, GridLight(Presented(e))));
         }
 
         foreach (TurfLightChange t in _replica.TurfLights)
             if (t.Z == z)
-                level.Grid.SetSource(TurfKey(t.X, t.Y, t.Z, t.Ceiling), t.X, t.Y, t.Light);
+                sources.Add((TurfKey(t.X, t.Y, t.Z, t.Ceiling), t.X, t.Y, t.Light));
 
         LightState star = _replica.Starlight;
         int w = _cells.MaxX + 1;
@@ -660,9 +662,10 @@ public partial class LightLayer : Node3D
                 byte flags = ExteriorFlags(x, y, z);
                 level.Seen[y * w + x] = flags;
                 if ((flags & CellFlags.Starlight) != 0)
-                    level.Grid.SetSource(StarKey(x, y, w), x, y, star);
+                    sources.Add((StarKey(x, y, w), x, y, star));
             }
         }
+        level.Grid.SetSources(sources); // computed across the cores (LightGrid.SetSources)
     }
 
     private byte ExteriorFlags(int x, int y, int z)

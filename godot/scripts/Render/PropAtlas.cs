@@ -511,9 +511,9 @@ public sealed class PropAtlas
         _rdAtlas = default;
     }
 
-    // The main RenderingDevice when its calls may come from this thread: none with the Compatibility renderer, nor with a render thread of its own.
-    private static RenderingDevice Device()
-        => (int)ProjectSettings.GetSetting("rendering/driver/threads/thread_model", 1) == 2 ? null : RenderingServer.GetRenderingDevice();
+    // The main RenderingDevice when its calls may come from this thread: none with the Compatibility renderer, nor with a render thread of its own
+    // (the project setting or the --render-thread argument).
+    private static RenderingDevice Device() => RenderingServer.IsOnRenderThread() ? RenderingServer.GetRenderingDevice() : null;
 
     private static RDTextureFormat AtlasFormat(int width, int height, int layers, RenderingDevice.TextureUsageBits usage) => new()
     {

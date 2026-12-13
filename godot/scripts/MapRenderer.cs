@@ -63,6 +63,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private ArrayMesh _tileMesh;
     private readonly List<TurfKind> _kinds = new();
     private readonly HashSet<(int, int, int)> _turfDirty = new();
+
+    // Dirty chunks off the levels in sight (SetSight): not drawn, so they are made again when the sight reaches their level, not on
+    // every change (a space ruin's turfs that keep changing far from the player made the turfs' rebuilds most of a round's garbage).
+    private readonly HashSet<(int, int, int)> _turfDeferred = new();
+    private readonly List<(int, int, int)> _turfDirtyNow = new();
+    private int _rebuildLevel;
     // Chunks whose tiles were made while a sheet of their pictures was still loading (IconLibrary.Background): TileKit gives such a tile a flat
     // tint, so the chunk is made again when a load lands (the owner, 2026-11-18: after Play and Stop in the map editor the floors laid where
     // the map as it was received has space stayed grey).
@@ -320,6 +326,17 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     public void SetSight(FovMask mask, int level = 0, int hideAbove = 0)
     {
         (_particleLevel, _particleHideAbove) = (mask?.Z ?? level, hideAbove); // the particles follow the same sight (ScanParticles)
+        if (_particleLevel != _rebuildLevel)
+        {
+            _rebuildLevel = _particleLevel;
+            _turfDeferred.RemoveWhere(key =>
+            {
+                if (!InRebuildSight(key.Item3))
+                    return false;
+                _turfDirty.Add(key);
+                return true;
+            });
+        }
         if (mask == null)
         {
             _sightVersion = -1;
@@ -477,10 +494,18 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private void RebuildTurfs()
     {
         long start = Stopwatch.GetTimestamp();
-        _rebuildEngines = EngineCells(_replica);
-        foreach ((int, int, int) key in _turfDirty.ToList())
+        _rebuildEngines = null;
+        _turfDirtyNow.Clear();
+        _turfDirtyNow.AddRange(_turfDirty);
+        foreach ((int, int, int) key in _turfDirtyNow)
         {
             _turfDirty.Remove(key);
+            if (!InRebuildSight(key.Item3))
+            {
+                _turfDeferred.Add(key);
+                continue;
+            }
+            _rebuildEngines ??= EngineCells(_replica); // a scan of every entity: only in a frame that makes a chunk again
             RebuildTurfs(key);
             if (Stopwatch.GetElapsedTime(start).TotalMilliseconds >= WarmUpBudget)
                 break;
@@ -488,6 +513,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     }
 
     private HashSet<(int, int, int)> _rebuildEngines;
+
+    // A level whose chunks SetSight draws: the own stack, or every level when the sight names none.
+    private bool InRebuildSight(int z) => _rebuildLevel == 0 || (_replica == null ? z == _rebuildLevel : _replica.SameStack(z, _rebuildLevel));
 
     // The owner (D301): a shuttle's engine block has no floor or ceiling drawn around it; (2026-11-02) the heaters' cells keep theirs
     private static HashSet<(int, int, int)> EngineCells(ReplicaWorld replica)
@@ -1433,6 +1461,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             if (TryBuildModel(record, p.InWall ? TileCenter(p.X + fx, p.Y + fy, p.Z) : center, -1))
                 return;
         }
+        // a picture whose filters animate is the entity layer's (Scan hands it over): its frames are not composed into the atlas with their filters
+        // first (an anomaly's seven wave filters: 30 ms a spawn), and Claim gives it to the layer at once
+        if (p.Kind is PlacedKind.Billboard or PlacedKind.Item or PlacedKind.Resting && AnimatesFilter(record.Entity.Animation))
+            return;
         int id, frames;
         if (p.Kind == PlacedKind.FloorDecal || p.Fin || FrontOnly(record))
         {
@@ -2580,12 +2612,34 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         return true;
     }
 
+    // Scan's records and which of them its body has work for this tick (Quiet), reused from tick to tick.
+    private StaticRecord[] _scanRecords = Array.Empty<StaticRecord>();
+    private bool[] _scanBusy = Array.Empty<bool>();
+
     private void Scan()
     {
         List<StaticRecord> moved = null;
         List<StaticRecord> replanned = null;
-        foreach (StaticRecord record in _records.Values)
+        // Every static thing is checked across the cores while the frame waits (nothing changes the replica or the records meanwhile);
+        // the body below runs, in the records' order, for the few the check found work for.
+        int count = _records.Count;
+        if (_scanRecords.Length < count)
         {
+            _scanRecords = new StaticRecord[count * 2];
+            _scanBusy = new bool[count * 2];
+        }
+        _records.Values.CopyTo(_scanRecords, 0);
+        System.Threading.Tasks.Parallel.ForEach(System.Collections.Concurrent.Partitioner.Create(0, count, Math.Max(1024, count / (4 * System.Environment.ProcessorCount) + 1)),
+            range =>
+            {
+                for (int i = range.Item1; i < range.Item2; i++)
+                    _scanBusy[i] = !Quiet(_scanRecords[i]);
+            });
+        for (int index = 0; index < count; index++)
+        {
+            if (!_scanBusy[index])
+                continue;
+            StaticRecord record = _scanRecords[index];
             EntityState s = record.Entity.State;
             // DV371: a thing an elevator carries (an announced ride: the platform's floor, what lies on it) is moved in its batch over the ride, from its level to
             // the next, and kept so across the level change; it is planned anew where it stands once the rise is over (StepCarried). Planned at the new level at
@@ -2770,6 +2824,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 }
             }
         }
+        Array.Clear(_scanRecords, 0, count); // no hold on things removed before the next scan
         if (replanned != null)
         {
             foreach (StaticRecord record in replanned)
@@ -2783,6 +2838,21 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             }
         }
         HandOver(moved);
+    }
+
+    // Whether Scan's body has nothing to do for the record this tick: every condition it acts on is unchanged. Called from several
+    // threads at once, so it only reads.
+    private bool Quiet(StaticRecord record)
+    {
+        EntityState s = record.Entity.State;
+        if (!s.Ride.IsNone || !s.Flight.IsNone || s.Mount != 0 || record.IsDoor || _rideCarried.Contains(record)
+            || StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z) || s.Appearance != record.SeenAppearance || s.Dir != record.SeenDir
+            || s.GasColour != record.SeenGasColour || s.FlickTick != record.SeenFlickTick || !ReferenceEquals(s.Animation, record.SeenAnimation)
+            || _replica.TryTramAt(s.X, s.Y, s.Z, _replica.Tick, out _))
+            return false;
+        if (record.Model == null && record.Placed.Kind is PlacedKind.Billboard or PlacedKind.Item or PlacedKind.Resting && AnimatesFilter(record.Entity.Animation))
+            return false;
+        return record.Placed.Shape != RenderKind.LightFixture || LightIsOn(record) == record.SeenLit;
     }
 
     // Pictures of the batch that move are handed to the entity layer, which draws them by their poses.
@@ -2817,7 +2887,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         {
             for (int dy = -1; dy <= 1; dy++)
             {
-                if (_turfDirty.Contains((cx + dx, cy + dy, z)))
+                if (_turfDirty.Contains((cx + dx, cy + dy, z)) || _turfDeferred.Contains((cx + dx, cy + dy, z)))
                     return true;
             }
         }

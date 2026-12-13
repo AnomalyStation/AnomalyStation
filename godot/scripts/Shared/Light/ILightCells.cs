@@ -5,6 +5,7 @@ namespace Anomaly.Client.Shared.Light;
 /// <summary>
 /// What the light grid reads of the map: the size, what blocks light, the area's base light and whether a cell is a space
 /// turf. <see cref="ReplicaLightCells"/> implements it over the replica; tests implement it over arrays.
+/// <see cref="LightGrid.Flush"/> calls <see cref="BaseLight"/> and <see cref="IsSpaceTurf"/> from several threads at once: they must only read.
 /// </summary>
 public interface ILightCells
 {

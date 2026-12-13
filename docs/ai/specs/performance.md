@@ -282,3 +282,33 @@ which threatens P3's goal (a thread-pool build and an upload budget are needed);
 per-vertex updates; the shader's floor lift reads local height. Estimate 20-30 h. Recommendation: no-go for now. The owner (2026-11-01): not now.
 
 - P2.3 and P2.4: decided by the owner above (the presets stay, no baking for now); nothing changed.
+
+## 6. The frame across the CPU cores (2026-12-13)
+
+Measured on MetaStation Tall with `tools/perf/walk.sh --map metastation_tall --tour` (a fixed teleport every 4 s through 14 tiles, levels
+2 and 3 in turn, so every teleport is also a level change; Debug client, `GODOT_ARGS=--disable-vsync`, 60 s; `ANOMALY_FRAMEPROBE_MS=15`
+logs every frame over 15 ms). The random walk (`--autowalk`) is not comparable between two runs: its path follows the frame timing.
+
+- The frame is the main thread's: at the median the GPU takes about 0.7 ms and Godot's render CPU about 0.8 ms. The frames over 15 ms
+  are about half our scripts (`map.Update`, the entity spawns, the network) and half Godot's own work on what was just added.
+- Godot's separate render thread (`--render-thread separate`, or the project's `rendering/driver/threads/thread_model` 2) is much worse on
+  the same tour: 72 against 188 FPS, p50 10.8 against 3.4 ms, p95 29 against 13 ms; the main thread waits on the render thread's syncs.
+  Not used. `PropAtlas` now asks `RenderingServer.IsOnRenderThread()` for its RenderingDevice path, so either way of turning that mode
+  on falls back to whole pages instead of failing every call.
+- The pattern used: fork-join inside the frame. The main thread splits a loop across the cores (`Parallel.For`) and waits for it, so no
+  Godot object is touched off the main thread and nothing changes the replica meanwhile; the parallel part only has to read (two string
+  caches became `ConcurrentDictionary`). Small jobs stay serial (a size threshold each).
+
+| Section (in the frames over 15 ms) | Before (avg / max ms) | After |
+|---|---|---|
+| `light/flush`, a level's whole grid written by rows | 20.2 / 43 | 2.5 / 14 |
+| `light/exterior`, the stack's sky mask by rows (`ReplicaLightCells.FillSkyStack`) | 10.3 / 16 | 1.3 / 3.9 |
+| `light/new level`, a level's first fill (`LightGrid.SetSources`: the sources' views across the cores, the sums applied in order, equal bit for bit) | 27.8 / 48.5 | 20.4 / 34.5 |
+| `map/Scan`, per frame over the run (the per-record check in parallel, the body only for the records it flags) | 0.19 | 0.10 |
+
+The whole tour: frames over 100 ms 7 -> 0, the longest frame 167 -> 80 ms, average FPS 188 -> 200-211 (runs differ by about 5 %).
+
+Left, the next candidates: the entity spawns (`entities/AddPending`: the nodes are the main thread's, the model meshes in them could be
+prepared on workers), the network's decode (`GameClient.Poll` decodes on the main thread, about 2 ms in the slow frames), a looping
+sound's seamless copy (`SoundLibrary.SeamlessCopy`, up to about 20 ms once per looped sound) and the rest of a level's first light fill
+(its loop over the cells).

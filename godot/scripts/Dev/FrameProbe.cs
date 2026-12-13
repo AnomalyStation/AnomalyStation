@@ -117,10 +117,20 @@ public static class FrameProbe
                 sb.Append($"; top-level sections {scripts:0.0}, engine process {process:0.0}, rest {wall - scripts:0.0}");
                 sb.Append($"; objects {Performance.GetMonitor(Performance.Monitor.ObjectNodeCount)} nodes, draws {Performance.GetMonitor(Performance.Monitor.RenderTotalDrawCallsInFrame)}");
                 sb.Append($"; gc {GC.CollectionCount(0) - _gc.Gen0}/{GC.CollectionCount(1) - _gc.Gen1}/{GC.CollectionCount(2) - _gc.Gen2}");
+                // what the engine's share may be: pipelines compiled (canvas/mesh/surface/draw/specialization), the main thread's JIT, the GC's pauses
+                sb.Append("; pipelines ");
+                for (int i = 0; i < PipelineMonitors.Length; i++)
+                    sb.Append(i == 0 ? "" : "/").Append((long)Performance.GetMonitor(PipelineMonitors[i]) - _framePipelines[i]);
+                sb.Append($", jit {(System.Runtime.JitInfo.GetCompilationTime(currentThread: true) - _frameJit).TotalMilliseconds:0.0} ms");
+                sb.Append($", gc pause {(GC.GetTotalPauseDuration() - _frameGcPause).TotalMilliseconds:0.0} ms");
                 GD.Print(sb.ToString());
             }
         }
         _gc = (GC.CollectionCount(0), GC.CollectionCount(1), GC.CollectionCount(2)); // the collections of each generation in the frame
+        for (int i = 0; i < PipelineMonitors.Length; i++)
+            _framePipelines[i] = (long)Performance.GetMonitor(PipelineMonitors[i]);
+        _frameJit = System.Runtime.JitInfo.GetCompilationTime(currentThread: true);
+        _frameGcPause = GC.GetTotalPauseDuration();
         if (_frame > 60) // the join's frames left out, as in the summary
             foreach (var kv in Sections)
             {
@@ -133,6 +143,8 @@ public static class FrameProbe
     }
 
     private static readonly Dictionary<string, double> RunSections = new();
+    private static readonly long[] _framePipelines = new long[5];
+    private static TimeSpan _frameJit, _frameGcPause;
 
     private static long _tracyFrameStart;
     private static TimeSpan _jit, _gcPause;

@@ -13,7 +13,7 @@ public sealed class ReplicaLightCells : ILightCells
     private const string SpacePrefix = "/turf/open/space";
 
     private readonly ReplicaWorld _world;
-    private readonly Dictionary<string, bool> _spaceTypes = new();
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _spaceTypes = new(); // read from several threads (LightGrid.Flush)
 
     public ReplicaLightCells(ReplicaWorld world, int maxX, int maxY)
     {
@@ -59,10 +59,10 @@ public sealed class ReplicaLightCells : ILightCells
     /// </summary>
     public void FillSkyStack(byte[][] levels, int low, int x0 = 1, int y0 = 1, int x1 = int.MaxValue, int y1 = int.MaxValue)
     {
-        int w = MaxX + 1;
-        for (int y = Math.Max(1, y0); y <= Math.Min(MaxY, y1); y++)
+        int w = MaxX + 1, fromX = Math.Max(1, x0), toX = Math.Min(MaxX, x1), fromY = Math.Max(1, y0), toY = Math.Min(MaxY, y1);
+        void Row(int y)
         {
-            for (int x = Math.Max(1, x0); x <= Math.Min(MaxX, x1); x++)
+            for (int x = fromX; x <= toX; x++)
             {
                 bool open = true; // nothing over this cell of the level below blocks the sky so far
                 for (int i = levels.Length - 1; i >= 0; i--)
@@ -74,30 +74,24 @@ public sealed class ReplicaLightCells : ILightCells
                 }
             }
         }
+        // a whole stack (a new one in sight) by rows across the cores: each cell's column only reads the replica
+        if ((long)(toX - fromX + 1) * (toY - fromY + 1) >= 128 * 128)
+            System.Threading.Tasks.Parallel.For(fromY, toY + 1, Row);
+        else
+            for (int y = fromY; y <= toY; y++)
+                Row(y);
     }
 
-    private readonly Dictionary<string, bool> _voidTypes = new();
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _voidTypes = new(); // read from several threads (FillSkyStack)
 
     private bool IsVoid(string type)
-    {
-        if (type == null)
-            return TurfStyle.Classify(type) == TurfKind.Void;
-        if (!_voidTypes.TryGetValue(type, out bool v))
-            _voidTypes[type] = v = TurfStyle.Classify(type) == TurfKind.Void;
-        return v;
-    }
+        => type == null ? TurfStyle.Classify(type) == TurfKind.Void : _voidTypes.GetOrAdd(type, static t => TurfStyle.Classify(t) == TurfKind.Void);
 
     public bool IsSpaceTurf(int x, int y, int z)
     {
         string type = _world.TurfTypeAt(x, y, z);
         if (type == null)
             return false;
-        if (!_spaceTypes.TryGetValue(type, out bool space))
-        {
-            space = type.StartsWith(SpacePrefix, StringComparison.Ordinal);
-            _spaceTypes[type] = space;
-        }
-
-        return space;
+        return _spaceTypes.GetOrAdd(type, static t => t.StartsWith(SpacePrefix, StringComparison.Ordinal));
     }
 }

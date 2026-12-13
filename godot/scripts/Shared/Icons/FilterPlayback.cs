@@ -24,6 +24,21 @@ public static class FilterPlayback
         public Vals Copy() => new() { N = (double[])N.Clone(), R = R, G = G, B = B, A = A, M = (double[])M?.Clone() };
     }
 
+    /// <summary>How many times a second a thing's filter animation is evaluated (<see cref="SteppedTick"/>).</summary>
+    public const int StepsPerSecond = 10;
+
+    /// <summary>
+    /// The render tick a thing's filter animation is evaluated at: it steps <see cref="StepsPerSecond"/> times a second, so the picture
+    /// recomposed from its filters on the CPU (an anomaly's seven wave filters: about 2.5 ms each time) is reused between the steps; each
+    /// thing steps at its own phase (<paramref name="phaseSeed"/>), so a room of them does not recompose in one frame.
+    /// </summary>
+    public static double SteppedTick(double renderTick, int ticksPerSecond, long phaseSeed)
+    {
+        double step = (double)ticksPerSecond / StepsPerSecond;
+        double phase = (phaseSeed & 0xFF) / 256.0 * step;
+        return System.Math.Floor((renderTick + phase) / step) * step - phase;
+    }
+
     /// <summary>
     /// The filters of an appearance as the running filter tracks of <paramref name="animation"/> show them at <paramref name="renderTick"/>:
     /// the root's (its tracks with no <see cref="AnimationTrack.Child"/>) and each animated child's (a screen entry's vis_contents child),

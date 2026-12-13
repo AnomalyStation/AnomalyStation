@@ -226,6 +226,34 @@ public class LightGridTests
     }
 
     [Fact]
+    public void ABatchOfSourcesAcrossTheCoresEqualsSettingThemOneByOne()
+    {
+        const int w = 160, h = 160; // big enough for the parallel flush too
+        var rng = new Random(11);
+        var cells = Room(w, h);
+        for (int i = 0; i < 3000; i++)
+            cells.SetOpaque(rng.Next(1, w + 1), rng.Next(1, h + 1), true);
+        var lights = new List<(long Key, int X, int Y, LightState State)>();
+        for (int i = 0; i < 400; i++)
+            lights.Add((rng.Next(1, 350), rng.Next(1, w + 1), rng.Next(1, h + 1), Lamp(range: 1 + rng.Next(0, 7), power: 0.5f + rng.Next(0, 4) * 0.5f, rgba: (uint)rng.Next() | 0xFFu)));
+        var moved = lights.Take(200).Select(l => (l.Key, X: rng.Next(1, w + 1), Y: rng.Next(1, h + 1), l.State)).ToList(); // a second batch over sources already set
+
+        var one = new LightGrid(cells, 1);
+        var batch = new LightGrid(cells, 1);
+        foreach (var l in lights.Concat(moved))
+            one.SetSource(l.Key, l.X, l.Y, l.State);
+        batch.SetSources(lights);
+        batch.SetSources(moved);
+
+        for (int j = 0; j < h; j++)
+            for (int i = 0; i < w; i++)
+                Assert.Equal(one.RawAt(i, j), batch.RawAt(i, j));
+        Assert.True(one.Flush(out _, out _, out _, out _));
+        Assert.True(batch.Flush(out _, out _, out _, out _));
+        Assert.Equal(one.Texels.ToArray(), batch.Texels.ToArray());
+    }
+
+    [Fact]
     public void IncrementalUpdatesEqualAFullRecomputeExactly()
     {
         const int w = 40, h = 40;

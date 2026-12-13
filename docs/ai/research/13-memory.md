@@ -291,3 +291,17 @@ remakes the whole 16 x 16 chunk (tile lists, a new `float[]` multimesh buffer pe
 few turfs changed and however far the chunk is from the player. Ways out, none of which adds a freeze: rebuild a chunk off the
 player's level stack only when the player comes to it (it is not drawn meanwhile), reuse the buffers and lists of a chunk's
 rebuild, and rebuild only the changed cells' instances.
+
+Fixed: a dirty chunk off the levels in sight (`SetSight`'s level stack) waits in `_turfDeferred` and is made again when the
+sight reaches its level, and the entity scan for shuttle engines runs only in a frame that rebuilds a chunk. Same 75 s run:
+
+| | Before | After |
+|---|---|---|
+| allocated, whole process | 5,941 MB | 3,786 MB |
+| allocated, main thread | 3,895 MB | 1,730 MB |
+| `map/RebuildTurfs` | 2,532 MB | 361 MB |
+| `map.Update` per frame | 2.60 ms | 2.09 ms |
+| GC heap at the end | 2,370 MB | 2,343 MB |
+
+The heap did not shrink: that garbage was collected anyway. What holds it at 2.3 GB (1.1 GB live after the join) is still open;
+the worker threads allocate 2 GB in the 75 s (icon and model loads, `IconLibrary`'s background decodes), the next place to look.

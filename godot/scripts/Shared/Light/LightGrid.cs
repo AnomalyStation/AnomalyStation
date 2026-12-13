@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared.Light;
@@ -40,7 +41,8 @@ public sealed class LightGrid
     private readonly int _texH;
     private readonly int[] _sum;
     private readonly Dictionary<long, Source> _sources = new();
-    private readonly Dictionary<(float, int, float, float, int, float, float), float[]> _sheets = new();
+    // read and filled from several threads by SetSources
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<(float, int, float, float, int, float, float), float[]> _sheets = new();
     private readonly ByondView _view = new();
     private readonly byte[] _texels;
     private int _dirtyX0 = int.MaxValue, _dirtyY0 = int.MaxValue, _dirtyX1 = -1, _dirtyY1 = -1;
@@ -79,11 +81,52 @@ public sealed class LightGrid
     /// </summary>
     public void SetSource(long key, int x, int y, in LightState state)
     {
+        if (Take(key, x, y, state) is Source s)
+            Recompute(s);
+    }
+
+    /// <summary>
+    /// <see cref="SetSource"/> for many sources at once (a level's first fill): each one's view and corners are worked out across the
+    /// cores, then added to the sums one by one. The sums are exact in fixed point, so the result is the one-by-one result bit for bit.
+    /// </summary>
+    public void SetSources(IReadOnlyList<(long Key, int X, int Y, LightState State)> sources)
+    {
+        var changed = new List<Source>(sources.Count);
+        var seen = new HashSet<Source>();
+        foreach ((long key, int x, int y, LightState state) in sources)
+            if (Take(key, x, y, state) is Source s && seen.Add(s))
+            {
+                Unapply(s);
+                changed.Add(s);
+            }
+        if (changed.Count < ParallelSources)
+        {
+            foreach (Source s in changed)
+                Measure(s, _view);
+        }
+        else
+        {
+            Parallel.ForEach(System.Collections.Concurrent.Partitioner.Create(0, changed.Count, 64), range =>
+            {
+                var view = new ByondView();
+                for (int n = range.Item1; n < range.Item2; n++)
+                    Measure(changed[n], view);
+            });
+        }
+        foreach (Source s in changed)
+            Apply(s, 1);
+    }
+
+    private const int ParallelSources = 128;
+
+    // The source to recompute for this light, its new place and state taken; null when there is none (removed, or nothing changed).
+    private Source Take(long key, int x, int y, in LightState state)
+    {
         bool live = !state.IsNone && state.On && state.Power != 0f && TgLightMath.OnGrid(state.System);
         if (!live)
         {
             RemoveSource(key);
-            return;
+            return null;
         }
 
         if (!_sources.TryGetValue(key, out Source s))
@@ -93,7 +136,7 @@ public sealed class LightGrid
         }
         else if (s.X == x && s.Y == y && s.State == state)
         {
-            return;
+            return null;
         }
 
         s.X = x;
@@ -102,7 +145,7 @@ public sealed class LightGrid
         s.Lr = ((state.Rgba >> 24) & 255) / 255f;
         s.Lg = ((state.Rgba >> 16) & 255) / 255f;
         s.Lb = ((state.Rgba >> 8) & 255) / 255f;
-        Recompute(s);
+        return s;
     }
 
     /// <summary>Removes a source; false when there was none.</summary>
@@ -175,23 +218,37 @@ public sealed class LightGrid
         y1 = _dirtyY1;
         if (x1 < 0)
             return false;
-        Span<Half> px = MemoryMarshal.Cast<byte, Half>(new Span<byte>(_texels));
-        for (int j = y0; j <= y1; j++)
+        // a level's whole grid (its first fill, a full upload) is written by rows across the cores; LightAt only reads
+        if ((long)(x1 - x0 + 1) * (y1 - y0 + 1) >= ParallelFlushCorners)
         {
-            for (int i = x0; i <= x1; i++)
-            {
-                (float r, float g, float b) = LightAt(i, j, out float a);
-                int o = (j * _texW + i) * 4;
-                px[o] = (Half)r;
-                px[o + 1] = (Half)g;
-                px[o + 2] = (Half)b;
-                px[o + 3] = (Half)a;
-            }
+            int fx0 = x0, fx1 = x1;
+            Parallel.For(y0, y1 + 1, j => FlushRow(j, fx0, fx1));
+        }
+        else
+        {
+            for (int j = y0; j <= y1; j++)
+                FlushRow(j, x0, x1);
         }
 
         _dirtyX0 = _dirtyY0 = int.MaxValue;
         _dirtyX1 = _dirtyY1 = -1;
         return true;
+    }
+
+    private const int ParallelFlushCorners = 128 * 128;
+
+    private void FlushRow(int j, int x0, int x1)
+    {
+        Span<Half> px = MemoryMarshal.Cast<byte, Half>(new Span<byte>(_texels));
+        for (int i = x0; i <= x1; i++)
+        {
+            (float r, float g, float b) = LightAt(i, j, out float a);
+            int o = (j * _texW + i) * 4;
+            px[o] = (Half)r;
+            px[o + 1] = (Half)g;
+            px[o + 2] = (Half)b;
+            px[o + 3] = (Half)a;
+        }
     }
 
     // The area's base light at a corner: the mean of the four tiles around it (tg draws the base light per tile flat and
@@ -231,7 +288,13 @@ public sealed class LightGrid
     private void Recompute(Source s)
     {
         Unapply(s);
+        Measure(s, _view);
+        Apply(s, 1);
+    }
 
+    // The source's corners and their effect (its view through view), written into the source alone: SetSources runs it on several threads.
+    private void Measure(Source s, ByondView view)
+    {
         LightState st = s.State;
         int vo = TgLightMath.VisualOffset(st.OffsetX, st.OffsetY);
         int bound = TgLightMath.BoundRange(st.Range, vo);
@@ -239,8 +302,8 @@ public sealed class LightGrid
         s.Bound = Math.Max(bound, working);
 
         float[] sheet = GetSheet(st, vo, bound, out int sheetSide);
-        _view.Compute(_cells, s.X, s.Y, _z, working);
-        int side = _view.Side;
+        view.Compute(_cells, s.X, s.Y, _z, working);
+        int side = view.Side;
 
         int maxCorners = (side + 1) * (side + 1);
         if (s.Corners.Length < maxCorners)
@@ -255,9 +318,9 @@ public sealed class LightGrid
         {
             for (int y = 0; y < side; y++)
             {
-                if (!_view.IsVisible(x, y))
+                if (!view.IsVisible(x, y))
                     continue;
-                if (_view.IsOpaque(x, y))
+                if (view.IsOpaque(x, y))
                     continue;
                 stamp[x * (side + 1) + y] = true;
                 stamp[(x + 1) * (side + 1) + y] = true;
@@ -296,7 +359,6 @@ public sealed class LightGrid
         s.AppliedLr = s.Lr;
         s.AppliedLg = s.Lg;
         s.AppliedLb = s.Lb;
-        Apply(s, 1);
     }
 
     private void Unapply(Source s)
@@ -362,7 +424,6 @@ public sealed class LightGrid
             }
         }
 
-        _sheets[key] = sheet;
-        return sheet;
+        return _sheets.GetOrAdd(key, sheet); // (two threads may make the same sheet: both are equal, one is kept)
     }
 }
