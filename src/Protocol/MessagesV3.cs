@@ -70,7 +70,9 @@ public readonly record struct BaseLight(uint Rgba);
 /// <param name="Flicker">Version 99 (DV688): the light flickers as a flame (tg's <c>fire_flicker_middleman</c>: a lighter's, a welder's, a flare's).</param>
 /// <param name="Fade">Version 102 (DV688): the light fades out over this many deciseconds from when it is first seen with it (tg's spark, whose
 /// light's alpha its middleman animates to 220 over 0.4 s and then to 0 over the rest); 0 for a light that does not fade.</param>
-public readonly record struct LightState(float Range, float Power, uint Rgba, bool On, float Angle, byte Dir, float Height, float OffsetX, float OffsetY, byte System, bool Flicker = false, byte Fade = 0)
+/// <param name="Pulse">Version 114 (DV1358): the light pulses as the reconnaissance platform's (tg's <c>light_pulsate</c>: its alpha 150 to 255 and
+/// back, 2 s each way, its scale 1.25 and 0.75, 3 s each, sine eased).</param>
+public readonly record struct LightState(float Range, float Power, uint Rgba, bool On, float Angle, byte Dir, float Height, float OffsetX, float OffsetY, byte System, bool Flicker = false, byte Fade = 0, bool Pulse = false)
 {
     /// <summary>No light.</summary>
     public static LightState None => default;
@@ -112,7 +114,7 @@ public sealed partial class MapGrid
     /// <summary>The flags runs expanded, one byte per cell in the order of <see cref="Runs"/> (an empty list of runs is all zero). Throws <see cref="InvalidOperationException"/> when the runs do not fit.</summary>
     public byte[] ExpandFlags()
     {
-        var cells = new byte[CellCount];
+        var cells = new byte[SentCellCount];
         Expand(FlagRuns, cells.Length, byte.MaxValue, (start, count, value) => Array.Fill(cells, (byte)value, start, count), "flags");
         return cells;
     }
@@ -120,7 +122,7 @@ public sealed partial class MapGrid
     /// <summary>The base-light runs expanded, one index per cell in the order of <see cref="Runs"/> (an empty list of runs is all zero). Throws <see cref="InvalidOperationException"/> when the runs do not fit.</summary>
     public ushort[] ExpandBaseLights()
     {
-        var cells = new ushort[CellCount];
+        var cells = new ushort[SentCellCount];
         Expand(BaseLightRuns, cells.Length, ushort.MaxValue, (start, count, value) => Array.Fill(cells, (ushort)value, start, count), "base-light");
         return cells;
     }

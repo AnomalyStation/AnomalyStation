@@ -1131,7 +1131,8 @@ call still stops the mob's other animations (it is not parallel).
 `Dm.animate` reports each step to `IAppearanceSink.AnimateStep` with its subject and the named vars' values before it applied the
 step (presentation-seam.md section 5). The replicator's recorder keeps, per movable id, the tracks: a call with an object starts a
 track (without `ANIMATION_PARALLEL` it replaces the running ones; `ANIMATION_CONTINUE` adds to the last); a call without one adds a
-step to the track of the last call with an object. A track starts in the tick the replicator next reads the entity (the tick of the
+step to the track of the last call with an object, or with `ANIMATION_PARALLEL` starts a parallel track (BYOND's sub-sequence) whose first
+step waits until the step before it starts, and which the next calls without an object continue. A track starts in the tick the replicator next reads the entity (the tick of the
 call). The read sends the field when a step was recorded since, and when the animation sent has ended (a poll at its end tick; an
 animation looping for ever stays until it is replaced). A chain recorded for an id that is no entity after the tick's reads (an item
 in a hand) is forgotten, but a dropped item's chain is read with its spawn, and a live screen object's is kept for the private blocks (version 11, section 20). The limits: the oldest track goes past 4;
@@ -3764,7 +3765,121 @@ has a bucket of its own (20, 10 a second), and a key over it is dropped silently
 Tests: `Protocol/ProtocolV109Tests`, `Client/Play/TgKeybindingKeysTests`, `Integration/KeybindingDatumGameplayTests`, core
 `Keybindings/PreferenceReadersTests`.
 
-## 114. Version 110 (DV553, DV1436: the view filters' chains and the unsteady mob)
+## 114. Version 110 (D384: a level added mid-round reaches the joined clients)
+
+The world grows in a round when tg adds a level (`SSmapping.add_new_zlevel`: an admin's Load Away Mission, `code/modules/admin/verbs/mapping.dm`;
+a reservation's new level) or loads a map wider or longer than the world (`world.increase_max_x`, `increase_max_y`). tg never takes a level away
+(a reservation reuses its own) and neither does the port, so the map only grows within a round; a new round's world comes with its own join
+(D306).
+
+**MapGrid** gets three varuints after the level count: `[grown-from width] [grown-from height] [grown-from levels]`, all 0 for a whole map (a
+join's). A growth MapGrid's grown-from size is the map the client holds, from 1 up to the message's own size in each direction and smaller in at
+least one (`MapGrid.IsGrowth`, `SentCellCount`). Its turf type runs, appearance runs, solidity bits, flag runs and base-light runs cover only the
+cells outside the grown-from box, in the map's cell order (x fastest, then y, then z: `MapGrowth.NewCells`); its gas cells, turf lights and
+ceilings name only such cells; its turf type, base-light and gas kind tables are whole (the client's are a prefix of them), as are its
+no-parallax and linked-below level lists. Its tick is the tick of the Delta it goes before; its starlight, look and wall height are the map's
+and the client keeps its own.
+
+The server (`Replicator.GrowCells`) lays its cell tables out for the new size, keeping each held cell's state and pending marks, reads the new
+cells from the world, and sends every session joined before the tick the growth MapGrid (`DeltaFrame.MapGrowth`) on the State channel right
+before the tick's Delta; that Delta's table additions start after the growth's tables. A session that joins in the tick gets the whole map in
+its join. The client's replica (`ReplicaWorld.Grow`) refuses a growth from another size than it holds or one that names a held cell (a desync),
+lays its cells, its gas, airflow and guessed cells out for the new size, takes the new cells, and raises `MapGrown` with the events of the next
+Delta, before its spawns: the renderers grow their own tables and build the chunks of the new cells (`MapRenderer.Growth.cs`); the light
+layer takes the new levels (a wider map starts it again), the gas layers reload. Nothing else the client holds is resent or reset: the
+entities, the windows, the menus, the sound table, the predicted movement.
+
+A round's world is 255 by 255 once its levels load (MetaStation's size, and the multi-z debug map is widened to it too), the wire's largest
+(`Limits.MaxMapSize`, D23), so in practice only levels are added; a growth past that size or past `Limits.MaxMapLevels` is not sent as a
+growth (the server rebuilds its tables as it did before D384, which the joined clients do not follow). Width and length growth is covered by `MapGrowthTests`.
+
+## 115. Version 111 (D430 question 7: tg's mouse pointer icons on the crosshair; a held item's flick)
+
+tg sets `client.mouse_pointer_icon`, the icon file BYOND draws as the mouse pointer: `mob/update_mouse_pointer` (mob.dm:1242: the
+examine pointer while Shift is held, a vehicle's pointer, the client's `mouse_override_icon` that a ranged ability, an admin tool or a
+pet command sets), a full-auto gun while its trigger is held (fullauto.dm:162, the weapon pointer), and the press and release icons of
+`/client/MouseDown` and `MouseUp` (drag_drop.dm:128, :141; the pod launcher's targets). The first-person client has no pointer, so while
+one is set its crosshair shows that icon instead (D430 question 7).
+
+**PointerIcon** (id 42, server to client, State channel, after the tick's Delta when it changed): `[string icon]`, the icon file's
+resource path (a tg `.dmi` or a runtime image's `rsc/` path, at most `Limits.MaxPointerIconPathBytes`), the null string for none; an
+explicit empty string does not decode. The server (`ServerHost.PointerIcon.cs`) reads the value as a resource, an icon made of one or a
+path; anything else, or a path too long, is none. A join's client starts with none and is sent the current one after its join.
+
+The client (`GameScene.Pointer.cs`, `PointerIcons`) draws the icon's state as BYOND picks a pointer state: `all` when the file has it,
+else `over` while the crosshair is on a thing, else the plain state (`drag` while dragging is not reached: the crosshair hides during a
+drag); a file with none of them leaves the crosshair as it is. The state animates as the dmi does, from its first frame when the pointer
+changes; its hotspot (the dmi's `hotspot`, from the top left, or the frame's middle) sits on the screen's middle, at a whole multiple of
+the screen's height over 540 times the options' crosshair size, with sharp pixels. Covered by `ProtocolV111PointerIconTests`,
+`PointerIconsTests` and `PointerIconGameplayTests`.
+
+**A held item's flick.** tg plays `flick(state, item)` on an item in a hand or a slot (the analyzer's `"[icon_state]-scan"` when it scans,
+health_analyzer.dm:73; the wound analyzer's `_pinprick`, :716, :743; the scanner wand's `_active`, scanner_wand.dm:16), and BYOND draws it on
+the hand box that holds the item in its `vis_contents`. A screen entry's look byte gets bit 6 (`ScreenLookChildFlicks`), set when one of its
+children has a flick; each child then carries, after its version 43 item bits, `[varuint (flick appearance index << 1) | private, 0 none]`
+and, for a flick, `[varuint the tick it started in]` (`ScreenChild.Flick`, `FlickTick`). The bit without children, or with no child that
+flicks, and a private "none" do not decode; the replica refuses a child's flick its tables lack. The server (`Replicator` `VisChildrenOf`)
+takes a child's flick the first time a session's screen lists its holder (as a screen object's own flick), interned as the child drawn
+alone with the flicked state or icon (`AppearanceTables.InternVisChildFlick`), and carries the child's last flick on while it stays a child
+of that holder; a pending flick marks the holder's look changed. The client plays it once from its tick over the item's own picture: in the
+hand slot and the bar's cells (`HudLayer.Pictures`) and on the first-person view model (`HeldHands` reads the hand's child's flick,
+`ViewModel.Refresh` draws it every frame and the own picture after it), its length found as a screen object's flick's (`ChildFlicks`).
+Covered by `ScreenChildFlickCodecTests` and `HeldFlickGameplayTests`.
+
+## 116. Version 112 (D430 question 2: tg's minimap blips on the client's minimap)
+
+tg's minimap blips (`code/modules/minimap/_minimap.dm`: a screen object per tracked atom, grouped by tag in `GLOB.minimap_blip_tags`) are shown on the
+client's D315 minimap to a mob whose minimap actions' displays list their tags (the operatives' tactical map implant, the syndicate cyborgs, the
+nukie medbot: the nuke, the disk, the operatives, the syndicate cyborgs, mechs and turrets, the ladders and stairs), DV1355.
+
+**MinimapBlips** (id 43, server to client, State channel, after the tick's Delta): `[varuint z] [count] ([varuint x] [varuint y]
+[string icon] [string state] [u8 large 0|1] [string name])...`, at most `Limits.MaxMinimapBlips` blips, each on the map (1 to
+`Limits.MaxMapSize`), the icon a file of tg's `icons/ui_icons/minimap` (`map_blips.dmi`, `map_blips_large.dmi`) and the state one of its icon
+states, `large` tg's large blip (a wider hover range, two tiles), the name the tracked atom's (at most 32 characters). The blips are the
+session's mob's level's, tag by tag in the order of the displays' tag lists, each tag's oldest first, so the newest of a tag is drawn last.
+
+The server (`ServerHost.SendMinimapBlips`, `MinimapSeam.BlipTagsOf`, `BlipsOn`) reads them twice a second outside the step and sends the
+message when it differs from the last one sent to that join; a mob that loses its last minimap action gets one empty message. The client
+(`GameClient.MinimapBlips`, `MinimapPanel`) keeps the last message and draws each blip's sprite centred on its tile at tg's scale to the map
+(a tile is two of the sprite's pixels, never under one screen pixel per sprite pixel); the hover text names the nearest blip in range first
+(`MinimapLayout.BlipAt`, tg's `get_hover_text`), then a dev tracker, then the area.
+
+
+## 117. Version 113 (D430 question 2: tg's minimap display as a window)
+
+tg's minimap display (`code/modules/minimap/hud`), opened by a minimap action's button (the tactical map implant's), is a window of the client
+(DV1356): the server keeps tg's screen objects in the hud and leaves them out of the replicated screen (`MinimapSeam.InWindow`), reads the
+open display (`MinimapSeam.Display`) and sends it; the window's mouse comes back as BYOND's mouse procs on those objects.
+
+**MinimapDisplay** (id 44, server to client, State channel, after the tick's MinimapBlips): `[u8 open 0|1]`, and when open `[varuint z]
+[varuint floor] [u8 can draw 0|1] [u8 active tool] [varuint width] [varuint height] [count] ([varint pixel w] [varint pixel z] [varuint x]
+[varuint y] [string icon] [string state] [u8 large 0|1] [string name] [varuint layer])... [count] ([varint pixel w] [varint pixel z]
+[string text])... [count] ([u32 colour])... [drawing runs over width * height: (varuint count, varuint value)...]`. The picture is tg's
+scaled base map (two pixels a tile, `MINIMAP_PIXEL_MULTIPLIER`), at most `Limits.MaxMinimapDisplaySide` a side; the floor is the z indicator's
+number (0: none); the active tool is the active toolbar button's slot plus one (0: none, at most `Limits.MinimapDisplayTools`); each blip and
+label stands at its pixel offset from the picture's lower left (tg's `pixel_w`, `pixel_z`), a blip with its tile (0, 0 when it has none) and
+its plane layer (at most `Limits.MaxMinimapDisplayLayer`), a label's text without tags (at most `Limits.MaxMinimapLabelBytes`); the drawing's
+runs start at the bottom row, a value naming a colour (0xRRGGBBAA, at most `Limits.MaxMinimapDrawingColours`) or 0 for none. The server sends
+the display's level's MinimapMessage (version 67) first when the join lacks it, and the message when it differs from the last one sent; a
+closed message once when the display goes.
+
+**MinimapInput** (id 45, client to server, State channel): `[u8 kind] [varint x] [varint y] [u8 right 0|1]`, the kind 1 Press, 2 Drag,
+3 Release, 4 Click (at a display pixel, `right` a right click), 5 Exit (the pointer left the map), 6 Tool (x the toolbar slot, `right` the
+label button's right click), 7 Floor (x +1 up, -1 down), 8 Close; x and y within `Limits.MaxMinimapDisplaySide`. Rate limited
+(`Limits.MinimapInputRate`), queued as a command for the next tick (`CommandKind.MinimapInput`) and run as BYOND's MouseDown, MouseDrag,
+MouseUp and Click on the display (with tg's icon-x, icon-y and screen-loc params at that pixel), MouseExited, a Click on the toolbar button or
+the floor arrow, or the action's Trigger (`MinimapSeam.Input`). Nothing happens without an open display. Since version 114 Close also closes a
+display the reconnaissance platform opened (its `hide_minimap` for the viewer).
+
+## 118. Version 114 (DV1358: the reconnaissance platform's pulsing light)
+
+The light's flags byte (version 3's Light, `Codec.V3`) gains bit 3 (8), `LightState.Pulse`: the light pulses as the reconnaissance
+platform's (`minimap_table.dm`'s `light_pulsate`, which loops its middleman's light's alpha from 255 to 150 and back, 2 s each way, and its
+scale between 1.25 and 0.75, 3 s each way, sine eased). The server sets it from the atom's `dm_light_pulse` (set while the table projects);
+the client's lamp multiplies its energy by the alpha over 255 and its range by the scale from when it first sees the light pulsing
+(`LightPulse`). A flags byte with a bit above 3 set is refused. No message changes.
+
+## 119. Version 115 (DV553, DV1436: the view filters' chains and the unsteady mob)
 
 The private block's game plane (section 38, flags bit 6) is followed by `[varuint reference tick R] [animation]` (section 18's animation,
 section 35.2's filter tracks): the running `animate()` chains of the plane's filters, each track naming its filter by position, its start
@@ -3777,7 +3892,7 @@ capsule's wish (`MotionStep.Staggered`, by the input frame's number); `sway` and
 
 Tests: `Integration/DrugTripGameplayTests`, `Integration/ImpairedViewGameplayTests`, `Integration/MedicineGameplayTests`.
 
-## 115. Version 111 (DV533, DV573: what carries an entity)
+## 120. Version 116 (DV533, DV573: what carries an entity)
 
 No new bytes: the entity's mount (section 107, `NetField.Mount`) is now read for every movable and names what carries it. For a mob whose
 posture byte has the buckled bit it is what the mob is buckled to: a mob as before, or an object (a chair, a bed, a vehicle). For anything
@@ -3790,7 +3905,7 @@ drawn body (`PoseSource.Follow`). Only a mob buckled to a mob is left out of the
 
 Tests: `Integration/DragGroupTests`, `Integration/WheelchairGameplayTests`, `Integration/PullSmoothnessTests`.
 
-## 116. Version 112 (D444: the client's object distance)
+## 121. Version 117 (D444: the client's object distance)
 
 A new action kind, `ObjectRange` (34, client to server, Control): one byte after the kind, the object distance in chunks of 8 tiles,
 `ObjectRange.MinChunks` (2) to `ObjectRange.MaxChunks` (16); any other value, or the field on another action, is a protocol error. The
@@ -3800,4 +3915,4 @@ The server's interest (section 6 of multiplayer.md, `Replicator.Interest.cs`) us
 the eye sees, the lights and the doors, capped by its own `InterestOptions.FarTiles` (64 tiles); a session that never sends it keeps
 `FarTiles`. The near chunks around the eye are sent whatever it is. A server without interest ignores it.
 
-Tests: `Protocol/ProtocolV112Tests`, `Integration/InterestGameplayTests.The_clients_object_distance_is_the_far_radius_of_its_interest`.
+Tests: `Protocol/ProtocolV117Tests`, `Integration/InterestGameplayTests.The_clients_object_distance_is_the_far_radius_of_its_interest`.

@@ -33,10 +33,46 @@ fixes one removes its line.
 - The negative quirks (A5): the shots show them working (the wheelchair, the eyepatch, the glasses, the quirk items, the
   heirloom in the opened backpack, the junkie's craving). In the wheelchair shot the backrest overlay clips the sitter's name
   label. The quirk-picking page with the 13 new preferences still needs a real-client look.
-- Persistence (A8): round one's shots need tg's photo customization dialog answered (a camera click asks first). Round two's
-  shots need the round to end before the reboot: the showroom has no escape shuttle, and there is no dev command for tg's End
-  Round admin verb yet (the persistence gameplay test sets force_ending itself).
+- Persistence (A8): checked across a real round end (the `endround` dev command, then `reboot now`): round 2's museum piggy
+  bank rattles with round 1's money and the bar fish mount shows round 1's fish. A camera click asks tg's photo customization
+  question first. The round-end report reads "The the restaurant/bar served..." (a doubled "the"): check it against tg's text.
+- The personalities (A6): the Personality tab works in the real client (the random picks, the count, the trash button, a
+  click on a card). The Character Setup window's background is see-through there (the lobby's buttons show behind the "You
+  are..." line) and the "N / max" count is faint grey text with no visible box. A new character's random picks can hold two
+  clashing personalities (Compassionate and Misanthropic): tg's inverted `is_incompatible` test, kept on purpose.
+- Persistence (A8): the photo clicked into a picture frame draws as a black square in the frame, not the photographed scene.
+  Needs a look: the picture's PNG, or the frame's overlay.
+- The away missions (A11): checked in the real client on MetaStation with the museum loaded at round start: its gateway
+  (a low dark frame with cyan lights in the hedge garden), the catwalk over the chasm hall and the balloon nuke exhibit, the
+  academy wizard, Mr Corporate's Buy/Sell/Talk radial menu, the lumbermill, the pit grate, the plasma airlock and the museum
+  toilet. The museum's level is secret (its ztrait injector), so tg lets only an admin jump there: the console's `tp` now says
+  so. The museum's mirage strips (DV1192) are not noticeable: plain black beside the chasms. The rune ladder stands upright
+  where tg lays it on the floor. An admin's stat panel does not hide with the Toggle Stat Panel key (F6 pressed after the join,
+  the panel stays open) and its Status tab still reads "Map: MetaStation" on the museum level (tg's is the station's name too:
+  check). Spawning the plasma airlock and the museum toilet raised a `_SendSignal` runtime: a listener whose signal procs were
+  cleared (a deleted datum that did not unregister). Open (owner): the gateway console's picture of its destination (since done,
+  D383); a level added after players joined (an admin's Load Away Mission) disconnected every client: fixed (D384, protocol 110),
+  the joined clients get the grown map and keep playing.
+- The mid-round level (D384): checked in the real client: an admin joined on MetaStation, the museum loaded mid-round as level
+  13, the client stayed connected and, teleported onto its arrival tile, drew its floor, walls, lighting and gateway. The
+  minimap in the top-left corner is blank on the new level: check whether the minimap learns of a level added after the join.
+- The loadout (A7): checked in the real client: the Loadout page (the tabs, the Preview with Job Clothes, the Head catalog in
+  tg's sprites), the search, selecting the beanie (listed, worn in the preview) and its modify panel with Recolor. The panel's
+  close cross and Done sat on the left: the tgui renderer ignored a row's justify flex-end and center (fixed, every window).
+  A character whose skin tone reads "Dark brown" was drawn deep maroon in the Character page's preview: check the skin tone
+  colours. A hover tooltip stays over the catalog after the page opens; the "Other" tab's icon is a plain "?".
+- The map vote (A9): checked in the real client: at the shuttle's departure the map vote starts ("Map vote started by Map
+  Rotation"), Tramstation wins 6-5 over NorthStar, the stat panel shows "Next Map: Tramstation" and the reboot loads Tram. Not
+  seen in a shot: the vote window itself (tg's "<3?" kindness question popped over it at the same moment) and Tram's look
+  (the round-two client spawned on a dark shuttle). Tram's load hits two runtimes: `rustg_read_toml_file` finds no file for
+  its modular map pieces (modular_map_loader load_map: the pieces' .toml are not in the assets), and `set_pipenet` goes out
+  of bounds (index 0) in a loaded piece's `setup_template_machinery`.
 - Earlier: the disco floor draws one colour; the meateor eyeball is a flat disc; floor items drawn inconsistently; the WT-550's
   bayonet overlay on the floor; FPS with binoculars (2.5x reach); the open sleeper's model; a not-translated runtime in the curse of
   polymorph.
 - The piggyback rider's own eye sits above the ceiling (LO26G): the owner fixes it.
+- The chat pictures (B7): runechat text is large at 1280x720; the language icon's line overlaps the name tag slightly;
+  logging out after the loot panel closed hits a null reference in `_lootpanel.cs:71` (tg's code would hit it too).
+- The client's presentation of the world (B9): the zipliner's turn is drawn in the screen plane, not seen from the side;
+  a bar stool's 7 px lift of its sitter needs a look; the crossbreeds', guns', arcade's, Orion's, slots' and roulette's looks
+  wait on their shots (`ONLY=xbreed ... roulette` in B9's shot script); the holodeck's and the summons' need MetaStation.

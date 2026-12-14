@@ -417,6 +417,7 @@ public partial class TguiHost : Control
         TakeTips(frame.Content);
         _afterLayout.Add(() => { }); // the hover is refreshed even with no scrolled box
         frame.Title.Text = window.Title ?? window.Interface;
+        frame.Close.Visible = window.Context?.CanClose != false; // tgui's Window canClose
         frame.StatusIcon.Text = TguiTheme.Glyph(window.Status == 0 ? "eye-slash" : "eye");
         frame.StatusIcon.AddThemeColorOverride("font_color", window.Status switch { 2 => TguiTheme.Named("good").Value, 1 => TguiTheme.Named("average").Value, _ => TguiTheme.Named("bad").Value });
         (double w, double h) = window.Size(1);
@@ -563,13 +564,13 @@ public partial class TguiHost : Control
         string key = node.MapRef ?? "";
         if (!frame.MapViews.TryGetValue(key, out Control view))
         {
-            view = node.MapPicture ? new TguiMapPicture(() => _replica, _textures) { MapRef = key } : new TguiMapView(() => _replica);
+            view = node.MapPicture ? new TguiMapPicture(() => _replica, _textures) { MapRef = key } : new TguiMapView(() => _replica, _textures);
             frame.MapViews[key] = view;
         }
         used.Add(key);
         if (view is TguiMapView map)
         {
-            map.From = node.MapFrom;
+            (map.From, map.MapRef) = (node.MapFrom, key);
             if (node.FeedCells != null)
                 map.SetFeed(node.FeedCells, CreateFeed);
         }

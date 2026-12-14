@@ -21,9 +21,9 @@ public class ProtocolV109Tests
     [Fact]
     public void ThePressHasItsBytesAndRoundTripsWithAndWithoutATurf()
     {
-        Assert.True(ProtocolVersion.Current >= 109); // version 110 keeps these bytes
+        Assert.True(ProtocolVersion.Current >= 109); // version 115 keeps these bytes
         Assert.Equal(32, (int)ActionKind.NamedKeybinding);
-        Assert.True(ActionKinds.Last >= ActionKind.KeyCombo); // version 112: ObjectRange follows it
+        Assert.True(ActionKinds.Last >= ActionKind.KeyCombo); // version 117: ObjectRange follows it
         // id 10, seq 7, kind 32, "look up" (length plus one), flags 0
         Assert.Equal(new byte[] { 10, 7, 32, 8, (byte)'l', (byte)'o', (byte)'o', (byte)'k', (byte)' ', (byte)'u', (byte)'p', 0 }, Codec.Encode(Named("look up")));
         Assert.True(Codec.TryDecode(Codec.Encode(Named("look up")), out ActionMessage back, out ProtocolError error), error.ToString());

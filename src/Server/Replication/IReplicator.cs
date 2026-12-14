@@ -18,7 +18,14 @@ namespace Anomaly.Server.Replication;
 /// <param name="Spawned">Entities spawned in the tick.</param>
 /// <param name="Changed">Entities changed in the tick.</param>
 /// <param name="Despawned">Entities despawned in the tick.</param>
-public readonly record struct DeltaFrame(long Tick, ReadOnlyMemory<byte> Body, int Spawned, int Changed, int Despawned);
+public readonly record struct DeltaFrame(long Tick, ReadOnlyMemory<byte> Body, int Spawned, int Changed, int Despawned)
+{
+    /// <summary>
+    /// Version 110: the encoded growth MapGrid when the world grew in the tick (an away mission's level added in the round), null otherwise.
+    /// Every session joined before the tick gets it before the Delta; a session that joins in the tick has the grown map in its join.
+    /// </summary>
+    public byte[] MapGrowth { get; init; }
+}
 
 /// <summary>A session's join messages after its <c>Welcome</c>: the encoded <c>MapGrid</c> and <c>Snapshot</c>, in this order on the State channel.</summary>
 public readonly record struct JoinMessages(byte[] MapGrid, byte[] Snapshot);
@@ -173,7 +180,7 @@ public interface IReplicator
     /// <summary>M10x slice G6 (DV216): the player closed the browse() window <paramref name="window"/>; nothing is sent for it again.</summary>
     void ForgetBrowse(int session, int window) { }
 
-    /// <summary>Version 112: the client's object distance in chunks of 8 tiles (the far radius of its interest); nothing without interest.</summary>
+    /// <summary>Version 117: the client's object distance in chunks of 8 tiles (the far radius of its interest); nothing without interest.</summary>
     void SetObjectRange(int session, int chunks) { }
 
     /// <summary>

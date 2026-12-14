@@ -510,8 +510,15 @@ public sealed partial class Replicator : IReplicator
         LastDetail = new ReplicationDetail(tick, hinted, created, deleted, swept, distinct,
             _delta.Spawned.Count, _delta.Changed.Count, _delta.Despawned.Count, _sweepCatches.Count, sweepFields,
             _delta.NewTypes.Count, length, _polled, _delta.NewAppearances.Count, cellChanges);
-        return new DeltaFrame(tick, new ReadOnlyMemory<byte>(_body, 0, length), _delta.Spawned.Count, _delta.Changed.Count, _delta.Despawned.Count);
+        byte[] growthBytes = _growthBytes;
+        _growthBytes = null;
+        return new DeltaFrame(tick, new ReadOnlyMemory<byte>(_body, 0, length), _delta.Spawned.Count, _delta.Changed.Count, _delta.Despawned.Count)
+        {
+            MapGrowth = growthBytes,
+        };
     }
+
+    private byte[] _growthBytes; // version 110: the growth MapGrid of this tick, when the world grew in it
 
     /// <inheritdoc/>
     public JoinMessages BuildJoin(long tick, long ownEntity, uint lastInputSeq)
@@ -573,7 +580,7 @@ public sealed partial class Replicator : IReplicator
     }
 
     /// <inheritdoc/>
-    /// <summary>Version 112: the client's object distance in chunks of 8 tiles: the far radius of its interest, at most <see cref="InterestOptions.FarTiles"/>.</summary>
+    /// <summary>Version 117: the client's object distance in chunks of 8 tiles: the far radius of its interest, at most <see cref="InterestOptions.FarTiles"/>.</summary>
     public void SetObjectRange(int session, int chunks)
     {
         if (_sessions.TryGetValue(session, out SessionState state))
@@ -622,6 +629,23 @@ public sealed partial class Replicator : IReplicator
     {
         EnsureAttached();
         EnsureOutsideWorld();
+        return ReadMap(null);
+    }
+
+    /// <summary>
+    /// Version 110: the growth MapGrid of the cells outside <paramref name="growth"/>'s old box, as the tables hold them; the tables and the
+    /// level lists whole (tests read it; the replicator sends it when the world grows).
+    /// </summary>
+    public MapGrid ReadMapGrowth(MapGrowth growth)
+    {
+        EnsureAttached();
+        EnsureOutsideWorld();
+        return ReadMap(growth);
+    }
+
+    // The map from the tables: every cell (growth null, a join's), or only the new cells of a growth.
+    private MapGrid ReadMap(MapGrowth? growth)
+    {
         var grid = new MapGrid
         {
             Tick = _stateTick,
@@ -629,47 +653,59 @@ public sealed partial class Replicator : IReplicator
             Height = MapView.Height(_world),
             Levels = MapView.Levels(_world),
         };
+        if (growth is MapGrowth g)
+            (grid.GrownFromWidth, grid.GrownFromHeight, grid.GrownFromLevels) = (g.OldWidth, g.OldHeight, g.OldLevels);
+        int[] sent = growth?.NewCells().ToArray();
+        int SentCount(int all) => sent?.Length ?? all;
+        int At(int k) => sent == null ? k : sent[k];
+        bool Sent(int x, int y, int z) => !grid.WasHeld(x, y, z);
         // The turf types come from the persistent table (the clients' table plus every Delta's additions): index order is the
         // replicator's, so a late joiner and a client that joined earlier agree on every TurfTypeChanged index.
         grid.TurfTypes.AddRange(_turfTypePaths);
         if (_cellTurfType != null && CellCount == grid.CellCount)
         {
-            AddRuns(grid.Runs, _cellTurfType.Length, i => _cellTurfType[i]);
+            AddRuns(grid.Runs, SentCount(_cellTurfType.Length), k => _cellTurfType[At(k)]);
         }
         else
         {
             if (grid.TurfTypes.Count == 0) grid.TurfTypes.Add(PathOf(typeof(turf)));
-            grid.Runs.Add(new TurfRun(grid.CellCount, 0));
+            grid.Runs.Add(new TurfRun(grid.SentCellCount, 0));
         }
 
         if (_cellSolid != null && CellCount == grid.CellCount)
         {
-            grid.SolidBits = (byte[])_cellSolid.Clone();
-            int runStart = 0;
-            for (int i = 1; i <= _cellAppearance.Length; i++)
+            if (sent == null)
+                grid.SolidBits = (byte[])_cellSolid.Clone();
+            else
             {
-                if (i < _cellAppearance.Length && _cellAppearance[i] == _cellAppearance[runStart]) continue;
-                grid.AppearanceRuns.Add(new TurfRun(i - runStart, (int)_cellAppearance[runStart]));
-                runStart = i;
+                grid.SolidBits = new byte[(sent.Length + 7) / 8];
+                for (int k = 0; k < sent.Length; k++)
+                    if ((_cellSolid[sent[k] >> 3] & (1 << (sent[k] & 7))) != 0)
+                        grid.SolidBits[k >> 3] |= (byte)(1 << (k & 7));
             }
-
-            AddRuns(grid.FlagRuns, _cellFlags.Length, i => _cellFlags[i]);
+            AddRuns(grid.AppearanceRuns, SentCount(_cellAppearance.Length), k => (int)_cellAppearance[At(k)]);
+            AddRuns(grid.FlagRuns, SentCount(_cellFlags.Length), k => _cellFlags[At(k)]);
             grid.BaseLights.AddRange(_baseLights);
-            AddRuns(grid.BaseLightRuns, _cellBase.Length, i => _cellBase[i]);
-            for (int i = 0; i < _cellGas.Length; i++)
+            AddRuns(grid.BaseLightRuns, SentCount(_cellBase.Length), k => _cellBase[At(k)]);
+            for (int k = 0; k < SentCount(_cellGas.Length); k++)
             {
+                int i = At(k);
                 if (_cellGas[i] == null) continue;
                 grid.GasCells.Add(new CellGasChange(i % _width + 1, i / _width % _height + 1, i / (_width * _height) + 1, _cellGas[i]));
             }
-            for (int i = 0; i < _cellLight.Length; i++)
+            for (int k = 0; k < SentCount(_cellLight.Length); k++)
+            {
+                int i = At(k);
                 if (!_cellLight[i].IsNone)
                     grid.TurfLights.Add(new TurfLightChange(i % _width + 1, i / _width % _height + 1, i / (_width * _height) + 1, false, _cellLight[i]));
+            }
         }
         grid.GasKinds.AddRange(_gasKinds);
         foreach (var entry in _ceilingShadow.OrderBy(e => e.Key.Z).ThenBy(e => e.Key.Y).ThenBy(e => e.Key.X))
-            grid.Ceilings.Add(entry.Value);
+            if (Sent(entry.Key.X, entry.Key.Y, entry.Key.Z))
+                grid.Ceilings.Add(entry.Value);
         foreach (var entry in _ceilingLight.OrderBy(e => e.Key.Z).ThenBy(e => e.Key.Y).ThenBy(e => e.Key.X))
-            if (entry.Key.X <= grid.Width && entry.Key.Y <= grid.Height && entry.Key.Z <= grid.Levels)
+            if (entry.Key.X <= grid.Width && entry.Key.Y <= grid.Height && entry.Key.Z <= grid.Levels && Sent(entry.Key.X, entry.Key.Y, entry.Key.Z))
                 grid.TurfLights.Add(new TurfLightChange(entry.Key.X, entry.Key.Y, entry.Key.Z, true, entry.Value));
 
         grid.Starlight = StarlightState(_starlight);
@@ -1483,18 +1519,60 @@ public sealed partial class Replicator : IReplicator
         for (int z = 1; z <= _levels; z++)
             for (int y = 1; y <= _height; y++)
                 for (int x = 1; x <= _width; x++, i++)
-                {
-                    if (_locomotion.IsSolid(_world, x, y, z)) _cellSolid[i >> 3] |= (byte)(1 << (i & 7));
-                    turf cell = MapView.TurfAt(_world, x, y, z);
-                    _cellAppearance[i] = cell == null ? 0 : _public.InternTop(cell, true); // (a turf has no Dir field of its own: its appearance keeps it)
-                    _cellFlags[i] = FlagsOf(x, y, z);
-                    _cellBase[i] = (ushort)BaseLightIndexOf(CellState.BaseLightOf(_world, x, y, z));
-                    _cellTurfType[i] = TurfTypeIndexOf(cell?.GetType() ?? typeof(turf));
-                    _cellGas[i] = GasOf(x, y, z);
-                    _cellLight[i] = TurfLightOf(cell);
-                }
+                    ReadCell(i, x, y, z);
         if (_turfTypePaths.Count == 0) _turfTypePaths.Add(PathOf(typeof(turf)));
         if (rebuild) return;
+        _baseLightsBefore = _baseLights.Count;
+        _turfTypesBefore = _turfTypePaths.Count;
+    }
+
+    // Reads the cell's state from the world into the tables (a cell the clients do not have yet: BuildCells, GrowCells).
+    private void ReadCell(int i, int x, int y, int z)
+    {
+        if (_locomotion.IsSolid(_world, x, y, z)) _cellSolid[i >> 3] |= (byte)(1 << (i & 7));
+        turf cell = MapView.TurfAt(_world, x, y, z);
+        _cellAppearance[i] = cell == null ? 0 : _public.InternTop(cell, true); // (a turf has no Dir field of its own: its appearance keeps it)
+        _cellFlags[i] = FlagsOf(x, y, z);
+        _cellBase[i] = (ushort)BaseLightIndexOf(CellState.BaseLightOf(_world, x, y, z));
+        _cellTurfType[i] = TurfTypeIndexOf(cell?.GetType() ?? typeof(turf));
+        _cellGas[i] = GasOf(x, y, z);
+        _cellLight[i] = TurfLightOf(cell);
+    }
+
+    // Version 110: the world grew in the round (tg's SSmapping.add_new_zlevel, an admin's Load Away Mission; world.increase_max_x/y for a
+    // map wider than the world) and the tables have cells the clients hold. tg never takes a level away (a reservation reuses its own), so
+    // the map only grows; a size that shrank, or the first map of a world attached before it had one, is read again whole (BuildCells).
+    private bool CanGrowCells()
+    {
+        int width = MapView.Width(_world), height = MapView.Height(_world), levels = MapView.Levels(_world);
+        return _cellSolid != null && _width > 0 && _height > 0 && _levels > 0
+            && width >= _width && height >= _height && levels >= _levels
+            && width <= Limits.MaxMapSize && height <= Limits.MaxMapSize && levels <= Limits.MaxMapLevels;
+    }
+
+    // Version 110: the tables keep every cell the clients hold, laid out for the new size with its pending marks, and read the new cells
+    // from the world; the growth MapGrid of the new cells (with the tables whole) goes to the joined clients before this tick's Delta,
+    // which then carries only what changes after it.
+    private void GrowCells()
+    {
+        var growth = new MapGrowth(_width, _height, _levels, MapView.Width(_world), MapView.Height(_world), MapView.Levels(_world));
+        _cellSolid = growth.RelayBits(_cellSolid);
+        _cellAppearance = growth.Relay(_cellAppearance);
+        _cellMarked = growth.Relay(_cellMarked);
+        _cellFlags = growth.Relay(_cellFlags);
+        _cellBase = growth.Relay(_cellBase);
+        _cellTurfType = growth.Relay(_cellTurfType);
+        _cellGas = growth.Relay(_cellGas);
+        _cellLight = growth.Relay(_cellLight);
+        for (int k = 0; k < _dirtyCells.Count; k++)
+            _dirtyCells[k] = growth.Relocate(_dirtyCells[k]);
+        _cellCursor = growth.Relocate(Math.Min(_cellCursor, _width * _height * _levels - 1));
+        (_width, _height, _levels) = (growth.Width, growth.Height, growth.Levels);
+        foreach (int i in growth.NewCells())
+            ReadCell(i, i % _width + 1, i / _width % _height + 1, i / (_width * _height) + 1);
+        _spaceBuilt = false; // M10 slice C: the interest's indexes are built again for the new size
+        _growthBytes = _encoder.EncodeMapGrid(ReadMap(growth)); // (its tick is the Delta's: BuildDelta set the state tick before the cells)
+        // the growth carries the tables whole, so the Delta adds only what comes after it
         _baseLightsBefore = _baseLights.Count;
         _turfTypesBefore = _turfTypePaths.Count;
     }
@@ -1614,7 +1692,10 @@ public sealed partial class Replicator : IReplicator
     {
         if (MapSizeChanged())
         {
-            BuildCells(rebuild: true);
+            if (CanGrowCells())
+                GrowCells(); // version 110: the joined clients get the new cells in a growth MapGrid before this Delta
+            else
+                BuildCells(rebuild: true);
             _mapChanged = true;
             _rereadPending = false;
         }
@@ -1994,11 +2075,27 @@ public sealed partial class Replicator : IReplicator
                     if (screen[(float)i] is atom_movable_screen_movable_pic_in_pic pip && pip.dm_id != 0
                         && AreaOf(pip.vis_contents, out int x1, out int y1, out int x2, out int y2, out int z))
                         _areasNow.Add(new ViewArea(pip.dm_id, null, x1, y1, x2, y2, z));
+                // D383: a window's ByondUi map (a map view on the screen, its assigned_map the map's id): the turfs in its vis_contents, so
+                // the client draws a map that names no atom to draw it from (the gateway control console's destination) from above, on
+                // whatever level they are
+                for (int i = 1; i <= screen.Count && _areasNow.Count < Limits.MaxViewAreas; i++)
+                    if (screen[(float)i] is atom_movable_screen_map_view view && view.assigned_map is string map && map.Length > 0
+                        && System.Text.Encoding.UTF8.GetByteCount(map) <= Limits.MaxPopupNameBytes + 4 && !HasArea(map)
+                        && AreaOf(view.vis_contents, out int x1, out int y1, out int x2, out int y2, out int z))
+                        _areasNow.Add(new ViewArea(0, map, x1, y1, x2, y2, z));
             }
             if (!full && _areasNow.SequenceEqual(_areasSent))
                 return;
             block.ViewAreas = new List<ViewArea>(_areasNow);
             _areasSent = new List<ViewArea>(_areasNow);
+        }
+
+        private bool HasArea(string map)
+        {
+            foreach (ViewArea area in _areasNow)
+                if (area.Map == map)
+                    return true;
+            return false;
         }
 
         // The bounding rectangle of the turfs in a list, or of the turfs in the vis_contents of the screen objects in it, on the first
@@ -2093,8 +2190,9 @@ public sealed partial class Replicator : IReplicator
                 // M4c slice 3: BYOND draws no screen object whose invisibility is above the viewer's see_invisible (BYOND ref
                 // /atom/var/invisibility); tg hides the empty action palette so (INVISIBILITY_ABSTRACT, action_button.dm:328).
                 float seeInvisible = player.mob?.see_invisible ?? Defines.SEE_INVISIBLE_LIVING;
+                // Version 113 (D430): tg's minimap display and its buttons are drawn as the minimap window (MinimapDisplay), not as screen entries
                 for (int i = 1; i <= screen.Count; i++)
-                    if (screen[(float)i] is atom_movable m && m.dm_id != 0 && m.invisibility <= seeInvisible) _current.Add(m);
+                    if (screen[(float)i] is atom_movable m && m.dm_id != 0 && m.invisibility <= seeInvisible && !MinimapSeam.InWindow(m)) _current.Add(m);
                 CollectHudImages(player, seeInvisible); // DV899: the children of the own HUD-plane images (the riding minigame's)
                 _current.Sort(static (a, b) => a.dm_id.CompareTo(b.dm_id));
                 FillGroups(player);
@@ -2145,7 +2243,7 @@ public sealed partial class Replicator : IReplicator
                 if (!known)
                 {
                     TableRef appearance = Intern(m);
-                    ScreenChildren added = VisChildrenOf(m, null);
+                    ScreenChildren added = VisChildrenOf(owner, m, null, tick);
                     _shadow[id] = new ScreenShadow { Appearance = appearance, Loc = loc, Group = group, Seen = tick, Flick = flick, FlickTick = flickTick, Animation = animation, Children = added, ChildAnimations = childAnimations, Shown = shown, ActionTarget = actionTarget, Inventory = inventory };
                     block.ScreenAdded.Add(WithInventory(new ScreenEntry(id, appearance, WireLoc(loc)) { Group = group, FlickAppearance = flick, FlickTick = flickTick, Animation = shown, VisChildren = added, ActionTarget = actionTarget }, inventory));
                     continue;
@@ -2153,7 +2251,7 @@ public sealed partial class Replicator : IReplicator
                 bool look = owner._appearanceHinted.Contains(id) || VisChildHinted(owner, m) || (_sweepPeriod > 0 && (tick + id) % _sweepPeriod == 0)
                     || !SameChildIds(shadow.Children);
                 TableRef current = look ? Intern(m) : shadow.Appearance;
-                ScreenChildren children = look ? VisChildrenOf(m, shadow.Children) : shadow.Children;
+                ScreenChildren children = look ? VisChildrenOf(owner, m, shadow.Children, tick) : shadow.Children;
                 // a child's chain names the child's row of the holder's appearance, which the child's new look changes (the doll's limb)
                 if (!Equals(shown, shadow.Shown))
                     animated = true;
@@ -2321,12 +2419,12 @@ public sealed partial class Replicator : IReplicator
 
         // A screen object's appearance in the session's private tables; its own dir stays (nothing else carries it).
         // A screen object draws its vis_contents (AppearanceTables flattens them): a change of one of them is a change of it
-        // (tg's health doll sets its limbs' icon states, screen_objects.dm:986-1012).
+        // (tg's health doll sets its limbs' icon states, screen_objects.dm:986-1012), and so is a flick of one (version 111: a held analyzer's scan).
         private static bool VisChildHinted(Replicator owner, atom_movable m)
         {
             DmList vis = m.vis_contents;
             for (int i = 1; i <= vis.Count; i++)
-                if (vis[(float)i] is atom_movable child && owner._appearanceHinted.Contains(child.dm_id)) return true;
+                if (vis[(float)i] is atom_movable child && (owner._appearanceHinted.Contains(child.dm_id) || owner._flicks.ContainsKey(child.dm_id) && ClientSeam.IsClickableVisChild(child))) return true;
             return false;
         }
 
@@ -2376,8 +2474,9 @@ public sealed partial class Replicator : IReplicator
         }
 
         // The collected children with their own appearances (each drawn alone, as it is flattened into the holder); the previous list
-        // when nothing changed, so that the shadow compares by reference first; null for none.
-        private ScreenChildren VisChildrenOf(atom_movable m, ScreenChildren previous)
+        // when nothing changed, so that the shadow compares by reference first; null for none. Version 111: a child's flick since the
+        // last read (the first session whose screen lists its holder takes it, as a screen object's own flick), else the last one sent.
+        private ScreenChildren VisChildrenOf(Replicator owner, atom_movable m, ScreenChildren previous, long tick)
         {
             if (_children.Count == 0)
                 return null;
@@ -2387,7 +2486,14 @@ public sealed partial class Replicator : IReplicator
                 uint look = Tables.InternVisChild(c.Child);
                 if (look == 0)
                     continue; // a child that shows nothing has no pixel to click
-                items.Add(WithItem(new ScreenChild(c.Child.dm_id, new TableRef(look, true), c.Child.mouse_opacity == Defines.MOUSE_OPACITY_OPAQUE), c.Child));
+                ScreenChild child = WithItem(new ScreenChild(c.Child.dm_id, new TableRef(look, true), c.Child.mouse_opacity == Defines.MOUSE_OPACITY_OPAQUE), c.Child);
+                if (owner._flicks.Remove(c.Child.dm_id, out object flicked) && Tables.InternVisChildFlick(c.Child, flicked) is var flickLook and not 0)
+                    child = child with { Flick = new TableRef(flickLook, true), FlickTick = tick };
+                else if (previous != null)
+                    foreach (ScreenChild sent in previous.Items)
+                        if (sent.Id == child.Id && !sent.Flick.IsNone)
+                            child = child with { Flick = sent.Flick, FlickTick = sent.FlickTick };
+                items.Add(child);
             }
             if (items.Count == 0)
                 return null;
@@ -2565,7 +2671,7 @@ public sealed partial class Replicator : IReplicator
     // Version 11: a screen object's chain is kept for the private blocks, which read it after the tick's entities (SessionState.Update).
     private bool IsLiveScreenObject(long id) => _registry.TryGet(id, out object o) && o is atom_movable_screen { gc_destroyed: null };
 
-    // Version 110: a hud's game plane master controller, whose filter chains its player's private block reads (Replicator.GamePlane.cs).
+    // Version 115: a hud's game plane master controller, whose filter chains its player's private block reads (Replicator.GamePlane.cs).
     private bool IsLiveGamePlane(long id) => _registry.TryGet(id, out object o) && o is atom_movable_plane_master_controller_game { gc_destroyed: null };
 
     // ---- the hint sink (inside the world: it records ids and nothing else) ----

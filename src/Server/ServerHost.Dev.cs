@@ -206,8 +206,12 @@ public sealed partial class ServerHost
                 return dev.Mode == "time" ? DevCommands.ShuttleTime(dev.X.Value) : DevCommands.Shuttle(dev.Mode, requester);
             case DevVerb.Reboot:
                 return DevCommands.Reboot(dev.Number, requester, dev.Mode == "now");
+            case DevVerb.EndRound:
+                return DevCommands.EndRound();
             case DevVerb.ChangeMap:
                 return ChangeMap(dev.Mode, requester);
+            case DevVerb.RevertMap:
+                return RevertMap(requester);
             case DevVerb.ForceNukies:
                 return ForceNukies(dev.Mode != "off", requester);
             case DevVerb.Breach:
@@ -468,6 +472,10 @@ public sealed partial class ServerHost
 
         if (dev.Verb == DevVerb.Revive && (string.Equals(dev.Who, "me", StringComparison.OrdinalIgnoreCase) ? requester : FindMovable(dev.Who, out _)) is mob_dead_observer ghost)
             return DevCommands.ReviveGhost(ghost);
+        // a ghost's own actions (the doom list's Auto Follow Debris, its HUD's) are pressed on the ghost, not on its body
+        if (dev.Verb == DevVerb.Action && (string.Equals(dev.Who, "me", StringComparison.OrdinalIgnoreCase) ? requester : FindMovable(dev.Who, out _)) is mob_dead_observer actor
+            && DevCommands.HasAction(actor, dev.TypePath))
+            return DevCommands.Action(actor, dev.TypePath);
         mob_living target = ResolveTarget(dev.Who, requester, out string problem);
         if (target == null) return problem;
         switch (dev.Verb)
@@ -498,7 +506,9 @@ public sealed partial class ServerHost
             case DevVerb.Outfit: return DevCommands.Outfit(target, dev.TypePath);
             case DevVerb.Antag: return DevCommands.Antag(target, dev.TypePath);
             case DevVerb.Trauma: return DevCommands.Trauma(target, dev.TypePath);
+            case DevVerb.Action: return DevCommands.Action(target, dev.TypePath);
             case DevVerb.Quirk: return DevCommands.Quirk(target, dev.TypePath);
+            case DevVerb.Buy: return DevCommands.Buy(target, dev.TypePath);
             case DevVerb.Robotize: return DevCommands.Robotize(target);
             case DevVerb.Aiize: return DevCommands.Aiize(target, dev.Mode != "here");
             case DevVerb.Paiize: return DevCommands.Paiize(target);

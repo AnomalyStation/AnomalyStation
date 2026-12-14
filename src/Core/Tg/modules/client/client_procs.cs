@@ -186,19 +186,14 @@ public partial class client : datum
 
         // Instantiate tgui panel
         // tg: :279  tgui_panel = new(src, "browseroutput"): the tgui chat panel (the port's chat window, D366)
-        Dm.Deferred("code/modules/client/client_procs.dm:274", "client/New: the tgui chat panel (the port's chat window, D366)");
+        // tg: :274  tgui_panel = new(src, "browseroutput"): the port's client draws its own chat window (D148), so the panel datum is not declared
         tgui_say = Dm.@new<datum_tgui_say>(this, "tgui_say");
         // tg: :284  initialize_commandbar_spy(): the BYOND command bar's spy (the port has no command bar)
-
-        // DEVIATION(DV161): tg's typing_indicator preference sets this in apply_to_client (say_modal/typing.dm:36) when the
-        // preferences load; the preferences are not ported (prefs is null), so the toggle's default (on) is applied here.
-        typing_indicators = TRUE;
 
         set_right_click_menu_mode(TRUE);
 
         GLOB.ahelp_tickets.ClientLogin(this); // tg: :288 (M10x slice G6)
-        // tg: :289-290  GLOB.interviews.client_login(src): the interviews are not translated
-        Dm.Deferred("code/modules/client/client_procs.dm:289", "client/New: the interviews of the player (the panic bunker's interview queue)");
+        GLOB.interviews.client_login(this); // tg: :289
         GLOB.requests.client_login(this);
         //preferences datum - also holds some persistent data for the client (because we may as well keep these datums to a minimum)
         // tg: :292
@@ -331,7 +326,7 @@ public partial class client : datum
 
         // Initialize tgui panel
         // tg: :434  tgui_panel.initialize(): the tgui chat panel (the port's chat window, D366)
-        Dm.Deferred("code/modules/client/client_procs.dm:423", "client/New: the tgui chat panel's initialization (the port's chat window, D366)");
+        // tg: :423  tgui_panel.initialize(): the port's chat window starts with the client (D148)
         Waiting.Detach(tgui_say.initialize());
         // tg: :437
         Waiting.Detach(initialize_escape_menu());
@@ -440,8 +435,7 @@ public partial class client : datum
         {
             add_admin_verbs();
             display_admin_memos(this);
-            // tg: :510  adminGreet(): the admin's login notice (not ported)
-            Dm.Deferred("code/modules/client/client_procs.dm:510", "client/New: adminGreet, the admin's login notice (the TGS relay)");
+            adminGreet(); // tg: :510
         }
         if (Dm.truthy(mob) && Dm.truthy(reconnecting))
         {
@@ -463,6 +457,9 @@ public partial class client : datum
         // set_client_age_from_db returns null without a database (`if(!SSdbcore.Connect()) return`, :719), which the port never has.
         object cached_player_age = null; //we have to cache this because other shit may change it and we need its current value now down below.
         Dm.Deferred("code/modules/client/client_procs.dm:538", "client/New: set_client_age_from_db(tdata), the player's age and related accounts from the database (never, rules 13; null without a database, as in tg)");
+        // Of set_client_age_from_db, its age query's first column (client_procs.dm:747-754): player_join_date, the player row's firstseen,
+        // which the tutorials read; the host made the row before the client (null without a database, as in tg)
+        player_join_date = admin_sql()?.PlayerJoinDate(Dm.str(ckey));
         if (isnum(cached_player_age) && Dm.eq(cached_player_age, -1)) //first connection
             player_age = 0;
         object nnpa = config.Get(typeof(datum_config_entry_number_notify_new_player_age));
@@ -488,8 +485,9 @@ public partial class client : datum
         Dm.Deferred("code/modules/client/client_procs.dm:566", "client/New: validate_key_in_db (the player table is the host's: the key's first connection claims it)");
         // If we aren't already generating a ban cache, fire off a build request
         // This way hopefully any users of request_ban_cache will never need to yield
-        // tg: :569-570  if(!ban_cache_start && SSban_cache?.query_started) INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(build_ban_cache), src)
-        Dm.Deferred("code/modules/client/client_procs.dm:569", "client/New: the ban cache build request (SSban_cache; bans, M10+)");
+        // tg: :569-570  (INVOKE_ASYNC: the host's query does not sleep)
+        if (ban_cache_start == 0 && Dm.truthy(SSban_cache?.query_started))
+            build_ban_cache(this);
 
         // tg: :572  send_resources()
         Dm.Deferred("code/modules/client/client_procs.dm:572", "client/New: send_resources (the asset cache, M10+)");
@@ -504,9 +502,13 @@ public partial class client : datum
                 changelog();
         }
 
-        // tg: :581-584  if(ckey in GLOB.clientmessages) { for(var/message in GLOB.clientmessages[ckey]) to_chat(src, message);
-        // GLOB.clientmessages.Remove(ckey) }
-        Dm.Deferred("code/modules/client/client_procs.dm:581", "client/New: the messages admins left for the player (GLOB.clientmessages; admin tooling, M10+)");
+        // tg: :581-584
+        if (Dm.@in(ckey, GLOB.clientmessages))
+        {
+            foreach (object message in Dm.each<object>(GLOB.clientmessages[ckey]))
+                to_chat(this, message);
+            GLOB.clientmessages.Remove(ckey);
+        }
 
         // tg: :586-588  if(CONFIG_GET(flag/autoconvert_notes)) convert_notes_sql(ckey); display_admin_messages(src)
         if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_autoconvert_notes))))
@@ -589,17 +591,17 @@ public partial class client : datum
 
         log_access(Dm.text("Logout: []", key_name(this)));
         GLOB.ahelp_tickets.ClientLogout(this); // tg: :633 (M10x slice G6)
-        // tg: :634-636  GLOB.interviews.client_logout(src): the interviews are not translated; SSserver_maint.UpdateHubStatus(): the BYOND hub
-        Dm.Deferred("code/modules/client/client_procs.dm:633", "client/Destroy: the interviews of the player and SSserver_maint's hub status (the BYOND hub, not ported)");
+        GLOB.interviews.client_logout(this); // tg: :633
         GLOB.requests.client_logout(this);
+        // tg: :635  SSserver_maint.UpdateHubStatus(): the BYOND hub
+        Dm.Deferred("code/modules/client/client_procs.dm:635", "client/Destroy: SSserver_maint's hub status (the BYOND hub, not ported)");
         if (Dm.truthy(credits))
             QDEL_LIST(credits);
         if (Dm.truthy(holder))
         {
             holder.owner = null;
             Dm.remove(ref GLOB.admins, this);
-            // tg: :642  handle_admin_logout(): the logout notice and the "no admins online" relay to TGS (not ported)
-            Dm.Deferred("code/modules/client/client_procs.dm:642", "client/Destroy: handle_admin_logout (the admin logout notice and the TGS relay, not ported)");
+            handle_admin_logout(); // tg: :642
         }
 
         QDEL_LIST_ASSOC_VAL(char_render_holders);
@@ -681,6 +683,37 @@ public partial class client : datum
         }
         calculate_move_dir();
     }
+
+    // tg: code/modules/client/client_procs.dm:1267
+    public virtual void handle_admin_logout()
+    {
+        adminGreet(logout: TRUE);
+        if (Dm.length(GLOB.admins) > 0 || !Dm.truthy(SSticker.IsRoundInProgress())) // We only want to report this stuff if we are currently playing.
+            return;
+
+        DmList message_to_send = Dm.list();
+        handle_admin_logout__cheesy_messages ??= Dm.list(
+            "Forever alone :(",
+            "I have no admins online!",
+            "I need a hug :(",
+            "I need someone on me :(",
+            "I want a man :(",
+            "I'm all alone :(",
+            "I'm feeling lonely :(",
+            "I'm so lonely :(",
+            "Someone come hold me :(",
+            "What happened? Where has everyone gone?",
+            "Where has everyone gone?",
+            "Why does nobody love me? :(");
+
+        message_to_send.Add(pick(handle_admin_logout__cheesy_messages));
+        message_to_send.Add("(No admins online)");
+
+        // tg: :1294  send2adminchat("Server", jointext(message_to_send, " ")): the TGS relay to the admins' external chat, which this
+        // server does not have
+    }
+
+    private static ref DmList handle_admin_logout__cheesy_messages => ref TgState.Current.client__handle_admin_logout__cheesy_messages;
 
     // tg: code/modules/client/client_procs.dm:1090
     public virtual object get_parallax(object map = null)
@@ -859,6 +892,8 @@ public sealed partial class TgState
 {
     // tg: code/modules/client/client_procs.dm:174  /client/proc/is_localhost(): var/static/localhost_addresses (rules 10.6)
     internal DmList client__is_localhost__localhost_addresses = Dm.list("127.0.0.1", "::1", null);
+    // tg: code/modules/client/client_procs.dm:1273  /client/proc/handle_admin_logout(): var/static/list/cheesy_messages (rules 10.6)
+    internal DmList client__handle_admin_logout__cheesy_messages;
 }
 
 public partial class client

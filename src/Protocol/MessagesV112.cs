@@ -1,20 +1,21 @@
 namespace Anomaly.Protocol;
 
-// Version 112 (docs/ai/specs/protocol.md section 116): the client's object distance.
-// - ActionKind.ObjectRange (client to server, Control): how far, in chunks of 8 tiles, the server's interest sends the client the rooms it sees,
-//   the lights and the doors (InterestOptions.FarTiles, which also caps it). The near chunks around the eye are sent whatever it is.
+// Protocol version 112 (D430 question 2, docs/ai/specs/protocol.md section 116; the codec: Codec.V112.cs).
+// - MinimapBlipsMessage (server to client, State, after the tick's Delta): tg's minimap blips (code/modules/minimap/_minimap.dm) of
+//   the session's level that its mob's minimap displays show (their blip tags), drawn on the client's minimap; sent when they change.
 
-/// <summary>Version 112: the object distances an <see cref="ActionKind.ObjectRange"/> may carry.</summary>
-public static class ObjectRange
+/// <summary>
+/// Version 112: one of tg's minimap blips: the tile of the atom it tracks, its sprite (an icon file and state of tg's
+/// <c>icons/ui_icons/minimap</c>), whether it is a large blip (tg's <c>large</c>: a wider hover range) and its name (tg's hover text).
+/// </summary>
+public readonly record struct MinimapBlip(int X, int Y, string Icon, string State, bool Large, string Name);
+
+/// <summary>Version 112: the blips of level <see cref="Z"/> the session's mob is shown, in tg's order (the newest of a tag last); empty clears them.</summary>
+public sealed class MinimapBlipsMessage
 {
-    /// <summary>The tiles of a chunk the distance is counted in.</summary>
-    public const int ChunkTiles = 8;
+    /// <summary>The level, 1 to <see cref="Limits.MaxMapLevels"/>.</summary>
+    public int Z { get; set; }
 
-    /// <summary>The shortest object distance in chunks.</summary>
-    public const int MinChunks = 2;
-
-    /// <summary>The longest object distance in chunks (the server's own far radius may be shorter).</summary>
-    public const int MaxChunks = 16;
-
-    public static bool IsValid(int chunks) => chunks is >= MinChunks and <= MaxChunks;
+    /// <summary>At most <see cref="Limits.MaxMinimapBlips"/>.</summary>
+    public List<MinimapBlip> Blips { get; } = new();
 }

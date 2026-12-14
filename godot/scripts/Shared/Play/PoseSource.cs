@@ -229,7 +229,7 @@ public sealed class PoseSource : IPoseSource
         => entity != null && _tracks.TryGetValue(entity.Id, out Track track) && track.Frame == _frame && track.MountId != 0
             && _replica.TryGet(track.MountId, out ReplicaEntity mount) ? mount : null;
 
-    // What a mob is buckled to by the server's word (its mount while its posture says buckled: version 103 a mob, 111 an object too), when the
+    // What a mob is buckled to by the server's word (its mount while its posture says buckled: version 103 a mob, 116 an object too), when the
     // replica has it and it is not buckled itself (no loop of two riders)
     private ReplicaEntity MountOf(ReplicaEntity rider)
     {
@@ -237,7 +237,7 @@ public sealed class PoseSource : IPoseSource
         return id != 0 && _replica.TryGet(id, out ReplicaEntity mount) && !mount.IsVisual && !PostureBits.IsBuckled(mount.State.Posture) ? mount : null;
     }
 
-    // The mob that pulls a thing by the server's word (its mount while it is not buckled, version 111): tg's pulledby, or the puller of a mob
+    // The mob that pulls a thing by the server's word (its mount while it is not buckled, version 116): tg's pulledby, or the puller of a mob
     // buckled to it. None for two mobs pulling each other (each walks on its own), nor for what the own body just pushed off.
     private ReplicaEntity PullerOf(ReplicaEntity thing)
     {

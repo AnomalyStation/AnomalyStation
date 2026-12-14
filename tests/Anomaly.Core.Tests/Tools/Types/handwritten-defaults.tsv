@@ -1615,6 +1615,7 @@
 /datum/gas/antinoblium	base_value	override	code/modules/atmospherics/gasmixtures/gas_types.dm:314	{"K":"num","N":10}
 /datum/gas/antinoblium	desc	override	code/modules/atmospherics/gasmixtures/gas_types.dm:315	{"K":"str","N":0,"S":"A mysterious and highly reactive gas known to replicate itself. It is highly sought after due to its rarity, and will export for a high price."}
 /datum/gas/antinoblium	primary_color	override	code/modules/atmospherics/gasmixtures/gas_types.dm:317	{"K":"str","N":0,"S":"#800000"}
+/datum/gateway_destination/point	id	decl	code/modules/awaymissions/gateway.dm:125	{"K":"null","N":0}
 /datum/round_event/scrubber_overflow	forced_reagent_type	decl	code/modules/events/scrubber_overflow.dm:21	{"K":"null","N":0}
 /datum/round_event/scrubber_overflow	announce_when	override	code/modules/events/scrubber_overflow.dm:12	{"K":"num","N":1}
 /datum/round_event/scrubber_overflow	start_when	override	code/modules/events/scrubber_overflow.dm:13	{"K":"num","N":5}
@@ -1669,11 +1670,21 @@
 /datum/persistent_client	achievements	decl	code/modules/client/persistent_client.dm:37	{"K":"null","N":0}
 /datum/persistent_client	time_of_death	decl	code/modules/client/persistent_client.dm:40	{"K":"num","N":0}
 /datum/preferences	path	decl	code/modules/client/preferences.dm:6	{"K":"null","N":0}
+/datum/preference_middleware	key	decl	code/modules/client/preferences/middleware/_middleware.dm:8	{"K":"null","N":0}
 /datum/deathmatch_modifier	name	decl	code/modules/deathmatch/deathmatch_modifier.dm:4	{"K":"str","N":0,"S":"Unnamed Modifier"}
 /datum/adventure_node	id	decl	code/modules/explorer_drone/adventure.dm:286	{"K":"null","N":0}
 /datum/fishing_challenge	reward_path	decl	code/modules/fishing/fishing_minigame.dm:51	{"K":"str","N":0,"S":"dud"}
 /datum/fishing_challenge	location	decl	code/modules/fishing/fishing_minigame.dm:69	{"K":"null","N":0}
 /datum/instrument_key	key	decl	code/modules/instruments/instrument_data/_instrument_key.dm:7	{"K":"null","N":0}
+/datum/interview	id	decl	code/modules/interview/interview.dm:11	{"K":"null","N":0}
+/datum/interview	owner	decl	code/modules/interview/interview.dm:15	{"K":"null","N":0}
+/datum/interview	owner_ckey	decl	code/modules/interview/interview.dm:17	{"K":"null","N":0}
+/datum/interview	welcome_message	decl	code/modules/interview/interview.dm:19	{"K":"null","N":0}
+/datum/interview	questions	decl	code/modules/interview/interview.dm:21	{"K":"null","N":0}
+/datum/interview	responses	init	code/modules/interview/interview.dm:23	{"K":"list","N":0,"L":[]}
+/datum/interview	read_only	decl	code/modules/interview/interview.dm:25	{"K":"num","N":0}
+/datum/interview	pos_in_queue	decl	code/modules/interview/interview.dm:27	{"K":"null","N":0}
+/datum/interview	status	decl	code/modules/interview/interview.dm:29	{"K":"str","N":0,"S":"interview_pending"}
 /datum/job_report_menu	owner	decl	code/modules/jobs/job_report.dm:5	{"K":"null","N":0}
 /datum/job_department	display_order	decl	code/modules/jobs/departments/departments.dm:13	{"K":"num","N":0}
 /datum/job_department	abstract_type	override	code/modules/jobs/departments/departments.dm:3	{"K":"type","N":0,"S":"/datum/job_department"}
@@ -1758,6 +1769,8 @@
 /datum/book_history_entry	action	decl	code/modules/library/admin_only.dm:288	{"K":"null","N":0}
 /datum/admin_book_viewer	id	decl	code/modules/library/admin_only.dm:310	{"K":"null","N":0}
 /datum/admin_book_viewer	category	decl	code/modules/library/admin_only.dm:318	{"K":"null","N":0}
+/datum/loadout_item	category	decl	code/modules/loadout/loadout_items.dm:36	{"K":"null","N":0}
+/datum/loadout_item	abstract_type	override	code/modules/loadout/loadout_items.dm:34	{"K":"type","N":0,"S":"/datum/loadout_item"}
 /datum/log_category	category	decl	code/modules/logging/log_category.dm:4	{"K":"null","N":0}
 /datum/log_category	schema_version	decl	code/modules/logging/log_category.dm:8	{"K":"str","N":0,"S":"0.0.1"}
 /datum/log_category	master_category	decl	code/modules/logging/log_category.dm:11	{"K":"null","N":0}
@@ -2006,6 +2019,7 @@
 /datum/tgui_alert	choice	decl	code/modules/tgui_input/alert.dm:57	{"K":"null","N":0}
 /datum/tgui_color_picker	choice	decl	code/modules/tgui_input/color.dm:43	{"K":"null","N":0}
 /datum/tgui_list_input	choice	decl	code/modules/tgui_input/list.dm:57	{"K":"null","N":0}
+/datum/tutorial_manager	tutorial_type	decl	code/modules/tutorials/_tutorial.dm:158	{"K":"null","N":0}
 /datum/uplink_item	stock_key	decl	code/modules/uplink/uplink_items.dm:83	{"K":"str","N":0,"S":"uplink_shared_stock_unique"}
 /datum/uplink_category	weight	decl	code/modules/uplink/uplink_items.dm:124	{"K":"num","N":0}
 /datum/port	order	decl	code/modules/wiremod/core/port.dm:26	{"K":"num","N":1}

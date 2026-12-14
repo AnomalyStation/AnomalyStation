@@ -2370,9 +2370,9 @@ public partial class obj_item_implant_storage
     }
 }
 
-// tg: code/game/objects/items/implants/implant_tacmap.dm:2
-[DmPath("/obj/item/implant/tacmap"), DmGeneratedOnly, DmInert]
-public partial class obj_item_implant_tacmap : obj_item_implant
+// tg: code/game/objects/items/implants/implant_tacmap.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/implant/tacmap")]
+public partial class obj_item_implant_tacmap
 {
     public object wearer_icon_state; // tg: code/game/objects/items/implants/implant_tacmap.dm:5
     public object minimap_fixed_z_trait; // tg: code/game/objects/items/implants/implant_tacmap.dm:7
@@ -2393,9 +2393,9 @@ public partial class obj_item_implant_tacmap : obj_item_implant
     }
 }
 
-// tg: code/game/objects/items/implants/implant_tacmap.dm:61
-[DmPath("/obj/item/implant/tacmap/nuclear"), DmGeneratedOnly, DmInert]
-public partial class obj_item_implant_tacmap_nuclear : obj_item_implant_tacmap
+// tg: code/game/objects/items/implants/implant_tacmap.dm:61 (the var block of a hand-written class)
+[DmPath("/obj/item/implant/tacmap/nuclear")]
+public partial class obj_item_implant_tacmap_nuclear
 {
     // tg: code/game/objects/items/implants/implant_tacmap.dm:62
     public obj_item_implant_tacmap_nuclear()
@@ -2412,7 +2412,7 @@ public partial class obj_item_implant_tacmap_nuclear : obj_item_implant_tacmap
 }
 
 // tg: code/game/objects/items/implants/implant_tacmap.dm:85
-[DmPath("/obj/item/implant/tacmap/nuclear/cayenne"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/implant/tacmap/nuclear/cayenne"), DmGeneratedOnly]
 public partial class obj_item_implant_tacmap_nuclear_cayenne : obj_item_implant_tacmap_nuclear
 {
     // tg: code/game/objects/items/implants/implant_tacmap.dm:85
@@ -2422,9 +2422,9 @@ public partial class obj_item_implant_tacmap_nuclear_cayenne : obj_item_implant_
     }
 }
 
-// tg: code/game/objects/items/implants/implant_tacmap.dm:88
-[DmPath("/obj/item/implant/tacmap/nuclear/leader"), DmGeneratedOnly, DmInert]
-public partial class obj_item_implant_tacmap_nuclear_leader : obj_item_implant_tacmap_nuclear
+// tg: code/game/objects/items/implants/implant_tacmap.dm:88 (the var block of a hand-written class)
+[DmPath("/obj/item/implant/tacmap/nuclear/leader")]
+public partial class obj_item_implant_tacmap_nuclear_leader
 {
     // tg: code/game/objects/items/implants/implant_tacmap.dm:89
     public obj_item_implant_tacmap_nuclear_leader()
@@ -2441,9 +2441,9 @@ public partial class obj_item_implant_tacmap_nuclear_leader : obj_item_implant_t
     }
 }
 
-// tg: code/game/objects/items/implants/implant_tacmap.dm:103
-[DmPath("/obj/item/implant/tacmap/nuclear/offbase"), DmGeneratedOnly, DmInert]
-public partial class obj_item_implant_tacmap_nuclear_offbase : obj_item_implant_tacmap_nuclear
+// tg: code/game/objects/items/implants/implant_tacmap.dm:103 (the var block of a hand-written class)
+[DmPath("/obj/item/implant/tacmap/nuclear/offbase")]
+public partial class obj_item_implant_tacmap_nuclear_offbase
 {
     // tg: code/game/objects/items/implants/implant_tacmap.dm:103
     public obj_item_implant_tacmap_nuclear_offbase()
@@ -7814,9 +7814,9 @@ public partial class obj_item_poster_random_contraband
     }
 }
 
-// tg: code/game/objects/effects/posters/contraband.dm:13
-[DmPath("/obj/item/poster/random_contraband/pinup"), DmGeneratedOnly, DmInert]
-public partial class obj_item_poster_random_contraband_pinup : obj_item_poster_random_contraband
+// tg: code/game/objects/effects/posters/contraband.dm:13 (the var block of a hand-written class)
+[DmPath("/obj/item/poster/random_contraband/pinup")]
+public partial class obj_item_poster_random_contraband_pinup
 {
     // tg: code/game/objects/effects/posters/contraband.dm:13
     public obj_item_poster_random_contraband_pinup()
@@ -14125,9 +14125,9 @@ public partial class obj_item_keycard_roro : obj_item_keycard
     }
 }
 
-// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:180
-[DmPath("/obj/item/keycard/cafeteria"), DmGeneratedOnly, DmInert]
-public partial class obj_item_keycard_cafeteria : obj_item_keycard
+// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:180 (the var block of a hand-written class)
+[DmPath("/obj/item/keycard/cafeteria")]
+public partial class obj_item_keycard_cafeteria
 {
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:180
     public obj_item_keycard_cafeteria()
@@ -29772,9 +29772,9 @@ public partial class obj_item_firing_pin
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:238
-[DmPath("/obj/item/firing_pin/abductor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_firing_pin_abductor : obj_item_firing_pin
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:238 (the var block of a hand-written class)
+[DmPath("/obj/item/firing_pin/abductor")]
+public partial class obj_item_firing_pin_abductor
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:238
     public obj_item_firing_pin_abductor()

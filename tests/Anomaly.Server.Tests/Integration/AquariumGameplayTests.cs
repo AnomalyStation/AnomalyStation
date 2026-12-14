@@ -158,4 +158,101 @@ public class AquariumGameplayTests(ITestOutputHelper output)
         Assert.False(In(w, () => Dm.truthy(Dm.bitand(goldfish.fish_flags, FISH_FLAG_SAFE_FLUID))), "a goldfish does not live in salt water");
         Assert.Equal(0, w.World.RuntimeErrorCount);
     }
+
+    /// <summary>
+    /// A fish tank's fish is drawn wherever the tank is (aquarium_content.dm:87: its visual keeps VIS_INHERIT_PLANE "so it shows properly
+    /// in containers on inventory ui"): a visual entity of its own while the tank is on the floor, and part of the tank's picture in the hand.
+    /// </summary>
+    [Fact]
+    public void A_held_fish_tank_shows_its_fish_in_the_hand()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19160, TimeoutSteps = 9000 });
+        RealHeadlessWorld.Player p = w.Join("Tanker");
+        var me = (mob_living_carbon_human)w.MobOf(p);
+        ReplicaWorld replica = p.Session.Replica;
+        w.Run(10);
+        var tank = In(w, () => Dm.@new<obj_item_fish_tank>(Beside(me)));
+        w.Run(Second);
+        HoldNew<obj_item_fish_goldfish>(w, me);
+        var goldfish = In(w, () => (obj_item_fish_goldfish)me.get_active_held_item());
+        Assert.True(p.Session.Click(On(tank), ClickButton.Left, ClickModifiers.None));
+        w.Run(Second);
+        Assert.Same(tank, In(w, () => goldfish.loc));
+
+        // on the floor: the fish swims as a visual entity of the tank, not in the tank's own picture
+        Assert.Contains(replica.Entities, e => e.IsVisual && e.VisHost == tank.dm_id && e.TypePath == "/obj/effect/aquarium");
+        Assert.True(replica.TryGet(tank.dm_id, out ReplicaEntity seenTank));
+        Assert.DoesNotContain("fish_greyscale", States(replica, seenTank.State.Appearance));
+
+        // in the hand: the hand slot's picture of the tank holds the fish
+        Do(w, () => Assert.True(Dm.truthy(Waiting.NoSleep(me.put_in_active_hand(tank)))));
+        w.Run(Second);
+        HeldHandsView hands = HeldHands.Find(replica);
+        TableRef held = hands.Left.IsNone ? hands.Right : hands.Left;
+        Assert.False(held.IsNone, "the tank in the hand slot");
+        List<string> heldStates = States(replica, held);
+        output.WriteLine("the held tank: " + string.Join(", ", heldStates));
+        Assert.Contains("fish_greyscale", heldStates);
+        Assert.DoesNotContain(replica.Entities, e => e.IsVisual && e.VisHost == tank.dm_id);
+        Assert.Equal(0, w.World.RuntimeErrorCount);
+    }
+
+    /// <summary>
+    /// The lawyer's fish tank (aquarium.dm:262) holds its goldfish from its Initialize; picked up from the floor by a click, the hand
+    /// slot's picture of it holds the fish's visual, and the client's compositor draws it (the fish changes the picture's pixels).
+    /// The fish is drawn where its swim starts (aquarium.dm:166-169 and _fish.dm:1131): a start under the tank's lid hides it there.
+    /// </summary>
+    [Fact]
+    public void The_lawyers_fish_tank_shows_its_goldfish_in_the_hand()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19178, TimeoutSteps = 9000 });
+        RealHeadlessWorld.Player p = w.Join("Lawyer");
+        var me = (mob_living_carbon_human)w.MobOf(p);
+        ReplicaWorld replica = p.Session.Replica;
+        w.Run(10);
+        var tank = In(w, () => Dm.@new<obj_item_fish_tank_lawyer>(Beside(me)));
+        w.Run(Second);
+        Assert.True(p.Session.Click(On(tank), ClickButton.Left, ClickModifiers.None));
+        w.Run(Second);
+        Assert.Same(me, In(w, () => tank.loc));
+        HeldHandsView hands = HeldHands.Find(replica);
+        TableRef held = hands.Left.IsNone ? hands.Right : hands.Left;
+        Assert.False(held.IsNone, "the tank in the hand slot");
+        Assert.True(replica.TryGetAppearance(held, out AppearanceEntry heldLook));
+        TableRef fish = heldLook.Overlays.FirstOrDefault(o => replica.TryGetAppearance(o, out AppearanceEntry e) && replica.ResolveString(e.IconState) == "fish_greyscale");
+        Assert.False(fish.IsNone, "the fish in the held tank's picture: " + string.Join(", ", States(replica, held)));
+
+        string root = Anomaly.Server.Tests.M3Maps.I1d.MetaPictureTests.IconRoot();
+        if (root == null)
+            return;
+        var compositor = new AppearanceCompositor(new IconLibrary(new DirectoryIconFiles(root)));
+        Assert.True(compositor.TryCompose(new Tables(replica), held, ByondDir.South, 0, out ComposedRaster withFish), string.Join("; ", compositor.Library.Problems));
+        var bareCompositor = new AppearanceCompositor(new IconLibrary(new DirectoryIconFiles(root))); // a compositor of its own: no picture cached from the first
+        Assert.True(bareCompositor.TryCompose(new Without(replica, fish), held, ByondDir.South, 0, out ComposedRaster bare), string.Join("; ", bareCompositor.Library.Problems));
+        int differing = 0;
+        for (int y = 0; y < Math.Min(bare.Image.Height, withFish.Image.Height); y++)
+            for (int x = 0; x < Math.Min(bare.Image.Width, withFish.Image.Width); x++)
+                if (bare.Image.Get(x, y) != withFish.Image.Get(x, y))
+                    differing++;
+        output.WriteLine($"the goldfish changes {differing} pixels of the held tank's picture");
+        Assert.True(differing > 0, "the fish shows in the held tank");
+        Assert.Equal(0, w.World.RuntimeErrorCount);
+    }
+
+    /// <summary>The replica's tables with one appearance drawn as nothing.</summary>
+    private sealed class Without(ReplicaWorld replica, TableRef hidden) : IAppearanceSource
+    {
+        public bool TryGetAppearance(TableRef reference, out AppearanceEntry entry)
+        {
+            if (reference.Equals(hidden))
+            {
+                entry = new AppearanceEntry();
+                return true;
+            }
+            return replica.TryGetAppearance(reference, out entry);
+        }
+
+        public string ResolveString(TableRef reference) => replica.ResolveString(reference);
+        public string ResolveResource(TableRef reference) => replica.ResolveResource(reference);
+    }
 }

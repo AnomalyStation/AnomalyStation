@@ -212,7 +212,7 @@ public partial class GameScene
         var commands = new StatPanelWindow();
         commands.Bind(replica, command => _session?.RunVerb(command), (action, parameters) => _session?.UiAct(Limits.StatPanelUiWindow, action, parameters),
             href => _session?.Topic(href),
-            ui, _options, SaveOptions, () => _hudLayer?.TopLeftRowRight(48f) ?? 0f);
+            ui, _options, SaveOptions, () => _hudLayer?.TopLeftRowRight(48f) ?? 0f, StatPanelFirstPlace());
         _statPanel = commands;
         commands.DockedIn = () => _hudLayer?.InfoHeading is HudRect head ? new Rect2(head.Left, head.Top, head.Width, head.Height) : null; // DV785
         commands.DockedFont = () => _hudLayer?.StripFontSize ?? 14; // DV790: as the Settings button beside it
@@ -226,6 +226,14 @@ public partial class GameScene
         replica.ScreenEntryChanged += OnScreenEntry;
         replica.ScreenEntryRemoved += OnScreenGone;
         BuildShotScript();
+    }
+
+    // under the minimap's first place, so neither covers the other at the join (tg opens the stat panel at login)
+    private Rect2 StatPanelFirstPlace()
+    {
+        Vector2 screen = GetViewport().GetVisibleRect().Size;
+        HudRect at = HudFrame.StatPanelPlace(_minimapFirstPlace, screen.X, screen.Y, 340f, 420f, 8f);
+        return new Rect2(at.Left, at.Top, at.Width, at.Height);
     }
 
     private void TeardownInteraction()
@@ -510,7 +518,7 @@ public partial class GameScene
         // Third-person play (the owner, 2026-10-16): the orbit view aims as the first person does, along the crosshair from the camera;
         // in cursor mode the pointer aims at the world as BYOND's and Space Station 14's mouse does (the HUD under it first).
         bool thirdPerson = _rig.Mode == CameraMode.Orbit && _session.Aiming && camera != null;
-        bool panels = PanelsOpen;
+        bool panels = PointerPanelsOpen;
         // DV695: the view lost (a window, death, a stun that lays the body down, a body swap), something else taking the mouse, or the left
         // button let go where the release never reached OnSelfDragReleased: the drag of oneself ends, nothing sent
         if (_selfDrag.Lost(_feed.OwnEntity, firstPerson, _mouse.CursorMode, panels, _ownBodyShowable, SelfDragOverlay, Input.IsMouseButtonPressed(MouseButton.Left), _feed.Replica?.Own.HandsBlocked == true))
@@ -601,7 +609,7 @@ public partial class GameScene
         // Protocol version 14: in cursor mode the pointer hovers the HUD entry under it, as BYOND's mouse over the screen does (tg's hover
         // states: the suit display's percentage, an inventory slot's outline, the action buttons' names), and leaving it is an unhover.
         // A tgui window lying over the HUD takes the pointer: the HUD under it is not hovered (no tooltip of it over the window).
-        if (_mouse.CursorMode && _session.Aiming && !PanelsOpen && !pointerAim)
+        if (_mouse.CursorMode && _session.Aiming && !PointerPanelsOpen && !pointerAim)
             hover = PointerOnWindow() ? ClickTarget.None : ClickTarget.Of(_hudPicker.PickScreen(GetViewport().GetMousePosition().X, GetViewport().GetMousePosition().Y));
         // DV694: while the inventory wheel is open its item stays hovered (the server's hints for it fill the wheel), and no tooltip shows over it
         bool menu = _inventoryMenu && _radialModel.Phase == RadialPhase.Open;
@@ -619,7 +627,7 @@ public partial class GameScene
         // DV695: the drag mark replaces it; ui-overhaul.md 18: the wheel of an item of the "Things here" grid hides it (its disc is elsewhere), and
         // the client's own wheels (world, inventory, emote) hide it too, so it never shows through their see-through centre disc
         bool wheelOpen = (_radialModel.Phase == RadialPhase.Open && _radialModel.ServerMenu == 0) || _emoteWheel.IsOpen;
-        _crosshair.Visible = (firstPerson || thirdPerson) && !PanelsOpen && !_mouse.CursorMode && !_selfDrag.Holding && !(_things.IsOpen && menu) && !wheelOpen;
+        _crosshair.Visible = (firstPerson || thirdPerson) && !PointerPanelsOpen && !_mouse.CursorMode && !_selfDrag.Holding && !(_things.IsOpen && menu) && !wheelOpen;
         _crosshair.Set(_hit.Kind == TargetKind.Entity, reach);
         GunSightMessage sight = _shotGunSight ?? _feed.GunSight; // DV96: the shooter's crosshair while a gun is held (a shot scenario's own, below)
         _crosshair.SetGun(sight.Gun, sight.ConeDegrees, _rig.FovDegrees);
@@ -628,6 +636,7 @@ public partial class GameScene
             _gunSightHits = _feed.GunSightHits;
             _crosshair.Hit(now);
         }
+        UpdatePointerIcon(now, _hit.Kind == TargetKind.Entity); // version 111: tg's pointer icon in place of the crosshair's drawing
         _crosshair.Animate(now);
         // DEVIATION(DV1105): consume only this frame's crosshair pick and hover. No extra ray or target state.
         // The held anatomical view owns the painted zones and labels until its key is released.
@@ -1032,7 +1041,7 @@ public partial class GameScene
         if (wheel)
         {
             // version 70: BYOND's MouseWheel over the aimed thing (tg's RPD: the wheel picks the pipe layer, D320: Shift with it turns the next build)
-            if (_session.Aiming && (Input.MouseMode == Input.MouseModeEnum.Captured || _mouse.CursorMode || automated) && _radialModel.Phase == RadialPhase.Closed && !PanelsOpen)
+            if (_session.Aiming && (Input.MouseMode == Input.MouseModeEnum.Captured || _mouse.CursorMode || automated) && _radialModel.Phase == RadialPhase.Closed && !PointerPanelsOpen)
                 _session.MouseWheel(_target, button.ButtonIndex == MouseButton.WheelUp, HeldModifiers() | (button.ShiftPressed ? ClickModifiers.Shift : ClickModifiers.None));
             return;
         }
@@ -1107,7 +1116,7 @@ public partial class GameScene
         {
             case PlayAction.PrimaryClick when _mouse.CursorMode && button.ButtonIndex == MouseButton.Left && _chatLines.LinkAt(button.Position) is string href:
                 // Version 24 (D154): a link of tg's chat (the self-check's embedded object): BYOND's Topic of that link
-                _session.Topic(href);
+                OpenChatLink(href);
                 GetViewport().SetInputAsHandled();
                 break;
             case PlayAction.PrimaryClick when _mouse.CursorMode && button.ButtonIndex == MouseButton.Left:

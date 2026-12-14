@@ -40,6 +40,10 @@ public class NoStaticStateTests
         // one immutable resource per file path and one rendered text per literal template: keyed by the code's own literals, no world state
         (typeof(Dm), "s_resources"),
         (typeof(Dm), "s_literalTexts"),
+        // a minimap display type's initial blip tags, read from its var defaults
+        (typeof(MinimapSeam), "_displayTags"),
+        // a minimap drawing's raster, kept weakly per drawing object (no state shared between worlds)
+        (typeof(MinimapSeam), "_rasters"),
     };
 
     [Fact]

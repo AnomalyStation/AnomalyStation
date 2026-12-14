@@ -3107,7 +3107,28 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:2821
     public virtual async DmTask admin_give_speech_impediment(mob admin = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2821", "admin_give_speech_impediment: an admin's speech impediment (the admin tools, M10+)");
+        if (!Dm.truthy(admin) || !Dm.truthy(check_rights(NONE)))
+            return;
+
+        DmList impediments = Dm.list();
+        foreach (Type possible in Dm.each<Type>(typesof(typeof(datum_status_effect_speech))))
+        {
+            object id = Dm.initial(possible, (datum_status_effect s) => s.id);
+            if (!Dm.truthy(id))
+                continue;
+
+            impediments[id] = possible;
+        }
+
+        object chosen = await tgui_input_list(admin, I18n.T("What speech impediment?"), I18n.T("Impede Speech"), impediments);
+        if (!Dm.truthy(chosen) || !ispath(impediments[chosen], typeof(datum_status_effect_speech)) || QDELETED(this) || !Dm.truthy(check_rights(NONE)))
+            return;
+
+        object duration = await tgui_input_number(admin, I18n.T("How long should it last (in seconds)? Max is infinite duration."), I18n.T("Duration"), 0, INFINITY, 0 * SECONDS);
+        if (!isnum(duration) || Dm.le(duration, 0) || QDELETED(this) || !Dm.truthy(check_rights(NONE)))
+            return;
+
+        await adjust_timed_status_effect(Dm.mul(duration, 1 * SECONDS), impediments[chosen]);
     }
 
     // tg: code/modules/mob/living/living.dm:2842  (gaps MS1)
@@ -3521,9 +3542,8 @@ public partial class mob_living : mob
 
         if (!Dm.truthy(Dm.bitand(action_bitflags, BYPASS_ADJACENCY)) && (Dm.truthy(Dm.bitand(action_bitflags, NOT_INSIDE_TARGET)) || recursive_loc_check__local(this, target) == null) && !Dm.truthy(await target.IsReachableBy(this)))
         {
-            // HAS_SILICON_ACCESS(src) (__DEFINES/is_helpers.dm:178): GAP(lead): isAdminGhostAI (mob_helpers.dm:357) is not
-            // declared (no admin ghosts in M4a); ispAI expanded inline.
-            if (HAS_TRAIT(this, TRAIT_SILICON_ACCESS) && !istype(this, typeof(mob_living_silicon_pai)))
+            // ispAI expanded inline.
+            if (HAS_SILICON_ACCESS(this) && !istype(this, typeof(mob_living_silicon_pai)))
             {
                 if (!Dm.truthy(Dm.bitand(action_bitflags, ALLOW_SILICON_REACH))) // silicons can ignore range checks (except pAIs)
                 {

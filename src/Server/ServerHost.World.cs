@@ -200,6 +200,9 @@ public sealed partial class ServerHost
             case CommandKind.FileAnswer:
                 ApplyFileAnswer(SessionOf(command.Session), command);
                 break;
+            case CommandKind.MinimapInput:
+                ApplyMinimapInput(SessionOf(command.Session), command);
+                break;
             case CommandKind.Console:
                 ApplyConsole(world, command.Text);
                 break;
@@ -285,6 +288,10 @@ public sealed partial class ServerHost
             // DEVIATION(DV597): a client still loading the world (its loading screen up) is late-joined once it says it is loaded, as BYOND's
             // PRELOAD_RSC sends the resources before the login; until then its key stays tg's new player, with no body
             if (s.AwaitingLoad && s.State != SessionState.Closed)
+                continue;
+            // a player the panic bunker sent to an interview cannot join the round (tg takes his verbs and hides his lobby menu); once
+            // approved he reconnects, and the new session joins
+            if (s.State != SessionState.Closed && Dm.truthy(s.Client?.interviewee))
                 continue;
             _directJoins.Remove(s);
             // (the map editor's Play as a new arrival: tg's own late-join point, the arrivals shuttle's chair, and no spawn point of the host's)
@@ -500,7 +507,7 @@ public sealed partial class ServerHost
                 s.KeybindingsApplied++;
                 break;
             case ActionKind.ObjectRange:
-                _replicator.SetObjectRange(s.Ordinal, command.RadialElement); // version 112: the distance rides in the element's field
+                _replicator.SetObjectRange(s.Ordinal, command.RadialElement); // version 117: the distance rides in the element's field
                 break;
             case ActionKind.KeyCombo:
                 _clients.KeyCombo(s.Client, command.Text); // version 109: the action buttons bound to the key
@@ -1170,6 +1177,11 @@ public sealed partial class ServerHost
                 message.Hints.Insert(0, new ContextHint(ClickButton.Left, ClickModifiers.None, step));
             }
 
+            // DEVIATION(DV1340): outside combat mode a ctrl-click on the mob he pulls lets go (DV66): tg's Grip, Choke or Strangle for that click goes as
+            // the radial's own entry, which tightens the grip
+            if (!outOfReach && viewer.mob is mob_living puller && puller.pulling == target && target is mob_living && !Dm.truthy(puller.combat_mode))
+                message.Hints.RemoveAll(h => h.Action == ContextHintAction.Click && h.Button == ClickButton.Left && h.Modifiers == ClickModifiers.Ctrl);
+
             // D230 (version 36), D238: the radial's Buckle, Unbuckle, Climb in, Climb, Pull and Stop pulling (and the rest of RadialExtras.Of) after tg's entries, a label tg gives not repeated.
             foreach ((RadialExtra kind, string label) in outOfReach ? Enumerable.Empty<(RadialExtra, string)>() : QuietExtras(s, viewer.mob, target))
             {
@@ -1181,7 +1193,7 @@ public sealed partial class ServerHost
                     RadialExtra.Pull => new ContextHint(ClickButton.Left, ClickModifiers.Ctrl, label),
                     RadialExtra.StopPulling => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.StopPulling),
                     RadialExtra.Strip or RadialExtra.Carry => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.DropOntoSelf), // DV891: tg's drags start the carries
-                    RadialExtra.Flip or RadialExtra.StepIn or RadialExtra.TurnOver or RadialExtra.Offer or RadialExtra.ItemAction or RadialExtra.Verb or RadialExtra.TurnAround => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.Extra), // version 86 (DV503, DV640); 100 (DV690); DV139 slice E; DV694's item actions and verbs; 101 (DV703)
+                    RadialExtra.Grip or RadialExtra.Flip or RadialExtra.StepIn or RadialExtra.TurnOver or RadialExtra.Offer or RadialExtra.ItemAction or RadialExtra.Verb or RadialExtra.TurnAround => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.Extra), // version 86 (DV503, DV640); 100 (DV690); DV139 slice E; DV694's item actions and verbs; 101 (DV703)
                     RadialExtra.OntoSelf => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.DropOntoSelf), // DV898: tg's drag of the thing onto oneself
                     _ => new ContextHint(ClickButton.Left, ClickModifiers.None, label), // Unbuckle: the empty hand's click
                 });
@@ -1328,6 +1340,13 @@ public sealed partial class ServerHost
         s.Client = null;
         if (s.State is SessionState.LoggingIn or SessionState.Joined)
             s.CloseAfterTick = true; // the reason is set already for a kick; ClientDeleted otherwise
+    }
+
+    void IClientHost.ClientReconnect(client player)
+    {
+        Session s = SessionOfClient(player);
+        if (s?.State == SessionState.Joined)
+            s.ReconnectAfterTick = true;
     }
 
     void IClientHost.ClientMobChanged(client player, mob old_mob, mob new_mob)

@@ -429,7 +429,7 @@ public class InterestGameplayTests(ITestOutputHelper output)
     [Fact]
     public void The_clients_object_distance_is_the_far_radius_of_its_interest()
     {
-        // protocol version 112 (D444): the Graphics page's object distance, in chunks of 8 tiles, at most the server's own FarTiles
+        // protocol version 117 (D444): the Graphics page's object distance, in chunks of 8 tiles, at most the server's own FarTiles
         using var w = Room(new InterestOptions { FarLeaveTiles = 0 });
         RealHeadlessWorld.Player alice = w.Join("Alice");
         mob aliceMob = w.MobOf(alice);

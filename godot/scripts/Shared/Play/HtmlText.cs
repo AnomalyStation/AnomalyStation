@@ -86,6 +86,13 @@ public static class HtmlText
         while (i < html.Length && sb.Length < cap)
         {
             char ch = html[i];
+            if (ch == '<' && string.CompareOrdinal(html, i, "<!--", 0, 4) == 0)
+            {
+                // a comment (the MOTD file's note to its host) shows nothing, as in a browser
+                int end = html.IndexOf("-->", i + 4, StringComparison.Ordinal);
+                i = end < 0 ? html.Length : end + 3;
+                continue;
+            }
             if (ch == '<')
             {
                 int close = html.IndexOf('>', i + 1);
@@ -170,8 +177,35 @@ public static class HtmlText
         while (lines.Count > 0 && IsBlank(lines[^1]))
             lines.RemoveAt(lines.Count - 1);
         string plain = string.Join('\n', lines);
-        return hrefs == null ? plain : TakeLinks(plain, hrefs, links, styles, spans, page?.Layouts, blocks);
+        if (hrefs == null)
+            return plain;
+        plain = TakeLinks(plain, hrefs, links, styles, spans, page?.Layouts, blocks);
+        if (links != null && spans != null)
+            Linkify(plain, links, spans);
+        return plain;
     }
+
+    // tg's replaceInTextNode.ts URL_REGEX
+    private static readonly System.Text.RegularExpressions.Regex WebAddress = new(@"(?:(?:https?:\/\/)|(?:www\.))(?:[^ ]*?\.[^ ]*?)+[-A-Za-z0-9+&@#/%?=~_|$!:,.;(){}]+",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    // tg's linkifyNode: the web addresses in a .linkify element's text become links (opened in the browser, never sent to the server)
+    private static void Linkify(string plain, List<ChatLink> links, List<ChatSpan> spans)
+    {
+        foreach (System.Text.RegularExpressions.Match match in WebAddress.Matches(plain))
+        {
+            int start = match.Index, end = match.Index + match.Length;
+            if (!spans.Any(s => s.Style.Linkify && s.Start <= start && s.Start + s.Length > start))
+                continue;
+            if (links.Any(l => l.Start < end && l.Start + l.Length > start))
+                continue;
+            string href = match.Value.StartsWith("www.", StringComparison.OrdinalIgnoreCase) ? "http://" + match.Value : match.Value;
+            links.Add(new ChatLink(start, match.Length, href));
+        }
+    }
+
+    /// <summary>Whether a chat link is a web address that tg's linkify made (opened in the browser, not sent to the server).</summary>
+    public static bool IsWebLink(string href) => href != null && (href.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || href.StartsWith("https://", StringComparison.OrdinalIgnoreCase));
 
     // The last character of the text so far that is no mark, or \0.
     private static char LastText(StringBuilder sb)
@@ -388,10 +422,13 @@ public static class HtmlText
         }
         else
         {
-            if (name == "img" && !page && AttrOf(raw, "src") is string source && HtmlImages.Drawn(source))
+            if (name == "img" && (!page || HtmlImages.InLine(raw)) && AttrOf(raw, "src") is string source && HtmlImages.Drawn(source))
             {
-                // a picture in the line (icon2html's chat icons): one object character in its own style, its source the style's
-                int picture = StyleIndex(styles, ElementStyle(styles[before], name, raw, page) with { Image = source });
+                // a picture in the line (icon2html's chat icons): one object character in its own style, its source the style's. The chat's
+                // sheet sizes an img.icon to the font (tgchat's .icon); a page has only common.css, which does not, so there a picture keeps
+                // its own size (the round-end report's 32 px purchases, as the browser shows icon2base64html's picture)
+                ChatStyle own = ElementStyle(styles[before], name, raw, page);
+                int picture = StyleIndex(styles, own with { Image = source, IconSized = own.IconSized && !page });
                 if (picture >= 0)
                     sb.Append((char)(StyleMark + picture)).Append('\uFFFC').Append((char)(StyleMark + before));
                 return;
@@ -472,6 +509,11 @@ public static class HtmlText
         if (!page && name is "h1" or "h2" or "h3" or "h4" or "h5" or "h6")
             style = style with { Font = "Georgia" }; // the chat sheet's headings (chat-dark.scss:262)
         style = ChatStyles.Apply(style, AttrOf(raw, "class"));
+        // tg's renderer: a span_tooltip's text shows its data-content on hover; a .linkify element's web addresses become links
+        if (AttrOf(raw, "data-component") == "Tooltip" && AttrOf(raw, "data-content") is string tip)
+            style = style with { Tip = System.Net.WebUtility.HtmlDecode(tip) };
+        if (AttrOf(raw, "class") is string linkClass && linkClass.Split(' ').Contains("linkify"))
+            style = style with { Linkify = true };
         if (name == "font" && Maptext.MaptextMarkup.TryColor(AttrOf(raw, "color"), out uint fontColour))
             style = style with { Rgba = fontColour };
         if (name == "font" && FontSizeScale(AttrOf(raw, "size")) is float fontScale)

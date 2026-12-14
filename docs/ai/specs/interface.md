@@ -55,24 +55,24 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B3 | tg's stat panel: the Status, MC, Tickets, SDQL2 and spell tabs | 19 | 6 | **done**, section 7 |
 | B4 | Verbs: the object verbs, the Pull verb, the round-end report verbs and window | 19 | 5 | **done**, section 7 |
 | B5 | tg's keybinding datums and the preferences still read as defaults | 12 | 5 | **done**, section 7 |
-| B6 | The chat window's leftovers, the MOTD and the word filter | 10 | 7 | |
-| B7 | The chat icons: flattened pictures, emoji, the language icon | 12 | 5 | |
-| B8 | The tgui kit's leftovers and the pet customization window | 11 | 5 | |
-| B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | |
-| B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | |
-| B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | |
-| B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | |
-| B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | |
-| B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | |
-| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | |
-| B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | |
-| B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | |
-| B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | |
-| B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | |
-| B20 | The events' admin setups left | 10 | 4 | |
-| B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | |
-| B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | |
-| B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | |
+| B6 | The chat window's leftovers, the MOTD and the word filter | 10 | 7 || **done**, section 7 |
+| B7 | The chat icons: flattened pictures, emoji, the language icon | 12 | 5 | done (3 parts), section 7 |
+| B8 | The tgui kit's leftovers and the pet customization window | 11 | 5 || **done**, section 7 |
+| B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | done (4 parts; `title1.mod` stays removed, D432; the client checks for the lead's look at the shots), section 7 |
+| B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | **done**, section 7 |
+| B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | done |
+| B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | **done**, section 7 |
+| B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
+| B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | **done**, section 7 |
+| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | deferred (D433: player content first) |
+| B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | deferred (D433: player content first) |
+| B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | deferred (D433: player content first) |
+| B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | deferred (D433: player content first) |
+| B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | deferred (D433: player content first) |
+| B20 | The events' admin setups left | 10 | 4 | deferred (D433: player content first) |
+| B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | deferred (D433: player content first) |
+| B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | deferred (D433: player content first) |
+| B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | deferred (D433: player content first) |
 | B24 | The CTF minigame | 2 | 8 | |
 | B25 | The basketball minigame | 2 | 5 | |
 | B26 | The deathmatch minigame | 2 | 8 | |
@@ -206,6 +206,10 @@ section 359+n; each package's section repeats them.
 - **Tests.** Core: a message carries its layers; client: a composite icon draws stacked in a line; gameplay: an emoji
   and a card picture in chat.
 - **Numbers.** DV1330-DV1334, seeds 19120-19139, not-translated section 366.
+- **Parts.** (1) `getFlatIcon` and the cached flat icons with their chat pictures (the ID card, the trading card, the wallet, the
+  flesh ID, the bank card's message), the icon snapshot; the rows found done closed. (2) The other flattened sites: the loot
+  panel's search object, the uplink purchase log's pictures, the crayon outline's alpha mask. (3) The language icon over a speaker
+  in runechat (`chatmessage.dm:177`), the emoji and card gameplay check, the shots script.
 
 ### B8. The tgui kit's leftovers
 
@@ -233,6 +237,16 @@ section 359+n; each package's section repeats them.
   the holodeck, arcade, slots, roulette and summons visuals): each checked in shots, fixed where wrong.
 - **Tests.** Client tests where the logic is the client's; shots for the rest.
 - **Numbers.** DV1340-DV1344, seeds 19160-19179, not-translated section 368.
+- **Parts** (one helper each; `.claude/campaign/logs/b9/handoff.md`):
+  1. The world's texts and held things: the ticket machine's and the tickets' numbers, the signboards' hover text, the pie cannon's
+     autoclick, a held aquarium's fish. **Done.**
+  2. Bodies: the stools' sitter offsets, the zipline's tilted body, the ghost's lighting cutoff, the drag gestures' limits and the
+     radial's grab upgrade. **Done.**
+  3. The HUD, the pointer and the lobby: the action buttons' and the screentip's view bounds, the mouse pointer icons (question 7), the
+     title screens and the lobby's tracker music (question 5). **Done** (`title1.mod` stays removed, D432).
+  4. The held item's `flick` in the hand slot and the view model (moved from part 2: a protocol bump, the vis child's flick), and the
+     real-client checks: the chameleon EMP flash of nothing (reproduce first), the slime crossbreeds' and the rainbow, prism and blood gun
+     visuals, the holodeck, arcade, slots, roulette and summons visuals; each in shots, fixed where wrong. **Done.**
 
 ### B10. Navigate
 
@@ -244,6 +258,7 @@ section 359+n; each package's section repeats them.
 - **3D.** The path line's images are laid on the floor for that client only, as LO1 laid the bot path HUD.
 - **Tests.** Gameplay: a player navigates to a destination and sees the line; a cyborg too.
 - **Numbers.** DV1345-DV1349, seeds 19180-19199, not-translated section 369.
+- **Parts.** One part (the package is small).
 
 ### B11. Other mobs' HUDs and the tutorials
 
@@ -257,6 +272,9 @@ section 359+n; each package's section repeats them.
 - **Tests.** Gameplay: a cyborg changes floors from its button; a slime player sees its power; a new player gets the
   switch hands tutorial once.
 - **Numbers.** DV1350-DV1354, seeds 19200-19219, not-translated section 370.
+- **Parts.** (1) the floor changers on every HUD, the dextrous HUD's area creator, the living HUD's combat toggle and stamina
+  (done); (2) the ghost HUD's scanner and data HUD boxes, the player slime's HUD and power display, the soulscythe's HUD (done);
+  (3) the tutorials (done). The handoff: `.claude/campaign/logs/B11/handoff.md`.
 
 ### B12. The minimap
 
@@ -266,7 +284,13 @@ section 359+n; each package's section repeats them.
   (`portable_turret.dm:788-791`), the nuke and the disk (`_nuclear_bomb.dm:600-604`, `nuclear_authentication_disk.dm:30`),
   the syndicate cyborg models (`robot_model.dm:935`, `:974`, `:1012`; the highlander's part is B21's); the tacmap implant
   (`implant_tacmap.dm`, the nuclear outfits `outfits.dm:19`, `:44`, `:101`, Cayenne's `carp.dm:232`).
-- **The form** waits for the owner (question 2).
+- **The form** is D430's answer to question 2: D315's minimap draws tg's blips for those tg shows them to; tg's display opens as a
+  window from the minimap action and the table.
+- **Parts.** (1) The blips (`_minimap.dm`, the tracking blip, `get_minimap_for_z`), every blip site and the tacmap implant, drawn on
+  D315's minimap (protocol 112, DV1355): done. (2) tg's minimap display as a window (`minimap_display.dm`, the toolbar, drawing, labels,
+  the floor buttons and dimmer) opened by the minimap action's `Trigger` (protocol 113, DV1356; the stat panel opens under the minimap,
+  DV1357): done. (3) The minimap table (`minimap_table.dm`) and its drawing for
+  its users (protocol 114, DV1358): done. Nothing is left (not-translated section 371 is closed).
 - **Tests.** Gameplay: a nuclear operative with the implant sees the nuke's blip; the table's drawing reaches its users.
 - **Numbers.** DV1355-DV1359, seeds 19220-19239, not-translated section 371.
 
@@ -292,6 +316,14 @@ section 359+n; each package's section repeats them.
 - **Tests.** Gameplay: an admin's `:a` line from the say bar reaches the admins; a muted player cannot OOC; a charter
   rename reaches the admins with its link.
 - **Numbers.** DV1365-DV1369, seeds 19260-19279, not-translated section 373.
+- **Parts.** (1) speech and the admin's login and logout: the asay and dsay sites, the ghost's puppet key, the VV speech
+  impediment (`living.dm:2821`), the drone's auto-deadmin, `adminGreet` and `handle_admin_logout` (`client_procs.dm:510`,
+  `:642`), the charter's REJECT link (done); (2) bans and messages: `is_banned_from` with tg's ban cache (`sql_ban_system.dm`
+  `retrieve_ban_cache`, `build_ban_cache`, SSban_cache, `client_procs.dm:569`) on the server's `ban` table, so the OOC and
+  Emote role bans (`ooc.dm:29`, `imaginary_friend.dm:366-368`, `mob_say.dm:179`) hold; `addclientmessage` and
+  `GLOB.clientmessages` (`client_procs.dm:581`, filled by IsBanned's bypass notices) (done); (3) the panic bunker's interviews
+  (`interview.dm`, `interview_manager.dm`, their windows, `client_procs.dm:289`, `:633`, the Tickets tab's counts
+  `statpanel.dm:115-141`). The handoff is in the campaign scratch (`logs/b14/handoff.md`).
 
 ### B15. The admin panels on the database
 
@@ -480,7 +512,7 @@ Answered: the owner accepted every proposed answer on 2026-12-09 (D430).
    datums the client has no key for get one in the Classic TG preset (tg's default key) and none in the SS14 preset.
 5. **The title screens and the lobby music (B9).** Proposed: the lobby keeps its layout; tg's config title screens
    (SStitle) are its background picture, chosen per round as tg does; the tracker `title1.mod` is rendered to Ogg once at
-   conversion (as the MIDI samples were, D360), with a free tool.
+   conversion (as the MIDI samples were, D360), with a free tool. Withdrawn by D432: the track stays removed (D344).
 6. **tg's deathmatch beside the port's arena (B26).** Proposed: tg's deathmatch minigame is ported whole (D358 names it):
    ghosts join its lobby from the minigames menu, its maps loaded as templates; the port's arena map (DV583-585) stays a
    round map as it is.
@@ -548,6 +580,163 @@ fires it (the client sends every key in tg's form, protocol 109's KeyCombo, DV13
 lobby music and the message of the day (B9, B6), the game preferences window (section 79). Tests: core `KeybindingRegistryTests`,
 `PreferenceReadersTests`; server `ProtocolV109Tests`, `TgKeybindingKeysTests`, `ControlPresetTests`, `KeybindingDatumGameplayTests`.
 
+**B6, the chat (DV1325-DV1327).** tg's word filter whole: `config/word_filter.toml` (shipped as tg's), the IC, OOC and PDA filters with their reasons, `is_ic_filtered`, `is_soft_ic_filtered`, `is_ooc_filtered` and the PDA filters at their call sites (say, emote, OOC, the dead chat, the PDA messenger, the signboards, the newscaster, the AI law modules), and the message of the day in the lobby and by the MOTD verb. The speech procs read each player's own preferences (`safe_read_pref`, `get_chat_toggles`, the typing indicator's); an inert toggle preference reads its default (DV161 narrowed). OOC skips a receiver who ignores the sender, with tg's Ignore and Unignore verbs. The chat window gets tg's page settings (add, rename, reorder, mute, types, remove), the saved log (pages and 1000 lines, tg's reconnected line) and the HTML export, the lines' tooltips and the linkified web addresses (opened in the browser, never sent to the server); the login's chat panel markers are closed (the client's chat window stands for tg's browser panel). DV1325 (a filter without word-bound words keeps tg's groups), DV1326 (the soft filter's log), DV1327 (the chat window's own look; the ping and connection notices elsewhere). Left: tg's command bar and the Now Playing widget (not-translated section 72), the highlight sound and the stat panel's text settings. Tests: core `ChatFilterTests`, `ConfigurationTests`; server `ChatFilterGameplayTests` (seeds 19110-19112), `ChatLogTests`, `ChatStylesTests`.
+
+**B8, the tgui kit's leftovers (DV1335, DV1336).** NumberInput drags by its step and stepPixelSize past tgui-core's threshold and sends on release (DV1335: tickWhileDragging's mid-drag sends are left out, a data update rebuilds the field); the loading screens' toolbox, the greyscale menu's cog and the Spectre-Meter's ghosts spin (a progress bar draws its children); Font Awesome's regular face draws the outline "-o" icons and tg's icon font drawings the "tg-" icons (the icon converter copies both, with their attributions); a node's fontFamily carries to its children (the forbidden lore's copperplate, the Spectre-Meter's Comic Sans, the Exodrone's monospace and its Nanotrasen logo); Pet Day's pet designer whole (`pet_designer.dm`, the PetBuilder window, the pet in its carrier at the join; DV1336: the carriers' pictures are their GAGS icon). Closed as stale: the markdown viewer and section 77's row of undrawn machine windows. Left: tgui-core's fuzzy search (its source is not in the snapshot; the operating computer, the ore silo and the atmos handbook keep a substring search) and the greyscale menu's spinning file button. Tests: server `TguiKitLeftoversTests`, `NtosDeviceAppsWindowsTests`; core `PetDesignerTests` (seed 19140).
+
+**B7, the chat icons (DV1330, DV1331; done in 3 parts).** `getFlatIcon` is the universal icon's flattening (`get_flat_uni_icon`, DV1330): the
+recipe of an atom's underlays and overlays sorted by layer, each blended at its offset, which the client draws stacked from its own
+icons. The ID card's, the trading card's, the wallet's and the flesh ID's `get_cached_flat_icon` (the cards cropped to tg's
+`ID_ICON_BORDERS`) are their pictures in chat again, as tg has them: the examine title, the ID strings, the TCG card's and the card
+binder's name chaser, the bank card's messages (DV937 narrowed); the icon snapshot's `makeImg` flattens. Found done on main and
+closed: the emoji (`emoji_parse.cs`), the ion law's picture, the corgi's pinned card, the reactions' impure and overheated lines'
+pictures. Tests: core `ChatPicturesTests`; server `ChatIconsGameplayTests` (a wallet's examine picture reaches the client, which
+draws the card over the wallet). Part 2: `costly_icon2html` makes the loot panel's picture of a mob or a many-overlay thing (the
+flat icon's recipe, drawn by the window as tg's `Image`); `icon2base64html` (DV1331: the icon's recipe in place of base64 PNG data)
+gives an uplink purchase its picture in the round-end report, which a page now draws in its line when the `<img>` is an icon
+(`class='icon'`, as in the chat) and as a block otherwise; the chalk outline masks out the flat icon of the body
+(`crayon.dm:64`), so only the outline stays. Tests: core `ChatPicturesTests` (seeds 19123, 19124), `LootPanelTests`; client
+`HtmlPageTests`. Part 3: the language icon over a speaker (`chatmessage.dm:177`): the server builds the language's icon as tg does
+(the "unknown" mark over it for a partly understood language, scaled to 9 pixels, cached by language) and puts its picture tag in
+front of the runechat text, after the emphasis so the recipe's separators stay intact; the client's runechat draws the line's
+pictures before its first line, after the radio or emote icon, and the over-the-head translation keeps them in front. A dev command
+`buy [WHO] TYPE` presses the uplink's buy button for a traitor (for the round-end report's shot). Tests: core `ChatPicturesTests`
+(seed 19125); client `RunechatModelTests`, `ChatTranslationTests`; server `ChatIconsGameplayTests` (seed 19126: an OOC emoji reaches
+the hearer's chat as the set's picture, a Draconic line's runechat carries the 9-pixel lizard icon). Section 366 closed.
+
+**B9, the client's presentation of the world (done, 4 parts).** Part 1, the world's texts and held things: the client draws
+a moving thing's own maptext on its picture card, turned, tilted and ordered with it (a ticket's number lying in the world; the machine's
+and the hand slot's were drawn already, so DV301 is withdrawn), and a private image's maptext over the thing it hangs on (a written
+signboard's text for the player hovering it, _signboard.dm:173-200). A held visual (a fish tank's fish, aquarium_content.dm:87) is part of
+its holder's picture while the holder is not on a turf (a hand, a pocket, a bag), and an entity of its own on the floor as before. The pie
+cannon's autoclick was live since protocol 34 (the client's MouseDown): a gameplay test now pins it. Tests: server
+`PieCannonGameplayTests`, `WorldMaptextGameplayTests`, `AquariumGameplayTests` (seeds 19160-19164). Part 2, bodies: a standing mob's own
+pixel_z (tg's `add_offsets` z: a stool's sitter 4, a bar stool's 7, chair.dm:336, :376) was lost in the picture's drop to the floor; the client
+gives it back as height (`RiderPose.SeatLiftPixels`), with the mob's data HUD images and the own eye. The zipliner's turn (grapple_gun.dm:121-123)
+is drawn as tg turns the picture (the compositor applies the root's transform); its far-side view is a question for the owner (section 368).
+The radial's Grip, Choke or Strangle tightens the grip on a pulled body outside combat mode, where the ctrl-click lets go (DV66, DV1340), and
+tg's own ctrl entry, which would let go there, is left out. Found done: the ghost's lighting cutoff (the vision of protocol 31 and the
+ported `default_lighting_cutoff`) and the drag gestures' limits (tg's grabs landed; tg has no drag of a body onto a hand). Tests: client
+`RiderPoseTests`; server `BodyPresentationGameplayTests` (seeds 19165, 19166); core `MiningGearTests` (the zipliner's transform). Part 3,
+the HUD, the pointer and the lobby: tg's `client.mouse_pointer_icon` (the full-auto weapon pointer, the press and release icons of
+drag_drop.dm:128/:141, an ability's or admin tool's target, `update_mouse_pointer`'s) reaches the client in protocol 111's PointerIcon, and
+the crosshair shows that icon in its place, its BYOND state (`all`, `over`, the plain one) animated, the hotspot on the aim (question 7,
+DV1341). SStitle is translated whole: the round's title is one of the server's `config/title_screens/images/` as tg picks it (not `exclude`
+or `blank.png`, a map's own on its map, `rare+` at 1 %) or tg's default; a PNG one reaches the clients as a runtime image; the lobby draws it
+as its background, the splash screens of the round's start and the splash turf show it, and the port's own lobby picture stands in for tg's
+default title (question 5, DV1342). The action buttons' view bounds and the screentip's width are never (the view has no tile size, D361;
+the screentip is the client's, DV28). `title1.mod` stays removed (D432: D344 removed it for having no licence; the lobby shows the owner's
+picture). Tests: protocol `ProtocolV111PointerIconTests`; client `PointerIconsTests`, `TitleScreensTests`;
+server `PointerIconGameplayTests` (seeds 19167, 19168); core `TitleScreenTests` (seeds 19169-19172). Part 4, the held flick and the
+real-client checks: a held or worn item's `flick` (the analyzer's `health-scan` when it scans, health_analyzer.dm:73) rides its hand box's
+vis_contents child in protocol 111 (the look's bit 6) and plays once over the item's picture in the hand slot and on the first-person view
+model. The chameleon EMP's "flash of nothing" was reproduced in the code: a new look whose icon sheet still loaded in the background drew
+nothing, until the next look on a floor item (the static builder kept no wait for a thing with nothing drawn) and for a few frames on a
+moving one; both now keep the old picture until the new one is in. The crossbreeds' and the recreation machines' looks were checked in
+the code (the HSL colour filter and its looping chain, the override image, the animated states, the tgui windows) and are shot by the B9
+script; their rows wait for the lead's look at the shots, the holodeck and the summons for a real client on MetaStation (sections 243, 247).
+Tests: protocol `ScreenChildFlickCodecTests`; server `HeldFlickGameplayTests` (seed 19173).
+
+**B10, Navigate.** `mob/living/navigation.dm` whole: the Navigate verb (hidden, run by the HUD's navigate button, which the
+client's Navigate key clicks), its list of destinations (the navigate destination landmarks, "(Above)" and "(Below)" on a multi-z
+level, the nearest way up or down), the path by SSpathfinder with the navigator's access, the line of `navigation.dmi` images on
+its tiles in the navigator's `client.images` alone, tg's 15 s and 5 s cooldowns, the cut by the verb again, on death and on a
+change of level, `find_nearest_stair_or_ladder`. The navigate and area creator screen objects are live, the navigate button is on
+the human's, the cyborg's, the pAI's, the alien's and the larva's HUDs and the area creator button on the human's (the client
+already hid the human's buttons behind its keys and Tab). The client lays the line flat (HIGH_PIPE_LAYER on the game plane) and
+plays tg's fade in and shine on it, as an image's animation is not replicated (DV1345). Left: the area creator for an admin ghost
+with the AI interaction (`isAdminGhostAI`, B13; not-translated section 369); the dextrous guardian's area creator button stays
+with its floor changer in B11's row. Tests: `NavigationTests` (core, 4), `NavigationShineTests` (client, 4),
+`NavigationGameplayTests` (server: a human and a cyborg navigate, 2).
+
+**B11, other mobs' HUDs and the tutorials (done, 3 parts).** Part 1, the floor changers and the living HUD: tg's floor
+changer on the human's, the cyborg's, the ghost's, the larva's, the adult alien's, the guardian's, the dextrous HUD's and the
+living HUD's screens at tg's places (the human's and the ghost's vertical one; the client's Docked changer, DV793, now has the
+server's object behind it), the dextrous HUD's area creator (its screen type made live by B10), and the living HUD's combat
+toggle and stamina display for basic mobs. The changer's click takes any mob as tg's untyped `user` does, so a ghost's changer
+moves it a level. Tests: core `MobHudButtonsTests` (seeds 19200-19202); server `FloorChangerGameplayTests` (seed 19203).
+Part 2, the ghost's boxes and the slime's and the soulscythe's HUDs: tg's seven toggle boxes on the ghost HUD, three to a row
+(the health, chem and gas scanners, ghost vision and the data HUDs light up while on; the t-ray box scans, with the observer's
+`tray_view` verb, and the darkness box cycles the cutoff); the player slime's hunger and power level displays (its power out of 10,
+the shock picture from 7 up); the soulscythe spirit's blood level display and its combat toggle at the zone selector's place. tg's
+spirit never refreshes its display (its `Life` skips the parent): it does here (DV1350); the vampire's display now counts too.
+Tests: core `MobHudButtonsTests` (seeds 19204-19206); server `SlimeHudGameplayTests` (seed 19207).
+Part 3, the tutorials: SStutorials and tg's two contextual tutorials, suggested by the melee attack chain when a player hits an item
+with an item (`item_attack.dm:79`): with the other hand empty, the switch hands tutorial (the other hand's picture flies to its box,
+then the instruction bar names the swap key, then "Pick something up!"), with it full, the drop tutorial (the drop button's picture,
+the drop key); the "Remind me later" button hides one without finishing it. A finished tutorial goes into the server's database as
+tg's `tutorial_completions` and is read back when the player connects, so it comes once; the player row's `firstseen` is tg's
+`player_join_date`, so a player older than a tutorial's date never gets it, and without a database only the server's
+`GIVE_TUTORIALS_WITHOUT_DB` setting gives them. The moving picture starts at the crosshair, the middle of the screen, where tg starts
+it at the pointer (DV1351). Also fixed: a ghost in the first-person view no longer has its own sprite drawn in its face (the own mob is
+left out of every first-person view). Tests: core `TutorialsTests` (seeds 19208-19212); server `TutorialsGameplayTests` (seed
+19213); client `LookDownTests` (the own mob's hiding).
+
+**B12, the minimap.** D430 question 2's form: D315's minimap stays and tg's minimap comes on top of it. Part 1, the blips: `_minimap.dm`,
+the tracking blip, `get_minimap_for_z` and every blip site (the dark mechs, the stairs and ladders, the syndicate turret, the nuke and the
+disk, the syndicate cyborg models, the nukie medbot, Cayenne) with the tactical map implant and the operatives' outfits; the client's
+minimap draws tg's blips for those whose minimap action lists their tags (protocol 112, DV1355). Part 2, tg's minimap display as a window
+of the client (protocol 113, DV1356): the minimap action's Trigger, the display with its blips, the drawing and labels shared by
+annotation tag, the hover text, the floors, the toolbar's pens, eraser, clear and label buttons, the dimmer; the window's mouse comes
+back as BYOND's mouse procs on tg's objects; the stat panel opens under the minimap (DV1357); a dev verb `action` presses an action.
+Part 3, the reconnaissance platform (`minimap_table.dm` whole): a touch, or a click from up to three tiles, plays the hologram's startup
+to every client and opens the station's nuclear display for the toucher 5.1 s later, with the pens for TRAIT_MINIMAP_TABLE_DRAW (the
+leader's implant); the projecting table's hologram overlay (scaled to stand under the room's ceiling, DV1359); its light centred on its two tiles and pulsing as tg's loops (protocol 114,
+the light flags' bit 3, DV1358); its viewers' blips on their minimap (`MinimapSeam.BlipTagsOf`); the window's close button, a second
+touch or a walk out of range hides the map, and the hologram closes ten seconds after the last viewer or at a loss of power. The table's
+drawing reaches every viewer and the operatives' implant maps by the nuclear annotation tag. Nothing of `modules/minimap` is left.
+Tests: core `MinimapBlipTests`, `MinimapDisplayTests`, `MinimapTableTests` (seeds 19221-19236); server `MinimapBlipGameplayTests`,
+`MinimapDisplayGameplayTests`, `MinimapTableGameplayTests` (19220, 19230, 19237), `ProtocolV113Tests`, `ProtocolV114Tests`.
+
+**B13, the ghosts' and the admin ghost's leftovers.** `isAdminGhostAI` and the Toggle Admin AI Interact verb (TRAIT_AI_ACCESS on
+the admin's client, as tg), with `HAS_SILICON_ACCESS` and `HAS_AI_ACCESS` reading it and every reader the port had left as a GAP
+(about thirty sites: tgui's states, the machines' interaction and AI clicks, a ghost's click to `attack_ai`, the airlock, the APC,
+the consoles, the lathes' drag, the circuits, the wires, the modular computers, the area creator, the telepad and more); the admin
+observer's alt right click (tags the ghost itself, as tg) and the drag of a ghost onto a body (`cmd_ghost_drag`, with tg's Yes/No
+alert); the ctrl and ctrl-shift clicks were already live. SSaugury whole: the meteors and the immovable rods on the doom list, the
+ghosts' Auto Follow Debris action (`meteor.dmi` "flaming") while anything is on it, the watchers following the biggest doom, the MC
+tab line. Kept tg bugs: the elevator's radial refuses a ghost, and the meteor's shake skips no watcher. Tests: core `AdminGhostTests`
+(seeds 19240-19245) and `AuguryTests` (seed 19246); server `AdminGhostGameplayTests` (seeds 19248-19249). Not-translated section 372.
+
+**B14, the admin side of speech and of the client's login and logout (part 1 of 3).** asay and dsay are live from the say
+window's Admin channel, which tg's admin say key opens for an admin (the client's key for the `Admin` keybinding datum, F3
+in Classic TG, DV1365), and from the say keys of the living (`:d`; `:p` is tg's entertainment radio key, which takes the
+letter from asay in tg's own table), the ghost (with `:j`, the body it left speaks) and the imaginary friend; the admins' VV "Impede Speech" (`admin_give_speech_impediment`); the drone's silicon auto-deadmin
+(`AUTO_DEADMIN_SILICONS` or the admin's own toggle); `adminGreet` with `handle_admin_logout` (the server writes tg's shipped
+`ANNOUNCE_ADMIN_LOGOUT`, so the admins read "Admin logout" during the round; the TGS relay stays a row, section 373); the
+charter's proposal to the admins with the proposer's links, the REJECT link (`topic.dm:879`, `reject_custom_name`) and the gong.
+Section 70's umbrella row was mostly done already (the OOC mutes, the prayer, the spam mute, the admin say macro, DV1320); it
+narrows to the OOC role ban, part 2's. Next: part 2 (the bans and messages), then part 3 (the interviews). Tests: `AdminSpeechGameplayTests` (19260-19265), `TgConfigTests`. Deviation DV1365.
+
+**B14 part 2 of 3: the role bans and the messages for a player.** `is_banned_from` is tg's: a connected player's ban cache
+(`retrieve_ban_cache`, `build_ban_cache`, built at `client/New` and by SSban_cache's batch when the subsystem starts) and, for a
+key without a client, tg's query, both on the server database's `ban` table through the admin SQL seam; a ban that does not
+apply to admins leaves an admin out. So the OOC ban (`ooc.dm:29`), the Emote ban (the custom say emote `mob_say.dm:179`, the
+imaginary friend's custom emote), the ghost control's role ban (`ghost_direct_control.dm:129`, which had a comment for it) and the
+callers that already asked (jobs, antagonists, polls, pAI, posibrains, the urgent ahelp) now hold; DV194 loses "without role
+bans" (the ban panel that writes them is B15). `addclientmessage` and `GLOB.clientmessages` (`message.dm`, `client_procs.dm:581`)
+are live, filled by the host's IsBanned when an admin passes a server ban or a sticky ban (`IsBanned.dm:105`, `:240`; the
+whitelist's `:62` waits for the whitelist, DV194, section 373). The host's queries never sleep, so `retrieve_ban_cache`'s wait
+for a running build never starts. No migration (the `ban` table has its role column). Tests: `RoleBanGameplayTests`
+(19266-19267). Next: part 3 (the interviews).
+
+**B14 part 3 of 3: the panic bunker's interviews.** `interview.dm` and `interview_manager.dm` are live whole (`GLOB.interviews`).
+With the panic bunker and its interviews on, a new player under the bunker's living minutes (the playtime table's Living time, as
+tg's `get_exp_living`) becomes an interviewee at the lobby's Login (`login.dm:17`; as in tg it runs inside `client/New`'s
+`..()`, before the admin's holder attaches, so an admin without the minutes is interviewed too): `register_for_interview` takes his verbs,
+gives him the Open Interview verb and opens tg's questionnaire (the lobby menu was already hidden from an interviewee); the host's
+direct late join (D270) skips him. The Interview window (the welcome or the status, the questions with Save, Submit, and for an
+admin Admin PM, Approve, Deny and Check Centcom; the interviewee cannot close it until approved, tgui's `canClose`) and the
+InterviewManager window are ported; the client's Esc and close-windows key leave a window that cannot be closed. A submitted
+interview queues with tg's admin notice, sound and link (`topic.dm:1356`, `:1363`); the stat panel's Tickets tab shows the
+interviews (`statpanel.dm:115-141`, `update_interviews`: the manager's link, the counts, the queued interviews' links). Approval
+reconnects the player five seconds later (BYOND's `.reconnect`, DV1366: a fresh session on the same connection, the waiting
+screen meanwhile); denial puts him on tg's 18 second cooldown. `client_procs.dm:289` and `:633` keep the interviews' owners across
+a disconnect. The server ships tg's `config/interviews.txt` questionnaire; its markdown links show their address (DV1367). The
+CentCom ban database stays out (no outside HTTP). The bunker's refusal with the interviews off (`set_client_age_from_db`) stays
+section 290's row. Tests: `InterviewGameplayTests` (19268-19270), `InterviewWindowsTests`, `TgConfigTests`. Deviations DV1366,
+DV1367. B14 is done.
+
 ## Progress
 
-Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5.
+Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, B11, B12.

@@ -796,6 +796,44 @@ public static class DevCommands
         return Inv($"{Label(target)}: {typePath} {(made != null ? "gained" : "refused by tg")}");
     }
 
+    /// <summary>Whether <paramref name="target"/> holds an action of the type at <paramref name="typePath"/> (or a subtype).</summary>
+    public static bool HasAction(mob target, string typePath)
+    {
+        Type type = DmTypes.FromPath(typePath);
+        return type != null && Dm.each<datum_action>(target.actions).Any(type.IsInstanceOfType);
+    }
+
+    /// <summary>
+    /// <c>action WHO TYPE</c>: WHO's first action of that type (or a subtype) pressed, its <c>Trigger</c> with WHO as the clicker and <c>usr</c>,
+    /// as BYOND runs a click on its button. Detached: an action may sleep (an input, a do_after). A ghost presses its own actions (the
+    /// server sends a ghost's other commands to its body).
+    /// </summary>
+    public static string Action(mob target, string typePath)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        Type type = DmTypes.FromPath(typePath);
+        if (type == null || !typeof(datum_action).IsAssignableFrom(type))
+            return Inv($"action: {typePath} is no /datum/action type of tg's");
+        foreach (datum_action action in Dm.each<datum_action>(target.actions))
+        {
+            if (!type.IsInstanceOfType(action))
+                continue;
+            World world = World.Current;
+            object caller = world.usr;
+            try
+            {
+                world.usr = target;
+                Waiting.Detach(action.Trigger(target));
+            }
+            finally
+            {
+                world.usr = caller;
+            }
+            return Inv($"{Dm.str(target.name)}: {Dm.str(action.name)} pressed");
+        }
+        return Inv($"action: {Dm.str(target.name)} has no {typePath}");
+    }
+
     /// <summary>
     /// <c>quirk WHO TYPE</c> is tg's admin "Add/Remove Quirks" (human.dm:774) with the quirk picked: a quirk WHO has is removed
     /// (<c>remove_quirk</c>), any other added (<c>add_quirk</c>, with WHO's client as its source, so a quirk that reads the character's
@@ -814,6 +852,27 @@ public static class DevCommands
         }
         Waiting.Detach(target.add_quirk(type)); // an item quirk's give may sleep (the item's equip): the quirk is held before that
         return Inv($"{Label(target)}: {typePath} {(Dm.truthy(target.has_quirk(type)) ? "added" : "refused by tg")}");
+    }
+
+    /// <summary>
+    /// <c>buy WHO TYPE</c> is the uplink window's buy button (components/uplink.dm, "buy") pressed for WHO's traitor uplink: the uplink item of
+    /// that type bought through tg's <c>purchase_item</c> (its checks, its cost in telecrystals, its item in WHO's hands, its line in the
+    /// purchase log the round-end report shows).
+    /// </summary>
+    public static string Buy(mob_living target, string typePath)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        Type type = DmTypes.FromPath(typePath);
+        if (type == null || !typeof(datum_uplink_item).IsAssignableFrom(type))
+            return Inv($"buy: {typePath} is no /datum/uplink_item type of tg's");
+        datum_uplink_handler handler = (target.mind?.has_antag_datum(typeof(datum_antagonist_traitor)) as datum_antagonist_traitor)?.uplink_handler;
+        if (handler == null)
+            return Inv($"buy: {Label(target)} has no traitor uplink");
+        if (SStraitor.uplink_items_by_type[type] is not datum_uplink_item item)
+            return Inv($"buy: {typePath} is not sold in the uplink");
+        float before = handler.telecrystals;
+        Waiting.Detach(handler.purchase_item(target, item, target));
+        return Inv($"{Label(target)}: {typePath} {(handler.telecrystals < before ? "bought" : "refused by tg")}, {handler.telecrystals} TC left");
     }
 
     /// <summary>
@@ -1394,6 +1453,19 @@ public static class DevCommands
         }
         Waiting.Detach(SSticker.Reboot("Initiated by " + by + ".", "admin reboot - by " + by, seconds * 10f));
         return Inv($"the world reboots in {seconds:0.#} s");
+    }
+
+    /// <summary>
+    /// <c>endround</c> is tg's admin End Round (<c>admin/verbs/server.dm:84</c>) without its confirmation (the dev console is the
+    /// operator's): the ticker ends the round at its next fire, as an escape shuttle's arrival does, and the server restarts after the
+    /// round-end report as normal.
+    /// </summary>
+    public static string EndRound()
+    {
+        if (SSticker == null)
+            return "endround: no round";
+        SSticker.force_ending = FORCE_END_ROUND;
+        return "the round ends";
     }
 
     /// <summary>

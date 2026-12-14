@@ -24,6 +24,7 @@ public partial class Billboard : Node3D
     private bool _restAtTileScale;
     private SpriteRect _unshifted;
     private float _across;
+    private readonly List<GeometryInstance3D> _texts = new(); // the maptext quads drawn on the card (EntityLayer.Maptext.cs)
 
     private static Shader _onTopShader;
     private ShaderMaterial _onTop;
@@ -244,6 +245,7 @@ public partial class Billboard : Node3D
                 _Ready();
             _sway = value;
             _instance.SetInstanceShaderParameter("sway", value);
+            OnTexts("sway", value);
             _throughWalls?.SetInstanceShaderParameter("sway", value);
             _reflection?.SetInstanceShaderParameter("sway", value);
         }
@@ -266,6 +268,7 @@ public partial class Billboard : Node3D
                 _Ready();
             _facesEye = value;
             _instance.SetInstanceShaderParameter("face_eye", value);
+            OnTexts("face_eye", value);
             _reflection?.SetInstanceShaderParameter("face_eye", value);
         }
     }
@@ -287,6 +290,7 @@ public partial class Billboard : Node3D
                 _Ready();
             _facesBack = value;
             _instance.SetInstanceShaderParameter("face_back", value);
+            OnTexts("face_back", value);
         }
     }
 
@@ -342,6 +346,7 @@ public partial class Billboard : Node3D
                 _Ready();
             _flat = value;
             _instance.SetInstanceShaderParameter("lie_flat", value);
+            OnTexts("lie_flat", value);
             if (_raster != null)
             {
                 _unshifted = Unshifted(out int trim);
@@ -370,6 +375,8 @@ public partial class Billboard : Node3D
         _depthSnap = snap;
         _instance.SetInstanceShaderParameter("depth_rank", rank);
         _instance.SetInstanceShaderParameter("depth_snap", snap);
+        OnTexts("depth_rank", rank);
+        OnTexts("depth_snap", snap);
         if (_throughWalls != null && _wantThroughWalls)
             SyncThroughWalls();
         if (_reflection != null)
@@ -511,6 +518,31 @@ public partial class Billboard : Node3D
         shape.SpriteTransform = PickTransform;
         shape.SpriteOpacity = PickOpacity;
         shape.SpriteBlended = _translucent && !PickUsesSpin;
+    }
+
+    /// <summary>
+    /// Draws <paramref name="text"/> (a world maptext quad in the card mode of <c>world_maptext.gdshader</c>, placed in the picture's plane by its
+    /// centre offset) on the card: it turns, tilts, sways and is ordered with the picture.
+    /// </summary>
+    public void AddText(GeometryInstance3D text)
+    {
+        _texts.Add(text);
+        text.SetInstanceShaderParameter("face_eye", _facesEye);
+        text.SetInstanceShaderParameter("lie_flat", _flat);
+        text.SetInstanceShaderParameter("depth_rank", _depthRank);
+        text.SetInstanceShaderParameter("depth_snap", _depthSnap);
+        text.SetInstanceShaderParameter("sway", _sway);
+        text.SetInstanceShaderParameter("face_back", _facesBack);
+        AddChild(text);
+    }
+
+    /// <summary>Forgets the texts (their owner frees their nodes).</summary>
+    public void ClearTexts() => _texts.Clear();
+
+    private void OnTexts(string name, Variant value)
+    {
+        foreach (GeometryInstance3D text in _texts)
+            text.SetInstanceShaderParameter(name, value);
     }
 
     /// <summary>Shows nothing.</summary>

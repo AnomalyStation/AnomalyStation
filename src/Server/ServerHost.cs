@@ -328,11 +328,15 @@ public sealed partial class ServerHost : IClientHost, IDisposable
                 state.Files = new DmMountedFiles(state.Files, "data/player_saves/", new DmDirectoryFiles(_config.PlayerSavesFolder));
             // the admin-uploaded jukebox tracks (config/jukebox_music/sounds/) are the config folder's files, not the world's memory
             state.Files = new DmMountedFiles(state.Files, "config/jukebox_music/", JukeboxFolder());
+            // the round's title screens (SStitle reads config/title_screens/images/) are the config folder's files too
+            state.Files = new DmMountedFiles(state.Files, "config/title_screens/", TitleScreensFolder());
             if (_config.NpcSavesFolder != null)
                 state.Files = new DmMountedFiles(state.Files, "data/npc_saves/", new DmDirectoryFiles(_config.NpcSavesFolder));
             // what a round keeps for the next ones (D381): tg's persistence files under data/ are the persistence folder's
             if (_config.PersistenceSavesFolder != null)
                 state.Files = new PersistenceFiles(state.Files, new DmDirectoryFiles(_config.PersistenceSavesFolder));
+            // the map rotation (D381): every converted map's json and map files at tg's paths, for maps.txt's stations and Change Map
+            state.Files = new RotationMapFiles(state.Files, ResolveMapsFolder(_config.MapsFolder, MapName ?? "metastation"));
             // tg's round logs (world/SetupLogs names data/logs/DATE/round-N); TgConfigText turns tg's logging flags on with it
             if (_logsFolder != null)
                 state.Files = new DmMountedFiles(state.Files, "data/logs/", new RoundLogFiles(new DmDirectoryFiles(_logsFolder),
@@ -361,7 +365,10 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             // member keeps tg's "Unknown" (CrewStandIn.Name).
             MountTgStrings(state);
             // tg's config files a host edits, from the config folder, over the clone's: Dynamic's (syndicate A3, D316: dynamic.toml, read
-            // by SSdynamic's load_config) and the custom AI law board's laws (silicon_laws.txt, /datum/ai_laws/custom/New; tg's own by default)
+            // by SSdynamic's load_config), the custom AI law board's laws (silicon_laws.txt, /datum/ai_laws/custom/New; tg's own by default)
+            // the map rotation's stations (maps.txt, D381: read by loadmaplist) and the away missions a round can load
+            // (awaymissionconfig.txt, zlevel.dm's generateMapList; none enabled as tg ships it), the message of the day
+            // (motd.txt, LoadMOTD) and the word filter (word_filter.toml, LoadChatFilter)
             _tgConfigFiles ??= TgConfigFiles.Select(name => (name, ReadConfigText(name))).Where(f => f.Item2 != null).ToArray();
             foreach ((string name, string text) in _tgConfigFiles)
                 state.Files.WriteText("config/" + name, text);
@@ -462,7 +469,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     private (string Name, string Text)[] _tgConfigFiles;
     private const string ServerLastRoundendReportFile = "data/server_last_roundend_report.html"; // roundend.dm:397
 
-    private static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt" };
+    /// <summary>tg's config files a host edits that the server copies from its config folder into the world's (tools/build-server.sh ships them).</summary>
+    public static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt", "maps.txt", "awaymissionconfig.txt", "motd.txt", "word_filter.toml" };
 
     // M10x slice H (DV200): the port's changelog, CHANGELOG.md (found as the model catalog is), for tg's changelog window and its
     // unread notice (world/SetupLogs' changelog_hash)
@@ -542,7 +550,10 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + "EMERGENCY_SHUTTLE_AUTOCALL_THRESHOLD 0.2\nALLOW_VOTE_RESTART\n" // the owner (2026-11-08): tg's crew-death shuttle call at its suggested 20% (game_options.txt:480) and players' restart votes (config.txt:117)
             + "EMOJIS\n" // :emoji: words become tg's emoji pictures in OOC, dead chat and PDA messages, as tgstation ships it (game_options.txt:20)
             + "COMMENDATION_PERCENT_POLL 0.05\n" // gaps R5: the end-of-round commendations' poll, as tgstation ships it (game_options.txt:24)
+            + "PREFERENCE_MAP_VOTING\n" // a player who does not vote in the map vote gives it to his preferred map, as tgstation ships it (config.txt:369)
             + "ROUNDSTART_TRAITS\n" // the quirks picked on the Quirks page given at the round start and the late join, as tgstation ships it (game_options.txt:484)
+            + "ANNOUNCE_ADMIN_LOGOUT\n" // the admins are told when an admin logs out during the round, as tgstation ships it (config.txt:357)
+            + TgInterviewsText // the panic bunker's interview questionnaire, as tgstation ships it (config.txt:8 includes interviews.txt)
             + RoundstartRaces(config)
             + (config.StationTraits ? "" : "FORBID_STATION_TRAITS\n") // gaps R2: tg's station traits only when the config turns them on (game_options.txt:158)
             + (config.RealDate || config.RealtimeStart != 0d ? "ALLOW_HOLIDAYS\n" : "") // gaps R6 (D332): tg's holidays with the real date (config.txt:260)
@@ -555,6 +566,18 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + string.Concat(config.TgConfig.Select(line => line + "\n")) // the playtime tracking and the VPN check: tg's own entries of the same name
             + (config.RoundLogsEnabled ? TgLoggingText : "")
             + (config.PersistenceSavesFolder != null ? TgPictureLoggingText : "");
+
+    /// <summary>
+    /// tg's interview questionnaire for the players the panic bunker sends to an interview, its welcome message and questions as
+    /// tgstation ships them in config/interviews.txt (markdown-style links shown as links).
+    /// </summary>
+    public const string TgInterviewsText =
+        "INTERVIEW_WELCOME_MSG Welcome to our server. As you have not played here before, or played very little, we'll need you to answer a few questions below. After you submit your answers they will be reviewed and you may be asked further questions before being allowed to play. Please be patient as there may be others ahead of you.\n"
+        + "INTERVIEW_QUESTIONS Why have you joined the server today?\n"
+        + "INTERVIEW_QUESTIONS Have you played space-station 13 before? If so, on what servers?\n"
+        + "INTERVIEW_QUESTIONS Do you know anybody on the server today? If so, who?\n"
+        + "INTERVIEW_QUESTIONS Have you read and understood our [rules](https://tgstation13.org/wiki/Rules)?\n"
+        + "INTERVIEW_QUESTIONS Do you have any additional comments or questions?\n";
 
     /// <summary>
     /// tg's picture logging, as tgstation ships it (logging.txt:60, config.txt:86): a camera's photos are written to data/picture_logs/,
@@ -717,6 +740,9 @@ public sealed partial class ServerHost : IClientHost, IDisposable
 
         // 4. Replication: the tick's Delta once, then the joins of the tick.
         DeltaFrame frame = _replicator.BuildDelta(World.Tick);
+        if (frame.MapGrowth != null)
+            _out.WriteLine(string.Create(CultureInfo.InvariantCulture,
+                $"map grown to {MapView.Width(World)}x{MapView.Height(World)}x{MapView.Levels(World)} at tick {World.Tick}: {frame.MapGrowth.Length} bytes to each joined client"));
         _joins.Clear();
         foreach (Session s in _joinedThisTick)
             _joins.Add((s, _replicator.BuildJoin(World.Tick, PrivateInputsOf(s))));
@@ -734,6 +760,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
         }
         _joinedThisTick.Clear();
         _joins.Clear();
+        ProcessReconnects();
         ProcessCloses();
         foreach (int ordinal in _forget)
             _replicator.Forget(ordinal);

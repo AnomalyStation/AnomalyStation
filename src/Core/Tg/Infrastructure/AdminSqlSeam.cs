@@ -182,6 +182,20 @@ public interface IAdminSql
     /// <summary>The check after an alt is added (:78): whether an active server ban holds the ckey; null when the query fails.</summary>
     bool? IsServerBanned(string ckey);
 
+    // ---- sql_ban_system.dm's role bans and SSban_cache ----
+
+    /// <summary>
+    /// The ban cache's query: the active bans (not lifted, not expired) of the ckeys, each a ckey, a role and its <c>applies_to_admins</c>
+    /// (SSban_cache's batch, ban_cache.dm:41, and build_ban_cache's one-ckey form, sql_ban_system.dm:164); null when it fails.
+    /// </summary>
+    List<(string Ckey, string Role, bool AppliesToAdmins)> ActiveRoleBans(IReadOnlyList<string> ckeys);
+
+    /// <summary>
+    /// is_banned_from's query for a player without a client (sql_ban_system.dm:64): whether an active ban of the ckey holds one of the
+    /// roles; with <paramref name="mustApplyToAdmins"/> only a ban that applies to admins counts. Null when it fails.
+    /// </summary>
+    bool? IsBannedFrom(string ckey, IReadOnlyList<string> roles, bool mustApplyToAdmins);
+
     // ---- the ticket log (blackbox.dm:295) and its history (player_ticket_history.dm) ----
 
     /// <summary>LogAhelp's INSERT, stamped with the database's time.</summary>
@@ -333,6 +347,20 @@ public interface IAdminSql
 
     /// <summary>insert_entries's MassInsert into a progress score's table (_awards.dm:363); the rows are (ckey, progress_entry).</summary>
     bool SaveAchievementProgress(string table, IReadOnlyList<(string Ckey, string Entry)> rows);
+
+    // ---- tutorials.dm, _tutorial.dm, client_procs.dm ----
+
+    /// <summary>
+    /// The tutorials the players have finished (SStutorials' <c>SELECT ckey, tutorial_key FROM tutorial_completions WHERE ckey in (...)</c>,
+    /// tutorials.dm:58, and its one-ckey form, :89); null when it fails.
+    /// </summary>
+    List<(string Ckey, string Key)> TutorialCompletions(IReadOnlyList<string> ckeys);
+
+    /// <summary>log_completion_to_database's INSERT (_tutorial.dm:237); a row already there stays.</summary>
+    bool SaveTutorialCompletion(string ckey, string key);
+
+    /// <summary>The player's <c>firstseen</c> (set_client_age_from_db's query, client_procs.dm:747): tg's player_join_date; null for a key never seen.</summary>
+    string PlayerJoinDate(string ckey);
 }
 
 /// <summary>The world's admin SQL database (none by default).</summary>

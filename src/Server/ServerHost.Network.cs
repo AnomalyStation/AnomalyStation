@@ -257,6 +257,9 @@ public sealed partial class ServerHost
             case MessageId.UiActPart when channel == Channel.State:
                 ReceiveUiActPart(s, message);
                 return;
+            case MessageId.MinimapInput when channel == Channel.State:
+                ReceiveMinimapInput(s, message);
+                return;
             default:
                 // A second Hello, a server message, the version-1 InputFrame, or a right message on the wrong channel.
                 Strike(s, string.Create(CultureInfo.InvariantCulture, $"{id} is not a client command on the {channel} channel"));
@@ -551,7 +554,7 @@ public sealed partial class ServerHost
                 if (action.EffectiveTargetKind == TargetKind.None) return true;
                 if (action.EffectiveTargetKind != TargetKind.Turf) { why = "a named keybinding whose target is not a turf"; return false; }
                 return ValidTarget(TargetKind.Turf, action.Target, action.TurfX, action.TurfY, action.TurfZ, out why);
-            case ActionKind.ObjectRange: // version 112: the client's object distance
+            case ActionKind.ObjectRange: // version 117: the client's object distance
                 if (!ObjectRange.IsValid(action.ObjectChunks)) { why = "an object range out of range"; return false; }
                 if (action.EffectiveTargetKind != TargetKind.None) { why = "an object range with a target"; return false; }
                 return true;
@@ -762,6 +765,41 @@ public sealed partial class ServerHost
         }
     }
 
+    /// <summary>The waiting screen's line while a reconnected client joins again (BYOND's reconnect).</summary>
+    public const string ReconnectText = "Reconnecting...";
+
+    // DEVIATION(DV1366): BYOND's .reconnect, asked from inside the world during the tick (tg's approved interview). BYOND's client drops
+    // the connection and connects again; here the connection stays, as across a round restart (D306): the session leaves the world
+    // (client/Del, as a disconnect) and a fresh session of its key joins on the same connection in the next tick (client/New), the
+    // client showing the waiting screen meanwhile.
+    private void ProcessReconnects()
+    {
+        foreach (Session s in _sessions.ToArray())
+        {
+            if (!s.ReconnectAfterTick) continue;
+            s.ReconnectAfterTick = false;
+            if (_replay) continue; // a replay's commands come only from the log, which holds the Leave and the Join the live run queued here
+            if (s.State != SessionState.Joined || s.Connection == null || !s.Connection.IsConnected) continue;
+            _queue.DropSession(s.Ordinal);
+            _queue.Enqueue(new QueuedCommand(World.Tick + 1, s.Ordinal, QueuedCommand.LeaveSeq, CommandKind.Leave));
+            s.State = SessionState.Leaving;
+            s.TransportCounted = true; // the connection's bytes from the window's mark on are the new session's
+            var next = new Session(++_lastOrdinal, s.Key, s.Token, s.Connection)
+            {
+                State = SessionState.Joining,
+                Address = s.Address,
+                LastSeenBefore = s.LastSeenBefore,
+                WindowSentMark = s.WindowSentMark,
+                WindowReceivedMark = s.WindowReceivedMark,
+            };
+            AddSession(next);
+            _byConnection[s.Connection.Id] = next;
+            Send(next, Channel.Control, _codec.Encode(new ServerText(BetweenRounds.Type, ReconnectText)));
+            _queue.Enqueue(new QueuedCommand(World.Tick + 1, next.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, next.Key));
+            _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"reconnect #{s.Ordinal} {s.Key} -> #{next.Ordinal} at tick {World.Tick}"));
+        }
+    }
+
     // ---- sending ----
 
     private void SendDeltas(DeltaFrame frame)
@@ -810,6 +848,8 @@ public sealed partial class ServerHost
             // The session's private block (D40: its own motion state, the jitter buffer depth, its client.screen), built after
             // the tick outside the world, appended after the shared body.
             PrivateFrame own = _replicator.BuildPrivate(frame.Tick, PrivateInputsOf(s));
+            if (frame.MapGrowth is { Length: > 0 })
+                Send(s, Channel.State, frame.MapGrowth); // version 110: the world grew in the tick; the new cells go before the Delta that may name them
             int need = _codec.MaxDeltaHeaderBytes + frame.Body.Length + own.Bytes.Length;
             if (_deltaBuffer.Length < need) _deltaBuffer = new byte[Math.Max(need, _deltaBuffer.Length * 2)];
             int n = _codec.EncodeDelta(frame.Tick, s.LastAppliedInputSeq, _locomotion.OwnBody(World, s.OwnEntity), frame.Body.Span, own.Bytes.Span, _deltaBuffer);
@@ -823,8 +863,11 @@ public sealed partial class ServerHost
             SendRadioChannels(s);
             SendMinimap(s); // version 67
             SendMinimapMobs(s, frame.Tick); // version 68
+            SendMinimapBlips(s, frame.Tick); // version 112
+            SendMinimapDisplay(s); // version 113
             SendBuildPreview(s); // version 70
             SendGunSight(s); // version 92
+            SendPointerIcon(s); // version 111
             SendPhotoRequests(s); // version 99
             SendHotbar(s); // version 100 (DV693)
             SendStorages(s); // version 100 also (DV696)
@@ -1036,8 +1079,11 @@ public sealed partial class ServerHost
         SendActions(s); // version 100 also (DV698): the action buttons at the join, after the Snapshot that has their screen entries
         SendPlayerInfo(s); // version 105 (chat.md 7.3): tg sends it when the panel is ready (tgui_panel.dm:89); the join's Login recorded it
         s.MinimapLevels.Clear(); // version 67: a join's client has no minimap yet
+        s.MinimapBlipsSent = null; // version 112: nor its blips
+        s.MinimapDisplaySent = null; // version 113: nor tg's display
         s.BuildPreview = BuildPreviewMessage.None; // version 70: nor a build preview
         s.GunSight = GunSightMessage.None; // version 92: nor a gun sight
+        s.PointerIcon = PointerIconMessage.None; // version 111: nor a pointer icon
         s.WeatherKey = null; // version 84: nor the weather
         s.Sounds.Restart(); // version 13: the client's MapGrid cleared its sound path table; the join tick's sounds follow (SendSounds)
         _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"welcome #{s.Ordinal} {s.Key} mob #{s.OwnEntity} at tick {s.JoinedTick}"));

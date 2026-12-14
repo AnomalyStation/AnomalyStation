@@ -80,6 +80,16 @@ public partial class EntityLayer : Node3D
     public (Vector3 Position, ProneOrbit Body)? ProneOrbitAnchor { get; private set; }
 
     /// <summary>
+    /// DV1442 (<see cref="LookDown.NearFade"/>): the view the standing pictures near the camera are faded for: whether it is the first person,
+    /// its pitch (radians, up positive), its vertical field of view (degrees) and the eye's height over the feet (metres).
+    /// </summary>
+    public (bool FirstPerson, double Pitch, double FovDegrees, double EyeMetres) NearView { get; set; }
+
+    // this Update's camera on the floor (metres, Godot's x and z) and the way its view faces there (LookDown.Ahead); no camera: no fade
+    private bool _nearCamera;
+    private double _nearX, _nearZ, _nearAheadX, _nearAheadZ, _nearPlane;
+
+    /// <summary>
     /// shortcut: a mob farther than this from the mirror's own eye (tiles) keeps the main camera's facing in the mirror too (a long reach
     /// costs a second picture for every mob it covers, every frame; a mirror's own small room rarely has one this far in view anyway).
     /// </summary>
@@ -302,6 +312,9 @@ public partial class EntityLayer : Node3D
         return true;
     }
 
+    /// <summary>How far the picture of the entity <paramref name="id"/> is raised by its own pixel_z (metres, as last drawn: a stool's sitter), so the own eye rises with it.</summary>
+    public float SeatLiftOf(long id) => _entries.TryGetValue(id, out Entry e) ? e.SeatLift : 0f;
+
     /// <summary>Places every entity at <paramref name="renderTick"/>.</summary>
     public void Update(double renderTick, double nowSeconds, long ownId, bool hideOwn, bool showNames)
     {
@@ -322,7 +335,11 @@ public partial class EntityLayer : Node3D
             Vector3 eye = camera.GlobalPosition;
             viewerX = eye.X / TileSpace.TileSize + 0.5;
             viewerY = -eye.Z / TileSpace.TileSize + 0.5;
+            Vector3 right = camera.GlobalTransform.Basis.X;
+            (_nearAheadX, _nearAheadZ) = LookDown.Ahead(right.X, right.Z);
+            (_nearX, _nearZ, _nearPlane) = (eye.X, eye.Z, camera.Near);
         }
+        _nearCamera = hasViewer;
         using (Dev.FrameProbe.Scope("entities/AddPending"))
             AddPending(viewerX, viewerY);
         DropLanded();
@@ -477,16 +494,25 @@ public partial class EntityLayer : Node3D
                 _flatPictures.Add(e);
                 hasLoosePictures |= e.Billboard.SpriteDepth > 0f && !e.Ground.OnFloor;
             }
+            // D383: a thing the own sight hides on another level a map view's eye sees is drawn on the map views' layer alone
+            bool viewOnly = !e.Node.Visible && InMapView != null && InMapView(pose.X, pose.Y, (int)MathF.Round(pose.Z));
+            if (viewOnly || e.ViewOnly)
+            {
+                e.ViewOnly = viewOnly;
+                MapViewSight.Apply(e.Node, viewOnly); // every frame while drawn so: its picture's own code may add or restyle a part
+                if (viewOnly)
+                    e.Node.Visible = true;
+            }
             if (e.Label != null)
             {
-                bool label = showNames && !(own && hideOwn);
+                bool label = showNames && !(own && hideOwn) && !e.NearCamera; // DV1442: not over a picture faded at the camera
                 e.Label.Visible = label;
                 if (label)
                     e.Label.Text = LabelText(e.Entity, own);
             }
             // the own mob's tag is hidden, not left as it was: a body one was a ghost of kept the lying body's tag in its face once revived
             if (e.Entity.IsMob())
-                UpdateNameTag(e, !own && PlayerNames && !showNames);
+                UpdateNameTag(e, !own && PlayerNames && !showNames && !e.NearCamera); // DV1442: its tag stood over the eye, cut by the view's top
             if (!own && e.Entity.IsMob())
             {
                 if (_seenOthers.Add(e.Entity.Id))
@@ -501,6 +527,7 @@ public partial class EntityLayer : Node3D
         UpdateVisuals(nowSeconds, camera);
         if (hasLoosePictures)
             SettlePictures();
+        UpdateImageTexts();
         PublishSelfReflection(hasOwn && hideOwn ? ownEntry : null);
         PictureCount = pictures;
         if (!_placeholdersLogged && pictures > 0 && nowSeconds - _firstPictureAt > 4.0)
@@ -956,8 +983,13 @@ public partial class EntityLayer : Node3D
         if (e.Entity.Animation != null)
             FilterPlayback.TryEvaluate(tables, appearance, e.Entity.Animation,
                 FilterPlayback.SteppedTick(_renderTick, Anomaly.Core.Motion.MotionMath.TicksPerSecond, e.Entity.Id), Anomaly.Core.Motion.MotionMath.TicksPerSecond, out filterLooks);
+        int loadingBefore = Textures.Library.PendingMisses;
         if (!Textures.TryGet(tables, appearance, dir, seconds, out ComposedRaster raster, out GodotPicture picture, rootOpaque: e.IsVisual, filterLooks: filterLooks))
         {
+            // a new look whose icon sheet still loads in the background (IconLibrary.Background) keeps the picture drawn before until it is in,
+            // rather than nothing for those frames (a chameleon item scrambled by an EMP every second blinked out at each new look)
+            if (e.Billboard.Visible && Textures.Library.PendingMisses != loadingBefore)
+                return true;
             e.Billboard.Visible = false;
             // BYOND draws nothing for an icon state its icon lacks (with no default state): tg's trail particles blank themselves so after their
             // flick (effects_trail.dm:72). Such an entity has no placeholder either; only a missing icon file keeps it.
@@ -965,6 +997,19 @@ public partial class EntityLayer : Node3D
         }
         // DV46: a particle effect fades out near the own eye (NearEyeFade).
         e.EyeFade = hasViewer && NearEyeFade.Applies(e.Entity.TypePath) ? NearEyeFade.Alpha(pose.X - (float)viewerX, pose.Y - (float)viewerY) : 1f;
+        // DV1442: a standing picture at the camera fades out (LookDown.NearFade). Not what is seen on the floor (a decal, an item, a lying body:
+        // they face the eye from below), the own mob the first person leaves out (LookDown.ShowsOwnBody), a visual on its host, a point arrow
+        // or a particle (faded above).
+        bool onFloor = liesFlat || e.IsVisual || e.InModel || e.OnSlot || !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)
+            || lying && e.Entity.IsMob() && e.Mount == null;
+        double nearAhead = (position.X - _nearX) * _nearAheadX + (position.Z - _nearZ) * _nearAheadZ;
+        double nearSide = (position.X - _nearX) * -_nearAheadZ + (position.Z - _nearZ) * _nearAheadX;
+        bool nearApplies = _nearCamera && !onFloor && !(e.Entity.Id == _ownId && _hideOwn) && !NearEyeFade.Applies(e.Entity.TypePath)
+            && e.Entity.TypePath?.StartsWith(PointArrowType, StringComparison.Ordinal) != true;
+        e.NearFade = nearApplies ? LookDown.NearFade(nearAhead, nearSide, NearView.Pitch, NearView.FovDegrees, _nearPlane, NearView.EyeMetres, NearView.FirstPerson) : 1f;
+        // its name tag stands over the eye: not drawn while it is near, even looked down at (the own body has none either)
+        e.NearCamera = nearApplies && LookDown.IsNear(nearAhead, nearSide);
+        e.EyeFade *= e.NearFade;
         if (e.EyeFade <= 0f)
         {
             e.Billboard.Visible = false;
@@ -1038,6 +1083,7 @@ public partial class EntityLayer : Node3D
             || lying && !prone && e.Entity.IsMob() && !e.IsVisual && e.Mount == null; // DV890: a carried body stands in its carrier's plane
         e.DrawnDir = dir;
         e.Billboard.Visible = true;
+        SyncTexts(e, raster, !lying && !e.IsVisual && !e.Entity.IsMob() && !e.Billboard.OnTop);
         // The root appearance's own pixel_x and pixel_y are not in the picture (M3 R2): they are the ground offset of the node's picture, east = +x,
         // north = -z, 32 pixels a tile (the same reading as the planner's for a static prop), so a held or dropped thing with a small offset sits
         // where tg draws it and is moved once.
@@ -1086,6 +1132,13 @@ public partial class EntityLayer : Node3D
             e.RiderLift = lift * m;
             ground = new Vector3(east * m, e.RiderLift, -north * m);
             across = 0f;
+        }
+        // a standing mob's own pixel_z (a stool's sitter, chair.dm:336) is height: the picture's drop to the floor would take it away
+        e.SeatLift = 0f;
+        if (hasRoot && e.Mount == null && !e.IsVisual && !lying && e.Entity.IsMob() && root.PixelZ > 0)
+        {
+            e.SeatLift = RiderPose.SeatLiftPixels(root.PixelZ, e.Billboard.BottomTrim) * (TileSpace.TileSize / 32f) * scale;
+            ground.Y += e.SeatLift;
         }
         e.Billboard.ShiftAcross(across);
         if (prone)
@@ -1446,6 +1499,13 @@ public partial class EntityLayer : Node3D
             // Version 30 (DV75): a T-ray image (the replica numbers it below zero) of something that lies on the floor lies on its tile.
             if (v.Id < 0 && host == 0 && UpdateFlatImage(e, now))
                 continue;
+            // A private image on a thing the map renderer draws (the reconnaissance platform's hologram) stands where a public visual on it would
+            if (v.Id < 0 && VisualAnchor.OnMapDrawnHost(v.Id, host, v.IsOverride, _entries.ContainsKey(host)) && map != null && map.TryVisualAnchor(host, eye, out VisualPlacement onProp)
+                && _replica != null && _replica.TryGet(host, out ReplicaEntity prop))
+            {
+                e.Node.Visible = PlaceVisual(e, onProp, now, prop.State.X, prop.State.Y, prop.State.Z); // the image has no tile of its own: in sight where its thing is
+                continue;
+            }
             // M8 slice F (D185): a data HUD image on a mob (the replica numbers it below zero and names the mob as its host) is drawn over that
             // mob as a billboard, at the mob's scale and the image's own pixel offsets, where the mob is seen; on the own body only where it is
             // drawn (third person): tg's delusion and fake-shock images override the own picture, which had hidden the body with nothing in its place
@@ -1474,7 +1534,8 @@ public partial class EntityLayer : Node3D
                     float m = TileSpace.TileSize / 32f * spot.Scale;
                     // the image's own pixel_w and pixel_z are already in its picture (AppearanceCompositor gives the root its post offsets)
                     e.Billboard.ShiftAcross(right * m);
-                    e.Billboard.Position += new Vector3(0f, up * m, 0f);
+                    // (it drops its host's clear rows, its sitter's lift among them: it is raised with the host)
+                    e.Billboard.Position += new Vector3(0f, up * m + hostEntry.SeatLift, 0f);
                     // DEVIATION(DV659): an image tg lifts a whole tile over its mob (a robot customer's thought bubble, _venue.dm:93) would stand in
                     // the ceiling in 3D: it is lowered to stay under the level's ceiling, never below its own place in the mob's cell
                     float over = e.Billboard.ToGlobal(new Vector3(0f, (float)e.Billboard.Rect.Top, 0f)).Y - (TileSpace.WorldY(at.Z) + WorldScale.WallHeight - CeilingClearance);
@@ -1542,13 +1603,19 @@ public partial class EntityLayer : Node3D
             {
                 place = VisualAnchor.OnTurf(state.X, state.Y, state.Z, WorldScale.ItemScale, viewer);
             }
-            e.VisualScale = place.Scale;
-            e.VisualFlat = place.Surface == VisualSurface.WallFace;
-            e.Node.Position = new Vector3(place.Origin.X, place.Origin.Y, place.Origin.Z);
-            e.Node.Rotation = e.VisualFlat ? new Vector3(0f, place.Yaw, 0f) : Vector3.Zero;
-            var pose = new RenderPose(state.X, state.Y, state.Z, state.Dir, 0, 0);
-            e.Node.Visible = UpdateVisual(e, pose, e.Node.Position, now, false, 0, 0) && (InSight == null || InSight(state.X, state.Y, state.Z));
+            e.Node.Visible = PlaceVisual(e, place, now, state.X, state.Y, state.Z);
         }
+    }
+
+    // A visual at its placement (a billboard, or flat on a wall's face), drawn when it has a picture and its tile is in sight.
+    private bool PlaceVisual(Entry e, VisualPlacement place, double now, int x, int y, int z)
+    {
+        e.VisualScale = place.Scale;
+        e.VisualFlat = place.Surface == VisualSurface.WallFace;
+        e.Node.Position = new Vector3(place.Origin.X, place.Origin.Y, place.Origin.Z);
+        e.Node.Rotation = e.VisualFlat ? new Vector3(0f, place.Yaw, 0f) : Vector3.Zero;
+        var pose = new RenderPose(x, y, z, e.Entity.State.Dir, 0, 0);
+        return UpdateVisual(e, pose, e.Node.Position, now, false, 0, 0) && (InSight == null || InSight(x, y, z));
     }
 
     // Version 30 (DV75): tg's T-ray pulse (t_scanner.dm:50) shows a copy of each hidden cable, pipe and disposal pipe at alpha 128 at its tile (and the engineering goggles'
@@ -1568,6 +1635,7 @@ public partial class EntityLayer : Node3D
         }
         bool tRay = root.Alpha == TRayPulse.ImageAlpha;
         TRayShown |= tRay;
+        bool line = !tRay && IsNavigationLine(root); // DV1345: the Navigate path line shines
         if (e.Flat == null)
         {
             e.Flat = new MeshInstance3D { Name = "Flat", CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
@@ -1583,6 +1651,7 @@ public partial class EntityLayer : Node3D
             // D289: a T-ray copy shows through the wall over its tile (the cables and pipes under the walls), but not over the things in the hands
             e.Flat.MaterialOverride = tRay
                 ? Render.MesonLayer.SeeThrough(new Color(1f, 1f, 1f, root.Alpha / 255f), picture.Texture)
+                : line ? NavigationLineMaterial(picture.Texture)
                 : new StandardMaterial3D
                 {
                     AlbedoTexture = picture.Texture,
@@ -1595,6 +1664,8 @@ public partial class EntityLayer : Node3D
         }
         if (tRay)
             ((ShaderMaterial)e.Flat.MaterialOverride).SetShaderParameter("tint", new Color(1f, 1f, 1f, root.Alpha / 255f * TRayPulse.Opacity(now)));
+        else if (line && e.Flat.MaterialOverride is ShaderMaterial lineMaterial)
+            ShineNavigationLine(e.Entity.Id, lineMaterial, now);
         // The copy's own pixel offsets move it on its tile (east = +x, north = -z): the engineering goggles' pipe connection arrows sit on their pipe's layer (PIPING_LAYER_DOUBLE_SHIFT).
         float offset = TileSpace.TileSize / 32f;
         e.Node.Position = new Vector3(TileSpace.WorldX(s.X) + root.PixelX * offset, TileSpace.WorldY(s.Z) + lift + 0.03f, TileSpace.WorldZ(s.Y) - root.PixelY * offset);
@@ -2366,6 +2437,9 @@ public partial class EntityLayer : Node3D
             // through a water puff or a trail to what is behind it.
             if (NearEyeFade.Applies(e.Entity.TypePath))
                 continue;
+            // DV1442: a picture not drawn at the camera is not hit either (the crosshair would hit the body a ghost stands in)
+            if (e.NearFade <= 0f)
+                continue;
             // tg's short-lived visuals (the attack's flick visual, temp visuals, a shot's effects) are mouse-transparent too (ClickThrough); not for the map editor
             if (EffectsClickThrough && ClickThrough.IsType(e.Entity.TypePath))
                 continue;
@@ -2678,6 +2752,7 @@ public partial class EntityLayer : Node3D
             MobCount--;
         if (PropKinds.IsBedsheet(entity.TypePath))
             MapHost?.TakeSheet(entity.Id);
+        ReleaseTexts(entry);
         entry.Node.QueueFree();
     }
 
@@ -2711,6 +2786,12 @@ public partial class EntityLayer : Node3D
     /// sight is not drawn, as Space Station 14 hides what is outside the field of view. The own mob is always drawn.
     /// </summary>
     public Func<float, float, int, bool> InSight { get; set; }
+
+    /// <summary>
+    /// D383: whether a point the own sight hides is on another level within a map view's eye (Render/MapViewSight.cs): a thing there is drawn
+    /// for the map views' cameras alone. Null while no map view looks at another level.
+    /// </summary>
+    public Func<float, float, int, bool> InMapView { get; set; }
 
     /// <summary>DV374: the own mob sees the other mobs through the walls (its SEE_MOBS: <see cref="ObserverVision.SeesMobs"/>).</summary>
     public bool SeeMobs { get; set; }
@@ -2811,6 +2892,9 @@ public partial class EntityLayer : Node3D
     private sealed class Entry
     {
         public int ListIndex; // where it is in _list
+        public List<WorldTextQuad> Texts; // its maptext on its card (EntityLayer.Maptext.cs) and what they were made for
+        public TableRef TextLook;
+        public SpriteRect TextRect;
         /// <summary>Drawn on a resting slot (a closet's shelf): its own pixel offset is not used.</summary>
         public bool OnSlot;
         public GroundSprite Ground;
@@ -2825,9 +2909,11 @@ public partial class EntityLayer : Node3D
         public bool LiesOnTop; // lying on a bed's or a table's top (DV127): tg's lying pixel_y is not its ground offset
         public Entry Mount; // DV890: the mob it rides this frame (version 103), null for none
         public float RiderLift; // DV890: how far its picture is raised on its mount (metres), 0 for none
+        public float SeatLift; // how far a standing mob's picture is raised by its own pixel_z (metres; a stool's sitter), 0 for none
 
         public ReplicaEntity Entity;
         public Node3D Node;
+        public bool ViewOnly; // D383: drawn now for the map views alone (InMapView)
         public Node3D Placeholder;
         public Billboard Billboard;
         public ParticleGroup Particles; // DV687: the picture's BYOND particles
@@ -2917,7 +3003,9 @@ public partial class EntityLayer : Node3D
         public bool InTank; // an aquarium's first helper drawn in its tank's model: the picture of every helper in it (UpdateOccupant)
         public long AbsorbedBy; // the static thing whose model draws this visual as its overlay (MapRenderer.TryAbsorbVisual), else 0
         public bool VisualFlat; // on a wall decal's face, not turned to the viewer
-        public float EyeFade = 1f; // DV46: a particle effect's alpha near the own eye (NearEyeFade)
+        public float EyeFade = 1f; // DV46: a particle effect's alpha near the own eye (NearEyeFade); with DV1442's NearFade
+        public float NearFade = 1f; // DV1442: a standing picture's alpha at the camera (LookDown.NearFade)
+        public bool NearCamera; // DV1442: within LookDown.NearShownMetres of the camera: no name tag
         public bool ShiftKnown; // DV46: a particle of the own body is drawn from the drawn body (NearEyeFade.OwnShift), fixed when it appears
         public float ShiftX, ShiftY;
     }

@@ -1,5 +1,6 @@
 using Godot;
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Icons;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Hud;
@@ -8,7 +9,8 @@ namespace Anomaly.Client.Hud;
 /// D315: the minimap, tg's minimap picture of the own level (protocol 67, made once a round, so the map's later changes are not on it),
 /// north up and centred on the own mob, with an arrow of the view's heading; the departments' codes on their areas and the area's name
 /// under the cursor (tg's hover text); with the dev trackers (the dev menu's View tab) a dot per living mob of the level and its name under
-/// the cursor. In cursor mode the left button drags the map to look around (the view comes back to the mob once it moves, MinimapView),
+/// the cursor; tg's blips (protocol 112: the nuke, the disk, the operatives and the rest a minimap action of the own mob shows) in
+/// tg's map_blips sprites, a blip's name first under the cursor. In cursor mode the left button drags the map to look around (the view comes back to the mob once it moves, MinimapView),
 /// its edge moves the floating panel and the wheel zooms. Settings > HUD controls visibility and Settings > Sizes adjusts map and text sizes.
 /// </summary>
 public partial class MinimapPanel : Control
@@ -49,6 +51,11 @@ public partial class MinimapPanel : Control
     private Vector2? _hover;
     private int _textPercent;
     private MinimapMobsMessage _mobs; // the dev trackers, or null
+    private MinimapBlipsMessage _blips; // tg's blips the own mob is shown, or null
+    private readonly Dictionary<(string Icon, string State), ImageTexture> _blipSprites = new();
+
+    /// <summary>The icons tg's blips are drawn from (icons/ui_icons/minimap); without them no blip is drawn.</summary>
+    public IconLibrary Icons { get; set; }
 
     // Settings may reuse only the displayed deck. Keep tracker, hover, pan and feed access here.
     internal readonly record struct Preview(MinimapLayout Layout, Texture2D Texture, Vector2 Player, float Heading);
@@ -135,11 +142,13 @@ public partial class MinimapPanel : Control
             QueueRedraw();
         }
         var mob = new Vector2(x, y);
-        if (level.Layout == _shown.Layout && mobs == _mobs && mob.DistanceSquaredTo(_mob) < 1e-4f && Mathf.Abs(Mathf.AngleDifference(_heading, -yaw)) < 0.01f)
+        MinimapBlipsMessage blips = feed.MinimapBlips;
+        if (level.Layout == _shown.Layout && mobs == _mobs && blips == _blips && mob.DistanceSquaredTo(_mob) < 1e-4f
+            && Mathf.Abs(Mathf.AngleDifference(_heading, -yaw)) < 0.01f)
             return;
         if (level.Layout != _shown.Layout)
             _view.Reset();
-        (_shown, _mob, _heading, _mobs) = (level, mob, -yaw, mobs);
+        (_shown, _mob, _heading, _mobs, _blips) = (level, mob, -yaw, mobs, blips);
         QueueRedraw();
     }
 
@@ -204,6 +213,7 @@ public partial class MinimapPanel : Control
             Vector2 topLeft = ToPanel(map.MinX - 0.5f, map.MinY + map.Height - 0.5f);
             DrawTextureRect(_shown.Texture, new Rect2(topLeft, new Vector2(map.Width, map.Height) * ppt), false);
             DrawLabels(layout, ppt);
+            DrawBlips(map.Z, ppt);
             DrawMobs(map.Z, ppt);
             DrawArrow();
             DrawHover(layout, ppt);
@@ -237,6 +247,38 @@ public partial class MinimapPanel : Control
         if (!_labelWidths.TryGetValue((code, LabelFontSize, MenuStyle.Typeface), out float width))
             _labelWidths[(code, LabelFontSize, MenuStyle.Typeface)] = width = MenuStyle.BodyFont.GetStringSize(code, HorizontalAlignment.Left, -1, LabelFontSize).X;
         return width;
+    }
+
+    // tg's blips, each its sprite at tg's scale to the map (MINIMAP_PIXEL_MULTIPLIER: a tile is two of its pixels), never under one screen
+    // pixel per sprite pixel, centred on its tile, in the server's order (a tag's newest last, on top)
+    private void DrawBlips(int z, float ppt)
+    {
+        if (_blips == null || _blips.Z != z)
+            return;
+        float scale = Mathf.Max(1f, ppt / 2f);
+        var panel = new Rect2(Vector2.Zero, Size);
+        foreach (MinimapBlip blip in _blips.Blips)
+        {
+            if (BlipSprite(blip.Icon, blip.State) is not ImageTexture sprite)
+                continue;
+            Vector2 size = sprite.GetSize() * scale;
+            var rect = new Rect2(ToPanel(blip.X, blip.Y) - size / 2, size);
+            if (panel.Intersects(rect))
+                DrawTextureRect(sprite, rect, false);
+        }
+    }
+
+    private ImageTexture BlipSprite(string icon, string state)
+    {
+        if (_blipSprites.TryGetValue((icon, state), out ImageTexture sprite))
+            return sprite;
+        if (Icons == null || string.IsNullOrEmpty(icon))
+            return null;
+        sprite = Icons.TryGetIcon(icon, out IIcon loaded) && loaded is IconSheet sheet && sheet.TryGetState(state ?? "", out IIconState frames)
+            ? ImageTexture.CreateFromImage(Render.AppearanceTextures.ToImage(frames.Get(0, 0)))
+            : null;
+        _blipSprites[(icon, state)] = sprite;
+        return sprite;
     }
 
     // the dev trackers: a dot per living mob, a player's green
@@ -280,7 +322,8 @@ public partial class MinimapPanel : Control
             return;
         Vector2 tile = (at - Size / 2) / ppt;
         int x = Mathf.RoundToInt(_centre.X + tile.X), y = Mathf.RoundToInt(_centre.Y - tile.Y);
-        string name = (_mobs?.Z == layout.Map.Z ? MinimapLayout.MobAt(_mobs, x, y) : null) ?? layout.AreaNameAt(x, y); // tg's hover: a blip first
+        string name = (_blips?.Z == layout.Map.Z ? MinimapLayout.BlipAt(_blips, x, y) : null)
+            ?? (_mobs?.Z == layout.Map.Z ? MinimapLayout.MobAt(_mobs, x, y) : null) ?? layout.AreaNameAt(x, y); // tg's hover: a blip first
         if (string.IsNullOrEmpty(name))
             return;
         Font font = MenuStyle.BodyFont;

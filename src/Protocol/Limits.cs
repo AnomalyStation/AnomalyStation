@@ -657,6 +657,36 @@ public static class Limits
     /// <summary>Version 68: the most UTF-8 bytes of a mob's name in a <see cref="MinimapMobsMessage"/> (the server cuts a longer one).</summary>
     public const int MaxMinimapMobNameBytes = 128;
 
+    /// <summary>Version 112: the blips of a <see cref="MinimapBlipsMessage"/> (tg makes one per ladder and stair end, operative, turret, mech, bomb and disk).</summary>
+    public const int MaxMinimapBlips = 1024;
+
+    /// <summary>Version 112: the most UTF-8 bytes of a blip's icon file in a <see cref="MinimapBlipsMessage"/>.</summary>
+    public const int MaxMinimapBlipIconBytes = 256;
+
+    /// <summary>Version 112: the most UTF-8 bytes of a blip's icon state in a <see cref="MinimapBlipsMessage"/>.</summary>
+    public const int MaxMinimapBlipStateBytes = 128;
+
+    /// <summary>Version 112: the most UTF-8 bytes of a blip's name in a <see cref="MinimapBlipsMessage"/> (the server cuts a longer one).</summary>
+    public const int MaxMinimapBlipNameBytes = 128;
+
+    /// <summary>Version 113: tg's display pixels a tile (MINIMAP_PIXEL_MULTIPLIER): a <see cref="MinimapDisplayMessage"/>'s picture is its level's minimap at this scale.</summary>
+    public const int MinimapDisplayScale = 2;
+
+    /// <summary>Version 113: the most pixels of a side of a <see cref="MinimapDisplayMessage"/>'s picture (the map's side at <see cref="MinimapDisplayScale"/>), and of a pixel offset.</summary>
+    public const int MaxMinimapDisplaySide = MaxMapSize * MinimapDisplayScale;
+
+    /// <summary>Version 113: tg's toolbar buttons (the active tool of a <see cref="MinimapDisplayMessage"/> is 0 to this).</summary>
+    public const int MinimapDisplayTools = 7;
+
+    /// <summary>Version 113: the highest layer of a <see cref="MinimapDisplayMessage"/>'s blip (tg's are 12 and 15).</summary>
+    public const int MaxMinimapDisplayLayer = 255;
+
+    /// <summary>Version 113: the most UTF-8 bytes of a label's text in a <see cref="MinimapDisplayMessage"/> (tg's are at most 25 characters).</summary>
+    public const int MaxMinimapLabelBytes = 256;
+
+    /// <summary>Version 113: the drawing's colours in a <see cref="MinimapDisplayMessage"/> (tg's four).</summary>
+    public const int MaxMinimapDrawingColours = 255;
+
     /// <summary>Version 70: the most UTF-8 bytes of a <see cref="BuildPreviewMessage"/>'s icon file and of its icon state.</summary>
     public const int MaxBuildPreviewTextBytes = 256;
 
@@ -698,6 +728,12 @@ public static class Limits
 
     /// <summary>Version 84: the most UTF-8 bytes of a weather's overlay state or particle set name.</summary>
     public const int MaxWeatherStateBytes = 64;
+
+    /// <summary>Version 111: the longest icon path a <see cref="PointerIconMessage"/> carries, in UTF-8 bytes.</summary>
+    public const int MaxPointerIconPathBytes = 256;
+
+    /// <summary>Version 111: a <see cref="PointerIconMessage"/>: the id and the path with its length.</summary>
+    public const int MaxPointerIconBytes = 1 + 2 + MaxPointerIconPathBytes;
 
     /// <summary>Version 92: a <see cref="GunSightMessage"/>: the id, the gun flag, the cone and the hits.</summary>
     public const int MaxGunSightBytes = 1 + 1 + 4 + 1;
@@ -824,6 +860,9 @@ public static class Limits
     /// file's; past it the sender is flooding.
     /// </summary>
     public static readonly RateLimit FilePartDropRate = new(500, MaxPickedFileBytes / MaxFilePartBytes + 500);
+
+    /// <summary>Version 113: the minimap window's mouse messages (a drag sends one a frame while the pointer moves).</summary>
+    public static readonly RateLimit MinimapInputRate = new(120, 240);
 }
 
 /// <summary>A token bucket: <see cref="PerSecond"/> tokens refill per second of game time (20 ticks), at most <see cref="Burst"/> are kept.</summary>

@@ -51,10 +51,6 @@ public static partial class GlobalProcs
     // tg: code/modules/lobby_menu/lobby_menu.dm:4  #define LOBBY_TITLE_ASSET_NAME "lobby_title_screen.png" (file-local, #undef at :402)
     private const string LOBBY_TITLE_ASSET_NAME = "lobby_title_screen.png";
 
-    /// DEVIATION(DV44): the title screen the page shows, as the icon file the client draws (SStitle's default, title.dm:33: SStitle and
-    /// its config's title screens are not translated; the asset transport is the client's).
-    internal const string LobbyTitleIcon = "icons/runtime/default_title.dmi";
-
     // tg: code/modules/lobby_menu/lobby_menu.dm:7
     public static void register_lobby_title_asset()
     {
@@ -62,7 +58,8 @@ public static partial class GlobalProcs
             return;
         GLOB.lobby_title_asset_registered = TRUE;
         // UNTIL(SStitle.icon); SSassets.transport.register_asset(LOBBY_TITLE_ASSET_NAME, SStitle.icon): DEVIATION(DV44), the client
-        // has the title icon (LobbyTitleIcon)
+        // draws the title from its icon file (title_screen_path: tg's default title, or a config title's runtime image the clients
+        // are sent before the messages that name it)
     }
 }
 
@@ -106,8 +103,8 @@ public partial class datum_lobby_menu : datum
         Dm.append(ref GLOB.lobby_menus, this);
         update_visibility();
         // DEVIATION(DV44): an init opens the client's lobby window, so a client that logs back into its body (tg's skin keeps the map
-        // screen) gets none
-        if (client?.mob is mob_dead_new_player)
+        // screen) gets none, and neither does an interviewee (update_visibility keeps tg's map screen for him)
+        if (client?.mob is mob_dead_new_player && !Dm.truthy(client.interviewee))
             send_init();
     }
 
@@ -279,7 +276,7 @@ public partial class datum_lobby_menu : datum
         object game_phase = get_game_phase();
 
         window.send_message("init", Dm.list(
-            Dm.kv("titleImageUrl", LobbyTitleIcon), // DEVIATION(DV44): SSassets.transport.get_asset_url(LOBBY_TITLE_ASSET_NAME)
+            Dm.kv("titleImageUrl", title_screen_path()), // DEVIATION(DV44): SSassets.transport.get_asset_url(LOBBY_TITLE_ASSET_NAME)
             Dm.kv("gamePhase", game_phase),
             Dm.kv("isReady", player != null && Dm.eq(player.ready, PLAYER_READY_TO_PLAY) ? TRUE : FALSE),
             Dm.kv("canReady", Dm.eq(game_phase, "pregame") || Dm.eq(game_phase, "startup") ? TRUE : FALSE),

@@ -53,8 +53,9 @@ public partial class StatPanelWindow : PanelContainer
     /// sent with the rows); the toggle button goes on <paramref name="layer"/>.
     /// </summary>
     /// <param name="rowRight">the right edge of the top-left HUD row (the action buttons), which the toggle goes beside</param>
+    /// <param name="firstPlace">the window's place until the player moves it (HudFrame.StatPanelPlace: clear of the minimap)</param>
     public void Bind(ReplicaWorld replica, Action<string> command, Action<string, UiValue> act, Action<string> topic, CanvasLayer layer, PlayOptions options, Action saved,
-        Func<float> rowRight)
+        Func<float> rowRight, Rect2 firstPlace)
     {
         _rowRight = rowRight;
         _topic = topic;
@@ -78,7 +79,7 @@ public partial class StatPanelWindow : PanelContainer
         column.AddChild(scroll);
         column.AddChild(_chrome.Grip());
         layer.AddChild(this);
-        _chrome.Place(new Vector2(16, 120), new Vector2(340, 420));
+        _chrome.Place(firstPlace.Position, firstPlace.Size);
         _toggle = new Button { Text = "Stat Panel", FocusMode = FocusModeEnum.None, Visible = false, Position = new Vector2(96, 8), TooltipText = "tg's stat panel: the status, the verbs and the admin tabs" };
         _toggle.Pressed += Toggle;
         layer.AddChild(_toggle);
@@ -133,9 +134,11 @@ public partial class StatPanelWindow : PanelContainer
         bool split = data.Get("split_admin_tabs")?.Truthy == true;
         var tabs = new List<string> { StatusTab };
         tabs.AddRange(Items(data.Get("verbs")).Select(v => TabOf(Text(Item(v, 0)), split)).Where(c => c.Length > 0).Distinct().OrderBy(c => c, StringComparer.Ordinal));
-        if (Items(data.Get("mc")).Any())
+        // add_admin_tabs makes MC and Tickets permanent tabs; the MC rows come only while MC is the open tab
+        bool admin = data.Get("admin")?.Truthy == true;
+        if (admin || Items(data.Get("mc")).Any())
             tabs.Add(McTab);
-        if (data.Get("admin")?.Truthy == true || Items(data.Get("tickets")).Any())
+        if (admin || Items(data.Get("tickets")).Any())
             tabs.Add(TicketsTab);
         if (Items(data.Get("sdql2")).Any())
             tabs.Add(Sdql2Tab);
@@ -239,6 +242,7 @@ public partial class StatPanelWindow : PanelContainer
                 break;
             case TicketsTab: // draw_tickets: [text, link text, ahelp id, ref]
                 Rows(data.Get("tickets"), 2, data.Get("tickets_links"));
+                DrawInterviews(data);
                 break;
             case Sdql2Tab: // draw_sdql2: [text, link text, ref]
                 Rows(data.Get("sdql2"), 2, data.Get("sdql2_links"));
@@ -267,6 +271,27 @@ public partial class StatPanelWindow : PanelContainer
                     _content.AddChild(button);
                 }
                 break;
+        }
+    }
+
+    // draw_interviews: the "Interviews" header, the manager's link, the counts, then a link to each queued interview
+    private void DrawInterviews(UiValue data)
+    {
+        string manager = Text(Item(data.Get("interview_manager_links"), 0));
+        if (manager.Length == 0)
+            return; // no update_interviews yet
+        var header = new Label { Text = "Interviews" };
+        header.AddThemeFontSizeOverride("font_size", 17);
+        _content.AddChild(header);
+        _content.AddChild(Link("Open Interview Manager Panel", manager));
+        Rows(data.Get("interview_counts"), 2, null);
+        UiValue links = data.Get("interviews_links");
+        int i = 0;
+        foreach (UiValue part in Items(data.Get("interviews")))
+        {
+            string href = Text(Item(links, i++));
+            string status = Text(part.Get("status"));
+            _content.AddChild(href.Length > 0 ? Link(status, href) : new Label { Text = status });
         }
     }
 

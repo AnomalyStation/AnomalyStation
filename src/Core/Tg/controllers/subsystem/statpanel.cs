@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file. Each client's stat panel is its tgui window "statbrowser" (client/New); what this subsystem sends there goes
 // out as the window's messages (tgui_window send_message, DV44), which the replicator hands to the client's stat panel window.
-// DEVIATION(DV1310): the Status tab leaves out what has no source in the port: the next map (SSmap_vote is not ported), the
+// DEVIATION(DV1310): the Status tab leaves out what has no source in the port: the
 // time dilation line (SStime_track is not ported, as DV205's escape menu) and BYOND's map feedback and web map links. The MC
 // tab's byond-tracy lines are under MC_TAB_TRACY_INFO, not defined in a build.
 // The var block (name, wait 4, priority, runlevels, SS_NO_INIT, currentrun, global_data, mc_data, the waits, num_fires) is generated.
@@ -43,13 +43,16 @@ public partial class datum_controller_subsystem_statpanels : datum_controller_su
         if (!Dm.truthy(resumed))
         {
             num_fires++;
-            // var/datum/map_config/cached = SSmap_vote.next_map_config: DV1310
+            datum_map_config cached = SSmap_vote?.next_map_config; // PORT(harness): a test world may run without SSmap_vote
 
             datum_map_config current_map = SSmapping?.current_map;
             if (current_map == null)
                 global_data = Dm.list("Loading");
             else
                 global_data = Dm.list(Dm.text("Map: []", current_map.map_name)); // DV1310: the feedback link is not shown
+
+            if (cached != null)
+                global_data.Add(Dm.text("Next Map: []", cached.map_name));
 
             global_data.Add(
                 Dm.text("Round ID: []", Dm.truthy(GLOB.round_id) ? GLOB.round_id : "NULL"),
@@ -141,9 +144,37 @@ public partial class datum_controller_subsystem_statpanels : datum_controller_su
     {
         DmList ahelp_tickets = GLOB.ahelp_tickets.stat_entry() as DmList;
         target.stat_panel.send_message("update_tickets", ahelp_tickets);
-        // tg: :115-141  the interviews (GLOB.interviews: the open, queued and closed interviews, "update_interviews"): the panic
-        // bunker's interviews are not ported
-        Dm.Deferred("code/controllers/subsystem/statpanel.dm:115", "set_tickets_tab: the interviews' counts and queue (the panic bunker's interviews)");
+        datum_interview_manager m = GLOB.interviews;
+
+        // get open interview count
+        int dc = 0;
+        foreach (object ckey in Dm.each(m.open_interviews))
+        {
+            var current_interview = m.open_interviews[ckey] as datum_interview;
+            if (current_interview != null && current_interview.owner == null)
+                dc++;
+        }
+        string stat_string = Dm.text("([] online / [] disconnected)", m.open_interviews.len - dc, dc);
+
+        // Prepare each queued interview
+        DmList queued = Dm.list();
+        foreach (datum_interview queued_interview in Dm.each<datum_interview>(m.interview_queue))
+        {
+            Dm.append(ref queued, Dm.list(Dm.list(
+                Dm.kv("ref", REF(queued_interview)),
+                Dm.kv("status", Dm.text("\\[[]\\]: [][] \\[INT-[]\\]", queued_interview.pos_in_queue, queued_interview.owner_ckey,
+                    queued_interview.owner == null ? " (DC)" : "", queued_interview.id)))));
+        }
+
+        DmList data = Dm.list(
+            Dm.kv("status", Dm.list(
+                Dm.kv("Active:", Dm.text("[] []", m.open_interviews.len, stat_string)),
+                Dm.kv("Queued:", Dm.text("[]", m.interview_queue.len)),
+                Dm.kv("Closed:", Dm.text("[]", m.closed_interviews.len)))),
+            Dm.kv("interviews", queued));
+
+        // Push update
+        target.stat_panel.send_message("update_interviews", data);
     }
 
     // tg: code/controllers/subsystem/statpanel.dm:143

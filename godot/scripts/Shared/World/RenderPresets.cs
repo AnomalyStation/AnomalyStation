@@ -59,7 +59,7 @@ public sealed record RenderPreset
     /// <summary>The camera's far plane in metres (the draw distance: past it nothing is drawn, walls and floors neither), a whole number of 8-tile chunks.</summary>
     public float ViewDistance { get; init; } = 96f;
 
-    /// <summary>The object distance in chunks of 8 tiles: how far the server sends the rooms the view sees, the lights and the doors (protocol version 112).</summary>
+    /// <summary>The object distance in chunks of 8 tiles: how far the server sends the rooms the view sees, the lights and the doors (protocol version 117).</summary>
     public int ObjectChunks { get; init; } = 6;
 
     /// <summary>The volumetric fog that shows the beams of light (DV62): 0 off, 1 a coarse froxel grid, 2 a fine one. Off in every preset (the owner, 2026-10-24).</summary>

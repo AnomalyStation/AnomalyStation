@@ -9,8 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only /datum/minimap/proc/load_z translated, for MinimapSeam (D315): tg's cache of the made minimaps (GLOBAL_ALIST_EMPTY(minimaps),
-// get_minimap_for_z) is the server's cache of the seam's pictures, made outside the world's step (DEVIATION(DV266)).
+// load_z also runs for MinimapSeam (D315), on a datum it never registers, to make the client's minimap outside the world's step; the
+// world's own cache (GLOB.minimaps, get_minimap_for_z) serves tg's blips and displays; the seam reads the cropped cells, and the client draws
+// them at its own zoom (DEVIATION(DV266)), tg's display at the scaled picture's two pixels a tile.
 
 public partial class datum_minimap : datum
 {
@@ -79,8 +80,40 @@ public partial class datum_minimap : datum
         this.min_y = min_y;
 
         base_map.Crop(min_x, min_y, max_x, max_y);
-        // DEVIATION(DV266): no base_map.Scale(Width() * MINIMAP_PIXEL_MULTIPLIER, ...): the client draws the picture at its own zoom.
+        base_map.Scale(base_map.Width() * MINIMAP_PIXEL_MULTIPLIER, base_map.Height() * MINIMAP_PIXEL_MULTIPLIER);
 
         return TRUE;
     }
+}
+
+public static partial class GlobalProcs
+{
+    /// Gets the `/datum/minimap` for a Z-level - generating it if it hasn't been yet.
+    // tg: code/modules/minimap/minimap.dm:77
+    public static async DmTask<datum_minimap> get_minimap_for_z(object z = null)
+    {
+        // UNTIL(!generating_minimap) (__DEFINES/_helpers.dm), expanded inline (rules 11.1 (e))
+        while (TgState.Current.get_minimap_for_z__generating_minimap)
+            await stoplag();
+
+        if (GLOB.minimaps[z] is datum_minimap made)
+            return made;
+
+        datum_minimap dot = null;
+        TgState.Current.get_minimap_for_z__generating_minimap = true;
+        var minimap = Dm.@new<datum_minimap>();
+        if (Dm.truthy(minimap.load_z(z)))
+        {
+            GLOB.minimaps[z] = minimap;
+            dot = minimap;
+        }
+        TgState.Current.get_minimap_for_z__generating_minimap = false;
+        return dot;
+    }
+}
+
+// tg: code/modules/minimap/minimap.dm:78  var/static/generating_minimap (a proc-level static, rules 10.6)
+public sealed partial class TgState
+{
+    internal bool get_minimap_for_z__generating_minimap;
 }

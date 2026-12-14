@@ -1252,9 +1252,9 @@ public partial class datum_action_peephole_cancel : datum_action
     }
 }
 
-// tg: code/modules/minimap/minimap_action.dm:3
-[DmPath("/datum/action/minimap"), DmGeneratedOnly, DmInert]
-public partial class datum_action_minimap : datum_action
+// tg: code/modules/minimap/minimap_action.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/minimap")]
+public partial class datum_action_minimap
 {
     public mob tracked_owner; // tg: code/modules/minimap/minimap_action.dm:7
     public object fixed_z_level; // tg: code/modules/minimap/minimap_action.dm:9
@@ -1281,7 +1281,7 @@ public partial class datum_action_minimap : datum_action
 }
 
 // tg: code/modules/minimap/minimap_action.dm:130
-[DmPath("/datum/action/minimap/nuclear"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/minimap/nuclear"), DmGeneratedOnly]
 public partial class datum_action_minimap_nuclear : datum_action_minimap
 {
     // tg: code/modules/minimap/minimap_action.dm:130
@@ -1395,9 +1395,9 @@ public partial class datum_action_mirror_talk : datum_action
     }
 }
 
-// tg: code/modules/mob/living/basic/trader/trader_actions.dm:2
-[DmPath("/datum/action/setup_shop"), DmGeneratedOnly, DmInert]
-public partial class datum_action_setup_shop : datum_action
+// tg: code/modules/mob/living/basic/trader/trader_actions.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/setup_shop")]
+public partial class datum_action_setup_shop
 {
     public datum_weakref shop_spot_ref; // tg: code/modules/mob/living/basic/trader/trader_actions.dm:7
     public datum_weakref sign_ref; // tg: code/modules/mob/living/basic/trader/trader_actions.dm:9

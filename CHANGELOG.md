@@ -7,6 +7,54 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Ghosts get Auto Follow Debris while a meteor or rod flies; admin ghosts can toggle AI interaction with machines and drag ghosts into bodies.
+- Admins open asay with the admin say key (F3 in Classic TG) and use dead chat with :d; a station charter's custom name reaches them with a REJECT link.
+- Role bans in the server's database now hold, as in tg: OOC, custom emotes, jobs, antagonists and ghost roles; an admin who passes a ban is told on joining.
+- With the panic bunker's interviews on, new players answer tg's questionnaire; admins review it from the Tickets tab and let them in or deny them.
+- The Navigate key (and HUD button) lists the station's destinations and lays a shining path line to the one picked, as in tg.
+- Nuclear operatives see tg's blips on their minimap: the nuke, the disk, their team, their cyborgs, mechs and turrets, ladders and stairs.
+- Cyborgs, ghosts, aliens, guardians and basic mobs get tg's floor changer button; a basic mob's HUD gets its combat toggle and stamina display.
+- The tactical map implant's minimap button opens tg's minimap window: the map with its blips, floors, labels and the leader's pens.
+- The operatives' reconnaissance platform projects its hologram and pulsing light and opens the shared station map to those around it.
+- Ghosts get tg's scanner, vision and data HUD toggle boxes; a player slime sees its hunger and power, the soulscythe's spirit its blood.
+- New players get tg's switch hands and drop tutorials: a hint over the screen the first time they hit an item with an item.
+- Chat pictures of ID cards, wallets and trading cards show the whole thing, the card's job icon and colours included, as in tg.
+- The round-end report shows each uplink purchase's picture, the loot panel draws a mob's whole look, and a chalk outline is only an outline.
+- A line spoken in a language you don't know shows that language's icon in front of the text over the speaker's head.
+- A dropped ticket shows its number, a written signboard its text over it when you look at it, and a held fish tank its fish.
+- Someone on a stool or bar stool is drawn sitting raised on it, and the radial menu can grip a body you pull tighter.
+- The crosshair shows tg's pointer icons (a full-auto gun's, an ability's target); the lobby and round-start splash show the server's title screen.
+- A held analyzer plays its scan animation in the hand slot and in first person; a chameleon item's new look no longer blinks out under an EMP.
+- The gateway control console's window shows its destination: the tiles round the far gateway, seen from above, even on another level.
+- tgui windows: number fields drag up and down by their steps, loading icons spin, and outline and tg's own icons draw as in tg.
+- tgui windows take tg's fonts: the forbidden lore's cult font, the Spectre-Meter's Comic Sans, the Exodrone's monospace and its Nanotrasen logo.
+- Pet Day: the lobby button opens tg's pet designer, and you start the round holding your named pet in its carrier.
+- The message of the day shows in the lobby and with the MOTD verb, and tg's word filter (config/word_filter.toml) blocks filtered words in chat.
+- The Ignore and Unignore verbs hide a player's OOC, and the chat, runechat and typing indicator follow each player's own preferences.
+- Chat tabs can be added, renamed, reordered, muted and filtered (the cog), the chat log is kept between sessions and can be saved as HTML.
+- Chat lines show tg's hover tooltips (a voice's hint), and web addresses in OOC and similar messages are links that open in the browser.
+- The map vote: when the shuttle leaves, players vote for the next round's station in the vote window; tallies carry over between rounds.
+- Loadout: the Character Setup's Loadout page picks hats, glasses, pocket items and more to wear over your job's clothes; also height and PDA prefs.
+- Personalities: pick up to your limit on the Character Setup's Personality page; they change how your character's mood reacts in the round.
+- Away missions: the gateway reaches the eight away missions (the museum, the beach, the academy and more), loaded by an admin or at round start.
+
+### Fixed
+
+- The tutorials' "Remind me later" button is dark with one line of text; the hint picture starts under the crosshair and fades out.
+- A body or thing on your own tile, like the body a ghost leaves, no longer fills the view; it shows when you look down, as your own body does.
+- The roulette table's window stacks its bet buttons as in tg and fits without a horizontal scrollbar.
+- A ghost in the first-person view no longer sees its own sprite filling the screen.
+- The stat panel opens under the minimap instead of covering it.
+- The Orion Trail's journey lists its crew one under another, wraps the location's text and shows its Continue button, as in tg.
+- Window buttons that tg puts on the right or in the middle, such as a panel's close cross or its Done button, now sit there.
+- The dev console's teleport no longer reports a jump to a secret level, such as the museum, that only an admin may make: it says why.
+- An away mission an admin loads mid-round no longer disconnects everyone: the joined players get the new level and keep playing.
+- The round-end report's purchase pictures are full size, and the loot panel is tall enough to show all of its rows.
+- Speech over a speaker's head shows again: its text was drawn far below the screen.
+- The reconnaissance platform's hologram shows over the table: its startup and closing played unseen, and its idle projection was a few red specks.
+
 ## [1.27.0-pre-alpha] - 2026-12-13
 
 ### Added

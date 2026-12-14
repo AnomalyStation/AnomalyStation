@@ -11,11 +11,12 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10 slice F, D267): GLOB.preferences_datums, New, the job preference level, safe_transfer_prefs_to, apply_prefs_to,
 // should_be_random_hardcore, the quirk balance and validate_quirks, get_default_randomization, and the tgui menu's data and acts for the translated preferences (the
-// character's name, gender and age, D267; the looks and set_color_preference's colour picker, M10x slice D3). safe_read_pref and get_chat_toggles keep DV161: the player preferences (the toggles,
-// the chat settings) are not translated, so they read their defaults. M10x slice E: the character preview (char_preview,
-// create_character_preview_view, rotate, and the loadout's rotate_dummy, DV210) and the randomization middleware's data and acts.
+// character's name, gender and age, D267; the looks and set_color_preference's colour picker, M10x slice D3). safe_read_pref and get_chat_toggles read the player's own
+// preferences (the toggles, the chat settings). M10x slice E: the character preview (char_preview,
+// create_character_preview_view, rotate, DV210) and the randomization middleware's data and acts. The loadout's middleware is a datum
+// of its own (loadout/loadout_menu.cs), held in `middleware` and called where tg loops over it.
 // The default keybindings (key_bindings from GLOB.default_hotkeys, get_key_bindings_by_key). The quirks middleware
-// (middleware/quirks.cs) is called where tg loops over its middleware. Not translated: the keybindings middleware (the port's
+// (middleware/quirks.cs) and the personalities' (middleware/personality.cs) are called where tg loops over its middleware. Not translated: the keybindings middleware (the port's
 // client binds the keys on its Controls page) and BYOND membership.
 
 public partial class datum_controller_global_vars
@@ -93,9 +94,11 @@ public partial class datum_preferences : datum
         client parent = parent_or_mock as client;
         this.parent = parent;
 
-        // for (var/middleware_type in subtypesof(/datum/preference_middleware)) middleware += new middleware_type(src): the tgui menu's
-        // middleware (antags, jobs, keybindings, names, quirks, random, species, tts, loadout) is not made: the translated ones are the
-        // preferences' own procs (middleware/*.cs)
+        // for (var/middleware_type in subtypesof(/datum/preference_middleware)) middleware += new middleware_type(src): of the tgui menu's
+        // middleware the loadout's is made (loadout/loadout_menu.cs: its items are handed it as their manager); the others (antags, jobs,
+        // names, quirks, personality, random, species, tts) are translated as the preferences' own procs (middleware/*.cs), and the
+        // keybindings' is not translated (the port's client binds the keys on its Controls page)
+        middleware.Add(await Dm.new_async<datum_preference_middleware_loadout>(this));
 
         if (IS_CLIENT_OR_MOCK(parent_or_mock))
         {
@@ -138,6 +141,15 @@ public partial class datum_preferences : datum
         if (!Dm.truthy(loaded_preferences_successfully))
             save_preferences();
         save_character(); //let's save this new random character so it doesn't keep generating new ones.
+    }
+
+    // tg: code/modules/client/preferences.dm:101
+    public override object Destroy(float? force = null)
+    {
+        QDEL_NULL(ref character_preview_view);
+        QDEL_LIST(middleware);
+        value_cache = null;
+        return base.Destroy(force);
     }
 
     // tg: code/modules/client/preferences.dm:148
@@ -206,8 +218,9 @@ public partial class datum_preferences : datum
         data["name_to_use"] = names_get_name_to_use();
         data.Add(jobs_get_ui_data(user));
         data.Add(quirks_get_ui_data(user)); // middleware/quirks.cs
-        // DEVIATION(DV210): the loadout middleware's get_ui_data (loadout_menu.dm:94), its preview's Job Clothes checkbox
-        data["job_clothes"] = character_preview_view?.show_job_clothes;
+        data.Add(personality_get_ui_data(user)); // middleware/personality.cs
+        foreach (datum_preference_middleware preference_middleware in Dm.each<datum_preference_middleware>(middleware))
+            data.Add(preference_middleware.get_ui_data(user)); // the loadout's
 
         return data;
     }
@@ -238,6 +251,13 @@ public partial class datum_preferences : datum
         constant_data["names"] = names_get_constant_data();
         constant_data["random"] = random_get_constant_data();
         constant_data["quirks"] = quirks_get_constant_data();
+        constant_data["personality"] = personality_get_constant_data();
+        foreach (datum_preference_middleware preference_middleware in Dm.each<datum_preference_middleware>(middleware))
+        {
+            DmList middleware_data = preference_middleware.get_constant_data(); // the loadout's
+            if (middleware_data != null)
+                constant_data[preference_middleware.key] = middleware_data;
+        }
         data["constant_data"] = constant_data;
 
         // the middleware's get_ui_static_data (preferences.dm:209): the jobs' and the antagonists' (syndicate A3)
@@ -246,6 +266,9 @@ public partial class datum_preferences : datum
             data.Add(jobs_static);
         data.Add(antags_get_ui_static_data(user));
         data.Add(quirks_get_ui_static_data(user));
+        data.Add(personality_get_ui_static_data(user));
+        foreach (datum_preference_middleware preference_middleware in Dm.each<datum_preference_middleware>(middleware))
+            data.Add(preference_middleware.get_ui_static_data(user)); // the loadout's
         // DEVIATION(DV44): the antagonists middleware's get_ui_assets, its spritesheet's pictures (middleware/antags.cs)
         data["antagonist_icons"] = await antagonist_preview_icons();
         // DEVIATION(DV44): the species middleware's get_ui_assets, its spritesheet's pictures (gaps SP1, middleware/species.cs)
@@ -282,24 +305,6 @@ public partial class datum_preferences : datum
         if (Dm.eq(action, "rotate"))
         {
             await character_preview_view.setDir(turn(character_preview_view.dir, -90));
-            return TRUE;
-        }
-        // DEVIATION(DV210): the loadout middleware's rotate_dummy (loadout_menu.dm:42 action_rotate_model_dir; the loadout is not
-        // translated) turns the preview both ways; the Character page's arrows under the preview send it (D284)
-        if (Dm.eq(action, "rotate_dummy"))
-        {
-            object sw__1 = @params["dir"];
-            if (Dm.eq(sw__1, "left"))
-                await character_preview_view.setDir(turn(character_preview_view.dir, -90));
-            else if (Dm.eq(sw__1, "right"))
-                await character_preview_view.setDir(turn(character_preview_view.dir, 90));
-            return TRUE;
-        }
-        // DEVIATION(DV210): and its toggle_job_clothes (loadout_menu.dm:36 action_toggle_job_outfit)
-        if (Dm.eq(action, "toggle_job_clothes"))
-        {
-            character_preview_view.show_job_clothes = Dm.truthy(character_preview_view.show_job_clothes) ? FALSE : TRUE;
-            await character_preview_view.update_body();
             return TRUE;
         }
         if (Dm.eq(action, "set_preference"))
@@ -385,6 +390,19 @@ public partial class datum_preferences : datum
             return await quirks_give_quirk(@params, ui?.user);
         if (Dm.eq(action, "remove_quirk"))
             return await quirks_remove_quirk(@params, ui?.user);
+        if (Dm.eq(action, "handle_personality")) // the personalities' (middleware/personality.cs)
+            return personality_handle_personality(@params, ui?.user);
+        if (Dm.eq(action, "clear_personalities"))
+            return personality_clear_personalities(@params, ui?.user);
+
+        foreach (datum_preference_middleware preference_middleware in Dm.each<datum_preference_middleware>(middleware))
+        {
+            // the loadout's (loadout/loadout_menu.cs; DV210: its rotate_dummy and toggle_job_clothes turn and dress the Character page's
+            // preview too)
+            object delegation = preference_middleware.action_delegations[action];
+            if (delegation != null)
+                return await Dm.Call(preference_middleware, Dm.str(delegation), @params, ui?.user);
+        }
 
         if (Dm.eq(action, "randomize_character"))
             return await random_randomize_character();
@@ -718,17 +736,16 @@ public static partial class GlobalProcs
     {
         if (prefs_holder == null)
             return FALSE;
-        // DEVIATION(DV161): the preferences are not translated (client.prefs is null), so a preference reads its default value, which a
-        // new player's savefile holds (tg: create_default_value): a toggle's default_value, max_chat_length's CHAT_MESSAGE_MAX_LENGTH,
-        // and any other game preference's create_default_value (a volume's maximum, silicons SI4).
-        if (Dm.ispath(pref_to_read, typeof(datum_preference_toggle)))
+        if (prefs_holder.prefs == null)
+        {
+            stack_trace(Dm.text("[] ([]) had null prefs, which shouldn't be possible!", prefs_holder.mob, prefs_holder.ckey), "code/modules/client/preferences.dm", 480);
+            return FALSE;
+        }
+
+        // DEVIATION(DV161): a preference type the port keeps inert has no entry, so it reads as its default: a toggle's default_value
+        if (GLOB.preference_entries[pref_to_read] == null && Dm.ispath(pref_to_read, typeof(datum_preference_toggle)))
             return Dm.initial(pref_to_read, (datum_preference_toggle p) => p.default_value);
-        if (pref_to_read == typeof(datum_preference_numeric_max_chat_length))
-            return CHAT_MESSAGE_MAX_LENGTH;
-        // read_preference's CRASH on a type with no entry (preferences/_preference.dm:270)
-        if (GLOB.preference_entries[pref_to_read] is not datum_preference preference_entry)
-            throw Dm.CRASH($"Preference type `{Dm.str(pref_to_read)}` is invalid!", "code/modules/client/preferences/_preference.dm", 270);
-        return preference_entry.create_default_value();
+        return prefs_holder.prefs.read_preference(pref_to_read);
     }
 
     /**
@@ -755,8 +772,14 @@ public static partial class GlobalProcs
         if (target == null)
             return NONE;
 
-        // DEVIATION(DV161): the preferences are not translated: a new player's chat toggles, TOGGLES_DEFAULT_CHAT
-        return TOGGLES_DEFAULT_CHAT;
+        datum_preferences preferences = ((client)target).prefs;
+        if (preferences == null)
+        {
+            stack_trace(Dm.text("[] preference datum was null", key_name(target)), "code/modules/client/preferences.dm", 508);
+            return NONE;
+        }
+
+        return preferences.chat_toggles;
     }
 }
 

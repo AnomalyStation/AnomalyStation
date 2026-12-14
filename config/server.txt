@@ -189,6 +189,14 @@ BUG_REPORTS data/bug_reports
 ## player panel, the Check Players Playtime verb and a card's playtime report. Off by default, as in tg.
 #USE_EXP_TRACKING
 
+## tg's panic bunker, on from the server's start (admins also toggle it in the round with Toggle Panic Bunker): with
+## PANIC_BUNKER_INTERVIEW, a new player with fewer living minutes than PANIC_BUNKER_LIVING (needs USE_EXP_TRACKING to count them; without
+## it every new player has none) answers tg's interview questionnaire and waits for an admin to approve it before he can play. Off by
+## default, as in tg.
+#PANIC_BUNKER
+#PANIC_BUNKER_LIVING 60
+#PANIC_BUNKER_INTERVIEW
+
 ## tg's VPN check (ipintel): each connecting address is looked up at the service named by IPINTEL_BASE (the contact address in
 ## IPINTEL_EMAIL goes with the request, so use a real one; tg's example address is refused) and the answer is cached in the server's
 ## database. Off until IPINTEL_EMAIL is set. IPINTEL_RATING_BAD is the probability (0 to 1) from which an address counts as bad; the
@@ -205,6 +213,15 @@ BUG_REPORTS data/bug_reports
 #IPINTEL_RATE_MINUTE 15
 #IPINTEL_CACHE_LENGTH 7
 #IPINTEL_EXEMPT_PLAYTIME_LIVING 5
+
+## tg's away missions: ROUNDSTART_AWAY loads one of the maps config/awaymissionconfig.txt enables at the round start (tg ships that file
+## with every map commented out, so none loads until you enable some), behind the station's gateway. GATEWAY_DELAY is how long the
+## gateway waits before it can reach it (deciseconds, tg's default 18000, half an hour; the beach and the museum wait 5 and 12 minutes).
+## CONFIG_GATEWAY_CHANCE is tg's chance (0 to 100) to pick from the config folder's away_missions/ folder instead, which this server does
+## not mount. Without ROUNDSTART_AWAY an admin still loads any enabled map with Load Away Mission.
+#ROUNDSTART_AWAY
+#GATEWAY_DELAY 18000
+#CONFIG_GATEWAY_CHANCE 0
 
 ## D335: the launcher. The name, the text and the mode its server list shows (with the map the server has loaded), and the status
 ## answer the list is made from: GET /status over TCP on the game's port number (open that TCP port too).

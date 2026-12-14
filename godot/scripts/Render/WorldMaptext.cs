@@ -40,8 +40,13 @@ public sealed partial class WorldMaptext : Node
     /// <summary>The pages alive (in use or idle).</summary>
     public int PageCount => _pages.Count;
 
-    /// <summary>The quads of <paramref name="items"/> that can show, each with its page; the caller places each quad's node and frees it with <see cref="Release"/>.</summary>
-    public List<WorldTextQuad> Make(MaptextItem[] items, bool billboard)
+    /// <summary>
+    /// The quads of <paramref name="items"/> that can show, each with its page; the caller places each quad's node and frees it with <see cref="Release"/>.
+    /// <paramref name="card"/>: drawn on a moving thing's picture card (<see cref="Billboard.AddText"/>), which turns them with it.
+    /// <paramref name="ceiling"/>: a private image's text over a standing thing, cut to its lines' rows and kept under this height (icon pixels up
+    /// from the floor, <see cref="WorldMaptextPlacement.FitUnderCeiling"/>).
+    /// </summary>
+    public List<WorldTextQuad> Make(MaptextItem[] items, bool billboard, bool card = false, float? ceiling = null)
     {
         var made = new List<WorldTextQuad>();
         foreach (MaptextItem item in items)
@@ -51,6 +56,8 @@ public sealed partial class WorldMaptext : Node
                 continue; // a mask that is not there yet (or clear): BYOND would show nothing of it
             if (!WorldMaptextPlacement.TryRegion(item, mask, out WorldTextRegion region))
                 continue;
+            if (ceiling is float under && MaptextClip.Rows(item.Text, Anomaly.Client.Hud.Maptext.MaptextRenderer.Shared.Fonts, region.BoxWidth, region.BoxHeight) is { } rows)
+                region = WorldMaptextPlacement.FitUnderCeiling(region, rows.Top, rows.Bottom, under);
             var key = (item.Text, region.BoxWidth, region.BoxHeight);
             _shader ??= GD.Load<Shader>("res://shaders/world_maptext.gdshader");
             var material = new ShaderMaterial { Shader = _shader };
@@ -58,6 +65,7 @@ public sealed partial class WorldMaptext : Node
             material.SetShaderParameter("region", new Vector4(region.BoxLeft, region.BoxTop, region.Width, region.Height));
             material.SetShaderParameter("box", new Vector2(region.BoxWidth, region.BoxHeight));
             material.SetShaderParameter("billboard", billboard);
+            material.SetShaderParameter("card", card);
             var quad = new QuadMesh();
             var node = new MeshInstance3D { Mesh = quad, MaterialOverride = material, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
             made.Add(new WorldTextQuad(node, quad, material, item, region, key));

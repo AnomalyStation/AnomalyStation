@@ -44,6 +44,32 @@ public partial class GameScene : Node3D
     private int _hideAbove; // the own level in the third person: the levels above it are not drawn (0: all are)
     private Func<float, float, int, bool> _inView; // the entities' sight (the own stack, _hideAbove, the third person's field of view), made once
     private int _viewLevel; // the own mob's level, 0 without one
+
+    // D383: the eyes of the open map views on another level than the own stack (Render/MapViewSight.cs), drawn for the map views alone;
+    // rebuilt when the views' eyes or the own level change. Empty with no own level (the free camera and the map editor draw every level).
+    private IReadOnlyList<MapViewSight.Eye> _otherEyes = Array.Empty<MapViewSight.Eye>();
+    private int _otherEyesKey, _otherEyesVersion = -1, _otherEyesLevel = -1;
+    private Func<float, float, int, bool> _inOtherEye;
+
+    private void UpdateOtherEyes(int level)
+    {
+        if (MapViewSight.Version == _otherEyesVersion && level == _otherEyesLevel)
+            return;
+        _otherEyesVersion = MapViewSight.Version;
+        _otherEyesLevel = level;
+        ReplicaWorld replica = _feed?.Replica;
+        var others = new List<MapViewSight.Eye>();
+        if (level != 0 && replica != null)
+            foreach (MapViewSight.Eye eye in MapViewSight.Eyes)
+                if (!replica.SameStack(eye.Z, level))
+                    others.Add(eye);
+        if (others.Count == 0 && _otherEyes.Count == 0)
+            return;
+        _otherEyes = others.Count == 0 ? Array.Empty<MapViewSight.Eye>() : others;
+        _otherEyesKey++;
+        GD.Print(others.Count == 0 ? "[anomaly] map views: none on another level"
+            : $"[anomaly] map views on another level: {string.Join("; ", others.Select(e => $"{e.X},{e.Y},{e.Z} reach {e.Reach}"))}");
+    }
     private readonly FovMask _fov = new();
     private FovShadow _fovShadow;
     private CameraStatic _cameraStatic;
@@ -238,6 +264,8 @@ public partial class GameScene : Node3D
     private Render.MirrorPass _mirrors; // the live mirror's reflection
     private DevConsolePanel _console;
     private MinimapPanel _minimap;
+    private MinimapWindow _minimapWindow; // version 113 (D430): tg's minimap display
+    private HudRect _minimapFirstPlace;
     private Label _cameraHint;
     private Tween _cameraHintTween;
     private OptionsPanel _optionsPanel;
@@ -290,6 +318,7 @@ public partial class GameScene : Node3D
     {
         App app = App.Instance;
         _feed = app.Feed;
+        app.ScreenshotWhere = () => WhereLine(CultureInfo.InvariantCulture);
 #if ANOMALY_EDITOR
         Anomaly.Client.Editor.PreviewTint.Clear(); // (the map editor's preview is its scene's: a round played from it starts with none)
 #endif
@@ -369,6 +398,10 @@ public partial class GameScene : Node3D
         Starfield.AddFlare(this);
         AddChild(_buildGhost = new BuildGhost { Name = "BuildGhost" }); // D320: the held tool's next build on the aimed tile
         _ghostIcons = textures.Library;
+        if (_minimap != null)
+            _minimap.Icons = textures.Library; // tg's minimap blips
+        if (_minimapWindow != null)
+            _minimapWindow.Icons = textures.Library; // tg's minimap display
         AddChild(_shuttleFx = new ShuttleFx { Name = "ShuttleFx", OwnZ = () => _session?.Prediction is { } own ? own.RenderPosition().Item3 : 0 });
         _feed.Spawned += _shuttleFx.OnSpawned;
         Quality.Environment = GetNode<WorldEnvironment>("WorldEnvironment").Environment; // the preset sets its fog (DV62)
@@ -526,11 +559,18 @@ public partial class GameScene : Node3D
         ui.AddChild(_minimap);
         var minimapChrome = new WindowChrome(_minimap, "minimap", _options, SaveOptions);
         _minimap.Bind(_options, minimapChrome, SaveOptions);
+        _minimap.Icons = _ghostIcons; // tg's minimap blips (null until the icons are loaded, which set it then)
         // under the HUD's top left button (a HUD tile from the top, which grows with the screen and the HUD scale) until the player drags it;
         // its place keeps its share of the screen, the panel sizes and scales itself
         Vector2 screen = GetViewport().GetVisibleRect().Size;
         float tile = _options.HudMetricsAt(screen.X, screen.Y).Tile;
         minimapChrome.Place(new Vector2(0.25f, 1.4f) * tile, Vector2.One * MinimapPanel.Side);
+        // the size the panel gives itself there (MinimapPanel.Follow), for the stat panel's first place under it
+        float minimapSide = MinimapPanel.Side * _options.MinimapSizePercent / 100f * screen.Y / 1080f;
+        _minimapFirstPlace = new HudRect(0.25f * tile, 1.4f * tile, minimapSide, minimapSide);
+        _minimapWindow = new MinimapWindow();
+        _minimapWindow.Bind(ui, _options, SaveOptions);
+        _minimapWindow.Icons = _ghostIcons; // tg's sprites (null until the icons are loaded, which set it then)
         _console = new DevConsolePanel();
         ui.AddChild(_console);
         _console.Bind(_consoleModel, () => _options.Bindings, new WindowChrome(_console, "dev_console", _options, SaveOptions));
@@ -638,7 +678,10 @@ public partial class GameScene : Node3D
     }
 
     /// <summary>D282: a panel over the game holds the keys and the pointer (the menu, the options, the dev console).</summary>
-    private bool PanelsOpen => _escMenu.IsOpen || _optionsPanel.IsOpen || _console.IsOpen || GuidebookOpen;
+    private OpenPanels Panels => (_escMenu.IsOpen ? OpenPanels.EscMenu : 0) | (_optionsPanel.IsOpen ? OpenPanels.Options : 0) | (_console.IsOpen ? OpenPanels.Console : 0)
+        | (GuidebookOpen ? OpenPanels.Guidebook : 0) | (_minimapWindow?.Visible == true ? OpenPanels.MinimapWindow : 0);
+    private bool PanelsOpen => PanelGate.HoldsKeys(Panels); // a panel that takes the keys (and the pointer)
+    private bool PointerPanelsOpen => PanelGate.HoldsPointer(Panels); // also tg's minimap display, drawn on with the pointer while the player walks
 
     private bool GuidebookOpen => _guidebook?.IsOpen == true;
 
@@ -648,7 +691,7 @@ public partial class GameScene : Node3D
         if (App.Instance.Args.Automated || DisplayServer.GetName() == "headless" || !GetWindow().HasFocus())
             return;
         // the map editor: the pointer is free but while the right mouse button turns the view
-        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PanelsOpen || DevMenuHasMouse || _things.IsOpen || _heldList)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PointerPanelsOpen || DevMenuHasMouse || _things.IsOpen || _heldList)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
         if (Input.MouseMode != want)
             Input.MouseMode = want;
     }
@@ -672,6 +715,7 @@ public partial class GameScene : Node3D
         App.Instance.VersionTagInset = Vector2.Zero;
         App.Instance.VersionTagOptionOn = true; // the other screens always name the build
         App.Instance.HudTextScale = null; // the version tag goes back to the screen's own size
+        App.Instance.ScreenshotWhere = null;
         _playJoining?.Dispose(); // a round the map editor was starting
         _playStarting?.Dispose();
         TeardownInteraction();
@@ -895,6 +939,9 @@ public partial class GameScene : Node3D
                 && PlayerSpritePose.SupportCell(ownEntity.TypePath, ownEntity.State, pose, ownEntity.FlightAt(_session.RenderTick)) is { } lieCell
                 && _map.TryLieOn(lieCell.X, lieCell.Y, lieCell.Z, out float lie))
                 standHeight = lie;
+            // a stool's sitter (chair.dm:336): the eye rises with the body its pixel_z raises
+            if (_entities != null)
+                standHeight += _entities.SeatLiftOf(own);
         }
         else if (own != 0 && _session.Predicting)
         {
@@ -972,7 +1019,10 @@ public partial class GameScene : Node3D
         // that stays inside the room draws them all, a tall room's upper level too, and so does the far camera (a ghost's too, D441)
         // (the map editor: the levels above the edited one, unless it shows them, and the levels that are no part of its stack)
         _hideAbove = EditorOn ? EditorHideAbove : _rig.Mode == CameraMode.Orbit && hasOwn && !cameraEye && !OrbitFar && !(OrbitInRoom && !ghost) ? (int)pose.Z : 0;
-        _map.SetSight(_fovOn ? _fov : null, EditorOn ? _editorLevel : hasOwn ? pose.Z : 0, _hideAbove);
+        UpdateOtherEyes(EditorOn ? 0 : hasOwn ? (int)pose.Z : 0);
+        _map.SetSight(_fovOn ? _fov : null, EditorOn ? _editorLevel : hasOwn ? pose.Z : 0, _hideAbove, _otherEyes, _otherEyesKey);
+        if (_light != null)
+            _light.OtherEyes = _otherEyes;
         if (_light != null)
             _light.LevelsAboveHidden = _hideAbove != 0;
         // the things of the own level's stack only, as the map draws them: a server without interest sends every level's (Lavaland's mobs hung over the station)
@@ -981,6 +1031,13 @@ public partial class GameScene : Node3D
         _entities.InSight = EditorOn ? _editorInSight ??= (_, _, z) => EditorLevelShown(z) : _viewLevel != 0 || _hideAbove != 0 || _fovOn ? _inView ??= (x, y, z) =>
             (_viewLevel == 0 || (_feed?.Replica?.SameStack(z, _viewLevel) ?? true)) && (_hideAbove == 0 || z <= _hideAbove) && (!_fovOn || _fov.PointVisible(x, y, z))
             : null;
+        _entities.InMapView = _otherEyes.Count == 0 ? null : _inOtherEye ??= (x, y, z) =>
+        {
+            foreach (MapViewSight.Eye eye in _otherEyes)
+                if (eye.Sees(x, y, z))
+                    return true;
+            return false;
+        };
         _entities.SeeMobs = hasOwn && !observing && ObserverVision.SeesMobs(_feed.Replica?.OwnVision ?? VisionState.Normal, ghost,
             _feed.Replica.TryGet(own, out ReplicaEntity seer) ? seer.State.Posture : (byte)0);
         _entities.PlayerNames = _namesOverHeads && DevAccessAllowed && !_interfaceHiddenNow; // the hidden interface hides the names over heads too
@@ -992,8 +1049,9 @@ public partial class GameScene : Node3D
             onTurf, ghost, observing, PostureBits.IsLying(pose.Posture), PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f);
         _ownBodyShowable = LookDown.CanShowOwnBody(_rig.Mode == CameraMode.FirstPerson, onTurf, ghost, observing, PostureBits.IsLying(pose.Posture),
             PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f); // DV695: a held drag of oneself ends when the body cannot be shown
+        _entities.NearView = (_rig.Mode == CameraMode.FirstPerson && hasOwn, _rig.Pitch, _rig.FovDegrees, _rig.EyeUp); // DV1442
         using (Dev.FrameProbe.Scope("GameScene/entities.Update"))
-            _entities.Update(_session.RenderTick, now, observing ? eye : own, observing || (_rig.Mode == CameraMode.FirstPerson && !ghost), _names && DevAccessAllowed);
+            _entities.Update(_session.RenderTick, now, observing ? eye : own, LookDown.HidesOwnMob(_rig.Mode == CameraMode.FirstPerson, observing), _names && DevAccessAllowed);
 
         // M7x slice D, DV98: tg's scope narrows the first-person field of view by its range modifier (and slows the mouse by as much)
         _scopeZoom = ScopeZoom.Approach(_scopeZoom, _rig.Mode == CameraMode.FirstPerson ? ScopeZoom.Of(_feed.Replica) : 1f, (float)delta);
@@ -1104,8 +1162,8 @@ public partial class GameScene : Node3D
         if (_mouse.Windows(WindowsOpen || _hudLayer?.CompactStorage > 0))
             CursorModeChanged();
         SyncMouse();
-        _cursorHint.Visible = _mouse.CursorMode && !PanelsOpen && !InLobby;
-        _lobbyCorner.Visible = InLobby && !PanelsOpen;
+        _cursorHint.Visible = _mouse.CursorMode && !PointerPanelsOpen && !InLobby;
+        _lobbyCorner.Visible = InLobby && !PointerPanelsOpen;
         // The owner (2026-11-02): the corner's buttons and margin keep their share of the screen, scaled about the screen's corner.
         _lobbyCorner.PivotOffset = _lobbyCorner.Size + new Vector2(16, 16);
         _lobbyCorner.Scale = Vector2.One * (GetViewport().GetVisibleRect().Size.Y / 1080f);
@@ -1148,6 +1206,7 @@ public partial class GameScene : Node3D
         // Use this frame's rectangles for both display and input, including during a live pane drag.
         _minimap.Docked = _hudLayer.Dock is DockedLayout dock ? new Rect2(dock.Minimap.Left, dock.Minimap.Top, dock.Minimap.Width, dock.Minimap.Height) : null;
         _minimap.Follow(_feed, hasOwn, pose.Z, pose.X, pose.Y, _rig.Yaw, _minimapMobs ? _feed.MinimapMobs : null);
+        _minimapWindow.Follow(_feed); // version 113: tg's minimap display, while the own mob has one open
         UpdateChatWindow(windowScale);
         _session.HandsNow(_hudLayer.ActiveHand, _hudLayer.HeldItem, _hudLayer.CombatOn); // a new held item or combat mode: fresh hints without a new look
         FrameActionsMenu(now); // section 15: over the row the HUD laid out this frame
@@ -1309,6 +1368,18 @@ public partial class GameScene : Node3D
         _pressKey = key; // ui-overhaul.md section 10: the physical key a slot key's hold ends on
         if (action is PlayAction bound && TgKeybindings.Of(bound) is TgKeybinding kb)
         {
+            if (kb.Name == SayChannels.Admin)
+            {
+                // tg's admin say key (client_procs.dm:1052) is a macro set for admins only that opens the say window on the Admin
+                // channel; for anyone else it does nothing. DEVIATION(DV1365): the client opens it when the server lets it open
+                // the dev menu (an admin, D322).
+                if (DevAccessAllowed && _feed is GameClient && _sayWindow != null)
+                {
+                    _sayWindow.Open(SayChannels.Admin);
+                    GetViewport().SetInputAsHandled();
+                }
+                return;
+            }
             // D430: a tg keybinding datum bound on the Controls page: the server runs it (version 109), with the tile under the crosshair
             _session?.NamedKeybinding(kb.Name, tile: TileOfTarget(_target, out (int X, int Y, int Z) tile) ? tile : null);
             return;
@@ -1650,7 +1721,9 @@ public partial class GameScene : Node3D
                     }
                     break;
             }
-            GD.Print(string.Create(CultureInfo.InvariantCulture, $"[anomaly] script: t={now - _scriptBase:0.00} {step.Action} {step.Key}{(step.Action is ScriptAction.Yaw or ScriptAction.Pitch ? step.Value.ToString(CultureInfo.InvariantCulture) : string.Empty)}"));
+            // a typed text is logged with the control that had the keyboard, so a script whose letters went nowhere shows it
+            string typed = step.Action == ScriptAction.Type ? $"\"{step.Text}\" into {GetViewport().GuiGetFocusOwner()?.GetClass() ?? "nothing"}" : string.Empty;
+            GD.Print(string.Create(CultureInfo.InvariantCulture, $"[anomaly] script: t={now - _scriptBase:0.00} {step.Action} {step.Key}{(step.Action is ScriptAction.Yaw or ScriptAction.Pitch ? step.Value.ToString(CultureInfo.InvariantCulture) : string.Empty)}{typed}"));
         }
         while (_devScript.Count > 0 && now - _scriptBase >= _devScript.Peek().AfterSeconds)
         {
@@ -1823,7 +1896,7 @@ public partial class GameScene : Node3D
         string[] names = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
         string facing = names[Mathf.RoundToInt(bearing / 45f) % 8];
         string where = _statsHasOwn ? string.Create(c, $"{Mathf.RoundToInt(_statsPose.X)},{Mathf.RoundToInt(_statsPose.Y)},{_statsPose.Z}") : "-";
-        return string.Create(c, $"pos {where}   look {facing} {bearing:0}   pitch {Mathf.RadToDeg(_rig.Pitch):0}");
+        return string.Create(c, $"pos {where}   look {facing} {bearing:0}   pitch {Mathf.RadToDeg(_rig.Pitch):0}   camera {_rig.Mode}");
     }
 
     private IEnumerable<string> ConnectionLines()

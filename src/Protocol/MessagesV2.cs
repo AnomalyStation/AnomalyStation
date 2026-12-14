@@ -538,7 +538,7 @@ public enum ActionKind : byte
     // ---- protocol version 112 (MessagesV112.cs) ----
 
     /// <summary>
-    /// Version 112: the client's object distance (<see cref="ActionMessage.ObjectChunks"/>, <see cref="ObjectRange.MinChunks"/> to <see cref="ObjectRange.MaxChunks"/>
+    /// Version 117: the client's object distance (<see cref="ActionMessage.ObjectChunks"/>, <see cref="ObjectRange.MinChunks"/> to <see cref="ObjectRange.MaxChunks"/>
     /// chunks of 8 tiles): how far the server's interest sends it the rooms it sees, the lights and the doors. Sent after the join and when the setting changes.
     /// </summary>
     ObjectRange = 34,
@@ -636,7 +636,7 @@ public readonly record struct ActionMessage(uint FrameSeq, ActionKind Kind, long
     /// <summary>Version 15: the picked element of a <see cref="ActionKind.RadialPick"/>, 1 to <see cref="Limits.MaxRadialElements"/> in the page's order, 0 for the centre button; else 0.</summary>
     public int RadialElement { get; init; }
 
-    /// <summary>Version 112: the object distance of an <see cref="ActionKind.ObjectRange"/> in chunks of 8 tiles, else 0.</summary>
+    /// <summary>Version 117: the object distance of an <see cref="ActionKind.ObjectRange"/> in chunks of 8 tiles, else 0.</summary>
     public int ObjectChunks { get; init; }
 
     /// <summary>Version 16: the tgui window of a <see cref="ActionKind.UiAct"/> or <see cref="ActionKind.UiClose"/> (its pool index, 1 to <see cref="Limits.MaxUiWindows"/>), else 0.</summary>

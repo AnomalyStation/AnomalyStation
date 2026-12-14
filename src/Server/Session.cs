@@ -160,6 +160,12 @@ public sealed class Session
     /// <summary>Version 107: the file parts dropped unkept (<see cref="Limits.FilePartDropRate"/>).</summary>
     internal TokenBucket FilePartDropBucket = new(Limits.FilePartDropRate);
 
+    /// <summary>Version 113: the minimap window's mouse (<see cref="Limits.MinimapInputRate"/>).</summary>
+    internal TokenBucket MinimapInputBucket = new(Limits.MinimapInputRate);
+
+    /// <summary>Version 113 (D430): the last MinimapDisplay message this join's client got, null before the first.</summary>
+    public byte[] MinimapDisplaySent { get; set; }
+
     /// <summary>Version 107: the file prompts sent to this client, and the files the world took from it (the tests read them).</summary>
     public int FilePromptsSent { get; set; }
 
@@ -257,6 +263,9 @@ public sealed class Session
     /// <summary>Version 84 (gaps E2a): what the last WeatherMessage to this join's client said (its level and layers), null before the first.</summary>
     public string WeatherKey { get; set; }
 
+    /// <summary>Version 112 (D430): the last MinimapBlips message this join's client got, null before the first.</summary>
+    public byte[] MinimapBlipsSent { get; set; }
+
     /// <summary>Version 67 (D315): the levels whose minimap this join's client has.</summary>
     public HashSet<int> MinimapLevels { get; } = new();
 
@@ -265,6 +274,9 @@ public sealed class Session
 
     /// <summary>Version 70 (D320): the build preview this join's client has (none until one is sent).</summary>
     public BuildPreviewMessage BuildPreview { get; set; } = BuildPreviewMessage.None;
+
+    /// <summary>Version 111: the mouse pointer icon the client was last sent (<see cref="PointerIconMessage.None"/> after a join).</summary>
+    public PointerIconMessage PointerIcon { get; set; } = PointerIconMessage.None;
 
     /// <summary>Version 92: the gun sight the client was last sent (<see cref="GunSightMessage.None"/> after a join).</summary>
     public GunSightMessage GunSight { get; set; } = GunSightMessage.None;
@@ -359,6 +371,9 @@ public sealed class Session
 
     // The close the host does after the tick (set inside the world, done outside it).
     internal bool CloseAfterTick;
+
+    // BYOND's .reconnect the host does after the tick (tg's approved interview; set inside the world, done outside it).
+    internal bool ReconnectAfterTick;
 
     // Chat for the player (ServerText), sent once the session is Joined.
     internal readonly Queue<ServerText> Outbox = new();

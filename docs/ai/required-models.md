@@ -316,6 +316,10 @@ These are images only the patient sees (tg's client images, `override` on an inv
 
 ## Antagonists
 
+- **The reconnaissance platform** (B12, `modules/minimap/minimap_table.dm`, `icons/obj/machines/minimap_table.dmi` and the hologram
+  `icons/obj/machines/minimap_table_hologram.dmi`): the operatives' two-tile holotable on their base, its screens (`off`, the animated
+  `idle`) and the hologram over it (`startup`, the looping `idle`, `closing`; 91x75 px, drawn above mobs). Meanwhile the client draws
+  tg's sprites in 2D.
 - **Changeling weapons** (gaps K1, `antagonists/changeling/powers/mutations.dm`, `icons/obj/weapons/changeling_items.dmi` and the
   inhands `icons/mob/inhands/antag/changeling_lefthand.dmi`, `_righthand.dmi`): the arm blade (`arm_blade`; the false armblade sting's
   and the synthetic arm blade use the same sprite), the tentacle (`tentacle`, with the projectile's end `tentacle_end` and the beam
@@ -1441,3 +1445,14 @@ models exist:
   olive or cyan, and `seedling_can_overlay`): a walking flower whose petals open as it charges and fires, holding a watering can. Its
   **solar energy bolt** (`projectiles.dmi` `seedling`) and the **solar beam** (`icons/effects/beam.dmi` `solar_beam`: a column of
   light stretching down onto the target tile).
+
+## The away missions
+
+The away missions' own things (`modules/awaymissions/`, `mapfluff/ruins/objects_and_mobs/museum.dm`) mostly reuse models that
+exist: the lumbermill saw is the recycler's, the pit grate the lattice's, the museum's balloon nuke the nuclear bomb's, its toilets
+the toilet's, the plasma airlock the station airlocks'. Left:
+- **The teleportation rune** (`mission_code/Cabin.dm`, `/obj/structure/ladder/unbreakable/rune`, `icons/obj/antags/cult/rune.dmi`
+  `1`, tinted blue): the cabin's ladder between levels drawn as a glowing rune on the floor. Meanwhile its sprite lies flat on the floor.
+- **Mr Corporate and the academy's wizards** (`basic/trader/trader.dm`, `basic/ruin_defender/wizard/wizard.dm`): drawn from a
+  dressed human (tg's `apply_dynamic_human_appearance`: the trader's suit, the wizards' robes, hats and staff), as the other
+  human-shaped mobs; their models are the human model's.

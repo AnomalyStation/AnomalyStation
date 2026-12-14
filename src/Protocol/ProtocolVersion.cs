@@ -253,15 +253,26 @@ public static class ProtocolVersion
     /// <c>GLOB.keybindings_by_name</c> pressed or released by its name, with the turf under the crosshair, for the datums the client has no action of its own for;
     /// the <see cref="ActionKind.KeyCombo"/> action, a key in tg's form for the action buttons bound through tg's key-combo window; and a tgui window's layout
     /// (<see cref="UiWindowMessage.Layout"/>).
-    /// Version 110 (docs/ai/specs/protocol.md section 114; MessagesV29.cs): the game plane's filter chains
+    /// Version 110 (D384; docs/ai/specs/protocol.md section 114; MessagesV110.cs): a MapGrid may grow the map a client holds (its header's grown-from
+    /// size): the world grew in the round (tg's add_new_zlevel for an admin's away mission, or a map wider than the world), and the joined clients
+    /// get the new cells before the Delta of that tick, keeping everything they hold.
+    /// Version 111 (docs/ai/specs/protocol.md section 115; MessagesV111.cs): the PointerIcon message (id 42), tg's <c>client.mouse_pointer_icon</c>,
+    /// which the first-person crosshair shows while one is set; and a screen entry's vis_contents child carries its last <c>flick</c> (the look's
+    /// bit 6, <see cref="ScreenChild.Flick"/>: a held analyzer's scan in the hand slot and on the view model).
+    /// Version 112 (D430 question 2; docs/ai/specs/protocol.md section 116; MessagesV112.cs): the MinimapBlips message (id 43), tg's minimap blips
+    /// of the session's level that its mob's minimap displays show, drawn on the client's minimap.
+    /// Version 113 (D430 question 2; docs/ai/specs/protocol.md section 117; MessagesV113.cs): the MinimapDisplay message (id 44), tg's minimap
+    /// display drawn as a window, and the MinimapInput message (id 45), the window's mouse.
+    /// Version 114 (DV1358; docs/ai/specs/protocol.md section 118): the light flags' bit 3, the light pulses as the reconnaissance platform's.
+    /// Version 115 (docs/ai/specs/protocol.md section 119; MessagesV29.cs): the game plane's filter chains
     /// (<see cref="OwnBlock.GamePlaneAnimation"/>), so tg's <c>animate()</c> of a view filter plays in the client: a drug's hue turns
     /// and its wave moves.
-    /// Version 111 (docs/ai/specs/protocol.md section 115; no new bytes): an entity's mount (<see cref="NetField.Mount"/>) names what carries
+    /// Version 116 (docs/ai/specs/protocol.md section 120; no new bytes): an entity's mount (<see cref="NetField.Mount"/>) names what carries
     /// it: the object a mob is buckled to as well as a mob (the posture's <see cref="PostureBits.Buckled"/> says it is buckled), else the mob
     /// that pulls it. The clients draw a rider where its seat is drawn and a pulled thing following its puller.
-    /// Version 112 (docs/ai/specs/protocol.md section 116; MessagesV112.cs): the <see cref="ActionKind.ObjectRange"/> action, the client's object distance in
+    /// Version 117 (docs/ai/specs/protocol.md section 121; MessagesV117.cs): the <see cref="ActionKind.ObjectRange"/> action, the client's object distance in
     /// chunks, which the server's interest uses as its far radius for that client.
-    public const ushort Current = 112;
+    public const ushort Current = 117;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

@@ -240,6 +240,10 @@ public sealed partial class ServerHost
 
         public bool? IsServerBanned(string ckey) => A(db => db.IsServerBanned(ckey));
 
+        public List<(string Ckey, string Role, bool AppliesToAdmins)> ActiveRoleBans(IReadOnlyList<string> ckeys) => A(db => db.ActiveRoleBans(ckeys));
+
+        public bool? IsBannedFrom(string ckey, IReadOnlyList<string> roles, bool mustApplyToAdmins) => A(db => db.IsBannedFrom(ckey, roles, mustApplyToAdmins));
+
         public bool LogTicket(long ticket, string action, string message, string recipient, string sender, string roundId, bool urgent)
             => A(db => db.LogTicket(ticket, action, message, recipient, sender, roundId, urgent));
 
@@ -332,6 +336,12 @@ public sealed partial class ServerHost
         public List<string> AchievementProgress(string table, string ckey) => A(db => db.AchievementProgress(table, ckey));
 
         public bool SaveAchievementProgress(string table, IReadOnlyList<(string Ckey, string Entry)> rows) => A(db => db.SaveAchievementProgress(table, rows));
+
+        public List<(string Ckey, string Key)> TutorialCompletions(IReadOnlyList<string> ckeys) => A(db => db.TutorialCompletions(ckeys));
+
+        public bool SaveTutorialCompletion(string ckey, string key) => A(db => db.SaveTutorialCompletion(ckey, key));
+
+        public string PlayerJoinDate(string ckey) => A(db => db.PlayerJoinDate(ckey));
     }
 
     /// <summary>The IP address of a transport end point (<c>ADDRESS:PORT</c>), or null for one that names none (a loopback test client).</summary>
@@ -378,6 +388,8 @@ public sealed partial class ServerHost
                         string msg = Dm.text("Admin [] has been allowed to bypass a matching non-admin ban on [] []-[].", ckey, ckey_of(i.Key), i.Ip, null);
                         log_admin(msg);
                         message_admins(msg);
+                        // tg: IsBanned.dm:105, shown to the admin when the client connects (client_procs.dm:581)
+                        addclientmessage(ckey, span_adminnotice(Dm.text("Admin [] has been allowed to bypass a matching non-admin ban on [] []-[].", ckey, i.Key, i.Ip, null)));
                         continue;
                     }
                 }
@@ -441,7 +453,8 @@ public sealed partial class ServerHost
             {
                 string msg = Dm.text("The admin [] has been allowed to bypass a matching host/sticky ban on []", ckey, bannedckey);
                 log_admin(msg);
-                message_admins(msg);
+                message_admins(span_adminnotice(msg));
+                addclientmessage(ckey, span_adminnotice(Dm.text("You have been allowed to bypass a matching host/sticky ban on []", bannedckey)));
                 return null;
             }
             _db.RecordStickyMatch(bannedckey, ckey, address);
@@ -486,7 +499,9 @@ public sealed partial class ServerHost
         {
             DevVerb.Shuttle => R_ADMIN, // Call Shuttle
             DevVerb.Reboot => R_SERVER, // Reboot World
+            DevVerb.EndRound => R_SERVER, // End Round
             DevVerb.ChangeMap => R_SERVER, // Change Map
+            DevVerb.RevertMap => R_SERVER, // Revert Map Vote
             DevVerb.ForceNukies => R_SERVER,
             _ => R_DEBUG,               // the debug tools
         },

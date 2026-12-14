@@ -98,12 +98,12 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 | A3 | The stale rows and the portable-now items (done) | 22 | 0.5 d |
 | A4 | Quirks: the system, the page, the neutral and positive quirks (done) | 9 | 1 d |
 | A5 | Quirks: the negative quirks and their preferences (done) | 12 | 1.5 d |
-| A6 | Personalities | 9 | 0.5 d |
-| A7 | The loadout and the character page's last preferences | 1 | 1 d |
+| A6 | Personalities (done) | 9 | 0.5 d |
+| A7 | The loadout and the character page's last preferences (done) | 1 | 1 d |
 | A8 | Persistence between rounds (done) | 30 | 1.5 d |
-| A9 | The map rotation and the map vote (after A8, Q2) | 4 | 0.5 d |
+| A9 | The map rotation and the map vote (done) | 4 | 0.5 d |
 | A10 | The creatures: the morph, the mega arachnid, the seedling (done) | 2 | 0.5 d |
-| A11 | The away missions (after Q3) | 7 | 1.5 d |
+| A11 | The away missions (done; the gateway console's picture with D383) | 7 | 1.5 d |
 | A12 | IceBox and the ice moon (only if Q4 says now) | 1 | 2 d |
 
 About 8.5 days, 10.5 with A12. A4-A6 share the Quirks and Personality page and `status_procs`: in this order, not in parallel.
@@ -264,6 +264,20 @@ place of BYOND's), with `collect_data` waiting for the scars' save at the round'
 sections 79, 120, 154, 280 and 317 removed. Left (not-translated.md 317): Poly's phrase export, a log tg ships off. Tests:
 `PersistenceTests` (seeds 18570-18593), server `PersistenceGameplayTests` (18580).
 
+**A9 (done, 2026-12-10).** Ported: `loadmaplist` over the config folder's `maps.txt` (D381: MetaStation, Tram and the North Star with
+tg's settings, `config/maps.txt`; the host puts every converted map's json and map files at tg's paths, `src/Server/RotationMapFiles.cs`),
+SSmapping's `config.defaultmap`, `SSmap_vote` and `/datum/vote/map_vote` whole (the choices by the population and A8's recent maps, the
+tallies with tg's weight, flat bonus, reset and carry-over in the persistence folder's `map_vote_cache.json`, the one-choice rotation),
+the vote at the emergency shuttle's departure, the restart vote's revert, the Status tab's Next Map, the Show Map Vote Tallies verb and the
+`preferred_map` preference datum (its control waits for the game preferences page, section 79). The winner's `next_map.json` is read by
+the host at the reboot and the next round is built on that map (DV1180: kept in the host's memory). Change Map goes through
+`set_next_map` with the admin override (the dev command keeps the maps folder's maps as its choices); new dev commands `endround` (tg's
+End Round, R_SERVER) and `revertmap` (Revert Map Vote, R_SERVER). Inventory: the four rows removed (`configuration.dm:378`,
+`mapping.dm:108`, s142, s186). Left (not-translated.md 318): the preferred map's control, Change Map's custom map, the hub status. Open
+(owner): with tg's minimum players (25, 35, 50) a server under 25 players never gets the map vote (tg keeps Kilo without a minimum
+for that). Tests: `MapVoteTests` (seeds 18640-18645), server `MapVoteGameplayTests` (18650) and the departure's vote in
+`ShuttleGameplayTests`.
+
 **A10 (done, 2026-12-10).** Ported: the morph whole (`space_fauna/morph.dm` and `actions/mobs/assume_form.dm`: the disguise copies
 the clicked object's or mob's look, name and description, with the weaker bite, the faster walk, tg's tell within three tiles on
 examine, the reset on itself, on a shift-click and on death; the eating of items and corpses that heal it), its Dynamic ruleset
@@ -293,3 +307,58 @@ without a client, the alcoholic's remove without `..()`. Tests: `NegativeQuirkTe
 and the gameplay tests `NegativeQuirksGameplayTests` (a paraplegic picked on the page with a positive quirk starts in a
 wheelchair; a surgeon's bronchial dilatation takes the inflammation off an asthmatic's windpipe) (seeds 18460-18461). Open:
 whether GunSight's spread cone should show Stormtrooper Aim's spread (our rework of the guns' sight, not tg).
+
+**A6 (done, 2026-12-10).** Ported: `datums/personality/` whole (the 17 personalities: the mood power and length ones change the
+mood modifiers, the paranoid counts the people in view, the loyalist and the disillusioned see the company's signs, the aloof
+dislikes a helping hand with the annoyed mark, the department and slacking ones get their moodlets in their areas, with the moodlet
+in an area status effect and the mind's work areas), SSpersonalities' incompatibility check and random pick, the preference
+(a new character gets random personalities, as tg's), the middleware and the Personality half of the Quirks and Personality page
+(the sentence naming the picks, the count against the maximum, the trash button, the search, the cards coloured by state with the
+reason a card can't be picked as its tooltip), the Erratic quirk (now offered), and the sites (the operative's callous, the fear
+multipliers, the sculptors' and framers' moods, the grave robbing). Found done before: the personality procs of
+`status_procs.dm`, the revolution handler's, the landmarks' and the drinks' personality reads (their rows reclassified stale).
+tg bugs: SSpersonalities' inverted incompatibility test kept and commented (the server never refuses two clashing
+personalities; the page keeps them apart); the page's unlimited maximum, which in tg disables every unselected card, disables
+none here. Inventory: s148 (`operative.dm:48`), s150, s157, s227, s313's Personality row, s314's Erratic and the s77 umbrella
+removed; s184, s188, s224, s280 stale; s154 rewritten to the glowing eyes (DV12); the s79 umbrella rewritten to the loadout
+(A7). not-translated.md 315: nothing is left. No deviation. Tests: `PersonalityTests` (seeds 18490-18499), and the gameplay test
+`PersonalitiesGameplayTests` (a player clears the random personalities, picks Apathetic on the page, sees Sensitive refused, and
+starts the round with the dulled mood) (seed 18500).
+
+**A7 (done, 2026-12-11).** Ported: `code/modules/loadout/` whole (the item datum with its colour, name, reskin and layer
+buttons and the lipstick's style and colour, the eight categories with their 132 items, `equip_outfit_and_loadout` dressing the
+loadout over the job's outfit with tg's conflicts: an item that takes a slot the outfit fills moves the outfit's item to the bag, a
+species that needs its own outfit keeps it and gets the item in the bag, the clown keeps his shoes; the preference with its
+sanitizing, the menu's middleware), the `/datum/preference_middleware` base (the preferences datum makes the loadout's middleware
+and loops over it, tg's Destroy with it), the pinup poster's `Initialize`, the height and the PDA ringtone and theme preferences
+(the `/datum/preference/text` base; the PDA reads them), and the Loadout page (`loadout/*.tsx`: the search and the tabs, the item
+pictures from the constant data (DV44), the selected items with Clear All, the preview with Job Clothes and its arrows, the modify
+panel with the styles and the buttons, the Recolor button opening the GreyscaleModifyMenu) with the height, PDA theme and ringtone on
+the Character page. The preview's turns and Job Clothes, served by the preferences datum before, are the middleware's now (DV210's
+text updated; the Character page keeps its arrows and Job Clothes). Inventory: the s79 umbrella rewritten to the game preferences
+window (interface B5). not-translated.md 316: the savefile updater `quirk_loadout_migration.dm` and tg's unit-test-build check
+`reskinnable_atom.dm:150-158`, both never. No new deviation. Tests: `LoadoutTests` (seeds 18530-18541), and the gameplay test
+`LoadoutGameplayTests` (a player finds the beanie by the search, selects it on the page, opens its modify panel, and starts the
+round wearing it) (seed 18542).
+
+**A11 (done, 2026-12-11).** Ported: tg's eight away missions (`_maps/RandomZLevels`, converted to `maps/RandomZLevels` and mounted
+at tg's paths), `zlevel.dm` whole (`createRandomZlevel`, `generateMapList` over `config/awaymissionconfig.txt`, shipped as tg's
+with every map commented out, the away start landmarks and the gateway's point destinations with tg's delays), SSmapping's
+round-start away mission (`ROUNDSTART_AWAY`, `GATEWAY_DELAY`, `CONFIG_GATEWAY_CHANCE` in the server's config), Load Away Mission's
+list, `load_all_away_missions` and `validate_z_level_loading`; every type on the eight maps but the antagonists': `away_props.dm`,
+`Cabin.dm`, `stationCollision.dm` (the safe code, hint papers, bible, guns and safe), `murderdome.dm`, the step triggers' thrower
+and teleporters, the heretic mission's 40 mm shell and shrink ray (with the abductors' shrink ray base and alien pin), the
+academy's wizards (`basic/ruin_defender/wizard`), Mr Corporate with the trader whole (`basic/trader`, `components/trader`),
+`museum.dm` (with `elements/mirage_border.dm`), the mapping helpers, the plasma airlock and two posters. Deviations: DV1190 (the
+config folder's `away_missions/` is not mounted), DV1191 (the icon smoothing skips an atom off the map, a runtime in tg too),
+DV1192 (the museum's mirage strips are not drawn: the client draws no world `vis_contents`). Inventory: the `mapping.dm:155` row,
+the s190, s240 (two) and s253 rows removed; s117 and s215 rewritten without the away missions' papers and guns; s294's
+`mapping.dm:614` keeps only Custom. Left (not-translated.md 320): the antagonists' types on the maps (D333) and the config folder's
+own maps. The gateway control console's picture of its destination: done, D383 (the owner chose the renderer feature): the server
+sends the map's 3 by 3 tiles as its view area, and the client draws a map view's level wherever it is, another level than the own
+stack on a render layer only the map views' cameras hold (`LightLayer.MapViewLayer`, DV1193; the pod launcher's CentCom bay and a
+camera console's cameras on other levels with it). Tests: `AwayMissionMapTests` (seeds 18720-18732), `AwayMissionPropTests` (18733-18742), server
+`AwayMissionGameplayTests` (18743: a player activates the gateway at its console, steps through to the round start's museum and
+back). Found (owner): a level added after the players joined disconnected every client (the replicator sent no grown map), so an
+admin's Load Away Mission mid-round kicked everyone. Fixed (D384, protocol 110): the joined clients get the new cells as a growth
+MapGrid before the Delta that names them and keep playing (`MidRoundLevelGameplayTests`, 18746; `AwayMissionGameplayTests`, 18745).

@@ -56,7 +56,7 @@ internal readonly record struct GroundSprite(float Depth, bool OnFloor = false)
         return allowSlot || motion != GroundMotion.Flight && Depth > 0f && !OnFloor && RiderPose.MountId(state) == 0;
     }
 
-    // Protocol 111 also puts the puller in Mount. Only a buckled rider is attached to that host.
+    // Protocol 116 also puts the puller in Mount. Only a buckled rider is attached to that host.
     public float RestingDepth(WorldLookMode mode, bool visual, bool onSlot, bool inFlight, in EntityState state = default)
         => visual || onSlot || inFlight || mode == WorldLookMode.Billboard || RiderPose.MountId(state) != 0 ? 0f : Depth;
 }

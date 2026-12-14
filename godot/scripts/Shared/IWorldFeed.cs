@@ -154,6 +154,15 @@ public interface IWorldFeed
     /// <summary>Protocol version 68 (D315): the last living mobs of the own level the dev trackers got, null without them.</summary>
     MinimapMobsMessage MinimapMobs => null;
 
+    /// <summary>Protocol version 112 (D430): tg's minimap blips of the own level that the own mob is shown, null before the first.</summary>
+    MinimapBlipsMessage MinimapBlips => null;
+
+    /// <summary>Protocol version 113 (D430): tg's minimap display the own mob has open (a window), null before the first and after its close.</summary>
+    MinimapDisplayMessage MinimapDisplay => null;
+
+    /// <summary>Protocol version 113: sends what the minimap window's mouse did (nothing for a feed with no server).</summary>
+    void SendMinimapInput(MinimapInputMessage input) { }
+
     /// <summary>Protocol version 84 (gaps E2a): the weather of the own mob's level the server last sent, null before the first.</summary>
     WeatherMessage Weather => null;
 
@@ -168,6 +177,9 @@ public interface IWorldFeed
 
     /// <summary>Protocol version 92 (DV96): how many times the own shots' hit count changed since the join (each change is a hit marker).</summary>
     int GunSightHits => 0;
+
+    /// <summary>Protocol version 111: tg's <c>client.mouse_pointer_icon</c> the server last sent (an icon file's path), empty for none.</summary>
+    string PointerIcon => string.Empty;
 
     /// <summary>Protocol version 100 also (DV693): the own hotbar the server last sent (its refusal field cleared), <see cref="HotbarMessage.BeforeFirst"/> before the first.</summary>
     HotbarMessage Hotbar => HotbarMessage.BeforeFirst;

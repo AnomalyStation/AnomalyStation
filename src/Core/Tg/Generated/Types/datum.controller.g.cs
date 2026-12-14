@@ -346,9 +346,9 @@ public partial class datum_controller_subsystem_assets : datum_controller_subsys
     }
 }
 
-// tg: code/controllers/subsystem/augury.dm:2
-[DmPath("/datum/controller/subsystem/augury"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_augury : datum_controller_subsystem
+// tg: code/controllers/subsystem/augury.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/augury")]
+public partial class datum_controller_subsystem_augury
 {
     public DmList watchers; // tg: code/controllers/subsystem/augury.dm:6
     public DmList doombringers; // tg: code/controllers/subsystem/augury.dm:7
@@ -372,9 +372,9 @@ public partial class datum_controller_subsystem_augury : datum_controller_subsys
     }
 }
 
-// tg: code/controllers/subsystem/ban_cache.dm:6
-[DmPath("/datum/controller/subsystem/ban_cache"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_ban_cache : datum_controller_subsystem
+// tg: code/controllers/subsystem/ban_cache.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/ban_cache")]
+public partial class datum_controller_subsystem_ban_cache
 {
     public float query_started = 0; // tg: code/controllers/subsystem/ban_cache.dm:9
 
@@ -642,7 +642,7 @@ public partial class datum_controller_subsystem_processing_newplayer_info : datu
 }
 
 // tg: code/controllers/subsystem/processing/personality.dm:2 (the var block of a hand-written class)
-[DmPath("/datum/controller/subsystem/processing/personalities"), DmInert]
+[DmPath("/datum/controller/subsystem/processing/personalities")]
 public partial class datum_controller_subsystem_processing_personalities
 {
     public DmList personalities_by_type; // tg: code/controllers/subsystem/processing/personality.dm:8
@@ -1375,9 +1375,9 @@ public partial class datum_controller_subsystem_map_previews : datum_controller_
     }
 }
 
-// tg: code/controllers/subsystem/map_vote.dm:4
-[DmPath("/datum/controller/subsystem/map_vote"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_map_vote : datum_controller_subsystem
+// tg: code/controllers/subsystem/map_vote.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/map_vote")]
+public partial class datum_controller_subsystem_map_vote
 {
     public float admin_override = 0; // tg: code/controllers/subsystem/map_vote.dm:8
     public float already_voted = 0; // tg: code/controllers/subsystem/map_vote.dm:11
@@ -2393,9 +2393,9 @@ public partial class datum_controller_subsystem_time_track : datum_controller_su
     }
 }
 
-// tg: code/controllers/subsystem/title.dm:2
-[DmPath("/datum/controller/subsystem/title"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_title : datum_controller_subsystem
+// tg: code/controllers/subsystem/title.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/title")]
+public partial class datum_controller_subsystem_title
 {
     public object file_path; // tg: code/controllers/subsystem/title.dm:5
     public icon icon; // tg: code/controllers/subsystem/title.dm:6
@@ -2484,9 +2484,9 @@ public partial class datum_controller_subsystem_tts
     }
 }
 
-// tg: code/controllers/subsystem/tutorials.dm:3
-[DmPath("/datum/controller/subsystem/tutorials"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_tutorials : datum_controller_subsystem
+// tg: code/controllers/subsystem/tutorials.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/tutorials")]
+public partial class datum_controller_subsystem_tutorials
 {
     public DmList tutorial_managers; // tg: code/controllers/subsystem/tutorials.dm:8
     public DmList tutorial_managers_by_key; // tg: code/controllers/subsystem/tutorials.dm:10

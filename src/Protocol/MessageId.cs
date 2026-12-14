@@ -144,4 +144,17 @@ public enum MessageId : byte
 
     /// <summary>Version 107: <see cref="Anomaly.Protocol.FilePart"/>: client to server, State channel (a part of the picked file, or the refusal to pick one).</summary>
     FilePart = 41,
+
+    /// <summary>Version 111: <see cref="Anomaly.Protocol.PointerIconMessage"/>: server to client, State channel (the own client's mouse pointer icon, after the tick's Delta, when it changes).</summary>
+    PointerIcon = 42,
+    /// <summary>Version 112: <see cref="Anomaly.Protocol.MinimapBlipsMessage"/>: server to client, State channel (tg's minimap blips the session's mob
+    /// is shown, after the tick's Delta, D430).</summary>
+    MinimapBlips = 43,
+
+    /// <summary>Version 113: <see cref="Anomaly.Protocol.MinimapDisplayMessage"/>: server to client, State channel (tg's minimap display the session's mob
+    /// has open, drawn as a window, after the tick's Delta when it changes, D430).</summary>
+    MinimapDisplay = 44,
+
+    /// <summary>Version 113: <see cref="Anomaly.Protocol.MinimapInputMessage"/>: client to server, State channel (the minimap window's mouse).</summary>
+    MinimapInput = 45,
 }

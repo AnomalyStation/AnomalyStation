@@ -254,7 +254,7 @@ public sealed partial class Replicator
         private int _eyeX, _eyeY, _eyeZ;
         private long _roomsSeen = -1;
         private int _farTiles = -1; // the far radius the sets were last made with (it grows while the view is zoomed, D361)
-        internal int ObjectTiles; // version 112: the client's object distance in tiles (0: the server's FarTiles), at most FarTiles
+        internal int ObjectTiles; // version 117: the client's object distance in tiles (0: the server's FarTiles), at most FarTiles
         private float _seeWas = float.NaN, _see;
         private long _own;
         private long _eyeMob, _eyeMobWas; // DV382: the session's client.eye when it is a mob other than its own (a camera eye)

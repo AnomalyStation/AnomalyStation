@@ -57,4 +57,36 @@ public class RunechatModelTests
         Assert.Equal("emote", RunechatModel.IconStateOf("<span class='center emote italics'>waves</span>"));
         Assert.Null(RunechatModel.IconStateOf("<span class='center yell'>I emote virtual-speaker!!</span>"));
     }
+
+    [Fact]
+    public void TheLanguageIconIsThePictureInFrontOfTheText()
+    {
+        const string recipe = "iconops:icons/ui/chat/language.dmi|lizard|1|103,1,1,s,9,9";
+        Assert.Equal(new[] { recipe }, RunechatModel.PicturesOf($"<span class='maptext'><span style='color: #fff'><span class='center virtual-speaker'><img class='icon' src='{recipe}'>Hss</span></span></span>"));
+        Assert.Empty(RunechatModel.PicturesOf("<span class='center '>hello</span>"));
+        Assert.Empty(RunechatModel.PicturesOf("<span class='center '>a <img class='icon' src='iconops:x.dmi|y'> later</span>")); // only the prefixes
+        Assert.Empty(RunechatModel.PicturesOf("<span class='center '><img src='http://example.com/a.png'>x</span>")); // not an icon the client draws
+    }
+
+    private sealed class FixedMetrics : Anomaly.Client.Shared.Maptext.IMaptextMetrics
+    {
+        public float Width(in Anomaly.Client.Shared.Maptext.MaptextStyle style, string text) => text.Length * 5f;
+
+        public float LineHeight(in Anomaly.Client.Shared.Maptext.MaptextStyle style) => 12f;
+
+        public float Ascent(in Anomaly.Client.Shared.Maptext.MaptextStyle style) => 10f;
+    }
+
+    [Fact]
+    public void ALineHangsFromTheTopOfItsBoxSoItIsDrawnOverTheSpeaker()
+    {
+        // the line as the server sends it (MAPTEXT of generate_image's complete_text): laid out in a box far taller than the line, its text
+        // must sit at the box's top, where the view draws the box over the speaker, not at the bottom of the measuring box
+        const string maptext = "<span class='maptext'><span style='color: #e58383'><span class='center '>Hello there</span></span></span>";
+        var (texts, height) = RunechatModel.Layout(maptext, new FixedMetrics());
+        Anomaly.Client.Shared.Maptext.PlacedText first = Assert.Single(texts);
+        Assert.Equal("Hello there", first.Text);
+        Assert.InRange(first.Baseline, 1f, height);
+        Assert.InRange(height, 1f, 24f);
+    }
 }

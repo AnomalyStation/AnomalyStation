@@ -65,10 +65,13 @@ public sealed class GameClient : IWorldFeed, IDisposable
         _replica = new ReplicaWorld();
         _minimaps.Clear(); // D306: the next round's levels send their own
         MinimapMobs = null;
+        MinimapBlips = null;
+        MinimapDisplay = null;
         Weather = null;
         BuildPreview = BuildPreviewMessage.None; // version 70: the next join sends its own
         GunSight = GunSightMessage.None; // version 92: and its own gun sight, whose hits are not new ones
         _gunSightSeen = false;
+        PointerIcon = string.Empty; // version 111: and its own pointer icon
         _photoRequests.Clear(); // version 99: an old round's pictures are not rendered
         _replica.Spawned += e => Spawned?.Invoke(e);
         _replica.Despawned += e => Despawned?.Invoke(e);
@@ -164,6 +167,19 @@ public sealed class GameClient : IWorldFeed, IDisposable
     /// <inheritdoc/>
     public MinimapMobsMessage MinimapMobs { get; private set; }
 
+    /// <inheritdoc/>
+    public MinimapBlipsMessage MinimapBlips { get; private set; }
+
+    /// <inheritdoc/>
+    public MinimapDisplayMessage MinimapDisplay { get; private set; }
+
+    /// <inheritdoc/>
+    public void SendMinimapInput(MinimapInputMessage input)
+    {
+        if (_phase == FeedPhase.Playing)
+            _transport.Send(Channel.State, Codec.Encode(input));
+    }
+
     /// <summary>Version 84 (gaps E2a): the weather of the own mob's level (<see cref="MessageId.Weather"/>), null before the first.</summary>
     public WeatherMessage Weather { get; private set; }
 
@@ -178,6 +194,9 @@ public sealed class GameClient : IWorldFeed, IDisposable
 
     /// <inheritdoc/>
     public int GunSightHits { get; private set; }
+
+    /// <inheritdoc/>
+    public string PointerIcon { get; private set; } = string.Empty;
 
     private bool _gunSightSeen;
 
@@ -531,6 +550,20 @@ public sealed class GameClient : IWorldFeed, IDisposable
                     Fail($"protocol error: bad MinimapMobs ({error})");
                 break;
 
+            case MessageId.MinimapBlips:
+                if (Codec.TryDecode(message, out MinimapBlipsMessage blips, out error))
+                    MinimapBlips = blips;
+                else
+                    Fail($"protocol error: bad MinimapBlips ({error})");
+                break;
+
+            case MessageId.MinimapDisplay:
+                if (Codec.TryDecode(message, out MinimapDisplayMessage display, out error))
+                    MinimapDisplay = display.Open ? display : null;
+                else
+                    Fail($"protocol error: bad MinimapDisplay ({error})");
+                break;
+
             case MessageId.RuntimeResource: // version 79 (silicons SI4d): an image the world made, before the messages that name it
                 if (Codec.TryDecode(message, out RuntimeResourceMessage runtime, out error))
                     Anomaly.Client.Shared.Icons.RuntimeImages.Add(runtime.Path, runtime.Png);
@@ -587,6 +620,13 @@ public sealed class GameClient : IWorldFeed, IDisposable
                 }
                 else
                     Fail($"protocol error: bad GunSight ({error})");
+                break;
+
+            case MessageId.PointerIcon: // version 111: tg's mouse pointer icon, which the crosshair shows
+                if (Codec.TryDecode(message, out PointerIconMessage pointer, out error))
+                    PointerIcon = pointer.Icon;
+                else
+                    Fail($"protocol error: bad PointerIcon ({error})");
                 break;
 
             case MessageId.BuildPreview: // version 70 (D320): what the held tool would build, for the ghost on the aimed tile

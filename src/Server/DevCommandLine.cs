@@ -82,8 +82,14 @@ public enum DevVerb : byte
     /// <summary>M10 slice J: <c>reboot [SECONDS]</c> is tg's admin Reboot World (its regular restart, with a delay): the round ends and the server starts the next one.</summary>
     Reboot,
 
+    /// <summary><c>endround</c> is tg's admin End Round: the round ends (tg's FORCE_END_ROUND) and the server restarts after it as normal.</summary>
+    EndRound,
+
     /// <summary><c>changemap [MAP]</c> is tg's admin Change Map: the next round loads MAP; without one, the maps.</summary>
     ChangeMap,
+
+    /// <summary><c>revertmap</c> is tg's admin Revert Map Vote: the next map's selection is undone, so the map vote may be held again.</summary>
+    RevertMap,
 
     /// <summary>DV704: <c>forcenukies [off]</c>: the next roundstart with at least 5 ready players runs the nuclear operatives (off: cancelled).</summary>
     ForceNukies,
@@ -318,6 +324,14 @@ public enum DevVerb : byte
     /// <summary><c>quirk [WHO] TYPE</c> is tg's admin "Add/Remove Quirks" (human.dm:774) with one <c>/datum/quirk</c> type picked: WHO loses
     /// the quirk if it has it and gains it otherwise (WHO defaults to <c>me</c>).</summary>
     Quirk,
+
+    /// <summary><c>buy [WHO] TYPE</c> is the uplink window's buy button (components/uplink.dm, "buy") pressed for WHO's traitor uplink with one
+    /// <c>/datum/uplink_item</c> type picked: tg's purchase_item, its cost, its item in WHO's hands and its line in the purchase log.</summary>
+    Buy,
+
+    /// <summary><c>action [WHO] TYPE</c> presses WHO's action button of one <c>/datum/action</c> type (its <c>Trigger</c>, as a click on the
+    /// button does): a scripted run's way to an action, such as the tactical map implant's minimap (WHO defaults to <c>me</c>).</summary>
+    Action,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -453,12 +467,15 @@ public static class DevCommandLine
         + "  shuttle time SECONDS                     tg's admin shuttle timers: the call, dock and escape times, and the running timer\n"
         + "  reboot [SECONDS]                         tg's admin Reboot World: the world reboots after SECONDS (default 1) into the next round\n"
         + "  reboot now                               tg's Hard Restart: the world reboots at once, with no countdown\n"
+        + "  endround                                 tg's admin End Round: the round ends and the server restarts after it as normal\n"
         + "  changemap [MAP]                          tg's admin Change Map: the next round loads MAP (without one: the maps)\n"
+        + "  revertmap                                tg's admin Revert Map Vote: the next map's selection is undone, the map vote may be held again\n"
         + "  forcenukies [off]                        the next roundstart with 5+ ready players runs the nuclear operatives (off: cancel)\n"
         + "  give WHO TYPE                            a new item of tg's TYPE (/obj/item/...) in WHO's hands (D130; /obj/item/card/id/advanced/debug: all access)\n"
         + "  drop WHO SLOT                            drops what WHO wears in SLOT (back, suit, head, mask, ...) to the floor (tg's dropItemToGround)\n"
         + "  outfit [WHO] TYPE                        tg's admin Select equipment: equipOutfit of a /datum/outfit type (/datum/outfit/job/security)\n"
         + "  antag [WHO] TYPE                         tg's traitor panel: makes WHO's mind an antagonist of TYPE (/datum/antagonist/traitor)\n"
+        + "  buy [WHO] TYPE                           the uplink's buy button: WHO's traitor uplink buys TYPE (/datum/uplink_item/...)\n"
         + "  robotize WHO                             tg's admin Make Cyborg: WHO becomes a cyborg (Robotize)\n"
         + "  aiize WHO [here]                         tg's admin Make AI: WHO becomes an AI at an AI spawn (here: where WHO stands)\n"
         + "  paiize WHO                               tg's admin Make pAI: a pAI card at WHO's feet and WHO's player the pAI in it\n"
@@ -910,10 +927,24 @@ public static class DevCommandLine
                 command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
                 return true;
             }
+            case DevVerb.Action:
+            {
+                if (w.Length != 2 && w.Length != 3) return Fail("usage: action [WHO] TYPE", out error);
+                if (!IsTypePath(w[^1], "/datum/action")) return Fail($"'{w[^1]}' is not a type path (/datum/action/...)", out error);
+                command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
+                return true;
+            }
             case DevVerb.Quirk:
             {
                 if (w.Length != 2 && w.Length != 3) return Fail("usage: quirk [WHO] TYPE", out error);
                 if (!IsTypePath(w[^1], "/datum/quirk")) return Fail($"'{w[^1]}' is not a type path (/datum/quirk/...)", out error);
+                command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
+                return true;
+            }
+            case DevVerb.Buy:
+            {
+                if (w.Length != 2 && w.Length != 3) return Fail("usage: buy [WHO] TYPE", out error);
+                if (!IsTypePath(w[^1], "/datum/uplink_item")) return Fail($"'{w[^1]}' is not a type path (/datum/uplink_item/...)", out error);
                 command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
                 return true;
             }
@@ -1247,6 +1278,14 @@ public static class DevCommandLine
                 if (w.Length > 2) return Fail("usage: changemap [MAP]", out error);
                 command = new DevCommand(verb, Mode: w.Length == 2 ? w[1] : null);
                 return true;
+            case DevVerb.EndRound:
+                if (w.Length != 1) return Fail("usage: endround", out error);
+                command = new DevCommand(verb);
+                return true;
+            case DevVerb.RevertMap:
+                if (w.Length != 1) return Fail("usage: revertmap", out error);
+                command = new DevCommand(verb);
+                return true;
             case DevVerb.ForceNukies:
                 if (w.Length > 2 || (w.Length == 2 && w[1] != "off")) return Fail("usage: forcenukies [off]", out error);
                 command = new DevCommand(verb, Mode: w.Length == 2 ? w[1] : null);
@@ -1395,13 +1434,17 @@ public static class DevCommandLine
             case "nukecode": verb = DevVerb.NukeCode; return true;
             case "shuttle": verb = DevVerb.Shuttle; return true;
             case "reboot": verb = DevVerb.Reboot; return true;
+            case "endround": verb = DevVerb.EndRound; return true;
             case "changemap": verb = DevVerb.ChangeMap; return true;
+            case "revertmap": verb = DevVerb.RevertMap; return true;
             case "forcenukies": verb = DevVerb.ForceNukies; return true;
             case "give": verb = DevVerb.Give; return true;
             case "outfit": verb = DevVerb.Outfit; return true;
             case "antag": verb = DevVerb.Antag; return true;
             case "trauma": verb = DevVerb.Trauma; return true;
+            case "action": verb = DevVerb.Action; return true;
             case "quirk": verb = DevVerb.Quirk; return true;
+            case "buy": verb = DevVerb.Buy; return true;
             case "robotize": verb = DevVerb.Robotize; return true;
             case "aiize": verb = DevVerb.Aiize; return true;
             case "paiize": verb = DevVerb.Paiize; return true;

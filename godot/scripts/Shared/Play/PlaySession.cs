@@ -922,7 +922,7 @@ public sealed class PlaySession
     private int _objectChunks, _objectChunksSent;
 
     /// <summary>
-    /// Protocol version 112: the object distance in chunks of 8 tiles (the Graphics page's setting): how far the server sends the rooms the view sees,
+    /// Protocol version 117: the object distance in chunks of 8 tiles (the Graphics page's setting): how far the server sends the rooms the view sees,
     /// the lights and the doors. Sent when the game is playing and whenever it changes.
     /// </summary>
     public void SetObjectRange(int chunks) => _objectChunks = Math.Clamp(chunks, ObjectRange.MinChunks, ObjectRange.MaxChunks);

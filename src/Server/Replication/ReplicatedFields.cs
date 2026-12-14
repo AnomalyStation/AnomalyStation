@@ -80,7 +80,7 @@ public static class ReplicatedFields
         new(NetField.VisHost, "tg's flick_overlay_view: an /atom/movable/flick_visual (or a gun's firing effect, M7x; a visual helper /atom/movable/visual, M8x; a unique vis overlay, M8y) in the vis_contents of a turf or an entity (the replicator's own index of the vis_contents writes): the host entity's dm_id, 0 for a turf; the visual stands at its host's turf", "appearance changed (VisContents) of the host, polled every tick while the visual lives"),
         new(NetField.Door, "M10 slice E: an airlock's req_access, req_one_access, unres_sides, emergency and whether a bump would open it now (the vars of door.dm and airlock.dm open's checks); none for any other entity", "read with the entity (a door's state change updates its icon, which hints it)"),
         new(NetField.Ride, "DV371: a level change tg makes after a wait, announced when the wait starts: the port's dm_ride_dz, dm_ride_end and dm_ride_ticks of a movable (LevelRides: an elevator's car and riders in linear_controller.move_after_delay, a ladder's climber over its do_after); none for any other", "polled every tick while LevelRides holds the movable"),
-        new(NetField.Mount, "what carries it: tg's buckled of a living mob (DV890: a mob; version 111: an object too), else tg's pulledby (version 111), as a world id", "read whenever the movable is (a mob every tick, with its posture); set_pulledby hints the pulled thing and what it is buckled to"),
+        new(NetField.Mount, "what carries it: tg's buckled of a living mob (DV890: a mob; version 116: an object too), else tg's pulledby (version 116), as a world id", "read whenever the movable is (a mob every tick, with its posture); set_pulledby hints the pulled thing and what it is buckled to"),
         new(NetField.GasColour, "DV822: tg's gas visual (/obj/effect/abstract/gas_visual, datum_pipeline.dm:353) in a pipe's vis_contents: its color, the weighted blend of its pipenet's gases (CalculateGasmixColor); none for any other entity", "appearance changed of the visual, which re-reads its holders (the vis_contents index)"),
         new(NetField.Flight, "DV416: the port's dm_flight (FlightSeam): a thrown thing's ballistic arc, a fall, a slide the air pushes, the point it rests at; none off a turf or once tg moved it itself", "polled while FlightSeam announces it (a change, every tick while it moves)"),
         new(NetField.Tram, "DV403: a tram's trip, announced when it starts: the port's dm_tram_ride of the tram's platform (TramRides: dispatch_transport, a step off the schedule, the stops); none for any other movable", "polled every tick while TramRides holds the platform"),
@@ -218,7 +218,7 @@ public static class ReplicatedFields
         => v is atom_movable_flick_visual or atom_movable_visual or obj_effect_aquarium || v is obj_effect_overlay_vis { cache_expiration: -1 };
 
     /// <summary>
-    /// Version 111: the world id of what carries <paramref name="movable"/>, 0 for nothing: what a mob is buckled to (tg's <c>buckled</c>: a mob
+    /// Version 116: the world id of what carries <paramref name="movable"/>, 0 for nothing: what a mob is buckled to (tg's <c>buckled</c>: a mob
     /// since version 103, an object too now; its posture's buckled bit is set), else the mob that pulls it (tg's <c>pulledby</c>). A thing whose
     /// buckled mob is pulled names that puller: tg's <c>living/Move</c> hands a buckled mob's move to what it is buckled to.
     /// </summary>
@@ -329,7 +329,7 @@ public static class ReplicatedFields
         var opinion = (DmList)a.get_light_offset();
         ox += Dm.num(opinion[1]);
         oy += Dm.num(opinion[2]);
-        return Light(range, power, a.light_color, Dm.truthy(a.light_on), angle, a.light_dir, height, ox, oy, system_) with { Flicker = a.dm_light_flicker, Fade = a.dm_light_fade }; // version 99: DV688's flame; 102: the spark's fade
+        return Light(range, power, a.light_color, Dm.truthy(a.light_on), angle, a.light_dir, height, ox, oy, system_) with { Flicker = a.dm_light_flicker, Fade = a.dm_light_fade, Pulse = a.dm_light_pulse }; // version 99: DV688's flame; 102: the spark's fade; 114: DV1358's pulse
     }
 
     /// <summary>
@@ -354,7 +354,7 @@ public static class ReplicatedFields
             oy = -(dy + centring) / 32f;
         }
         bool on = Dm.truthy(light.currently_displaying) && light.current_holder == holder;
-        return Light(range, source.light_power, source.light_color, on, 360f, 0f, LIGHTING_HEIGHT, ox, oy, kind) with { Flicker = source.dm_light_flicker, Fade = source.dm_light_fade };
+        return Light(range, source.light_power, source.light_color, on, 360f, 0f, LIGHTING_HEIGHT, ox, oy, kind) with { Flicker = source.dm_light_flicker, Fade = source.dm_light_fade, Pulse = source.dm_light_pulse };
     }
 
     // The overlay light component of an atom whose light it shows on itself (tg's GET_PARENT is the atom and the holder too).

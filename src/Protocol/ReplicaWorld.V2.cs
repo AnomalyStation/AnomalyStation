@@ -276,7 +276,8 @@ public sealed partial class ReplicaWorld
                 throw Bad("screen entry " + entry.Id + " flicks an appearance the table does not have");
             if (entry.VisChildren != null) // version 12
                 foreach (ScreenChild c in entry.VisChildren.Items)
-                    if (c.Appearance.Index > (c.Appearance.Private ? counts.PrivateAppearances : counts.Appearances))
+                    if (c.Appearance.Index > (c.Appearance.Private ? counts.PrivateAppearances : counts.Appearances)
+                        || c.Flick.Index > (c.Flick.Private ? counts.PrivateAppearances : counts.Appearances)) // version 111: its flick
                         throw Bad("screen entry " + entry.Id + "'s vis child " + c.Id + " names an appearance the table does not have");
             if (entry.Group > Limits.MaxHudGroup)
                 throw Bad("screen entry " + entry.Id + " is in HUD group " + entry.Group + ", over " + Limits.MaxHudGroup);
@@ -461,7 +462,7 @@ public sealed partial class ReplicaWorld
             if (block.GamePlaneChanged && !block.GamePlane.IsNone && !TryGetAppearance(block.GamePlane, out _))
                 throw Bad("the game plane names an appearance outside its table");
             GamePlane = block.GamePlaneChanged ? block.GamePlane : TableRef.None;
-            GamePlaneAnimation = block.GamePlaneChanged ? block.GamePlaneAnimation : null; // version 110
+            GamePlaneAnimation = block.GamePlaneChanged ? block.GamePlaneAnimation : null; // version 115
         }
         if (block.VisionChanged || isSnapshot) // version 31: a Snapshot's block names the vision or the mob sees as a person does
             OwnVision = block.VisionChanged ? block.Vision : VisionState.Normal;
@@ -497,7 +498,8 @@ public sealed partial class ReplicaWorld
             throw Bad("screen entry " + entry.Id + " flicks an appearance the table does not have");
         if (entry.VisChildren != null) // version 12
             foreach (ScreenChild c in entry.VisChildren.Items)
-                if (c.Appearance.Index > (c.Appearance.Private ? _privateAppearances.Count : _appearances.Count))
+                if (c.Appearance.Index > (c.Appearance.Private ? _privateAppearances.Count : _appearances.Count)
+                    || c.Flick.Index > (c.Flick.Private ? _privateAppearances.Count : _appearances.Count)) // version 111: its flick
                     throw Bad("screen entry " + entry.Id + "'s vis child " + c.Id + " names an appearance the table does not have");
         if (entry.Group > Limits.MaxHudGroup)
             throw Bad("screen entry " + entry.Id + " is in HUD group " + entry.Group + ", over " + Limits.MaxHudGroup);
