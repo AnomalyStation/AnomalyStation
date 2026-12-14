@@ -9308,6 +9308,8 @@
     },
     {
       "id": "notice_board_empty",
+      "output": { "at": [ 0.12, 1.22, 0.5 ], "dir": [ 0, 0, 1 ] },
+      "scale": 1.513,
       "family": "furniture/notice_board",
       "icons": ["icons/obj/wallmounts.dmi"],
       "states": ["noticeboard"],
@@ -9316,7 +9318,7 @@
       "source": {"width": 0.9, "height": 0.9},
       "fit": {"width": "uniform", "height": 1.2},
       "overlayFrames": true,
-      "offset": [0, 0, -1.0],
+      "offset": [ 0, -0.292, -1 ],
       "parts": {
         "model": {"file": "furniture/notice_board/notice_board_empty.glb"}
       }
