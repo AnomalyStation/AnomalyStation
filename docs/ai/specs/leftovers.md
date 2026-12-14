@@ -560,6 +560,9 @@ ninja's outfit), and one is never reached in tg (space's `replace_floor`). The p
 - **Sites and rows**: the inventory's class A rows of package A1 (13); the register rows say "the wizard sweep". The wizard
   port's own untranslated pieces the audit found with no row got rows only (D380): not-translated.md section 311.
 
+D433's items (1) and (2), Dynamic, the random events and the round end's leftovers, then the departments behind the open jobs
+and the ghost roles, are planned in `round-departments.md` (computer B's B28-B38).
+
 ## 4. Blocked (B): for the later groups' campaigns
 
 The items wait for a system of a later group. Every item with its tg where is in the inventory (class B, the owner column).
