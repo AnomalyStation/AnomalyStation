@@ -572,7 +572,9 @@ public static class TguiRender
                     click();
             };
         }
-        if (node.Fill)
+        // a ScrollContainer has no minimum height, so a scrollable section with no height of its own takes the window's free space
+        // instead of collapsing to its title (StateLawUi's law list, ApcControl's logs)
+        if (node.Fill || (node.Scrollable && node.Height == null))
         {
             panel.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
             panel.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;

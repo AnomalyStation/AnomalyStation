@@ -42,6 +42,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The State Laws window of the AI, cyborgs and pAIs shows its list of laws to pick again; it was drawn empty.
 - The tutorials' "Remind me later" button is dark with one line of text; the hint picture starts under the crosshair and fades out.
 - A body or thing on your own tile, like the body a ghost leaves, no longer fills the view; it shows when you look down, as your own body does.
 - The roulette table's window stacks its bet buttons as in tg and fits without a horizontal scrollbar.
