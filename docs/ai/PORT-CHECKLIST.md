@@ -31,7 +31,7 @@ Sources:
 - the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,213
   live and 2,828 inert; 65,645 tg procs, of them 57,692 translated (87%) and 125 stubbed;
 - MetaStation's map (`_maps/map_files/MetaStation/MetaStation.dmm`): how many of each type it places;
-- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 412 of tg's 444 interfaces;
+- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 414 of tg's 444 interfaces;
 - the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,193
   live and 2,848 inert; 65,645 tg procs, of them 57,624 translated (87%) and 127 stubbed;
 - the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 404 of tg's 444 interfaces;
@@ -445,7 +445,7 @@ ruins, the CentCom level and the transit and reserved levels. The port runs the 
 
 ### 11.1 Interface and HUD
 
-- [ ] The tgui windows the client does not draw: 32 of tg's 444; the full index is section 13
+- [ ] The tgui windows the client does not draw: 30 of tg's 444; the full index is section 13
 - [ ] The tgui windows the client does not draw: 41 of tg's 444; the full index is section 13
 - [ ] The HUDs of other mobs (`/datum/hud`: pAI (done, silicons SI6), alien and larva (done, gaps X5), blob overmind, revenant (done, A15), guardian and dextrous (done, syndicate X2), soulscythe (done, B11), the player slime (done, B11)); the human and ghost HUDs are live (the robot's: silicons SI2, the AI's: SI4; the ghost's toggle boxes: B11)
 - [ ] Action buttons: item actions (`/datum/action/item_action` 118/125 live); spells (226), innate actions (`/datum/action/innate` 118/162) and vehicle actions (`/datum/action/vehicle` 33/43) come with their owners
