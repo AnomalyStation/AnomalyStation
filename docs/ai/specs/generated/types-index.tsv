@@ -2455,7 +2455,7 @@ proc	/datum/controller/global_vars	InitGlobalmessage_delay	code/game/machinery/t
 proc	/datum/controller/global_vars	InitGlobalpreset_station_message_server_key	code/game/machinery/telecomms/machines/message_server.dm:167		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaltelecomm_machines	code/game/machinery/telecomms/telecomunications.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaldye_registry	code/game/machinery/washing_machine.dm:2		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalnebula_vomits	code/game/objects/effects/decals/cleanable/mess.dm:222		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalnebula_vomits	code/game/objects/effects/decals/cleanable/mess.dm:222		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalweakpoints_spawned	code/game/objects/effects/decals/turfdecal/weakpoint.dm:7		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalactive_cosmic_fields	code/game/objects/effects/forcefields.dm:98		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalglowshrooms	code/game/objects/effects/glowshroom.dm:2		yes	full	proc root
@@ -2639,7 +2639,7 @@ proc	/datum/controller/global_vars	InitGlobaljam_on_wardec	code/modules/antagoni
 proc	/datum/controller/global_vars	InitGloballight_pirate_gangs	code/modules/antagonists/pirate/pirate_gangs.dm:2		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalheavy_pirate_gangs	code/modules/antagonists/pirate/pirate_gangs.dm:3		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalrevolution_handler	code/modules/antagonists/revolution/revolution_handler.dm:1		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalvoidwalker_void	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalvoidwalker_void	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalwizard_spellbook_purchases_by_key	code/modules/antagonists/wizard/wizard.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcanvas_dimensions	code/modules/art/paintings.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalasset_datums	code/modules/asset_cache/asset_list.dm:5		no	-	proc root
@@ -5875,14 +5875,14 @@ proc	/datum/action/cooldown/mob_cooldown/charge/rust	on_move	code/modules/antago
 proc	/datum/action/cooldown/mob_cooldown/charge/rust	DestroySurroundings	code/modules/antagonists/heretic/magic/rust_charge.dm:36	charger	no	-	proc
 proc	/datum/action/cooldown/mob_cooldown/charge/rust	on_bump	code/modules/antagonists/heretic/magic/rust_charge.dm:46	source,target	no	-	proc
 proc	/datum/action/cooldown/mob_cooldown/charge/rust	affect_aoe	code/modules/antagonists/heretic/magic/rust_charge.dm:58		no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/charge/sunwalker	/datum/action/cooldown/mob_cooldown/charge	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:91	inert	datum_action_cooldown_mob_cooldown_charge_sunwalker	0	0
-proc	/datum/action/cooldown/mob_cooldown/charge/sunwalker	on_move	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:98	source,new_loc,target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/charge/sunwalker	charge_end	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:103	source	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/charge/sunwalker	do_charge_indicator	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:109	charger,charge_target	no	-	proc
-type	/datum/action/cooldown/mob_cooldown/charge/voidwalker	/datum/action/cooldown/mob_cooldown/charge	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:113	inert	datum_action_cooldown_mob_cooldown_charge_voidwalker	0	0
-proc	/datum/action/cooldown/mob_cooldown/charge/voidwalker	do_charge_indicator	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:126	charger,charge_target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/charge/voidwalker	on_moved	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:130	source	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/charge/voidwalker	PreActivate	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:133	target	no	-	proc
+type	/datum/action/cooldown/mob_cooldown/charge/sunwalker	/datum/action/cooldown/mob_cooldown/charge	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:91	live	datum_action_cooldown_mob_cooldown_charge_sunwalker	1	0
+proc	/datum/action/cooldown/mob_cooldown/charge/sunwalker	on_move	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:98	source,new_loc,target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/charge/sunwalker	charge_end	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:103	source	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/charge/sunwalker	do_charge_indicator	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:109	charger,charge_target	yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/charge/voidwalker	/datum/action/cooldown/mob_cooldown/charge	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:113	live	datum_action_cooldown_mob_cooldown_charge_voidwalker	1	0
+proc	/datum/action/cooldown/mob_cooldown/charge/voidwalker	do_charge_indicator	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:126	charger,charge_target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/charge/voidwalker	on_moved	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:130	source	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/charge/voidwalker	PreActivate	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:133	target	yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/charge/the_thing	/datum/action/cooldown/mob_cooldown/charge	code/modules/mob/living/basic/boss/thing/thing_abilities.dm:45	live	datum_action_cooldown_mob_cooldown_charge_the_thing	1	0
 proc	/datum/action/cooldown/mob_cooldown/charge/the_thing	charge_sequence	code/modules/mob/living/basic/boss/thing/thing_abilities.dm:49	charger,target_atom,delay,past	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/charge/the_thing	do_charge_indicator	code/modules/mob/living/basic/boss/thing/thing_abilities.dm:57	charger,charge_target	yes	full	proc
@@ -6651,12 +6651,12 @@ type	/datum/action/cooldown/spell/pointed/void_phase	/datum/action/cooldown/spel
 proc	/datum/action/cooldown/spell/pointed/void_phase	before_cast	code/modules/antagonists/heretic/magic/void_phase.dm:25	cast_on	no	-	proc
 proc	/datum/action/cooldown/spell/pointed/void_phase	cast	code/modules/antagonists/heretic/magic/void_phase.dm:34	cast_on	no	-	proc
 proc	/datum/action/cooldown/spell/pointed/void_phase	cause_aoe	code/modules/antagonists/heretic/magic/void_phase.dm:51	target_turf,effect_type	no	-	proc root
-type	/datum/action/cooldown/spell/pointed/unsettle	/datum/action/cooldown/spell/pointed	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:3	inert	datum_action_cooldown_spell_pointed_unsettle	0	0
-proc	/datum/action/cooldown/spell/pointed/unsettle	is_valid_target	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:24	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/unsettle	cast	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:37	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/unsettle	check_if_staring	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:50	target	no	-	proc root
-proc	/datum/action/cooldown/spell/pointed/unsettle	spookify	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:61	target	no	-	proc root
-proc	/datum/action/cooldown/spell/pointed/unsettle	is_combatting	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:71		no	-	proc root
+type	/datum/action/cooldown/spell/pointed/unsettle	/datum/action/cooldown/spell/pointed	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:3	live	datum_action_cooldown_spell_pointed_unsettle	1	0
+proc	/datum/action/cooldown/spell/pointed/unsettle	is_valid_target	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:24	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/unsettle	cast	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:37	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/unsettle	check_if_staring	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:50	target	yes	full	proc root
+proc	/datum/action/cooldown/spell/pointed/unsettle	spookify	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:61	target	yes	full	proc root
+proc	/datum/action/cooldown/spell/pointed/unsettle	is_combatting	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:71		yes	full	proc root
 type	/datum/action/cooldown/spell/pointed/untie_shoes	/datum/action/cooldown/spell/pointed	code/modules/spells/spell_types/pointed/tie_shoes.dm:3	live	datum_action_cooldown_spell_pointed_untie_shoes	1	0
 proc	/datum/action/cooldown/spell/pointed/untie_shoes	New	code/modules/spells/spell_types/pointed/tie_shoes.dm:26	Target	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/untie_shoes	level_spell	code/modules/spells/spell_types/pointed/tie_shoes.dm:31	bypass_cap	yes	full	proc
@@ -8632,8 +8632,8 @@ proc	/datum/hud/dextrous	initialize_screen_objects	code/_onclick/hud/generic_dex
 type	/datum/hud/dextrous/drone	/datum/hud/dextrous	code/_onclick/hud/drones.dm:2	live	datum_hud_dextrous_drone	0	0
 type	/datum/hud/dextrous/guardian	/datum/hud/dextrous	code/_onclick/hud/guardian.dm:10	live	datum_hud_dextrous_guardian	1	0
 proc	/datum/hud/dextrous/guardian	initialize_screen_objects	code/_onclick/hud/guardian.dm:13		yes	full	proc
-type	/datum/hud/dextrous/voidwalker	/datum/hud/dextrous	code/_onclick/hud/voidwalker.dm:2	inert	datum_hud_dextrous_voidwalker	0	0
-proc	/datum/hud/dextrous/voidwalker	initialize_screen_objects	code/_onclick/hud/voidwalker.dm:5		no	-	proc
+type	/datum/hud/dextrous/voidwalker	/datum/hud/dextrous	code/_onclick/hud/voidwalker.dm:2	live	datum_hud_dextrous_voidwalker	1	0
+proc	/datum/hud/dextrous/voidwalker	initialize_screen_objects	code/_onclick/hud/voidwalker.dm:5		yes	full	proc
 type	/datum/hud/ghost	/datum/hud	code/_onclick/hud/ghost.dm:3	live	datum_hud_ghost	1	0
 proc	/datum/hud/ghost	initialize_screen_objects	code/_onclick/hud/ghost.dm:5		yes	full	proc
 proc	/datum/hud/ghost	position_hudbox	code/_onclick/hud/ghost.dm:21	i	yes	full	proc root
@@ -9638,10 +9638,10 @@ proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	create_ruleset_bo
 proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:792	candidate,good_version	yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	find_clone	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:802		yes	full	proc root
 proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	find_clone_candidates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:809		yes	full	proc root
-type	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822	inert	datum_dynamic_ruleset_midround_from_ghosts_voidwalker	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:836		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:839		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:842	candidate	no	-	proc
+type	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822	live	datum_dynamic_ruleset_midround_from_ghosts_voidwalker	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:836		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:839		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:842	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:848	inert	datum_dynamic_ruleset_midround_from_ghosts_fugitives	0	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:865		no	-	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	collect_candidates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:869		no	-	proc
@@ -14016,11 +14016,11 @@ type	/datum/status_effect/void_chill/lasting	/datum/status_effect/void_chill	cod
 type	/datum/status_effect/void_conduit	/datum/status_effect	code/modules/antagonists/heretic/structures/void_conduit.dm:93	inert	datum_status_effect_void_conduit	0	0
 proc	/datum/status_effect/void_conduit	on_apply	code/modules/antagonists/heretic/structures/void_conduit.dm:98		no	-	proc
 proc	/datum/status_effect/void_conduit	on_remove	code/modules/antagonists/heretic/structures/void_conduit.dm:102		no	-	proc
-type	/datum/status_effect/planet_allergy	/datum/status_effect	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:6	inert	datum_status_effect_planet_allergy	0	0
-proc	/datum/status_effect/planet_allergy	tick	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:10		no	-	proc
-type	/datum/status_effect/void_chomped	/datum/status_effect	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:20	inert	datum_status_effect_void_chomped	0	0
-proc	/datum/status_effect/void_chomped	on_apply	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:26		no	-	proc
-proc	/datum/status_effect/void_chomped	on_remove	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:30		no	-	proc
+type	/datum/status_effect/planet_allergy	/datum/status_effect	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:6	live	datum_status_effect_planet_allergy	1	0
+proc	/datum/status_effect/planet_allergy	tick	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:10		yes	full	proc
+type	/datum/status_effect/void_chomped	/datum/status_effect	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:20	live	datum_status_effect_void_chomped	1	0
+proc	/datum/status_effect/void_chomped	on_apply	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:26		yes	full	proc
+proc	/datum/status_effect/void_chomped	on_remove	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:30		yes	full	proc
 type	/datum/status_effect/teleport_flux	/datum/status_effect	code/modules/antagonists/wizard/equipment/teleport_rod.dm:138	live	datum_status_effect_teleport_flux	1	0
 proc	/datum/status_effect/teleport_flux	on_apply	code/modules/antagonists/wizard/equipment/teleport_rod.dm:150		yes	full	proc
 proc	/datum/status_effect/teleport_flux	on_remove	code/modules/antagonists/wizard/equipment/teleport_rod.dm:154		yes	full	proc
@@ -17494,16 +17494,16 @@ proc	/datum/brain_trauma/severe/split_personality/blackout	on_gain	code/datums/b
 proc	/datum/brain_trauma/severe/split_personality/blackout	on_lose	code/datums/brain_damage/split_personality.dm:296		yes	full	proc
 proc	/datum/brain_trauma/severe/split_personality/blackout	on_splashed	code/datums/brain_damage/split_personality.dm:303		yes	full	proc root
 proc	/datum/brain_trauma/severe/split_personality/blackout	on_life	code/datums/brain_damage/split_personality.dm:308	seconds_per_tick	yes	full	proc
-type	/datum/brain_trauma/voided	/datum/brain_trauma	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:3	inert	datum_brain_trauma_voided	0	0
-proc	/datum/brain_trauma/voided	on_gain	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:28		no	-	proc
-proc	/datum/brain_trauma/voided	on_lose	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:62		no	-	proc
-proc	/datum/brain_trauma/voided	on_life	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:78	seconds_per_tick	no	-	proc
-proc	/datum/brain_trauma/voided	texture_limb	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:85	source,limb	no	-	proc root
-proc	/datum/brain_trauma/voided	untexture_limb	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:95	source,limb	no	-	proc root
-proc	/datum/brain_trauma/voided	on_death	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:106		no	-	proc
-type	/datum/brain_trauma/voided/stable	/datum/brain_trauma/voided	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:114	inert	datum_brain_trauma_voided_stable	0	0
-proc	/datum/brain_trauma/voided/stable	on_gain	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:119		no	-	proc
-proc	/datum/brain_trauma/voided/stable	on_lose	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:124		no	-	proc
+type	/datum/brain_trauma/voided	/datum/brain_trauma	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:3	live	datum_brain_trauma_voided	1	0
+proc	/datum/brain_trauma/voided	on_gain	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:28		yes	full	proc
+proc	/datum/brain_trauma/voided	on_lose	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:62		yes	full	proc
+proc	/datum/brain_trauma/voided	on_life	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:78	seconds_per_tick	yes	full	proc
+proc	/datum/brain_trauma/voided	texture_limb	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:85	source,limb	yes	full	proc root
+proc	/datum/brain_trauma/voided	untexture_limb	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:95	source,limb	yes	full	proc root
+proc	/datum/brain_trauma/voided	on_death	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:106		yes	full	proc
+type	/datum/brain_trauma/voided/stable	/datum/brain_trauma/voided	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:114	live	datum_brain_trauma_voided_stable	1	0
+proc	/datum/brain_trauma/voided/stable	on_gain	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:119		yes	full	proc
+proc	/datum/brain_trauma/voided/stable	on_lose	code/modules/antagonists/voidwalker/voidwalker_traumas.dm:124		yes	full	proc
 type	/datum/changelog	/datum	code/datums/changelog/changelog.dm:4	live	datum_changelog	1	0
 proc	/datum/changelog	ui_state	code/datums/changelog/changelog.dm:4		yes	full	proc
 proc	/datum/changelog	ui_interact	code/datums/changelog/changelog.dm:7	user,ui	yes	full	proc
@@ -17798,10 +17798,10 @@ proc	/datum/component/bane	pre_attack	code/datums/components/bane.dm:136	source,
 proc	/datum/component/bane	after_attack	code/datums/components/bane.dm:149	source,target,attacker	yes	full	proc root
 proc	/datum/component/bane	on_thrown_hit	code/datums/components/bane.dm:159	source,hit_atom,hit_zone,blocked,throwingdatum	yes	full	proc root
 proc	/datum/component/bane	projectile_hit	code/datums/components/bane.dm:181	source,firer,target,angle,hit_zone,blocked	yes	full	proc root
-type	/datum/component/banned_from_space	/datum/component	code/datums/components/banned_from_space.dm:4	inert	datum_component_banned_from_space	0	0
-proc	/datum/component/banned_from_space	Initialize	code/datums/components/banned_from_space.dm:8		no	-	proc
-proc	/datum/component/banned_from_space	check_if_space	code/datums/components/banned_from_space.dm:14	source,new_location	no	-	proc root
-proc	/datum/component/banned_from_space	send_back	code/datums/components/banned_from_space.dm:28	parent	no	-	proc root
+type	/datum/component/banned_from_space	/datum/component	code/datums/components/banned_from_space.dm:4	live	datum_component_banned_from_space	1	0
+proc	/datum/component/banned_from_space	Initialize	code/datums/components/banned_from_space.dm:8		yes	full	proc
+proc	/datum/component/banned_from_space	check_if_space	code/datums/components/banned_from_space.dm:14	source,new_location	yes	full	proc root
+proc	/datum/component/banned_from_space	send_back	code/datums/components/banned_from_space.dm:28	parent	yes	full	proc root
 type	/datum/component/basic_inhands	/datum/component	code/datums/components/basic_inhands.dm:6	live	datum_component_basic_inhands	1	0
 proc	/datum/component/basic_inhands	Initialize	code/datums/components/basic_inhands.dm:14	display_layer,y_offset,x_offset	yes	full	proc
 proc	/datum/component/basic_inhands	RegisterWithParent	code/datums/components/basic_inhands.dm:23		yes	full	proc
@@ -18392,9 +18392,9 @@ proc	/datum/component/death_linked	Initialize	code/datums/components/death_linke
 proc	/datum/component/death_linked	RegisterWithParent	code/datums/components/death_linked.dm:18		no	-	proc
 proc	/datum/component/death_linked	UnregisterFromParent	code/datums/components/death_linked.dm:22		no	-	proc
 proc	/datum/component/death_linked	on_death	code/datums/components/death_linked.dm:27	target,gibbed	no	-	proc root
-type	/datum/component/debris_bleeder	/datum/component	code/datums/components/debris_bleeder.dm:5	inert	datum_component_debris_bleeder	0	0
-proc	/datum/component/debris_bleeder	Initialize	code/datums/components/debris_bleeder.dm:13	debris_to_damage,damage_type,sound,sound_threshold	no	-	proc
-proc	/datum/component/debris_bleeder	on_apply_damage	code/datums/components/debris_bleeder.dm:24	liver,amount,damage_type	no	-	proc root
+type	/datum/component/debris_bleeder	/datum/component	code/datums/components/debris_bleeder.dm:5	live	datum_component_debris_bleeder	1	0
+proc	/datum/component/debris_bleeder	Initialize	code/datums/components/debris_bleeder.dm:13	debris_to_damage,damage_type,sound,sound_threshold	yes	full	proc
+proc	/datum/component/debris_bleeder	on_apply_damage	code/datums/components/debris_bleeder.dm:24	liver,amount,damage_type	yes	full	proc root
 type	/datum/component/defaceable	/datum/component	code/datums/components/defaceable.dm:4	live	datum_component_defaceable	1	0
 proc	/datum/component/defaceable	Initialize	code/datums/components/defaceable.dm:14	icon,icon_states,drawing_of,on_defaced	yes	full	proc
 proc	/datum/component/defaceable	RegisterWithParent	code/datums/components/defaceable.dm:23		yes	full	proc
@@ -18695,16 +18695,16 @@ proc	/datum/component/ghostrole_on_revive	set_spawner_info	code/datums/component
 proc	/datum/component/ghostrole_on_revive	remove_orbit_twitching	code/datums/components/ghostrole_on_revive.dm:171	parent_mob	yes	full	proc root
 proc	/datum/component/ghostrole_on_revive	block_formaldehyde_metabolism	code/datums/components/ghostrole_on_revive.dm:177	source,chem,seconds_per_tick,metabolization_ratio	yes	full	proc root
 proc	/datum/component/ghostrole_on_revive	Destroy	code/datums/components/ghostrole_on_revive.dm:183	force	yes	full	proc
-type	/datum/component/glass_passer	/datum/component	code/datums/components/glass_passer.dm:4	inert	datum_component_glass_passer	0	0
-proc	/datum/component/glass_passer	Initialize	code/datums/components/glass_passer.dm:8	pass_time,deform_glass	no	-	proc
-proc	/datum/component/glass_passer	RegisterWithParent	code/datums/components/glass_passer.dm:15		no	-	proc
-proc	/datum/component/glass_passer	UnregisterFromParent	code/datums/components/glass_passer.dm:28		no	-	proc
-proc	/datum/component/glass_passer	on_cross_over	code/datums/components/glass_passer.dm:32	passer,crosser	no	-	proc root
-proc	/datum/component/glass_passer	on_moved	code/datums/components/glass_passer.dm:43	phaser,old_loc,dir,forced,old_locs	no	-	proc root
-proc	/datum/component/glass_passer	blomperize	code/datums/components/glass_passer.dm:53	structure	no	-	proc root
-proc	/datum/component/glass_passer	unblomperize	code/datums/components/glass_passer.dm:60	structure	no	-	proc root
-proc	/datum/component/glass_passer	bumped	code/datums/components/glass_passer.dm:64	owner,bumpee	no	-	proc root
-proc	/datum/component/glass_passer	phase_through_glass	code/datums/components/glass_passer.dm:72	owner,bumpee	no	-	proc root
+type	/datum/component/glass_passer	/datum/component	code/datums/components/glass_passer.dm:4	live	datum_component_glass_passer	1	0
+proc	/datum/component/glass_passer	Initialize	code/datums/components/glass_passer.dm:8	pass_time,deform_glass	yes	full	proc
+proc	/datum/component/glass_passer	RegisterWithParent	code/datums/components/glass_passer.dm:15		yes	full	proc
+proc	/datum/component/glass_passer	UnregisterFromParent	code/datums/components/glass_passer.dm:28		yes	full	proc
+proc	/datum/component/glass_passer	on_cross_over	code/datums/components/glass_passer.dm:32	passer,crosser	yes	full	proc root
+proc	/datum/component/glass_passer	on_moved	code/datums/components/glass_passer.dm:43	phaser,old_loc,dir,forced,old_locs	yes	full	proc root
+proc	/datum/component/glass_passer	blomperize	code/datums/components/glass_passer.dm:53	structure	yes	full	proc root
+proc	/datum/component/glass_passer	unblomperize	code/datums/components/glass_passer.dm:60	structure	yes	full	proc root
+proc	/datum/component/glass_passer	bumped	code/datums/components/glass_passer.dm:64	owner,bumpee	yes	full	proc root
+proc	/datum/component/glass_passer	phase_through_glass	code/datums/components/glass_passer.dm:72	owner,bumpee	yes	full	proc root
 type	/datum/component/gps	/datum/component	code/datums/components/gps.dm:5	live	datum_component_gps	1	0
 proc	/datum/component/gps	Initialize	code/datums/components/gps.dm:10	_gpstag,_tracking	yes	full	proc
 proc	/datum/component/gps	Destroy	code/datums/components/gps.dm:17		yes	full	proc
@@ -20034,35 +20034,35 @@ proc	/datum/component/soulstoned	UnregisterFromParent	code/datums/components/sou
 type	/datum/component/sound_player	/datum/component	code/datums/components/sound_player.dm:8	live	datum_component_sound_player	1	0
 proc	/datum/component/sound_player	Initialize	code/datums/components/sound_player.dm:14	volume,sounds,uses,signal_list	yes	full	proc
 proc	/datum/component/sound_player	play_sound	code/datums/components/sound_player.dm:31		yes	full	proc root
-type	/datum/component/planet_allergy	/datum/component	code/datums/components/space_allergy.dm:4	inert	datum_component_planet_allergy	0	0
-proc	/datum/component/planet_allergy	Initialize	code/datums/components/space_allergy.dm:6		no	-	proc
-proc	/datum/component/planet_allergy	Destroy	code/datums/components/space_allergy.dm:13	force	no	-	proc
-proc	/datum/component/planet_allergy	entered_area	code/datums/components/space_allergy.dm:17	parent,new_area	no	-	proc root
-type	/datum/component/space_camo	/datum/component	code/datums/components/space_camo.dm:4	inert	datum_component_space_camo	0	0
-proc	/datum/component/space_camo	Initialize	code/datums/components/space_camo.dm:22	space_alpha,non_space_alpha,alpha_to_self,reveal_after_combat,camo_icon	no	-	proc
-proc	/datum/component/space_camo	RegisterWithParent	code/datums/components/space_camo.dm:32		no	-	proc
-proc	/datum/component/space_camo	UnregisterFromParent	code/datums/components/space_camo.dm:54		no	-	proc
-proc	/datum/component/space_camo	Destroy	code/datums/components/space_camo.dm:67	force	no	-	proc
-proc	/datum/component/space_camo	on_atom_entering	code/datums/components/space_camo.dm:71	entering,entered	no	-	proc root
-proc	/datum/component/space_camo	attempt_enter_camo	code/datums/components/space_camo.dm:77		no	-	proc root
-proc	/datum/component/space_camo	force_exit_camo	code/datums/components/space_camo.dm:86		no	-	proc root
-proc	/datum/component/space_camo	enter_camo	code/datums/components/space_camo.dm:93	parent	no	-	proc root
-proc	/datum/component/space_camo	exit_camo	code/datums/components/space_camo.dm:101	parent	no	-	proc root
-proc	/datum/component/space_camo	show_client_image	code/datums/components/space_camo.dm:112	show_to	no	-	proc root
-proc	/datum/component/space_camo	remove_client_image	code/datums/components/space_camo.dm:116	remove_from	no	-	proc root
-proc	/datum/component/space_camo	added_invisibility_block	code/datums/components/space_camo.dm:120	parent	no	-	proc root
-proc	/datum/component/space_camo	removed_invisibility_block	code/datums/components/space_camo.dm:125	parent	no	-	proc root
-type	/datum/component/space_dive	/datum/component	code/datums/components/space_dive.dm:4	inert	datum_component_space_dive	0	0
-proc	/datum/component/space_dive	Initialize	code/datums/components/space_dive.dm:16	jaunt_type	no	-	proc
-proc	/datum/component/space_dive	bump	code/datums/components/space_dive.dm:25	parent,bumped	no	-	proc root
-proc	/datum/component/space_dive	attempt_dive	code/datums/components/space_dive.dm:41	parent,bumped	no	-	proc root
-proc	/datum/component/space_dive	dive	code/datums/components/space_dive.dm:47	bumped	no	-	proc root
-proc	/datum/component/space_dive	move_check	code/datums/components/space_dive.dm:60	jaunt,parent,new_turf	no	-	proc root
-proc	/datum/component/space_dive	attempt_surface	code/datums/components/space_dive.dm:70	parent,new_turf	no	-	proc root
-proc	/datum/component/space_dive	check_if_moved	code/datums/components/space_dive.dm:81	parent,do_after_turf	no	-	proc root
-proc	/datum/component/space_dive	surface	code/datums/components/space_dive.dm:84	holder,parent,target	no	-	proc root
-proc	/datum/component/space_dive	on_unarmed_attack	code/datums/components/space_dive.dm:99	source,target,proximity,modifiers	no	-	proc root
-proc	/datum/component/space_dive	try_enter	code/datums/components/space_dive.dm:106	source,decal	no	-	proc root
+type	/datum/component/planet_allergy	/datum/component	code/datums/components/space_allergy.dm:4	live	datum_component_planet_allergy	1	0
+proc	/datum/component/planet_allergy	Initialize	code/datums/components/space_allergy.dm:6		yes	full	proc
+proc	/datum/component/planet_allergy	Destroy	code/datums/components/space_allergy.dm:13	force	yes	full	proc
+proc	/datum/component/planet_allergy	entered_area	code/datums/components/space_allergy.dm:17	parent,new_area	yes	full	proc root
+type	/datum/component/space_camo	/datum/component	code/datums/components/space_camo.dm:4	live	datum_component_space_camo	1	0
+proc	/datum/component/space_camo	Initialize	code/datums/components/space_camo.dm:22	space_alpha,non_space_alpha,alpha_to_self,reveal_after_combat,camo_icon	yes	full	proc
+proc	/datum/component/space_camo	RegisterWithParent	code/datums/components/space_camo.dm:32		yes	full	proc
+proc	/datum/component/space_camo	UnregisterFromParent	code/datums/components/space_camo.dm:54		yes	full	proc
+proc	/datum/component/space_camo	Destroy	code/datums/components/space_camo.dm:67	force	yes	full	proc
+proc	/datum/component/space_camo	on_atom_entering	code/datums/components/space_camo.dm:71	entering,entered	yes	full	proc root
+proc	/datum/component/space_camo	attempt_enter_camo	code/datums/components/space_camo.dm:77		yes	full	proc root
+proc	/datum/component/space_camo	force_exit_camo	code/datums/components/space_camo.dm:86		yes	full	proc root
+proc	/datum/component/space_camo	enter_camo	code/datums/components/space_camo.dm:93	parent	yes	full	proc root
+proc	/datum/component/space_camo	exit_camo	code/datums/components/space_camo.dm:101	parent	yes	full	proc root
+proc	/datum/component/space_camo	show_client_image	code/datums/components/space_camo.dm:112	show_to	yes	full	proc root
+proc	/datum/component/space_camo	remove_client_image	code/datums/components/space_camo.dm:116	remove_from	yes	full	proc root
+proc	/datum/component/space_camo	added_invisibility_block	code/datums/components/space_camo.dm:120	parent	yes	full	proc root
+proc	/datum/component/space_camo	removed_invisibility_block	code/datums/components/space_camo.dm:125	parent	yes	full	proc root
+type	/datum/component/space_dive	/datum/component	code/datums/components/space_dive.dm:4	live	datum_component_space_dive	1	0
+proc	/datum/component/space_dive	Initialize	code/datums/components/space_dive.dm:16	jaunt_type	yes	full	proc
+proc	/datum/component/space_dive	bump	code/datums/components/space_dive.dm:25	parent,bumped	yes	full	proc root
+proc	/datum/component/space_dive	attempt_dive	code/datums/components/space_dive.dm:41	parent,bumped	yes	full	proc root
+proc	/datum/component/space_dive	dive	code/datums/components/space_dive.dm:47	bumped	yes	full	proc root
+proc	/datum/component/space_dive	move_check	code/datums/components/space_dive.dm:60	jaunt,parent,new_turf	yes	full	proc root
+proc	/datum/component/space_dive	attempt_surface	code/datums/components/space_dive.dm:70	parent,new_turf	yes	full	proc root
+proc	/datum/component/space_dive	check_if_moved	code/datums/components/space_dive.dm:81	parent,do_after_turf	yes	full	proc root
+proc	/datum/component/space_dive	surface	code/datums/components/space_dive.dm:84	holder,parent,target	yes	full	proc root
+proc	/datum/component/space_dive	on_unarmed_attack	code/datums/components/space_dive.dm:99	source,target,proximity,modifiers	yes	full	proc root
+proc	/datum/component/space_dive	try_enter	code/datums/components/space_dive.dm:106	source,decal	yes	full	proc root
 type	/datum/component/spawner	/datum/component	code/datums/components/spawner.dm:5	live	datum_component_spawner	1	0
 proc	/datum/component/spawner	Initialize	code/datums/components/spawner.dm:47	spawn_types,spawn_time,max_spawned,max_spawn_per_attempt,max_spawn_types_per_attempt,faction,spawn_text,spawn_callback,spawn_distance,spawn_distance_exclude,initial_spawn_delay,spawner_logic,max_waves,effect,sound_effect,spawn_windup,linked_mob	yes	full	proc
 proc	/datum/component/spawner	process	code/datums/components/spawner.dm:99		yes	full	proc
@@ -20341,9 +20341,9 @@ proc	/datum/component/temporary_description	RegisterWithParent	code/datums/compo
 proc	/datum/component/temporary_description	UnregisterFromParent	code/datums/components/temporary_description.dm:32		yes	full	proc
 proc	/datum/component/temporary_description	on_examined	code/datums/components/temporary_description.dm:35	corpse,thing_inspector,examine_list	yes	full	proc root
 proc	/datum/component/temporary_description	remove_component	code/datums/components/temporary_description.dm:42		yes	full	proc root
-type	/datum/component/temporary_glass_shatterer	/datum/component	code/datums/components/temporary_glass_shatter.dm:2	inert	datum_component_temporary_glass_shatterer	0	0
-proc	/datum/component/temporary_glass_shatterer	Initialize	code/datums/components/temporary_glass_shatter.dm:2		no	-	proc
-proc	/datum/component/temporary_glass_shatterer	on_tap	code/datums/components/temporary_glass_shatter.dm:10	parent,tapper,target	no	-	proc root
+type	/datum/component/temporary_glass_shatterer	/datum/component	code/datums/components/temporary_glass_shatter.dm:2	live	datum_component_temporary_glass_shatterer	1	0
+proc	/datum/component/temporary_glass_shatterer	Initialize	code/datums/components/temporary_glass_shatter.dm:2		yes	full	proc
+proc	/datum/component/temporary_glass_shatterer	on_tap	code/datums/components/temporary_glass_shatter.dm:10	parent,tapper,target	yes	full	proc root
 type	/datum/component/tether	/datum/component	code/datums/components/tether.dm:3	live	datum_component_tether	1	0
 proc	/datum/component/tether	Initialize	code/datums/components/tether.dm:25	tether_target,max_dist,tether_name,embed_target,start_distance,parent_module,tether_trait_source,no_target_trait	yes	full	proc
 proc	/datum/component/tether	RegisterWithParent	code/datums/components/tether.dm:54		yes	full	proc
@@ -24190,9 +24190,9 @@ proc	/datum/element/give_turf_traits	add_to_occupied_turfs	code/datums/elements/
 proc	/datum/element/give_turf_traits	remove_from_occupied_turfs	code/datums/elements/give_turf_traits.dm:57	location,source	yes	full	proc root
 proc	/datum/element/give_turf_traits	pre_change_turf	code/datums/elements/give_turf_traits.dm:71	changed,path,new_baseturfs,flags,post_change_callbacks	yes	full	proc root
 proc	/datum/element/give_turf_traits	reoccupy_turf	code/datums/elements/give_turf_traits.dm:76	changed	yes	full	proc root
-type	/datum/element/glass_pacifist	/datum/element	code/datums/elements/glass_pacifist.dm:4	inert	datum_element_glass_pacifist	0	0
-proc	/datum/element/glass_pacifist	Attach	code/datums/elements/glass_pacifist.dm:4	target	no	-	proc
-proc	/datum/element/glass_pacifist	check_if_glass	code/datums/elements/glass_pacifist.dm:12	owner,hit	no	-	proc root
+type	/datum/element/glass_pacifist	/datum/element	code/datums/elements/glass_pacifist.dm:4	live	datum_element_glass_pacifist	1	0
+proc	/datum/element/glass_pacifist	Attach	code/datums/elements/glass_pacifist.dm:4	target	yes	full	proc
+proc	/datum/element/glass_pacifist	check_if_glass	code/datums/elements/glass_pacifist.dm:12	owner,hit	yes	full	proc root
 type	/datum/element/gravedigger	/datum/element	code/datums/elements/gravedigger.dm:5	live	datum_element_gravedigger	1	0
 proc	/datum/element/gravedigger	Attach	code/datums/elements/gravedigger.dm:19	target	yes	full	proc
 proc	/datum/element/gravedigger	Detach	code/datums/elements/gravedigger.dm:27	source	yes	full	proc
@@ -24473,11 +24473,11 @@ proc	/datum/element/cultist_pet	on_icon_state_updated	code/datums/elements/pet_c
 proc	/datum/element/cultist_pet	become_cultist	code/datums/elements/pet_cult.dm:50	source,invokers,team	no	-	proc root
 proc	/datum/element/cultist_pet	activate_rune	code/datums/elements/pet_cult.dm:106	source,target	no	-	proc root
 proc	/datum/element/cultist_pet	on_login	code/datums/elements/pet_cult.dm:115	source	no	-	proc root
-type	/datum/element/pick_and_drop_only	/datum/element	code/datums/elements/pick_and_drop_only.dm:3	inert	datum_element_pick_and_drop_only	0	0
-proc	/datum/element/pick_and_drop_only	Attach	code/datums/elements/pick_and_drop_only.dm:5	target	no	-	proc
-proc	/datum/element/pick_and_drop_only	on_picked_up	code/datums/elements/pick_and_drop_only.dm:13	liver,item	no	-	proc root
-proc	/datum/element/pick_and_drop_only	on_dropped	code/datums/elements/pick_and_drop_only.dm:28	item,user	no	-	proc root
-proc	/datum/element/pick_and_drop_only	on_item_use	code/datums/elements/pick_and_drop_only.dm:42		no	-	proc root
+type	/datum/element/pick_and_drop_only	/datum/element	code/datums/elements/pick_and_drop_only.dm:3	live	datum_element_pick_and_drop_only	1	0
+proc	/datum/element/pick_and_drop_only	Attach	code/datums/elements/pick_and_drop_only.dm:5	target	yes	full	proc
+proc	/datum/element/pick_and_drop_only	on_picked_up	code/datums/elements/pick_and_drop_only.dm:13	liver,item	yes	full	proc root
+proc	/datum/element/pick_and_drop_only	on_dropped	code/datums/elements/pick_and_drop_only.dm:28	item,user	yes	full	proc root
+proc	/datum/element/pick_and_drop_only	on_item_use	code/datums/elements/pick_and_drop_only.dm:42		yes	full	proc root
 type	/datum/element/plant_backfire	/datum/element	code/datums/elements/plant_backfire.dm:6	live	datum_element_plant_backfire	1	0
 proc	/datum/element/plant_backfire	Attach	code/datums/elements/plant_backfire.dm:15	target,cancel_action,extra_traits,extra_genes	yes	full	proc
 proc	/datum/element/plant_backfire	Detach	code/datums/elements/plant_backfire.dm:28	target	yes	full	proc
@@ -29217,15 +29217,15 @@ type	/datum/antagonist/venus_human_trap	/datum/antagonist	code/modules/antagonis
 proc	/datum/antagonist/venus_human_trap	on_gain	code/modules/antagonists/venus_human_trap/venus_human_trap.dm:9		yes	full	proc
 proc	/datum/antagonist/venus_human_trap	greet	code/modules/antagonists/venus_human_trap/venus_human_trap.dm:13		yes	full	proc
 proc	/datum/antagonist/venus_human_trap	forge_objectives	code/modules/antagonists/venus_human_trap/venus_human_trap.dm:23		yes	full	proc
-type	/datum/antagonist/sunwalker	/datum/antagonist	code/modules/antagonists/voidwalker/sunwalkers.dm:3	inert	datum_antagonist_sunwalker	0	0
-proc	/datum/antagonist/sunwalker	greet	code/modules/antagonists/voidwalker/sunwalkers.dm:14		no	-	proc
-proc	/datum/antagonist/sunwalker	on_gain	code/modules/antagonists/voidwalker/sunwalkers.dm:18		no	-	proc
-proc	/datum/antagonist/sunwalker	forge_objectives	code/modules/antagonists/voidwalker/sunwalkers.dm:23		no	-	proc
-type	/datum/antagonist/voidwalker	/datum/antagonist	code/modules/antagonists/voidwalker/voidwalker.dm:3	inert	datum_antagonist_voidwalker	0	0
-proc	/datum/antagonist/voidwalker	greet	code/modules/antagonists/voidwalker/voidwalker.dm:14		no	-	proc
-proc	/datum/antagonist/voidwalker	on_gain	code/modules/antagonists/voidwalker/voidwalker.dm:18		no	-	proc
-proc	/datum/antagonist/voidwalker	get_preview_icon	code/modules/antagonists/voidwalker/voidwalker.dm:23		no	-	proc
-proc	/datum/antagonist/voidwalker	forge_objectives	code/modules/antagonists/voidwalker/voidwalker.dm:29		no	-	proc
+type	/datum/antagonist/sunwalker	/datum/antagonist	code/modules/antagonists/voidwalker/sunwalkers.dm:3	live	datum_antagonist_sunwalker	1	0
+proc	/datum/antagonist/sunwalker	greet	code/modules/antagonists/voidwalker/sunwalkers.dm:14		yes	full	proc
+proc	/datum/antagonist/sunwalker	on_gain	code/modules/antagonists/voidwalker/sunwalkers.dm:18		yes	full	proc
+proc	/datum/antagonist/sunwalker	forge_objectives	code/modules/antagonists/voidwalker/sunwalkers.dm:23		yes	full	proc
+type	/datum/antagonist/voidwalker	/datum/antagonist	code/modules/antagonists/voidwalker/voidwalker.dm:3	live	datum_antagonist_voidwalker	1	0
+proc	/datum/antagonist/voidwalker	greet	code/modules/antagonists/voidwalker/voidwalker.dm:14		yes	full	proc
+proc	/datum/antagonist/voidwalker	on_gain	code/modules/antagonists/voidwalker/voidwalker.dm:18		yes	full	proc
+proc	/datum/antagonist/voidwalker	get_preview_icon	code/modules/antagonists/voidwalker/voidwalker.dm:23		yes	full	proc
+proc	/datum/antagonist/voidwalker	forge_objectives	code/modules/antagonists/voidwalker/voidwalker.dm:29		yes	full	proc
 type	/datum/antagonist/wishgranter	/datum/antagonist	code/modules/antagonists/wishgranter/wishgranter.dm:2	live	datum_antagonist_wishgranter	1	0
 proc	/datum/antagonist/wishgranter	forge_objectives	code/modules/antagonists/wishgranter/wishgranter.dm:8		yes	full	proc
 proc	/datum/antagonist/wishgranter	on_gain	code/modules/antagonists/wishgranter/wishgranter.dm:13		yes	full	proc
@@ -31904,12 +31904,12 @@ type	/datum/objective/syndicate_monkey	/datum/objective	code/modules/antagonists
 proc	/datum/objective/syndicate_monkey	check_completion	code/modules/antagonists/syndicate_monkey/syndicate_monkey.dm:29		yes	full	proc
 type	/datum/objective/venus_human_trap	/datum/objective	code/modules/antagonists/venus_human_trap/venus_human_trap.dm:18	live	datum_objective_venus_human_trap	1	0
 proc	/datum/objective/venus_human_trap	check_completion	code/modules/antagonists/venus_human_trap/venus_human_trap.dm:20		yes	full	proc
-type	/datum/objective/sunwalker	/datum/objective	code/modules/antagonists/voidwalker/sunwalkers.dm:30	inert	datum_objective_sunwalker	0	0
-proc	/datum/objective/sunwalker	New	code/modules/antagonists/voidwalker/sunwalkers.dm:30		no	-	proc
-proc	/datum/objective/sunwalker	check_completion	code/modules/antagonists/voidwalker/sunwalkers.dm:40		no	-	proc
-type	/datum/objective/voidwalker_objective	/datum/objective	code/modules/antagonists/voidwalker/voidwalker.dm:36	inert	datum_objective_voidwalker_objective	0	0
-proc	/datum/objective/voidwalker_objective	New	code/modules/antagonists/voidwalker/voidwalker.dm:36		no	-	proc
-proc	/datum/objective/voidwalker_objective	check_completion	code/modules/antagonists/voidwalker/voidwalker.dm:48		no	-	proc
+type	/datum/objective/sunwalker	/datum/objective	code/modules/antagonists/voidwalker/sunwalkers.dm:30	live	datum_objective_sunwalker	1	0
+proc	/datum/objective/sunwalker	New	code/modules/antagonists/voidwalker/sunwalkers.dm:30		yes	full	proc
+proc	/datum/objective/sunwalker	check_completion	code/modules/antagonists/voidwalker/sunwalkers.dm:40		yes	full	proc
+type	/datum/objective/voidwalker_objective	/datum/objective	code/modules/antagonists/voidwalker/voidwalker.dm:36	live	datum_objective_voidwalker_objective	1	0
+proc	/datum/objective/voidwalker_objective	New	code/modules/antagonists/voidwalker/voidwalker.dm:36		yes	full	proc
+proc	/datum/objective/voidwalker_objective	check_completion	code/modules/antagonists/voidwalker/voidwalker.dm:48		yes	full	proc
 type	/datum/objective/escape_captivity	/datum/objective	code/modules/antagonists/xeno/xeno.dm:85	live	datum_objective_escape_captivity	1	0
 proc	/datum/objective/escape_captivity	New	code/modules/antagonists/xeno/xeno.dm:85		yes	full	proc
 proc	/datum/objective/escape_captivity	check_completion	code/modules/antagonists/xeno/xeno.dm:88		yes	full	proc
@@ -50809,14 +50809,14 @@ proc	/atom/movable/screen/xenobio_potion	swap_pot_icon	code/_onclick/hud/screen_
 type	/atom/movable/screen/screentip	/atom/movable/screen	code/_onclick/hud/screen_objects/screentip.dm:2	base	atom_movable_screen_screentip	1	0
 proc	/atom/movable/screen/screentip	Initialize	code/_onclick/hud/screen_objects/screentip.dm:11	mapload,hud_owner	yes	full	proc
 proc	/atom/movable/screen/screentip	update_view	code/_onclick/hud/screen_objects/screentip.dm:15	source	yes	partial	proc root
-type	/atom/movable/screen/space_camo	/atom/movable/screen	code/_onclick/hud/screen_objects/voidwalker.dm:6	inert	atom_movable_screen_space_camo	0	0
-proc	/atom/movable/screen/space_camo	Click	code/_onclick/hud/screen_objects/voidwalker.dm:14		no	-	proc
-proc	/atom/movable/screen/space_camo	update_icon_state	code/_onclick/hud/screen_objects/voidwalker.dm:26		no	-	proc
-type	/atom/movable/screen/vomit_jump	/atom/movable/screen	code/_onclick/hud/screen_objects/voidwalker.dm:31	inert	atom_movable_screen_vomit_jump	0	0
-proc	/atom/movable/screen/vomit_jump	Initialize	code/_onclick/hud/screen_objects/voidwalker.dm:38	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/vomit_jump	examine	code/_onclick/hud/screen_objects/voidwalker.dm:44	user	no	-	proc
-proc	/atom/movable/screen/vomit_jump	get_valid_vomits	code/_onclick/hud/screen_objects/voidwalker.dm:54		no	-	proc root
-proc	/atom/movable/screen/vomit_jump	Click	code/_onclick/hud/screen_objects/voidwalker.dm:64	location,control,params	no	-	proc
+type	/atom/movable/screen/space_camo	/atom/movable/screen	code/_onclick/hud/screen_objects/voidwalker.dm:6	live	atom_movable_screen_space_camo	1	0
+proc	/atom/movable/screen/space_camo	Click	code/_onclick/hud/screen_objects/voidwalker.dm:14		yes	full	proc
+proc	/atom/movable/screen/space_camo	update_icon_state	code/_onclick/hud/screen_objects/voidwalker.dm:26		yes	full	proc
+type	/atom/movable/screen/vomit_jump	/atom/movable/screen	code/_onclick/hud/screen_objects/voidwalker.dm:31	live	atom_movable_screen_vomit_jump	1	0
+proc	/atom/movable/screen/vomit_jump	Initialize	code/_onclick/hud/screen_objects/voidwalker.dm:38	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/vomit_jump	examine	code/_onclick/hud/screen_objects/voidwalker.dm:44	user	yes	full	proc
+proc	/atom/movable/screen/vomit_jump	get_valid_vomits	code/_onclick/hud/screen_objects/voidwalker.dm:54		yes	full	proc root
+proc	/atom/movable/screen/vomit_jump	Click	code/_onclick/hud/screen_objects/voidwalker.dm:64	location,control,params	yes	full	proc
 type	/atom/movable/screen/cinematic	/atom/movable/screen	code/datums/cinematics/_cinematic.dm:24	live	atom_movable_screen_cinematic	0	0
 type	/atom/movable/screen/admin_popup	/atom/movable/screen	code/datums/components/admin_popup.dm:61	inert	atom_movable_screen_admin_popup	0	0
 proc	/atom/movable/screen/admin_popup	Initialize	code/datums/components/admin_popup.dm:86	mapload,hud_owner	no	-	proc
@@ -54145,28 +54145,28 @@ type	/mob/living/basic/blood_worm/juvenile/polymorph	/mob/living/basic/blood_wor
 type	/mob/living/basic/blood_worm/adult	/mob/living/basic/blood_worm	code/modules/antagonists/blood_worm/blood_worm_mob.dm:385	inert	mob_living_basic_blood_worm_adult	0	0
 proc	/mob/living/basic/blood_worm/adult	Initialize	code/modules/antagonists/blood_worm/blood_worm_mob.dm:430	mapload	no	-	proc
 type	/mob/living/basic/blood_worm/adult/polymorph	/mob/living/basic/blood_worm/adult	code/modules/antagonists/blood_worm/blood_worm_mob.dm:442	inert	mob_living_basic_blood_worm_adult_polymorph	0	0
-type	/mob/living/basic/voidwalker	/mob/living/basic	code/modules/antagonists/voidwalker/voidwalker_mob.dm:6	inert	mob_living_basic_voidwalker	0	0
-proc	/mob/living/basic/voidwalker	Initialize	code/modules/antagonists/voidwalker/voidwalker_mob.dm:87	mapload,tamer	no	-	proc
-proc	/mob/living/basic/voidwalker	unique_setup	code/modules/antagonists/voidwalker/voidwalker_mob.dm:127		no	-	proc root
-proc	/mob/living/basic/voidwalker	Destroy	code/modules/antagonists/voidwalker/voidwalker_mob.dm:136		no	-	proc
-proc	/mob/living/basic/voidwalker	early_melee_attack	code/modules/antagonists/voidwalker/voidwalker_mob.dm:144	target,modifiers,ignore_cooldown	no	-	proc
-proc	/mob/living/basic/voidwalker	can_regen	code/modules/antagonists/voidwalker/voidwalker_mob.dm:180		no	-	proc root
-proc	/mob/living/basic/voidwalker	can_speak	code/modules/antagonists/voidwalker/voidwalker_mob.dm:185	allow_mimes	no	-	proc
-proc	/mob/living/basic/voidwalker	Moved	code/modules/antagonists/voidwalker/voidwalker_mob.dm:188	old_loc,movement_dir,forced,old_locs,momentum_change	no	-	proc
-proc	/mob/living/basic/voidwalker	death	code/modules/antagonists/voidwalker/voidwalker_mob.dm:204		no	-	proc
-proc	/mob/living/basic/voidwalker	try_kidnap	code/modules/antagonists/voidwalker/voidwalker_mob.dm:217	victim	no	-	proc root
-proc	/mob/living/basic/voidwalker	kidnap	code/modules/antagonists/voidwalker/voidwalker_mob.dm:240	parent,victim	no	-	proc root
-proc	/mob/living/basic/voidwalker	take_them	code/modules/antagonists/voidwalker/voidwalker_mob.dm:257	victim	no	-	proc root
-proc	/mob/living/basic/voidwalker	check_incapacitated	code/modules/antagonists/voidwalker/voidwalker_mob.dm:279	kidnappee	no	-	proc root
-proc	/mob/living/basic/voidwalker	vv_edit_var	code/modules/antagonists/voidwalker/voidwalker_mob.dm:283	vname,vval	no	-	proc
-proc	/mob/living/basic/voidwalker	try_convert_wall	code/modules/antagonists/voidwalker/voidwalker_mob.dm:306	our_wall	no	-	proc root
-proc	/mob/living/basic/voidwalker	check_wall_validity	code/modules/antagonists/voidwalker/voidwalker_mob.dm:349	wall_to_check,silent	no	-	proc root
-type	/mob/living/basic/voidwalker/sunwalker	/mob/living/basic/voidwalker	code/modules/antagonists/voidwalker/sunwalker_mob.dm:3	inert	mob_living_basic_voidwalker_sunwalker	0	0
-proc	/mob/living/basic/voidwalker/sunwalker	unique_setup	code/modules/antagonists/voidwalker/sunwalker_mob.dm:38		no	-	proc
-proc	/mob/living/basic/voidwalker/sunwalker	examine	code/modules/antagonists/voidwalker/sunwalker_mob.dm:49	user	no	-	proc
-proc	/mob/living/basic/voidwalker/sunwalker	UnarmedAttack	code/modules/antagonists/voidwalker/sunwalker_mob.dm:61	target,proximity_flag,modifiers	no	-	proc
-proc	/mob/living/basic/voidwalker/sunwalker	process	code/modules/antagonists/voidwalker/sunwalker_mob.dm:66	seconds_per_tick	no	-	proc
-proc	/mob/living/basic/voidwalker/sunwalker	reagent_expose	code/modules/antagonists/voidwalker/sunwalker_mob.dm:75	chem,methods,reac_volume,show_message,touch_protection	no	-	proc
+type	/mob/living/basic/voidwalker	/mob/living/basic	code/modules/antagonists/voidwalker/voidwalker_mob.dm:6	live	mob_living_basic_voidwalker	1	0
+proc	/mob/living/basic/voidwalker	Initialize	code/modules/antagonists/voidwalker/voidwalker_mob.dm:87	mapload,tamer	yes	full	proc
+proc	/mob/living/basic/voidwalker	unique_setup	code/modules/antagonists/voidwalker/voidwalker_mob.dm:127		yes	full	proc root
+proc	/mob/living/basic/voidwalker	Destroy	code/modules/antagonists/voidwalker/voidwalker_mob.dm:136		yes	full	proc
+proc	/mob/living/basic/voidwalker	early_melee_attack	code/modules/antagonists/voidwalker/voidwalker_mob.dm:144	target,modifiers,ignore_cooldown	yes	full	proc
+proc	/mob/living/basic/voidwalker	can_regen	code/modules/antagonists/voidwalker/voidwalker_mob.dm:180		yes	full	proc root
+proc	/mob/living/basic/voidwalker	can_speak	code/modules/antagonists/voidwalker/voidwalker_mob.dm:185	allow_mimes	yes	full	proc
+proc	/mob/living/basic/voidwalker	Moved	code/modules/antagonists/voidwalker/voidwalker_mob.dm:188	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
+proc	/mob/living/basic/voidwalker	death	code/modules/antagonists/voidwalker/voidwalker_mob.dm:204		yes	full	proc
+proc	/mob/living/basic/voidwalker	try_kidnap	code/modules/antagonists/voidwalker/voidwalker_mob.dm:217	victim	yes	full	proc root
+proc	/mob/living/basic/voidwalker	kidnap	code/modules/antagonists/voidwalker/voidwalker_mob.dm:240	parent,victim	yes	full	proc root
+proc	/mob/living/basic/voidwalker	take_them	code/modules/antagonists/voidwalker/voidwalker_mob.dm:257	victim	yes	full	proc root
+proc	/mob/living/basic/voidwalker	check_incapacitated	code/modules/antagonists/voidwalker/voidwalker_mob.dm:279	kidnappee	yes	full	proc root
+proc	/mob/living/basic/voidwalker	vv_edit_var	code/modules/antagonists/voidwalker/voidwalker_mob.dm:283	vname,vval	yes	full	proc
+proc	/mob/living/basic/voidwalker	try_convert_wall	code/modules/antagonists/voidwalker/voidwalker_mob.dm:306	our_wall	yes	full	proc root
+proc	/mob/living/basic/voidwalker	check_wall_validity	code/modules/antagonists/voidwalker/voidwalker_mob.dm:349	wall_to_check,silent	yes	full	proc root
+type	/mob/living/basic/voidwalker/sunwalker	/mob/living/basic/voidwalker	code/modules/antagonists/voidwalker/sunwalker_mob.dm:3	live	mob_living_basic_voidwalker_sunwalker	1	0
+proc	/mob/living/basic/voidwalker/sunwalker	unique_setup	code/modules/antagonists/voidwalker/sunwalker_mob.dm:38		yes	full	proc
+proc	/mob/living/basic/voidwalker/sunwalker	examine	code/modules/antagonists/voidwalker/sunwalker_mob.dm:49	user	yes	full	proc
+proc	/mob/living/basic/voidwalker/sunwalker	UnarmedAttack	code/modules/antagonists/voidwalker/sunwalker_mob.dm:61	target,proximity_flag,modifiers	yes	full	proc
+proc	/mob/living/basic/voidwalker/sunwalker	process	code/modules/antagonists/voidwalker/sunwalker_mob.dm:66	seconds_per_tick	yes	full	proc
+proc	/mob/living/basic/voidwalker/sunwalker	reagent_expose	code/modules/antagonists/voidwalker/sunwalker_mob.dm:75	chem,methods,reac_volume,show_message,touch_protection	yes	full	proc
 type	/mob/living/basic/wizard	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/wizard/wizard.dm:2	live	mob_living_basic_wizard	1	0
 proc	/mob/living/basic/wizard	Initialize	code/modules/mob/living/basic/ruin_defender/wizard/wizard.dm:55	mapload	yes	full	proc
 proc	/mob/living/basic/wizard	get_unconscious_appearance	code/modules/mob/living/basic/ruin_defender/wizard/wizard.dm:86		yes	full	proc
@@ -57179,8 +57179,8 @@ proc	/obj/item/clothing/head/helmet/changeling_hivehead	item_interaction	code/mo
 type	/obj/item/clothing/head/helmet/changeling_hivehead/legion	/obj/item/clothing/head/helmet/changeling_hivehead	code/modules/antagonists/changeling/powers/mutations.dm:713	live	obj_item_clothing_head_helmet_changeling_hivehead_legion	0	0
 type	/obj/item/clothing/head/helmet/skull	/obj/item/clothing/head/helmet	code/modules/mining/equipment/explorer_gear.dm:208	live	obj_item_clothing_head_helmet_skull	1	0
 proc	/obj/item/clothing/head/helmet/skull	Initialize	code/modules/mining/equipment/explorer_gear.dm:223	mapload	yes	full	proc
-type	/obj/item/clothing/head/helmet/skull/cosmic	/obj/item/clothing/head/helmet/skull	code/modules/antagonists/voidwalker/voidwalker_loot.dm:3	inert	obj_item_clothing_head_helmet_skull_cosmic	0	0
-proc	/obj/item/clothing/head/helmet/skull/cosmic	attack_self	code/modules/antagonists/voidwalker/voidwalker_loot.dm:16	user,modifiers	no	-	proc
+type	/obj/item/clothing/head/helmet/skull/cosmic	/obj/item/clothing/head/helmet/skull	code/modules/antagonists/voidwalker/voidwalker_loot.dm:3	live	obj_item_clothing_head_helmet_skull_cosmic	1	0
+proc	/obj/item/clothing/head/helmet/skull/cosmic	attack_self	code/modules/antagonists/voidwalker/voidwalker_loot.dm:16	user,modifiers	yes	full	proc
 type	/obj/item/clothing/head/helmet/sec	/obj/item/clothing/head/helmet	code/modules/clothing/head/helmet.dm:36	live	obj_item_clothing_head_helmet_sec	1	0
 proc	/obj/item/clothing/head/helmet/sec	Initialize	code/modules/clothing/head/helmet.dm:45	mapload	yes	full	proc
 proc	/obj/item/clothing/head/helmet/sec	item_interaction	code/modules/clothing/head/helmet.dm:49	user,tool,modifiers	yes	full	proc
@@ -75481,9 +75481,9 @@ type	/obj/item/restraints/handcuffs/cable/zipties/fake	/obj/item/restraints/hand
 type	/obj/item/restraints/handcuffs/cable/zipties/fake/used	/obj/item/restraints/handcuffs/cable/zipties/fake	code/game/objects/items/handcuffs.dm:386	live	obj_item_restraints_handcuffs_cable_zipties_fake_used	0	0
 type	/obj/item/restraints/handcuffs/cult	/obj/item/restraints/handcuffs	code/game/objects/items/handcuffs.dm:392	live	obj_item_restraints_handcuffs_cult	1	0
 proc	/obj/item/restraints/handcuffs/cult	on_uncuffed	code/game/objects/items/handcuffs.dm:398	source,wearer	yes	full	proc
-type	/obj/item/restraints/handcuffs/energy	/obj/item/restraints/handcuffs	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:492	inert	obj_item_restraints_handcuffs_energy	0	0
-proc	/obj/item/restraints/handcuffs/energy	on_uncuffed	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:498	source,wearer	no	-	proc
-type	/obj/item/restraints/handcuffs/energy/void	/obj/item/restraints/handcuffs/energy	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:131	inert	obj_item_restraints_handcuffs_energy_void	0	0
+type	/obj/item/restraints/handcuffs/energy	/obj/item/restraints/handcuffs	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:492	live	obj_item_restraints_handcuffs_energy	1	0
+proc	/obj/item/restraints/handcuffs/energy	on_uncuffed	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:498	source,wearer	yes	full	proc
+type	/obj/item/restraints/handcuffs/energy/void	/obj/item/restraints/handcuffs/energy	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:131	live	obj_item_restraints_handcuffs_energy_void	0	0
 type	/obj/item/restraints/legcuffs	/obj/item/restraints	code/game/objects/items/handcuffs.dm:410	live	obj_item_restraints_legcuffs	0	1
 type	/obj/item/restraints/legcuffs/beartrap	/obj/item/restraints/legcuffs	code/game/objects/items/handcuffs.dm:433	live	obj_item_restraints_legcuffs_beartrap	1	1
 proc	/obj/item/restraints/legcuffs/beartrap	Initialize	code/game/objects/items/handcuffs.dm:447	mapload	yes	full	proc
@@ -80343,8 +80343,8 @@ proc	/obj/item/energy_katana	ranged_interact_with_atom_secondary	code/modules/an
 proc	/obj/item/energy_katana	equipped	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:56	user,slot,initial	no	-	proc
 proc	/obj/item/energy_katana	dropped	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:61	user	no	-	proc
 proc	/obj/item/energy_katana	Destroy	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:66		no	-	proc
-type	/obj/item/void_eater	/obj/item	code/modules/antagonists/voidwalker/voidwalker_loot.dm:52	inert	obj_item_void_eater	0	0
-proc	/obj/item/void_eater	Initialize	code/modules/antagonists/voidwalker/voidwalker_loot.dm:71	mapload	no	-	proc
+type	/obj/item/void_eater	/obj/item	code/modules/antagonists/voidwalker/voidwalker_loot.dm:52	live	obj_item_void_eater	1	0
+proc	/obj/item/void_eater	Initialize	code/modules/antagonists/voidwalker/voidwalker_loot.dm:71	mapload	yes	full	proc
 type	/obj/item/veilrender	/obj/item	code/modules/antagonists/wizard/equipment/artefact.dm:7	live	obj_item_veilrender	1	0
 proc	/obj/item/veilrender	attack_self	code/modules/antagonists/wizard/equipment/artefact.dm:29	user	yes	full	proc
 type	/obj/item/veilrender/vealrender	/obj/item/veilrender	code/modules/antagonists/wizard/equipment/artefact.dm:81	live	obj_item_veilrender_vealrender	0	0
@@ -95611,9 +95611,9 @@ type	/obj/effect/spawner/random/weapon	/obj/effect/spawner/random	code/game/obje
 type	/obj/effect/spawner/random/weapon/full_gun	/obj/effect/spawner/random/weapon	code/game/objects/effects/spawners/random/weapon.dm:5	inert	obj_effect_spawner_random_weapon_full_gun	0	0
 proc	/obj/effect/spawner/random/weapon/full_gun	make_item	code/game/objects/effects/spawners/random/weapon.dm:7	spawn_loc,type_path_to_make	no	-	proc
 type	/obj/effect/spawner/random/special_lighter	/obj/effect/spawner/random	code/game/objects/items/lighter.dm:392	live	obj_effect_spawner_random_special_lighter	0	0
-type	/obj/effect/spawner/random/glass_shards	/obj/effect/spawner/random	code/modules/antagonists/voidwalker/voidwalker_loot.dm:78	inert	obj_effect_spawner_random_glass_shards	0	0
-proc	/obj/effect/spawner/random/glass_shards	Initialize	code/modules/antagonists/voidwalker/voidwalker_loot.dm:86	mapload	no	-	proc
-type	/obj/effect/spawner/random/glass_shards/mini	/obj/effect/spawner/random/glass_shards	code/modules/antagonists/voidwalker/voidwalker_loot.dm:92	inert	obj_effect_spawner_random_glass_shards_mini	0	0
+type	/obj/effect/spawner/random/glass_shards	/obj/effect/spawner/random	code/modules/antagonists/voidwalker/voidwalker_loot.dm:78	live	obj_effect_spawner_random_glass_shards	1	0
+proc	/obj/effect/spawner/random/glass_shards	Initialize	code/modules/antagonists/voidwalker/voidwalker_loot.dm:86	mapload	yes	full	proc
+type	/obj/effect/spawner/random/glass_shards/mini	/obj/effect/spawner/random/glass_shards	code/modules/antagonists/voidwalker/voidwalker_loot.dm:92	live	obj_effect_spawner_random_glass_shards_mini	0	0
 type	/obj/effect/spawner/random/glass_debris	/obj/effect/spawner/random	code/modules/antagonists/voidwalker/voidwalker_loot.dm:97	live	obj_effect_spawner_random_glass_debris	0	0
 type	/obj/effect/spawner/random/heretic_gateway	/obj/effect/spawner/random	code/modules/awaymissions/mission_code/heretic/heretic_gateway_spawners.dm:2	live	obj_effect_spawner_random_heretic_gateway	0	0
 type	/obj/effect/spawner/random/heretic_gateway_low	/obj/effect/spawner/random	code/modules/awaymissions/mission_code/heretic/heretic_gateway_spawners.dm:13	live	obj_effect_spawner_random_heretic_gateway_low	0	0
@@ -95951,9 +95951,9 @@ type	/obj/effect/landmark/heretic/flesh	/obj/effect/landmark/heretic	code/module
 type	/obj/effect/landmark/heretic/void	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:30	inert	obj_effect_landmark_heretic_void	0	0
 type	/obj/effect/landmark/heretic/rust	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:34	inert	obj_effect_landmark_heretic_rust	0	0
 type	/obj/effect/landmark/heretic/lock	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:38	inert	obj_effect_landmark_heretic_lock	0	0
-type	/obj/effect/landmark/voidwalker_void	/obj/effect/landmark	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:6	inert	obj_effect_landmark_voidwalker_void	0	0
-proc	/obj/effect/landmark/voidwalker_void	Initialize	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:9	mapload	no	-	proc
-proc	/obj/effect/landmark/voidwalker_void	Destroy	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:13		no	-	proc
+type	/obj/effect/landmark/voidwalker_void	/obj/effect/landmark	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:6	live	obj_effect_landmark_voidwalker_void	1	0
+proc	/obj/effect/landmark/voidwalker_void	Initialize	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:9	mapload	yes	full	proc
+proc	/obj/effect/landmark/voidwalker_void	Destroy	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:13		yes	full	proc
 type	/obj/effect/landmark/error	/obj/effect/landmark	code/modules/awaymissions/super_secret_room.dm:151	live	obj_effect_landmark_error	0	0
 type	/obj/effect/landmark/awaystart	/obj/effect/landmark	code/modules/awaymissions/zlevel.dm:22	live	obj_effect_landmark_awaystart	1	0
 proc	/obj/effect/landmark/awaystart	Initialize	code/modules/awaymissions/zlevel.dm:27	mapload	yes	full	proc
@@ -96581,12 +96581,12 @@ proc	/obj/effect/decal/cleanable/vomit	attack_hand	code/game/objects/effects/dec
 type	/obj/effect/decal/cleanable/vomit/toxic	/obj/effect/decal/cleanable/vomit	code/game/objects/effects/decals/cleanable/mess.dm:208	live	obj_effect_decal_cleanable_vomit_toxic	0	0
 type	/obj/effect/decal/cleanable/vomit/purple	/obj/effect/decal/cleanable/vomit	code/game/objects/effects/decals/cleanable/mess.dm:212	live	obj_effect_decal_cleanable_vomit_purple	0	0
 type	/obj/effect/decal/cleanable/vomit/nanites	/obj/effect/decal/cleanable/vomit	code/game/objects/effects/decals/cleanable/mess.dm:216	live	obj_effect_decal_cleanable_vomit_nanites	0	0
-type	/obj/effect/decal/cleanable/vomit/nebula	/obj/effect/decal/cleanable/vomit	code/game/objects/effects/decals/cleanable/mess.dm:225	inert	obj_effect_decal_cleanable_vomit_nebula	0	0
-proc	/obj/effect/decal/cleanable/vomit/nebula	Initialize	code/game/objects/effects/decals/cleanable/mess.dm:231	mapload,diseases	no	-	proc
-proc	/obj/effect/decal/cleanable/vomit/nebula	update_overlays	code/game/objects/effects/decals/cleanable/mess.dm:238		no	-	proc
-proc	/obj/effect/decal/cleanable/vomit/nebula	Destroy	code/game/objects/effects/decals/cleanable/mess.dm:242		no	-	proc
-type	/obj/effect/decal/cleanable/vomit/nebula/worms	/obj/effect/decal/cleanable/vomit/nebula	code/game/objects/effects/decals/cleanable/mess.dm:250	inert	obj_effect_decal_cleanable_vomit_nebula_worms	0	0
-proc	/obj/effect/decal/cleanable/vomit/nebula/worms	Initialize	code/game/objects/effects/decals/cleanable/mess.dm:250	mapload,diseases	no	-	proc
+type	/obj/effect/decal/cleanable/vomit/nebula	/obj/effect/decal/cleanable/vomit	code/game/objects/effects/decals/cleanable/mess.dm:225	live	obj_effect_decal_cleanable_vomit_nebula	1	0
+proc	/obj/effect/decal/cleanable/vomit/nebula	Initialize	code/game/objects/effects/decals/cleanable/mess.dm:231	mapload,diseases	yes	full	proc
+proc	/obj/effect/decal/cleanable/vomit/nebula	update_overlays	code/game/objects/effects/decals/cleanable/mess.dm:238		yes	full	proc
+proc	/obj/effect/decal/cleanable/vomit/nebula	Destroy	code/game/objects/effects/decals/cleanable/mess.dm:242		yes	full	proc
+type	/obj/effect/decal/cleanable/vomit/nebula/worms	/obj/effect/decal/cleanable/vomit/nebula	code/game/objects/effects/decals/cleanable/mess.dm:250	live	obj_effect_decal_cleanable_vomit_nebula_worms	1	0
+proc	/obj/effect/decal/cleanable/vomit/nebula/worms	Initialize	code/game/objects/effects/decals/cleanable/mess.dm:250	mapload,diseases	yes	full	proc
 type	/obj/effect/decal/cleanable/vomit/old	/obj/effect/decal/cleanable/vomit	code/game/objects/effects/decals/cleanable/mess.dm:258	live	obj_effect_decal_cleanable_vomit_old	1	0
 proc	/obj/effect/decal/cleanable/vomit/old	Initialize	code/game/objects/effects/decals/cleanable/mess.dm:261	mapload,diseases	yes	full	proc
 type	/obj/effect/decal/cleanable/vomit/old/black_bile	/obj/effect/decal/cleanable/vomit/old	code/game/objects/effects/decals/cleanable/mess.dm:269	live	obj_effect_decal_cleanable_vomit_old_black_bile	0	0
@@ -97962,12 +97962,12 @@ type	/obj/effect/mob_spawn/cow	/obj/effect/mob_spawn	code/modules/mob_spawn/ghos
 proc	/obj/effect/mob_spawn/cow	special	code/modules/mob_spawn/ghost_roles/unused_roles.dm:237	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/scan_effect	/obj/effect	code/modules/antagonists/spy/spy_uplink.dm:205	live	obj_effect_scan_effect	0	0
 type	/obj/effect/scan_effect/cone	/obj/effect/scan_effect	code/modules/antagonists/spy/spy_uplink.dm:210	live	obj_effect_scan_effect_cone	0	0
-type	/obj/effect/wisp_mobile	/obj/effect	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:28	inert	obj_effect_wisp_mobile	0	0
-proc	/obj/effect/wisp_mobile	Entered	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:50	arrived,old_loc,old_locs	no	-	proc
-proc	/obj/effect/wisp_mobile	relaymove	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:63	user,direction	no	-	proc
-proc	/obj/effect/wisp_mobile	Moved	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:72	old_loc,movement_dir,forced,old_locs,momentum_change	no	-	proc
-proc	/obj/effect/wisp_mobile	Exited	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:92	gone,direction	no	-	proc
-proc	/obj/effect/wisp_mobile	maybe_loop_us	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:100	movement_dir	no	-	proc root
+type	/obj/effect/wisp_mobile	/obj/effect	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:28	live	obj_effect_wisp_mobile	1	0
+proc	/obj/effect/wisp_mobile	Entered	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:50	arrived,old_loc,old_locs	yes	full	proc
+proc	/obj/effect/wisp_mobile	relaymove	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:63	user,direction	yes	full	proc
+proc	/obj/effect/wisp_mobile	Moved	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:72	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
+proc	/obj/effect/wisp_mobile	Exited	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:92	gone,direction	yes	full	proc
+proc	/obj/effect/wisp_mobile	maybe_loop_us	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:100	movement_dir	yes	full	proc root
 type	/obj/effect/wisp_food	/obj/effect	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:118	live	obj_effect_wisp_food	0	0
 type	/obj/effect/rend	/obj/effect	code/modules/antagonists/wizard/equipment/artefact.dm:38	live	obj_effect_rend	1	0
 proc	/obj/effect/rend	Initialize	code/modules/antagonists/wizard/equipment/artefact.dm:48	mapload,spawn_type,spawn_amt,desc,spawn_fast	yes	full	proc
@@ -104728,9 +104728,9 @@ type	/obj/structure/window/plasma/fulltile/unanchored	/obj/structure/window/plas
 type	/obj/structure/window/fulltile	/obj/structure/window	code/game/objects/structures/window.dm:743	live	obj_structure_window_fulltile	1	1
 proc	/obj/structure/window/fulltile	rcd_vals	code/game/objects/structures/window.dm:758	user,the_rcd	yes	full	proc
 type	/obj/structure/window/fulltile/unanchored	/obj/structure/window/fulltile	code/game/objects/structures/window.dm:764	live	obj_structure_window_fulltile_unanchored	0	0
-type	/obj/structure/window/fulltile/voidwalker	/obj/structure/window/fulltile	code/modules/antagonists/voidwalker/voidwalker_window.dm:2	inert	obj_structure_window_fulltile_voidwalker	0	0
-proc	/obj/structure/window/fulltile/voidwalker	Initialize	code/modules/antagonists/voidwalker/voidwalker_window.dm:8	mapload,direct	no	-	proc
-proc	/obj/structure/window/fulltile/voidwalker	Destroy	code/modules/antagonists/voidwalker/voidwalker_window.dm:13		no	-	proc
+type	/obj/structure/window/fulltile/voidwalker	/obj/structure/window/fulltile	code/modules/antagonists/voidwalker/voidwalker_window.dm:2	live	obj_structure_window_fulltile_voidwalker	1	0
+proc	/obj/structure/window/fulltile/voidwalker	Initialize	code/modules/antagonists/voidwalker/voidwalker_window.dm:8	mapload,direct	yes	full	proc
+proc	/obj/structure/window/fulltile/voidwalker	Destroy	code/modules/antagonists/voidwalker/voidwalker_window.dm:13		yes	full	proc
 type	/obj/structure/window/paperframe	/obj/structure/window	code/game/objects/structures/window.dm:1013	live	obj_structure_window_paperframe	1	0
 proc	/obj/structure/window/paperframe	Initialize	code/game/objects/structures/window.dm:1040	mapload	yes	full	proc
 proc	/obj/structure/window/paperframe	examine	code/game/objects/structures/window.dm:1044	user	yes	full	proc
