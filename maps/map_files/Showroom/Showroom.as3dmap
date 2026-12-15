@@ -519,6 +519,7 @@ default /turf/open/floor/iron | /area/misc/testroom
 27,54: /obj/machinery/computer/mechpad{dir = 8} | /turf/open/floor/iron | /area/misc/testroom
 31,54: /obj/machinery/computer/message_monitor{dir = 4} | /turf/open/floor/iron | /area/misc/testroom
 1,53: /turf/closed/wall/r_wall | /area/misc/testroom
+27,53: /obj/machinery/mechpad | /turf/open/floor/iron | /area/misc/testroom
 1,52: /turf/closed/wall/r_wall | /area/misc/testroom
 1,51: /turf/closed/wall/r_wall | /area/misc/testroom
 1,50: /turf/closed/wall/r_wall | /area/misc/testroom
