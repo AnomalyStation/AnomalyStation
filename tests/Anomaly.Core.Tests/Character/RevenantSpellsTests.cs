@@ -82,6 +82,25 @@ public class RevenantSpellsTests
     }
 
     [Fact]
+    public void A_locked_spell_names_its_price_only_on_a_click()
+    {
+        var (r, rev, feed) = Room(19488);
+        var defile = Spell<datum_action_cooldown_spell_aoe_revenant_defile>(r, rev);
+        rev.essence_excess = 0;
+        static int Warnings(Feed feed) => feed.Chat.Count(line => line.Html?.Contains("You don't have enough essence to unlock") == true);
+        // the button's availability check and its rebuild are quiet (IsAvailable's feedback defaults to FALSE, action.dm)
+        Assert.False(r.In(() => Dm.truthy(Waiting.NoSleep(defile.IsAvailable()))));
+        r.In(() => Waiting.NoSleep(defile.build_all_button_icons()));
+        r.Step(Second);
+        Assert.Equal(0, Warnings(feed));
+        // a click is a cast attempt: the price is named once
+        Cast(r, rev, defile);
+        Assert.Equal(1, Warnings(feed));
+        Assert.Equal(TRUE, Skill(r, defile).locked);
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void Defile_dispels_salt_and_blessings_and_reveals_and_stuns_its_caster()
     {
         var (r, rev, _) = Room(19501);
