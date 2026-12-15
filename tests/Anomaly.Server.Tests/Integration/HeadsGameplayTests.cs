@@ -31,22 +31,22 @@ public class HeadsGameplayTests(ITestOutputHelper output)
             return f();
     }
 
-    private static mob MobOf(RealHeadlessWorld w, RealHeadlessWorld.Player p)
+    internal static mob MobOf(RealHeadlessWorld w, RealHeadlessWorld.Player p)
         => w.World.Objects.TryGet(w.Host.AvatarOf(p.Name), out object o) ? o as mob : null;
 
-    private static TguiWindow Window(TguiWindows windows, ReplicaWorld replica, string @interface)
+    internal static TguiWindow Window(TguiWindows windows, ReplicaWorld replica, string @interface)
     {
         windows.Sync(replica.UiWindows, 1280, 720, 1);
         return windows.Open.FirstOrDefault(x => x.Interface == @interface);
     }
 
-    private static TguiWindows WindowsOf(RealHeadlessWorld.Player p) => new()
+    internal static TguiWindows WindowsOf(RealHeadlessWorld.Player p) => new()
     {
         SendAct = (window, action, parameters) => p.Session.UiAct(window, action, parameters),
         SendClose = window => p.Session.UiClose(window),
     };
 
-    private static RealHeadlessWorld Round(ulong seed)
+    internal static RealHeadlessWorld Round(ulong seed)
     {
         ServerConfig meta = MapJoinTests.MapConfig("metastation", MetaServer.Folder());
         var config = new ServerConfig
@@ -61,7 +61,7 @@ public class HeadsGameplayTests(ITestOutputHelper output)
     }
 
     // Joins after the round start and picks the job in tg's late join menu.
-    private static mob_living_carbon_human LateJoin(RealHeadlessWorld w, RealHeadlessWorld.Player p, string title)
+    internal static mob_living_carbon_human LateJoin(RealHeadlessWorld w, RealHeadlessWorld.Player p, string title)
     {
         TguiWindows windows = WindowsOf(p);
         Window(windows, p.Session.Replica, Limits.LobbyUiInterface).Context.Act("join", ("ctrlClick", false));

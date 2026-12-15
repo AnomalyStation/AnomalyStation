@@ -125,7 +125,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle (done) | 1.5 d | B30, B34 |
 | B33 | tg's job configuration (`jobconfig.toml`) (done) | 0.5 d | B31, B32, B34 |
 | B34 | The ghost roles left: the unused roles and the corpses (done) | 0.5 d | B29, B30, B32, B33 |
-| B35-B38 | The department shifts (Q1: (b), D445) | 1-1.5 d each | each other |
+| B35-B38 | The department shifts (Q1: (b), D445; B35 done) | 1-1.5 d each | each other |
 
 About 6 days, 11 with B35-B38. B30 and B33 both add files to the host's config list (`ServerHost.cs`): not at the same time.
 B28 to B34 need no owner answer.
@@ -295,3 +295,22 @@ keeps its slots) is DV1392. The admin verb Generate Job Configuration (`generate
 to the client (not-translated.md 379); docs/hosting.md tells a host to copy tg's commented file. Tests: `JobConfigTests` (core, 5,
 seeds 19340-19343) and `JobConfigGameplayTests` (server, 1, seed 19344: a host's file closes the medical doctor; Bob's late join menu
 shows it filled and refuses it, the cook stays open).
+
+**B35 (done).** The security and command shifts are played on MetaStation by players who late-join as the job (the lobby and the
+open jobs), by clicks and the jobs' tgui windows, with an assistant as the suspect or the crewman. `SecurityShiftGameplayTests`
+(server, 4, seeds 19370-19371, 19374-19375): the officer flashes and cuffs the suspect with the outfit's pocket flash and cuffs,
+pulls him into Cell 1 and starts its brig timer (the windoor shuts, the locker locks, the flasher fires; the door opens and the radio
+reports it when the time runs out); the warden files a crime on the records console (the wanted mark on the sechud) and sends the
+prisoner to the labour camp's beacon from the gulag teleporter (prisoner jumpsuit, his things in the reclaimer, record
+Incarcerated); the head of security's citation is paid at the warrant console (the crewman's account to the security budget) and his
+wanted poster prints, on the tile in front of the records console by the port's machine output rule (DV1030); the detective scans a
+crowbar the suspect handled, the scanner's window shows the print on his record, and the crowbar goes into an evidence bag.
+`CommandShiftGameplayTests` (server, 3, seeds 19378-19380): the captain's priority announcement from the bridge's communications
+console reaches the crew and his ID, taken in hand, swipes the alert to blue; the head of personnel logs in at the identification
+console with his own ID and grants the crewman EVA access, and the EVA door that refused him opens; a Bridge Assistant trait planned
+for the next round (the future traits file over a reboot, as the station traits panel plans it, so no test hook in the host) puts
+its coffeemaker on a bridge table, and the player who signs up for it starts on a bridge chair in his outfit with the axe trauma
+(after tg's three-second roundstart hold, `ticker.dm:584-597`) and logs in at the console without the captain's announcement.
+`HeadsGameplayTests` (the spare ID safe, the acting captain) and `IdConsoleGameplayTests` already covered the rest of command. No game
+code needed a fix and no deviation was found; PORT-CHECKLIST section 5.6 and 5.7 hold the shifts' rows. Nothing is left, so
+not-translated.md has no section 381.
