@@ -118,7 +118,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 
 | Id | What | Size | Parallel with |
 |---|---|---|---|
-| B28 | Dynamic: Obsession, Nations and the Dynamic Tweak; the stale rows | 1 d | B29, B31 |
+| B28 | Dynamic: Obsession, Nations and the Dynamic Tweak; the stale rows (done) | 1 d | B29, B31 |
 | B29 | The escape shuttle's hyperspace events and their ghost roles (done) | 1 d | B28, B31, B34 |
 | B30 | The round end: the song, the logout report, the suicide roles (done) | 0.5 d | B31, B32, B34 |
 | B31 | The departments' tools: gun crafting, the reflex hammer, the paramedic's crowbar, the held bee, the jobs' outfits (done) | 1 d | B28, B29, B30 |
