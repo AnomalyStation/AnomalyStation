@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (syndicate package A3, D316): the midround base, the from-ghosts and from-living bases, the midround traitor and mass traitors;
 // syndicate N1c: the from-ghosts base's poll of the ghosts (SSpolling, since X2) and the nuclear operatives; N3: the clown operatives;
 // gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob;
-// the wizard (weight 0: a host executes it, DV1016); the morph (weight 0 as tg ships it). Inert (DV346, never picked): spiders,
-// pirates, the blood worms, the nightmare, the space dragon, the abductors, the space ninja, the revenant, the paradox clone, the
+// the wizard (weight 0: a host executes it, DV1016); the morph (weight 0 as tg ships it); the nightmare and the paradox clone.
+// Inert (DV346, never picked): spiders, pirates, the blood worms, the space dragon, the abductors, the space ninja, the revenant, the
 // voidwalker, the fugitives, the slaughter demon and the blob infection. The obsessed: any living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.
 
@@ -434,6 +434,132 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_xenomorph : datu
         // xeno login gives antag datums
         obj vent = (Dm.length(vent_list) >= 2 ? pick_n_take(vent_list) : vent_list[1]) as obj;
         await ((mob_living)candidate.current).move_into_vent(vent as obj_machinery_atmospherics_components);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:526
+public partial class datum_dynamic_ruleset_midround_from_ghosts_nightmare : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:538
+    public override async DmTask<object> apply_prefs_to_body(mob_living_carbon_human body = null)
+    {
+        await DmTask.CompletedTask;
+        return FALSE;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:541
+    public override object can_be_selected()
+        => Dm.truthy(base.can_be_selected()) && find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: TRUE) != null ? TRUE : FALSE;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:544
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        await candidate.add_antag_datum(typeof(datum_antagonist_nightmare));
+        ((mob_living_carbon_human)candidate.current).set_species(typeof(datum_species_shadow_nightmare));
+        await candidate.current.forceMove(find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: TRUE) as atom);
+        playsound(candidate.current, Dm.resource("sound/effects/magic/ethereal_exit.ogg"), 50, TRUE, -1);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:738
+public partial class datum_dynamic_ruleset_midround_from_ghosts_paradox_clone : datum_dynamic_ruleset_midround_from_ghosts
+{
+    private const string RANDOM_CLONE_TARGET = "Random";
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:754
+    [DmParams("dynamic_config")]
+    public override async DmTask New(params object[] __extra)
+    {
+        await base.New(__extra);
+        max_antag_cap = Dm.num(max_antag_cap) + Dm.num(prob(bonus_clone_chance));
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:758
+    public override object can_be_selected()
+    {
+        if (clone_target_ref != null && clone_target_ref.resolve() == null) // our chosen original was deleted while we were polling, bail
+            return FALSE;
+        return Dm.truthy(base.can_be_selected()) && find_clone() != null && find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: FALSE) != null ? TRUE : FALSE;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:765
+    public override async DmTask<object> configure_ruleset(mob admin = null)
+    {
+        DmList admin_pool = Dm.list(Dm.kv(RULESET_CONFIG_CANCEL, TRUE), Dm.kv(RANDOM_CLONE_TARGET, TRUE));
+        foreach (mob_living_carbon_human target in Dm.each_cast<mob_living_carbon_human>(find_clone_candidates()))
+            admin_pool[Dm.text("[], the []", target.real_name, target.mind.assigned_role.title)] = target;
+        object picked = await tgui_input_list(admin, I18n.T("Select a crewmember to clone"), I18n.T("Clone Target"), admin_pool);
+        if (!Dm.truthy(picked) || Dm.eq(picked, RULESET_CONFIG_CANCEL))
+            return RULESET_CONFIG_CANCEL;
+        if (!Dm.eq(picked, RANDOM_CLONE_TARGET))
+            clone_target_ref = WEAKREF(admin_pool[picked] as datum) as datum_weakref;
+        return null;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:778
+    public override async DmTask<object> collect_candidates()
+    {
+        mob_living_carbon_human original = (clone_target_ref?.resolve() ?? find_clone()) as mob_living_carbon_human;
+        if (original == null)
+            return Dm.list();
+        clone_target_ref = WEAKREF(original) as datum_weakref;
+        candidate_role = I18n.T("clone of [] ([])", original.real_name, original.mind.assigned_role.title);
+        return await base.collect_candidates();
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:786
+    public override async DmTask<object> create_execute_args()
+    {
+        await DmTask.CompletedTask;
+        return Dm.list(clone_target_ref.resolve());
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:789
+    public override object create_ruleset_body()
+    {
+        return null; // handled by assign_role() entirely
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:792
+    [DmParams("candidate", "good_version")]
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        mob_living_carbon_human good_version = Dm.arg<mob_living_carbon_human>(__extra, 0);
+        mob_living_carbon_human bad_version = await good_version.make_full_human_copy(find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: FALSE) as turf) as mob_living_carbon_human;
+        await candidate.transfer_to(bad_version, force_key_move: TRUE);
+
+        datum_antagonist_paradox_clone antag = await candidate.add_antag_datum(typeof(datum_antagonist_paradox_clone)) as datum_antagonist_paradox_clone;
+        await antag.setup_clone(good_version.mind);
+
+        playsound(bad_version, Dm.resource("sound/items/weapons/zapbang.ogg"), 30, TRUE);
+        await bad_version.put_in_hands(Dm.@new<obj_item_storage_toolbox_mechanical>()); //so they dont get stuck in maints
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:802
+    public virtual object find_clone()
+    {
+        DmList possible_targets = find_clone_candidates();
+        if (Dm.length(possible_targets) > 0)
+            return pick(possible_targets);
+        return null;
+    }
+
+    /// Returns every crewmember currently valid to be cloned
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:809
+    public virtual DmList find_clone_candidates()
+    {
+        DmList possible_targets = Dm.list();
+
+        foreach (mob_living_carbon_human player in Dm.each<mob_living_carbon_human>(GLOB.player_list))
+        {
+            if (player.client == null || player.mind == null || IS_UNCONSCIOUS_OR_CRIT(player))
+                continue;
+            if (!Dm.truthy(Dm.bitand(player.mind.assigned_role.job_flags, JOB_CREW_MEMBER)))
+                continue;
+            possible_targets.Add(player);
+        }
+
+        return possible_targets;
     }
 }
 

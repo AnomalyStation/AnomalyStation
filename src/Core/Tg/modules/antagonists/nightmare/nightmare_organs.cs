@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps SP3b (D349): the whole file but the terrorize spell the brain grants to a nightmare ANTAGONIST (the antagonist datum and its spell
-// are not translated, D333; live-partial.txt): the nightmare's brain (Shadow Walk, dodging bullets in the dark), the status effect and the
-// heart of darkness with its armblade and its revival in the dark. The var blocks are generated (D111).
+// The whole file: the nightmare's brain (Shadow Walk, dodging bullets in the dark, and the Terrorize spell for a nightmare antagonist),
+// the status effect and the heart of darkness with its armblade and its revival in the dark. The var blocks are generated (D111).
 
 public static partial class GlobalProcs
 {
@@ -38,7 +37,11 @@ public partial class obj_item_organ_brain_shadow_nightmare : obj_item_organ_brai
         our_jaunt = Dm.@new<datum_action_cooldown_spell_jaunt_shadow_walk>(brain_owner) as datum_action_cooldown_spell_jaunt_shadow_walk;
         await our_jaunt.Grant(brain_owner);
 
-        // The terrorize spell of an antagonist nightmare (datum_antagonist_nightmare) is the antagonist side and stays out (D333).
+        if (brain_owner.mind?.has_antag_datum(typeof(datum_antagonist_nightmare)) != null) //Only a TRUE NIGHTMARE is worthy of using this ability
+        {
+            terrorize_spell = Dm.@new<datum_action_cooldown_spell_pointed_terrorize>(this);
+            await terrorize_spell.Grant(brain_owner);
+        }
         return dot;
     }
 

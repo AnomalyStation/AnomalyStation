@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Dynamic can send a nightmare that terrorizes victims in the dark, or a paradox clone that hunts and replaces a crewmember.
 - Dynamic gets tg's Obsession and Nations rulesets (separatist departments under United Nations laws) and the hidden event that adds antagonists.
 - Ghosts can be shot at the fleeing escape shuttle as carp, hitchhikers, greytide or an alien queen; fireballs may burst past it in hyperspace.
 - The round's end plays one of tg's round-end songs to every player; admins get tg's roundstart logout report.

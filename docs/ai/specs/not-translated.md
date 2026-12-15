@@ -1802,7 +1802,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; spiders, pirates, xenomorphs, nightmare, space dragon, abductors, space ninja, revenant, space changelings (K1), paradox clone, voidwalker, fugitives, morph, slaughter demon, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; spiders, pirates, xenomorphs, space dragon, abductors, space ninja, revenant, space changelings (K1), voidwalker, fugitives, morph, slaughter demon, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `_dynamic_ruleset.dm:120`, `dynamic_ruleset_latejoin.dm:11`, `_dynamic_tier.dm:106`, `tgui/states/admin.dm:28` | `vv_edit_var` (live-partial rows: the variable editor) | an admin's variable edit | D275 | (generated stubs) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
@@ -1894,7 +1894,7 @@ blood-red sneaksuit of `under/syndicate.dm`. Stage G3d: `modules/cards` whole (t
 | `modules/cards/deck/cas.dm` (Cards Against Spess, its card texts `strings/cas_black.txt` and `strings/cas_white.txt`) | taken out (D343): a parody of Cards Against Humanity, whose texts are CC BY-NC-SA 2.0 and would keep the game from being sold or accepting donations; the decks stay generated and inert, and the card texts are not mounted or shipped | the games vendor; an admin's spawn | never (D336) | (generated, inert) |
 | `stealth_box.dm:58` | the suicide log of a suicide in the agent's box (`suicide_log`, the suicide verb; `Dm.Deferred`) | a suicide in the box | the suicide verb | `stealth_box.cs` |
 | `cosmetics.dm:26` | the lipstick's `vv_edit_var` (a live-partial row) and the razors (`/obj/item/razor`, the barber's tools) | an admin's var edit; shaving | M10+; the barber's tools | `cosmetics.cs` |
-| `cardboard_cutouts.dm:40`, `:120` | DV372: a cutout whose outfit or species is inert (the wizard, nightmare, ash walker, deathsquad, pirate, ninja and abductor ones; the nuclear operative's since N1b is live) is not in the crayon's menu, and a cutout that starts as one stays blank (`Dm.Deferred`); the picture is the dressed dummy's look itself, not `getFlatIcon`'s 2D flattening | a crayon on a cutout | those outfits' and species' packages | `cardboard_cutouts.cs` |
+| `cardboard_cutouts.dm:40`, `:120` | DV372: a cutout whose outfit or species is inert (the wizard, ash walker, deathsquad, pirate, ninja and abductor ones; the nuclear operative's since N1b is live) is not in the crayon's menu, and a cutout that starts as one stays blank (`Dm.Deferred`); the picture is the dressed dummy's look itself, not `getFlatIcon`'s 2D flattening | a crayon on a cutout | those outfits' and species' packages | `cardboard_cutouts.cs` |
 | `edit_complainer.dm:19` | the awakened plushie listens for `COMSIG_GLOB_VAR_EDIT`, which only the admins' variable editor sends (not ported): it says nothing yet | an admin's var edit | the admin tools (M10+) | `edit_complainer.cs` |
 
 ## 121. The cybernetic implants (P6, D298)
@@ -2279,7 +2279,6 @@ lighter test harnesses; the server, ToyScenario and TgTestWorld mount them) gets
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `effects.dm:123`, `:133`, `:140`, `:146` | the panic attack's tunnel vision (`add_fov_trait`, `remove_fov_trait`: the 2D field of view cone, living_fov.dm; the 3D view is the client's) | a panicking mob | never as such (presentation) | `effects.cs` |
-| `_sources.dm:43-209` | the nyctophobia, claustrophobia, clausophobia, monophobia and pyrophobia sources and the quirks that add them are live; the nightmare's spell that adds one is not | the nightmare | the nightmare | `_sources.cs` |
 
 ## 151. The brig cell timers and the greenscreen camera (syndicate campaign, D316, from gaps W1)
 
@@ -3613,7 +3612,6 @@ sweet coffee and tea and sadness end where tg's unguarded `mob_mood` read would 
 moodless hugger is DV555. Left:
 | `modules/unit_tests/antag_moodlets.dm` | tg's antagonist moodlet test (a heretic's moodlet): the heretic is not ported; `death_moodlets.dm`'s cases are in `MoodsMS1Tests` | the tests | the heretics (D333) | (tests) |
 | `modules/antagonists/heretic/` (`influences.dm`, `items/` corrupted organs, crimson cleaver, eldritch painting, forbidden book, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `sacrifice_knowledge.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
-| `modules/antagonists/nightmare/nightmare.dm` | the nightmare's moods | a nightmare | the nightmare (antagonist-only, D333) | (not translated) |
 | `antagonists/pirate/pirate_roles.dm`, `antagonists/survivalist/survivalist.dm`, `antagonists/blood_worm/blood_worm_tester.dm`, `brain_item.dm:600` (the abductor brain's peanut butter) | the pirates', survivalists', blood worm's and abductors' moods | those antagonists | their antagonists (antagonist-only, D333) | (not translated) |
 | `modules/mob/living/living.dm:2248` | the View Variables dropdown's "Add Mood Event" (VV is admin tooling; the admin procs it calls are translated) | an admin | the admin tools | `modules/mob/living/living.cs` |
 | `carbon/life.dm:322-391` | the smells' and the chemical euphoria's moods of a carbon breathing without a species' lungs (`check_breath` of carbons, section 1; the lungs give them to humans) | a monkey or alien breathing | with the carbon `check_breath` | `modules/mob/living/carbon/life.cs` |
@@ -5183,3 +5181,11 @@ legacy mode (its unlisted jobs: DV1392). DV181 is retired. What is left:
 |---|---|---|---|---|
 | `entries/jobs.dm:51-203` (`generate_config`, `import_config_from_txt`, `regenerate_job_config`, `generate_blank_job_config`, `generate_job_config_excluding_legacy`, `export_toml`), `admin/verbs/config_helpers.dm:3` | the admin verb Generate Job Configuration: a fresh `jobconfig.toml` from the codebase's values, `jobs.txt` or the old TOML, sent to the admin's computer | an admin with R_SERVER, the Server tab | waits for a file download to the client (BYOND's `ftp()`, none in the client, as the outfit's and the circuit's exports) and `rustg_toml_encode`; a host copies tg's own `config/jobconfig.toml` (docs/hosting.md) | `controllers/configuration/entries/jobs.cs` |
 | `_job_configs.dm:16-22` | `New`'s check that `datum_var_name` names a job var | tg's unit tests only (`PERFORM_ALL_TESTS(focus_only/missing_job_datum_variables)`) | never (FALSE in production, rules 1.7) | `datums/job_configs/_job_configs.cs` |
+## 396. The nightmare, the paradox clone, the demons and the wizard's last rows (antagonists.md A14)
+Part 1 translated the nightmare antagonist (`antagonists/nightmare/nightmare.dm` whole: the datum with its dulled moods, the
+preview outfit, the fluff objective), the Terrorize spell its brain grants an antagonist (`spell_types/pointed/terrorize.dm`) with
+the terror it puts on a victim in the dark (`status_effects/debuffs/terrified.dm`), the paradox clone (`paradox_clone.dm` whole)
+and the two midround rulesets, live with tg's weights (5, min pop 15 and 10), with the AntagInfoNightmare window. The sections
+150 and 227 rows of the nightmare's terrify and moods are closed. Part 2 (the slaughter and laughter demons, the imp and the
+wizard's last rows of section 311) is still to come.
+Closed: nothing is left of part 1.

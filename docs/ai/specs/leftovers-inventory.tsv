@@ -615,7 +615,6 @@ not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion
 not-translated s148		camera_advanced.dm:150; construction_console.dm	B	4: antag: abductors (abductor console); the base construction consoles are live				
 not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballista, ballista_spear inert)				
 not-translated s150		effects.dm:123, :133, :140, :146	SITE					
-not-translated s150		_sources.dm:43-209	B	4: antag: nightmare (its terrify)				
 not-translated s152		ai_core/law.dm:198	B	2: admin VV (the rack's vv_edit_var; its screentips are translated, LO2)				B16
 not-translated s154		admin/verbs/highlander_datum.dm:99	B	2: admin highlander (the syndicate models' blip and action: B12, done)				B21
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
@@ -731,7 +730,6 @@ not-translated s226		other_reagents.dm:376	SITE
 not-translated s226		elements/rust.dm:97-139	B	4: antag: heretic (rust)				
 not-translated s227		modules/unit_tests/antag_moodlets.dm	B	4: antag: heretic (test)				
 not-translated s227		modules/antagonists/heretic/ (influences.dm, items/ corrupted organs, crimson cl	B	4: antag: heretic (moods)				
-not-translated s227		modules/antagonists/nightmare/nightmare.dm	B	4: antag: nightmare (moods)				
 not-translated s227		antagonists/pirate/pirate_roles.dm, antagonists/survivalist/survivalist.dm, anta	B	4: antags: pirates, survivalists, blood worm, abductors (moods)				
 not-translated s227		modules/mob/living/living.dm:2248	B	2: admin VV (Add Mood Event)				B17
 not-translated s227		carbon/life.dm:322-391	C	never: dead code in tg: every carbon is a human or an alien and both override check_breath (human/life.dm:79, alien/life.dm:7)	carbon check_breath		carbon/life.dm:145, :322-391; modules/mob/living/carbon/life.cs	

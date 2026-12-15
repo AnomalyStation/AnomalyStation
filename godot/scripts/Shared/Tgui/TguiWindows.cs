@@ -47,6 +47,7 @@ public static class TguiInterfaces
         ["SparringContract"] = SparringContract.Render,
         ["AntagInfoShade"] = AntagInfoShade.Render,
         ["AntagInfoMorph"] = AntagInfoMorph.Render,
+        ["AntagInfoNightmare"] = AntagInfoNightmare.Render,
         ["AntagInfoBrainwashed"] = AntagInfoBrainwashed.Render,
         ["Wires"] = Wires.Render,
         ["PersonalCrafting"] = PersonalCrafting.Render,
