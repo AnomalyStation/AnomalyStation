@@ -4452,7 +4452,7 @@ public partial class obj_item_gun_energy_event_horizon
     {
         base.dm_init_vars();
         ammo_type = Dm.list(typeof(obj_item_ammo_casing_energy_event_horizon)); // tg: code/modules/projectiles/guns/energy/beam_rifle.dm:20
-        custom_materials = null; // tg: code/modules/projectiles/guns/energy/beam_rifle.dm:12
+        custom_materials = Dm.list(Dm.kv(typeof(datum_material_iron), 500), Dm.kv(typeof(datum_material_uranium), 400), Dm.kv(typeof(datum_material_glass), 250), Dm.kv(typeof(datum_material_diamond), 250), Dm.kv(typeof(datum_material_gold), 250), Dm.kv(typeof(datum_material_silver), 225)); // tg: code/modules/projectiles/guns/energy/beam_rifle.dm:24
     }
 }
 

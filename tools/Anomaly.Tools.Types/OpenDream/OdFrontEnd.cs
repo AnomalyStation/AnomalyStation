@@ -113,7 +113,10 @@ internal static class OdFrontEnd
             }
             // A var assigned twice keeps its last assignment (OpenDream runs both; the last one wins).
             var lastInit = new Dictionary<string, (int Pos, VarSet Set)>(StringComparer.Ordinal);
-            foreach (var x in inits) lastInit[x.Set.Name] = x;
+            // OpenDream does not list them in source order, so within one file the later line wins.
+            foreach (var x in inits)
+                if (!lastInit.TryGetValue(x.Set.Name, out var had) || had.Set.File != x.Set.File || had.Set.Line <= x.Set.Line)
+                    lastInit[x.Set.Name] = x;
             t.Inits.AddRange(lastInit.Values.OrderBy(x => x.Pos).ThenBy(x => x.Set.Line).Select(x => x.Set));
 
             // Procs and verbs defined here in tg.
