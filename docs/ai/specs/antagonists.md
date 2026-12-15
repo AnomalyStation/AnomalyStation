@@ -317,7 +317,6 @@ fix. Off-station (group 3): Ice Box's mounted guns come with A23's cannons only 
 - The revenant's clients: the top hotbar (Shift+1..9 spells) covers the build watermark and the Stat Panel button; the
   "can't move!" balloon sits at screen centre and hides what the revenant looks at.
 - The revenant's spell buttons cut their labels ("Defile (..."), so the price can't be read without a hover.
-- The revenant's glide-ghost shot never shows the spirit crossing the wall (under investigation on a15fix).
 - The spies' scan shot: the right click at the spawned disabler lands on the floor turf (3,4,1), so the scan's hologram and
   turned cone (not-translated section 398) are unseen; aim the click or spawn the target at eye height.
 - AntagInfoBlob, AntagInfoGlitch and AntagInfoMorph size their coloured lines by a character count (52, 45, 85 a line), which
