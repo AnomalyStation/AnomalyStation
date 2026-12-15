@@ -1122,10 +1122,10 @@ public partial class datum_objective_bitrunning_glitch_fluff { }
 [DmPath("/datum/objective/bitrunner_ghost_fluff")]
 public partial class datum_objective_bitrunner_ghost_fluff { }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:3
-[DmPath("/datum/objective/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_revenant : datum_objective { }
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/objective/revenant")]
+public partial class datum_objective_revenant { }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:19
-[DmPath("/datum/objective/revenant_fluff"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_revenant_fluff : datum_objective { }
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/objective/revenant_fluff")]
+public partial class datum_objective_revenant_fluff { }

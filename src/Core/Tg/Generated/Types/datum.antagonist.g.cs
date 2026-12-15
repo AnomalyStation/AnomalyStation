@@ -1656,9 +1656,9 @@ public partial class datum_antagonist_pyro_slime
     }
 }
 
-// tg: code/modules/antagonists/revenant/revenant_antag.dm:2
-[DmPath("/datum/antagonist/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_revenant : datum_antagonist
+// tg: code/modules/antagonists/revenant/revenant_antag.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/revenant")]
+public partial class datum_antagonist_revenant
 {
     // tg: code/modules/antagonists/revenant/revenant_antag.dm:2
     public datum_antagonist_revenant()

@@ -9619,11 +9619,11 @@ proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	assign_role	code/cont
 type	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:622	inert	datum_dynamic_ruleset_midround_from_ghosts_space_ninja	0	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:640		no	-	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_ninja	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:643	candidate	no	-	proc
-type	/datum/dynamic_ruleset/midround/from_ghosts/revenant	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:654	inert	datum_dynamic_ruleset_midround_from_ghosts_revenant	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/revenant	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:669		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/revenant	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:680		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/revenant	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:683	candidate	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/revenant	get_revenant_spawns	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:686		no	-	proc root
+type	/datum/dynamic_ruleset/midround/from_ghosts/revenant	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:654	live	datum_dynamic_ruleset_midround_from_ghosts_revenant	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/revenant	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:669		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/revenant	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:680		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/revenant	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:683	candidate	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/revenant	get_revenant_spawns	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:686		yes	full	proc root
 type	/datum/dynamic_ruleset/midround/from_ghosts/space_changeling	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:704	live	datum_dynamic_ruleset_midround_from_ghosts_space_changeling	1	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_changeling	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:717		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_changeling	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:720	candidate	yes	full	proc
@@ -29027,11 +29027,11 @@ type	/datum/antagonist/pyro_slime	/datum/antagonist	code/modules/antagonists/pyr
 proc	/datum/antagonist/pyro_slime	on_gain	code/modules/antagonists/pyro_slime/pyro_slime.dm:10		yes	full	proc
 proc	/datum/antagonist/pyro_slime	greet	code/modules/antagonists/pyro_slime/pyro_slime.dm:14		yes	full	proc
 proc	/datum/antagonist/pyro_slime	forge_objectives	code/modules/antagonists/pyro_slime/pyro_slime.dm:24		yes	full	proc
-type	/datum/antagonist/revenant	/datum/antagonist	code/modules/antagonists/revenant/revenant_antag.dm:2	inert	datum_antagonist_revenant	0	0
-proc	/datum/antagonist/revenant	greet	code/modules/antagonists/revenant/revenant_antag.dm:8		no	-	proc
-proc	/datum/antagonist/revenant	on_gain	code/modules/antagonists/revenant/revenant_antag.dm:12		no	-	proc
-proc	/datum/antagonist/revenant	get_preview_icon	code/modules/antagonists/revenant/revenant_antag.dm:16		no	-	proc
-proc	/datum/antagonist/revenant	forge_objectives	code/modules/antagonists/revenant/revenant_antag.dm:19		no	-	proc
+type	/datum/antagonist/revenant	/datum/antagonist	code/modules/antagonists/revenant/revenant_antag.dm:2	live	datum_antagonist_revenant	1	0
+proc	/datum/antagonist/revenant	greet	code/modules/antagonists/revenant/revenant_antag.dm:8		yes	full	proc
+proc	/datum/antagonist/revenant	on_gain	code/modules/antagonists/revenant/revenant_antag.dm:12		yes	full	proc
+proc	/datum/antagonist/revenant	get_preview_icon	code/modules/antagonists/revenant/revenant_antag.dm:16		yes	full	proc
+proc	/datum/antagonist/revenant	forge_objectives	code/modules/antagonists/revenant/revenant_antag.dm:19		yes	full	proc
 type	/datum/antagonist/enemy_of_the_state	/datum/antagonist	code/modules/antagonists/revolution/enemy_of_the_state.dm:7	live	datum_antagonist_enemy_of_the_state	1	0
 proc	/datum/antagonist/enemy_of_the_state	forge_objectives	code/modules/antagonists/revolution/enemy_of_the_state.dm:13		yes	full	proc
 proc	/datum/antagonist/enemy_of_the_state	on_gain	code/modules/antagonists/revolution/enemy_of_the_state.dm:24		yes	full	proc
@@ -31921,12 +31921,12 @@ proc	/datum/objective/bitrunning_glitch_fluff	New	code/modules/bitrunning/antago
 proc	/datum/objective/bitrunning_glitch_fluff	check_completion	code/modules/bitrunning/antagonists/_parent.dm:58		yes	full	proc
 type	/datum/objective/bitrunner_ghost_fluff	/datum/objective	code/modules/bitrunning/antagonists/ghost_role.dm:21	live	datum_objective_bitrunner_ghost_fluff	1	0
 proc	/datum/objective/bitrunner_ghost_fluff	New	code/modules/bitrunning/antagonists/ghost_role.dm:21		yes	full	proc
-type	/datum/objective/revenant	/datum/objective	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:3	inert	datum_objective_revenant	0	0
-proc	/datum/objective/revenant	New	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:3		no	-	proc
-proc	/datum/objective/revenant	check_completion	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:8		no	-	proc
-type	/datum/objective/revenant_fluff	/datum/objective	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:19	inert	datum_objective_revenant_fluff	0	0
-proc	/datum/objective/revenant_fluff	New	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:19		no	-	proc
-proc	/datum/objective/revenant_fluff	check_completion	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:39		no	-	proc
+type	/datum/objective/revenant	/datum/objective	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:3	live	datum_objective_revenant	1	0
+proc	/datum/objective/revenant	New	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:3		yes	full	proc
+proc	/datum/objective/revenant	check_completion	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:8		yes	full	proc
+type	/datum/objective/revenant_fluff	/datum/objective	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:19	live	datum_objective_revenant_fluff	1	0
+proc	/datum/objective/revenant_fluff	New	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:19		yes	full	proc
+proc	/datum/objective/revenant_fluff	check_completion	code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:39		yes	full	proc
 type	/datum/objective_item_handler	/datum	code/game/gamemodes/objective_items.dm:9	live	datum_objective_item_handler	1	0
 proc	/datum/objective_item_handler	New	code/game/gamemodes/objective_items.dm:12		yes	full	proc
 proc	/datum/objective_item_handler	new_item_created	code/game/gamemodes/objective_items.dm:20	source,item	yes	full	proc root

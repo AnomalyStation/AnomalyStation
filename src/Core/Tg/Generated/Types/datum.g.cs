@@ -3770,9 +3770,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_ninja : da
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:654
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_revenant : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:654 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/revenant")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_revenant
 {
     public float required_station_corpses = 10; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:667
 
