@@ -290,7 +290,8 @@ public class DefibTests
         g.R.In(() =>
         {
             Assert.True(Dm.truthy(patient.undergoing_cardiac_arrest()));
-            Assert.Equal(50f, Dm.num(((obj_item_bodypart)patient.get_bodypart(BODY_ZONE_CHEST)).burn_dam), 1);
+            // 50 burn, less a little: the burn opens a wound whose determination heals the limb at each Life (tg other_reagents.dm:3159)
+            Assert.InRange(Dm.num(((obj_item_bodypart)patient.get_bodypart(BODY_ZONE_CHEST)).burn_dam), 49f, 50f);
             Assert.True(Dm.truthy(patient.IsParalyzed()));
             Assert.Contains("defibunit-emagged", Overlays(defib)); // tg's emagged light, drawn at the unit's next update_power
         });

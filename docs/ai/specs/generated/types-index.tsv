@@ -9677,10 +9677,10 @@ proc	/datum/dynamic_ruleset/midround/from_living/malf_ai	assign_role	code/contro
 proc	/datum/dynamic_ruleset/midround/from_living/malf_ai	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1222		yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_living/blob	/datum/dynamic_ruleset/midround/from_living	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1226	inert	datum_dynamic_ruleset_midround_from_living_blob	0	0
 proc	/datum/dynamic_ruleset/midround/from_living/blob	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1241	candidate	no	-	proc
-type	/datum/dynamic_ruleset/midround/from_living/obsesed	/datum/dynamic_ruleset/midround/from_living	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250	inert	datum_dynamic_ruleset_midround_from_living_obsesed	0	0
-proc	/datum/dynamic_ruleset/midround/from_living/obsesed	is_valid_candidate	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1264	candidate,candidate_client	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_living/obsesed	antag_check	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1267	candidate	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_living/obsesed	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1271	candidate	no	-	proc
+type	/datum/dynamic_ruleset/midround/from_living/obsesed	/datum/dynamic_ruleset/midround/from_living	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250	live	datum_dynamic_ruleset_midround_from_living_obsesed	1	0
+proc	/datum/dynamic_ruleset/midround/from_living/obsesed	is_valid_candidate	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1264	candidate,candidate_client	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_living/obsesed	antag_check	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1267	candidate	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_living/obsesed	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1271	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/roundstart	/datum/dynamic_ruleset	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:4	live	datum_dynamic_ruleset_roundstart	1	0
 proc	/datum/dynamic_ruleset/roundstart	is_valid_candidate	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:8	candidate,candidate_client	yes	full	proc
 proc	/datum/dynamic_ruleset/roundstart	ruleset_forced_job_check	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:18	candidate,candidate_client,job_typepath	yes	full	proc root
@@ -9736,8 +9736,8 @@ type	/datum/dynamic_ruleset/roundstart/extended	/datum/dynamic_ruleset/roundstar
 proc	/datum/dynamic_ruleset/roundstart/extended	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:494		yes	full	proc
 type	/datum/dynamic_ruleset/roundstart/meteor	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500	live	datum_dynamic_ruleset_roundstart_meteor	1	0
 proc	/datum/dynamic_ruleset/roundstart/meteor	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:506		yes	full	proc
-type	/datum/dynamic_ruleset/roundstart/nations	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:511	inert	datum_dynamic_ruleset_roundstart_nations	0	0
-proc	/datum/dynamic_ruleset/roundstart/nations	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:518		no	-	proc
+type	/datum/dynamic_ruleset/roundstart/nations	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:511	live	datum_dynamic_ruleset_roundstart_nations	1	0
+proc	/datum/dynamic_ruleset/roundstart/nations	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:518		yes	full	proc
 type	/datum/dynamic_tier	/datum	code/controllers/subsystem/dynamic/_dynamic_tier.dm:11	live	datum_dynamic_tier	1	0
 proc	/datum/dynamic_tier	New	code/controllers/subsystem/dynamic/_dynamic_tier.dm:81	dynamic_config	yes	full	proc
 proc	/datum/dynamic_tier	set_config_value	code/controllers/subsystem/dynamic/_dynamic_tier.dm:88	new_var,new_val	yes	full	proc root
@@ -37981,9 +37981,9 @@ proc	/datum/round_event_control/disease_outbreak	can_spawn_event	code/modules/ev
 proc	/datum/round_event_control/disease_outbreak	generate_candidates	code/modules/events/disease_outbreak.dm:55		yes	full	proc root
 type	/datum/round_event_control/disease_outbreak/advanced	/datum/round_event_control/disease_outbreak	code/modules/events/disease_outbreak.dm:169	live	datum_round_event_control_disease_outbreak_advanced	0	0
 type	/datum/round_event_control/space_dust	/datum/round_event_control	code/modules/events/dust.dm:2	live	datum_round_event_control_space_dust	0	0
-type	/datum/round_event_control/dynamic_tweak	/datum/round_event_control	code/modules/events/dynamic_tweak.dm:4	inert	datum_round_event_control_dynamic_tweak	0	0
-proc	/datum/round_event_control/dynamic_tweak	New	code/modules/events/dynamic_tweak.dm:13		no	-	proc
-proc	/datum/round_event_control/dynamic_tweak	can_spawn_event	code/modules/events/dynamic_tweak.dm:18	players_amt,allow_magic	no	-	proc
+type	/datum/round_event_control/dynamic_tweak	/datum/round_event_control	code/modules/events/dynamic_tweak.dm:4	live	datum_round_event_control_dynamic_tweak	1	0
+proc	/datum/round_event_control/dynamic_tweak	New	code/modules/events/dynamic_tweak.dm:13		yes	full	proc
+proc	/datum/round_event_control/dynamic_tweak	can_spawn_event	code/modules/events/dynamic_tweak.dm:18	players_amt,allow_magic	yes	full	proc
 type	/datum/round_event_control/earthquake	/datum/round_event_control	code/modules/events/earthquake.dm:6	live	datum_round_event_control_earthquake	1	0
 proc	/datum/round_event_control/earthquake	can_spawn_event	code/modules/events/earthquake.dm:19	players_amt,allow_magic	yes	full	proc
 type	/datum/round_event_control/electrical_storm	/datum/round_event_control	code/modules/events/electrical_storm.dm:2	live	datum_round_event_control_electrical_storm	0	0
@@ -38289,8 +38289,8 @@ type	/datum/round_event/disease_outbreak/advance	/datum/round_event/disease_outb
 proc	/datum/round_event/disease_outbreak/advance	setup	code/modules/events/disease_outbreak.dm:309		yes	full	proc
 type	/datum/round_event/space_dust	/datum/round_event	code/modules/events/dust.dm:13	live	datum_round_event_space_dust	1	0
 proc	/datum/round_event/space_dust	start	code/modules/events/dust.dm:17		yes	full	proc
-type	/datum/round_event/dynamic_tweak	/datum/round_event	code/modules/events/dynamic_tweak.dm:22	inert	datum_round_event_dynamic_tweak	0	0
-proc	/datum/round_event/dynamic_tweak	start	code/modules/events/dynamic_tweak.dm:26		no	-	proc
+type	/datum/round_event/dynamic_tweak	/datum/round_event	code/modules/events/dynamic_tweak.dm:22	live	datum_round_event_dynamic_tweak	1	0
+proc	/datum/round_event/dynamic_tweak	start	code/modules/events/dynamic_tweak.dm:26		yes	full	proc
 type	/datum/round_event/earthquake	/datum/round_event	code/modules/events/earthquake.dm:28	live	datum_round_event_earthquake	1	0
 proc	/datum/round_event/earthquake	setup	code/modules/events/earthquake.dm:43		yes	full	proc
 proc	/datum/round_event/earthquake	announce	code/modules/events/earthquake.dm:97	fake	yes	full	proc
@@ -43577,8 +43577,8 @@ proc	/datum/job_department	remove_job	code/modules/jobs/departments/departments.
 proc	/datum/job_department	get_jobban_jobs	code/modules/jobs/departments/departments.dm:48		no	-	proc root
 proc	/datum/job_department	generate_nation_name	code/modules/jobs/departments/departments.dm:52		yes	full	proc root
 proc	/datum/job_department	get_label_class	code/modules/jobs/departments/departments.dm:57		no	-	proc root
-type	/datum/job_department/assistant	/datum/job_department	code/modules/jobs/departments/departments.dm:62	inert	datum_job_department_assistant	0	0
-proc	/datum/job_department/assistant	generate_nation_name	code/modules/jobs/departments/departments.dm:68		no	-	proc
+type	/datum/job_department/assistant	/datum/job_department	code/modules/jobs/departments/departments.dm:62	live	datum_job_department_assistant	1	0
+proc	/datum/job_department/assistant	generate_nation_name	code/modules/jobs/departments/departments.dm:68		yes	full	proc
 type	/datum/job_department/captain	/datum/job_department	code/modules/jobs/departments/departments.dm:74	live	datum_job_department_captain	0	0
 type	/datum/job_department/command	/datum/job_department	code/modules/jobs/departments/departments.dm:81	live	datum_job_department_command	0	0
 type	/datum/job_department/security	/datum/job_department	code/modules/jobs/departments/departments.dm:91	inert	datum_job_department_security	0	0
@@ -43588,8 +43588,8 @@ type	/datum/job_department/medical	/datum/job_department	code/modules/jobs/depar
 type	/datum/job_department/science	/datum/job_department	code/modules/jobs/departments/departments.dm:149	live	datum_job_department_science	0	0
 type	/datum/job_department/cargo	/datum/job_department	code/modules/jobs/departments/departments.dm:168	live	datum_job_department_cargo	0	0
 type	/datum/job_department/service	/datum/job_department	code/modules/jobs/departments/departments.dm:180	live	datum_job_department_service	0	0
-type	/datum/job_department/silicon	/datum/job_department	code/modules/jobs/departments/departments.dm:194	inert	datum_job_department_silicon	0	0
-proc	/datum/job_department/silicon	generate_nation_name	code/modules/jobs/departments/departments.dm:201		no	-	proc
+type	/datum/job_department/silicon	/datum/job_department	code/modules/jobs/departments/departments.dm:194	live	datum_job_department_silicon	1	0
+proc	/datum/job_department/silicon	generate_nation_name	code/modules/jobs/departments/departments.dm:201		yes	full	proc
 type	/datum/job_department/undefined	/datum/job_department	code/modules/jobs/departments/departments.dm:206	live	datum_job_department_undefined	0	0
 type	/datum/colored_assistant	/datum	code/modules/jobs/job_types/assistant/colorful_assistants.dm:7	base	datum_colored_assistant	1	0
 type	/datum/colored_assistant/grey	/datum/colored_assistant	code/modules/jobs/job_types/assistant/colorful_assistants.dm:11	base	datum_colored_assistant_grey	1	0

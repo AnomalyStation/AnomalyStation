@@ -855,9 +855,9 @@ public partial class datum_round_event_control_space_dust : datum_round_event_co
     }
 }
 
-// tg: code/modules/events/dynamic_tweak.dm:4
-[DmPath("/datum/round_event_control/dynamic_tweak"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_control_dynamic_tweak : datum_round_event_control
+// tg: code/modules/events/dynamic_tweak.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/round_event_control/dynamic_tweak")]
+public partial class datum_round_event_control_dynamic_tweak
 {
     // tg: code/modules/events/dynamic_tweak.dm:4
     public datum_round_event_control_dynamic_tweak()

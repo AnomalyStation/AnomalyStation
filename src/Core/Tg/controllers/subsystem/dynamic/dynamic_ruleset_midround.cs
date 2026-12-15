@@ -14,7 +14,8 @@ namespace Anomaly.Core.Tg;
 // gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob;
 // the wizard (weight 0: a host executes it, DV1016); the morph (weight 0 as tg ships it). Inert (DV346, never picked): spiders,
 // pirates, the blood worms, the nightmare, the space dragon, the abductors, the space ninja, the revenant, the paradox clone, the
-// voidwalker, the fugitives, the slaughter demon, the malfunctioning AI, the blob infection and the obsessed.
+// voidwalker, the fugitives, the slaughter demon and the blob infection. The obsessed: any living crewman with a brain, an antagonist
+// too, gets the obsession brain trauma.
 
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1
 public partial class datum_dynamic_ruleset_midround : datum_dynamic_ruleset
@@ -455,5 +456,31 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_morph : datum_dy
     {
         candidate.set_assigned_role(SSjob.get_job_type(typeof(datum_job_morph)) as datum_job);
         await candidate.add_antag_datum(typeof(datum_antagonist_morph));
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250
+public partial class datum_dynamic_ruleset_midround_from_living_obsesed : datum_dynamic_ruleset_midround_from_living
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1264
+    public override async DmTask<object> is_valid_candidate(mob candidate = null, client candidate_client = null)
+        => Dm.truthy(await base.is_valid_candidate(candidate, candidate_client)) && candidate.get_organ_by_type(typeof(obj_item_organ_brain)) != null ? TRUE : FALSE;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1267
+    public override object antag_check(mob candidate = null)
+    {
+        // Obsessed is a special case, it can select other antag players
+        return Dm.num(!Dm.truthy(candidate.mind.has_antag_datum(typeof(datum_antagonist_obsessed))));
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1271
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        var brain = (obj_item_organ_brain)candidate.current.get_organ_by_type(typeof(obj_item_organ_brain));
+        await brain.brain_gain_trauma(typeof(datum_brain_trauma_special_obsessed));
+        notify_ghosts(
+            I18n.T("[] has developed an obsession with someone!", candidate.current.real_name),
+            source: candidate.current,
+            header: I18n.T("Love Can Bloom"));
     }
 }

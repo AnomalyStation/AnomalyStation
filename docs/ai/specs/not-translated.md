@@ -1803,7 +1803,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies, nations; spiders, pirates, xenomorphs, nightmare, space dragon, abductors, space ninja, revenant, space changelings (K1), paradox clone, voidwalker, fugitives, morph, slaughter demon, blob infection (blob plan B7), obsessed; the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; spiders, pirates, xenomorphs, nightmare, space dragon, abductors, space ninja, revenant, space changelings (K1), paradox clone, voidwalker, fugitives, morph, slaughter demon, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `_dynamic_ruleset.dm:120`, `dynamic_ruleset_latejoin.dm:11`, `_dynamic_tier.dm:106`, `tgui/states/admin.dm:28` | `vv_edit_var` (live-partial rows: the variable editor) | an admin's variable edit | D275 | (generated stubs) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
@@ -5106,3 +5106,16 @@ the lobby (BYOND's `.reconnect`, DV1366), and the server ships tg's questionnair
 | `code/modules/interview/interview.dm:141` | Check Centcom: `open_centcom_bans`, the CentCom ban database over outside HTTP (the button shows with `CENTCOM_BAN_DB` set and says it is not available) | an admin's Check Centcom in an interview | never (outside services, D61) | `modules/interview/interview.cs` |
 | `code/modules/interview/interview.dm:156` | `check_centcom_permabans`: the button's permaban colour and tip (always none) | an interview's window with `CENTCOM_BAN_DB` set | never (outside services, D61) | `modules/interview/interview.cs` |
 | `code/modules/interview/interview_manager.dm:105` | `send2tgs_adminless_only`'s line to the admins' external chat for a queued interview (its count of the admins present is live) | a player submitting his interview | none (the server has no TGS) | `modules/interview/interview_manager.cs` |
+
+## 374. Dynamic's Obsession and Nations and the Dynamic Tweak (round-departments.md B28, D433)
+
+Translated: the Obsession midround ruleset (`dynamic_ruleset_midround.dm:1250-1276`: any living crewman with a brain, an antagonist
+too, gets the obsession trauma; the ghosts' notice), the Nations roundstart ruleset (`dynamic_ruleset_roundstart.dm:511-536`: no
+more midrounds or latejoins, a nation for each of the seven departments but the assistants, the United Nations lawset for the round),
+the assistants' and the silicons' nation names (`departments.dm:68`, `:201`), `events/dynamic_tweak.dm` whole (the hidden event that
+adds a midround or a latejoin, never past the shuttle's point of no return) and the separatist's AntagInfoSeparatist window. The
+assistants' nation, which tg's SSjob cannot give a department (it runtimes), is made from their job (DV1368). Nothing is left.
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| - | nothing | - | - | - |

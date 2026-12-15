@@ -124,6 +124,7 @@ public class PersonalityTests
             Waiting.NoSleep(bob.add_personality(typeof(datum_personality_aloof)));
             Assert.True(HAS_TRAIT(bob, TRAIT_BADTOUCH));
             // at neutral sanity or below the touch is very bad
+            bob.mob_mood.sanity = SANITY_NEUTRAL; // the mood events of the seed's earlier rolls may have moved it
             bob._SendSignal(COMSIG_CARBON_HELP_ACT, Dm.list(bob, helper));
             Assert.IsType<datum_mood_event_very_bad_touch>(Mood(bob, "bad_touch"));
             bob.mob_mood.sanity = SANITY_GREAT;

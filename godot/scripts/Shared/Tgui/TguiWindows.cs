@@ -333,6 +333,7 @@ public static class TguiInterfaces
         ["LingMMITalk"] = LingMMITalk.Render, // gaps K1
         ["AntagInfoSentient"] = AntagInfoSentient.Render, // syndicate G3c
         ["AntagInfoGlitch"] = AntagInfoGlitch.Render, // bitrunning
+        ["AntagInfoSeparatist"] = AntagInfoSeparatist.Render,
         ["Uplink"] = Uplink.Render, // syndicate package A2
         ["DynamicAdmin"] = DynamicAdmin.Render, // syndicate package A3
         ["DynamicTester"] = DynamicTester.Render, // syndicate package A3

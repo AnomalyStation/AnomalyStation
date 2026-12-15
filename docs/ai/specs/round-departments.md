@@ -138,7 +138,7 @@ not-translated.md 132's two rulesets, PORT-CHECKLIST 110-113, 123 and the stale 
 through computer A). Tests: core (Obsession picks a living crewman with a brain and gives the trauma; Nations' seven teams, the
 UN lawset and the zeroed ruleset counts; the tweak's added rulesets with a fixed seed, never past the point of no return);
 gameplay (an admin executes Nations from the Dynamic panel: a joined engineer gets the separatist datum and the window opens).
-Visuals: the obsessed's and separatists' HUD icons and preference pictures.
+Visuals: the obsessed's and separatists' HUD icons and preference pictures. Status: done.
 
 **B29. The hyperspace events.** `shuttle_events/player_controlled.dm`, `humans.dm`, `projectile.dm` whole,
 `mobile_port.dm:761` `announce_shuttle_events`; DV238 retired (`emergency.cs:396-420`). Closes the 12 inert shuttle event types.
@@ -223,3 +223,12 @@ These numbers were interface.md's reservations for its waiting packages B15-B26 
 ## 6. Results
 
 (one paragraph per package as it lands)
+
+**B28 (done).** Obsession (midround, from the living), Nations (roundstart, weight 0: an admin queues it from the Dynamic panel or
+a host's config forces it) and the hidden Dynamic Tweak event are live, with the assistants' and the silicons' nation names and the
+separatist's AntagInfoSeparatist window; DV346 no longer covers the two rulesets. tg's SSjob holds no assistants' department (their
+job falls under the undefined one), so tg's `create_separatist_nation` runtimes when it picks the assistants; the port makes their
+nation from the assistant job (DV1368). Tests: core DynamicObsessionNationsTests (5), server AntagInfoSeparatistWindowTests (1) and the
+MetaStation gameplay test NationsGameplayTests (the host queues Nations in the lobby and starts as a separatist engineer; Bob, an
+assistant, stays out until an assistants' nation is made). The checklist's stale rows (1.6 item 4) are updated; the inventory's
+(items 1-3) wait for computer A. not-translated.md 374.

@@ -4069,9 +4069,9 @@ public partial class datum_dynamic_ruleset_midround_from_living_blob : datum_dyn
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250
-[DmPath("/datum/dynamic_ruleset/midround/from_living/obsesed"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_living_obsesed : datum_dynamic_ruleset_midround_from_living
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_living/obsesed")]
+public partial class datum_dynamic_ruleset_midround_from_living_obsesed
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250
     public datum_dynamic_ruleset_midround_from_living_obsesed()
@@ -4429,9 +4429,9 @@ public partial class datum_dynamic_ruleset_roundstart_meteor
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:511
-[DmPath("/datum/dynamic_ruleset/roundstart/nations"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_roundstart_nations : datum_dynamic_ruleset_roundstart
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:511 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/roundstart/nations")]
+public partial class datum_dynamic_ruleset_roundstart_nations
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:511
     public datum_dynamic_ruleset_roundstart_nations()
@@ -45359,9 +45359,9 @@ public partial class datum_job_department
     }
 }
 
-// tg: code/modules/jobs/departments/departments.dm:62
-[DmPath("/datum/job_department/assistant"), DmGeneratedOnly, DmInert]
-public partial class datum_job_department_assistant : datum_job_department
+// tg: code/modules/jobs/departments/departments.dm:62 (the var block of a hand-written class)
+[DmPath("/datum/job_department/assistant")]
+public partial class datum_job_department_assistant
 {
     // tg: code/modules/jobs/departments/departments.dm:62
     public datum_job_department_assistant()
@@ -45584,9 +45584,9 @@ public partial class datum_job_department_service : datum_job_department
     }
 }
 
-// tg: code/modules/jobs/departments/departments.dm:194
-[DmPath("/datum/job_department/silicon"), DmGeneratedOnly, DmInert]
-public partial class datum_job_department_silicon : datum_job_department
+// tg: code/modules/jobs/departments/departments.dm:194 (the var block of a hand-written class)
+[DmPath("/datum/job_department/silicon")]
+public partial class datum_job_department_silicon
 {
     // tg: code/modules/jobs/departments/departments.dm:194
     public datum_job_department_silicon()

@@ -288,9 +288,9 @@ public partial class datum_round_event_space_dust
     }
 }
 
-// tg: code/modules/events/dynamic_tweak.dm:22
-[DmPath("/datum/round_event/dynamic_tweak"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_dynamic_tweak : datum_round_event
+// tg: code/modules/events/dynamic_tweak.dm:22 (the var block of a hand-written class)
+[DmPath("/datum/round_event/dynamic_tweak")]
+public partial class datum_round_event_dynamic_tweak
 {
     // tg: code/modules/events/dynamic_tweak.dm:22
     public datum_round_event_dynamic_tweak()
