@@ -12,9 +12,9 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (syndicate package A3, D316): the midround base, the from-ghosts and from-living bases, the midround traitor and mass traitors;
 // syndicate N1c: the from-ghosts base's poll of the ghosts (SSpolling, since X2) and the nuclear operatives; N3: the clown operatives;
 // gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob;
-// the wizard (weight 0: a host executes it, DV1016); the morph (weight 0 as tg ships it); the nightmare and the paradox clone.
-// Inert (DV346, never picked): spiders, pirates, the blood worms, the space dragon, the abductors, the space ninja, the revenant, the
-// voidwalker, the fugitives, the slaughter demon and the blob infection. The obsessed: any living crewman with a brain, an antagonist
+// the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare and
+// the paradox clone. Inert (DV346, never picked): spiders, pirates, the blood worms, the space dragon, the abductors, the space ninja,
+// the revenant, the voidwalker, the fugitives and the blob infection. The obsessed: any living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.
 
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1
@@ -582,6 +582,30 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_morph : datum_dy
     {
         candidate.set_assigned_role(SSjob.get_job_type(typeof(datum_job_morph)) as datum_job);
         await candidate.add_antag_datum(typeof(datum_antagonist_morph));
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1087  (the slaughter demon: weight 0 as tg ships it, so it runs
+// when a host executes it from the Dynamic panel or the config weighs it)
+public partial class datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1100
+    public override object can_be_selected()
+        => Dm.truthy(base.can_be_selected()) && find_space_spawn() != null ? TRUE : FALSE;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1103
+    public override object create_ruleset_body()
+    {
+        var spawnloc = find_space_spawn() as turf;
+        var demon = Dm.@new<mob_living_basic_demon_slaughter>(spawnloc);
+        Dm.@new<obj_effect_dummy_phased_mob_blood>(spawnloc, demon);
+        return demon;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1108
+    public override DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        return DmTask.CompletedTask; // handled by new() entirely
     }
 }
 

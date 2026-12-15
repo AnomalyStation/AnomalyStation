@@ -621,7 +621,7 @@ bioscrambler and dimensional anomalies (`anomalies_vortex.dm`, `anomalies_bioscr
 | `code/modules/security_levels/keycard_authentication.dm:178` | the blackbox tally of the maintenance access (`SSblackbox.record_feedback`; comments) | the maintenance access toggle | M10 (statistics) | `modules/security_levels/keycard_authentication.cs` |
 | `code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160` | the rift's arrival: the living who walk in land on CentCom's evacuation area, paralysed, bruised and flashed. Live where the CentCom level loads (D299); the `Dm.Deferred` is only the guard of a world without it (the test rooms), where tg's do-while would pick forever | a living one walking into the rift in a world without CentCom | never (a guard) | `modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs` |
 | `code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508` | the floors, walls, objects and random spawns the themes put in (grass, carpets, fake basalt and pits, bronze, abductor and light floors, wood, bamboo, snow, cult and bronze walls, wooden, bronze and material airlocks, platforms, flora, monkeys, goldgrubs, ...) are tg's types; those whose own code is not translated are made inert (D112: drawn with their sprite, their own behaviour waits for its milestone) | a dimensional anomaly | with each type's milestone (M8 to M10+) | (generated, inert) |
-| `code/modules/mob/living/carbon/carbon_defense.dm:621` | `bioscramble`: an inert organ type picked is not put in (DEVIATION(DV89)): the last inert organs are the antagonists' (the abductors' glands, the heretic's corrupt organs, the slaughter demon's heart); every bodypart type is live since the peg limbs (section 312) | the bioscrambler anomaly's pulse | with those antagonists | `modules/mob/living/carbon/carbon_defense.cs` |
+| `code/modules/mob/living/carbon/carbon_defense.dm:621` | `bioscramble`: an inert organ type picked is not put in (DEVIATION(DV89)): the last inert organs are the antagonists' (the abductors' glands, the heretic's corrupt organs; the slaughter demon's heart is live since section 396); every bodypart type is live since the peg limbs (section 312) | the bioscrambler anomaly's pulse | with those antagonists | `modules/mob/living/carbon/carbon_defense.cs` |
 
 ## 39. The lighting left for later (M7 lighting slice L1, D168)
 
@@ -1568,7 +1568,7 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `space_fauna/` `revenant/`, `space_dragon/`, `demon/`, `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (revenant, dragon, demons, the spider nest, the meteor heart; the morph came with group 3's A10, the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
+| `space_fauna/` `revenant/`, `space_dragon/`, `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (revenant, dragon, the spider nest, the meteor heart; the morph came with group 3's A10, the demons with the wizard and section 396, the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
 | `controllers/subsystem/minor_mapping.dm:108` | the hull weakpoints (the type is inert); the migration and the flat satchels under the floor run (LO14) | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `datums/components/butchering.dm` recycler, mecha, wearable | the recycler's, the mech drill's and the wearable's variants (a person's limb, the replacement limb and the neck slice are translated) | a recycler, a mech | M10+ | `datums/components/butchering.cs` |
@@ -1802,7 +1802,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; spiders, pirates, xenomorphs, space dragon, abductors, space ninja, revenant, space changelings (K1), voidwalker, fugitives, morph, slaughter demon, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; spiders, pirates, xenomorphs, space dragon, abductors, space ninja, revenant, space changelings (K1), voidwalker, fugitives, morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `_dynamic_ruleset.dm:120`, `dynamic_ruleset_latejoin.dm:11`, `_dynamic_tier.dm:106`, `tgui/states/admin.dm:28` | `vv_edit_var` (live-partial rows: the variable editor) | an admin's variable edit | D275 | (generated stubs) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
@@ -3540,9 +3540,7 @@ alcohol content (`status_procs.dm`, `blood.dm`). The hangover spawn's drunkennes
 types (cut, puncture, burn) are live. The client already drew what a drunk player sees: the dizziness's view turn (DV106), the eye
 blur, the held items' float, the alert and the reverb. Leaves:
 | `alcohol_reagents.dm:51` (`addiction_types`), `holder/mob_life.dm:124` | the alcohol addiction points (`/datum/addiction/alcohol`): the data is set as tg does, the points wait for the addictions | drinking any alcohol | RG2 (the addictions) | `reagents/drinks/alcohol_reagents.cs` |
-| `alcohol_reagents.dm:1091`, `:1096` | the devil's kiss's blood crawl exit effect (`crawl.exit_blood_effect`, `Dm.Deferred`): the crawler is still expelled and hurt | a slaughter demon or a blood crawler who drank devil's kiss | the antagonists (D333): the slaughter demon and the blood crawl spell | `reagents/drinks/alcohol_reagents.cs` |
 | `alcohol_reagents.dm:3457` | the poet's dream's heretic dreams (`/datum/status_effect/grouped/heretic_dreams`, inert: `Dm.Deferred`) | drinking a poet's dream | the antagonists (D333): the heretic | `reagents/drinks/alcohol_reagents.cs` |
-| `game/objects/effects/decals/cleanable/food.dm` | the file is PARTIAL: the salt pile and the squid ink (gaps KT1); the tomato smudge's `can_bloodcrawl_in` is left | a blood crawler | the antagonists (D333) | `game/objects/effects/decals/cleanable/food.cs` |
 ## 225. The medicines, toxins and addictions (gaps RG2, D333, D339)
 Translated whole: `chemistry/reagents/medicine_reagents.dm` (strange reagent's revival and the fishy reagent's, the stimulants,
 ephedrine, the trauma, mutation and drunkenness cures, flumpuline's eye stalks, earthsblood, modafinil's overdose, the rest of the
@@ -3668,7 +3666,7 @@ the binary's), the ethereal heart's examine with no line between 300 and 600 sec
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `demon_items.dm:3`, the abductor glands (`abductor/equipment/glands/`), `heretic/items/corrupted_organs.dm` | the antagonists' organs, the only organs still inert (24: the slaughter demon's heart, 16 abductor glands, 7 heretic corrupted organs); the species' organs (`brain_item.dm:528`, `:581`, cerulean, dullahan, mushpeople, vampire, the nightmare's) and the Lavaland monster cores are all live | their antagonists | the antagonists (D333) | (generated) |
+| the abductor glands (`abductor/equipment/glands/`), `heretic/items/corrupted_organs.dm` | the antagonists' organs, the only organs still inert (23: 16 abductor glands, 7 heretic corrupted organs; the slaughter demon's heart is live since section 396); the species' organs (`brain_item.dm:528`, `:581`, cerulean, dullahan, mushpeople, vampire, the nightmare's) and the Lavaland monster cores are all live | their antagonists | the antagonists (D333) | (generated) |
 | `implants/implant_abductor.dm`, `implant_battle_royale.dm` | the abductors' recall implant, the battle royale's | the abductors, an admin event | section 216's rows | (generated) |
 | `surgery/organs/internal/eyes/_eyes.dm:130`, `:146` | the native field of view (`add_fov_trait`, `Dm.Deferred` when the config's `native_fov` is on) | eyes with a native FOV | the 2D field of view (not in first person) | `eyes/_eyes.cs` |
 ## 230. Bitrunning (gaps BR1-2, D333, D339, D341)
@@ -4716,16 +4714,8 @@ core, and the midround wizard, whose row was here) and closed their rows; the bl
 plan's B5 and B7 (docs/ai/specs/blob.md). This section holds the wizard port's own untranslated pieces that had no row, found by
 the sweep's audit and registered without a port (the owner, 2026-12-09).
 
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `wizard.dm:450` | the wizard team's round-end report (`/datum/team/wizard roundend_report`, its type inert): the master wizard's report, then his apprentices and minions; the solo wizard's report is live | the round-end report of a wizard with apprentices or minions (the contract, the guardian deck, the necromantic stone) | the wizard's own leftovers, group 4 (the round-end report is live) | (generated, inert) |
-| `wizard.dm:68` | the wizard minion's objectives (`/datum/antagonist/wizard_minion create_objectives`, the type inert): "Serve" the master wizard | the guardian deck's guardian, the necromantic stone's thralls (`add_antag_datum(/datum/antagonist/wizard_minion)`) | the wizard's own leftovers, group 4 | (generated, inert); `wizard.minion.cs` |
-| `teleport_rod.dm:129`, `:171`, `:181` | the teleport rod's flux: the flash's `Initialize` (`/obj/effect/temp_visual/teleport_flux`: its direction, the flux particles, the wibbly filters, the fade) and the status effect's `update_particles` and `refresh` (the particles on the user fading over the flux); the effect's types inert | a teleport with the wizard's teleport rod | the wizard's own leftovers, group 4 (particles are the client's, as DV687) | (generated, inert) |
-| `wizard.dm:383-412` | the academy wizard (`/datum/antagonist/wizard/academy`, inert): its spells, exile implant and "Protect Wizard Academy" objective | nothing in tg gives it (no caller; hidden from the antagonist panel) | never (no caller in tg) | (generated, inert) |
-| `imp_antag.dm:8-30` | the imp antagonist (`/datum/antagonist/imp`, inert): its objective and its AntagInfoDemon data | nothing in tg gives it (its own comment: "sitting in limbo") | never (no caller in tg) | (generated, inert) |
-| `slaughter_antag.dm:45`, `:69` | the slaughter demon's round-end report (`/datum/antagonist/slaughter roundend_report`: the bodies consumed, vanquished or survived), so the slaughter and laughter demon antagonists' types stay inert; the demons themselves are live | the round-end report of a round with a demon from the wizard's bottle or the event | the wizard's own leftovers, group 4 (the round-end report is live) | (generated, inert) |
-| `shuffle.dm:1` | `/datum/round_event/wizard/shuffle`'s empty `start` (the type inert): the base of the three live shuffle events | no event control names it | never (an empty base) | (generated, inert) |
-| `artefact.dm:308` | the roman outfit's `pre_equip` (`/datum/outfit/roman`, inert): the helmet picked between the roman and the legionnaire helmet | the necromantic stone's thralls (`applied_outfit`) | the wizard's own leftovers, group 4 | (generated, inert) |
+Closed by antagonists.md A14 (section 396): the team report, the minion's objectives, the teleport flux, the academy wizard, the
+imp, the slaughter demon's report, the empty shuffle and the roman outfit are translated; nothing is left.
 
 ## 312. The character and the round's small leftovers (group 3's A3, D381)
 
@@ -5186,6 +5176,9 @@ Part 1 translated the nightmare antagonist (`antagonists/nightmare/nightmare.dm`
 preview outfit, the fluff objective), the Terrorize spell its brain grants an antagonist (`spell_types/pointed/terrorize.dm`) with
 the terror it puts on a victim in the dark (`status_effects/debuffs/terrified.dm`), the paradox clone (`paradox_clone.dm` whole)
 and the two midround rulesets, live with tg's weights (5, min pop 15 and 10), with the AntagInfoNightmare window. The sections
-150 and 227 rows of the nightmare's terrify and moods are closed. Part 2 (the slaughter and laughter demons, the imp and the
-wizard's last rows of section 311) is still to come.
-Closed: nothing is left of part 1.
+150 and 227 rows of the nightmare's terrify and moods are closed. Part 2 translated the slaughter and laughter demons' round-end
+report (`slaughter_antag.dm` whole), the imp (`imp_antag.dm` whole), the demon heart (`demon_items.dm` whole), the devil's kiss's
+blood crawl exit (`alcohol_reagents.dm:1091`, `:1096`), the "Slaughter Demon" midround ruleset (weight 0 as tg ships it) and the
+AntagInfoDemon window, and closed every row of section 311 (the wizard's team report, the minion's objectives, the teleport flux, the
+academy teacher, the roman outfit, the empty shuffle) and the demon rows of sections 38, 110, 224 and 229.
+Closed: nothing is left of the package.

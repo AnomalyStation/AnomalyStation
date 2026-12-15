@@ -163,8 +163,6 @@ Dm.Deferred	507	code/modules/mob/living/simple_animal/bot/bot_announcement.dm:19
 Dm.Deferred	508	code/modules/mob/living/simple_animal/hostile/megafauna/legion.dm:114	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the small legion's eyes (DEVIATION DV12)	src/Core/Tg/modules/mob/living/simple_animal/hostile/megafauna/legion.cs:200	
 Dm.Deferred	517	code/modules/reagents/chemistry/reagents/other_reagents.dm:376	B	4: antag: heretic		holy water on_mob_life: the heretic's spells drained (the heretic, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/other_reagents.cs:1003	
 Dm.Deferred	519	code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1792	B	4: antag: spiders		spider_serum on_mob_life: affected_mob.mind?.add_antag_datum(/datum/antagonist/spider): the spider antagonist (antagonist-only, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/toxin_reagents.cs:1935	
-Dm.Deferred	521	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1091	B	4: antag: slaughter demon (blood crawl)		on_bloodcrawl_consumed: crawl.exit_blood_effect(source) (the blood crawl spell and the slaughter demon are not ported)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:845	
-Dm.Deferred	522	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1096	B	4: antag: slaughter demon (blood crawl)		on_bloodcrawl_consumed: crawl.exit_blood_effect(source) (the blood crawl spell and the slaughter demon are not ported)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:852	
 Dm.Deferred	523	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3457	B	4: antag: heretic (dreams)		on_mob_metabolize: apply_status_effect(/datum/status_effect/grouped/heretic_dreams) (the heretic's dreams: the heretic is not ported, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:2299	
 Dm.Deferred	531	code/modules/client/client_procs.dm:937	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:122	
 Dm.Deferred	532	code/modules/client/client_procs.dm:939	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:125	
@@ -453,7 +451,7 @@ not-translated s37		`code/_onclick/hud/rendering/render_plate.dm:337`	C	plane ma
 not-translated s37		`code/modules/mob/living/living.dm:2060`	C	D24: 3D client draws no see-invisible layers beyond the observer layer				
 not-translated s38		`code/modules/security_levels/keycard_authentication.dm:178`	SITE	keycard_authentication.dm:178 site (blackbox)				
 not-translated s38		`code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508`	B	4: per type (remaining inert theme floors, walls and airlocks: abductor, bronze...)				
-not-translated s38		`code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631`	B	4: the last inert organ types are the antagonists': the abductors' glands, the heretic's corrupt organs, the slaughter demon's heart (DV89); every bodypart type is live since the peg limbs (A3, 2026-12-10)				
+not-translated s38		`code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631`	B	4: the last inert organ types are the antagonists': the abductors' glands, the heretic's corrupt organs (DV89; the slaughter demon's heart is live since A14); every bodypart type is live since the peg limbs (A3, 2026-12-10)				
 not-translated s39		`code/game/machinery/lightswitch.dm:71`	SITE	lightswitch.dm:71 site (emissive DV12)				
 not-translated s41		`code/modules/clothing/glasses/engine_goggles.dm:189`	B	2: admin item (admin goggles' blueprint view)				B22
 not-translated s42		`code/modules/lighting/lighting_source.dm:297`, `:322`	C	debug only: light sheet dump (never)				
@@ -542,7 +540,7 @@ not-translated s109		`modules/mob/living/simple_animal/bot/bot_announcement.dm:1
 not-translated s109		`medbot.dm:220`, `:223`	C	DV12: medbot emissive overlays				
 not-translated s109		`modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and	C	logs: log_silicon and the bots' admin logs				
 not-translated s109		live-partial rows of section "Gaps C3"	B	2: admin VV; 4: antag: ninja drain (mop fantasy is A elsewhere)				B16
-not-translated s110		`space_fauna/` `revenant/`, `space_dragon/`, `demon/`, `spider/` but	B	4: antag/events: revenant, space dragon, demons, meteor heart (Araneus live)				
+not-translated s110		`space_fauna/` `revenant/`, `space_dragon/`, `spider/` but	B	4: antag/events: revenant, space dragon, meteor heart (Araneus live)				
 not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
 not-translated s112		`code/modules/clothing/masks/hailer.dm:64`	C	DV262: ffmpeg voice filter graphs played plain				
@@ -717,9 +715,7 @@ not-translated s222		module_kinesis.dm:80-92	C	DV98: the cursor catcher's 3D aim
 not-translated s223		admin/topic.dm:824 species_cookie	B	2: admin topics (species cookie)				
 not-translated s223		antagonists/pirate/ silverscales, deathmatch/deathmatch_loadouts.dm:779, :885, e	B	4: antag: pirates (silverscales); 2: minigames: deathmatch; 4: experimental cloner				
 not-translated s223		_species.dm:1975	C	DV7: SSgarbage hard deletes not ported				
-not-translated s224		alcohol_reagents.dm:1091, :1096	SITE					
 not-translated s224		alcohol_reagents.dm:3457	SITE					
-not-translated s224		game/objects/effects/decals/cleanable/food.dm	B	4: antag: slaughter demon (can_bloodcrawl_in)				
 not-translated s225		toxin_reagents.dm:1227-1243	C	presentation: plane master transforms (2D)				
 not-translated s225		generic_addictions.dm:85-97	C	presentation: plane filters (2D)				
 not-translated s225		impure_medicine_reagents.dm:541, :553	C	logs: explosion cause				
@@ -737,7 +733,7 @@ not-translated s228		events/disease_outbreak.dm:73-247	B	2: admin verbs (forced 
 not-translated s228		abductor/equipment/glands/heal.dm, viral.dm	B	4: antag: abductors				
 not-translated s228		revenant/revenant_abilities.dm:371-376	B	4: antag: revenant				
 not-translated s228		modules/antagonists/disease	C	not in the snapshot (sentient disease)				
-not-translated s229		brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire	B	4: antagonists (D333): the species' organs and the Lavaland cores are all live (recount); the only inert organs left are the antagonists' 24 (the slaughter demon's heart, 16 abductor glands, 7 heretic corrupted organs)	species organs		brain_item.dm:528, :581, species_types/; (generated)	LO16
+not-translated s229		brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire	B	4: antagonists (D333): the species' organs and the Lavaland cores are all live (recount); the only inert organs left are the antagonists' 23 (16 abductor glands, 7 heretic corrupted organs; the slaughter demon's heart is live since A14)	species organs		brain_item.dm:528, :581, species_types/; (generated)	LO16
 not-translated s229		implants/implant_abductor.dm, implant_tacmap.dm, implant_battle_royale.dm	B	4: antag: abductors; 2: minimap; 2: admin battle royale				
 not-translated s229		surgery/organs/internal/eyes/_eyes.dm:130, :146	SITE					
 not-translated s230		event.dm:38-69	B	2: admin verbs (forced event options)				B20
@@ -948,14 +944,6 @@ not-translated s299		`code/modules/admin/IsBanned.dm` (sticky branch)	C	a seam, 
 not-translated s299		`code/controllers/subsystem/ipintel.dm` (`OnConfigLoad`)	C	a seam, BYOND-only or never: none		new since the plan: the admin message when ipintel fails to start; tg's "rate limited" state (the host's limit answers a query error)	`controllers/subsystem/ipintel.cs`	
 not-translated s299		`code/modules/mob/dead/new_player/login.dm` (VPN refusal)	C	a seam, BYOND-only or never: none		new since the plan: the refusal's chat line (the player sees only that the world ended the connection)	`modules/client/client_procs.cs`	
 not-translated s300		`code/modules/admin/verbs/jukebox_moderation.dm:57`	SITE	the register row of a current Dm.Deferred site		new since the plan: Browse's Download, giving the admin a track to save (it tells the admin it is not available)	`modules/admin/verbs/jukebox_moderation.cs`	
-not-translated s311		`wizard.dm:450`	B	4: antag: wizard (the wizard port's own leftovers, registered by the sweep A1 without a port, D380)		the wizard port's own leftover: the wizard team's round-end report (`/datum/team/wizard roundend_report`, its type inert): the master wizard's report, t	(generated, inert)	
-not-translated s311		`wizard.dm:68`	B	4: antag: wizard (the wizard port's own leftovers, registered by the sweep A1 without a port, D380)		the wizard port's own leftover: the wizard minion's objectives (`/datum/antagonist/wizard_minion create_objectives`, the type inert): "Serve" the master	(generated, inert); `wizard.minion.cs`	
-not-translated s311		`teleport_rod.dm:129`, `:171`, `:181`	B	4: antag: wizard (the wizard port's own leftovers, registered by the sweep A1 without a port, D380)		the wizard port's own leftover: the teleport rod's flux: the flash's `Initialize` (`/obj/effect/temp_visual/teleport_flux`: its direction, the flux part	(generated, inert)	
-not-translated s311		`wizard.dm:383-412`	C	never: no caller in tg (registered by the sweep A1, D380)		the wizard port's own leftover: the academy wizard (`/datum/antagonist/wizard/academy`, inert): its spells, exile implant and "Protect Wizard Academy" o	(generated, inert)	
-not-translated s311		`imp_antag.dm:8-30`	C	never: no caller in tg (registered by the sweep A1, D380)		the wizard port's own leftover: the imp antagonist (`/datum/antagonist/imp`, inert): its objective and its AntagInfoDemon data	(generated, inert)	
-not-translated s311		`slaughter_antag.dm:45`, `:69`	B	4: antag: wizard (the wizard port's own leftovers, registered by the sweep A1 without a port, D380)		the wizard port's own leftover: the slaughter demon's round-end report (`/datum/antagonist/slaughter roundend_report`: the bodies consumed, vanquished o	(generated, inert)	
-not-translated s311		`shuffle.dm:1`	C	never: no caller in tg (registered by the sweep A1, D380)		the wizard port's own leftover: `/datum/round_event/wizard/shuffle`'s empty `start` (the type inert): the base of the three live shuffle events	(generated, inert)	
-not-translated s311		`artefact.dm:308`	B	4: antag: wizard (the wizard port's own leftovers, registered by the sweep A1 without a port, D380)		the wizard port's own leftover: the roman outfit's `pre_equip` (`/datum/outfit/roman`, inert): the helmet picked between the roman and the legionnaire h	(generated, inert)	
 not-translated s300		`code/datums/components/jukebox.dm`	B	2: admin: the admin campaign's leftovers		new since the plan: the jukebox machines playing an uploaded track to the players near them: the track's file is not sent to clients	`datums/components/jukebox.cs`	B21
 not-translated s300		`code/controllers/subsystem/ticker.dm:786`, `:849`	B	2: admin: the admin campaign's leftovers		new since the plan: the round end sound Set Round End Sound would choose	`controllers/subsystem/ticker.cs`	B21
 not-translated s362		`stat_entry` of SSaugury, SSipintel, SSping, SSprofiler	B	2: debug: the MC tab lines of the subsystems that are generated only (live when those subsystems are)		new since the plan: their MC tab lines: the subsystems are generated only, not in `Master.subsystems`	(generated)	B23

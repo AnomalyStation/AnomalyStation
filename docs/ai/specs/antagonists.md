@@ -75,7 +75,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | Id | Antagonist | Parts | Items | Size | Status |
 |---|---|---|---|---|---|
 | A13 | The traitor's leftovers: steal targets, clown car, detomatix; the group's row sweep | 1 | 18 | 1 d | planned |
-| A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | in progress (part 1: the nightmare and the paradox clone) |
+| A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | planned |
 | A16 | Spies | 1 | 3 | 1.5 d | planned |
 | A17 | Heretic | 6 (a-f) | 35 | 11 d | planned |
@@ -308,10 +308,16 @@ fix. Off-station (group 3): Ice Box's mounted guns come with A23's cannons only 
 
 (one paragraph per package as it lands)
 
-**A14** (part 1 of 2). The nightmare antagonist whole (`nightmare.dm`: the datum with its moods dulled by one, the preview
+**A14**. The nightmare antagonist whole (`nightmare.dm`: the datum with its moods dulled by one, the preview
 outfit, the fluff objective), its Terrorize spell (granted by the brain to an antagonist only) and the terrified status (the fearful
 component's darkness source at three times the buildup; tg's refresh stack is a no-op once the source is registered, kept), the
 paradox clone whole (`paradox_clone.dm`: the setup that hides the messenger and the sensors and copies the memories, the replace
 objective) and both midround rulesets live with tg's numbers (5/15 and 5/10, the clone's admin target pick and its 20% bonus
 clone), the AntagInfoNightmare window. Tests: NightmareTests, ParadoxCloneTests, NightmareGameplayTests and
-ParadoxCloneGameplayTests (Meta). Part 2: the demons, the imp and the wizard's last rows.
+ParadoxCloneGameplayTests (Meta). Part 2: the slaughter and laughter demons' datums with their round-end report (the demons
+and their blood crawl came with the wizard), the demon heart (`demon_items.dm` whole: eaten, it replaces the heart and grants a blood
+crawl once), the devil's kiss's exit effect, the imp, the "Slaughter Demon" midround ruleset live with tg's weight 0 (a host executes
+it; the demon rises from blood at a space carp spawn) and the AntagInfoDemon window (its rune columns stand still, DV1446); the
+wizard's last rows of not-translated section 311 (the team's report, the minion's objectives, the academy teacher, the teleport flux's
+flash and particles, the roman outfit, the empty shuffle event). The food decals' `can_bloodcrawl_in` was already live (stale row).
+Tests: DemonTests, WizardTeamTests and SlaughterDemonGameplayTests (Meta).

@@ -19,3 +19,24 @@ public partial class datum_antagonist_wizard : datum_antagonist
         wiz_team.master_wizard = this;
     }
 }
+
+// tg: code/modules/antagonists/wizard/wizard.dm:113
+public partial class datum_team_wizard : datum_team
+{
+    //Wizard with apprentices report
+    // tg: code/modules/antagonists/wizard/wizard.dm:450
+    public override object roundend_report()
+    {
+        DmList parts = Dm.list();
+
+        Dm.append(parts, span_header(I18n.T("Wizards/witches of [] team were:", master_wizard.owner.name)));
+        Dm.append(parts, master_wizard.roundend_report());
+        Dm.append(parts, " ");
+        Dm.append(parts, span_header(I18n.T("[] apprentices and minions were:", master_wizard.owner.name)));
+        DmList others = members.Copy();
+        others.Remove(master_wizard.owner);
+        Dm.append(parts, printplayerlist(others));
+
+        return Dm.text("<div class='panel redborder'>[]</div>", parts.Join("<br>"));
+    }
+}

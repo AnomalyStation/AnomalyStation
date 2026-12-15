@@ -8,8 +8,8 @@ in section 12; they will most likely not be ported.
 
 Sources:
 - tg's snapshot `1d99bd7f` (2026-10-04) in `../tgstation/`;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-15): 46,051 tg types, of them 43,960
-  live and 2,081 inert; 65,645 tg procs, of them 59,153 translated (90%) and 113 stubbed;
+- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-15): 46,051 tg types, of them 43,973
+  live and 2,068 inert; 65,645 tg procs, of them 59,174 translated (90%) and 113 stubbed;
 - the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-15): 46,051 tg types, of them 43,924
   live and 2,117 inert; 65,645 tg procs, of them 59,042 translated (89%) and 113 stubbed;
 - the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-11): 46,051 tg types, of them 43,765
@@ -31,7 +31,7 @@ Sources:
 - the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,213
   live and 2,828 inert; 65,645 tg procs, of them 57,692 translated (87%) and 125 stubbed;
 - MetaStation's map (`_maps/map_files/MetaStation/MetaStation.dmm`): how many of each type it places;
-- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 411 of tg's 444 interfaces;
+- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 412 of tg's 444 interfaces;
 - the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-10): 46,051 tg types, of them 43,193
   live and 2,848 inert; 65,645 tg procs, of them 57,624 translated (87%) and 127 stubbed;
 - the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 404 of tg's 444 interfaces;
@@ -62,14 +62,14 @@ How to read a row:
 ## 0. Overview by tg area
 
 Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-15 by
-`tools/checklist/refresh-port-checklist.py`. All of `code/`: 59,266/65,645 (90%). An area at 100% can still have leaves in
+`tools/checklist/refresh-port-checklist.py`. All of `code/`: 59,287/65,645 (90%). An area at 100% can still have leaves in
 `not-translated.md`; the rows below say what of it runs.
 
 | State | Areas (procs declared / tg procs) |
 |---|---|
 | Done (100%) | AI modules 71/71, art 98/98, brain traumas 216/216, detective work 36/36, diseases 308/308, dna 104/104, dna infuser 174/174, economy 45/45, experisci 127/127, food and drinks 969/969, forensics 37/37, grenades 141/141, hallucination 236/236, holiday 110/110, holodeck 65/65, hydroponics 529/529, instruments 97/97, keybindings 71/71, language 65/65, library 228/228, lost crew 38/38, mafia 124/124, materials 197/197, memory 188/188, meteors 78/78, minimap 127/127, mining 947/947, movespeed and actionspeed 28/28, mutations 235/235, newscaster 71/71, paperwork 407/407, plumbing 148/148, porta turrets 105/105, power 994/994, quirks 287/287, rcd 182/182, recycling (disposal pipes) 232/232, religion 283/283, research 993/993, robot items 198/198, security levels 20/20, silicons 528/528, simple animals 448/448, skills 13/13, species (`carbon/human/species_types`) 273/273, station goals 94/94, TCG 67/67, telecomms 123/123, transit tubes 74/74, tutorials 48/48, uplink 58/58, vending 148/148, water structures 60/60, weather 66/66, wounds 182/182 |
-| Mostly ported (70-99%) | fishing 786/787, reagents 2,038/2,041, computers 524/525, items 1,277/1,280, modular computers 749/751, storage 216/217, explorer drones 206/207, transport 366/368, AI controllers 848/853, surgery dir (bodyparts, organs) 1,605/1,616, station traits 137/138, awaymissions 135/136, cargo 395/398, machinery 1,702/1,715, tools 257/259, atmospherics 1,167/1,178, photography 105/106, bitrunning 274/277, structures 1,368/1,383, stacks 393/398, achievements 71/72, shuttles 395/401, doors 366/372, pai 121/123, clothing 1,151/1,173, wiremod 1,043/1,063, jobs 246/251, manufactorio 95/97, `mob/living` base 616/631, devices 706/724, wires 190/195, weaponry 414/426, projectiles 1,120/1,153, carbon 1,144/1,182, cards 59/61, tgui 137/144, turfs 724/761, actions 234/246, buildmode 97/102, vehicles and mechs 831/876, status effects 714/755, MODsuits 832/882, spells 394/426, mapping 361/393, implants 146/160, effects 799/876, elements 1,081/1,200, components 3,220/3,579, basic mobs 2,467/2,756, events 500/564, martial arts 143/164, lobby menu 27/31, mob spawners 100/116, subsystems 1,327/1,578, mapfluff 220/268, `__HELPERS` 893/1,108, `_onclick` 715/935, client 552/737 |
-| Partly (2-69%) | admin 1,088/1,643, admin verbs 643/975, basketball 29/51, antagonists 1,489/3,715, CTF 5/101 |
+| Mostly ported (70-99%) | fishing 786/787, reagents 2,038/2,041, computers 524/525, items 1,277/1,280, modular computers 749/751, storage 216/217, explorer drones 206/207, transport 366/368, AI controllers 848/853, surgery dir (bodyparts, organs) 1,605/1,616, station traits 137/138, awaymissions 135/136, cargo 395/398, machinery 1,702/1,715, tools 257/259, atmospherics 1,167/1,178, photography 105/106, bitrunning 274/277, structures 1,368/1,383, stacks 393/398, achievements 71/72, shuttles 395/401, doors 366/372, pai 121/123, clothing 1,151/1,173, wiremod 1,043/1,063, jobs 246/251, manufactorio 95/97, `mob/living` base 616/631, devices 706/724, wires 190/195, weaponry 414/426, projectiles 1,120/1,153, carbon 1,144/1,182, cards 59/61, tgui 137/144, turfs 724/761, actions 234/246, buildmode 97/102, vehicles and mechs 831/876, status effects 714/755, MODsuits 832/882, spells 394/426, mapping 361/393, implants 146/160, effects 799/876, elements 1,081/1,200, components 3,220/3,579, basic mobs 2,472/2,756, events 501/564, martial arts 143/164, lobby menu 27/31, mob spawners 100/116, subsystems 1,330/1,578, mapfluff 220/268, `__HELPERS` 893/1,108, `_onclick` 715/935, client 552/737 |
+| Partly (2-69%) | admin 1,088/1,643, admin verbs 643/975, basketball 29/51, antagonists 1,501/3,715, CTF 5/101 |
 | Not started (0-1%) | deathmatch 1/113 |
 
 ---
@@ -110,12 +110,12 @@ Live mechanics that still miss a window, a leaf or a piece the owner put off.
 Already ported: the ticker, the lobby and the round start, late join, the emergency shuttle, the round end and a clean restart
 (M10 F, G, H). The round is extended play: no antagonist, no director, no objectives (ROADMAP 4).
 
-- [ ] **Dynamic** (`controllers/subsystem/dynamic`, `/datum/dynamic_ruleset` 34/50): the threat budget, ruleset picking, midround and latejoin injection, the admin panel and the tester (win: DynamicAdmin, DynamicTester) (syndicate A3: SSdynamic with tg's tiers (this snapshot has tiers, not a threat budget), the traitor rulesets roundstart, latejoin, midround and mass, extended, the panel and the tester; the changeling's and the revolution's came with gaps K1 and V1, the meteor ruleset with LO23; the other rulesets wait for their antagonists, DV346)
+- [ ] **Dynamic** (`controllers/subsystem/dynamic`, `/datum/dynamic_ruleset` 35/50): the threat budget, ruleset picking, midround and latejoin injection, the admin panel and the tester (win: DynamicAdmin, DynamicTester) (syndicate A3: SSdynamic with tg's tiers (this snapshot has tiers, not a threat budget), the traitor rulesets roundstart, latejoin, midround and mass, extended, the panel and the tester; the changeling's and the revolution's came with gaps K1 and V1, the meteor ruleset with LO23; the other rulesets wait for their antagonists, DV346)
   - [ ] Roundstart rulesets: traitor (done, syndicate A3; extended too), blood brother (done, syndicate X4), changeling (done, gaps K1), heretic, malf AI (done, silicons SI8), wizard, blood cult, revolution (done, gaps V1), nuclear operatives (done, syndicate N1b) (and clown ops: done, N3a), spies, blood worm, meteor, nations, extended
-  - [ ] Midround rulesets from ghosts: wizard (done, A1: weight 0, a host executes it, D380), nukies (done, syndicate N1c), blob (done, blob B3), xenomorph (done, gaps X5), blood worms, nightmare (done, A14), space dragon, abductors, space ninja, revenant, space changeling (done, gaps K1, with the mass one), paradox clone (done, A14), voidwalker, fugitives, morph, slaughter demon; pirates, spiders
+  - [ ] Midround rulesets from ghosts: wizard (done, A1: weight 0, a host executes it, D380), nukies (done, syndicate N1c), blob (done, blob B3), xenomorph (done, gaps X5), blood worms, nightmare (done, A14), space dragon, abductors, space ninja, revenant, space changeling (done, gaps K1, with the mass one), paradox clone (done, A14), voidwalker, fugitives, morph, slaughter demon (done, A14: weight 0 as tg ships it); pirates, spiders
   - [ ] Midround rulesets from the living: traitor (done, syndicate A3, with mass traitors), malf AI (done, silicons SI8), blob, obsessed
   - [x] Latejoin rulesets: traitor (done, syndicate A3), changeling (done, gaps K1), revolution (done, gaps V1)
-- [ ] **Random events** (`modules/events` 500/564; `/datum/round_event_control` 114/114; SSevents, the event controls and the lone operative and scrubber overflows live since syndicate N1c, the rest set aside, DV380)
+- [ ] **Random events** (`modules/events` 501/564; `/datum/round_event_control` 114/114; SSevents, the event controls and the lone operative and scrubber overflows live since syndicate N1c, the rest set aside, DV380)
   - [x] Anomalies (`/datum/round_event_control/anomaly` 13/13; the anomaly objects themselves are live, `/obj/effect/anomaly` 21/21, D166; gaps E1a: every anomaly event but the weather one, with the bluespace and ectoplasmic anomalies; gaps E2a: the weather one)
   - [x] Meteors: meteor waves (5 kinds), stray meteor, dark matt-eor, space dust, immovable rod (gaps E2b; the meteor types since D299; the changeling's meteor waits for the changeling)
   - [x] Creatures: carp migration, mice migration, sentience (2), rabbit release, wisdom cow, spacevines (kudzu) (gaps E4: carp and mice migration, sentience (2), the wisdom cow; gaps E4b: the space vines; gaps R3: the rabbit release)
@@ -137,9 +137,9 @@ Already ported: the ticker, the lobby and the round start, late join, the emerge
 
 ---
 
-## 3. Antagonists (`modules/antagonists` 1,489/3,715; `/datum/antagonist` 101/142)
-## 3. Antagonists (`modules/antagonists` 1,489/3,715; `/datum/antagonist` 101/142)
-## 3. Antagonists (`modules/antagonists` 1,489/3,715; `/datum/antagonist` 101/142)
+## 3. Antagonists (`modules/antagonists` 1,501/3,715; `/datum/antagonist` 106/142)
+## 3. Antagonists (`modules/antagonists` 1,501/3,715; `/datum/antagonist` 106/142)
+## 3. Antagonists (`modules/antagonists` 1,501/3,715; `/datum/antagonist` 106/142)
 
 Each row means the antagonist with its datum, team, objectives, powers, items, HUD icon and info window.
 
@@ -148,9 +148,9 @@ Each row means the antagonist with its datum, team, objectives, powers, items, H
 - [ ] Heretic: paths, influences, rituals, the 116 knowledges, ascension, lunatics, summons, the arena (win: AntagInfoHeretic)
 - [x] Blood brothers (win: AntagInfoBrother) (syndicate X4: the conversion by flash, the team's objectives and name; the preference picture with A3)
 - [x] Malfunctioning AI: modules and the doomsday device (silicons SI8; win: AntagInfoMalf, MalfunctionModulePicker, AiVoiceChanger; mech domination LO17)
-- [ ] Wizard: spellbook (88 entries; win: Spellbook), 226 spells (`modules/spells` 394/426), apprentice (win: ApprenticeContract), the wizard's shuttle and den, imps, wizard events (win: AntagInfoWizard, AntagInfoDemon)
-- [ ] Wizard: spellbook (88 entries; win: Spellbook), 226 spells (`modules/spells` 394/426), apprentice (win: ApprenticeContract), the wizard's shuttle and den, imps, wizard events (win: AntagInfoWizard, AntagInfoDemon)
-- [ ] Wizard: spellbook (88 entries; win: Spellbook), 226 spells (`modules/spells` 394/426), apprentice (win: ApprenticeContract), the wizard's shuttle and den, imps, wizard events (win: AntagInfoWizard, AntagInfoDemon)
+- [x] Wizard: spellbook (88 entries; win: Spellbook), 226 spells (`modules/spells` 394/426), apprentice (win: ApprenticeContract), the wizard's shuttle and den, imps, wizard events (win: AntagInfoWizard, AntagInfoDemon) (the wizard port and its sweep A1; the last rows, A14: the team's report, the minion's objectives, the academy teacher, the imp, the teleport flux, the roman outfit)
+- [x] Wizard: spellbook (88 entries; win: Spellbook), 226 spells (`modules/spells` 394/426), apprentice (win: ApprenticeContract), the wizard's shuttle and den, imps, wizard events (win: AntagInfoWizard, AntagInfoDemon) (the wizard port and its sweep A1; the last rows, A14: the team's report, the minion's objectives, the academy teacher, the imp, the teleport flux, the roman outfit)
+- [x] Wizard: spellbook (88 entries; win: Spellbook), 226 spells (`modules/spells` 394/426), apprentice (win: ApprenticeContract), the wizard's shuttle and den, imps, wizard events (win: AntagInfoWizard, AntagInfoDemon) (the wizard port and its sweep A1; the last rows, A14: the team's report, the minion's objectives, the academy teacher, the imp, the teleport flux, the roman outfit)
 - [ ] Blood cult: runes, the cult's magic, constructs and shades, soulstones, Nar'Sie and the summoning, the cult's structures
 - [x] Revolution: head revolutionaries, conversion by flash, the enemy of the state, the revolution's end (win: AntagInfoRevolution) (gaps V1; the drinks that read revolutionaries since gaps RG1: the cuba libre heals them, grenadine weakens them, the garibaldi's resilience; the death moodlet comes with the moods)
 - [x] Nuclear operatives: the team, the nuke and the disk, the war declaration, the syndicate base and shuttle, reinforcements, clown operatives, the lone operative (the nuke and the disk: syndicate N1a; the team, the leader, the outfits, the base, the infiltrator, the reinforcements and the roundstart ruleset: N1b; the war declaration, the infiltrator's navigation computer, the lone operative and the midround nukies: N1c; the arsenal's guns: N2a; the bags, kits and pinatas: N2b; the reinforcements and the assault pod: N2c; the clown operatives, their gear and rulesets: N3a; the bananium nuke's clowning of the station with the fear and phobia system: N3b; done but the MODsuits and the silicons, booked)
@@ -167,7 +167,7 @@ Each row means the antagonist with its datum, team, objectives, powers, items, H
 - [ ] Giant spiders (48 types) and their webs and eggs (`/obj/structure/spider` 11/16)
 - [ ] Abductors: the ship, the consoles, the glands and the experiments (win: AbductorConsole, GlandDispenser, ProbingConsole)
 - [ ] Fugitives and their hunters
-- [ ] Slaughter and laughter demons
+- [x] Slaughter and laughter demons (the demons and their blood crawl with the wizard port; A14: their report, the demon heart, the devil's kiss, the "Slaughter Demon" ruleset; win: AntagInfoDemon)
 - [ ] Voidwalker and sunwalker (win: AntagInfoVoidwalker, AntagInfoSunwalker)
 - [ ] Minor antagonist datums: sentient creature (win: AntagInfoSentient; done), syndicate monkey (done, syndicate G4c), venus human trap (done, gaps E4b), pyroclastic anomaly (done, LO20), survivalist, highlander, valentines and the heartbreaker (done), magic servant, recovered crew (done, gaps OG1), the bitrunning glitch (done, gaps BR2: the cyber police, the cyber tactical unit, the netguardian prime and the domain ghost actor; win: AntagInfoGlitch), ash walkers
 - [ ] Minor antagonist datums: sentient creature (win: AntagInfoSentient; done), syndicate monkey (done, syndicate G4c), venus human trap (done, gaps E4b), pyroclastic anomaly (done, LO20), survivalist, highlander, valentines and the heartbreaker (done), magic servant (done, A1), recovered crew (done, gaps OG1), the bitrunning glitch (done, gaps BR2: the cyber police, the cyber tactical unit, the netguardian prime and the domain ghost actor; win: AntagInfoGlitch), ash walkers
@@ -204,7 +204,7 @@ captaincy (D274), outfits 222/513, ID trims 152/159, the moods (gaps MS1), scree
 - [x] The DNA infuser (Meta 1; `game/machinery/dna_infuser` 174/174; win: InfuserBook): the infuser, its entries and book, the organ sets of the carp, fish, fly, fox, goliath, gondola, rat, roach and stoat with their set bonuses, and the other species' organs it grows (the moth's wings and antennae, the lizard's horns, frills, snout and tongue, the cat's ears and tail, the penguin's ears, the podperson's organs; gaps P3b)
 - [x] Diseases and virology (`/datum/disease` 52/52 live; gaps VI1): advance diseases and symptoms, cures, the PanD.E.M.I.C. (Meta 1; win: Pandemic), SSdisease, the outbreak events, the infective, rot and germ components. Left (not-translated.md section 228): the morph and jellypeople forms, the wizard's spells of wizarditis
 - [x] Martial arts (syndicate X3): CQC and the chef's cooking, the sleeping carp (X3a: the base, the combo display, the scroll, the carp gloves and the bo staff), boxing, evil and hunter boxing, plasma fist, mushpunch, psychotic brawling, jungle arts, kaza ruk, spider's bite (X3b); wrestling is kept out (D80: Goon-derived); their remaining sources and leaves are not-translated.md section 147
-- [x] Organs not ported (`/obj/item/organ` 300/324 live): cybernetic implants (40/43 live: the eye HUDs and the surgical processor, gaps P1; the rest, gaps P6; the BCI, gaps CI3; left: the vorpal scythe's shard; the cursed katana's came with gaps LV5), the species' tails, snouts, spines and fangs (gaps SP1), the eye augments, hearts, tongues, stomachs, livers, lungs, vocal cords, the appendix and its inflammation and the golem, plasmaman, skeleton, ethereal, slime and snail organs that work without their species (gaps OG1, win: HighLuminosityEyesMenu, TacVisorEyesMenu); left (not-translated.md 229): the antagonists' organs only (the abductor glands, the heretic's corrupted organs, the slaughter demon's heart); the species' own organs and Lavaland's monster cores are live (recounted with LO16)
+- [x] Organs not ported (`/obj/item/organ` 301/324 live): cybernetic implants (40/43 live: the eye HUDs and the surgical processor, gaps P1; the rest, gaps P6; the BCI, gaps CI3; left: the vorpal scythe's shard; the cursed katana's came with gaps LV5), the species' tails, snouts, spines and fangs (gaps SP1), the eye augments, hearts, tongues, stomachs, livers, lungs, vocal cords, the appendix and its inflammation and the golem, plasmaman, skeleton, ethereal, slime and snail organs that work without their species (gaps OG1, win: HighLuminosityEyesMenu, TacVisorEyesMenu); left (not-translated.md 229): the antagonists' organs only (the abductor glands, the heretic's corrupted organs, the slaughter demon's heart); the species' own organs and Lavaland's monster cores are live (recounted with LO16)
 - [x] Implants (`/obj/item/implant` 42/45 live): tracking, chemical, exile; storage, explosive, freedom, uplink, radio, EMP, stealth, deathrattle and the nuclear operative's (syndicate G3a); the beacon, the bluespace grounding implant and the exile's anti-teleport kind, the implant pad and the mindshield implanter with the genetic purifier (done, gaps DV2; win: ImplantPad, ImplantChair); the spell implant (gaps OG1); left: the tactical map, the abductor's, the battle royale's (not-translated.md 216), the camouflage and MOD ones; the circuit implant, gaps CI3
 - [ ] Ghost roles and spawners (`mob_spawn.dm`, the drone shells and the spawners menu done, silicons SI7; the corpse spawners done, gaps E2c and E3; the mining ghost roles done, gaps LV6 (`mining_roles.dm`); the unused and away roles and the species corpses done, B34 (`unused_roles.dm`, `away_roles.dm`, `species_corpses.dm`); the antagonists' spawners left (the pirates, fugitive hunters, battlecruiser and spiders, group 4); `modules/mob_spawn` 100/116, `/obj/effect/mob_spawn` 157/203; win: SpawnersMenu done), ghost polls and alerts (done, syndicate X2: SSpolling and the poll alert), DNR (done, silicons SI6), ghosts' scans and data HUDs (done, gaps E2 and leftovers LO1, with the ghost-see and darkness toggles, pointing, jump-to-interact and the revival alert's source), the minigames menu (done, gaps S4d, with Mafia; win: MinigamesMenu done), possession and deadchat control
 
@@ -441,7 +441,7 @@ ruins, the CentCom level and the transit and reserved levels. The port runs the 
 
 ### 11.1 Interface and HUD
 
-- [ ] The tgui windows the client does not draw: 33 of tg's 444; the full index is section 13
+- [ ] The tgui windows the client does not draw: 32 of tg's 444; the full index is section 13
 - [ ] The tgui windows the client does not draw: 41 of tg's 444; the full index is section 13
 - [ ] The HUDs of other mobs (`/datum/hud`: pAI (done, silicons SI6), alien and larva (done, gaps X5), blob overmind, revenant, guardian and dextrous (done, syndicate X2), soulscythe (done, B11), the player slime (done, B11)); the human and ghost HUDs are live (the robot's: silicons SI2, the AI's: SI4; the ghost's toggle boxes: B11)
 - [ ] Action buttons: item actions (`/datum/action/item_action` 118/125 live); spells (226), innate actions (`/datum/action/innate` 118/162) and vehicle actions (`/datum/action/vehicle` 33/43) come with their owners
@@ -527,7 +527,7 @@ Well-known SS13 mechanics that are not in tg any more; nothing to port. Checked 
 
 ## 13. Index of the tgui windows not drawn yet
 
-396 of tg's 444 windows (the client drew 48 when this index was made); 321 of the 396 are ticked now. One row per
+396 of tg's 444 windows (the client drew 48 when this index was made); 325 of the 396 are ticked now. One row per
 window, grouped by where its mechanic sits above; tick it when the client draws it (a registration in TguiWindows.cs), in the
 package that draws it. Windows of section 12 are listed for completeness.
 
@@ -546,7 +546,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] Supermatter (E2)
 - [x] Tank (E3)
 
-### The round and antagonists (sections 2, 3): 47 (32 drawn)
+### The round and antagonists (sections 2, 3): 47 (36 drawn)
 
 - [ ] AbductorConsole
 - [x] Achievements (B1)
@@ -556,7 +556,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] AntagInfoBrainwashed (LO23)
 - [x] AntagInfoBrother (syndicate X4)
 - [x] AntagInfoChangeling (gaps K1)
-- [ ] AntagInfoDemon
+- [x] AntagInfoDemon (A14)
 - [x] AntagInfoGeneric (syndicate A1)
 - [x] AntagInfoGlitch (gaps BR2)
 - [ ] AntagInfoHeretic
@@ -572,8 +572,8 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [ ] AntagInfoSunwalker
 - [x] AntagInfoTraitor (syndicate A2)
 - [ ] AntagInfoVoidwalker
-- [ ] AntagInfoWizard
-- [ ] ApprenticeContract
+- [x] AntagInfoWizard (A14)
+- [x] ApprenticeContract (A14)
 - [x] BlackMarketUplink
 - [x] BluespaceArtillery (gaps R1)
 - [ ] CargoHoldTerminal
@@ -590,7 +590,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] NuclearBomb (syndicate N1a)
 - [ ] ProbingConsole
 - [x] SatelliteControl (gaps R1)
-- [ ] Spellbook
+- [x] Spellbook (A14)
 - [ ] SpyUplink
 - [x] StationTraitsPanel (gaps R2)
 - [x] Uplink (syndicate A2)

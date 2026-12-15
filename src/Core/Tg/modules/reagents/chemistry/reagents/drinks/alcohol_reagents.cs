@@ -845,15 +845,13 @@ public partial class datum_reagent_consumable_ethanol_devilskiss : datum_reagent
                 continue;
             Waiting.NoSleep(source.forceMove(get_turf(nearby_blood)));
             source.visible_message(span_warning(I18n.T("[] violently expels []!", nearby_blood, source)));
-            // crawl.exit_blood_effect(source): the blood crawl spell is inert (the slaughter demon, an antagonist, is not ported)
-            Dm.Deferred("code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1091", "on_bloodcrawl_consumed: crawl.exit_blood_effect(source) (the blood crawl spell and the slaughter demon are not ported)");
+            crawl.exit_blood_effect(source);
             return dot;
         }
         // Fuck it, just eject them, thanks to some split second cleaning
         Waiting.NoSleep(source.forceMove(get_turf(source)));
         source.visible_message(span_warning(I18n.T("[] appears from nowhere, covered in blood!", source)));
-        // crawl.exit_blood_effect(source): as above
-        Dm.Deferred("code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1096", "on_bloodcrawl_consumed: crawl.exit_blood_effect(source) (the blood crawl spell and the slaughter demon are not ported)");
+        crawl.exit_blood_effect(source);
         return dot;
     }
 }

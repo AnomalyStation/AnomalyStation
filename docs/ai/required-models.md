@@ -1477,3 +1477,11 @@ overlays as standing pictures:
   `killer_tree`, `mutator_tree`): a small green turtle with a tree growing out of its shell, a sapling until it is fed enough plant
   nutrients, then one of three full trees; the tree sits 2 pixels higher standing than resting. tg draws it facing one side and
   mirrors it when it walks the other way. Each tree use sends out a coloured ring (`circle_wave`: blue, pink or gold).
+
+## The slaughter and laughter demons
+The demons (`basic/space_fauna/demon/`) and the demon heart, drawn as tg's 2D sprites until their models exist:
+- **The slaughter demon** (`icons/mob/simple/demon.dmi` `slaughter_demon`): a hulking red horned demon with long claws that rises
+  out of blood pools and sinks back into them. **The laughter demon** (`bow_demon`, and `honk_demon` on April Fools): the same
+  frame in a pink bow, hugging rather than tearing.
+- **The demon heart** (`icons/obj/medical/organs/organs.dmi` `demon_heart-on`): a black-red heart that never stops beating, the
+  demon's loot; and the **pile of viscera** (`innards`) the demon leaves when it dies.

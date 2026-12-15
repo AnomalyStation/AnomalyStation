@@ -243,8 +243,37 @@ public partial class datum_antagonist_wizard_apprentice : datum_antagonist_wizar
     public override void assign_ritual() { }
 }
 
+// The Academy's teacher: nothing in tg gives this datum (an admin may, by the datum's path).
+// tg: code/modules/antagonists/wizard/wizard.dm:382
 public partial class datum_antagonist_wizard_academy : datum_antagonist_wizard
 {
     // tg: code/modules/antagonists/wizard/wizard.dm:389
-    public override void assign_ritual() { }
+    public override void assign_ritual() { } // Has other duties to be getting on with
+
+    // tg: code/modules/antagonists/wizard/wizard.dm:392
+    public override async DmTask equip_wizard()
+    {
+        await base.equip_wizard();
+        if (owner.current is not mob_living living_current)
+            return;
+
+        var jaunt = Dm.@new<datum_action_cooldown_spell_jaunt_ethereal_jaunt>(owner) as datum_action;
+        await jaunt.Grant(living_current);
+        var missile = Dm.@new<datum_action_cooldown_spell_aoe_magic_missile>(owner) as datum_action;
+        await missile.Grant(living_current);
+        var fireball = Dm.@new<datum_action_cooldown_spell_pointed_projectile_fireball>(owner) as datum_action;
+        await fireball.Grant(living_current);
+
+        var exiled = Dm.@new<obj_item_implant_exile>(living_current) as obj_item_implant_exile;
+        await exiled.implant(living_current);
+    }
+
+    // tg: code/modules/antagonists/wizard/wizard.dm:409
+    public override DmTask create_objectives()
+    {
+        var new_objective = Dm.@new<datum_objective>(I18n.T("Protect Wizard Academy from the intruders"));
+        new_objective.owner = owner;
+        objectives.Add(new_objective);
+        return DmTask.CompletedTask;
+    }
 }

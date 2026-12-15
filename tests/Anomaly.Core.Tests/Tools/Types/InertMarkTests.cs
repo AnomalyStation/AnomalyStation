@@ -90,7 +90,7 @@ public class InertMarkTests
 
         AssertInert(typeof(datum_antagonist_wizard_apprentice), false);
         AssertInert(typeof(datum_antagonist_wizard_apprentice_imposter), false);
-        AssertInert(typeof(datum_antagonist_wizard_academy), true);
+        AssertInert(typeof(datum_antagonist_wizard_academy), false);
         AssertInert(typeof(datum_outfit_wizard_bookless), true);
     }
 

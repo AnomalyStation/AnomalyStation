@@ -40,13 +40,7 @@ public partial class datum_antagonist_wizard_minion : datum_antagonist
 
     public override async DmTask on_gain()
     {
-        if (wiz_team != null)
-        {
-            var objective = Dm.@new<datum_objective_custom>();
-            objective.owner = owner;
-            objective.name = objective.explanation_text = I18n.T("Serve []", wiz_team.master_wizard?.owner);
-            objectives.Add(objective);
-        }
+        create_objectives();
         await base.on_gain();
         owner.add_traits(Dm.list(TRAIT_MAGICALLY_GIFTED, TRAIT_SEE_BLESSED_TILES), REF(this));
         foreach (var hud in Dm.each<datum_atom_hud_alternate_appearance_basic_blessed_aware>(GLOB.active_alternate_appearances))
@@ -57,6 +51,18 @@ public partial class datum_antagonist_wizard_minion : datum_antagonist
     {
         owner.remove_traits(Dm.list(TRAIT_MAGICALLY_GIFTED, TRAIT_SEE_BLESSED_TILES), REF(this));
         return base.on_removal();
+    }
+
+    // tg: code/modules/antagonists/wizard/wizard.dm:68
+    public virtual void create_objectives()
+    {
+        if (wiz_team == null)
+            return;
+        var custom_objective = Dm.@new<datum_objective_custom>();
+        custom_objective.owner = owner;
+        custom_objective.name = I18n.T("Serve []", wiz_team.master_wizard?.owner);
+        custom_objective.explanation_text = I18n.T("Serve []", wiz_team.master_wizard?.owner);
+        objectives.Add(custom_objective);
     }
 
     public override object get_team() => wiz_team;
