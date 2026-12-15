@@ -284,9 +284,9 @@ public partial class datum_action_cooldown_mob_cooldown_charge_rust : datum_acti
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:91
-[DmPath("/datum/action/cooldown/mob_cooldown/charge/sunwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_charge_sunwalker : datum_action_cooldown_mob_cooldown_charge
+// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:91 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/charge/sunwalker")]
+public partial class datum_action_cooldown_mob_cooldown_charge_sunwalker
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:91
     public datum_action_cooldown_mob_cooldown_charge_sunwalker()
@@ -300,9 +300,9 @@ public partial class datum_action_cooldown_mob_cooldown_charge_sunwalker : datum
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:113
-[DmPath("/datum/action/cooldown/mob_cooldown/charge/voidwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_charge_voidwalker : datum_action_cooldown_mob_cooldown_charge
+// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:113 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/charge/voidwalker")]
+public partial class datum_action_cooldown_mob_cooldown_charge_voidwalker
 {
     public Type valid_target_turf = typeof(turf_open_space); // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:124
 
@@ -4775,9 +4775,9 @@ public partial class datum_action_cooldown_spell_pointed_void_phase : datum_acti
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:3
-[DmPath("/datum/action/cooldown/spell/pointed/unsettle"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_unsettle : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/unsettle")]
+public partial class datum_action_cooldown_spell_pointed_unsettle
 {
     public float stare_time = 60; // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:16
     public float stun_time = 20; // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:18

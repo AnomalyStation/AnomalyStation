@@ -343,9 +343,9 @@ public partial class datum_component_bane
     }
 }
 
-// tg: code/datums/components/banned_from_space.dm:4
-[DmPath("/datum/component/banned_from_space"), DmGeneratedOnly, DmInert]
-public partial class datum_component_banned_from_space : datum_component
+// tg: code/datums/components/banned_from_space.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/banned_from_space")]
+public partial class datum_component_banned_from_space
 {
     public DmList tiles; // tg: code/datums/components/banned_from_space.dm:4
     public float max_tile_list_size = 4; // tg: code/datums/components/banned_from_space.dm:6
@@ -1456,9 +1456,9 @@ public partial class datum_component_death_linked : datum_component
     public datum_weakref linked_mob; // tg: code/datums/components/death_linked.dm:8
 }
 
-// tg: code/datums/components/debris_bleeder.dm:5
-[DmPath("/datum/component/debris_bleeder"), DmGeneratedOnly, DmInert]
-public partial class datum_component_debris_bleeder : datum_component
+// tg: code/datums/components/debris_bleeder.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/component/debris_bleeder")]
+public partial class datum_component_debris_bleeder
 {
     public DmList debris_to_damage; // tg: code/datums/components/debris_bleeder.dm:5
     public object damage_type; // tg: code/datums/components/debris_bleeder.dm:7
@@ -2006,9 +2006,9 @@ public partial class datum_component_ghostrole_on_revive
     public object important_text; // tg: code/datums/components/ghostrole_on_revive.dm:16
 }
 
-// tg: code/datums/components/glass_passer.dm:4
-[DmPath("/datum/component/glass_passer"), DmGeneratedOnly, DmInert]
-public partial class datum_component_glass_passer : datum_component
+// tg: code/datums/components/glass_passer.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/glass_passer")]
+public partial class datum_component_glass_passer
 {
     public float pass_time = 0; // tg: code/datums/components/glass_passer.dm:4
     public float deform_glass = 0; // tg: code/datums/components/glass_passer.dm:6
@@ -3822,16 +3822,16 @@ public partial class datum_component_sound_player
     public object uses; // tg: code/datums/components/sound_player.dm:12
 }
 
-// tg: code/datums/components/space_allergy.dm:4
-[DmPath("/datum/component/planet_allergy"), DmGeneratedOnly, DmInert]
-public partial class datum_component_planet_allergy : datum_component
+// tg: code/datums/components/space_allergy.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/planet_allergy")]
+public partial class datum_component_planet_allergy
 {
     public datum_status_effect_planet_allergy allergy; // tg: code/datums/components/space_allergy.dm:4
 }
 
-// tg: code/datums/components/space_camo.dm:4
-[DmPath("/datum/component/space_camo"), DmGeneratedOnly, DmInert]
-public partial class datum_component_space_camo : datum_component
+// tg: code/datums/components/space_camo.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/space_camo")]
+public partial class datum_component_space_camo
 {
     public object space_alpha; // tg: code/datums/components/space_camo.dm:4
     public object non_space_alpha; // tg: code/datums/components/space_camo.dm:6
@@ -3844,9 +3844,9 @@ public partial class datum_component_space_camo : datum_component
     public Type camo_tile = typeof(turf_open_space); // tg: code/datums/components/space_camo.dm:20
 }
 
-// tg: code/datums/components/space_dive.dm:4
-[DmPath("/datum/component/space_dive"), DmGeneratedOnly, DmInert]
-public partial class datum_component_space_dive : datum_component
+// tg: code/datums/components/space_dive.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/space_dive")]
+public partial class datum_component_space_dive
 {
     public Type jaunt_type = typeof(obj_effect_dummy_phased_mob_space_dive); // tg: code/datums/components/space_dive.dm:4
     public float dive_time = 30; // tg: code/datums/components/space_dive.dm:6
@@ -4245,9 +4245,9 @@ public partial class datum_component_temporary_description
     public DmList removal_signals; // tg: code/datums/components/temporary_description.dm:11
 }
 
-// tg: code/datums/components/temporary_glass_shatter.dm:2
-[DmPath("/datum/component/temporary_glass_shatterer"), DmGeneratedOnly, DmInert]
-public partial class datum_component_temporary_glass_shatterer : datum_component { }
+// tg: code/datums/components/temporary_glass_shatter.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/temporary_glass_shatterer")]
+public partial class datum_component_temporary_glass_shatterer { }
 
 // tg: code/datums/components/tether.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/component/tether")]

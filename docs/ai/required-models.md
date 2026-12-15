@@ -371,6 +371,12 @@ These are images only the patient sees (tg's client images, `override` on an inv
   spiderlings (`spiderling`, `*_spiderling`) as smaller versions. Their nest (`icons/effects/effects.dmi`): the egg cluster (`eggs`, a
   lumpy pale clutch; the bloody one from `icons/mob/simple/meteor_heart.dmi`), the cocoons (`cocoon1-3`, the humanoid
   `cocoon_large1-3`) and the web effigy. Meanwhile the client draws tg's sprites as upright camera-facing pictures (D460).
+- **The voidwalker and the sunwalker** (A25, `antagonists/voidwalker/voidwalker_mob.dm`, `icons/mob/simple/voidwalker.dmi`): the
+  voidwalker, a tall thin creature of dark glass with a starry purple sheen (`voidwalker`), its faint self-view in space
+  (`voidwalker_stealthed`), and the sunwalker (`sunwalker`, `sunwalker_stealthed`), the same body wreathed in a blue-white corona;
+  the **wisp** (`icons/obj/weapons/voidwalker_items.dmi`, `wisp`), a small glowing orb the void's victims ride, and the **cosmic
+  skull** (`cosmic_skull_charged`, `cosmic_skull_drained`); the **void eater** arm blade (`tentacle`, with its in-hands in
+  `icons/mob/inhands/antag/voidwalker_*hand.dmi`). Meanwhile tg's sprites as upright camera-facing pictures (D460).
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 

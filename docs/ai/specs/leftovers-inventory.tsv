@@ -563,7 +563,7 @@ not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
 not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props: no animate chain on 3D models (DV377)				
-not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (abductor ships, heretic room, voidwalker; the nukie base and the wizard den are converted)				
+not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (abductor ships, heretic room; the nukie base, the wizard den and the voidwalker void are converted)				
 not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion belt)	C	D80: Goon-derived (wrestling)				
 not-translated s148		camera_advanced.dm:150; construction_console.dm	B	4: antag: abductors (abductor console); the base construction consoles are live				
 not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballista, ballista_spear inert)				
@@ -605,7 +605,6 @@ not-translated s180		events/carp_migration.dm, heart_attack.dm, mass_hallucinati
 not-translated s181		events/space_vines/vine_event.dm /datum/event_admin_setup/*	B	2: admin verbs (forced event options)				B20
 not-translated s184		negative_traits.dm:477, station.dm:29	SITE					
 not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
-not-translated s185		antagonists/voidwalker/voidwalker_traumas.dm	B	4: antag: voidwalker				
 not-translated s185		the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the ex	B	4: heretic, wizard, abductors (their trauma calls)				
 not-translated s187		powers/expel_worm.dm:28	SITE					
 not-translated s189		alien/adult/queen.dm:25	SITE					

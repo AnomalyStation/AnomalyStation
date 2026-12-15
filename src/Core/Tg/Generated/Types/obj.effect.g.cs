@@ -5025,9 +5025,9 @@ public partial class obj_effect_scan_effect_cone : obj_effect_scan_effect
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:28
-[DmPath("/obj/effect/wisp_mobile"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_wisp_mobile : obj_effect
+// tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/effect/wisp_mobile")]
+public partial class obj_effect_wisp_mobile
 {
     public float move_delay = 5; // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:40
     public object can_move; // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:42

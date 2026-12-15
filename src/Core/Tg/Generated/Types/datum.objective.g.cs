@@ -1098,13 +1098,13 @@ public partial class datum_objective_venus_human_trap
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/sunwalkers.dm:30
-[DmPath("/datum/objective/sunwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_sunwalker : datum_objective { }
+// tg: code/modules/antagonists/voidwalker/sunwalkers.dm:30 (the var block of a hand-written class)
+[DmPath("/datum/objective/sunwalker")]
+public partial class datum_objective_sunwalker { }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker.dm:36
-[DmPath("/datum/objective/voidwalker_objective"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_voidwalker_objective : datum_objective { }
+// tg: code/modules/antagonists/voidwalker/voidwalker.dm:36 (the var block of a hand-written class)
+[DmPath("/datum/objective/voidwalker_objective")]
+public partial class datum_objective_voidwalker_objective { }
 
 // tg: code/modules/antagonists/xeno/xeno.dm:85 (the var block of a hand-written class)
 [DmPath("/datum/objective/escape_captivity")]

@@ -91,7 +91,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A22 | Giant spiders | 1 | 9 | 1.5 d | done |
 | A23 | Pirates | 2 (a-b) | 6 | 2.5 d | planned |
 | A24 | Space ninja | 2 (a-b) | 41 | 2.5 d | planned; b after B35-B38 |
-| A25 | Voidwalker and sunwalker | 1 | 2 | 1.5 d | planned |
+| A25 | Voidwalker and sunwalker | 1 | 2 | 1.5 d | done |
 | A26 | Fugitives and their hunters | 1 | 5 | 2 d | planned |
 | A27 | Blood worms | 2 (a-b) | 4 | 2.5 d | planned |
 | A28 | The Starfury battlecruiser, highlander; the group's last sweep | 1 | 10 | 1.5 d | planned |
@@ -390,6 +390,15 @@ thing on its turfs as a mob (`gravity.dm:37`, `:42`), a runtime for the rift's a
 without them). Tests: SpaceDragonTests 15 (one is tg's `space_dragon_expiration`, which needs the booted room), tg's `contents_barfer`, the
 server's SpaceDragonGameplayTests (Meta).
 Not-translated section 403 is closed.
+**A25. Voidwalker and sunwalker (done).** One part on branch a25. `antagonists/voidwalker/` whole: the voidwalker (space camo
+that fades it out in space, the space dive with the nebula vomit jump, glass passing with the 5 s window wobble, the right click
+that turns walls into voidwalker windows, unsettle, the charge, the void telepathy, the planet allergy) and its kidnap of an
+unconscious crewman lying in space into the converted `voidwalker_void.dmm`, where he drives a wisp for 60 s before he is dropped
+on a random station turf with the voided trauma (space-textured limbs, banned from space); the cosmic skull and its stable trauma,
+the void eater, the glass shards and the energy void cuffs; the HUD with its two screen buttons; the sunwalker (admin) with its
+igniting touch and water weakness. AntagInfoVoidwalker and AntagInfoSunwalker. The "Voidwalker" midround ruleset (weight 5, min pop
+40) makes its body at the space spawn (DV1478 extended). Rows: not-translated.md section 407. No new deviations (DV1492-DV1494 unused).
+
 **A17 a** (the heretic's core). The antagonist whole (`heretic_antag.dm`: research and the knowledge points, rune drawing with a
 writing tool and the grasp in the offhand, the aura, the sacrifice targets, the admin tools, the round-end report and the
 objectives), the knowledge bases whole (`heretic_knowledge.dm`: spell with charges and holy water's drain, limited, starting,

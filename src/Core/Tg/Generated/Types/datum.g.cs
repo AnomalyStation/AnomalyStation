@@ -2552,9 +2552,9 @@ public partial class datum_hud_dextrous_guardian
     }
 }
 
-// tg: code/_onclick/hud/voidwalker.dm:2
-[DmPath("/datum/hud/dextrous/voidwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_hud_dextrous_voidwalker : datum_hud_dextrous
+// tg: code/_onclick/hud/voidwalker.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/hud/dextrous/voidwalker")]
+public partial class datum_hud_dextrous_voidwalker
 {
     // tg: code/_onclick/hud/voidwalker.dm:2
     public datum_hud_dextrous_voidwalker()
@@ -3862,9 +3862,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_paradox_clone
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/voidwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_voidwalker : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/voidwalker")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_voidwalker
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822
     public datum_dynamic_ruleset_midround_from_ghosts_voidwalker()

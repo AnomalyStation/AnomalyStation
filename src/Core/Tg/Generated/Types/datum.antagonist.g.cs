@@ -2133,9 +2133,9 @@ public partial class datum_antagonist_venus_human_trap
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/sunwalkers.dm:3
-[DmPath("/datum/antagonist/sunwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_sunwalker : datum_antagonist
+// tg: code/modules/antagonists/voidwalker/sunwalkers.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/sunwalker")]
+public partial class datum_antagonist_sunwalker
 {
     // tg: code/modules/antagonists/voidwalker/sunwalkers.dm:3
     public datum_antagonist_sunwalker()
@@ -2151,9 +2151,9 @@ public partial class datum_antagonist_sunwalker : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker.dm:3
-[DmPath("/datum/antagonist/voidwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_voidwalker : datum_antagonist
+// tg: code/modules/antagonists/voidwalker/voidwalker.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/voidwalker")]
+public partial class datum_antagonist_voidwalker
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker.dm:3
     public datum_antagonist_voidwalker()

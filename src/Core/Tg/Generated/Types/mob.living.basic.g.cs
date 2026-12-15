@@ -2259,16 +2259,14 @@ public partial class mob_living_basic_blood_worm_adult_polymorph : mob_living_ba
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:6
-[DmPath("/mob/living/basic/voidwalker"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_voidwalker : mob_living_basic
+// tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:6 (the vars the hand-written class does not declare)
+[DmPath("/mob/living/basic/voidwalker")]
+public partial class mob_living_basic_voidwalker
 {
     public string regenerate_colour = "#808080"; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:49
     public float kidnap_time = 60; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:52
     public float kidnapping = 0; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:54
     public datum_action_cooldown_spell_pointed_unsettle unsettle; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:57
-    public Type telepathy = typeof(datum_action_cooldown_spell_list_target_telepathy_voidwalker); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:59
-    public Type charge = typeof(datum_action_cooldown_mob_cooldown_charge_voidwalker); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:61
     public float space_alpha = 0; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:64
     public float non_space_alpha = 255; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:66
     public Type speed_modifier = typeof(datum_movespeed_modifier_grounded_voidwalker); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:69
@@ -2279,51 +2277,11 @@ public partial class mob_living_basic_voidwalker : mob_living_basic
     public Type home_turf = typeof(turf_open_space); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:81
     public Type kidnapping_decal = typeof(obj_effect_decal_cleanable_vomit_nebula); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:83
     public float can_do_abductions = 1; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:85
-
-    // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:6
-    public mob_living_basic_voidwalker()
-    {
-        name = "voidwalker";
-        desc = "A glass-like entity from the void between stars. You probably shouldn't stare.";
-        icon = Dm.resource("icons/mob/simple/voidwalker.dmi");
-        icon_state = "voidwalker";
-        mob_biotypes = 128;
-        maxHealth = 150;
-        health = 150;
-        pressure_resistance = 200;
-        combat_mode = 1;
-        obj_damage = 15;
-        melee_damage_lower = 12;
-        melee_damage_upper = 15;
-        melee_attack_cooldown = 8;
-        melee_damage_type = "oxygen";
-        attack_sound = Dm.resource("sound/items/weapons/shrink_hit.ogg");
-        attack_vis_effect = "void";
-        minimum_survivable_temperature = 0;
-        maximum_survivable_temperature = 1500;
-        basic_mob_flags = 1;
-        speed = 0;
-        hud_type = typeof(datum_hud_dextrous_voidwalker);
-        sight = 20;
-        lighting_cutoff_red = 30;
-        lighting_cutoff_green = 15;
-        lighting_cutoff_blue = 30;
-    }
-
-    // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:14
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        physiology = Dm.list(Dm.kv("burn", 0.66f), Dm.kv("oxygen", 0)); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:14
-        faction = Dm.list("carp"); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:30
-        habitable_atmos = null; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:32
-        hud_possible = Dm.list("19"); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:40
-    }
 }
 
-// tg: code/modules/antagonists/voidwalker/sunwalker_mob.dm:3
-[DmPath("/mob/living/basic/voidwalker/sunwalker"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_voidwalker_sunwalker : mob_living_basic_voidwalker
+// tg: code/modules/antagonists/voidwalker/sunwalker_mob.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/voidwalker/sunwalker")]
+public partial class mob_living_basic_voidwalker_sunwalker
 {
     public float hotspot_temperature = 1000; // tg: code/modules/antagonists/voidwalker/sunwalker_mob.dm:29
     public float hotspot_volume = 100; // tg: code/modules/antagonists/voidwalker/sunwalker_mob.dm:31

@@ -2784,6 +2784,37 @@
 /mob/living/basic/bot/mulebot	hackables	override	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:37	{"K":"str","N":0,"S":"obstacle detection circuits"}
 /mob/living/basic/bot/mulebot	possessed_message	override	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:38	{"K":"str","N":0,"S":"You are a MULEbot! Do your best to make sure that packages get to their destination!"}
 /mob/living/basic/bot/mulebot	ai_controller	override	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:39	{"K":"type","N":0,"S":"/datum/ai_controller/basic_controller/bot/mulebot"}
+/mob/living/basic/voidwalker	telepathy	decl	code/modules/antagonists/voidwalker/voidwalker_mob.dm:59	{"K":"type","N":0,"S":"/datum/action/cooldown/spell/list_target/telepathy/voidwalker"}
+/mob/living/basic/voidwalker	charge	decl	code/modules/antagonists/voidwalker/voidwalker_mob.dm:61	{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/charge/voidwalker"}
+/mob/living/basic/voidwalker	name	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:6	{"K":"str","N":0,"S":"voidwalker"}
+/mob/living/basic/voidwalker	desc	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:7	{"K":"str","N":0,"S":"A glass-like entity from the void between stars. You probably shouldn\u0027t stare."}
+/mob/living/basic/voidwalker	icon	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:8	{"K":"res","N":0,"S":"icons/mob/simple/voidwalker.dmi"}
+/mob/living/basic/voidwalker	icon_state	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:9	{"K":"str","N":0,"S":"voidwalker"}
+/mob/living/basic/voidwalker	mob_biotypes	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:11	{"K":"num","N":128}
+/mob/living/basic/voidwalker	maxHealth	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:12	{"K":"num","N":150}
+/mob/living/basic/voidwalker	health	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:13	{"K":"num","N":150}
+/mob/living/basic/voidwalker	physiology	init	code/modules/antagonists/voidwalker/voidwalker_mob.dm:14	{"K":"list","N":0,"L":[{"Key":{"K":"str","N":0,"S":"burn"},"Value":{"K":"num","N":0.66}},{"Key":{"K":"str","N":0,"S":"oxygen"},"Value":{"K":"num","N":0}}]}
+/mob/living/basic/voidwalker	pressure_resistance	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:16	{"K":"num","N":200}
+/mob/living/basic/voidwalker	combat_mode	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:17	{"K":"num","N":1}
+/mob/living/basic/voidwalker	obj_damage	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:19	{"K":"num","N":15}
+/mob/living/basic/voidwalker	melee_damage_lower	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:21	{"K":"num","N":12}
+/mob/living/basic/voidwalker	melee_damage_upper	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:22	{"K":"num","N":15}
+/mob/living/basic/voidwalker	melee_attack_cooldown	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:23	{"K":"num","N":8}
+/mob/living/basic/voidwalker	melee_damage_type	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:25	{"K":"str","N":0,"S":"oxygen"}
+/mob/living/basic/voidwalker	attack_sound	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:27	{"K":"res","N":0,"S":"sound/items/weapons/shrink_hit.ogg"}
+/mob/living/basic/voidwalker	attack_vis_effect	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:28	{"K":"str","N":0,"S":"void"}
+/mob/living/basic/voidwalker	faction	init	code/modules/antagonists/voidwalker/voidwalker_mob.dm:30	{"K":"list","N":0,"L":[{"Value":{"K":"str","N":0,"S":"carp"}}]}
+/mob/living/basic/voidwalker	habitable_atmos	init	code/modules/antagonists/voidwalker/voidwalker_mob.dm:32	{"K":"null","N":0}
+/mob/living/basic/voidwalker	minimum_survivable_temperature	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:33	{"K":"num","N":0}
+/mob/living/basic/voidwalker	maximum_survivable_temperature	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:34	{"K":"num","N":1500}
+/mob/living/basic/voidwalker	basic_mob_flags	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:36	{"K":"num","N":1}
+/mob/living/basic/voidwalker	speed	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:37	{"K":"num","N":0}
+/mob/living/basic/voidwalker	hud_type	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:39	{"K":"type","N":0,"S":"/datum/hud/dextrous/voidwalker"}
+/mob/living/basic/voidwalker	hud_possible	init	code/modules/antagonists/voidwalker/voidwalker_mob.dm:40	{"K":"list","N":0,"L":[{"Value":{"K":"str","N":0,"S":"19"}}]}
+/mob/living/basic/voidwalker	sight	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:41	{"K":"num","N":20}
+/mob/living/basic/voidwalker	lighting_cutoff_red	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:44	{"K":"num","N":30}
+/mob/living/basic/voidwalker	lighting_cutoff_green	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:45	{"K":"num","N":15}
+/mob/living/basic/voidwalker	lighting_cutoff_blue	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:46	{"K":"num","N":30}
 /mob/living/basic/meteor_heart/opens_puzzle_door	id	decl	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:51	{"K":"null","N":0}
 /mob/living/basic/meteor_heart/opens_puzzle_door	queue_size	decl	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:53	{"K":"num","N":2}
 /mob/living/basic/guardian	overlay	decl	code/modules/mob/living/basic/guardian/guardian.dm:53	{"K":"null","N":0}

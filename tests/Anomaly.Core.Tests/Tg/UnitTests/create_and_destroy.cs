@@ -88,6 +88,7 @@ public sealed class datum_unit_test_create_and_destroy : TgUnitTest
         GLOB.InitGloballizard_names_female();
         GLOB.InitGlobalmoth_first();
         GLOB.InitGlobalmoth_last();
+        GLOB.InitGlobalvoidwalker_names(); // the voidwalker names itself from it (voidwalker_mob.dm:134)
         // the Thing's ruin machines (its phase depleters, the aggro gates) queue their links on SSqueuelinks, which tg's MC always makes
         if (SSqueuelinks == null)
             Dm.@new<datum_controller_subsystem_queuelinks>();

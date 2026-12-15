@@ -1790,7 +1790,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates, xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker, fugitives, morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates, xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker (live since A25), fugitives, morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
 | `universal_icon.dm:443-452`, `:466-479` | `get_flat_uni_icon`'s runtime icon files and the state's dir count (the server reads no .dmi, D104: the recipe names no dir, so the client draws the picture's own dir; `icon_exists` reads the generated state table since silicons SI4) | an antagonist's picture | not ported (D104) | `universal_icon.cs` |
@@ -2140,7 +2140,7 @@ global list of beacons; the networked pack, core and beacon came with gaps LV1, 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `fulton.dm:121-129`, `:138-196` (client) | a lifted thing the client draws as a 3D model (a crate, a closet) shows neither the balloon overlay nor the rise and the descent: the static props' models play no `animate()` chain and draw no overlay (a lifted mob is a node and shows both, DV377); the thing still lands at the beacon | a fulton pack used on a crate | the client's static props | `MapRenderer.cs` |
-| `lazy_template.dm:130-156` | the other lazy templates' maps (the abductor ships, the heretic room, the voidwalker void; the ninja den, the nukie base and elevator and the wizard den are converted) are not converted: their load CRASHes on the missing map | their antagonists | their packages | `tools/Anomaly.Tools.Maps/Program.cs` |
+| `lazy_template.dm:130-156` | the other lazy templates' maps (the abductor ships, the heretic room; the ninja den, the nukie base and elevator, the wizard den and the voidwalker void are converted) are not converted: their load CRASHes on the missing map | their antagonists | their packages | `tools/Anomaly.Tools.Maps/Program.cs` |
 
 ## 147. The martial arts (syndicate X3, D316)
 
@@ -2853,7 +2853,6 @@ one wins, so "slow down" sets the run intent and "run" only gives its cooldown (
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `antagonists/voidwalker/voidwalker_traumas.dm` | the voided traumas (inert, never gained at random: `random_gain = FALSE`; the burdened and honorbound traumas came with gaps CH1) | the voidwalker | the voidwalker | (generated) |
 | the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the experimental cloner, the tinfoil hat, the drug and alcohol reagents, the drunk blackout, the deathmatch modifiers, the mind swap's trapped owner, the madness curse, the station trait jobs | their trauma calls come with them (the traumas they give are live) | those systems | theirs | (not translated) |
 
 
@@ -5226,3 +5225,17 @@ gold core's and the stabilized gold extract's random creatures and the tray's hu
 has no info window of its own: tg's AntagInfoGeneric shows its objective. tg kept: `young_spider_subtypes.dm:75` defines the base
 young spider's `Initialize` a second time (meant for the hunter), so every young spider gets the fast web walker before its own.
 Closed: nothing is left.
+
+## 407. The voidwalker and the sunwalker (antagonists.md A25)
+The package translated `antagonists/voidwalker/` whole (the voidwalker and sunwalker mobs, their antagonist datums and objectives,
+the abilities: unsettle, the voidwalker's and the sunwalker's charge and the void telepathy, the kidnap into the void with its
+landmark and wisp, the voided and stable voided traumas, the voidwalker windows, the planet allergy and void chomped status effects,
+the cosmic skull, the void eater and the glass shards spawner), the voidwalker's HUD (`_onclick/hud/voidwalker.dm` and its screen
+objects: the space camo toggle and the nebula vomit jump), the components and elements it needs (space camo, space dive, glass
+passer, banned from space, temporary glass shatter, debris bleeder, planet allergy, glass pacifist, pick and drop only), the nebula
+vomit with its worms (`mess.dm`), the energy cuffs' uncuffing that makes the void cuffs live, the "Voidwalker" midround ruleset
+(`dynamic_ruleset_midround.dm:821-845`, weight 5, min pop 40; its body made at the space spawn, DV1478) and
+`voidwalker_void.dmm` converted. AntagInfoVoidwalker and AntagInfoSunwalker are ported. The sunwalker stays admin-only as in tg.
+tg kept: the sunwalker's `process` (`sunwalker_mob.dm:66`) is defined but nothing starts it, so it never runs.
+Closed: nothing is left of the voidwalker. The lazy templates row (s138) still waits for the abductor ships (A19) and the heretic
+room (A17).

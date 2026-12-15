@@ -1,0 +1,24 @@
+anomaly-map 1
+source _maps/templates/lazy_templates/voidwalker_void.dmm tg 1d99bd7f
+size 32 32 1
+chunk 32
+default /turf/open/floor/black | /area/centcom/voidwalker_void
+
+[chunk 1 1 1]
+4,29: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void
+11,29: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void
+28,29: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void
+4,27: /obj/effect/wisp_food | /turf/open/floor/black | /area/centcom/voidwalker_void
+24,27: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void
+28,25: /obj/effect/wisp_food | /turf/open/floor/black | /area/centcom/voidwalker_void
+16,24: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void
+5,21: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void
+30,21: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void
+8,19: /obj/effect/wisp_food | /turf/open/floor/black | /area/centcom/voidwalker_void
+6,14: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void
+16,14: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void
+24,11: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void
+20,10: /obj/effect/wisp_food | /turf/open/floor/black | /area/centcom/voidwalker_void
+4,6: /obj/effect/wisp_food | /turf/open/floor/black | /area/centcom/voidwalker_void
+4,4: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void
+21,2: /obj/effect/landmark/voidwalker_void | /turf/open/floor/black | /area/centcom/voidwalker_void

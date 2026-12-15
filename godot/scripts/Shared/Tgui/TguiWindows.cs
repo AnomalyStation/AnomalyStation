@@ -338,6 +338,8 @@ public static class TguiInterfaces
         ["AntagInfoGlitch"] = AntagInfoGlitch.Render, // bitrunning
         ["AntagInfoSeparatist"] = AntagInfoSeparatist.Render,
         ["AntagInfoSpy"] = AntagInfoSpy.Render,
+        ["AntagInfoVoidwalker"] = AntagInfoVoidwalker.Render,
+        ["AntagInfoSunwalker"] = AntagInfoSunwalker.Render,
         ["SpyUplink"] = SpyUplink.Render,
         ["Uplink"] = Uplink.Render, // syndicate package A2
         ["DynamicAdmin"] = DynamicAdmin.Render, // syndicate package A3

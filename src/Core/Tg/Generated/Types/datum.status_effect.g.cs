@@ -4767,9 +4767,9 @@ public partial class datum_status_effect_void_conduit : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:6
-[DmPath("/datum/status_effect/planet_allergy"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_planet_allergy : datum_status_effect
+// tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/planet_allergy")]
+public partial class datum_status_effect_planet_allergy
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:6
     public datum_status_effect_planet_allergy()
@@ -4780,9 +4780,9 @@ public partial class datum_status_effect_planet_allergy : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:20
-[DmPath("/datum/status_effect/void_chomped"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_void_chomped : datum_status_effect
+// tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/void_chomped")]
+public partial class datum_status_effect_void_chomped
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:20
     public datum_status_effect_void_chomped()

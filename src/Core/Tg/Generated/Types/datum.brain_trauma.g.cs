@@ -1367,9 +1367,9 @@ public partial class datum_brain_trauma_severe_split_personality_blackout
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_traumas.dm:3
-[DmPath("/datum/brain_trauma/voided"), DmGeneratedOnly, DmInert]
-public partial class datum_brain_trauma_voided : datum_brain_trauma
+// tg: code/modules/antagonists/voidwalker/voidwalker_traumas.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/brain_trauma/voided")]
+public partial class datum_brain_trauma_voided
 {
     public Type bodypart_texture_type = typeof(datum_bodypart_texture_spacey); // tg: code/modules/antagonists/voidwalker/voidwalker_traumas.dm:12
     public string space_color = "#FFFFFF"; // tg: code/modules/antagonists/voidwalker/voidwalker_traumas.dm:14
@@ -1400,9 +1400,9 @@ public partial class datum_brain_trauma_voided : datum_brain_trauma
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_traumas.dm:114
-[DmPath("/datum/brain_trauma/voided/stable"), DmGeneratedOnly, DmInert]
-public partial class datum_brain_trauma_voided_stable : datum_brain_trauma_voided
+// tg: code/modules/antagonists/voidwalker/voidwalker_traumas.dm:114 (the var block of a hand-written class)
+[DmPath("/datum/brain_trauma/voided/stable")]
+public partial class datum_brain_trauma_voided_stable
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_traumas.dm:114
     public datum_brain_trauma_voided_stable()

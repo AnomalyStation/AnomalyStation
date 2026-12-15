@@ -1200,9 +1200,9 @@ public partial class datum_element_give_turf_traits
     }
 }
 
-// tg: code/datums/elements/glass_pacifist.dm:4
-[DmPath("/datum/element/glass_pacifist"), DmGeneratedOnly, DmInert]
-public partial class datum_element_glass_pacifist : datum_element { }
+// tg: code/datums/elements/glass_pacifist.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/element/glass_pacifist")]
+public partial class datum_element_glass_pacifist { }
 
 // tg: code/datums/elements/gravedigger.dm:5 (the var block of a hand-written class)
 [DmPath("/datum/element/gravedigger")]
@@ -1727,9 +1727,9 @@ public partial class datum_element_cultist_pet : datum_element
     }
 }
 
-// tg: code/datums/elements/pick_and_drop_only.dm:3
-[DmPath("/datum/element/pick_and_drop_only"), DmGeneratedOnly, DmInert]
-public partial class datum_element_pick_and_drop_only : datum_element
+// tg: code/datums/elements/pick_and_drop_only.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/pick_and_drop_only")]
+public partial class datum_element_pick_and_drop_only
 {
     // tg: code/datums/elements/pick_and_drop_only.dm:3
     public datum_element_pick_and_drop_only()

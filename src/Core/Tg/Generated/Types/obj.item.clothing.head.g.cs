@@ -1702,9 +1702,9 @@ public partial class obj_item_clothing_head_helmet_skull
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:3
-[DmPath("/obj/item/clothing/head/helmet/skull/cosmic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_head_helmet_skull_cosmic : obj_item_clothing_head_helmet_skull
+// tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/head/helmet/skull/cosmic")]
+public partial class obj_item_clothing_head_helmet_skull_cosmic
 {
     public string drained_icon_state = "cosmic_skull_drained"; // tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:12
     public float uses = 1; // tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:14

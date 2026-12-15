@@ -13,8 +13,8 @@ namespace Anomaly.Core.Tg;
 // syndicate N1c: the from-ghosts base's poll of the ghosts (SSpolling, since X2) and the nuclear operatives; N3: the clown operatives;
 // gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob;
 // the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare,
-// the paradox clone, the revenant, the space dragon and the spiders. Inert (DV346, never picked): pirates, the blood worms, the abductors,
-// the space ninja, the voidwalker, the fugitives and the blob infection. The obsessed: any living crewman with a brain, an antagonist
+// the paradox clone, the revenant, the space dragon, the spiders and the voidwalker. Inert (DV346, never picked): pirates, the blood worms,
+// the abductors, the space ninja, the fugitives and the blob infection. The obsessed: any living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.
 
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1
@@ -664,6 +664,30 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_morph : datum_dy
     {
         candidate.set_assigned_role(SSjob.get_job_type(typeof(datum_job_morph)) as datum_job);
         await candidate.add_antag_datum(typeof(datum_antagonist_morph));
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822
+public partial class datum_dynamic_ruleset_midround_from_ghosts_voidwalker : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:836
+    public override object can_be_selected()
+        => Dm.truthy(base.can_be_selected()) && !Dm.truthy(SSmapping.is_planetary()) && find_space_spawn() != null ? TRUE : FALSE;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:839
+    public override object create_ruleset_body()
+    {
+        // DEVIATION(DV1478): tg makes the voidwalker in nullspace, which its basic mob Initialize reports as a runtime
+        // (basic.dm:118) before assign_role moves it to a space spawn; it is made at that spawn instead, as the space dragon is.
+        return Dm.@new<mob_living_basic_voidwalker>(find_space_spawn());
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:842
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        await candidate.add_antag_datum(typeof(datum_antagonist_voidwalker));
+        await candidate.current.forceMove(find_space_spawn() as atom);
+        playsound(candidate.current, Dm.resource("sound/effects/magic/ethereal_exit.ogg"), 50, TRUE, -1);
     }
 }
 

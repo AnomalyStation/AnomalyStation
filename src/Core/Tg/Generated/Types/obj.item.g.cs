@@ -11370,9 +11370,9 @@ public partial class obj_item_restraints_handcuffs_cult
     }
 }
 
-// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:492
-[DmPath("/obj/item/restraints/handcuffs/energy"), DmGeneratedOnly, DmInert]
-public partial class obj_item_restraints_handcuffs_energy : obj_item_restraints_handcuffs
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:492 (the var block of a hand-written class)
+[DmPath("/obj/item/restraints/handcuffs/energy")]
+public partial class obj_item_restraints_handcuffs_energy
 {
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:492
     public obj_item_restraints_handcuffs_energy()
@@ -11386,7 +11386,7 @@ public partial class obj_item_restraints_handcuffs_energy : obj_item_restraints_
 }
 
 // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:131
-[DmPath("/obj/item/restraints/handcuffs/energy/void"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/restraints/handcuffs/energy/void"), DmGeneratedOnly]
 public partial class obj_item_restraints_handcuffs_energy_void : obj_item_restraints_handcuffs_energy
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:131
@@ -31328,9 +31328,9 @@ public partial class obj_item_energy_katana : obj_item
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:52
-[DmPath("/obj/item/void_eater"), DmGeneratedOnly, DmInert]
-public partial class obj_item_void_eater : obj_item
+// tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:52 (the var block of a hand-written class)
+[DmPath("/obj/item/void_eater")]
+public partial class obj_item_void_eater
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:52
     public obj_item_void_eater()

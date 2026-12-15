@@ -1667,9 +1667,9 @@ public partial class obj_effect_landmark_heretic_lock : obj_effect_landmark_here
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:6
-[DmPath("/obj/effect/landmark/voidwalker_void"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_voidwalker_void : obj_effect_landmark
+// tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:6 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/voidwalker_void")]
+public partial class obj_effect_landmark_voidwalker_void
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:6
     public obj_effect_landmark_voidwalker_void()

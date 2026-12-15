@@ -459,7 +459,9 @@ public static class Program
     internal static readonly string[] LazyTemplates = ["templates/lazy_templates/ninja_den.dmm",
         // Syndicate N1b (D316): the nuclear operatives' base and the elevator they arrive in
         "templates/lazy_templates/nukie_base.dmm", "templates/lazy_templates/nukie_elevator.dmm",
-        "templates/lazy_templates/wizard_den.dmm"];
+        "templates/lazy_templates/wizard_den.dmm",
+        // the void the voidwalker's victims are taken to
+        "templates/lazy_templates/voidwalker_void.dmm"];
 
     /// The shuttle templates of MetaStation's round-start docks (the stationary ports' roundstart_template, the map json's shuttles and
     /// the CentCom docks' json keys, which slice G's stand-in loads): arrivals, cargo, emergency, ferry, the mining, common mining and

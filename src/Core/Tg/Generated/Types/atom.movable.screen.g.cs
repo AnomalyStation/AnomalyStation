@@ -6381,9 +6381,9 @@ public partial class atom_movable_screen_screentip
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/voidwalker.dm:6
-[DmPath("/atom/movable/screen/space_camo"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_space_camo : atom_movable_screen
+// tg: code/_onclick/hud/screen_objects/voidwalker.dm:6 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/space_camo")]
+public partial class atom_movable_screen_space_camo
 {
     public float invisibility_toggle = 1; // tg: code/_onclick/hud/screen_objects/voidwalker.dm:12
 
@@ -6397,9 +6397,9 @@ public partial class atom_movable_screen_space_camo : atom_movable_screen
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/voidwalker.dm:31
-[DmPath("/atom/movable/screen/vomit_jump"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_vomit_jump : atom_movable_screen
+// tg: code/_onclick/hud/screen_objects/voidwalker.dm:31 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/vomit_jump")]
+public partial class atom_movable_screen_vomit_jump
 {
     public float? index = 1; // tg: code/_onclick/hud/screen_objects/voidwalker.dm:36
 
