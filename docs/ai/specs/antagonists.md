@@ -329,6 +329,13 @@ fix. Off-station (group 3): Ice Box's mounted guns come with A23's cannons only 
 - AntagInfoHeretic: the window's background is very see-through, and its tabs sit packed on the left where tg's `<Tabs fluid>`
   stretches them across the row (a17a tree-paths.png; part b may fix the tabs).
 - The heretic's rune: no "drawing rune..." or "rune created" balloon over the drawing (a17a rune-drawing.png, rune-drawn.png).
+- The voidwalker's window wobble is unseen: the client draws wave filters only on billboard sprites, and a full-tile window is a
+  3D model (`ModelFilters.cs`, `MapRenderer.Filters.cs` draw only rays and outlines on models). The shot also puts the voidwalker
+  in front of the window (a25 window.png).
+- The void (a25 void.png): the wisp food reads dim, the wisp's own light is unseen on the black floor, and an orange-lit ceiling
+  grid and grey edge haze show where tg's void is black.
+- AntagInfoVoidwalker: the quote has no left bar, the divider is unseen, and the power labels are centred where tg aligns them
+  with the first line.
 
 **A14**. The nightmare antagonist whole (`nightmare.dm`: the datum with its moods dulled by one, the preview
 outfit, the fluff objective), its Terrorize spell (granted by the brain to an antagonist only) and the terrified status (the fearful
