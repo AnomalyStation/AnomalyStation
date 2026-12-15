@@ -81,8 +81,8 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | **done**, section 7 |
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | resumed (D446, after the emissives, logs and database) |
-| B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | **done** (3 parts), section 7 |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | **done**, section 7 |
+| B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | **done** (3 parts), section 7 |
 | B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | resumed (D446, after the emissives, logs and database) |
 | B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | resumed (D446, after the emissives, logs and database) |
 | B20 | The events' admin setups left | 10 | 4 | resumed (D446, after the emissives, logs and database) |
