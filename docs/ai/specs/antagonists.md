@@ -278,6 +278,8 @@ changes its note.
 
 ## 7. Questions for the owner
 
+Answered by D460 (2026-12-15): Q1 (a), Q2 (a), Q3 (a), Q6 (a); Q4 and Q5 as proposed.
+
 1. **Q1. The order.** Proposed as section 3: the traitor's holes and the frequent low-pop midrounds first (A13-A16: about 5
    days of player content in short packages), then the two big roundstart antagonists (heretic, cult), then the midround
    invaders, the admin-only ones last. (a) As proposed; (b) the heretic or the cult first, as the biggest missing roundstart
