@@ -39,9 +39,9 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 31 | 208 | 0 | 0 | 5 | 244 |
+| `Dm.Deferred` sites | 0 | 32 | 208 | 0 | 0 | 5 | 245 |
 | `live-partial.txt` rows | 0 | 79 | 28 | 0 | 0 | 0 | 107 |
-| `not-translated.md` rows | 2 | 186 | 231 | 2 | 148 | 0 | 569 |
+| `not-translated.md` rows | 2 | 185 | 231 | 2 | 148 | 0 | 568 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
 | All | 2 | 301 | 468 | 2 | 148 | 5 | 926 |
 
@@ -633,7 +633,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 
-### Group 4: everything else, the antagonists last (176 items; planned in `antagonists.md`)
+### Group 4: everything else, the antagonists last (175 items; planned in `antagonists.md`)
 
 | System | Items | Examples |
 |---|---|---|
@@ -651,7 +651,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | antag: nukies' battlecruiser | 2 | emags.dm:227-252, computer/communication; communications.dm:122-135 |
 | per type | 2 | `code/controllers/subsystem/points_of_in; `code/game/objects/effects/anomalies/ano |
 | the CTF minigame | 2 | `code/modules/admin/verbs/secrets.dm`; `code/modules/admin/verbs/debug.dm:658` |
-| antag: one item each | 30 | code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls.; `code/_onclick/item_attack.dm:452` ... |
+| antag: one item each | 29 | code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls.; `code/_onclick/item_attack.dm:452` ... |
 | one item each | 10 | `code/datums/elements/drag_activation.dm; `code/modules/mob/living/carbon/carbon_d; cannonball.dm:90-170; /obj/vehicle/sealed/car (base, speedwago ... |
 
 ## 5. Never or not now (C)
