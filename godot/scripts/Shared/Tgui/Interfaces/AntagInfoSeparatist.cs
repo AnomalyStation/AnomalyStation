@@ -26,7 +26,7 @@ public static class AntagInfoSeparatist
     private static UiNode IntroductionObjectives(string nation, IReadOnlyList<UiValue> objectives) =>
         new UiNode(UiKind.Section) { Key = "intro", Fill = true }.With(
             new UiNode(UiKind.Stack) { Key = "intro_stack", Vertical = true }.With(
-                new UiNode(UiKind.StackItem) { Key = "you_are", Color = "red", FontSize = "20px", Text = "You are the Separatist for a free " + nation + "!" },
+                new UiNode(UiKind.StackItem) { Key = "you_are", Color = "red", FontSize = "20px", Wrap = true, Text = "You are the Separatist for a free " + nation + "!" },
                 new UiNode(UiKind.StackItem) { Key = "printout", Grow = 1 }.With(
                     Objectives.ObjectivePrintout(objectives, titleMessage: nation + "'s objectives:"))));
 
@@ -34,25 +34,26 @@ public static class AntagInfoSeparatist
     private static UiNode FrequentlyAskedQuestions(string nation) =>
         new UiNode(UiKind.Section) { Key = "faq", Fill = true }.With(
             new UiNode(UiKind.Stack) { Key = "faq_stack", Vertical = true }.With(
-                new UiNode(UiKind.StackItem) { Key = "faq_title", FontSize = "18px", Bold = true }.With(
-                    new UiNode(UiKind.Icon) { Key = "info", Icon = "info", Color = "label" },
-                    new UiNode(UiKind.Box) { Key = "faq_title_text", Text = " Frequently Asked Questions:" }),
-                new UiNode(UiKind.StackItem) { Key = "q_what", FontSize = "16px", Text = "\"What even IS a Separatist?\"" },
+                // tg: <Icon name="info" color="label" /> Frequently Asked Questions: (one inline line, the item's own icon and text)
+                new UiNode(UiKind.StackItem) { Key = "faq_title", FontSize = "18px", Bold = true, Icon = "info", Text = "Frequently Asked Questions:" },
+                new UiNode(UiKind.StackItem) { Key = "q_what", FontSize = "16px", Wrap = true, Text = "\"What even IS a Separatist?\"" },
                 new UiNode(UiKind.StackItem)
                 {
                     Key = "a_what",
+                    Wrap = true,
                     Text = "Separatists are semi-antagonists that every department is filled with when the round starts. They do not have the "
                         + "permission to freely go about and kill, but rather defend the soverignity of their department. You may actually "
                         + "recognize them by their historical mode they existed from: Nations!",
                 },
-                new UiNode(UiKind.StackItem) { Key = "q_do", FontSize = "16px", Text = "\"What am I supposed to do?\"" },
+                new UiNode(UiKind.StackItem) { Key = "q_do", FontSize = "16px", Wrap = true, Text = "\"What am I supposed to do?\"" },
                 new UiNode(UiKind.StackItem)
                 {
                     Key = "a_do",
+                    Wrap = true,
                     Text = "Each department (nation) has an objective. It's a freeform objective, so try your best to follow it as you would a "
                         + "freeform abductor objective. From experience, eventually nations conflict and devolve into war. As long as both "
                         + "departments know what and why conflict is starting, that's a green light to attack opposing nations.",
                 },
-                new UiNode(UiKind.StackItem) { Key = "q_best", FontSize = "16px", Text = "\"Is " + nation + " the best nation?\"" },
-                new UiNode(UiKind.StackItem) { Key = "a_best", Text = "Yes." }));
+                new UiNode(UiKind.StackItem) { Key = "q_best", FontSize = "16px", Wrap = true, Text = "\"Is " + nation + " the best nation?\"" },
+                new UiNode(UiKind.StackItem) { Key = "a_best", Wrap = true, Text = "Yes." }));
 }

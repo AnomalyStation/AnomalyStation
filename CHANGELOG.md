@@ -48,6 +48,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The separatist's info window wraps its text over its nation's colour, and its questions header is tg's big bold one with its icon.
 - The arrivals shuttle, cargo, the brig cells, the requests consoles, the turbine and other machines now make their station announcements.
 - The State Laws window of the AI, cyborgs and pAIs shows its list of laws to pick again; it was drawn empty.
 - The tutorials' "Remind me later" button is dark with one line of text; the hint picture starts under the crosshair and fades out.

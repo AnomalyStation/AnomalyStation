@@ -23,4 +23,19 @@ public class AntagInfoSeparatistWindowTests
         Assert.Contains(tree.Walk(), n => n.Text == "\"Is Engitopia the best nation?\"");
         Assert.Contains("AntagInfoSeparatist", TguiInterfaces.Names);
     }
+
+    [Fact]
+    public void The_text_wraps_and_the_faq_header_is_tgs()
+    {
+        var context = new TguiContext(1, "AntagInfoSeparatist", "Separatist", 2,
+            UiValue.FromJson("{\"nation\":\"The marauder clans of Greytide\",\"nationColor\":\"#403000\",\"objectives\":[{\"count\":1,\"name\":\"fluff\",\"explanation\":\"Damage as much of the station as you can.\",\"complete\":0}]}"),
+            (_, _) => { }, new TguiLocalState());
+        UiNode tree = AntagInfoSeparatist.Render(context);
+        // tg's text wraps at the window's width: every line longer than a heading wraps here too
+        Assert.All(tree.Walk().Where(n => n.Text != null && n.Text.Length > 40), n => Assert.True(n.Wrap, n.Text));
+        // tg: <Stack.Item fontSize="18px" bold><Icon name="info" color="label" /> Frequently Asked Questions:</Stack.Item>
+        UiNode header = Assert.Single(tree.Walk(), n => n.Text == "Frequently Asked Questions:");
+        Assert.Equal(("18px", true, "info"), (header.FontSize as string, header.Bold, header.Icon));
+        Assert.Empty(header.Children);
+    }
 }
