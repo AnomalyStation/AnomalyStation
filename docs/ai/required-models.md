@@ -1456,3 +1456,24 @@ the toilet's, the plasma airlock the station airlocks'. Left:
 - **Mr Corporate and the academy's wizards** (`basic/trader/trader.dm`, `basic/ruin_defender/wizard/wizard.dm`): drawn from a
   dressed human (tg's `apply_dynamic_human_appearance`: the trader's suit, the wizards' robes, hats and staff), as the other
   human-shaped mobs; their models are the human model's.
+
+## The department machines
+
+B32, the machines behind the open jobs (`docs/ai/specs/round-departments.md`). Meanwhile the client draws tg's sprites with their
+overlays as standing pictures:
+- **The dish drive** (`game/machinery/dish_drive.dm`, `icons/obj/machines/kitchen.dmi` states `synthesizer`, `synthesizer-o` with the
+  panel open, and the flick `synthesizer_beam` each time it beams a dish in or out): a low kitchen unit that stands under a table
+  (`density = FALSE`, `PASSTABLE`), with an emitter that lights as it beams. Its disposal beam is the RPED's beam (`rped_upgrade`).
+- **The Sheet-meister 2000** (`game/machinery/sheetifier.dm`, `icons/obj/machines/sheetifier.dmi` states `base_machine`,
+  `base_machine_processing`, the `buttons_on` overlay while powered and the `processing` overlay, tinted by the material, for the 6.4
+  seconds it works): a press with a hopper that turns meat into sheets.
+- **The portable bluespace scrubber** (`atmospherics/machinery/portable/bluespace_scrubber.dm`, `icons/obj/pipes_n_cables/atmos.dmi`
+  states `bluespace_scrubber_0`, `bluespace_scrubber_1` with the scrubber's `scrubber-open` and `scrubber-connector` overlays): the
+  portable scrubber's body (`portable_air_scrubber` would do as a base) in bluespace blue.
+- **The bluespace gas receiver** (same file and icon, states `bluespace_gas_receiver_0`, `bluespace_gas_receiver_1`, overlays
+  `siphon-open` with a tank in it and `siphon-connector` on a port): a squat tank on wheels with a receiving dish, lit when on.
+- **The flora turtle** (`mob/living/basic/turtle/`, `icons/mob/simple/pets.dmi` states `turtle`, `turtle_resting`, `turtle_dead`, the
+  sapling overlays `growing_tree` and `dead_tree`; `icons/mob/simple/turtle_trees.dmi`, 32x48, the grown trees `healer_tree`,
+  `killer_tree`, `mutator_tree`): a small green turtle with a tree growing out of its shell, a sapling until it is fed enough plant
+  nutrients, then one of three full trees; the tree sits 2 pixels higher standing than resting. tg draws it facing one side and
+  mirrors it when it walks the other way. Each tree use sends out a coloured ring (`circle_wave`: blue, pink or gold).

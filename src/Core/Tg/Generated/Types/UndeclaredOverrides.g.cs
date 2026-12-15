@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 200 rows over 112 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 192 rows over 108 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -38,7 +38,6 @@ internal static partial class UndeclaredOverrides
         (typeof(mob_living_basic_revenant), "projectile_hit"), // /mob/living/basic/revenant (tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:345)
         (typeof(mob_living_basic_revenant), "singularity_act"), // /mob/living/basic/revenant (tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:339)
         (typeof(mob_living_basic_space_dragon), "pre_attack"), // /mob/living/basic/space_dragon (tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:188)
-        (typeof(mob_living_basic_turtle), "item_interaction"), // /mob/living/basic/turtle (tg: code/modules/mob/living/basic/turtle/turtle.dm:205)
         (typeof(obj_item_clothing_head_helmet_abductor), "dropped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:641)
         (typeof(obj_item_clothing_head_helmet_abductor), "equipped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:634)
         (typeof(obj_item_clothing_head_helmet_skull_cosmic), "attack_self"), // /obj/item/clothing/head/helmet/skull/cosmic (tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:16)
@@ -110,8 +109,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_bodypart), "atom_deconstruct"), // /obj/item/bodypart (tg: code/modules/surgery/bodyparts/_bodyparts.dm:1612)
         (typeof(obj_item_reagent_containers_cup_phylactery), "interact_with_atom_secondary"), // /obj/item/reagent_containers/cup/phylactery (tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:24)
         (typeof(obj_item_reagent_containers_cup_phylactery), "ranged_interact_with_atom_secondary"), // /obj/item/reagent_containers/cup/phylactery (tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:52)
-        (typeof(obj_item_circuitboard_machine_dish_drive), "attack_self"), // /obj/item/circuitboard/machine/dish_drive (tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1302)
-        (typeof(obj_item_circuitboard_machine_dish_drive), "click_alt"), // /obj/item/circuitboard/machine/dish_drive (tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1306)
         (typeof(obj_item_organ_heart_demon), "attack"), // /obj/item/organ/heart/demon (tg: code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:13)
         (typeof(obj_item_knife_butcher_heretic), "afterattack"), // /obj/item/knife/butcher/heretic (tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:115)
         (typeof(obj_item_knife_butcher_heretic), "equipped"), // /obj/item/knife/butcher/heretic (tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:26)
@@ -172,16 +169,11 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_hilbertshotel), "attack"), // /obj/item/hilbertshotel (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:37)
         (typeof(obj_item_hilbertshotel), "attack_self"), // /obj/item/hilbertshotel (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:44)
         (typeof(obj_machinery), "on_craft_completion"), // /obj/machinery (tg: code/game/machinery/_machinery.dm:825)
-        (typeof(obj_machinery_dish_drive), "attack_hand"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:66)
-        (typeof(obj_machinery_dish_drive), "click_alt"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:147)
-        (typeof(obj_machinery_dish_drive), "item_interaction"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:89)
         (typeof(obj_machinery_abductor_console), "attack_hand"), // /obj/machinery/abductor/console (tg: code/modules/antagonists/abductor/machinery/console.dm:65)
         (typeof(obj_machinery_abductor_console), "item_interaction"), // /obj/machinery/abductor/console (tg: code/modules/antagonists/abductor/machinery/console.dm:269)
         (typeof(obj_machinery_abductor_gland_dispenser), "item_interaction"), // /obj/machinery/abductor/gland_dispenser (tg: code/modules/antagonists/abductor/machinery/dispenser.dm:64)
         (typeof(obj_machinery_abductor_experiment), "mouse_drop_receive"), // /obj/machinery/abductor/experiment (tg: code/modules/antagonists/abductor/machinery/experiment.dm:26)
         (typeof(obj_machinery_fugitive_capture), "mouse_drop_receive"), // /obj/machinery/fugitive_capture (tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:16)
-        (typeof(obj_machinery_portable_atmospherics_gas_receiver), "click_alt"), // /obj/machinery/portable_atmospherics/gas_receiver (tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:114)
-        (typeof(obj_machinery_portable_atmospherics_gas_receiver), "on_deconstruction"), // /obj/machinery/portable_atmospherics/gas_receiver (tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:92)
         (typeof(obj_machinery_ctf_spawner), "item_interaction"), // /obj/machinery/ctf/spawner (tg: code/modules/capture_the_flag/ctf_game.dm:171)
         (typeof(obj_machinery_ctf_control_point), "attack_hand"), // /obj/machinery/ctf/control_point (tg: code/modules/capture_the_flag/ctf_game.dm:379)
         (typeof(obj_machinery_ctf_control_point), "item_interaction"), // /obj/machinery/ctf/control_point (tg: code/modules/capture_the_flag/ctf_game.dm:375)

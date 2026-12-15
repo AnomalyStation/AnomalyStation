@@ -13796,9 +13796,9 @@ public partial class mob_living_basic_viscerator
     }
 }
 
-// tg: code/modules/mob/living/basic/turtle/turtle.dm:9
-[DmPath("/mob/living/basic/turtle"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_turtle : mob_living_basic
+// tg: code/modules/mob/living/basic/turtle/turtle.dm:9 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/turtle")]
+public partial class mob_living_basic_turtle
 {
     public mutable_appearance grown_tree; // tg: code/modules/mob/living/basic/turtle/turtle.dm:29
     public DmList path_growth_progress; // tg: code/modules/mob/living/basic/turtle/turtle.dm:31

@@ -1659,9 +1659,9 @@ public partial class obj_machinery_digital_clock_directional_west : obj_machiner
     }
 }
 
-// tg: code/game/machinery/dish_drive.dm:2
-[DmPath("/obj/machinery/dish_drive"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_dish_drive : obj_machinery
+// tg: code/game/machinery/dish_drive.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/dish_drive")]
+public partial class obj_machinery_dish_drive
 {
     public float suction_enabled = 1; // tg: code/game/machinery/dish_drive.dm:33
     public float transmit_enabled = 1; // tg: code/game/machinery/dish_drive.dm:35
@@ -4176,9 +4176,9 @@ public partial class obj_machinery_scanner_gate_luxury_shuttle
     }
 }
 
-// tg: code/game/machinery/sheetifier.dm:2
-[DmPath("/obj/machinery/sheetifier"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_sheetifier : obj_machinery
+// tg: code/game/machinery/sheetifier.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/sheetifier")]
+public partial class obj_machinery_sheetifier
 {
     public float busy_processing = 0; // tg: code/game/machinery/sheetifier.dm:9
     public datum_material_container materials; // tg: code/game/machinery/sheetifier.dm:10
@@ -10170,9 +10170,9 @@ public partial class obj_machinery_portable_atmospherics_scrubber
     }
 }
 
-// tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:3
-[DmPath("/obj/machinery/portable_atmospherics/scrubber/bluespace"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_portable_atmospherics_scrubber_bluespace : obj_machinery_portable_atmospherics_scrubber
+// tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/machinery/portable_atmospherics/scrubber/bluespace")]
+public partial class obj_machinery_portable_atmospherics_scrubber_bluespace
 {
     public obj_machinery_portable_atmospherics_gas_receiver target; // tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:7
 
@@ -10227,9 +10227,9 @@ public partial class obj_machinery_portable_atmospherics_scrubber_huge_movable_c
     }
 }
 
-// tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:74
-[DmPath("/obj/machinery/portable_atmospherics/gas_receiver"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_portable_atmospherics_gas_receiver : obj_machinery_portable_atmospherics
+// tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:74 (the var block of a hand-written class)
+[DmPath("/obj/machinery/portable_atmospherics/gas_receiver")]
+public partial class obj_machinery_portable_atmospherics_gas_receiver
 {
     public float on = 0; // tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:82
     public DmList senders; // tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:84

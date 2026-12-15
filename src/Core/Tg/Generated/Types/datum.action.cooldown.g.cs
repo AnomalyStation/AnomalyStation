@@ -3280,9 +3280,9 @@ public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cool
     }
 }
 
-// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:5
-[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_turtle_tree : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree")]
+public partial class datum_action_cooldown_mob_cooldown_turtle_tree
 {
     public Type effect_path; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:12
     public float maximum_intervals = 5; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:14
@@ -3302,9 +3302,9 @@ public partial class datum_action_cooldown_mob_cooldown_turtle_tree : datum_acti
     }
 }
 
-// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:62
-[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/healer"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_turtle_tree_healer : datum_action_cooldown_mob_cooldown_turtle_tree
+// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:62 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/healer")]
+public partial class datum_action_cooldown_mob_cooldown_turtle_tree_healer
 {
     public float heal_amount = 5; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:64
 
@@ -3315,9 +3315,9 @@ public partial class datum_action_cooldown_mob_cooldown_turtle_tree_healer : dat
     }
 }
 
-// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:77
-[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/killer"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_turtle_tree_killer : datum_action_cooldown_mob_cooldown_turtle_tree
+// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:77 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/killer")]
+public partial class datum_action_cooldown_mob_cooldown_turtle_tree_killer
 {
     public float vermin_damage_amount = 20; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:79
     public float weed_level_reduce = 2; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:86
@@ -3329,9 +3329,9 @@ public partial class datum_action_cooldown_mob_cooldown_turtle_tree_killer : dat
     }
 }
 
-// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:110
-[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/mutator"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_turtle_tree_mutator : datum_action_cooldown_mob_cooldown_turtle_tree
+// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:110 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/mutator")]
+public partial class datum_action_cooldown_mob_cooldown_turtle_tree_mutator
 {
     public float mutator_boost = 1; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:112
 

@@ -6450,18 +6450,18 @@ proc	/datum/action/cooldown/mob_cooldown/wrap	unset_click_ability	code/modules/m
 proc	/datum/action/cooldown/mob_cooldown/wrap	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:56	to_wrap	no	-	proc
 proc	/datum/action/cooldown/mob_cooldown/wrap	cocoon	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:82	to_wrap	no	-	proc root
 proc	/datum/action/cooldown/mob_cooldown/wrap	wrap_target	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:94	to_wrap	no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/turtle_tree	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/turtle/turtle_ability.dm:5	inert	datum_action_cooldown_mob_cooldown_turtle_tree	0	0
-proc	/datum/action/cooldown/mob_cooldown/turtle_tree	Activate	code/modules/mob/living/basic/turtle/turtle_ability.dm:22	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/turtle_tree	warp_extinguish	code/modules/mob/living/basic/turtle/turtle_ability.dm:35		no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/turtle_tree	remove_warp	code/modules/mob/living/basic/turtle/turtle_ability.dm:41		no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/turtle_tree	tree_effect	code/modules/mob/living/basic/turtle/turtle_ability.dm:48		no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/turtle_tree	pre_effect_apply	code/modules/mob/living/basic/turtle/turtle_ability.dm:53		no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/turtle_tree/healer	/datum/action/cooldown/mob_cooldown/turtle_tree	code/modules/mob/living/basic/turtle/turtle_ability.dm:62	inert	datum_action_cooldown_mob_cooldown_turtle_tree_healer	0	0
-proc	/datum/action/cooldown/mob_cooldown/turtle_tree/healer	tree_effect	code/modules/mob/living/basic/turtle/turtle_ability.dm:66		no	-	proc
-type	/datum/action/cooldown/mob_cooldown/turtle_tree/killer	/datum/action/cooldown/mob_cooldown/turtle_tree	code/modules/mob/living/basic/turtle/turtle_ability.dm:77	inert	datum_action_cooldown_mob_cooldown_turtle_tree_killer	0	0
-proc	/datum/action/cooldown/mob_cooldown/turtle_tree/killer	tree_effect	code/modules/mob/living/basic/turtle/turtle_ability.dm:88		no	-	proc
-type	/datum/action/cooldown/mob_cooldown/turtle_tree/mutator	/datum/action/cooldown/mob_cooldown/turtle_tree	code/modules/mob/living/basic/turtle/turtle_ability.dm:110	inert	datum_action_cooldown_mob_cooldown_turtle_tree_mutator	0	0
-proc	/datum/action/cooldown/mob_cooldown/turtle_tree/mutator	tree_effect	code/modules/mob/living/basic/turtle/turtle_ability.dm:114		no	-	proc
+type	/datum/action/cooldown/mob_cooldown/turtle_tree	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/turtle/turtle_ability.dm:5	live	datum_action_cooldown_mob_cooldown_turtle_tree	1	0
+proc	/datum/action/cooldown/mob_cooldown/turtle_tree	Activate	code/modules/mob/living/basic/turtle/turtle_ability.dm:22	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/turtle_tree	warp_extinguish	code/modules/mob/living/basic/turtle/turtle_ability.dm:35		yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/turtle_tree	remove_warp	code/modules/mob/living/basic/turtle/turtle_ability.dm:41		yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/turtle_tree	tree_effect	code/modules/mob/living/basic/turtle/turtle_ability.dm:48		yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/turtle_tree	pre_effect_apply	code/modules/mob/living/basic/turtle/turtle_ability.dm:53		yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/turtle_tree/healer	/datum/action/cooldown/mob_cooldown/turtle_tree	code/modules/mob/living/basic/turtle/turtle_ability.dm:62	live	datum_action_cooldown_mob_cooldown_turtle_tree_healer	1	0
+proc	/datum/action/cooldown/mob_cooldown/turtle_tree/healer	tree_effect	code/modules/mob/living/basic/turtle/turtle_ability.dm:66		yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/turtle_tree/killer	/datum/action/cooldown/mob_cooldown/turtle_tree	code/modules/mob/living/basic/turtle/turtle_ability.dm:77	live	datum_action_cooldown_mob_cooldown_turtle_tree_killer	1	0
+proc	/datum/action/cooldown/mob_cooldown/turtle_tree/killer	tree_effect	code/modules/mob/living/basic/turtle/turtle_ability.dm:88		yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/turtle_tree/mutator	/datum/action/cooldown/mob_cooldown/turtle_tree	code/modules/mob/living/basic/turtle/turtle_ability.dm:110	live	datum_action_cooldown_mob_cooldown_turtle_tree_mutator	1	0
+proc	/datum/action/cooldown/mob_cooldown/turtle_tree/mutator	tree_effect	code/modules/mob/living/basic/turtle/turtle_ability.dm:114		yes	full	proc
 type	/datum/action/cooldown/spell	/datum/action/cooldown	code/modules/spells/spell.dm:44	live	datum_action_cooldown_spell	1	0
 proc	/datum/action/cooldown/spell	Grant	code/modules/spells/spell.dm:89	grant_to	yes	full	proc
 proc	/datum/action/cooldown/spell	Remove	code/modules/spells/spell.dm:113	remove_from	yes	full	proc
@@ -55751,22 +55751,22 @@ type	/mob/living/basic/stoat/kit	/mob/living/basic/stoat	code/modules/mob/living
 proc	/mob/living/basic/stoat/kit	Initialize	code/modules/mob/living/basic/stoats/stoat.dm:88	mapload	yes	full	proc
 type	/mob/living/basic/viscerator	/mob/living/basic	code/modules/mob/living/basic/trooper/syndicate.dm:217	live	mob_living_basic_viscerator	1	0
 proc	/mob/living/basic/viscerator	Initialize	code/modules/mob/living/basic/trooper/syndicate.dm:251	mapload	yes	full	proc
-type	/mob/living/basic/turtle	/mob/living/basic	code/modules/mob/living/basic/turtle/turtle.dm:9	inert	mob_living_basic_turtle	0	0
-proc	/mob/living/basic/turtle	Initialize	code/modules/mob/living/basic/turtle/turtle.dm:65	mapload	no	-	proc
-proc	/mob/living/basic/turtle	setDir	code/modules/mob/living/basic/turtle/turtle.dm:89	newdir	no	-	proc
-proc	/mob/living/basic/turtle	retrieve_destined_path	code/modules/mob/living/basic/turtle/turtle.dm:95		no	-	proc root
-proc	/mob/living/basic/turtle	process	code/modules/mob/living/basic/turtle/turtle.dm:106	seconds_per_tick	no	-	proc
-proc	/mob/living/basic/turtle	set_plant_growth	code/modules/mob/living/basic/turtle/turtle.dm:126	evolution_path,amount	no	-	proc root
-proc	/mob/living/basic/turtle	examine	code/modules/mob/living/basic/turtle/turtle.dm:131	user	no	-	proc
-proc	/mob/living/basic/turtle	evolve_turtle	code/modules/mob/living/basic/turtle/turtle.dm:154	evolution_path	no	-	proc root
-proc	/mob/living/basic/turtle	update_icon_state	code/modules/mob/living/basic/turtle/turtle.dm:181		no	-	proc
-proc	/mob/living/basic/turtle	update_overlays	code/modules/mob/living/basic/turtle/turtle.dm:187		no	-	proc
-proc	/mob/living/basic/turtle	update_resting	code/modules/mob/living/basic/turtle/turtle.dm:199		no	-	proc
-proc	/mob/living/basic/turtle	item_interaction	code/modules/mob/living/basic/turtle/turtle.dm:205	user,used_item,modifiers	no	-	proc
-proc	/mob/living/basic/turtle	pre_eat_food	code/modules/mob/living/basic/turtle/turtle.dm:235	source,potential_food	no	-	proc root
-proc	/mob/living/basic/turtle	post_eat	code/modules/mob/living/basic/turtle/turtle.dm:243	source,potential_food	no	-	proc root
-proc	/mob/living/basic/turtle	process_food	code/modules/mob/living/basic/turtle/turtle.dm:253	potential_food	no	-	proc root
-proc	/mob/living/basic/turtle	death	code/modules/mob/living/basic/turtle/turtle.dm:266	gibbed	no	-	proc
+type	/mob/living/basic/turtle	/mob/living/basic	code/modules/mob/living/basic/turtle/turtle.dm:9	live	mob_living_basic_turtle	1	0
+proc	/mob/living/basic/turtle	Initialize	code/modules/mob/living/basic/turtle/turtle.dm:65	mapload	yes	full	proc
+proc	/mob/living/basic/turtle	setDir	code/modules/mob/living/basic/turtle/turtle.dm:89	newdir	yes	full	proc
+proc	/mob/living/basic/turtle	retrieve_destined_path	code/modules/mob/living/basic/turtle/turtle.dm:95		yes	full	proc root
+proc	/mob/living/basic/turtle	process	code/modules/mob/living/basic/turtle/turtle.dm:106	seconds_per_tick	yes	full	proc
+proc	/mob/living/basic/turtle	set_plant_growth	code/modules/mob/living/basic/turtle/turtle.dm:126	evolution_path,amount	yes	full	proc root
+proc	/mob/living/basic/turtle	examine	code/modules/mob/living/basic/turtle/turtle.dm:131	user	yes	full	proc
+proc	/mob/living/basic/turtle	evolve_turtle	code/modules/mob/living/basic/turtle/turtle.dm:154	evolution_path	yes	full	proc root
+proc	/mob/living/basic/turtle	update_icon_state	code/modules/mob/living/basic/turtle/turtle.dm:181		yes	full	proc
+proc	/mob/living/basic/turtle	update_overlays	code/modules/mob/living/basic/turtle/turtle.dm:187		yes	full	proc
+proc	/mob/living/basic/turtle	update_resting	code/modules/mob/living/basic/turtle/turtle.dm:199		yes	full	proc
+proc	/mob/living/basic/turtle	item_interaction	code/modules/mob/living/basic/turtle/turtle.dm:205	user,used_item,modifiers	yes	full	proc
+proc	/mob/living/basic/turtle	pre_eat_food	code/modules/mob/living/basic/turtle/turtle.dm:235	source,potential_food	yes	full	proc root
+proc	/mob/living/basic/turtle	post_eat	code/modules/mob/living/basic/turtle/turtle.dm:243	source,potential_food	yes	full	proc root
+proc	/mob/living/basic/turtle	process_food	code/modules/mob/living/basic/turtle/turtle.dm:253	potential_food	yes	full	proc root
+proc	/mob/living/basic/turtle	death	code/modules/mob/living/basic/turtle/turtle.dm:266	gibbed	yes	full	proc
 type	/mob/living/basic/axolotl	/mob/living/basic	code/modules/mob/living/basic/vermin/axolotl.dm:2	live	mob_living_basic_axolotl	1	0
 proc	/mob/living/basic/axolotl	Initialize	code/modules/mob/living/basic/vermin/axolotl.dm:33	mapload	yes	full	proc
 type	/mob/living/basic/butterfly	/mob/living/basic	code/modules/mob/living/basic/vermin/butterfly.dm:2	live	mob_living_basic_butterfly	1	0
@@ -71805,8 +71805,8 @@ type	/obj/item/circuitboard/machine/bsa	/obj/item/circuitboard/machine	(implied 
 type	/obj/item/circuitboard/machine/bsa/back	/obj/item/circuitboard/machine/bsa	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:4	live	obj_item_circuitboard_machine_bsa_back	0	0
 type	/obj/item/circuitboard/machine/bsa/front	/obj/item/circuitboard/machine/bsa	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:13	live	obj_item_circuitboard_machine_bsa_front	0	0
 type	/obj/item/circuitboard/machine/bsa/middle	/obj/item/circuitboard/machine/bsa	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:22	live	obj_item_circuitboard_machine_bsa_middle	0	0
-type	/obj/item/circuitboard/machine/dna_vault	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:30	inert	obj_item_circuitboard_machine_dna_vault	0	0
-proc	/obj/item/circuitboard/machine/dna_vault	completion_requirements	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:39	install_frame,user	no	-	proc
+type	/obj/item/circuitboard/machine/dna_vault	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:30	live	obj_item_circuitboard_machine_dna_vault	1	0
+proc	/obj/item/circuitboard/machine/dna_vault	completion_requirements	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:39	install_frame,user	yes	full	proc
 type	/obj/item/circuitboard/machine/announcement_system	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:54	live	obj_item_circuitboard_machine_announcement_system	0	0
 type	/obj/item/circuitboard/machine/suit_storage_unit	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:62	live	obj_item_circuitboard_machine_suit_storage_unit	0	0
 type	/obj/item/circuitboard/machine/mass_driver	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:72	live	obj_item_circuitboard_machine_mass_driver	0	0
@@ -71963,10 +71963,10 @@ type	/obj/item/circuitboard/machine/griddle	/obj/item/circuitboard/machine	code/
 type	/obj/item/circuitboard/machine/oven	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1265	live	obj_item_circuitboard_machine_oven	0	0
 type	/obj/item/circuitboard/machine/stove	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1272	live	obj_item_circuitboard_machine_stove	0	0
 type	/obj/item/circuitboard/machine/range	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1279	live	obj_item_circuitboard_machine_range	0	0
-type	/obj/item/circuitboard/machine/dish_drive	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1286	inert	obj_item_circuitboard_machine_dish_drive	0	0
-proc	/obj/item/circuitboard/machine/dish_drive	examine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1297	user	no	-	proc
-proc	/obj/item/circuitboard/machine/dish_drive	attack_self	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1302	user	no	-	proc
-proc	/obj/item/circuitboard/machine/dish_drive	click_alt	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1306	user	no	-	proc
+type	/obj/item/circuitboard/machine/dish_drive	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1286	live	obj_item_circuitboard_machine_dish_drive	1	0
+proc	/obj/item/circuitboard/machine/dish_drive	examine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1297	user	yes	full	proc
+proc	/obj/item/circuitboard/machine/dish_drive	attack_self	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1302	user	yes	full	proc
+proc	/obj/item/circuitboard/machine/dish_drive	click_alt	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1306	user	yes	full	proc
 type	/obj/item/circuitboard/machine/gibber	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1312	live	obj_item_circuitboard_machine_gibber	0	0
 type	/obj/item/circuitboard/machine/hydroponics	/obj/item/circuitboard/machine	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1321	live	obj_item_circuitboard_machine_hydroponics	1	0
 proc	/obj/item/circuitboard/machine/hydroponics	changeindicators	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1330	user,I	yes	full	proc root
@@ -87149,19 +87149,19 @@ type	/obj/machinery/digital_clock/directional/north	/obj/machinery/digital_clock
 type	/obj/machinery/digital_clock/directional/south	/obj/machinery/digital_clock/directional	code/game/machinery/digital_clock.dm:155	live	obj_machinery_digital_clock_directional_south	0	1
 type	/obj/machinery/digital_clock/directional/east	/obj/machinery/digital_clock/directional	code/game/machinery/digital_clock.dm:155	live	obj_machinery_digital_clock_directional_east	0	1
 type	/obj/machinery/digital_clock/directional/west	/obj/machinery/digital_clock/directional	code/game/machinery/digital_clock.dm:155	live	obj_machinery_digital_clock_directional_west	0	0
-type	/obj/machinery/dish_drive	/obj/machinery	code/game/machinery/dish_drive.dm:2	inert	obj_machinery_dish_drive	0	0
-proc	/obj/machinery/dish_drive	examine	code/game/machinery/dish_drive.dm:43	user	no	-	proc
-proc	/obj/machinery/dish_drive	attack_hand	code/game/machinery/dish_drive.dm:66	user,modifiers	no	-	proc
-proc	/obj/machinery/dish_drive	wrench_act	code/game/machinery/dish_drive.dm:78	user,tool	no	-	proc
-proc	/obj/machinery/dish_drive	screwdriver_act	code/game/machinery/dish_drive.dm:83	user,tool	no	-	proc
-proc	/obj/machinery/dish_drive	crowbar_act	code/game/machinery/dish_drive.dm:86	user,tool	no	-	proc
-proc	/obj/machinery/dish_drive	item_interaction	code/game/machinery/dish_drive.dm:89	user,tool,modifiers	no	-	proc
-proc	/obj/machinery/dish_drive	update_icon_state	code/game/machinery/dish_drive.dm:101		no	-	proc
-proc	/obj/machinery/dish_drive	RefreshParts	code/game/machinery/dish_drive.dm:105		no	-	proc
-proc	/obj/machinery/dish_drive	process	code/game/machinery/dish_drive.dm:125		no	-	proc
-proc	/obj/machinery/dish_drive	attack_ai	code/game/machinery/dish_drive.dm:141	user	no	-	proc
-proc	/obj/machinery/dish_drive	click_alt	code/game/machinery/dish_drive.dm:147	user	no	-	proc
-proc	/obj/machinery/dish_drive	do_the_dishes	code/game/machinery/dish_drive.dm:151	manual	no	-	proc root
+type	/obj/machinery/dish_drive	/obj/machinery	code/game/machinery/dish_drive.dm:2	live	obj_machinery_dish_drive	1	0
+proc	/obj/machinery/dish_drive	examine	code/game/machinery/dish_drive.dm:43	user	yes	full	proc
+proc	/obj/machinery/dish_drive	attack_hand	code/game/machinery/dish_drive.dm:66	user,modifiers	yes	full	proc
+proc	/obj/machinery/dish_drive	wrench_act	code/game/machinery/dish_drive.dm:78	user,tool	yes	full	proc
+proc	/obj/machinery/dish_drive	screwdriver_act	code/game/machinery/dish_drive.dm:83	user,tool	yes	full	proc
+proc	/obj/machinery/dish_drive	crowbar_act	code/game/machinery/dish_drive.dm:86	user,tool	yes	full	proc
+proc	/obj/machinery/dish_drive	item_interaction	code/game/machinery/dish_drive.dm:89	user,tool,modifiers	yes	full	proc
+proc	/obj/machinery/dish_drive	update_icon_state	code/game/machinery/dish_drive.dm:101		yes	full	proc
+proc	/obj/machinery/dish_drive	RefreshParts	code/game/machinery/dish_drive.dm:105		yes	full	proc
+proc	/obj/machinery/dish_drive	process	code/game/machinery/dish_drive.dm:125		yes	full	proc
+proc	/obj/machinery/dish_drive	attack_ai	code/game/machinery/dish_drive.dm:141	user	yes	full	proc
+proc	/obj/machinery/dish_drive	click_alt	code/game/machinery/dish_drive.dm:147	user	yes	full	proc
+proc	/obj/machinery/dish_drive	do_the_dishes	code/game/machinery/dish_drive.dm:151	manual	yes	full	proc root
 type	/obj/machinery/dna_scannernew	/obj/machinery	code/game/machinery/dna_scanner.dm:2	live	obj_machinery_dna_scannernew	1	1
 proc	/obj/machinery/dna_scannernew	RefreshParts	code/game/machinery/dna_scanner.dm:21		yes	full	proc
 proc	/obj/machinery/dna_scannernew	examine	code/game/machinery/dna_scanner.dm:33	user	yes	full	proc
@@ -87959,17 +87959,17 @@ proc	/obj/machinery/scanner_gate/luxury_shuttle	auto_scan	code/modules/shuttle/m
 proc	/obj/machinery/scanner_gate/luxury_shuttle	item_interaction	code/modules/shuttle/misc/special.dm:252	user,tool,modifiers	yes	full	proc
 proc	/obj/machinery/scanner_gate/luxury_shuttle	emag_act	code/modules/shuttle/misc/special.dm:255	user,emag_card	yes	full	proc
 proc	/obj/machinery/scanner_gate/luxury_shuttle	Bumped	code/modules/shuttle/misc/special.dm:259	AM	yes	full	proc
-type	/obj/machinery/sheetifier	/obj/machinery	code/game/machinery/sheetifier.dm:2	inert	obj_machinery_sheetifier	0	0
-proc	/obj/machinery/sheetifier	Initialize	code/game/machinery/sheetifier.dm:12	mapload	no	-	proc
-proc	/obj/machinery/sheetifier	Destroy	code/game/machinery/sheetifier.dm:26		no	-	proc
-proc	/obj/machinery/sheetifier	update_overlays	code/game/machinery/sheetifier.dm:30		no	-	proc
-proc	/obj/machinery/sheetifier	update_icon_state	code/game/machinery/sheetifier.dm:37		no	-	proc
-proc	/obj/machinery/sheetifier	CanInsertMaterials	code/game/machinery/sheetifier.dm:41	container,held_item,user	no	-	proc root
-proc	/obj/machinery/sheetifier	AfterInsertMaterials	code/game/machinery/sheetifier.dm:46	container,item_inserted,id_inserted,mats_consumed,amount_inserted,context	no	-	proc root
-proc	/obj/machinery/sheetifier	finish_processing	code/game/machinery/sheetifier.dm:55		no	-	proc root
-proc	/obj/machinery/sheetifier	wrench_act	code/game/machinery/sheetifier.dm:61	user,tool	no	-	proc
-proc	/obj/machinery/sheetifier	screwdriver_act	code/game/machinery/sheetifier.dm:66	user,tool	no	-	proc
-proc	/obj/machinery/sheetifier	crowbar_act	code/game/machinery/sheetifier.dm:69	user,tool	no	-	proc
+type	/obj/machinery/sheetifier	/obj/machinery	code/game/machinery/sheetifier.dm:2	live	obj_machinery_sheetifier	1	0
+proc	/obj/machinery/sheetifier	Initialize	code/game/machinery/sheetifier.dm:12	mapload	yes	full	proc
+proc	/obj/machinery/sheetifier	Destroy	code/game/machinery/sheetifier.dm:26		yes	full	proc
+proc	/obj/machinery/sheetifier	update_overlays	code/game/machinery/sheetifier.dm:30		yes	full	proc
+proc	/obj/machinery/sheetifier	update_icon_state	code/game/machinery/sheetifier.dm:37		yes	full	proc
+proc	/obj/machinery/sheetifier	CanInsertMaterials	code/game/machinery/sheetifier.dm:41	container,held_item,user	yes	full	proc root
+proc	/obj/machinery/sheetifier	AfterInsertMaterials	code/game/machinery/sheetifier.dm:46	container,item_inserted,id_inserted,mats_consumed,amount_inserted,context	yes	full	proc root
+proc	/obj/machinery/sheetifier	finish_processing	code/game/machinery/sheetifier.dm:55		yes	full	proc root
+proc	/obj/machinery/sheetifier	wrench_act	code/game/machinery/sheetifier.dm:61	user,tool	yes	full	proc
+proc	/obj/machinery/sheetifier	screwdriver_act	code/game/machinery/sheetifier.dm:66	user,tool	yes	full	proc
+proc	/obj/machinery/sheetifier	crowbar_act	code/game/machinery/sheetifier.dm:69	user,tool	yes	full	proc
 type	/obj/machinery/shieldgen	/obj/machinery	code/game/machinery/shieldgen.dm:142	live	obj_machinery_shieldgen	1	1
 proc	/obj/machinery/shieldgen	Initialize	code/game/machinery/shieldgen.dm:157	mapload	yes	full	proc
 proc	/obj/machinery/shieldgen	Destroy	code/game/machinery/shieldgen.dm:163		yes	full	proc
@@ -91751,30 +91751,30 @@ proc	/obj/machinery/portable_atmospherics/scrubber	ui_data	code/modules/atmosphe
 proc	/obj/machinery/portable_atmospherics/scrubber	replace_tank	code/modules/atmospherics/machinery/portable/scrubber.dm:158	user,close_valve	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/scrubber	ui_act	code/modules/atmospherics/machinery/portable/scrubber.dm:169	action,params,ui,state	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/scrubber	unregister_holding	code/modules/atmospherics/machinery/portable/scrubber.dm:197		yes	full	proc
-type	/obj/machinery/portable_atmospherics/scrubber/bluespace	/obj/machinery/portable_atmospherics/scrubber	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:3	inert	obj_machinery_portable_atmospherics_scrubber_bluespace	0	0
-proc	/obj/machinery/portable_atmospherics/scrubber/bluespace	Destroy	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:9		no	-	proc
-proc	/obj/machinery/portable_atmospherics/scrubber/bluespace	multitool_act	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:14	user,M	no	-	proc
-proc	/obj/machinery/portable_atmospherics/scrubber/bluespace	set_teleport_target	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:25	new_target	no	-	proc root
-proc	/obj/machinery/portable_atmospherics/scrubber/bluespace	clear_teleport_target	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:37	source	no	-	proc root
-proc	/obj/machinery/portable_atmospherics/scrubber/bluespace	transfer_gas	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:42	receiver_air	no	-	proc root
+type	/obj/machinery/portable_atmospherics/scrubber/bluespace	/obj/machinery/portable_atmospherics/scrubber	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:3	live	obj_machinery_portable_atmospherics_scrubber_bluespace	1	0
+proc	/obj/machinery/portable_atmospherics/scrubber/bluespace	Destroy	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:9		yes	full	proc
+proc	/obj/machinery/portable_atmospherics/scrubber/bluespace	multitool_act	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:14	user,M	yes	full	proc
+proc	/obj/machinery/portable_atmospherics/scrubber/bluespace	set_teleport_target	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:25	new_target	yes	full	proc root
+proc	/obj/machinery/portable_atmospherics/scrubber/bluespace	clear_teleport_target	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:37	source	yes	full	proc root
+proc	/obj/machinery/portable_atmospherics/scrubber/bluespace	transfer_gas	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:42	receiver_air	yes	full	proc root
 type	/obj/machinery/portable_atmospherics/scrubber/huge	/obj/machinery/portable_atmospherics/scrubber	code/modules/atmospherics/machinery/portable/scrubber.dm:202	live	obj_machinery_portable_atmospherics_scrubber_huge	1	0
 proc	/obj/machinery/portable_atmospherics/scrubber/huge	update_icon_state	code/modules/atmospherics/machinery/portable/scrubber.dm:220		yes	full	proc
 proc	/obj/machinery/portable_atmospherics/scrubber/huge	process_atmos	code/modules/atmospherics/machinery/portable/scrubber.dm:224		yes	full	proc
 proc	/obj/machinery/portable_atmospherics/scrubber/huge	wrench_act	code/modules/atmospherics/machinery/portable/scrubber.dm:242	user,tool	yes	full	proc
 type	/obj/machinery/portable_atmospherics/scrubber/huge/movable	/obj/machinery/portable_atmospherics/scrubber/huge	code/modules/atmospherics/machinery/portable/scrubber.dm:215	live	obj_machinery_portable_atmospherics_scrubber_huge_movable	0	0
 type	/obj/machinery/portable_atmospherics/scrubber/huge/movable/cargo	/obj/machinery/portable_atmospherics/scrubber/huge/movable	code/modules/atmospherics/machinery/portable/scrubber.dm:218	live	obj_machinery_portable_atmospherics_scrubber_huge_movable_cargo	0	0
-type	/obj/machinery/portable_atmospherics/gas_receiver	/obj/machinery/portable_atmospherics	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:74	inert	obj_machinery_portable_atmospherics_gas_receiver	0	0
-proc	/obj/machinery/portable_atmospherics/gas_receiver	Destroy	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:88		no	-	proc
-proc	/obj/machinery/portable_atmospherics/gas_receiver	on_deconstruction	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:92	disassembled	no	-	proc
-proc	/obj/machinery/portable_atmospherics/gas_receiver	update_icon_state	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:97		no	-	proc
-proc	/obj/machinery/portable_atmospherics/gas_receiver	update_overlays	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:102		no	-	proc
-proc	/obj/machinery/portable_atmospherics/gas_receiver	multitool_act	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:109	user,M	no	-	proc
-proc	/obj/machinery/portable_atmospherics/gas_receiver	click_alt	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:114	user	no	-	proc
-proc	/obj/machinery/portable_atmospherics/gas_receiver	process	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:126	seconds_per_tick	no	-	proc
-proc	/obj/machinery/portable_atmospherics/gas_receiver	register_sender	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:138	sender	no	-	proc root
-proc	/obj/machinery/portable_atmospherics/gas_receiver	unregister_sender	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:145	source	no	-	proc root
-proc	/obj/machinery/portable_atmospherics/gas_receiver	lose_senders	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:151		no	-	proc root
-proc	/obj/machinery/portable_atmospherics/gas_receiver	wirecutter_act	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:157	user,I	no	-	proc
+type	/obj/machinery/portable_atmospherics/gas_receiver	/obj/machinery/portable_atmospherics	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:74	live	obj_machinery_portable_atmospherics_gas_receiver	1	0
+proc	/obj/machinery/portable_atmospherics/gas_receiver	Destroy	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:88		yes	full	proc
+proc	/obj/machinery/portable_atmospherics/gas_receiver	on_deconstruction	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:92	disassembled	yes	full	proc
+proc	/obj/machinery/portable_atmospherics/gas_receiver	update_icon_state	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:97		yes	full	proc
+proc	/obj/machinery/portable_atmospherics/gas_receiver	update_overlays	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:102		yes	full	proc
+proc	/obj/machinery/portable_atmospherics/gas_receiver	multitool_act	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:109	user,M	yes	full	proc
+proc	/obj/machinery/portable_atmospherics/gas_receiver	click_alt	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:114	user	yes	full	proc
+proc	/obj/machinery/portable_atmospherics/gas_receiver	process	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:126	seconds_per_tick	yes	full	proc
+proc	/obj/machinery/portable_atmospherics/gas_receiver	register_sender	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:138	sender	yes	full	proc root
+proc	/obj/machinery/portable_atmospherics/gas_receiver	unregister_sender	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:145	source	yes	full	proc root
+proc	/obj/machinery/portable_atmospherics/gas_receiver	lose_senders	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:151		yes	full	proc root
+proc	/obj/machinery/portable_atmospherics/gas_receiver	wirecutter_act	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:157	user,I	yes	full	proc
 type	/obj/machinery/portable_atmospherics/canister	/obj/machinery/portable_atmospherics	code/modules/atmospherics/machinery/portable/canister.dm:7	live	obj_machinery_portable_atmospherics_canister	1	1
 proc	/obj/machinery/portable_atmospherics/canister	get_save_vars	code/modules/atmospherics/machinery/portable/canister.dm:53		stub	deferred	proc
 proc	/obj/machinery/portable_atmospherics/canister	Initialize	code/modules/atmospherics/machinery/portable/canister.dm:59	mapload	yes	full	proc

@@ -122,7 +122,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | B29 | The escape shuttle's hyperspace events and their ghost roles (done) | 1 d | B28, B31, B34 |
 | B30 | The round end: the song, the logout report, the suicide roles (done) | 0.5 d | B31, B32, B34 |
 | B31 | The departments' tools: gun crafting, the reflex hammer, the paramedic's crowbar, the held bee, the jobs' outfits (done) | 1 d | B28, B29, B30 |
-| B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle | 1.5 d | B30, B34 |
+| B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle (done) | 1.5 d | B30, B34 |
 | B33 | tg's job configuration (`jobconfig.toml`) | 0.5 d | B31, B32, B34 |
 | B34 | The ghost roles left: the unused roles and the corpses | 0.5 d | B29, B30, B32, B33 |
 | B35-B38 | The department shifts (only if Q1 says so) | 1-1.5 d each | each other |
@@ -261,3 +261,17 @@ declared next to its sender. tg kept: deleting the held mob qdels its holder twi
 a learned recipe, so the gameplay slapcraft is the smoothbore disabler (a pipe onto the stock). No deviations. Tests:
 `DepartmentToolsTests` (core, 10, seeds 19300-19305, 19310-19313) and `DepartmentToolsGameplayTests` (server, 2, seeds 19306-19307:
 a doctor taps a seated patient's knee; an officer slapcrafts a smoothbore disabler). Not-translated section 377 is closed.
+
+**B32 (done).** `game/machinery/dish_drive.dm` (with its board's switches, `machine_circuitboards.dm:1297-1310`),
+`game/machinery/sheetifier.dm`, `atmospherics/machinery/portable/bluespace_scrubber.dm` (the scrubber and the gas receiver, linked
+with a multitool) and the DNA vault's board (`machine_circuitboards.dm:39`) are live, with their states, overlays, flicks and
+sounds; and `basic/turtle/` whole: the turtle grows the tree of the nutrient it drank most (a plant healer, a pest killer or a
+plant mutator), each tree's ability pulses six times over the trays (and the pest killer's over the rats and roaches) within five
+tiles, and its compiled behaviour tree runs (headbutts, sniffs the trays, eats seeds and spits out their fruit, uses its tree).
+Cargo's turtle crate, the jungle biome's spawner and the fishing source now make a live turtle. tg's sheetifier presses meat and
+hauntium (meat and photos) into sheets, not plastic as the plan said. tg kept: a non-nutrient reagent grows the tree on a null path,
+and the warp field stays in the turtle's `vis_contents` at alpha 0 after each use. No deviations. Tests: `DepartmentMachineTests`
+(core, 5, seeds 19320-19324), `TurtleTests` (core, 6, seeds 19330-19335) and `DepartmentMachinesGameplayTests` (server, 2, seeds
+19336-19337: an atmospheric technician links a scrubber to a receiver with his multitool and the plasma moves; a cook's dish
+drive beams the plates off the table, sends the shard into the disposal bin and hands a plate back). Not-translated section 378
+is closed.

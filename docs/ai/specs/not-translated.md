@@ -5155,3 +5155,14 @@ the lost crew, the labour stacker, department orders, the turbine and the vendor
 them is translated and live.
 Closed: nothing is left. The pipegun stays tg's learned recipe (`CRAFT_MUST_BE_LEARNED`): a receiver slapped onto a stock crafts
 it only for a player who learned it.
+## 378. The departments' machines (round-departments.md B32)
+The package translated `game/machinery/dish_drive.dm` whole with its board's `examine`, `attack_self` and `click_alt`
+(`machine_circuitboards.dm:1297-1310`), `game/machinery/sheetifier.dm`, `atmospherics/machinery/portable/bluespace_scrubber.dm`
+whole (the bluespace scrubber and the gas receiver), the DNA vault's board (`machine_circuitboards.dm:39`) and `basic/turtle/`
+whole (the turtle, its three tree abilities and their waves; its behaviour tree was already compiled and every node of it live).
+Cargo's turtle crate (`livestock.dm:275`), the jungle biome's mob spawner (`biome_mobs.dm:104`) and the fishing source of
+`structures.dm:94` name the turtle and now make a live one.
+Closed: nothing is left. tg kept: a reagent that is no plant nutrient grows the turtle's tree on a null path (`turtle.dm:117`,
+`path_requirements[type]` is null), and a turtle whose null path outgrows the three real ones would fail to evolve at 250
+(`evolution_gains[null]`); the tree's warp field (`turtle_ability.dm:23`) is left in the turtle's `vis_contents` at alpha 0 after
+each use, as tg leaves it.
