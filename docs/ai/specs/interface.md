@@ -65,7 +65,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | **done**, section 7 |
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | resumed (D446, after the emissives, logs and database) |
-| B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | resumed (D446, after the emissives, logs and database) |
+| B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | **done**, section 7 |
 | B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | resumed (D446, after the emissives, logs and database) |
 | B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | resumed (D446, after the emissives, logs and database) |
 | B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | resumed (D446, after the emissives, logs and database) |
@@ -347,7 +347,7 @@ section 359+n; each package's section repeats them.
 - **Owners.** The ninja's `ninjadrain_act` in the same rows (`energy.dm:574`, the mop) is the ninja's (group 4); the
   stealing objectives (`objective_items.dm:255`, the stamps and documents) are the traitor's, ported: done here.
 - **Tests.** Core: each edit's side effect; a sweep that every hooked type's dropdown builds.
-- **Numbers.** DV1375-DV1379, seeds 19300-19319, not-translated section 375.
+- **Numbers.** DV1500-DV1509, seeds 20000-20049, not-translated section 410 (none needed).
 
 ### B17. View Variables' windows
 
@@ -736,6 +736,18 @@ a disconnect. The server ships tg's `config/interviews.txt` questionnaire; its m
 CentCom ban database stays out (no outside HTTP). The bunker's refusal with the interviews off (`set_client_age_from_db`) stays
 section 290's row. Tests: `InterviewGameplayTests` (19268-19270), `InterviewWindowsTests`, `TgConfigTests`. Deviations DV1366,
 DV1367. B14 is done.
+
+**B16: View Variables' hooks on types.** Most of the hooks had come with the admin campaign's View Variables (AD2b: the
+energy and ballistic guns, the anomalies, the carbon's bodypart edit, the cleanbot, the label, the lipstick, the DNA injector, the
+law rack, the pAI card, the song, the language, the dreams sect, the dynamic rulesets and the admin tgui state, and the
+`COMSIG_GLOB_VAR_EDIT` that the awakened plushie listens for); their rows and stale comments are closed. Ported now: Nar'Sie's
+dropdown entry Begin Nar'Sie Roundender (`narsie.dm:128`), the space vine controller's Delete Vines (`vine_controller.dm:49`, `:54`)
+and the deadchat control component's removal through the shared Start/Stop Deadchat Plays option (`deadchat_control.dm:176`, `:184`:
+the component answers `COMSIG_VV_TOPIC` with `COMPONENT_VV_HANDLED`, so the movable's own Allow prompt does not run). Four
+live-partial rows go (regenerated). Left to their owners: the energy gun's and the mop's `ninjadrain_act` (the ninja, group 4), the
+notice board's and photocopier's map export (B18). Tests: `ViewVariablesTypeHookTests` (20000-20004: every hooked type's dropdown
+builds, each edit's side effect, the plushie's complaint, Delete Vines, the deadchat removal) and the server's
+`ViewVariablesDropdownGameplayTests` (20010). No deviations. B16 is done.
 
 ## Progress
 

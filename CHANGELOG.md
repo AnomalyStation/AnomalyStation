@@ -51,6 +51,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Loadout: the Character Setup's Loadout page picks hats, glasses, pocket items and more to wear over your job's clothes; also height and PDA prefs.
 - Personalities: pick up to your limit on the Character Setup's Personality page; they change how your character's mood reacts in the round.
 - Away missions: the gateway reaches the eight away missions (the museum, the beach, the academy and more), loaded by an admin or at round start.
+- Admins' View Variables can delete a space vine cluster, start Nar'Sie's roundender and take Deadchat Plays off a thing again.
 
 ### Fixed
 

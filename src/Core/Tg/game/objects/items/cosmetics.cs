@@ -54,7 +54,6 @@ public partial class obj_item_lipstick : obj_item
         return dot;
     }
 
-    // tg: :26-29  vv_edit_var (an admin's var edit of open updates the icon): a live-partial row (the variable editor, M10+)
     // tg: code/game/objects/items/cosmetics.dm:31
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {

@@ -18379,8 +18379,8 @@ proc	/datum/component/deadchat_control	vv_edit_var	code/datums/components/deadch
 proc	/datum/component/deadchat_control	orbit_begin	code/datums/components/deadchat_control.dm:141	source,orbiter	yes	full	proc root
 proc	/datum/component/deadchat_control	orbit_stop	code/datums/components/deadchat_control.dm:149	source,orbiter	yes	full	proc root
 proc	/datum/component/deadchat_control	waive_automute	code/datums/components/deadchat_control.dm:168	speaker,client,message,mute_type	yes	full	proc root
-proc	/datum/component/deadchat_control	handle_vv_topic	code/datums/components/deadchat_control.dm:176	source,user,href_list	stub	deferred	proc root
-proc	/datum/component/deadchat_control	async_handle_vv_topic	code/datums/components/deadchat_control.dm:184	user,href_list	stub	deferred	proc root
+proc	/datum/component/deadchat_control	handle_vv_topic	code/datums/components/deadchat_control.dm:176	source,user,href_list	yes	full	proc root
+proc	/datum/component/deadchat_control	async_handle_vv_topic	code/datums/components/deadchat_control.dm:184	user,href_list	yes	full	proc root
 proc	/datum/component/deadchat_control	on_examine	code/datums/components/deadchat_control.dm:197	A,user,examine_list	yes	full	proc root
 proc	/datum/component/deadchat_control	end_cooldown	code/datums/components/deadchat_control.dm:220	ghost_ckey	yes	full	proc root
 type	/datum/component/deadchat_control/cardinal_movement	/datum/component/deadchat_control	code/datums/components/deadchat_control.dm:233	live	datum_component_deadchat_control_cardinal_movement	1	0
@@ -40453,8 +40453,8 @@ type	/datum/shuttle_loan_situation/mail_strike	/datum/shuttle_loan_situation	cod
 proc	/datum/shuttle_loan_situation/mail_strike	spawn_items	code/modules/events/shuttle_loan/shuttle_loan_datum.dm:237	spawn_list,empty_shuttle_turfs,blocked_shutte_turfs	yes	full	proc
 type	/datum/spacevine_controller	/datum	code/modules/events/space_vines/vine_controller.dm:15	live	datum_spacevine_controller	1	0
 proc	/datum/spacevine_controller	New	code/modules/events/space_vines/vine_controller.dm:31	location,muts,potency,production,event	yes	full	proc
-proc	/datum/spacevine_controller	vv_get_dropdown	code/modules/events/space_vines/vine_controller.dm:49		stub	deferred	proc
-proc	/datum/spacevine_controller	vv_do_topic	code/modules/events/space_vines/vine_controller.dm:54	href_list	stub	deferred	proc
+proc	/datum/spacevine_controller	vv_get_dropdown	code/modules/events/space_vines/vine_controller.dm:49		yes	full	proc
+proc	/datum/spacevine_controller	vv_do_topic	code/modules/events/space_vines/vine_controller.dm:54	href_list	yes	full	proc
 proc	/datum/spacevine_controller	DeleteVines	code/modules/events/space_vines/vine_controller.dm:64		yes	full	proc root
 proc	/datum/spacevine_controller	Destroy	code/modules/events/space_vines/vine_controller.dm:67		yes	full	proc
 proc	/datum/spacevine_controller	spawn_spacevine_piece	code/modules/events/space_vines/vine_controller.dm:74	location,parent,muts	yes	full	proc root

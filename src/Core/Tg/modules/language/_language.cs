@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but vv_edit_var (view variables, admin tooling, M10+): the vars, display_icon_type (M9 slice A: speech), the random names
+// The whole file: the vars, display_icon_type (M9 slice A: speech), the random names
 // (default_name, get_random_name, get_random_unique_name; M2 F1: a human's random name, gaps L2: the syllable names) and the scrambling with
 // its word and sentence caches (C5: a monkey's speech).
 

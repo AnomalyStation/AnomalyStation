@@ -9,9 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the immovable rod's subtype (the rod stays inert) and the admins' removal from the variable editor's dropdown
-// (the view variables panel, not ported: handle_vv_topic and async_handle_vv_topic are live-partial.txt rows, so the component is
-// live since gaps E1a, with the ghosts' alert of notify_ghosts). The var blocks are generated.
+// The whole file but the immovable rod's subtype (the rod stays inert). The var blocks are generated.
 
 /**
  * Deadchat Plays Things - The Componenting
@@ -34,6 +32,7 @@ public partial class datum_component_deadchat_control : datum_component
             return COMPONENT_INCOMPATIBLE;
         RegisterSignal(parent, COMSIG_ATOM_ORBIT_BEGIN, nameof(orbit_begin));
         RegisterSignal(parent, COMSIG_ATOM_ORBIT_STOP, nameof(orbit_stop));
+        RegisterSignal(parent, COMSIG_VV_TOPIC, nameof(handle_vv_topic));
         RegisterSignal(parent, COMSIG_ATOM_EXAMINE, nameof(on_examine));
         deadchat_mode = _deadchat_mode;
         inputs = _inputs;
@@ -224,6 +223,35 @@ public partial class datum_component_deadchat_control : datum_component
         if (Dm.eq(mute_type, MUTE_DEADCHAT) && Dm.truthy(inputs[LOWER_TEXT(message)]))
             return WAIVE_AUTOMUTE_CHECK;
         return NONE;
+    }
+
+    /// Allows for this component to be removed via a dedicated VV dropdown entry.
+    // tg: code/datums/components/deadchat_control.dm:176
+    [SignalHandler]
+    public virtual object handle_vv_topic(datum source = null, mob user = null, DmList href_list = null)
+    {
+        if (!Dm.truthy(href_list[VV_HK_DEADCHAT_PLAYS]) || !Dm.truthy(check_rights(R_FUN)))
+            return null;
+        Waiting.Detach(async_handle_vv_topic(user, href_list)); // INVOKE_ASYNC
+        return COMPONENT_VV_HANDLED;
+    }
+
+    /// Async proc handling the alert input and associated logic for an admin removing this component via the VV dropdown.
+    // tg: code/datums/components/deadchat_control.dm:184
+    public virtual async DmTask async_handle_vv_topic(mob user = null, DmList href_list = null)
+    {
+        if (Dm.eq(await tgui_alert(user, Dm.text("Remove deadchat control from []?", parent), Dm.text("Deadchat Plays []", parent), Dm.list("Remove", "Cancel")), "Remove"))
+        {
+            // Quick sanity check as this is an async call.
+            if (QDELETED(this))
+                return;
+
+            to_chat(user, span_notice(Dm.text("Deadchat can no longer control [].", parent)));
+            log_admin(Dm.text("[] has removed deadchat control from []", key_name(user), parent));
+            message_admins(span_notice(Dm.text("[] has removed deadchat control from []", key_name(user), parent)));
+
+            qdel(this);
+        }
     }
 
     /// Informs any examiners to the inputs available as part of deadchat control, as well as the current operating mode and cooldowns.

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI1, D326) but vv_edit_var (the admin variable editor), a live-partial row.
+// The whole file (silicons SI1, D326).
 
 // tg: code/game/machinery/ai_core/law.dm:1-6  the file-local #defines (#undef at :1068-1073)
 // tg: code/game/machinery/ai_core/law.dm:21

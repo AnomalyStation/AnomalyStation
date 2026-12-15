@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate G3c, D316: the awakened plushie). The admins' variable edits that send COMSIG_GLOB_VAR_EDIT are not
-// ported, so it says nothing yet. The var block is generated (D111).
+// The whole file (syndicate G3c, D316: the awakened plushie): it speaks up whenever an admin's View Variables edit sends
+// COMSIG_GLOB_VAR_EDIT (modify_variables.dm:386). The var block is generated (D111).
 
 // This is just a bit of fun while making an example for global signal
 // tg: code/datums/components/edit_complainer.dm:2

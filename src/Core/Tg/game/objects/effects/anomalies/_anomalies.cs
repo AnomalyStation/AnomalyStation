@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The M7 supermatter slice, part 2 (D167): the anomaly base, the anomalies an overpowered supermatter makes, with their cores
 // (the signaler a cored anomaly carries on a random free frequency and code, the analyzer's readout, the core a neutralized
-// anomaly drops or the inert core past SSresearch's cap). Left out: the admins' variable editor (M10). The var block is generated
+// anomaly drops or the inert core past SSresearch's cap), and the admins' variable editor's hook. The var block is generated
 // (D111).
 //
 // GAP(types): tg's `var/obj/item/assembly/signaler/anomaly/anomaly_core` (:13) is generated as a Type (rules 3.2 V3: its default

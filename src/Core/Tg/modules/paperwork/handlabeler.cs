@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the label's vv_edit_var (admin variable editing: a live-partial row), gaps S3 (D298); the cyborg's labeler is a cyborg module since silicons SI2. The var blocks
+// The whole file, gaps S3 (D298); the cyborg's labeler is a cyborg module since silicons SI2. The var blocks
 // are generated.
 
 /// A mini-tool used to apply label items onto something to modify its name.

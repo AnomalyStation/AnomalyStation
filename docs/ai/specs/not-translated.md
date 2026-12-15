@@ -358,7 +358,6 @@ the stump that `drop_limb` attaches clears the `body_zone_dismembered_by` entry 
 
 | Where (tg) | What | Called from | Milestone that translates it | Port file |
 |---|---|---|---|---|
-| `code/modules/mob/living/carbon/carbon.dm:955`, `:972` | the admin's bodypart edit (`vv_do_topic`: remove or replace a limb) | the View Variables menu | M10 (admin tooling) | (not declared) |
 
 ## 22. Gibbing left for later (M6 slice 5, 2026-10-17)
 
@@ -585,7 +584,6 @@ pressure and volume pumps' tgui window (`pump.dm:69-102`, `volume_pump.dm:122-15
 |---|---|---|---|---|
 | `code/modules/power/supermatter/supermatter.dm:577` | the ghosts' alert of a delamination (`Dm.Deferred`) | a countdown | M10 (ghosts) | `modules/power/supermatter/supermatter.cs` |
 | `code/modules/power/supermatter/supermatter.dm:526`, `:529`, `:531` | `update_overlays`: the emissive masks of the crystal and its holiday lights (DEVIATION(DV12): no emissive plane; the glow is its light and the rays filter) | every crystal | with the emissive plane (DV12) | `modules/power/supermatter/supermatter.cs` |
-| `code/game/objects/effects/anomalies/_anomalies.dm:59` | the admins' variable editor (`vv_edit_var`, a `live-partial.txt` row; the orbit menu at `:31` translated in M10x slice C) | every anomaly made after the map load | M10 (admin tooling) | `game/objects/effects/anomalies/_anomalies.cs` |
 | `code/game/objects/effects/anomalies/anomalies_flux.dm:27` | the flux anomaly's emissive overlay (DEVIATION(DV12): no emissive plane; it glows by its light) | every flux anomaly | with the emissive plane (DV12) | `game/objects/effects/anomalies/anomalies_flux.cs` |
 | the client | the crystal is drawn with tg's sprite (`icons/obj/machines/engine/supermatter.dmi`) on a billboard; a 3D model of the crystal is the lead's (models.json has none) | | the models (the lead) | (client) |
 
@@ -731,7 +729,7 @@ types tool's `ObjectHoldingVars` (the pin holds its typepath until Initialize, t
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
 | `code/modules/projectiles/ammunition/_firing.dm:99` | never: `spread` (`Dm.NotTranslated`), a 2D turf scatter that nothing in tg calls; the guns' spread is our own 3D cone (`ShotGeometry.Scatter`, `ShotSpread`), kept as it is | nothing | never | `modules/projectiles/ammunition/_firing.cs` |
-| `code/modules/projectiles/guns/energy.dm:331`, `:574` (modules_ninja.dm) | `vv_edit_var`, `ninjadrain_act` of the energy guns (live-partial stubs) | the admin variable editor, a ninja | M10 / M10+ | (generated stubs) |
+| `code/modules/projectiles/guns/energy.dm:574` (modules_ninja.dm) | `ninjadrain_act` of the energy guns (a live-partial stub; their `vv_edit_var` is translated) | a ninja | the ninja (group 4) | (generated stubs) |
 | `code/game/gamemodes/objective_items.dm:374`, `:805`, `:840` | `add_stealing_item_objective` of the HoS's gun, the laser and the security temperature gun (live-partial stubs) | the traitors' objectives | M10 | (generated stubs) |
 | `code/game/machinery/recharger.dm:231` | the recharger's emissive overlay (`emissive_appearance`; DV12) | any recharger | with the emissive plane | `game/machinery/recharger.cs` |
 
@@ -750,7 +748,6 @@ blocks (D111; the .38, .357, 9mm and 10mm casings and bullets, the speed loaders
 
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
-| `code/modules/projectiles/guns/ballistic.dm:256`, `objective_items.dm:255` | `vv_edit_var` of the ballistic guns and `add_stealing_item_objective` of the detective's revolver (live-partial stubs) | the admin variable editor, the traitors' objectives | M10 | (generated stubs) |
 
 ## 49. Shotguns, pellet clouds, full auto, the battle rifle, the scope, the tase and the hold-up left for later (M7x slice D)
 
@@ -1554,7 +1551,7 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | `modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/cooldown_action.dm:80` | the action button's maptext (a shortcut's prefix, the seconds left): the client's bar draws no maptext | a player bot's bar | M10+ | `bot_announcement.cs` |
 | `medbot.dm:220`, `:223` | the medbot's emissive overlays (DV12) | a medbot | none | `medbot/medbot.cs` |
 | `modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and ghost control's logs | admin logs | | M10+ | the mirror files |
-| live-partial rows of section "Gaps C3" | the cleanbot's `vv_edit_var`, the ninja's `ninjadrain_act` (the mop's fantasy bonuses are translated, leftovers LO25) | admin tooling, antagonists | M10+ | (generated stubs) |
+| live-partial rows of section "Gaps C3" | the ninja's `ninjadrain_act` (the mop's fantasy bonuses and the cleanbot's `vv_edit_var` are translated) | antagonists | the ninja (group 4) | (generated stubs) |
 
 ## 110. Vermin, space fauna and farm animals (C4, D298)
 
@@ -1712,7 +1709,7 @@ NoticeBoard, Photocopier, Fax, NtosFaxBond. The deferred leaves and what stays i
 |---|---|---|---|---|
 | `paperwork.dm:65` | the chameleon stamp's `update_look` (`Dm.Deferred`): the chameleon actions are inert | a chameleon stamp on paperwork | antagonists | `paperwork/paperwork.cs` |
 | `fax.dm:366` | `send_special`'s request manager entry and the admins' fax message (`Dm.Deferred`; the forced fax in a supply pod came with gaps P4d) | a fax to CentCom or the Syndicate | admin tooling | `paperwork/fax.cs` |
-| live-partial rows of section "Gaps S3" | the label's `vv_edit_var`, the cabinets' telekinesis, the notice board's and photocopier's map export, the stamps' and documents' stealing objectives (the screentips are translated, leftovers LO3) | as the rows say | M10+ | (generated stubs) |
+| live-partial rows of section "Gaps S3" | the notice board's and photocopier's map export (the screentips, the label's `vv_edit_var`, the cabinets' telekinesis and the stealing objectives are translated) | an admin's map export | M10+ | (generated stubs) |
 | `mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:318`, `hilbertshotel.dm:653`, `pamphlet.dm:58-77`, `vday.dm:132`, `special.dm:235-311` | the papers whose own procs are their systems' (the red pill junk mail, the away mission's pamphlet, the forgotten ship's code, the abductors' guide, Hilbert's note, the valentine, the secret recipes; the scrambled password came with gaps OD1, the honorbound writ with gaps CH1, the human AI's lawset note with gaps JB1, Station Collision's safe hints with the away missions, section 320): 8 types stay inert (an inert Initialize stub would skip the paper's own) | their maps, events and systems | with those systems (P4, antagonists, ruins, away missions) | (inert) |
 | `paper.dm:516`, `stamps.dm:22` | the stamps' and logos' tgui assets: the client draws the stamps from tg's icons (DV44, DV300 proposed) | the PaperSheet window | DV300 | `paperwork/paper.cs` |
 
@@ -1797,7 +1794,6 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 |---|---|---|---|---|
 | `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; spiders, pirates, xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), space changelings (K1), voidwalker, fugitives, morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
-| `_dynamic_ruleset.dm:120`, `dynamic_ruleset_latejoin.dm:11`, `_dynamic_tier.dm:106`, `tgui/states/admin.dm:28` | `vv_edit_var` (live-partial rows: the variable editor) | an admin's variable edit | D275 | (generated stubs) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
 | `universal_icon.dm:443-452`, `:466-479` | `get_flat_uni_icon`'s runtime icon files and the state's dir count (the server reads no .dmi, D104: the recipe names no dir, so the client draws the picture's own dir; `icon_exists` reads the generated state table since silicons SI4) | an antagonist's picture | not ported (D104) | `universal_icon.cs` |
 | `antags.dm:146` | the spritesheet's pictures are made the first time a menu asks (tg makes them at the assets' early init; a shortcut, so the dummies do not shift every round's world ids) | the Antagonists page | DV44 | `middleware/antags.cs` |
@@ -1847,7 +1843,7 @@ stand on is not yet:
 
 | tg | What | Reached by | When | Where |
 |---|---|---|---|---|
-| `code/modules/power/singularity/narsie.dm:131`, `:145`, `:153` | her roundender's view variables entry, a ghost's harvester shell (`Dm.Deferred`; the ghosts' alert of her rising since gaps E1a) | Nar'Sie | admin tooling, the cult's constructs | `modules/power/singularity/narsie.cs` |
+| `code/modules/power/singularity/narsie.dm:153` | a ghost's harvester shell (`Dm.Deferred`; the ghosts' alert of her rising since gaps E1a, her roundender's View Variables entry translated) | Nar'Sie | the cult's constructs | `modules/power/singularity/narsie.cs` |
 | `code/modules/antagonists/cult/` | `set_blood_target` of the team Nar'Sie points at the nearest soul | Nar'Sie | the cult | `docs/ai/specs/live-partial.txt` |
 
 ## 133. The blood brothers (syndicate X4, D316)
@@ -1886,9 +1882,8 @@ blood-red sneaksuit of `under/syndicate.dm`. Stage G3d: `modules/cards` whole (t
 |---|---|---|---|---|
 | `modules/cards/deck/cas.dm` (Cards Against Spess, its card texts `strings/cas_black.txt` and `strings/cas_white.txt`) | taken out (D343): a parody of Cards Against Humanity, whose texts are CC BY-NC-SA 2.0 and would keep the game from being sold or accepting donations; the decks stay generated and inert, and the card texts are not mounted or shipped | the games vendor; an admin's spawn | never (D336) | (generated, inert) |
 | `stealth_box.dm:58` | the suicide log of a suicide in the agent's box (`suicide_log`, the suicide verb; `Dm.Deferred`) | a suicide in the box | the suicide verb | `stealth_box.cs` |
-| `cosmetics.dm:26` | the lipstick's `vv_edit_var` (a live-partial row) and the razors (`/obj/item/razor`, the barber's tools) | an admin's var edit; shaving | M10+; the barber's tools | `cosmetics.cs` |
+| `cosmetics.dm` (`/obj/item/razor`) | the razors, the barber's tools (the lipstick's `vv_edit_var` is translated) | shaving | the barber's tools | `cosmetics.cs` |
 | `cardboard_cutouts.dm:40`, `:120` | DV372: a cutout whose outfit or species is inert (the wizard, ash walker, deathsquad, pirate, ninja and abductor ones; the nuclear operative's since N1b is live) is not in the crayon's menu, and a cutout that starts as one stays blank (`Dm.Deferred`); the picture is the dressed dummy's look itself, not `getFlatIcon`'s 2D flattening | a crayon on a cutout | those outfits' and species' packages | `cardboard_cutouts.cs` |
-| `edit_complainer.dm:19` | the awakened plushie listens for `COMSIG_GLOB_VAR_EDIT`, which only the admins' variable editor sends (not ported): it says nothing yet | an admin's var edit | the admin tools (M10+) | `edit_complainer.cs` |
 
 ## 121. The cybernetic implants (P6, D298)
 
@@ -2074,7 +2069,6 @@ criminal check counts a missing record as wanted), and the mode button of the ma
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `uplink_items/job.dm:88`, `:280` | the syndicate MMI (the silicons) and the clown car (the vehicles): out of this campaign (the owner), their entries stay hidden (the springlock module's is sold since gaps MO2) | those jobs' uplinks | their campaigns | (generated) |
-| live-partial rows of section "Syndicate G4a" | the DNA injector's `vv_edit_var` (the variable editor, D275; the baguette's screentips are translated, leftovers LO3) | an admin's var edit | M10+ | the generated stubs |
 | live-partial rows of section "Syndicate G4b" | the magic gun's `vv_edit_var` (the variable editor, D275; the magic guns' fantasy bonuses are translated, leftovers LO25); the transfer valve's screentips are translated (leftovers LO3) | an admin's var edit or event item | M10+ | the generated stubs |
 | `transfer_valve.dm:276` | a heretic's cosmic field that keeps the valve shut (`GLOB.active_cosmic_fields` not declared; `Dm.Deferred`, as the grenade's) | opening the valve near one | the heretics (antagonists) | `transfer_valve.cs` |
 | `supplypod.dm:385` | the gondola style's pod mob (`/mob/living/basic/pet/gondola/gondolapod` is inert; only the admins' pod launcher picks the style; `Dm.NotTranslated`) | an admin's gondola pod | the admin pod launcher (M10+) | `supplypod.cs` |
@@ -2312,7 +2306,6 @@ status effects; the silicon pronoun preference; the suicide verb (`client/verbs/
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `ai_core/law.dm:198` | the rack's admin variable editing (D275; its context tips are translated, leftovers LO2) | admins | M10+ | live-partial |
 
 ## 153. The acid (silicons SI1c, D326)
 
@@ -2403,7 +2396,6 @@ doll's update (`living.dm:843`), `is_guest_key`, the airlock's pAI cable. The de
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `pai/debug.dm:1` | the admin verb Make pAI (admin tooling; the dev command `paiize` stands in) | an admin | M10+ (admin verbs) | — |
-| `pai/card.dm:92` | `vv_edit_var` (admin variable editing; `live-partial.txt`) | an admin | M10+ | (generated stub) |
 
 ## 159. The instruments (silicons SI6c, D326)
 
@@ -2415,7 +2407,6 @@ xylophone, harmonica and trombone, and the spectral doots) play from the sound t
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `songs/_song.dm:403` | `vv_edit_var` (admin variable editing; `live-partial.txt`) | an admin | M10+ | (generated stub) |
 
 ## 160. Maintenance drones (silicons SI7, D326)
 
@@ -2630,7 +2621,6 @@ station machine and an EMP'd one keep Galactic Common, as in a tg round with no 
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/language/_language.dm:97` | `vv_edit_var`: the view variables' edit of a language's vars (admin tooling) | an admin's view variables | M10+ (rules 13) | `modules/language/_language.cs` |
 
 ## 174. The random events: the anomalies, the vent clogs, the machinery and command events (gaps E1a and E1b, D327)
 
@@ -2774,7 +2764,6 @@ counts.
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `events/space_vines/vine_event.dm` `/datum/event_admin_setup/*` | the admins' spot, starting mutations, potency and production of a forced space vines event | the admins' Trigger Event panel | the admin tools (D275) | none |
-| `vine_controller.dm:49`, `:54` | the controller's view variables option Delete Vines (`vv_get_dropdown`, `vv_do_topic`: `live-partial.txt` rows) | the admins' View Variables | admin tooling (rules 13) | (generated) |
 
 ## 182. The station goals (gaps R1, D327)
 
@@ -3978,7 +3967,6 @@ of a random sound. Left:
 | `soulstone.dm:120`, `:318`, `:380-406`, `:425`, `:453`, `:482-585` | corrupting a soulstone, a cultist's capture of the cult's sacrifice target, a shade put into a construct shell and the construct-making procs, a cultist's shade and master: the cult's and the wizard's uses of the stone (live-partial rows and `Dm.NotTranslated`) | a cultist or a wizard with a soulstone | the cult and the wizard (D333) | `modules/antagonists/wizard/equipment/soulstone.cs` |
 | `psyker.dm:403` | the psychic wall's field-of-view effect (`play_fov_effect`) | the psychic wall | presentation (FOV) | `modules/religion/burdened/psyker.cs` |
 | `soulstone.dm:265` | the soulful toolbox's achievement | a shade forced into a toolbox | the achievements (D332) | `modules/antagonists/wizard/equipment/soulstone.cs` |
-| `religion_sects.dm:660` (`/datum/religion_sect/dreams/vv_edit_var`) | the admin's variable editor of the dream sect | an admin | admin tooling | (live-partial) |
 | the chapel's 3D models | the altar of the gods in its sects' colours, the ritual totem, the ceremonial blade, the scrolls, the chaplain's revolver, the festival violin, the psyker head and brain, the soulstones, the shade (required-models.md) | always | the models | `godot/assets/models/models.json` |
 
 ## 238. The tendrils, the necropolis and the elites (gaps LV5, D339, D353)

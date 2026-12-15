@@ -386,12 +386,8 @@
 ## Silicons SI6b (D326): the newscaster
 
 ## Gaps E1a (D327): the anomaly events, the vent clogs
-/datum/component/deadchat_control	handle_vv_topic	M10+	deferred	the admins' removal from the variable editor's dropdown (view variables, admin tooling)
-/datum/component/deadchat_control	async_handle_vv_topic	M10+	deferred	the admins' removal from the variable editor's dropdown (view variables, admin tooling)
 
 ## Gaps E4b (D327): the space vines, not-translated.md section 181
-/datum/spacevine_controller	vv_get_dropdown	M10+	deferred	the Delete Vines option of the view variables menu (admin tooling)
-/datum/spacevine_controller	vv_do_topic	M10+	deferred	the Delete Vines option of the view variables menu (admin tooling)
 
 ## Gaps H1 (D333): washing and the household, not-translated.md section 190
 /obj/machinery/recycler	ninjadrain_act	M10+	deferred	the space ninja's draining gloves (antagonists, D333)

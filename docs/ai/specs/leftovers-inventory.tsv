@@ -68,7 +68,6 @@ Dm.Deferred	235	code/modules/antagonists/changeling/powers/expel_worm.dm:28	B	4:
 Dm.Deferred	236	code/modules/antagonists/changeling/powers/spiders.dm:22	B	4: antag: spider ghost roles		sting_action: new /obj/effect/mob_spawn/ghost_role/spider/bloody(user.loc), the flesh spider's egg cluster (the spider ghost roles, egg clusters and flesh spiders are not	src/Core/Tg/modules/antagonists/changeling/powers/spiders.cs:38	
 Dm.Deferred	244	code/modules/antagonists/wizard/equipment/soulstone.dm:265	B	2: interface: achievements (SSachievements and its window; allowed by D359)		occupant.client?.give_award(/datum/award/achievement/misc/toolbox_soul, occupant): the achievements (D332)	src/Core/Tg/modules/antagonists/wizard/equipment/soulstone.cs:340	
 Dm.Deferred	258	code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160	C	a guard: live where CentCom loads (D299); the Deferred fires only in a world without the CentCom level		consume: the rift's arrival at CentCom's evacuation area (the CentCom level is not loaded, D108, DV190; M10+)	src/Core/Tg/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs:199	
-Dm.Deferred	259	code/modules/power/singularity/narsie.dm:131	B	2: admin: view variables		vv_get_dropdown: the roundender's entry in the view variables panel (admin tooling, M10+)	src/Core/Tg/modules/power/singularity/narsie.cs:159	B16
 Dm.Deferred	260	code/modules/power/singularity/narsie.dm:153	B	4: antag: cult constructs		attack_ghost: make_new_construct, a harvester's shell (the cult's constructs)	src/Core/Tg/modules/power/singularity/narsie.cs:188	
 Dm.Deferred	261	code/modules/mapping/reader.dm:526	C	unreachable: the reader gets TGM from the converter		_dmm_load: unreachable, the engine reader gives the TGM shape (DMM syntax is the converter's)	src/Core/Tg/modules/mapping/reader.cs:618	
 Dm.Deferred	263	code/modules/wiremod/core/integrated_circuit.dm:778	C	BYOND's ftp download to the client		attempt_save_to: the circuit's JSON download to the admin's client (BYOND's ftp; the console's load-circuit takes the JSON back)	src/Core/Tg/modules/wiremod/core/integrated_circuit.cs:926	
@@ -287,10 +286,6 @@ live-partial	335	/mob/living/silicon/robot ninjadrain_act	B	4: antag: ninja		the
 live-partial	336	/mob/living/silicon/robot ninjadrain_charge	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
 live-partial	337	/mob/living/silicon/robot make_scottish	B	2: admin: the highlander event		the admins' highlander event (its claymore comes with the syndicate cyborgs' items, silicons SI9)	src/Core/Tg/Generated/LivePartial	B21
 live-partial	353	/obj/machinery/computer/tram_controls ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	357	/datum/component/deadchat_control handle_vv_topic	B	2: admin: view variables		the admins' removal from the variable editor's dropdown (view variables, admin tooling)	src/Core/Tg/Generated/LivePartial	B16
-live-partial	358	/datum/component/deadchat_control async_handle_vv_topic	B	2: admin: view variables		the admins' removal from the variable editor's dropdown (view variables, admin tooling)	src/Core/Tg/Generated/LivePartial	B16
-live-partial	359	/datum/spacevine_controller vv_get_dropdown	B	2: admin: view variables		the Delete Vines option of the view variables menu (admin tooling)	src/Core/Tg/Generated/LivePartial	B16
-live-partial	360	/datum/spacevine_controller vv_do_topic	B	2: admin: view variables		the Delete Vines option of the view variables menu (admin tooling)	src/Core/Tg/Generated/LivePartial	B16
 live-partial	361	/obj/machinery/recycler ninjadrain_act	B	4: antag: ninja		the space ninja's draining gloves (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	362	/obj/machinery/rnd/server ninjadrain_act	B	4: antag: ninja		the space ninja's draining gloves (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	363	/obj/machinery/rnd/server ninjadrain_charge	B	4: antag: ninja		the space ninja's draining gloves (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
@@ -409,7 +404,6 @@ not-translated s17		`code/datums/elements/decals/blood.dm:40`	SITE	decals/blood.
 not-translated s17		`code/game/objects/effects/decals/cleanable/blood.dm:122`, `:743`, `:758`	SITE	cleanable/blood.dm:122, :743, :758 sites (emissive)				
 not-translated s17		`code/modules/clothing/clothing.dm:669`	SITE	clothing.dm:669 site (emissive)				
 not-translated s20		`code/modules/client/client_procs.dm:37-160`	C	tg /client/Topic replaced by ClientSeam.Topic (rules 13, D154, DV59)				
-not-translated s21		`code/modules/mob/living/carbon/carbon.dm:955`, `:972`	B	2: admin VV (carbon vv_do_topic not declared)				B16
 not-translated s22		`code/modules/mob/living/brain/brain.dm:55`, `:94`, `:104`	B	4: blob plan B7 (the brain's blob_act); the mouse pointer in a mech is the 2D client's cursor and the policy keywords the server's policy config (2: admin); the suicide procs are translated (LO9)	brain mob suicide		brain.dm:43-50,:55; modules/mob/living/brain/brain.cs	
 not-translated s23		`code/modules/plumbing/ducts.dm:21`	C	mapping-test overlap log under PERFORM_ALL_TESTS (logs; never in production)				
 not-translated s24		(client)	C	plane master filters: the 3D client draws no planes (D24, rules 13)				
@@ -425,7 +419,6 @@ not-translated s33		`code/datums/beam.dm:345`	C	DV12: beam segments' emissive ov
 not-translated s34		`code/modules/projectiles/projectile.dm:809`	SITE	projectile.dm:809 site (FOV effect)				
 not-translated s35		`code/game/objects/items/devices/lightreplacer.dm:384`	SITE	lightreplacer.dm:384 site (emissive DV12)				
 not-translated s36		`code/modules/power/supermatter/supermatter.dm:526`, `:529`, `:531`	C	DV12: supermatter emissive masks				
-not-translated s36		`code/game/objects/effects/anomalies/_anomalies.dm:59`	B	2: admin VV (anomaly vv_edit_var)				B16
 not-translated s36		`code/game/objects/effects/anomalies/anomalies_flux.dm:27`	C	DV12: flux anomaly emissive overlay				
 not-translated s36		the client	C	models: required-models.md (supermatter crystal)				
 not-translated s37		`code/_onclick/hud/rendering/render_plate.dm:337`	C	plane masters not ported (rules 13, D24); cutoffs go to the client as vision (DV81)				
@@ -443,10 +436,9 @@ not-translated s45		(BYOND's mouse)	C	3D client input: right/middle MouseDown no
 not-translated s45		`code/modules/projectiles/projectile.dm:934` (`process_movement`)	C	unreachable: no floor type has flags_ricochet (DV97)				
 not-translated s46		`code/game/objects/items/weaponry/melee/baton.dm`	B	4: antag: traitor stealing objectives (baton fantasy bonuses translated)				
 not-translated s47		`code/modules/projectiles/ammunition/_firing.dm:99`	C	never: nothing in tg calls the casing's spread(); the guns' spread is our own reworked 3D cone (ShotGeometry.Scatter), kept	shot spread		ammunition/_firing.dm:99; modules/projectiles/ammunition/_firing.cs	LO19
-not-translated s47		`code/modules/projectiles/guns/energy.dm:331`, `:574` (modules_ninja.dm)	B	2: admin VV; 4: antag: ninja (energy guns' vv_edit_var, ninjadrain_act)				B16
+not-translated s47		`code/modules/projectiles/guns/energy.dm:574` (modules_ninja.dm)	B	4: antag: ninja (ninjadrain_act; the vv_edit_var is translated, B16)				
 not-translated s47		`code/game/gamemodes/objective_items.dm:374`, `:805`, `:840`	B	4: antag: traitor stealing objectives				
 not-translated s47		`code/game/machinery/recharger.dm:231`	C	DV12: recharger emissive overlay				
-not-translated s48		`code/modules/projectiles/guns/ballistic.dm:256`, `objective_items.dm:255`	B	2: admin VV; 4: antag: traitor stealing objectives				B16
 not-translated s49		`code/datums/components/fullauto.dm:128`, `:218`	C	first-person client sends the thing under the crosshair: no click catcher (2D only)				
 not-translated s49		`code/game/gamemodes/objective_items.dm:143`, `:386`, `:823`	B	4: antag: traitor stealing objectives				
 not-translated s49		`code/datums/components/scope.dm:59`, `:253`, `cursor_catcher.dm:41-66`, `scope.	C	2D scope view (pixel offset panning, cursor catcher): first-person client				
@@ -517,7 +509,7 @@ not-translated s108		`corgi.dm`, `poly.dm`, `runtime.dm`	D	stale: done on main (
 not-translated s109		`modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/	SITE	bot_announcement.dm:197 site (action maptext)				
 not-translated s109		`medbot.dm:220`, `:223`	C	DV12: medbot emissive overlays				
 not-translated s109		`modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and	C	logs: log_silicon and the bots' admin logs				
-not-translated s109		live-partial rows of section "Gaps C3"	B	2: admin VV; 4: antag: ninja drain (mop fantasy is A elsewhere)				B16
+not-translated s109		live-partial rows of section "Gaps C3"	B	4: antag: ninja (ninjadrain_act; the cleanbot's vv_edit_var is translated, B16)				
 not-translated s110		`space_fauna/` `space_dragon/`, `spider/` but	B	4: antag/events: space dragon, meteor heart (Araneus live; the revenant came with A15)				
 not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
@@ -542,14 +534,13 @@ not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)
 not-translated s118		`cyberimp/augments_internal.dm:73`, `:431`, `:439`	SITE	augments_internal.dm:73, :439 sites				
 not-translated s118		`OperatingComputer.tsx` (the operations' search)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			OperatingComputer.tsx; godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs	B8
 not-translated s117		`paperwork.dm:65`	SITE	paperwork.dm:65 site (chameleon stamp)				
-not-translated s117		live-partial rows of section "Gaps S3"	B	2: admin VV, map export; screentips D264; 4: traitor stealing objectives				B16
+not-translated s117		live-partial rows of section "Gaps S3"	B	2: admin: map export (the noticeboard's and photocopier's; the label's vv_edit_var and the stealing objectives are translated, B16)				B18
 not-translated s117		`mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:318`, `hilbertshotel.dm	B	3: offstation: ruins; 4: antag: abductors (their papers); Station Collision's safe hints live (A11)				
 not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and logo tgui assets				
 not-translated s135		syndicatebomb.dm:74 GLOB.active_cosmic_fields	B	4: antag: heretic (cosmic fields)				
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
 not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (heretic, cult, ninja, spies, nations, pirates, spiders...); the blob infection with blob plan B7 (the wizard's and the blob's rulesets are live)				
 not-translated s132		dynamic_admin.dm:137	SITE					
-not-translated s132		_dynamic_ruleset.dm:120, dynamic_ruleset_latejoin.dm:11, _dynamic_tier.dm:106, t	B	2: admin VV (vv_edit_var)				B16
 not-translated s132		universal_icon.dm:443-452, :466-479	C	D104: the server reads no .dmi				
 not-translated s132		antags.dm:146	C	DV44: lazy spritesheet, a deliberate shortcut				
 not-translated s139		polling.dm:98	SITE					
@@ -561,8 +552,6 @@ not-translated spower-leftovers		code/modules/power/singularity/narsie.dm:131, :
 not-translated spower-leftovers		code/modules/antagonists/cult/	B	4: antag: cult				
 not-translated s136		modules/cards/deck/cas.dm (Cards Against Spess, its card texts strings/cas_black	C	D343: Cards Against Spess taken out (license)				
 not-translated s136		stealth_box.dm:58	SITE					
-not-translated s136		cosmetics.dm:26	B	2: admin VV (lipstick vv_edit_var); /obj/item/razor is live				B16
-not-translated s136		edit_complainer.dm:19	B	2: admin VV (COMSIG_GLOB_VAR_EDIT)				B16
 not-translated s120		cat2_medicines.dm, medicine.dm, others.dm (the impure and overheated messages)	D	stale: done on main (recipes/cat2_medicines.cs, medicine.cs, others.cs: icon2html of the container)				B7
 not-translated s120		pyrotechnics.dm:191 (holyboom)	B	4: antag: cult (IS_CULTIST)				
 not-translated s120		chem_master.dm:127, chem_separator.dm:144	C	DV12: emissives				
@@ -577,7 +566,6 @@ not-translated s143		code/datums/elements/turf_transparency.dm:1-174	C	presentat
 not-translated s145		code/modules/mod/modules/modules_ninja.dm:623	B	4: antag: ninja				
 not-translated s145		code/modules/transport/elevator/elev_indicator.dm:156, 164, elev_panel.dm:392	SITE					
 not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syndicate MMI MISSING				
-not-translated s137		live-partial rows of section "Syndicate G4a"	B	2: admin VV (the DNA injector's vv_edit_var); the baguette's screentip is A-able				B16
 not-translated s137		transfer_valve.dm:276	SITE					
 not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)				B21
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
@@ -588,14 +576,11 @@ not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion
 not-translated s148		camera_advanced.dm:150; construction_console.dm	B	4: antag: abductors (abductor console); the base construction consoles are live				
 not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballista, ballista_spear inert)				
 not-translated s150		effects.dm:123, :133, :140, :146	SITE					
-not-translated s152		ai_core/law.dm:198	B	2: admin VV (the rack's vv_edit_var; its screentips are translated, LO2)				B16
 not-translated s154		admin/verbs/highlander_datum.dm:99	B	2: admin highlander (the syndicate models' blip and action: B12, done)				B21
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
 not-translated s154		art/statues.dm:79, :94	C	DV12: the drake's and dragonman's glowing eyes are emissive overlays, not created (the sculptors' moods, :416-419, are live with the personalities)				
 not-translated s157		sprite_editing/workspace.dm:271	C	D104: the server renders no icons (workspace to_icon)				
 not-translated s158		pai/debug.dm:1	B	2: admin verbs (Make pAI)				B21
-not-translated s158		pai/card.dm:92	B	2: admin VV				B16
-not-translated s159		songs/_song.dm:403	B	2: admin VV				B16
 not-translated s161		robot/robot.dm make_scottish, claymore.dm (the highlander robot claymore)	B	2: admin verbs (highlander)				B21
 not-translated s162		malf_ai_module_picker.dm:113	C	statistics: SSblackbox				
 not-translated s163		code/modules/transport/tram/tram_controller.dm:765	C	3D sound placed by the client (threed_sound not needed)				
@@ -616,7 +601,6 @@ not-translated s171		roundend.dm:157, ticker.dm:850	C	logs (newscaster.json)
 not-translated s171		betting.dm:182-193, admin_newscaster.dm, world_topic.dm:296-312	B	2: admin newscaster; the SpaceBet app (betting.dm, not declared) is A-able, cross-server topics never				B21
 not-translated s172		leanable.dm:110, :135	C	FOV cone (2D presentation)				
 not-translated s172		tables_racks.dm:175	C	models: required-models.md (flipped table)				
-not-translated s173		code/modules/language/_language.dm:97	B	2: admin VV				B16
 not-translated s174		processor_overload.dm:38	C	logs: the explosion's cause				
 not-translated s176		mob/living/login.dm:21	SITE					
 not-translated s176		weather.dm overlay_cache	C	D32: the client draws the weather				
@@ -628,7 +612,6 @@ not-translated s178		events/portal_storm.dm:24-31 /datum/round_event/portal_stor
 not-translated s179		events/stray_cargo.dm, shuttle_catastrophe.dm, shuttle_loan_event.dm /datum/even	B	2: admin verbs (forced event options)				B20
 not-translated s180		events/carp_migration.dm, heart_attack.dm, mass_hallucination.dm, wisdomcow.dm /	B	2: admin verbs (forced event options)				B20
 not-translated s181		events/space_vines/vine_event.dm /datum/event_admin_setup/*	B	2: admin verbs (forced event options)				B20
-not-translated s181		vine_controller.dm:49, :54	B	2: admin VV (vv_get_dropdown)				B16
 not-translated s184		negative_traits.dm:477, station.dm:29	SITE					
 not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
 not-translated s185		antagonists/voidwalker/voidwalker_traumas.dm	B	4: antag: voidwalker				
@@ -744,7 +727,6 @@ not-translated s242		vatgrower.dm:140	C	DV12: emissives
 not-translated s242		the 3D models	C	models: required-models.md (xenobiology)				
 not-translated s244		psyker.dm:403	SITE					
 not-translated s244		soulstone.dm:265	SITE					
-not-translated s244		religion_sects.dm:660 (/datum/religion_sect/dreams/vv_edit_var)	B	2: admin VV				B16
 not-translated s244		the chapel's 3D models	C	models: required-models.md (chapel)				
 not-translated s238		tendril.dm:120	SITE					
 not-translated s238		elites/elite.dm:34	C	seethrough_mob: a 2D large-sprite trick (DV499)				

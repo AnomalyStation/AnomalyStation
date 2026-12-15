@@ -132,28 +132,6 @@ public partial class datum_can_pass_info
     }
 }
 
-// tg: code/datums/components/deadchat_control.dm:8
-public partial class datum_component_deadchat_control
-{
-    // tg: code/datums/components/deadchat_control.dm:176
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object handle_vv_topic(datum source = null, mob user = null, DmList href_list = null)
-    {
-        Dm.Deferred("code/datums/components/deadchat_control.dm:176", "handle_vv_topic: the admins' removal from the variable editor's dropdown (view variables, admin tooling) (M10+)");
-        return default;
-    }
-
-    // tg: code/datums/components/deadchat_control.dm:184
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual DmTask async_handle_vv_topic(mob user = null, DmList href_list = null)
-    {
-        Dm.Deferred("code/datums/components/deadchat_control.dm:184", "async_handle_vv_topic: the admins' removal from the variable editor's dropdown (view variables, admin tooling) (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
 // tg: code/datums/components/scope.dm:7
 public partial class datum_component_scope
 {
@@ -246,28 +224,6 @@ public partial class datum_team_cult
     public virtual DmTask<object> set_blood_target(atom new_target = null, mob marker = null, float? duration = null)
     {
         Dm.Deferred("code/modules/antagonists/cult/datums/cult_team.dm:144", "set_blood_target: the blood cult's target (the cult, not ported) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/events/space_vines/vine_controller.dm:15
-public partial class datum_spacevine_controller
-{
-    // tg: code/modules/events/space_vines/vine_controller.dm:49
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object vv_get_dropdown()
-    {
-        Dm.Deferred("code/modules/events/space_vines/vine_controller.dm:49", "vv_get_dropdown: the Delete Vines option of the view variables menu (admin tooling) (M10+)");
-        return default;
-    }
-
-    // tg: code/modules/events/space_vines/vine_controller.dm:54
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> vv_do_topic(DmList href_list = null)
-    {
-        Dm.Deferred("code/modules/events/space_vines/vine_controller.dm:54", "vv_do_topic: the Delete Vines option of the view variables menu (admin tooling) (M10+)");
         return DmTask<object>.FromResult(default);
     }
 }
