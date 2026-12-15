@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 185 rows over 104 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 183 rows over 103 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -64,8 +64,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_clothing_glasses_hud_health_night_cultblind), "dropped"), // /obj/item/clothing/glasses/hud/health/night/cultblind (tg: code/modules/antagonists/cult/cult_armor.dm:269)
         (typeof(obj_item_clothing_glasses_hud_health_night_cultblind), "equipped"), // /obj/item/clothing/glasses/hud/health/night/cultblind (tg: code/modules/antagonists/cult/cult_armor.dm:264)
         (typeof(obj_item_paper_guides_antag_abductor), "click_alt"), // /obj/item/paper/guides/antag/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:318)
-        (typeof(obj_item_gun_ballistic_shotgun_automatic_dual_tube), "attack_self"), // /obj/item/gun/ballistic/shotgun/automatic/dual_tube (tg: code/modules/projectiles/guns/ballistic/shotgun.dm:163)
-        (typeof(obj_item_gun_ballistic_shotgun_automatic_dual_tube), "click_alt"), // /obj/item/gun/ballistic/shotgun/automatic/dual_tube (tg: code/modules/projectiles/guns/ballistic/shotgun.dm:180)
         (typeof(obj_item_gun_magic_midas_hand), "interact_with_atom_secondary"), // /obj/item/gun/magic/midas_hand (tg: code/modules/projectiles/guns/special/hand_of_midas.dm:40)
         (typeof(obj_item_gun_magic_midas_hand), "item_interaction"), // /obj/item/gun/magic/midas_hand (tg: code/modules/projectiles/guns/special/hand_of_midas.dm:78)
         (typeof(obj_item_gun_magic_midas_hand), "ranged_interact_with_atom_secondary"), // /obj/item/gun/magic/midas_hand (tg: code/modules/projectiles/guns/special/hand_of_midas.dm:45)

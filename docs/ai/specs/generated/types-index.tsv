@@ -8059,9 +8059,9 @@ proc	/datum/action/changeling_expel_worm	IsAvailable	code/modules/antagonists/ch
 proc	/datum/action/changeling_expel_worm	Trigger	code/modules/antagonists/changeling/powers/expel_worm.dm:21	clicker,trigger_flags	yes	full	proc
 type	/datum/action/cancel_crucible_soul	/datum/action	code/modules/antagonists/heretic/status_effects/buffs.dm:34	inert	datum_action_cancel_crucible_soul	0	0
 proc	/datum/action/cancel_crucible_soul	Trigger	code/modules/antagonists/heretic/status_effects/buffs.dm:39	clicker,trigger_flags	no	-	proc
-type	/datum/action/backup_uplink	/datum/action	code/modules/antagonists/spy/spy.dm:216	inert	datum_action_backup_uplink	0	0
-proc	/datum/action/backup_uplink	New	code/modules/antagonists/spy/spy.dm:224	Target	no	-	proc
-proc	/datum/action/backup_uplink	Trigger	code/modules/antagonists/spy/spy.dm:230	clicker,trigger_flags	no	-	proc
+type	/datum/action/backup_uplink	/datum/action	code/modules/antagonists/spy/spy.dm:216	live	datum_action_backup_uplink	1	0
+proc	/datum/action/backup_uplink	New	code/modules/antagonists/spy/spy.dm:224	Target	yes	full	proc
+proc	/datum/action/backup_uplink	Trigger	code/modules/antagonists/spy/spy.dm:230	clicker,trigger_flags	yes	full	proc
 type	/datum/action/avatar_domain_info	/datum/action	code/modules/bitrunning/abilities.dm:26	live	datum_action_avatar_domain_info	1	0
 proc	/datum/action/avatar_domain_info	New	code/modules/bitrunning/abilities.dm:30	Target	yes	full	proc
 proc	/datum/action/avatar_domain_info	Trigger	code/modules/bitrunning/abilities.dm:34	clicker,trigger_flags	yes	full	proc
@@ -9730,8 +9730,8 @@ proc	/datum/dynamic_ruleset/roundstart/revolution	assign_role	code/controllers/s
 proc	/datum/dynamic_ruleset/roundstart/revolution	reveal_head	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:422	candidate	yes	full	proc root
 proc	/datum/dynamic_ruleset/roundstart/revolution	find_another_headrev	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:449		yes	full	proc root
 proc	/datum/dynamic_ruleset/roundstart/revolution	revs_execution_failed	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:460		yes	full	proc root
-type	/datum/dynamic_ruleset/roundstart/spies	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:470	inert	datum_dynamic_ruleset_roundstart_spies	0	0
-proc	/datum/dynamic_ruleset/roundstart/spies	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:483	candidate	no	-	proc
+type	/datum/dynamic_ruleset/roundstart/spies	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:470	live	datum_dynamic_ruleset_roundstart_spies	1	0
+proc	/datum/dynamic_ruleset/roundstart/spies	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:483	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/roundstart/extended	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:487	live	datum_dynamic_ruleset_roundstart_extended	1	0
 proc	/datum/dynamic_ruleset/roundstart/extended	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:494		yes	full	proc
 type	/datum/dynamic_ruleset/roundstart/meteor	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500	live	datum_dynamic_ruleset_roundstart_meteor	1	0
@@ -21198,21 +21198,21 @@ proc	/datum/component/revenant_ability	can_cast	code/modules/antagonists/revenan
 proc	/datum/component/revenant_ability	before_cast	code/modules/antagonists/revenant/revenant_skill.dm:89	source,cast_on	yes	full	proc root
 proc	/datum/component/revenant_ability	after_cast	code/modules/antagonists/revenant/revenant_skill.dm:110	source,cast_on	yes	full	proc root
 proc	/datum/component/revenant_ability	add_locked_overlay	code/modules/antagonists/revenant/revenant_skill.dm:119	source,current_button	yes	full	proc root
-type	/datum/component/spy_uplink	/datum/component	code/modules/antagonists/spy/spy_uplink.dm:10	inert	datum_component_spy_uplink	0	0
-proc	/datum/component/spy_uplink	Initialize	code/modules/antagonists/spy/spy_uplink.dm:14	spy	no	-	proc
-proc	/datum/component/spy_uplink	RegisterWithParent	code/modules/antagonists/spy/spy_uplink.dm:23		no	-	proc
-proc	/datum/component/spy_uplink	UnregisterFromParent	code/modules/antagonists/spy/spy_uplink.dm:29		no	-	proc
-proc	/datum/component/spy_uplink	is_our_spy	code/modules/antagonists/spy/spy_uplink.dm:38	whoever	no	-	proc root
-proc	/datum/component/spy_uplink	on_examine	code/modules/antagonists/spy/spy_uplink.dm:42	source,user,examine_list	no	-	proc root
-proc	/datum/component/spy_uplink	block_pda_bombs	code/modules/antagonists/spy/spy_uplink.dm:51	source	no	-	proc root
-proc	/datum/component/spy_uplink	on_attack_self	code/modules/antagonists/spy/spy_uplink.dm:56	source,user	no	-	proc root
-proc	/datum/component/spy_uplink	on_item_atom_interaction	code/modules/antagonists/spy/spy_uplink.dm:63	source,user,target,modifiers	no	-	proc root
-proc	/datum/component/spy_uplink	try_steal	code/modules/antagonists/spy/spy_uplink.dm:78	stealing,spy	no	-	proc root
-proc	/datum/component/spy_uplink	start_stealing	code/modules/antagonists/spy/spy_uplink.dm:97	stealing,spy,bounty	no	-	proc root
-proc	/datum/component/spy_uplink	steal_process	code/modules/antagonists/spy/spy_uplink.dm:135	stealing,spy,bounty	no	-	proc root
-proc	/datum/component/spy_uplink	ui_interact	code/modules/antagonists/spy/spy_uplink.dm:183	user,ui	no	-	proc
-proc	/datum/component/spy_uplink	ui_data	code/modules/antagonists/spy/spy_uplink.dm:189	user	no	-	proc
-proc	/datum/component/spy_uplink	ui_status	code/modules/antagonists/spy/spy_uplink.dm:199	user,state	no	-	proc
+type	/datum/component/spy_uplink	/datum/component	code/modules/antagonists/spy/spy_uplink.dm:10	live	datum_component_spy_uplink	1	0
+proc	/datum/component/spy_uplink	Initialize	code/modules/antagonists/spy/spy_uplink.dm:14	spy	yes	full	proc
+proc	/datum/component/spy_uplink	RegisterWithParent	code/modules/antagonists/spy/spy_uplink.dm:23		yes	full	proc
+proc	/datum/component/spy_uplink	UnregisterFromParent	code/modules/antagonists/spy/spy_uplink.dm:29		yes	full	proc
+proc	/datum/component/spy_uplink	is_our_spy	code/modules/antagonists/spy/spy_uplink.dm:38	whoever	yes	full	proc root
+proc	/datum/component/spy_uplink	on_examine	code/modules/antagonists/spy/spy_uplink.dm:42	source,user,examine_list	yes	full	proc root
+proc	/datum/component/spy_uplink	block_pda_bombs	code/modules/antagonists/spy/spy_uplink.dm:51	source	yes	full	proc root
+proc	/datum/component/spy_uplink	on_attack_self	code/modules/antagonists/spy/spy_uplink.dm:56	source,user	yes	full	proc root
+proc	/datum/component/spy_uplink	on_item_atom_interaction	code/modules/antagonists/spy/spy_uplink.dm:63	source,user,target,modifiers	yes	full	proc root
+proc	/datum/component/spy_uplink	try_steal	code/modules/antagonists/spy/spy_uplink.dm:78	stealing,spy	yes	full	proc root
+proc	/datum/component/spy_uplink	start_stealing	code/modules/antagonists/spy/spy_uplink.dm:97	stealing,spy,bounty	yes	full	proc root
+proc	/datum/component/spy_uplink	steal_process	code/modules/antagonists/spy/spy_uplink.dm:135	stealing,spy,bounty	yes	full	proc root
+proc	/datum/component/spy_uplink	ui_interact	code/modules/antagonists/spy/spy_uplink.dm:183	user,ui	yes	full	proc
+proc	/datum/component/spy_uplink	ui_data	code/modules/antagonists/spy/spy_uplink.dm:189	user	yes	full	proc
+proc	/datum/component/spy_uplink	ui_status	code/modules/antagonists/spy/spy_uplink.dm:199	user,state	yes	full	proc
 type	/datum/component/avatar_connection	/datum/component	code/modules/bitrunning/components/avatar_connection.dm:7	live	datum_component_avatar_connection	1	0
 proc	/datum/component/avatar_connection	Initialize	code/modules/bitrunning/components/avatar_connection.dm:17	old_mind,old_body,server,pod,help_text,copy_body	yes	full	proc
 proc	/datum/component/avatar_connection	PostTransfer	code/modules/bitrunning/components/avatar_connection.dm:92	new_parent	yes	full	proc
@@ -29143,20 +29143,20 @@ proc	/datum/antagonist/spider	forge_objectives	code/modules/antagonists/spiders/
 type	/datum/antagonist/spider/flesh	/datum/antagonist/spider	code/modules/antagonists/spiders/spiders.dm:41	inert	datum_antagonist_spider_flesh	0	0
 proc	/datum/antagonist/spider/flesh	forge_objectives	code/modules/antagonists/spiders/spiders.dm:43		no	-	proc
 proc	/datum/antagonist/spider/flesh	greet	code/modules/antagonists/spiders/spiders.dm:53		no	-	proc
-type	/datum/antagonist/spy	/datum/antagonist	code/modules/antagonists/spy/spy.dm:2	inert	datum_antagonist_spy	0	0
-proc	/datum/antagonist/spy	on_gain	code/modules/antagonists/spy/spy.dm:27		no	-	proc
-proc	/datum/antagonist/spy	ui_static_data	code/modules/antagonists/spy/spy.dm:35	user	no	-	proc
-proc	/datum/antagonist/spy	get_admin_commands	code/modules/antagonists/spy/spy.dm:40		no	-	proc
-proc	/datum/antagonist/spy	see_bounties	code/modules/antagonists/spy/spy.dm:48		no	-	proc root
-proc	/datum/antagonist/spy	refresh_bounties	code/modules/antagonists/spy/spy.dm:59		no	-	proc root
-proc	/datum/antagonist/spy	admin_create_spy_uplink	code/modules/antagonists/spy/spy.dm:71		no	-	proc root
-proc	/datum/antagonist/spy	bounty_handler_vv	code/modules/antagonists/spy/spy.dm:78		no	-	proc root
-proc	/datum/antagonist/spy	auto_create_spy_uplink	code/modules/antagonists/spy/spy.dm:89	spy,give_backup	no	-	proc root
-proc	/datum/antagonist/spy	create_spy_uplink	code/modules/antagonists/spy/spy.dm:107	spy,spy_uplink	no	-	proc root
-proc	/datum/antagonist/spy	give_random_objectives	code/modules/antagonists/spy/spy.dm:129		no	-	proc root
-proc	/datum/antagonist/spy	antag_panel_data	code/modules/antagonists/spy/spy.dm:183		no	-	proc
-proc	/datum/antagonist/spy	roundend_report	code/modules/antagonists/spy/spy.dm:186		no	-	proc
-proc	/datum/antagonist/spy	get_preview_icon	code/modules/antagonists/spy/spy.dm:195		no	-	proc
+type	/datum/antagonist/spy	/datum/antagonist	code/modules/antagonists/spy/spy.dm:2	live	datum_antagonist_spy	1	0
+proc	/datum/antagonist/spy	on_gain	code/modules/antagonists/spy/spy.dm:27		yes	full	proc
+proc	/datum/antagonist/spy	ui_static_data	code/modules/antagonists/spy/spy.dm:35	user	yes	full	proc
+proc	/datum/antagonist/spy	get_admin_commands	code/modules/antagonists/spy/spy.dm:40		yes	full	proc
+proc	/datum/antagonist/spy	see_bounties	code/modules/antagonists/spy/spy.dm:48		yes	full	proc root
+proc	/datum/antagonist/spy	refresh_bounties	code/modules/antagonists/spy/spy.dm:59		yes	full	proc root
+proc	/datum/antagonist/spy	admin_create_spy_uplink	code/modules/antagonists/spy/spy.dm:71		yes	full	proc root
+proc	/datum/antagonist/spy	bounty_handler_vv	code/modules/antagonists/spy/spy.dm:78		yes	full	proc root
+proc	/datum/antagonist/spy	auto_create_spy_uplink	code/modules/antagonists/spy/spy.dm:89	spy,give_backup	yes	full	proc root
+proc	/datum/antagonist/spy	create_spy_uplink	code/modules/antagonists/spy/spy.dm:107	spy,spy_uplink	yes	full	proc root
+proc	/datum/antagonist/spy	give_random_objectives	code/modules/antagonists/spy/spy.dm:129		yes	full	proc root
+proc	/datum/antagonist/spy	antag_panel_data	code/modules/antagonists/spy/spy.dm:183		yes	full	proc
+proc	/datum/antagonist/spy	roundend_report	code/modules/antagonists/spy/spy.dm:186		yes	full	proc
+proc	/datum/antagonist/spy	get_preview_icon	code/modules/antagonists/spy/spy.dm:195		yes	full	proc
 type	/datum/antagonist/survivalist	/datum/antagonist	code/modules/antagonists/survivalist/survivalist.dm:2	live	datum_antagonist_survivalist	1	0
 proc	/datum/antagonist/survivalist	forge_objectives	code/modules/antagonists/survivalist/survivalist.dm:11		yes	full	proc
 proc	/datum/antagonist/survivalist	on_gain	code/modules/antagonists/survivalist/survivalist.dm:16		yes	full	proc
@@ -37073,85 +37073,85 @@ proc	/datum/revolution_handler	declare_revs_win	code/modules/antagonists/revolut
 proc	/datum/revolution_handler	declare_heads_win	code/modules/antagonists/revolution/revolution_handler.dm:83		yes	full	proc root
 proc	/datum/revolution_handler	check_rev_victory	code/modules/antagonists/revolution/revolution_handler.dm:116		yes	full	proc root
 proc	/datum/revolution_handler	check_heads_victory	code/modules/antagonists/revolution/revolution_handler.dm:122		yes	full	proc root
-type	/datum/spy_bounty	/datum	code/modules/antagonists/spy/spy_bounty.dm:13	inert	datum_spy_bounty	0	0
-proc	/datum/spy_bounty	New	code/modules/antagonists/spy/spy_bounty.dm:39	handler	no	-	proc
-proc	/datum/spy_bounty	to_ui_data	code/modules/antagonists/spy/spy_bounty.dm:47	user	no	-	proc root
-proc	/datum/spy_bounty	can_claim	code/modules/antagonists/spy/spy_bounty.dm:59	user	no	-	proc root
-proc	/datum/spy_bounty	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:70	handler	no	-	proc root
-proc	/datum/spy_bounty	select_reward	code/modules/antagonists/spy/spy_bounty.dm:74	handler	no	-	proc root
-proc	/datum/spy_bounty	clear_bounty	code/modules/antagonists/spy/spy_bounty.dm:107	handler	no	-	proc root
-proc	/datum/spy_bounty	is_stealable	code/modules/antagonists/spy/spy_bounty.dm:123	stealing	no	-	proc root
-proc	/datum/spy_bounty	get_dupe_protection_key	code/modules/antagonists/spy/spy_bounty.dm:137	stealing	no	-	proc root
-proc	/datum/spy_bounty	check_dupe	code/modules/antagonists/spy/spy_bounty.dm:150	handler,dupe_key,dupe_prob	no	-	proc root
-proc	/datum/spy_bounty	clean_up_stolen_item	code/modules/antagonists/spy/spy_bounty.dm:165	stealing,spy	no	-	proc root
-proc	/datum/spy_bounty	finish_cleanup	code/modules/antagonists/spy/spy_bounty.dm:194	stealing	no	-	proc root
-proc	/datum/spy_bounty	send_to_black_market	code/modules/antagonists/spy/spy_bounty.dm:204	thing,had_attack_hand_interaction,was_anchored	no	-	proc root
-type	/datum/spy_bounty/objective_item	/datum/spy_bounty	code/modules/antagonists/spy/spy_bounty.dm:235	inert	datum_spy_bounty_objective_item	0	0
-proc	/datum/spy_bounty/objective_item	can_claim	code/modules/antagonists/spy/spy_bounty.dm:242	user	no	-	proc
-proc	/datum/spy_bounty/objective_item	get_dupe_protection_key	code/modules/antagonists/spy/spy_bounty.dm:245	stealing	no	-	proc
-proc	/datum/spy_bounty/objective_item	is_valid_objective_item	code/modules/antagonists/spy/spy_bounty.dm:249	item	no	-	proc root
-proc	/datum/spy_bounty/objective_item	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:271	handler	no	-	proc
-proc	/datum/spy_bounty/objective_item	is_stealable	code/modules/antagonists/spy/spy_bounty.dm:303	stealing	no	-	proc
-type	/datum/spy_bounty/objective_item/random_easy	/datum/spy_bounty/objective_item	code/modules/antagonists/spy/spy_bounty.dm:309	inert	datum_spy_bounty_objective_item_random_easy	0	0
-type	/datum/spy_bounty/objective_item/random_medium	/datum/spy_bounty/objective_item	code/modules/antagonists/spy/spy_bounty.dm:313	inert	datum_spy_bounty_objective_item_random_medium	0	0
-type	/datum/spy_bounty/objective_item/random_hard	/datum/spy_bounty/objective_item	code/modules/antagonists/spy/spy_bounty.dm:317	inert	datum_spy_bounty_objective_item_random_hard	0	0
-type	/datum/spy_bounty/machine	/datum/spy_bounty	code/modules/antagonists/spy/spy_bounty.dm:320	inert	datum_spy_bounty_machine	0	0
-proc	/datum/spy_bounty/machine	Destroy	code/modules/antagonists/spy/spy_bounty.dm:331		no	-	proc
-proc	/datum/spy_bounty/machine	get_dupe_protection_key	code/modules/antagonists/spy/spy_bounty.dm:335	stealing	no	-	proc
-proc	/datum/spy_bounty/machine	send_to_black_market	code/modules/antagonists/spy/spy_bounty.dm:338	thing	no	-	proc
-proc	/datum/spy_bounty/machine	finish_cleanup	code/modules/antagonists/spy/spy_bounty.dm:363	stealing	no	-	proc
-proc	/datum/spy_bounty/machine	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:367	handler	no	-	proc
-proc	/datum/spy_bounty/machine	is_stealable	code/modules/antagonists/spy/spy_bounty.dm:406	stealing	no	-	proc
-type	/datum/spy_bounty/machine/random	/datum/spy_bounty/machine	code/modules/antagonists/spy/spy_bounty.dm:417	inert	datum_spy_bounty_machine_random	0	0
-proc	/datum/spy_bounty/machine/random	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:419	handler	no	-	proc
-type	/datum/spy_bounty/machine/random/easy	/datum/spy_bounty/machine/random	code/modules/antagonists/spy/spy_bounty.dm:435	inert	datum_spy_bounty_machine_random_easy	0	0
-type	/datum/spy_bounty/machine/random/medium	/datum/spy_bounty/machine/random	code/modules/antagonists/spy/spy_bounty.dm:454	inert	datum_spy_bounty_machine_random_medium	0	0
-type	/datum/spy_bounty/machine/random/hard	/datum/spy_bounty/machine/random	code/modules/antagonists/spy/spy_bounty.dm:480	inert	datum_spy_bounty_machine_random_hard	0	0
-proc	/datum/spy_bounty/machine/random/hard	can_claim	code/modules/antagonists/spy/spy_bounty.dm:487	user	no	-	proc
-type	/datum/spy_bounty/machine/random/hard/ai_sat_teleporter	/datum/spy_bounty/machine/random/hard	code/modules/antagonists/spy/spy_bounty.dm:491	inert	datum_spy_bounty_machine_random_hard_ai_sat_teleporter	0	0
-type	/datum/spy_bounty/machine/engineering_emitter	/datum/spy_bounty/machine	code/modules/antagonists/spy/spy_bounty.dm:472	inert	datum_spy_bounty_machine_engineering_emitter	0	0
-proc	/datum/spy_bounty/machine/engineering_emitter	can_claim	code/modules/antagonists/spy/spy_bounty.dm:476	user	no	-	proc
-type	/datum/spy_bounty/targets_person	/datum/spy_bounty	code/modules/antagonists/spy/spy_bounty.dm:499	inert	datum_spy_bounty_targets_person	0	0
-proc	/datum/spy_bounty/targets_person	get_dupe_protection_key	code/modules/antagonists/spy/spy_bounty.dm:504	stealing	no	-	proc
-proc	/datum/spy_bounty/targets_person	can_claim	code/modules/antagonists/spy/spy_bounty.dm:508	user	no	-	proc
-proc	/datum/spy_bounty/targets_person	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:511	handler	no	-	proc
-proc	/datum/spy_bounty/targets_person	is_valid_crewmember	code/modules/antagonists/spy/spy_bounty.dm:544	crewmember	no	-	proc root
-proc	/datum/spy_bounty/targets_person	target_found	code/modules/antagonists/spy/spy_bounty.dm:554	crewmember	no	-	proc root
-type	/datum/spy_bounty/targets_person/some_item	/datum/spy_bounty/targets_person	code/modules/antagonists/spy/spy_bounty.dm:560	inert	datum_spy_bounty_targets_person_some_item	0	0
-proc	/datum/spy_bounty/targets_person/some_item	is_valid_crewmember	code/modules/antagonists/spy/spy_bounty.dm:564	crewmember	no	-	proc
-proc	/datum/spy_bounty/targets_person/some_item	is_stealable	code/modules/antagonists/spy/spy_bounty.dm:567	stealing	no	-	proc
-proc	/datum/spy_bounty/targets_person/some_item	clean_up_stolen_item	code/modules/antagonists/spy/spy_bounty.dm:578	stealing,spy	no	-	proc
-proc	/datum/spy_bounty/targets_person/some_item	target_found	code/modules/antagonists/spy/spy_bounty.dm:591	crewmember	no	-	proc
-proc	/datum/spy_bounty/targets_person/some_item	find_desired_thing	code/modules/antagonists/spy/spy_bounty.dm:600	crewmember	no	-	proc root
-type	/datum/spy_bounty/targets_person/some_item/id	/datum/spy_bounty/targets_person/some_item	code/modules/antagonists/spy/spy_bounty.dm:605	inert	datum_spy_bounty_targets_person_some_item_id	0	0
-proc	/datum/spy_bounty/targets_person/some_item/id	find_desired_thing	code/modules/antagonists/spy/spy_bounty.dm:607	crewmember	no	-	proc
-proc	/datum/spy_bounty/targets_person/some_item/id	target_found	code/modules/antagonists/spy/spy_bounty.dm:614	crewmember	no	-	proc
-type	/datum/spy_bounty/targets_person/some_item/pda	/datum/spy_bounty/targets_person/some_item	code/modules/antagonists/spy/spy_bounty.dm:620	inert	datum_spy_bounty_targets_person_some_item_pda	0	0
-proc	/datum/spy_bounty/targets_person/some_item/pda	find_desired_thing	code/modules/antagonists/spy/spy_bounty.dm:622	crewmember	no	-	proc
-proc	/datum/spy_bounty/targets_person/some_item/pda	target_found	code/modules/antagonists/spy/spy_bounty.dm:629	crewmember	no	-	proc
-type	/datum/spy_bounty/targets_person/some_item/heirloom	/datum/spy_bounty/targets_person/some_item	code/modules/antagonists/spy/spy_bounty.dm:635	inert	datum_spy_bounty_targets_person_some_item_heirloom	0	0
-proc	/datum/spy_bounty/targets_person/some_item/heirloom	find_desired_thing	code/modules/antagonists/spy/spy_bounty.dm:638	crewmember	no	-	proc
-proc	/datum/spy_bounty/targets_person/some_item/heirloom	target_found	code/modules/antagonists/spy/spy_bounty.dm:642	crewmember	no	-	proc
-type	/datum/spy_bounty/targets_person/some_item/limb_or_organ	/datum/spy_bounty/targets_person/some_item	code/modules/antagonists/spy/spy_bounty.dm:648	inert	datum_spy_bounty_targets_person_some_item_limb_or_organ	0	0
-proc	/datum/spy_bounty/targets_person/some_item/limb_or_organ	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:650	handler	no	-	proc
-proc	/datum/spy_bounty/targets_person/some_item/limb_or_organ	find_desired_thing	code/modules/antagonists/spy/spy_bounty.dm:663	crewmember	no	-	proc
-type	/datum/spy_bounty/some_bot	/datum/spy_bounty	code/modules/antagonists/spy/spy_bounty.dm:671	inert	datum_spy_bounty_some_bot	0	0
-proc	/datum/spy_bounty/some_bot	get_dupe_protection_key	code/modules/antagonists/spy/spy_bounty.dm:678	stealing	no	-	proc
-proc	/datum/spy_bounty/some_bot	finish_cleanup	code/modules/antagonists/spy/spy_bounty.dm:681	stealing	no	-	proc
-proc	/datum/spy_bounty/some_bot	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:688	handler	no	-	proc
-proc	/datum/spy_bounty/some_bot	is_stealable	code/modules/antagonists/spy/spy_bounty.dm:713	stealing	no	-	proc
-type	/datum/spy_bounty/some_bot/beepsky	/datum/spy_bounty/some_bot	code/modules/antagonists/spy/spy_bounty.dm:717	inert	datum_spy_bounty_some_bot_beepsky	0	0
-type	/datum/spy_bounty/some_bot/ofitser	/datum/spy_bounty/some_bot	code/modules/antagonists/spy/spy_bounty.dm:723	inert	datum_spy_bounty_some_bot_ofitser	0	0
-type	/datum/spy_bounty/some_bot/armsky	/datum/spy_bounty/some_bot	code/modules/antagonists/spy/spy_bounty.dm:728	inert	datum_spy_bounty_some_bot_armsky	0	0
-type	/datum/spy_bounty/some_bot/pingsky	/datum/spy_bounty/some_bot	code/modules/antagonists/spy/spy_bounty.dm:733	inert	datum_spy_bounty_some_bot_pingsky	0	0
-type	/datum/spy_bounty/some_bot/scrubs	/datum/spy_bounty/some_bot	code/modules/antagonists/spy/spy_bounty.dm:738	inert	datum_spy_bounty_some_bot_scrubs	0	0
-proc	/datum/spy_bounty/some_bot/scrubs	can_claim	code/modules/antagonists/spy/spy_bounty.dm:742	user	no	-	proc
-type	/datum/spy_bounty_handler	/datum	code/modules/antagonists/spy/spy_bounty_handler.dm:55	inert	datum_spy_bounty_handler	0	0
-proc	/datum/spy_bounty_handler	New	code/modules/antagonists/spy/spy_bounty_handler.dm:101		no	-	proc
-proc	/datum/spy_bounty_handler	try_add_to_loot_pool	code/modules/antagonists/spy/spy_bounty_handler.dm:139	item	no	-	proc root
-proc	/datum/spy_bounty_handler	get_all_bounties	code/modules/antagonists/spy/spy_bounty_handler.dm:154		no	-	proc root
-proc	/datum/spy_bounty_handler	refresh_bounty_list	code/modules/antagonists/spy/spy_bounty_handler.dm:163		no	-	proc root
-proc	/datum/spy_bounty_handler	force_refresh	code/modules/antagonists/spy/spy_bounty_handler.dm:200		no	-	proc root
+type	/datum/spy_bounty	/datum	code/modules/antagonists/spy/spy_bounty.dm:13	live	datum_spy_bounty	1	0
+proc	/datum/spy_bounty	New	code/modules/antagonists/spy/spy_bounty.dm:39	handler	yes	full	proc
+proc	/datum/spy_bounty	to_ui_data	code/modules/antagonists/spy/spy_bounty.dm:47	user	yes	full	proc root
+proc	/datum/spy_bounty	can_claim	code/modules/antagonists/spy/spy_bounty.dm:59	user	yes	full	proc root
+proc	/datum/spy_bounty	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:70	handler	yes	full	proc root
+proc	/datum/spy_bounty	select_reward	code/modules/antagonists/spy/spy_bounty.dm:74	handler	yes	full	proc root
+proc	/datum/spy_bounty	clear_bounty	code/modules/antagonists/spy/spy_bounty.dm:107	handler	yes	full	proc root
+proc	/datum/spy_bounty	is_stealable	code/modules/antagonists/spy/spy_bounty.dm:123	stealing	yes	full	proc root
+proc	/datum/spy_bounty	get_dupe_protection_key	code/modules/antagonists/spy/spy_bounty.dm:137	stealing	yes	full	proc root
+proc	/datum/spy_bounty	check_dupe	code/modules/antagonists/spy/spy_bounty.dm:150	handler,dupe_key,dupe_prob	yes	full	proc root
+proc	/datum/spy_bounty	clean_up_stolen_item	code/modules/antagonists/spy/spy_bounty.dm:165	stealing,spy	yes	full	proc root
+proc	/datum/spy_bounty	finish_cleanup	code/modules/antagonists/spy/spy_bounty.dm:194	stealing	yes	full	proc root
+proc	/datum/spy_bounty	send_to_black_market	code/modules/antagonists/spy/spy_bounty.dm:204	thing,had_attack_hand_interaction,was_anchored	yes	full	proc root
+type	/datum/spy_bounty/objective_item	/datum/spy_bounty	code/modules/antagonists/spy/spy_bounty.dm:235	live	datum_spy_bounty_objective_item	1	0
+proc	/datum/spy_bounty/objective_item	can_claim	code/modules/antagonists/spy/spy_bounty.dm:242	user	yes	full	proc
+proc	/datum/spy_bounty/objective_item	get_dupe_protection_key	code/modules/antagonists/spy/spy_bounty.dm:245	stealing	yes	full	proc
+proc	/datum/spy_bounty/objective_item	is_valid_objective_item	code/modules/antagonists/spy/spy_bounty.dm:249	item	yes	full	proc root
+proc	/datum/spy_bounty/objective_item	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:271	handler	yes	full	proc
+proc	/datum/spy_bounty/objective_item	is_stealable	code/modules/antagonists/spy/spy_bounty.dm:303	stealing	yes	full	proc
+type	/datum/spy_bounty/objective_item/random_easy	/datum/spy_bounty/objective_item	code/modules/antagonists/spy/spy_bounty.dm:309	live	datum_spy_bounty_objective_item_random_easy	0	0
+type	/datum/spy_bounty/objective_item/random_medium	/datum/spy_bounty/objective_item	code/modules/antagonists/spy/spy_bounty.dm:313	live	datum_spy_bounty_objective_item_random_medium	0	0
+type	/datum/spy_bounty/objective_item/random_hard	/datum/spy_bounty/objective_item	code/modules/antagonists/spy/spy_bounty.dm:317	live	datum_spy_bounty_objective_item_random_hard	0	0
+type	/datum/spy_bounty/machine	/datum/spy_bounty	code/modules/antagonists/spy/spy_bounty.dm:320	live	datum_spy_bounty_machine	1	0
+proc	/datum/spy_bounty/machine	Destroy	code/modules/antagonists/spy/spy_bounty.dm:331		yes	full	proc
+proc	/datum/spy_bounty/machine	get_dupe_protection_key	code/modules/antagonists/spy/spy_bounty.dm:335	stealing	yes	full	proc
+proc	/datum/spy_bounty/machine	send_to_black_market	code/modules/antagonists/spy/spy_bounty.dm:338	thing	yes	full	proc
+proc	/datum/spy_bounty/machine	finish_cleanup	code/modules/antagonists/spy/spy_bounty.dm:363	stealing	yes	full	proc
+proc	/datum/spy_bounty/machine	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:367	handler	yes	full	proc
+proc	/datum/spy_bounty/machine	is_stealable	code/modules/antagonists/spy/spy_bounty.dm:406	stealing	yes	full	proc
+type	/datum/spy_bounty/machine/random	/datum/spy_bounty/machine	code/modules/antagonists/spy/spy_bounty.dm:417	live	datum_spy_bounty_machine_random	1	0
+proc	/datum/spy_bounty/machine/random	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:419	handler	yes	full	proc
+type	/datum/spy_bounty/machine/random/easy	/datum/spy_bounty/machine/random	code/modules/antagonists/spy/spy_bounty.dm:435	live	datum_spy_bounty_machine_random_easy	0	0
+type	/datum/spy_bounty/machine/random/medium	/datum/spy_bounty/machine/random	code/modules/antagonists/spy/spy_bounty.dm:454	live	datum_spy_bounty_machine_random_medium	0	0
+type	/datum/spy_bounty/machine/random/hard	/datum/spy_bounty/machine/random	code/modules/antagonists/spy/spy_bounty.dm:480	live	datum_spy_bounty_machine_random_hard	1	0
+proc	/datum/spy_bounty/machine/random/hard	can_claim	code/modules/antagonists/spy/spy_bounty.dm:487	user	yes	full	proc
+type	/datum/spy_bounty/machine/random/hard/ai_sat_teleporter	/datum/spy_bounty/machine/random/hard	code/modules/antagonists/spy/spy_bounty.dm:491	live	datum_spy_bounty_machine_random_hard_ai_sat_teleporter	0	0
+type	/datum/spy_bounty/machine/engineering_emitter	/datum/spy_bounty/machine	code/modules/antagonists/spy/spy_bounty.dm:472	live	datum_spy_bounty_machine_engineering_emitter	1	0
+proc	/datum/spy_bounty/machine/engineering_emitter	can_claim	code/modules/antagonists/spy/spy_bounty.dm:476	user	yes	full	proc
+type	/datum/spy_bounty/targets_person	/datum/spy_bounty	code/modules/antagonists/spy/spy_bounty.dm:499	live	datum_spy_bounty_targets_person	1	0
+proc	/datum/spy_bounty/targets_person	get_dupe_protection_key	code/modules/antagonists/spy/spy_bounty.dm:504	stealing	yes	full	proc
+proc	/datum/spy_bounty/targets_person	can_claim	code/modules/antagonists/spy/spy_bounty.dm:508	user	yes	full	proc
+proc	/datum/spy_bounty/targets_person	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:511	handler	yes	full	proc
+proc	/datum/spy_bounty/targets_person	is_valid_crewmember	code/modules/antagonists/spy/spy_bounty.dm:544	crewmember	yes	full	proc root
+proc	/datum/spy_bounty/targets_person	target_found	code/modules/antagonists/spy/spy_bounty.dm:554	crewmember	yes	full	proc root
+type	/datum/spy_bounty/targets_person/some_item	/datum/spy_bounty/targets_person	code/modules/antagonists/spy/spy_bounty.dm:560	live	datum_spy_bounty_targets_person_some_item	1	0
+proc	/datum/spy_bounty/targets_person/some_item	is_valid_crewmember	code/modules/antagonists/spy/spy_bounty.dm:564	crewmember	yes	full	proc
+proc	/datum/spy_bounty/targets_person/some_item	is_stealable	code/modules/antagonists/spy/spy_bounty.dm:567	stealing	yes	full	proc
+proc	/datum/spy_bounty/targets_person/some_item	clean_up_stolen_item	code/modules/antagonists/spy/spy_bounty.dm:578	stealing,spy	yes	full	proc
+proc	/datum/spy_bounty/targets_person/some_item	target_found	code/modules/antagonists/spy/spy_bounty.dm:591	crewmember	yes	full	proc
+proc	/datum/spy_bounty/targets_person/some_item	find_desired_thing	code/modules/antagonists/spy/spy_bounty.dm:600	crewmember	yes	full	proc root
+type	/datum/spy_bounty/targets_person/some_item/id	/datum/spy_bounty/targets_person/some_item	code/modules/antagonists/spy/spy_bounty.dm:605	live	datum_spy_bounty_targets_person_some_item_id	1	0
+proc	/datum/spy_bounty/targets_person/some_item/id	find_desired_thing	code/modules/antagonists/spy/spy_bounty.dm:607	crewmember	yes	full	proc
+proc	/datum/spy_bounty/targets_person/some_item/id	target_found	code/modules/antagonists/spy/spy_bounty.dm:614	crewmember	yes	full	proc
+type	/datum/spy_bounty/targets_person/some_item/pda	/datum/spy_bounty/targets_person/some_item	code/modules/antagonists/spy/spy_bounty.dm:620	live	datum_spy_bounty_targets_person_some_item_pda	1	0
+proc	/datum/spy_bounty/targets_person/some_item/pda	find_desired_thing	code/modules/antagonists/spy/spy_bounty.dm:622	crewmember	yes	full	proc
+proc	/datum/spy_bounty/targets_person/some_item/pda	target_found	code/modules/antagonists/spy/spy_bounty.dm:629	crewmember	yes	full	proc
+type	/datum/spy_bounty/targets_person/some_item/heirloom	/datum/spy_bounty/targets_person/some_item	code/modules/antagonists/spy/spy_bounty.dm:635	live	datum_spy_bounty_targets_person_some_item_heirloom	1	0
+proc	/datum/spy_bounty/targets_person/some_item/heirloom	find_desired_thing	code/modules/antagonists/spy/spy_bounty.dm:638	crewmember	yes	full	proc
+proc	/datum/spy_bounty/targets_person/some_item/heirloom	target_found	code/modules/antagonists/spy/spy_bounty.dm:642	crewmember	yes	full	proc
+type	/datum/spy_bounty/targets_person/some_item/limb_or_organ	/datum/spy_bounty/targets_person/some_item	code/modules/antagonists/spy/spy_bounty.dm:648	live	datum_spy_bounty_targets_person_some_item_limb_or_organ	1	0
+proc	/datum/spy_bounty/targets_person/some_item/limb_or_organ	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:650	handler	yes	full	proc
+proc	/datum/spy_bounty/targets_person/some_item/limb_or_organ	find_desired_thing	code/modules/antagonists/spy/spy_bounty.dm:663	crewmember	yes	full	proc
+type	/datum/spy_bounty/some_bot	/datum/spy_bounty	code/modules/antagonists/spy/spy_bounty.dm:671	live	datum_spy_bounty_some_bot	1	0
+proc	/datum/spy_bounty/some_bot	get_dupe_protection_key	code/modules/antagonists/spy/spy_bounty.dm:678	stealing	yes	full	proc
+proc	/datum/spy_bounty/some_bot	finish_cleanup	code/modules/antagonists/spy/spy_bounty.dm:681	stealing	yes	full	proc
+proc	/datum/spy_bounty/some_bot	init_bounty	code/modules/antagonists/spy/spy_bounty.dm:688	handler	yes	full	proc
+proc	/datum/spy_bounty/some_bot	is_stealable	code/modules/antagonists/spy/spy_bounty.dm:713	stealing	yes	full	proc
+type	/datum/spy_bounty/some_bot/beepsky	/datum/spy_bounty/some_bot	code/modules/antagonists/spy/spy_bounty.dm:717	live	datum_spy_bounty_some_bot_beepsky	0	0
+type	/datum/spy_bounty/some_bot/ofitser	/datum/spy_bounty/some_bot	code/modules/antagonists/spy/spy_bounty.dm:723	live	datum_spy_bounty_some_bot_ofitser	0	0
+type	/datum/spy_bounty/some_bot/armsky	/datum/spy_bounty/some_bot	code/modules/antagonists/spy/spy_bounty.dm:728	live	datum_spy_bounty_some_bot_armsky	0	0
+type	/datum/spy_bounty/some_bot/pingsky	/datum/spy_bounty/some_bot	code/modules/antagonists/spy/spy_bounty.dm:733	live	datum_spy_bounty_some_bot_pingsky	0	0
+type	/datum/spy_bounty/some_bot/scrubs	/datum/spy_bounty/some_bot	code/modules/antagonists/spy/spy_bounty.dm:738	live	datum_spy_bounty_some_bot_scrubs	1	0
+proc	/datum/spy_bounty/some_bot/scrubs	can_claim	code/modules/antagonists/spy/spy_bounty.dm:742	user	yes	full	proc
+type	/datum/spy_bounty_handler	/datum	code/modules/antagonists/spy/spy_bounty_handler.dm:55	live	datum_spy_bounty_handler	1	0
+proc	/datum/spy_bounty_handler	New	code/modules/antagonists/spy/spy_bounty_handler.dm:101		yes	full	proc
+proc	/datum/spy_bounty_handler	try_add_to_loot_pool	code/modules/antagonists/spy/spy_bounty_handler.dm:139	item	yes	full	proc root
+proc	/datum/spy_bounty_handler	get_all_bounties	code/modules/antagonists/spy/spy_bounty_handler.dm:154		yes	full	proc root
+proc	/datum/spy_bounty_handler	refresh_bounty_list	code/modules/antagonists/spy/spy_bounty_handler.dm:163		yes	full	proc root
+proc	/datum/spy_bounty_handler	force_refresh	code/modules/antagonists/spy/spy_bounty_handler.dm:200		yes	full	proc root
 type	/datum/uplink_handler	/datum	code/modules/antagonists/traitor/uplink_handler.dm:8	live	datum_uplink_handler	1	0
 proc	/datum/uplink_handler	Destroy	code/modules/antagonists/traitor/uplink_handler.dm:36	force	yes	full	proc
 proc	/datum/uplink_handler	on_update	code/modules/antagonists/traitor/uplink_handler.dm:42		yes	full	proc root
@@ -61109,15 +61109,15 @@ proc	/obj/item/gun/ballistic/shotgun/automatic/combat	add_seclight_point	code/mo
 type	/obj/item/gun/ballistic/shotgun/automatic/combat/compact	/obj/item/gun/ballistic/shotgun/automatic/combat	code/modules/projectiles/guns/ballistic/shotgun.dm:104	live	obj_item_gun_ballistic_shotgun_automatic_combat_compact	1	0
 proc	/obj/item/gun/ballistic/shotgun/automatic/combat/compact	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:386		yes	full	proc
 proc	/obj/item/gun/ballistic/shotgun/automatic/combat/compact	add_seclight_point	code/modules/projectiles/guns/ballistic/shotgun.dm:112		yes	full	proc
-type	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	/obj/item/gun/ballistic/shotgun/automatic	code/modules/projectiles/guns/ballistic/shotgun.dm:122	inert	obj_item_gun_ballistic_shotgun_automatic_dual_tube	0	0
-proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	examine	code/modules/projectiles/guns/ballistic/shotgun.dm:150	user	no	-	proc
-proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	Initialize	code/modules/projectiles/guns/ballistic/shotgun.dm:154	mapload	no	-	proc
-proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	Destroy	code/modules/projectiles/guns/ballistic/shotgun.dm:159		no	-	proc
-proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	attack_self	code/modules/projectiles/guns/ballistic/shotgun.dm:163	user	no	-	proc
-proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	toggle_tube	code/modules/projectiles/guns/ballistic/shotgun.dm:169	user	no	-	proc root
-proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	click_alt	code/modules/projectiles/guns/ballistic/shotgun.dm:180	user	no	-	proc
-type	/obj/item/gun/ballistic/shotgun/automatic/dual_tube/bounty	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	code/modules/projectiles/guns/ballistic/shotgun.dm:142	inert	obj_item_gun_ballistic_shotgun_automatic_dual_tube_bounty	0	0
-type	/obj/item/gun/ballistic/shotgun/automatic/dual_tube/deadly	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	code/modules/projectiles/guns/ballistic/shotgun.dm:147	inert	obj_item_gun_ballistic_shotgun_automatic_dual_tube_deadly	0	0
+type	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	/obj/item/gun/ballistic/shotgun/automatic	code/modules/projectiles/guns/ballistic/shotgun.dm:122	live	obj_item_gun_ballistic_shotgun_automatic_dual_tube	1	0
+proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	examine	code/modules/projectiles/guns/ballistic/shotgun.dm:150	user	yes	full	proc
+proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	Initialize	code/modules/projectiles/guns/ballistic/shotgun.dm:154	mapload	yes	full	proc
+proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	Destroy	code/modules/projectiles/guns/ballistic/shotgun.dm:159		yes	full	proc
+proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	attack_self	code/modules/projectiles/guns/ballistic/shotgun.dm:163	user	yes	full	proc
+proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	toggle_tube	code/modules/projectiles/guns/ballistic/shotgun.dm:169	user	yes	full	proc root
+proc	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	click_alt	code/modules/projectiles/guns/ballistic/shotgun.dm:180	user	yes	full	proc
+type	/obj/item/gun/ballistic/shotgun/automatic/dual_tube/bounty	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	code/modules/projectiles/guns/ballistic/shotgun.dm:142	live	obj_item_gun_ballistic_shotgun_automatic_dual_tube_bounty	0	0
+type	/obj/item/gun/ballistic/shotgun/automatic/dual_tube/deadly	/obj/item/gun/ballistic/shotgun/automatic/dual_tube	code/modules/projectiles/guns/ballistic/shotgun.dm:147	live	obj_item_gun_ballistic_shotgun_automatic_dual_tube_deadly	0	0
 type	/obj/item/gun/ballistic/shotgun/riot	/obj/item/gun/ballistic/shotgun	code/modules/projectiles/guns/ballistic/shotgun.dm:45	live	obj_item_gun_ballistic_shotgun_riot	1	0
 proc	/obj/item/gun/ballistic/shotgun/riot	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:823		yes	full	proc
 proc	/obj/item/gun/ballistic/shotgun/riot	add_seclight_point	code/modules/projectiles/guns/ballistic/shotgun.dm:56		yes	full	proc
