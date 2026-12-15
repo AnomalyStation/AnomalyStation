@@ -125,7 +125,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle (done) | 1.5 d | B30, B34 |
 | B33 | tg's job configuration (`jobconfig.toml`) (done) | 0.5 d | B31, B32, B34 |
 | B34 | The ghost roles left: the unused roles and the corpses (done) | 0.5 d | B29, B30, B32, B33 |
-| B35-B38 | The department shifts (only if Q1 says so) | 1-1.5 d each | each other |
+| B35-B38 | The department shifts (Q1: (b), D445) | 1-1.5 d each | each other |
 
 About 6 days, 11 with B35-B38. B30 and B33 both add files to the host's config list (`ServerHost.cs`): not at the same time.
 B28 to B34 need no owner answer.
@@ -181,7 +181,7 @@ Tests: core (each spawner makes its mob with its outfit and its `special`; the c
 spawns the exile's spawner and a ghost takes it from the spawners menu). Visuals: the spawners' sprites, the cerulean skeleton's
 fish tail. Status: done.
 
-**B35-B38. The department shifts** (only if Q1 (b)): B35 Security and Command, B36 Medical and Science, B37 Engineering and
+**B35-B38. The department shifts** (Q1 answered (b), D445): B35 Security and Command, B36 Medical and Science, B37 Engineering and
 Supply, B38 Service and Silicon. Per job of the departments, one server gameplay test that plays the job's tg work loop on
 MetaStation (the brig's timer, records and labor camp; the autopsy; the techweb's research; the janitor's cart; the lawyer's
 and curator's tools...), each fix small enough is made in the package, a larger one gets a row; PORT-CHECKLIST section 5's rows
@@ -189,7 +189,7 @@ rewritten to what the shift shows.
 
 ## 4. Questions for the owner
 
-1. **Q1. What "the departments behind the open jobs" means now.** The survey (1.4) finds the departments' tg code translated but
+1. **Q1. What "the departments behind the open jobs" means now.** Answered (b), D445 (2026-12-15). The survey (1.4) finds the departments' tg code translated but
    for 13 small pieces and the job configuration (B31-B33). (a) Only those packages, and the checklist's departments row closes
    with them; (b) also the department shifts B35-B38: a gameplay test of every job's work loop on a real server, fixing what
    breaks; (c) as (b), and the departments' machines still drawn as stand-ins get their 3D models first (an art task of the models
