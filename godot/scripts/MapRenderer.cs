@@ -2235,8 +2235,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     : lying != 0f ? LyingTransform(origin, yaw, parts[0].Mesh, lying) : new Transform3D(new Basis(Vector3.Up, yaw), origin),
                 Color = new Color(PieceParts.ModeModel / 8f, glow > 0f ? PieceParts.Light / 32f : 0f, glow > 0f ? glow + lampMark : 0f,
                     record.IsDoor ? record.Door.Open : byState || hinged ? record.ClosetOpen : 0f),
-                // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader)
-                Custom = new Color(picture % 2048, picture / 2048, 0, shaded ? 2 : 1),
+                // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader); plus 4: a two-tile door, its sliding parts cut at the
+                // second tile's far edge, not the first's
+                Custom = new Color(picture % 2048, picture / 2048, 0, (shaded ? 2 : 1) + (model.MultiTile ? 4 : 0)),
                 Mesh = mesh,
                 Wall = PieceParts.BlocksLight(record.Placed.Shape, record.Entity.TypePath),
             };
@@ -2389,7 +2390,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             return false;
         if ((pick is DoorPicture.OwnFirst or DoorPicture.OwnLast) && _atlas.TryStill(_tables, Look(record), last: pick == DoorPicture.OwnLast, out id))
             return true;
-        if (_replica.TryGetAppearance(record.Entity.State.Appearance, out AppearanceEntry entry) && _atlas.TryLibraryPicture(_replica.ResolveResource(entry.Icon), "closed", trim: false, out id))
+        if (!_replica.TryGetAppearance(record.Entity.State.Appearance, out AppearanceEntry entry))
+            return false;
+        string icon = _replica.ResolveResource(entry.Icon);
+        // a door whose shut state is its base, not "closed" (a material door's "metal", open "metalopen")
+        string state = record.SeenState;
+        if (_atlas.TryLibraryPicture(icon, "closed", trim: false, out id)
+            || state != null && state.EndsWith("open", StringComparison.Ordinal) && state.Length > 4 && _atlas.TryLibraryPicture(icon, state[..^4], trim: false, out id))
         {
             record.PictureIsFallback = true;
             return true;
@@ -2585,7 +2592,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 door.Door.Moving = true;
             else if (!door.Door.Moving)
                 continue;
-            DoorAnimation.Step(ref door.Door, guessed ?? door.SeenState, guessed != null ? DoorSolid(door) : door.SeenSolid, dt);
+            DoorAnimation.Step(ref door.Door, guessed ?? FlickedDoorState(door) ?? door.SeenState, guessed != null ? DoorSolid(door) : door.SeenSolid, dt);
             PushDoor(door);
         }
         StepClosets(dt);
@@ -2625,6 +2632,15 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private void StartFlick(StaticRecord record)
     {
         EntityState s = record.Entity.State;
+        // tg's material door flicks its opening and closing and takes its new state a second later (mineral_doors.dm Open, Close): its panels slide with
+        // the flick, as an airlock's do with its opening state; the flick's frames, which draw that slide, are not played on them.
+        if (record.IsDoor && !s.FlickAppearance.IsNone && DoorAnimation.PhaseOf(StateOf(s.FlickAppearance)) is DoorPhase.Opening or DoorPhase.Closing)
+        {
+            record.DoorFlick = StateOf(s.FlickAppearance);
+            record.DoorFlickTick = s.FlickTick;
+            record.Door.Moving = true;
+            return;
+        }
         // A firelock's model shows its parts' own states and slides by its state (ReadSlideState): a flick's frames (its deny) are not drawn on its leaves.
         if (SlidesByState(record))
             return;
@@ -2645,6 +2661,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.FlickStart = _clock - age;
         Track(record);
     }
+
+    // A door's flicked opening or closing (StartFlick) while its own state has not followed it yet: tg's material door takes it a second later; past two
+    // seconds the flick is stale (the door did not move after all) and its own state rules again.
+    private string FlickedDoorState(StaticRecord door)
+        => door.DoorFlick != null && Math.Max(0, _replica.Tick - door.DoorFlickTick) / (double)MotionMath.TicksPerSecond < 2.0 ? door.DoorFlick : null;
 
     // A flick on a thing a model draws whose frames have models of their own (ModelEntry.FlickFrame: a mounted flash's burst): those models stand in for it,
     // frame by frame at the flick's timing (StepFlickModel), and its own model comes back when the flick ends.
@@ -3012,6 +3033,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 record.AnimationStart = _clock;
                 if (record.IsDoor)
                 {
+                    record.DoorFlick = null; // its own state has followed the flick
                     // DoorPictures: closed or denying, the appearance's own picture again with its overlays (the panel, welded, the bolt,
                     // emergency and deny lights, sparks) and their frames; opening or closing, the closed position of its states; a door
                     // that came to rest open keeps its panels' picture.

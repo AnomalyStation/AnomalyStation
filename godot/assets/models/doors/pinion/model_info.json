@@ -1,0 +1,46 @@
+{
+  "source": "assets/tg/icons/obj/doors/airlocks/clockwork/pinion_airlock.png",
+  "state": "closed",
+  "rect": [
+    0,
+    0,
+    32,
+    32
+  ],
+  "source_sha256": "61bce888357c2c5d1320ed954ff668c013aac490b6ddcfe18fb51c73a65b3e49",
+  "parts": {
+    "pinion_Door_Left": {
+      "triangles": 376,
+      "open_offset_godot": [
+        -1.0,
+        0,
+        0
+      ],
+      "layers": [
+        "closed",
+        "fill_closed"
+      ]
+    },
+    "pinion_Door_Right": {
+      "triangles": 362,
+      "open_offset_godot": [
+        1.0,
+        0,
+        0
+      ],
+      "layers": [
+        "closed",
+        "fill_closed"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "animation": "Open (reverse to close)",
+  "triangles": 738,
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.20625
+  ]
+}

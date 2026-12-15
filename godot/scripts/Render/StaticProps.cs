@@ -84,6 +84,12 @@ internal sealed class StaticRecord
     public bool IsDoor;
     public DoorAnimState Door;
 
+    /// <summary>The opening or closing state a door flicked (a material door's <c>metalopening</c>) until its own state follows; null when none.</summary>
+    public string DoorFlick;
+
+    /// <summary>The tick <see cref="DoorFlick"/> started in.</summary>
+    public long DoorFlickTick;
+
     /// <summary>
     /// The icon states of tg's short-lived visuals on it (flick_overlay_view: a button's success or error light) that its model draws as overlays
     /// (MapRenderer.TryAbsorbVisual), by the visual's id; empty when none.

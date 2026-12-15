@@ -800,6 +800,281 @@
       }
     },
     {
+      // tg's large airlock (multi_tile/public/glass.dmi, airlock.dm multi_tile): one model over its own tile and its filler's, half a tile toward the filler.
+      // Its sprite is a 64 x 64 frame drawn from above for EAST and WEST, so the model keeps its own texture (the south frame) and turns with its dir.
+      // The leaves part sideways and the middle panel rises into the lintel, as tg's opening frames.
+      "id": "public_airlock_large",
+      "icons": [ "icons/obj/doors/airlocks/multi_tile/public/glass.dmi" ],
+      "rule": "airlock",
+      "texture": "model",
+      "offset": [ 1.0, 0, 0 ],
+      "multiTile": true,
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "left": { "file": "doors/public_glass_large/public_glass_large.glb", "node": "public_glass_large_Door_Left", "slide": -1.5 },
+        "right": { "file": "doors/public_glass_large/public_glass_large.glb", "node": "public_glass_large_Door_Right", "slide": 1.5 },
+        "centre": { "file": "doors/public_glass_large/public_glass_large.glb", "node": "public_glass_large_Centre_lift", "slide": [0, 2.0] }
+      }
+    },
+    {
+      // tg's abductor airlock (abductor_airlock.dmi): two guides that stay, showing the open frame, and four tongues that part up and down, each its own way.
+      "id": "abductor_airlock",
+      "icons": [ "icons/obj/doors/airlocks/abductor/abductor_airlock.dmi" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "guideFront": { "file": "doors/abductor/abductor.glb", "node": "abductor_Guide_Front", "picture": "open" },
+        "guideRear": { "file": "doors/abductor/abductor.glb", "node": "abductor_Guide_Rear", "picture": "open" },
+        "upper0": { "file": "doors/abductor/abductor.glb", "node": "abductor_Tongue_0_Upper", "slide": [0, 1.25] },
+        "lower0": { "file": "doors/abductor/abductor.glb", "node": "abductor_Tongue_0_Lower", "slide": [0, -0.75] },
+        "upper1": { "file": "doors/abductor/abductor.glb", "node": "abductor_Tongue_1_Upper", "slide": [0, 0.75] },
+        "lower1": { "file": "doors/abductor/abductor.glb", "node": "abductor_Tongue_1_Lower", "slide": [0, -1.25] },
+        "upper2": { "file": "doors/abductor/abductor.glb", "node": "abductor_Tongue_2_Upper", "slide": [0, 1.125] },
+        "lower2": { "file": "doors/abductor/abductor.glb", "node": "abductor_Tongue_2_Lower", "slide": [0, -0.875] },
+        "upper3": { "file": "doors/abductor/abductor.glb", "node": "abductor_Tongue_3_Upper", "slide": [0, 1.5625] },
+        "lower3": { "file": "doors/abductor/abductor.glb", "node": "abductor_Tongue_3_Lower", "slide": [0, -0.4375] }
+      }
+    },
+    {
+      // tg's cult airlocks with runes (cult/runed/cult.dmi). The right leaf carries the seam.
+      "id": "cult_airlock_runed",
+      "icons": [ "icons/obj/doors/airlocks/cult/runed/cult.dmi" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "left": { "file": "doors/cult_runed/cult_runed.glb", "node": "cult_runed_Door_Left", "slide": -1.125 },
+        "right": { "file": "doors/cult_runed/cult_runed.glb", "node": "cult_runed_Door_Right", "slide": 1.0 }
+      }
+    },
+    {
+      // tg's cult airlocks without runes (cult/unruned/cult.dmi).
+      "id": "cult_airlock_unruned",
+      "icons": [ "icons/obj/doors/airlocks/cult/unruned/cult.dmi" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "left": { "file": "doors/cult_unruned/cult_unruned.glb", "node": "cult_unruned_Door_Left", "slide": -1.125 },
+        "right": { "file": "doors/cult_unruned/cult_unruned.glb", "node": "cult_unruned_Door_Right", "slide": 1.0 }
+      }
+    },
+    {
+      // tg's bronze airlock (clockwork/pinion_airlock.dmi).
+      "id": "pinion_airlock",
+      "icons": [ "icons/obj/doors/airlocks/clockwork/pinion_airlock.dmi" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "left": { "file": "doors/pinion/pinion.glb", "node": "pinion_Door_Left", "slide": -1.0 },
+        "right": { "file": "doors/pinion/pinion.glb", "node": "pinion_Door_Right", "slide": 1.0 }
+      }
+    },
+    {
+      // tg's survival pod airlock (survival_pod.dm, survival/survival.dmi).
+      "id": "survival_pod_airlock",
+      "icons": [ "icons/obj/doors/airlocks/survival/survival.dmi" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "left": { "file": "doors/survival_pod/survival_pod.glb", "node": "survival_pod_Door_Left", "slide": -1.0 },
+        "right": { "file": "doors/survival_pod/survival_pod.glb", "node": "survival_pod_Door_Right", "slide": 1.0 }
+      }
+    },
+    {
+      // tg's syndicate high security airlock (syndicate/highsec.dmi).
+      "id": "syndicate_highsec_airlock",
+      "icons": [ "icons/obj/doors/airlocks/syndicate/highsec.dmi" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "left": { "file": "doors/syndicate_highsec/syndicate_highsec.glb", "node": "syndicate_highsec_Door_Left", "slide": -1.0625 },
+        "right": { "file": "doors/syndicate_highsec/syndicate_highsec.glb", "node": "syndicate_highsec_Door_Right", "slide": 1.0625 }
+      }
+    },
+    {
+      // tg's material airlock (airlock.dm material, greyscale material_airlock): the leaves take its composed picture, so its material's colours.
+      "id": "material_airlock",
+      "icons": [ "gags:/datum/greyscale_config/material_airlock|*" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "left": { "file": "doors/material_airlock/material_airlock.glb", "node": "material_airlock_Door_Left", "slide": -1.125 },
+        "right": { "file": "doors/material_airlock/material_airlock.glb", "node": "material_airlock_Door_Right", "slide": 1.0 }
+      }
+    },
+    {
+      // tg's elevator door (transport_module.dm poddoor/lift, liftdoor.dmi): two glass leaves that part sideways.
+      "id": "lift_door",
+      "icons": [ "icons/obj/doors/liftdoor.dmi" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "left": { "file": "doors/lift/lift.glb", "node": "lift_Door_Left", "slide": -1.125 },
+        "right": { "file": "doors/lift/lift.glb", "node": "lift_Door_Right", "slide": 1.0 }
+      }
+    },
+    {
+      // tg's syndicate shutters (shutters.dm syndicate, syndicateshutters.dmi): four slats rise into the guides at the top.
+      "id": "syndicate_shutters",
+      "icons": [ "icons/obj/doors/syndicateshutters.dmi" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "guideFront": { "file": "doors/syndicate_shutters/syndicate_shutters.glb", "node": "syndicate_shutters_Guide_Front" },
+        "guideRear": { "file": "doors/syndicate_shutters/syndicate_shutters.glb", "node": "syndicate_shutters_Guide_Rear" },
+        "slat1": { "file": "doors/syndicate_shutters/syndicate_shutters.glb", "node": "syndicate_shutters_Slat_1", "slide": [0, 1.625] },
+        "slat2": { "file": "doors/syndicate_shutters/syndicate_shutters.glb", "node": "syndicate_shutters_Slat_2", "slide": [0, 1.625] },
+        "slat3": { "file": "doors/syndicate_shutters/syndicate_shutters.glb", "node": "syndicate_shutters_Slat_3", "slide": [0, 1.625] },
+        "slat4": { "file": "doors/syndicate_shutters/syndicate_shutters.glb", "node": "syndicate_shutters_Slat_4", "slide": [0, 1.625] }
+      }
+    },
+    {
+      // tg's puzzle doors (puzzle_pieces.dm, puzzledoor/default.dmi): guides that stay, showing the open frame, and two panels that part sideways.
+      "id": "puzzle_door",
+      "icons": [ "icons/obj/doors/puzzledoor/default.dmi" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "guideFront": { "file": "doors/puzzle_default/puzzle_default.glb", "node": "puzzle_default_Guide_Front", "picture": "door_open" },
+        "guideRear": { "file": "doors/puzzle_default/puzzle_default.glb", "node": "puzzle_default_Guide_Rear", "picture": "door_open" },
+        "left": { "file": "doors/puzzle_default/puzzle_default.glb", "node": "puzzle_default_Panel_L", "slide": -1.07 },
+        "right": { "file": "doors/puzzle_default/puzzle_default.glb", "node": "puzzle_default_Panel_R", "slide": 1.07 }
+      }
+    },
+    {
+      // The puzzle door with hazard stripes (puzzledoor/danger.dmi).
+      "id": "puzzle_door_danger",
+      "icons": [ "icons/obj/doors/puzzledoor/danger.dmi" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "guideFront": { "file": "doors/puzzle_danger/puzzle_danger.glb", "node": "puzzle_danger_Guide_Front", "picture": "door_open" },
+        "guideRear": { "file": "doors/puzzle_danger/puzzle_danger.glb", "node": "puzzle_danger_Guide_Rear", "picture": "door_open" },
+        "left": { "file": "doors/puzzle_danger/puzzle_danger.glb", "node": "puzzle_danger_Panel_L", "slide": -1.07 },
+        "right": { "file": "doors/puzzle_danger/puzzle_danger.glb", "node": "puzzle_danger_Panel_R", "slide": 1.07 }
+      }
+    },
+    {
+      // The wooden puzzle door (puzzledoor/wood.dmi).
+      "id": "puzzle_door_wood",
+      "icons": [ "icons/obj/doors/puzzledoor/wood.dmi" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "guideFront": { "file": "doors/puzzle_wood/puzzle_wood.glb", "node": "puzzle_wood_Guide_Front", "picture": "door_open" },
+        "guideRear": { "file": "doors/puzzle_wood/puzzle_wood.glb", "node": "puzzle_wood_Guide_Rear", "picture": "door_open" },
+        "left": { "file": "doors/puzzle_wood/puzzle_wood.glb", "node": "puzzle_wood_Panel_L", "slide": -1.0 },
+        "right": { "file": "doors/puzzle_wood/puzzle_wood.glb", "node": "puzzle_wood_Panel_R", "slide": 1.0 }
+      }
+    },
+    {
+      // tg's material doors (mineral_doors.dm, mineral_doors.dmi): two panels that part sideways, in the picture of the door's material.
+      "id": "mineral_door",
+      "icons": [ "icons/obj/doors/mineral_doors.dmi" ],
+      "states": [ "metal", "metalopen", "metalopening", "metalclosing", "silver", "silveropen", "silveropening", "silverclosing", "gold", "goldopen",
+        "goldopening", "goldclosing", "uranium", "uraniumopen", "uraniumopening", "uraniumclosing", "sandstone", "sandstoneopen", "sandstoneopening",
+        "sandstoneclosing", "plasma", "plasmaopen", "plasmaopening", "plasmaclosing", "diamond", "diamondopen", "diamondopening", "diamondclosing", "wood",
+        "woodopen", "woodopening", "woodclosing" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "left": { "file": "doors/mineral_door/mineral_door.glb", "node": "mineral_door_Panel_L", "slide": -1.0 },
+        "right": { "file": "doors/mineral_door/mineral_door.glb", "node": "mineral_door_Panel_R", "slide": 1.0 }
+      }
+    },
+    {
+      // tg's paper frame door (mineral_doors.dm paperframe): a shoji that slides along its guides, which show the open frame.
+      "id": "paperframe_door",
+      "icons": [ "icons/obj/doors/mineral_doors.dmi" ],
+      "states": [ "paperframe", "paperframeopen", "paperframeopening", "paperframeclosing" ],
+      "rule": "airlock",
+      "texture": "sprite",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "guideFront": { "file": "doors/paperframe/paperframe.glb", "node": "paperframe_Guide_Front", "picture": "paperframeopen" },
+        "guideRear": { "file": "doors/paperframe/paperframe.glb", "node": "paperframe_Guide_Rear", "picture": "paperframeopen" },
+        "shoji": { "file": "doors/paperframe/paperframe.glb", "node": "paperframe_Shoji", "slide": 1.5 }
+      }
+    },
+    {
+      // tg's border firelock (firedoor.dm border_only, edge_Doorfire.dmi): its sprite is drawn from above, so the model keeps its own texture. Its frame
+      // stays and its wings part sideways by its state (door_opening, door_open), as the firelocks. The model is built on its +z edge; the border pieces
+      // stand on the edge their dir faces, the model's -z under the airlock rule, hence the half turn.
+      "id": "firelock_border",
+      "icons": [ "icons/obj/doors/edge_Doorfire.dmi" ],
+      "states": [ "door_closed", "door_locked", "door_opening", "door_deny", "door_closing", "door_open", "welded", "welded_open" ],
+      "rule": "airlock",
+      "texture": "model",
+      "turn": 180,
+      "open": { "seconds": 1.2 },
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "header": { "file": "doors/firelock_border/firelock_border.glb", "node": "firelock_border_Header" },
+        "sill": { "file": "doors/firelock_border/firelock_border.glb", "node": "firelock_border_Sill" },
+        "trackLeftFront": { "file": "doors/firelock_border/firelock_border.glb", "node": "firelock_border_Track_Left1" },
+        "trackLeftBack": { "file": "doors/firelock_border/firelock_border.glb", "node": "firelock_border_Track_Left-1" },
+        "trackRightFront": { "file": "doors/firelock_border/firelock_border.glb", "node": "firelock_border_Track_Right1" },
+        "trackRightBack": { "file": "doors/firelock_border/firelock_border.glb", "node": "firelock_border_Track_Right-1" },
+        "left": { "file": "doors/firelock_border/firelock_border.glb", "node": "firelock_border_Wing_L", "slide": -1.07 },
+        "right": { "file": "doors/firelock_border/firelock_border.glb", "node": "firelock_border_Wing_R", "slide": 1.07 }
+      }
+    },
+    {
+      // The border firelock's frame (firedoor.dm firelock_frame/border_only: frame1, then frame2 once wired): it faces its dir on the edge the model is built
+      // on (dir4: +z is south unturned).
+      "id": "firelock_border_frame",
+      "icons": [ "icons/obj/doors/edge_Doorfire.dmi" ],
+      "states": [ "frame1" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "model": { "file": "doors/firelock_border_frame/firelock_border_frame.glb" }
+      }
+    },
+    {
+      // The wired border firelock frame.
+      "id": "firelock_border_frame_wired",
+      "icons": [ "icons/obj/doors/edge_Doorfire.dmi" ],
+      "states": [ "frame2" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": "wall" },
+      "parts": {
+        "model": { "file": "doors/firelock_border_wired/firelock_border_wired.glb" }
+      }
+    },
+    {
       // tg's other smoothing tables (tables_racks.dm): one kit per family (furniture/table_kits), each tg variant drawn with its own tg sheet (image) on the
       // kit's uv; joined as the metal table. A glass top is drawn see-through by its material's alpha.
       "id": "table_table_greyscale",

@@ -157,6 +157,7 @@ turf WHO faces, or on the turf at those map coordinates.
 | `breach WHO \| X Y [Z]` | that turf becomes space; the windows and doors on it are removed |
 | `patch WHO \| X Y [Z]` | a space turf becomes plating |
 | `valve WHO \| X Y [Z]` | opens or closes the valve of the canister there |
+| `door WHO \| X Y [Z]` | opens the door there, or shuts it when it is open, past its access and power as a forced opening does (still animated); a bolted or welded door stays |
 | `areapower X Y [Z] equip\|light\|environ\|all on\|off` | a power channel of the room at those coordinates, as its power controller sets it: with `light off` the fixtures of the room fall back on their emergency cells (a dim red light, dark after about ten minutes) and `light on` brings them back |
 | `emp X Y [Z] HEAVY LIGHT` | an electromagnetic pulse at those coordinates, as the admin EM Pulse does: machines, cells, suits, jetpacks and lockers within HEAVY tiles are hit hard and out to LIGHT tiles lightly (power cells drain, doors and alarms trip, a worn suit or jetpack is disabled) |
 | `irradiate X Y [Z] INTENSITY [THRESHOLD]` | a radiation pulse at those coordinates, as tg's `radiation_pulse` sends it: it reaches INTENSITY tiles and stops where the walls, doors and windows on its way bring its insulation down to THRESHOLD (0.7 by default: one wall); people and items it reaches may be irradiated (a green glow, toxin damage and burns over time), except a person in a full radiation suit and hood. With four numbers a last one under 1 is the THRESHOLD |

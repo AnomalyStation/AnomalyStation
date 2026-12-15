@@ -1,0 +1,94 @@
+{
+  "source": "assets/tg/icons/obj/doors/mineral_doors.png",
+  "state": "metal",
+  "rect": [
+    64,
+    64,
+    32,
+    32
+  ],
+  "source_sha256": "d7a96b1acf332fa1f176d147e7e6f55fd72fcf59cca5d0f68656affcbd38ab37",
+  "parts": {
+    "mineral_door_Panel_L": {
+      "triangles": 98,
+      "open_offset_godot": [
+        -1,
+        0,
+        0
+      ],
+      "layers": [
+        "metal"
+      ]
+    },
+    "mineral_door_Panel_R": {
+      "triangles": 98,
+      "open_offset_godot": [
+        1,
+        0,
+        0
+      ],
+      "layers": [
+        "metal"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "variants": {
+    "metal": [
+      64,
+      64,
+      32,
+      32
+    ],
+    "silver": [
+      160,
+      160,
+      32,
+      32
+    ],
+    "gold": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "uranium": [
+      192,
+      192,
+      32,
+      32
+    ],
+    "sandstone": [
+      128,
+      128,
+      32,
+      32
+    ],
+    "diamond": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "plasma": [
+      96,
+      96,
+      32,
+      32
+    ],
+    "wood": [
+      224,
+      224,
+      32,
+      32
+    ]
+  },
+  "animation": "Open (reverse to close)",
+  "triangles": 196,
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.16
+  ]
+}

@@ -128,6 +128,7 @@ public static class ConsoleCatalog
         new("breach", ConsoleRoute.Dev, "breach WHO|X Y [Z]", "the turf in front (or at X Y Z) becomes space"),
         new("patch", ConsoleRoute.Dev, "patch WHO|X Y [Z]", "closes a breach: what it removed comes back (else plating)"),
         new("valve", ConsoleRoute.Dev, "valve WHO|X Y [Z]", "open or close the valve of the canister in front"),
+        new("door", ConsoleRoute.Dev, "door WHO|X Y [Z]", "force the door in front (or at X Y Z) open or shut, as a crowbar or an admin would"),
         new("airmode", ConsoleRoute.Dev, "airmode WHO MODE", "set the mode of the air alarm in WHO's area"),
         new("areapower", ConsoleRoute.Dev, "areapower X Y [Z] equip|light|environ|all on|off", "a power channel of the area at X Y Z, as its APC sets it: lights fall back on their emergency cells"),
         new("ignite", ConsoleRoute.Dev, "ignite WHO|X Y [Z]", "a spark on the turf in front (or at X Y Z): burns plasma, tritium or hydrogen"),

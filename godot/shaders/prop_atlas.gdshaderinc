@@ -102,12 +102,13 @@ void vertex() {
 		VERTEX.xy += COLOR.a * slide;
 		if (abs(slide.x) + abs(slide.y) > 0.0001) {
 			// A sliding part is cut at the jamb as the box panels are, and at the floor and the ceiling (an external airlock's leaves, a hatch's sections).
-			v_door_x = VERTEX.x;
+			// a two-tile door's model (custom w 4 and up: tg's multi_tile airlocks) has its jamb at the far edge of its second tile
+			v_door_x = VERTEX.x / (INSTANCE_CUSTOM.w > 3.5 ? 2.0 : 1.0);
 			v_door_y = VERTEX.y * 2.0 / wall_height - 1.0;
 		}
 		v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec3 n = mat3(MODEL_MATRIX) * NORMAL;
-		if (INSTANCE_CUSTOM.w > 1.5 && length(n) > 0.00001) {
+		if (mod(INSTANCE_CUSTOM.w, 4.0) > 1.5 && length(n) > 0.00001) {
 			n = normalize(n);
 			vec3 to_eye = normalize(INV_VIEW_MATRIX[3].xyz - v_world);
 			v_shade = 0.55 + 0.3 * abs(dot(n, to_eye)) + 0.15 * max(n.y, 0.0);

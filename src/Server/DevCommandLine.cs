@@ -103,6 +103,9 @@ public enum DevVerb : byte
     /// <summary>M4b slice 2: <c>valve WHO|X Y [Z]</c> toggles the valve of the canister WHO faces (or at X Y Z), the tgui window's button (M9).</summary>
     Valve,
 
+    /// <summary><c>door WHO|X Y [Z]</c> opens the shut door WHO faces (or at X Y Z) or shuts an open one, past its access and power (tg's forcing checks).</summary>
+    Door,
+
     /// <summary>M4b slice 2: <c>airmode WHO MODE</c> selects a mode of the air alarm of WHO's area, the tgui window's mode list (M9).</summary>
     AirMode,
 
@@ -489,6 +492,7 @@ public static class DevCommandLine
         + "  breach WHO | breach X Y [Z]              the turf WHO faces (or at X Y Z) becomes space, its windows and doors removed\n"
         + "  patch WHO | patch X Y [Z]                a space turf WHO faces (or at X Y Z) becomes plating\n"
         + "  valve WHO | valve X Y [Z]                toggles the valve of the canister WHO faces (or at X Y Z)\n"
+        + "  door WHO | door X Y [Z]                  opens the door WHO faces (or at X Y Z), or shuts it when open\n"
         + "  areapower X Y [Z] equip|light|environ|all on|off  a power channel of the area at X Y Z, as its APC sets it (lights go to their emergency cells)\n"
         + "  recharge X Y [Z] | recharge all          fills the charge of the SMES at X Y Z (or of every one): the station's stored power for long playtests\n"
         + "  airmode WHO MODE                         the air alarm of WHO's area: filtering, contaminated, draught, refill, cycle, siphon, panic or off\n"
@@ -757,6 +761,7 @@ public static class DevCommandLine
             case DevVerb.Breach:
             case DevVerb.Patch:
             case DevVerb.Valve:
+            case DevVerb.Door:
             case DevVerb.Ignite:
             {
                 usage = $"usage: {w[0].ToLowerInvariant()} WHO | {w[0].ToLowerInvariant()} X Y [Z]";
@@ -1455,6 +1460,7 @@ public static class DevCommandLine
             case "breach": verb = DevVerb.Breach; return true;
             case "patch": verb = DevVerb.Patch; return true;
             case "valve": verb = DevVerb.Valve; return true;
+            case "door": verb = DevVerb.Door; return true;
             case "airmode": verb = DevVerb.AirMode; return true;
             case "areapower": verb = DevVerb.AreaPower; return true;
             case "ignite": verb = DevVerb.Ignite; return true;

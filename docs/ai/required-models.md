@@ -512,7 +512,8 @@ models.
   Meanwhile the client draws tg's sprites.
 - **Mineral doors** (gaps ST4, `structures/mineral_doors.dm`, `icons/obj/doors/mineral_doors.dmi` states `metal`, `silver`, `gold`,
   `uranium`, `sandstone`, `plasma`, `diamond`, `wood`, `paperframe`, each with its `open` state and its `opening` and `closing` flicks):
-  a slab door of each material that swings open, the plasma and diamond ones see-through. Meanwhile the client draws tg's sprites.
+  a slab door of each material that swings open, the plasma and diamond ones see-through. Done (`doors/mineral_door`, `doors/paperframe`):
+  two panels that part, textured by the live sprite.
 - **Guillotine** (gaps ST4, `structures/guillotine.dm`, `icons/obj/guillotine.dmi` states `guillotine_raised`, `guillotine_drop`,
   `guillotine`, `guillotine_raise` and the `guillotine_bloody_overlay`, `_bloodier_`, `_bloodiest_` overlays): the frame, its blade
   raised, falling and down, the stocks a strapped human's head fits into, and its blood by the kill count. Meanwhile the client draws
@@ -978,7 +979,7 @@ model already.
   `windoor`, `sleeper` (and its `sleeper-open`), `bed`, `bed_double`, `tubes`; `icons/obj/mining_zones/pod_computer.dmi`
   `pod_computer`; `icons/obj/mining_zones/donkvendor.dmi` `donkvendor`; the pod airlock `icons/obj/doors/airlocks/survival/survival.dmi`):
   the white rounded fittings of a bluespace shelter: its table, windoor, wall sleeper, single and double beds, the wall tubes, the wall
-  computer with its GPS screen and the Donk storage fridge. Meanwhile tg's sprites.
+  computer with its GPS screen and the Donk storage fridge. Meanwhile tg's sprites. The pod airlock is done (`doors/survival_pod`).
 - **Survival capsules** (gaps LV1, `icons/obj/mining.dmi` `capsule`, shared by all four kinds): a small capsule thrown on the ground.
   Meanwhile tg's sprite.
 - **Jaunter and its tunnel** (gaps LV1, `wormhole_jaunter.dm`, `icons/obj/mining.dmi` `Jaunter`; `icons/effects/anomalies.dmi`
@@ -1421,7 +1422,7 @@ What the space ruins' code brings (`spaceruin_code/`, `space_fauna/meteor_heart/
 - **The meteor heart** (`meteor_heart.dm`, `icons/mob/simple/meteor_heart.dmi`): a huge organic mound, calm and aggravated, with
   its thrusting spines (`spine_traps.dm`: idle, emerging, stabbing, sinking) and the chasing spikes.
 - **The meat derelict's fittings** (`meatderelict.dm`): the meat blockade, the overcharged SMES that throws lightning, the
-  lockdown panel and the danger-skinned puzzle door.
+  lockdown panel and the danger-skinned puzzle door (done: `doors/puzzle_danger`).
 - **The ruins' lore terminal** (`computer/terminal.dm`): a wall terminal that shows its stored messages.
 - **The eyesnatcher** (`garbagetruck.dm`): the handheld tool that pulls a victim's eyes.
 - **The caravan's experimental tools** (`caravanambush.dm`): the red wrench, screwdriver, wirecutters and crowbar.

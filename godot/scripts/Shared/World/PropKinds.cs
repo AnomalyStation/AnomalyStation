@@ -93,6 +93,9 @@ public static class PropKinds
         // The airlock and every other door of tg's door family (the morgue door, the shuttle and puzzle doors): a pair of sliding panels. No door is a billboard.
         if (Is(typePath, "/obj/machinery/door"))
             return RenderKind.Airlock;
+        // tg's material doors (mineral_doors.dm) are structures, yet they close a passage as an airlock does: two panels across it that part
+        if (Is(typePath, "/obj/structure/mineral_door"))
+            return RenderKind.Airlock;
         if (Is(typePath, "/obj/structure/window"))
             return IsFullTileWindow(typePath) ? RenderKind.FullWindow : RenderKind.DirectionalWindow;
         if (Is(typePath, "/obj/structure/grille"))

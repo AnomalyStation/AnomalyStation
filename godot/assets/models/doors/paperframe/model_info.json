@@ -1,0 +1,55 @@
+{
+  "source": "assets/tg/icons/obj/doors/mineral_doors.png",
+  "state": "paperframe",
+  "rect": [
+    256,
+    320,
+    32,
+    32
+  ],
+  "source_sha256": "d7a96b1acf332fa1f176d147e7e6f55fd72fcf59cca5d0f68656affcbd38ab37",
+  "parts": {
+    "paperframe_Guide_Front": {
+      "triangles": 56,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "paperframeopen"
+      ]
+    },
+    "paperframe_Guide_Rear": {
+      "triangles": 56,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "paperframeopen"
+      ]
+    },
+    "paperframe_Shoji": {
+      "triangles": 320,
+      "open_offset_godot": [
+        1.5,
+        0,
+        0
+      ],
+      "layers": [
+        "paperframe"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "animation": "Open (reverse to close)",
+  "triangles": 432,
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.228
+  ]
+}

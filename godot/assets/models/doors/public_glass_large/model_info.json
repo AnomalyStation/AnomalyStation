@@ -1,0 +1,57 @@
+{
+  "source": "assets/tg/icons/obj/doors/airlocks/multi_tile/public/glass.png",
+  "state": "closed",
+  "rect": [
+    0,
+    0,
+    64,
+    64
+  ],
+  "source_sha256": "92353518581645b71a8a18d9eea363f7f3db8ebc7fb472dec434020d20512fb4",
+  "parts": {
+    "public_glass_large_Door_Left": {
+      "triangles": 266,
+      "open_offset_godot": [
+        -1.5,
+        0,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "public_glass_large_Door_Right": {
+      "triangles": 268,
+      "open_offset_godot": [
+        1.5,
+        0,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "public_glass_large_Centre_lift": {
+      "triangles": 372,
+      "open_offset_godot": [
+        0.0,
+        2,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "glass_source": "assets/tg/icons/obj/doors/airlocks/multi_tile/public/overlays.png",
+  "glass_state": "glass_closed",
+  "animation": "Open (reverse to close)",
+  "triangles": 906,
+  "dimensions_m": [
+    4.0,
+    2.0,
+    0.185
+  ]
+}

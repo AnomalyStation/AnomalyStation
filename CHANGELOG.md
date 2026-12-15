@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- 3D doors: abductor, cult, bronze, pod, syndicate, material and lift airlocks, syndicate shutters, puzzle, mineral and paper doors, edge firelocks.
 - Ghosts get Auto Follow Debris while a meteor or rod flies; admin ghosts can toggle AI interaction with machines and drag ghosts into bodies.
 - Admins open asay with the admin say key (F3 in Classic TG) and use dead chat with :d; a station charter's custom name reaches them with a REJECT link.
 - Role bans in the server's database now hold, as in tg: OOC, custom emotes, jobs, antagonists and ghost roles; an admin who passes a ban is told on joining.
@@ -42,6 +43,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Two-tile doors (wide glass airlocks, tram doors) draw both halves and slide open as a whole.
 - The State Laws window of the AI, cyborgs and pAIs shows its list of laws to pick again; it was drawn empty.
 - The tutorials' "Remind me later" button is dark with one line of text; the hint picture starts under the crosshair and fades out.
 - A body or thing on your own tile, like the body a ghost leaves, no longer fills the view; it shows when you look down, as your own body does.

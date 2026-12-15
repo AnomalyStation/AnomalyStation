@@ -1,0 +1,48 @@
+{
+  "source": "assets/tg/icons/obj/doors/airlocks/material/material.png",
+  "state": "base_closed",
+  "rect": [
+    0,
+    0,
+    32,
+    32
+  ],
+  "source_sha256": "3b23a0f995b5c79a9d3593f9e122b8bc1b5d2835fe08a5abb63fcb4a12f7f731",
+  "parts": {
+    "material_airlock_Door_Left": {
+      "triangles": 282,
+      "open_offset_godot": [
+        -1.125,
+        0,
+        0
+      ],
+      "layers": [
+        "base_closed",
+        "fill_closed",
+        "frame_closed"
+      ]
+    },
+    "material_airlock_Door_Right": {
+      "triangles": 332,
+      "open_offset_godot": [
+        1.0,
+        0,
+        0
+      ],
+      "layers": [
+        "base_closed",
+        "fill_closed",
+        "frame_closed"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "animation": "Open (reverse to close)",
+  "triangles": 614,
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.18
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "source": "assets/tg/icons/obj/doors/airlocks/abductor/abductor_airlock.png",
+  "state": "closed",
+  "rect": [
+    0,
+    0,
+    32,
+    32
+  ],
+  "source_sha256": "841fd858a15a10c11231782b04605ce06e715d702d3ece2dc7d17a6e680d72c3",
+  "parts": {
+    "abductor_Guide_Front": {
+      "triangles": 140,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "open"
+      ]
+    },
+    "abductor_Guide_Rear": {
+      "triangles": 140,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "open"
+      ]
+    },
+    "abductor_Tongue_0_Upper": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        1.25,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "abductor_Tongue_0_Lower": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        -0.75,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "abductor_Tongue_1_Upper": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        0.75,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "abductor_Tongue_1_Lower": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        -1.25,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "abductor_Tongue_2_Upper": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        1.125,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "abductor_Tongue_2_Lower": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        -0.875,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "abductor_Tongue_3_Upper": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        1.5625,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "abductor_Tongue_3_Lower": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        -0.4375,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "animation": "Open (reverse to close)",
+  "triangles": 376,
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.268
+  ]
+}
