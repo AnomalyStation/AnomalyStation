@@ -111,6 +111,7 @@ public static class ConsoleCatalog
         new("give", ConsoleRoute.Dev, "give WHO ITEM", "a new item in the hands (the debug ID card opens every door)"),
         new("outfit", ConsoleRoute.Dev, "outfit [WHO] OUTFIT", "tg's Select equipment: wears a /datum/outfit (/datum/outfit/job/assistant)"),
         new("antag", ConsoleRoute.Dev, "antag [WHO] ANTAGONIST", "tg's traitor panel: makes the mind an antagonist (/datum/antagonist/traitor)"),
+        new("rift", ConsoleRoute.Dev, "rift WHO", "opens a carp rift at the feet of WHO, a space dragon, outside its chosen areas too"),
         new("robotize", ConsoleRoute.Dev, "robotize WHO", "tg's admin Make Cyborg: WHO becomes a cyborg and picks a model with the module button"),
         new("aiize", ConsoleRoute.Dev, "aiize WHO [here]", "tg's admin Make AI: WHO becomes an AI at an AI spawn (here: where WHO stands)"),
         new("possess", ConsoleRoute.Dev, "possess WHO [force]", "tg's admin Assume Direct Control: you play WHO, any mob (force: take it from its player, who becomes a ghost)"),

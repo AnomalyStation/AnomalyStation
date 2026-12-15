@@ -1,6 +1,7 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/knowledge/_heretic_paths.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using System;
+using System.Collections.Frozen;
 using System.Collections.Generic;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.DmShim;
@@ -39,9 +40,9 @@ public static partial class GlobalProcs
     // The heretic paths whose knowledge, spells, items and ascension are ported. A path outside this set stays out of
     // the knowledge tree and the paths tab: the heretic is ported path by path, and a path offered before its parts
     // land would hand out inert spells and items. DEVIATION(DV1455), until every path is in.
-    private static readonly HashSet<Type> ported_heretic_paths = new()
+    private static readonly FrozenSet<Type> ported_heretic_paths = new HashSet<Type>
     {
-    };
+    }.ToFrozenSet();
 
     /// TRUE when the heretic path column is offered to heretics (DV1455).
     public static bool heretic_path_is_ported(Type column_path) => ported_heretic_paths.Contains(column_path);
