@@ -123,7 +123,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | B30 | The round end: the song, the logout report, the suicide roles (done) | 0.5 d | B31, B32, B34 |
 | B31 | The departments' tools: gun crafting, the reflex hammer, the paramedic's crowbar, the held bee, the jobs' outfits (done) | 1 d | B28, B29, B30 |
 | B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle (done) | 1.5 d | B30, B34 |
-| B33 | tg's job configuration (`jobconfig.toml`) | 0.5 d | B31, B32, B34 |
+| B33 | tg's job configuration (`jobconfig.toml`) (done) | 0.5 d | B31, B32, B34 |
 | B34 | The ghost roles left: the unused roles and the corpses (done) | 0.5 d | B29, B30, B32, B33 |
 | B35-B38 | The department shifts (only if Q1 says so) | 1-1.5 d each | each other |
 
@@ -285,3 +285,13 @@ sets its own gender, a patron who closes the cryosleep alert is deleted too. No 
 remains sprites, the syndicate sleeper keeps its model, so no new models. Tests: `UnusedGhostRolesTests` (core, 11, seeds
 19350-19360) and `UnusedGhostRolesGameplayTests` (server, seed 19361: an admin's spawned timeless prison taken from the spawners menu
 by a ghost). not-translated.md 380.
+
+**B33 (done).** `datums/job_configs/` is translated whole (the seven config types are live), with the TOML path of
+`load_jobs_from_config` (`entries/jobs.dm:12-34`) and `validate_job_config`'s TOML check (`configuration.dm:557-562`), read through
+rust-g's TOML reader (live since Dynamic). The server copies a host's own `config/jobconfig.toml` into the world's config folder
+(`ServerHost.TgConfigFiles`; the repository ships none), so with the lobby's `LOAD_JOBS_FROM_TXT` it replaces the generated `jobs.txt`
+as in tg, and without it the generated file stays tg's legacy mode. DV181 is retired; its legacy half (a job `jobs.txt` does not list
+keeps its slots) is DV1392. The admin verb Generate Job Configuration (`generate_config` to `export_toml`) waits for a file download
+to the client (not-translated.md 379); docs/hosting.md tells a host to copy tg's commented file. Tests: `JobConfigTests` (core, 5,
+seeds 19340-19343) and `JobConfigGameplayTests` (server, 1, seed 19344: a host's file closes the medical doctor; Bob's late join menu
+shows it filled and refuses it, the cook stays open).

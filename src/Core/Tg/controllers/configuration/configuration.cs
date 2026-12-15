@@ -778,9 +778,13 @@ public partial class datum_controller_configuration : datum_controller
             return;
         }
 
-        // rustg_raw_read_toml_file(config_toml) and the TOML's checks (:557-562): DEVIATION(DV181), the port reads the legacy jobs.txt
-        // only (rust-g's TOML reader is not reimplemented); a jobconfig.toml is reported and ignored
-        log_config(message + "jobconfig.toml is not read by this server (the legacy jobs.txt is): its job settings are ignored.");
+        DmList result = rustg_raw_read_toml_file(config_toml);
+        if (!Dm.truthy(result["success"]))
+        {
+            message += Dm.text("The job config (jobconfig.toml) is not configured correctly! []", result["content"]);
+            log_config(message);
+            DelayedMessageAdmins(span_notice(message));
+        }
     }
 
     //Message admins when you can.

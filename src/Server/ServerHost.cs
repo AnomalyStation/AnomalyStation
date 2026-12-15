@@ -368,7 +368,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             // by SSdynamic's load_config), the custom AI law board's laws (silicon_laws.txt, /datum/ai_laws/custom/New; tg's own by default)
             // the map rotation's stations (maps.txt, D381: read by loadmaplist) and the away missions a round can load
             // (awaymissionconfig.txt, zlevel.dm's generateMapList; none enabled as tg ships it), the message of the day
-            // (motd.txt, LoadMOTD) and the word filter (word_filter.toml, LoadChatFilter)
+            // (motd.txt, LoadMOTD), the word filter (word_filter.toml, LoadChatFilter) and the jobs' settings (jobconfig.toml, read with
+            // the lobby's LOAD_JOBS_FROM_TXT by SSjob's load_jobs_from_config in place of the generated jobs.txt)
             _tgConfigFiles ??= TgConfigFiles.Select(name => (name, ReadConfigText(name))).Where(f => f.Item2 != null).ToArray();
             foreach ((string name, string text) in _tgConfigFiles)
                 state.Files.WriteText("config/" + name, text);
@@ -471,7 +472,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     private const string ServerLastRoundendReportFile = "data/server_last_roundend_report.html"; // roundend.dm:397
 
     /// <summary>tg's config files a host edits that the server copies from its config folder into the world's (tools/build-server.sh ships them).</summary>
-    public static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt", "maps.txt", "awaymissionconfig.txt", "motd.txt", "word_filter.toml" };
+    public static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt", "maps.txt", "awaymissionconfig.txt", "motd.txt", "word_filter.toml", "jobconfig.toml" };
 
     // M10x slice H (DV200): the port's changelog, CHANGELOG.md (found as the model catalog is), for tg's changelog window and its
     // unread notice (world/SetupLogs' changelog_hash)
@@ -609,7 +610,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     /// jobs.dm <c>legacy_load</c>) that closes every job of tg's job titles (the <c>JOB_*</c> defines) but <see cref="LobbyJob"/>,
     /// as a server operator closes jobs; the overflow role's own positions come from <c>set_overflow_role</c> (unlimited). With
     /// <paramref name="openJobs"/> (<see cref="ServerConfig.OpenJobs"/>) it closes only <see cref="ClosedOpenJobs"/>: a job the file
-    /// does not list keeps tg's own slots (DV181).
+    /// does not list keeps tg's own slots (DV1392). A host's own <c>jobconfig.toml</c> replaces it, as in tg.
     /// </summary>
     public static string TgJobsText(bool openJobs = false)
     {

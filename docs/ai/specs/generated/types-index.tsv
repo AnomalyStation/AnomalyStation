@@ -25866,27 +25866,27 @@ type	/datum/id_trim/maint_reaper	/datum/id_trim	code/game/objects/items/cards_id
 type	/datum/id_trim/factory	/datum/id_trim	code/modules/bitrunning/virtual_domain/domains/pipedream.dm:21	live	datum_id_trim_factory	0	0
 type	/datum/id_trim/factory/qm	/datum/id_trim/factory	code/modules/bitrunning/virtual_domain/domains/pipedream.dm:31	live	datum_id_trim_factory_qm	0	0
 type	/datum/id_trim/medibot	/datum/id_trim	code/modules/mob/living/basic/bots/medbot/medbot.dm:411	live	datum_id_trim_medibot	0	0
-type	/datum/job_config_type	/datum	code/datums/job_configs/_job_configs.dm:11	inert	datum_job_config_type	0	0
-proc	/datum/job_config_type	New	code/datums/job_configs/_job_configs.dm:16		no	-	proc
-proc	/datum/job_config_type	get_current_value	code/datums/job_configs/_job_configs.dm:25	occupation	no	-	proc root
-proc	/datum/job_config_type	validate_value	code/datums/job_configs/_job_configs.dm:31	value	no	-	proc root
-proc	/datum/job_config_type	validate_entry	code/datums/job_configs/_job_configs.dm:39	occupation	no	-	proc root
-proc	/datum/job_config_type	set_current_value	code/datums/job_configs/_job_configs.dm:44	occupation,value	no	-	proc root
-type	/datum/job_config_type/default_positions	/datum/job_config_type	code/datums/job_configs/default_positions.dm:3	inert	datum_job_config_type_default_positions	0	0
-proc	/datum/job_config_type/default_positions	validate_value	code/datums/job_configs/default_positions.dm:6	value	no	-	proc
-type	/datum/job_config_type/human_authority	/datum/job_config_type	code/datums/job_configs/human_authority.dm:3	inert	datum_job_config_type_human_authority	0	0
-proc	/datum/job_config_type/human_authority	validate_value	code/datums/job_configs/human_authority.dm:6	value	no	-	proc
-proc	/datum/job_config_type/human_authority	validate_entry	code/datums/job_configs/human_authority.dm:15	occupation	no	-	proc
-type	/datum/job_config_type/playtime_requirements	/datum/job_config_type	code/datums/job_configs/playtime_requirements.dm:3	inert	datum_job_config_type_playtime_requirements	0	0
-proc	/datum/job_config_type/playtime_requirements	validate_value	code/datums/job_configs/playtime_requirements.dm:6	value	no	-	proc
-type	/datum/job_config_type/required_account_age	/datum/job_config_type	code/datums/job_configs/required_account_age.dm:3	inert	datum_job_config_type_required_account_age	0	0
-proc	/datum/job_config_type/required_account_age	validate_value	code/datums/job_configs/required_account_age.dm:6	value	no	-	proc
-type	/datum/job_config_type/required_character_age	/datum/job_config_type	code/datums/job_configs/required_character_age.dm:3	inert	datum_job_config_type_required_character_age	0	0
-proc	/datum/job_config_type/required_character_age	get_current_value	code/datums/job_configs/required_character_age.dm:6	occupation	no	-	proc
-proc	/datum/job_config_type/required_character_age	validate_value	code/datums/job_configs/required_character_age.dm:14	value	no	-	proc
-proc	/datum/job_config_type/required_character_age	set_current_value	code/datums/job_configs/required_character_age.dm:19	occupation,value	no	-	proc
-type	/datum/job_config_type/starting_positions	/datum/job_config_type	code/datums/job_configs/starting_positions.dm:3	inert	datum_job_config_type_starting_positions	0	0
-proc	/datum/job_config_type/starting_positions	validate_value	code/datums/job_configs/starting_positions.dm:6	value	no	-	proc
+type	/datum/job_config_type	/datum	code/datums/job_configs/_job_configs.dm:11	live	datum_job_config_type	1	0
+proc	/datum/job_config_type	New	code/datums/job_configs/_job_configs.dm:16		yes	full	proc
+proc	/datum/job_config_type	get_current_value	code/datums/job_configs/_job_configs.dm:25	occupation	yes	full	proc root
+proc	/datum/job_config_type	validate_value	code/datums/job_configs/_job_configs.dm:31	value	yes	full	proc root
+proc	/datum/job_config_type	validate_entry	code/datums/job_configs/_job_configs.dm:39	occupation	yes	full	proc root
+proc	/datum/job_config_type	set_current_value	code/datums/job_configs/_job_configs.dm:44	occupation,value	yes	full	proc root
+type	/datum/job_config_type/default_positions	/datum/job_config_type	code/datums/job_configs/default_positions.dm:3	live	datum_job_config_type_default_positions	1	0
+proc	/datum/job_config_type/default_positions	validate_value	code/datums/job_configs/default_positions.dm:6	value	yes	full	proc
+type	/datum/job_config_type/human_authority	/datum/job_config_type	code/datums/job_configs/human_authority.dm:3	live	datum_job_config_type_human_authority	1	0
+proc	/datum/job_config_type/human_authority	validate_value	code/datums/job_configs/human_authority.dm:6	value	yes	full	proc
+proc	/datum/job_config_type/human_authority	validate_entry	code/datums/job_configs/human_authority.dm:15	occupation	yes	full	proc
+type	/datum/job_config_type/playtime_requirements	/datum/job_config_type	code/datums/job_configs/playtime_requirements.dm:3	live	datum_job_config_type_playtime_requirements	1	0
+proc	/datum/job_config_type/playtime_requirements	validate_value	code/datums/job_configs/playtime_requirements.dm:6	value	yes	full	proc
+type	/datum/job_config_type/required_account_age	/datum/job_config_type	code/datums/job_configs/required_account_age.dm:3	live	datum_job_config_type_required_account_age	1	0
+proc	/datum/job_config_type/required_account_age	validate_value	code/datums/job_configs/required_account_age.dm:6	value	yes	full	proc
+type	/datum/job_config_type/required_character_age	/datum/job_config_type	code/datums/job_configs/required_character_age.dm:3	live	datum_job_config_type_required_character_age	1	0
+proc	/datum/job_config_type/required_character_age	get_current_value	code/datums/job_configs/required_character_age.dm:6	occupation	yes	full	proc
+proc	/datum/job_config_type/required_character_age	validate_value	code/datums/job_configs/required_character_age.dm:14	value	yes	full	proc
+proc	/datum/job_config_type/required_character_age	set_current_value	code/datums/job_configs/required_character_age.dm:19	occupation,value	yes	full	proc
+type	/datum/job_config_type/starting_positions	/datum/job_config_type	code/datums/job_configs/starting_positions.dm:3	live	datum_job_config_type_starting_positions	1	0
+proc	/datum/job_config_type/starting_positions	validate_value	code/datums/job_configs/starting_positions.dm:6	value	yes	full	proc
 type	/datum/keybinding	/datum	code/datums/keybinding/_keybindings.dm:2	base	datum_keybinding	1	0
 proc	/datum/keybinding	New	code/datums/keybinding/_keybindings.dm:14		yes	full	proc
 proc	/datum/keybinding	down	code/datums/keybinding/_keybindings.dm:22	user,target,mousepos_x,mousepos_y	yes	full	proc root

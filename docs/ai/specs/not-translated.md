@@ -1118,7 +1118,7 @@ playing state's checks, `setup` and `PostSetup`, `create_characters`, `collect_m
 late join menu (`/datum/latejoin_menu` and tgui's JobSelection), SSjob's round-start and late-join assignment (`divide_occupations` and
 its helpers, `assign_role`, `equip_rank`, `check_job_eligibility`, `send_to_late_join`, `get_last_resort_spawn_points` (DV180),
 `JoinPlayerHere`), the job's spawn (`get_roundstart_spawn_point`, `get_latejoin_spawn_point`, `get_spawn_mob`, `apply_prefs_job`,
-`after_spawn`, `announce_job`, `get_spawn_message`), the legacy `jobs.txt` (DV181), the preferences framework (`/datum/preference` and
+`after_spawn`, `announce_job`, `get_spawn_message`), the legacy `jobs.txt` (DV1392; the TOML since section 379), the preferences framework (`/datum/preference` and
 its choiced, numeric, toggle, colour and name kinds, `/datum/preferences`' read, write, update, randomisation, `apply_prefs_to`, the
 json savefile and its load and save), the character preferences of a human (the real and the backup name, gender, age, species, skin
 tone, body type, the random body, name and hardcore choices, the jobless role), the player preferences the code reads (the UI style,
@@ -5176,3 +5176,13 @@ dead slime's colour). tg kept: the exile's king or queen reads the spawner's gen
 its own gender, and the patron who closes the alert goes back into cryosleep too. `/datum/outfit/syndicate_empty` turned the
 battlecruiser's three outfits live (their spawners stay inert, group 4).
 Closed: nothing is left.
+## 379. The job configuration (round-departments.md B33)
+The package translated `datums/job_configs/` whole (the seven config types: total and spawn positions, playtime, account and
+character age, the heads' human authority), the TOML path of `load_jobs_from_config` (`entries/jobs.dm:12-34`) and
+`validate_job_config`'s TOML check (`configuration.dm:557-562`): with `LOAD_JOBS_FROM_TXT` (the lobby's) a host's own
+`config/jobconfig.toml` (`ServerHost.TgConfigFiles`) sets the jobs as in tg, and without it the generated `jobs.txt` stays tg's
+legacy mode (its unlisted jobs: DV1392). DV181 is retired. What is left:
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `entries/jobs.dm:51-203` (`generate_config`, `import_config_from_txt`, `regenerate_job_config`, `generate_blank_job_config`, `generate_job_config_excluding_legacy`, `export_toml`), `admin/verbs/config_helpers.dm:3` | the admin verb Generate Job Configuration: a fresh `jobconfig.toml` from the codebase's values, `jobs.txt` or the old TOML, sent to the admin's computer | an admin with R_SERVER, the Server tab | waits for a file download to the client (BYOND's `ftp()`, none in the client, as the outfit's and the circuit's exports) and `rustg_toml_encode`; a host copies tg's own `config/jobconfig.toml` (docs/hosting.md) | `controllers/configuration/entries/jobs.cs` |
+| `_job_configs.dm:16-22` | `New`'s check that `datum_var_name` names a job var | tg's unit tests only (`PERFORM_ALL_TESTS(focus_only/missing_job_datum_variables)`) | never (FALSE in production, rules 1.7) | `datums/job_configs/_job_configs.cs` |

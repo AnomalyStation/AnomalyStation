@@ -9,11 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// SKELETON: holds the [DmPath] of /datum/controller/subsystem/job, which jobs.dm declares first in .dme order (rules 2.3),
-// and the proc of jobs.dm that configuration.dm calls (Load, :115-116: on a config reload after SSjob initialized);
-// M4a P5 translated generate_config_singletons for SSjob's Initialize.
-// Owned by the atoms package (E) in wave 3 with the job stub (controllers/subsystem/job.cs); jobs.dm is translated with the
-// jobs in M10 (W3.0 contracts).
+// Holds the [DmPath] of /datum/controller/subsystem/job, which jobs.dm declares first in .dme order (rules 2.3).
+// Translated: generate_config_singletons, load_jobs_from_config (a host's jobconfig.toml, or the legacy jobs.txt) and legacy_load.
+// Not translated: the admin verb's generator of a new jobconfig.toml (generate_config to export_toml, not-translated.md 379).
 
 // tg: code/controllers/configuration/entries/jobs.dm:4
 [DmPath("/datum/controller/subsystem/job")]
@@ -47,8 +45,27 @@ public partial class datum_controller_subsystem_job : datum_controller_subsystem
             return;
         }
 
-        // var/list/job_config = rustg_read_toml_file("[global.config.directory]/jobconfig.toml") and each job's config values (:22-34):
-        // DEVIATION(DV181), the TOML is not read (validate_job_config); only the legacy jobs.txt sets the jobs
+        string toml_path = Dm.text("[]/jobconfig.toml", config.directory);
+        DmList job_config = rustg_read_toml_file(toml_path) as DmList;
+
+        foreach (datum_job occupation in Dm.each<datum_job>(joinable_occupations))
+        {
+            string job_key = occupation.config_tag;
+            if (!Dm.truthy(job_config[job_key])) // Job isn't listed, skip it.
+            {
+                // List both job_title and job_key in case they de-sync over time.
+                if (!Dm.truthy(silent))
+                    message_admins(span_notice(Dm.text("[] (with config key []) is missing from jobconfig.toml! Using codebase defaults.", occupation.title, job_key)));
+                continue;
+            }
+
+            foreach (object config_datum_key in Dm.each(job_config_datum_singletons))
+            {
+                var config_datum = job_config_datum_singletons[config_datum_key] as datum_job_config_type;
+                object config_value = (job_config[job_key] as DmList)[config_datum_key];
+                config_datum.set_current_value(occupation, config_value);
+            }
+        }
     }
 
     /// Operates the legacy jobs.txt parser to load jobs from the old config system.
@@ -68,7 +85,7 @@ public partial class datum_controller_subsystem_job : datum_controller_subsystem
             // pattern: the title, "=", and two numbers that are -1 or digits, separated by a comma
             (object total, object spawn) = LegacyJobPositions(jobstext, Dm.str(occupation.title));
             if (total == null)
-                continue; // DEVIATION(DV181): a job jobs.txt does not list keeps its defaults (tg's failed Find leaves parser.group null: a runtime)
+                continue; // DEVIATION(DV1392): a job jobs.txt does not list keeps its defaults (tg's failed Find leaves parser.group null: a runtime)
             occupation.total_positions = Dm.num(text2num(total));
             occupation.spawn_positions = Dm.num(text2num(spawn));
         }

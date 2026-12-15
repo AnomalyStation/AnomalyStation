@@ -15249,16 +15249,16 @@ public partial class datum_icon_snapshot
     public DmList overlays; // tg: code/datums/helper_datums/icon_snapshot.dm:5
 }
 
-// tg: code/datums/job_configs/_job_configs.dm:11
-[DmPath("/datum/job_config_type"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/_job_configs.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type")]
 public partial class datum_job_config_type : datum
 {
     public string name = "DEFAULT"; // tg: code/datums/job_configs/_job_configs.dm:11
     public string datum_var_name = "type"; // tg: code/datums/job_configs/_job_configs.dm:14
 }
 
-// tg: code/datums/job_configs/default_positions.dm:3
-[DmPath("/datum/job_config_type/default_positions"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/default_positions.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/default_positions")]
 public partial class datum_job_config_type_default_positions : datum_job_config_type
 {
     // tg: code/datums/job_configs/default_positions.dm:3
@@ -15269,8 +15269,8 @@ public partial class datum_job_config_type_default_positions : datum_job_config_
     }
 }
 
-// tg: code/datums/job_configs/human_authority.dm:3
-[DmPath("/datum/job_config_type/human_authority"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/human_authority.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/human_authority")]
 public partial class datum_job_config_type_human_authority : datum_job_config_type
 {
     // tg: code/datums/job_configs/human_authority.dm:3
@@ -15281,8 +15281,8 @@ public partial class datum_job_config_type_human_authority : datum_job_config_ty
     }
 }
 
-// tg: code/datums/job_configs/playtime_requirements.dm:3
-[DmPath("/datum/job_config_type/playtime_requirements"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/playtime_requirements.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/playtime_requirements")]
 public partial class datum_job_config_type_playtime_requirements : datum_job_config_type
 {
     // tg: code/datums/job_configs/playtime_requirements.dm:3
@@ -15293,8 +15293,8 @@ public partial class datum_job_config_type_playtime_requirements : datum_job_con
     }
 }
 
-// tg: code/datums/job_configs/required_account_age.dm:3
-[DmPath("/datum/job_config_type/required_account_age"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/required_account_age.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/required_account_age")]
 public partial class datum_job_config_type_required_account_age : datum_job_config_type
 {
     // tg: code/datums/job_configs/required_account_age.dm:3
@@ -15305,8 +15305,8 @@ public partial class datum_job_config_type_required_account_age : datum_job_conf
     }
 }
 
-// tg: code/datums/job_configs/required_character_age.dm:3
-[DmPath("/datum/job_config_type/required_character_age"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/required_character_age.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/required_character_age")]
 public partial class datum_job_config_type_required_character_age : datum_job_config_type
 {
     // tg: code/datums/job_configs/required_character_age.dm:3
@@ -15317,8 +15317,8 @@ public partial class datum_job_config_type_required_character_age : datum_job_co
     }
 }
 
-// tg: code/datums/job_configs/starting_positions.dm:3
-[DmPath("/datum/job_config_type/starting_positions"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/starting_positions.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/starting_positions")]
 public partial class datum_job_config_type_starting_positions : datum_job_config_type
 {
     // tg: code/datums/job_configs/starting_positions.dm:3

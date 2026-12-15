@@ -170,6 +170,12 @@ F2's ceiling are not locked for players yet; ask the testers not to use them.
 The AI upload's custom law board takes tg's default laws (Asimov's); a `config/silicon_laws.txt` of your own (tg's format: one law a line,
 `#` comments) replaces them after a restart.
 
+The jobs' slots and limits: with the lobby the server opens tg's jobs with tg's own slots (and, with `OPEN_JOBS`, three late-join cyborg
+slots). A `config/jobconfig.toml` of your own (tg's format; copy tg's `config/jobconfig.toml` from the tgstation clone, where every key
+is commented out, and uncomment the ones you change) replaces that after a restart: each job's total and round-start positions, the
+playtime and account age it needs (with `USE_EXP_TRACKING`), the character age, and for the heads of staff the human authority. A job the
+file does not list, or a key left commented, keeps tg's value, and the cyborg is a round-start job again unless you give it total positions.
+
 ## Running it
 
 ```bash
