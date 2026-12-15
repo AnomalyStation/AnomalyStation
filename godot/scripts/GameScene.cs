@@ -1101,6 +1101,7 @@ public partial class GameScene : Node3D
             _rig.Rotation = new Vector3(_lensView.Pitch, _lensView.Yaw, 0f);
         }
         UpdateAiWallFade(delta);
+        _map.SetEyeOccluder(_rig.Camera.GlobalPosition);
         _aiLensObstructed = aiOrbit && AiLensInsideSolid(_rig.Camera.GlobalPosition);
         Vector2 window = GetViewport().GetVisibleRect().Size; // DV786: the docked bar pushes the view (last frame's layout; the HUD is laid out after)
         float offset = HudLayer.ViewMiddle is Vector2 middle ? middle.X - window.X / 2f : 0f;

@@ -49,6 +49,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private double _aiBinaryScroll;
     private HashSet<(int, int, int)> _aiOccludersHidden = new();
     private HashSet<(int, int, int)> _aiOccludersNext = new();
+    private (int, int, int)? _eyeOccluder; // the chunk whose occluder the camera is inside (OccluderPlanner.EyeChunk), left out
     private PropAtlas _atlas;
     private ModelLibrary _models;
     private BlobCarpetLayer _carpet; // DV916: the blob tiles' carpet of flesh (the carpet alone draws the normal, strong and reflective blobs)
@@ -211,6 +212,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _aiBinaryVersion = -1;
         _aiOccludersHidden.Clear();
         _aiOccludersNext.Clear();
+        _eyeOccluder = null;
         _atlas = props ? new PropAtlas(textures) : null;
         // The 3D models that replace tg's pictures (docs/ai/specs/models.md); their meshes and textures are made on first use.
         _models = _atlas != null ? new ModelLibrary(_atlas) : null;
@@ -929,7 +931,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             if (node == null)
                 root.AddChild(node = new OccluderInstance3D { Name = "Occluder" });
             node.Occluder = WorldMeshes.Occluder(OccluderPlanner.Merge(walls, chunk.Z));
-            node.Visible = !_aiOccludersHidden.Contains(at);
+            node.Visible = !_aiOccludersHidden.Contains(at) && _eyeOccluder != at;
         }
         else if (node != null)
             node.Occluder = null;
@@ -1015,11 +1017,30 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 SetOccluder(chunk, false);
         (_aiOccludersHidden, _aiOccludersNext) = (_aiOccludersNext, _aiOccludersHidden);
 
-        void SetOccluder((int, int, int) key, bool visible)
-        {
-            if (_turfNodes.TryGetValue(key, out Node3D root) && root.GetNodeOrNull<OccluderInstance3D>("Occluder") is { } node)
-                node.Visible = visible;
-        }
+        void SetOccluder((int, int, int) key, bool visible) => ShowOccluder(key, visible && _eyeOccluder != key);
+    }
+
+    /// <summary>
+    /// Leaves out the occluder of the chunk whose wall the camera is in (a ghost or a free camera passing through a wall): from
+    /// inside its box Godot's occlusion culling hid every mob and item behind it (OccluderPlanner.EyeChunk).
+    /// </summary>
+    public void SetEyeOccluder(Vector3 eye)
+    {
+        (int, int, int)? at = _replica == null ? null : OccluderPlanner.EyeChunk(new(eye.X, eye.Y, eye.Z), IsWallCell);
+        if (at == _eyeOccluder)
+            return;
+        (int, int, int)? was = _eyeOccluder;
+        _eyeOccluder = at;
+        if (was is { } left)
+            ShowOccluder(left, !_aiOccludersHidden.Contains(left));
+        if (at is { } entered)
+            ShowOccluder(entered, false);
+    }
+
+    private void ShowOccluder((int, int, int) key, bool visible)
+    {
+        if (_turfNodes.TryGetValue(key, out Node3D root) && root.GetNodeOrNull<OccluderInstance3D>("Occluder") is { } node)
+            node.Visible = visible;
     }
 
     private static Vector3 TileCenter(int x, int y, int z) => new(TileSpace.WorldX(x), TileSpace.WorldY(z), TileSpace.WorldZ(y));

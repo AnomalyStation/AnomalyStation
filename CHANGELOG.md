@@ -52,6 +52,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A ghost or free camera inside a wall sees the mobs and items beyond it again; they vanished while the camera was in the wall.
 - A slow-loading client is no longer told "Statpanel failed to load"; an opened stat panel stands over the chat instead of under its lines.
 - Beams run from where their ends are drawn: the revenant's overload bolt leaves the floor light itself and strikes the victim's body.
 - Chat and windows colour text written with any CSS colour name, such as the demon window's light blue Blood Jaunt.
