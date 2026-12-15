@@ -9572,9 +9572,9 @@ public partial class datum_outfit_oldsci : datum_outfit
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:102
-[DmPath("/datum/outfit/syndicate_empty"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_syndicate_empty : datum_outfit
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:102 (the var block of a hand-written class)
+[DmPath("/datum/outfit/syndicate_empty")]
+public partial class datum_outfit_syndicate_empty
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:102
     public datum_outfit_syndicate_empty()
@@ -9598,7 +9598,7 @@ public partial class datum_outfit_syndicate_empty : datum_outfit
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:131
-[DmPath("/datum/outfit/syndicate_empty/battlecruiser"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/syndicate_empty/battlecruiser"), DmGeneratedOnly]
 public partial class datum_outfit_syndicate_empty_battlecruiser : datum_outfit_syndicate_empty
 {
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:131
@@ -9613,7 +9613,7 @@ public partial class datum_outfit_syndicate_empty_battlecruiser : datum_outfit_s
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:148
-[DmPath("/datum/outfit/syndicate_empty/battlecruiser/assault"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/syndicate_empty/battlecruiser/assault"), DmGeneratedOnly]
 public partial class datum_outfit_syndicate_empty_battlecruiser_assault : datum_outfit_syndicate_empty_battlecruiser
 {
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:148
@@ -9639,7 +9639,7 @@ public partial class datum_outfit_syndicate_empty_battlecruiser_assault : datum_
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:172
-[DmPath("/datum/outfit/syndicate_empty/battlecruiser/assault/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/syndicate_empty/battlecruiser/assault/captain"), DmGeneratedOnly]
 public partial class datum_outfit_syndicate_empty_battlecruiser_assault_captain : datum_outfit_syndicate_empty_battlecruiser_assault
 {
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:172

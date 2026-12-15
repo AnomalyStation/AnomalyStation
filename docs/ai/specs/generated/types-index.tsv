@@ -11528,11 +11528,11 @@ type	/datum/outfit/oldsec	/datum/outfit	code/modules/mob_spawn/ghost_roles/space
 type	/datum/outfit/oldeng	/datum/outfit	code/modules/mob_spawn/ghost_roles/space_roles.dm:57	live	datum_outfit_oldeng	0	0
 type	/datum/outfit/oldeng/mod	/datum/outfit/oldeng	code/modules/mob_spawn/ghost_roles/space_roles.dm:65	live	datum_outfit_oldeng_mod	0	0
 type	/datum/outfit/oldsci	/datum/outfit	code/modules/mob_spawn/ghost_roles/space_roles.dm:78	live	datum_outfit_oldsci	0	0
-type	/datum/outfit/syndicate_empty	/datum/outfit	code/modules/mob_spawn/ghost_roles/unused_roles.dm:102	inert	datum_outfit_syndicate_empty	0	0
-proc	/datum/outfit/syndicate_empty	post_equip	code/modules/mob_spawn/ghost_roles/unused_roles.dm:113	H	no	-	proc
-type	/datum/outfit/syndicate_empty/battlecruiser	/datum/outfit/syndicate_empty	code/modules/mob_spawn/ghost_roles/space_roles.dm:131	inert	datum_outfit_syndicate_empty_battlecruiser	0	0
-type	/datum/outfit/syndicate_empty/battlecruiser/assault	/datum/outfit/syndicate_empty/battlecruiser	code/modules/mob_spawn/ghost_roles/space_roles.dm:148	inert	datum_outfit_syndicate_empty_battlecruiser_assault	0	0
-type	/datum/outfit/syndicate_empty/battlecruiser/assault/captain	/datum/outfit/syndicate_empty/battlecruiser/assault	code/modules/mob_spawn/ghost_roles/space_roles.dm:172	inert	datum_outfit_syndicate_empty_battlecruiser_assault_captain	0	0
+type	/datum/outfit/syndicate_empty	/datum/outfit	code/modules/mob_spawn/ghost_roles/unused_roles.dm:102	live	datum_outfit_syndicate_empty	1	0
+proc	/datum/outfit/syndicate_empty	post_equip	code/modules/mob_spawn/ghost_roles/unused_roles.dm:113	H	yes	full	proc
+type	/datum/outfit/syndicate_empty/battlecruiser	/datum/outfit/syndicate_empty	code/modules/mob_spawn/ghost_roles/space_roles.dm:131	live	datum_outfit_syndicate_empty_battlecruiser	0	0
+type	/datum/outfit/syndicate_empty/battlecruiser/assault	/datum/outfit/syndicate_empty/battlecruiser	code/modules/mob_spawn/ghost_roles/space_roles.dm:148	live	datum_outfit_syndicate_empty_battlecruiser_assault	0	0
+type	/datum/outfit/syndicate_empty/battlecruiser/assault/captain	/datum/outfit/syndicate_empty/battlecruiser/assault	code/modules/mob_spawn/ghost_roles/space_roles.dm:172	live	datum_outfit_syndicate_empty_battlecruiser_assault_captain	0	0
 type	/datum/outfit/actor	/datum/outfit	code/modules/mob_spawn/ghost_roles/space_roles.dm:201	live	datum_outfit_actor	0	0
 type	/datum/outfit/actor/director	/datum/outfit/actor	code/modules/mob_spawn/ghost_roles/space_roles.dm:226	live	datum_outfit_actor_director	0	0
 type	/datum/outfit/lavalandprisoner	/datum/outfit	code/modules/mob_spawn/ghost_roles/unused_roles.dm:33	live	datum_outfit_lavalandprisoner	0	0
@@ -97707,10 +97707,10 @@ type	/obj/effect/mob_spawn/ghost_role/human/virtual_domain/pirate	/obj/effect/mo
 proc	/obj/effect/mob_spawn/ghost_role/human/virtual_domain/pirate	special	code/modules/bitrunning/spawners.dm:79	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/mob_spawn/ghost_role/human/virtual_domain/syndie	/obj/effect/mob_spawn/ghost_role/human/virtual_domain	code/modules/bitrunning/spawners.dm:85	live	obj_effect_mob_spawn_ghost_role_human_virtual_domain_syndie	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/virtual_domain/islander	/obj/effect/mob_spawn/ghost_role/human/virtual_domain	code/modules/bitrunning/virtual_domain/domains/island_brawl.dm:50	live	obj_effect_mob_spawn_ghost_role_human_virtual_domain_islander	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/skeleton	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/away_roles.dm:7	inert	obj_effect_mob_spawn_ghost_role_human_skeleton	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/skeleton	special	code/modules/mob_spawn/ghost_roles/away_roles.dm:17	new_spawn,mob_possessor,apply_prefs	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/zombie	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/away_roles.dm:23	inert	obj_effect_mob_spawn_ghost_role_human_zombie	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/zombie	special	code/modules/mob_spawn/ghost_roles/away_roles.dm:33	new_spawn,mob_possessor,apply_prefs	no	-	proc
+type	/obj/effect/mob_spawn/ghost_role/human/skeleton	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/away_roles.dm:7	live	obj_effect_mob_spawn_ghost_role_human_skeleton	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/skeleton	special	code/modules/mob_spawn/ghost_roles/away_roles.dm:17	new_spawn,mob_possessor,apply_prefs	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/zombie	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/away_roles.dm:23	live	obj_effect_mob_spawn_ghost_role_human_zombie	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/zombie	special	code/modules/mob_spawn/ghost_roles/away_roles.dm:33	new_spawn,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/mob_spawn/ghost_role/human/fugitive	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:3	inert	obj_effect_mob_spawn_ghost_role_human_fugitive	0	0
 proc	/obj/effect/mob_spawn/ghost_role/human/fugitive	special	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:11	spawned_human,mob_possessor,apply_prefs	no	-	proc
 type	/obj/effect/mob_spawn/ghost_role/human/fugitive/spacepol	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:21	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_spacepol	0	0
@@ -97774,23 +97774,23 @@ type	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser/assault	/obj
 type	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser/captain	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	code/modules/mob_spawn/ghost_roles/space_roles.dm:161	inert	obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser_captain	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/actor	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/space_roles.dm:187	live	obj_effect_mob_spawn_ghost_role_human_actor	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/director	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/space_roles.dm:212	live	obj_effect_mob_spawn_ghost_role_human_director	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/prisoner_transport	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:5	inert	obj_effect_mob_spawn_ghost_role_human_prisoner_transport	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/prisoner_transport	Initialize	code/modules/mob_spawn/ghost_roles/unused_roles.dm:17	mapload	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/prisoner_transport	Destroy	code/modules/mob_spawn/ghost_roles/unused_roles.dm:24		no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/prisoner_transport	special	code/modules/mob_spawn/ghost_roles/unused_roles.dm:28	spawned_human,mob_possessor,apply_prefs	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/hotel_staff	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:44	inert	obj_effect_mob_spawn_ghost_role_human_hotel_staff	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/hotel_staff	Destroy	code/modules/mob_spawn/ghost_roles/unused_roles.dm:86		no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/hotel_staff/security	/obj/effect/mob_spawn/ghost_role/human/hotel_staff	code/modules/mob_spawn/ghost_roles/unused_roles.dm:69	inert	obj_effect_mob_spawn_ghost_role_human_hotel_staff_security	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/space_bar_patron	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:118	inert	obj_effect_mob_spawn_ghost_role_human_space_bar_patron	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/space_bar_patron	attack_hand	code/modules/mob_spawn/ghost_roles/unused_roles.dm:127	user,modifiers	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/exile	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:145	inert	obj_effect_mob_spawn_ghost_role_human_exile	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/exile	Destroy	code/modules/mob_spawn/ghost_roles/unused_roles.dm:156		no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/exile	special	code/modules/mob_spawn/ghost_roles/unused_roles.dm:160	new_spawn,mob_possessor,apply_prefs	no	-	proc
+type	/obj/effect/mob_spawn/ghost_role/human/prisoner_transport	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:5	live	obj_effect_mob_spawn_ghost_role_human_prisoner_transport	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/prisoner_transport	Initialize	code/modules/mob_spawn/ghost_roles/unused_roles.dm:17	mapload	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/prisoner_transport	Destroy	code/modules/mob_spawn/ghost_roles/unused_roles.dm:24		yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/prisoner_transport	special	code/modules/mob_spawn/ghost_roles/unused_roles.dm:28	spawned_human,mob_possessor,apply_prefs	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/hotel_staff	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:44	live	obj_effect_mob_spawn_ghost_role_human_hotel_staff	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/hotel_staff	Destroy	code/modules/mob_spawn/ghost_roles/unused_roles.dm:86		yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/hotel_staff/security	/obj/effect/mob_spawn/ghost_role/human/hotel_staff	code/modules/mob_spawn/ghost_roles/unused_roles.dm:69	live	obj_effect_mob_spawn_ghost_role_human_hotel_staff_security	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/space_bar_patron	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:118	live	obj_effect_mob_spawn_ghost_role_human_space_bar_patron	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/space_bar_patron	attack_hand	code/modules/mob_spawn/ghost_roles/unused_roles.dm:127	user,modifiers	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/exile	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:145	live	obj_effect_mob_spawn_ghost_role_human_exile	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/exile	Destroy	code/modules/mob_spawn/ghost_roles/unused_roles.dm:156		yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/exile	special	code/modules/mob_spawn/ghost_roles/unused_roles.dm:160	new_spawn,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/mob_spawn/ghost_role/human/nanotrasensoldier	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:177	live	obj_effect_mob_spawn_ghost_role_human_nanotrasensoldier	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/commander	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:188	live	obj_effect_mob_spawn_ghost_role_human_commander	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/doctor	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:200	live	obj_effect_mob_spawn_ghost_role_human_doctor	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/doctor/alive	/obj/effect/mob_spawn/ghost_role/human/doctor	code/modules/mob_spawn/ghost_roles/unused_roles.dm:210	inert	obj_effect_mob_spawn_ghost_role_human_doctor_alive	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/doctor/alive	equip	code/modules/mob_spawn/ghost_roles/unused_roles.dm:210	doctor	no	-	proc
+type	/obj/effect/mob_spawn/ghost_role/human/doctor/alive	/obj/effect/mob_spawn/ghost_role/human/doctor	code/modules/mob_spawn/ghost_roles/unused_roles.dm:210	live	obj_effect_mob_spawn_ghost_role_human_doctor_alive	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/doctor/alive	equip	code/modules/mob_spawn/ghost_roles/unused_roles.dm:210	doctor	yes	full	proc
 type	/obj/effect/mob_spawn/ghost_role/human/snow_operative	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:244	live	obj_effect_mob_spawn_ghost_role_human_snow_operative	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/syndicatespace	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:270	live	obj_effect_mob_spawn_ghost_role_human_syndicatespace	1	0
 proc	/obj/effect/mob_spawn/ghost_role/human/syndicatespace	special	code/modules/mob_spawn/ghost_roles/unused_roles.dm:282	new_spawn,mob_possessor,apply_prefs	yes	full	proc
@@ -97838,8 +97838,8 @@ type	/obj/effect/mob_spawn/corpse/human/skeleton/mr_corporate	/obj/effect/mob_sp
 type	/obj/effect/mob_spawn/corpse/human/skeleton/cultist	/obj/effect/mob_spawn/corpse/human/skeleton	code/modules/mapfluff/ruins/icemoonruin_code/lavaland_incursion.dm:5	live	obj_effect_mob_spawn_corpse_human_skeleton_cultist	0	0
 type	/obj/effect/mob_spawn/corpse/human/skeleton/museum_chef	/obj/effect/mob_spawn/corpse/human/skeleton	code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:149	live	obj_effect_mob_spawn_corpse_human_skeleton_museum_chef	0	0
 type	/obj/effect/mob_spawn/corpse/human/skeleton/mrbones	/obj/effect/mob_spawn/corpse/human/skeleton	code/modules/mob/living/basic/trader/trader_items.dm:31	live	obj_effect_mob_spawn_corpse_human_skeleton_mrbones	0	0
-type	/obj/effect/mob_spawn/corpse/human/skeleton/cerulean	/obj/effect/mob_spawn/corpse/human/skeleton	code/modules/mob_spawn/corpses/species_corpses.dm:10	inert	obj_effect_mob_spawn_corpse_human_skeleton_cerulean	0	0
-proc	/obj/effect/mob_spawn/corpse/human/skeleton/cerulean	special	code/modules/mob_spawn/corpses/species_corpses.dm:12	spawned,mob_possessor,apply_prefs	no	-	proc
+type	/obj/effect/mob_spawn/corpse/human/skeleton/cerulean	/obj/effect/mob_spawn/corpse/human/skeleton	code/modules/mob_spawn/corpses/species_corpses.dm:10	live	obj_effect_mob_spawn_corpse_human_skeleton_cerulean	1	0
+proc	/obj/effect/mob_spawn/corpse/human/skeleton/cerulean	special	code/modules/mob_spawn/corpses/species_corpses.dm:12	spawned,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/mob_spawn/corpse/human/factory	/obj/effect/mob_spawn/corpse/human	code/modules/bitrunning/virtual_domain/domains/pipedream.dm:92	live	obj_effect_mob_spawn_corpse_human_factory	0	0
 type	/obj/effect/mob_spawn/corpse/human/factory/guard	/obj/effect/mob_spawn/corpse/human/factory	code/modules/bitrunning/virtual_domain/domains/pipedream.dm:97	live	obj_effect_mob_spawn_corpse_human_factory_guard	0	0
 type	/obj/effect/mob_spawn/corpse/human/factory/qm	/obj/effect/mob_spawn/corpse/human/factory	code/modules/bitrunning/virtual_domain/domains/pipedream.dm:102	live	obj_effect_mob_spawn_corpse_human_factory_qm	0	0
@@ -97941,8 +97941,8 @@ type	/obj/effect/mob_spawn/corpse/human/bridgeofficer	/obj/effect/mob_spawn/corp
 type	/obj/effect/mob_spawn/corpse/human/commander	/obj/effect/mob_spawn/corpse/human	code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:19	live	obj_effect_mob_spawn_corpse_human_commander	0	0
 type	/obj/effect/mob_spawn/corpse/human/intern	/obj/effect/mob_spawn/corpse/human	code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:53	live	obj_effect_mob_spawn_corpse_human_intern	1	0
 proc	/obj/effect/mob_spawn/corpse/human/intern	special	code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:57	spawned_human,mob_possessor,apply_prefs	yes	full	proc
-type	/obj/effect/mob_spawn/corpse/human/cerulean	/obj/effect/mob_spawn/corpse/human	code/modules/mob_spawn/corpses/species_corpses.dm:23	inert	obj_effect_mob_spawn_corpse_human_cerulean	0	0
-proc	/obj/effect/mob_spawn/corpse/human/cerulean	special	code/modules/mob_spawn/corpses/species_corpses.dm:25	spawned,mob_possessor,apply_prefs	no	-	proc
+type	/obj/effect/mob_spawn/corpse/human/cerulean	/obj/effect/mob_spawn/corpse/human	code/modules/mob_spawn/corpses/species_corpses.dm:23	live	obj_effect_mob_spawn_corpse_human_cerulean	1	0
+proc	/obj/effect/mob_spawn/corpse/human/cerulean	special	code/modules/mob_spawn/corpses/species_corpses.dm:25	spawned,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/mob_spawn/corpse/human/zombie	/obj/effect/mob_spawn/corpse/human	code/modules/mob_spawn/corpses/species_corpses.dm:34	live	obj_effect_mob_spawn_corpse_human_zombie	0	0
 type	/obj/effect/mob_spawn/corpse/human/monkey	/obj/effect/mob_spawn/corpse/human	code/modules/mob_spawn/corpses/species_corpses.dm:37	live	obj_effect_mob_spawn_corpse_human_monkey	0	0
 type	/obj/effect/mob_spawn/corpse/human/abductor	/obj/effect/mob_spawn/corpse/human	code/modules/mob_spawn/corpses/species_corpses.dm:40	live	obj_effect_mob_spawn_corpse_human_abductor	0	0
@@ -97951,15 +97951,15 @@ type	/obj/effect/mob_spawn/corpse/goliath/pierced	/obj/effect/mob_spawn/corpse/g
 type	/obj/effect/mob_spawn/corpse/watcher	/obj/effect/mob_spawn/corpse	code/modules/mob_spawn/corpses/nonhuman_corpses.dm:34	live	obj_effect_mob_spawn_corpse_watcher	0	0
 type	/obj/effect/mob_spawn/corpse/watcher/goliath_chewed	/obj/effect/mob_spawn/corpse/watcher	code/modules/mapfluff/ruins/lavalandruin_code/watcher_grave.dm:6	live	obj_effect_mob_spawn_corpse_watcher_goliath_chewed	0	0
 type	/obj/effect/mob_spawn/corpse/watcher/crushed	/obj/effect/mob_spawn/corpse/watcher	code/modules/mapfluff/ruins/lavalandruin_code/watcher_grave.dm:10	live	obj_effect_mob_spawn_corpse_watcher_crushed	0	0
-type	/obj/effect/mob_spawn/corpse/slime	/obj/effect/mob_spawn/corpse	code/modules/mob_spawn/corpses/nonhuman_corpses.dm:5	inert	obj_effect_mob_spawn_corpse_slime	0	0
-proc	/obj/effect/mob_spawn/corpse/slime	special	code/modules/mob_spawn/corpses/nonhuman_corpses.dm:11	spawned_slime,mob_possessor,apply_prefs	no	-	proc
+type	/obj/effect/mob_spawn/corpse/slime	/obj/effect/mob_spawn/corpse	code/modules/mob_spawn/corpses/nonhuman_corpses.dm:5	live	obj_effect_mob_spawn_corpse_slime	1	0
+proc	/obj/effect/mob_spawn/corpse/slime	special	code/modules/mob_spawn/corpses/nonhuman_corpses.dm:11	spawned_slime,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/mob_spawn/corpse/facehugger	/obj/effect/mob_spawn/corpse	code/modules/mob_spawn/corpses/nonhuman_corpses.dm:18	live	obj_effect_mob_spawn_corpse_facehugger	1	0
 proc	/obj/effect/mob_spawn/corpse/facehugger	create	code/modules/mob_spawn/corpses/nonhuman_corpses.dm:20	user,newname,apply_prefs	yes	full	proc
 type	/obj/effect/mob_spawn/corpse/headcrab	/obj/effect/mob_spawn/corpse	code/modules/mob_spawn/corpses/nonhuman_corpses.dm:42	live	obj_effect_mob_spawn_corpse_headcrab	0	0
 type	/obj/effect/mob_spawn/cockroach	/obj/effect/mob_spawn	code/modules/mob_spawn/mob_spawn.dm:410	live	obj_effect_mob_spawn_cockroach	1	0
 proc	/obj/effect/mob_spawn/cockroach	Initialize	code/modules/mob_spawn/mob_spawn.dm:415	mapload	yes	full	proc
-type	/obj/effect/mob_spawn/cow	/obj/effect/mob_spawn	code/modules/mob_spawn/ghost_roles/unused_roles.dm:237	inert	obj_effect_mob_spawn_cow	0	0
-proc	/obj/effect/mob_spawn/cow	special	code/modules/mob_spawn/ghost_roles/unused_roles.dm:237	spawned_mob,mob_possessor,apply_prefs	no	-	proc
+type	/obj/effect/mob_spawn/cow	/obj/effect/mob_spawn	code/modules/mob_spawn/ghost_roles/unused_roles.dm:237	live	obj_effect_mob_spawn_cow	1	0
+proc	/obj/effect/mob_spawn/cow	special	code/modules/mob_spawn/ghost_roles/unused_roles.dm:237	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/scan_effect	/obj/effect	code/modules/antagonists/spy/spy_uplink.dm:205	live	obj_effect_scan_effect	0	0
 type	/obj/effect/scan_effect/cone	/obj/effect/scan_effect	code/modules/antagonists/spy/spy_uplink.dm:210	live	obj_effect_scan_effect_cone	0	0
 type	/obj/effect/wisp_mobile	/obj/effect	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:28	inert	obj_effect_wisp_mobile	0	0

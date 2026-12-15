@@ -5166,3 +5166,13 @@ Closed: nothing is left. tg kept: a reagent that is no plant nutrient grows the 
 `path_requirements[type]` is null), and a turtle whose null path outgrows the three real ones would fail to evolve at 250
 (`evolution_gains[null]`); the tree's warp field (`turtle_ability.dm:23`) is left in the turtle's `vis_contents` at alpha 0 after
 each use, as tg leaves it.
+## 380. The ghost roles left: the unused and away roles and the species corpses (round-departments.md B34)
+The package translated `mob_spawn/ghost_roles/unused_roles.dm` and `away_roles.dm` whole (the prisoner transport's crimes, number
+name and empty syndicate sleeper; the hotel staff's and its security's empty sleeper; `/datum/outfit/syndicate_empty`'s syndicate
+faction; the space bar patron's return to cryosleep; the exile's name and wish; the living doctor without radio or PDA; the bare
+cow spawner; the skeletal and undead guardians bound to their level by `stationstuck`), `corpses/species_corpses.dm:9-31` (the
+cerulean skeleton's bone fish tail and frills, the cerulean's frills and fish lungs) and `corpses/nonhuman_corpses.dm:4-13` (the
+dead slime's colour). tg kept: the exile's king or queen reads the spawner's gender (always the queen), the bare cow spawner sets
+its own gender, and the patron who closes the alert goes back into cryosleep too. `/datum/outfit/syndicate_empty` turned the
+battlecruiser's three outfits live (their spawners stay inert, group 4).
+Closed: nothing is left.

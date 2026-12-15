@@ -14,6 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The round's end plays one of tg's round-end songs to every player; admins get tg's roundstart logout report.
 - Gun parts slapcraft into guns, doctors tap knees with the reflex hammer, the paramedic's jaws of recovery alert medical, and jobs get tg's extras.
 - The dish drive, the Sheet-meister 2000 and the bluespace scrubber and receiver work; cargo's flora turtle grows a tree that tends plants.
+- Admins can spawn tg's unused ghost roles (exile, escaped prisoner, hotel staff, bar patron, skeletal guardians) and cerulean and slime corpses.
 - Ghosts get Auto Follow Debris while a meteor or rod flies; admin ghosts can toggle AI interaction with machines and drag ghosts into bodies.
 - Admins open asay with the admin say key (F3 in Classic TG) and use dead chat with :d; a station charter's custom name reaches them with a REJECT link.
 - Role bans in the server's database now hold, as in tg: OOC, custom emotes, jobs, antagonists and ghost roles; an admin who passes a ban is told on joining.

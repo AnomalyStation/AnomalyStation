@@ -552,9 +552,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_virtual_domain_island
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:7
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/skeleton"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_skeleton : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/skeleton")]
+public partial class obj_effect_mob_spawn_ghost_role_human_skeleton
 {
     // tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:7
     public obj_effect_mob_spawn_ghost_role_human_skeleton()
@@ -571,9 +571,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_skeleton : obj_effect
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:23
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/zombie"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_zombie : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:23 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/zombie")]
+public partial class obj_effect_mob_spawn_ghost_role_human_zombie
 {
     // tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:23
     public obj_effect_mob_spawn_ghost_role_human_zombie()
@@ -1220,9 +1220,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_director : obj_effect
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:5
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/prisoner_transport"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_prisoner_transport : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/prisoner_transport")]
+public partial class obj_effect_mob_spawn_ghost_role_human_prisoner_transport
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:5
     public obj_effect_mob_spawn_ghost_role_human_prisoner_transport()
@@ -1240,9 +1240,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_prisoner_transport : 
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:44
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/hotel_staff"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:44 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/hotel_staff")]
+public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:44
     public obj_effect_mob_spawn_ghost_role_human_hotel_staff()
@@ -1262,7 +1262,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff : obj_eff
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:69
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/hotel_staff/security"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/hotel_staff/security"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff_security : obj_effect_mob_spawn_ghost_role_human_hotel_staff
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:69
@@ -1277,9 +1277,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff_security 
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:118
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/space_bar_patron"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_space_bar_patron : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:118 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/space_bar_patron")]
+public partial class obj_effect_mob_spawn_ghost_role_human_space_bar_patron
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:118
     public obj_effect_mob_spawn_ghost_role_human_space_bar_patron()
@@ -1295,9 +1295,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_space_bar_patron : ob
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:145
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/exile"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_exile : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:145 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/exile")]
+public partial class obj_effect_mob_spawn_ghost_role_human_exile
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:145
     public obj_effect_mob_spawn_ghost_role_human_exile()
@@ -1376,9 +1376,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_doctor : obj_effect_m
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:210
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/doctor/alive"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_doctor_alive : obj_effect_mob_spawn_ghost_role_human_doctor { }
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:210 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/doctor/alive")]
+public partial class obj_effect_mob_spawn_ghost_role_human_doctor_alive { }
 
 // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:244
 [DmPath("/obj/effect/mob_spawn/ghost_role/human/snow_operative"), DmGeneratedOnly]
@@ -1845,9 +1845,9 @@ public partial class obj_effect_mob_spawn_corpse_human_skeleton_mrbones : obj_ef
     }
 }
 
-// tg: code/modules/mob_spawn/corpses/species_corpses.dm:10
-[DmPath("/obj/effect/mob_spawn/corpse/human/skeleton/cerulean"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_corpse_human_skeleton_cerulean : obj_effect_mob_spawn_corpse_human_skeleton
+// tg: code/modules/mob_spawn/corpses/species_corpses.dm:10 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/corpse/human/skeleton/cerulean")]
+public partial class obj_effect_mob_spawn_corpse_human_skeleton_cerulean
 {
     // tg: code/modules/mob_spawn/corpses/species_corpses.dm:10
     public obj_effect_mob_spawn_corpse_human_skeleton_cerulean()
@@ -2837,9 +2837,9 @@ public partial class obj_effect_mob_spawn_corpse_human_intern
     }
 }
 
-// tg: code/modules/mob_spawn/corpses/species_corpses.dm:23
-[DmPath("/obj/effect/mob_spawn/corpse/human/cerulean"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_corpse_human_cerulean : obj_effect_mob_spawn_corpse_human
+// tg: code/modules/mob_spawn/corpses/species_corpses.dm:23 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/corpse/human/cerulean")]
+public partial class obj_effect_mob_spawn_corpse_human_cerulean
 {
     // tg: code/modules/mob_spawn/corpses/species_corpses.dm:23
     public obj_effect_mob_spawn_corpse_human_cerulean()
@@ -2950,9 +2950,9 @@ public partial class obj_effect_mob_spawn_corpse_watcher_crushed : obj_effect_mo
     }
 }
 
-// tg: code/modules/mob_spawn/corpses/nonhuman_corpses.dm:5
-[DmPath("/obj/effect/mob_spawn/corpse/slime"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_corpse_slime : obj_effect_mob_spawn_corpse
+// tg: code/modules/mob_spawn/corpses/nonhuman_corpses.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/corpse/slime")]
+public partial class obj_effect_mob_spawn_corpse_slime
 {
     public Type slime_species = typeof(datum_slime_type_grey); // tg: code/modules/mob_spawn/corpses/nonhuman_corpses.dm:9
 
@@ -3004,6 +3004,6 @@ public partial class obj_effect_mob_spawn_cockroach
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:237
-[DmPath("/obj/effect/mob_spawn/cow"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_cow : obj_effect_mob_spawn { }
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:237 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/cow")]
+public partial class obj_effect_mob_spawn_cow { }

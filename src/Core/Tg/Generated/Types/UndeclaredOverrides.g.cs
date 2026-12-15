@@ -191,7 +191,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_effect_cult_turf), "singularity_pull"), // /obj/effect/cult_turf (tg: code/modules/antagonists/cult/cult_turf_overlay.dm:19)
         (typeof(obj_effect_rune), "attack_hand"), // /obj/effect/rune (tg: code/modules/antagonists/cult/runes.dm:99)
         (typeof(obj_effect_cosmic_rune), "attack_hand"), // /obj/effect/cosmic_rune (tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:84)
-        (typeof(obj_effect_mob_spawn_ghost_role_human_space_bar_patron), "attack_hand"), // /obj/effect/mob_spawn/ghost_role/human/space_bar_patron (tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:127)
         (typeof(obj_structure_emergency_shield_cult_barrier), "attack_hand"), // /obj/structure/emergency_shield/cult/barrier (tg: code/game/machinery/shieldgen.dm:108)
         (typeof(obj_structure_destructible_cult_item_dispenser), "attack_hand"), // /obj/structure/destructible/cult/item_dispenser (tg: code/modules/antagonists/cult/cult_structures.dm:108)
         (typeof(obj_structure_destructible_eldritch_crucible), "atom_deconstruct"), // /obj/structure/destructible/eldritch_crucible (tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:37)

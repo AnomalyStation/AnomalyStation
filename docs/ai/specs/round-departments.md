@@ -124,7 +124,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | B31 | The departments' tools: gun crafting, the reflex hammer, the paramedic's crowbar, the held bee, the jobs' outfits (done) | 1 d | B28, B29, B30 |
 | B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle (done) | 1.5 d | B30, B34 |
 | B33 | tg's job configuration (`jobconfig.toml`) | 0.5 d | B31, B32, B34 |
-| B34 | The ghost roles left: the unused roles and the corpses | 0.5 d | B29, B30, B32, B33 |
+| B34 | The ghost roles left: the unused roles and the corpses (done) | 0.5 d | B29, B30, B32, B33 |
 | B35-B38 | The department shifts (only if Q1 says so) | 1-1.5 d each | each other |
 
 About 6 days, 11 with B35-B38. B30 and B33 both add files to the host's config list (`ServerHost.cs`): not at the same time.
@@ -179,7 +179,7 @@ the late join menu does not offer it).
 `Destroy`, `attack_hand`, `/datum/outfit/syndicate_empty`), `corpses/species_corpses.dm:10-30`, `corpses/nonhuman_corpses.dm:1-15`.
 Tests: core (each spawner makes its mob with its outfit and its `special`; the corpses' features and organs); gameplay (an admin
 spawns the exile's spawner and a ghost takes it from the spawners menu). Visuals: the spawners' sprites, the cerulean skeleton's
-fish tail.
+fish tail. Status: done.
 
 **B35-B38. The department shifts** (only if Q1 (b)): B35 Security and Command, B36 Medical and Science, B37 Engineering and
 Supply, B38 Service and Silicon. Per job of the departments, one server gameplay test that plays the job's tg work loop on
@@ -275,3 +275,13 @@ and the warp field stays in the turtle's `vis_contents` at alpha 0 after each us
 19336-19337: an atmospheric technician links a scrubber to a receiver with his multitool and the plasma moves; a cook's dish
 drive beams the plates off the table, sends the shard into the disposal bin and hands a plate back). Not-translated section 378
 is closed.
+
+**B34 (done).** `mob_spawn/ghost_roles/unused_roles.dm` and `away_roles.dm` are translated whole: the prisoner transport, the hotel
+staff and its security, the space bar patron, the exile, the living doctor, the bare cow spawner, the skeletal and undead guardians
+(`stationstuck`) and `/datum/outfit/syndicate_empty` (which turned the battlecruiser's three outfits live; their spawners stay group
+4's). With them the corpses of `species_corpses.dm:9-31` (the cerulean skeleton of the chasm detritus, the cerulean) and
+`nonhuman_corpses.dm:4-13` (the dead slime). tg kept: the exile's "king or queen" reads the spawner's gender, the bare cow spawner
+sets its own gender, a patron who closes the cryosleep alert is deleted too. No deviations; the spawners are tg's sleeper and
+remains sprites, the syndicate sleeper keeps its model, so no new models. Tests: `UnusedGhostRolesTests` (core, 11, seeds
+19350-19360) and `UnusedGhostRolesGameplayTests` (server, seed 19361: an admin's spawned timeless prison taken from the spawners menu
+by a ghost). not-translated.md 380.
