@@ -125,7 +125,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle (done) | 1.5 d | B30, B34 |
 | B33 | tg's job configuration (`jobconfig.toml`) (done) | 0.5 d | B31, B32, B34 |
 | B34 | The ghost roles left: the unused roles and the corpses (done) | 0.5 d | B29, B30, B32, B33 |
-| B35-B38 | The department shifts (Q1: (b), D445; B35, B36, B37 done) | 1-1.5 d each | each other |
+| B35-B38 | The department shifts (Q1: (b), D445; B35, B36, B37, B38 done) | 1-1.5 d each | each other |
 
 About 6 days, 11 with B35-B38. B30 and B33 both add files to the host's config list (`ServerHost.cs`): not at the same time.
 B28 to B34 need no owner answer.
@@ -348,3 +348,20 @@ cheapest crate-worthy item at the mining console for the next shuttle; the bitru
 and drags himself onto a netpod, which closes and wakes him as the domain's avatar. Notes: the jobs' handhelds (the scanner, the QM's
 clipboard) are in the active hand at the late join, so the players swap to the empty hand before a console; the miner's ore is put in
 his bag by the test (the walk to the asteroid is `MiningTripGameplayTests`' and `MiningGearGameplayTests`').
+
+**B38 (done).** The service and silicon shifts are played on MetaStation by players who late-join as the job (the lobby and the
+open jobs), by clicks, tgui acts, radials and the HUD, with an assistant (Bob) as the customer. No code needed fixing.
+`ServiceShiftGameplayTests` (server, 10, seeds 19430-19439): the bartender buys a glass at the booze-o-mat and mixes a screwdriver at
+the booze and soda dispensers (tg's 1:2 recipe), and Bob drinks it; the cook takes a monkey slab from the meat fridge, grills a steak
+on the griddle and takes it off with a serving tray's right click, and Bob eats it; the botanist plants wheat, reads it with the
+plant analyzer from his suit storage, harvests it and makes seeds at the seed extractor; the janitor fills his bucket at the sink,
+pours it into the cart, wets the mop at the cart and mops a blood decal, and Bob slips on the wet floor; the chaplain heals Bob with
+his bible and cremates a body from the chapel's button; the curator prints a bible at the library console and checks it out to Bob
+with the scanner; the lawyer pins his badge to his suit and slams the courtroom's table ("Objection!!"); the clown eats his banana and
+Bob slips on the peel; the mime learns the invisible wall from his guide and conjures one Bob cannot pass; the psychologist
+force-feeds Bob a happiness pill. `SiliconShiftGameplayTests` (server, 2, seeds 19440-19441): the AI (the round-start AI landmark's
+late-join core) moves its eye to a door Bob's ID refuses, sees it clear of the camera static on its client, opens tg's airlock window
+by a click and opens the door, and Bob walks through; the cyborg picks the medical model and its skin from the module button's two
+radials, takes the health analyzer from the module storage, selects its HUD slot and scans the hurt Bob. The head of personnel's ID
+console is the command shift's (B35). Left: a thing in a world object's `vis_contents` (the steak on a griddle, the food on a plate)
+is no click target of its own, which needs a protocol version (not-translated.md 384). No deviations.
