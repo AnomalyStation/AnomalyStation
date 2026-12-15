@@ -121,7 +121,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | B28 | Dynamic: Obsession, Nations and the Dynamic Tweak; the stale rows | 1 d | B29, B31 |
 | B29 | The escape shuttle's hyperspace events and their ghost roles (done) | 1 d | B28, B31, B34 |
 | B30 | The round end: the song, the logout report, the suicide roles (done) | 0.5 d | B31, B32, B34 |
-| B31 | The departments' tools: gun crafting, the reflex hammer, the paramedic's crowbar, the held bee, the jobs' outfits (done, b31 branch) | 1 d | B28, B29, B30 |
+| B31 | The departments' tools: gun crafting, the reflex hammer, the paramedic's crowbar, the held bee, the jobs' outfits (done) | 1 d | B28, B29, B30 |
 | B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle | 1.5 d | B30, B34 |
 | B33 | tg's job configuration (`jobconfig.toml`) | 0.5 d | B31, B32, B34 |
 | B34 | The ghost roles left: the unused roles and the corpses | 0.5 d | B29, B30, B32, B33 |
