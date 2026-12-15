@@ -122,9 +122,9 @@ public partial class obj_item_organ_lungs_lavaland_goliath
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:228
-[DmPath("/obj/item/organ/lungs/corrupt"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_lungs_corrupt : obj_item_organ_lungs
+// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:228 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/lungs/corrupt")]
+public partial class obj_item_organ_lungs_corrupt
 {
     public float cough_chance = 15; // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:233
     public float gas_amount = 30; // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:235
@@ -729,9 +729,9 @@ public partial class obj_item_organ_tongue_stoat
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:58
-[DmPath("/obj/item/organ/tongue/corrupt"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_tongue_corrupt : obj_item_organ_tongue
+// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:58 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/tongue/corrupt")]
+public partial class obj_item_organ_tongue_corrupt
 {
     // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:58
     public obj_item_organ_tongue_corrupt()
@@ -2040,9 +2040,9 @@ public partial class obj_item_organ_heart_gland_viral : obj_item_organ_heart_gla
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:196
-[DmPath("/obj/item/organ/heart/corrupt"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_corrupt : obj_item_organ_heart
+// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:196 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/corrupt")]
+public partial class obj_item_organ_heart_corrupt
 {
     public float hand_cooldown = 0; // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:203
 
@@ -2686,9 +2686,9 @@ public partial class obj_item_organ_stomach_roach
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:131
-[DmPath("/obj/item/organ/stomach/corrupt"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_stomach_corrupt : obj_item_organ_stomach
+// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:131 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/stomach/corrupt")]
+public partial class obj_item_organ_stomach_corrupt
 {
     public float thirst_satiated = 0; // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:135
     public object thirst_timer; // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:137
@@ -3026,9 +3026,9 @@ public partial class obj_item_organ_liver_roach
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:85
-[DmPath("/obj/item/organ/liver/corrupt"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_liver_corrupt : obj_item_organ_liver
+// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:85 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/liver/corrupt")]
+public partial class obj_item_organ_liver_corrupt
 {
     public float amount_added = 5; // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:89
     public DmList extra_ingredients; // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:91
@@ -3509,9 +3509,9 @@ public partial class obj_item_organ_eyes_stoat
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:3
-[DmPath("/obj/item/organ/eyes/corrupt"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_eyes_corrupt : obj_item_organ_eyes
+// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/eyes/corrupt")]
+public partial class obj_item_organ_eyes_corrupt
 {
     public DmList hallucinations; // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:13
 
@@ -4168,9 +4168,9 @@ public partial class obj_item_organ_appendix_roach
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:271
-[DmPath("/obj/item/organ/appendix/corrupt"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_appendix_corrupt : obj_item_organ_appendix
+// tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:271 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/appendix/corrupt")]
+public partial class obj_item_organ_appendix_corrupt
 {
     public float worm_chance = 2; // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:275
 

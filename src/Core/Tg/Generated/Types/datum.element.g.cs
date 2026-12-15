@@ -578,9 +578,9 @@ public partial class datum_element_consumable_mob
 [DmPath("/datum/element/content_barfer")]
 public partial class datum_element_content_barfer { }
 
-// tg: code/datums/elements/corrupted_organ.dm:5
-[DmPath("/datum/element/corrupted_organ"), DmGeneratedOnly, DmInert]
-public partial class datum_element_corrupted_organ : datum_element { }
+// tg: code/datums/elements/corrupted_organ.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/element/corrupted_organ")]
+public partial class datum_element_corrupted_organ { }
 
 // tg: code/datums/elements/crackable.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/crackable")]

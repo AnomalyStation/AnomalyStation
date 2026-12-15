@@ -3868,9 +3868,9 @@ public partial class datum_status_effect_void_prison : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:12
-[DmPath("/datum/status_effect/unholy_determination"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_unholy_determination : datum_status_effect
+// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:12 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/unholy_determination")]
+public partial class datum_status_effect_unholy_determination
 {
     public float heal_per_second = 0.25f; // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:17
 
@@ -3884,9 +3884,9 @@ public partial class datum_status_effect_unholy_determination : datum_status_eff
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:3
-[DmPath("/datum/status_effect/heretic_curse"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_curse : datum_status_effect
+// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_curse")]
+public partial class datum_status_effect_heretic_curse
 {
     public mob_living the_curser; // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:7
     public float consequence_cooldown = 0; // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:9

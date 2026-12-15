@@ -261,9 +261,9 @@ public partial class obj_effect_temp_visual_point_holo
     }
 }
 
-// tg: code/datums/elements/corrupted_organ.dm:54
-[DmPath("/obj/effect/temp_visual/curse_blast"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_curse_blast : obj_effect_temp_visual
+// tg: code/datums/elements/corrupted_organ.dm:54 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/curse_blast")]
+public partial class obj_effect_temp_visual_curse_blast
 {
     // tg: code/datums/elements/corrupted_organ.dm:54
     public obj_effect_temp_visual_curse_blast()

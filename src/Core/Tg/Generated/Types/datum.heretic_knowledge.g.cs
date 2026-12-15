@@ -1918,9 +1918,9 @@ public partial class datum_heretic_knowledge_void_conduit : datum_heretic_knowle
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/reroll_targets.dm:6
-[DmPath("/datum/heretic_knowledge/reroll_targets"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_reroll_targets : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/reroll_targets.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/reroll_targets")]
+public partial class datum_heretic_knowledge_reroll_targets
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/reroll_targets.dm:6
     public datum_heretic_knowledge_reroll_targets()
@@ -1944,9 +1944,9 @@ public partial class datum_heretic_knowledge_reroll_targets : datum_heretic_know
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:12
-[DmPath("/datum/heretic_knowledge/hunt_and_sacrifice"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:12 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/hunt_and_sacrifice")]
+public partial class datum_heretic_knowledge_hunt_and_sacrifice
 {
     public float num_targets_to_generate = 5; // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:23
     public datum_mind heretic_mind; // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:27

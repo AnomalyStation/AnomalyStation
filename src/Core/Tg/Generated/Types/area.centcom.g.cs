@@ -720,9 +720,9 @@ public partial class area_centcom_asteroid_nearstation_bomb_site : area_centcom_
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:63
-[DmPath("/area/centcom/heretic_sacrifice"), DmGeneratedOnly, DmInert]
-public partial class area_centcom_heretic_sacrifice : area_centcom
+// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:63 (the var block of a hand-written class)
+[DmPath("/area/centcom/heretic_sacrifice")]
+public partial class area_centcom_heretic_sacrifice
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:63
     public area_centcom_heretic_sacrifice()
@@ -737,7 +737,7 @@ public partial class area_centcom_heretic_sacrifice : area_centcom
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:76
-[DmPath("/area/centcom/heretic_sacrifice/ash"), DmGeneratedOnly, DmInert]
+[DmPath("/area/centcom/heretic_sacrifice/ash"), DmGeneratedOnly]
 public partial class area_centcom_heretic_sacrifice_ash : area_centcom_heretic_sacrifice
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:76
@@ -748,7 +748,7 @@ public partial class area_centcom_heretic_sacrifice_ash : area_centcom_heretic_s
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:79
-[DmPath("/area/centcom/heretic_sacrifice/void"), DmGeneratedOnly, DmInert]
+[DmPath("/area/centcom/heretic_sacrifice/void"), DmGeneratedOnly]
 public partial class area_centcom_heretic_sacrifice_void : area_centcom_heretic_sacrifice
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:79
@@ -760,7 +760,7 @@ public partial class area_centcom_heretic_sacrifice_void : area_centcom_heretic_
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:83
-[DmPath("/area/centcom/heretic_sacrifice/flesh"), DmGeneratedOnly, DmInert]
+[DmPath("/area/centcom/heretic_sacrifice/flesh"), DmGeneratedOnly]
 public partial class area_centcom_heretic_sacrifice_flesh : area_centcom_heretic_sacrifice
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:83
@@ -772,7 +772,7 @@ public partial class area_centcom_heretic_sacrifice_flesh : area_centcom_heretic
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:87
-[DmPath("/area/centcom/heretic_sacrifice/rust"), DmGeneratedOnly, DmInert]
+[DmPath("/area/centcom/heretic_sacrifice/rust"), DmGeneratedOnly]
 public partial class area_centcom_heretic_sacrifice_rust : area_centcom_heretic_sacrifice
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:87
@@ -785,7 +785,7 @@ public partial class area_centcom_heretic_sacrifice_rust : area_centcom_heretic_
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:92
-[DmPath("/area/centcom/heretic_sacrifice/lock"), DmGeneratedOnly, DmInert]
+[DmPath("/area/centcom/heretic_sacrifice/lock"), DmGeneratedOnly]
 public partial class area_centcom_heretic_sacrifice_lock : area_centcom_heretic_sacrifice
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:92
