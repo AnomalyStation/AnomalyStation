@@ -12253,9 +12253,9 @@ public partial class mob_living_basic_snake_banded_harmless : mob_living_basic_s
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:12
-[DmPath("/mob/living/basic/space_dragon"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_space_dragon : mob_living_basic
+// tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:12 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/space_dragon")]
+public partial class mob_living_basic_space_dragon
 {
     public object chosen_colour; // tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:61
     public float devastation_damage_min_percentage = 0.4f; // tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:63
@@ -12324,9 +12324,9 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:312
-[DmPath("/mob/living/basic/space_dragon/spawn_with_antag"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_space_dragon_spawn_with_antag : mob_living_basic_space_dragon { }
+// tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:312 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/space_dragon/spawn_with_antag")]
+public partial class mob_living_basic_space_dragon_spawn_with_antag { }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:5 (the var block of a hand-written class)
 [DmPath("/mob/living/basic/spider")]

@@ -475,7 +475,7 @@ not-translated s84		admin tooling: view variables and map saving, the admin verb
 not-translated s84		moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, 	B	2: admin lag switch (SSlag_switch inert); honorifics; moods and memories done				B23
 not-translated s85		`controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355`	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s85		`incident_display.dm:277`, `:288` and the other `emissive_appearance` sites	C	DV12: incident displays' emissive glow				
-not-translated s85		the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner 	B	2/4: the inert types left with an attack_ghost of their own are the sound emitter (admin, 2), the CTF spawner (minigames, 2), the carp rift, the lock tear and the spider egg cluster (antagonists, 4) and Hilbert's hotel door (the space ruin's leftover); the portals, ladders and gateway are live (A3, 2026-12-10)				
+not-translated s85		the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner 	B	2/4: the inert types left with an attack_ghost of their own are the sound emitter (admin, 2), the CTF spawner (minigames, 2), the lock tear and the spider egg cluster (antagonists, 4) and Hilbert's hotel door (the space ruin's leftover); the portals, ladders and gateway are live (A3, 2026-12-10), the carp rift (A21)				
 not-translated s87		`code/game/machinery/spaceheater.dm:123`, `:126`, `:516`	C	DV12: space heater emissives and blockers				
 not-translated s88		`turbine.dm:445`, `circulator.dm:76`	C	DV12: turbine rotor and circulator emissives				
 not-translated s89		`shieldgen.dm:80-137`	B	4: antag: cult barriers (emergency_shield/cult inert)				
@@ -509,7 +509,7 @@ not-translated s109		`modules/mob/living/simple_animal/bot/bot_announcement.dm:1
 not-translated s109		`medbot.dm:220`, `:223`	C	DV12: medbot emissive overlays				
 not-translated s109		`modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and	C	logs: log_silicon and the bots' admin logs				
 not-translated s109		live-partial rows of section "Gaps C3"	B	4: antag: ninja (ninjadrain_act; the cleanbot's vv_edit_var is translated, B16)				
-not-translated s110		`space_fauna/` `space_dragon/`, `spider/` but	B	4: antag/events: space dragon, meteor heart (Araneus live; the revenant came with A15)				
+not-translated s110		`space_fauna/` `space_dragon/`, `spider/` but	B	4: antag/events: meteor heart (Araneus live; the revenant came with A15, the space dragon with A21)				
 not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
 not-translated s112		`code/modules/clothing/masks/hailer.dm:64`	C	DV262: ffmpeg voice filter graphs played plain				
@@ -654,7 +654,6 @@ not-translated s216		devices/battle_royale.dm, implants/implant_battle_royale.dm
 not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the shim				
 not-translated s217		puzzle_pieces.dm:266	SITE					
 not-translated s217		puzzle_pieces.dm:186	C	DV529: an /image has no ref() in the shim				
-not-translated s218		dna_probe.dm:189-193	B	4: antag: space dragon (mob inert)				
 not-translated s219		mod_types.dm:23-25, mod_control.dm:109, :619 (TEMPORARY SEAM, D132; narrowed by 	B	4: antag: ninja (MOD modules)				
 not-translated s219		mod_clothes.dm:51	C	server-side icon blending (cerulean modsuit cut, D104)				
 not-translated s219		mod_theme.dm:94-104	C	UNIT_TESTS-only check, inactive as in tg				
@@ -662,7 +661,6 @@ not-translated s219		mod_types.dm (the ninja's, the wizard's, the syndicate's, t
 not-translated s219		suit_storage_unit.dm:736	C	tg runtime skipped on purpose				
 not-translated s220		ash_flora.dm:219	SITE					
 not-translated s220		elephantgraveyard.dm:15	C	DV499: see-through fade (first-person view)				
-not-translated s221		space_dragon.dm:112-127, meteor_deflection.dm:33, :61	B	4: antag: space dragon; meteor deflection's athletics (recheck)				
 not-translated s221		deathmatch_modifier.dm:600	B	2: minigames: deathmatch				B26
 not-translated s222		module_kinesis.dm:80-92	C	DV98: the cursor catcher's 3D aim				
 not-translated s223		admin/topic.dm:824 species_cookie	B	2: admin topics (species cookie)				
@@ -900,7 +898,6 @@ not-translated s300		`code/controllers/subsystem/ticker.dm:786`, `:849`	B	2: adm
 not-translated s362		`stat_entry` of SSaugury, SSipintel, SSping, SSprofiler	B	2: debug: the MC tab lines of the subsystems that are generated only (live when those subsystems are)		new since the plan: their MC tab lines: the subsystems are generated only, not in `Master.subsystems`	(generated)	B23
 not-translated s361		`antagonists/cult/cult_items.dm:668`, `cult/runes.dm:684`	B	2: interface: achievements		new since the plan: the cultists' shuttle curse and Nar'Sie's summoning achievements	none	
 not-translated s361		`antagonists/heretic/heretic_knowledge.dm:847`, `heretic/knowledge/rust_lore.dm:	B	2: interface: achievements		new since the plan: the heretics' ascension achievements	none	
-not-translated s361		`space_fauna/space_dragon/space_dragon.dm:104`, `:128`	B	2: interface: achievements		new since the plan: the space dragon's shark form, unlocked by the Shark Dragon achievement, and the award	none	
 not-translated s361		`vehicles/cars/clowncar.dm:86`, `:316`	B	2: interface: achievements		new since the plan: the clown car's Round and Full and The Best Driver achievements	none	
 not-translated s361		`datums/components/style/style.dm:177`, `:183`	B	3: offstation: lavaland (the style meter's high score, with the style meter)		new since the plan: the style meter's high score	none	
 not-translated s312		`mapfluff/ruins/spaceruin_code/hilbertshotel.dm:306-410`	B	3: offstation: space ruins		new since the plan: Hilbert's hotel door (`/turf/closed/indestructible/hoteldoor`: the peek, the exit prompt, the ghost's and telekinesis' c	(generated)	

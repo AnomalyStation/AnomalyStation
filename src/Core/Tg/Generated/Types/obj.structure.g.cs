@@ -14669,9 +14669,9 @@ public partial class obj_structure_void_conduit : obj_structure
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/carp_rift.dm:111
-[DmPath("/obj/structure/carp_rift"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_carp_rift : obj_structure
+// tg: code/modules/antagonists/space_dragon/carp_rift.dm:111 (the var block of a hand-written class)
+[DmPath("/obj/structure/carp_rift")]
+public partial class obj_structure_carp_rift
 {
     public float time_charged = 0; // tg: code/modules/antagonists/space_dragon/carp_rift.dm:123
     public float max_charge = 300; // tg: code/modules/antagonists/space_dragon/carp_rift.dm:125

@@ -5116,9 +5116,9 @@ public partial class datum_status_effect_revenant_inhibited
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:18
-[DmPath("/datum/status_effect/carp_invigoration"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_carp_invigoration : datum_status_effect
+// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:18 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/carp_invigoration")]
+public partial class datum_status_effect_carp_invigoration
 {
     // tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:18
     public datum_status_effect_carp_invigoration()

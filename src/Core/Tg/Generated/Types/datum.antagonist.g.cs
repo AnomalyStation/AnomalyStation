@@ -1797,9 +1797,9 @@ public partial class datum_antagonist_shade_minion
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/space_carp.dm:2
-[DmPath("/datum/antagonist/space_carp"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_space_carp : datum_antagonist
+// tg: code/modules/antagonists/space_dragon/space_carp.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/space_carp")]
+public partial class datum_antagonist_space_carp
 {
     public datum_weakref rift; // tg: code/modules/antagonists/space_dragon/space_carp.dm:9
 
@@ -1815,9 +1815,9 @@ public partial class datum_antagonist_space_carp : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/space_dragon.dm:2
-[DmPath("/datum/antagonist/space_dragon"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_space_dragon : datum_antagonist
+// tg: code/modules/antagonists/space_dragon/space_dragon.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/space_dragon")]
+public partial class datum_antagonist_space_dragon
 {
     public DmList carp; // tg: code/modules/antagonists/space_dragon/space_dragon.dm:10
     public datum_action_innate_summon_rift rift_ability; // tg: code/modules/antagonists/space_dragon/space_dragon.dm:12

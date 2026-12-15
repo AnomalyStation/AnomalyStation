@@ -3686,9 +3686,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_nightmare
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:551
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/space_dragon"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_space_dragon : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:551 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/space_dragon")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_space_dragon
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:551
     public datum_dynamic_ruleset_midround_from_ghosts_space_dragon()

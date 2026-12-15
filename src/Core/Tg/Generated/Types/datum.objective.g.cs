@@ -987,9 +987,9 @@ public partial class datum_objective_united_nations
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/space_carp.dm:24
-[DmPath("/datum/objective/space_carp"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_space_carp : datum_objective
+// tg: code/modules/antagonists/space_dragon/space_carp.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/objective/space_carp")]
+public partial class datum_objective_space_carp
 {
     public datum_weakref rift; // tg: code/modules/antagonists/space_dragon/space_carp.dm:25
 
@@ -1000,9 +1000,9 @@ public partial class datum_objective_space_carp : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/space_dragon.dm:230
-[DmPath("/datum/objective/summon_carp"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_summon_carp : datum_objective
+// tg: code/modules/antagonists/space_dragon/space_dragon.dm:230 (the var block of a hand-written class)
+[DmPath("/datum/objective/summon_carp")]
+public partial class datum_objective_summon_carp
 {
     // tg: code/modules/antagonists/space_dragon/space_dragon.dm:230
     public datum_objective_summon_carp()

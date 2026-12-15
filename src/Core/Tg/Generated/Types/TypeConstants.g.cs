@@ -39729,6 +39729,52 @@ public static partial class TypeOrder
 15685	f1
 15686	f1
 15687	f1
+#explanation_text
+11491	sHijack the emergency shuttle by hacking its navigational protocols through the control console (alt click emergency shuttle console).
+11492	sSlaughter all loyalist crew aboard the shuttle. You, and any likeminded individuals, must be the only remaining people on the shuttle.
+11493	sEscape on the shuttle alone. Ensure that nobody else makes it out.
+11494	sDo not allow any organic lifeforms with sapience to escape on the shuttle alive.
+11495	sEnsure no nonhuman humanoid species with sapience are present aboard the escape shuttle.
+11496	sHave at least eight active cyborgs synced to you.
+11497	sEscape on the shuttle or an escape pod alive and without being in custody.
+11499	sStay alive until the end.
+11500	sPrevent your own deactivation.
+11501	sStay alive off station. Do not go to CentCom.
+11502	sDie a glorious death.
+11503	sDestroy the station with a nuclear device.
+11509	sExtract more compatible genomes than any other Changeling.
+11510	sAbsorb another Changeling.
+11512	sSteal some items!
+11513	sSteal at least five guns!
+11514	sSteal at least five magical artefacts!
+11515	sSteal at least 5 organic organs! They must be kept healthy.
+11521	sSteal all
+11522	sThe station is hideous. You must color it all
+11523	sYour brain is broken... you can only communicate in
+11524	sCapture
+11527	sReach critical mass!
+11528	sProtect the blob core at all costs.
+11530	sWe must prevent all members of station command from escaping alive on the emergency shuttle.
+11535	sConvert a brainwashable person using your flash on them directly. Any handheld flash will work if you lose or break your starting flash.
+11538	sEnsure that nobody with a particular name that you don't remember remains alive.
+11539	sPick a path to pursue.
+11541	sSacrifice 1 head of staff.
+11543	sSummon 2 monsters from the Mansus into this realm.
+11544	sAssist your ringleader. If you are seeing this, scroll up in chat for who that is and report this
+11545	sHelp the cult. Kill the cult. Help the crew. Kill the crew. Help your wielder. Kill your wielder. Kill everyone. Rattle your chains. Break your bindings.
+11547	sProvide intelligence support and overwatch to your operative team!
+11552	sAcquire valuable loot and store it in the designated area.
+11553	sI am fire. I am hunger. The cold is agony. The living pulse with energy; their warmth fuels me. The dead are husks, their embers long faded. Water is death. Fire... fire is freedom.
+11554	sMake sure no member of the enemy nation escapes alive!
+11556	sMaintain the peace on the station. Ensure every nation has a delegate alive by the end of the round.
+11557	sProtect the rift to summon more carps.
+11558	sSummon 3 rifts in order to flood the station with carp.
+11559	sUse your gloves to convert at least one cyborg to aid you in sabotaging the station.
+11562	sUse your gloves on a security console to set everyone to arrest at least once.  Note that the AI will be alerted once you begin!
+11563	sUse your gloves on a communication console in order to bring another threat to the station.  Note that the AI will be alerted once you begin!
+11564	sUse your gloves on a research & development server to sabotage research efforts.  Note that the AI will be alerted once you begin!
+11565	sSpread the infestation.
+11567	sSpread the infestation.
 #explosion_devastate
 26470	f0.4
 26472	f4
@@ -40674,6 +40720,8 @@ public static partial class TypeOrder
 32619	n
 32631	y/obj/item/fish/goldfish
 32633	y/obj/item/fish/goldfish/three_eyes
+#fish_left
+21442	f15000
 #fish_movement_type
 32619	y/datum/fish_movement
 32620	y/datum/fish_movement/plunger
@@ -105290,6 +105338,14 @@ public static partial class TypeOrder
 29830	f8321
 29831	f8321
 29837	f2
+#outdoors
+45235	f1
+45433	f1
+45461	f1
+45563	f1
+45572	f1
+45583	f1
+45676	f1
 #outfit
 10199	n
 10200	y/datum/outfit/abductor/agent

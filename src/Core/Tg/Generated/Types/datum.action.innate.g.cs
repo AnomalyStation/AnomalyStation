@@ -1361,9 +1361,9 @@ public partial class datum_action_innate_ai_voice_changer
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/carp_rift.dm:9
-[DmPath("/datum/action/innate/summon_rift"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_summon_rift : datum_action_innate
+// tg: code/modules/antagonists/space_dragon/carp_rift.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/summon_rift")]
+public partial class datum_action_innate_summon_rift
 {
     // tg: code/modules/antagonists/space_dragon/carp_rift.dm:9
     public datum_action_innate_summon_rift()
@@ -1377,9 +1377,9 @@ public partial class datum_action_innate_summon_rift : datum_action_innate
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/carp_rift.dm:57
-[DmPath("/datum/action/innate/locate_rift"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_locate_rift : datum_action_innate
+// tg: code/modules/antagonists/space_dragon/carp_rift.dm:57 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/locate_rift")]
+public partial class datum_action_innate_locate_rift
 {
     // tg: code/modules/antagonists/space_dragon/carp_rift.dm:57
     public datum_action_innate_locate_rift()

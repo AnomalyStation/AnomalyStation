@@ -87,7 +87,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
-| A21 | Space dragon and the carp rifts | 1 | 3 | 1.5 d | planned |
+| A21 | Space dragon and the carp rifts | 1 | 3 | 1.5 d | done |
 | A22 | Giant spiders | 1 | 9 | 1.5 d | planned |
 | A23 | Pirates | 2 (a-b) | 6 | 2.5 d | planned |
 | A24 | Space ninja | 2 (a-b) | 41 | 2.5 d | planned; b after B35-B38 |
@@ -360,3 +360,16 @@ The roundstart Spies ruleset is live with tg's weights (min pop 10), the cycler 
 client draws AntagInfoSpy and SpyUplink. A reward whose uplink entry DV343 hides is not offered (DV343 extended); the info window is
 taller than tg's for this client's taller text lines (DV1452). Tests: `SpyTests` (seeds 19510-19515), `SpyWindowTests`, the Meta `SpyGameplayTests` (seed 19516); leftovers:
 not-translated section 398.
+**A21. Space dragon and the carp rifts (done).** One part on branch a21. The mob (`basic/space_fauna/space_dragon/` whole: the
+dragon of 400 health in its chosen colour with its untinted overlay, its flight, wall tearing and door prying, the swallowing of
+corpses and fish with the heal and the shark form, the carp fire breath that burns crew and invigorates carp, the wing buffet with
+its escalating endlag, the devastation rule, DV1479), the antagonist (`antagonists/space_dragon/` whole: the five-minute rift
+timer and the pull back, the objective naming five command, engineering, science or security areas, Wavespeak, Summon Rift and
+Locate Rift, the rift with its carp spawns, charge, announcements, colours, healing aura and gravity field, ghost carp and their
+antagonist, the AI carp of a charged rift, the weakness of a lost rift and the victory at three), the carp sampler's
+self-mutation, and the "Space Dragon" midround ruleset (weight 5 at the high tier, min pop 30, one dragon at a carp spawn,
+DV1478). The info window is tg's AntagInfoGeneric. Fixed on the way: the gravity field's entrance warning read every
+thing on its turfs as a mob (`gravity.dm:37`, `:42`), a runtime for the rift's aura. A dev verb `rift WHO` opens a linked rift outside the chosen areas (for maps
+without them). Tests: SpaceDragonTests 15 (one is tg's `space_dragon_expiration`, which needs the booted room), tg's `contents_barfer`, the
+server's SpaceDragonGameplayTests (Meta).
+Not-translated section 403 is closed.

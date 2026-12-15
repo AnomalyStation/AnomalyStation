@@ -59,7 +59,7 @@ public partial class datum_proximity_monitor_advanced_gravity_warns_on_entrance 
     public override void setup_field_turf(turf target = null)
     {
         base.setup_field_turf(target);
-        foreach (mob_living guy in Dm.each_cast<mob_living>(target.contents))
+        foreach (mob_living guy in Dm.each<mob_living>(target.contents))
             warn_mob(guy, target);
     }
 
@@ -67,7 +67,7 @@ public partial class datum_proximity_monitor_advanced_gravity_warns_on_entrance 
     public override void cleanup_field_turf(turf target = null)
     {
         base.cleanup_field_turf(target);
-        foreach (mob_living guy in Dm.each_cast<mob_living>(target.contents))
+        foreach (mob_living guy in Dm.each<mob_living>(target.contents))
             warn_mob(guy, target);
     }
 

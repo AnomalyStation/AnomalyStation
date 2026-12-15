@@ -782,6 +782,26 @@ public static class DevCommands
         return Inv($"{Label(target)}: {typePath} {(made != null ? "added" : "refused by tg")}");
     }
 
+    /// <summary>
+    /// <c>rift WHO</c>: a carp rift at the feet of WHO, a space dragon antagonist, linked to it as its Summon Rift action links one
+    /// (carp_rift.dm:40-46: the dragon's rift list, its rift timer stopped, the ghosts told), without that action's rule that the rift be in
+    /// one of its chosen areas, nor its ten seconds: the admins' way to a rift on a map without those areas, such as the showroom.
+    /// </summary>
+    public static string Rift(mob_living target)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        if (target.mind?.has_antag_datum(typeof(datum_antagonist_space_dragon)) is not datum_antagonist_space_dragon dragon)
+            return Inv($"rift: {Label(target)} is no space dragon");
+        if (Dm.locate<obj_structure_carp_rift>(target.loc) != null)
+            return Inv($"rift: {Label(target)} already stands on a rift");
+        obj_structure_carp_rift rift = Dm.@new<obj_structure_carp_rift>(get_turf(target));
+        dragon.riftTimer = -1;
+        rift.dragon = dragon;
+        Dm.append(ref dragon.rift_list, rift);
+        notify_ghosts(I18n.T("The Space Dragon has opened a rift!"), source: rift, header: I18n.T("Carp Rift Opened"), notify_flags: NOTIFY_CATEGORY_NOFLASH);
+        return Inv($"{Label(target)}: rift #{rift.dm_id} opened at ({Dm.str(rift.x)},{Dm.str(rift.y)},{Dm.str(rift.z)})");
+    }
+
     /// <summary>Syndicate N3b (D316): <c>trauma [WHO] TYPE</c> is tg's admin "Give brain trauma": WHO gains a lobotomy-resilient brain
     /// trauma of TYPE (a <c>/datum/brain_trauma</c> path), as the admin verb does (<c>gain_trauma(type, TRAUMA_RESILIENCE_LOBOTOMY)</c>).</summary>
     public static string Trauma(mob_living target, string typePath)

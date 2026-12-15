@@ -332,6 +332,11 @@ public enum DevVerb : byte
     /// <summary><c>action [WHO] TYPE</c> presses WHO's action button of one <c>/datum/action</c> type (its <c>Trigger</c>, as a click on the
     /// button does): a scripted run's way to an action, such as the tactical map implant's minimap (WHO defaults to <c>me</c>).</summary>
     Action,
+
+    /// <summary><c>rift WHO</c> opens a carp rift at the feet of WHO, a space dragon antagonist, linked to it as its Summon Rift action
+    /// links one, without that action's rule that the rift be in one of its chosen areas: the admins' way to a rift on a map without
+    /// those areas.</summary>
+    Rift,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -475,6 +480,7 @@ public static class DevCommandLine
         + "  drop WHO SLOT                            drops what WHO wears in SLOT (back, suit, head, mask, ...) to the floor (tg's dropItemToGround)\n"
         + "  outfit [WHO] TYPE                        tg's admin Select equipment: equipOutfit of a /datum/outfit type (/datum/outfit/job/security)\n"
         + "  antag [WHO] TYPE                         tg's traitor panel: makes WHO's mind an antagonist of TYPE (/datum/antagonist/traitor)\n"
+        + "  rift WHO                                 opens a carp rift at the feet of WHO, a space dragon, outside its chosen areas too\n"
         + "  buy [WHO] TYPE                           the uplink's buy button: WHO's traitor uplink buys TYPE (/datum/uplink_item/...)\n"
         + "  robotize WHO                             tg's admin Make Cyborg: WHO becomes a cyborg (Robotize)\n"
         + "  aiize WHO [here]                         tg's admin Make AI: WHO becomes an AI at an AI spawn (here: where WHO stands)\n"
@@ -686,6 +692,7 @@ public static class DevCommandLine
             case DevVerb.God:
             case DevVerb.Up:
             case DevVerb.Down:
+            case DevVerb.Rift:
                 if (w.Length != 2) return Fail($"usage: {w[0].ToLowerInvariant()} WHO", out error);
                 command = new DevCommand(verb, w[1]);
                 return true;
@@ -1441,6 +1448,7 @@ public static class DevCommandLine
             case "give": verb = DevVerb.Give; return true;
             case "outfit": verb = DevVerb.Outfit; return true;
             case "antag": verb = DevVerb.Antag; return true;
+            case "rift": verb = DevVerb.Rift; return true;
             case "trauma": verb = DevVerb.Trauma; return true;
             case "action": verb = DevVerb.Action; return true;
             case "quirk": verb = DevVerb.Quirk; return true;

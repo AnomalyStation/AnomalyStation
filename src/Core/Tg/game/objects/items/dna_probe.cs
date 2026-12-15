@@ -11,9 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // Gaps R1 (D327): the DNA sampler (/obj/item/dna_probe): linked to a DNA vault, it samples harvestable plants in hydroponics trays,
 // the crew and the animals, and uploads the new samples to the vault. Gaps OD2 (D333): the file whole, with the carp DNA sampler
-// (:155-195), which samples a space carp's DNA; its self-mutation into a space dragon (:189-193) is a not-translated leaf, as the
-// space dragon (an antagonist, D333) is not ported (not-translated.md 218); no tg code or map makes the sampler. The var blocks are
-// generated (D111).
+// (:155-195), which samples a space carp's DNA and turns its user into a raging space dragon; no tg code or map makes the sampler.
+// The var blocks are generated (D111).
 
 /**
  * DNA Probe
@@ -254,7 +253,11 @@ public partial class obj_item_dna_probe_carp_scanner : obj_item_dna_probe
         to_chat(user, span_notice(I18n.T("You pull out the needle from [] and flip the switch, and start injecting yourself with it.", this)));
         if (!Dm.truthy(await do_after(user, CARP_MIX_DNA_TIMER)))
             return dot;
-        Dm.NotTranslated("code/game/objects/items/dna_probe.dm:189", "attack_self: the user turned into a raging space dragon (change_mob_type, its anger glow and dragon_rage, the Lifesign Alert, the sampler deleted): the space dragon, an antagonist, is not ported (D333)");
+        mob_living_basic_space_dragon new_dragon = await user.change_mob_type(typeof(mob_living_basic_space_dragon), location: loc, delete_old_mob: TRUE) as mob_living_basic_space_dragon;
+        new_dragon.add_filter("anger_glow", 3, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", COLOR_CARP_RIFT_RED), Dm.kv("size", 5)));
+        await new_dragon.add_movespeed_modifier(typeof(datum_movespeed_modifier_dragon_rage));
+        priority_announce(I18n.T("A large organic energy flux has been recorded near of [], please stand-by.", station_name()), I18n.T("Lifesign Alert"));
+        qdel(this);
         return dot;
     }
 }

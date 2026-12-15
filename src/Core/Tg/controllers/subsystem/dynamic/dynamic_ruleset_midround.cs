@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // syndicate N1c: the from-ghosts base's poll of the ghosts (SSpolling, since X2) and the nuclear operatives; N3: the clown operatives;
 // gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob;
 // the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare,
-// the paradox clone and the revenant. Inert (DV346, never picked): spiders, pirates, the blood worms, the space dragon, the abductors,
+// the paradox clone, the revenant and the space dragon. Inert (DV346, never picked): spiders, pirates, the blood worms, the abductors,
 // the space ninja, the voidwalker, the fugitives and the blob infection. The obsessed: any living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.
 
@@ -458,6 +458,49 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_nightmare : datu
         ((mob_living_carbon_human)candidate.current).set_species(typeof(datum_species_shadow_nightmare));
         await candidate.current.forceMove(find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: TRUE) as atom);
         playsound(candidate.current, Dm.resource("sound/effects/magic/ethereal_exit.ogg"), 50, TRUE, -1);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:550
+public partial class datum_dynamic_ruleset_midround_from_ghosts_space_dragon : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:569
+    public override object can_be_selected()
+        => Dm.truthy(base.can_be_selected()) && find_space_spawn() != null ? TRUE : FALSE;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:572
+    public override object create_ruleset_body()
+    {
+        // DEVIATION(DV1478): tg makes the dragon in nullspace, which its basic mob Initialize reports as a runtime
+        // (basic.dm:118) before assign_role moves it to a space spawn; it is made at that spawn instead.
+        return Dm.@new<mob_living_basic_space_dragon>(find_space_spawn());
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:575
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        await candidate.add_antag_datum(typeof(datum_antagonist_space_dragon));
+        await candidate.current.forceMove(find_space_spawn() as atom);
+        playsound(candidate.current, Dm.resource("sound/effects/magic/ethereal_exit.ogg"), 50, TRUE, -1);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:580
+    public override async DmTask execute()
+    {
+        await base.execute();
+        _addtimer(Dm.@new<datum_callback>(this, nameof(announce_space_dragon)), rand(5, 10) * SECONDS, file: "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", line: 582);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:584
+    public virtual async DmTask announce_space_dragon()
+    {
+        priority_announce(I18n.T("A large organic energy flux has been recorded near of [], please stand-by.", station_name()), I18n.T("Lifesign Alert"));
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:587
+    public override async DmTask false_alarm()
+    {
+        await announce_space_dragon();
     }
 }
 

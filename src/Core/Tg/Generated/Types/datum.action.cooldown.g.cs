@@ -555,9 +555,9 @@ public partial class datum_action_cooldown_mob_cooldown_fire_breath_ice_eruption
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:3
-[DmPath("/datum/action/cooldown/mob_cooldown/fire_breath/carp"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_fire_breath_carp : datum_action_cooldown_mob_cooldown_fire_breath
+// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/fire_breath/carp")]
+public partial class datum_action_cooldown_mob_cooldown_fire_breath_carp
 {
     // tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:3
     public datum_action_cooldown_mob_cooldown_fire_breath_carp()
@@ -3085,9 +3085,9 @@ public partial class datum_action_cooldown_mob_cooldown_riot
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:6
-[DmPath("/datum/action/cooldown/mob_cooldown/wing_buffet"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_wing_buffet : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/wing_buffet")]
+public partial class datum_action_cooldown_mob_cooldown_wing_buffet
 {
     public object active_timer; // tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:15
     public float gust_distance = 4; // tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:17

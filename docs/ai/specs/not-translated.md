@@ -1232,7 +1232,7 @@ inquisitive ghost preference; the client's `Supermatter` and `NtosSupermatter` w
 |---|---|---|---|---|
 | `controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355` | the tram counters (`tram_hits_this_round` and `tram_hits_last_round` stay 0: no trams) | a round's start and end, a multitool's switch to tram mode | M10+ (round persistence) | `controllers/subsystem/persistence/_persistence.cs` |
 | `incident_display.dm:277`, `:288` and the other `emissive_appearance` sites | the displays' emissive glow (DEVIATION DV12) | every display | with the emissive plane | `game/machinery/incident_display.cs` |
-| the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner (minigames), the carp rift, the lock tear and the spider egg cluster (antagonists), Hilbert's hotel door (section 312); the portals, ladders and gateway are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
+| the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner (minigames), the lock tear and the spider egg cluster (antagonists), Hilbert's hotel door (section 312); the portals, ladders, gateway and the carp rift (section 403) are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
 
 ## 86. The station alert and atmospheric alert consoles, Canary, the power flow control console (E6, D287)
 
@@ -1559,7 +1559,7 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `space_fauna/` `space_dragon/`, `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (dragon, the spider nest, the meteor heart; the morph came with group 3's A10, the demons with the wizard and section 396, the revenant with group 4's A15, the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
+| `space_fauna/` `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (the spider nest, the meteor heart; the morph came with group 3's A10, the demons with the wizard and section 396, the revenant with group 4's A15, the space dragon with A21 (section 403), the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
 | `controllers/subsystem/minor_mapping.dm:108` | the hull weakpoints (the type is inert); the migration and the flat satchels under the floor run (LO14) | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `datums/components/butchering.dm` recycler, mecha, wearable | the recycler's, the mech drill's and the wearable's variants (a person's limb, the replacement limb and the neck slice are translated) | a recycler, a mech | M10+ | `datums/components/butchering.cs` |
@@ -3376,7 +3376,6 @@ ring of `effects/temporary_visuals/miscellaneous.dm` and `_globalvars/lists/engi
 `tool_to_image`). Section 182's carp sampler row and section 216's debug items row are this section's now. The flaming slash's text
 explosion cause made `explosion`'s, `explode`'s and `propagate_blastwave`'s `explosion_cause` an `object` (translation-rules Appendix
 A). MetaStation's two flatpacked flatpackers, its lead-acid battery, its vault piggy bank and its bust are live. Leaves:
-| `dna_probe.dm:189-193` | the carp DNA sampler's self-mutation (`Dm.NotTranslated` after its fifteen seconds): its user turned into a raging space dragon (`change_mob_type`, the anger glow, `dragon_rage`, the Lifesign Alert), the sampler deleted | an admin-made carp sampler used in hand with carp DNA | the antagonists (D333), with the space dragon | `game/objects/items/dna_probe.cs` |
 
 ## 219. The MODsuit core (gaps MO1, D333)
 Translated whole: `modules/mod/` `mod_control.dm`, `mod_activation.dm`, `mod_actions.dm`, `mod_ai.dm`, `mod_construction.dm`,
@@ -3444,7 +3443,6 @@ fitness (`calculate_fitness`, `compare_fitness`); Pwr Game (`drink_reagents.dm:6
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `space_dragon.dm:112-127`, `meteor_deflection.dm:33`, `:61` | the space dragon's fishing (the lobstrosity's is live since gaps FI2), the meteor deflection's athletics (the crusher's mining speed is live since gaps LV2) | the lobstrosity, the space dragon, a deflected meteor | fishing; the space dragon an antagonist (D333); the meteor deflection with its file | (not ported) |
 | `deathmatch_modifier.dm:600` | the deathmatch's legendary athletics | a deathmatch | with the deathmatch (not ported) | (not ported) |
 ## 222. The MODsuit modules (gaps MO2, D333)
 Translated whole: `modules/mod/modules/` `modules_engineering.dm`, `modules_medical.dm`, `modules_security.dm` (with the mirage
@@ -4288,7 +4286,7 @@ the heretic's infused-rod line is shown whether the rod is infused or not; the m
 | --- | --- | --- | --- | --- |
 | `sources/_fish_source.dm:603`, `structures.dm:55`, `:106`, `:242`, `:265`, `surgery.dm:43` | the fish sources' autowiki tables (`generate_wiki_contents`, live-partial rows: tg's wiki generator is not ported) | the wiki | none | (generated stubs) |
 | `sources/subtypes/rifts.dm:155`, `:158`, `:162` | a heretic's catch in a dimensional rift drains the influence and gives knowledge points (`after_drain`, `adjust_knowledge_points`, a `GAP(heretic)`: the mood and the whispers are given) | a heretic fishing a rift | the heretic | `sources/subtypes/rifts.cs` |
-| `space_dragon` rift, `heretic_influence` | the carp rift's and the heretic influences' fishing spots (their antagonists are inert) | a space dragon's rift, a heretic's influence | the antagonists | (inert) |
+| `heretic_influence` | the heretic influences' fishing spots (their antagonist is inert; the carp rift's is live, section 403) | a heretic's influence | the antagonists | (inert) |
 | the fishing models | the rods, the bobber, the line's beam and the minigame HUD keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 252. The aquariums and fishing's reach (gaps FI3, D339)
 
@@ -4832,7 +4830,6 @@ tg's `give_award` and `get_award_status` calls are live at every ported site (in
 |---|---|---|---|---|
 | `antagonists/cult/cult_items.dm:668`, `cult/runes.dm:684` | the cultists' shuttle curse and Nar'Sie's summoning achievements | the blood cult | group 4: the cult | none |
 | `antagonists/heretic/heretic_knowledge.dm:847`, `heretic/knowledge/rust_lore.dm:250` | the heretics' ascension achievements | the heretic | group 4: the heretic | none |
-| `space_fauna/space_dragon/space_dragon.dm:104`, `:128` | the space dragon's shark form, unlocked by the Shark Dragon achievement, and the award | the space dragon | group 4: the space dragon | none |
 | `vehicles/cars/clowncar.dm:86`, `:316` | the clown car's Round and Full and The Best Driver achievements | the clown car (the clown's uplink) | group 4: the traitor's clown items | none |
 | `datums/components/style/style.dm:177`, `:183` | the style meter's high score | the style meter (section 115's row) | with the style meter | none |
 
@@ -5195,3 +5192,16 @@ is left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `__HELPERS/lighting.dm:77` | `partially_block_emissives`: a chain of BYOND render relays (`render_target`, `render_source`, the `render_step` objects in `vis_contents`) that the client does not draw; `Dm.NotTranslated` | the glass floor (`turfs/open/floor/glass.dm:51`) | E5 (floors), with the client's relay or a mask of its own | `__HELPERS/lighting.cs` |
+## 403. The space dragon and the carp rifts (antagonists.md A21)
+The package translated `basic/space_fauna/space_dragon/` whole (the mob with its swallowing of corpses and fish, the shark form and
+its achievement, the devastation rule, the fire breath that invigorates carp and the wing buffet), `antagonists/space_dragon/` whole
+(the antagonist datum with its rift timer, rift loss and victory, its objective naming five station areas, the space carp's datum and
+objective, the Summon Rift and Locate Rift actions and the carp rift with its charge, colours, announcements, ghost carp and the AI carp
+of a charged rift), the "Space Dragon" midround ruleset (`dynamic_ruleset_midround.dm:550-588`), the carp DNA sampler's self-mutation
+(`dna_probe.dm:189-193`) and tg's unit tests `dragon_expiration.dm`. Deviations: DV1478 (the ruleset's body made at its space spawn) and
+DV1479 (the devastation's share drawn as a real number). The antagonist has no info window of its own: tg's AntagInfoGeneric
+shows its objective. The see-through component it adds stays inert as for the other big mobs (`seethrough_mob`, as the elites' and the megafauna's rows say).
+Stale on the way: the meteor deflection's athletics (`meteor_deflection.dm:33`, `:61`) were live already (`meteors/meteor_types.cs`),
+and the giantslayer spear is live; its ballista projectile waits for the cannons (`structures/cannons/`, A23).
+tg kept: Summon Rift's "needs stable ground!" check asks the antagonist datum for its turf, so it never stops a rift.
+Closed: nothing is left.

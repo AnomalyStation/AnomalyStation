@@ -12,6 +12,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Screens, lamps and lights glow in the dark as tg's emissives do: an APC's screen, buttons and lamps stay lit when the room's power fails.
 - Dynamic can send a nightmare that terrorizes victims in the dark, or a paradox clone that hunts and replaces a crewmember.
 - Hosts can send a slaughter demon from the Dynamic panel; eating a demon's heart grants its blood crawl, and the demons get their info window.
+- The space dragon: Dynamic can send a fire-breathing dragon that opens carp rifts on the station; ghosts can come through them as carp.
 - The revenant: an invisible spirit that harvests souls, defiles, blights and overloads lights, and glides through walls; Dynamic can spawn it midround.
 - Spies: a roundstart antagonist whose PDA, pen or headset uplink lists bounties; scan a bounty's target to steal it for Syndicate gear.
 - Dynamic gets tg's Obsession and Nations rulesets (separatist departments under United Nations laws) and the hidden event that adds antagonists.

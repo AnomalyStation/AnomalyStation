@@ -356,6 +356,13 @@ These are images only the patient sees (tg's client images, `override` on an inv
   `revenant_stun` and `revenant_draining` (arms raised over a body, with the `drain_life` beam from `icons/effects/beam.dmi`), and
   its glimmering residue (`icons/effects/effects.dmi`, `revenantEctoplasm`), a small pile of blue dust with violet mist. Meanwhile
   the client draws tg's sprites in 2D.
+- **The space dragon** (A21, `space_fauna/space_dragon/space_dragon.dm`, `icons/mob/nonhuman-player/spacedragon.dmi`, a 64x64 sprite):
+  the serpentine leviathan, about four metres tall, its scales tinted by the player's chosen colour and its eyes, fins and claws
+  (`spacedragon_overlay_*`) untinted, with the wing buffet's poses (`spacedragon_gust`, wings raised, and `spacedragon_gust_2`, the
+  slam), its corpse (`spacedragon_dead`) and the same set for the shark form (`sharkdragon*`); and the **carp rift**
+  (`antagonists/space_dragon/carp_rift.dm`, `icons/obj/anomaly.dmi`): a swirling portal tile in three colours, purple while a carp
+  can come through (`carp_rift_carpspawn`), blue when none can (`carp_rift`), yellow once charged (`carp_rift_charged`), with a
+  light of the same colour. Meanwhile tg's sprites as upright camera-facing pictures at tg's size (D460).
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 

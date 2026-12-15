@@ -5595,10 +5595,10 @@ proc	/datum/action/innate/ai/reactivate_cameras	New	code/modules/antagonists/mal
 proc	/datum/action/innate/ai/reactivate_cameras	Activate	code/modules/antagonists/malf_ai/malf_ai_modules.dm:831		yes	full	proc
 type	/datum/action/innate/ai/voice_changer	/datum/action/innate/ai	code/modules/antagonists/malf_ai/malf_ai_modules.dm:950	live	datum_action_innate_ai_voice_changer	1	0
 proc	/datum/action/innate/ai/voice_changer	Activate	code/modules/antagonists/malf_ai/malf_ai_modules.dm:956		yes	full	proc
-type	/datum/action/innate/summon_rift	/datum/action/innate	code/modules/antagonists/space_dragon/carp_rift.dm:9	inert	datum_action_innate_summon_rift	0	0
-proc	/datum/action/innate/summon_rift	Activate	code/modules/antagonists/space_dragon/carp_rift.dm:16		no	-	proc
-type	/datum/action/innate/locate_rift	/datum/action/innate	code/modules/antagonists/space_dragon/carp_rift.dm:57	inert	datum_action_innate_locate_rift	0	0
-proc	/datum/action/innate/locate_rift	Activate	code/modules/antagonists/space_dragon/carp_rift.dm:64		no	-	proc
+type	/datum/action/innate/summon_rift	/datum/action/innate	code/modules/antagonists/space_dragon/carp_rift.dm:9	live	datum_action_innate_summon_rift	1	0
+proc	/datum/action/innate/summon_rift	Activate	code/modules/antagonists/space_dragon/carp_rift.dm:16		yes	full	proc
+type	/datum/action/innate/locate_rift	/datum/action/innate	code/modules/antagonists/space_dragon/carp_rift.dm:57	live	datum_action_innate_locate_rift	1	0
+proc	/datum/action/innate/locate_rift	Activate	code/modules/antagonists/space_dragon/carp_rift.dm:64		yes	full	proc
 type	/datum/action/innate/timeout	/datum/action/innate	code/modules/basketball/referee.dm:9	inert	datum_action_innate_timeout	0	0
 proc	/datum/action/innate/timeout	InterceptClickOn	code/modules/basketball/referee.dm:18	clicker,params,clicked_on	no	-	proc
 proc	/datum/action/innate/timeout	do_ability	code/modules/basketball/referee.dm:36	clicker,target	no	-	proc
@@ -5930,8 +5930,8 @@ proc	/datum/action/cooldown/mob_cooldown/fire_breath/ice	breath_attack	code/modu
 type	/datum/action/cooldown/mob_cooldown/fire_breath/ice/eruption	/datum/action/cooldown/mob_cooldown/fire_breath/ice	code/modules/mob/living/basic/icemoon/ice_whelp/ice_whelp_abilities.dm:50	live	datum_action_cooldown_mob_cooldown_fire_breath_ice_eruption	1	0
 proc	/datum/action/cooldown/mob_cooldown/fire_breath/ice/eruption	breath_attack	code/modules/mob/living/basic/icemoon/ice_whelp/ice_whelp_abilities.dm:61		yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/fire_breath/ice/eruption/fire	/datum/action/cooldown/mob_cooldown/fire_breath/ice/eruption	code/modules/mob/living/basic/icemoon/ice_whelp/ice_whelp_abilities.dm:81	live	datum_action_cooldown_mob_cooldown_fire_breath_ice_eruption_fire	0	0
-type	/datum/action/cooldown/mob_cooldown/fire_breath/carp	/datum/action/cooldown/mob_cooldown/fire_breath	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:3	inert	datum_action_cooldown_mob_cooldown_fire_breath_carp	0	0
-proc	/datum/action/cooldown/mob_cooldown/fire_breath/carp	on_burn_mob	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:10	barbecued,source	no	-	proc
+type	/datum/action/cooldown/mob_cooldown/fire_breath/carp	/datum/action/cooldown/mob_cooldown/fire_breath	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:3	live	datum_action_cooldown_mob_cooldown_fire_breath_carp	1	0
+proc	/datum/action/cooldown/mob_cooldown/fire_breath/carp	on_burn_mob	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:10	barbecued,source	yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/ground_slam	/datum/action/cooldown/mob_cooldown	code/datums/actions/mobs/ground_slam.dm:2	live	datum_action_cooldown_mob_cooldown_ground_slam	1	0
 proc	/datum/action/cooldown/mob_cooldown/ground_slam	Activate	code/datums/actions/mobs/ground_slam.dm:16	target_atom	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/ground_slam	do_slam	code/datums/actions/mobs/ground_slam.dm:26	target	yes	full	proc root
@@ -6410,14 +6410,14 @@ type	/datum/action/cooldown/mob_cooldown/riot	/datum/action/cooldown/mob_cooldow
 proc	/datum/action/cooldown/mob_cooldown/riot	IsAvailable	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:109	feedback	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/riot	Activate	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:118	target	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/riot	riot	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:129		yes	full	proc root
-type	/datum/action/cooldown/mob_cooldown/wing_buffet	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:6	inert	datum_action_cooldown_mob_cooldown_wing_buffet	0	0
-proc	/datum/action/cooldown/mob_cooldown/wing_buffet	Grant	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:38	granted_to	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/wing_buffet	Remove	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:42	removed_from	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/wing_buffet	on_life	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:49	liver,seconds_per_tick	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/wing_buffet	Activate	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:55	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/wing_buffet	begin_sequence	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:61		no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/wing_buffet	ground_pound	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:68		no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/wing_buffet	complete_ability	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:90		no	-	proc root
+type	/datum/action/cooldown/mob_cooldown/wing_buffet	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:6	live	datum_action_cooldown_mob_cooldown_wing_buffet	1	0
+proc	/datum/action/cooldown/mob_cooldown/wing_buffet	Grant	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:38	granted_to	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/wing_buffet	Remove	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:42	removed_from	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/wing_buffet	on_life	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:49	liver,seconds_per_tick	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/wing_buffet	Activate	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:55	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/wing_buffet	begin_sequence	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:61		yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/wing_buffet	ground_pound	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:68		yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/wing_buffet	complete_ability	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:90		yes	full	proc root
 type	/datum/action/cooldown/mob_cooldown/set_spider_directive	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:6	inert	datum_action_cooldown_mob_cooldown_set_spider_directive	0	0
 proc	/datum/action/cooldown/mob_cooldown/set_spider_directive	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:20	target	no	-	proc
 type	/datum/action/cooldown/mob_cooldown/command_spiders	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:34	inert	datum_action_cooldown_mob_cooldown_command_spiders	0	0
@@ -9605,13 +9605,13 @@ type	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	/datum/dynamic_rulese
 proc	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	apply_prefs_to_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:538	body	yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:541		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:544	candidate	yes	full	proc
-type	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:551	inert	datum_dynamic_ruleset_midround_from_ghosts_space_dragon	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:569		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:572		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:575	candidate	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:580		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	announce_space_dragon	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:584		no	-	proc root
-proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:587		no	-	proc
+type	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:551	live	datum_dynamic_ruleset_midround_from_ghosts_space_dragon	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:569		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:572		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:575	candidate	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:580		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	announce_space_dragon	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:584		yes	full	proc root
+proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:587		yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts/abductors	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:591	inert	datum_dynamic_ruleset_midround_from_ghosts_abductors	0	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:604		no	-	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/abductors	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:612		no	-	proc
@@ -14143,9 +14143,9 @@ proc	/datum/status_effect/revenant/revealed	on_remove	code/modules/mob/living/ba
 type	/datum/status_effect/revenant/inhibited	/datum/status_effect/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:37	live	datum_status_effect_revenant_inhibited	1	0
 proc	/datum/status_effect/revenant/inhibited	on_apply	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:39		yes	full	proc
 proc	/datum/status_effect/revenant/inhibited	on_remove	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:50		yes	full	proc
-type	/datum/status_effect/carp_invigoration	/datum/status_effect	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:18	inert	datum_status_effect_carp_invigoration	0	0
-proc	/datum/status_effect/carp_invigoration	on_apply	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:22		no	-	proc
-proc	/datum/status_effect/carp_invigoration	on_remove	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:29		no	-	proc
+type	/datum/status_effect/carp_invigoration	/datum/status_effect	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:18	live	datum_status_effect_carp_invigoration	1	0
+proc	/datum/status_effect/carp_invigoration	on_apply	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:22		yes	full	proc
+proc	/datum/status_effect/carp_invigoration	on_remove	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:29		yes	full	proc
 type	/datum/status_effect/inflated	/datum/status_effect	code/modules/mob/living/basic/space_fauna/wumborian_fugu/inflation.dm:38	live	datum_status_effect_inflated	1	0
 proc	/datum/status_effect/inflated	on_creation	code/modules/mob/living/basic/space_fauna/wumborian_fugu/inflation.dm:49	new_owner	yes	full	proc
 proc	/datum/status_effect/inflated	on_apply	code/modules/mob/living/basic/space_fauna/wumborian_fugu/inflation.dm:54		yes	full	proc
@@ -29105,28 +29105,28 @@ type	/datum/antagonist/shade_minion	/datum/antagonist	code/modules/antagonists/s
 proc	/datum/antagonist/shade_minion	ui_static_data	code/modules/antagonists/shade/shade_minion.dm:17	user	yes	full	proc
 proc	/datum/antagonist/shade_minion	update_master	code/modules/antagonists/shade/shade_minion.dm:23	master_name	yes	full	proc root
 proc	/datum/antagonist/shade_minion	display_panel	code/modules/antagonists/shade/shade_minion.dm:32		yes	full	proc root
-type	/datum/antagonist/space_carp	/datum/antagonist	code/modules/antagonists/space_dragon/space_carp.dm:2	inert	datum_antagonist_space_carp	0	0
-proc	/datum/antagonist/space_carp	New	code/modules/antagonists/space_dragon/space_carp.dm:11	rift	no	-	proc
-proc	/datum/antagonist/space_carp	on_gain	code/modules/antagonists/space_dragon/space_carp.dm:15		no	-	proc
-proc	/datum/antagonist/space_carp	greet	code/modules/antagonists/space_dragon/space_carp.dm:19		no	-	proc
-proc	/datum/antagonist/space_carp	forge_objectives	code/modules/antagonists/space_dragon/space_carp.dm:32		no	-	proc
-type	/datum/antagonist/space_dragon	/datum/antagonist	code/modules/antagonists/space_dragon/space_dragon.dm:2	inert	datum_antagonist_space_dragon	0	0
-proc	/datum/antagonist/space_dragon	greet	code/modules/antagonists/space_dragon/space_dragon.dm:34		no	-	proc
-proc	/datum/antagonist/space_dragon	forge_objectives	code/modules/antagonists/space_dragon/space_dragon.dm:44		no	-	proc
-proc	/datum/antagonist/space_dragon	on_gain	code/modules/antagonists/space_dragon/space_dragon.dm:68		no	-	proc
-proc	/datum/antagonist/space_dragon	on_removal	code/modules/antagonists/space_dragon/space_dragon.dm:75		no	-	proc
-proc	/datum/antagonist/space_dragon	apply_innate_effects	code/modules/antagonists/space_dragon/space_dragon.dm:79	mob_override	no	-	proc
-proc	/datum/antagonist/space_dragon	remove_innate_effects	code/modules/antagonists/space_dragon/space_dragon.dm:97	mob_override	no	-	proc
-proc	/datum/antagonist/space_dragon	Destroy	code/modules/antagonists/space_dragon/space_dragon.dm:106		no	-	proc
-proc	/datum/antagonist/space_dragon	get_preview_icon	code/modules/antagonists/space_dragon/space_dragon.dm:115		no	-	proc
-proc	/datum/antagonist/space_dragon	clear_wavespeak	code/modules/antagonists/space_dragon/space_dragon.dm:126		no	-	proc root
-proc	/datum/antagonist/space_dragon	rift_checks	code/modules/antagonists/space_dragon/space_dragon.dm:136		no	-	proc root
-proc	/datum/antagonist/space_dragon	destroy_rifts	code/modules/antagonists/space_dragon/space_dragon.dm:160		no	-	proc root
-proc	/datum/antagonist/space_dragon	victory	code/modules/antagonists/space_dragon/space_dragon.dm:182		no	-	proc root
-proc	/datum/antagonist/space_dragon	permanant_empower	code/modules/antagonists/space_dragon/space_dragon.dm:201		no	-	proc root
-proc	/datum/antagonist/space_dragon	rift_empower	code/modules/antagonists/space_dragon/space_dragon.dm:212		no	-	proc root
-proc	/datum/antagonist/space_dragon	rift_depower	code/modules/antagonists/space_dragon/space_dragon.dm:225		no	-	proc root
-proc	/datum/antagonist/space_dragon	roundend_report	code/modules/antagonists/space_dragon/space_dragon.dm:244		no	-	proc
+type	/datum/antagonist/space_carp	/datum/antagonist	code/modules/antagonists/space_dragon/space_carp.dm:2	live	datum_antagonist_space_carp	1	0
+proc	/datum/antagonist/space_carp	New	code/modules/antagonists/space_dragon/space_carp.dm:11	rift	yes	full	proc
+proc	/datum/antagonist/space_carp	on_gain	code/modules/antagonists/space_dragon/space_carp.dm:15		yes	full	proc
+proc	/datum/antagonist/space_carp	greet	code/modules/antagonists/space_dragon/space_carp.dm:19		yes	full	proc
+proc	/datum/antagonist/space_carp	forge_objectives	code/modules/antagonists/space_dragon/space_carp.dm:32		yes	full	proc
+type	/datum/antagonist/space_dragon	/datum/antagonist	code/modules/antagonists/space_dragon/space_dragon.dm:2	live	datum_antagonist_space_dragon	1	0
+proc	/datum/antagonist/space_dragon	greet	code/modules/antagonists/space_dragon/space_dragon.dm:34		yes	full	proc
+proc	/datum/antagonist/space_dragon	forge_objectives	code/modules/antagonists/space_dragon/space_dragon.dm:44		yes	full	proc
+proc	/datum/antagonist/space_dragon	on_gain	code/modules/antagonists/space_dragon/space_dragon.dm:68		yes	full	proc
+proc	/datum/antagonist/space_dragon	on_removal	code/modules/antagonists/space_dragon/space_dragon.dm:75		yes	full	proc
+proc	/datum/antagonist/space_dragon	apply_innate_effects	code/modules/antagonists/space_dragon/space_dragon.dm:79	mob_override	yes	full	proc
+proc	/datum/antagonist/space_dragon	remove_innate_effects	code/modules/antagonists/space_dragon/space_dragon.dm:97	mob_override	yes	full	proc
+proc	/datum/antagonist/space_dragon	Destroy	code/modules/antagonists/space_dragon/space_dragon.dm:106		yes	full	proc
+proc	/datum/antagonist/space_dragon	get_preview_icon	code/modules/antagonists/space_dragon/space_dragon.dm:115		yes	full	proc
+proc	/datum/antagonist/space_dragon	clear_wavespeak	code/modules/antagonists/space_dragon/space_dragon.dm:126		yes	full	proc root
+proc	/datum/antagonist/space_dragon	rift_checks	code/modules/antagonists/space_dragon/space_dragon.dm:136		yes	full	proc root
+proc	/datum/antagonist/space_dragon	destroy_rifts	code/modules/antagonists/space_dragon/space_dragon.dm:160		yes	full	proc root
+proc	/datum/antagonist/space_dragon	victory	code/modules/antagonists/space_dragon/space_dragon.dm:182		yes	full	proc root
+proc	/datum/antagonist/space_dragon	permanant_empower	code/modules/antagonists/space_dragon/space_dragon.dm:201		yes	full	proc root
+proc	/datum/antagonist/space_dragon	rift_empower	code/modules/antagonists/space_dragon/space_dragon.dm:212		yes	full	proc root
+proc	/datum/antagonist/space_dragon	rift_depower	code/modules/antagonists/space_dragon/space_dragon.dm:225		yes	full	proc root
+proc	/datum/antagonist/space_dragon	roundend_report	code/modules/antagonists/space_dragon/space_dragon.dm:244		yes	full	proc
 type	/datum/antagonist/ninja	/datum/antagonist	code/modules/antagonists/space_ninja/space_ninja.dm:2	inert	datum_antagonist_ninja	0	0
 proc	/datum/antagonist/ninja	equip_space_ninja	code/modules/antagonists/space_ninja/space_ninja.dm:27	ninja	no	-	proc root
 proc	/datum/antagonist/ninja	addMemories	code/modules/antagonists/space_ninja/space_ninja.dm:35		no	-	proc root
@@ -31887,10 +31887,10 @@ proc	/datum/objective/separatist_fluff	New	code/modules/antagonists/separatist/o
 proc	/datum/objective/separatist_fluff	check_completion	code/modules/antagonists/separatist/objectives.dm:52		yes	full	proc
 type	/datum/objective/united_nations	/datum/objective	code/modules/antagonists/separatist/objectives.dm:56	live	datum_objective_united_nations	1	0
 proc	/datum/objective/united_nations	check_completion	code/modules/antagonists/separatist/objectives.dm:59		yes	full	proc
-type	/datum/objective/space_carp	/datum/objective	code/modules/antagonists/space_dragon/space_carp.dm:24	inert	datum_objective_space_carp	0	0
-proc	/datum/objective/space_carp	check_completion	code/modules/antagonists/space_dragon/space_carp.dm:27		no	-	proc
-type	/datum/objective/summon_carp	/datum/objective	code/modules/antagonists/space_dragon/space_dragon.dm:230	inert	datum_objective_summon_carp	0	0
-proc	/datum/objective/summon_carp	update_explanation_text	code/modules/antagonists/space_dragon/space_dragon.dm:232		no	-	proc
+type	/datum/objective/space_carp	/datum/objective	code/modules/antagonists/space_dragon/space_carp.dm:24	live	datum_objective_space_carp	1	0
+proc	/datum/objective/space_carp	check_completion	code/modules/antagonists/space_dragon/space_carp.dm:27		yes	full	proc
+type	/datum/objective/summon_carp	/datum/objective	code/modules/antagonists/space_dragon/space_dragon.dm:230	live	datum_objective_summon_carp	1	0
+proc	/datum/objective/summon_carp	update_explanation_text	code/modules/antagonists/space_dragon/space_dragon.dm:232		yes	full	proc
 type	/datum/objective/cyborg_hijack	/datum/objective	code/modules/antagonists/space_ninja/space_ninja.dm:40	live	datum_objective_cyborg_hijack	0	0
 type	/datum/objective/door_jack	/datum/objective	code/modules/antagonists/space_ninja/space_ninja.dm:44	live	datum_objective_door_jack	0	0
 type	/datum/objective/plant_explosive	/datum/objective	code/modules/antagonists/space_ninja/space_ninja.dm:47	live	datum_objective_plant_explosive	0	0
@@ -55608,32 +55608,32 @@ type	/mob/living/basic/snake/banded	/mob/living/basic/snake	code/modules/mob/liv
 proc	/mob/living/basic/snake/banded	Initialize	code/modules/mob/living/basic/space_fauna/snake/banded_snake.dm:28	mapload,special_reagent	yes	full	proc
 proc	/mob/living/basic/snake/banded	examine_more	code/modules/mob/living/basic/space_fauna/snake/banded_snake.dm:33	user	yes	full	proc
 type	/mob/living/basic/snake/banded/harmless	/mob/living/basic/snake/banded	code/modules/mob/living/basic/space_fauna/snake/banded_snake.dm:59	live	mob_living_basic_snake_banded_harmless	0	0
-type	/mob/living/basic/space_dragon	/mob/living/basic	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:12	inert	mob_living_basic_space_dragon	0	0
-proc	/mob/living/basic/space_dragon	Initialize	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:76	mapload	no	-	proc
-proc	/mob/living/basic/space_dragon	Destroy	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:95		no	-	proc
-proc	/mob/living/basic/space_dragon	Login	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:100		no	-	proc
-proc	/mob/living/basic/space_dragon	mind_initialize	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:110		no	-	proc
-proc	/mob/living/basic/space_dragon	sharkify	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:115		no	-	proc root
-proc	/mob/living/basic/space_dragon	rename_dragon	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:132		no	-	proc root
-proc	/mob/living/basic/space_dragon	select_colour	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:142		no	-	proc root
-proc	/mob/living/basic/space_dragon	update_icon_state	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:156		no	-	proc
-proc	/mob/living/basic/space_dragon	update_overlays	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:168		no	-	proc
-proc	/mob/living/basic/space_dragon	melee_attack	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:181	target,modifiers,ignore_cooldown	no	-	proc
-proc	/mob/living/basic/space_dragon	pre_attack	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:188	source,target	no	-	proc root
-proc	/mob/living/basic/space_dragon	try_eat	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:206	food	no	-	proc root
-proc	/mob/living/basic/space_dragon	eat	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:215	food	no	-	proc root
-proc	/mob/living/basic/space_dragon	eat_fish	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:231	fish	no	-	proc root
-proc	/mob/living/basic/space_dragon	begin_sharkify	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:250		no	-	proc root
-proc	/mob/living/basic/space_dragon	barf_contents	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:255		no	-	proc root
-proc	/mob/living/basic/space_dragon	Entered	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:268	arrived,old_loc,old_locs	no	-	proc
-proc	/mob/living/basic/space_dragon	Exited	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:273	gone,direction	no	-	proc
-proc	/mob/living/basic/space_dragon	eaten_stat_changed	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:279	eaten	no	-	proc root
-proc	/mob/living/basic/space_dragon	RangedAttack	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:289	target,modifiers	no	-	proc
-proc	/mob/living/basic/space_dragon	ranged_secondary_attack	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:292	target,modifiers	no	-	proc
-proc	/mob/living/basic/space_dragon	on_stat_changed	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:296		no	-	proc root
-proc	/mob/living/basic/space_dragon	on_exploded	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:301	source,severity,target,origin	no	-	proc root
-type	/mob/living/basic/space_dragon/spawn_with_antag	/mob/living/basic/space_dragon	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:312	inert	mob_living_basic_space_dragon_spawn_with_antag	0	0
-proc	/mob/living/basic/space_dragon/spawn_with_antag	mind_initialize	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:312		no	-	proc
+type	/mob/living/basic/space_dragon	/mob/living/basic	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:12	live	mob_living_basic_space_dragon	1	0
+proc	/mob/living/basic/space_dragon	Initialize	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:76	mapload	yes	full	proc
+proc	/mob/living/basic/space_dragon	Destroy	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:95		yes	full	proc
+proc	/mob/living/basic/space_dragon	Login	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:100		yes	full	proc
+proc	/mob/living/basic/space_dragon	mind_initialize	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:110		yes	full	proc
+proc	/mob/living/basic/space_dragon	sharkify	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:115		yes	full	proc root
+proc	/mob/living/basic/space_dragon	rename_dragon	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:132		yes	full	proc root
+proc	/mob/living/basic/space_dragon	select_colour	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:142		yes	full	proc root
+proc	/mob/living/basic/space_dragon	update_icon_state	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:156		yes	full	proc
+proc	/mob/living/basic/space_dragon	update_overlays	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:168		yes	full	proc
+proc	/mob/living/basic/space_dragon	melee_attack	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:181	target,modifiers,ignore_cooldown	yes	full	proc
+proc	/mob/living/basic/space_dragon	pre_attack	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:188	source,target	yes	full	proc root
+proc	/mob/living/basic/space_dragon	try_eat	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:206	food	yes	full	proc root
+proc	/mob/living/basic/space_dragon	eat	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:215	food	yes	full	proc root
+proc	/mob/living/basic/space_dragon	eat_fish	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:231	fish	yes	full	proc root
+proc	/mob/living/basic/space_dragon	begin_sharkify	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:250		yes	full	proc root
+proc	/mob/living/basic/space_dragon	barf_contents	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:255		yes	full	proc root
+proc	/mob/living/basic/space_dragon	Entered	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:268	arrived,old_loc,old_locs	yes	full	proc
+proc	/mob/living/basic/space_dragon	Exited	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:273	gone,direction	yes	full	proc
+proc	/mob/living/basic/space_dragon	eaten_stat_changed	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:279	eaten	yes	full	proc root
+proc	/mob/living/basic/space_dragon	RangedAttack	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:289	target,modifiers	yes	full	proc
+proc	/mob/living/basic/space_dragon	ranged_secondary_attack	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:292	target,modifiers	yes	full	proc
+proc	/mob/living/basic/space_dragon	on_stat_changed	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:296		yes	full	proc root
+proc	/mob/living/basic/space_dragon	on_exploded	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:301	source,severity,target,origin	yes	full	proc root
+type	/mob/living/basic/space_dragon/spawn_with_antag	/mob/living/basic/space_dragon	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:312	live	mob_living_basic_space_dragon_spawn_with_antag	1	0
+proc	/mob/living/basic/space_dragon/spawn_with_antag	mind_initialize	code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:312		yes	full	proc
 type	/mob/living/basic/spider	/mob/living/basic	code/modules/mob/living/basic/space_fauna/spider/spider.dm:5	live	mob_living_basic_spider	1	1
 proc	/mob/living/basic/spider	Initialize	code/modules/mob/living/basic/space_fauna/spider/spider.dm:75	mapload	yes	full	proc
 proc	/mob/living/basic/spider	Login	code/modules/mob/living/basic/space_fauna/spider/spider.dm:104		yes	full	proc
@@ -75303,7 +75303,7 @@ type	/obj/item/dna_probe/carp_scanner	/obj/item/dna_probe	code/game/objects/item
 proc	/obj/item/dna_probe/carp_scanner	examine_more	code/game/objects/items/dna_probe.dm:164	user	yes	full	proc
 proc	/obj/item/dna_probe/carp_scanner	scan_dna	code/game/objects/items/dna_probe.dm:168	target,user	yes	full	proc
 proc	/obj/item/dna_probe/carp_scanner	valid_scan_target	code/game/objects/items/dna_probe.dm:176	target	yes	full	proc
-proc	/obj/item/dna_probe/carp_scanner	attack_self	code/game/objects/items/dna_probe.dm:181	user,modifiers	yes	partial	proc
+proc	/obj/item/dna_probe/carp_scanner	attack_self	code/game/objects/items/dna_probe.dm:181	user,modifiers	yes	full	proc
 type	/obj/item/door_seal	/obj/item	code/game/objects/items/door_seal.dm:2	live	obj_item_door_seal	1	0
 proc	/obj/item/door_seal	suicide_act	code/game/objects/items/door_seal.dm:22	user	yes	full	proc
 type	/obj/item/dyespray	/obj/item	code/game/objects/items/dyespray.dm:2	live	obj_item_dyespray	1	0
@@ -105345,20 +105345,20 @@ proc	/obj/structure/void_conduit	Destroy	code/modules/antagonists/heretic/struct
 proc	/obj/structure/void_conduit	process	code/modules/antagonists/heretic/structures/void_conduit.dm:46	seconds_per_tick	no	-	proc
 proc	/obj/structure/void_conduit	do_conduit_pulse	code/modules/antagonists/heretic/structures/void_conduit.dm:51		no	-	proc root
 proc	/obj/structure/void_conduit	handle_effects	code/modules/antagonists/heretic/structures/void_conduit.dm:67	turfs	no	-	proc root
-type	/obj/structure/carp_rift	/obj/structure	code/modules/antagonists/space_dragon/carp_rift.dm:111	inert	obj_structure_carp_rift	0	0
-proc	/obj/structure/carp_rift	hulk_damage	code/modules/antagonists/space_dragon/carp_rift.dm:148		no	-	proc
-proc	/obj/structure/carp_rift	Initialize	code/modules/antagonists/space_dragon/carp_rift.dm:151	mapload	no	-	proc
-proc	/obj/structure/carp_rift	Destroy	code/modules/antagonists/space_dragon/carp_rift.dm:173		no	-	proc
-proc	/obj/structure/carp_rift	ex_act	code/modules/antagonists/space_dragon/carp_rift.dm:180	severity,target	no	-	proc
-proc	/obj/structure/carp_rift	examine	code/modules/antagonists/space_dragon/carp_rift.dm:183	user	no	-	proc
-proc	/obj/structure/carp_rift	play_attack_sound	code/modules/antagonists/space_dragon/carp_rift.dm:193	damage_amount,damage_type,damage_flag	no	-	proc
-proc	/obj/structure/carp_rift	Destroy	code/modules/antagonists/space_dragon/carp_rift.dm:196		no	-	proc
-proc	/obj/structure/carp_rift	process	code/modules/antagonists/space_dragon/carp_rift.dm:205	seconds_per_tick	no	-	proc
-proc	/obj/structure/carp_rift	attack_ghost	code/modules/antagonists/space_dragon/carp_rift.dm:221	user	no	-	proc
-proc	/obj/structure/carp_rift	update_check	code/modules/antagonists/space_dragon/carp_rift.dm:235		no	-	proc root
-proc	/obj/structure/carp_rift	summon_carp	code/modules/antagonists/space_dragon/carp_rift.dm:295	user	no	-	proc root
-proc	/obj/structure/carp_rift	attackby	code/modules/antagonists/space_dragon/carp_rift.dm:334	attacking_item,user,modifiers,attack_modifiers	no	-	proc
-proc	/obj/structure/carp_rift	hitby	code/modules/antagonists/space_dragon/carp_rift.dm:341	hit_by,skipcatch,hitpush,blocked,throwingdatum	no	-	proc
+type	/obj/structure/carp_rift	/obj/structure	code/modules/antagonists/space_dragon/carp_rift.dm:111	live	obj_structure_carp_rift	1	0
+proc	/obj/structure/carp_rift	hulk_damage	code/modules/antagonists/space_dragon/carp_rift.dm:148		yes	full	proc
+proc	/obj/structure/carp_rift	Initialize	code/modules/antagonists/space_dragon/carp_rift.dm:151	mapload	yes	full	proc
+proc	/obj/structure/carp_rift	Destroy	code/modules/antagonists/space_dragon/carp_rift.dm:173		yes	full	proc
+proc	/obj/structure/carp_rift	ex_act	code/modules/antagonists/space_dragon/carp_rift.dm:180	severity,target	yes	full	proc
+proc	/obj/structure/carp_rift	examine	code/modules/antagonists/space_dragon/carp_rift.dm:183	user	yes	full	proc
+proc	/obj/structure/carp_rift	play_attack_sound	code/modules/antagonists/space_dragon/carp_rift.dm:193	damage_amount,damage_type,damage_flag	yes	full	proc
+proc	/obj/structure/carp_rift	Destroy	code/modules/antagonists/space_dragon/carp_rift.dm:196		yes	full	proc
+proc	/obj/structure/carp_rift	process	code/modules/antagonists/space_dragon/carp_rift.dm:205	seconds_per_tick	yes	full	proc
+proc	/obj/structure/carp_rift	attack_ghost	code/modules/antagonists/space_dragon/carp_rift.dm:221	user	yes	full	proc
+proc	/obj/structure/carp_rift	update_check	code/modules/antagonists/space_dragon/carp_rift.dm:235		yes	full	proc root
+proc	/obj/structure/carp_rift	summon_carp	code/modules/antagonists/space_dragon/carp_rift.dm:295	user	yes	full	proc root
+proc	/obj/structure/carp_rift	attackby	code/modules/antagonists/space_dragon/carp_rift.dm:334	attacking_item,user,modifiers,attack_modifiers	yes	full	proc
+proc	/obj/structure/carp_rift	hitby	code/modules/antagonists/space_dragon/carp_rift.dm:341	hit_by,skipcatch,hitpush,blocked,throwingdatum	yes	full	proc
 type	/obj/structure/constructshell	/obj/structure	code/modules/antagonists/wizard/equipment/soulstone.dm:277	inert	obj_structure_constructshell	0	0
 proc	/obj/structure/constructshell	examine	code/modules/antagonists/wizard/equipment/soulstone.dm:287	user	no	-	proc
 proc	/obj/structure/constructshell	item_interaction	code/modules/antagonists/wizard/equipment/soulstone.dm:292	user,tool,modifiers	no	-	proc
