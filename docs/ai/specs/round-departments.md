@@ -125,7 +125,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle (done) | 1.5 d | B30, B34 |
 | B33 | tg's job configuration (`jobconfig.toml`) (done) | 0.5 d | B31, B32, B34 |
 | B34 | The ghost roles left: the unused roles and the corpses (done) | 0.5 d | B29, B30, B32, B33 |
-| B35-B38 | The department shifts (Q1: (b), D445; B35 done) | 1-1.5 d each | each other |
+| B35-B38 | The department shifts (Q1: (b), D445; B35, B36 done) | 1-1.5 d each | each other |
 
 About 6 days, 11 with B35-B38. B30 and B33 both add files to the host's config list (`ServerHost.cs`): not at the same time.
 B28 to B34 need no owner answer.
@@ -314,3 +314,18 @@ its coffeemaker on a bridge table, and the player who signs up for it starts on 
 `HeadsGameplayTests` (the spare ID safe, the acting captain) and `IdConsoleGameplayTests` already covered the rest of command. No game
 code needed a fix and no deviation was found; PORT-CHECKLIST section 5.6 and 5.7 hold the shifts' rows. Nothing is left, so
 not-translated.md has no section 381.
+
+**B36 (done).** The medical and science shifts are played on MetaStation by players who late-join as the job (the lobby and the open
+jobs), by clicks, drags and the jobs' tgui windows, with an assistant (Bob) as the patient or the subject. No code needed fixing.
+`MedicalShiftGameplayTests` (server, 5, seeds 19390-19394): the doctor scans the bruised Bob with the analyzer from his surgery kit and
+sutures his chest; the paramedic finds him on the crew monitor from his belt, unfolds the roller bed from his backpack, buckles him on
+it, and drags him onto a stasis bed; the chemist mixes helbital at the dispenser, presses a pill at the ChemMaster and feeds it to him;
+the chief medical officer opens his locker with his ID for the hypospray, finds Bob with the crew pinpointer (tgui list input) and
+injects omnizine; the coroner drags a body onto the morgue's table, strips the jumpsuit (tg's incision is blocked by clothes), cuts and
+retracts with the autopsy tray's tools and autopsies with the scanner (the report in his hand). `ScienceShiftGameplayTests` (server, 4,
+seeds 19395-19398): the geneticist drags Bob into the DNA scanner, solves one of his genes at the console's sequencer (the mutation
+comes out) and prints its activator; the research director researches a node at his office's R&D console once the server's point a
+second pays for it (the console says so); the scientist feeds an anomaly core to the destructive analyzer for its 200 points (tg's
+one item in `techweb_point_items`); the roboticist loads iron into the robotics lab's exosuit fabricator, prints an endoskeleton and a
+left cyborg arm (beside the fabricator by the port's machine output rule, DV1030) and fits the arm. Notes: tg's pill stays inside the
+eater while it dissolves; the autopsy tray is wheeled to the table by a move (its own click hands out a random tool, tg's attack_hand).
