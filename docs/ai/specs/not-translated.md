@@ -871,7 +871,6 @@ hallucination anomaly's, the delamination's and the proto-nitrate BZ response's 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `__HELPERS/hallucinations.dm:172`, `:225`, `:238` | the debug weights verb, `select_hallucination_type` and `create_delusion` (tgui pickers; `Dm.NotTranslated`) | admin tooling | M10 | `__HELPERS/hallucinations.cs` |
-| `modules/hallucination/station_message.dm:85` | the fake heretic ascension (`generate_heretic_text`) (`priority_announce`; `Dm.Deferred`; the hallucination still runs and ends; the AI, cult and meteor fakes came with M9 slice D, the biohazard alert, which names the station, with slice D2, the shuttle dock with the leftovers' world and effects) | the station message hallucinations | M10 (the heretics) | `modules/hallucination/station_message.cs` |
 | `modules/hallucination/eyes_in_dark.dm:75-76` | the emissive eyes (no emissive plane, DV12) | `eyes_in_dark` | with the lighting planes | `modules/hallucination/eyes_in_dark.cs` |
 | `game/atom/alternate_appearance.dm` the kinds `noncult`, `has_antagonist/cult`, `heretic`, `food_demands` | the kinds for roles (the overlay copy, the ghosts' version, the one-person kinds and the kinds for everyone, silicons, AIs, observers and the blessed-aware are translated) | alternate appearances | M10 | `game/atom/alternate_appearance.cs` |
 
@@ -3559,7 +3558,6 @@ client: the game plane's colour filters in their colour spaces (HSL, HCY), its w
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `drug_reagents.dm:568-579`, `:632-643`, `:755-765` | the loops of the trips' `animate()` on the game plane's filters (the hue cycle, the waves' phase, saturnX's pulse and blur): the private block's game plane carries no animation tracks, so the client draws each filter as it stands (DV553) | a drugged player | a protocol version with the game plane's animations | `godot/scripts/Shared/Play/ViewBlur.cs` |
-| `other_reagents.dm:376` | holy water draining a heretic's spells (`Dm.Deferred`); the cultist's branches of holy and unholy water run, for whoever is a cultist | a heretic | the heretic (D333) | `other_reagents.cs` |
 | `elements/rust.dm:97-139` | the heretic's rust (its corruption of whoever walks on it) | the heretic's rust spreading | the heretic (D333) | `datums/elements/rust.cs` |
 ## 227. The moods (gaps MS1, D333, D339)
 Translated whole: `datums/mood.dm` (the mood datum every human makes in `setup_mood`, the dummy's; the mood events' add, refresh,
@@ -3585,8 +3583,7 @@ read); the helped-up moodlet's `can_effect_mob` reads its `owner` before `on_add
 reproduced); `add_personality_mood_to_viewers` passes its range on as the mood's first argument; the mallet, the psy lens beam,
 sweet coffee and tea and sadness end where tg's unguarded `mob_mood` read would runtime on a moodless mob. The friendly hug of a
 moodless hugger is DV555. Left:
-| `modules/unit_tests/antag_moodlets.dm` | tg's antagonist moodlet test (a heretic's moodlet): the heretic is not ported; `death_moodlets.dm`'s cases are in `MoodsMS1Tests` | the tests | the heretics (D333) | (tests) |
-| `modules/antagonists/heretic/` (`influences.dm`, `items/` corrupted organs, crimson cleaver, eldritch painting, forbidden book, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `sacrifice_knowledge.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
+| `modules/antagonists/heretic/` (`items/` corrupted organs, crimson cleaver, eldritch painting, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `sacrifice_knowledge.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
 | `antagonists/pirate/pirate_roles.dm`, `antagonists/survivalist/survivalist.dm`, `antagonists/blood_worm/blood_worm_tester.dm`, `brain_item.dm:600` (the abductor brain's peanut butter) | the pirates', survivalists', blood worm's and abductors' moods | those antagonists | their antagonists (antagonist-only, D333) | (not translated) |
 | `modules/mob/living/living.dm:2248` | the View Variables dropdown's "Add Mood Event" (VV is admin tooling; the admin procs it calls are translated) | an admin | the admin tools | `modules/mob/living/living.cs` |
 | `carbon/life.dm:322-391` | the smells' and the chemical euphoria's moods of a carbon breathing without a species' lungs (`check_breath` of carbons, section 1; the lungs give them to humans) | a monkey or alien breathing | with the carbon `check_breath` | `modules/mob/living/carbon/life.cs` |
@@ -5012,7 +5009,7 @@ a reservation reuses its own, and the port neither). Left:
 | `code/modules/awaymissions/zlevel.dm:3` | the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mounts no such folder, so the list stays empty (DV1190) | a host's own away map | a seam (the port loads converted maps only) | `modules/awaymissions/zlevel.cs` |
 | `basic/cult/constructs/artificer.dm:74`, `harvester.dm:2`, `:134`, `juggernaut.dm:56`, `wraith.dm:2` | the constructs on the Academy and heretic maps (the non-cult artificer, the harvesters, the angelic juggernaut, the wraith) | the Academy and heretic away missions | the cult and the heretics (D333) | their generated types |
 | `basic/heretic/ash_spirit.dm:5`, `fire_shark.dm:2`, `:39`, `maid_in_the_mirror.dm:3`, `raw_prophet.dm:7`, `flesh_stalker.dm:3` | the heretic summons on the Academy and heretic maps | the Academy and heretic away missions | the heretics (D333) | their generated types |
-| `antagonists/heretic/transmutation_rune.dm:267`, `:280`, `heretic/items/corrupted_organs.dm:3`, `:271`, `heretic/items/eldritch_painting.dm:89` | the heretic mission's big rune and its drawing visual, its corrupt eyes and appendix, the museum's weeping painting | the heretic and museum away missions | the heretics (D333) | their generated types |
+| `heretic/items/corrupted_organs.dm:3`, `:271`, `heretic/items/eldritch_painting.dm:89` | the heretic mission's corrupt eyes and appendix, the museum's weeping painting (the big rune and its drawing visual came with the heretic's core, section 399) | the heretic and museum away missions | the heretics (D333) | their generated types |
 | `antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:120`, `cult/cult_structure_archives.dm:9`, `wizard/equipment/soulstone.dm:277` | the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and heretic maps; the hardened cult robes the Station Collision safe holds | the Academy, cabin and heretic away missions | the cult (D333) | their generated types |
 | `antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_posters.dm:6-8` | the heretic mission's abductor gland and the abductors' posters | the heretic away mission | the abductors (D333) | their generated types |
 
@@ -5205,3 +5202,21 @@ Stale on the way: the meteor deflection's athletics (`meteor_deflection.dm:33`, 
 and the giantslayer spear is live; its ballista projectile waits for the cannons (`structures/cannons/`, A23).
 tg kept: Summon Rift's "needs stable ground!" check asks the antagonist datum for its turf, so it never stops a rift.
 Closed: nothing is left.
+
+## 399. The heretic (antagonists.md A17)
+Part a, the core, translated `heretic_antag.dm` whole (the antagonist with its research, rune drawing, aura, admin tools, round-end
+report and objectives), `heretic_knowledge.dm` whole (the spell, limited, starting, blade upgrade, summon, knowledge ritual and
+ultimate knowledges), `knowledge/starting_lore.dm` whole (Break of Dawn with the fishing rod's infusion, the Living Heart, the Feast
+of Owls), `knowledge/_heretic_paths.dm` whole (the tree, the drafts and the shop), `transmutation_rune.dm` whole,
+`heretic_living_heart.dm` whole (the navigate arrow is the multitool's bearing indicator, DV175), the reality smash tracker of
+`influences.dm`, `magic/mansus_grasp.dm` whole, `heretic_monsters.dm` whole (the summons' antagonist), the base mark of
+`status_effects/mark_effects.dm`, `status_effects/dreams.dm` whole (the Mansus dreams), the base Codex Cicatrix of `items/forbidden_book.dm`, holy water's drain
+(`other_reagents.dm:373-383`, one caller into `heretic_antag.cs`), the hallucination's fake ascension (`station_message.dm:85`),
+tg's `antag_moodlets` unit test and the AntagInfoHeretic window. The paths are left out of the tree until their part lands
+(DV1455, temporary). Left:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `items/forbidden_book.dm:85-152` | the Codex Morbus (the curses cast on a rune with blood in the offhand; its type stays inert) | a heretic's side knowledge | antagonists.md A17 b | (not translated) |
+| `knowledge/` path lore, `side_knowledge/`, `sacrifice_knowledge/`, `magic/` but the grasp, `status_effects/` but the dreams (the paths' marks, the passives), `structures/` | the paths, side knowledge, sacrifices and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
+

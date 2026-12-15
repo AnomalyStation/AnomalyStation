@@ -1281,7 +1281,7 @@ public partial class datum_antagonist_greentext
 }
 
 // tg: code/modules/antagonists/heretic/heretic_antag.dm:18 (the var block of a hand-written class)
-[DmPath("/datum/antagonist/heretic"), DmInert]
+[DmPath("/datum/antagonist/heretic")]
 public partial class datum_antagonist_heretic
 {
     public DmList heretic_shops; // tg: code/modules/antagonists/heretic/heretic_antag.dm:35
@@ -1338,8 +1338,8 @@ public partial class datum_antagonist_heretic
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_monsters.dm:3
-[DmPath("/datum/antagonist/heretic_monster"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/heretic/heretic_monsters.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/heretic_monster")]
 public partial class datum_antagonist_heretic_monster : datum_antagonist
 {
     public datum_mind master; // tg: code/modules/antagonists/heretic/heretic_monsters.dm:13

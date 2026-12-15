@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | planned |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -373,3 +373,13 @@ thing on its turfs as a mob (`gravity.dm:37`, `:42`), a runtime for the rift's a
 without them). Tests: SpaceDragonTests 15 (one is tg's `space_dragon_expiration`, which needs the booted room), tg's `contents_barfer`, the
 server's SpaceDragonGameplayTests (Meta).
 Not-translated section 403 is closed.
+**A17 a** (the heretic's core). The antagonist whole (`heretic_antag.dm`: research and the knowledge points, rune drawing with a
+writing tool and the grasp in the offhand, the aura, the sacrifice targets, the admin tools, the round-end report and the
+objectives), the knowledge bases whole (`heretic_knowledge.dm`: spell with charges and holy water's drain, limited, starting,
+blade upgrade, summon, knowledge ritual, ultimate), the tree builder (`_heretic_paths.dm`), the starting lore (Break of Dawn with
+its fishing rod infusion, the Living Heart with its tracking action and navigate arrow, the Feast of Owls), the transmutation rune
+and its rituals, the influences' tracker, the Mansus Grasp, the base Codex Cicatrix, the summons' antagonist
+(`heretic_monsters.dm`), the base mark, the Mansus dreams, holy water's drain (one caller in `other_reagents.cs`), the
+hallucination's fake ascension and the AntagInfoHeretic window (Heretic theme; tabs Information, Paths, Research with tg's tree).
+The paths are left out until their parts land (DV1455, temporary; the sacrifice's starting knowledge with them); the ruleset goes
+live in part b. Tests: HereticTests 13, tg's antag_moodlets, the server's HereticGameplayTests (Meta). Not-translated section 399.

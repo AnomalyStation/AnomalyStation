@@ -5697,9 +5697,9 @@ public partial class datum_action_cooldown_spell_touch_mad_touch : datum_action_
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/mansus_grasp.dm:2
-[DmPath("/datum/action/cooldown/spell/touch/mansus_grasp"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_touch_mansus_grasp : datum_action_cooldown_spell_touch
+// tg: code/modules/antagonists/heretic/magic/mansus_grasp.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/touch/mansus_grasp")]
+public partial class datum_action_cooldown_spell_touch_mansus_grasp
 {
     // tg: code/modules/antagonists/heretic/magic/mansus_grasp.dm:2
     public datum_action_cooldown_spell_touch_mansus_grasp()
@@ -8435,9 +8435,9 @@ public partial class datum_action_cooldown_hivehead_spawn_minions_legion
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:69
-[DmPath("/datum/action/cooldown/track_target"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_track_target : datum_action_cooldown
+// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:69 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/track_target")]
+public partial class datum_action_cooldown_track_target
 {
     public float right_clicked = 0; // tg: code/modules/antagonists/heretic/heretic_living_heart.dm:78
     public object last_tracked_name; // tg: code/modules/antagonists/heretic/heretic_living_heart.dm:80

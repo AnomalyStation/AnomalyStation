@@ -995,9 +995,7 @@ public partial class datum_reagent_water_holywater : datum_reagent_water
             // IS_HERETIC(affected_mob) (__DEFINES/antagonists.dm:293), expanded inline (rules 11.1)
             if (Dm.truthy(mob.mind?.has_antag_datum(typeof(datum_antagonist_heretic))) || HAS_TRAIT(mob, TRAIT_ACT_AS_HERETIC))
             {
-                // tg :376-383: the heretic's researched spells lose charges (heretic_datum.get_researched_knowledge(),
-                // spell.remove_charges). GAP(D333): the heretic is not ported (no mind holds its antag datum), so this never runs.
-                Dm.Deferred("code/modules/reagents/chemistry/reagents/other_reagents.dm:376", "holy water on_mob_life: the heretic's spells drained (the heretic, D333)");
+                if (GET_HERETIC(mob) is datum_antagonist_heretic heretic_datum && await heretic_datum.drain_spells_by_holy_water(mob)) spell_clear_cd = world.time + 3 * SECONDS; // tg :374-383 (heretic_antag.cs), COOLDOWN_START inline
             }
         }
 

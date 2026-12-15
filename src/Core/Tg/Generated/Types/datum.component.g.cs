@@ -5646,12 +5646,9 @@ public partial class datum_component_chained_together
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:12
-[DmPath("/datum/component/living_heart"), DmGeneratedOnly, DmInert]
-public partial class datum_component_living_heart : datum_component
-{
-    public Type action; // tg: code/modules/antagonists/heretic/heretic_living_heart.dm:12
-}
+// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:12 (the vars the hand-written class does not declare)
+[DmPath("/datum/component/living_heart")]
+public partial class datum_component_living_heart { }
 
 // tg: code/modules/antagonists/revenant/haunted_item.dm:5 (the var block of a hand-written class)
 [DmPath("/datum/component/haunted_item")]

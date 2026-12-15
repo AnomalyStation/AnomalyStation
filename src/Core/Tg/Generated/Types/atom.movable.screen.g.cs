@@ -6556,9 +6556,9 @@ public partial class atom_movable_screen_light_button_move
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:275
-[DmPath("/atom/movable/screen/navigate_arrow"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_navigate_arrow : atom_movable_screen
+// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:275 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/navigate_arrow")]
+public partial class atom_movable_screen_navigate_arrow
 {
     // tg: code/modules/antagonists/heretic/heretic_living_heart.dm:275
     public atom_movable_screen_navigate_arrow()

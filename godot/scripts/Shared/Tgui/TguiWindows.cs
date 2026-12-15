@@ -330,6 +330,7 @@ public static class TguiInterfaces
         ["AntagInfoBrother"] = AntagInfoBrother.Render, // syndicate package X4
         ["AntagInfoRevolution"] = AntagInfoRevolution.Render, // gaps V1
         ["AntagInfoChangeling"] = AntagInfoChangeling.Render, // gaps K1
+        ["AntagInfoHeretic"] = AntagInfoHeretic.Render,
         ["AntagInfoBlob"] = AntagInfoBlob.Render, // the blob B3
         ["CellularEmporium"] = CellularEmporium.Render, // gaps K1
         ["LingMMITalk"] = LingMMITalk.Render, // gaps K1

@@ -107,7 +107,12 @@ public partial class datum_hallucination_station_message_heretic : datum_halluci
 
         DmList fake_ascension = pick(ascension_bodies) as DmList;
         object announcement_text = replacetext(fake_ascension["text"], "%FAKENAME%", totally_real_heretic.real_name);
-        Dm.Deferred("code/modules/hallucination/station_message.dm:85", "do_fake_alert: priority_announce(the fake ascension, players = list(hallucinator)), whose text is the heretics' (generate_heretic_text: the heretics, M10+)");
+        priority_announce(
+            text: Dm.text("[] [] []", generate_heretic_text(), announcement_text, generate_heretic_text()),
+            title: Dm.text("[]", generate_heretic_text()),
+            sound: fake_ascension["sound"],
+            players: Dm.list(hallucinator),
+            color_override: "pink");
         return null;
     }
 }

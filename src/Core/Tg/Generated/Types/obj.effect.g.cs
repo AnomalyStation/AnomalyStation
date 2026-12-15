@@ -4900,9 +4900,9 @@ public partial class obj_effect_glowing_rune : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/transmutation_rune.dm:3
-[DmPath("/obj/effect/heretic_rune"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_heretic_rune : obj_effect
+// tg: code/modules/antagonists/heretic/transmutation_rune.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/effect/heretic_rune")]
+public partial class obj_effect_heretic_rune
 {
     public float is_in_use = 0; // tg: code/modules/antagonists/heretic/transmutation_rune.dm:13
 
@@ -4921,9 +4921,9 @@ public partial class obj_effect_heretic_rune : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/transmutation_rune.dm:267
-[DmPath("/obj/effect/heretic_rune/big"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_heretic_rune_big : obj_effect_heretic_rune
+// tg: code/modules/antagonists/heretic/transmutation_rune.dm:267 (the var block of a hand-written class)
+[DmPath("/obj/effect/heretic_rune/big")]
+public partial class obj_effect_heretic_rune_big
 {
     // tg: code/modules/antagonists/heretic/transmutation_rune.dm:267
     public obj_effect_heretic_rune_big()

@@ -1104,6 +1104,34 @@ public static partial class TypeOrder
 44061	y/turf/closed/wall/mineral
 #achievement_version
 3860	f2
+#action_to_add
+13533	n
+13534	y/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash
+13535	y/datum/action/cooldown/spell/charged/beam/fire_blast
+13536	y/datum/action/cooldown/spell/aoe/fiery_rebirth
+13537	y/datum/action/cooldown/spell/realignment
+13538	y/datum/action/cooldown/spell/wolves_among_sheep
+13539	y/datum/action/cooldown/spell/pointed/projectile/furious_steel
+13540	y/datum/action/cooldown/spell/cosmic_rune
+13541	y/datum/action/cooldown/spell/pointed/projectile/star_blast
+13542	y/datum/action/cooldown/spell/touch/star_touch
+13543	y/datum/action/cooldown/spell/conjure/cosmic_expansion
+13544	y/datum/action/cooldown/spell/touch/flesh_surgery
+13545	y/datum/action/cooldown/spell/pointed/burglar_finesse
+13546	y/datum/action/cooldown/spell/caretaker
+13547	y/datum/action/cooldown/spell/pointed/mind_gate
+13548	y/datum/action/cooldown/spell/pointed/projectile/moon_parade
+13549	y/datum/action/cooldown/spell/aoe/moon_ringleader
+13550	y/datum/action/cooldown/mob_cooldown/charge/rust
+13551	y/datum/action/cooldown/spell/pointed/rust_construction
+13552	y/datum/action/cooldown/spell/aoe/rust_conversion
+13553	y/datum/action/cooldown/spell/cone/staggered/entropic_plume
+13554	y/datum/action/cooldown/spell/touch/mansus_grasp
+13555	y/datum/action/cooldown/spell/pointed/void_phase
+13556	y/datum/action/cooldown/spell/aoe/void_pull
+13557	y/datum/action/cooldown/spell/jaunt/space_crawl
+13558	y/datum/action/cooldown/spell/shadow_cloak
+13559	y/datum/action/cooldown/spell/aoe/wave_of_desperation
 #active_power_usage
 33513	f1000
 33514	f200
@@ -3833,6 +3861,16 @@ public static partial class TypeOrder
 44439	san
 44446	san
 44637	sa
+#ascension_achievement
+13590	n
+13591	y/datum/award/achievement/misc/ash_ascension
+13592	y/datum/award/achievement/misc/blade_ascension
+13593	y/datum/award/achievement/misc/cosmic_ascension
+13594	y/datum/award/achievement/misc/flesh_ascension
+13595	y/datum/award/achievement/misc/lock_ascension
+13596	y/datum/award/achievement/misc/moon_ascension
+13597	y/datum/award/achievement/misc/rust_ascension
+13598	y/datum/award/achievement/misc/void_ascension
 #assemblytype
 33516	y/obj/structure/door_assembly/door_assembly_com
 33518	y/obj/structure/door_assembly/door_assembly_sec
@@ -38556,6 +38594,48 @@ public static partial class TypeOrder
 2810	f4
 2812	f8
 2814	f4
+#drafting_tier
+13534	f5
+13540	f5
+13544	f5
+13548	f5
+13553	f5
+13557	f4
+13558	f1
+13559	f2
+13571	f5
+13572	f3
+13585	f3
+13586	f3
+13587	f3
+13588	f3
+13609	f5
+13614	f5
+13616	f2
+13618	f4
+13619	f4
+13620	f4
+13621	f2
+13623	f1
+13624	f1
+13625	f1
+13626	f1
+13627	f1
+13628	f1
+13629	f1
+13630	f1
+13631	f1
+13632	f1
+13633	f1
+13634	f1
+13635	f3
+13636	f3
+13637	f2
+13638	f2
+13639	f2
+13640	f2
+13641	f2
+13642	f2
 #drag_slowdown
 30171	f3.5
 32434	f1.5
@@ -39314,6 +39394,16 @@ public static partial class TypeOrder
 36597	f0
 36635	f1
 36805	f20
+#eldritch_passive
+13561	y/datum/status_effect/heretic_passive
+13562	y/datum/status_effect/heretic_passive/ash
+13563	y/datum/status_effect/heretic_passive/blade
+13564	y/datum/status_effect/heretic_passive/cosmic
+13565	y/datum/status_effect/heretic_passive/flesh
+13566	y/datum/status_effect/heretic_passive/lock
+13567	y/datum/status_effect/heretic_passive/moon
+13568	y/datum/status_effect/heretic_passive/rust
+13569	y/datum/status_effect/heretic_passive/void
 #element_flags
 8193	f2
 8194	f2
@@ -42958,6 +43048,231 @@ public static partial class TypeOrder
 43039	f1
 43048	f1
 43058	f1
+#gain_text
+5973	sIf you see this message, make a github issue report. The trauma initialized wrong.
+5974	s<span class='notice'>You feel in good company, for some reason.</span>
+5975	s
+5976	s<span class='notice'>You feel a higher power inside your mind...</span>
+5977	s<span class='notice'>You feel the bluespace pulsing around you...</span>
+5978	s<span class='notice'>You feel faintly connected to everything around you...</span>
+5979	s<span class='warning'>You feel unhinged...</span>
+5981	s<span class='warning'>You suddenly stop feeling pain.</span>
+5982	s<span class='warning'>You feel dead inside.</span>
+5983	s<span class='warning'>You feel less real.</span>
+5984	s<span class='warning'>Justice is coming for you.</span>
+5985	s<span class='warning'>You're thrust back into the chaos of past! Explosions! Gunfire! Emotions, gone AWOL!</span>
+5986	s<span class='warning'>Your pupils dilate, and it becomes harder to think straight.</span>
+5987	s<span class='notice'>You feel like protecting the fire axe is one of your greatest duties.</span>
+5988	s<span class='notice'>You feel burdened!</span>
+5989	s<span class='notice'>You feel honorbound!</span>
+5990	s
+5992	s<span class='warning'>You feel a craving for darkness.</span>
+5993	s<span class='warning'>You feel a hateful presence close to you.</span>
+5994	s<span class='notice'>You realize that magic cannot be real.</span>
+5995	s<span class='warning'>You feel like something wants to kill you...</span>
+5998	s<span class='warning'>You feel your grip on reality slipping...</span>
+5999	s<span class='warning'>Speaking clearly is getting harder.</span>
+6000	s<span class='warning'>You feel dumber.</span>
+6001	s<span class='danger'>You can't seem to form any coherent thoughts!</span>
+6002	s<span class='warning'>Your head hurts!</span>
+6003	s<span class='notice'>You feel great!</span>
+6004	s<span class='warning'>Your muscles feel oddly faint.</span>
+6005	s<span class='warning'>Your muscles feel oddly faint.</span>
+6006	s<span class='warning'>Your throat itches incessantly...</span>
+6007	s<span class='warning'>You lose your grasp on complex words.</span>
+6008	s<span class='warning'>You feel a faint echo of your thoughts...</span>
+6009	s<span class='warning'>The world around you seems to lose its color.</span>
+6010	s<span class='warning'>You start to worry about your belongings.</span>
+6011	s<span class='warning'>You start finding default values very unnerving...</span>
+6036	s<span class='warning'>You forget how to speak!</span>
+6037	s<span class='warning'>You have trouble forming words in your head...</span>
+6038	s<span class='warning'>You can't see!</span>
+6039	s
+6044	s<span class='warning'>You have a constant feeling of drowsiness...</span>
+6046	s<span class='warning'>You feel really lonely...</span>
+6047	s<span class='warning'>You can barely control your hands!</span>
+6048	s<span class='notice'>You feel oddly peaceful.</span>
+6049	s<span class='warning'>You feel somewhat dazed.</span>
+6050	s<span class='warning'>You feel odd, like you just forgot something important.</span>
+6051	s<span class='warning'>You have trouble reading or writing...</span>
+6052	s<span class='warning'>You feel a sudden urge to take that. Surely no one will notice.</span>
+6053	s<span class='warning'>You feel like your mind was split in two.</span>
+6054	s
+6055	s<span class='warning'>Crap, that was one drink too many. You black out...</span>
+6056	s
+10342	s<span class='danger'>You suddenly feel the craving for... something? You're not sure what it is.</span>
+10343	s<span class='danger'>You suddenly feel the craving for drugs.</span>
+10344	s<span class='danger'>You could really go for a smoke right about now.</span>
+10346	s<span class='danger'>You feel your immune system shift.</span>
+10347	s<span class='notice'>You find yourself unable to smell anything!</span>
+10348	s<span class='danger'>You have a harder time breathing.</span>
+10349	s<span class='danger'>You can't see anything.</span>
+10350	s<span class='danger'>You feel smooth.</span>
+10351	s<span class='danger'>You feel like you are fading away...</span>
+10352	s<span class='danger'>You can't hear anything.</span>
+10354	s<span class='danger'>Your eyes feel itchy and dry...</span>
+10355	s<span class='danger'>You feel your immune system shift.</span>
+10356	s<span class='danger'>Just the thought of illness makes you feverish.</span>
+10357	s<span class='danger'>Your leg feels a bit weak.</span>
+10359	s<span class='danger'>Things far away from you start looking blurry.</span>
+10360	s<span class='danger'>After all this time, your eye still stings a bit...</span>
+10361	s<span class='notice'>Your head is as smooth as can be, it's terrible.</span>
+10362	s<span class='notice'>You know everything about photography.</span>
+10363	s<span class='notice'>You are a big enjoyer of clowns.</span>
+10364	s<span class='notice'>You are a big fan of the Mime.</span>
+10365	s<span class='notice'>You know everything about musical instruments.</span>
+10368	s<span class='notice'>You know how to tag walls efficiently and quickly.</span>
+10371	s<span class='danger'>You feel your vigor slowly fading away.</span>
+10372	s<span class='danger'>You now begin to hate the idea of having cybernetic implants.</span>
+10374	s<span class='danger'>You feel your IQ sink like your brain is liquid.</span>
+10375	s<span class='danger'>You have difficulty parsing Common.</span>
+10376	s<span class='danger'>You feel like you're going to have a bad day.</span>
+10377	s<span class='danger'>You start feeling depressed.</span>
+10378	s<span class='danger'>You feel erratic.</span>
+10379	s<span class='danger'>You feel frail.</span>
+10380	s<span class='danger'>Your jaw feels loose.</span>
+10381	n
+10382	s<span class='danger'>You seem to make a big deal out of everything.</span>
+10385	s<span class='userdanger'>...</span>
+10386	s<span class='notice'>Just the thought of drinking alcohol makes your head spin.</span>
+10388	s<span class='danger'>You find yourself unable to speak!</span>
+10389	s<span class='danger'>You feel repulsed by the thought of violence!</span>
+10390	sYou feel your body becoming numb.
+10392	s<span class='danger'>You feel like nothing can possibly beat you!</span>
+10393	n
+10394	s<span class='danger'>The safety of light feels off...</span>
+10399	s<span class='danger'>You feel like a pushover.</span>
+10402	s<span class='danger'>You start worrying about what you're saying.</span>
+10403	s<span class='danger'>You feel like you're speaking more quietly.</span>
+10405	s<span class='danger'>There's a lot on your mind right now.</span>
+10406	s<span class='danger'>You feel like you can't examine things from a distance.</span>
+10407	s<span class='notice'>You start craving something that tastes strange.</span>
+10408	s<span class='notice'>You shed what little remains of your humanity. You have work to do.</span>
+10409	s<span class='notice'>The words being spoken around you don't make any sense.</span>
+10413	s<span class='notice'>You can't taste anything!</span>
+10415	s<span class='notice'>You find yourself pondering what kind of idiot actually enjoys pineapples...</span>
+10416	s<span class='notice'>You feel an intense craving for pineapple.</span>
+10419	s<span class='notice'>You have a desire to ditch your feeble organic flesh and surround yourself with robots.</span>
+10420	s<span class='notice'>You feel repulsion at the idea of eating meat.</span>
+10421	s<span class='notice'>You feel like you could drink a whole keg!</span>
+10422	s<span class='notice'>Some of the words of the people around you certainly aren't common. Good thing you studied for this.</span>
+10423	s<span class='notice'>You feel CONNECTED.</span>
+10424	s<span class='notice'>You suddenly feels chipped.</span>
+10425	s<span class='notice'>You know how to put on a convincing death scene.</span>
+10426	s<span class='notice'>You feel like a drink would do you good.</span>
+10427	s<span class='notice'>You feel in tune with those around you.</span>
+10428	s<span class='notice'>You feel lithe on your feet!</span>
+10429	s<span class='notice'>You want to hug someone.</span>
+10431	s<span class='notice'>You can smell everything around you much more clearly.</span>
+10432	s<span class='notice'>You walk with a little more litheness.</span>
+10433	s<span class='warning'>You feel a burning desire to start fires.</span>
+10435	s<span class='bold'>You feel like the world is your oyster!</span>
+10437	s<span class='notice'>You feel at home in space.</span>
+10438	s<span class='notice'>You feel like you could eat anything!</span>
+10439	s<span class='notice'>Your arms are full of energy!</span>
+10440	s<span class='notice'>You feel HONGRY.</span>
+13529	sThe flesh of humanity is weak. Make them bleed. Show them their fragility.
+13530	sThe body of humanity is temporary. Their weaknesses cannot be stopped, like iron falling to rust. Show them all.
+13534	sHe knew how to walk between the planes.
+13535	sNo fire was hot enough to rekindle them. No fire was bright enough to save them. No fire is eternal.
+13536	sThe fire was inescapable, and yet, life remained in his charred body. The Nightwatcher was a particular man, always watching.
+13537	sIn the flurry of death, he found peace within himself. Despite insurmountable odds, he forged on.
+13538	sShadows crawl across the room, casting every chair, table and console into the looming shape of another traitorous hand. I have made an enemy of all, and peace will never be known to me again. I have shattered bonds and severed all alliances. In this truth, I know now the fragility of comradery. My enemies will be all, divided.
+13539	sWithout thinking, I took the knife of a fallen soldier and threw with all my might. My aim was true! The Torn Champion smiled at their first taste of agony, and with a nod, their blades became my own.
+13540	sThe distant stars crept into my dreams, roaring and screaming without reason. I spoke, and heard my own words echoed back.
+13541	sThe Beast was behind me now at all times, with each sacrifice words of affirmation coursed through me.
+13542	sAfter waking in a cold sweat I felt a palm on my scalp, a sigil burned onto me. My veins now emitted a strange purple glow, the Beast knows I will surpass its expectations.
+13543	sThe ground now shook beneath me. The Beast inhabited me, and their voice was intoxicating.
+13544	sBut they were not out of my reach for long. With every step, the screams grew, until at last I learned that they could be silenced.
+13545	sConsorting with Burglar spirits is frowned upon, but a Steward will always want to learn about new doors.
+13546	sJealously, the Guard and the Hound hunted me. But I unlocked my form, and was but a haze, untouchable.
+13547	sMy mind swings open like a gate, and its insight will let me perceive the truth.
+13548	sThe music like a reflection of the soul compelled them, like moths to a flame they followed
+13549	sI grabbed his hand and we rose, those who saw the truth rose with us. The ringleader pointed up and the dim light of truth illuminated us further.
+13550	sThe hills sparkled now, as I neared them my mind began to wander. I quickly regained my resolve and pushed forward, this last leg would be the most treacherous.
+13551	sImages of foreign and ominous structures began to dance in my mind. Covered head to toe in thick rust, they no longer looked man made. Or perhaps they never were in the first place.
+13552	sAll wise men know well not to visit the Rusted Hills... Yet the Blacksmith's tale was inspiring.
+13553	sThe corrosion was unstoppable. The rust was unpleasable. The Blacksmith was gone, and you hold their blade. Champions of hope, the Rustbringer is nigh!
+13555	sThe entity calls themself the Aristocrat. They effortlessly walk through air like nothing - leaving a harsh, cold breeze in their wake. They disappear, and I am left in the blizzard.
+13556	sAll is fleeting, but what else stays? I'm close to ending what was started. The Aristocrat reveals themselves to me again. They tell me I am late. Their pull is immense, I cannot turn back.
+13557	sYou feel like your body can move through space as if you where dust.
+13559	sMy shackles undone in dark fury, their feeble bindings crumble before my power.
+13562	sThe City Guard know their watch. If you ask them at night, they may tell you about the ashy lantern.
+13563	sOur great ancestors forged swords and practiced sparring on the eve of great battles.
+13564	sA nebula appeared in the sky, its infernal birth shone upon me. This was the start of a great transcendence.
+13565	sHundreds of us starved, but not me... I found strength in my greed.
+13566	sThe Locked Labyrinth leads to freedom. But only the trapped Stewards know the correct path.
+13567	sUnder the light of the moon the laughter echoes.
+13568	s\u0022Let me tell you a story\u0022, said the Blacksmith, as he gazed deep into his rusty blade.
+13569	sI feel a shimmer in the air, the air around me gets colder. I start to realize the emptiness of existence. Something's watching me.
+13570	sI found notes of a dark ritual, unfinished... yet still, I pushed forward.
+13571	sThe Concierge scribbled my name into the Handbook. \u0022Welcome to your new home, fellow Steward.\u0022
+13572	sI witnessed a cold, rending force drag this corpse back to near-life. When it moves, it crunches like broken glass. Its hands are no longer recognizable as human - each clenched fist contains a brutal nest of sharp bone-shards instead.
+13574	sHe returned, blade in hand, he swung and swung as the ash fell from the skies. His city, the people he swore to watch... and watch he did, as they all burnt to cinders.
+13575	sI found him cleaved in twain, halves locked in a duel without end; a flurry of blades, neither hitting their mark, for the Champion was indomitable.
+13576	sThe Beast took my blades in their hand, I kneeled and felt a sharp pain. The blades now glistened with fragmented power. I fell to the ground and wept at the beast's feet.
+13577	sThe Uncanny Man was not alone. They led me to the Marshal. I finally began to understand. And then, blood rained from the heavens.
+13578	sThe Pilgrim-Surgeon was not an Steward. Nonetheless, its blades and sutures proved a match for their keys.
+13579	sHis wit was sharp as a blade, cutting through the lie to bring us joy.
+13580	sThe Blacksmith hands you their blade. \u0022The Blade will guide you through the flesh, should you let it.\u0022 The heavy rust weights it down. You stare deeply into it. The Rusted Hills call for you, now.
+13581	sFleeting memories, fleeting feet. I mark my way with frozen blood upon the snow. Covered and forgotten.
+13583	sI could not continue alone. I was able to summon The Uncanny Man to help me see more. The screams... once constant, now silenced by their wretched appearance. Nothing was out of reach.
+13584	sI was able to combine my greed and desires to summon an eldritch beast I had never seen before. An ever shapeshifting mass of flesh, it knew well my goals. The Marshal approved.
+13585	sI combined my knowledge of creation with my desire for corruption. The Marshal knew my name, and the Rusted Hills echoed out.
+13586	sWithin each reflection, lies a gateway into an unimaginable world of colors never seen and people never met. The ascent is glass, and the walls are knives. Each step is blood, if you do not have a guide.
+13587	sI combined my principle of hunger with my desire for destruction. The Marshal knew my name, and the Nightwatcher gazed on.
+13588	sThe cradle of the nebula was cold, but not dead. Light and heat flits even through the deepest darkness, and is hunted by its own predators.
+13589	sEverything can be a key to unlocking the secrets behind the Gates. I must be wary and wise.
+13591	sThe Watch is dead, the Nightwatcher burned with it. Yet his fire burns evermore, for the Nightwatcher brought forth the rite to mankind! His gaze continues, as now I am one with the flames, WITNESS MY ASCENSION, THE ASHY LANTERN BLAZES ONCE MORE!
+13592	sThe Torn Champion is freed! I will become the blade reunited, and with my greater ambition, I AM UNMATCHED! A STORM OF STEEL AND SILVER IS UPON US! WITNESS MY ASCENSION!
+13593	sThe Beast held out its hand, I grabbed hold and they pulled me to them. Their body was towering, but it seemed so small and feeble after all their tales compiled in my head. I clung on to them, they would protect me, and I would protect it. I closed my eyes with my head laid against their form. I was safe. WITNESS MY ASCENSION!
+13594	sWith the Marshal's knowledge, my power had peaked. The throne was open to claim. Men of this world, hear me, for the time has come! The Marshal guides my army! Reality will bend to THE LORD OF THE NIGHT or be unraveled! WITNESS MY ASCENSION!
+13595	sThe Stewards guided me, and I guided them. My foes were the Locks and my blades were the Key! The Labyrinth will be Locked no more, and freedom will be ours! WITNESS US!
+13596	sWe dived down towards the crowd, his soul splitting off in search of greater venture for where the Ringleader had started the parade, I shall continue it unto the suns demise WITNESS MY ASCENSION, THE MOON SMILES ONCE MORE AND FOREVER MORE IT SHALL!
+13597	sChampion of rust. Corruptor of steel. Fear the dark, for the RUSTBRINGER has come! The Blacksmith forges ahead! Rusted Hills, CALL MY NAME! WITNESS MY ASCENSION!
+13598	sThe world falls into darkness. I stand in an empty plane, small flakes of ice fall from the sky. The Aristocrat stands before me, beckoning. We will play a waltz to the whispers of dying reality, as the world is destroyed before our eyes. The void will return all to nothing, WITNESS MY ASCENSION!
+13599	sThe Rusted Hills welcomed the Blacksmith in their generosity. And the Blacksmith returned their generosity in kind.
+13600	sThe Watch remain as they fell, crumbling away from sight. Yet the winds blowing through the city call them back to service, dust kicked into the air, a drifting silhouette of the fallen.
+13601	sThe echoing, directionless cacophony of violence reverberates about me. Even as the Champion's steel panoply was torn from their form, each piece craves purpose still, seeking to intercept unseen or imagined attackers.
+13602	sLike radiant cords, the stars shone in union across the silken shape of a billowing cloak, that at once does and does not drape my shoulders. The eyes of the Beast rested upon me, and through me.
+13603	sI tugged these wretched, slothing things about me, like one might a warm blanket. With eyes-not-mine, they will witness. With teeth-not-mine, they will clench. With limbs-not-mine, they will break.
+13604	sWhile stewards are known to the Concierge, they still consort between one another and with outsiders under shaded cloaks and drawn hoods. Familiarity is treachery, even to oneself.
+13605	sTrails of light and mirth flowed from every arm of this magnificent attire. The troupe twirled in irridescent cascades, dazzling onlookers with the truth they sought. I observed, basking in the light, to find my self.
+13606	sFrom beneath warped scrap, the Blacksmith pulls forth an ancient fabric. \u0022Whatever this once stood for is lost. So now, we give it new purpose.\u0022
+13607	sStepping through the cold air, I am shocked by a new sensation. Thousands of almost imperceivable threads cling to my form. I am left adrift with every step. Even as I hear the crunch of snow as I plant my foot to the ground, I feel nothing.
+13608	sThe Nightwatcher did not venture out in the dark. That was foolish, even the Watch knew that. Their lantern burned with a light that could burn the sun.
+13609	sIn time, it was he who stood alone among the bodies of his former comrades, awash in blood, none of it his own. He was without rival, equal, or purpose.
+13610	sThe Keeper sneered. \u0022These plastic rectangles are a mockery of keys, and I curse every door that desires them.\u0022
+13611	sAt the head of the parade he stood, the moon condensed into one mass, a reflection of the soul.
+13613	sUnder the soft glow of unreason there is a beast that stalks the night. I shall bring it forth and let it enter my presence. It will feast upon my amibitions and leave knowledge in its wake.
+13614	sAt first, I see myself, waltzing along a snow-laden street. I try to yell, grab hold of this fool and tell them to run. But the only welts made are on my own beating fist. My smiling face turns to regard me, reflecting back in glassy eyes the empty path I have been lead down.
+13615	sThe hum in the still, cold air turns to a cacophonous rattle. Over the noise, there is no distinction to the clattering of window panes and the yawning knowledge that ricochets through my skull. The doors won't close. I can't keep the cold out now.
+13616	sThe heart is the principle that continues and preserves.
+13618	sThe mansus holds many a curio, some are not meant for the mortal eye.
+13619	sThe choked vines of the Rusted Hills are burdened with such overripe fruits. It undoes the markers of progress, leaving a clean slate to work into new shapes.
+13620	sAt first I didn't understand these instruments of war, but the Priest told me to use them regardless. Soon, he said, I would know them well.
+13621	sI met an old man in an antique shop who wielded a very unusual weapon. I could not purchase it at the time, but they showed me how they made it ages ago.
+13622	sThe weapon came with three rough iron balls, intended to be used as ammunition. They were very effective, for simple iron, but used up quickly. I soon ran out. No replacement munitions worked in their stead. It was peculiar in what it wanted.
+13623	sThe Owl is the keeper of things that are not quite in practice, but in theory are. Many things are.
+13624	sPiercing eyes guided them through the mundane. Neither darkness nor terror could stop them.
+13625	sThis is an old recipe. The Owl whispered it to me. Created by the Priest - the Liquid that both was and is not.
+13626	sA tincture twisted into the shape of a bloodsucker vermin. Whether it chose the shape for itself, or this is the humor of the sickened mind that conjured this vile implement into being is something best not pondered.
+13627	sThis is pure agony. I wasn't able to summon the figure of the Aristocrat, but with the Priest's attention I stumbled upon a different recipe...
+13628	sThe Mansus is a place of all sorts of sins. But greed held a special role.
+13629	sThe occult leaves fragments of knowledge and power anywhere and everywhere. The Codex Cicatrix is one such example. Within the leather-bound faces and age old pages, a path into the Mansus is revealed.
+13630	sGnawed into vicious-stained fingerbones, my grim invitation snaps my nauseous and clouded mind towards the heavy-set door. Slowly, the light dances between a crawling darkness, blanketing the fetid promenade with infinite machinations. But the King will soon take his pound of flesh. Even here, the taxman takes their cut. For there are a thousands mouths to feed.
+13631	sI felt lost and directionless. Everything that I tried to grasp, slipped through my fingers. I needed something to hold onto, something to focus on, to keep me from straying too far from the path.
+13632	sI was imperfect, weak. How could I achieve such great things in such a sorry state? Every window I passed by, I saw a reflection of myself, and every time I did, I felt a burning desire to change, to be better, to start anew.
+13633	sI was lost. No one had claimed navigating the Mansus was a simple task. I needed to recenter myself. Focus. Listen to my heartbeat.
+13634	s\u0022In Flanders fields, the poppies grow / Between the crosses, row on row. / That mark our place; and in the sky, / The larks, still bravely singing, fly / Scarce heard amid the guns below.\u0022
+13635	sThe Watch wore strange garb on duty. It allowed them to walk the city, seemingly unnoticed by the masses.
+13636	sWith any domain, its security is only as strong as its weakest point. The Codex speaks of backdoors to the Mansus - gates with shoddy chains, doors with brittle locks, trapdoors with rusted hinges. With the right key, I could easily exploit these.
+13637	sThe spine of this leather-bound tome creaks with an eerily pained sigh. To ply page from place takes considerable effort, and I dare not linger on the suggestions the book makes for longer than necessary. It speaks of coming plagues, of waiting supplicants of dead and forgotten gods, and the undoing of mortal kind. It speaks of needles to peel the skin of the world back and leaving it to fester. And it speaks to me by name.
+13638	s Gristle churns into joint, a pop, and the fool twists a blackened foot from the jaws of another. At their game for centuries, this mangled tree of limbs twists, thrashing snares buried into snarling gums, seeking to shred the weight of grafted neighbors. Weighed down by lacerated feet, this canopy of rancid idiots ever seeks the undoing of its own bonds. I dread the thought of walking in their wake, but I must press on all the same. Their rhythms keep the feud fresh with indifference to barrier or border. Pulling more into their turmoil as they waltz.
+13639	sEtched, carved... eternal. There is power hidden in everything. I can unveil it! I can carve the monolith to reveal the chains!
+13640	sVision and thought grow hazy as the fumes of this ichor swirl up to meet me. Through the haze, I find myself staring back in relief, or something grossly resembling my visage. It is this wretched thing that I consign to my fate, and whose own that I snatch through the haze of dreams. Fools that we are.
+13641	sA wind of inspiration blows through me. Beyond the veil and past the gate great works exist, yet to be painted. They yearn for mortal eyes, so I shall give them an audience.
+13642	sMy rise has been lonely, but I had realized it did not have to be. I can show them the truth. Their weak, mortal minds may not be able to withstand the revelation, but in its ashes, a phoenix will rise, free and true.
 #gender
 4040	smale
 10484	sneuter
@@ -70854,6 +71169,19 @@ public static partial class TypeOrder
 41602	f0
 41608	f1
 41615	f1
+#is_shop_only
+13558	f1
+13616	f1
+13629	f1
+13632	f1
+13633	f1
+13634	f1
+13636	f1
+#is_starting_knowledge
+13554	f1
+13612	f1
+13613	f1
+13617	f1
 #is_unique
 17049	f0
 17055	f1
@@ -77722,6 +78050,14 @@ public static partial class TypeOrder
 29061	rsound/misc/moist_impact.ogg
 31835	rsound/items/weapons/pierce.ogg
 31988	rsound/items/weapons/pierce.ogg
+#mob_to_summon
+13582	n
+13583	y/mob/living/basic/heretic_summon/raw_prophet
+13584	y/mob/living/basic/heretic_summon/stalker
+13585	y/mob/living/basic/heretic_summon/rust_walker
+13586	y/mob/living/basic/heretic_summon/maid_in_the_mirror
+13587	y/mob/living/basic/heretic_summon/ash_spirit
+13588	y/mob/living/basic/heretic_summon/fire_shark
 #mode
 3782	n
 3783	schangeling
@@ -104415,6 +104751,23 @@ public static partial class TypeOrder
 #north_offset
 1553	f0
 1554	f2
+#notice
+13546	s&bull; Cannot be used near living sentient beings.<br>&bull; Cancelled if you are hit with an anti-magic item.
+13548	sThere is no cap to the number of charges on the spell from applying Moonlight Amulets.
+13549	sThere is no cap to the number of charges on the spell from applying Moonlight Amulets.
+13558	sCan only be cast if you have a Living Heart.
+13589	sThis can only be completed once.
+13605	sDespite the robe's pacifying effect, you can still use your Moon Blades, provided you ALSO wear a Moonlight Amulet.
+13612	sIf your heart is Cybernetic, you will be unable to reawaken it.
+13613	sThis can only be done once and cannot be reverted.
+13615	sThe blade is consumed in the process. You can also use this ability on snow, or any tile in a complete vacuum.
+13617	sIf you have no targets, stand on a transmutation rune and invoke it to acquire some.
+13626	sTarget of the Phylactery may feel a prick.
+13633	sUp to three items can be imbued at once. Weapons, equipment, and valuables are prioritized.
+13636	sOnly willing individuals or the deceased can pass through the backdoor.<br>Attempting to perform a sacrifice so close to the gods may anger them.<br>You can only create one backdoor.
+13642	sWhatever is written on the paper supplied, the heathen will be hypnotized with.<br>If the heathen is mindshielded, it will shatter - but the resulting hypnosis may not be what you expect.<br>Other Heretics are unaffected by this ritual.
+34293	n
+34371	n
 #number_of_hits
 6313	f15
 #nutrient_to_meat
@@ -112370,6 +112723,16 @@ public static partial class TypeOrder
 #recharge_amount
 13533	f1
 13539	f0.5
+#recharge_description
+4309	sRecharge spells by doing things.
+4310	sRecharge spells by standing near living, burning foes.
+4311	sRecharge spells by knocking brave foes into critical condition. (Brave foes are anyone who struck you first.)
+4312	sRecharge spells by knocking foes standing in cosmic fields into critical condition.
+4313	sRecharge spells by summoning monsters into reality.
+4314	sRecharge spells by researching knowledge.
+4315	sRecharge spells by applying Moonlight Amulets to heathens.
+4316	sRecharge spells by a rusting a large number of tiles. (Rusting from items and summons are not counted.)
+4317	sRecharge spells by freezing nearby foes.
 #recharge_time
 24145	f16
 24146	f16
@@ -113302,6 +113665,149 @@ public static partial class TypeOrder
 #requires_space
 19756	f0
 19759	f1
+#research_tree_icon_dir
+13588	f4
+13609	f2
+#research_tree_icon_frame
+13535	f7
+13536	f5
+13549	f5
+13552	f5
+13555	f7
+13556	f6
+13557	f6
+13599	f1
+13611	f9
+13612	f1
+13615	f12
+13617	f1
+13632	f2
+#research_tree_icon_path
+13529	ricons/ui_icons/antags/heretic/knowledge.dmi
+13530	ricons/ui_icons/antags/heretic/knowledge.dmi
+13562	ricons/obj/weapons/khopesh.dmi
+13563	ricons/obj/weapons/khopesh.dmi
+13564	ricons/obj/weapons/khopesh.dmi
+13565	ricons/obj/weapons/khopesh.dmi
+13566	ricons/obj/weapons/khopesh.dmi
+13567	ricons/obj/weapons/khopesh.dmi
+13568	ricons/obj/weapons/khopesh.dmi
+13569	ricons/obj/weapons/khopesh.dmi
+13570	ricons/ui_icons/antags/heretic/knowledge.dmi
+13571	ricons/obj/service/library.dmi
+13572	ricons/ui_icons/antags/heretic/knowledge.dmi
+13574	ricons/ui_icons/antags/heretic/knowledge.dmi
+13575	ricons/ui_icons/antags/heretic/knowledge.dmi
+13576	ricons/ui_icons/antags/heretic/knowledge.dmi
+13577	ricons/ui_icons/antags/heretic/knowledge.dmi
+13578	ricons/ui_icons/antags/heretic/knowledge.dmi
+13579	ricons/ui_icons/antags/heretic/knowledge.dmi
+13580	ricons/ui_icons/antags/heretic/knowledge.dmi
+13581	ricons/ui_icons/antags/heretic/knowledge.dmi
+13589	ricons/obj/antags/eldritch.dmi
+13599	ricons/obj/clothing/suits/armor.dmi
+13608	ricons/obj/lighting.dmi
+13609	ricons/effects/blood.dmi
+13610	ricons/obj/card.dmi
+13611	ricons/obj/antags/eldritch.dmi
+13612	ricons/obj/antags/eldritch.dmi
+13613	ricons/mob/actions/actions_animal.dmi
+13614	ricons/mob/actions/actions_ecult.dmi
+13615	ricons/mob/actions/actions_ecult.dmi
+13616	ricons/mob/actions/actions_animal.dmi
+13617	ricons/effects/eldritch.dmi
+13618	ricons/obj/clothing/belts.dmi
+13619	ricons/obj/weapons/grenade.dmi
+13620	ricons/obj/weapons/khopesh.dmi
+13621	ricons/obj/weapons/guns/ballistic.dmi
+13622	ricons/obj/weapons/guns/ammo.dmi
+13623	ricons/obj/clothing/suits/armor.dmi
+13624	ricons/obj/antags/eldritch.dmi
+13625	ricons/obj/antags/eldritch.dmi
+13626	ricons/obj/antags/eldritch.dmi
+13627	ricons/obj/antags/eldritch.dmi
+13628	ricons/obj/economy.dmi
+13629	ricons/obj/antags/eldritch.dmi
+13630	ricons/obj/card.dmi
+13631	ricons/obj/clothing/neck.dmi
+13632	ricons/obj/watercloset.dmi
+13633	ricons/obj/devices/tracker.dmi
+13634	ricons/obj/service/hydroponics/harvest.dmi
+13635	ricons/obj/clothing/masks.dmi
+13636	ricons/effects/effects.dmi
+13637	ricons/obj/antags/eldritch.dmi
+13638	ricons/obj/clothing/shoes.dmi
+13639	ricons/obj/antags/eldritch.dmi
+13640	ricons/obj/antags/eldritch.dmi
+13641	ricons/obj/signs.dmi
+13642	ricons/hud/screen_alert.dmi
+#research_tree_icon_state
+13529	scurse_paralysis
+13530	scurse_corrosion
+13562	sash_blade
+13563	sdark_blade
+13564	scosmic_blade
+13565	sflesh_blade
+13566	skey_blade
+13567	smoon_blade
+13568	srust_blade
+13569	svoid_blade
+13570	sghoul_voiceless
+13571	sheretichandbook
+13572	sghoul_shattered
+13574	sblade_upgrade_ash
+13575	sblade_upgrade_blade
+13576	sblade_upgrade_cosmos
+13577	sblade_upgrade_flesh
+13578	sblade_upgrade_lock
+13579	sblade_upgrade_moon
+13580	sblade_upgrade_rust
+13581	sblade_upgrade_void
+13589	sbook_open
+13599	seldritch_armor
+13600	sash_armor
+13601	sblade_armor
+13602	scosmic_armor
+13603	sflesh_armor
+13604	slock_armor
+13605	smoon_armor
+13606	srust_armor
+13607	svoid_armor
+13608	slantern
+13609	ssuitblood
+13610	scard_gold
+13611	smoon_amulette
+13612	sliving_heart
+13613	sgod_transmit
+13614	svoidball
+13615	svoid_rift
+13616	sgaze
+13617	seye_close
+13618	sunfathomable_curio
+13619	srustgrenade
+13620	sbutch
+13621	sgoldrevolver
+13622	s310_strip
+13623	svoid_cloak
+13624	seye_medalion
+13625	seldritch_flask
+13626	sphylactery_2
+13627	scrucible
+13628	scoin_heretic
+13629	sbook
+13630	seldritch
+13631	seldritch_necklace
+13632	smagic_mirror
+13633	sgps-c
+13634	ricons/obj/service/hydroponics/harvest.dmi
+13635	smad_mask
+13636	sanom
+13637	sbook_morbus
+13638	shereticgreaves
+13639	srune_carver
+13640	spoison_flask
+13641	seldritch_painting_weeping
+13642	shypnosis
 #resilience
 5973	f3
 5985	f6
@@ -116072,6 +116578,16 @@ public static partial class TypeOrder
 19737	sOperative
 19738	sXenomorph
 19739	sSentience Potion Spawn
+#route
+13644	sStart Path
+13645	sAsh Path
+13646	sBlade Path
+13647	sCosmic Path
+13648	sFlesh Path
+13649	sLock Path
+13650	sMoon Path
+13651	sRust Path
+13652	sVoid Path
 #rubble_type
 3358	f2
 3364	f4
@@ -118373,6 +118889,128 @@ public static partial class TypeOrder
 44883	f0
 44886	f9
 44907	f9
+#sound
+925	n
+926	rsound/items/tools/welder.ogg
+928	rsound/effects/magic/cosmic_expansion.ogg
+932	rsound/effects/magic/exit_blood.ogg
+934	rsound/mobs/humanoids/moth/scream_moth.ogg
+935	rsound/effects/magic/summon_karp.ogg
+936	rsound/effects/magic/summonitems_generic.ogg
+937	rsound/effects/magic/summonitems_generic.ogg
+939	rsound/effects/magic/summonitems_generic.ogg
+943	n
+944	n
+945	rsound/items/weapons/marauder.ogg
+947	rsound/music/antag/monkey.ogg
+959	rsound/items/weapons/guillotine.ogg
+961	rsound/items/weapons/guillotine.ogg
+962	rsound/effects/magic/cosmic_energy.ogg
+963	rsound/effects/magic/cosmic_energy.ogg
+966	rsound/effects/magic/fireball.ogg
+968	n
+969	rsound/effects/magic/lightningbolt.ogg
+978	rsound/effects/magic/blind.ogg
+981	rsound/effects/magic/curse.ogg
+987	rsound/items/weapons/emitter2.ogg
+1009	n
+1015	rsound/effects/magic/demon_dies.ogg
+1016	rsound/effects/magic/forcewall.ogg
+1023	rsound/items/tools/welder.ogg
+1024	rsound/items/weapons/zapbang.ogg
+1025	rsound/effects/magic/staff_healing.ogg
+1026	n
+1028	rsound/items/tools/welder.ogg
+1029	rsound/items/tools/welder.ogg
+1030	rsound/effects/magic/mm_hit.ogg
+1031	rsound/effects/magic/fleshtostone.ogg
+1032	n
+1033	rsound/effects/magic/disintegrate.ogg
+1037	rsound/items/tools/welder.ogg
+1039	rsound/effects/moon_parade.ogg
+1041	rsound/effects/magic/voidblink.ogg
+1042	rsound/effects/magic/swap.ogg
+1054	rsound/effects/magic/knock.ogg
+1055	rsound/effects/magic/magic_missile.ogg
+1058	rsound/effects/magic/repulse.ogg
+1059	rsound/effects/magic/tail_swing.ogg
+1060	rsound/effects/magic/fireball.ogg
+1073	rsound/items/tools/welder.ogg
+1076	rsound/effects/magic/ethereal_enter.ogg
+1077	n
+1090	rsound/effects/curse/curse2.ogg
+1091	rsound/effects/magic/forcewall.ogg
+1092	rsound/items/weapons/zapbang.ogg
+1094	rsound/effects/magic/disable_tech.ogg
+1103	rsound/effects/magic/fireball.ogg
+1104	rsound/effects/magic/lightningbolt.ogg
+1105	rsound/items/weapons/gun/shotgun/rack.ogg
+1110	rsound/items/weapons/resonator_blast.ogg
+1111	rsound/effects/curse/curse2.ogg
+1119	rsound/items/weapons/zapbang.ogg
+1121	rsound/effects/magic/blink.ogg
+1125	rsound/effects/magic/teleport_diss.ogg
+1128	rsound/effects/magic/forcewall.ogg
+1131	n
+1132	rsound/effects/magic/staff_healing.ogg
+1133	rsound/effects/magic/charge.ogg
+1137	rsound/effects/magic/mutate.ogg
+1140	rsound/effects/magic/charge.ogg
+1142	rsound/effects/magic.ogg
+1146	rsound/effects/phasein.ogg
+1147	rsound/effects/magic/clockwork/invoke_general.ogg
+1148	rsound/misc/scary_horn.ogg
+1150	rsound/machines/microwave/microwave-end.ogg
+2433	n
+2511	scat_meow
+2512	scat_purr
+2514	rsound/mobs/humanoids/moth/moth_chitter.ogg
+2515	rsound/mobs/humanoids/moth/moth_squeak.ogg
+2519	rsound/mobs/humanoids/human/knuckle_crack/knuckles.ogg
+2522	rsound/mobs/humanoids/human/whistle/whistle1.ogg
+2548	rsound/mobs/humanoids/human/salute/salute.ogg
+2571	rsound/mobs/humanoids/ethereal/ethereal_hiss.ogg
+2572	rsound/effects/sparks/sparks4.ogg
+2577	spig_oink
+2579	rsound/mobs/non-humanoids/pony/snort.ogg
+2583	rsound/mobs/non-humanoids/chicken/chick_peep.ogg
+2585	rsound/mobs/non-humanoids/chicken/bagawk.ogg
+2587	rsound/mobs/non-humanoids/cow/cow.ogg
+2589	rsound/mobs/non-humanoids/gorilla/gorilla.ogg
+2591	rsound/mobs/non-humanoids/insect/chitter.ogg
+2615	sroro_warble
+2619	rsound/mobs/non-humanoids/insect/chitter.ogg
+2623	rsound/mobs/non-humanoids/mouse/mousesqueek.ogg
+2651	rsound/machines/beep/twobeep.ogg
+2652	rsound/machines/buzz/buzz-sigh.ogg
+2653	rsound/machines/buzz/buzz-two.ogg
+2654	rsound/machines/chime.ogg
+2655	rsound/items/bikehorn.ogg
+2656	rsound/machines/ping.ogg
+2657	rsound/misc/sadtrombone.ogg
+2658	rsound/machines/warning-buzzer.ogg
+2659	rsound/machines/slowclap.ogg
+5088	n
+6180	n
+6216	n
+12014	rsound/items/bikehorn.ogg
+12015	rsound/items/tools/welder.ogg
+12016	rsound/items/eatfood.ogg
+12017	rsound/items/eatfood.ogg
+12024	sshatter
+12027	scrunchy_bush_whack
+12029	rsound/effects/magic/clockwork/fellowship_armory.ogg
+14033	n
+14061	n
+19716	n
+19717	rsound/announcer/notice/notice2.ogg
+19718	rsound/announcer/notice/notice1.ogg
+19719	rsound/announcer/notice/notice3.ogg
+19720	rsound/announcer/alarm/airraid.ogg
+38052	rsound/items/bikehorn.ogg
+38053	rsound/effects/adminhelp.ogg
+38091	n
+38092	rsound/effects/hallucinations/i_see_you1.ogg
 #soundVolume
 39722	f80
 #spawn_blacklisted
@@ -122826,6 +123464,81 @@ public static partial class TypeOrder
 11140	f1
 #transform
 14057	n
+#transmute_text
+13529	sTransmute a hatchet, and both a left and right leg.
+13530	sTransmute a pair of wirecutters, a pool of vomit, and a heart.
+13538	sYou are rewarded with one charge for every sacrifice you complete. You will also be rewarded with a charge if you knock at least three combatants into critical condition while the spell is active. You may only have up to four charges at once.
+13539	sCan be manually recharged by completing a ritual with a knife - this will return half of the spell's maximum charges.
+13545	sCan be manually recharged by completing a ritual with a pair of gloves.
+13552	sCan be manually recharged by completing a ritual with a toolbox.
+13554	sTapping influences and completing sacrifices will recharge the spell.
+13557	sTo recharge, crush a bluespace crystal while standing over a rune.
+13559	sTo recharge, complete a ritual with a straight jacket.
+13562	sTransmute a match and a knife.
+13563	sTransmute a knife with one bar of silver or titanium.
+13564	sTransmute a sheet of plasma and a knife.
+13565	sTransmute a knife and a pool of blood.
+13566	sTransmute a knife and a crowbar.
+13567	sTransmute 2 sheets of glass and a knife.
+13568	sTransmute a knife with any trash item.
+13569	sTransmute a knife in sub-zero temperatures.
+13570	sTransmute a corpse and a poppy.
+13571	sTransmute a crayon, a wooden plank, and a multitool.
+13572	sTransmute a corpse with a soul, a pair of latex or nitrile gloves.
+13583	sTransmute a pair of eyes, a left arm, and a pool of blood.
+13584	sTransmute a tail of any kind, a stomach, a tongue, a pen and a piece of paper.
+13585	sTransmute a pool of vomit, some cable coil, and 10 sheets of iron.
+13586	sTransmute five sheets of glass, any suit, and a pair of lungs.
+13587	sTransmute a pool of ash, a book, and a bonfire.
+13588	sTransmute a pool of ash, a liver, and a sheet of plasma.
+13591	sTransmute 3 burning or husked corpses.
+13592	sTransmute three corpses with either no head or a split skull.
+13593	sTransmute three corpses with a star mark on them.
+13594	sTransmute four corpses.
+13595	sTransmute three corpses without organs in their torso.
+13596	sTransmute 3 corpses with more than 50 brain damage.
+13597	sTransmute 3 corpses on the bridge of the station.
+13598	sTransmute three corpses in sub-zero temperatures.
+13599	sTransmute a table (or a suit) and a mask.
+13600	sTransmute a table (or a suit), a mask and a match.
+13601	sTransmute a table (or a suit), a mask and a sheet of titanium or silver.
+13602	sTransmute a table (or a suit), a mask and a sheet of plasma.
+13603	sTransmute a table (or a suit), a mask and a pool of blood.
+13604	sTransmute a table (or a suit), a mask and a crowbar.
+13605	sTransmute a table (or a suit), a mask and two sheets of glass.
+13606	sTransmute a table (or a suit), a mask and any trash item.
+13607	sTransmute a table (or a suit) and a mask in sub-zero temperatures.
+13608	sTransmute a lamp, lantern, or seclight, a pair of eyes, a flash, and four lit candles.
+13610	sTransmute a wallet, an iron rod, and an ID card.
+13611	sTransmute 2 sheets of glass, a heart and a tie.
+13612	sShould you lose your heart, you can transmute a poppy and a pool of blood to awaken your heart into a Living Heart.
+13614	sTransmute a set of handcuffs, a stun baton, and a closet in sub-zero temperatures.
+13616	sTransmute a harebell, a book, and a jumpsuit.
+13618	sTransmute 3 rods, lungs, and any belt.
+13619	sTransmute a chemical grenade casing and some moldy food.
+13620	sTransmute a butcher's cleaver and some blood - either a pool or droplets, bloodied rags or bandages, a beaker or vial, or even the cleaver itself stained in blood.
+13621	sTransmute a piece of wood, hide from any animal, and a camera.
+13622	sTransmute 3 ballistic ammo casings (used or unused) of any caliber, including shotgun shells.
+13623	sTransmute a glass shard, a bedsheet, and any outer clothing item (such as armor or a suit jacket).
+13624	sTransmute a pair of eyes, a candle, and a glass shard.
+13625	sTransmute a tank of water and a glass shard.
+13626	sTransmute a sheet of glass and a poppy.
+13627	sTransmute a portable water tank and a table.
+13628	sTransmute a sheet of plasma and a diamond.
+13629	sTransmute a book, any pen, and your pick from any carcass (animal or human), leather
+13630	sTransmute 10 cable pieces, a piece of paper, and a multitool.
+13631	sTransmute a sheet of glass and a pair of eyes.
+13632	sTransmute five bars of silver and a pair of organic eyes.
+13633	sTransmute a GPS and up to three of any object.
+13634	sTransmute a poppy and a sling of at least four gauze.
+13635	sTransmute any mask, four lit candles, a stun baton, and a liver.
+13636	sTransmute a locker and a Codex Cicatrix or Codex Morbus.
+13637	sTransmute the Codex Cicatrix and a body into a Codex Morbus.
+13638	sTransmute a pair of shoes and two sheets of titanium or silver.
+13639	sTransmute a knife, a shard of glass, and a piece of paper.
+13640	sTransmute a pool of vomit and a shard.
+13641	sTransmute a canvas and an additional item to create a painting. <br>&bull; A pair of eyes for The Sister and He Who Wept <br>&bull; A severed limb for The Feast of Desire <br>&bull; Any plant produce for Great Chaparral Over Rolling Hills <br>&bull; Any pair of gloves for Lady of the Gate <br>&bull; A piece of trash for Master of the Rusted Mountain
+13642	sTransmute a scalpel, a shard of glass, a piece of paper, and a living heathen.
 #transparent_protection
 21972	f16
 22009	f80
@@ -127861,6 +128574,6 @@ public static partial class TypeOrder
 29842	shead
 #zone_on_open
 34204	n
-!0,1,2,3,4,5,6,7,12,14,17,20,21,23,32,35,39,42,45,47,49,55,56,63,66,68,70,71,80,82,84,101,108,110,125,127,145,146,147,569,570,572,1061,1511,1514,1516,1556,1567,1805,1807,1808,1832,1835,1840,1841,1842,1843,1844,1845,1850,1851,1852,1853,1854,1855,1856,1858,1859,1860,1864,1865,1866,1874,1880,1889,1904,1905,1906,1942,1943,1944,1945,1946,1947,1948,1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2016,2066,2067,2068,2069,2070,2071,2072,2076,2079,2083,2095,2098,2110,2119,2120,2121,2122,2123,2124,2148,2149,2150,2152,2157,2159,2161,2162,2171,2172,2173,2174,2177,2179,2180,2181,2182,2187,2188,2196,2198,2199,2216,2217,2222,2226,2286,2304,2305,2316,2317,2318,2322,2717,2840,2842,2843,2845,2929,2981,2982,2983,3375,3377,3379,3792,3796,3802,3844,3859,3994,3995,4015,4027,4098,4139,4169,4170,4171,4172,4175,4177,4178,4179,4180,4181,4214,4215,4243,4244,4245,4253,4257,4373,4416,4953,4963,4986,5030,5219,5220,5221,5222,5223,5225,5233,5234,5237,5240,5248,5254,5259,5260,5261,5266,5414,5906,5907,5908,5941,5944,5946,5971,6074,6097,6108,6133,6174,6215,6295,6300,6306,6421,6585,8158,8192,8223,8243,8325,8341,8395,8406,8418,8424,8428,8429,8436,8517,8518,8519,8520,8521,8522,8523,8524,8525,8526,8528,8529,8530,8531,8532,8535,8536,8537,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8549,8550,8551,8552,8553,8554,8555,8556,8557,8558,8559,8560,8561,8562,8563,8564,8565,8566,8567,8568,8633,8692,8693,8694,8695,8973,9009,9141,9178,9182,9183,9186,9187,9301,9390,9408,9430,9432,9849,10214,10340,10345,10369,10370,10410,10466,10469,10478,11142,11153,11472,11478,11504,12011,12030,12100,12101,12118,12427,12430,12435,12437,12441,12442,12445,12508,12526,12527,12528,12535,12571,13527,13687,13692,13911,14063,14065,14066,14067,14068,14069,14070,14071,14072,14073,14074,14075,14076,14077,14078,14079,14080,14081,14082,14083,14084,14085,14086,14087,14088,14189,14453,15093,15290,15299,15317,15396,15397,15427,15428,15451,15515,15703,15778,17416,17420,17422,17423,17435,17436,17437,17438,17439,17440,17441,17442,17443,17444,17446,17453,17472,17477,17490,17510,17514,17515,17531,17664,17665,17666,17667,17668,17669,17670,17671,17672,17673,17674,17675,17676,17677,17678,17679,17680,17681,17682,17683,17684,17685,17686,17687,17688,17689,17690,17691,17692,17693,17694,17695,17696,17697,17698,17699,17700,17701,17702,17703,17704,17705,17706,17707,17708,17709,17710,17711,17712,17713,17714,17715,17716,17717,17718,17719,17720,17721,17722,17723,17724,17725,17726,17727,17728,17729,17730,17731,17732,17761,17768,17813,19091,19099,19111,19115,19116,19117,19118,19119,19120,19121,19122,19123,19124,19210,19273,19291,19319,19383,19384,19385,19911,19912,19914,19916,19930,19931,20301,20346,20364,20365,20367,20467,20468,20469,20470,20471,20472,20473,20474,20475,20476,20477,20491,20492,20493,20494,20502,20508,20683,20684,20685,20686,20687,20689,20691,20694,20792,20811,20818,20819,20820,20821,20851,20893,20904,20905,20906,20907,20909,20947,20978,20988,20991,21007,21013,21199,21288,21353,21588,21597,21598,21599,22264,22835,22860,23051,23052,23053,23054,23055,23056,23057,23058,23059,23060,23061,23062,23063,23064,23065,23066,23067,23068,23069,23070,23071,23072,23073,23074,23075,23076,23077,23078,23079,23080,23081,23082,23083,23084,23085,23086,23087,23088,23089,23090,23422,23596,23959,24018,24120,24342,24426,25678,26464,26581,26625,26711,26712,26739,26740,26767,26794,26818,26819,26848,27032,27794,28107,28123,28246,28866,29520,29521,29532,29551,29581,29600,29653,29670,29672,29693,29729,29737,30183,30396,30757,30854,30857,30893,31230,31242,31247,31273,32115,32161,32455,32462,32521,32557,32563,32604,32690,32726,32739,32962,33065,33515,33767,33793,33802,33813,33961,33967,34219,34282,34347,34358,34487,34575,34579,34659,34685,34870,36192,36193,36326,36340,36499,36539,36593,36625,36636,36650,36757,36787,36801,36813,36832,38099,38231,38238,38913,38962,38963,39065,39275,39784,40119,40140,41860,42599,42616,42675,43280,43380,43514,43917,43957,43976,44050,44051,44108,44109,44220,44738,44739,44751,44752,44753,44754,44755,44756,44757,44758,44759,44760,44761,44762,44763,44764,44765,44766,44767,44768,44769,44770,44771,44772,44773,44774,44775,44919,44920,45421,45424,45595,45969,45970,45972,45973,45974,45976,45979,46039,46041,46042,46043,46044,46045,46046,46047,46048,46049,46050
+!0,1,2,3,4,5,6,7,12,14,17,20,21,23,32,35,39,42,45,47,49,55,56,63,66,68,70,71,80,82,84,101,108,110,125,127,145,146,147,569,570,572,1061,1511,1514,1516,1556,1567,1805,1807,1808,1832,1835,1840,1841,1842,1843,1844,1845,1850,1851,1852,1853,1854,1855,1856,1858,1859,1860,1864,1865,1866,1874,1880,1889,1904,1905,1906,1942,1943,1944,1945,1946,1947,1948,1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2016,2066,2067,2068,2069,2070,2071,2072,2076,2079,2083,2095,2098,2110,2119,2120,2121,2122,2123,2124,2148,2149,2150,2152,2157,2159,2161,2162,2171,2172,2173,2174,2177,2179,2180,2181,2182,2187,2188,2196,2198,2199,2216,2217,2222,2226,2286,2304,2305,2316,2317,2318,2322,2717,2840,2842,2843,2845,2929,2981,2982,2983,3375,3377,3379,3792,3796,3802,3844,3859,3994,3995,4015,4027,4098,4139,4169,4170,4171,4172,4175,4177,4178,4179,4180,4181,4214,4215,4243,4244,4245,4253,4257,4373,4416,4953,4963,4986,5030,5219,5220,5221,5222,5223,5225,5233,5234,5237,5240,5248,5254,5259,5260,5261,5266,5414,5906,5907,5908,5941,5944,5946,5971,6074,6097,6108,6133,6174,6215,6295,6300,6306,6421,6493,6585,8158,8192,8223,8243,8325,8341,8395,8406,8418,8424,8428,8429,8436,8517,8518,8519,8520,8521,8522,8523,8524,8525,8526,8528,8529,8530,8531,8532,8535,8536,8537,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8549,8550,8551,8552,8553,8554,8555,8556,8557,8558,8559,8560,8561,8562,8563,8564,8565,8566,8567,8568,8633,8692,8693,8694,8695,8973,9009,9141,9178,9182,9183,9186,9187,9301,9390,9408,9430,9432,9849,10214,10340,10345,10369,10370,10410,10466,10469,10478,11142,11153,11472,11478,11504,12011,12030,12100,12101,12118,12427,12430,12435,12437,12441,12442,12445,12508,12526,12527,12528,12535,12571,13527,13687,13692,13911,14063,14065,14066,14067,14068,14069,14070,14071,14072,14073,14074,14075,14076,14077,14078,14079,14080,14081,14082,14083,14084,14085,14086,14087,14088,14189,14453,15093,15290,15299,15317,15396,15397,15427,15428,15451,15515,15703,15778,17416,17420,17422,17423,17435,17436,17437,17438,17439,17440,17441,17442,17443,17444,17446,17453,17472,17477,17490,17510,17514,17515,17531,17664,17665,17666,17667,17668,17669,17670,17671,17672,17673,17674,17675,17676,17677,17678,17679,17680,17681,17682,17683,17684,17685,17686,17687,17688,17689,17690,17691,17692,17693,17694,17695,17696,17697,17698,17699,17700,17701,17702,17703,17704,17705,17706,17707,17708,17709,17710,17711,17712,17713,17714,17715,17716,17717,17718,17719,17720,17721,17722,17723,17724,17725,17726,17727,17728,17729,17730,17731,17732,17761,17768,17813,19091,19099,19111,19115,19116,19117,19118,19119,19120,19121,19122,19123,19124,19210,19273,19291,19319,19383,19384,19385,19911,19912,19914,19916,19930,19931,20301,20346,20364,20365,20367,20467,20468,20469,20470,20471,20472,20473,20474,20475,20476,20477,20491,20492,20493,20494,20502,20508,20683,20684,20685,20686,20687,20689,20691,20694,20792,20811,20818,20819,20820,20821,20851,20893,20904,20905,20906,20907,20909,20947,20978,20988,20991,21007,21013,21199,21288,21353,21588,21597,21598,21599,22264,22835,22860,23051,23052,23053,23054,23055,23056,23057,23058,23059,23060,23061,23062,23063,23064,23065,23066,23067,23068,23069,23070,23071,23072,23073,23074,23075,23076,23077,23078,23079,23080,23081,23082,23083,23084,23085,23086,23087,23088,23089,23090,23422,23596,23959,24018,24120,24342,24426,25678,26464,26581,26625,26711,26712,26739,26740,26767,26794,26818,26819,26848,27032,27794,28107,28123,28246,28866,29520,29521,29532,29551,29581,29600,29653,29670,29672,29693,29729,29737,30183,30396,30757,30854,30857,30893,31230,31242,31247,31273,32115,32161,32455,32462,32521,32557,32563,32604,32690,32726,32739,32962,33065,33515,33767,33793,33802,33813,33961,33967,34219,34282,34347,34358,34487,34575,34579,34659,34685,34870,36192,36193,36326,36340,36499,36539,36593,36625,36636,36650,36757,36787,36801,36813,36832,38099,38231,38238,38913,38962,38963,39065,39275,39784,40119,40140,41860,42599,42616,42675,43280,43380,43514,43917,43957,43976,44050,44051,44108,44109,44220,44738,44739,44751,44752,44753,44754,44755,44756,44757,44758,44759,44760,44761,44762,44763,44764,44765,44766,44767,44768,44769,44770,44771,44772,44773,44774,44775,44919,44920,45421,45424,45595,45969,45970,45972,45973,45974,45976,45979,46039,46041,46042,46043,46044,46045,46046,46047,46048,46049,46050
 """;
 }

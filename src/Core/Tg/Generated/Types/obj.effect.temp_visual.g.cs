@@ -2558,9 +2558,9 @@ public partial class obj_effect_temp_visual_cosmic_gem : obj_effect_temp_visual
     }
 }
 
-// tg: code/modules/antagonists/heretic/transmutation_rune.dm:280
-[DmPath("/obj/effect/temp_visual/drawing_heretic_rune"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_drawing_heretic_rune : obj_effect_temp_visual
+// tg: code/modules/antagonists/heretic/transmutation_rune.dm:280 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/drawing_heretic_rune")]
+public partial class obj_effect_temp_visual_drawing_heretic_rune
 {
     public string animation_state = "transmutation_rune_draw"; // tg: code/modules/antagonists/heretic/transmutation_rune.dm:290
 
@@ -2580,7 +2580,7 @@ public partial class obj_effect_temp_visual_drawing_heretic_rune : obj_effect_te
 }
 
 // tg: code/modules/antagonists/heretic/transmutation_rune.dm:301
-[DmPath("/obj/effect/temp_visual/drawing_heretic_rune/fast"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/drawing_heretic_rune/fast"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_drawing_heretic_rune_fast : obj_effect_temp_visual_drawing_heretic_rune
 {
     // tg: code/modules/antagonists/heretic/transmutation_rune.dm:301
@@ -2592,7 +2592,7 @@ public partial class obj_effect_temp_visual_drawing_heretic_rune_fast : obj_effe
 }
 
 // tg: code/modules/antagonists/heretic/transmutation_rune.dm:305
-[DmPath("/obj/effect/temp_visual/drawing_heretic_rune/fail"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/drawing_heretic_rune/fail"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_drawing_heretic_rune_fail : obj_effect_temp_visual_drawing_heretic_rune
 {
     // tg: code/modules/antagonists/heretic/transmutation_rune.dm:305

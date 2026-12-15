@@ -29883,9 +29883,9 @@ public partial class datum_changeling_profile
     }
 }
 
-// tg: code/modules/antagonists/heretic/influences.dm:18
-[DmPath("/datum/reality_smash_tracker"), DmGeneratedOnly, DmInert]
-public partial class datum_reality_smash_tracker : datum
+// tg: code/modules/antagonists/heretic/influences.dm:18 (the var block of a hand-written class)
+[DmPath("/datum/reality_smash_tracker")]
+public partial class datum_reality_smash_tracker
 {
     public float num_drained = 0; // tg: code/modules/antagonists/heretic/influences.dm:18
     public DmList smashes; // tg: code/modules/antagonists/heretic/influences.dm:20
@@ -29900,9 +29900,9 @@ public partial class datum_reality_smash_tracker : datum
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:15
-[DmPath("/datum/heretic_knowledge_tree_column"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_tree_column : datum
+// tg: code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:15 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge_tree_column")]
+public partial class datum_heretic_knowledge_tree_column
 {
     public string route = "Start Path"; // tg: code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:17
     public string icon_state = "dark_blade"; // tg: code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:18
@@ -29946,7 +29946,7 @@ public partial class datum_heretic_knowledge_tree_column : datum
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/ash"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/ash"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_ash : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:2
@@ -29982,7 +29982,7 @@ public partial class datum_heretic_knowledge_tree_column_ash : datum_heretic_kno
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/blade"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/blade"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_blade : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:2
@@ -30018,7 +30018,7 @@ public partial class datum_heretic_knowledge_tree_column_blade : datum_heretic_k
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/cosmic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/cosmic"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_cosmic : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:2
@@ -30054,7 +30054,7 @@ public partial class datum_heretic_knowledge_tree_column_cosmic : datum_heretic_
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/flesh"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/flesh"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_flesh : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:2
@@ -30090,7 +30090,7 @@ public partial class datum_heretic_knowledge_tree_column_flesh : datum_heretic_k
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/lock"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/lock"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_lock : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:2
@@ -30127,7 +30127,7 @@ public partial class datum_heretic_knowledge_tree_column_lock : datum_heretic_kn
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/moon"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/moon"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_moon : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:2
@@ -30163,7 +30163,7 @@ public partial class datum_heretic_knowledge_tree_column_moon : datum_heretic_kn
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/rust"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/rust"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_rust : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:2
@@ -30199,7 +30199,7 @@ public partial class datum_heretic_knowledge_tree_column_rust : datum_heretic_kn
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/void"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/void"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_void : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:2
@@ -30242,8 +30242,8 @@ public partial class datum_dream
     public float sleep_until_finished = 0; // tg: code/modules/flufftext/dreaming.dm:93
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/dreams.dm:52
-[DmPath("/datum/dream/heretic"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/heretic/status_effects/dreams.dm:52 (the var block of a hand-written class)
+[DmPath("/datum/dream/heretic")]
 public partial class datum_dream_heretic : datum_dream
 {
     public atom dream_center; // tg: code/modules/antagonists/heretic/status_effects/dreams.dm:54

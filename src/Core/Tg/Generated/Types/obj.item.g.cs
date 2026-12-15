@@ -30981,9 +30981,9 @@ public partial class obj_item_ether : obj_item
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/forbidden_book.dm:3
-[DmPath("/obj/item/codex_cicatrix"), DmGeneratedOnly, DmInert]
-public partial class obj_item_codex_cicatrix : obj_item
+// tg: code/modules/antagonists/heretic/items/forbidden_book.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/codex_cicatrix")]
+public partial class obj_item_codex_cicatrix
 {
     public float book_open = 0; // tg: code/modules/antagonists/heretic/items/forbidden_book.dm:12
     public float drain_speed = 75; // tg: code/modules/antagonists/heretic/items/forbidden_book.dm:14

@@ -775,9 +775,9 @@ public partial class datum_objective_accept_no_substitutes
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_antag.dm:1101
-[DmPath("/datum/objective/pick_path"), DmGeneratedOnly]
-public partial class datum_objective_pick_path : datum_objective
+// tg: code/modules/antagonists/heretic/heretic_antag.dm:1101 (the var block of a hand-written class)
+[DmPath("/datum/objective/pick_path")]
+public partial class datum_objective_pick_path
 {
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1101
     public datum_objective_pick_path()
@@ -787,9 +787,9 @@ public partial class datum_objective_pick_path : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_antag.dm:1106
-[DmPath("/datum/objective/minor_sacrifice"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_minor_sacrifice : datum_objective
+// tg: code/modules/antagonists/heretic/heretic_antag.dm:1106 (the var block of a hand-written class)
+[DmPath("/datum/objective/minor_sacrifice")]
+public partial class datum_objective_minor_sacrifice
 {
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1106
     public datum_objective_minor_sacrifice()
@@ -798,9 +798,9 @@ public partial class datum_objective_minor_sacrifice : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_antag.dm:1125
-[DmPath("/datum/objective/major_sacrifice"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_major_sacrifice : datum_objective
+// tg: code/modules/antagonists/heretic/heretic_antag.dm:1125 (the var block of a hand-written class)
+[DmPath("/datum/objective/major_sacrifice")]
+public partial class datum_objective_major_sacrifice
 {
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1125
     public datum_objective_major_sacrifice()
@@ -811,9 +811,9 @@ public partial class datum_objective_major_sacrifice : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_antag.dm:1137
-[DmPath("/datum/objective/heretic_research"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_heretic_research : datum_objective
+// tg: code/modules/antagonists/heretic/heretic_antag.dm:1137 (the var block of a hand-written class)
+[DmPath("/datum/objective/heretic_research")]
+public partial class datum_objective_heretic_research
 {
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1137
     public datum_objective_heretic_research()
@@ -823,9 +823,9 @@ public partial class datum_objective_heretic_research : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_antag.dm:1166
-[DmPath("/datum/objective/heretic_summon"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_heretic_summon : datum_objective
+// tg: code/modules/antagonists/heretic/heretic_antag.dm:1166 (the var block of a hand-written class)
+[DmPath("/datum/objective/heretic_summon")]
+public partial class datum_objective_heretic_summon
 {
     public float num_summoned = 0; // tg: code/modules/antagonists/heretic/heretic_antag.dm:1170
 

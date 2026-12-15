@@ -554,8 +554,8 @@ public partial class datum_status_effect_grouped_nearsighted
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/dreams.dm:2
-[DmPath("/datum/status_effect/grouped/heretic_dreams"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/heretic/status_effects/dreams.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/grouped/heretic_dreams")]
 public partial class datum_status_effect_grouped_heretic_dreams : datum_status_effect_grouped
 {
     public float dreaming_cooldown = 0; // tg: code/modules/antagonists/heretic/status_effects/dreams.dm:7
@@ -4604,8 +4604,8 @@ public partial class datum_status_effect_heretic_passive_void : datum_status_eff
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:2
-[DmPath("/datum/status_effect/eldritch"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch")]
 public partial class datum_status_effect_eldritch : datum_status_effect
 {
     public mutable_appearance marked_underlay; // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:8

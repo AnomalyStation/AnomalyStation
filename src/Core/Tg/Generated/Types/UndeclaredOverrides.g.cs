@@ -143,8 +143,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_blood_beam), "interact_with_atom"), // /obj/item/blood_beam (tg: code/modules/antagonists/cult/cult_items.dm:983)
         (typeof(obj_item_blood_beam), "ranged_interact_with_atom"), // /obj/item/blood_beam (tg: code/modules/antagonists/cult/cult_items.dm:986)
         (typeof(obj_item_ether), "attack_self"), // /obj/item/ether (tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:74)
-        (typeof(obj_item_codex_cicatrix), "attack_self"), // /obj/item/codex_cicatrix (tg: code/modules/antagonists/heretic/items/forbidden_book.dm:39)
-        (typeof(obj_item_codex_cicatrix), "interact_with_atom"), // /obj/item/codex_cicatrix (tg: code/modules/antagonists/heretic/items/forbidden_book.dm:59)
         (typeof(obj_item_codex_cicatrix_morbus), "atom_destruction"), // /obj/item/codex_cicatrix/morbus (tg: code/modules/antagonists/heretic/items/forbidden_book.dm:144)
         (typeof(obj_item_codex_cicatrix_morbus), "interact_with_atom_secondary"), // /obj/item/codex_cicatrix/morbus (tg: code/modules/antagonists/heretic/items/forbidden_book.dm:109)
         (typeof(obj_item_heretic_labyrinth_handbook), "interact_with_atom"), // /obj/item/heretic_labyrinth_handbook (tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:55)
