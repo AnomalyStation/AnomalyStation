@@ -6375,21 +6375,21 @@ proc	/datum/action/cooldown/mob_cooldown/lay_web/genetic	plant_web	code/modules/
 type	/datum/action/cooldown/mob_cooldown/lay_web/sealer	/datum/action/cooldown/mob_cooldown/lay_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:84	live	datum_action_cooldown_mob_cooldown_lay_web_sealer	1	0
 proc	/datum/action/cooldown/mob_cooldown/lay_web/sealer	plant_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:86	target_turf,existing_web	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/lay_web/sealer	obstructed_by_other_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:93		yes	full	proc
-type	/datum/action/cooldown/mob_cooldown/lay_web/solid_web	/datum/action/cooldown/mob_cooldown/lay_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:97	inert	datum_action_cooldown_mob_cooldown_lay_web_solid_web	0	0
-proc	/datum/action/cooldown/mob_cooldown/lay_web/solid_web	obstructed_by_other_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:103		no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/lay_web/solid_web	plant_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:106	target_turf,existing_web	no	-	proc
-type	/datum/action/cooldown/mob_cooldown/lay_web/web_passage	/datum/action/cooldown/mob_cooldown/lay_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:110	inert	datum_action_cooldown_mob_cooldown_lay_web_web_passage	0	0
-proc	/datum/action/cooldown/mob_cooldown/lay_web/web_passage	obstructed_by_other_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:116		no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/lay_web/web_passage	plant_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:119	target_turf,existing_web	no	-	proc
+type	/datum/action/cooldown/mob_cooldown/lay_web/solid_web	/datum/action/cooldown/mob_cooldown/lay_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:97	live	datum_action_cooldown_mob_cooldown_lay_web_solid_web	1	0
+proc	/datum/action/cooldown/mob_cooldown/lay_web/solid_web	obstructed_by_other_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:103		yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/lay_web/solid_web	plant_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:106	target_turf,existing_web	yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/lay_web/web_passage	/datum/action/cooldown/mob_cooldown/lay_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:110	live	datum_action_cooldown_mob_cooldown_lay_web_web_passage	1	0
+proc	/datum/action/cooldown/mob_cooldown/lay_web/web_passage	obstructed_by_other_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:116		yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/lay_web/web_passage	plant_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:119	target_turf,existing_web	yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/lay_web/sticky_web	/datum/action/cooldown/mob_cooldown/lay_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:123	live	datum_action_cooldown_mob_cooldown_lay_web_sticky_web	1	0
 proc	/datum/action/cooldown/mob_cooldown/lay_web/sticky_web	obstructed_by_other_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:129		yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/lay_web/sticky_web	plant_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:132	target_turf,existing_web	yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/lay_web/web_spikes	/datum/action/cooldown/mob_cooldown/lay_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:136	live	datum_action_cooldown_mob_cooldown_lay_web_web_spikes	1	0
 proc	/datum/action/cooldown/mob_cooldown/lay_web/web_spikes	obstructed_by_other_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:142		yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/lay_web/web_spikes	plant_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:145	target_turf,existing_web	yes	full	proc
-type	/datum/action/cooldown/mob_cooldown/lay_web/web_reflector	/datum/action/cooldown/mob_cooldown/lay_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:177	inert	datum_action_cooldown_mob_cooldown_lay_web_web_reflector	0	0
-proc	/datum/action/cooldown/mob_cooldown/lay_web/web_reflector	obstructed_by_other_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:183		no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/lay_web/web_reflector	plant_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:186	target_turf,existing_web	no	-	proc
+type	/datum/action/cooldown/mob_cooldown/lay_web/web_reflector	/datum/action/cooldown/mob_cooldown/lay_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:177	live	datum_action_cooldown_mob_cooldown_lay_web_web_reflector	1	0
+proc	/datum/action/cooldown/mob_cooldown/lay_web/web_reflector	obstructed_by_other_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:183		yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/lay_web/web_reflector	plant_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:186	target_turf,existing_web	yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/chasing_spikes	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:3	live	datum_action_cooldown_mob_cooldown_chasing_spikes	1	0
 proc	/datum/action/cooldown/mob_cooldown/chasing_spikes	Activate	code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:13	target	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/chasing_spikes	on_chaser_destroyed	code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:21	chaser	yes	full	proc root
@@ -6418,38 +6418,38 @@ proc	/datum/action/cooldown/mob_cooldown/wing_buffet	Activate	code/modules/mob/l
 proc	/datum/action/cooldown/mob_cooldown/wing_buffet	begin_sequence	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:61		yes	full	proc root
 proc	/datum/action/cooldown/mob_cooldown/wing_buffet	ground_pound	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:68		yes	full	proc root
 proc	/datum/action/cooldown/mob_cooldown/wing_buffet	complete_ability	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:90		yes	full	proc root
-type	/datum/action/cooldown/mob_cooldown/set_spider_directive	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:6	inert	datum_action_cooldown_mob_cooldown_set_spider_directive	0	0
-proc	/datum/action/cooldown/mob_cooldown/set_spider_directive	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:20	target	no	-	proc
-type	/datum/action/cooldown/mob_cooldown/command_spiders	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:34	inert	datum_action_cooldown_mob_cooldown_command_spiders	0	0
-proc	/datum/action/cooldown/mob_cooldown/command_spiders	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:46	trigger_flags	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/command_spiders	spider_command	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:61	user,message	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/command_spiders	format_message	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:73	user,message	no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/command_spiders/communication_spiders	/datum/action/cooldown/mob_cooldown/command_spiders	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:80	inert	datum_action_cooldown_mob_cooldown_command_spiders_communication_spiders	0	0
-proc	/datum/action/cooldown/mob_cooldown/command_spiders/communication_spiders	format_message	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:85	user,message	no	-	proc
-type	/datum/action/cooldown/mob_cooldown/command_spiders/warning_spiders	/datum/action/cooldown/mob_cooldown/command_spiders	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:92	inert	datum_action_cooldown_mob_cooldown_command_spiders_warning_spiders	0	0
-proc	/datum/action/cooldown/mob_cooldown/command_spiders/warning_spiders	format_message	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:97	user,message	no	-	proc
-type	/datum/action/cooldown/mob_cooldown/lay_eggs	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:2	inert	datum_action_cooldown_mob_cooldown_lay_eggs	0	0
-proc	/datum/action/cooldown/mob_cooldown/lay_eggs	Grant	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:17	grant_to	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/lay_eggs	Remove	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:23	removed_from	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/lay_eggs	IsAvailable	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:27	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/lay_eggs	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:42	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/lay_eggs	lay_egg	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:56		no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/lay_eggs/abnormal	/datum/action/cooldown/mob_cooldown/lay_eggs	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:64	inert	datum_action_cooldown_mob_cooldown_lay_eggs_abnormal	0	0
-type	/datum/action/cooldown/mob_cooldown/lay_eggs/enriched	/datum/action/cooldown/mob_cooldown/lay_eggs	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:71	inert	datum_action_cooldown_mob_cooldown_lay_eggs_enriched	0	0
-proc	/datum/action/cooldown/mob_cooldown/lay_eggs/enriched	IsAvailable	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:79	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/lay_eggs/enriched	lay_egg	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:89		no	-	proc
-type	/datum/action/cooldown/mob_cooldown/web_effigy	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:150	inert	datum_action_cooldown_mob_cooldown_web_effigy	0	0
-proc	/datum/action/cooldown/mob_cooldown/web_effigy	IsAvailable	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:162	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/web_effigy	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:172		no	-	proc
-type	/datum/action/cooldown/mob_cooldown/wrap	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:2	inert	datum_action_cooldown_mob_cooldown_wrap	0	0
-proc	/datum/action/cooldown/mob_cooldown/wrap	Grant	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:17	grant_to	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/wrap	Remove	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:23	removed_from	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/wrap	IsAvailable	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:27	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/wrap	set_click_ability	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:37	on_who	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/wrap	unset_click_ability	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:46	on_who,refund_cooldown	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/wrap	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:56	to_wrap	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/wrap	cocoon	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:82	to_wrap	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/wrap	wrap_target	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:94	to_wrap	no	-	proc root
+type	/datum/action/cooldown/mob_cooldown/set_spider_directive	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:6	live	datum_action_cooldown_mob_cooldown_set_spider_directive	1	0
+proc	/datum/action/cooldown/mob_cooldown/set_spider_directive	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:20	target	yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/command_spiders	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:34	live	datum_action_cooldown_mob_cooldown_command_spiders	1	0
+proc	/datum/action/cooldown/mob_cooldown/command_spiders	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:46	trigger_flags	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/command_spiders	spider_command	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:61	user,message	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/command_spiders	format_message	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:73	user,message	yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/command_spiders/communication_spiders	/datum/action/cooldown/mob_cooldown/command_spiders	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:80	live	datum_action_cooldown_mob_cooldown_command_spiders_communication_spiders	1	0
+proc	/datum/action/cooldown/mob_cooldown/command_spiders/communication_spiders	format_message	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:85	user,message	yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/command_spiders/warning_spiders	/datum/action/cooldown/mob_cooldown/command_spiders	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:92	live	datum_action_cooldown_mob_cooldown_command_spiders_warning_spiders	1	0
+proc	/datum/action/cooldown/mob_cooldown/command_spiders/warning_spiders	format_message	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:97	user,message	yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/lay_eggs	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:2	live	datum_action_cooldown_mob_cooldown_lay_eggs	1	0
+proc	/datum/action/cooldown/mob_cooldown/lay_eggs	Grant	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:17	grant_to	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/lay_eggs	Remove	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:23	removed_from	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/lay_eggs	IsAvailable	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:27	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/lay_eggs	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:42	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/lay_eggs	lay_egg	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:56		yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/lay_eggs/abnormal	/datum/action/cooldown/mob_cooldown/lay_eggs	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:64	live	datum_action_cooldown_mob_cooldown_lay_eggs_abnormal	0	0
+type	/datum/action/cooldown/mob_cooldown/lay_eggs/enriched	/datum/action/cooldown/mob_cooldown/lay_eggs	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:71	live	datum_action_cooldown_mob_cooldown_lay_eggs_enriched	1	0
+proc	/datum/action/cooldown/mob_cooldown/lay_eggs/enriched	IsAvailable	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:79	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/lay_eggs/enriched	lay_egg	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:89		yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/web_effigy	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:150	live	datum_action_cooldown_mob_cooldown_web_effigy	1	0
+proc	/datum/action/cooldown/mob_cooldown/web_effigy	IsAvailable	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:162	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/web_effigy	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:172		yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/wrap	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:2	live	datum_action_cooldown_mob_cooldown_wrap	1	0
+proc	/datum/action/cooldown/mob_cooldown/wrap	Grant	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:17	grant_to	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/wrap	Remove	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:23	removed_from	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/wrap	IsAvailable	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:27	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/wrap	set_click_ability	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:37	on_who	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/wrap	unset_click_ability	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:46	on_who,refund_cooldown	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/wrap	Activate	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:56	to_wrap	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/wrap	cocoon	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:82	to_wrap	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/wrap	wrap_target	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:94	to_wrap	yes	full	proc root
 type	/datum/action/cooldown/mob_cooldown/turtle_tree	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/turtle/turtle_ability.dm:5	live	datum_action_cooldown_mob_cooldown_turtle_tree	1	0
 proc	/datum/action/cooldown/mob_cooldown/turtle_tree	Activate	code/modules/mob/living/basic/turtle/turtle_ability.dm:22	target	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/turtle_tree	warp_extinguish	code/modules/mob/living/basic/turtle/turtle_ability.dm:35		yes	full	proc root
@@ -9547,11 +9547,11 @@ proc	/datum/dynamic_ruleset/latejoin/revolution	reveal_head	code/controllers/sub
 type	/datum/dynamic_ruleset/midround	/datum/dynamic_ruleset	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:2	live	datum_dynamic_ruleset_midround	1	0
 proc	/datum/dynamic_ruleset/midround	collect_candidates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:14		yes	full	proc root
 proc	/datum/dynamic_ruleset/midround	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:20		yes	full	proc root
-type	/datum/dynamic_ruleset/midround/spiders	/datum/dynamic_ruleset/midround	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:24	inert	datum_dynamic_ruleset_midround_spiders	0	0
-proc	/datum/dynamic_ruleset/midround/spiders	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:40		no	-	proc
-proc	/datum/dynamic_ruleset/midround/spiders	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:43		no	-	proc
-proc	/datum/dynamic_ruleset/midround/spiders	announce_spiders	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:55		no	-	proc root
-proc	/datum/dynamic_ruleset/midround/spiders	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:58		no	-	proc
+type	/datum/dynamic_ruleset/midround/spiders	/datum/dynamic_ruleset/midround	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:24	live	datum_dynamic_ruleset_midround_spiders	1	0
+proc	/datum/dynamic_ruleset/midround/spiders	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:40		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/spiders	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:43		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/spiders	announce_spiders	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:55		yes	full	proc root
+proc	/datum/dynamic_ruleset/midround/spiders	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:58		yes	full	proc
 type	/datum/dynamic_ruleset/midround/pirates	/datum/dynamic_ruleset/midround	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:62	inert	datum_dynamic_ruleset_midround_pirates	0	0
 proc	/datum/dynamic_ruleset/midround/pirates	New	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:74	dynamic_config	no	-	proc
 proc	/datum/dynamic_ruleset/midround/pirates	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:78		no	-	proc
@@ -29135,14 +29135,14 @@ proc	/datum/antagonist/ninja	greet	code/modules/antagonists/space_ninja/space_ni
 proc	/datum/antagonist/ninja	on_gain	code/modules/antagonists/space_ninja/space_ninja.dm:111		no	-	proc
 proc	/datum/antagonist/ninja	admin_add	code/modules/antagonists/space_ninja/space_ninja.dm:121	new_owner,admin	no	-	proc
 proc	/datum/antagonist/ninja	on_respawn	code/modules/antagonists/space_ninja/space_ninja.dm:127	new_character	no	-	proc
-type	/datum/antagonist/spider	/datum/antagonist	code/modules/antagonists/spiders/spiders.dm:2	inert	datum_antagonist_spider	0	0
-proc	/datum/antagonist/spider	New	code/modules/antagonists/spiders/spiders.dm:11	directive	no	-	proc
-proc	/datum/antagonist/spider	on_gain	code/modules/antagonists/spiders/spiders.dm:15		no	-	proc
-proc	/datum/antagonist/spider	greet	code/modules/antagonists/spiders/spiders.dm:19		no	-	proc
-proc	/datum/antagonist/spider	forge_objectives	code/modules/antagonists/spiders/spiders.dm:34		no	-	proc
-type	/datum/antagonist/spider/flesh	/datum/antagonist/spider	code/modules/antagonists/spiders/spiders.dm:41	inert	datum_antagonist_spider_flesh	0	0
-proc	/datum/antagonist/spider/flesh	forge_objectives	code/modules/antagonists/spiders/spiders.dm:43		no	-	proc
-proc	/datum/antagonist/spider/flesh	greet	code/modules/antagonists/spiders/spiders.dm:53		no	-	proc
+type	/datum/antagonist/spider	/datum/antagonist	code/modules/antagonists/spiders/spiders.dm:2	live	datum_antagonist_spider	1	0
+proc	/datum/antagonist/spider	New	code/modules/antagonists/spiders/spiders.dm:11	directive	yes	full	proc
+proc	/datum/antagonist/spider	on_gain	code/modules/antagonists/spiders/spiders.dm:15		yes	full	proc
+proc	/datum/antagonist/spider	greet	code/modules/antagonists/spiders/spiders.dm:19		yes	full	proc
+proc	/datum/antagonist/spider	forge_objectives	code/modules/antagonists/spiders/spiders.dm:34		yes	full	proc
+type	/datum/antagonist/spider/flesh	/datum/antagonist/spider	code/modules/antagonists/spiders/spiders.dm:41	live	datum_antagonist_spider_flesh	1	0
+proc	/datum/antagonist/spider/flesh	forge_objectives	code/modules/antagonists/spiders/spiders.dm:43		yes	full	proc
+proc	/datum/antagonist/spider/flesh	greet	code/modules/antagonists/spiders/spiders.dm:53		yes	full	proc
 type	/datum/antagonist/spy	/datum/antagonist	code/modules/antagonists/spy/spy.dm:2	live	datum_antagonist_spy	1	0
 proc	/datum/antagonist/spy	on_gain	code/modules/antagonists/spy/spy.dm:27		yes	full	proc
 proc	/datum/antagonist/spy	ui_static_data	code/modules/antagonists/spy/spy.dm:35	user	yes	full	proc
@@ -31897,9 +31897,9 @@ type	/datum/objective/plant_explosive	/datum/objective	code/modules/antagonists/
 type	/datum/objective/security_scramble	/datum/objective	code/modules/antagonists/space_ninja/space_ninja.dm:50	live	datum_objective_security_scramble	0	0
 type	/datum/objective/terror_message	/datum/objective	code/modules/antagonists/space_ninja/space_ninja.dm:53	live	datum_objective_terror_message	0	0
 type	/datum/objective/research_secrets	/datum/objective	code/modules/antagonists/space_ninja/space_ninja.dm:56	live	datum_objective_research_secrets	0	0
-type	/datum/objective/spider	/datum/objective	code/modules/antagonists/spiders/spiders.dm:24	inert	datum_objective_spider	0	0
-proc	/datum/objective/spider	New	code/modules/antagonists/spiders/spiders.dm:26	directive	no	-	proc
-proc	/datum/objective/spider	check_completion	code/modules/antagonists/spiders/spiders.dm:31		no	-	proc
+type	/datum/objective/spider	/datum/objective	code/modules/antagonists/spiders/spiders.dm:24	live	datum_objective_spider	1	0
+proc	/datum/objective/spider	New	code/modules/antagonists/spiders/spiders.dm:26	directive	yes	full	proc
+proc	/datum/objective/spider	check_completion	code/modules/antagonists/spiders/spiders.dm:31		yes	full	proc
 type	/datum/objective/syndicate_monkey	/datum/objective	code/modules/antagonists/syndicate_monkey/syndicate_monkey.dm:27	live	datum_objective_syndicate_monkey	1	0
 proc	/datum/objective/syndicate_monkey	check_completion	code/modules/antagonists/syndicate_monkey/syndicate_monkey.dm:29		yes	full	proc
 type	/datum/objective/venus_human_trap	/datum/objective	code/modules/antagonists/venus_human_trap/venus_human_trap.dm:18	live	datum_objective_venus_human_trap	1	0
@@ -55476,8 +55476,8 @@ proc	/mob/living/basic/carp/magic/xenobiology	spell_list	code/modules/mob/living
 type	/mob/living/basic/carp/mega	/mob/living/basic/carp	code/modules/mob/living/basic/space_fauna/carp/megacarp.dm:9	live	mob_living_basic_carp_mega	1	0
 proc	/mob/living/basic/carp/mega	Initialize	code/modules/mob/living/basic/space_fauna/carp/megacarp.dm:29	mapload	yes	full	proc
 proc	/mob/living/basic/carp/mega	get_hud_x_offset	code/modules/mob/living/basic/space_fauna/carp/megacarp.dm:37		yes	full	proc
-type	/mob/living/basic/flesh_spider	/mob/living/basic	code/modules/mob/living/basic/space_fauna/changeling/flesh_spider.dm:7	inert	mob_living_basic_flesh_spider	0	0
-proc	/mob/living/basic/flesh_spider	Initialize	code/modules/mob/living/basic/space_fauna/changeling/flesh_spider.dm:48	mapload	no	-	proc
+type	/mob/living/basic/flesh_spider	/mob/living/basic	code/modules/mob/living/basic/space_fauna/changeling/flesh_spider.dm:7	live	mob_living_basic_flesh_spider	1	0
+proc	/mob/living/basic/flesh_spider	Initialize	code/modules/mob/living/basic/space_fauna/changeling/flesh_spider.dm:48	mapload	yes	full	proc
 type	/mob/living/basic/headslug	/mob/living/basic	code/modules/mob/living/basic/space_fauna/changeling/headslug.dm:7	live	mob_living_basic_headslug	1	0
 proc	/mob/living/basic/headslug	Initialize	code/modules/mob/living/basic/space_fauna/changeling/headslug.dm:36	mapload	yes	full	proc
 proc	/mob/living/basic/headslug	Destroy	code/modules/mob/living/basic/space_fauna/changeling/headslug.dm:41		yes	full	proc
@@ -55642,88 +55642,88 @@ proc	/mob/living/basic/spider	Destroy	code/modules/mob/living/basic/space_fauna/
 proc	/mob/living/basic/spider	tamed	code/modules/mob/living/basic/space_fauna/spider/spider.dm:121	tamer,food,feedback	yes	full	proc
 proc	/mob/living/basic/spider	mob_negates_gravity	code/modules/mob/living/basic/space_fauna/spider/spider.dm:127		yes	full	proc
 proc	/mob/living/basic/spider	expose_reagents	code/modules/mob/living/basic/space_fauna/spider/spider.dm:132	reagents,source,methods,volume_modifier,show_message	yes	full	proc
-type	/mob/living/basic/spider/growing	/mob/living/basic/spider	code/modules/mob/living/basic/space_fauna/spider/spider.dm:140	inert	mob_living_basic_spider_growing	0	0
-proc	/mob/living/basic/spider/growing	Initialize	code/modules/mob/living/basic/space_fauna/spider/spider.dm:144	mapload	no	-	proc
-proc	/mob/living/basic/spider/growing	ready_to_grow	code/modules/mob/living/basic/space_fauna/spider/spider.dm:161		no	-	proc root
-proc	/mob/living/basic/spider/growing	grow_up	code/modules/mob/living/basic/space_fauna/spider/spider.dm:171		no	-	proc root
-type	/mob/living/basic/spider/growing/spiderling	/mob/living/basic/spider/growing	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:9	inert	mob_living_basic_spider_growing_spiderling	0	0
-proc	/mob/living/basic/spider/growing/spiderling	Initialize	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:29	mapload	no	-	proc
-proc	/mob/living/basic/spider/growing/spiderling	death	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:50	gibbed	no	-	proc
-proc	/mob/living/basic/spider/growing/spiderling	start_pulling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:58	pulled_atom,state,force,supress_message	no	-	proc
-type	/mob/living/basic/spider/growing/spiderling/guard	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:4	inert	mob_living_basic_spider_growing_spiderling_guard	0	0
-type	/mob/living/basic/spider/growing/spiderling/ambush	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:10	inert	mob_living_basic_spider_growing_spiderling_ambush	0	0
-type	/mob/living/basic/spider/growing/spiderling/scout	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:19	inert	mob_living_basic_spider_growing_spiderling_scout	0	0
-type	/mob/living/basic/spider/growing/spiderling/hunter	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:29	inert	mob_living_basic_spider_growing_spiderling_hunter	0	0
-type	/mob/living/basic/spider/growing/spiderling/nurse	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:38	inert	mob_living_basic_spider_growing_spiderling_nurse	0	0
-type	/mob/living/basic/spider/growing/spiderling/tangle	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:47	inert	mob_living_basic_spider_growing_spiderling_tangle	0	0
-type	/mob/living/basic/spider/growing/spiderling/tank	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:56	inert	mob_living_basic_spider_growing_spiderling_tank	0	0
-type	/mob/living/basic/spider/growing/spiderling/breacher	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:65	inert	mob_living_basic_spider_growing_spiderling_breacher	0	0
-type	/mob/living/basic/spider/growing/spiderling/midwife	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:74	inert	mob_living_basic_spider_growing_spiderling_midwife	0	0
-type	/mob/living/basic/spider/growing/spiderling/viper	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:83	inert	mob_living_basic_spider_growing_spiderling_viper	0	0
-type	/mob/living/basic/spider/growing/spiderling/tarantula	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:92	inert	mob_living_basic_spider_growing_spiderling_tarantula	0	0
-type	/mob/living/basic/spider/growing/young	/mob/living/basic/spider/growing	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider.dm:9	inert	mob_living_basic_spider_growing_young	0	0
-proc	/mob/living/basic/spider/growing/young	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider.dm:24	mapload	no	-	proc
-proc	/mob/living/basic/spider/growing/young	start_pulling	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider.dm:45	pulled_atom,state,force,supress_message	no	-	proc
-proc	/mob/living/basic/spider/growing/young	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:75	mapload	no	-	proc
-type	/mob/living/basic/spider/growing/young/guard	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:5	inert	mob_living_basic_spider_growing_young_guard	0	0
-proc	/mob/living/basic/spider/growing/young/guard	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:14	mapload	no	-	proc
-type	/mob/living/basic/spider/growing/young/ambush	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:21	inert	mob_living_basic_spider_growing_young_ambush	0	0
-proc	/mob/living/basic/spider/growing/young/ambush	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:33	mapload	no	-	proc
-type	/mob/living/basic/spider/growing/young/scout	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:41	inert	mob_living_basic_spider_growing_young_scout	0	0
-proc	/mob/living/basic/spider/growing/young/scout	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:56	mapload	no	-	proc
-type	/mob/living/basic/spider/growing/young/hunter	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:62	inert	mob_living_basic_spider_growing_young_hunter	0	0
-type	/mob/living/basic/spider/growing/young/nurse	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:82	inert	mob_living_basic_spider_growing_young_nurse	0	0
-proc	/mob/living/basic/spider/growing/young/nurse	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:96	mapload	no	-	proc
-type	/mob/living/basic/spider/growing/young/tangle	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:113	inert	mob_living_basic_spider_growing_young_tangle	0	0
-proc	/mob/living/basic/spider/growing/young/tangle	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:129	mapload	no	-	proc
-proc	/mob/living/basic/spider/growing/young/tangle	can_mend	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:146	source,target	no	-	proc root
-type	/mob/living/basic/spider/growing/young/tank	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:155	inert	mob_living_basic_spider_growing_young_tank	0	0
-proc	/mob/living/basic/spider/growing/young/tank	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:168	mapload	no	-	proc
-proc	/mob/living/basic/spider/growing/young/tank	can_mend	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:185	source,target	no	-	proc root
-type	/mob/living/basic/spider/growing/young/breacher	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:193	inert	mob_living_basic_spider_growing_young_breacher	0	0
-proc	/mob/living/basic/spider/growing/young/breacher	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:205	mapload	no	-	proc
-type	/mob/living/basic/spider/growing/young/midwife	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:212	inert	mob_living_basic_spider_growing_young_midwife	0	0
-proc	/mob/living/basic/spider/growing/young/midwife	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:226	mapload	no	-	proc
-type	/mob/living/basic/spider/growing/young/viper	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:233	inert	mob_living_basic_spider_growing_young_viper	0	0
-type	/mob/living/basic/spider/growing/young/tarantula	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:249	inert	mob_living_basic_spider_growing_young_tarantula	0	0
-proc	/mob/living/basic/spider/growing/young/tarantula	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:262	mapload	no	-	proc
+type	/mob/living/basic/spider/growing	/mob/living/basic/spider	code/modules/mob/living/basic/space_fauna/spider/spider.dm:140	live	mob_living_basic_spider_growing	1	0
+proc	/mob/living/basic/spider/growing	Initialize	code/modules/mob/living/basic/space_fauna/spider/spider.dm:144	mapload	yes	full	proc
+proc	/mob/living/basic/spider/growing	ready_to_grow	code/modules/mob/living/basic/space_fauna/spider/spider.dm:161		yes	full	proc root
+proc	/mob/living/basic/spider/growing	grow_up	code/modules/mob/living/basic/space_fauna/spider/spider.dm:171		yes	full	proc root
+type	/mob/living/basic/spider/growing/spiderling	/mob/living/basic/spider/growing	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:9	live	mob_living_basic_spider_growing_spiderling	1	0
+proc	/mob/living/basic/spider/growing/spiderling	Initialize	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:29	mapload	yes	full	proc
+proc	/mob/living/basic/spider/growing/spiderling	death	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:50	gibbed	yes	full	proc
+proc	/mob/living/basic/spider/growing/spiderling	start_pulling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:58	pulled_atom,state,force,supress_message	yes	full	proc
+type	/mob/living/basic/spider/growing/spiderling/guard	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:4	live	mob_living_basic_spider_growing_spiderling_guard	0	0
+type	/mob/living/basic/spider/growing/spiderling/ambush	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:10	live	mob_living_basic_spider_growing_spiderling_ambush	0	0
+type	/mob/living/basic/spider/growing/spiderling/scout	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:19	live	mob_living_basic_spider_growing_spiderling_scout	0	0
+type	/mob/living/basic/spider/growing/spiderling/hunter	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:29	live	mob_living_basic_spider_growing_spiderling_hunter	0	0
+type	/mob/living/basic/spider/growing/spiderling/nurse	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:38	live	mob_living_basic_spider_growing_spiderling_nurse	0	0
+type	/mob/living/basic/spider/growing/spiderling/tangle	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:47	live	mob_living_basic_spider_growing_spiderling_tangle	0	0
+type	/mob/living/basic/spider/growing/spiderling/tank	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:56	live	mob_living_basic_spider_growing_spiderling_tank	0	0
+type	/mob/living/basic/spider/growing/spiderling/breacher	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:65	live	mob_living_basic_spider_growing_spiderling_breacher	0	0
+type	/mob/living/basic/spider/growing/spiderling/midwife	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:74	live	mob_living_basic_spider_growing_spiderling_midwife	0	0
+type	/mob/living/basic/spider/growing/spiderling/viper	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:83	live	mob_living_basic_spider_growing_spiderling_viper	0	0
+type	/mob/living/basic/spider/growing/spiderling/tarantula	/mob/living/basic/spider/growing/spiderling	code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:92	live	mob_living_basic_spider_growing_spiderling_tarantula	0	0
+type	/mob/living/basic/spider/growing/young	/mob/living/basic/spider/growing	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider.dm:9	live	mob_living_basic_spider_growing_young	1	0
+proc	/mob/living/basic/spider/growing/young	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider.dm:24	mapload	yes	full	proc
+proc	/mob/living/basic/spider/growing/young	start_pulling	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider.dm:45	pulled_atom,state,force,supress_message	yes	full	proc
+proc	/mob/living/basic/spider/growing/young	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:75	mapload	yes	full	proc
+type	/mob/living/basic/spider/growing/young/guard	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:5	live	mob_living_basic_spider_growing_young_guard	1	0
+proc	/mob/living/basic/spider/growing/young/guard	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:14	mapload	yes	full	proc
+type	/mob/living/basic/spider/growing/young/ambush	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:21	live	mob_living_basic_spider_growing_young_ambush	1	0
+proc	/mob/living/basic/spider/growing/young/ambush	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:33	mapload	yes	full	proc
+type	/mob/living/basic/spider/growing/young/scout	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:41	live	mob_living_basic_spider_growing_young_scout	1	0
+proc	/mob/living/basic/spider/growing/young/scout	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:56	mapload	yes	full	proc
+type	/mob/living/basic/spider/growing/young/hunter	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:62	live	mob_living_basic_spider_growing_young_hunter	0	0
+type	/mob/living/basic/spider/growing/young/nurse	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:82	live	mob_living_basic_spider_growing_young_nurse	1	0
+proc	/mob/living/basic/spider/growing/young/nurse	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:96	mapload	yes	full	proc
+type	/mob/living/basic/spider/growing/young/tangle	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:113	live	mob_living_basic_spider_growing_young_tangle	1	0
+proc	/mob/living/basic/spider/growing/young/tangle	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:129	mapload	yes	full	proc
+proc	/mob/living/basic/spider/growing/young/tangle	can_mend	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:146	source,target	yes	full	proc root
+type	/mob/living/basic/spider/growing/young/tank	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:155	live	mob_living_basic_spider_growing_young_tank	1	0
+proc	/mob/living/basic/spider/growing/young/tank	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:168	mapload	yes	full	proc
+proc	/mob/living/basic/spider/growing/young/tank	can_mend	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:185	source,target	yes	full	proc root
+type	/mob/living/basic/spider/growing/young/breacher	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:193	live	mob_living_basic_spider_growing_young_breacher	1	0
+proc	/mob/living/basic/spider/growing/young/breacher	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:205	mapload	yes	full	proc
+type	/mob/living/basic/spider/growing/young/midwife	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:212	live	mob_living_basic_spider_growing_young_midwife	1	0
+proc	/mob/living/basic/spider/growing/young/midwife	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:226	mapload	yes	full	proc
+type	/mob/living/basic/spider/growing/young/viper	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:233	live	mob_living_basic_spider_growing_young_viper	0	0
+type	/mob/living/basic/spider/growing/young/tarantula	/mob/living/basic/spider/growing/young	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:249	live	mob_living_basic_spider_growing_young_tarantula	1	0
+proc	/mob/living/basic/spider/growing/young/tarantula	Initialize	code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:262	mapload	yes	full	proc
 type	/mob/living/basic/spider/maintenance	/mob/living/basic/spider	code/modules/mob/living/basic/space_fauna/spider/spider.dm:198	live	mob_living_basic_spider_maintenance	1	0
 proc	/mob/living/basic/spider/maintenance	Initialize	code/modules/mob/living/basic/space_fauna/spider/spider.dm:229	mapload	yes	full	proc
 type	/mob/living/basic/spider/giant	/mob/living/basic/spider	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:9	live	mob_living_basic_spider_giant	1	1
 proc	/mob/living/basic/spider/giant	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:27	mapload	yes	full	proc
-type	/mob/living/basic/spider/giant/ambush	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:37	inert	mob_living_basic_spider_giant_ambush	0	0
-proc	/mob/living/basic/spider/giant/ambush	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:55	mapload	no	-	proc
-type	/mob/living/basic/spider/giant/guard	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:67	inert	mob_living_basic_spider_giant_guard	0	0
-proc	/mob/living/basic/spider/giant/guard	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:84	mapload	no	-	proc
+type	/mob/living/basic/spider/giant/ambush	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:37	live	mob_living_basic_spider_giant_ambush	1	0
+proc	/mob/living/basic/spider/giant/ambush	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:55	mapload	yes	full	proc
+type	/mob/living/basic/spider/giant/guard	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:67	live	mob_living_basic_spider_giant_guard	1	0
+proc	/mob/living/basic/spider/giant/guard	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:84	mapload	yes	full	proc
 type	/mob/living/basic/spider/giant/hunter	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:94	live	mob_living_basic_spider_giant_hunter	1	0
 proc	/mob/living/basic/spider/giant/hunter	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:109	mapload	yes	full	proc
 type	/mob/living/basic/spider/giant/hunter/ice	/mob/living/basic/spider/giant/hunter	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:493	live	mob_living_basic_spider_giant_hunter_ice	0	0
 type	/mob/living/basic/spider/giant/hunter/scrawny	/mob/living/basic/spider/giant/hunter	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:509	live	mob_living_basic_spider_giant_hunter_scrawny	0	0
-type	/mob/living/basic/spider/giant/scout	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:119	inert	mob_living_basic_spider_giant_scout	0	0
-proc	/mob/living/basic/spider/giant/scout	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:138	mapload	no	-	proc
+type	/mob/living/basic/spider/giant/scout	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:119	live	mob_living_basic_spider_giant_scout	1	0
+proc	/mob/living/basic/spider/giant/scout	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:138	mapload	yes	full	proc
 type	/mob/living/basic/spider/giant/nurse	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:150	live	mob_living_basic_spider_giant_nurse	1	0
 proc	/mob/living/basic/spider/giant/nurse	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:168	mapload	yes	full	proc
 type	/mob/living/basic/spider/giant/nurse/ice	/mob/living/basic/spider/giant/nurse	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:479	live	mob_living_basic_spider_giant_nurse_ice	0	0
 type	/mob/living/basic/spider/giant/nurse/scrawny	/mob/living/basic/spider/giant/nurse	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:542	live	mob_living_basic_spider_giant_nurse_scrawny	0	0
-type	/mob/living/basic/spider/giant/tangle	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:192	inert	mob_living_basic_spider_giant_tangle	0	0
-proc	/mob/living/basic/spider/giant/tangle	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:219	mapload	no	-	proc
-proc	/mob/living/basic/spider/giant/tangle	can_mend	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:237	source,target	no	-	proc root
-type	/mob/living/basic/spider/giant/tank	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:249	inert	mob_living_basic_spider_giant_tank	0	0
-proc	/mob/living/basic/spider/giant/tank	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:264	mapload	no	-	proc
-proc	/mob/living/basic/spider/giant/tank	can_mend	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:287	source,target	no	-	proc root
-type	/mob/living/basic/spider/giant/breacher	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:299	inert	mob_living_basic_spider_giant_breacher	0	0
-proc	/mob/living/basic/spider/giant/breacher	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:323	mapload	no	-	proc
-type	/mob/living/basic/spider/giant/tarantula	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:341	inert	mob_living_basic_spider_giant_tarantula	0	0
-proc	/mob/living/basic/spider/giant/tarantula	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:368	mapload	no	-	proc
-proc	/mob/living/basic/spider/giant/tarantula	Destroy	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:375		no	-	proc
-proc	/mob/living/basic/spider/giant/tarantula	ranged_secondary_attack	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:380	atom_target,modifiers	no	-	proc
-type	/mob/living/basic/spider/giant/tarantula/scrawny	/mob/living/basic/spider/giant/tarantula	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:525	inert	mob_living_basic_spider_giant_tarantula_scrawny	0	0
+type	/mob/living/basic/spider/giant/tangle	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:192	live	mob_living_basic_spider_giant_tangle	1	0
+proc	/mob/living/basic/spider/giant/tangle	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:219	mapload	yes	full	proc
+proc	/mob/living/basic/spider/giant/tangle	can_mend	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:237	source,target	yes	full	proc root
+type	/mob/living/basic/spider/giant/tank	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:249	live	mob_living_basic_spider_giant_tank	1	0
+proc	/mob/living/basic/spider/giant/tank	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:264	mapload	yes	full	proc
+proc	/mob/living/basic/spider/giant/tank	can_mend	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:287	source,target	yes	full	proc root
+type	/mob/living/basic/spider/giant/breacher	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:299	live	mob_living_basic_spider_giant_breacher	1	0
+proc	/mob/living/basic/spider/giant/breacher	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:323	mapload	yes	full	proc
+type	/mob/living/basic/spider/giant/tarantula	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:341	live	mob_living_basic_spider_giant_tarantula	1	0
+proc	/mob/living/basic/spider/giant/tarantula	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:368	mapload	yes	full	proc
+proc	/mob/living/basic/spider/giant/tarantula	Destroy	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:375		yes	full	proc
+proc	/mob/living/basic/spider/giant/tarantula	ranged_secondary_attack	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:380	atom_target,modifiers	yes	full	proc
+type	/mob/living/basic/spider/giant/tarantula/scrawny	/mob/living/basic/spider/giant/tarantula	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:525	live	mob_living_basic_spider_giant_tarantula_scrawny	0	0
 type	/mob/living/basic/spider/giant/viper	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:390	live	mob_living_basic_spider_giant_viper	1	0
 proc	/mob/living/basic/spider/giant/viper	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:410	mapload	yes	full	proc
 type	/mob/living/basic/spider/giant/viper/wizard	/mob/living/basic/spider/giant/viper	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:555	live	mob_living_basic_spider_giant_viper_wizard	1	0
 proc	/mob/living/basic/spider/giant/viper/wizard	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:573	mapload	yes	full	proc
-type	/mob/living/basic/spider/giant/midwife	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:423	inert	mob_living_basic_spider_giant_midwife	0	0
-proc	/mob/living/basic/spider/giant/midwife	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:453	mapload	no	-	proc
+type	/mob/living/basic/spider/giant/midwife	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:423	live	mob_living_basic_spider_giant_midwife	1	0
+proc	/mob/living/basic/spider/giant/midwife	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:453	mapload	yes	full	proc
 type	/mob/living/basic/spider/giant/ice	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:465	live	mob_living_basic_spider_giant_ice	0	0
 type	/mob/living/basic/spider/giant/sgt_araneus	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:583	live	mob_living_basic_spider_giant_sgt_araneus	1	1
 proc	/mob/living/basic/spider/giant/sgt_araneus	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:594	mapload	yes	full	proc
@@ -97805,19 +97805,19 @@ type	/obj/effect/mob_spawn/ghost_role/drone/syndrone/badass	/obj/effect/mob_spaw
 type	/obj/effect/mob_spawn/ghost_role/drone/snowflake	/obj/effect/mob_spawn/ghost_role/drone	code/modules/mob/living/basic/drone/extra_drone_types.dm:78	live	obj_effect_mob_spawn_ghost_role_drone_snowflake	0	0
 type	/obj/effect/mob_spawn/ghost_role/drone/classic	/obj/effect/mob_spawn/ghost_role/drone	code/modules/mob/living/basic/drone/extra_drone_types.dm:111	live	obj_effect_mob_spawn_ghost_role_drone_classic	0	0
 type	/obj/effect/mob_spawn/ghost_role/drone/derelict	/obj/effect/mob_spawn/ghost_role/drone	code/modules/mob/living/basic/drone/extra_drone_types.dm:137	live	obj_effect_mob_spawn_ghost_role_drone_derelict	0	0
-type	/obj/effect/mob_spawn/ghost_role/spider	/obj/effect/mob_spawn/ghost_role	code/modules/mob_spawn/ghost_roles/spider_roles.dm:57	inert	obj_effect_mob_spawn_ghost_role_spider	0	0
-proc	/obj/effect/mob_spawn/ghost_role/spider	Initialize	code/modules/mob_spawn/ghost_roles/spider_roles.dm:95	mapload	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/spider	Destroy	code/modules/mob_spawn/ghost_roles/spider_roles.dm:103		no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/spider	process	code/modules/mob_spawn/ghost_roles/spider_roles.dm:107	seconds_per_tick	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/spider	Topic	code/modules/mob_spawn/ghost_roles/spider_roles.dm:124	href,href_list	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/spider	allow_spawn	code/modules/mob_spawn/ghost_roles/spider_roles.dm:134	user,silent	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/spider	special	code/modules/mob_spawn/ghost_roles/spider_roles.dm:144	spawned_mob,mob_possessor,apply_prefs	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/spider	pre_ghost_take	code/modules/mob_spawn/ghost_roles/spider_roles.dm:201	user	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/spider	get_radial_choice	code/modules/mob_spawn/ghost_roles/spider_roles.dm:209	user	no	-	proc root
-type	/obj/effect/mob_spawn/ghost_role/spider/abnormal	/obj/effect/mob_spawn/ghost_role/spider	code/modules/mob_spawn/ghost_roles/spider_roles.dm:154	inert	obj_effect_mob_spawn_ghost_role_spider_abnormal	0	0
-type	/obj/effect/mob_spawn/ghost_role/spider/enriched	/obj/effect/mob_spawn/ghost_role/spider	code/modules/mob_spawn/ghost_roles/spider_roles.dm:164	inert	obj_effect_mob_spawn_ghost_role_spider_enriched	0	0
-type	/obj/effect/mob_spawn/ghost_role/spider/bloody	/obj/effect/mob_spawn/ghost_role/spider	code/modules/mob_spawn/ghost_roles/spider_roles.dm:176	inert	obj_effect_mob_spawn_ghost_role_spider_bloody	0	0
-type	/obj/effect/mob_spawn/ghost_role/spider/midwife	/obj/effect/mob_spawn/ghost_role/spider	code/modules/mob_spawn/ghost_roles/spider_roles.dm:191	inert	obj_effect_mob_spawn_ghost_role_spider_midwife	0	0
+type	/obj/effect/mob_spawn/ghost_role/spider	/obj/effect/mob_spawn/ghost_role	code/modules/mob_spawn/ghost_roles/spider_roles.dm:57	live	obj_effect_mob_spawn_ghost_role_spider	1	0
+proc	/obj/effect/mob_spawn/ghost_role/spider	Initialize	code/modules/mob_spawn/ghost_roles/spider_roles.dm:95	mapload	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/spider	Destroy	code/modules/mob_spawn/ghost_roles/spider_roles.dm:103		yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/spider	process	code/modules/mob_spawn/ghost_roles/spider_roles.dm:107	seconds_per_tick	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/spider	Topic	code/modules/mob_spawn/ghost_roles/spider_roles.dm:124	href,href_list	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/spider	allow_spawn	code/modules/mob_spawn/ghost_roles/spider_roles.dm:134	user,silent	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/spider	special	code/modules/mob_spawn/ghost_roles/spider_roles.dm:144	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/spider	pre_ghost_take	code/modules/mob_spawn/ghost_roles/spider_roles.dm:201	user	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/spider	get_radial_choice	code/modules/mob_spawn/ghost_roles/spider_roles.dm:209	user	yes	full	proc root
+type	/obj/effect/mob_spawn/ghost_role/spider/abnormal	/obj/effect/mob_spawn/ghost_role/spider	code/modules/mob_spawn/ghost_roles/spider_roles.dm:154	live	obj_effect_mob_spawn_ghost_role_spider_abnormal	0	0
+type	/obj/effect/mob_spawn/ghost_role/spider/enriched	/obj/effect/mob_spawn/ghost_role/spider	code/modules/mob_spawn/ghost_roles/spider_roles.dm:164	live	obj_effect_mob_spawn_ghost_role_spider_enriched	0	0
+type	/obj/effect/mob_spawn/ghost_role/spider/bloody	/obj/effect/mob_spawn/ghost_role/spider	code/modules/mob_spawn/ghost_roles/spider_roles.dm:176	live	obj_effect_mob_spawn_ghost_role_spider_bloody	0	0
+type	/obj/effect/mob_spawn/ghost_role/spider/midwife	/obj/effect/mob_spawn/ghost_role/spider	code/modules/mob_spawn/ghost_roles/spider_roles.dm:191	live	obj_effect_mob_spawn_ghost_role_spider_midwife	0	0
 type	/obj/effect/mob_spawn/ghost_role/mouse	/obj/effect/mob_spawn/ghost_role	code/modules/mob_spawn/ghost_roles/unused_roles.dm:219	live	obj_effect_mob_spawn_ghost_role_mouse	0	0
 type	/obj/effect/mob_spawn/ghost_role/cow	/obj/effect/mob_spawn/ghost_role	code/modules/mob_spawn/ghost_roles/unused_roles.dm:228	live	obj_effect_mob_spawn_ghost_role_cow	0	0
 type	/obj/effect/mob_spawn/ghost_role/venus_human_trap	/obj/effect/mob_spawn/ghost_role	code/modules/mob_spawn/ghost_roles/venus_human_trap.dm:3	live	obj_effect_mob_spawn_ghost_role_venus_human_trap	1	0
@@ -102036,15 +102036,15 @@ type	/obj/structure/spider/spikes	/obj/structure/spider	code/game/objects/effect
 proc	/obj/structure/spider/spikes	Initialize	code/game/objects/effects/spiderwebs.dm:266	mapload	yes	full	proc
 type	/obj/structure/spider/effigy	/obj/structure/spider	code/game/objects/effects/spiderwebs.dm:274	live	obj_structure_spider_effigy	1	0
 proc	/obj/structure/spider/effigy	Initialize	code/game/objects/effects/spiderwebs.dm:281	mapload	yes	full	proc
-type	/obj/structure/spider/eggcluster	/obj/structure/spider	code/modules/mob_spawn/ghost_roles/spider_roles.dm:2	inert	obj_structure_spider_eggcluster	0	0
-proc	/obj/structure/spider/eggcluster	Initialize	code/modules/mob_spawn/ghost_roles/spider_roles.dm:9	mapload	no	-	proc
-proc	/obj/structure/spider/eggcluster	Destroy	code/modules/mob_spawn/ghost_roles/spider_roles.dm:14		no	-	proc
-proc	/obj/structure/spider/eggcluster	attack_ghost	code/modules/mob_spawn/ghost_roles/spider_roles.dm:19	user	no	-	proc
-proc	/obj/structure/spider/eggcluster	examine_more	code/modules/mob_spawn/ghost_roles/spider_roles.dm:24	user	no	-	proc
-type	/obj/structure/spider/eggcluster/abnormal	/obj/structure/spider/eggcluster	code/modules/mob_spawn/ghost_roles/spider_roles.dm:41	inert	obj_structure_spider_eggcluster_abnormal	0	0
-type	/obj/structure/spider/eggcluster/enriched	/obj/structure/spider/eggcluster	code/modules/mob_spawn/ghost_roles/spider_roles.dm:45	inert	obj_structure_spider_eggcluster_enriched	0	0
-type	/obj/structure/spider/eggcluster/bloody	/obj/structure/spider/eggcluster	code/modules/mob_spawn/ghost_roles/spider_roles.dm:49	inert	obj_structure_spider_eggcluster_bloody	0	0
-type	/obj/structure/spider/eggcluster/midwife	/obj/structure/spider/eggcluster	code/modules/mob_spawn/ghost_roles/spider_roles.dm:54	inert	obj_structure_spider_eggcluster_midwife	0	0
+type	/obj/structure/spider/eggcluster	/obj/structure/spider	code/modules/mob_spawn/ghost_roles/spider_roles.dm:2	live	obj_structure_spider_eggcluster	1	0
+proc	/obj/structure/spider/eggcluster	Initialize	code/modules/mob_spawn/ghost_roles/spider_roles.dm:9	mapload	yes	full	proc
+proc	/obj/structure/spider/eggcluster	Destroy	code/modules/mob_spawn/ghost_roles/spider_roles.dm:14		yes	full	proc
+proc	/obj/structure/spider/eggcluster	attack_ghost	code/modules/mob_spawn/ghost_roles/spider_roles.dm:19	user	yes	full	proc
+proc	/obj/structure/spider/eggcluster	examine_more	code/modules/mob_spawn/ghost_roles/spider_roles.dm:24	user	yes	full	proc
+type	/obj/structure/spider/eggcluster/abnormal	/obj/structure/spider/eggcluster	code/modules/mob_spawn/ghost_roles/spider_roles.dm:41	live	obj_structure_spider_eggcluster_abnormal	0	0
+type	/obj/structure/spider/eggcluster/enriched	/obj/structure/spider/eggcluster	code/modules/mob_spawn/ghost_roles/spider_roles.dm:45	live	obj_structure_spider_eggcluster_enriched	0	0
+type	/obj/structure/spider/eggcluster/bloody	/obj/structure/spider/eggcluster	code/modules/mob_spawn/ghost_roles/spider_roles.dm:49	live	obj_structure_spider_eggcluster_bloody	0	0
+type	/obj/structure/spider/eggcluster/midwife	/obj/structure/spider/eggcluster	code/modules/mob_spawn/ghost_roles/spider_roles.dm:54	live	obj_structure_spider_eggcluster_midwife	0	0
 type	/obj/structure/ghost_portal	/obj/structure	code/game/objects/effects/anomalies/anomalies_ectoplasm.dm:129	live	obj_structure_ghost_portal	1	0
 proc	/obj/structure/ghost_portal	Initialize	code/game/objects/effects/anomalies/anomalies_ectoplasm.dm:143	mapload,candidate_list	yes	full	proc
 proc	/obj/structure/ghost_portal	process	code/game/objects/effects/anomalies/anomalies_ectoplasm.dm:151	seconds_per_tick	yes	full	proc

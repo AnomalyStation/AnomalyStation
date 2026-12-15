@@ -23273,7 +23273,6 @@ public static partial class TypeOrder
 21481	sFurry and brown, it makes you shudder to look at it. This one has dim brown eyes.
 21482	sFurry and Purple with a white top, it makes you shudder to look at it. This one has bright yellow eyes.
 21483	sFurry and light brown with dark brown and red highlights, it makes you shudder to look at it. This one has bright red eyes.
-21484	sFurry and black, it makes you shudder to look at it. This one has abyssal red eyes.
 21485	sFurry and black, it makes you shudder to look at it. This one has abyssal red eyes, and looks abnormally thin and frail.
 21486	sFurry and black, it makes you shudder to look at it. This one has effervescent purple eyes.
 21487	sFurry and black, it makes you shudder to look at it. This one has effervescent orange eyes.
@@ -43759,7 +43758,6 @@ public static partial class TypeOrder
 21470	f2
 21471	f1
 21475	f0
-21484	f0
 21486	f0
 21488	f0
 21489	f0
@@ -45007,6 +45005,32 @@ public static partial class TypeOrder
 26578	y/datum/greyscale_config/cleric_mace
 29998	y/datum/greyscale_config/vape/worn
 32618	y/datum/greyscale_config/fish_analyzer_worn
+#grow_as
+21270	y/mob/living/basic/chicken
+21271	n
+21445	n
+21447	y/mob/living/basic/spider/growing/young/guard
+21448	y/mob/living/basic/spider/growing/young/ambush
+21449	y/mob/living/basic/spider/growing/young/scout
+21450	y/mob/living/basic/spider/growing/young/hunter
+21451	y/mob/living/basic/spider/growing/young/nurse
+21452	y/mob/living/basic/spider/growing/young/tangle
+21453	y/mob/living/basic/spider/growing/young/tank
+21454	y/mob/living/basic/spider/growing/young/breacher
+21455	y/mob/living/basic/spider/growing/young/midwife
+21456	y/mob/living/basic/spider/growing/young/viper
+21457	y/mob/living/basic/spider/growing/young/tarantula
+21459	y/mob/living/basic/spider/giant/guard
+21460	y/mob/living/basic/spider/giant/ambush
+21461	y/mob/living/basic/spider/giant/scout
+21462	y/mob/living/basic/spider/giant/hunter
+21463	y/mob/living/basic/spider/giant/nurse
+21464	y/mob/living/basic/spider/giant/tangle
+21465	y/mob/living/basic/spider/giant/tank
+21466	y/mob/living/basic/spider/giant/breacher
+21467	y/mob/living/basic/spider/giant/midwife
+21468	y/mob/living/basic/spider/giant/viper
+21469	y/mob/living/basic/spider/giant/tarantula
 #growing_icon
 32003	ricons/obj/service/hydroponics/growing.dmi
 32004	ricons/obj/service/hydroponics/growing_fruits.dmi
@@ -45784,7 +45808,6 @@ public static partial class TypeOrder
 21481	f55
 21482	f500
 21483	f120
-21484	f400
 21485	f150
 21486	f55
 21487	f80
@@ -47096,7 +47119,6 @@ public static partial class TypeOrder
 21477	ricons/mob/simple/arachnoid.dmi
 21478	ricons/mob/simple/arachnoid.dmi
 21481	ricons/mob/simple/arachnoid.dmi
-21484	ricons/mob/simple/arachnoid.dmi
 21486	ricons/mob/simple/arachnoid.dmi
 21487	ricons/mob/simple/arachnoid.dmi
 21488	ricons/mob/simple/arachnoid.dmi
@@ -50984,7 +51006,6 @@ public static partial class TypeOrder
 21481	stangle_dead
 21482	stank_dead
 21483	sbreacher_dead
-21484	starantula_dead
 21486	sviper_dead
 21487	swater_dead
 21488	smidwife_dead
@@ -51608,7 +51629,6 @@ public static partial class TypeOrder
 21481	stangle
 21482	stank
 21483	sbreacher
-21484	starantula
 21486	sviper
 21487	swater
 21488	smidwife
@@ -53591,7 +53611,6 @@ public static partial class TypeOrder
 21481	stangle
 21482	stank
 21483	sbreacher
-21484	starantula
 21486	sviper
 21487	swater
 21488	smidwife
@@ -75818,7 +75837,6 @@ public static partial class TypeOrder
 21481	f55
 21482	f500
 21483	f120
-21484	f400
 21485	f150
 21486	f55
 21487	f80
@@ -77153,7 +77171,6 @@ public static partial class TypeOrder
 21481	f1
 21482	f5
 21483	f5
-21484	f35
 21485	f20
 21486	f5
 21488	f10
@@ -77397,7 +77414,6 @@ public static partial class TypeOrder
 21481	f1
 21482	f5
 21483	f10
-21484	f40
 21485	f25
 21486	f5
 21488	f15
@@ -77469,6 +77485,55 @@ public static partial class TypeOrder
 9422	f395
 9424	f137
 9425	f137
+#menu_description
+21444	sTanky and strong for the defense of the nest and other spiders.
+21470	sFragile spider variant which is not good for much other than laying webs.
+21472	sSlow spider, with a strong disarming pull and above average health and damage.
+21473	sTanky and strong able to shed a carcass for protection.
+21474	sFast spider with toxin injection, but has less health and damage.
+21475	sFast ice spider variant specializing in catching running prey and frost oil injection, but has less health and damage. Immune to temperature damage.
+21476	sFast spider variant specializing in catching running prey and toxin injection, but has less damage than a normal hunter spider at the cost of a little more health.
+21477	sFast spider able to see enemies through walls, send messages to the nest and the ability to travel in vents.
+21478	sAvarage speed spider able to heal other spiders and itself together with a fast web laying capability, has low damage and health.
+21479	sSupport ice spider variant specializing in healing their brethren and placing webbings very swiftly, but has very low amount of health and deals low damage. Immune to temperature damage.
+21480	sWeaker version of the nurse spider, specializing in healing their brethren and placing webbings very swiftly, but has very low amount of health and deals low damage.
+21481	sAverage speed spider with self healing abilities and multiple web types to reinforce the nest with little to no damage and low health.
+21482	sExtremely tanky with very poor offence. Able to self heal and lay reflective silk screens.
+21483	sHas the ability to destroy walls and limbs, and to send warnings to the nest.
+21485	sA weaker variant of the tarantula with reduced amount of health and damage, very slow when not on webbing. It also has a charge ability to close distance with a target after a small windup.
+21486	sAssassin spider variant with an unmatched speed and very deadly poison, but has very low amount of health and damage.
+21487	sStronger assassin spider variant with an unmatched speed, high amount of health and very deadly poison, but deals very low amount of damage. It also has ability to ventcrawl.
+21488	sRoyal spider variant specializing in reproduction and leadership, deals low damage.
+21489	sVersatile ice spider variant for frontline combat with high health and damage. Immune to temperature damage.
+26897	sA standard chaplain's weapon. Fits in pockets. Can be worn on the belt.
+26898	sA sharp claymore which provides a low chance of blocking incoming melee attacks. Can be worn on the back or belt.
+26899	sA sharp chainsaw sword which provides a low chance of blocking incoming melee attacks. Can be used as a slower saw tool. Can be worn on the belt.
+26901	sA sharp blade which provides a low chance of blocking incoming melee attacks. Can be worn on the back or belt.
+26902	sA sharp weapon which provides a low chance of blocking incoming melee attacks. Can be worn on the back or belt.
+26904	sAn odd sharp blade which provides a low chance of blocking incoming melee attacks and deals a random amount of damage, which can range from almost nothing to very high. Can be worn on the back.
+26905	sA sharp blade which provides a low chance of blocking incoming melee attacks. Can be worn on the back.
+26906	sA sharp blade which provides a low chance of blocking incoming melee attacks. Able to awaken a friendly spirit to provide guidance. Can be worn on the back.
+26908	sA sharp curved blade which provides a low chance of blocking incoming melee attacks. Can be worn on the back or belt.
+26910	sA sharp blade which partially penetrates armor. Unusualy adept at blocking melee attacks from exosuits. Very effective at butchering bodies. Can be worn on the back.
+26911	sAn undroppable god hand dealing burn damage. Disappears if the arm holding it is cut off.
+26912	sA red staff which provides a medium chance of blocking incoming attacks via a protective red aura around its user, but deals very low amount of damage. Can be worn only on the back.
+26913	sA blue staff which provides a medium chance of blocking incoming attacks via a protective blue aura around its user, but deals very low amount of damage. Can be worn only on the back.
+26914	sAn odd s(w)ord dealing a laughable amount of damage. Fits in pockets. Can be worn on the belt.
+26915	sA war hammer. Capable of tapping knees to measure brain health. Can be worn on the belt.
+26916	sAn undroppable sharp chainsaw hand. Can be used as a very slow saw tool. Capable of slowly butchering bodies. Disappears if the arm holding it is cut off.
+26917	sA sharp dagger. Fits in pockets. Can be worn on the belt. Honk.
+26918	sA hammer dealing a little less damage due to its user's pride. Has a low chance of transferring some of the user's reagents to the target. Capable of tapping knees to measure brain health. Can be worn on the back.
+26919	sA whip forged from silver. Deals extra damage to vampires. Fits in pockets. Can be worn on the belt.
+26920	sA sharp fedora dealing a very high amount of throw damage, but none of melee. Fits in pockets. Can be worn on the head, obviously.
+26921	sAn undroppable sharp armblade capable of inflicting deep wounds. Capable of an ineffective butchering of bodies. Disappears if the arm holding it is cut off.
+26922	sAn undroppable sharp tentacle capable of inflicting deep wounds. Capable of an ineffective butchering of bodies. Disappears if the arm holding it is cut off.
+26923	sA staff which provides a medium-low chance of blocking incoming melee attacks and deals less damage, unless dual-wielded. Can be worn on the back.
+26924	sA sharp knife. Randomly speeds or slows its user at a regular intervals. Capable of butchering bodies. Cannot be worn anywhere.
+26925	sA sharp pitchfork. Can be worn on the back.
+26926	sA staff. Can be used as a tool to craft exclusive egyptian items. Easily stored. Can be worn on the back.
+26927	sA tool dealing brain damage which partially penetrates armor. Fits in pockets. Can be worn on the belt.
+26928	sA pointy spear which penetrates armor a little. Can be worn only on the belt.
+26929	sA blade that deals variable, low amounts of damage, but does easily inflict wounds. The stronger your swinging arm is, the stronger the blade is, though only slightly. Against debilitated targets, can also deal additional sneak attack damage with a very high wound chance.
 #merge_type
 28868	n
 28870	y/obj/item/stack/sheet/hairlesshide
@@ -78029,7 +78094,6 @@ public static partial class TypeOrder
 21442	f3
 21446	f0
 21470	f0
-21484	f3
 21496	f1
 21497	f1
 21498	f1
@@ -90390,7 +90454,6 @@ public static partial class TypeOrder
 21481	stangle spider
 21482	stank spider
 21483	sbreacher spider
-21484	starantula
 21485	sscrawny tarantula
 21486	sviper spider
 21487	swater spider
@@ -104957,7 +105020,6 @@ public static partial class TypeOrder
 21481	f40
 21482	f15
 21483	f60
-21484	f100
 21491	f10
 21492	f100
 21496	f0
@@ -109580,6 +109642,30 @@ public static partial class TypeOrder
 13713	sPlasmamen
 13714	sPodpeople
 13716	sSnailpeople
+#poison_per_bite
+21444	f0
+21461	f4
+21462	f2
+21464	f2
+21468	f2
+21474	f5
+21477	f10
+21481	f2.5
+21486	f5
+21511	f3
+#poison_type
+21444	y/datum/reagent/toxin/hunterspider
+21461	y/datum/reagent/peaceborg/confuse
+21464	y/datum/reagent/toxin/acid
+21468	y/datum/reagent/toxin/viperspider
+21475	y/datum/reagent/consumable/frostoil
+21477	y/datum/reagent/peaceborg/confuse
+21479	y/datum/reagent/consumable/frostoil
+21481	y/datum/reagent/toxin/acid
+21486	y/datum/reagent/toxin/viperspider
+21511	y/datum/reagent/drug/space_drugs
+21512	y/datum/reagent/drug/mushroomhallucinogen
+21514	y/datum/reagent/drug/mushroomhallucinogen
 #port_id
 3550	n
 3551	sarrival
@@ -119481,7 +119567,6 @@ public static partial class TypeOrder
 21481	f4
 21482	f5
 21483	f5
-21484	f6
 21486	f2
 21488	f4
 21491	f5
@@ -128574,6 +128659,6 @@ public static partial class TypeOrder
 29842	shead
 #zone_on_open
 34204	n
-!0,1,2,3,4,5,6,7,12,14,17,20,21,23,32,35,39,42,45,47,49,55,56,63,66,68,70,71,80,82,84,101,108,110,125,127,145,146,147,569,570,572,1061,1511,1514,1516,1556,1567,1805,1807,1808,1832,1835,1840,1841,1842,1843,1844,1845,1850,1851,1852,1853,1854,1855,1856,1858,1859,1860,1864,1865,1866,1874,1880,1889,1904,1905,1906,1942,1943,1944,1945,1946,1947,1948,1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2016,2066,2067,2068,2069,2070,2071,2072,2076,2079,2083,2095,2098,2110,2119,2120,2121,2122,2123,2124,2148,2149,2150,2152,2157,2159,2161,2162,2171,2172,2173,2174,2177,2179,2180,2181,2182,2187,2188,2196,2198,2199,2216,2217,2222,2226,2286,2304,2305,2316,2317,2318,2322,2717,2840,2842,2843,2845,2929,2981,2982,2983,3375,3377,3379,3792,3796,3802,3844,3859,3994,3995,4015,4027,4098,4139,4169,4170,4171,4172,4175,4177,4178,4179,4180,4181,4214,4215,4243,4244,4245,4253,4257,4373,4416,4953,4963,4986,5030,5219,5220,5221,5222,5223,5225,5233,5234,5237,5240,5248,5254,5259,5260,5261,5266,5414,5906,5907,5908,5941,5944,5946,5971,6074,6097,6108,6133,6174,6215,6295,6300,6306,6421,6493,6585,8158,8192,8223,8243,8325,8341,8395,8406,8418,8424,8428,8429,8436,8517,8518,8519,8520,8521,8522,8523,8524,8525,8526,8528,8529,8530,8531,8532,8535,8536,8537,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8549,8550,8551,8552,8553,8554,8555,8556,8557,8558,8559,8560,8561,8562,8563,8564,8565,8566,8567,8568,8633,8692,8693,8694,8695,8973,9009,9141,9178,9182,9183,9186,9187,9301,9390,9408,9430,9432,9849,10214,10340,10345,10369,10370,10410,10466,10469,10478,11142,11153,11472,11478,11504,12011,12030,12100,12101,12118,12427,12430,12435,12437,12441,12442,12445,12508,12526,12527,12528,12535,12571,13527,13687,13692,13911,14063,14065,14066,14067,14068,14069,14070,14071,14072,14073,14074,14075,14076,14077,14078,14079,14080,14081,14082,14083,14084,14085,14086,14087,14088,14189,14453,15093,15290,15299,15317,15396,15397,15427,15428,15451,15515,15703,15778,17416,17420,17422,17423,17435,17436,17437,17438,17439,17440,17441,17442,17443,17444,17446,17453,17472,17477,17490,17510,17514,17515,17531,17664,17665,17666,17667,17668,17669,17670,17671,17672,17673,17674,17675,17676,17677,17678,17679,17680,17681,17682,17683,17684,17685,17686,17687,17688,17689,17690,17691,17692,17693,17694,17695,17696,17697,17698,17699,17700,17701,17702,17703,17704,17705,17706,17707,17708,17709,17710,17711,17712,17713,17714,17715,17716,17717,17718,17719,17720,17721,17722,17723,17724,17725,17726,17727,17728,17729,17730,17731,17732,17761,17768,17813,19091,19099,19111,19115,19116,19117,19118,19119,19120,19121,19122,19123,19124,19210,19273,19291,19319,19383,19384,19385,19911,19912,19914,19916,19930,19931,20301,20346,20364,20365,20367,20467,20468,20469,20470,20471,20472,20473,20474,20475,20476,20477,20491,20492,20493,20494,20502,20508,20683,20684,20685,20686,20687,20689,20691,20694,20792,20811,20818,20819,20820,20821,20851,20893,20904,20905,20906,20907,20909,20947,20978,20988,20991,21007,21013,21199,21288,21353,21588,21597,21598,21599,22264,22835,22860,23051,23052,23053,23054,23055,23056,23057,23058,23059,23060,23061,23062,23063,23064,23065,23066,23067,23068,23069,23070,23071,23072,23073,23074,23075,23076,23077,23078,23079,23080,23081,23082,23083,23084,23085,23086,23087,23088,23089,23090,23422,23596,23959,24018,24120,24342,24426,25678,26464,26581,26625,26711,26712,26739,26740,26767,26794,26818,26819,26848,27032,27794,28107,28123,28246,28866,29520,29521,29532,29551,29581,29600,29653,29670,29672,29693,29729,29737,30183,30396,30757,30854,30857,30893,31230,31242,31247,31273,32115,32161,32455,32462,32521,32557,32563,32604,32690,32726,32739,32962,33065,33515,33767,33793,33802,33813,33961,33967,34219,34282,34347,34358,34487,34575,34579,34659,34685,34870,36192,36193,36326,36340,36499,36539,36593,36625,36636,36650,36757,36787,36801,36813,36832,38099,38231,38238,38913,38962,38963,39065,39275,39784,40119,40140,41860,42599,42616,42675,43280,43380,43514,43917,43957,43976,44050,44051,44108,44109,44220,44738,44739,44751,44752,44753,44754,44755,44756,44757,44758,44759,44760,44761,44762,44763,44764,44765,44766,44767,44768,44769,44770,44771,44772,44773,44774,44775,44919,44920,45421,45424,45595,45969,45970,45972,45973,45974,45976,45979,46039,46041,46042,46043,46044,46045,46046,46047,46048,46049,46050
+!0,1,2,3,4,5,6,7,12,14,17,20,21,23,32,35,39,42,45,47,49,55,56,63,66,68,70,71,80,82,84,101,108,110,125,127,145,146,147,569,570,572,1061,1511,1514,1516,1556,1567,1805,1807,1808,1832,1835,1840,1841,1842,1843,1844,1845,1850,1851,1852,1853,1854,1855,1856,1858,1859,1860,1864,1865,1866,1874,1880,1889,1904,1905,1906,1942,1943,1944,1945,1946,1947,1948,1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2016,2066,2067,2068,2069,2070,2071,2072,2076,2079,2083,2095,2098,2110,2119,2120,2121,2122,2123,2124,2148,2149,2150,2152,2157,2159,2161,2162,2171,2172,2173,2174,2177,2179,2180,2181,2182,2187,2188,2196,2198,2199,2216,2217,2222,2226,2286,2304,2305,2316,2317,2318,2322,2717,2840,2842,2843,2845,2929,2981,2982,2983,3375,3377,3379,3792,3796,3802,3844,3859,3994,3995,4015,4027,4098,4139,4169,4170,4171,4172,4175,4177,4178,4179,4180,4181,4214,4215,4243,4244,4245,4253,4257,4373,4416,4953,4963,4986,5030,5219,5220,5221,5222,5223,5225,5233,5234,5237,5240,5248,5254,5259,5260,5261,5266,5414,5906,5907,5908,5941,5944,5946,5971,6074,6097,6108,6133,6174,6215,6295,6300,6306,6421,6493,6585,8158,8192,8223,8243,8325,8341,8395,8406,8418,8424,8428,8429,8436,8517,8518,8519,8520,8521,8522,8523,8524,8525,8526,8528,8529,8530,8531,8532,8535,8536,8537,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8549,8550,8551,8552,8553,8554,8555,8556,8557,8558,8559,8560,8561,8562,8563,8564,8565,8566,8567,8568,8633,8692,8693,8694,8695,8973,9009,9141,9178,9182,9183,9186,9187,9301,9390,9408,9430,9432,9849,10214,10340,10345,10369,10370,10410,10466,10469,10478,11142,11153,11472,11478,11504,12011,12030,12100,12101,12118,12427,12430,12435,12437,12441,12442,12445,12508,12526,12527,12528,12535,12571,13527,13687,13692,13911,14063,14065,14066,14067,14068,14069,14070,14071,14072,14073,14074,14075,14076,14077,14078,14079,14080,14081,14082,14083,14084,14085,14086,14087,14088,14189,14453,15093,15290,15299,15317,15396,15397,15427,15428,15451,15515,15703,15778,17416,17420,17422,17423,17435,17436,17437,17438,17439,17440,17441,17442,17443,17444,17446,17453,17472,17477,17490,17510,17514,17515,17531,17664,17665,17666,17667,17668,17669,17670,17671,17672,17673,17674,17675,17676,17677,17678,17679,17680,17681,17682,17683,17684,17685,17686,17687,17688,17689,17690,17691,17692,17693,17694,17695,17696,17697,17698,17699,17700,17701,17702,17703,17704,17705,17706,17707,17708,17709,17710,17711,17712,17713,17714,17715,17716,17717,17718,17719,17720,17721,17722,17723,17724,17725,17726,17727,17728,17729,17730,17731,17732,17761,17768,17813,19091,19099,19111,19115,19116,19117,19118,19119,19120,19121,19122,19123,19124,19210,19273,19291,19319,19383,19384,19385,19911,19912,19914,19916,19930,19931,20301,20346,20364,20365,20367,20467,20468,20469,20470,20471,20472,20473,20474,20475,20476,20477,20491,20492,20493,20494,20502,20508,20683,20684,20685,20686,20687,20689,20691,20694,20792,20811,20818,20819,20820,20821,20851,20893,20904,20905,20906,20907,20909,20947,20978,20988,20991,21007,21013,21199,21288,21353,21484,21588,21597,21598,21599,22264,22835,22860,23051,23052,23053,23054,23055,23056,23057,23058,23059,23060,23061,23062,23063,23064,23065,23066,23067,23068,23069,23070,23071,23072,23073,23074,23075,23076,23077,23078,23079,23080,23081,23082,23083,23084,23085,23086,23087,23088,23089,23090,23422,23596,23959,24018,24120,24342,24426,25678,26464,26581,26625,26711,26712,26739,26740,26767,26794,26818,26819,26848,27032,27794,28107,28123,28246,28866,29520,29521,29532,29551,29581,29600,29653,29670,29672,29693,29729,29737,30183,30396,30757,30854,30857,30893,31230,31242,31247,31273,32115,32161,32455,32462,32521,32557,32563,32604,32690,32726,32739,32962,33065,33515,33767,33793,33802,33813,33961,33967,34219,34282,34347,34358,34487,34575,34579,34659,34685,34870,36192,36193,36326,36340,36499,36539,36593,36625,36636,36650,36757,36787,36801,36813,36832,38099,38231,38238,38913,38962,38963,39065,39275,39784,40119,40140,41860,42599,42616,42675,43280,43380,43514,43917,43957,43976,44050,44051,44108,44109,44220,44738,44739,44751,44752,44753,44754,44755,44756,44757,44758,44759,44760,44761,44762,44763,44764,44765,44766,44767,44768,44769,44770,44771,44772,44773,44774,44775,44919,44920,45421,45424,45595,45969,45970,45972,45973,45974,45976,45979,46039,46041,46042,46043,46044,46045,46046,46047,46048,46049,46050
 """;
 }

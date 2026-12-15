@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 183 rows over 103 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 176 rows over 100 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -34,7 +34,6 @@ internal static partial class UndeclaredOverrides
         (typeof(atom_movable_render_step), "ex_act"), // /atom/movable/render_step (tg: code/modules/visuals/render_steps.dm:26)
         (typeof(mob_living_carbon), "wash"), // /mob/living/carbon (tg: code/modules/mob/living/carbon/carbon.dm:1024)
         (typeof(mob_living_carbon_human), "wash"), // /mob/living/carbon/human (tg: code/modules/mob/living/carbon/human/human.dm:621)
-        (typeof(mob_living_basic_space_dragon), "pre_attack"), // /mob/living/basic/space_dragon (tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:188)
         (typeof(obj_item_clothing_head_helmet_abductor), "dropped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:641)
         (typeof(obj_item_clothing_head_helmet_abductor), "equipped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:634)
         (typeof(obj_item_clothing_head_helmet_skull_cosmic), "attack_self"), // /obj/item/clothing/head/helmet/skull/cosmic (tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:16)
@@ -193,10 +192,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_structure_mounted_gun), "attack_hand"), // /obj/structure/mounted_gun (tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:107)
         (typeof(obj_structure_mounted_gun), "item_interaction"), // /obj/structure/mounted_gun (tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:84)
         (typeof(obj_structure_mounted_gun_ballista), "item_interaction"), // /obj/structure/mounted_gun/ballista (tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:367)
-        (typeof(obj_structure_carp_rift), "attackby"), // /obj/structure/carp_rift (tg: code/modules/antagonists/space_dragon/carp_rift.dm:334)
-        (typeof(obj_structure_carp_rift), "ex_act"), // /obj/structure/carp_rift (tg: code/modules/antagonists/space_dragon/carp_rift.dm:180)
-        (typeof(obj_structure_carp_rift), "hitby"), // /obj/structure/carp_rift (tg: code/modules/antagonists/space_dragon/carp_rift.dm:341)
-        (typeof(obj_structure_carp_rift), "play_attack_sound"), // /obj/structure/carp_rift (tg: code/modules/antagonists/space_dragon/carp_rift.dm:193)
         (typeof(obj_structure_constructshell), "item_interaction"), // /obj/structure/constructshell (tg: code/modules/antagonists/wizard/equipment/soulstone.dm:292)
         (typeof(obj_structure_energy_net), "atom_destruction"), // /obj/structure/energy_net (tg: code/modules/mod/modules/modules_ninja.dm:934)
         (typeof(obj_structure_energy_net), "play_attack_sound"), // /obj/structure/energy_net (tg: code/modules/mod/modules/modules_ninja.dm:930)
