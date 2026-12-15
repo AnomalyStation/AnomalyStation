@@ -549,6 +549,30 @@ public partial class SoundPlayer : Node
         tween.TweenCallback(Callable.From(fading.QueueFree));
     }
 
+    /// <summary>
+    /// Moves the one-shot effects that still play without a place (sounds sent to the player himself, as tg's round-end song is) into
+    /// players of their own under <paramref name="parent"/>, from where each was, each freed when it ends. BYOND keeps playing a client's
+    /// sounds through world/Reboot's reconnect, and tg plays the round-end song just before it (ticker.dm:849); here the round's scene
+    /// goes at once, so the game scene hands them over before it leaves.
+    /// </summary>
+    // DEVIATION(DV1378)
+    public void CarryOver(Node parent)
+    {
+        if (Mixer == null || parent == null)
+            return;
+        foreach (VoiceRef v in Mixer.Active())
+        {
+            VoiceState state = Mixer.Voice(v);
+            AudioStreamPlayer from = v.Pool == VoicePool.Centred ? _centred[v.Index] : null;
+            if (from == null || state.Repeat || SoundMixer.CategoryOf(state.Channel) != SoundCategory.Effects || !from.Playing || from.Stream == null)
+                continue;
+            var carried = new AudioStreamPlayer { Name = "Carried", Stream = from.Stream, Bus = from.Bus, VolumeDb = from.VolumeDb, PitchScale = from.PitchScale };
+            parent.AddChild(carried);
+            carried.Finished += carried.QueueFree;
+            carried.Play(from.GetPlaybackPosition());
+        }
+    }
+
     private void StopPlayer(VoiceRef v)
     {
         if (v.Pool == VoicePool.Positional)

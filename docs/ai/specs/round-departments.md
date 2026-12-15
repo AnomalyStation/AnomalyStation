@@ -119,8 +119,8 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | Id | What | Size | Parallel with |
 |---|---|---|---|
 | B28 | Dynamic: Obsession, Nations and the Dynamic Tweak; the stale rows | 1 d | B29, B31 |
-| B29 | The escape shuttle's hyperspace events and their ghost roles (done, b29 branch) | 1 d | B28, B31, B34 |
-| B30 | The round end: the song, the logout report, the suicide roles | 0.5 d | B31, B32, B34 |
+| B29 | The escape shuttle's hyperspace events and their ghost roles (done) | 1 d | B28, B31, B34 |
+| B30 | The round end: the song, the logout report, the suicide roles (done) | 0.5 d | B31, B32, B34 |
 | B31 | The departments' tools: gun crafting, the reflex hammer, the paramedic's crowbar, the held bee, the jobs' outfits | 1 d | B28, B29, B30 |
 | B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle | 1.5 d | B30, B34 |
 | B33 | tg's job configuration (`jobconfig.toml`) | 0.5 d | B31, B32, B34 |
@@ -242,3 +242,11 @@ spawns are inert (the fire shark, not-translated 375, D333). tg kept: `player_co
 no ghost even for `spawn_anyway_if_no_player`. Tests: `ShuttleHyperspaceEventTests` (core, 8, seeds 19270-19276) and
 `ShuttleEventTests`' hitchhiker flight on MetaStation (server, seed 19277: a ghost signs up to the poll and lands in hyperspace
 beside the flying shuttle, in the hitchhiker's gear).
+
+**B30 (done).** `ticker.dm`'s `Shutdown` and `choose_round_end_song` (the song of `config/reboot_themes/` at each player's
+`sound_midi` volume; the host writes the clone's song names into the world's config folder, `TgStrings.MountRebootThemes`, DV1379; the
+sound tool copies and indexes the 11 songs at their tg path; the client carries a song still playing over the between-rounds screen,
+DV1378), PostSetup's logout report timer with `GLOB.logout_timer_set` and `display_roundstart_logout_report`, and
+`reopen_roundstart_suicide_roles` with its command report (off as tg ships it; the server's four `REOPEN_ROUNDSTART_SUICIDE_ROLES` keys pass
+through). Class C rows and the inactivity gap: not-translated.md 376. Tests: `RoundEndSongAndReportTests` (core),
+`RoundEndSongGameplayTests` (server).

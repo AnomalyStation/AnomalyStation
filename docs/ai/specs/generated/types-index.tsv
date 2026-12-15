@@ -1955,7 +1955,7 @@ proc	/datum/controller/global_vars	InitGlobalstickbanadminexemptiontimerid	code/
 proc	/datum/controller/global_vars	InitGlobalsmites	code/_globalvars/admin.dm:12		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_notice	code/_globalvars/admin.dm:14		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalvv_special_lists	code/_globalvars/admin.dm:17		yes	full	proc root
-proc	/datum/controller/global_vars	InitGloballogout_timer_set	code/_globalvars/admin.dm:20		no	-	proc root
+proc	/datum/controller/global_vars	InitGloballogout_timer_set	code/_globalvars/admin.dm:20		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalspanname_to_formatting	code/_globalvars/admin.dm:36		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalarcade_prize_pool	code/_globalvars/arcade.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalbitfields	code/_globalvars/bitfields.dm:1		yes	full	proc root
@@ -2982,8 +2982,8 @@ proc	/datum/controller/subsystem/ticker	check_finished	code/controllers/subsyste
 proc	/datum/controller/subsystem/ticker	get_player_ready_states	code/controllers/subsystem/ticker.dm:207		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	setup	code/controllers/subsystem/ticker.dm:213		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	PostSetup	code/controllers/subsystem/ticker.dm:287		yes	full	proc root
-proc	/datum/controller/subsystem/ticker	display_roundstart_logout_report	code/controllers/subsystem/ticker.dm:355		no	-	proc root
-proc	/datum/controller/subsystem/ticker	reopen_roundstart_suicide_roles	code/controllers/subsystem/ticker.dm:407		no	-	proc root
+proc	/datum/controller/subsystem/ticker	display_roundstart_logout_report	code/controllers/subsystem/ticker.dm:355		yes	full	proc root
+proc	/datum/controller/subsystem/ticker	reopen_roundstart_suicide_roles	code/controllers/subsystem/ticker.dm:407		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	OnRoundstart	code/controllers/subsystem/ticker.dm:445	cb	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	OnRoundend	code/controllers/subsystem/ticker.dm:452	cb	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	create_characters	code/controllers/subsystem/ticker.dm:458		yes	full	proc root
@@ -3004,8 +3004,8 @@ proc	/datum/controller/subsystem/ticker	SetRoundEndSound	code/controllers/subsys
 proc	/datum/controller/subsystem/ticker	Reboot	code/controllers/subsystem/ticker.dm:797	reason,end_string,delay	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	reboot_callback	code/controllers/subsystem/ticker.dm:826	reason,end_string	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	cancel_reboot	code/controllers/subsystem/ticker.dm:840	user	yes	full	proc root
-proc	/datum/controller/subsystem/ticker	Shutdown	code/controllers/subsystem/ticker.dm:849		no	-	proc
-proc	/datum/controller/subsystem/ticker	choose_round_end_song	code/controllers/subsystem/ticker.dm:860		no	-	proc root
+proc	/datum/controller/subsystem/ticker	Shutdown	code/controllers/subsystem/ticker.dm:849		yes	full	proc
+proc	/datum/controller/subsystem/ticker	choose_round_end_song	code/controllers/subsystem/ticker.dm:860		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	set_lobby_music	code/controllers/subsystem/ticker.dm:871	new_music,override	yes	full	proc root
 type	/datum/controller/subsystem/job	/datum/controller/subsystem	code/controllers/subsystem/job.dm:2	base	datum_controller_subsystem_job	1	0
 proc	/datum/controller/subsystem/job	generate_config_singletons	code/controllers/configuration/entries/jobs.dm:4		yes	full	proc root

@@ -223,6 +223,15 @@ BUG_REPORTS data/bug_reports
 #GATEWAY_DELAY 18000
 #CONFIG_GATEWAY_CHANCE 0
 
+## tg's reopened roundstart suicide roles: REOPEN_ROUNDSTART_SUICIDE_ROLES frees the job slot of each crew member who killed himself
+## early in the round, REOPEN_ROUNDSTART_SUICIDE_ROLES_DELAY seconds after the round start (at least 30; tg's default 4 minutes), so a
+## late joiner can take it. Command jobs only with REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_POSITIONS; with
+## REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_REPORT the crew gets a command report naming the reopened jobs. Off by default, as in tg.
+#REOPEN_ROUNDSTART_SUICIDE_ROLES
+#REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_POSITIONS
+#REOPEN_ROUNDSTART_SUICIDE_ROLES_DELAY 240
+#REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_REPORT
+
 ## D335: the launcher. The name, the text and the mode its server list shows (with the map the server has loaded), and the status
 ## answer the list is made from: GET /status over TCP on the game's port number (open that TCP port too).
 #SERVER_NAME Anomaly Station

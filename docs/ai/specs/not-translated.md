@@ -2611,7 +2611,7 @@ Newspaper, BountyBoard and NtosBountyBoard windows.
 | `newscaster_data.dm:193-199`, `:229-235`, `newscaster_machine.dm:687-707`, `:717-735` | the cross-sector channels' other servers (`send2otherserver`) and the admins' notices and REJECT link: the port runs one server and links none, so a cross-sector channel is made locked after its approval time, as in tg without linked servers or an admin | a cross-sector channel | admin tooling, linked servers (never) | `newscaster_data.cs`, `newscaster_machine.cs` |
 | `newspaper.dm:105`, `:154`, `:165` | the read newspaper's field of view cone (`add_fov_trait`, the 2D client's; the 3D view is the client's, as the panic attack's) | reading a newspaper | never as such (presentation) | `newspaper.cs` |
 | `newspaper.dm:73` | the newspaper's suicide (`live-partial.txt` SI6b; its screentips are translated, leftovers LO3) | the suicide verb | M10+ | `Generated/LivePartial/obj.g.cs` |
-| `roundend.dm:157`, `ticker.dm:850` | the round's newscaster log (`gather_newscaster`, `newscaster.json` in the round's log folder; the ticker's Shutdown) | the round's end | the logs (M10+) | (none) |
+| `roundend.dm:157`, `ticker.dm:850` | the round's newscaster log (`gather_newscaster`, `newscaster.json` in the round's log folder; the ticker's Shutdown) | the round's end | never (class C, section 376) | (none) |
 | `betting.dm:182-193`, `admin_newscaster.dm`, `world_topic.dm:296-312` | the other writers of the news (the request console's announcement translated, gaps SC1; the library's book club feed, gaps LB1): the SpaceBet app, the admins' newscaster and the cross-server topics | their machines and apps | with them | (inert) |
 
 ## 172. Leaning, the table slam and the table flip (gaps L1, D327)
@@ -4710,7 +4710,7 @@ AD13e made Play Internet Sound (the server runs yt-dlp), Request Internet Sound 
 |---|---|---|---|---|
 | `code/modules/admin/verbs/jukebox_moderation.dm:57` | Browse's Download, giving the admin a track to save (it tells the admin it is not available) | the Browse window | none | `modules/admin/verbs/jukebox_moderation.cs` |
 | `code/datums/components/jukebox.dm` | the jukebox machines playing an uploaded track to the players near them: the track's file is not sent to clients | a jukebox playing a config track | the jukebox sound pass | `datums/components/jukebox.cs` |
-| `code/controllers/subsystem/ticker.dm:786`, `:849` | the round end sound Set Round End Sound would choose | the round end | the round end sound pass | `controllers/subsystem/ticker.cs` |
+| `code/controllers/subsystem/ticker.dm:786` | the round end sound Set Round End Sound would choose (Shutdown, `:849`, plays `round_end_sound` since B30, but an uploaded file is not on the clients) | the round end | interface.md B21 | `controllers/subsystem/ticker.cs` |
 
 ## 311. The wizard's and the blob's items left (leftovers A1, D358)
 
@@ -5130,3 +5130,16 @@ base `pre_equip` came along, and the fireball burst fired against the shuttle's 
 as tg runs it, and so is the stack trace a basic mob's Initialize gives for being made in nullspace (`basic.dm:118`). The
 deathmatch's loadouts without procs of their own turned live with their base. DV238 is retired: `setup_shuttle_events` rolls every event with tg's odds.
 | `code/modules/shuttle/shuttle_events/carp.dm:66` | the fire shark event spawns the heretic's fire shark (`basic/heretic/fire_shark.dm`, inert); the admins' Change Shuttle Events does not offer it (DV1037) | an admin adding the event (its odds are 0) | with the heretic (D333) | `modules/shuttle/shuttle_events/player_controlled.cs` |
+## 376. The round end's leftovers (round-departments.md B30)
+B30 made tg's round-end song (`SSticker/Shutdown`, `choose_round_end_song`, `ticker.dm:849-866`: one of `config/reboot_themes/`'s songs
+at each player's MIDI volume; the host names the clone's songs, the sound tool copies them for the clients), the roundstart logout
+report to the admins (`ticker.dm:298-303`, `:355-405`) and the reopened roundstart suicide roles (`:304-307`, `:407-442`, off as tg
+ships them; the server's `REOPEN_ROUNDSTART_SUICIDE_ROLES` keys) live. What is left, with the class C seams of the round end:
+| `ticker.dm:372` | the report's "Connected, Inactive" line: BYOND's `client.inactivity` is not counted (always 0, `client.builtin.cs`), so an idle connected player is never listed | the logout report | when the client's inactivity is counted | `controllers/subsystem/ticker.cs` |
+| `ticker.dm:861` | a host's own round-end songs: the server names the songs of the clone's `config/reboot_themes/`, which the clients carry; a song a host drops in its config folder would not be on the clients (DV1379) | the round end | never as such (the clients play only their own files) | `Infrastructure/TgStrings.cs` |
+| `ticker.dm:680` (`send_news_report`, `news_report`) | the cross-server news report of the round's end | the round end | never (class C: cross-server) | `__HELPERS/roundend.cs` |
+| `roundend.dm:301` (`TriggerRoundEndTgsEvent`) | TGS's round-end event | the round end | never (class C: TGS) | `__HELPERS/roundend.cs` |
+| `emergency.dm:136-147` | the escape shuttle's name in the round's database row | the shuttle's registration | never (class C: SSdbcore) | `modules/shuttle/mobile_port/variants/emergency/emergency.cs` |
+| `roundend.dm:9` (`gather_roundend_feedback`) | the round-end data file and its blackbox statistics | the round end | never (class C: the round's feedback logs) | `__HELPERS/roundend.cs` |
+| `ticker.dm:309-322`, `:327-329` | PostSetup's database row of the round (SSdbcore) and `send2adminchat`'s round-start notice (TGS) | the round start | never (class C) | `controllers/subsystem/ticker.cs` |
+The credits' `contributors.dmi` and the nebula's parallax keep their own rows in this file (`screen_objects/credits.dm:11-22`, `negative_traits.dm:477`).

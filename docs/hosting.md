@@ -123,6 +123,10 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
   `GATEWAY_DELAY` (deciseconds, default 18000) is how long the gateway waits before it reaches it, and `CONFIG_GATEWAY_CHANCE` is tg's
   chance to pick from the config folder's `away_missions/` folder instead (not mounted by this server). An admin loads any enabled map
   with Load Away Mission whether or not this is set.
+- `REOPEN_ROUNDSTART_SUICIDE_ROLES`: tg's reopened suicide roles, off by default. `REOPEN_ROUNDSTART_SUICIDE_ROLES_DELAY` seconds after the
+  round start (default 240, at least 30) the job slot of each crew member who killed himself is free again for a late joiner; command jobs
+  too with `REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_POSITIONS`, and `REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_REPORT` prints a command report
+  naming them.
 - Jukebox music: an admin with the Server right uploads an Ogg Vorbis file with Jukebox Upload Music (named `Title+beat.ogg`, as tg's jukebox
   reads it); the files are kept in `config/jukebox_music/sounds/` next to `server.txt`, where Jukebox Browse Music lists and deletes them. An
   update keeps it, and a backup should include it.

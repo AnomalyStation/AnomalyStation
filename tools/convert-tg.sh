@@ -33,8 +33,9 @@ fi
 echo "== convert tg's icons (tools/Anomaly.Tools.Icons)"
 dotnet run --project "$repo/tools/Anomaly.Tools.Icons" -c Debug -- --tg "$tg" --out "$assets"
 
-# the copy runs again for an index from before the MIDI notes' renders (tools/Anomaly.Tools.Sounds/rendered), which has no "render"
-if [ ! -f "$assets/sound/index.json" ] || ! grep -q '"render":' "$assets/sound/index.json"; then
+# the copy runs again for an index from before the MIDI notes' renders (tools/Anomaly.Tools.Sounds/rendered), which has no "render",
+# or from before the round-end songs (config/reboot_themes/)
+if [ ! -f "$assets/sound/index.json" ] || ! grep -q '"render":' "$assets/sound/index.json" || ! grep -q 'config/reboot_themes/' "$assets/sound/index.json"; then
     echo "== copy tg's sounds (tools/Anomaly.Tools.Sounds)"
     dotnet run --project "$repo/tools/Anomaly.Tools.Sounds" -c Debug -- --tg "$tg" --out "$assets"
 fi

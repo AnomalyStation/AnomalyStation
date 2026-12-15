@@ -372,7 +372,8 @@ public sealed class ServerConfig
 
     /// <summary>
     /// The settings of tg's own config that the host passes through to the world, as tg's <c>KEY value</c> lines (<see cref="TgPassThrough"/>):
-    /// the playtime tracking, the VPN check, the round start's away mission and the panic bunker. World input, so a replay's log keeps them.
+    /// the playtime tracking, the VPN check, the round start's away mission, the panic bunker and the reopened suicide roles. World input, so a
+    /// replay's log keeps them.
     /// </summary>
     public IReadOnlyList<string> TgConfig { get; init; } = [];
 
@@ -385,6 +386,8 @@ public sealed class ServerConfig
         ("ipintel_rate_minute", false), ("ipintel_cache_length", false), ("ipintel_exempt_playtime_living", false),
         ("roundstart_away", true), ("gateway_delay", false), ("config_gateway_chance", false),
         ("panic_bunker", true), ("panic_bunker_living", false), ("panic_bunker_interview", true),
+        ("reopen_roundstart_suicide_roles", true), ("reopen_roundstart_suicide_roles_command_positions", true),
+        ("reopen_roundstart_suicide_roles_delay", false), ("reopen_roundstart_suicide_roles_command_report", true),
     ];
 
     /// <summary>Where yt-dlp finds ffmpeg, which converts the sound to Ogg Vorbis (<c>--ffmpeg PATH</c>, <c>FFMPEG</c>): ffmpeg's folder or its program; null: it is on the server's path.</summary>
@@ -576,6 +579,10 @@ public sealed class ServerConfig
         ["panic_bunker"] = ("panic_bunker", Kind.Flag),
         ["panic_bunker_living"] = ("panic_bunker_living", Kind.Text),
         ["panic_bunker_interview"] = ("panic_bunker_interview", Kind.Flag),
+        ["reopen_roundstart_suicide_roles"] = ("reopen_roundstart_suicide_roles", Kind.Flag),
+        ["reopen_roundstart_suicide_roles_command_positions"] = ("reopen_roundstart_suicide_roles_command_positions", Kind.Flag),
+        ["reopen_roundstart_suicide_roles_delay"] = ("reopen_roundstart_suicide_roles_delay", Kind.Text),
+        ["reopen_roundstart_suicide_roles_command_report"] = ("reopen_roundstart_suicide_roles_command_report", Kind.Flag),
         ["server_name"] = ("server_name", Kind.Text),
         ["server_description"] = ("server_description", Kind.Text),
         ["server_mode"] = ("server_mode", Kind.Text),

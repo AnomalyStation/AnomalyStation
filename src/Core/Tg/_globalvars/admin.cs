@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: spanname_to_formatting (the narrate verbs' span list) and the smites; the file's other globals are translated beside the code that uses them.
+// PARTIAL: spanname_to_formatting (the narrate verbs' span list), the smites and logout_timer_set (the roundstart logout report's time); the file's other globals are translated beside the code that uses them.
 
 public partial class datum_controller_global_vars
 {
@@ -20,6 +20,16 @@ public partial class datum_controller_global_vars
     public virtual void InitGlobalsmites()
     {
         smites = init_smites() as DmList;
+    }
+
+    // Stores the value set for the AFK timer callback
+    // tg: code/_globalvars/admin.dm:19  GLOBAL_VAR(logout_timer_set)
+    public object logout_timer_set;
+
+    // tg: code/_globalvars/admin.dm:19  (GLOBAL_UNMANAGED(logout_timer_set), __DEFINES/__globals.dm:11)
+    public virtual void InitGloballogout_timer_set()
+    {
+        return;
     }
 
     ///A giant associative list of span names, and the associated key to create the text span. Used for narrate verbs.

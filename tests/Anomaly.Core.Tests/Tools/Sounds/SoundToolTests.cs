@@ -211,6 +211,21 @@ public class SoundToolTests : IDisposable
     }
 
     [Fact]
+    public void TheRoundEndSongsAreCopiedAndIndexedAtTheirConfigPath()
+    {
+        string tg = MakeClone();
+        Write(Path.Combine(tg, "config/reboot_themes/yeehaw.ogg"), OggBuilder.Make(44100, 1, 44100));
+        var run = Run(tg);
+        Assert.Equal(0, run.Code);
+        JsonElement song = Entry(run.Index, "config/reboot_themes/yeehaw.ogg");
+        Assert.Equal("config/reboot_themes/yeehaw.ogg", song.GetProperty("file").GetString());
+        Assert.Equal(10.0, song.GetProperty("ds").GetDouble());
+        Assert.Equal("CC BY-SA 3.0 (tg README)", song.GetProperty("licence").GetString());
+        Assert.Equal(File.ReadAllBytes(Path.Combine(tg, "config/reboot_themes/yeehaw.ogg")),
+            File.ReadAllBytes(Path.Combine(_root, "out", "config/reboot_themes/yeehaw.ogg")));
+    }
+
+    [Fact]
     public void ANonCommercialFileGoesToSoundNcWithANoticeAndTheIndexPointsThere()
     {
         string tg = MakeClone("three.ogg - https://freesound.org/people/x/sounds/1/ , License: CC BY-NC 4.0\n");

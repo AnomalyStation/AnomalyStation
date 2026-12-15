@@ -11,6 +11,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Dynamic gets tg's Obsession and Nations rulesets (separatist departments under United Nations laws) and the hidden event that adds antagonists.
 - Ghosts can be shot at the fleeing escape shuttle as carp, hitchhikers, greytide or an alien queen; fireballs may burst past it in hyperspace.
+- The round's end plays one of tg's round-end songs to every player; admins get tg's roundstart logout report.
 - Ghosts get Auto Follow Debris while a meteor or rod flies; admin ghosts can toggle AI interaction with machines and drag ghosts into bodies.
 - Admins open asay with the admin say key (F3 in Classic TG) and use dead chat with :d; a station charter's custom name reaches them with a REJECT link.
 - Role bans in the server's database now hold, as in tg: OOC, custom emotes, jobs, antagonists and ghost roles; an admin who passes a ban is told on joining.

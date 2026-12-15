@@ -190,6 +190,30 @@ public static class TgStrings
         return copied;
     }
 
+    /// <summary>tg's folder of round-end songs, which SSticker's choose_round_end_song lists (ticker.dm:861).</summary>
+    public const string RebootThemes = "config/reboot_themes/";
+
+    /// <summary>
+    /// Writes an empty file into <paramref name="files"/> for each song in the clone's <c>config/reboot_themes/</c>, and returns how
+    /// many: the round end picks one by its name and sends the name, and each client plays its own copy of the file (the sound tool
+    /// copies the songs with tg's sounds), so the server needs only the names.
+    /// </summary>
+    // DEVIATION(DV1379): the clone's songs, not the host's config folder's
+    public static int MountRebootThemes(IDmFileSystem files, string tgRoot)
+    {
+        ArgumentNullException.ThrowIfNull(files);
+        string folder = string.IsNullOrEmpty(tgRoot) ? null : Path.Combine(tgRoot, "config", "reboot_themes");
+        if (folder == null || !Directory.Exists(folder))
+            return 0;
+        int mounted = 0;
+        foreach (string file in Directory.EnumerateFiles(folder, "*.ogg"))
+        {
+            files.WriteText(RebootThemes + Path.GetFileName(file), "");
+            mounted++;
+        }
+        return mounted;
+    }
+
     /// <summary>
     /// The tgstation clone: <c>$ANOMALY_TGSTATION</c>, else <c>../tgstation</c> next to the repository (the directory holding
     /// <c>AnomalyStation.sln</c>) found from one of <paramref name="startDirectories"/>, else next to the main checkout of

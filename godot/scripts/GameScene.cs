@@ -838,6 +838,7 @@ public partial class GameScene : Node3D
         {
             // D306: tg's world/Reboot ended the round: the connection waits on the host's lobby for the next one
             GD.Print("[anomaly] the round has ended: waiting for the next one");
+            _sound?.CarryOver(GetTree().Root); // the round-end song plays on over the screen between the rounds
             _leaving = true;
             _keepFeed = true;
             App.Instance.GoToBetweenRounds();

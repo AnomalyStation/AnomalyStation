@@ -458,6 +458,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     {
         _tgRoot ??= TgStrings.Locate(AppContext.BaseDirectory, Directory.GetCurrentDirectory()) ?? "";
         int mounted = TgStrings.Mount(state.Files, _tgRoot);
+        TgStrings.MountRebootThemes(state.Files, _tgRoot); // the round-end songs' names (SSticker's Shutdown picks one)
         if (mounted == 0 && !_warnedNoTgStrings)
         {
             _warnedNoTgStrings = true;
