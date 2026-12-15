@@ -669,14 +669,26 @@ default /turf/open/floor/iron | /area/misc/testroom
 55,38: /obj/machinery/atmospherics/pipe/bridge_pipe/brown/hidden | /turf/open/floor/plating | /area/misc/testroom
 59,38: /obj/machinery/atmospherics/pipe/bridge_pipe/cyan/hidden{dir = 8} | /turf/open/floor/plating | /area/misc/testroom
 63,38: /obj/machinery/atmospherics/pipe/bridge_pipe/cyan/hidden/layer4{dir = 4} | /turf/open/floor/plating | /area/misc/testroom
+54,35: /turf/closed/wall | /area/misc/testroom
+55,35: /obj/machinery/door/airlock/external | /turf/open/floor/iron | /area/misc/testroom
+56,35: /turf/closed/wall | /area/misc/testroom
+58,35: /turf/closed/wall | /area/misc/testroom
+60,35: /turf/closed/wall | /area/misc/testroom
 35,34: /obj/machinery/atmospherics/components/trinary/filter/atmos/plasma{dir = 4} | /turf/open/floor/plating | /area/misc/testroom
 39,34: /obj/machinery/atmospherics/components/trinary/filter/flipped/critical | /turf/open/floor/plating | /area/misc/testroom
 43,34: /obj/machinery/atmospherics/components/trinary/filter/flipped/layer2{dir = 8} | /turf/open/floor/plating | /area/misc/testroom
 47,34: /obj/machinery/atmospherics/components/trinary/mixer{dir = 4} | /turf/open/floor/plating | /area/misc/testroom
 51,34: /obj/machinery/atmospherics/components/trinary/mixer/airmix{dir = 4} | /turf/open/floor/plating | /area/misc/testroom
 55,34: /obj/machinery/atmospherics/components/unary/airlock_pump{dir = 1} | /turf/open/floor/iron | /area/misc/testroom
+58,34: /obj/machinery/door/airlock/external | /turf/open/floor/iron | /area/misc/testroom
 59,34: /obj/machinery/atmospherics/components/unary/airlock_pump/unbolt_only{dir = 8} | /turf/open/floor/iron | /area/misc/testroom
+60,34: /obj/machinery/door/airlock/external | /turf/open/floor/iron | /area/misc/testroom
 63,34: /obj/machinery/atmospherics/components/unary/outlet_injector{dir = 1} | /turf/open/floor/iron | /area/misc/testroom
+54,33: /turf/closed/wall | /area/misc/testroom
+55,33: /obj/machinery/door/airlock/external | /turf/open/floor/iron | /area/misc/testroom
+56,33: /turf/closed/wall | /area/misc/testroom
+58,33: /turf/closed/wall | /area/misc/testroom
+60,33: /turf/closed/wall | /area/misc/testroom
 
 [chunk 65 33 1]
 66,62: /turf/closed/wall | /area/misc/testroom

@@ -54,6 +54,7 @@ Items, spawners, landmarks, mapping helpers and docking ports are left out; mobs
 ## Expected warnings
 
 The objects stand without their surroundings, so the server log has a few warnings that are not faults: duplicate APCs in
-the one area, the airlock pumps that find no airlocks to cycle, and the shuttles' missing docking ports (no shuttle comes
-to this map). Buttons, switches and consoles are not linked to what they work on Meta.
+the one area and the shuttles' missing docking ports (no shuttle comes to this map). Buttons, switches and consoles are not
+linked to what they work on Meta. A few things that tg would crash or runtime on when they stand alone get their partners
+in their cell: the airlock pumps stand between two external airlocks, and the mech pad console has a mech pad beside it.
 
