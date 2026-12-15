@@ -324,6 +324,11 @@ fix. Off-station (group 3): Ice Box's mounted guns come with A23's cannons only 
 - SpyUplink: each bounty's help text lacks tg's italic BlockQuote, "Reward:" is bold where tg has italic, and the bounties have
   no candystripe or Section box of their own (`SpyUplink.tsx`).
 - The revenant seen by a ghost is faint and dark in poor light (glide-ghost.png), not tg's pale spirit.
+- The space dragon's fire breath: the flame sprites are faint, and under their red light the dragon reads dark grey, not its
+  chosen blue (a21 fire.png, fire-dragon.png).
+- AntagInfoHeretic: the window's background is very see-through, and its tabs sit packed on the left where tg's `<Tabs fluid>`
+  stretches them across the row (a17a tree-paths.png; part b may fix the tabs).
+- The heretic's rune: no "drawing rune..." or "rune created" balloon over the drawing (a17a rune-drawing.png, rune-drawn.png).
 
 **A14**. The nightmare antagonist whole (`nightmare.dm`: the datum with its moods dulled by one, the preview
 outfit, the fluff objective), its Terrorize spell (granted by the brain to an antagonist only) and the terrified status (the fearful
