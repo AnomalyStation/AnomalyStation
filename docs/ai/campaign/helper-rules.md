@@ -50,7 +50,7 @@ Every tool call re-reads your whole context, so a long context, not the code you
   around what grep found, never whole large files; don't re-read a file you already read unless it changed. Build and
   test output: only the summary and the failures (`grep -E "error|Failed|Passed!|Failed!"`).
 - **No screenshots in your context.** Never open a screenshot (the Read tool on a .png) yourself. If you have the Agent
-  tool, give the shot paths with what each should show to one fresh subagent (model opus) and let it answer in a few lines
+  tool, give the shot paths with what each should show to one fresh subagent (model opus, effort medium) and let it answer in a few lines
   per shot; otherwise check what you can from the server log and the client's text output, and list the shots with what
   each should show in your report: the lead has them reviewed.
 
