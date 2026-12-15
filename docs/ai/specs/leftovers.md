@@ -41,9 +41,9 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 |---|---|---|---|---|---|---|---|
 | `Dm.Deferred` sites | 0 | 40 | 222 | 0 | 0 | 5 | 267 |
 | `live-partial.txt` rows | 0 | 83 | 28 | 0 | 0 | 0 | 111 |
-| `not-translated.md` rows | 2 | 223 | 227 | 2 | 164 | 0 | 618 |
+| `not-translated.md` rows | 2 | 223 | 229 | 2 | 164 | 0 | 620 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 351 | 478 | 2 | 164 | 5 | 1002 |
+| All | 2 | 351 | 480 | 2 | 164 | 5 | 1004 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
