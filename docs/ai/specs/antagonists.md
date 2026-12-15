@@ -88,7 +88,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
 | A21 | Space dragon and the carp rifts | 1 | 3 | 1.5 d | done |
-| A22 | Giant spiders | 1 | 9 | 1.5 d | planned |
+| A22 | Giant spiders | 1 | 9 | 1.5 d | done |
 | A23 | Pirates | 2 (a-b) | 6 | 2.5 d | planned |
 | A24 | Space ninja | 2 (a-b) | 41 | 2.5 d | planned; b after B35-B38 |
 | A25 | Voidwalker and sunwalker | 1 | 2 | 1.5 d | planned |
@@ -349,6 +349,18 @@ Defile, Malfunction, Blight, Haunt Object, and the shared `list_target` and tele
 "Revenant" midround ruleset (weight 5, min pop 10, more than 10 station corpses, spawned at a corpse, a morgue tray or a carp
 spawn). No deviation beyond DV1449. Tests: RevenantTests 14, RevenantSpellsTests 8, the server's RevenantGameplayTests (Meta).
 Not-translated section 397 is closed.
+
+**A22. Giant spiders (done).** One part on branch a22. `basic/space_fauna/spider/` whole: the growing young (spiderlings grow into
+young spiders and those into the giants by `growth_and_differentiation`, the giant tamed if the young was), the spiderlings and young
+spiders with their subtypes, the eight castes that were inert (ambush, guard, scout, tangle, tank, breacher, tarantula with its charge,
+broodmother) and the abilities: wrap (the cocoon, a human's corpse feeding the broodmother an enriched egg), lay eggs with the
+abnormal and enriched eggs, set directive, command, communication and warning, the solid web, web passage, reflective silk screen and
+web effigy. `antagonists/spiders/` whole (the spider and flesh spider datums and objective; no info window of its own, tg's
+AntagInfoGeneric), `spider_roles.dm` whole (the egg clusters, their ghost spawners with notify_ghosts and the radial pick of a
+spider), the changeling's flesh spider and Spread Infestation's bloody eggs, the spider serum's antagonist and the "Spiders" midround
+ruleset (weights 0/0/1/2 by tier, min pop 30: broodmother eggs nearly ripe in dark maintenance, the Lifesign Alert later). The gold core, stabilized
+gold extract and the tray's hunter spiderlings reach the now live spiders. No deviation. Tests: SpiderTests 8 and the server's
+SpidersGameplayTests (Meta). Not-translated section 404 is closed.
 
 **A16. Spies (done).** `antagonists/spy/` is translated whole and live: the spy datum (its uplink made on the PDA, the PDA's pen,
 a pen or the headset, a backup uplink action when none fits, one to three custom missions from `spy_objective.json` with an

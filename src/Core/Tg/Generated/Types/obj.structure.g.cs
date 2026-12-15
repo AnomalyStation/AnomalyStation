@@ -885,9 +885,9 @@ public partial class obj_structure_spider_effigy
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:2
-[DmPath("/obj/structure/spider/eggcluster"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_spider_eggcluster : obj_structure_spider
+// tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/spider/eggcluster")]
+public partial class obj_structure_spider_eggcluster
 {
     public obj_effect_mob_spawn_ghost_role_spider spawner; // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:7
 
@@ -902,7 +902,7 @@ public partial class obj_structure_spider_eggcluster : obj_structure_spider
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:41
-[DmPath("/obj/structure/spider/eggcluster/abnormal"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/spider/eggcluster/abnormal"), DmGeneratedOnly]
 public partial class obj_structure_spider_eggcluster_abnormal : obj_structure_spider_eggcluster
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:41
@@ -914,7 +914,7 @@ public partial class obj_structure_spider_eggcluster_abnormal : obj_structure_sp
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:45
-[DmPath("/obj/structure/spider/eggcluster/enriched"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/spider/eggcluster/enriched"), DmGeneratedOnly]
 public partial class obj_structure_spider_eggcluster_enriched : obj_structure_spider_eggcluster
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:45
@@ -926,7 +926,7 @@ public partial class obj_structure_spider_eggcluster_enriched : obj_structure_sp
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:49
-[DmPath("/obj/structure/spider/eggcluster/bloody"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/spider/eggcluster/bloody"), DmGeneratedOnly]
 public partial class obj_structure_spider_eggcluster_bloody : obj_structure_spider_eggcluster
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:49
@@ -939,7 +939,7 @@ public partial class obj_structure_spider_eggcluster_bloody : obj_structure_spid
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:54
-[DmPath("/obj/structure/spider/eggcluster/midwife"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/spider/eggcluster/midwife"), DmGeneratedOnly]
 public partial class obj_structure_spider_eggcluster_midwife : obj_structure_spider_eggcluster
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:54

@@ -1880,9 +1880,9 @@ public partial class datum_antagonist_ninja : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/spiders/spiders.dm:2
-[DmPath("/datum/antagonist/spider"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_spider : datum_antagonist
+// tg: code/modules/antagonists/spiders/spiders.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/spider")]
+public partial class datum_antagonist_spider
 {
     public object directive; // tg: code/modules/antagonists/spiders/spiders.dm:9
 
@@ -1898,9 +1898,9 @@ public partial class datum_antagonist_spider : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/spiders/spiders.dm:41
-[DmPath("/datum/antagonist/spider/flesh"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_spider_flesh : datum_antagonist_spider
+// tg: code/modules/antagonists/spiders/spiders.dm:41 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/spider/flesh")]
+public partial class datum_antagonist_spider_flesh
 {
     // tg: code/modules/antagonists/spiders/spiders.dm:41
     public datum_antagonist_spider_flesh()

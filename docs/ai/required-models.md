@@ -363,6 +363,14 @@ These are images only the patient sees (tg's client images, `override` on an inv
   (`antagonists/space_dragon/carp_rift.dm`, `icons/obj/anomaly.dmi`): a swirling portal tile in three colours, purple while a carp
   can come through (`carp_rift_carpspawn`), blue when none can (`carp_rift`), yellow once charged (`carp_rift_charged`), with a
   light of the same colour. Meanwhile tg's sprites as upright camera-facing pictures at tg's size (D460).
+- **The giant spiders** (A22, `space_fauna/spider/**`, `icons/mob/simple/arachnoid.dmi`): one rigged eight-legged spider body with a
+  skin per caste, as big as a man or bigger (the tarantula is MOB_SIZE_LARGE), each with its `_dead` pose: the guard (black, red eyes),
+  ambush (white, pink eyes), hunter (black, purple eyes), scout (blue-black, blue eyes), nurse (black, green eyes), tangle (brown),
+  tank (purple with a white top, yellow eyes), breacher (light brown with red), tarantula (huge, black, abyssal red eyes), viper,
+  broodmother (`midwife`, black, green eyes) and the changeling's flesh spider (`flesh`); the young spiders (`young_*`) and the
+  spiderlings (`spiderling`, `*_spiderling`) as smaller versions. Their nest (`icons/effects/effects.dmi`): the egg cluster (`eggs`, a
+  lumpy pale clutch; the bloody one from `icons/mob/simple/meteor_heart.dmi`), the cocoons (`cocoon1-3`, the humanoid
+  `cocoon_large1-3`) and the web effigy. Meanwhile the client draws tg's sprites as upright camera-facing pictures (D460).
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 

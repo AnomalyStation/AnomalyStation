@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // syndicate N1c: the from-ghosts base's poll of the ghosts (SSpolling, since X2) and the nuclear operatives; N3: the clown operatives;
 // gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob;
 // the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare,
-// the paradox clone, the revenant and the space dragon. Inert (DV346, never picked): spiders, pirates, the blood worms, the abductors,
+// the paradox clone, the revenant, the space dragon and the spiders. Inert (DV346, never picked): pirates, the blood worms, the abductors,
 // the space ninja, the voidwalker, the fugitives and the blob infection. The obsessed: any living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.
 
@@ -38,6 +38,45 @@ public partial class datum_dynamic_ruleset_midround : datum_dynamic_ruleset
     public virtual async DmTask false_alarm()
     {
         return;
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:23
+public partial class datum_dynamic_ruleset_midround_spiders : datum_dynamic_ruleset_midround
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:40
+    public override object can_be_selected()
+    {
+        return Dm.truthy(base.can_be_selected()) && Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_MIDROUND_EVENT)) && find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: TRUE) != null ? TRUE : FALSE;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:43
+    public override async DmTask execute()
+    {
+        float num_egg = Dm.num(get_antag_cap(length(GLOB.alive_player_list), egg_count));
+        while (num_egg > 0)
+        {
+            turf spawn_loc = find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: TRUE) as turf;
+            if (spawn_loc == null)
+                break;
+            obj_effect_mob_spawn_ghost_role_spider_midwife new_eggs = Dm.@new<obj_effect_mob_spawn_ghost_role_spider_midwife>(spawn_loc);
+            new_eggs.amount_grown = 98;
+            num_egg--;
+        }
+
+        _addtimer(Dm.@new<datum_callback>(this, nameof(announce_spiders)), rand(375, 600) * SECONDS, file: "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", line: 53);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:55
+    public virtual async DmTask announce_spiders()
+    {
+        priority_announce(I18n.T("Unidentified lifesigns detected coming aboard []. Secure any exterior access, including ducting and ventilation.", station_name()), I18n.T("Lifesign Alert"), ANNOUNCER_ALIENS);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:58
+    public override async DmTask false_alarm()
+    {
+        await announce_spiders();
     }
 }
 

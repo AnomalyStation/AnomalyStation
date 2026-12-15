@@ -1069,9 +1069,9 @@ public partial class datum_objective_research_secrets : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/spiders/spiders.dm:24
-[DmPath("/datum/objective/spider"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_spider : datum_objective
+// tg: code/modules/antagonists/spiders/spiders.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/objective/spider")]
+public partial class datum_objective_spider
 {
     // tg: code/modules/antagonists/spiders/spiders.dm:24
     public datum_objective_spider()

@@ -1552,9 +1552,9 @@ public partial class obj_effect_mob_spawn_ghost_role_drone_derelict : obj_effect
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:57
-[DmPath("/obj/effect/mob_spawn/ghost_role/spider"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_spider : obj_effect_mob_spawn_ghost_role
+// tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:57 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/spider")]
+public partial class obj_effect_mob_spawn_ghost_role_spider
 {
     public float ready = 0; // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:72
     public float amount_grown = 0; // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:74
@@ -1593,7 +1593,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider : obj_effect_mob_spa
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:154
-[DmPath("/obj/effect/mob_spawn/ghost_role/spider/abnormal"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/spider/abnormal"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_spider_abnormal : obj_effect_mob_spawn_ghost_role_spider
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:154
@@ -1614,7 +1614,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider_abnormal : obj_effec
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:164
-[DmPath("/obj/effect/mob_spawn/ghost_role/spider/enriched"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/spider/enriched"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_spider_enriched : obj_effect_mob_spawn_ghost_role_spider
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:164
@@ -1636,7 +1636,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider_enriched : obj_effec
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:176
-[DmPath("/obj/effect/mob_spawn/ghost_role/spider/bloody"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/spider/bloody"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_spider_bloody : obj_effect_mob_spawn_ghost_role_spider
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:176
@@ -1663,7 +1663,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider_bloody : obj_effect_
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:191
-[DmPath("/obj/effect/mob_spawn/ghost_role/spider/midwife"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/spider/midwife"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_spider_midwife : obj_effect_mob_spawn_ghost_role_spider
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:191

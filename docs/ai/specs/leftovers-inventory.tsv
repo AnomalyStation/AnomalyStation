@@ -65,7 +65,6 @@ Dm.Deferred	230	code/inert guard: " + path + " " + proc	X	the inert guard's dyna
 Dm.Deferred	231	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg code is not translated, so its Initialize, which " + proc + " needs, did not run (D112, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:192	
 Dm.Deferred	232	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg " + proc + " is a live-partial stub (D132, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:283	
 Dm.Deferred	235	code/modules/antagonists/changeling/powers/expel_worm.dm:28	B	4: antag: blood worms		Trigger: invader.leave_host(), the blood worm leaving its host (the blood worms are not ported)	src/Core/Tg/modules/antagonists/changeling/powers/expel_worm.cs:43	
-Dm.Deferred	236	code/modules/antagonists/changeling/powers/spiders.dm:22	B	4: antag: spider ghost roles		sting_action: new /obj/effect/mob_spawn/ghost_role/spider/bloody(user.loc), the flesh spider's egg cluster (the spider ghost roles, egg clusters and flesh spiders are not	src/Core/Tg/modules/antagonists/changeling/powers/spiders.cs:38	
 Dm.Deferred	244	code/modules/antagonists/wizard/equipment/soulstone.dm:265	B	2: interface: achievements (SSachievements and its window; allowed by D359)		occupant.client?.give_award(/datum/award/achievement/misc/toolbox_soul, occupant): the achievements (D332)	src/Core/Tg/modules/antagonists/wizard/equipment/soulstone.cs:340	
 Dm.Deferred	258	code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160	C	a guard: live where CentCom loads (D299); the Deferred fires only in a world without the CentCom level		consume: the rift's arrival at CentCom's evacuation area (the CentCom level is not loaded, D108, DV190; M10+)	src/Core/Tg/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs:199	
 Dm.Deferred	260	code/modules/power/singularity/narsie.dm:153	B	4: antag: cult constructs		attack_ghost: make_new_construct, a harvester's shell (the cult's constructs)	src/Core/Tg/modules/power/singularity/narsie.cs:188	
@@ -143,7 +142,6 @@ Dm.Deferred	501	code/modules/mob/living/basic/farm_animals/bee/_bee.dm:67	C	2D r
 Dm.Deferred	505	code/modules/mob/living/basic/cult/constructs/_construct.dm:67	B	4: antag: cult constructs		Initialize: the healing_touch component and the structure_repair element of artificers (with the cult)	src/Core/Tg/modules/mob/living/basic/cult/constructs/_construct.cs:30	
 Dm.Deferred	507	code/modules/mob/living/simple_animal/bot/bot_announcement.dm:197	C	the client's action bar draws no maptext (presentation)		apply_button_overlay: the line's prefix as maptext on the action button (the client's action bar draws no maptext)	src/Core/Tg/modules/mob/living/simple_animal/bot/bot_announcement.cs:252	
 Dm.Deferred	508	code/modules/mob/living/simple_animal/hostile/megafauna/legion.dm:114	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the small legion's eyes (DEVIATION DV12)	src/Core/Tg/modules/mob/living/simple_animal/hostile/megafauna/legion.cs:200	
-Dm.Deferred	519	code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1792	B	4: antag: spiders		spider_serum on_mob_life: affected_mob.mind?.add_antag_datum(/datum/antagonist/spider): the spider antagonist (antagonist-only, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/toxin_reagents.cs:1935	
 Dm.Deferred	523	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3457	B	4: antag: heretic (dreams)		on_mob_metabolize: apply_status_effect(/datum/status_effect/grouped/heretic_dreams) (the heretic's dreams: the heretic is not ported, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:2299	
 Dm.Deferred	531	code/modules/client/client_procs.dm:937	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:122	
 Dm.Deferred	532	code/modules/client/client_procs.dm:939	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:125	
@@ -388,7 +386,7 @@ not-translated s1	line 236	code/game/objects/items/stacks/stack_recipe.dm:67	SIT
 not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	4: the receivers left (Generated/Types/UndeclaredOverrides.g.cs) are the abductors' experiment machine and the fugitive hunters' capture device (group 4) and the inert car's kidnapping (car.dm:27, with the cars) (A3, 2026-12-10)				
 not-translated s7		`code/game/turfs/closed/wall/misc_walls.dm:22-30`	B	4: antagonists: the cult (D333): the artificer's runed stone wall; the other mineral, cult, bronze, rust and material walls are live (LO6)	mineral walls		mineral_walls.dm; Generated/Types/turf.closed.g.cs	
 not-translated s7		`code/game/turfs/open/space/space.dm:307`	C	never reached in tg: the dimension theme's transform_floor, the only caller, takes floors (isfloorturf), never space				
-not-translated s8		`code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227	B	4: spiderlings/young spiders, supermatter sliver (theft), ritual totem; pAI, repairbot, slime done				
+not-translated s8		`code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227	B	4: supermatter sliver (theft), ritual totem; pAI, repairbot, slime done, the spiderlings and young spiders with A22				
 not-translated s11		`code/datums/components/crafting/_crafting.dm:381`	B	4: per inert result type (GAP D112 in _crafting.cs:449, ends as the result types port)				
 not-translated s12		`code/controllers/subsystem/explosions.dm:375`	SITE	explosions.dm:375 site				
 not-translated s12		`code/controllers/subsystem/explosions.dm:470`	SITE	explosions.dm:470 site				
@@ -473,7 +471,7 @@ not-translated s84		admin tooling: view variables and map saving, the admin verb
 not-translated s84		moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, 	B	2: admin lag switch (SSlag_switch inert); honorifics; moods and memories done				B23
 not-translated s85		`controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355`	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s85		`incident_display.dm:277`, `:288` and the other `emissive_appearance` sites	C	DV12: incident displays' emissive glow				
-not-translated s85		the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner 	B	2/4: the inert types left with an attack_ghost of their own are the sound emitter (admin, 2), the CTF spawner (minigames, 2), the lock tear and the spider egg cluster (antagonists, 4) and Hilbert's hotel door (the space ruin's leftover); the portals, ladders and gateway are live (A3, 2026-12-10), the carp rift (A21)				
+not-translated s85		the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner 	B	2/4: the inert types left with an attack_ghost of their own are the sound emitter (admin, 2), the CTF spawner (minigames, 2), the lock tear (antagonists, 4) and Hilbert's hotel door (the space ruin's leftover); the portals, ladders and gateway are live (A3, 2026-12-10), the carp rift (A21), the spider egg cluster (A22)				
 not-translated s87		`code/game/machinery/spaceheater.dm:123`, `:126`, `:516`	C	DV12: space heater emissives and blockers				
 not-translated s88		`turbine.dm:445`, `circulator.dm:76`	C	DV12: turbine rotor and circulator emissives				
 not-translated s89		`shieldgen.dm:80-137`	B	4: antag: cult barriers (emergency_shield/cult inert)				
@@ -525,7 +523,6 @@ not-translated s116		`effects_foam.dm`, the foamed metal	C	DV247: foam drawn as 
 not-translated s119		`_bee.dm:67`	SITE	_bee.dm:67 site (2D clickbox)				
 not-translated s119		`hydroponics.dm:494-513`, `biogenerator.dm:184-191`	C	DV12: tray and biogenerator emissive twins				
 not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a cloned podman				
-not-translated s119		the products of the genes and mutations that are other packages' types	B	4: the spiders (a tray's hunter spiderlings); the walking tree is live (LO13), the other products were live already	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	
 not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543`	C	DV44, DV306: research design GAGS pictures and biogenerator design unlocking				
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
 not-translated s118		`cyberimp/augments_internal.dm:73`, `:431`, `:439`	SITE	augments_internal.dm:73, :439 sites				
@@ -536,7 +533,7 @@ not-translated s117		`mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:31
 not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and logo tgui assets				
 not-translated s135		syndicatebomb.dm:74 GLOB.active_cosmic_fields	B	4: antag: heretic (cosmic fields)				
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
-not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (heretic, cult, ninja, spies, nations, pirates, spiders...); the blob infection with blob plan B7 (the wizard's and the blob's rulesets are live)				
+not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (heretic, cult, ninja, spies, nations, pirates...; the spiders came with A22); the blob infection with blob plan B7 (the wizard's and the blob's rulesets are live)				
 not-translated s132		dynamic_admin.dm:137	SITE					
 not-translated s132		universal_icon.dm:443-452, :466-479	C	D104: the server reads no .dmi				
 not-translated s132		antags.dm:146	C	DV44: lazy spritesheet, a deliberate shortcut				
@@ -584,7 +581,6 @@ not-translated s163		code/modules/transport/admin.dm	B	2: admin verbs (tram rese
 not-translated s163		the emissive overlays of the cabinet, the rectifier, the controls, the signs, th	C	DV12: emissives				
 not-translated s164		procedural_mapping/mapGenerator.dm:139-206	B	2: debug verbs (map generator)				B23
 not-translated s165		hulk.dm:97-251	C	D80: Goon-derived (hulk swing)				
-not-translated s165		spiderwebs.dm:137-end, spider_abilities/web.dm:81-end	B	4: antag: spiders (very sticky, passage, cocoon, spikes, effigy webs and abilities not declared)				
 not-translated s165		asset_cache/assets/genetics.dm	C	DV44: the client draws the GIFs itself				
 not-translated s167		account.dm:120-139	A	traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared	CRAB-17		crab17.dm:62-260, account.dm:120-139; modules/economy/account.cs	LO23
 not-translated s169		pirate_shuttle_equipment.dm:1-171, :423-end	B	4: antag: pirates				
@@ -612,7 +608,6 @@ not-translated s184		negative_traits.dm:477, station.dm:29	SITE
 not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
 not-translated s185		antagonists/voidwalker/voidwalker_traumas.dm	B	4: antag: voidwalker				
 not-translated s185		the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the ex	B	4: heretic, wizard, abductors (their trauma calls)				
-not-translated s187		powers/spiders.dm:22	SITE					
 not-translated s187		powers/expel_worm.dm:28	SITE					
 not-translated s189		alien/adult/queen.dm:25	SITE					
 not-translated s189		alien/adult/adult_update_icons.dm:68, :87, :97	SITE					
@@ -713,8 +708,6 @@ not-translated s237		the megafauna's 3D models	C	models: required-models.md (meg
 not-translated s242		minebots/minebot_upgrades.dm:40	B	LV1-5 (D353): the minebot (/mob/living/basic/mining_drone) and its upgrades are still inert; the AI upgrade's after_success comes with them	minebot sentience		minebots/minebot_upgrades.dm:40; (generated)	
 not-translated s242		cell_lines/common.dm blob spore, blobbernaut	B	4: blob plan B7 (the independent spore), B5 (the blobbernaut)				
 not-translated s242		cell_lines/organs.dm the corrupt heart	B	4: antag: heretic				
-not-translated s242		slime_extracts.dm:140 (slimemobspawn/spider)	B	4: antag: spiders				
-not-translated s242		__HELPERS/mobs.dm:327 (create_random_mob)	B	4: the only inert gold_core_spawnable mobs are six giant spider subtypes, group 4's spiders (A3, 2026-12-10)				
 not-translated s242		vatgrower.dm:140	C	DV12: emissives				
 not-translated s242		the 3D models	C	models: required-models.md (xenobiology)				
 not-translated s244		psyker.dm:403	SITE					
@@ -724,9 +717,8 @@ not-translated s238		tendril.dm:120	SITE
 not-translated s238		elites/elite.dm:34	C	seethrough_mob: a 2D large-sprite trick (DV499)				
 not-translated s238		structures/spawner.dm:253-297	B	4: antag: cult (eldritch gateway)				
 not-translated s238		the tendrils', elites' and loot's 3D models	C	models: required-models.md (tendrils, elites, loot)				
-not-translated s243		stabilized.dm:130	B	4: the only inert gold_core_spawnable mobs are six giant spider subtypes, group 4's spiders (A3, 2026-12-10)				
 not-translated s243		heretic/magic/ascended_shapeshift.dm, flesh_ascension.dm	B	4: antag: heretic				
-not-translated s243		shapeshift/shapechange.dm	B	4: antags: cult (juggernaut), spiders				
+not-translated s243		shapeshift/shapechange.dm	B	4: antags: cult (juggernaut); the wizard viper spider is live				
 not-translated s243		the client	B	2: interface: the client checks (B9 part 4: checked in the code, shot by the B9 shot script; waiting for the lead's look at the shots and the hand checks section 243's row names)			crossbreeding/*; client	B9
 not-translated s243		the 3D models	C	models: required-models.md (crossbreeds)				
 not-translated s245		controllers/subsystem/dbcore.dm:266-301, :363, :371	C	rust-g / SQL (rules 13)				

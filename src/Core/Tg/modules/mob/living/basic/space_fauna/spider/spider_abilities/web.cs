@@ -9,9 +9,6 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps P3, D327, with the webbing mutation): spinning a web (web.dm:1-80) and its geneticists' variant; the nurse spider's sealer
-// (web.dm:82-94, gaps E3, D327: the Spider Clan gift's shuttle loan). The spiders' other web abilities come with the spiders. The var blocks are generated (D111).
-
 // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:2
 public partial class datum_action_cooldown_mob_cooldown_lay_web : datum_action_cooldown_mob_cooldown
 {
@@ -137,6 +134,32 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_sealer : datum_a
     }
 }
 
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:96
+public partial class datum_action_cooldown_mob_cooldown_lay_web_solid_web : datum_action_cooldown_mob_cooldown_lay_web
+{
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:103
+    public override object obstructed_by_other_web() => Dm.locate<obj_structure_spider_stickyweb_sealed_tough>(get_turf(owner)) != null ? TRUE : FALSE;
+
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:106
+    public override void plant_web(turf target_turf = null, obj_structure_spider_stickyweb existing_web = null)
+    {
+        Dm.@new<obj_structure_spider_stickyweb_sealed_tough>(target_turf);
+    }
+}
+
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:109
+public partial class datum_action_cooldown_mob_cooldown_lay_web_web_passage : datum_action_cooldown_mob_cooldown_lay_web
+{
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:116
+    public override object obstructed_by_other_web() => Dm.locate<obj_structure_spider_passage>(get_turf(owner)) != null ? TRUE : FALSE;
+
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:119
+    public override void plant_web(turf target_turf = null, obj_structure_spider_stickyweb existing_web = null)
+    {
+        Dm.@new<obj_structure_spider_passage>(target_turf);
+    }
+}
+
 // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:123
 public partial class datum_action_cooldown_mob_cooldown_lay_web_sticky_web : datum_action_cooldown_mob_cooldown_lay_web
 {
@@ -160,5 +183,46 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_web_spikes : dat
     public override void plant_web(turf target_turf = null, obj_structure_spider_stickyweb existing_web = null)
     {
         Dm.@new<obj_structure_spider_spikes>(target_turf);
+    }
+}
+
+/// Makes a solid statue which you can use as cover
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:149
+public partial class datum_action_cooldown_mob_cooldown_web_effigy : datum_action_cooldown_mob_cooldown
+{
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:162
+    public override async DmTask<object> IsAvailable(float? feedback = null)
+    {
+        feedback ??= FALSE;
+        object dot = await base.IsAvailable(feedback);
+        if (!Dm.truthy(dot))
+            return FALSE;
+        if (!isturf(owner.loc))
+        {
+            if (Dm.truthy(feedback))
+                owner.balloon_alert(owner, I18n.T("invalid location!"));
+            return FALSE;
+        }
+        return TRUE;
+    }
+
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:172
+    public override async DmTask<object> Activate(atom target = null)
+    {
+        Dm.@new<obj_structure_spider_effigy>(get_turf(owner));
+        return await base.Activate(target);
+    }
+}
+
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:176
+public partial class datum_action_cooldown_mob_cooldown_lay_web_web_reflector : datum_action_cooldown_mob_cooldown_lay_web
+{
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:183
+    public override object obstructed_by_other_web() => Dm.locate<obj_structure_spider_stickyweb_sealed_reflector>(get_turf(owner)) != null ? TRUE : FALSE;
+
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:186
+    public override void plant_web(turf target_turf = null, obj_structure_spider_stickyweb existing_web = null)
+    {
+        Dm.@new<obj_structure_spider_stickyweb_sealed_reflector>(target_turf);
     }
 }

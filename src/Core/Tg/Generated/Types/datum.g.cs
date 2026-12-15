@@ -3428,9 +3428,9 @@ public partial class datum_dynamic_ruleset_midround
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:24
-[DmPath("/datum/dynamic_ruleset/midround/spiders"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_spiders : datum_dynamic_ruleset_midround
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/spiders")]
+public partial class datum_dynamic_ruleset_midround_spiders
 {
     public float egg_count = 2; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:38
 

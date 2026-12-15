@@ -2924,9 +2924,9 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_sealer
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:97
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/solid_web"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_lay_web_solid_web : datum_action_cooldown_mob_cooldown_lay_web
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:97 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/solid_web")]
+public partial class datum_action_cooldown_mob_cooldown_lay_web_solid_web
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:97
     public datum_action_cooldown_mob_cooldown_lay_web_solid_web()
@@ -2939,9 +2939,9 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_solid_web : datu
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:110
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/web_passage"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_lay_web_web_passage : datum_action_cooldown_mob_cooldown_lay_web
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:110 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/web_passage")]
+public partial class datum_action_cooldown_mob_cooldown_lay_web_web_passage
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:110
     public datum_action_cooldown_mob_cooldown_lay_web_web_passage()
@@ -2984,9 +2984,9 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_web_spikes
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:177
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/web_reflector"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_lay_web_web_reflector : datum_action_cooldown_mob_cooldown_lay_web
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:177 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/web_reflector")]
+public partial class datum_action_cooldown_mob_cooldown_lay_web_web_reflector
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:177
     public datum_action_cooldown_mob_cooldown_lay_web_web_reflector()
@@ -3112,9 +3112,9 @@ public partial class datum_action_cooldown_mob_cooldown_wing_buffet
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:6
-[DmPath("/datum/action/cooldown/mob_cooldown/set_spider_directive"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_set_spider_directive : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/set_spider_directive")]
+public partial class datum_action_cooldown_mob_cooldown_set_spider_directive
 {
     public string current_directive = ""; // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:18
 
@@ -3135,9 +3135,9 @@ public partial class datum_action_cooldown_mob_cooldown_set_spider_directive : d
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:34
-[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_command_spiders : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:34 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders")]
+public partial class datum_action_cooldown_mob_cooldown_command_spiders
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:34
     public datum_action_cooldown_mob_cooldown_command_spiders()
@@ -3156,9 +3156,9 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders : datum_
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:80
-[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders/communication_spiders"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_command_spiders_communication_spiders : datum_action_cooldown_mob_cooldown_command_spiders
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:80 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders/communication_spiders")]
+public partial class datum_action_cooldown_mob_cooldown_command_spiders_communication_spiders
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:80
     public datum_action_cooldown_mob_cooldown_command_spiders_communication_spiders()
@@ -3170,9 +3170,9 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders_communic
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:92
-[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders/warning_spiders"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_command_spiders_warning_spiders : datum_action_cooldown_mob_cooldown_command_spiders
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:92 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders/warning_spiders")]
+public partial class datum_action_cooldown_mob_cooldown_command_spiders_warning_spiders
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:92
     public datum_action_cooldown_mob_cooldown_command_spiders_warning_spiders()
@@ -3184,9 +3184,9 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders_warning_
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:2
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_lay_eggs : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs")]
+public partial class datum_action_cooldown_mob_cooldown_lay_eggs
 {
     public float egg_lay_time = 40; // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:13
     public Type egg_type = typeof(obj_effect_mob_spawn_ghost_role_spider); // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:15
@@ -3208,7 +3208,7 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs : datum_action_
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:64
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs/abnormal"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs/abnormal"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_lay_eggs_abnormal : datum_action_cooldown_mob_cooldown_lay_eggs
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:64
@@ -3222,9 +3222,9 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs_abnormal : datu
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:71
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs/enriched"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_lay_eggs_enriched : datum_action_cooldown_mob_cooldown_lay_eggs
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:71 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs/enriched")]
+public partial class datum_action_cooldown_mob_cooldown_lay_eggs_enriched
 {
     public float charges = 0; // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:77
 
@@ -3239,9 +3239,9 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs_enriched : datu
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:150
-[DmPath("/datum/action/cooldown/mob_cooldown/web_effigy"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_web_effigy : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:150 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/web_effigy")]
+public partial class datum_action_cooldown_mob_cooldown_web_effigy
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:150
     public datum_action_cooldown_mob_cooldown_web_effigy()
@@ -3259,9 +3259,9 @@ public partial class datum_action_cooldown_mob_cooldown_web_effigy : datum_actio
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:2
-[DmPath("/datum/action/cooldown/mob_cooldown/wrap"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/wrap")]
+public partial class datum_action_cooldown_mob_cooldown_wrap
 {
     public float wrap_time = 50; // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:15
 

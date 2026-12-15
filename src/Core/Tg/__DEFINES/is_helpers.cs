@@ -283,6 +283,12 @@ public static partial class GlobalProcs
         return A is mob_living_basic_bot;
     }
 
+    // tg: code/__DEFINES/is_helpers.dm:232
+    public static bool isspider(object A)
+    {
+        return A is mob_living_basic_spider;
+    }
+
     // tg: code/__DEFINES/is_helpers.dm:157  (M4b: the extinguisher cabinet refuses aliens)
     public static bool isalien(object A)
     {

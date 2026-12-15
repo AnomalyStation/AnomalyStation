@@ -225,7 +225,7 @@ grab and pull, the HUD's pull button (`/atom/movable/screen/pull`) on the human 
 
 | Where (tg) | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227`, the spiders' and the repair bot's `start_pulling`, the supermatter sliver's, the ritual totem's, the orbie's and the worms' `can_be_pulled` | the pull rules of types that are not translated | pulling such a mob or thing | with each type's milestone | (none) |
+| `code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227`, the repair bot's `start_pulling`, the supermatter sliver's, the ritual totem's, the orbie's and the worms' `can_be_pulled` | the pull rules of types that are not translated | pulling such a mob or thing | with each type's milestone | (none) |
 
 ## 9. Airlocks and windoors left for later (M5 slice 6, 2026-10-15)
 
@@ -1231,7 +1231,7 @@ inquisitive ghost preference; the client's `Supermatter` and `NtosSupermatter` w
 |---|---|---|---|---|
 | `controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355` | the tram counters (`tram_hits_this_round` and `tram_hits_last_round` stay 0: no trams) | a round's start and end, a multitool's switch to tram mode | M10+ (round persistence) | `controllers/subsystem/persistence/_persistence.cs` |
 | `incident_display.dm:277`, `:288` and the other `emissive_appearance` sites | the displays' emissive glow (DEVIATION DV12) | every display | with the emissive plane | `game/machinery/incident_display.cs` |
-| the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner (minigames), the lock tear and the spider egg cluster (antagonists), Hilbert's hotel door (section 312); the portals, ladders, gateway and the carp rift (section 403) are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
+| the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner (minigames), the lock tear (antagonists), Hilbert's hotel door (section 312); the portals, ladders, gateway, the carp rift (section 403) and the spider egg cluster (section 404) are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
 
 ## 86. The station alert and atmospheric alert consoles, Canary, the power flow control console (E6, D287)
 
@@ -1558,7 +1558,7 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `space_fauna/` `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (the spider nest, the meteor heart; the morph came with group 3's A10, the demons with the wizard and section 396, the revenant with group 4's A15, the space dragon with A21 (section 403), the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
+| `space_fauna/` `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (the meteor heart; the morph came with group 3's A10, the demons with the wizard and section 396, the revenant with group 4's A15, the space dragon with A21 (section 403), the giant spiders with A22 (section 404), the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
 | `controllers/subsystem/minor_mapping.dm:108` | the hull weakpoints (the type is inert); the migration and the flat satchels under the floor run (LO14) | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `datums/components/butchering.dm` recycler, mecha, wearable | the recycler's, the mech drill's and the wearable's variants (a person's limb, the replacement limb and the neck slice are translated) | a recycler, a mech | M10+ | `datums/components/butchering.cs` |
@@ -1661,7 +1661,6 @@ honeycomb raid and nutriment's grown tastes. The deferred leaves and what stays 
 | `hydroponics.dm:494-513`, `biogenerator.dm:184-191` | the emissive twins of the tray's status lights and auto-grow overlay and of the biogenerator's screen (DV12) | always | DV12 | `hydroponics.cs`, `biogenerator.cs` |
 | `grown/replicapod.dm:224` | the investigate log of a podman cloned from a pod (the pod person is not made, `Dm.Deferred`) | a pod grown with a cloned mind | M10+ (admin logs) | `modules/hydroponics/grown/replicapod.cs` |
 | `germ_sensitive` (germs) | inert elements and components the package adds: they do nothing yet (the beekeeper suit's mesh came with leftovers LO5, the bug killer with LO8) | germs, the pest killer on bugs | their packages | (inert) |
-| the products of the genes and mutations that are other packages' types | the hunter spiderlings of a tray's mutation (the giant spiders): inert mobs (the seedling and its meanie, the walking tree, the worms, raw opium, the chanterelle hat, imitation carp meat, the potato battery, the snap-pop, the pod organs and the lavaland flora's produce are live) | those plants | 4: the spiders | (inert) |
 | `research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543` | the designs' GAGS pictures and colour transforms (the sheet draws the file's state as it is, DV44); the research web's unlocking of biogenerator designs (DV306: every BIOGENERATOR design of the initial category is offered) | the biogenerator's window | research | `godot/scripts/Shared/Tgui/RapidDeviceSheets.cs`, `biogenerator.cs` |
 | `grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`) | a plant whose distill reagent is no booze (the barrelmelon's antihol) reads `initial(booze.boozepwr)` of a non-ethanol path: a runtime in tg; the port skips it (provisional, open question) | barrelmelon in a barrel | open question | `modules/hydroponics/grown.cs` |
 
@@ -1732,7 +1731,7 @@ these admin tools are tgui's prompts; the tools offer no inert antagonist or obj
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `_mind.dm:256` | the traitor panel's Open VV (`Dm.Deferred`): the variable editor is not ported | the panel's link | D275 | `_mind.cs` |
-| `code/modules/mob/living/living.dm:1489`, `:1603` | `wabbajack`'s random animal: eleven of tg's results are inert types (`/mob/living/basic/blob_minion/blobbernaut`, `blood_worm/hatchling/polymorph`, `flesh_spider`, `living_limb_flesh`, `morph`, `seedling`, `seedling/meanie`, `spider/giant/ambush`, `breacher`, `tangle`, `tank`), so the new body appears but its `Initialize` (AI controller, abilities, elements) never runs | the staff of chaos, the Wabbajack, `curse_of_polymorph` and `cursed_spring` picking the animal class | each mob's own package | `modules/mob/living/living.wabbajack.cs` |
+| `code/modules/mob/living/living.dm:1489`, `:1603` | `wabbajack`'s random animal: six of tg's results are inert types (`/mob/living/basic/blob_minion/blobbernaut`, `blood_worm/hatchling/polymorph`, `living_limb_flesh`, `morph`, `seedling`, `seedling/meanie`; the flesh spider and the giant spiders are live since A22), so the new body appears but its `Initialize` (AI controller, abilities, elements) never runs | the staff of chaos, the Wabbajack, `curse_of_polymorph` and `cursed_spring` picking the animal class | each mob's own package | `modules/mob/living/living.wabbajack.cs` |
 | `objective.dm:665-673` | a custom steal target by type search in the admin's objective edit (`pick_closest_path`, `make_types_fancy`: the admin type picker; `Dm.Deferred`, the objective is unchanged) | the admin's steal objective edit, "custom" | the admin tools (D275) | `objective.cs` |
 
 ## 135. The traitor's weapons and explosives (syndicate G2, D316)
@@ -1791,7 +1790,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; spiders, pirates, xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), space changelings (K1), voidwalker, fugitives, morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates, xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker, fugitives, morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
 | `universal_icon.dm:443-452`, `:466-479` | `get_flat_uni_icon`'s runtime icon files and the state's dir count (the server reads no .dmi, D104: the recipe names no dir, so the client draws the picture's own dir; `icon_exists` reads the generated state table since silicons SI4) | an antagonist's picture | not ported (D104) | `universal_icon.cs` |
@@ -2495,7 +2494,6 @@ every mutation type (DV25 left it). The DNA infuser and its organ sets are their
 |---|---|---|---|---|
 | `instability_meltdown.dm:27` | the paraplegic meltdown's wheelchair (its trauma came with gaps B1; the corgi, crab, slime and organ meltdowns came with leftovers LO16, the petrified statue of `:129` with gaps ST5, `slow_psykerize` with gaps CH1, the skeleton species of `:149` with gaps EX1) (a `Dm.Deferred` leaf) | a DNA meltdown at full instability | the ridden vehicles (leftovers LO18) | `datums/instability_meltdown.cs` |
 | `hulk.dm:97-251` | the hulk's tail swing (`check_swing`, `setup_swing`, `swing_loop`, `finish_swing`): based on Goonstation's wrestling swing, not taken (D80); declared with not-translated bodies and never registered | — | — (D80) | `datums/mutations/hulk.cs` |
-| `spiderwebs.dm:137-end`, `spider_abilities/web.dm:81-end` | the spiders' other webs and web abilities | the spiders | with the spiders | `game/objects/effects/spiderwebs.cs`, `.../spider_abilities/web.cs` |
 | `asset_cache/assets/genetics.dm` | the asset datum (the client draws the GIFs itself, DV44) | the console's window | — (DV44) | `game/machinery/computer/dna_console.cs` |
 
 ## 166. The DNA infuser (gaps P3b, D327)
@@ -2877,7 +2875,6 @@ is an untrained mind's: the skills are not ported (D243; they came with gaps SL1
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `powers/spiders.dm:22` | Spread Infestation's bloody spider egg cluster (the spider ghost roles, egg clusters and flesh spider are inert): the power spends its chemicals and lays nothing | the power | the spiders (giant spider antagonist) | `spiders.cs` |
 | `powers/expel_worm.dm:28` | the blood worm's expulsion (`leave_host`; the blood worms are not ported): `IsAvailable` never passes | a changeling hosting a blood worm | the blood worm antagonist | `expel_worm.cs` |
 
 ## 188. The revolution (gaps V1, D327)
@@ -3535,7 +3532,6 @@ mood event is live since gaps MS1 (section 227). Kept as tg has them: nicotine's
 proc does not pass (no jitter); the medicine addiction `QDEL_NULL`s its weak references; regenerative jelly's `expose_mob` names its
 second parameter `reac_volume` (the methods); corazargh and the oculater call their parent twice; spewium's first `vomit` is in the
 old argument order (`MOB_VOMIT_BLOOD`, so its `vomit_type` is never read). Left:
-| `toxin_reagents.dm:1792` | the spider serum's `mind?.add_antag_datum(/datum/antagonist/spider)` (`Dm.Deferred`; the spiderlings, the bloody vomit and the giant spider are translated) | thirty cycles of spider serum in a body with a mind | the spider antagonist (antagonist-only, D333) | `modules/reagents/chemistry/reagents/toxin_reagents.cs` |
 | `toxin_reagents.dm:1227-1243` | rotatium's turned game plane masters: the server animates their `transform`, the client draws no plane master transform | a player on rotatium | presentation (the plane masters' transform) | `modules/reagents/chemistry/reagents/toxin_reagents.cs` |
 | `generic_addictions.dm:85-97` | the hallucinogen withdrawal's `angular_blur` and `wave` filters on the game plane master: added and removed on the server; the client draws only the blur and colour filters of the game plane | a hallucinogen addict in withdrawal | presentation (the plane filters) | `modules/reagents/withdrawal/generic_addictions.cs` |
 | `impure_medicine_reagents.dm:541`, `:553` | nooartrium's heart explosion passes the reagent as `explosion_cause`, which the port's `explosion` types as an atom: left null (the explosion logs name the body instead) | a nooartrium heart exploding | never as such (logs only) | `impure_reagents/impure_medicine_reagents.cs` |
@@ -3935,8 +3931,6 @@ spells "violently !". Left:
 | `minebots/minebot_upgrades.dm:40` | the minebot's sentience potion (its `after_success`: the AI upgrade's health, damage and gun cooldown); the minebot itself (`/mob/living/basic/mining_drone`) and its upgrades are still inert | a mining sentience potion on a minebot | the minebots (Lavaland's gear, LV1-5, D353) | (generated) |
 | `cell_lines/common.dm` blob spore, blobbernaut | the independent blob spore and blobbernaut a cell line grows are inert | a grown blob cell line | the blob (antagonists, D333) | (generated) |
 | `cell_lines/organs.dm` the corrupt heart | the heretic's corrupted heart is inert | a grown corrupt heart cell line | the heretic (antagonists, D333) | (generated) |
-| `slime_extracts.dm:140` (`slimemobspawn/spider`) | the gold extract's spider reaction summons the midwife giant spider, inert | a gold extract with spider extract | the spiders (antagonists, D333) | (generated) |
-| `__HELPERS/mobs.dm:327` (`create_random_mob`) | the gold extract's summoning picks among every `gold_core_spawnable` creature, the inert ones included: an inert one appears and stands | a gold extract's reaction | the creatures' packages | `__HELPERS/mobs.cs` |
 | `vatgrower.dm:140` | the vat's glow on the emissive plane (DV12) | always | DV12 | `vatgrowing/vatgrower.cs` |
 | the 3D models | the extracts, potions, petri dish, swab, biopsy tool, vatbeast and the suction tube keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 244. The chapel (gaps CH1, D339)
@@ -4017,9 +4011,8 @@ unless it drains someone, `_status_effects.dm:981`). DV647 (a friendless slime u
 glasses' lens action). Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `stabilized.dm:130` | the stabilized gold extract's familiar picks among every friendly `gold_core_spawnable` creature, the inert ones included: an inert one appears and stands | a stabilized gold extract | the creatures' packages | `crossbreeding/stabilized.cs` |
 | `heretic/magic/ascended_shapeshift.dm`, `flesh_ascension.dm` | the shapeshift subtypes with procs of their own (the heretics' ascended and flesh forms) stay inert with their owners (the polymorph belt's came with gaps OR2) | their spells | the heretic (antagonists, D333) | (generated) |
-| `shapeshift/shapechange.dm` | two of the wizard's Wild Shapeshift forms, the mystic juggernaut and the wizard viper spider, are inert: shifted into one, the caster is an inert mob | the wizard's spell | the constructs, the spiders (antagonists, D333) | (generated) |
+| `shapeshift/shapechange.dm` | one of the wizard's Wild Shapeshift forms, the mystic juggernaut, is inert: shifted into it, the caster is an inert mob (the wizard viper spider is live) | the wizard's spell | the constructs (antagonists, D333) | (generated) |
 | the client | the rainbow protection's colour filter, the spooky cookie's skeleton seen by the others, the industrial extract's bubbling, the blood gun's shot and the crossbreeds' sprites and colours: checked in the code (B9 part 4: the HSL colour filter and its looping chain, the override image, the animated states and the projectile are drawn by the client) and shot by the B9 script (`ONLY=xbreed`, `rainbow`, `cookie`, `bloodgun`), not yet looked at; the prism glasses' tint (a colour chosen in its action's picker) and the slime form's change (a slimeperson) by hand | always | the lead's look at the shots, a real client | (client) |
 | the 3D models | the crossbreeds, the cookies, the barrier cube and its walls, the light prism and glasses, the capture device and the crossbreed gear keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 245. The library's machines and the theatre's leftovers (gaps LB1, D339)
@@ -5220,3 +5213,16 @@ tg's `antag_moodlets` unit test and the AntagInfoHeretic window. The paths are l
 | `items/forbidden_book.dm:85-152` | the Codex Morbus (the curses cast on a rune with blood in the offhand; its type stays inert) | a heretic's side knowledge | antagonists.md A17 b | (not translated) |
 | `knowledge/` path lore, `side_knowledge/`, `sacrifice_knowledge/`, `magic/` but the grasp, `status_effects/` but the dreams (the paths' marks, the passives), `structures/` | the paths, side knowledge, sacrifices and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
 
+## 404. The giant spiders (antagonists.md A22)
+The package translated `basic/space_fauna/spider/` whole (the growing young: `spider.dm:138-195`, the spiderlings and young spiders
+with their subtypes, the eight giant castes that were inert: ambush, guard, scout, tangle, tank, breacher, tarantula and broodmother;
+the abilities: wrap, lay eggs with the abnormal and enriched eggs, set directive, command, communication and warning, the solid web,
+web passage, reflective silk screen and web effigy), `antagonists/spiders/` whole (the spider and flesh spider datums, the spider
+objective), `mob_spawn/ghost_roles/spider_roles.dm` whole (the egg clusters and their ghost role spawners with the radial choice of
+a spider), the changeling's flesh spider (`space_fauna/changeling/flesh_spider.dm`), the "Spiders" midround ruleset
+(`dynamic_ruleset_midround.dm:23-59`, live with tg's weights by tier, 0/0/1/2, and min pop 30) and the callers it unblocked: Spread Infestation's bloody
+eggs (`powers/spiders.dm:22`) and the spider serum's antagonist (`toxin_reagents.dm:1792`). The gold core's spider reaction, the
+gold core's and the stabilized gold extract's random creatures and the tray's hunter spiderlings reach live spiders now. The spider
+has no info window of its own: tg's AntagInfoGeneric shows its objective. tg kept: `young_spider_subtypes.dm:75` defines the base
+young spider's `Initialize` a second time (meant for the hunter), so every young spider gets the fast web walker before its own.
+Closed: nothing is left.

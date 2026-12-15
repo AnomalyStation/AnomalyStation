@@ -2855,6 +2855,27 @@
 /mob/living/basic/parrot	mob_size	override	code/modules/mob/living/basic/pets/parrot/_parrot.dm:38	{"K":"num","N":1}
 /mob/living/basic/parrot	gold_core_spawnable	override	code/modules/mob/living/basic/pets/parrot/_parrot.dm:39	{"K":"num","N":2}
 /mob/living/basic/parrot	ai_controller	override	code/modules/mob/living/basic/pets/parrot/_parrot.dm:41	{"K":"type","N":0,"S":"/datum/ai_controller/basic_controller/parrot"}
+/mob/living/basic/spider/giant/tarantula	charge	decl	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:366	{"K":"null","N":0}
+/mob/living/basic/spider/giant/tarantula	name	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:341	{"K":"str","N":0,"S":"tarantula"}
+/mob/living/basic/spider/giant/tarantula	desc	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:342	{"K":"str","N":0,"S":"Furry and black, it makes you shudder to look at it. This one has abyssal red eyes."}
+/mob/living/basic/spider/giant/tarantula	icon	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:343	{"K":"res","N":0,"S":"icons/mob/simple/arachnoid.dmi"}
+/mob/living/basic/spider/giant/tarantula	icon_state	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:344	{"K":"str","N":0,"S":"tarantula"}
+/mob/living/basic/spider/giant/tarantula	icon_living	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:345	{"K":"str","N":0,"S":"tarantula"}
+/mob/living/basic/spider/giant/tarantula	icon_dead	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:346	{"K":"str","N":0,"S":"tarantula_dead"}
+/mob/living/basic/spider/giant/tarantula	maxHealth	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:347	{"K":"num","N":400}
+/mob/living/basic/spider/giant/tarantula	health	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:348	{"K":"num","N":400}
+/mob/living/basic/spider/giant/tarantula	melee_damage_lower	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:349	{"K":"num","N":35}
+/mob/living/basic/spider/giant/tarantula	melee_damage_upper	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:350	{"K":"num","N":40}
+/mob/living/basic/spider/giant/tarantula	obj_damage	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:351	{"K":"num","N":100}
+/mob/living/basic/spider/giant/tarantula	physiology	init	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:352	{"K":"list","N":0,"L":[{"Key":{"K":"str","N":0,"S":"burn"},"Value":{"K":"num","N":1.25}},{"Key":{"K":"str","N":0,"S":"stamina"},"Value":{"K":"num","N":0}}]}
+/mob/living/basic/spider/giant/tarantula	speed	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:353	{"K":"num","N":6}
+/mob/living/basic/spider/giant/tarantula	player_speed_modifier	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:354	{"K":"num","N":-5.5}
+/mob/living/basic/spider/giant/tarantula	mob_size	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:355	{"K":"num","N":3}
+/mob/living/basic/spider/giant/tarantula	gold_core_spawnable	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:356	{"K":"num","N":0}
+/mob/living/basic/spider/giant/tarantula	web_speed	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:357	{"K":"num","N":0.7}
+/mob/living/basic/spider/giant/tarantula	web_type	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:358	{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/lay_web/sealer"}
+/mob/living/basic/spider/giant/tarantula	menu_description	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:359	{"K":"str","N":0,"S":"Tank spider variant with an enormous amount of health and damage, but is very slow when not on webbing. It also has a charge ability to close distance with a target after a small windup."}
+/mob/living/basic/spider/giant/tarantula	innate_actions	init	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:360	{"K":"list","N":0,"L":[{"Value":{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/charge/basic_charge"}},{"Value":{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/lay_web/solid_web"}},{"Value":{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/lay_web/web_passage"}}]}
 /mob/eye/camera/remote/xenobio	allowed_area	decl	code/modules/research/xenobiology/xenobio_camera.dm:4	{"K":"null","N":0}
 /mob/eye/camera/remote/xenobio	visible_to_user	override	code/modules/research/xenobiology/xenobio_camera.dm:3	{"K":"num","N":1}
 /obj	obj_flags	decl	code/game/objects/objs.dm:6	{"K":"num","N":2}

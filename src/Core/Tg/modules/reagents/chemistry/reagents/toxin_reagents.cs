@@ -1928,7 +1928,7 @@ public partial class datum_reagent_toxin_spider_serum : datum_reagent_toxin
         if (current_cycle >= transformation_cycle)
         {
             if (mob.mind != null)
-                Dm.Deferred("code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1792", "spider_serum on_mob_life: affected_mob.mind?.add_antag_datum(/datum/antagonist/spider): the spider antagonist (antagonist-only, D333)");
+                await mob.mind.add_antag_datum(typeof(datum_antagonist_spider));
             await mob.change_mob_type(typeof(mob_living_basic_spider_giant), delete_old_mob: TRUE);
         }
         return dot;

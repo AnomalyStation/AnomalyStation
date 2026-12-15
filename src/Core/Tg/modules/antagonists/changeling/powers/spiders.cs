@@ -9,9 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps K1 (D327): the whole file: Spread Infestation. Its bloody egg cluster (the flesh spider's ghost role) belongs to the spider
-// ghost roles and nests, not ported (not-translated.md section 187): the cluster's creation is a deferred leaf. The var block is
-// generated (D111).
+// Spread Infestation: the changeling lays the flesh spiders' bloody egg cluster (a ghost role). The var block is generated (D111).
 
 // tg: code/modules/antagonists/changeling/powers/spiders.dm:1
 public partial class datum_action_changeling_spiders : datum_action_changeling
@@ -35,7 +33,7 @@ public partial class datum_action_changeling_spiders : datum_action_changeling
     public override async DmTask<object> sting_action(mob_living user = null, mob_living target = null)
     {
         await base.sting_action(user, target);
-        Dm.Deferred("code/modules/antagonists/changeling/powers/spiders.dm:22", "sting_action: new /obj/effect/mob_spawn/ghost_role/spider/bloody(user.loc), the flesh spider's egg cluster (the spider ghost roles, egg clusters and flesh spiders are not ported)");
+        Dm.@new<obj_effect_mob_spawn_ghost_role_spider_bloody>(user.loc);
         return TRUE;
     }
 }
