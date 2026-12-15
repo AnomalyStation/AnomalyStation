@@ -19,7 +19,7 @@ version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$repo/Version.props" | 
 manifest=$(mktemp)
 trap 'rm -f "$manifest"' EXIT
 # the repository is public, so the release's files download without gh or a token
-if [ -z "${ANOMALY_KEEP_CLIENT_BUILD:-}" ] && curl -fsSL -o "$manifest" "https://github.com/Noardewyn/AnomalyStation/releases/download/v$version/client-build.json"; then
+if [ -z "${ANOMALY_KEEP_CLIENT_BUILD:-}" ] && curl -fsSL -o "$manifest" "https://github.com/AnomalyStation/AnomalyStation/releases/download/v$version/client-build.json"; then
     scp "$manifest" "$host:/tmp/client-build.json"
     extra=/tmp/client-build.json
 else

@@ -16,7 +16,7 @@ Attribution-ShareAlike 3.0 Unported license (CC BY-SA 3.0), whose full text foll
 Not in this repository: tg's icons, sounds and fonts, which the build copies from a tgstation clone into
 godot/assets/tg/. They keep their own licenses (CC BY-SA 3.0 unless indicated otherwise); see CREDITS.md.
 
-Attribution: "Anomaly Station contributors, https://github.com/Noardewyn/AnomalyStation", plus the
+Attribution: "Anomaly Station contributors, https://github.com/AnomalyStation/AnomalyStation", plus the
 tgstation contributors for work adapted from tg.
 
 --------------------------------------------------------------------------------
