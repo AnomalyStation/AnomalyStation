@@ -237,6 +237,43 @@ public class ZapTests
         r.AssertNoRuntimes();
     }
 
+    // DV1451: a beam's segments carry its 3D line, from where its origin is drawn to where its target is (the client's heights): the revenant's
+    // overload bolt from a floor light rises from the lamp on the floor to the man's middle; one from a wall lamp falls to an item on the floor.
+    [Fact]
+    public void ABeamRunsFromTheHeightItsOriginIsDrawnAtToItsTargets()
+    {
+        var r = new AudioRoom(13, 10, seed: 19469);
+        obj_machinery_light_floor lamp = null;
+        obj_machinery_light wallLamp = null;
+        obj_item_wrench wrench = null;
+        mob_living_carbon_human man = r.Dummy(7, 5);
+        r.In(() =>
+        {
+            lamp = Dm.@new<obj_machinery_light_floor>(locate(4, 5, 1));
+            wallLamp = Dm.@new<obj_machinery_light>(locate(4, 7, 1));
+            wrench = Dm.@new<obj_item_wrench>(locate(7, 7, 1));
+        });
+        datum_beam bolt = r.In(() => (datum_beam)lamp.Beam(man, icon_state: "purple_lightning", time: 10));
+        List<obj_effect_ebeam> segments = r.In(() => Dm.each<obj_effect_ebeam>(bolt.elements).ToList());
+        Assert.Equal(3, segments.Count);
+        Assert.All(segments, s =>
+        {
+            Assert.True(s.dm_shot);
+            Assert.Equal(4f * 32f, s.dm_origin_x);
+            Assert.Equal(5f * 32f, s.dm_origin_y);
+            Assert.Equal(90f, s.dm_shot_angle, 3);
+            Assert.Equal(BeamGeometry.FloorPixels, s.dm_origin_h);
+            // over the 96 pixels to the man it rises to his picture's middle
+            Assert.Equal(ShotGeometry.UnaimedHeightPixels, s.dm_origin_h + s.dm_slope * 96f, 3);
+        });
+
+        datum_beam fall = r.In(() => (datum_beam)wallLamp.Beam(wrench, icon_state: "purple_lightning", time: 10));
+        obj_effect_ebeam first = r.In(() => Dm.each<obj_effect_ebeam>(fall.elements).First());
+        Assert.Equal(BeamGeometry.LampShare * ShotGeometry.CeilingPixels, first.dm_origin_h, 3);
+        Assert.Equal(BeamGeometry.ItemMiddlePixels, first.dm_origin_h + first.dm_slope * 96f, 3);
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void AShortBeamCutsItsTerminalSegmentWithTgsFadingTip()
     {

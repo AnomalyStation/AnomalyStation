@@ -72,6 +72,35 @@ public class StatPanelTests
         r.AssertNoRuntimes();
     }
 
+    // DV1450: the game client draws the stat panel from its game scene, which it makes once its world is built (a big map can take
+    // more than tg's 30 s); the load check of a client still loading waits, and the page has its 30 s from the client's Loaded.
+    [Fact]
+    public void TheLoadCheckOfAClientStillLoadingTheWorldCountsFromItsLoad()
+    {
+        var r = new AudioRoom(12, 9, seed: 19469);
+        mob_living_carbon_human bob = r.Join(5, 5, "Bob");
+        mob_living_carbon_human ann = r.Join(6, 5, "Ann");
+        Feed feed = Listen(r);
+        bool Told(mob who) => feed.Chat.Any(c => (c.Target == who.client || c.Target == who) && c.Html?.Contains("Statpanel failed to load", StringComparison.Ordinal) == true);
+        r.In(() => bob.client.dm_loading_world = ann.client.dm_loading_world = true);
+
+        // both build their worlds for 40 s: tg's check, 30 s after the login, finds neither page and says nothing
+        r.Step(Second * 40);
+        Assert.False(Told(bob));
+        Assert.False(Told(ann));
+
+        // both load; Ann's page loads with her game scene, Bob's never does
+        r.In(() => ClientSeam.WorldLoaded(bob.client));
+        r.In(() => ClientSeam.WorldLoaded(ann.client));
+        r.In(() => ClientSeam.TguiMessage(ann.client, "statbrowser", "Update-Verbs", null));
+        r.Step(Second * 29);
+        Assert.False(Told(bob));
+        r.Step(Second * 2);
+        Assert.True(Told(bob));
+        Assert.False(Told(ann));
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void AnAdminGetsTheAdminTabsAndTheMcTabWhenHeOpensIt()
     {

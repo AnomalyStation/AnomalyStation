@@ -253,6 +253,8 @@ public sealed partial class ServerHost
         Profiler.End(JoinConnectPiece);
         s.Login = login;
         s.Client = _connectingClientDeleted ? null : login.Client;
+        if (s.Client != null)
+            s.Client.dm_loading_world = s.AwaitingLoad; // DV1450: its stat panel's load check waits for the client's Loaded
         avatar ??= s.Client?.mob;
         if (!_config.Lobby && avatar is mob_dead_new_player && !_directJoins.Contains(s))
             _directJoins.Add(s);
@@ -545,6 +547,8 @@ public sealed partial class ServerHost
             case ActionKind.Loaded:
                 // version 97 (DV597): the client has loaded the world; a new player waiting for that joins the round now (no lobby)
                 s.AwaitingLoad = false;
+                if (s.Client != null)
+                    _clients.WorldLoaded(s.Client); // DV1450: the stat panel's load check counts from now
                 DirectJoins(world);
                 break;
             case ActionKind.ContextPick:

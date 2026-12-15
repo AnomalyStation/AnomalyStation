@@ -336,6 +336,8 @@ public partial class datum_beam : datum
                 segment.pixel_x = new_pixel_x;
                 segment.pixel_y = new_pixel_y;
             }
+            // DEVIATION(DV1451): the segment carries the beam's 3D line, from the height its origin is drawn at to its target's
+            BeamGeometry.Mark(segment, origin, target, origin_world__x, origin_world__y, Angle, length);
             // if(emissive) segment.add_overlay(emissive_appearance(terminal_icon ? terminal_icon : icon, terminal_icon ? "" : icon_state,
             // segment, alpha = segment.alpha * emissive_alpha / 255, effect_type = emissive)): DEVIATION(DV12), the glow on the emissive plane
         }

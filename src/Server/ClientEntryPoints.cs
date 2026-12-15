@@ -119,6 +119,9 @@ public interface IClientEntryPoints
     /// <summary>Version 100 also (DV696): the Tab inventory was opened (<see cref="CarriedStorages.Opened"/>: tg's rustle of the back storage).</summary>
     void InventoryOpen(client player) => CarriedStorages.Opened(player);
 
+    /// <summary>DV1450: the player's client has loaded the world (its Loaded): <see cref="ClientSeam.WorldLoaded"/>.</summary>
+    void WorldLoaded(client player) => ClientSeam.WorldLoaded(player);
+
     /// <summary>Version 78: the player clicked a command verb of the stat panel (<see cref="ClientSeam.RunVerb"/>: BYOND runs the verb with usr the mob).</summary>
     void Verb(client player, string path) => ClientSeam.RunVerb(player, path);
 

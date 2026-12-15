@@ -52,6 +52,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A slow-loading client is no longer told "Statpanel failed to load"; an opened stat panel stands over the chat instead of under its lines.
+- Beams run from where their ends are drawn: the revenant's overload bolt leaves the floor light itself and strikes the victim's body.
 - Chat and windows colour text written with any CSS colour name, such as the demon window's light blue Blood Jaunt.
 - A spell that can't be cast says why only when clicked, not every time its button updates (the nightmare's "It isn't dark enough here!").
 - The separatist's info window wraps its text over its nation's colour, and its questions header is tg's big bold one with its icon.

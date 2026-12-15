@@ -792,11 +792,26 @@ public partial class client : datum
         // has no verb list (the client has no tgui_panel)
     }
 
+    /// <summary>
+    /// DEVIATION(DV1450): true while the player's game client still builds the world under its loading screen (it said so at the join,
+    /// and its Loaded has not come): its stat panel is drawn by the game scene, so the page cannot load before then.
+    /// </summary>
+    public bool dm_loading_world;
+
+    /// <summary>DV1450: a load check came while the world was loading; <see cref="ClientSeam.WorldLoaded"/> starts it again.</summary>
+    public bool dm_panel_check_waits;
+
     // tg: code/modules/client/client_procs.dm:1164
     public virtual void check_panel_loaded()
     {
         if (Dm.truthy(stat_panel.is_ready()))
             return;
+        // DEVIATION(DV1450): the page has its 30 s from the end of the client's loading, not from the login
+        if (dm_loading_world)
+        {
+            dm_panel_check_waits = true;
+            return;
+        }
         to_chat(this, span_userdanger(I18n.T("Statpanel failed to load, click <a href='byond://?src=[];reload_statbrowser=1'>here</a> to reload the panel ", REF(this))));
     }
 
