@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |

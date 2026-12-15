@@ -30,6 +30,8 @@ public class HereticTests
                     Waiting.NoSleep(locate(x, y, 1).ChangeTurf(typeof(turf_open_floor_iron), Dm.list(typeof(turf_open_space), typeof(turf_open_floor_plating))));
             // the influences are placed on station turfs
             GLOB.the_station_areas = Dm.list(((area)get_area(locate(5, 4, 1))).type);
+            // the sacrifice's shadow realm is a lazy template the harness does not load (tg skips it under UNIT_TESTS too)
+            datum_heretic_knowledge_hunt_and_sacrifice.heretic_level_generated = TRUE;
         });
         Feed feed = Listen(r);
         mob_living_carbon_human bob = r.Join(4, 4, "Bob");
@@ -87,9 +89,10 @@ public class HereticTests
         var (r, _, bob, _) = Room(19530);
         datum_antagonist_heretic heretic = MakeHeretic(r, bob);
 
-        // the three starting knowledges, researched in the start category
+        // the four starting knowledges, researched in the start category
         var known = r.In(() => Dm.each<object>(heretic.researched_knowledge).Cast<Type>().ToHashSet());
-        Assert.Equal(new HashSet<Type> { typeof(datum_heretic_knowledge_spell_basic), typeof(datum_heretic_knowledge_living_heart), typeof(datum_heretic_knowledge_feast_of_owls) }, known);
+        Assert.Equal(new HashSet<Type> { typeof(datum_heretic_knowledge_spell_basic), typeof(datum_heretic_knowledge_living_heart), typeof(datum_heretic_knowledge_feast_of_owls),
+            typeof(datum_heretic_knowledge_hunt_and_sacrifice) }, known);
         Assert.Equal(new[] { HERETIC_KNOWLEDGE_START }, r.In(() => Dm.each<object>(heretic.researched_knowledge)
             .Select(k => Dm.str((heretic.researched_knowledge[k] as DmList)[HKT_CATEGORY])).Distinct().ToArray()));
         Assert.Equal(1f, r.In(() => heretic.knowledge_points));
@@ -127,7 +130,8 @@ public class HereticTests
         Assert.Equal(0, r.In(() => (data["paths"] as DmList).len)); // DV1455: no path is ported yet
         var tiers = r.In(() => data["knowledge_tiers"] as DmList);
         var nodes = r.In(() => Dm.each<DmList>((tiers[1] as DmList)["nodes"] as DmList).ToList());
-        Assert.Equal(3, nodes.Count);
+        Assert.Equal(4, nodes.Count);
+        Assert.Contains(nodes, node => r.In(() => Dm.str(node["name"])) == "Heartbeat of the Mansus");
         Assert.All(nodes, node => Assert.Equal(TRUE, r.In(() => Dm.num(node["done"]))));
         Assert.Contains(nodes, node => r.In(() => Dm.str(node["name"])) == "Break of Dawn");
         var heartNode = nodes.Single(node => r.In(() => Dm.str(node["name"])) == "The Living Heart");

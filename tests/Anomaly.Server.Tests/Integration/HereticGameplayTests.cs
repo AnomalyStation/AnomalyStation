@@ -16,7 +16,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// The heretic's core through the real server on MetaStation. A crewman made a heretic gets the AntagInfoHeretic window, the Mansus
 /// Grasp and the Living Heart, and the station gets his five influences. His client casts the grasp, takes a pen in the other hand
 /// and clicks the floor beside him: twenty seconds later the transmutation rune lies there. Back in his active hand, the grasp's click on another
-/// crewman knocks him down and spends a charge.
+/// crewman knocks him down and spends a charge. A sacrifice target beaten into critical condition and offered on a rune is dragged
+/// into the shadow realm, the lazy template the heretic's arrival loaded, where his own client sees him wake.
 /// </summary>
 public class HereticGameplayTests
 {
@@ -126,6 +127,52 @@ public class HereticGameplayTests
         Assert.NotNull(In(w, () => crewman.has_status_effect(typeof(datum_status_effect_incapacitating_knockdown))));
         Assert.True(In(w, () => crewman.staminaloss) >= 60f);
         Assert.Equal(before - 1, In(w, () => grasp.charges));
+
+        Assert.Empty(runtimes);
+    }
+    [MetaServerFact]
+    public void On_MetaStation_a_sacrifice_on_the_rune_sends_the_target_to_the_shadow_realm()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19557, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        RealHeadlessWorld.Player crew = w.Join("Crew");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        var crewman = (mob_living_carbon_human)w.MobOf(crew);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        // the heretic's arrival loads the shadow realm and its landmarks
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(10 * Second);
+        datum_antagonist_heretic role = In(w, () => GET_HERETIC(heretic));
+        Assert.NotNull(role);
+        Assert.NotNull(In(w, () => GLOB.heretic_sacrifice_landmarks[PATH_START]));
+
+        // the crewman, a target, lies in critical condition on a rune beside the heretic
+        Do(w, () =>
+        {
+            turf stand = get_turf(heretic);
+            turf spot = Dm.each<turf>(range(1, stand)).OrderBy(t => t.dm_id).First(t => t != stand && t is turf_open_floor && !Dm.truthy(t.density));
+            Waiting.NoSleep(crewman.forceMove(spot));
+            role.add_sacrifice_target(crewman);
+            Waiting.NoSleep(crewman.apply_damage(120, BRUTE));
+        });
+        w.Run(4);
+        var rune = In(w, () => Dm.@new<obj_effect_heretic_rune_big>(get_turf(crewman)));
+        var knowledge = In(w, () => role.get_knowledge(typeof(datum_heretic_knowledge_hunt_and_sacrifice)) as datum_heretic_knowledge_hunt_and_sacrifice);
+        Assert.Equal(1f, In(w, () => Dm.num(Waiting.NoSleep(rune.do_ritual(heretic, knowledge)))));
+        Assert.Equal(1f, In(w, () => role.total_sacrifices));
+
+        // six seconds into his slumber he is in the realm, where his own client follows him
+        w.Run(7 * Second);
+        Assert.IsAssignableFrom<area_centcom_heretic_sacrifice>(In(w, () => get_area(crewman)));
+        Assert.True(In(w, () => Dm.truthy(crewman.has_status_effect(typeof(datum_status_effect_unholy_determination)))));
+        int realmZ = In(w, () => (int)((turf)get_turf(crewman)).z);
+        _output.WriteLine($"the shadow realm is on level {realmZ}");
+        Assert.Contains(crew.Session.Replica.Entities, e => e.Id == In(w, () => crewman.dm_id));
 
         Assert.Empty(runtimes);
     }

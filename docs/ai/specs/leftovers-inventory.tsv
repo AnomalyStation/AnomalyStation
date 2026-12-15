@@ -420,7 +420,7 @@ not-translated s37		`code/_onclick/hud/rendering/render_plate.dm:337`	C	plane ma
 not-translated s37		`code/modules/mob/living/living.dm:2060`	C	D24: 3D client draws no see-invisible layers beyond the observer layer				
 not-translated s38		`code/modules/security_levels/keycard_authentication.dm:178`	SITE	keycard_authentication.dm:178 site (blackbox)				
 not-translated s38		`code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508`	B	4: per type (remaining inert theme floors, walls and airlocks: abductor, bronze...)				
-not-translated s38		`code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631`	B	4: the last inert organ types are the antagonists': the abductors' glands, the heretic's corrupt organs (DV89; the slaughter demon's heart is live since A14); every bodypart type is live since the peg limbs (A3, 2026-12-10)				
+not-translated s38		`code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631`	B	4: the last inert organ types are the antagonists': the abductors' glands (DV89; the slaughter demon's heart is live since A14, the heretic's corrupt organs since A17 b); every bodypart type is live since the peg limbs (A3, 2026-12-10)				
 not-translated s41		`code/modules/clothing/glasses/engine_goggles.dm:189`	B	2: admin item (admin goggles' blueprint view)				B22
 not-translated s42		`code/modules/lighting/lighting_source.dm:297`, `:322`	C	debug only: light sheet dump (never)				
 not-translated s42		`code/modules/lighting/lighting_object.dm:1-123`, `code/controllers/subsystem/li	C	DV85, D24: the client draws the light; lighting object replaced by the turf's mark				
@@ -563,7 +563,7 @@ not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
 not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props: no animate chain on 3D models (DV377)				
-not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (abductor ships, heretic room; the nukie base, the wizard den and the voidwalker void are converted)				
+not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (abductor ships; the nukie base, the wizard den, the voidwalker void and the heretic's shadow realm are converted)				
 not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion belt)	C	D80: Goon-derived (wrestling)				
 not-translated s148		camera_advanced.dm:150; construction_console.dm	B	4: antag: abductors (abductor console); the base construction consoles are live				
 not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballista, ballista_spear inert)				
@@ -661,7 +661,6 @@ not-translated s224		alcohol_reagents.dm:3457	SITE
 not-translated s225		toxin_reagents.dm:1227-1243	C	presentation: plane master transforms (2D)				
 not-translated s225		generic_addictions.dm:85-97	C	presentation: plane filters (2D)				
 not-translated s225		impure_medicine_reagents.dm:541, :553	C	logs: explosion cause				
-not-translated s225		sacrifice_knowledge/sacrifice_buff.dm:1-100	B	4: antag: heretic				
 not-translated s225		crossbreeding/_misc.dm:127 (icons/obj/science/slimecrossing.dmi frozen)	C	models: required-models.md (ice block)				
 not-translated s226		drug_reagents.dm:568-579, :632-643, :755-765	C	DV553: game plane animations (presentation)				
 not-translated s226		elements/rust.dm:97-139	B	4: antag: heretic (rust)				
@@ -671,7 +670,7 @@ not-translated s227		carbon/life.dm:322-391	C	never: dead code in tg: every carb
 not-translated s228		events/disease_outbreak.dm:73-247	B	2: admin verbs (forced event options)				B20
 not-translated s228		abductor/equipment/glands/heal.dm, viral.dm	B	4: antag: abductors				
 not-translated s228		modules/antagonists/disease	C	not in the snapshot (sentient disease)				
-not-translated s229		brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire	B	4: antagonists (D333): the species' organs and the Lavaland cores are all live (recount); the only inert organs left are the antagonists' 23 (16 abductor glands, 7 heretic corrupted organs; the slaughter demon's heart is live since A14)	species organs		brain_item.dm:528, :581, species_types/; (generated)	LO16
+not-translated s229		brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire	B	4: antagonists (D333): the species' organs and the Lavaland cores are all live (recount); the only inert organs left are the antagonists' 16 abductor glands (the slaughter demon's heart is live since A14, the heretic's 7 corrupted organs since A17 b)	species organs		brain_item.dm:528, :581, species_types/; (generated)	LO16
 not-translated s229		implants/implant_abductor.dm, implant_tacmap.dm, implant_battle_royale.dm	B	4: antag: abductors; 2: minimap; 2: admin battle royale				
 not-translated s229		surgery/organs/internal/eyes/_eyes.dm:130, :146	SITE					
 not-translated s230		event.dm:38-69	B	2: admin verbs (forced event options)				B20
@@ -704,7 +703,6 @@ not-translated s237		mining_loot/megafauna/the_thing.dm:129, :165	C	DV624: delib
 not-translated s237		the megafauna's 3D models	C	models: required-models.md (megafauna)				
 not-translated s242		minebots/minebot_upgrades.dm:40	B	LV1-5 (D353): the minebot (/mob/living/basic/mining_drone) and its upgrades are still inert; the AI upgrade's after_success comes with them	minebot sentience		minebots/minebot_upgrades.dm:40; (generated)	
 not-translated s242		cell_lines/common.dm blob spore, blobbernaut	B	4: blob plan B7 (the independent spore), B5 (the blobbernaut)				
-not-translated s242		cell_lines/organs.dm the corrupt heart	B	4: antag: heretic				
 not-translated s242		vatgrower.dm:140	C	DV12: emissives				
 not-translated s242		the 3D models	C	models: required-models.md (xenobiology)				
 not-translated s244		psyker.dm:403	SITE					
@@ -903,7 +901,7 @@ not-translated s316		`datums/components/reskinnable_atom.dm:150-158`	C	a seam, B
 not-translated s320		`code/modules/awaymissions/zlevel.dm:3`	B	a seam, BYOND-only or never: DV1190 (the host's own away maps in the config folder)		new since the plan: the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mou	`modules/awaymissions/zlevel.cs`	
 not-translated s320		`basic/cult/constructs/artificer.dm:74`, `harvester.dm:2`, `:134`, `juggernaut.d	B	4: antag: heretic		new since the plan: the constructs on the Academy and heretic maps (the non-cult artificer, the harvesters, the angelic juggernaut, the wrai	their generated types	
 not-translated s320		`basic/heretic/ash_spirit.dm:5`, `fire_shark.dm:2`, `:39`, `maid_in_the_mirror.d	B	4: antag: heretic		new since the plan: the heretic summons on the Academy and heretic maps	their generated types	
-not-translated s320		`heretic/items/corrupted_organs.dm:3`, `:271`, `heretic/items/eldritch_painting	B	4: antag: heretic		new since the plan: the heretic mission's corrupt eyes and appendix, the museum's weeping painting (the big rune came with A17 a)	their generated types	
+not-translated s320		`heretic/items/eldritch_painting	B	4: antag: heretic		new since the plan: the museum's weeping painting (the big rune came with A17 a, the corrupt eyes and appendix with A17 b)	their generated types	
 not-translated s320		`antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:1	B	4: antag: heretic		new since the plan: the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and h	their generated types	
 not-translated s320		`antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_p	B	4: antag: heretic		new since the plan: the heretic mission's abductor gland and the abductors' posters	their generated types	
 not-translated s368		`grapple_gun.dm:121-123`	B	a seam, BYOND-only or never: the 3D client has no rule yet for which mob transforms are directions (B9)		new since the plan: the zipliner's turn is tg's turn of the picture in the screen's plane (east turns the head to the right): seen from the 	`godot/scripts/Shared/Icons/AppearanceCompositor.cs`	

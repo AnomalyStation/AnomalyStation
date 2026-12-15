@@ -40,9 +40,6 @@ public static partial class GlobalProcs
         {
             if (Dm.initial(knowledge, (datum_heretic_knowledge p) => p.is_starting_knowledge) != TRUE)
                 continue;
-            // DEVIATION(DV1455): a starting knowledge whose own procs are not ported yet (the sacrifice's) waits for its part
-            if (knowledge.IsDefined(typeof(DmInertAttribute), inherit: false))
-                continue;
             Dm.append(result, knowledge);
         }
         return result;

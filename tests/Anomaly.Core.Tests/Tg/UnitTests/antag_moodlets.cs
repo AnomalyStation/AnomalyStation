@@ -40,6 +40,8 @@ public sealed class datum_unit_test_antag_moodlets
         {
             TgStrings.Mount(DmWorldState.Of(r.World).Files, TgClone.Root, new[] { "strings/" + HERETIC_INFLUENCE_FILE });
             GLOB.the_station_areas = Dm.list(((area)get_area(locate(4, 4, 1))).type);
+            // tg's unit test build never loads the shadow realm (#ifndef UNIT_TESTS in the sacrifice knowledge's on_research)
+            datum_heretic_knowledge_hunt_and_sacrifice.heretic_level_generated = TRUE;
         });
         mob_living_carbon_human bad_man = r.In(() => Dm.@new<mob_living_carbon_human_consistent>(locate(4, 4, 1)));
         r.Step(2);

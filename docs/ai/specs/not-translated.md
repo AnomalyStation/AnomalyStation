@@ -616,7 +616,7 @@ bioscrambler and dimensional anomalies (`anomalies_vortex.dm`, `anomalies_bioscr
 | `code/modules/security_levels/keycard_authentication.dm:178` | the blackbox tally of the maintenance access (`SSblackbox.record_feedback`; comments) | the maintenance access toggle | M10 (statistics) | `modules/security_levels/keycard_authentication.cs` |
 | `code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160` | the rift's arrival: the living who walk in land on CentCom's evacuation area, paralysed, bruised and flashed. Live where the CentCom level loads (D299); the `Dm.Deferred` is only the guard of a world without it (the test rooms), where tg's do-while would pick forever | a living one walking into the rift in a world without CentCom | never (a guard) | `modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs` |
 | `code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508` | the floors, walls, objects and random spawns the themes put in (grass, carpets, fake basalt and pits, bronze, abductor and light floors, wood, bamboo, snow, cult and bronze walls, wooden, bronze and material airlocks, platforms, flora, monkeys, goldgrubs, ...) are tg's types; those whose own code is not translated are made inert (D112: drawn with their sprite, their own behaviour waits for its milestone) | a dimensional anomaly | with each type's milestone (M8 to M10+) | (generated, inert) |
-| `code/modules/mob/living/carbon/carbon_defense.dm:621` | `bioscramble`: an inert organ type picked is not put in (DEVIATION(DV89)): the last inert organs are the antagonists' (the abductors' glands, the heretic's corrupt organs; the slaughter demon's heart is live since section 396); every bodypart type is live since the peg limbs (section 312) | the bioscrambler anomaly's pulse | with those antagonists | `modules/mob/living/carbon/carbon_defense.cs` |
+| `code/modules/mob/living/carbon/carbon_defense.dm:621` | `bioscramble`: an inert organ type picked is not put in (DEVIATION(DV89)): the last inert organs are the antagonists' (the abductors' glands; the slaughter demon's heart is live since section 396, the heretic's corrupt organs since section 399); every bodypart type is live since the peg limbs (section 312) | the bioscrambler anomaly's pulse | with those antagonists | `modules/mob/living/carbon/carbon_defense.cs` |
 
 ## 39. The lighting left for later (M7 lighting slice L1, D168)
 
@@ -2140,7 +2140,7 @@ global list of beacons; the networked pack, core and beacon came with gaps LV1, 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `fulton.dm:121-129`, `:138-196` (client) | a lifted thing the client draws as a 3D model (a crate, a closet) shows neither the balloon overlay nor the rise and the descent: the static props' models play no `animate()` chain and draw no overlay (a lifted mob is a node and shows both, DV377); the thing still lands at the beacon | a fulton pack used on a crate | the client's static props | `MapRenderer.cs` |
-| `lazy_template.dm:130-156` | the other lazy templates' maps (the abductor ships, the heretic room; the ninja den, the nukie base and elevator, the wizard den and the voidwalker void are converted) are not converted: their load CRASHes on the missing map | their antagonists | their packages | `tools/Anomaly.Tools.Maps/Program.cs` |
+| `lazy_template.dm:130-156` | the other lazy templates' maps (the abductor ships; the ninja den, the nukie base and elevator, the wizard den, the voidwalker void and the heretic's shadow realm are converted) are not converted: their load CRASHes on the missing map | their antagonists | their packages | `tools/Anomaly.Tools.Maps/Program.cs` |
 
 ## 147. The martial arts (syndicate X3, D316)
 
@@ -3534,7 +3534,6 @@ old argument order (`MOB_VOMIT_BLOOD`, so its `vomit_type` is never read). Left:
 | `toxin_reagents.dm:1227-1243` | rotatium's turned game plane masters: the server animates their `transform`, the client draws no plane master transform | a player on rotatium | presentation (the plane masters' transform) | `modules/reagents/chemistry/reagents/toxin_reagents.cs` |
 | `generic_addictions.dm:85-97` | the hallucinogen withdrawal's `angular_blur` and `wave` filters on the game plane master: added and removed on the server; the client draws only the blur and colour filters of the game plane | a hallucinogen addict in withdrawal | presentation (the plane filters) | `modules/reagents/withdrawal/generic_addictions.cs` |
 | `impure_medicine_reagents.dm:541`, `:553` | nooartrium's heart explosion passes the reagent as `explosion_cause`, which the port's `explosion` types as an atom: left null (the explosion logs name the body instead) | a nooartrium heart exploding | never as such (logs only) | `impure_reagents/impure_medicine_reagents.cs` |
-| `sacrifice_knowledge/sacrifice_buff.dm:1-100` | the unholy determination of a heretic's sacrifice (inert) | a heretic's sacrifice | the heretics (D333) | `modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.cs` |
 | `crossbreeding/_misc.dm:127` (`icons/obj/science/slimecrossing.dmi` `frozen`) | the ice block's 3D model (docs/ai/required-models.md); meanwhile tg's sprite | cryogelidia on a body | the models | (models) |
 ## 226. The drugs, pyrotechnics and the other reagents (gaps RG3, D333, D339)
 
@@ -3578,7 +3577,7 @@ read); the helped-up moodlet's `can_effect_mob` reads its `owner` before `on_add
 reproduced); `add_personality_mood_to_viewers` passes its range on as the mood's first argument; the mallet, the psy lens beam,
 sweet coffee and tea and sadness end where tg's unguarded `mob_mood` read would runtime on a moodless mob. The friendly hug of a
 moodless hugger is DV555. Left:
-| `modules/antagonists/heretic/` (`items/` corrupted organs, crimson cleaver, eldritch painting, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `sacrifice_knowledge.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
+| `modules/antagonists/heretic/` (`items/` crimson cleaver, eldritch painting, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
 | `antagonists/pirate/pirate_roles.dm`, `antagonists/survivalist/survivalist.dm`, `antagonists/blood_worm/blood_worm_tester.dm`, `brain_item.dm:600` (the abductor brain's peanut butter) | the pirates', survivalists', blood worm's and abductors' moods | those antagonists | their antagonists (antagonist-only, D333) | (not translated) |
 | `modules/mob/living/living.dm:2248` | the View Variables dropdown's "Add Mood Event" (VV is admin tooling; the admin procs it calls are translated) | an admin | the admin tools | `modules/mob/living/living.cs` |
 | `carbon/life.dm:322-391` | the smells' and the chemical euphoria's moods of a carbon breathing without a species' lungs (`check_breath` of carbons, section 1; the lungs give them to humans) | a monkey or alien breathing | with the carbon `check_breath` | `modules/mob/living/carbon/life.cs` |
@@ -3634,7 +3633,7 @@ the binary's), the ethereal heart's examine with no line between 300 and 600 sec
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| the abductor glands (`abductor/equipment/glands/`), `heretic/items/corrupted_organs.dm` | the antagonists' organs, the only organs still inert (23: 16 abductor glands, 7 heretic corrupted organs; the slaughter demon's heart is live since section 396); the species' organs (`brain_item.dm:528`, `:581`, cerulean, dullahan, mushpeople, vampire, the nightmare's) and the Lavaland monster cores are all live | their antagonists | the antagonists (D333) | (generated) |
+| the abductor glands (`abductor/equipment/glands/`) | the antagonists' organs, the only organs still inert (16 abductor glands; the slaughter demon's heart is live since section 396, the heretic's 7 corrupted organs since section 399); the species' organs (`brain_item.dm:528`, `:581`, cerulean, dullahan, mushpeople, vampire, the nightmare's) and the Lavaland monster cores are all live | their antagonists | the antagonists (D333) | (generated) |
 | `implants/implant_abductor.dm`, `implant_battle_royale.dm` | the abductors' recall implant, the battle royale's | the abductors, an admin event | section 216's rows | (generated) |
 | `surgery/organs/internal/eyes/_eyes.dm:130`, `:146` | the native field of view (`add_fov_trait`, `Dm.Deferred` when the config's `native_fov` is on) | eyes with a native FOV | the 2D field of view (not in first person) | `eyes/_eyes.cs` |
 ## 230. Bitrunning (gaps BR1-2, D333, D339, D341)
@@ -3929,7 +3928,6 @@ spells "violently !". Left:
 |---|---|---|---|---|
 | `minebots/minebot_upgrades.dm:40` | the minebot's sentience potion (its `after_success`: the AI upgrade's health, damage and gun cooldown); the minebot itself (`/mob/living/basic/mining_drone`) and its upgrades are still inert | a mining sentience potion on a minebot | the minebots (Lavaland's gear, LV1-5, D353) | (generated) |
 | `cell_lines/common.dm` blob spore, blobbernaut | the independent blob spore and blobbernaut a cell line grows are inert | a grown blob cell line | the blob (antagonists, D333) | (generated) |
-| `cell_lines/organs.dm` the corrupt heart | the heretic's corrupted heart is inert | a grown corrupt heart cell line | the heretic (antagonists, D333) | (generated) |
 | `vatgrower.dm:140` | the vat's glow on the emissive plane (DV12) | always | DV12 | `vatgrowing/vatgrower.cs` |
 | the 3D models | the extracts, potions, petri dish, swab, biopsy tool, vatbeast and the suction tube keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 244. The chapel (gaps CH1, D339)
@@ -5001,7 +4999,7 @@ a reservation reuses its own, and the port neither). Left:
 | `code/modules/awaymissions/zlevel.dm:3` | the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mounts no such folder, so the list stays empty (DV1190) | a host's own away map | a seam (the port loads converted maps only) | `modules/awaymissions/zlevel.cs` |
 | `basic/cult/constructs/artificer.dm:74`, `harvester.dm:2`, `:134`, `juggernaut.dm:56`, `wraith.dm:2` | the constructs on the Academy and heretic maps (the non-cult artificer, the harvesters, the angelic juggernaut, the wraith) | the Academy and heretic away missions | the cult and the heretics (D333) | their generated types |
 | `basic/heretic/ash_spirit.dm:5`, `fire_shark.dm:2`, `:39`, `maid_in_the_mirror.dm:3`, `raw_prophet.dm:7`, `flesh_stalker.dm:3` | the heretic summons on the Academy and heretic maps | the Academy and heretic away missions | the heretics (D333) | their generated types |
-| `heretic/items/corrupted_organs.dm:3`, `:271`, `heretic/items/eldritch_painting.dm:89` | the heretic mission's corrupt eyes and appendix, the museum's weeping painting (the big rune and its drawing visual came with the heretic's core, section 399) | the heretic and museum away missions | the heretics (D333) | their generated types |
+| `heretic/items/eldritch_painting.dm:89` | the museum's weeping painting (the big rune and its drawing visual came with the heretic's core, the corrupt eyes and appendix with its sacrifice, section 399) | the heretic and museum away missions | the heretics (D333) | their generated types |
 | `antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:120`, `cult/cult_structure_archives.dm:9`, `wizard/equipment/soulstone.dm:277` | the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and heretic maps; the hardened cult robes the Station Collision safe holds | the Academy, cabin and heretic away missions | the cult (D333) | their generated types |
 | `antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_posters.dm:6-8` | the heretic mission's abductor gland and the abductors' posters | the heretic away mission | the abductors (D333) | their generated types |
 
@@ -5205,12 +5203,17 @@ of Owls), `knowledge/_heretic_paths.dm` whole (the tree, the drafts and the shop
 `status_effects/mark_effects.dm`, `status_effects/dreams.dm` whole (the Mansus dreams), the base Codex Cicatrix of `items/forbidden_book.dm`, holy water's drain
 (`other_reagents.dm:373-383`, one caller into `heretic_antag.cs`), the hallucination's fake ascension (`station_message.dm:85`),
 tg's `antag_moodlets` unit test and the AntagInfoHeretic window. The paths are left out of the tree until their part lands
-(DV1455, temporary). Left:
+(DV1455, temporary).
+Part b's sacrifice translated `knowledge/sacrifice_knowledge/` whole (the Heartbeat of the Mansus with its targets, the sacrifice and
+the shadow realm's chain, the reroll ritual, the unholy determination, the curse on the sacrificed, the landmarks and gates, the
+moods), the shadow realm itself (`_maps/templates/lazy_templates/heretic_sacrifice.dmm`, converted), `items/corrupted_organs.dm`
+whole with `elements/corrupted_organ.dm` (the corrupt heart's cell line is live with its heart) and the nebula vomit with its worms
+(`mess.dm:222-255`, its glow under DV12). Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `items/forbidden_book.dm:85-152` | the Codex Morbus (the curses cast on a rune with blood in the offhand; its type stays inert) | a heretic's side knowledge | antagonists.md A17 b | (not translated) |
-| `knowledge/` path lore, `side_knowledge/`, `sacrifice_knowledge/`, `magic/` but the grasp, `status_effects/` but the dreams (the paths' marks, the passives), `structures/` | the paths, side knowledge, sacrifices and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
+| `knowledge/` path lore, `side_knowledge/`, `magic/` but the grasp, `status_effects/` but the dreams (the paths' marks, the passives), `structures/` | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
 
 ## 404. The giant spiders (antagonists.md A22)
 The package translated `basic/space_fauna/spider/` whole (the growing young: `spider.dm:138-195`, the spiderlings and young spiders

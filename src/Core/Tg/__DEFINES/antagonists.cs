@@ -131,6 +131,13 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/antagonists.dm:298  #define IS_LUNATIC(mob) (mob.mind?.has_antag_datum(/datum/antagonist/lunatic))
     public static bool IS_LUNATIC(object mob) => Dm.truthy((mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_lunatic)));
 
+    // tg: code/__DEFINES/antagonists.dm:300  #define IS_HERETIC_OR_MONSTER(mob) (IS_HERETIC(mob) || HAS_TRAIT(mob, TRAIT_HERETIC_SUMMON) || IS_LUNATIC(mob))
+    public static bool IS_HERETIC_OR_MONSTER(object mob) => IS_HERETIC(mob) || HAS_TRAIT(mob, TRAIT_HERETIC_SUMMON) || IS_LUNATIC(mob);
+
+    /// CHecks if the given mob is in the mansus realm
+    // tg: code/__DEFINES/antagonists.dm:302  #define IS_IN_MANSUS(mob) (istype(get_area(mob), /area/centcom/heretic_sacrifice))
+    public static bool IS_IN_MANSUS(object mob) => Dm.istype(get_area(mob as atom), typeof(area_centcom_heretic_sacrifice));
+
     // tg: code/__DEFINES/antagonists.dm:273  #define IS_TRAITOR(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/traitor))
     public static object IS_TRAITOR(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_traitor));
 

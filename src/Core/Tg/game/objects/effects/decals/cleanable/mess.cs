@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: the dirt and the dust (M3 I1a: their init, the tiled dirt's smoothing), the glass debris (M5x slice 1: its init and
-// ex_act, so a blast clears the debris of the windows it breaks), the shreds (M6 slice 2: shredded clothing leaves them), the vomit's slurping (gaps S1), the ashes (syndicate G4a), the glowing goo (silicons SI1c), the glitter (gaps ST3), the old vomit, the nebula vomit (the voidwalker's victims throw it up; its emissive glow waits with DV12), the black bile a legion's tumour makes its host throw up and the rubble's bounce (a Lavaland ruin's collapsed walls); the other messes' procs come with their modules. The vomit's [DmPath] is package B's (wave 4: the signatures of its turf and area files name the type, rules 2.3).
+// ex_act, so a blast clears the debris of the windows it breaks), the shreds (M6 slice 2: shredded clothing leaves them), the vomit's slurping (gaps S1), the ashes (syndicate G4a), the glowing goo (silicons SI1c), the glitter (gaps ST3), the old vomit, the nebula vomit and its worms (the voidwalker's victims and a heretic's corrupt appendix throw it up; its emissive glow waits with DV12), the black bile a legion's tumour makes its host throw up and the rubble's bounce (a Lavaland ruin's collapsed walls); the other messes' procs come with their modules. The vomit's [DmPath] is package B's (wave 4: the signatures of its turf and area files name the type, rules 2.3).
 // The var blocks are generated (D111).
 
 //Vomit (sorry)

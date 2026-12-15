@@ -461,7 +461,9 @@ public static class Program
         "templates/lazy_templates/nukie_base.dmm", "templates/lazy_templates/nukie_elevator.dmm",
         "templates/lazy_templates/wizard_den.dmm",
         // the void the voidwalker's victims are taken to
-        "templates/lazy_templates/voidwalker_void.dmm"];
+        "templates/lazy_templates/voidwalker_void.dmm",
+        // The heretic's shadow realm, where the sacrificed are sent (the sacrifice's hunt_and_sacrifice knowledge)
+        "templates/lazy_templates/heretic_sacrifice.dmm"];
 
     /// The shuttle templates of MetaStation's round-start docks (the stationary ports' roundstart_template, the map json's shuttles and
     /// the CentCom docks' json keys, which slice G's stand-in loads): arrivals, cargo, emergency, ferry, the mining, common mining and
