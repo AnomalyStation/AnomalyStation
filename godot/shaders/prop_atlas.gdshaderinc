@@ -3,6 +3,9 @@
 #define ANOMALY_WRAP_VARYING
 #include "res://shaders/world_light.gdshaderinc"
 #include "res://shaders/depth_order.gdshaderinc"
+// the emission masks lie in the atlas itself (an id's third metric), not in a sampler of their own
+#define ANOMALY_NO_MASK_SAMPLER
+#include "res://shaders/emission_mask.gdshaderinc"
 global uniform float anomaly_lamp_glow; // the same for a lamp model's light layer: 4 (the owner, 2026-10-24); its flag is its glow plus 2 (MapRenderer)
 global uniform float anomaly_model_glow; // how much a model's light layer adds over its lit picture: 0.5 (the owner, 2026-10-24; 2.5 overlit a vending machine's whole front); the dev menu tunes it
 
@@ -30,7 +33,7 @@ varying vec3 v_world;
 // The scalars are packed into vectors: Godot spends a whole varying slot on each varying, and Intel's UHD (JSL) on Linux allows 29 with
 // Godot's own (a player's log, 2026-11-14: 30 used, the shader failed to compile and every prop drew white). The names stay as macros.
 varying flat vec4 v_flat_a;
-varying flat vec3 v_flat_b;
+varying flat vec4 v_flat_b;
 varying vec3 v_smooth;
 #define v_mode v_flat_a.x
 // D288: 1 in a light's shadow pass (its eye is not the main camera's)
@@ -47,13 +50,15 @@ varying vec3 v_smooth;
 #define v_door_y v_smooth.y
 // the world height above which a fragment is not drawn (a rising pod door is hidden by the ceiling); far above everything else
 #define v_clip v_flat_b.z
+// the picture's atlas id: its emission mask's rectangle is the id's third metric
+#define v_atlas_id v_flat_b.w
 varying flat vec4 v_modulate; // M4v: an animation's colour and alpha factors (a billboard's), else 1
 // A flat-colour model piece (instance custom w = 2: its material is Flat, no shading painted into it, a canister's): the world has no directional light, so
 // it is shaded by its face's normal, toward the eye and up lighter, its silhouette's faces darker (the owner, 2026-10-20: the canisters looked flat); else 1.
 #define v_shade v_smooth.z
 
 vec4 metric(int id, int k) {
-	int t = id * 2 + k;
+	int t = id * 3 + k; // AtlasBuilder.MetricTexels
 	return texelFetch(metrics, ivec2(t % 2048, t / 2048), 0);
 }
 
@@ -78,6 +83,7 @@ void vertex() {
 		// A 3D model part: the mesh is the part's own; it slides open by its UV2.x.
 		vec4 rect = metric(id, 0);
 		v_rect = rect;
+		v_atlas_id = float(id);
 		v_tex = UV;
 		bool glass = UV2.y < -8.0;
 		float steps = glass ? floor((-UV2.y + 8.0) / 16.0) : 0.0;
@@ -131,6 +137,7 @@ void vertex() {
 		vec4 rect = metric(id, 0);
 		vec4 quad = metric(id, 1);
 		v_rect = rect;
+		v_atlas_id = float(id);
 		v_tex = vec2(UV.x, UV.y);
 		if (billboard) {
 			// An item is drawn at item_scale about the bottom centre of its picture, which rests on the origin; a billboard keeps the picture's own place in its frame.
@@ -192,6 +199,7 @@ void vertex() {
 		float part = floor(UV2.x + 0.5);
 		vec4 rect = metric(id, 0);
 		v_rect = rect;
+		v_atlas_id = float(id);
 		v_tex = UV;
 		if (part != want) {
 			VERTEX = vec3(0.0);
@@ -327,11 +335,20 @@ void fragment() {
 	c.rgb = anomaly_previewed(c.rgb, previewed_at, 0.0);
 	ALBEDO = c.rgb;
 	ROUGHNESS = 1.0;
-	vec3 lit = ALBEDO * anomaly_grid_light(v_world) * v_shade;
+	vec3 light = anomaly_grid_light(v_world) * v_shade;
+	// tg's emissives: the picture's emission mask, stored in the atlas cut as the picture is (sRGB-stored, so its value is decoded back)
+	vec4 mask_rect = metric(int(v_atlas_id + 0.5), 2);
+	bool masked = mask_rect.z > 0.5;
+	if (masked) {
+		float mask_page = floor(mask_rect.y / atlas_size.y);
+		vec3 mask = texture(atlas, vec3((mask_rect.xy + local - vec2(0.0, mask_page * atlas_size.y)) / atlas_size, mask_page)).rgb;
+		light = anomaly_emissive_light(light, pow(mask, vec3(1.0 / 2.2)));
+	}
+	vec3 lit = ALBEDO * light;
 	bool piece = v_mode > 1.5 && v_mode < 2.5 || v_mode > 5.5;
-	if (piece && v_part == 6.0) {
-		// A lit lamp (D142): its picture carries tg's glow over the tube or bulb; the light makes it bright. A model's light layer (its Emission_Overlay: only
-		// tg's lighting_overlay pixels) glows over its lit picture (anomaly_model_glow).
+	if (piece && v_part == 6.0 && !(masked && v_mode < 5.5)) {
+		// A lamp box without the replicated emissive (a colour swatch for an icon the client lacks) glows whole. A model's light layer (its
+		// Emission_Overlay: only tg's lighting_overlay pixels) glows over its lit picture (anomaly_model_glow).
 		float lamp = v_mode > 5.5 && v_flag > 1.5 ? 1.0 : 0.0;
 		lit += ALBEDO * (v_mode > 5.5 ? mix(anomaly_model_glow, anomaly_lamp_glow, lamp) : 1.6) * (v_flag - 2.0 * lamp);
 	} else if (piece && v_flag > 0.5) {

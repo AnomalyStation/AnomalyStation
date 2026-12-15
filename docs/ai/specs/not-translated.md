@@ -42,10 +42,10 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/controllers/subsystem/overlays.dm:76` | `/atom/proc/cut_overlay`: `STAT_LOG_ENTRY(SSoverlays.stats, type)`, overlay profiling | `/atom/update_icon` (`atom_appearance.dm:88`), with changed overlays | never: profiling (rules 13) | `controllers/subsystem/overlays.cs` |
 | `code/controllers/subsystem/overlays.dm:86` | `/atom/proc/add_overlay`: `STAT_LOG_ENTRY(SSoverlays.stats, type)`, overlay profiling | `/atom/update_icon` (`atom_appearance.dm:96`, `:99`), with changed overlays | never: profiling (rules 13) | `controllers/subsystem/overlays.cs` |
 | `code/game/atom/_atom.dm:979` | `set_hover_maptext`: the screentip maptext measured on the client (client.MeasureText, maptext_y; presentation, DV28) | `set_hover_maptext` | never as such (presentation, DV28) | `game/atom/_atom.cs` |
-| `code/game/atoms_movable.dm:172` | `/atom/movable/Initialize`: the unique emissive blocker (`render_target = ref(src)`, `em_block = new(null, src)`, added to `overlays` and `managed_overlays`, `:172-182`; DEVIATION DV12) | every movable `Initialize` with `blocks_emissive` `EMISSIVE_BLOCK_UNIQUE` (`/obj/machinery/door` and its subtypes but the airlock: windoors, pod doors, shutters, firelocks, `door.dm:26`) | never while DV12 stands (lighting planes and emissives are not ported, D24; lead decision D2); was `Dm.NotTranslated` until M3 P3 | `game/atoms_movable.cs` |
-| `code/game/atoms_movable.dm:183` | `/atom/movable/Initialize`: the generic emissive blocker (a static `mutable_appearance/emissive_blocker` copying the atom's icon, flattened into `overlays` and `managed_overlays`, `:183-203`; DEVIATION DV12) | every movable `Initialize` with `blocks_emissive` `EMISSIVE_BLOCK_GENERIC` (every mob, `mob_defines.dm:18`) | never while DV12 stands (lighting planes are not ported, D24; lead decision D2) | `game/atoms_movable.cs` |
-| `code/game/atoms_movable.dm:284` | `/atom/movable/update_emissive_block`: the unique emissive blocker (`SET_PLANE` of `em_block`, or `render_target` and a new `em_block`, `:284-291`; DEVIATION DV12); returns the null `em_block` | `/atom/movable/update_overlays` (`atoms_movable.dm:346`) of an atom with `blocks_emissive` `EMISSIVE_BLOCK_UNIQUE` (the doors but the airlock) | never while DV12 stands (D24; lead decision D2); was `Dm.NotTranslated` until M3 P3 | `game/atoms_movable.cs` |
-| `code/game/atoms_movable.dm:293` | `/atom/movable/proc/update_emissive_block`: `fast_emissive_blocker(src)` (`__HELPERS/lighting.dm:36`), the generic emissive blocker appearance (returns null, so no overlay is inserted; DV12) | `/atom/movable/update_overlays` (`atoms_movable.dm:348`), from `update_appearance` | never while DV12 stands (D24; lead decision D2) | `game/atoms_movable.cs` |
+| `code/game/atoms_movable.dm:172` | `/atom/movable/Initialize`: the unique emissive blocker (`render_target = ref(src)`, `em_block = new(null, src)`, added to `overlays` and `managed_overlays`, `:172-182`; DEVIATION DV1600) | every movable `Initialize` with `blocks_emissive` `EMISSIVE_BLOCK_UNIQUE` (`/obj/machinery/door` and its subtypes but the airlock: windoors, pod doors, shutters, firelocks, `door.dm:26`) | never (DV1600: the movable's own blocker; in 3D the depth hides a glow behind a body) | `game/atoms_movable.cs` |
+| `code/game/atoms_movable.dm:183` | `/atom/movable/Initialize`: the generic emissive blocker (a static `mutable_appearance/emissive_blocker` copying the atom's icon, flattened into `overlays` and `managed_overlays`, `:183-203`; DEVIATION DV1600) | every movable `Initialize` with `blocks_emissive` `EMISSIVE_BLOCK_GENERIC` (every mob, `mob_defines.dm:18`) | never (DV1600: the movable's own blocker; in 3D the depth hides a glow behind a body) | `game/atoms_movable.cs` |
+| `code/game/atoms_movable.dm:284` | `/atom/movable/update_emissive_block`: the unique emissive blocker (`SET_PLANE` of `em_block`, or `render_target` and a new `em_block`, `:284-291`; DEVIATION DV1600); returns the null `em_block` | `/atom/movable/update_overlays` (`atoms_movable.dm:346`) of an atom with `blocks_emissive` `EMISSIVE_BLOCK_UNIQUE` (the doors but the airlock) | never (DV1600: the movable's own blocker; in 3D the depth hides a glow behind a body) | `game/atoms_movable.cs` |
+| `code/game/atoms_movable.dm:293` | `/atom/movable/proc/update_emissive_block`: `fast_emissive_blocker(src)` (`__HELPERS/lighting.dm:36`), the generic emissive blocker appearance (returns null, so no overlay is inserted; DV1600) | `/atom/movable/update_overlays` (`atoms_movable.dm:348`), from `update_appearance` | never (DV1600: the movable's own blocker; in 3D the depth hides a glow behind a body) | `game/atoms_movable.cs` |
 | `code/game/atoms_movable.dm:302` | `/proc/generate_space_underlay`: the underlay's 2D lighting (`generate_for.render_target`, an `/atom/movable/render_step/emissive_blocker` overlay, the `GLOB.starlight_objects` light masked by a `BLEND_MULTIPLY` copy of the turf and that mask on the `LIGHTING_PLANE`, `:302-342`); the space look (`space.dmi` `space` on `PLANE_SPACE`) is translated | a diagonal wall over space (`walls.dm:55`, the `/overspace` shuttle walls) and a space neighbour's `get_smooth_underlay_icon` (`space.dm:160`) | never as such (render relays, emissives and lighting planes are not ported, D24, DV12; the client's starlight, D116/DV22) | `game/atoms_movable.cs` |
 | `code/modules/client/client_procs.dm:462` | client/New: `winset(... ".configure graphics-hwmode on")` | `client/New` | never (the BYOND skin, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:529` | client/New: the player's last-seen time and unread admin notes (`SSdbcore.NewQuery`, `display_unread_notes`) | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
@@ -78,7 +78,7 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/game/atoms_movable.dm:1568` | `do_attack_animation`: play_fov_effect (presentation) | `do_attack_animation` | never as such (presentation) | `game/atoms_movable.cs` |
 | `code/datums/elements/footstep.dm:242` | `play_humanstep`: `play_fov_effect(source, 5, "footstep", direction, ignore_self = TRUE, override_list = heard_clients)`, the field of view cone's flash for the clients that heard a step (presentation; `play_fov_effect`, modules/mob/living/fov.dm, is not declared) | every played human footstep (`COMSIG_MOVABLE_MOVED`) | never as such (presentation) | `datums/elements/footstep.cs` |
 | `code/_onclick/hud/hud.dm:96` | `/datum/hud/New`: the main plane master group | `create_mob_hud` | never as such (BYOND's 2D render planes, rules 13, D24) | `_onclick/hud/hud.cs` |
-| `code/_onclick/hud/hud.dm:109` | `/datum/hud/New`: the `see_through_darkness` lighting fullscreen | `create_mob_hud` | never as such (lighting is the client's, D24, DV12) | `_onclick/hud/hud.cs` |
+| `code/_onclick/hud/hud.dm:109` | `/datum/hud/New`: the `see_through_darkness` lighting fullscreen | `create_mob_hud` | never as such (the client's light and emission mask draw the emissive plane, D24, D446) | `_onclick/hud/hud.cs` |
 | `code/_onclick/hud/hud.dm:113` | `/datum/hud/New`: the starlight appearances | `create_mob_hud` | never as such (lighting, D24) | `_onclick/hud/hud.cs` |
 | `code/_onclick/hud/hud.dm:261` | `get_true_plane_masters`: the plane masters of a true plane (returns an empty list) | `sync_lighting_plane_cutoff` (`mob.dm:1235`), the HUD's plane updates | never as such (2D render planes, rules 13) | `_onclick/hud/hud.cs` |
 | `code/_onclick/hud/hud.dm:307` | `show_hud`: `apply_clickcatcher` | `show_hud` (`create_mob_hud`, `mob/Login`) | never as such (the 3D client clicks by ray) | `_onclick/hud/hud.cs` |
@@ -114,7 +114,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/game/machinery/doors/door.dm:382` | `/obj/machinery/door/attempt_delayed_unres_open`: `SSblackbox.record_feedback` of the attempt | an unrestricted-side open | M10 (round statistics) | `game/machinery/doors/door.cs` |
 | `code/game/machinery/doors/door.dm:391` | `/obj/machinery/door/attempt_delayed_unres_open`: `SSblackbox.record_feedback` of the success | an unrestricted-side open | M10 (round statistics) | `game/machinery/doors/door.cs` |
 | `code/game/machinery/doors/firedoor.dm:662` | `update_overlays`: emissive_appearance of the hazard lights (DEVIATION DV12) | `update_overlays` | never as such (emissives, DV12) | `game/machinery/doors/firedoor.cs` |
-| `code/modules/power/lighting/light.dm:194` | `/obj/machinery/light/update_overlays`: `emissive_appearance(overlay_icon, base_state, src, alpha)`, the fixture's glow (DEVIATION DV12) | `update_overlays` of a lit fixture | never while DV12 stands (D24; lead decision D2) | `modules/power/lighting/light.cs` |
 | `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:570` | `update_overlays`: emissive_appearance of the alarm's screen (DEVIATION DV12) | `update_overlays` | never as such (emissives, DV12) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
 | `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722` | `setup_chamber_link`: the mapping log of a missing sensor (AREACOORD, M10) | `setup_chamber_link` | M10 (the mapping log) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
 | `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725` | `setup_chamber_link`: the mapping log of a second sensor (AREACOORD, M10) | `setup_chamber_link` | M10 (the mapping log) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
@@ -134,7 +133,6 @@ Template for a new row:
 ```
 | `code/datums/status_effects/debuffs/fire_stacks.dm:299` | `add_fire_overlay`: `make_fire_emissive`, the fire's emissive overlay | a burning mob's `update_overlays` | D24 (the client's light has no emissive plane) | `datums/status_effects/debuffs/fire_stacks.cs` |
 | `code/modules/mob/living/living.dm:1930` | `make_fire_emissive`: `emissive_appearance` | not called (its caller is the deferred `add_fire_overlay` line) | D24 | `modules/mob/living/living.cs` |
-| `code/game/machinery/buttons.dm:118` | `/obj/machinery/button/update_overlays`: `emissive_appearance` of the light mask (DEVIATION DV12) | a powered button's appearance | never as such (DV12: no emissive plane) | `game/machinery/buttons.cs` |
 | `code/datums/materials/_material.dm:265` | `/datum/material/setup_glow`: the starlight of a transparent material turf over space | a glass floor built over space | the starlight pass (space's own starlight is an M3 deferred leaf) | `datums/materials/_material.cs` |
 | `code/game/objects/items/stacks/stack_recipe.dm:67` | `/datum/stack_recipe/New`: `result_image`, the base64 picture of a coloured result (`icon2base64`) | every recipe with a coloured result (comfy chairs, ...) | never as such: the server renders no icons (D104); the StackCrafting window shows the result's untinted icon | `game/objects/items/stacks/stack_recipe.cs` |
 
@@ -444,7 +442,6 @@ milestones are generated stubs (`docs/ai/specs/live-partial.txt`, section M7 sli
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/modules/power/apc/apc_appearance.dm:50`, `:52`, `:57`, `:59`, `:61` | `update_overlays`: the `emissive_appearance` copies of the lock, charge and channel lights (DEVIATION DV12) | every APC appearance update | never as such (DV12: no emissive plane) | `modules/power/apc/apc_appearance.cs` |
 
 ## 28. Solar arrays left for later (M7 slice G1, D163)
 
@@ -629,7 +626,6 @@ The wall light switch (`lightswitch.dm`), the light fixture frame and its wall f
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/game/machinery/lightswitch.dm:71` | `update_overlays`: `emissive_appearance` of the switch's glow (`Dm.Deferred`, DEVIATION DV12) | a powered switch's appearance | never as such (DV12: no emissive plane) | `game/machinery/lightswitch.cs` |
 
 ## 40. The energy ball left for later (D169)
 
@@ -5201,3 +5197,13 @@ entry the uplink hides is no reward either (DV343). What is left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `spy_uplink.dm:113-130` | the scan's look in first person: the hologram copy of the target and the blue `scan_beam` cone turned toward it (its `pixel_w`/`pixel_z` half-tile shift and `transform.Turn`) are translated; how the client draws a turned, shifted effect billboard needs a look in the real client | a spy scanning a bounty | the client's visual check (A16 shots) | `modules/antagonists/spy/spy_uplink.cs` |
+
+## 450. The emissive foundation (emissives-logs-db.md E1)
+The package translated tg's emissive helpers (`__HELPERS/lighting.dm`: `emissive_appearance`, `emissive_blocker`,
+`fast_emissive_blocker`; the colour matrices of `__DEFINES/lighting.dm` and their globals; `TOPDOWN_TO_EMISSIVE_LAYER`) and gave
+the first sites their lines back: the APC's five indicator lights, the lamp, the light switch and the button. The movable's own
+blocker is DV1600; `hud.dm:109`'s see-through-darkness fullscreen is never as such (the client's light and emission mask). What
+is left:
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `__HELPERS/lighting.dm:77` | `partially_block_emissives`: a chain of BYOND render relays (`render_target`, `render_source`, the `render_step` objects in `vis_contents`) that the client does not draw; `Dm.NotTranslated` | the glass floor (`turfs/open/floor/glass.dm:51`) | E5 (floors), with the client's relay or a mask of its own | `__HELPERS/lighting.cs` |

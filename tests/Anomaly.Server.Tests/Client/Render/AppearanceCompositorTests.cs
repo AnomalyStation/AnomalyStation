@@ -428,4 +428,73 @@ public class AppearanceCompositorTests
         icon.TryGetState("floor", out IIconState state);
         Assert.Equal(state.Get(0, 0).Pixels, picture.Image.Pixels);
     }
+
+    // tg's emissive_appearance and emissive_blocker (__HELPERS/lighting.dm): EMISSIVE_PLANE, KEEP_APART|KEEP_TOGETHER|RESET_COLOR, the
+    // strength in one channel's constant (red bloom, green no bloom, blue specular), a blocker's matrix keeping only the alpha.
+    private static Action<AppearanceEntry> Emissive(int channel, float strength = 1f, float layer = -1f) => e =>
+    {
+        e.Plane = 13;
+        e.Layer = layer;
+        e.AppearanceFlags = 98;
+        e.ColorMatrix = new float[20];
+        e.ColorMatrix[15] = 1f;
+        e.ColorMatrix[16 + channel] = strength;
+    };
+
+    private static Action<AppearanceEntry> Blocker(float layer = -1f) => e =>
+    {
+        e.Plane = 13;
+        e.Layer = layer;
+        e.AppearanceFlags = 98;
+        e.ColorMatrix = new float[20];
+        e.ColorMatrix[15] = 1f;
+    };
+
+    [Fact]
+    public void AnEmissiveIsTheMaskWhereItsStateIsDrawnNotPaint()
+    {
+        // an APC's lights: the visible overlay and its emissive twin share the state (apc_appearance.dm:50-61)
+        var light = new Raster(4, 4);
+        light.Set(1, 1, Green);
+        _icon.Solid("apc", White, 4).State("light", 1, 1, light);
+        TableRef plain = Add("apc", e => e.Overlays.Add(Add("light", e2 => e2.Layer = -1)));
+        TableRef glowing = Add("apc", e => e.Overlays.AddRange(new[] { Add("light", e2 => e2.Layer = -1), Add("light", Emissive(0)) }));
+        ComposedRaster before = Compose(plain), after = Compose(glowing);
+        Assert.Null(before.Emission);
+        Assert.Equal(before.Image.Pixels, after.Image.Pixels); // the emissive is not painted into the picture
+        Assert.Equal(0xFF0000FFu, after.Emission.Get(1, 1)); // the state's pixel is lit, of the bloom kind
+        Assert.Equal(0x000000FFu, after.Emission.Get(0, 0)); // the rest is not
+        // the no-bloom kind at half strength (emissive_appearance's alpha 128) fills green by half
+        TableRef half = Add("apc", e => e.Overlays.Add(Add("light", Emissive(1, 128f / 255f))));
+        Assert.Equal(128u, (Compose(half).Emission.Get(1, 1) >> 16) & 0xFF);
+    }
+
+    [Fact]
+    public void ABlockerAboveAnEmissiveCutsItAndOneBelowDoesNot()
+    {
+        // tg's crack over a screen: a blocker later in the emissive plane's layer order darkens what glows under it
+        _icon.Solid("screen", White, 4).Solid("glow", White, 4);
+        var crack = new Raster(4, 4);
+        crack.Set(2, 2, Red);
+        _icon.State("crack", 1, 1, crack);
+        TableRef covered = Add("screen", e => e.Overlays.AddRange(new[] { Add("glow", Emissive(0, 1f, -2f)), Add("crack", Blocker(-1f)) }));
+        ComposedRaster cut = Compose(covered);
+        Assert.Equal(0x000000FFu, cut.Emission.Get(2, 2));
+        Assert.Equal(0xFF0000FFu, cut.Emission.Get(1, 1));
+        TableRef under = Add("screen", e => e.Overlays.AddRange(new[] { Add("glow", Emissive(0, 1f, -1f)), Add("crack", Blocker(-2f)) }));
+        Assert.Equal(0xFF0000FFu, Compose(under).Emission.Get(2, 2));
+        // a blocker alone leaves no mask
+        Assert.Null(Compose(Add("screen", e => e.Overlays.Add(Add("crack", Blocker())))).Emission);
+    }
+
+    [Fact]
+    public void AnEmissiveOnAnotherLevelsPlaneIsStillTheMask()
+    {
+        // multi-z: a lower level's planes are offset by PLANE_RANGE (107) each
+        _icon.Solid("base", White, 4).Solid("glow", Blue, 4);
+        TableRef root = Add("base", e => e.Overlays.Add(Add("glow", x => { Emissive(2)(x); x.Plane = (short)(13 - 107); })));
+        ComposedRaster composed = Compose(root);
+        Assert.Equal(White, composed.Image.Get(0, 0));
+        Assert.Equal(0x0000FFFFu, composed.Emission.Get(0, 0));
+    }
 }

@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Screens, lamps and lights glow in the dark as tg's emissives do: an APC's screen, buttons and lamps stay lit when the room's power fails.
 - Dynamic can send a nightmare that terrorizes victims in the dark, or a paradox clone that hunts and replaces a crewmember.
 - Hosts can send a slaughter demon from the Dynamic panel; eating a demon's heart grants its blood crawl, and the demons get their info window.
 - The revenant: an invisible spirit that harvests souls, defiles, blights and overloads lights, and glides through walls; Dynamic can spawn it midround.

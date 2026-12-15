@@ -199,9 +199,9 @@ public partial class datum_hud : datum
             plane_master_controllers[controller_instance.name] = controller_instance;
         }
 
-        // owner.overlay_fullscreen("see_through_darkness", /atom/movable/screen/fullscreen/see_through_darkness) (:109): a
-        // lighting-plane fullscreen (the 3D client renders light itself, D24, DV12).
-        Dm.Deferred("code/_onclick/hud/hud.dm:109", "New: the see_through_darkness lighting fullscreen (lighting is the client's, D24, DV12)");
+        // owner.overlay_fullscreen("see_through_darkness", /atom/movable/screen/fullscreen/see_through_darkness) (:109): never
+        // as such: a lighting-plane fullscreen; the 3D client renders the light itself (D24) and keeps an emissive's pixels
+        // lit by its own mask (godot/scripts/Shared/Icons/AppearanceCompositor.cs).
 
         // Register onto the global spacelight appearances
         // So they can be render targeted by anything in the world

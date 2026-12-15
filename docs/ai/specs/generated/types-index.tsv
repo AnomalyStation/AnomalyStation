@@ -515,8 +515,8 @@ proc	/	edit_message_expiry	code/modules/admin/sql_message_system.dm:204	message_
 proc	/	edit_message_severity	code/modules/admin/sql_message_system.dm:275	message_id	yes	full	global
 proc	/	electrocute_mob	code/modules/power/power.dm:478	victim,power_source,source,siemens_coeff,dist_check	yes	full	global
 proc	/	electrolyzer_reactions_list	code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer_reactions.dm:6		yes	full	global
-proc	/	emissive_appearance	code/__HELPERS/lighting.dm:2	icon,icon_state,offset_spokesman,layer,alpha,appearance_flags,offset_const,effect_type	no	-	global
-proc	/	emissive_blocker	code/__HELPERS/lighting.dm:59	icon,icon_state,offset_spokesman,layer,alpha,appearance_flags,offset_const	no	-	global
+proc	/	emissive_appearance	code/__HELPERS/lighting.dm:2	icon,icon_state,offset_spokesman,layer,alpha,appearance_flags,offset_const,effect_type	yes	full	global
+proc	/	emissive_blocker	code/__HELPERS/lighting.dm:59	icon,icon_state,offset_spokesman,layer,alpha,appearance_flags,offset_const	yes	full	global
 proc	/	emoji_parse	code/modules/emoji/emoji_parse.dm:1	text	yes	full	global
 proc	/	emoji_sanitize	code/modules/emoji/emoji_parse.dm:35	text	yes	full	global
 proc	/	empulse	code/game/objects/empulse.dm:1	epicenter,heavy_range,light_range,emp_source	yes	full	global
@@ -536,7 +536,7 @@ proc	/	export_single_item	code/modules/cargo/exports.dm:68	exported_atom,apply_e
 proc	/	extract_id_tags	code/__HELPERS/atmospherics.dm:132	objects	yes	full	global
 proc	/	faction_check	code/game/atoms_movable.dm:1865	faction_A,faction_B,allies_A,allies_B,exact_match	yes	full	global
 proc	/	failed_narsie_summon	code/modules/antagonists/cult/runes.dm:642		no	-	global
-proc	/	fast_emissive_blocker	code/__HELPERS/lighting.dm:36	make_blocker	no	-	global
+proc	/	fast_emissive_blocker	code/__HELPERS/lighting.dm:36	make_blocker	yes	full	global
 proc	/	fast_split_stack	code/__HELPERS/construction.dm:54	target,amount	yes	full	global
 proc	/	fill_grid_from_icon	code/__HELPERS/icons.dm:1421	grid,I	yes	full	global
 proc	/	fill_holidays	code/controllers/subsystem/events.dm:186		yes	full	global
@@ -1149,7 +1149,7 @@ proc	/	parsemarkdown	code/__HELPERS/text.dm:648	t,user,limited	yes	full	global
 proc	/	parsemarkdown_basic	code/__HELPERS/text.dm:643	t,limited	yes	full	global
 proc	/	parsemarkdown_basic_step1	code/__HELPERS/text.dm:517	t,limited	yes	full	global
 proc	/	parsemarkdown_basic_step2	code/__HELPERS/text.dm:619	t	yes	full	global
-proc	/	partially_block_emissives	code/__HELPERS/lighting.dm:77	make_blocker,alpha_to_leave	no	-	global
+proc	/	partially_block_emissives	code/__HELPERS/lighting.dm:77	make_blocker,alpha_to_leave	yes	skeleton	global
 proc	/	pass	code/__HELPERS/atoms.dm:415		yes	full	global
 proc	/	path_map_passalong	code/controllers/subsystem/pathfinder.dm:96	return_callbacks,target,mintargetdist,skip_first,hand_back	no	-	global
 proc	/	pathfinding_finished	code/__HELPERS/paths/path.dm:78	return_list,hand_back	yes	full	global
@@ -1852,11 +1852,11 @@ proc	/datum/controller/global_vars	InitGlobalturfs_snow	code/__DEFINES/is_helper
 proc	/datum/controller/global_vars	InitGlobalturfs_pass_meteor	code/__DEFINES/is_helpers.dm:108		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalglass_sheet_types	code/__DEFINES/is_helpers.dm:316		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalbook_types	code/__DEFINES/is_helpers.dm:338		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalemissive_color	code/__DEFINES/lighting.dm:96		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalemissive_color_no_bloom	code/__DEFINES/lighting.dm:97		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalspecular_color	code/__DEFINES/lighting.dm:98		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalem_block_color	code/__DEFINES/lighting.dm:118		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalem_mask_matrix	code/__DEFINES/lighting.dm:126		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalemissive_color	code/__DEFINES/lighting.dm:96		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalemissive_color_no_bloom	code/__DEFINES/lighting.dm:97		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalspecular_color	code/__DEFINES/lighting.dm:98		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalem_block_color	code/__DEFINES/lighting.dm:118		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalem_mask_matrix	code/__DEFINES/lighting.dm:126		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalbuild_types_to_string	code/__DEFINES/machines.dm:77		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhuman_heights_to_offsets	code/__DEFINES/mobs.dm:777		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalregal_rat_minion_commands	code/__DEFINES/mobs.dm:1112		yes	full	proc root

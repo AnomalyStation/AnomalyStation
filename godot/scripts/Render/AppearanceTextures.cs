@@ -11,6 +11,12 @@ public sealed class GodotPicture
     public ImageTexture Texture;
     public Raster Source;
 
+    /// <summary>The picture's emission mask (<see cref="ComposedRaster.Emission"/>; null: nothing glows), the shaders' <c>emission_mask</c>.</summary>
+    public ImageTexture Emission;
+
+    /// <summary>Gives <paramref name="material"/> this picture's emission mask (none clears it: the shader's default is black).</summary>
+    public void ApplyEmission(ShaderMaterial material) => material.SetShaderParameter("emission_mask", Emission);
+
     /// <summary>A see-through picture (<see cref="Raster.IsTranslucent"/>): drawn blended by its alpha, not cut by the scissor.</summary>
     public bool Translucent;
 
@@ -39,13 +45,15 @@ public sealed class GodotPicture
     /// A Y-axis billboard material: nearest filtering, alpha scissor, and the light grid's term like every other world surface
     /// (M3 I1c; <c>shaders/picture_billboard.gdshader</c>), plus the shadowed Godot lights on top (D104).
     /// </summary>
-    public ShaderMaterial Standing => _standing ??= Make(Texture, Translucent);
+    public ShaderMaterial Standing => _standing ??= Make();
 
-    private static ShaderMaterial Make(ImageTexture texture, bool translucent)
+    private ShaderMaterial Make()
     {
         _shader ??= GD.Load<Shader>("res://shaders/picture_billboard.gdshader");
-        var material = new ShaderMaterial { Shader = translucent ? TranslucentShader : _shader };
-        material.SetShaderParameter("picture", texture);
+        var material = new ShaderMaterial { Shader = Translucent ? TranslucentShader : _shader };
+        material.SetShaderParameter("picture", Texture);
+        if (Emission != null)
+            ApplyEmission(material);
         return material;
     }
 }
@@ -114,7 +122,13 @@ public sealed class AppearanceTextures : IAppearanceTextures
         picture = raster.Tag as GodotPicture;
         if (picture == null)
         {
-            picture = new GodotPicture { Texture = ImageTexture.CreateFromImage(ToImage(raster.Image)), Source = raster.Image, Translucent = raster.Image.IsTranslucent() };
+            picture = new GodotPicture
+            {
+                Texture = ImageTexture.CreateFromImage(ToImage(raster.Image)),
+                Source = raster.Image,
+                Translucent = raster.Image.IsTranslucent(),
+                Emission = raster.Emission == null ? null : ImageTexture.CreateFromImage(ToImage(raster.Emission)),
+            };
             raster.Tag = picture;
         }
         return true;

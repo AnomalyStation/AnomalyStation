@@ -84,27 +84,19 @@ public sealed class PropAtlas
             frames = cached.Frames;
             return baseId >= 0;
         }
-        var rasters = new List<(Raster Image, int OriginX, int OriginY)>(count);
+        var rasters = new List<(Raster Image, int OriginX, int OriginY, Raster Mask)>(count);
         for (int k = 0; k < count; k++)
         {
             byte dir = count == 1 ? ByondDir.South : count == 4 ? FourDirs[k] : ByondDir.FrontClockwise[k];
             if (!_textures.TryGet(tables, appearance, dir, 0, out ComposedRaster raster, out _))
                 return false; // an icon is missing or still loading: try again later, nothing cached
-            Raster image = raster.Image;
-            int originX = raster.OriginX, originY = raster.OriginY;
-            if (!trim)
-            {
-                int side = AppearanceCompositor.DefaultIconSize;
-                image = image.Crop(originX, image.Height - originY - side, side, side);
-                originX = 0;
-                originY = 0;
-            }
-            rasters.Add((image, originX, originY));
+            (Raster image, Raster mask, int originX, int originY) = Square(raster, trim);
+            rasters.Add((image, originX, originY, mask));
         }
         int first = -1;
-        foreach (var (image, ox, oy) in rasters)
+        foreach (var (image, ox, oy, mask) in rasters)
         {
-            int id = _builder.Add(image, ox, oy, trim);
+            int id = _builder.Add(image, ox, oy, trim, mask);
             if (first < 0)
                 first = id;
         }
@@ -133,16 +125,8 @@ public sealed class PropAtlas
         }
         if (!_textures.TryGet(tables, appearance, dir, 0, out ComposedRaster raster, out _))
             return false; // an icon is missing or still loading: try again later, nothing cached
-        Raster image = raster.Image;
-        int originX = raster.OriginX, originY = raster.OriginY;
-        if (!trim)
-        {
-            int side = AppearanceCompositor.DefaultIconSize;
-            image = image.Crop(originX, image.Height - originY - side, side, side);
-            originX = 0;
-            originY = 0;
-        }
-        id = _builder.Add(image, originX, originY, trim);
+        (Raster image, Raster mask, int originX, int originY) = Square(raster, trim);
+        id = _builder.Add(image, originX, originY, trim, mask);
         _facing[key] = id;
         return true;
     }
@@ -181,27 +165,19 @@ public sealed class PropAtlas
             _animations[key] = null;
             return true;
         }
-        var rasters = new List<(Raster Image, int OriginX, int OriginY)>(timeline.Count * dirs.Length);
+        var rasters = new List<(Raster Image, int OriginX, int OriginY, Raster Mask)>(timeline.Count * dirs.Length);
         for (int i = 0; i < timeline.Count; i++)
             foreach (byte dir in dirs)
             {
                 if (!compositor.TryCompose(tables, appearance, dir, timeline.SampleAt(i), out ComposedRaster raster))
                     return false;
-                Raster image = raster.Image;
-                int originX = raster.OriginX, originY = raster.OriginY;
-                if (!trim)
-                {
-                    int side = AppearanceCompositor.DefaultIconSize;
-                    image = image.Crop(originX, image.Height - originY - side, side, side);
-                    originX = 0;
-                    originY = 0;
-                }
-                rasters.Add((image, originX, originY));
+                (Raster image, Raster mask, int originX, int originY) = Square(raster, trim);
+                rasters.Add((image, originX, originY, mask));
             }
         var ids = new int[timeline.Count];
         for (int k = 0; k < rasters.Count; k++)
         {
-            int id = _builder.Add(rasters[k].Image, rasters[k].OriginX, rasters[k].OriginY, trim);
+            int id = _builder.Add(rasters[k].Image, rasters[k].OriginX, rasters[k].OriginY, trim, rasters[k].Mask);
             if (k % dirs.Length == 0)
                 ids[k / dirs.Length] = id;
         }
@@ -236,8 +212,7 @@ public sealed class PropAtlas
         {
             if (!compositor.TryCompose(tables, appearance, dir, timeline.SampleAt(i), out ComposedRaster raster))
                 return false;
-            Raster image = raster.Image.Crop(raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height);
-            ids[i] = _builder.Add(image, 0, 0, trim: false);
+            ids[i] = AddCut(raster, raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height);
         }
         _modelAnimations[key] = animation = new AtlasAnimation(timeline, ids, 1);
         return true;
@@ -267,8 +242,7 @@ public sealed class PropAtlas
         if (!compositor.TryCompose(tables, appearance, ByondDir.South, seconds, out ComposedRaster raster))
             return false;
         int side = AppearanceCompositor.DefaultIconSize;
-        Raster image = raster.Image.Crop(raster.OriginX, raster.Image.Height - raster.OriginY - side, side, side);
-        id = _builder.Add(image, 0, 0, false);
+        id = AddCut(raster, raster.OriginX, raster.Image.Height - raster.OriginY - side, side, side);
         _pictures[key] = (id, 1);
         return true;
     }
@@ -319,32 +293,6 @@ public sealed class PropAtlas
 
     /// <summary>How high the middle of a trimmed picture's drawn pixels is over its frame's bottom (metres, its offsets in it).</summary>
     public float CentreHeightOf(int id) => id >= 0 && id < _builder.Entries.Count ? _builder.Entries[id].BottomY + _builder.Entries[id].QuadHeight / 2f : 0f;
-
-    /// <summary>
-    /// D142: a lit lamp's picture: the fixture's state (<paramref name="icon"/>, <paramref name="state"/>, south frame) with tg's glow sheet
-    /// state (<paramref name="glowIcon"/>, <paramref name="glowState"/>: update_overlays' emissive_appearance) put over it, so exactly the
-    /// pixels tg lights glow and the fitting around them stays; trimmed like <see cref="TryLibraryPicture"/>. False when either is missing.
-    /// </summary>
-    public bool TryLitLibraryPicture(string icon, string state, string glowIcon, string glowState, bool trim, out int id)
-    {
-        id = -1;
-        if (icon == null || state == null || glowIcon == null || glowState == null
-            || !_textures.Library.TryGetIcon(icon, out IIcon sheet) || !sheet.TryGetShown(state, out IIconState iconState)
-            || !_textures.Library.TryGetIcon(glowIcon, out IIcon glowSheet) || !glowSheet.TryGetShown(glowState, out IIconState glow))
-            return false;
-        uint key = (uint)((icon.GetHashCode() * 31 + state.GetHashCode()) * 31 + glowState.GetHashCode()) ^ 0x9E3779B9u;
-        var picKey = (key, true, -1, trim);
-        if (_pictures.TryGetValue(picKey, out var cached))
-        {
-            id = cached.Base;
-            return true;
-        }
-        Raster lit = iconState.Get(0, 0).Clone();
-        lit.Blend(glow.Get(0, 0), IconBlend.Overlay);
-        id = _builder.Add(lit, 0, 0, trim);
-        _pictures[picKey] = (id, 1);
-        return true;
-    }
 
     /// <summary>
     /// M5 slice 1 (D142): a library icon state's south frame (<paramref name="icon"/>, <paramref name="state"/>) with another state
@@ -440,7 +388,7 @@ public sealed class PropAtlas
         int top = image.Height - raster.OriginY - height;
         if (raster.OriginX < 0 || top < 0 || raster.OriginX + width > image.Width)
             return false;
-        id = _builder.Add(image.Crop(raster.OriginX, top, width, height), 0, 0, trim: false);
+        id = AddCut(raster, raster.OriginX, top, width, height);
         _frames[(appearance.Index, appearance.Private, width, height)] = id;
         return true;
     }
@@ -467,10 +415,23 @@ public sealed class PropAtlas
         if (!_textures.TryGet(tables, appearance, dir, 0, out ComposedRaster raster, out _))
             return false;
         (int liftX, int liftY) = RootLift(tables, appearance);
-        id = _builder.Add(raster.Image.Crop(raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height), 0, 0, trim: false);
+        id = AddCut(raster, raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height);
         _liftedFrames[key] = id;
         return true;
     }
+
+    // A composed picture as stored: whole when trimmed (the builder trims it), else its icon square; its emission mask cut the same way.
+    private static (Raster Image, Raster Mask, int OriginX, int OriginY) Square(ComposedRaster raster, bool trim)
+    {
+        if (trim)
+            return (raster.Image, raster.Emission, raster.OriginX, raster.OriginY);
+        int side = AppearanceCompositor.DefaultIconSize, top = raster.Image.Height - raster.OriginY - side;
+        return (raster.Image.Crop(raster.OriginX, top, side, side), raster.Emission?.Crop(raster.OriginX, top, side, side), 0, 0);
+    }
+
+    // A composed picture's (x, y, width, height) cut (rows from the top), with its emission mask cut the same way, stored untrimmed.
+    private int AddCut(ComposedRaster raster, int x, int y, int width, int height)
+        => _builder.Add(raster.Image.Crop(x, y, width, height), 0, 0, trim: false, raster.Emission?.Crop(x, y, width, height));
 
     /// <summary>Stores a picture that is no tg icon (a 3D model's own texture, <see cref="ModelLibrary"/>): its whole raster, its id.</summary>
     public int AddImage(Raster image) => _builder.Add(image, 0, 0, trim: false);
@@ -606,7 +567,7 @@ public sealed class PropAtlas
         using var table = Anomaly.Client.Dev.FrameProbe.Scope("atlas/metrics");
 
         float[] metrics = _builder.Metrics();
-        int texels = Math.Max(2, _builder.Entries.Count * 2);
+        int texels = Math.Max(AtlasBuilder.MetricTexels, _builder.Entries.Count * AtlasBuilder.MetricTexels);
         // room for a station's pictures from the start, doubled beyond: a new texture makes Godot rebuild the material and prepare again
         // every mesh drawn with it (all the props and their glass, 20-60 ms once the station is in)
         int rows = Math.Max(_uploadedMetricsRows, MetricsRows);
@@ -628,7 +589,7 @@ public sealed class PropAtlas
     }
 
     private const int SparePages = 2;
-    private const int MetricsRows = 16; // 16384 pictures, 512 KB
+    private const int MetricsRows = 24; // 16384 pictures (three texels each), 768 KB
 
     private static Image PageImage(Raster page) => Image.CreateFromData(page.Width, page.Height, false, Image.Format.Rgba8, page.Pixels);
 }

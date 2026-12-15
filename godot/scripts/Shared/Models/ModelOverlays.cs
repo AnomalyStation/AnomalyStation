@@ -1,10 +1,15 @@
 using System.Linq;
 using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared.Models;
 
-/// <summary>Nested source overlays, including independent slots that happen to display the same state.</summary>
+/// <summary>
+/// Nested source overlays, including independent slots that happen to display the same state. The emissives and emissive blockers (tg's EMISSIVE_PLANE) are
+/// not among them: an emissive shares its visible twin's state (an APC's apcox-1 twice), so a model rule keyed on states would double or mistake it. They
+/// are read apart, as <see cref="EmissiveStates"/>.
+/// </summary>
 public static class ModelOverlays
 {
     /// <summary>The source overlay's own colour, including its alpha, without sampling its sprite.</summary>
@@ -29,10 +34,34 @@ public static class ModelOverlays
         while (pending.Count > 0)
         {
             TableRef reference = pending.Pop();
-            if (!seen.Add(reference) || !source.TryGetAppearance(reference, out AppearanceEntry entry))
+            if (!seen.Add(reference) || !source.TryGetAppearance(reference, out AppearanceEntry entry) || FloorLayers.IsEmissive(entry.Plane))
                 continue;
             yield return (reference, entry);
             foreach (TableRef child in entry.Overlays.AsEnumerable().Reverse())
+                pending.Push(child);
+        }
+    }
+
+    /// <summary>
+    /// The states of the root's emissives (EMISSIVE_PLANE overlays whose colour matrix lights a channel, tg's emissive_appearance), nested ones too; the
+    /// blockers (alpha only) are not. A model's <c>glowOverlays</c> may name them.
+    /// </summary>
+    public static IEnumerable<string> EmissiveStates(IAppearanceSource source, AppearanceEntry root)
+    {
+        var seen = new HashSet<TableRef>();
+        var pending = new Stack<TableRef>(root.Overlays);
+        while (pending.Count > 0)
+        {
+            TableRef reference = pending.Pop();
+            if (!seen.Add(reference) || !source.TryGetAppearance(reference, out AppearanceEntry entry))
+                continue;
+            if (FloorLayers.IsEmissive(entry.Plane))
+            {
+                if (entry.ColorMatrix is { Length: 20 } m && (m[16] > 0f || m[17] > 0f || m[18] > 0f))
+                    yield return source.ResolveString(entry.IconState) ?? string.Empty;
+                continue;
+            }
+            foreach (TableRef child in entry.Overlays)
                 pending.Push(child);
         }
     }

@@ -184,7 +184,7 @@ its commit and the escape shuttle's name (`controllers/subsystem/ticker.dm:309-3
 
 | Id | What | Rows | Size | Depends on | Status |
 |---|---|---|---|---|---|
-| E1 | The emissive foundation: helper, client mask, models, pilot sites | 14 | 1.5 d | - | planned |
+| E1 | The emissive foundation: helper, client mask, models, pilot sites | 14 | 1.5 d | - | done (branch e1; the turf shaders moved to E5) |
 | E2 | Station machines, displays and service machines | 11 | 1 d | E1 | planned |
 | E3 | Engineering, atmospherics, power, transport | 15 | 1 d | E1 | planned |
 | E4 | Bodies, organs and worn things | 18 | 1.5 d | E1 | planned |
@@ -259,7 +259,7 @@ differ. Rows that stay class C are in section 8.
 ### E5. Floors, decals and effects (1 d)
 
 - Turfs: minerals (`minerals.dm:216`), the glass floor, the fancy floors, lava, lattice, the tiles of `tile_types.dm`;
-  the turf shaders read the mask. Decals: glowing blood (`cleanable/blood.dm:122-758`, `elements/decals/blood.dm:40`),
+  the turf shaders (`turf_kit`, `turf_glass`) read the mask: moved here from E1, which had no turf site (the lead, 2026-12-15). Decals: glowing blood (`cleanable/blood.dm:122-758`, `elements/decals/blood.dm:40`),
   ants. Effects: the beam's segments (revisit DV77), the flux anomaly, the telegraph, the hallucination's eyes in the
   dark (C4-checklist row), the gravity field, burning mobs' `fire_stacks.dm:299`, the flora and holosigns.
 - **Shot**: a dark maintenance corridor with glowing blood and a lit glass floor. **Rows**: 11, 19, 24, 25, 32, 33,
@@ -443,3 +443,19 @@ Answered: the database's engine and the player's identity (D447, section 5's DB1
 ## 11. Results
 
 (Each package adds its paragraph here when it lands.)
+
+**E1 (the emissive foundation).** Core: `__HELPERS/lighting.cs` (tg's `emissive_appearance`, `emissive_blocker`,
+`fast_emissive_blocker`, the colour globals; `partially_block_emissives` a skeleton for E5), tg's lines back at the APC (five),
+the lamp, the light switch and the buttons; the movable's own blocker is DV1600. Client: `AppearanceCompositor` splits a
+composition into the picture and its emission mask (red bloom, green no bloom, blue specular); the billboard, held-item and
+extruded-picture shaders read it as a sampler, the prop atlas stores each mask beside its picture (it takes no id; an entry's
+third metric is the mask's rectangle) so the APC's and the buttons' lights glow on the wall; the models' state filters keep
+plane-13 entries out (`ModelOverlays`) and let `glowOverlays` match them. The lamp box's hard-coded glow sheet
+(`TryLitLibraryPicture`) is gone: a lit lamp box is its composed appearance, tg's tube or bulb overlay over the fixture and the
+mask of its emissive twin (in the dark the tube shows at the same 1.6 gain as before; the fitting no longer glows, as tg's);
+the lamp models keep their own light layer. Protocol 118, no new bytes (`protocol.md` section 122). Traffic on MetaStation
+(`EmissiveTrafficTests`, seed 21003, a whole-map join, the base commit against E1): the appearance table 11,303 -> 11,322
+entries (+19 emissive twins, 103 entries hold one), the Snapshot 601,933 -> 603,876 bytes (+0.3%), the first 4 s
+2,454,346 -> 2,456,695 bytes (+0.1%). The turf shaders (`turf_kit`, `turf_glass`) moved to E5 with the glass floor. Left for
+the later packages: a model part whose live frame carries a mask also gets its light layer's glow (none in E1: the switch and
+the lamps use their own textures); check it in E2 for the consoles.

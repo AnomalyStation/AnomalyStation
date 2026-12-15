@@ -86,15 +86,16 @@ public sealed class PlannerSupportTests
     }
 
     [Fact]
-    public void TheMetricsTableHasTwoTexelsPerEntry()
+    public void TheMetricsTableHasThreeTexelsPerEntry()
     {
         var atlas = new AtlasBuilder();
         atlas.Add(Picture(32, 32, 0, 0, 31, 31), 0, 0, trim: false);
         atlas.AddSwatch(0x00FF00FF);
         float[] metrics = atlas.Metrics();
-        Assert.Equal(16, metrics.Length);
+        Assert.Equal(24, metrics.Length); // place, quad, emissive mask
         Assert.Equal(32f, metrics[2]);
         Assert.Equal(2f, metrics[4]); // the 32 px picture is 2 m wide
+        Assert.Equal(0f, metrics[10]); // no emissive mask: the third texel stays empty
     }
 
     [Theory]

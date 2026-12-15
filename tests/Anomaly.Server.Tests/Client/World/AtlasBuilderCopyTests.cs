@@ -40,4 +40,32 @@ public sealed class AtlasBuilderCopyTests
             }
         }
     }
+
+    [Fact]
+    public void AnEmissionMaskIsStoredCutAsItsPictureTakesNoIdAndIsTheThirdMetric()
+    {
+        var image = new Raster(32, 32);
+        var mask = new Raster(32, 32);
+        for (int x = 10; x < 20; x++)
+            for (int y = 4; y < 8; y++)
+            {
+                image.Set(x, y, 0x808080FFu);
+                mask.Set(x, y, x == 12 ? 0xFF0000FFu : 0x000000FFu);
+            }
+        var atlas = new AtlasBuilder();
+        int lit = atlas.Add(image, 0, 0, trim: true, mask);
+        int plain = atlas.Add(image, 0, 0, trim: true);
+
+        Assert.Equal(lit + 1, plain); // a direction frame after it keeps the next id
+        AtlasEntry entry = atlas.Entries[lit];
+        Assert.Equal((10, 4), (entry.Width, entry.Height));
+        (int mx, int my) = atlas.MaskOf(lit).Value;
+        Assert.Equal(0xFF0000FFu, atlas.Get(mx + 2, my)); // the picture's column 12 is the trimmed rectangle's third
+        Assert.Equal(0x000000FFu, atlas.Get(mx + 3, my + 3));
+        Assert.Null(atlas.MaskOf(plain));
+        float[] metrics = atlas.Metrics();
+        int o = lit * AtlasBuilder.MetricTexels * 4;
+        Assert.Equal(new float[] { mx, my, 10, 4 }, metrics[(o + 8)..(o + 12)]);
+        Assert.Equal(new float[] { 0, 0, 0, 0 }, metrics[(plain * AtlasBuilder.MetricTexels * 4 + 8)..(plain * AtlasBuilder.MetricTexels * 4 + 12)]);
+    }
 }

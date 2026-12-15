@@ -200,9 +200,7 @@ public partial class obj_machinery_light : obj_machinery
         if (!Dm.truthy(on) || status != LIGHT_OK)
             return dot;
 
-        // DEVIATION(DV12): emissive_appearance (__HELPERS/lighting.dm:2), the fixture's glow on the emissive plane, is not
-        // created (lighting planes and emissives are not ported, D24, lead decision D2).
-        Dm.Deferred("code/modules/power/lighting/light.dm:194", "update_overlays: emissive_appearance(overlay_icon, base_state, src, alpha), the fixture's emissive glow (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(overlay_icon, Dm.text("[]", base_state), this, alpha: alpha));
 
         area local_area = get_room_area() as area;
 

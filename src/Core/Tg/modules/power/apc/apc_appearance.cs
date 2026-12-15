@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M7 slice 3 (the APC): the whole file. The icon states and the overlays of tg's wallmounts.dmi reach the client as the APC's
 // appearance (the APC models of godot/assets/models/models.json are chosen by them); the screen light is set_light. The
-// emissive copies of the overlays are DEVIATION DV12 (deferred leaves).
+// emissive copies of the overlays keep the indicator lights lit in the dark.
 
 // tg: code/modules/power/apc/apc_appearance.dm:3
 public partial class obj_machinery_power_apc : obj_machinery_power
@@ -87,23 +87,18 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             return dot;
 
         Dm.append(ref dot, mutable_appearance(icon, Dm.text("apcox-[]", locked)));
-        // DEVIATION(DV12): . += emissive_appearance(icon, "apcox-[locked]", src)
-        Dm.Deferred("code/modules/power/apc/apc_appearance.dm:50", "update_overlays: emissive_appearance of the lock light (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("apcox-[]", locked), this));
         Dm.append(ref dot, mutable_appearance(icon, Dm.text("apco3-[]", charging)));
-        // DEVIATION(DV12): . += emissive_appearance(icon, "apco3-[charging]", src)
-        Dm.Deferred("code/modules/power/apc/apc_appearance.dm:52", "update_overlays: emissive_appearance of the charge light (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("apco3-[]", charging), this));
         if (!Dm.truthy(operating))
             return dot;
 
         Dm.append(ref dot, mutable_appearance(icon, Dm.text("apco0-[]", equipment)));
-        // DEVIATION(DV12): . += emissive_appearance(icon, "apco0-[equipment]", src)
-        Dm.Deferred("code/modules/power/apc/apc_appearance.dm:57", "update_overlays: emissive_appearance of the equipment light (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("apco0-[]", equipment), this));
         Dm.append(ref dot, mutable_appearance(icon, Dm.text("apco1-[]", lighting)));
-        // DEVIATION(DV12): . += emissive_appearance(icon, "apco1-[lighting]", src)
-        Dm.Deferred("code/modules/power/apc/apc_appearance.dm:59", "update_overlays: emissive_appearance of the lighting light (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("apco1-[]", lighting), this));
         Dm.append(ref dot, mutable_appearance(icon, Dm.text("apco2-[]", environ)));
-        // DEVIATION(DV12): . += emissive_appearance(icon, "apco2-[environ]", src)
-        Dm.Deferred("code/modules/power/apc/apc_appearance.dm:61", "update_overlays: emissive_appearance of the environment light (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("apco2-[]", environ), this));
         return dot;
     }
 

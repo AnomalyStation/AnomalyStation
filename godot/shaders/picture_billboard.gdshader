@@ -9,6 +9,7 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_disabled;
 
 #include "res://shaders/light_grid.gdshaderinc"
+#include "res://shaders/emission_mask.gdshaderinc"
 #define ANOMALY_PICTURE_LIGHT
 #include "res://shaders/world_light.gdshaderinc"
 #include "res://shaders/depth_order.gdshaderinc"
@@ -71,7 +72,7 @@ void fragment() {
 	ALPHA = c.a;
 	ALPHA_SCISSOR_THRESHOLD = scissor;
 	ROUGHNESS = 1.0;
-	EMISSION = c.rgb * (fullbright > 0.0 ? vec3(fullbright) : anomaly_grid_light(v_world));
+	EMISSION = c.rgb * (fullbright > 0.0 ? vec3(fullbright) : anomaly_emissive_light(anomaly_grid_light(v_world), texture(emission_mask, UV).rgb));
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}

@@ -471,6 +471,7 @@ public partial class Billboard : Node3D
         _zonedMaterial ??= new ShaderMaterial();
         _zonedMaterial.Shader = blended ? GodotPicture.TranslucentShader : _plainMaterial.Shader;
         _zonedMaterial.SetShaderParameter("picture", _zonedTexture);
+        _zonedMaterial.SetShaderParameter("emission_mask", _plainMaterial.GetShaderParameter("emission_mask"));
         _zonedFor = source;
         ShowPictureTexture();
     }

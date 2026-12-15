@@ -25,6 +25,12 @@ public static class FloorLayers
     /// <summary>tg's <c>ABOVE_GAME_PLANE</c>: a navigation computer's landing zone is drawn on it (DV382).</summary>
     public const int AboveGamePlane = -3;
 
+    /// <summary>tg's <c>EMISSIVE_PLANE</c>: an emissive or an emissive blocker, read as the picture's emission mask, not painted (AppearanceCompositor).</summary>
+    public const int EmissivePlane = 13;
+
+    /// <summary>True for <see cref="EmissivePlane"/> on any level of a multi-z stack.</summary>
+    public static bool IsEmissive(float plane) => plane != FloatPlane && TruePlane(plane) == EmissivePlane;
+
     /// <summary>tg's <c>ABOVE_NORMAL_TURF_LAYER</c> and <c>NAVIGATION_EYE_LAYER</c>: a navigation computer's landing zone, its tiles and the designated spot (DV382).</summary>
     public const float AboveNormalTurf = 2.08f, NavigationEye = 4.9f;
 

@@ -3916,3 +3916,14 @@ the eye sees, the lights and the doors, capped by its own `InterestOptions.FarTi
 `FarTiles`. The near chunks around the eye are sent whatever it is. A server without interest ignores it.
 
 Tests: `Protocol/ProtocolV117Tests`, `Integration/InterestGameplayTests.The_clients_object_distance_is_the_far_radius_of_its_interest`.
+
+## 122. Version 118 (D446: tg's emissives)
+
+No new bytes: an appearance's overlays now carry tg's emissive overlays (`emissive_appearance`, `emissive_blocker`; `__HELPERS/lighting.cs`)
+as tg makes them, entries on the emissive plane (13, offset per multi-z level as every plane) with their 20-number colour matrix. The client
+does not paint them: it composes them into the picture's emission mask (`AppearanceCompositor`, `ComposedRaster.Emission`), which the
+billboard, prop-atlas, extruded-picture and held-item shaders read, so those pixels stay lit in the dark. The bump keeps an older client,
+which would paint them as red or black shapes, from joining. The movable's own blocker is not made (DV1600).
+
+Tests: `Client/Render/AppearanceCompositorTests`, `Client/Models/EmissiveModelOverlayTests`, `Client/World/AtlasBuilderCopyTests`,
+`Integration/EmissiveTrafficTests`; core `Emissives/EmissiveAppearanceTests`.

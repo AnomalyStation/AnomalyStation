@@ -1,6 +1,6 @@
 // The prop shader (M3 P6, docs/ai/specs/apps.md 2.9): one MultiMesh per chunk draws its static props, wall decals, items, floor hatches and shaped pieces
-// (doors, windows, tables, lights) from ONE atlas. An instance names its picture by an id; a metrics texture (two texels per
-// id) gives the picture's rectangle in the atlas and its quad's size and offset in metres.
+// (doors, windows, tables, lights) from ONE atlas. An instance names its picture by an id; a metrics texture (three texels per
+// id) gives the picture's rectangle in the atlas, its quad's size and offset in metres and its emission mask's rectangle.
 //
 // Instance colour: r = mode / 8 (0 billboard, 1 wall decal, 2 piece, 3 item, 4 floor decal, 5 resting billboard, 6 3D model part), g = part / 32 (a floor decal: its height above the floor in metres * 16; a billboard, item or resting billboard: its DepthRank), b = flag (a light's glow / a door's deny flash (M4v slice 4)),
 // a = a door's open fraction (a wall decal's or a fin's yaw in turns, M4v slice 4: its basis carries the look below). Instance custom: x, y = the picture id as (id % 2048, id / 2048); z = the facing (256 per turn,
