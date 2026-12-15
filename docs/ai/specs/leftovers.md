@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 40 | 222 | 0 | 0 | 5 | 267 |
+| `Dm.Deferred` sites | 0 | 36 | 222 | 0 | 0 | 5 | 263 |
 | `live-partial.txt` rows | 0 | 83 | 28 | 0 | 0 | 0 | 111 |
-| `not-translated.md` rows | 2 | 220 | 229 | 2 | 164 | 0 | 617 |
+| `not-translated.md` rows | 2 | 208 | 226 | 2 | 161 | 0 | 599 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 348 | 480 | 2 | 164 | 5 | 1001 |
+| All | 2 | 332 | 477 | 2 | 161 | 5 | 979 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -633,7 +633,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 
-### Group 4: everything else, the antagonists last (204 items; planned in `antagonists.md`)
+### Group 4: everything else, the antagonists last (188 items; planned in `antagonists.md`)
 
 | System | Items | Examples |
 |---|---|---|
@@ -643,11 +643,8 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | antag: abductors | 7 | camera_advanced.dm:150; construction_con; projectile/beams.dm:430; implants/implant_abductor.dm; abductor/equipment/glands/heal.dm, viral ... |
 | blob plan B5 | 7 | code/modules/antagonists/blob/structures; /mob/eye/blob create_spore; /mob/eye/blob create_blobbernaut; /mob/eye/blob pick_blobbernaut_candidate ... |
 | antag: traitor stealing objectives | 6 | `code/game/gamemodes/objective_items.dm:; `code/game/objects/items/weaponry/melee/ |
-| antag: revenant | 5 | code/game/objects/structures/mirror.dm:6; code/modules/photography/camera/other.dm; `code/modules/mob/living/basic/space_fau; mob_movement.dm:190-252 ... |
-| antag: wizard | 5 | `wizard.dm:450`; `wizard.dm:68`; `teleport_rod.dm:129`, `:171`, `:181`; `slaughter_antag.dm:45`, `:69` ... |
 | antag: pirates | 3 | pirate_shuttle_equipment.dm:1-171, :423-; antagonists/pirate/ silverscales, deathm; pirates.dm map |
 | antag: cult constructs | 3 | code/modules/power/singularity/narsie.dm; code/modules/mob/living/basic/cult/const |
-| antag: slaughter demon | 3 | code/modules/reagents/chemistry/reagents; game/objects/effects/decals/cleanable/fo |
 | antag: spiders | 3 | code/modules/reagents/chemistry/reagents; spiderwebs.dm:137-end, spider_abilities/; slime_extracts.dm:140 (slimemobspawn/spi |
 | antag: spy | 3 | uplink_items.dm:188-218; spy_bounty.dm:228; guns/ballistic/shotgun.dm:121-190 |
 | blob plan B7 | 3 | `code/modules/mob/living/brain/brain.dm:; cell_lines/common.dm blob spore, blobber; `code/modules/antagonists/blob/blob_anta |
@@ -658,8 +655,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | per type | 2 | `code/controllers/subsystem/points_of_in; `code/game/objects/effects/anomalies/ano |
 | the CTF minigame | 2 | `code/modules/admin/verbs/secrets.dm`; `code/modules/admin/verbs/debug.dm:658` |
 | the only inert gold_core_spawnable mobs are six giant spider subtypes, group 4's spiders | 2 | __HELPERS/mobs.dm:327 (create_random_mob; stabilized.dm:130 |
-| antag: nightmare | 2 | _sources.dm:43-209; modules/antagonists/nightmare/nightmare. |
-| antag: one item each | 32 | code/modules/antagonists/changeling/powe; code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls. ... |
+| antag: one item each | 31 | code/modules/antagonists/changeling/powe; code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls. ... |
 | one item each | 11 | `code/datums/elements/drag_activation.dm; `code/modules/mob/living/carbon/carbon_d; the products of the genes and mutations ; cannonball.dm:90-170 ... |
 
 ## 5. Never or not now (C)
