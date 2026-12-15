@@ -93,6 +93,26 @@ public class NightmareTests
     }
 
     [Fact]
+    public void Shadow_walk_says_it_is_not_dark_enough_only_on_a_cast_attempt()
+    {
+        var (r, bob, feed) = Room(19487);
+        MakeNightmare(r, bob);
+        var jaunt = r.In(() => ((obj_item_organ_brain_shadow_nightmare)bob.get_organ_slot(ORGAN_SLOT_BRAIN)).our_jaunt);
+        Assert.NotNull(jaunt);
+        static int Warnings(Feed feed) => feed.Chat.Count(line => line.Html?.Contains("It isn't dark enough here!") == true);
+        // the availability check (the action button's update) is quiet: IsAvailable's feedback defaults to FALSE (action.dm, spell.dm:130)
+        Assert.False(r.In(() => Dm.truthy(Waiting.NoSleep(jaunt.IsAvailable()))));
+        r.In(() => Waiting.NoSleep(jaunt.build_all_button_icons()));
+        r.Step(Second);
+        Assert.Equal(0, Warnings(feed));
+        // a click on the button is a cast attempt: it says why it fails
+        r.In(() => Waiting.Detach(jaunt.Trigger(bob)));
+        r.Step(1);
+        Assert.Equal(1, Warnings(feed));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void Terrorize_needs_a_human_in_the_dark()
     {
         var (r, bob, _) = Room(19472);

@@ -65,6 +65,8 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
     // tg: code/modules/spells/spell.dm:131
     public override async DmTask<object> IsAvailable(float? feedback = null)
     {
+        // IsAvailable's default is FALSE while can_cast_spell's is TRUE: pass it on resolved, or every button update speaks.
+        feedback ??= FALSE;
         return Dm.truthy(await base.IsAvailable(feedback)) ? await can_cast_spell(feedback) : FALSE;
     }
 

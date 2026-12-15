@@ -51,6 +51,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A spell that can't be cast says why only when clicked, not every time its button updates (the nightmare's "It isn't dark enough here!").
 - The separatist's info window wraps its text over its nation's colour, and its questions header is tg's big bold one with its icon.
 - The arrivals shuttle, cargo, the brig cells, the requests consoles, the turbine and other machines now make their station announcements.
 - The State Laws window of the AI, cyborgs and pAIs shows its list of laws to pick again; it was drawn empty.
