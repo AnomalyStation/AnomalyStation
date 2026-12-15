@@ -981,6 +981,13 @@ public partial class obj_docking_port_mobile : obj_docking_port
         return @event;
     }
 
+    // tg: code/modules/shuttle/mobile_port/mobile_port.dm:761
+    public virtual void announce_shuttle_events()
+    {
+        foreach (datum_shuttle_event @event in Dm.each_cast<datum_shuttle_event>(event_list))
+            notify_ghosts(I18n.T("\\The [] has selected: []", this, @event.name));
+    }
+
     // tg: code/modules/shuttle/mobile_port/mobile_port.dm:769
     public virtual async DmTask on_emergency_dock()
     {

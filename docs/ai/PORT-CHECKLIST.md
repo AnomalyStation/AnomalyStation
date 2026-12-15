@@ -463,7 +463,7 @@ Already ported (M10 I, D275): kick, local bans and notes in SQLite, the dev comm
 
 ### 11.3 Minigames
 
-- [ ] Deathmatch (`modules/deathmatch` 0/113; win: DeathmatchLobby, DeathmatchPanel)
+- [ ] Deathmatch (`modules/deathmatch` 1/113; win: DeathmatchLobby, DeathmatchPanel)
 - [ ] Capture the flag (`modules/capture_the_flag` 5/101; win: CTFPanel)
 - [x] Mafia (gaps S4d; `modules/mafia`, the ghosts' minigames menu; win: MafiaPanel, NtosMafiaPanel)
 - [ ] Basketball (`modules/basketball` 29/51; win: BasketballPanel) (the hoop and the ball: gaps ST2; the minigame: not-translated.md 204)

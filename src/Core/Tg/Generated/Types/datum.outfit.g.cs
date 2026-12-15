@@ -6338,8 +6338,8 @@ public partial class datum_outfit_varedit : datum_outfit
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_loadouts.dm:2
-[DmPath("/datum/outfit/deathmatch_loadout"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_loadouts.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/outfit/deathmatch_loadout")]
 public partial class datum_outfit_deathmatch_loadout : datum_outfit
 {
     public string display_name = ""; // tg: code/modules/deathmatch/deathmatch_loadouts.dm:5
@@ -6365,7 +6365,7 @@ public partial class datum_outfit_deathmatch_loadout : datum_outfit
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:35
-[DmPath("/datum/outfit/deathmatch_loadout/naked"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/naked"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_naked : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:35
@@ -6379,7 +6379,7 @@ public partial class datum_outfit_deathmatch_loadout_naked : datum_outfit_deathm
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:41
-[DmPath("/datum/outfit/deathmatch_loadout/assistant"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/assistant"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_assistant : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:41
@@ -6397,7 +6397,7 @@ public partial class datum_outfit_deathmatch_loadout_assistant : datum_outfit_de
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:52
-[DmPath("/datum/outfit/deathmatch_loadout/assistant/weaponless"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/assistant/weaponless"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_assistant_weaponless : datum_outfit_deathmatch_loadout_assistant
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:52
@@ -6411,7 +6411,7 @@ public partial class datum_outfit_deathmatch_loadout_assistant_weaponless : datu
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:110
-[DmPath("/datum/outfit/deathmatch_loadout/assistant/instagib"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/assistant/instagib"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_assistant_instagib : datum_outfit_deathmatch_loadout_assistant
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:110
@@ -6425,7 +6425,7 @@ public partial class datum_outfit_deathmatch_loadout_assistant_instagib : datum_
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:58
-[DmPath("/datum/outfit/deathmatch_loadout/operative"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/operative"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_operative : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:58
@@ -6443,7 +6443,7 @@ public partial class datum_outfit_deathmatch_loadout_operative : datum_outfit_de
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:69
-[DmPath("/datum/outfit/deathmatch_loadout/operative/ranged"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/operative/ranged"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_operative_ranged : datum_outfit_deathmatch_loadout_operative
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:69
@@ -6465,7 +6465,7 @@ public partial class datum_outfit_deathmatch_loadout_operative_ranged : datum_ou
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:78
-[DmPath("/datum/outfit/deathmatch_loadout/operative/melee"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/operative/melee"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_operative_melee : datum_outfit_deathmatch_loadout_operative
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:78
@@ -6490,7 +6490,7 @@ public partial class datum_outfit_deathmatch_loadout_operative_melee : datum_out
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:117
-[DmPath("/datum/outfit/deathmatch_loadout/operative/sniper"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/operative/sniper"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_operative_sniper : datum_outfit_deathmatch_loadout_operative
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:117
@@ -6515,7 +6515,7 @@ public partial class datum_outfit_deathmatch_loadout_operative_sniper : datum_ou
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:90
-[DmPath("/datum/outfit/deathmatch_loadout/securing_sec"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/securing_sec"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_securing_sec : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:90
@@ -6548,7 +6548,7 @@ public partial class datum_outfit_deathmatch_loadout_securing_sec : datum_outfit
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:130
-[DmPath("/datum/outfit/deathmatch_loadout/chef"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/chef"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_chef : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:130
@@ -6574,7 +6574,7 @@ public partial class datum_outfit_deathmatch_loadout_chef : datum_outfit_deathma
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:735
-[DmPath("/datum/outfit/deathmatch_loadout/chef/upgraded"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/chef/upgraded"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_chef_upgraded : datum_outfit_deathmatch_loadout_chef
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:735
@@ -6602,7 +6602,7 @@ public partial class datum_outfit_deathmatch_loadout_chef_upgraded : datum_outfi
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:144
-[DmPath("/datum/outfit/deathmatch_loadout/samurai"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/samurai"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_samurai : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:144
@@ -6617,7 +6617,7 @@ public partial class datum_outfit_deathmatch_loadout_samurai : datum_outfit_deat
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:153
-[DmPath("/datum/outfit/deathmatch_loadout/battler"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:153
@@ -6635,7 +6635,7 @@ public partial class datum_outfit_deathmatch_loadout_battler : datum_outfit_deat
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:164
-[DmPath("/datum/outfit/deathmatch_loadout/battler/soldier"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/soldier"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_soldier : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:164
@@ -6661,7 +6661,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_soldier : datum_out
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:181
-[DmPath("/datum/outfit/deathmatch_loadout/battler/druid"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/druid"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_druid : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:181
@@ -6694,7 +6694,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_druid : datum_outfi
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:210
-[DmPath("/datum/outfit/deathmatch_loadout/battler/northstar"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/northstar"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_northstar : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:210
@@ -6717,7 +6717,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_northstar : datum_o
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:223
-[DmPath("/datum/outfit/deathmatch_loadout/battler/janitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/janitor"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_janitor : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:223
@@ -6743,7 +6743,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_janitor : datum_out
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:240
-[DmPath("/datum/outfit/deathmatch_loadout/battler/surgeon"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/surgeon"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_surgeon : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:240
@@ -6771,7 +6771,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_surgeon : datum_out
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:258
-[DmPath("/datum/outfit/deathmatch_loadout/battler/raider"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/raider"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_raider : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:258
@@ -6790,7 +6790,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_raider : datum_outf
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:270
-[DmPath("/datum/outfit/deathmatch_loadout/battler/clown"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/clown"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_clown : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:270
@@ -6820,7 +6820,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_clown : datum_outfi
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:681
-[DmPath("/datum/outfit/deathmatch_loadout/battler/clown/upgraded"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/clown/upgraded"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_clown_upgraded : datum_outfit_deathmatch_loadout_battler_clown
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:681
@@ -6844,7 +6844,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_clown_upgraded : da
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:294
-[DmPath("/datum/outfit/deathmatch_loadout/battler/tgcoder"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/tgcoder"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_tgcoder : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:294
@@ -6869,7 +6869,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_tgcoder : datum_out
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:308
-[DmPath("/datum/outfit/deathmatch_loadout/battler/enginer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/enginer"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_enginer : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:308
@@ -6888,7 +6888,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_enginer : datum_out
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:320
-[DmPath("/datum/outfit/deathmatch_loadout/battler/scientist"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/scientist"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_scientist : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:320
@@ -6914,7 +6914,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_scientist : datum_o
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:347
-[DmPath("/datum/outfit/deathmatch_loadout/battler/bloodminer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/bloodminer"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_bloodminer : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:347
@@ -6940,7 +6940,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_bloodminer : datum_
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:362
-[DmPath("/datum/outfit/deathmatch_loadout/battler/ripper"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/ripper"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_ripper : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:362
@@ -6961,7 +6961,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_ripper : datum_outf
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:376
-[DmPath("/datum/outfit/deathmatch_loadout/battler/cowboy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/battler/cowboy"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_battler_cowboy : datum_outfit_deathmatch_loadout_battler
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:376
@@ -6982,7 +6982,7 @@ public partial class datum_outfit_deathmatch_loadout_battler_cowboy : datum_outf
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:392
-[DmPath("/datum/outfit/deathmatch_loadout/wizard"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:392
@@ -7007,7 +7007,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard : datum_outfit_death
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:408
-[DmPath("/datum/outfit/deathmatch_loadout/wizard/pyro"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard/pyro"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard_pyro : datum_outfit_deathmatch_loadout_wizard
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:408
@@ -7030,7 +7030,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard_pyro : datum_outfit_
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:421
-[DmPath("/datum/outfit/deathmatch_loadout/wizard/electro"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard/electro"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard_electro : datum_outfit_deathmatch_loadout_wizard
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:421
@@ -7052,7 +7052,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard_electro : datum_outf
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:433
-[DmPath("/datum/outfit/deathmatch_loadout/wizard/necromancer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard/necromancer"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard_necromancer : datum_outfit_deathmatch_loadout_wizard
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:433
@@ -7075,7 +7075,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard_necromancer : datum_
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:446
-[DmPath("/datum/outfit/deathmatch_loadout/wizard/larp"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard/larp"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard_larp : datum_outfit_deathmatch_loadout_wizard
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:446
@@ -7099,7 +7099,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard_larp : datum_outfit_
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:460
-[DmPath("/datum/outfit/deathmatch_loadout/wizard/chuuni"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard/chuuni"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard_chuuni : datum_outfit_deathmatch_loadout_wizard
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:460
@@ -7123,7 +7123,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard_chuuni : datum_outfi
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:474
-[DmPath("/datum/outfit/deathmatch_loadout/wizard/battle"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard/battle"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard_battle : datum_outfit_deathmatch_loadout_wizard
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:474
@@ -7146,7 +7146,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard_battle : datum_outfi
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:486
-[DmPath("/datum/outfit/deathmatch_loadout/wizard/apprentice"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard/apprentice"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard_apprentice : datum_outfit_deathmatch_loadout_wizard
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:486
@@ -7167,7 +7167,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard_apprentice : datum_o
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:496
-[DmPath("/datum/outfit/deathmatch_loadout/wizard/gunmancer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard/gunmancer"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard_gunmancer : datum_outfit_deathmatch_loadout_wizard
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:496
@@ -7191,7 +7191,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard_gunmancer : datum_ou
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:510
-[DmPath("/datum/outfit/deathmatch_loadout/wizard/chaos"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard/chaos"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard_chaos : datum_outfit_deathmatch_loadout_wizard
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:510
@@ -7216,7 +7216,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard_chaos : datum_outfit
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:525
-[DmPath("/datum/outfit/deathmatch_loadout/wizard/clown"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard/clown"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard_clown : datum_outfit_deathmatch_loadout_wizard
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:525
@@ -7243,7 +7243,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard_clown : datum_outfit
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:539
-[DmPath("/datum/outfit/deathmatch_loadout/wizard/monkey"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/wizard/monkey"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_wizard_monkey : datum_outfit_deathmatch_loadout_wizard
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:539
@@ -7269,7 +7269,7 @@ public partial class datum_outfit_deathmatch_loadout_wizard_monkey : datum_outfi
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:554
-[DmPath("/datum/outfit/deathmatch_loadout/head_of_security"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/head_of_security"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_head_of_security : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:554
@@ -7296,7 +7296,7 @@ public partial class datum_outfit_deathmatch_loadout_head_of_security : datum_ou
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:574
-[DmPath("/datum/outfit/deathmatch_loadout/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/captain"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_captain : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:574
@@ -7322,7 +7322,7 @@ public partial class datum_outfit_deathmatch_loadout_captain : datum_outfit_deat
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:593
-[DmPath("/datum/outfit/deathmatch_loadout/traitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/traitor"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_traitor : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:593
@@ -7347,7 +7347,7 @@ public partial class datum_outfit_deathmatch_loadout_traitor : datum_outfit_deat
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:611
-[DmPath("/datum/outfit/deathmatch_loadout/nukie"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/nukie"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_nukie : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:611
@@ -7374,7 +7374,7 @@ public partial class datum_outfit_deathmatch_loadout_nukie : datum_outfit_deathm
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:631
-[DmPath("/datum/outfit/deathmatch_loadout/pete"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/pete"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_pete : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:631
@@ -7405,7 +7405,7 @@ public partial class datum_outfit_deathmatch_loadout_pete : datum_outfit_deathma
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:651
-[DmPath("/datum/outfit/deathmatch_loadout/tider"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/tider"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_tider : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:651
@@ -7427,7 +7427,7 @@ public partial class datum_outfit_deathmatch_loadout_tider : datum_outfit_deathm
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:666
-[DmPath("/datum/outfit/deathmatch_loadout/abductor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/abductor"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_abductor : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:666
@@ -7449,7 +7449,7 @@ public partial class datum_outfit_deathmatch_loadout_abductor : datum_outfit_dea
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:701
-[DmPath("/datum/outfit/deathmatch_loadout/mime"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/mime"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_mime : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:701
@@ -7481,7 +7481,7 @@ public partial class datum_outfit_deathmatch_loadout_mime : datum_outfit_deathma
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:757
-[DmPath("/datum/outfit/deathmatch_loadout/humanity"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/humanity"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_humanity : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:757
@@ -7507,7 +7507,7 @@ public partial class datum_outfit_deathmatch_loadout_humanity : datum_outfit_dea
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:779
-[DmPath("/datum/outfit/deathmatch_loadout/lizardkind"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/lizardkind"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_lizardkind : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:779
@@ -7537,7 +7537,7 @@ public partial class datum_outfit_deathmatch_loadout_lizardkind : datum_outfit_d
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:803
-[DmPath("/datum/outfit/deathmatch_loadout/mothman"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/mothman"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_mothman : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:803
@@ -7569,7 +7569,7 @@ public partial class datum_outfit_deathmatch_loadout_mothman : datum_outfit_deat
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:830
-[DmPath("/datum/outfit/deathmatch_loadout/ethereal"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/ethereal"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_ethereal : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:830
@@ -7601,7 +7601,7 @@ public partial class datum_outfit_deathmatch_loadout_ethereal : datum_outfit_dea
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:854
-[DmPath("/datum/outfit/deathmatch_loadout/plasmamen"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/plasmamen"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_plasmamen : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:854
@@ -7634,7 +7634,7 @@ public partial class datum_outfit_deathmatch_loadout_plasmamen : datum_outfit_de
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:885
-[DmPath("/datum/outfit/deathmatch_loadout/felinid"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/felinid"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_felinid : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:885
@@ -7824,7 +7824,7 @@ public partial class datum_outfit_deathmatch_loadout_heresy_scribe : datum_outfi
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:1100
-[DmPath("/datum/outfit/deathmatch_loadout/holy_crusader"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/holy_crusader"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_holy_crusader : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:1100
@@ -7858,7 +7858,7 @@ public partial class datum_outfit_deathmatch_loadout_holy_crusader : datum_outfi
 }
 
 // tg: code/modules/deathmatch/deathmatch_loadouts.dm:1131
-[DmPath("/datum/outfit/deathmatch_loadout/clock_cult"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/deathmatch_loadout/clock_cult"), DmGeneratedOnly]
 public partial class datum_outfit_deathmatch_loadout_clock_cult : datum_outfit_deathmatch_loadout
 {
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:1131

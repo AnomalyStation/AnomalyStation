@@ -119,7 +119,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | Id | What | Size | Parallel with |
 |---|---|---|---|
 | B28 | Dynamic: Obsession, Nations and the Dynamic Tweak; the stale rows | 1 d | B29, B31 |
-| B29 | The escape shuttle's hyperspace events and their ghost roles | 1 d | B28, B31, B34 |
+| B29 | The escape shuttle's hyperspace events and their ghost roles (done, b29 branch) | 1 d | B28, B31, B34 |
 | B30 | The round end: the song, the logout report, the suicide roles | 0.5 d | B31, B32, B34 |
 | B31 | The departments' tools: gun crafting, the reflex hammer, the paramedic's crowbar, the held bee, the jobs' outfits | 1 d | B28, B29, B30 |
 | B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle | 1.5 d | B30, B34 |
@@ -232,3 +232,13 @@ nation from the assistant job (DV1368). Tests: core DynamicObsessionNationsTests
 MetaStation gameplay test NationsGameplayTests (the host queues Nations in the lobby and starts as a separatist engineer; Bob, an
 assistant, stays out until an assistants' nation is made). The checklist's stale rows (1.6 item 4) are updated; the inventory's
 (items 1-3) wait for computer A. not-translated.md 374.
+
+**B29 (done).** `shuttle_events/player_controlled.dm`, `humans.dm` and `projectile.dm` are translated whole
+(`modules/shuttle/shuttle_events/player_controlled.cs`): the ghost-polled carp, queen, hitchhiker, greytide, interns and nuclear
+operative events and the fireball burst, with `announce_shuttle_events` (`mobile_port.dm:761`) and its 20-second timer in
+`emergency.cs`. The base `/datum/outfit/deathmatch_loadout/pre_equip` came with the nukie event's outfit and turned about 56
+deathmatch loadouts live. DV238 is retired (every event rolls with tg's odds); DV1037's admin menu also skips the events whose
+spawns are inert (the fire shark, not-translated 375, D333). tg kept: `player_controlled.dm:24`'s precedence deletes the mob with
+no ghost even for `spawn_anyway_if_no_player`. Tests: `ShuttleHyperspaceEventTests` (core, 8, seeds 19270-19276) and
+`ShuttleEventTests`' hitchhiker flight on MetaStation (server, seed 19277: a ghost signs up to the poll and lands in hyperspace
+beside the flying shuttle, in the hitchhiker's gear).

@@ -5119,3 +5119,14 @@ assistants' nation, which tg's SSjob cannot give a department (it runtimes), is 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | - | nothing | - | - | - |
+## 375. The escape shuttle's hyperspace events (round-departments.md B29, D433)
+The emergency shuttle's ghost-controlled flight events are live: `shuttle_events/player_controlled.dm`, `humans.dm` and
+`projectile.dm` whole (the player-controlled carp with their weighted three, the alien queen with a Ripley, the hitchhiker, the
+greytide, the unarmed and armed intern waves with their announcement, the nuclear operative in the deathmatch's nukie loadout, whose
+base `pre_equip` came along, and the fireball burst fired against the shuttle's heading), and `announce_shuttle_events`
+(`mobile_port.dm:761`), the ghosts' notice of the selected events 20 seconds after the shuttle docks. A spawned mob waits out a
+10-second poll in nullspace under stasis; the chosen ghost gets it on a spawn turf beside the shuttle. tg's condition
+(`player_controlled.dm:24`) deletes the mob whenever no ghost answers, also for the events with `spawn_anyway_if_no_player`: kept
+as tg runs it, and so is the stack trace a basic mob's Initialize gives for being made in nullspace (`basic.dm:118`). The
+deathmatch's loadouts without procs of their own turned live with their base. DV238 is retired: `setup_shuttle_events` rolls every event with tg's odds.
+| `code/modules/shuttle/shuttle_events/carp.dm:66` | the fire shark event spawns the heretic's fire shark (`basic/heretic/fire_shark.dm`, inert); the admins' Change Shuttle Events does not offer it (DV1037) | an admin adding the event (its odds are 0) | with the heretic (D333) | `modules/shuttle/shuttle_events/player_controlled.cs` |

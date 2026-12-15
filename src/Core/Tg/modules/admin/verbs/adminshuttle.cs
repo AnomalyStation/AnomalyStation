@@ -38,6 +38,9 @@ public partial class datum_admin_verb_change_shuttle_events : datum_admin_verb
             // DEVIATION(DV1037): inert events have no live behaviour to offer
             if (Attribute.IsDefined(event_type, typeof(DmInertAttribute), inherit: false))
                 continue; // an event whose code is not translated would run its parent's
+            if (Dm.@new(event_type) is datum_shuttle_event_simple_spawner spawner
+                && System.Linq.Enumerable.Any(Dm.each<Type>(spawner.spawning_list), spawned => Attribute.IsDefined(spawned, typeof(DmInertAttribute), inherit: false)))
+                continue; // nor one that would throw inert things at the shuttle (the heretic's fire sharks)
             options[(Dm.@in(event_type, active) ? "(Remove)" : "(Add)") + Dm.str(Dm.initial(event_type, (datum_shuttle_event e) => e.name))] = event_type;
         }
 

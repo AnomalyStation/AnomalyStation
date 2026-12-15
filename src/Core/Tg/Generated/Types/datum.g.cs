@@ -55105,8 +55105,8 @@ public partial class datum_shuttle_event_simple_spawner_carp_magic : datum_shutt
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/player_controlled.dm:3
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled"), DmGeneratedOnly, DmInert]
+// tg: code/modules/shuttle/shuttle_events/player_controlled.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled")]
 public partial class datum_shuttle_event_simple_spawner_player_controlled : datum_shuttle_event_simple_spawner
 {
     public float spawn_anyway_if_no_player = 0; // tg: code/modules/shuttle/shuttle_events/player_controlled.dm:6
@@ -55122,7 +55122,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled : datu
 }
 
 // tg: code/modules/shuttle/shuttle_events/carp.dm:66
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/fire_shark"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/fire_shark"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_fire_shark : datum_shuttle_event_simple_spawner_player_controlled
 {
     // tg: code/modules/shuttle/shuttle_events/carp.dm:66
@@ -55149,15 +55149,15 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_fire_s
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/humans.dm:4
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human"), DmGeneratedOnly, DmInert]
+// tg: code/modules/shuttle/shuttle_events/humans.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human")]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human : datum_shuttle_event_simple_spawner_player_controlled
 {
     public Type outfit = typeof(datum_outfit_job_assistant); // tg: code/modules/shuttle/shuttle_events/humans.dm:4
 }
 
 // tg: code/modules/shuttle/shuttle_events/humans.dm:16
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human_greytide : datum_shuttle_event_simple_spawner_player_controlled_human
 {
     // tg: code/modules/shuttle/shuttle_events/humans.dm:16
@@ -55185,8 +55185,8 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/humans.dm:40
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide/interns"), DmGeneratedOnly, DmInert]
+// tg: code/modules/shuttle/shuttle_events/humans.dm:40 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide/interns")]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human_greytide_interns : datum_shuttle_event_simple_spawner_player_controlled_human_greytide
 {
     // tg: code/modules/shuttle/shuttle_events/humans.dm:40
@@ -55201,7 +55201,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
 }
 
 // tg: code/modules/shuttle/shuttle_events/humans.dm:54
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide/interns/armed"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide/interns/armed"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human_greytide_interns_armed : datum_shuttle_event_simple_spawner_player_controlled_human_greytide_interns
 {
     // tg: code/modules/shuttle/shuttle_events/humans.dm:54
@@ -55216,7 +55216,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
 }
 
 // tg: code/modules/shuttle/shuttle_events/humans.dm:62
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/hitchhiker"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/hitchhiker"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human_hitchhiker : datum_shuttle_event_simple_spawner_player_controlled_human
 {
     // tg: code/modules/shuttle/shuttle_events/humans.dm:62
@@ -55244,7 +55244,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
 }
 
 // tg: code/modules/shuttle/shuttle_events/humans.dm:88
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/nukie"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/nukie"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human_nukie : datum_shuttle_event_simple_spawner_player_controlled_human
 {
     // tg: code/modules/shuttle/shuttle_events/humans.dm:88
@@ -55271,7 +55271,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
 }
 
 // tg: code/modules/shuttle/shuttle_events/player_controlled.dm:33
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/alien_queen"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/alien_queen"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_alien_queen : datum_shuttle_event_simple_spawner_player_controlled
 {
     // tg: code/modules/shuttle/shuttle_events/player_controlled.dm:33
@@ -55297,8 +55297,8 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_alien_
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/player_controlled.dm:50
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/carp"), DmGeneratedOnly, DmInert]
+// tg: code/modules/shuttle/shuttle_events/player_controlled.dm:50 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/carp")]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_carp : datum_shuttle_event_simple_spawner_player_controlled
 {
     public float max_carp_spawns = 3; // tg: code/modules/shuttle/shuttle_events/player_controlled.dm:66
@@ -55479,15 +55479,15 @@ public partial class datum_shuttle_event_simple_spawner_maintenance
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/projectile.dm:4
-[DmPath("/datum/shuttle_event/simple_spawner/projectile"), DmGeneratedOnly, DmInert]
+// tg: code/modules/shuttle/shuttle_events/projectile.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/projectile")]
 public partial class datum_shuttle_event_simple_spawner_projectile : datum_shuttle_event_simple_spawner
 {
     public float angle_spread = 0; // tg: code/modules/shuttle/shuttle_events/projectile.dm:4
 }
 
 // tg: code/modules/shuttle/shuttle_events/projectile.dm:15
-[DmPath("/datum/shuttle_event/simple_spawner/projectile/fireball"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/projectile/fireball"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_projectile_fireball : datum_shuttle_event_simple_spawner_projectile
 {
     // tg: code/modules/shuttle/shuttle_events/projectile.dm:15
