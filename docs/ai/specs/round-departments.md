@@ -125,7 +125,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle (done) | 1.5 d | B30, B34 |
 | B33 | tg's job configuration (`jobconfig.toml`) (done) | 0.5 d | B31, B32, B34 |
 | B34 | The ghost roles left: the unused roles and the corpses (done) | 0.5 d | B29, B30, B32, B33 |
-| B35-B38 | The department shifts (Q1: (b), D445; B35, B36 done) | 1-1.5 d each | each other |
+| B35-B38 | The department shifts (Q1: (b), D445; B35, B36, B37 done) | 1-1.5 d each | each other |
 
 About 6 days, 11 with B35-B38. B30 and B33 both add files to the host's config list (`ServerHost.cs`): not at the same time.
 B28 to B34 need no owner answer.
@@ -329,3 +329,22 @@ second pays for it (the console says so); the scientist feeds an anomaly core to
 one item in `techweb_point_items`); the roboticist loads iron into the robotics lab's exosuit fabricator, prints an endoskeleton and a
 left cyborg arm (beside the fabricator by the port's machine output rule, DV1030) and fits the arm. Notes: tg's pill stays inside the
 eater while it dissolves; the autopsy tray is wheeled to the table by a move (its own click hands out a random tool, tg's attack_hand).
+
+**B37 (done).** The engineering and supply shifts are played on MetaStation by players who late-join as the job (the lobby and
+the open jobs), by clicks, drags, tg's radial and the jobs' tgui windows, with an assistant (Bob) for the request. No game code needed
+fixing. `EngineeringShiftGameplayTests` (server, 3, seeds 19410-19412): the station engineer turns the engine's welded emitters on by
+hand and locks the last with his ID, the crystal gains energy, and he switches an Engineering SMES's input on and maxes its input and
+output in its window; the atmospheric technician unlocks the distro's air alarm with his ID (it opens, tg's `togglelock`), sets it to
+refill, maxes the Air to Distro pump in its window (the distro's pressure rises) and reads the pump with the analyzer from his pocket;
+the chief engineer logs in at his office's APC control console with his ID, switches the office's lights off and back on, and lays
+plating, then a wall, on the space by an airless hull tile with the RCD from his backpack. `SupplyShiftGameplayTests` (server, 4, seeds
+19413-19416): the cargo technician orders a pack at the supply console (the cargo budget pays), calls the shuttle from CentCom and
+prices the crate it brings (its manifest names the order) with the universal scanner from his hand; Bob requests a pack at a request
+console, answering tg's reason input and choosing the cargo budget, and the quartermaster finds the request in his console's list,
+approves it and calls the shuttle, which brings the crate; the shaft miner redeems his voucher at the mining console (the resonator
+kit from tg's radial, dropped by the console), opens the ore redemption machine's west windoor with his access (Meta's machine stands
+in the wall between two), pours his ore bag in with a right click, claims the points to his ID in the machine's window and buys the
+cheapest crate-worthy item at the mining console for the next shuttle; the bitrunner loads the gondola asteroid at the quantum console
+and drags himself onto a netpod, which closes and wakes him as the domain's avatar. Notes: the jobs' handhelds (the scanner, the QM's
+clipboard) are in the active hand at the late join, so the players swap to the empty hand before a console; the miner's ore is put in
+his bag by the test (the walk to the asteroid is `MiningTripGameplayTests`' and `MiningGearGameplayTests`').
