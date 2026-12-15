@@ -1566,7 +1566,7 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `space_fauna/` `revenant/`, `space_dragon/`, `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (revenant, dragon, the spider nest, the meteor heart; the morph came with group 3's A10, the demons with the wizard and section 396, the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
+| `space_fauna/` `space_dragon/`, `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (dragon, the spider nest, the meteor heart; the morph came with group 3's A10, the demons with the wizard and section 396, the revenant with group 4's A15, the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
 | `controllers/subsystem/minor_mapping.dm:108` | the hull weakpoints (the type is inert); the migration and the flat satchels under the floor run (LO14) | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `datums/components/butchering.dm` recycler, mecha, wearable | the recycler's, the mech drill's and the wearable's variants (a person's limb, the replacement limb and the neck slice are translated) | a recycler, a mech | M10+ | `datums/components/butchering.cs` |
@@ -1799,7 +1799,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; spiders, pirates, xenomorphs, space dragon, abductors, space ninja, revenant, space changelings (K1), voidwalker, fugitives, morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; spiders, pirates, xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), space changelings (K1), voidwalker, fugitives, morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `_dynamic_ruleset.dm:120`, `dynamic_ruleset_latejoin.dm:11`, `_dynamic_tier.dm:106`, `tgui/states/admin.dm:28` | `vv_edit_var` (live-partial rows: the variable editor) | an admin's variable edit | D275 | (generated stubs) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
@@ -5177,3 +5177,12 @@ blood crawl exit (`alcohol_reagents.dm:1091`, `:1096`), the "Slaughter Demon" mi
 AntagInfoDemon window, and closed every row of section 311 (the wizard's team report, the minion's objectives, the teleport flux, the
 academy teacher, the roman outfit, the empty shuffle) and the demon rows of sections 38, 110, 224 and 229.
 Closed: nothing is left of the package.
+
+## 397. The revenant (antagonists.md A15)
+The package translated `basic/space_fauna/revenant/` whole (the mob, its harvest, statuses, residue, abilities and objectives),
+`antagonists/revenant/` whole (the antagonist datum, the revenant_ability component, the blight and the haunted item were live
+before), `_onclick/hud/revenanthud.dm`, `datums/components/revenant_prison.dm`, the job, the "Revenant" midround ruleset
+(`dynamic_ruleset_midround.dm:653-701`), the jaunt of `mob_movement.dm` (DV1449), the mirror's prison (`mirror.dm:68`) and the
+camera obscura's statuses (`camera/other.dm`). The antagonist has no info window of its own: tg's AntagInfoGeneric shows its
+objectives. tg kept: a cursed mirror's prison is empty (its Initialize never stores what to release).
+Closed: nothing is left.

@@ -76,7 +76,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 |---|---|---|---|---|---|
 | A13 | The traitor's leftovers: steal targets, clown car, detomatix; the group's row sweep | 1 | 18 | 1 d | planned |
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
-| A15 | Revenant | 1 | 6 | 1.5 d | in progress (parts 1-2 of 3: the mob, the spells) |
+| A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | planned |
 | A17 | Heretic | 6 (a-f) | 35 | 11 d | planned |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
@@ -321,3 +321,14 @@ it; the demon rises from blood at a space carp spawn) and the AntagInfoDemon win
 wizard's last rows of not-translated section 311 (the team's report, the minion's objectives, the academy teacher, the teleport flux's
 flash and particles, the roman outfit, the empty shuffle event). The food decals' `can_bloodcrawl_in` was already live (stale row).
 Tests: DemonTests, WizardTeamTests and SlaughterDemonGameplayTests (Meta).
+
+**A15. Revenant (done).** Three parts on branch a15. The mob (`basic/space_fauna/revenant/` whole: the spirit at
+INVISIBILITY_REVENANT on the observer layer, its essence for health, the revealed, inhibited and paralyzed statuses, the harvest,
+the residue that reforms it, `/datum/hud/revenant`, the jaunt through walls with salt and blessed floors barring it, DV1449),
+the mirror's prison (`revenant_prison`, tg's empty cursed mirror kept) and the camera obscura's statuses; the spells
+(`revenant_abilities.dm` whole and `revenant_skill.dm`: the locked buttons with their "(nSE)" price, Transmit, Overload Lights,
+Defile, Malfunction, Blight, Haunt Object, and the shared `list_target` and telepathy bases); the antagonist (`revenant_antag.dm`,
+`revenant_objectives.dm`: the essence goal of 350-600 and a fluff goal; the job; the info window is tg's AntagInfoGeneric) and the
+"Revenant" midround ruleset (weight 5, min pop 10, more than 10 station corpses, spawned at a corpse, a morgue tray or a carp
+spawn). No deviation beyond DV1449. Tests: RevenantTests 14, RevenantSpellsTests 8, the server's RevenantGameplayTests (Meta).
+Not-translated section 397 is closed.

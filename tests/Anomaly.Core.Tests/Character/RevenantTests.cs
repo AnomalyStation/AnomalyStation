@@ -270,5 +270,53 @@ public class RevenantTests
         r.AssertNoRuntimes();
     }
 
+    [Fact]
+    public void Its_antagonist_has_an_essence_goal_that_follows_the_stolen_essence_and_a_fluff_goal()
+    {
+        var (r, rev, _) = Room(19508);
+        Assert.False(InertSeam.IsInertType(typeof(datum_antagonist_revenant)));
+        Assert.False(InertSeam.IsInertType(typeof(datum_objective_revenant)));
+        Assert.False(InertSeam.IsInertType(typeof(datum_objective_revenant_fluff)));
+        datum_mind mind = r.In(() => Dm.@new<datum_mind>("Spirit"));
+        r.In(() => Waiting.NoSleep(mind.transfer_to(rev)));
+        r.In(() => Waiting.Detach(mind.add_antag_datum(typeof(datum_antagonist_revenant))));
+        r.Step(Second);
+        var antag = r.In(() => mind.has_antag_datum(typeof(datum_antagonist_revenant))) as datum_antagonist_revenant;
+        Assert.NotNull(antag);
+        Assert.Equal(2, antag.objectives.len);
+        var essence = Assert.IsType<datum_objective_revenant>(antag.objectives[1]);
+        var fluff = Assert.IsType<datum_objective_revenant_fluff>(antag.objectives[2]);
+        Assert.InRange(essence.target_amount, 350, 600);
+        Assert.Equal($"Absorb {essence.target_amount} points of essence from humans.", essence.explanation_text);
+        Assert.False(string.IsNullOrEmpty(fluff.explanation_text));
+        Assert.True(Dm.truthy(r.In(() => fluff.check_completion())));
+
+        Assert.False(Dm.truthy(r.In(() => essence.check_completion())));
+        rev.essence_accumulated = essence.target_amount;
+        Assert.True(Dm.truthy(r.In(() => essence.check_completion())));
+        r.In(() => qdel(rev));
+        Assert.False(Dm.truthy(r.In(() => essence.check_completion())), "a destroyed revenant has failed its goal");
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void The_revenant_ruleset_is_live_with_tg_numbers_and_leaves_the_antagonist_to_the_spirit_itself()
+    {
+        var (r, rev, _) = Room(19509);
+        Assert.False(InertSeam.IsInertType(typeof(datum_dynamic_ruleset_midround_from_ghosts_revenant)));
+        var ruleset = r.In(() => Dm.@new<datum_dynamic_ruleset_midround_from_ghosts_revenant>());
+        Assert.Equal(5f, Convert.ToSingle(ruleset.weight));
+        Assert.Equal(10f, Convert.ToSingle(ruleset.min_pop));
+        Assert.Equal(10f, ruleset.required_station_corpses);
+        // the room has no station level: no corpse counts, and the spawns fall back on the carp spawns
+        Assert.False(Dm.truthy(r.In(() => ruleset.can_be_selected())));
+        datum_mind mind = r.In(() => Dm.@new<datum_mind>("Spirit"));
+        r.In(() => Waiting.NoSleep(mind.transfer_to(rev)));
+        r.In(() => Waiting.Detach(ruleset.assign_role(mind)));
+        r.Step(Second);
+        Assert.Null(r.In(() => mind.has_antag_datum(typeof(datum_antagonist_revenant)))); // the revenant's Login gives it
+        r.AssertNoRuntimes();
+    }
+
     private static void SEND_SIGNAL_on(datum d, string sig, object a, object b) => d.SEND_SIGNAL(sig, Dm.list(d, a, b));
 }

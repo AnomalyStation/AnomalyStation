@@ -161,7 +161,7 @@ Each row means the antagonist with its datum, team, objectives, powers, items, H
 - [x] Xenomorphs: the castes, larvae, facehuggers and eggs, resin, the hive, the queen (carbon aliens 9/9 with the abstract base; `/obj/structure/alien` 17/17; gaps X5: with the nest, the alien HUDs, the hivemind, the infestation ruleset, the aliens' attacks on doors, vents and rocks, and ventcrawling; left: the royals' see-through (DV460), the pipe vision inside the vents, the see-death mood with the moods, the 3D models in required-models.md)
 - [ ] Blob: the overmind (its server half: points, placement, the Biohazard Alert, victory and defeat, blob B1; its eye, clicks, powers, HUD, telepathy and the "Blob" ruleset, blob B3, DV917; the blobbernaut button waits for B5), the 17 strains (`/datum/blobstrain` 9/17; five live with B1, the rest B6), blob structures (`/obj/structure/blob` 11/11), blobbernauts and spores (win: AntagInfoBlob, done with B3)
 - [ ] Space dragon with carp rifts
-- [ ] Nightmare (light eater; win: AntagInfoNightmare), revenant, morph (win: AntagInfoMorph) (the morph: done, A10, its disguise drawn as the copied thing, DV1185; the nightmare: done, A14, with its Terrorize)
+- [ ] Nightmare (light eater; win: AntagInfoNightmare), revenant (done, A15: the spirit, its spells, objectives and ruleset; win: AntagInfoGeneric), morph (win: AntagInfoMorph) (the morph: done, A10, its disguise drawn as the copied thing, DV1185; the nightmare: done, A14, with its Terrorize)
 - [ ] Space ninja (win: AntagInfoNinja)
 - [ ] Pirates: the pirate crews, their shuttle and the cargo pad (win: CargoHoldTerminal)
 - [ ] Giant spiders (48 types) and their webs and eggs (`/obj/structure/spider` 11/16)

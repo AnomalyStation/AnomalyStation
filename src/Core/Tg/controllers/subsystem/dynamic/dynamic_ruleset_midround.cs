@@ -12,9 +12,9 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (syndicate package A3, D316): the midround base, the from-ghosts and from-living bases, the midround traitor and mass traitors;
 // syndicate N1c: the from-ghosts base's poll of the ghosts (SSpolling, since X2) and the nuclear operatives; N3: the clown operatives;
 // gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob;
-// the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare and
-// the paradox clone. Inert (DV346, never picked): spiders, pirates, the blood worms, the space dragon, the abductors, the space ninja,
-// the revenant, the voidwalker, the fugitives and the blob infection. The obsessed: any living crewman with a brain, an antagonist
+// the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare,
+// the paradox clone and the revenant. Inert (DV346, never picked): spiders, pirates, the blood worms, the space dragon, the abductors,
+// the space ninja, the voidwalker, the fugitives and the blob infection. The obsessed: any living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.
 
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1
@@ -582,6 +582,66 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_morph : datum_dy
     {
         candidate.set_assigned_role(SSjob.get_job_type(typeof(datum_job_morph)) as datum_job);
         await candidate.add_antag_datum(typeof(datum_antagonist_morph));
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:653
+public partial class datum_dynamic_ruleset_midround_from_ghosts_revenant : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:669
+    public override object can_be_selected()
+    {
+        if (!Dm.truthy(base.can_be_selected()))
+            return FALSE;
+        int num_station_corpses = 0;
+        foreach (mob deceased in Dm.each<mob>(GLOB.dead_mob_list))
+        {
+            turf deceased_turf = get_turf(deceased) as turf;
+            if (Dm.truthy(is_station_level(deceased_turf?.z)))
+                num_station_corpses++;
+        }
+
+        return Dm.num(num_station_corpses > required_station_corpses);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:680
+    public override object create_ruleset_body()
+    {
+        return Dm.@new<mob_living_basic_revenant>(pick(get_revenant_spawns()));
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:683
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        return; // revenant new() handles everything
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:686
+    public virtual DmList get_revenant_spawns()
+    {
+        DmList spawn_locs = Dm.list();
+        foreach (mob deceased in Dm.each<mob>(GLOB.dead_mob_list))
+        {
+            turf deceased_turf = get_turf(deceased) as turf;
+            if (Dm.truthy(is_station_level(deceased_turf?.z)))
+                Dm.append(spawn_locs, deceased_turf);
+        }
+        if (!Dm.truthy(length(spawn_locs)) || length(spawn_locs) < 12) // get a comfortably large pool of spawnpoints
+        {
+            foreach (obj_structure_bodycontainer corpse_container in Dm.each<obj_structure_bodycontainer>(GLOB.bodycontainers))
+            {
+                turf container_turf = get_turf(corpse_container) as turf;
+                if (Dm.truthy(is_station_level(container_turf?.z)))
+                    Dm.append(spawn_locs, container_turf);
+            }
+        }
+        if (!Dm.truthy(length(spawn_locs)) || length(spawn_locs) < 4) // get a comfortably large pool of spawnpoints
+        {
+            foreach (obj_effect_landmark_carpspawn carpspawn in Dm.each<obj_effect_landmark_carpspawn>(GLOB.landmarks_list))
+                Dm.append(spawn_locs, carpspawn.loc);
+        }
+
+        return spawn_locs;
     }
 }
 

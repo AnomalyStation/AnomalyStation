@@ -11,6 +11,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Dynamic can send a nightmare that terrorizes victims in the dark, or a paradox clone that hunts and replaces a crewmember.
 - Hosts can send a slaughter demon from the Dynamic panel; eating a demon's heart grants its blood crawl, and the demons get their info window.
+- The revenant: an invisible spirit that harvests souls, defiles, blights and overloads lights, and glides through walls; Dynamic can spawn it midround.
 - Dynamic gets tg's Obsession and Nations rulesets (separatist departments under United Nations laws) and the hidden event that adds antagonists.
 - Ghosts can be shot at the fleeing escape shuttle as carp, hitchhikers, greytide or an alien queen; fireballs may burst past it in hyperspace.
 - The round's end plays one of tg's round-end songs to every player; admins get tg's roundstart logout report.

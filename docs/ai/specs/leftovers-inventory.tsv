@@ -536,7 +536,7 @@ not-translated s109		`modules/mob/living/simple_animal/bot/bot_announcement.dm:1
 not-translated s109		`medbot.dm:220`, `:223`	C	DV12: medbot emissive overlays				
 not-translated s109		`modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and	C	logs: log_silicon and the bots' admin logs				
 not-translated s109		live-partial rows of section "Gaps C3"	B	2: admin VV; 4: antag: ninja drain (mop fantasy is A elsewhere)				B16
-not-translated s110		`space_fauna/` `revenant/`, `space_dragon/`, `spider/` but	B	4: antag/events: revenant, space dragon, meteor heart (Araneus live)				
+not-translated s110		`space_fauna/` `space_dragon/`, `spider/` but	B	4: antag/events: space dragon, meteor heart (Araneus live; the revenant came with A15)				
 not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
 not-translated s112		`code/modules/clothing/masks/hailer.dm:64`	C	DV262: ffmpeg voice filter graphs played plain				
