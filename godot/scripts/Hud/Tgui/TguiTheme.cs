@@ -156,13 +156,9 @@ public static class TguiTheme
     };
 
     // A CSS colour name (tgui-core's ProgressBar sets a colour outside its palette as the fill's background-color: the gases' colours of
-    // tgui's constants.ts, lightsteelblue and the like, E2); Godot's named colours are CSS's. Null for an unknown name.
+    // tgui's constants.ts, lightsteelblue and the like, E2; AntagInfoDemon's lightblue text). Null for an unknown name.
     private static Color? CssNamed(string name)
-    {
-        var none = new Color(0, 0, 0, -1);
-        Color color = Color.FromString(name, none);
-        return color == none ? null : color;
-    }
+        => Anomaly.Client.Shared.CssColors.TryName(name, out uint rgba) ? new Color(rgba) : null;
 
     /// <summary>
     /// A button's CSS background <c>linear-gradient(to right, c1, ..., cn)</c> of hex colours, spread evenly (gaps package G4: MemoryPanel's

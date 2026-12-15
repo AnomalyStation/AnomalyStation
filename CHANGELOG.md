@@ -52,6 +52,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Chat and windows colour text written with any CSS colour name, such as the demon window's light blue Blood Jaunt.
 - A spell that can't be cast says why only when clicked, not every time its button updates (the nightmare's "It isn't dark enough here!").
 - The separatist's info window wraps its text over its nation's colour, and its questions header is tg's big bold one with its icon.
 - The arrivals shuttle, cargo, the brig cells, the requests consoles, the turbine and other machines now make their station announcements.
