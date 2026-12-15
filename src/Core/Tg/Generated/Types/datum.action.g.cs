@@ -1379,9 +1379,9 @@ public partial class datum_action_consume_fleshblob : datum_action_consume
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:24
-[DmPath("/datum/action/mirror_talk"), DmGeneratedOnly, DmInert]
-public partial class datum_action_mirror_talk : datum_action
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/action/mirror_talk")]
+public partial class datum_action_mirror_talk
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:24
     public datum_action_mirror_talk()

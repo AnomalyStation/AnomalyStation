@@ -31719,9 +31719,9 @@ public partial class obj_item_ectoplasm_construct : obj_item_ectoplasm
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:3
-[DmPath("/obj/item/ectoplasm/revenant"), DmGeneratedOnly, DmInert]
-public partial class obj_item_ectoplasm_revenant : obj_item_ectoplasm
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/ectoplasm/revenant")]
+public partial class obj_item_ectoplasm_revenant
 {
     public float inert = 0; // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:9
 

@@ -2409,9 +2409,9 @@ public partial class datum_status_effect_incapacitating_immobilized_wizard_tenta
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:58
-[DmPath("/datum/status_effect/incapacitating/paralyzed/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_incapacitating_paralyzed_revenant : datum_status_effect_incapacitating_paralyzed
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:58 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/incapacitating/paralyzed/revenant")]
+public partial class datum_status_effect_incapacitating_paralyzed_revenant
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:58
     public datum_status_effect_incapacitating_paralyzed_revenant()
@@ -5081,9 +5081,9 @@ public partial class datum_status_effect_overwatch_immune
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:3
-[DmPath("/datum/status_effect/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_revenant : datum_status_effect
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/revenant")]
+public partial class datum_status_effect_revenant
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:3
     public datum_status_effect_revenant()
@@ -5094,9 +5094,9 @@ public partial class datum_status_effect_revenant : datum_status_effect
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:13
-[DmPath("/datum/status_effect/revenant/revealed"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_revenant_revealed : datum_status_effect_revenant
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:13 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/revenant/revealed")]
+public partial class datum_status_effect_revenant_revealed
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:13
     public datum_status_effect_revenant_revealed()
@@ -5105,9 +5105,9 @@ public partial class datum_status_effect_revenant_revealed : datum_status_effect
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:37
-[DmPath("/datum/status_effect/revenant/inhibited"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_revenant_inhibited : datum_status_effect_revenant
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:37 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/revenant/inhibited")]
+public partial class datum_status_effect_revenant_inhibited
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:37
     public datum_status_effect_revenant_inhibited()

@@ -12085,9 +12085,9 @@ public partial class mob_living_basic_regal_rat_controlled : mob_living_basic_re
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:8
-[DmPath("/mob/living/basic/revenant"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_revenant : mob_living_basic
+// tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:8 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/revenant")]
+public partial class mob_living_basic_revenant
 {
     public string icon_idle = "revenant_idle"; // tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:51
     public string icon_reveal = "revenant_revealed"; // tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:53

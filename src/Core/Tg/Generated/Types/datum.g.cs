@@ -2608,9 +2608,9 @@ public partial class datum_hud_pai
     }
 }
 
-// tg: code/_onclick/hud/revenanthud.dm:2
-[DmPath("/datum/hud/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_hud_revenant : datum_hud
+// tg: code/_onclick/hud/revenanthud.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/hud/revenant")]
+public partial class datum_hud_revenant
 {
     // tg: code/_onclick/hud/revenanthud.dm:2
     public datum_hud_revenant()

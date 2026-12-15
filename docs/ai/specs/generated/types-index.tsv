@@ -8119,9 +8119,9 @@ proc	/datum/action/consume	Remove	code/modules/mob/living/simple_animal/hostile/
 proc	/datum/action/consume	update_button_name	code/modules/mob/living/simple_animal/hostile/ooze.dm:280	button,force	yes	full	proc
 proc	/datum/action/consume	apply_button_icon	code/modules/mob/living/simple_animal/hostile/ooze.dm:289	current_button,force	yes	full	proc
 type	/datum/action/consume/fleshblob	/datum/action/consume	code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:68	live	datum_action_consume_fleshblob	0	0
-type	/datum/action/mirror_talk	/datum/action	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:24	inert	datum_action_mirror_talk	0	0
-proc	/datum/action/mirror_talk	IsAvailable	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:31	feedback	no	-	proc
-proc	/datum/action/mirror_talk	Trigger	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:35	clicker,trigger_flags	no	-	proc
+type	/datum/action/mirror_talk	/datum/action	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:24	live	datum_action_mirror_talk	1	0
+proc	/datum/action/mirror_talk	IsAvailable	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:31	feedback	yes	full	proc
+proc	/datum/action/mirror_talk	Trigger	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:35	clicker,trigger_flags	yes	full	proc
 type	/datum/action/setup_shop	/datum/action	code/modules/mob/living/basic/trader/trader_actions.dm:2	live	datum_action_setup_shop	1	0
 proc	/datum/action/setup_shop	IsAvailable	code/modules/mob/living/basic/trader/trader_actions.dm:19	feedback	yes	full	proc
 proc	/datum/action/setup_shop	New	code/modules/mob/living/basic/trader/trader_actions.dm:29	Target,shop_spot_type,sign_type,sell_sound,opening_lines	yes	full	proc
@@ -8656,8 +8656,8 @@ proc	/datum/hud/living/mulebot	initialize_screen_objects	code/modules/mob/living
 type	/datum/hud/pai	/datum/hud	code/_onclick/hud/pai.dm:3	live	datum_hud_pai	1	0
 proc	/datum/hud/pai	initialize_screen_objects	code/_onclick/hud/pai.dm:5		yes	full	proc
 proc	/datum/hud/pai	update_software_buttons	code/_onclick/hud/pai.dm:29		yes	full	proc root
-type	/datum/hud/revenant	/datum/hud	code/_onclick/hud/revenanthud.dm:2	inert	datum_hud_revenant	0	0
-proc	/datum/hud/revenant	initialize_screen_objects	code/_onclick/hud/revenanthud.dm:4		no	-	proc
+type	/datum/hud/revenant	/datum/hud	code/_onclick/hud/revenanthud.dm:2	live	datum_hud_revenant	1	0
+proc	/datum/hud/revenant	initialize_screen_objects	code/_onclick/hud/revenanthud.dm:4		yes	full	proc
 type	/datum/hud/robot	/datum/hud	code/_onclick/hud/robot.dm:2	live	datum_hud_robot	1	0
 proc	/datum/hud/robot	initialize_screen_objects	code/_onclick/hud/robot.dm:4		yes	full	proc
 type	/datum/hud/soulscythe	/datum/hud	code/_onclick/hud/soulscythe.dm:2	live	datum_hud_soulscythe	1	0
@@ -13274,9 +13274,9 @@ proc	/datum/status_effect/incapacitating/immobilized/wizard_tentacle/suicide	on_
 type	/datum/status_effect/incapacitating/paralyzed	/datum/status_effect/incapacitating	code/datums/status_effects/debuffs/debuffs.dm:101	base	datum_status_effect_incapacitating_paralyzed	1	0
 proc	/datum/status_effect/incapacitating/paralyzed	on_apply	code/datums/status_effects/debuffs/debuffs.dm:104		yes	full	proc
 proc	/datum/status_effect/incapacitating/paralyzed	on_remove	code/datums/status_effects/debuffs/debuffs.dm:110		yes	full	proc
-type	/datum/status_effect/incapacitating/paralyzed/revenant	/datum/status_effect/incapacitating/paralyzed	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:58	inert	datum_status_effect_incapacitating_paralyzed_revenant	0	0
-proc	/datum/status_effect/incapacitating/paralyzed/revenant	on_apply	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:60		no	-	proc
-proc	/datum/status_effect/incapacitating/paralyzed/revenant	on_remove	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:71		no	-	proc
+type	/datum/status_effect/incapacitating/paralyzed/revenant	/datum/status_effect/incapacitating/paralyzed	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:58	live	datum_status_effect_incapacitating_paralyzed_revenant	1	0
+proc	/datum/status_effect/incapacitating/paralyzed/revenant	on_apply	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:60		yes	full	proc
+proc	/datum/status_effect/incapacitating/paralyzed/revenant	on_remove	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:71		yes	full	proc
 type	/datum/status_effect/incapacitating/incapacitated	/datum/status_effect/incapacitating	code/datums/status_effects/debuffs/debuffs.dm:117	base	datum_status_effect_incapacitating_incapacitated	1	0
 proc	/datum/status_effect/incapacitating/incapacitated	on_apply	code/datums/status_effects/debuffs/debuffs.dm:121		yes	full	proc
 proc	/datum/status_effect/incapacitating/incapacitated	on_remove	code/datums/status_effects/debuffs/debuffs.dm:128		yes	full	proc
@@ -14135,14 +14135,14 @@ proc	/datum/status_effect/overwatch	on_participant_died	code/modules/mob/living/
 type	/datum/status_effect/overwatch_immune	/datum/status_effect	code/modules/mob/living/basic/lavaland/watcher/watcher_overwatch.dm:154	live	datum_status_effect_overwatch_immune	1	0
 proc	/datum/status_effect/overwatch_immune	on_apply	code/modules/mob/living/basic/lavaland/watcher/watcher_overwatch.dm:158		yes	full	proc
 proc	/datum/status_effect/overwatch_immune	on_remove	code/modules/mob/living/basic/lavaland/watcher/watcher_overwatch.dm:162		yes	full	proc
-type	/datum/status_effect/revenant	/datum/status_effect	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:3	inert	datum_status_effect_revenant	0	0
-proc	/datum/status_effect/revenant	on_creation	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:7	new_owner,duration	no	-	proc
-type	/datum/status_effect/revenant/revealed	/datum/status_effect/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:13	inert	datum_status_effect_revenant_revealed	0	0
-proc	/datum/status_effect/revenant/revealed	on_apply	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:15		no	-	proc
-proc	/datum/status_effect/revenant/revealed	on_remove	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:27		no	-	proc
-type	/datum/status_effect/revenant/inhibited	/datum/status_effect/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:37	inert	datum_status_effect_revenant_inhibited	0	0
-proc	/datum/status_effect/revenant/inhibited	on_apply	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:39		no	-	proc
-proc	/datum/status_effect/revenant/inhibited	on_remove	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:50		no	-	proc
+type	/datum/status_effect/revenant	/datum/status_effect	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:3	live	datum_status_effect_revenant	1	0
+proc	/datum/status_effect/revenant	on_creation	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:7	new_owner,duration	yes	full	proc
+type	/datum/status_effect/revenant/revealed	/datum/status_effect/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:13	live	datum_status_effect_revenant_revealed	1	0
+proc	/datum/status_effect/revenant/revealed	on_apply	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:15		yes	full	proc
+proc	/datum/status_effect/revenant/revealed	on_remove	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:27		yes	full	proc
+type	/datum/status_effect/revenant/inhibited	/datum/status_effect/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:37	live	datum_status_effect_revenant_inhibited	1	0
+proc	/datum/status_effect/revenant/inhibited	on_apply	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:39		yes	full	proc
+proc	/datum/status_effect/revenant/inhibited	on_remove	code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:50		yes	full	proc
 type	/datum/status_effect/carp_invigoration	/datum/status_effect	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:18	inert	datum_status_effect_carp_invigoration	0	0
 proc	/datum/status_effect/carp_invigoration	on_apply	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:22		no	-	proc
 proc	/datum/status_effect/carp_invigoration	on_remove	code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:29		no	-	proc
@@ -19707,18 +19707,18 @@ proc	/datum/component/reskinable_item	add_tags	code/datums/components/reskinnabl
 proc	/datum/component/reskinable_item	on_click_alt_reskin	code/datums/components/reskinnable_atom.dm:239	source,user	yes	full	proc root
 proc	/datum/component/reskinable_item	reskin_obj	code/datums/components/reskinnable_atom.dm:254	user	yes	full	proc root
 proc	/datum/component/reskinable_item	check_reskin_menu	code/datums/components/reskinnable_atom.dm:281	user	yes	full	proc root
-type	/datum/component/revenant_prison	/datum/component	code/datums/components/revenant_prison.dm:3	inert	datum_component_revenant_prison	0	0
-proc	/datum/component/revenant_prison	Initialize	code/datums/components/revenant_prison.dm:11	revenant,create_on_release	no	-	proc
-proc	/datum/component/revenant_prison	Destroy	code/datums/components/revenant_prison.dm:23		no	-	proc
-proc	/datum/component/revenant_prison	on_parent_break	code/datums/components/revenant_prison.dm:30	source,damage_flags	no	-	proc root
-proc	/datum/component/revenant_prison	on_dispersed	code/datums/components/revenant_prison.dm:36		no	-	proc root
-proc	/datum/component/revenant_prison	on_residue_reform	code/datums/components/revenant_prison.dm:48	source	no	-	proc root
-proc	/datum/component/revenant_prison	release_revenant	code/datums/components/revenant_prison.dm:53	cause	no	-	proc root
-proc	/datum/component/revenant_prison	shift_reflection	code/datums/components/revenant_prison.dm:70	source,reflection	no	-	proc root
-proc	/datum/component/revenant_prison	on_parent_examine	code/datums/components/revenant_prison.dm:74	source,user,examine_list	no	-	proc root
-proc	/datum/component/revenant_prison	RegisterWithParent	code/datums/components/revenant_prison.dm:79		no	-	proc
-proc	/datum/component/revenant_prison	UnregisterFromParent	code/datums/components/revenant_prison.dm:86		no	-	proc
-proc	/datum/component/revenant_prison	PostTransfer	code/datums/components/revenant_prison.dm:93	new_parent	no	-	proc
+type	/datum/component/revenant_prison	/datum/component	code/datums/components/revenant_prison.dm:3	live	datum_component_revenant_prison	1	0
+proc	/datum/component/revenant_prison	Initialize	code/datums/components/revenant_prison.dm:11	revenant,create_on_release	yes	full	proc
+proc	/datum/component/revenant_prison	Destroy	code/datums/components/revenant_prison.dm:23		yes	full	proc
+proc	/datum/component/revenant_prison	on_parent_break	code/datums/components/revenant_prison.dm:30	source,damage_flags	yes	full	proc root
+proc	/datum/component/revenant_prison	on_dispersed	code/datums/components/revenant_prison.dm:36		yes	full	proc root
+proc	/datum/component/revenant_prison	on_residue_reform	code/datums/components/revenant_prison.dm:48	source	yes	full	proc root
+proc	/datum/component/revenant_prison	release_revenant	code/datums/components/revenant_prison.dm:53	cause	yes	full	proc root
+proc	/datum/component/revenant_prison	shift_reflection	code/datums/components/revenant_prison.dm:70	source,reflection	yes	full	proc root
+proc	/datum/component/revenant_prison	on_parent_examine	code/datums/components/revenant_prison.dm:74	source,user,examine_list	yes	full	proc root
+proc	/datum/component/revenant_prison	RegisterWithParent	code/datums/components/revenant_prison.dm:79		yes	full	proc
+proc	/datum/component/revenant_prison	UnregisterFromParent	code/datums/components/revenant_prison.dm:86		yes	full	proc
+proc	/datum/component/revenant_prison	PostTransfer	code/datums/components/revenant_prison.dm:93	new_parent	yes	full	proc
 type	/datum/component/revenge_ability	/datum/component	code/datums/components/revenge_ability.dm:7	live	datum_component_revenge_ability	1	0
 proc	/datum/component/revenge_ability	Initialize	code/datums/components/revenge_ability.dm:21	ability,targeting,min_range,max_range,target_self,activate_with_mind	yes	full	proc
 proc	/datum/component/revenge_ability	RegisterWithParent	code/datums/components/revenge_ability.dm:34		yes	full	proc
@@ -55551,56 +55551,56 @@ proc	/mob/living/basic/regal_rat	allowed_to_attack	code/modules/mob/living/basic
 proc	/mob/living/basic/regal_rat	poison_target	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat.dm:218	target	yes	full	proc root
 proc	/mob/living/basic/regal_rat	cheese_heal	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat.dm:243	target,amount,message	yes	full	proc root
 type	/mob/living/basic/regal_rat/controlled	/mob/living/basic/regal_rat	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat.dm:254	live	mob_living_basic_regal_rat_controlled	0	0
-type	/mob/living/basic/revenant	/mob/living/basic	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:8	inert	mob_living_basic_revenant	0	0
-proc	/mob/living/basic/revenant	Initialize	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:102	mapload	no	-	proc
-proc	/mob/living/basic/revenant	Destroy	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:133		no	-	proc
-proc	/mob/living/basic/revenant	Login	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:137		no	-	proc
-proc	/mob/living/basic/revenant	on_life	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:158	seconds_per_tick	no	-	proc root
-proc	/mob/living/basic/revenant	update_revenant_appearance	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:175		no	-	proc root
-proc	/mob/living/basic/revenant	AltClickOn	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:180	target	no	-	proc
-proc	/mob/living/basic/revenant	get_status_tab_items	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:184		no	-	proc
-proc	/mob/living/basic/revenant	update_health_hud	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:191	healthpercent	no	-	proc
-proc	/mob/living/basic/revenant	say	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:202	message,bubble_type,spans,sanitize,language,ignore_spam,forced,filterproof,message_range,saymode,message_mods	no	-	proc
-proc	/mob/living/basic/revenant	ClickOn	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:232	A,params	no	-	proc
-proc	/mob/living/basic/revenant	ranged_secondary_attack	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:259	target,modifiers	no	-	proc
-proc	/mob/living/basic/revenant	can_adjust_brute_loss	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:269	amount,forced,required_bodytype	no	-	proc
-proc	/mob/living/basic/revenant	can_adjust_fire_loss	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:274	amount,forced,required_bodytype	no	-	proc
-proc	/mob/living/basic/revenant	can_adjust_tox_loss	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:279	amount,forced,required_bodytype	no	-	proc
-proc	/mob/living/basic/revenant	can_adjust_oxy_loss	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:284	amount,forced,required_bodytype	no	-	proc
-proc	/mob/living/basic/revenant	on_damage_loss_changed	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:289	amount,updating_health,forced,damage_type	no	-	proc
-proc	/mob/living/basic/revenant	orbit	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:297	target	no	-	proc
-proc	/mob/living/basic/revenant	update_icon_state	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:301		no	-	proc
-proc	/mob/living/basic/revenant	med_hud_set_health	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:318		no	-	proc
-proc	/mob/living/basic/revenant	med_hud_set_status	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:321		no	-	proc
-proc	/mob/living/basic/revenant	dust	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:324	just_ash,drop_items,give_moodlet,force	no	-	proc
-proc	/mob/living/basic/revenant	gib	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:327		no	-	proc
-proc	/mob/living/basic/revenant	can_perform_action	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:330	target,action_bitflags	no	-	proc
-proc	/mob/living/basic/revenant	ex_act	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:333	severity,target	no	-	proc
-proc	/mob/living/basic/revenant	blob_act	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:336	attacking_blob	no	-	proc
-proc	/mob/living/basic/revenant	singularity_act	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:339		no	-	proc
-proc	/mob/living/basic/revenant	narsie_act	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:342		no	-	proc
-proc	/mob/living/basic/revenant	projectile_hit	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:345	hitting_projectile,def_zone,piercing_hit,blocked	no	-	proc
-proc	/mob/living/basic/revenant	death	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:350		no	-	proc
-proc	/mob/living/basic/revenant	move_to_ectoplasm	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:370		no	-	proc root
-proc	/mob/living/basic/revenant	on_move	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:378	source,entering_loc	no	-	proc root
-proc	/mob/living/basic/revenant	create_login_string	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:392		no	-	proc root
-proc	/mob/living/basic/revenant	generate_random_mob_name	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:404		no	-	proc
-proc	/mob/living/basic/revenant	on_baned	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:412	weapon,user	no	-	proc root
-proc	/mob/living/basic/revenant	incorporeal_move_check	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:421	destination	no	-	proc root
-proc	/mob/living/basic/revenant	update_ability_status	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:442		no	-	proc root
-proc	/mob/living/basic/revenant	cast_check	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:448	essence_cost,deduct_essence,silent	no	-	proc root
-proc	/mob/living/basic/revenant	turf_density_check	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:479	silent	no	-	proc root
-proc	/mob/living/basic/revenant	unlock	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:494	essence_cost	no	-	proc root
-proc	/mob/living/basic/revenant	death_reset	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:501		no	-	proc root
-proc	/mob/living/basic/revenant	change_essence_amount	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:515	essence_to_change_by,silent,source	no	-	proc root
-proc	/mob/living/basic/revenant	mob_negates_gravity	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:537		no	-	proc
-proc	/mob/living/basic/revenant	vv_edit_var	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:540	vname,vval	no	-	proc
-proc	/mob/living/basic/revenant	Moved	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:546	old_loc,movement_dir,forced,old_locs,momentum_change	no	-	proc
-proc	/mob/living/basic/revenant	on_reflect	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:550	source,reflecting_in,reflection	no	-	proc root
-proc	/mob/living/basic/revenant	get_new_user	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:564		no	-	proc root
-proc	/mob/living/basic/revenant	reform	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:578	cause	no	-	proc root
-proc	/mob/living/basic/revenant	attempt_harvest	code/modules/mob/living/basic/space_fauna/revenant/revenant_harvest.dm:5	target	no	-	proc root
-proc	/mob/living/basic/revenant	harvest_soul	code/modules/mob/living/basic/space_fauna/revenant/revenant_harvest.dm:31	target	no	-	proc root
+type	/mob/living/basic/revenant	/mob/living/basic	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:8	live	mob_living_basic_revenant	1	0
+proc	/mob/living/basic/revenant	Initialize	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:102	mapload	yes	full	proc
+proc	/mob/living/basic/revenant	Destroy	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:133		yes	full	proc
+proc	/mob/living/basic/revenant	Login	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:137		yes	full	proc
+proc	/mob/living/basic/revenant	on_life	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:158	seconds_per_tick	yes	full	proc root
+proc	/mob/living/basic/revenant	update_revenant_appearance	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:175		yes	full	proc root
+proc	/mob/living/basic/revenant	AltClickOn	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:180	target	yes	full	proc
+proc	/mob/living/basic/revenant	get_status_tab_items	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:184		yes	full	proc
+proc	/mob/living/basic/revenant	update_health_hud	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:191	healthpercent	yes	full	proc
+proc	/mob/living/basic/revenant	say	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:202	message,bubble_type,spans,sanitize,language,ignore_spam,forced,filterproof,message_range,saymode,message_mods	yes	full	proc
+proc	/mob/living/basic/revenant	ClickOn	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:232	A,params	yes	full	proc
+proc	/mob/living/basic/revenant	ranged_secondary_attack	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:259	target,modifiers	yes	full	proc
+proc	/mob/living/basic/revenant	can_adjust_brute_loss	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:269	amount,forced,required_bodytype	yes	full	proc
+proc	/mob/living/basic/revenant	can_adjust_fire_loss	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:274	amount,forced,required_bodytype	yes	full	proc
+proc	/mob/living/basic/revenant	can_adjust_tox_loss	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:279	amount,forced,required_bodytype	yes	full	proc
+proc	/mob/living/basic/revenant	can_adjust_oxy_loss	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:284	amount,forced,required_bodytype	yes	full	proc
+proc	/mob/living/basic/revenant	on_damage_loss_changed	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:289	amount,updating_health,forced,damage_type	yes	full	proc
+proc	/mob/living/basic/revenant	orbit	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:297	target	yes	full	proc
+proc	/mob/living/basic/revenant	update_icon_state	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:301		yes	full	proc
+proc	/mob/living/basic/revenant	med_hud_set_health	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:318		yes	full	proc
+proc	/mob/living/basic/revenant	med_hud_set_status	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:321		yes	full	proc
+proc	/mob/living/basic/revenant	dust	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:324	just_ash,drop_items,give_moodlet,force	yes	full	proc
+proc	/mob/living/basic/revenant	gib	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:327		yes	full	proc
+proc	/mob/living/basic/revenant	can_perform_action	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:330	target,action_bitflags	yes	full	proc
+proc	/mob/living/basic/revenant	ex_act	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:333	severity,target	yes	full	proc
+proc	/mob/living/basic/revenant	blob_act	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:336	attacking_blob	yes	full	proc
+proc	/mob/living/basic/revenant	singularity_act	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:339		yes	full	proc
+proc	/mob/living/basic/revenant	narsie_act	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:342		yes	full	proc
+proc	/mob/living/basic/revenant	projectile_hit	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:345	hitting_projectile,def_zone,piercing_hit,blocked	yes	full	proc
+proc	/mob/living/basic/revenant	death	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:350		yes	full	proc
+proc	/mob/living/basic/revenant	move_to_ectoplasm	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:370		yes	full	proc root
+proc	/mob/living/basic/revenant	on_move	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:378	source,entering_loc	yes	full	proc root
+proc	/mob/living/basic/revenant	create_login_string	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:392		yes	full	proc root
+proc	/mob/living/basic/revenant	generate_random_mob_name	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:404		yes	full	proc
+proc	/mob/living/basic/revenant	on_baned	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:412	weapon,user	yes	full	proc root
+proc	/mob/living/basic/revenant	incorporeal_move_check	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:421	destination	yes	full	proc root
+proc	/mob/living/basic/revenant	update_ability_status	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:442		yes	full	proc root
+proc	/mob/living/basic/revenant	cast_check	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:448	essence_cost,deduct_essence,silent	yes	full	proc root
+proc	/mob/living/basic/revenant	turf_density_check	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:479	silent	yes	full	proc root
+proc	/mob/living/basic/revenant	unlock	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:494	essence_cost	yes	full	proc root
+proc	/mob/living/basic/revenant	death_reset	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:501		yes	full	proc root
+proc	/mob/living/basic/revenant	change_essence_amount	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:515	essence_to_change_by,silent,source	yes	full	proc root
+proc	/mob/living/basic/revenant	mob_negates_gravity	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:537		yes	full	proc
+proc	/mob/living/basic/revenant	vv_edit_var	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:540	vname,vval	yes	full	proc
+proc	/mob/living/basic/revenant	Moved	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:546	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
+proc	/mob/living/basic/revenant	on_reflect	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:550	source,reflecting_in,reflection	yes	full	proc root
+proc	/mob/living/basic/revenant	get_new_user	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:564		yes	full	proc root
+proc	/mob/living/basic/revenant	reform	code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:578	cause	yes	full	proc root
+proc	/mob/living/basic/revenant	attempt_harvest	code/modules/mob/living/basic/space_fauna/revenant/revenant_harvest.dm:5	target	yes	full	proc root
+proc	/mob/living/basic/revenant	harvest_soul	code/modules/mob/living/basic/space_fauna/revenant/revenant_harvest.dm:31	target	yes	full	proc root
 type	/mob/living/basic/snake	/mob/living/basic	code/modules/mob/living/basic/space_fauna/snake/snake.dm:3	live	mob_living_basic_snake	1	0
 proc	/mob/living/basic/snake	Initialize	code/modules/mob/living/basic/space_fauna/snake/snake.dm:47	mapload,special_reagent	yes	full	proc
 proc	/mob/living/basic/snake	befriend	code/modules/mob/living/basic/space_fauna/snake/snake.dm:69	new_friend	yes	full	proc
@@ -80414,14 +80414,14 @@ proc	/obj/item/ectoplasm	suicide_act	code/modules/antagonists/wizard/equipment/s
 type	/obj/item/ectoplasm/mystic	/obj/item/ectoplasm	code/modules/antagonists/wizard/equipment/soulstone.dm:612	live	obj_item_ectoplasm_mystic	0	0
 type	/obj/item/ectoplasm/angelic	/obj/item/ectoplasm	code/modules/antagonists/wizard/equipment/soulstone.dm:623	live	obj_item_ectoplasm_angelic	0	0
 type	/obj/item/ectoplasm/construct	/obj/item/ectoplasm	code/modules/mob/living/basic/cult/constructs/_construct.dm:143	live	obj_item_ectoplasm_construct	0	0
-type	/obj/item/ectoplasm/revenant	/obj/item/ectoplasm	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:3	inert	obj_item_ectoplasm_revenant	0	0
-proc	/obj/item/ectoplasm/revenant	Initialize	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:11	mapload,revenant	no	-	proc
-proc	/obj/item/ectoplasm/revenant	Destroy	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:18		no	-	proc
-proc	/obj/item/ectoplasm/revenant	attack_self	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:21	user	no	-	proc
-proc	/obj/item/ectoplasm/revenant	throw_impact	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:32	hit_atom,throwingdatum	no	-	proc
-proc	/obj/item/ectoplasm/revenant	examine	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:40	user	no	-	proc
-proc	/obj/item/ectoplasm/revenant	suicide_act	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:47	user	no	-	proc
-proc	/obj/item/ectoplasm/revenant	reform	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:53		no	-	proc root
+type	/obj/item/ectoplasm/revenant	/obj/item/ectoplasm	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:3	live	obj_item_ectoplasm_revenant	1	0
+proc	/obj/item/ectoplasm/revenant	Initialize	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:11	mapload,revenant	yes	full	proc
+proc	/obj/item/ectoplasm/revenant	Destroy	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:18		yes	full	proc
+proc	/obj/item/ectoplasm/revenant	attack_self	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:21	user	yes	full	proc
+proc	/obj/item/ectoplasm/revenant	throw_impact	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:32	hit_atom,throwingdatum	yes	full	proc
+proc	/obj/item/ectoplasm/revenant	examine	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:40	user	yes	full	proc
+proc	/obj/item/ectoplasm/revenant	suicide_act	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:47	user	yes	full	proc
+proc	/obj/item/ectoplasm/revenant	reform	code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:53		yes	full	proc root
 type	/obj/item/teleport_rod	/obj/item	code/modules/antagonists/wizard/equipment/teleport_rod.dm:4	live	obj_item_teleport_rod	1	0
 proc	/obj/item/teleport_rod	Initialize	code/modules/antagonists/wizard/equipment/teleport_rod.dm:25	mapload	yes	full	proc
 proc	/obj/item/teleport_rod	equipped	code/modules/antagonists/wizard/equipment/teleport_rod.dm:36	user,slot,initial	yes	full	proc

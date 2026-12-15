@@ -3381,9 +3381,9 @@ public partial class datum_component_reskinable_item
     }
 }
 
-// tg: code/datums/components/revenant_prison.dm:3
-[DmPath("/datum/component/revenant_prison"), DmGeneratedOnly, DmInert]
-public partial class datum_component_revenant_prison : datum_component
+// tg: code/datums/components/revenant_prison.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/revenant_prison")]
+public partial class datum_component_revenant_prison
 {
     public float create_on_release = 0; // tg: code/datums/components/revenant_prison.dm:3
     public mob_living_basic_revenant revenant; // tg: code/datums/components/revenant_prison.dm:5
