@@ -23,9 +23,11 @@ public partial class obj_item_camera_spooky : obj_item_camera
                 continue;
 
             // time to steal your soul
-            // tg: istype(target, /mob/living/basic/revenant): the revealed and paralyzed statuses of a revenant, with the antagonist
-            if (istype(target, typeof(mob_living_basic_revenant)))
-                Dm.Deferred("code/modules/photography/camera/other.dm:12", "steal_souls: the revenant's revealed and paralyzed statuses (the revenant, antagonists)");
+            if (target is mob_living_basic_revenant peek_a_boo)
+            {
+                await peek_a_boo.apply_status_effect(typeof(datum_status_effect_revenant_revealed), 2 * SECONDS); // no hiding
+                await peek_a_boo.apply_status_effect(typeof(datum_status_effect_incapacitating_paralyzed_revenant), 2 * SECONDS);
+            }
 
             target.visible_message(
                 span_warning(I18n.T("[] violently flinches!", target)),

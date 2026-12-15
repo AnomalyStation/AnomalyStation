@@ -351,6 +351,11 @@ These are images only the patient sees (tg's client images, `override` on an inv
   Meanwhile the client draws tg's sprites in 2D.
 - **Infected AI module** (`AI_modules/hacked.dm:27`, `icons/obj/devices/circuitry_n_data.dmi` `std_mod` with its `damaged` overlay
   once used): the virus board a traitor plugs into an AI core. Meanwhile the client draws tg's sprite in 2D.
+- **The revenant** (A15, `space_fauna/revenant/_revenant.dm`, `icons/mob/simple/mob.dmi`): the hooded violet spirit floating with
+  its tendrils, in its states `revenant_idle` (faint, seen by ghosts only), `revenant_revealed` (glowing, seen by everyone),
+  `revenant_stun` and `revenant_draining` (arms raised over a body, with the `drain_life` beam from `icons/effects/beam.dmi`), and
+  its glimmering residue (`icons/effects/effects.dmi`, `revenantEctoplasm`), a small pile of blue dust with violet mist. Meanwhile
+  the client draws tg's sprites in 2D.
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 

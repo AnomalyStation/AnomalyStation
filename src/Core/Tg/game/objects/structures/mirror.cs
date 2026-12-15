@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // Gaps H1: the whole file (the mirror: its reflection, the radial menu of hair and beard styles, breaking it and the seven incidents
 // of bad luck (the omen), welding it whole, detaching it; the broken mirror; the magic mirrors with the race, sex, name, eyes and hair
-// colour changes; the lesser and heretic mirrors; the badmin and pride mirrors; the wall frames). A round-start mirror's revenant
-// prison waits for the revenant (antagonists, D333; not-translated.md section 190). The var blocks are generated (D111).
+// colour changes; the lesser and heretic mirrors; the badmin and pride mirrors; the wall frames). A round-start cursed mirror holds
+// an empty revenant prison (revenant_prison.cs). The var blocks are generated (D111).
 
 // tg: code/game/objects/structures/mirror.dm:21
 public partial class obj_structure_mirror : obj_structure
@@ -65,7 +65,7 @@ public partial class obj_structure_mirror : obj_structure
         if (Dm.truthy(cursable))
         {
             if (Dm.truthy(mapload) && prob(ROUNDSTART_CURSED_CHANCE))
-                Dm.Deferred("code/game/objects/structures/mirror.dm:68", "AddComponent(/datum/component/revenant_prison, create_on_release = TRUE): the revenant (antagonists, D333)");
+                Waiting.NoSleep(AddComponent(typeof(datum_component_revenant_prison), Dm.named("create_on_release", TRUE)));
             else
                 ADD_TRAIT(this, TRAIT_COZY_REVENANT_HOME, INNATE_TRAIT);
         }

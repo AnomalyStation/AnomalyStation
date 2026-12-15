@@ -27,7 +27,6 @@ Dm.Deferred	34	code/game/atom/_atom.dm:979	C	presentation: the 3D client draws t
 Dm.Deferred	40	code/game/objects/items.dm:1167	C	the 2D hover outline filter (the client has its own highlight)		MouseEntered: the hover outline (apply_outline, a filter; presentation)	src/Core/Tg/game/objects/items.cs:2653	
 Dm.Deferred	42	code/game/objects/structures/containers.dm:17	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the shipping container's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/containers.cs:24	
 Dm.Deferred	43	code/game/objects/structures/billboard.dm:16	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the billboard's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/billboard.cs:24	
-Dm.Deferred	47	code/game/objects/structures/mirror.dm:68	B	4: antag: revenant		AddComponent(/datum/component/revenant_prison, create_on_release = TRUE): the revenant (antagonists, D333)	src/Core/Tg/game/objects/structures/mirror.cs:68	
 Dm.Deferred	48	code/game/objects/structures/flora.dm:318	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the tree's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/flora.cs:364	
 Dm.Deferred	49	code/game/objects/structures/flora.dm:1122	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the siderite growth's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/flora.cs:1027	
 Dm.Deferred	50	code/game/objects/structures/flora.dm:1144	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the volcanic pore's lava (DEVIATION DV12)	src/Core/Tg/game/objects/structures/flora.cs:1055	
@@ -100,7 +99,6 @@ Dm.Deferred	288	code/modules/clothing/clothing.dm:669	C	DV12: emissives are the 
 Dm.Deferred	293	code/modules/clothing/suits/jobs.dm:471	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the atmospherics overalls' lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/jobs.cs:114	
 Dm.Deferred	294	code/modules/clothing/suits/wintercoats.dm:551	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the engineering coat's lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/wintercoats.cs:282	
 Dm.Deferred	295	code/modules/clothing/suits/wintercoats.dm:564	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the engineering hood's lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/wintercoats.cs:300	
-Dm.Deferred	311	code/modules/photography/camera/other.dm:12	B	4: antag: revenant		steal_souls: the revenant's revealed and paralyzed statuses (the revenant, antagonists)	src/Core/Tg/modules/photography/camera/other.cs:28	
 Dm.Deferred	320	code/modules/photography/camera/camera_image_capturing.dm:18	C	DV685: the client renders the photo in 3D		camera_get_icon: the seen atoms' sprites composed on one icon (DV685: the client renders the picture in 3D, PhotoSeam)	src/Core/Tg/modules/photography/camera/camera_image_capturing.cs:21	
 Dm.Deferred	321	code/modules/manufactorio/_manufacturing.dm:76	C	DV12: emissives are the client's lighting (D24)		generate_io_overlays: emissive_appearance of the arrow (DEVIATION DV12)	src/Core/Tg/modules/manufactorio/_manufacturing.cs:129	
 Dm.Deferred	331	code/modules/surgery/organs/internal/eyes/_eyes.dm:130	C	2D field of view: the first-person view is its own FOV (presentation)		refresh: affected_human.add_fov_trait(type, native_fov): the 2D field of view	src/Core/Tg/modules/surgery/organs/internal/eyes/_eyes.cs:205	
@@ -515,7 +513,6 @@ not-translated s93		`code/game/objects/items/tools/engineering/painter/paintable
 not-translated s94		`_manufacturing.dm:76`, `fields/gravity.dm:109`, `mining_weather_monitor.dm:24`,	SITE	_manufacturing.dm:76, gravity.dm:109, mining_weather_monitor.dm:24 sites (emissive DV12)				
 not-translated s96		`code/modules/asset_cache/assets/chemmaster.dm`, `plumbing.dm`	C	DV44: chemmaster and plumbing sprite sheets (no assets sent)				
 not-translated s98		`code/modules/lootpanel/misc.dm:9`	C	BYOND client version notice: the 3D client is no BYOND client				
-not-translated s98		`code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:182`	B	4: antag: revenant (loot panel on its alt click)				
 not-translated s98		`code/modules/mob/dead/observer/observer.dm:926`	C	tg's own gap (observer ClickOn sends alt-click to base_click_alt)				
 not-translated s98		`code/modules/asset_cache/assets/safe.dm`	C	DV44: safe dial asset				
 not-translated s98		`code/game/objects/structures/safe.dm:190`	C	DV150: browse_rsc of the jewel icon				
@@ -532,7 +529,6 @@ not-translated s105		`code/datums/components/bubble_icon_override.dm`, `badges.d
 not-translated s104		`code/__HELPERS/paths/sssp.dm`, `path.dm:50`, `:63`	B	2: admin path debugger (get_swarm_path_to, get_sssp not declared)				B19
 not-translated s104		`code/datums/ai/telegraph_effects.dm:13`	C	DV12: telegraph emissive overlay				
 not-translated s104		`code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:49-71`	C	tg's own code disabled at the snapshot (TEMP DISABLED proximity field)				
-not-translated s107		`code/modules/photography/camera/other.dm:12`	SITE	camera/other.dm:12 site (revenant)				
 not-translated s107		live-partial rows of section "Gaps J3"	B	2: admin: map export (the photo's get_save_vars); the picture's log_to_file (class C) and (de)serialization (group 3's persistence) are live-partial rows 207-209; the key's manual_suicide, the balloon's vv_edit_var and the picture's Copy are live				B18
 not-translated s108		`code/datums/elements/pet_cult.dm`, `code/modules/mob/living/basic/pets/pet_cult	B	4: antag: cult (pet_cult element, cult pets)				
 not-translated s108		`corgi.dm`, `poly.dm`, `runtime.dm`	D	stale: done on main (corgi.cs examine: icon2html of the pinned card); the .sav branches stay section 108's				B7
@@ -547,7 +543,6 @@ not-translated s112		`code/modules/clothing/masks/hailer.dm:64`	C	DV262: ffmpeg 
 not-translated s112		live-partial rows of section "Gaps J4"	B	4: antag: traitor objectives; screentips D264; fantasy grenades and megaphone suicide portable				
 not-translated s113		`spell_types/pointed/_pointed.dm:103` projectile, `elements/effect_trail.dm:46` 	B	4: antagonists' spells (projectile spell base live)				
 not-translated s113		`datums/components/seethrough_mob.dm`	C	DV460: the 2D see-through of a big mob			datums/components/seethrough_mob.dm; (inert)	
-not-translated s113		`obj/item/ectoplasm/revenant`	B	4: antag: revenant ectoplasm				
 not-translated s106		`code/modules/library/bibles.dm:325`	SITE	bibles.dm:325 site (haunted blade)				
 not-translated s106		`code/datums/elements/nullrod_core.dm:14`, `:32`	SITE	nullrod_core.dm:14, :32 sites				
 not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp impressions drawn from bureaucracy.dmi				
@@ -580,7 +575,7 @@ not-translated s139		polling.dm:98	SITE
 not-translated s139		alert.dm:1098	C	tg's own behaviour (bug) kept				
 not-translated s139		leash.dm:182	SITE					
 not-translated s139		ranged_mob_full_auto.dm:118, :160	C	2D click catcher; the first-person client sends the thing under the crosshair				
-not-translated s139		mob_movement.dm:190-252	B	4: antag: revenant (the jaunt kind; tg sets the shadow kind nowhere, and the wizard's jaunt is its own phased mob, live)				
+not-translated s139		mob_movement.dm:190-252	C	never: tg sets INCORPOREAL_MOVE_SHADOW nowhere (the jaunt kind came with the revenant)				
 not-translated s139		leash.dm:189	B	2: debug tooling (debug spawner)				B22
 not-translated spower-leftovers		code/modules/power/singularity/narsie.dm:131, :145, :153	SITE					
 not-translated spower-leftovers		code/modules/antagonists/cult/	B	4: antag: cult				

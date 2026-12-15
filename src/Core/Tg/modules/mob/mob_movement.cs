@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: only the /mob procs the Move chain reaches translated: Process_Spacemove, handle_spacemove_grabbing,
 // get_spacemove_backup (M4b slice 1, the zero-gravity drift), has_gravity, mob_negates_gravity,
 // abstract_move and Moved (wave 4, package C); client/Move (:46-150) whole and Process_Grab (M1 P1, the client layer;
-// its resist_grab call since the 2026-10-13 movement fixes), with Process_Incorpmove (its basic kind since syndicate X2; the shadow and jaunt kinds,
-// M2+); slip of /mob and /mob/living (M4b slice 3: wet floors); the client's body target verbs (:397-503, the target keybindings). The drop_item verb, the other /mob/living procs and
+// its resist_grab call since the 2026-10-13 movement fixes), with Process_Incorpmove (its basic kind since syndicate X2, the jaunt with the revenant; the shadow kind waits for
+// the ninja); slip of /mob and /mob/living (M4b slice 3: wet floors); the client's body target verbs (:397-503, the target keybindings). The drop_item verb, the other /mob/living procs and
 // up/down (z movement by players) come with their mechanics.
 
 // tg: code/modules/mob/mob_movement.dm:46 (interleaved types, rules 1.9)
@@ -230,7 +230,7 @@ public partial class client : datum
      * You'll note this is another mob living level proc living at the client level
      */
     // tg: code/modules/mob/mob_movement.dm:180
-    // (syndicate X2: the basic kind, a ranged holoparasite's scout mode; the shadow walk and the jaunt wait for the ninja and the revenant)
+    // (the basic kind, a ranged holoparasite's scout mode; the jaunt, the revenant's; the shadow walk waits for the ninja)
     public virtual async DmTask<object> Process_Incorpmove(object direct = null)
     {
         turf mobloc = get_turf(mob) as turf;
@@ -245,14 +245,57 @@ public partial class client : datum
                 await L.forceMove(T);
             await L.setDir(direct);
         }
-        else if (Dm.eq(sw__1, INCORPOREAL_MOVE_SHADOW) || Dm.eq(sw__1, INCORPOREAL_MOVE_JAUNT))
+        else if (Dm.eq(sw__1, INCORPOREAL_MOVE_SHADOW))
         {
-            // the shadow walk's trail (:190-231) and the jaunt's salt, NOJAUNT and blessed tiles (:232-252): the ninja's and the
-            // revenant's movement, not ported (mobloc is read there)
-            Dm.NotTranslated("code/modules/mob/mob_movement.dm:190", "Process_Incorpmove: the shadow walk and the jaunt (the ninja, the revenant)");
+            // the shadow walk's trail (:190-231): the ninja's movement, not ported (mobloc is read there)
+            Dm.NotTranslated("code/modules/mob/mob_movement.dm:190", "Process_Incorpmove: the shadow walk (the ninja)");
             return null;
         }
+        else if (Dm.eq(sw__1, INCORPOREAL_MOVE_JAUNT)) //Incorporeal move, but blocked by holy-watered tiles and salt piles.
+        {
+            // tg: :232
+            turf stepTurf = get_step(L, Dm.num(direct)) as turf;
+            if (stepTurf != null)
+            {
+                if (!await jaunt_step(L, stepTurf))
+                    return null;
+            }
+            await L.setDir(direct);
+        }
         return TRUE;
+    }
+
+    /// The jaunt's step onto stepTurf (mob_movement.dm:234-251): a salt pile bars it (and reveals and roots a revenant), as do a
+    /// NOJAUNT turf and a blessed one; otherwise the mob is moved there. True when it moved. The capsule of a jaunting mob crosses
+    /// tiles through it too (LocomotionSeam's incorporeal crossing).
+    // tg: code/modules/mob/mob_movement.dm:234
+    internal static async DmTask<bool> jaunt_step(mob_living L, turf stepTurf)
+    {
+        obj_effect_decal_cleanable_food_salt salt = Dm.locate_type(typeof(obj_effect_decal_cleanable_food_salt), stepTurf) as obj_effect_decal_cleanable_food_salt;
+        if (salt != null)
+        {
+            to_chat(L, span_warning(I18n.T("[] bars your passage!", salt)));
+            if (isrevenant(L))
+            {
+                mob_living_basic_revenant ghostie = (mob_living_basic_revenant)L;
+                await ghostie.apply_status_effect(typeof(datum_status_effect_revenant_revealed), 2 * SECONDS);
+                await ghostie.apply_status_effect(typeof(datum_status_effect_incapacitating_paralyzed_revenant), 2 * SECONDS);
+            }
+            return false;
+        }
+        if (Dm.truthy(Dm.bitand(stepTurf.turf_flags, NOJAUNT)))
+        {
+            to_chat(L, span_warning(I18n.T("Some strange aura is blocking the way.")));
+            return false;
+        }
+        if (HAS_TRAIT(stepTurf, TRAIT_TURF_BLESSED))
+        {
+            to_chat(L, span_warning(I18n.T("Holy energies block your path!")));
+            return false;
+        }
+
+        await L.forceMove(stepTurf);
+        return true;
     }
 }
 

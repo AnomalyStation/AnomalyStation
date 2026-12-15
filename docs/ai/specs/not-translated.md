@@ -1411,7 +1411,6 @@ at M8 slice C; it needed only its window. The safe's and loot panel's examines a
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/lootpanel/misc.dm:9` | the notice to a BYOND client older than 515.1635 (`byond_build`) is not translated: the 3D client is no BYOND client and always draws the icons itself | none | none | `modules/lootpanel/misc.cs` |
-| `code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:182` | the revenant's `client.loot_panel.open(...)` stays with its host (the revenant is not ported; the AI's came with silicons SI4) | a revenant's alt click | the revenant | (not ported) |
 | `code/modules/mob/dead/observer/observer.dm:926` | the ghost's `AltClickOn` opens the panel and is translated, but tg's own observer `ClickOn` (`_onclick/observer.dm:37`) sends an alt-click to `base_click_alt`, which a ghost does not override, so nothing in tg's click code reaches it: a ghost's alt-click does not open the panel, as in tg | a ghost's alt-click | none (tg's own gap) | `modules/mob/dead/observer/observer.cs` |
 | `code/modules/asset_cache/assets/safe.dm` | the safe's dial picture (`/datum/asset/simple/safe`): the server sends no assets (DV44); the Safe window draws `icons/ui/safe/safe_dial.png`, which the icon tool copies to the converted tree (`tools/Anomaly.Tools.Icons`) | the Safe window | (DV44) | `game/objects/structures/safe.cs` |
 | `code/game/objects/structures/safe.dm:190` | `ui_data` sends tg's `user << browse_rsc(icon(jewel.icon, jewel.icon_state), "[jewel.icon_state].png")` as the item's icon file (`icon`) beside tg's `sprite`: the window draws the item from its own copy of the .dmi file (DV150's way) | the Safe window of an open safe | (DV150) | `game/objects/structures/safe.cs` |
@@ -1537,7 +1536,6 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 |---|---|---|---|---|
 | `code/game/objects/items/crayons.dm:867`, `:925`, `:1022` | the sprayed face's overlay (`face_decal`), restyling a robotic limb (a radial menu) | a spray can on a face or a robotic limb | M10+; the limb with J5 and P1 | `game/objects/items/crayons.cs` |
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:243` | the torn outline of a broken bottle (an icon `Blend` and `SwapColor`, both in the shim since syndicate G4c): the broken bottle draws the whole bottle | a smashed bottle | M10+ (icon operations) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
-| `code/modules/photography/camera/other.dm:12` | the camera obscura's revenant statuses | a revenant on a photo | M10+ (antagonists) | `modules/photography/camera/other.cs` |
 | live-partial rows of section "Gaps J3" | the photo's `get_save_vars` (map export) (the key's `manual_suicide`, the balloon's `vv_edit_var`, the picture's `Copy`, its log and (de)serialization (section 317) and the screentips are translated) | admin tooling | M10+ | (generated stubs) |
 
 ## 108. Meta's pets (C2, D298)
@@ -1603,7 +1601,6 @@ Package J4 makes live the detective's work (`modules/detectivework/` whole, the 
 |---|---|---|---|---|
 | `spell_types/pointed/_pointed.dm:103` projectile, `elements/effect_trail.dm:46` cosmic field (the conjure's `limit_summons` is live since gaps LV3, the ice demon's afterimages and the leaper's toads), the 190 spells with their own procs | the projectile spells and the rest: the base is live, each spell comes with its wizard, heretic, cultist or other host (var-only spells went live with the base; nothing live grants them) | their antagonists | with them | `modules/spells/` |
 | `datums/components/seethrough_mob.dm` | the fugu's and a glanded mob's see-through toggle: an image for the mob's own client over a big sprite; AddComponent does nothing while inert | a player fugu | M10+ | inert |
-| `obj/item/ectoplasm/revenant` | the revenant's ectoplasm (the atmos resin and the foam fluid are live since gaps F1) | a revenant | M10+ | the mob files |
 
 ## 106. Every job's starting kit (J2, D298)
 
@@ -1831,7 +1828,7 @@ and `ghost_direct_control`'s `request_ghost_control` (section 109). `healing_tou
 | `alert.dm:1098` | tg's `update_stacks_overlay` never adds the stacks overlay ("2x"): kept | identical polls at once | tg's bug | `alert.cs` |
 | `leash.dm:182` | the blackbox tally of a forced leash teleport (`SSblackbox.record_feedback`; `Dm.Deferred`) | a forced leash teleport | statistics (M10+) | `leash.cs` |
 | `ranged_mob_full_auto.dm:118`, `:160` | the click catcher's turf under a press or a drag (`parse_caught_click_modifiers`, `Dm.NotTranslated` as the guns' full auto: the first-person client sends the world thing under the crosshair) | never from the 3D client | the 2D client's click catcher | `ranged_mob_full_auto.cs` |
-| `mob_movement.dm:190-252` | the shadow walk and the jaunt of `Process_Incorpmove` (`Dm.NotTranslated`); the basic kind (the ranged guardian's scout mode) moves | a ninja, a revenant | no package | `mob_movement.cs` |
+| `mob_movement.dm:190-231` | the shadow walk of `Process_Incorpmove` (`Dm.NotTranslated`; tg sets `INCORPOREAL_MOVE_SHADOW` nowhere); the basic kind (the ranged guardian's scout mode) and the jaunt (the revenant's) move | nothing in tg | never | `mob_movement.cs` |
 | `leash.dm:189` | the debug leash spawner (inert) | an admin's spawn | debug tooling | (inert) |
 
 ## The admins' station power (the owner, 2026-11-05)
@@ -2953,7 +2950,6 @@ coupon, `coupon.dm:84`), the washing effect (`status_effects/neutral.dm:661-770`
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `mirror.dm:68` | a round-start mirror's revenant prison (`/datum/component/revenant_prison`, 0.2% of the mapped mirrors; `Dm.Deferred`; the others get tg's cozy revenant home trait) | a mapped mirror | the revenant (antagonists, D333) | `game/objects/structures/mirror.cs` |
 | `modules_ninja.dm:608` | the recycler's `ninjadrain_act` (a `live-partial.txt` stub) | a space ninja's gloves on a recycler | the ninja (antagonists, D333) | (generated stub) |
 
 ## 191. The kitchen machines (gaps H2, D333)

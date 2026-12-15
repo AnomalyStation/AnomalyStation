@@ -157,6 +157,8 @@ public static class TgStrings
         "strings/gizmo_words.txt",
         // the title screen turf's splashes (turfs/closed/indestructible.dm:97, through strings(): SPLASH_FILE)
         "strings/splashes.json",
+        // the revenant's name parts (space_fauna/revenant/_revenant.dm:404, REVENANT_NAME_FILE through strings())
+        "strings/revenant_names.json",
         // the admin Lua editor's library (SSlua's scripts require these; DreamLuauHost.ModuleSource reads them from the world's files)
         "lua/SS13.lua", "lua/SS13_base.lua", "lua/handler_group.lua", "lua/state.lua", "lua/timer.lua"
     ).AddRange(GeneticsFiles).AddRange(CardFiles).AddRange(AdventureFiles);

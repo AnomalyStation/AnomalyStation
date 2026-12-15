@@ -337,9 +337,7 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/is_helpers.dm:206
     public static bool isrevenant(object A)
     {
-        // GAP(lead): /mob/living/basic/revenant (modules/mob/living/basic/space_fauna/revenant/_revenant.dm) is not
-        // declared, so no value is one (revenants, a later milestone).
-        return false;
+        return A is mob_living_basic_revenant;
     }
 
     // tg: code/__DEFINES/is_helpers.dm:253  (overrides BYOND's isobj, which is true for children of /atom/movable that aren't objs)
