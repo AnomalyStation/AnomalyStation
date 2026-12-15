@@ -633,7 +633,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 
-### Group 4: everything else, the antagonists last (204 items)
+### Group 4: everything else, the antagonists last (204 items; planned in `antagonists.md`)
 
 | System | Items | Examples |
 |---|---|---|

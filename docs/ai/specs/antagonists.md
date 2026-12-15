@@ -1,0 +1,307 @@
+# The antagonists: group 4's plan (computer A)
+
+D358's group 4 is everything else with the antagonists last; D433 puts the antagonists third, after the round's leftovers and
+the departments (computer B's B28-B38, `round-departments.md`). Group 4 has 204 items in `leftovers-inventory.tsv` (class B,
+owner column `4:`), nearly all of them callers of an antagonist not ported yet. Since 2026-12-11 the antagonists are computer
+A's (`b-handoff.md`). This file is the plan: one antagonist a package, a big one in parts of about a helper-day each. Each
+package adds its result paragraph to section 9 when it lands.
+
+## 1. Where it starts (survey of 2026-12-15, `campaign` at ca19bb9a)
+
+Checked against `types-index.tsv` (live and inert types), `src/Core/Tg/modules/antagonists/`, PORT-CHECKLIST section 3 and
+13, the inventory and the Dynamic rulesets (`dynamic_ruleset_*.dm`; an inert ruleset weighs 0, DV346).
+
+**Done** (datum, powers, window, ruleset live): traitor, changeling, blood brothers, malf AI, revolution, nuclear and clown
+operatives, nations, obsessed, xenomorphs, the morph (A10), the wizard (on main; its 5 leftovers are below), the minor datums
+(sentient creature, syndicate monkey, venus human trap, pyroclastic slime, survivalist, valentines, magic servant, recovered
+crew, the glitch, ash walkers, ERT). PORT-CHECKLIST's wizard row is unticked three times over though its windows are drawn.
+
+**Partly ported** (a few pieces live, the antagonist itself inert):
+
+| Antagonist | tg lines (antag dir + mobs) | Ours | Inert types | Enters the round (tg weight, min pop) |
+|---|---|---|---|---|
+| Heretic | 20,611 + 1,200 | 315 (influences, sacrifice buff) | ~390 | roundstart (3, 30) |
+| Blood cult | 5,501 + 773 | 348 (pylon, structures, armour) | ~160 | roundstart (0/1/3/3, 30, high impact) |
+| Abductors | 3,193 | 96 (pad, ice abductor) | ~120 | midround ghosts (5, 20) |
+| Pirates | 1,485 | 345 (shuttle equipment, part) | 61 | midround (3, 15), heavy (3, 25) |
+| Revenant | 361 + 1,405 | 286 (blight, haunted items) | 23 | midround ghosts (5, 10) |
+| Nightmare | 354 | 360 (organs, equipment, species) | 4 | midround ghosts (5, 15) |
+| Slaughter and laughter demons | in wizard/ | mobs and blood crawl live | 4 | midround ghosts (weight 0), the wizard's bottle |
+| Fugitives and hunters | 1,021 | 76 (hunter gear, part) | 43 | midround ghosts (3, 20), hunters as ghost roles |
+| Giant spiders | 57 + 1,857 | 76 spider types live | 57 | midround (0/0/1/2, 30), egg ghost roles |
+| Blob | 2,747 | blob.md B1-B3 | 26 | live; blob.md's B4-B7 not done |
+
+**Not ported at all**: space ninja (393 + `modules_ninja.dm` 1,020, inert 19; midround ghosts 0/0/1/2, 30), spies (1,410,
+inert 28; roundstart 0/1/3/3, 10), space dragon (661 + 447, inert 14; midround ghosts 0/3/5/5, 30), voidwalker and sunwalker
+(1,121 + 105, inert 27; midround ghosts 5, 40; the sunwalker admin-only), blood worms (2,703, inert 50; roundstart 1, 10 and
+midround ghosts 2, 20), paradox clone (85, inert 3; midround ghosts 5, 10), the Starfury battlecruiser (64 + 4 shuttle maps,
+inert 8; summoned by the nukies' card at the communications console), highlander (104, inert 5; admin Secrets).
+
+**Maps**: `ninja_den`, `nukie_base` and `wizard_den` are converted; not converted: `abductor_ships.dmm`,
+`heretic_sacrifice.dmm`, `voidwalker_void.dmm` (lazy templates), the 9 pirate shuttles, the 5 hunter shuttles, the 4 Starfury
+maps.
+
+**Windows not drawn** (PORT-CHECKLIST 13): AbductorConsole, GlandDispenser, ProbingConsole, AntagInfoBloodWorm,
+AntagInfoDemon, AntagInfoHeretic, AntagInfoNightmare, AntagInfoNinja, AntagInfoSpy, SpyUplink, AntagInfoVoidwalker,
+AntagInfoSunwalker, CargoHoldTerminal (the stale Spellbook, AntagInfoWizard and ApprenticeContract rows are ticked by A14).
+
+**Assets**: tg's sounds are all converted (`tools/Anomaly.Tools.Sounds`: `sound/music/antag/` greetings, `effects/magic/`,
+the cult's and heretic's stingers) and every `.dmi` is in `godot/assets/tg`; a package plays and draws tg's own paths. Models:
+`required-models.md` has the soulstones, shades, the cult altar and the rune circles; every other antagonist creature,
+structure and big item gets its row from its package (the client draws tg's sprite meanwhile).
+
+## 2. Rules
+
+- As group 3's (`character-round.md` section 2): tg first (D86), the mechanic with its visuals, sounds and windows (D142), no
+  silent narrowing (D29), core tests with the package's seeds, a Meta gameplay test on a real server where a player meets it,
+  a scripted real-client run for the shots (`--dev-after`, `--screenshot-after`; never clicking through the client), the
+  registers (not-translated.md, live-partial.txt, the inventory rows matched by their whole site text, PORT-CHECKLIST rows
+  and section 13 windows), a CHANGELOG line, one squashed commit through the train and the gate. `helper-rules.md` binds.
+- **The ruleset goes live with its antagonist**: each package makes its Dynamic ruleset live with tg's weight and min pop
+  (DV346 stops covering it) and adds a gameplay test that forces it from the Dynamic panel (as B28's Nations test).
+- **Inside a big antagonist**: a part that lands before the rest keeps the unported pieces out of the player's choices under a
+  temporary DV the last part retires (as blob B1 did with the strains); the ruleset goes live only with the part that makes the
+  antagonist playable end to end.
+- **Shared files in the group**: `dynamic_ruleset_roundstart.cs`, `_midround.cs`, `TguiWindows.cs`, the uplink lists, the
+  preferences' antagonist list. Two helpers at once (the limit) take packages that share none of an antagonist's own files;
+  the ruleset files merge by hand in the train.
+- **Computer B's department shifts** (B35-B38, D445) edit department files while they run. A package whose sites sit in
+  them (section 5) adds procs only, pulls `campaign` before it starts, and where section 5 says so waits for the shift.
+
+## 3. Packages (in order)
+
+D433: player content first; the antagonists a normal round meets before the rare and admin-only ones; dependencies first.
+
+| Id | Antagonist | Parts | Items | Size | Status |
+|---|---|---|---|---|---|
+| A13 | The traitor's leftovers: steal targets, clown car, detomatix; the group's row sweep | 1 | 18 | 1 d | planned |
+| A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 1 | 10 | 1.5 d | planned |
+| A15 | Revenant | 1 | 6 | 1.5 d | planned |
+| A16 | Spies | 1 | 3 | 1.5 d | planned |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | planned |
+| A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
+| A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
+| A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
+| A21 | Space dragon and the carp rifts | 1 | 3 | 1.5 d | planned |
+| A22 | Giant spiders | 1 | 9 | 1.5 d | planned |
+| A23 | Pirates | 2 (a-b) | 6 | 2.5 d | planned |
+| A24 | Space ninja | 2 (a-b) | 41 | 2.5 d | planned; b after B35-B38 |
+| A25 | Voidwalker and sunwalker | 1 | 2 | 1.5 d | planned |
+| A26 | Fugitives and their hunters | 1 | 5 | 2 d | planned |
+| A27 | Blood worms | 2 (a-b) | 4 | 2.5 d | planned |
+| A28 | The Starfury battlecruiser, highlander; the group's last sweep | 1 | 10 | 1.5 d | planned |
+
+204 items, about 45 helper-days. The item counts are the inventory rows each package closes; a shared row (an umbrella over
+several antagonists) is counted at the package that closes its last piece.
+
+**A13. The traitor's leftovers.** The traitor is in nearly every round; its uplink and objectives still have holes. The steal
+targets' `add_stealing_item_objective` callers (`objective_items.dm:143`, `:267`, `:374`, `:386`, `:437`, `:703`, `:805`,
+`:823`, `:840`, `:922`, the baton's) and the HoP's objective with the spare ID safe's part; the clown car (`vehicles/cars/`,
+480 lines: the base car, the speedwagon, the clown car's kidnapping and its uplink entry, `job.dm:88`) and the syndicate MMI
+entry (`:280`); the detomatix disks and the rigged PDA message (`pda.dm:92`, `messenger_program.dm:294-767`); the chameleon
+stamp; the syndicate monkey agent's gun case (`antag_spawner.dm:414-452`); the weakpoints' placement (`minor_mapping.dm:108`);
+the revolution's deconversion by a head blow (`item_attack.dm:452`); live-partial's "Gaps J4" rows. Sweep: the two CTF rows go
+to group 2 (interface.md's B24), each umbrella row gets the package of section 3 in its note. Visuals: the clown car (model
+row), the rigged PDA's explosion. Shots: the clown car driven with a passenger inside; the uplink's clown car entry. Files:
+items of Security, Command and Medical, the PDA messenger, `vehicles/cars/` (overlap: section 5).
+
+**A14. Nightmare, paradox clone, the demons, the wizard's last rows.** Two frequent low-pop midrounds and the weight-0 demons.
+The nightmare's datum, outfit, objective, ruleset, its terrify on fears (`_sources.dm:43-209`), moods and AntagInfoNightmare;
+the paradox clone's datum, objective (`paradox_clone_replace`), ruleset; the slaughter and laughter demons' datums, ruleset
+(weight 0, a host executes it, as D380), the demon heart, AntagInfoDemon, the blood crawl drink sites
+(`alcohol_reagents.dm:1091`, `:1096`) and `can_bloodcrawl_in` of food; the wizard's team report, the minion's objectives, the
+teleport flux, the roman outfit, the academy wizard and the imp (section 311, D380). Ticks the wizard and demon rows. Shots:
+the nightmare in the dark with its light eater; the clone beside its original; the demon leaving a blood pool.
+
+**A15. Revenant.** `basic/space_fauna/revenant/` whole (the mob, its 8 spells, `/datum/hud/revenant`, the statuses, the
+essence and the reveal, the loot panel on alt click, its ectoplasm and the reform), the datum, objectives and ruleset; the
+mirror's prison (`mirror.dm:68`), the camera's `steal_souls` statuses, the revenant jaunt movement (`mob_movement.dm:190-252`).
+Visuals: invisible to the living and seen by ghosts (INVISIBILITY_REVENANT on the observer layer), the revealed glow, defile's
+and blight's effects; model row for the revenant. Shots: a ghost's view of it, revealed among the crew, a defiled floor.
+
+**A16. Spies.** `antagonists/spy/` whole: the datum, the bounty handler and its bounty kinds, the spy uplink component and
+its backup action, the rewards from the uplink's spy-only items (`uplink_items.dm:188-218`, `spy_bounty.dm:228`, the
+dual-tube shotguns `shotgun.dm:121-190`, shared with A26), AntagInfoSpy and SpyUplink, the roundstart ruleset. Shots: the
+SpyUplink window, a bounty item claimed at the uplink.
+
+**A17. Heretic** (the roundstart antagonist of a busy round, the largest port of the group; 6 parts: a and b 1.5 d, c-f about 2 d each).
+- **a. The core** (1.5 d): `heretic_antag.dm`, `heretic_knowledge.dm`, the starting lore, the transmutation rune, the living
+  heart, the influences' rest, the codex cicatrix, the mansus grasp, the moods, holy water's drain, AntagInfoHeretic with its
+  knowledge tree (the paths not ported yet left out of it, a temporary DV), the fake ascension text of the hallucination.
+- **b. Sacrifice and side knowledge** (1.5 d): `sacrifice_knowledge/` with the shadow realm (`heretic_sacrifice.dmm`
+  converted), `side_knowledge/`, the curses, the armour knowledge, `structures/`, the corrupted organs (bioscrambler, the
+  corrupt heart's cell line), the forced combat status, the dreams drink. The ruleset goes live here with 2 paths of c.
+- **c-f. The paths**, two a part, each with its lore, spells (`magic/`), items, status effects, summons and ascension:
+  c ash and void (the void cloak's pockets, the curio belt); d rust and flesh (`elements/rust.dm`, the 8 `rust_turf` sites,
+  the rust sower, the spare ID safe, the raw prophet, armsy, the flesh stalker); e blade and cosmic (the cosmic fields'
+  duds: grenade, transfer valve, syndicate bomb; the star gazer; the heretic beams `beam.dm:470-598`); f lock and moon (the
+  final lock's point of interest, the lunatics, the ringleader). The summons and constructs on the Academy and heretic maps,
+  `hand_of_midas` (with A23) and the fishing rifts close with their path. f retires a's DV.
+- Visuals: the influences, the rune's drawing, rust on walls and floors (tg's `rust_overlay.dmi` on the 3D faces), the
+  heretic's aura, the ascension; models for the summons (armsy, raw prophet, star gazer, fire shark, maid in the mirror).
+  Shots per part: the knowledge tree; a sacrifice in the shadow realm; each path's signature spell and its ascension.
+
+**A18. Blood cult** (3 parts).
+- **a. The team and its magic** (2 d): the datum and team, the offer rune's conversion, every rune (`runes.dm`), blood magic
+  and its spells, cult comms and the master's actions, the eyes and the halo, the objectives, the cultist checks
+  (holyboom, holy water, the null rod's rune removal, the bible), the roundstart ruleset.
+- **b. Items, structures, constructs** (1.5 d): `cult_items.dm` (the dagger, tome, blades, halberd, shields, the veil walker,
+  the shuttle curse), the forge, altar and archives, runed metal and its recipes, the cult's doors, walls, windows and floors
+  (`narsie_act` sites, the reinforced floor's glow and cover), soulstone corruption, the artificer, wraith and harvester
+  lines, the construct shell, the cult barrier, the eldritch gateway, cult pets.
+- **c. The summoning** (1.5 d): the blood target and its pointer (D430 (7)), Nar'Sie's 3x3 rune, Nar'Sie's arrival, the
+  harvester shell (`narsie.dm:153`), the cinematic, Shuttle 667's unlock, the portal storm's constructs, the haunted blade,
+  the library's cursed tome (`lib_machines.dm:584`). Visuals: Nar'Sie is a huge sprite: Q3. Shots: a conversion at the offer
+  rune, a construct, Nar'Sie on the station.
+
+**A19. Abductors** (2 parts). a: the team (agent and scientist), the ship (`abductor_ships.dmm` converted), the consoles
+(AbductorConsole, the camera eye on D441's far camera, the pad, ProbingConsole's experiment machine), the vest's disguise and
+stealth, the baton, the gear, the ruleset. b: the 16 glands with GlandDispenser, the abductees and their objectives, the
+surgeries, the recall implant, the beam (`beams.dm:430`), the abductor walls, floors and doors (the dimensional anomaly's
+theme), the posters and the heretic mission's gland; closes the last inert organs (with A14's heart and A17's organs) and the
+trauma calls row. Shots: the ship's console room, a probe, a gland's effect.
+
+**A20. The blob's finish** (blob.md B4-B7; the blob is live but has no minions). a: PASSBLOB for player capsules (B4, a
+protocol change: the owner releases) and the factory's spores; b: zombification, blobbernauts from the ghost poll, the
+`blob_minion` component and its telepathy (B5); c: the other 9 strains and their reagents (B6, retiring B1's temporary DV);
+d: Blob Infection (from the living), the Pop action, the independent spore, the brain's `blob_act` (B7), the victory's area
+recolour (blob.md Q8). Shots: a blobbernaut, a zombie, one shot per new strain.
+
+**A21. Space dragon.** The mob (fire breath, wing gust, the tail sweep), the carp rifts and their charge, the carp's
+invigoration, the datums (`space_dragon`, `space_carp`), objectives, ruleset; the DNA probe's dragon (`dna_probe.dm:189`),
+the meteor deflection's recheck, the dragonator spear. Visuals: the 96x96 dragon (model row; Q3), the rift's colours by
+charge. Shots: the dragon breathing fire, a charged rift spawning carp.
+
+**A22. Giant spiders.** The 8 inert giant kinds, spiderlings and young spiders (24), the 12 abilities, the webs (very sticky,
+passage, cocoon, spikes, effigy), the egg clusters' ghost roles (and the changeling's flesh spider eggs), the spider datum,
+the midround ruleset; the spider serum, the gold core and stabilized extract rows, the tray's hunter spiderlings, the shape
+change. Shots: a web-covered corridor, a cocooned body, the egg cluster.
+
+**A23. Pirates** (2 parts). a: the 9 gangs with their outfits and the threat and ransom through the communications console,
+the rulesets (normal and heavy), the shuttles converted (9 maps), the ghost spawners. b: the rest of the shuttle equipment
+(the shuttle scrambler, the loot locator, the pad's points, CargoHoldTerminal, the exports), the cannons, cannonballs and
+the ballista (`cannonball.dm:90-170`; Ice Box's mounted guns come with them), `hand_of_midas`, the silverscales' deathmatch
+loadouts. Shots: the pirate shuttle docked, the cargo hold terminal, a cannon fired.
+
+**A24. Space ninja** (2 parts). a: the datum, outfit and the ninja MODsuit (`mod_types.dm`, lifting its TEMPORARY SEAM),
+`modules_ninja.dm` whole (stealth, hacker gloves, net, star dispenser, weapon recall, adrenaline, EMP pulse, camera vision,
+DNA lock), the energy katana and its dash, the throwing stars, the ninja c4, AntagInfoNinja, the ruleset (the den is
+converted). b: the 41 `ninjadrain_act` and `ninjadrain_charge` sites (doors, APC, SMES, cables, cells, mechs, cyborgs, bots,
+R&D servers, the security records' hack, the communications console, vending, recycler, tram and elevator controls, energy
+guns). b waits for B35-B38 (section 5). Shots: the stealthed ninja (alpha), the katana's dash, an APC drained.
+
+**A25. Voidwalker and sunwalker.** The mob and its HUD, the window phasing, the space camouflage, the kidnap into
+`voidwalker_void.dmm` (converted) and the voided traumas, the void eater, the energy void cuffs, AntagInfoVoidwalker, the
+ruleset (min pop 40); the sunwalker (admin) with AntagInfoSunwalker. Closes the lazy templates row. Shots: the voidwalker
+through a window, the void.
+
+**A26. Fugitives and their hunters.** The fugitive kinds (prisoner, Waldo, synth, the invisible man...), the hunters
+(space cops, Russians, bounty hunters, psykers, MI13) with their 5 shuttles converted, the capture machine and the locator,
+the hunters' gear and traps (`traps.dm:99-181`), the psyker's reactive armour, the ruleset and the hunters' later arrival.
+Closes the receivers row with A13 and A19. Shots: the hunter shuttle docking, a capture.
+
+**A27. Blood worms** (2 parts). a: the worm mobs (hatchling, juvenile, adult, polymorph), their 30 actions, the cocoons, the
+datum and team, AntagInfoBloodWorm. b: the host handling and its blood level display, the changeling's expel worm, the
+rulesets (roundstart and midround), the moods row (pirates, survivalists, abductors with it). Shots: a worm entering a host,
+the host's HUD.
+
+**A28. The battlecruiser, highlander and the last sweep.** The Starfury (4 maps converted), its team, ghost spawners and
+the emag card at the communications console (`communications.dm:122-135`); highlander (the controller, the claymores, the
+admin Secrets entry); the umbrella rows: the rulesets row, the outfit sanity test, the antagonists' memory callers, the
+spells row, the crafting results and the points of interest rows; PORT-CHECKLIST section 3's minor row and the ERT row
+rechecked. Shots: the Starfury, a highlander duel.
+
+## 4. Files and areas each package touches
+
+| Package | Own areas (new files) | Shared areas |
+|---|---|---|
+| A13 | `vehicles/cars/`, `objective_items` | PDA messenger; items of Sec, Cmd, Med, Eng (steal targets); uplink |
+| A14 | `antagonists/nightmare/`, `paradox_clone/`, `wizard/` | drinks (`alcohol_reagents`), fears `_sources` |
+| A15 | `basic/space_fauna/revenant/`, `antagonists/revenant/` | mirror, camera, `mob_movement` |
+| A16 | `antagonists/spy/` | uplink items, shotguns |
+| A17 | `antagonists/heretic/**`, `basic/heretic/` | holy water, drinks, rust on turfs, grenades, TTV, syndie bomb, organs, spare ID safe |
+| A18 | `antagonists/cult/**`, `basic/cult/` | null rod, bible, holy water, library, turfs' and doors' `narsie_act`, soulstone |
+| A19 | `antagonists/abductor/**` | surgery, organs, dimensional anomaly themes |
+| A20 | `antagonists/blob/**` | protocol (MapGrid, Delta), cytology, brain |
+| A21 | `basic/space_fauna/space_dragon/`, `antagonists/space_dragon/` | DNA probe |
+| A22 | `basic/space_fauna/spider/**`, `antagonists/spiders/` | hydroponics products, xenobiology extracts, cytology |
+| A23 | `antagonists/pirate/`, `structures/cannons/` | communications console, cargo exports |
+| A24 | `antagonists/space_ninja/`, `modules_ninja.dm` | b: ~25 machine and mob types across every department |
+| A25 | `antagonists/voidwalker/`, `basic/voidwalker` | windows |
+| A26 | `antagonists/fugitive/**` | shotguns, reactive armour |
+| A27 | `antagonists/blood_worm/**` | changeling powers |
+| A28 | `antagonists/battlecruiser/`, `highlander/` | communications console, emags, admin Secrets |
+
+## 5. Overlap with computer B's department shifts (B35-B38)
+
+B35-B38 play every job's work loop on MetaStation and fix what breaks inside the department files. Overlaps:
+- **A24b (ninja drain)**: APC, SMES, cables, cells (B37), R&D servers and medbots (B36), the security records and the
+  communications console (B35), cyborgs, bots and vending (B38). **Waits until B35-B38 have landed**; A24a does not.
+- **A18 and A17 with B38 (Service)**: the chaplain's null rod, bible and holy water, the library's machines, the bartender's
+  drinks. Procs only; pull B38 first if it has landed, else merge by hand.
+- **A23 and A28 with B35 and B37**: the communications console (the pirates' threat, the battlecruiser card) and cargo's
+  exports. Procs only.
+- **A13 with B35-B37**: the steal targets' items (the HoS's gun, the captain's medal, the CMO's defibrillator, the RPD) and the
+  spare ID safe: a one-line caller each. **A19 with B36**: the abductors' surgeries on the operating table. **A22 with B36 and
+  B38**: xenobiology's gold core, cytology, the botany tray's products.
+- None of group 4's packages edits B's gameplay tests, `round-departments.md` or the job code.
+
+## 6. Numbers
+
+Computer B's old range from the handoff's starts, then computer A's own range where B's runs out. Decisions D460-D479 are a
+pool taken in order as the owner answers (section 7 first). A package that needs more deviations takes them from the overflow
+DV1213-DV1239 (computer A's range), handed out by the lead.
+
+| Package | Deviations | Seeds | not-translated.md |
+|---|---|---|---|
+| A13 | DV1443-DV1445 | 19450-19469 | 395 |
+| A14 | DV1446-DV1448 | 19470-19489 | 396 |
+| A15 | DV1449-DV1451 | 19490-19509 | 397 |
+| A16 | DV1452-DV1454 | 19510-19529 | 398 |
+| A17 | DV1455-DV1463 | 19530-19649 (20 a part) | 399 |
+| A18 | DV1464-DV1469 | 19650-19709 | 400 |
+| A19 | DV1470-DV1473 | 19710-19749 | 401 |
+| A20 | DV1474-DV1477 | 19750-19809 | 402 |
+| A21 | DV1478-DV1480 | 19810-19829 | 403 |
+| A22 | DV1481-DV1483 | 19830-19849 | 404 |
+| A23 | DV1484-DV1487 | 19850-19889 | 405 |
+| A24 | DV1488-DV1491 | 19890-19929 | 406 |
+| A25 | DV1492-DV1494 | 19930-19949 | 407 |
+| A26 | DV1495-DV1496 | 19950-19969 | 408 |
+| A27 | DV1497-DV1499 | 19970-19989 | 409 |
+| A28 | DV1210-DV1212 | 19990-19999 | 322 |
+
+**Collision to settle before B15-B26 resume**: `round-departments.md`'s number note gives interface.md's waiting packages B15-B26
+"DV1443, section 385 and seed 19520" when they resume. Those are this table's. Proposed: B15-B26 take new numbers above every
+range when they resume (DV1500 on, sections 410 on, seeds 20000 on), recorded in `parallel.md` section 2; computer B's lead
+changes its note.
+
+## 7. Questions for the owner
+
+1. **Q1. The order.** Proposed as section 3: the traitor's holes and the frequent low-pop midrounds first (A13-A16: about 5
+   days of player content in short packages), then the two big roundstart antagonists (heretic, cult), then the midround
+   invaders, the admin-only ones last. (a) As proposed; (b) the heretic or the cult first, as the biggest missing roundstart
+   antagonists; (c) the blob's finish (A20) first, since the blob is live but incomplete. Recommended: (a).
+2. **Q2. The heretic's size.** About 11 helper-days. (a) Whole, in six parts landing one by one, the ruleset live from part b
+   with two paths and the others hidden until they land; (b) the core and four paths now, the other four later. Recommended:
+   (a).
+3. **Q3. Huge sprites in 3D**: Nar'Sie (a giant god), the space dragon, armsy (a multi-tile worm), the voidwalker's void.
+   (a) tg's sprite as an upright camera-facing picture at tg's size until the artists' model, a row in `required-models.md`
+   (as the creatures so far); (b) a model before the package lands. Recommended: (a).
+4. **Q4. Rust and the cult's floors on 3D surfaces.** The rust heretic's rust and the cult's runed floors and walls are tg
+   overlays and turf changes. Proposed: rust drawn as tg's `rust_overlay.dmi` on the wall's and floor's faces, the runed
+   walls and floors as their converted turfs (`cult_wall`, `rusty_wall` are live since LO6), the runes as floor decals.
+5. **Q5. tg's min pops.** Heretic, cult, ninja, dragon and spiders need 30 players, the voidwalker 40; a small server never
+   rolls them. Proposed: tg's numbers (a host lowers them in `dynamic.toml` or a host forces a ruleset from the Dynamic panel).
+6. **Q6. The admin-only and weight-0 ones** (the demons' ruleset, highlander, the sunwalker, the battlecruiser): ported in
+   group 4 as A14 and A28 (proposed), or class C.
+
+## 8. What stays elsewhere
+
+Group 2 (interface.md): the CTF minigame and its Secrets rows (B24), the deathmatch's silverscale loadouts' other half, the
+achievements of the cult, heretic and wizard (B1's list). Computer B (round-departments.md): the department files the shifts
+fix. Off-station (group 3): Ice Box's mounted guns come with A23's cannons only if Ice Box is converted (A12, D381 (b)).
+
+## 9. Results
+
+(one paragraph per package as it lands)

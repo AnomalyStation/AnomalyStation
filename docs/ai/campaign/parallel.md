@@ -16,6 +16,7 @@ The owner tells each computer's lead which one it is.
    items whose sites are there. Each one is ported or reclassified.
 3. Group 3 (`leftovers.md` section 4): jobs and the character, the creatures, the round. Its items are the callers of whole
    systems still to port: the quirks, the personalities, persistence between rounds, the away missions.
+4. Group 4's antagonists: `docs/ai/specs/antagonists.md`.
 
 **Computer B**
 1. Group 2 (`leftovers.md` section 4) after the admin campaign (`docs/ai/specs/admin.md`, D362): the achievements given in
