@@ -118,8 +118,12 @@ public class TramstationTramTests
             target = Dm.each<obj_effect_landmark_transport_nav_beacon_tram_platform>()
                 .First(p => Dm.eq(p.specific_transport_id, tram.specific_transport_id) && Dm.eq(p.platform_code, button.id));
 
+            // a free tram tile: an item put where a tram wall stands is moved off to a neighbour (DV1030), which may be the open space beside the tram
             obj_structure_transport_linear_tram platform = Dm.each<obj_structure_transport_linear_tram>(tram.transport_modules).First();
-            rider = Dm.@new<obj_item_wrench>(platform.locs[1]);
+            List<turf> tiles = Dm.each<turf>(platform.locs).ToList();
+            turf free = tiles.FirstOrDefault(t => !Dm.each<obj>(t.contents).Any(o => Dm.truthy(o.density) && o is not obj_item && o is not obj_machinery_door));
+            Assert.True(free != null, "no free tram tile: " + string.Join("; ", tiles.Take(12).Select(t => $"{t.GetType().Name} {t.x},{t.y}")));
+            rider = Dm.@new<obj_item_wrench>(free);
             startX = rider.x;
             Waiting.Detach(button.activate());
         }
