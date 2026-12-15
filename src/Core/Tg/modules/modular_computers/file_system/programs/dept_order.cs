@@ -376,3 +376,10 @@ public sealed partial class TgState
     internal DmList datum_computer_file_program_department_order__department_cooldowns;
     internal DmList datum_computer_file_program_department_order__dept_to_radio_channel;
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): these entries are data only.
+// tg: code/modules/modular_computers/file_system/programs/dept_order.dm:268
+public partial class datum_aas_config_entry_department_orders : datum_aas_config_entry { }
+
+// tg: code/modules/modular_computers/file_system/programs/dept_order.dm:279
+public partial class datum_aas_config_entry_department_orders_cargo : datum_aas_config_entry { }

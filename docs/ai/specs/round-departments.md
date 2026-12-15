@@ -121,7 +121,7 @@ waiting elsewhere, 6 seams; (2) 13 silent gaps in 7 departments plus the job con
 | B28 | Dynamic: Obsession, Nations and the Dynamic Tweak; the stale rows | 1 d | B29, B31 |
 | B29 | The escape shuttle's hyperspace events and their ghost roles (done) | 1 d | B28, B31, B34 |
 | B30 | The round end: the song, the logout report, the suicide roles (done) | 0.5 d | B31, B32, B34 |
-| B31 | The departments' tools: gun crafting, the reflex hammer, the paramedic's crowbar, the held bee, the jobs' outfits | 1 d | B28, B29, B30 |
+| B31 | The departments' tools: gun crafting, the reflex hammer, the paramedic's crowbar, the held bee, the jobs' outfits (done, b31 branch) | 1 d | B28, B29, B30 |
 | B32 | The departments' machines: dish drive, sheetifier, bluespace scrubber, the DNA vault's board; the turtle | 1.5 d | B30, B34 |
 | B33 | tg's job configuration (`jobconfig.toml`) | 0.5 d | B31, B32, B34 |
 | B34 | The ghost roles left: the unused roles and the corpses | 0.5 d | B29, B30, B32, B33 |
@@ -250,3 +250,14 @@ DV1378), PostSetup's logout report timer with `GLOB.logout_timer_set` and `displ
 `reopen_roundstart_suicide_roles` with its command report (off as tg ships it; the server's four `REOPEN_ROUNDSTART_SUICIDE_ROLES` keys pass
 through). Class C rows and the inactivity gap: not-translated.md 376. Tests: `RoundEndSongAndReportTests` (core),
 `RoundEndSongGameplayTests` (server).
+
+**B31 (done).** `datums/components/crafting/guncrafting.dm` is translated whole (`guncrafting.cs`: the receiver, the stock and
+the giant wrench carry their slapcraft recipes; the 15 weaponcrafting types and the gun kits are live), with `reflex_hammer.dm`
+(the knee tap through the kneejerk element, the suicide), the jaws' forced-door alerts (`crowbar.dm:236`, `:311`: the paramedic's
+on security and medical), the destructible holder (`inhand_holder.dm:139-150`) and the outfits' extras (`janitor.dm:48` with
+Garbage Day on the real date, `lawyer.dm:47`, `scientist.dm:56`, `shaft_miner.dm:104`). The announcement system now makes the 15
+entries that were generated-only (DV25: `init_subtypes` skipped them, so their departments' announcements were dropped), each
+declared next to its sender. tg kept: deleting the held mob qdels its holder twice (`inhand_holder.dm`'s runtime). The pipegun stays
+a learned recipe, so the gameplay slapcraft is the smoothbore disabler (a pipe onto the stock). No deviations. Tests:
+`DepartmentToolsTests` (core, 10, seeds 19300-19305, 19310-19313) and `DepartmentToolsGameplayTests` (server, 2, seeds 19306-19307:
+a doctor taps a seated patient's knee; an officer slapcrafts a smoothbore disabler). Not-translated section 377 is closed.

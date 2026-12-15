@@ -11055,12 +11055,12 @@ type	/datum/outfit/job/hop	/datum/outfit/job	code/modules/jobs/job_types/head_of
 proc	/datum/outfit/job/hop	pre_equip	code/modules/jobs/job_types/head_of_personnel.dm:116	H	yes	full	proc
 type	/datum/outfit/job/hos	/datum/outfit/job	code/modules/jobs/job_types/head_of_security.dm:56	live	datum_outfit_job_hos	0	0
 type	/datum/outfit/job/hos/mod	/datum/outfit/job/hos	code/modules/jobs/job_types/head_of_security.dm:92	live	datum_outfit_job_hos_mod	0	0
-type	/datum/outfit/job/janitor	/datum/outfit/job	code/modules/jobs/job_types/janitor.dm:36	inert	datum_outfit_job_janitor	0	0
-proc	/datum/outfit/job/janitor	pre_equip	code/modules/jobs/job_types/janitor.dm:48	human_equipper,visuals_only	no	-	proc
-proc	/datum/outfit/job/janitor	get_types_to_preload	code/modules/jobs/job_types/janitor.dm:54		no	-	proc
-type	/datum/outfit/job/lawyer	/datum/outfit/job	code/modules/jobs/job_types/lawyer.dm:33	inert	datum_outfit_job_lawyer	0	0
-proc	/datum/outfit/job/lawyer	pre_equip	code/modules/jobs/job_types/lawyer.dm:49	H,visuals_only	no	-	proc
-proc	/datum/outfit/job/lawyer	get_types_to_preload	code/modules/jobs/job_types/lawyer.dm:61		no	-	proc
+type	/datum/outfit/job/janitor	/datum/outfit/job	code/modules/jobs/job_types/janitor.dm:36	live	datum_outfit_job_janitor	1	0
+proc	/datum/outfit/job/janitor	pre_equip	code/modules/jobs/job_types/janitor.dm:48	human_equipper,visuals_only	yes	full	proc
+proc	/datum/outfit/job/janitor	get_types_to_preload	code/modules/jobs/job_types/janitor.dm:54		yes	full	proc
+type	/datum/outfit/job/lawyer	/datum/outfit/job	code/modules/jobs/job_types/lawyer.dm:33	live	datum_outfit_job_lawyer	1	0
+proc	/datum/outfit/job/lawyer	pre_equip	code/modules/jobs/job_types/lawyer.dm:49	H,visuals_only	yes	full	proc
+proc	/datum/outfit/job/lawyer	get_types_to_preload	code/modules/jobs/job_types/lawyer.dm:61		yes	full	proc
 type	/datum/outfit/job/doctor	/datum/outfit/job	code/modules/jobs/job_types/medical_doctor.dm:44	live	datum_outfit_job_doctor	0	0
 type	/datum/outfit/job/doctor/mod	/datum/outfit/job/doctor	code/modules/jobs/job_types/paramedic.dm:75	live	datum_outfit_job_doctor_mod	0	0
 type	/datum/outfit/job/mime	/datum/outfit/job	code/modules/jobs/job_types/mime.dm:45	live	datum_outfit_job_mime	1	0
@@ -11075,19 +11075,19 @@ type	/datum/outfit/job/rd	/datum/outfit/job	code/modules/jobs/job_types/research
 type	/datum/outfit/job/rd/mod	/datum/outfit/job/rd	code/modules/jobs/job_types/research_director.dm:86	live	datum_outfit_job_rd_mod	0	0
 type	/datum/outfit/job/roboticist	/datum/outfit/job	code/modules/jobs/job_types/roboticist.dm:43	live	datum_outfit_job_roboticist	0	0
 type	/datum/outfit/job/roboticist/mod	/datum/outfit/job/roboticist	code/modules/jobs/job_types/roboticist.dm:63	live	datum_outfit_job_roboticist_mod	0	0
-type	/datum/outfit/job/scientist	/datum/outfit/job	code/modules/jobs/job_types/scientist.dm:41	inert	datum_outfit_job_scientist	0	0
-proc	/datum/outfit/job/scientist	pre_equip	code/modules/jobs/job_types/scientist.dm:58	H	no	-	proc
-proc	/datum/outfit/job/scientist	try_giving_horrible_tie	code/modules/jobs/job_types/scientist.dm:62		no	-	proc root
-proc	/datum/outfit/job/scientist	get_types_to_preload	code/modules/jobs/job_types/scientist.dm:66		no	-	proc
-type	/datum/outfit/job/scientist/consistent	/datum/outfit/job/scientist	code/modules/jobs/job_types/scientist.dm:72	inert	datum_outfit_job_scientist_consistent	0	0
-proc	/datum/outfit/job/scientist/consistent	try_giving_horrible_tie	code/modules/jobs/job_types/scientist.dm:74		no	-	proc
+type	/datum/outfit/job/scientist	/datum/outfit/job	code/modules/jobs/job_types/scientist.dm:41	live	datum_outfit_job_scientist	1	0
+proc	/datum/outfit/job/scientist	pre_equip	code/modules/jobs/job_types/scientist.dm:58	H	yes	full	proc
+proc	/datum/outfit/job/scientist	try_giving_horrible_tie	code/modules/jobs/job_types/scientist.dm:62		yes	full	proc root
+proc	/datum/outfit/job/scientist	get_types_to_preload	code/modules/jobs/job_types/scientist.dm:66		yes	full	proc
+type	/datum/outfit/job/scientist/consistent	/datum/outfit/job/scientist	code/modules/jobs/job_types/scientist.dm:72	live	datum_outfit_job_scientist_consistent	1	0
+proc	/datum/outfit/job/scientist/consistent	try_giving_horrible_tie	code/modules/jobs/job_types/scientist.dm:74		yes	full	proc
 type	/datum/outfit/job/security	/datum/outfit/job	code/modules/jobs/job_types/security_officer.dm:223	live	datum_outfit_job_security	0	0
 type	/datum/outfit/job/security/mod	/datum/outfit/job/security	code/modules/jobs/job_types/security_officer.dm:258	live	datum_outfit_job_security_mod	0	0
 type	/datum/outfit/job/miner	/datum/outfit/job	code/modules/jobs/job_types/shaft_miner.dm:33	live	datum_outfit_job_miner	0	0
 type	/datum/outfit/job/miner/equipped	/datum/outfit/job/miner	code/modules/jobs/job_types/shaft_miner.dm:64	live	datum_outfit_job_miner_equipped	0	0
 type	/datum/outfit/job/miner/equipped/mod	/datum/outfit/job/miner/equipped	code/modules/jobs/job_types/shaft_miner.dm:81	live	datum_outfit_job_miner_equipped_mod	0	0
-type	/datum/outfit/job/miner/equipped/combat	/datum/outfit/job/miner/equipped	code/modules/jobs/job_types/shaft_miner.dm:87	inert	datum_outfit_job_miner_equipped_combat	0	0
-proc	/datum/outfit/job/miner/equipped/combat	post_equip	code/modules/jobs/job_types/shaft_miner.dm:104	miner,visuals_only	no	-	proc
+type	/datum/outfit/job/miner/equipped/combat	/datum/outfit/job/miner/equipped	code/modules/jobs/job_types/shaft_miner.dm:87	live	datum_outfit_job_miner_equipped_combat	1	0
+proc	/datum/outfit/job/miner/equipped/combat	post_equip	code/modules/jobs/job_types/shaft_miner.dm:104	miner,visuals_only	yes	full	proc
 type	/datum/outfit/job/engineer	/datum/outfit/job	code/modules/jobs/job_types/station_engineer.dm:51	live	datum_outfit_job_engineer	0	0
 type	/datum/outfit/job/engineer/gloved	/datum/outfit/job/engineer	code/modules/jobs/job_types/station_engineer.dm:79	live	datum_outfit_job_engineer_gloved	0	0
 type	/datum/outfit/job/engineer/mod	/datum/outfit/job/engineer	code/modules/jobs/job_types/station_engineer.dm:84	live	datum_outfit_job_engineer_mod	0	0
@@ -21631,35 +21631,35 @@ type	/datum/aas_config_entry/newhead	/datum/aas_config_entry	code/game/machinery
 proc	/datum/aas_config_entry/newhead	act_up	code/game/machinery/announcement_system.dm:306		yes	full	proc
 type	/datum/aas_config_entry/researched_node	/datum/aas_config_entry	code/game/machinery/announcement_system.dm:316	live	datum_aas_config_entry_researched_node	1	0
 proc	/datum/aas_config_entry/researched_node	act_up	code/game/machinery/announcement_system.dm:323		yes	full	proc
-type	/datum/aas_config_entry/arrivals_broken	/datum/aas_config_entry	code/game/machinery/announcement_system.dm:335	live	datum_aas_config_entry_arrivals_broken	0	0
+type	/datum/aas_config_entry/arrivals_broken	/datum/aas_config_entry	code/game/machinery/announcement_system.dm:335	live	datum_aas_config_entry_arrivals_broken	1	0
 type	/datum/aas_config_entry/announce_officer	/datum/aas_config_entry	code/game/machinery/announcement_system.dm:342	live	datum_aas_config_entry_announce_officer	1	0
-type	/datum/aas_config_entry/gulag_produce	/datum/aas_config_entry	code/game/machinery/prisonlabor.dm:213	live	datum_aas_config_entry_gulag_produce	0	0
+type	/datum/aas_config_entry/gulag_produce	/datum/aas_config_entry	code/game/machinery/prisonlabor.dm:213	live	datum_aas_config_entry_gulag_produce	1	0
 type	/datum/aas_config_entry/rc_emergency	/datum/aas_config_entry	code/game/machinery/requests_console.dm:552	live	datum_aas_config_entry_rc_emergency	1	0
 proc	/datum/aas_config_entry/rc_emergency	New	code/game/machinery/requests_console.dm:564		yes	full	proc
 proc	/datum/aas_config_entry/rc_emergency	compile_announce	code/game/machinery/requests_console.dm:587	variables_map,announcement_line	yes	full	proc
 type	/datum/aas_config_entry/rc_reta_announcement	/datum/aas_config_entry	code/game/machinery/requests_console.dm:607	live	datum_aas_config_entry_rc_reta_announcement	1	0
 proc	/datum/aas_config_entry/rc_reta_announcement	New	code/game/machinery/requests_console.dm:617		yes	full	proc
 proc	/datum/aas_config_entry/rc_reta_announcement	compile_announce	code/game/machinery/requests_console.dm:625	variables_map,announcement_line	yes	full	proc
-type	/datum/aas_config_entry/rc_new_message	/datum/aas_config_entry	code/game/machinery/requests_console.dm:638	live	datum_aas_config_entry_rc_new_message	0	0
-type	/datum/aas_config_entry/bounty_cube_created	/datum/aas_config_entry	code/game/machinery/civilian_bounty/bounty_cube.dm:124	live	datum_aas_config_entry_bounty_cube_created	0	0
-type	/datum/aas_config_entry/bounty_cube_unsent	/datum/aas_config_entry	code/game/machinery/civilian_bounty/bounty_cube.dm:136	live	datum_aas_config_entry_bounty_cube_unsent	0	0
-type	/datum/aas_config_entry/orion_violent_behavior_alert	/datum/aas_config_entry	code/game/machinery/computer/arcade/orion.dm:549	live	datum_aas_config_entry_orion_violent_behavior_alert	0	0
+type	/datum/aas_config_entry/rc_new_message	/datum/aas_config_entry	code/game/machinery/requests_console.dm:638	live	datum_aas_config_entry_rc_new_message	1	0
+type	/datum/aas_config_entry/bounty_cube_created	/datum/aas_config_entry	code/game/machinery/civilian_bounty/bounty_cube.dm:124	live	datum_aas_config_entry_bounty_cube_created	1	0
+type	/datum/aas_config_entry/bounty_cube_unsent	/datum/aas_config_entry	code/game/machinery/civilian_bounty/bounty_cube.dm:136	live	datum_aas_config_entry_bounty_cube_unsent	1	0
+type	/datum/aas_config_entry/orion_violent_behavior_alert	/datum/aas_config_entry	code/game/machinery/computer/arcade/orion.dm:549	live	datum_aas_config_entry_orion_violent_behavior_alert	1	0
 type	/datum/aas_config_entry/order_console	/datum/aas_config_entry	code/game/machinery/computer/orders/order_computer/order_computer.dm:254	live	datum_aas_config_entry_order_console	1	0
 proc	/datum/aas_config_entry/order_console	New	code/game/machinery/computer/orders/order_computer/order_computer.dm:258		yes	full	proc
 proc	/datum/aas_config_entry/order_console	compile_announce	code/game/machinery/computer/orders/order_computer/order_computer.dm:264	variables_map,announcement_line	yes	full	proc
-type	/datum/aas_config_entry/brig_cell_release_announcement	/datum/aas_config_entry	code/game/machinery/doors/brigdoors.dm:280	live	datum_aas_config_entry_brig_cell_release_announcement	0	0
-type	/datum/aas_config_entry/jaws_entry_alert	/datum/aas_config_entry	code/game/objects/items/tools/engineering/crowbar.dm:241	live	datum_aas_config_entry_jaws_entry_alert	0	0
-type	/datum/aas_config_entry/jaws_entry_alert_paramedic	/datum/aas_config_entry	code/game/objects/items/tools/engineering/crowbar.dm:324	live	datum_aas_config_entry_jaws_entry_alert_paramedic	0	0
+type	/datum/aas_config_entry/brig_cell_release_announcement	/datum/aas_config_entry	code/game/machinery/doors/brigdoors.dm:280	live	datum_aas_config_entry_brig_cell_release_announcement	1	0
+type	/datum/aas_config_entry/jaws_entry_alert	/datum/aas_config_entry	code/game/objects/items/tools/engineering/crowbar.dm:241	live	datum_aas_config_entry_jaws_entry_alert	1	0
+type	/datum/aas_config_entry/jaws_entry_alert_paramedic	/datum/aas_config_entry	code/game/objects/items/tools/engineering/crowbar.dm:324	live	datum_aas_config_entry_jaws_entry_alert_paramedic	1	0
 type	/datum/aas_config_entry/medical_cryo_announcements	/datum/aas_config_entry	code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:663	live	datum_aas_config_entry_medical_cryo_announcements	1	0
 proc	/datum/aas_config_entry/medical_cryo_announcements	compile_announce	code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:675	variables_map,announcement_line	yes	full	proc
-type	/datum/aas_config_entry/bitrunning_QS_ready_announcement	/datum/aas_config_entry	code/modules/bitrunning/server/_parent.dm:199	live	datum_aas_config_entry_bitrunning_QS_ready_announcement	0	0
-type	/datum/aas_config_entry/cargo_orders_announcement	/datum/aas_config_entry	code/modules/cargo/orderconsole.dm:524	live	datum_aas_config_entry_cargo_orders_announcement	0	0
-type	/datum/aas_config_entry/medical_lost_crew_reward	/datum/aas_config_entry	code/modules/lost_crew/lost_crew_manager.dm:164	live	datum_aas_config_entry_medical_lost_crew_reward	0	0
-type	/datum/aas_config_entry/security_labor_stacker	/datum/aas_config_entry	code/modules/mining/laborcamp/laborstacker.dm:242	live	datum_aas_config_entry_security_labor_stacker	0	0
-type	/datum/aas_config_entry/department_orders	/datum/aas_config_entry	code/modules/modular_computers/file_system/programs/dept_order.dm:269	live	datum_aas_config_entry_department_orders	0	0
-type	/datum/aas_config_entry/department_orders_cargo	/datum/aas_config_entry	code/modules/modular_computers/file_system/programs/dept_order.dm:280	live	datum_aas_config_entry_department_orders_cargo	0	0
-type	/datum/aas_config_entry/engineering_turbine_failure	/datum/aas_config_entry	code/modules/power/turbine/turbine.dm:699	live	datum_aas_config_entry_engineering_turbine_failure	0	0
-type	/datum/aas_config_entry/vendomat_age_control	/datum/aas_config_entry	code/modules/vending/vendor/_vending.dm:474	live	datum_aas_config_entry_vendomat_age_control	0	0
+type	/datum/aas_config_entry/bitrunning_QS_ready_announcement	/datum/aas_config_entry	code/modules/bitrunning/server/_parent.dm:199	live	datum_aas_config_entry_bitrunning_QS_ready_announcement	1	0
+type	/datum/aas_config_entry/cargo_orders_announcement	/datum/aas_config_entry	code/modules/cargo/orderconsole.dm:524	live	datum_aas_config_entry_cargo_orders_announcement	1	0
+type	/datum/aas_config_entry/medical_lost_crew_reward	/datum/aas_config_entry	code/modules/lost_crew/lost_crew_manager.dm:164	live	datum_aas_config_entry_medical_lost_crew_reward	1	0
+type	/datum/aas_config_entry/security_labor_stacker	/datum/aas_config_entry	code/modules/mining/laborcamp/laborstacker.dm:242	live	datum_aas_config_entry_security_labor_stacker	1	0
+type	/datum/aas_config_entry/department_orders	/datum/aas_config_entry	code/modules/modular_computers/file_system/programs/dept_order.dm:269	live	datum_aas_config_entry_department_orders	1	0
+type	/datum/aas_config_entry/department_orders_cargo	/datum/aas_config_entry	code/modules/modular_computers/file_system/programs/dept_order.dm:280	live	datum_aas_config_entry_department_orders_cargo	1	0
+type	/datum/aas_config_entry/engineering_turbine_failure	/datum/aas_config_entry	code/modules/power/turbine/turbine.dm:699	live	datum_aas_config_entry_engineering_turbine_failure	1	0
+type	/datum/aas_config_entry/vendomat_age_control	/datum/aas_config_entry	code/modules/vending/vendor/_vending.dm:474	live	datum_aas_config_entry_vendomat_age_control	1	0
 type	/datum/crafting_recipe	/datum	code/datums/components/crafting/_recipes.dm:4	base	datum_crafting_recipe	1	0
 proc	/datum/crafting_recipe	New	code/datums/components/crafting/_recipes.dm:61		yes	full	proc
 proc	/datum/crafting_recipe	check_requirements	code/datums/components/crafting/_recipes.dm:102	user,collected_requirements	yes	full	proc root
@@ -62475,26 +62475,26 @@ type	/obj/item/udder/gutlunch	/obj/item/udder	code/datums/components/udder.dm:19
 proc	/obj/item/udder/gutlunch	generate	code/datums/components/udder.dm:197		yes	full	proc
 type	/obj/item/udder/raptor	/obj/item/udder	code/datums/components/udder.dm:209	live	obj_item_udder_raptor	1	0
 proc	/obj/item/udder/raptor	generate	code/datums/components/udder.dm:211		yes	full	proc
-type	/obj/item/weaponcrafting	/obj/item	code/datums/components/crafting/guncrafting.dm:5	inert	obj_item_weaponcrafting	0	0
-proc	/obj/item/weaponcrafting	Initialize	code/datums/components/crafting/guncrafting.dm:7	mapload	no	-	proc
-proc	/obj/item/weaponcrafting	create_slapcraft_component	code/datums/components/crafting/guncrafting.dm:11		no	-	proc root
-type	/obj/item/weaponcrafting/receiver	/obj/item/weaponcrafting	code/datums/components/crafting/guncrafting.dm:15	inert	obj_item_weaponcrafting_receiver	0	0
-proc	/obj/item/weaponcrafting/receiver	create_slapcraft_component	code/datums/components/crafting/guncrafting.dm:21		no	-	proc
-type	/obj/item/weaponcrafting/stock	/obj/item/weaponcrafting	code/datums/components/crafting/guncrafting.dm:30	inert	obj_item_weaponcrafting_stock	0	0
-proc	/obj/item/weaponcrafting/stock	create_slapcraft_component	code/datums/components/crafting/guncrafting.dm:37		no	-	proc
-type	/obj/item/weaponcrafting/giant_wrench	/obj/item/weaponcrafting	code/datums/components/crafting/guncrafting.dm:46	inert	obj_item_weaponcrafting_giant_wrench	0	0
-proc	/obj/item/weaponcrafting/giant_wrench	create_slapcraft_component	code/datums/components/crafting/guncrafting.dm:51		no	-	proc
-type	/obj/item/weaponcrafting/gunkit	/obj/item/weaponcrafting	code/datums/components/crafting/guncrafting.dm:64	inert	obj_item_weaponcrafting_gunkit	0	0
-type	/obj/item/weaponcrafting/gunkit/nuclear	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:70	inert	obj_item_weaponcrafting_gunkit_nuclear	0	0
-type	/obj/item/weaponcrafting/gunkit/tesla	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:80	inert	obj_item_weaponcrafting_gunkit_tesla	0	0
-type	/obj/item/weaponcrafting/gunkit/xray	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:86	inert	obj_item_weaponcrafting_gunkit_xray	0	0
-type	/obj/item/weaponcrafting/gunkit/ion	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:97	inert	obj_item_weaponcrafting_gunkit_ion	0	0
-type	/obj/item/weaponcrafting/gunkit/temperature	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:102	inert	obj_item_weaponcrafting_gunkit_temperature	0	0
-type	/obj/item/weaponcrafting/gunkit/beam_rifle	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:107	inert	obj_item_weaponcrafting_gunkit_beam_rifle	0	0
-type	/obj/item/weaponcrafting/gunkit/ebow	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:119	inert	obj_item_weaponcrafting_gunkit_ebow	0	0
-type	/obj/item/weaponcrafting/gunkit/hellgun	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:129	inert	obj_item_weaponcrafting_gunkit_hellgun	0	0
-type	/obj/item/weaponcrafting/gunkit/photon	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:133	inert	obj_item_weaponcrafting_gunkit_photon	0	0
-type	/obj/item/weaponcrafting/gunkit/sks	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:138	inert	obj_item_weaponcrafting_gunkit_sks	0	0
+type	/obj/item/weaponcrafting	/obj/item	code/datums/components/crafting/guncrafting.dm:5	live	obj_item_weaponcrafting	1	0
+proc	/obj/item/weaponcrafting	Initialize	code/datums/components/crafting/guncrafting.dm:7	mapload	yes	full	proc
+proc	/obj/item/weaponcrafting	create_slapcraft_component	code/datums/components/crafting/guncrafting.dm:11		yes	full	proc root
+type	/obj/item/weaponcrafting/receiver	/obj/item/weaponcrafting	code/datums/components/crafting/guncrafting.dm:15	live	obj_item_weaponcrafting_receiver	1	0
+proc	/obj/item/weaponcrafting/receiver	create_slapcraft_component	code/datums/components/crafting/guncrafting.dm:21		yes	full	proc
+type	/obj/item/weaponcrafting/stock	/obj/item/weaponcrafting	code/datums/components/crafting/guncrafting.dm:30	live	obj_item_weaponcrafting_stock	1	0
+proc	/obj/item/weaponcrafting/stock	create_slapcraft_component	code/datums/components/crafting/guncrafting.dm:37		yes	full	proc
+type	/obj/item/weaponcrafting/giant_wrench	/obj/item/weaponcrafting	code/datums/components/crafting/guncrafting.dm:46	live	obj_item_weaponcrafting_giant_wrench	1	0
+proc	/obj/item/weaponcrafting/giant_wrench	create_slapcraft_component	code/datums/components/crafting/guncrafting.dm:51		yes	full	proc
+type	/obj/item/weaponcrafting/gunkit	/obj/item/weaponcrafting	code/datums/components/crafting/guncrafting.dm:64	live	obj_item_weaponcrafting_gunkit	0	0
+type	/obj/item/weaponcrafting/gunkit/nuclear	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:70	live	obj_item_weaponcrafting_gunkit_nuclear	0	0
+type	/obj/item/weaponcrafting/gunkit/tesla	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:80	live	obj_item_weaponcrafting_gunkit_tesla	0	0
+type	/obj/item/weaponcrafting/gunkit/xray	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:86	live	obj_item_weaponcrafting_gunkit_xray	0	0
+type	/obj/item/weaponcrafting/gunkit/ion	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:97	live	obj_item_weaponcrafting_gunkit_ion	0	0
+type	/obj/item/weaponcrafting/gunkit/temperature	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:102	live	obj_item_weaponcrafting_gunkit_temperature	0	0
+type	/obj/item/weaponcrafting/gunkit/beam_rifle	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:107	live	obj_item_weaponcrafting_gunkit_beam_rifle	0	0
+type	/obj/item/weaponcrafting/gunkit/ebow	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:119	live	obj_item_weaponcrafting_gunkit_ebow	0	0
+type	/obj/item/weaponcrafting/gunkit/hellgun	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:129	live	obj_item_weaponcrafting_gunkit_hellgun	0	0
+type	/obj/item/weaponcrafting/gunkit/photon	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:133	live	obj_item_weaponcrafting_gunkit_photon	0	0
+type	/obj/item/weaponcrafting/gunkit/sks	/obj/item/weaponcrafting/gunkit	code/datums/components/crafting/guncrafting.dm:138	live	obj_item_weaponcrafting_gunkit_sks	0	0
 type	/obj/item/food	/obj/item	code/modules/food_and_drinks/food/_food.dm:3	base	obj_item_food	1	1
 proc	/obj/item/food	Initialize	code/modules/food_and_drinks/food/_food.dm:68	mapload	yes	full	proc
 proc	/obj/item/food	apply_material_effects	code/modules/food_and_drinks/food/_food.dm:115	materials	yes	full	proc
@@ -67284,9 +67284,9 @@ proc	/obj/item/crowbar/power	on_force_open	code/game/objects/items/tools/enginee
 proc	/obj/item/crowbar/power	sound_the_alarms	code/game/objects/items/tools/engineering/crowbar.dm:233	user,target	yes	full	proc root
 proc	/obj/item/crowbar/power	suicide_act	code/game/objects/items/tools/engineering/crowbar.dm:251	user	yes	full	proc
 type	/obj/item/crowbar/power/syndicate	/obj/item/crowbar/power	code/game/objects/items/tools/engineering/crowbar.dm:267	live	obj_item_crowbar_power_syndicate	0	0
-type	/obj/item/crowbar/power/paramedic	/obj/item/crowbar/power	code/game/objects/items/tools/engineering/crowbar.dm:274	inert	obj_item_crowbar_power_paramedic	0	0
-proc	/obj/item/crowbar/power/paramedic	sound_the_alarms	code/game/objects/items/tools/engineering/crowbar.dm:311	user,target	no	-	proc
-type	/obj/item/crowbar/power/paramedic/silent	/obj/item/crowbar/power/paramedic	code/game/objects/items/tools/engineering/crowbar.dm:336	inert	obj_item_crowbar_power_paramedic_silent	0	0
+type	/obj/item/crowbar/power/paramedic	/obj/item/crowbar/power	code/game/objects/items/tools/engineering/crowbar.dm:274	live	obj_item_crowbar_power_paramedic	1	0
+proc	/obj/item/crowbar/power/paramedic	sound_the_alarms	code/game/objects/items/tools/engineering/crowbar.dm:311	user,target	yes	full	proc
+type	/obj/item/crowbar/power/paramedic/silent	/obj/item/crowbar/power/paramedic	code/game/objects/items/tools/engineering/crowbar.dm:336	live	obj_item_crowbar_power_paramedic_silent	0	0
 type	/obj/item/crowbar/cyborg	/obj/item/crowbar	code/game/objects/items/tools/engineering/crowbar.dm:343	live	obj_item_crowbar_cyborg	0	0
 type	/obj/item/crowbar/drone	/obj/item/crowbar	code/modules/mob/living/basic/drone/drone_tools.dm:32	live	obj_item_crowbar_drone	0	0
 type	/obj/item/nullrod	/obj/item	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:31	live	obj_item_nullrod	1	1
@@ -73294,9 +73294,9 @@ type	/obj/item/mob_holder/drone	/obj/item/mob_holder	code/modules/mob/living/inh
 proc	/obj/item/mob_holder/drone	Initialize	code/modules/mob/living/inhand_holder.dm:116	mapload,M,worn_state,head_icon,lh_icon,rh_icon,worn_slot_flags	yes	full	proc
 proc	/obj/item/mob_holder/drone	insert_mob	code/modules/mob/living/inhand_holder.dm:122	new_prisoner	yes	full	proc
 proc	/obj/item/mob_holder/drone	update_visuals	code/modules/mob/living/inhand_holder.dm:130	contained	yes	full	proc
-type	/obj/item/mob_holder/destructible	/obj/item/mob_holder	code/modules/mob/living/inhand_holder.dm:139	inert	obj_item_mob_holder_destructible	0	0
-proc	/obj/item/mob_holder/destructible	Destroy	code/modules/mob/living/inhand_holder.dm:139		no	-	proc
-proc	/obj/item/mob_holder/destructible	release	code/modules/mob/living/inhand_holder.dm:144	display_messages,delete_mob	no	-	proc
+type	/obj/item/mob_holder/destructible	/obj/item/mob_holder	code/modules/mob/living/inhand_holder.dm:139	live	obj_item_mob_holder_destructible	1	0
+proc	/obj/item/mob_holder/destructible	Destroy	code/modules/mob/living/inhand_holder.dm:139		yes	full	proc
+proc	/obj/item/mob_holder/destructible	release	code/modules/mob/living/inhand_holder.dm:144	display_messages,delete_mob	yes	full	proc
 type	/obj/item/mob_holder/purple_raptor	/obj/item/mob_holder	code/modules/mob/living/basic/lavaland/raptor/raptor_color.dm:161	live	obj_item_mob_holder_purple_raptor	1	0
 proc	/obj/item/mob_holder/purple_raptor	Initialize	code/modules/mob/living/basic/lavaland/raptor/raptor_color.dm:170	mapload,held_mob,worn_state,head_icon,lh_icon,rh_icon,worn_slot_flags	yes	full	proc
 proc	/obj/item/mob_holder/purple_raptor	Destroy	code/modules/mob/living/basic/lavaland/raptor/raptor_color.dm:202		yes	full	proc
@@ -79243,9 +79243,9 @@ type	/obj/item/shockpaddles/syndicate/nanotrasen	/obj/item/shockpaddles/syndicat
 type	/obj/item/shockpaddles/syndicate/cyborg	/obj/item/shockpaddles/syndicate	code/game/objects/items/tools/medical/defib.dm:742	live	obj_item_shockpaddles_syndicate_cyborg	0	0
 type	/obj/item/shockpaddles/syndicate/mod	/obj/item/shockpaddles/syndicate	code/modules/mod/modules/modules_medical.dm:292	live	obj_item_shockpaddles_syndicate_mod	0	0
 type	/obj/item/shockpaddles/mod	/obj/item/shockpaddles	code/modules/mod/modules/modules_medical.dm:267	live	obj_item_shockpaddles_mod	0	0
-type	/obj/item/reflexhammer	/obj/item	code/game/objects/items/tools/medical/reflex_hammer.dm:2	inert	obj_item_reflexhammer	0	0
-proc	/obj/item/reflexhammer	Initialize	code/game/objects/items/tools/medical/reflex_hammer.dm:14	mapload	no	-	proc
-proc	/obj/item/reflexhammer	suicide_act	code/game/objects/items/tools/medical/reflex_hammer.dm:18	user	no	-	proc
+type	/obj/item/reflexhammer	/obj/item	code/game/objects/items/tools/medical/reflex_hammer.dm:2	live	obj_item_reflexhammer	1	0
+proc	/obj/item/reflexhammer	Initialize	code/game/objects/items/tools/medical/reflex_hammer.dm:14	mapload	yes	full	proc
+proc	/obj/item/reflexhammer	suicide_act	code/game/objects/items/tools/medical/reflex_hammer.dm:18	user	yes	full	proc
 type	/obj/item/conversion_kit	/obj/item	code/game/objects/items/weaponry/melee/baton.dm:310	live	obj_item_conversion_kit	0	0
 type	/obj/item/chainsaw	/obj/item	code/game/objects/items/weaponry/melee/chainsaw.dm:4	live	obj_item_chainsaw	1	0
 proc	/obj/item/chainsaw	Initialize	code/game/objects/items/weaponry/melee/chainsaw.dm:35	mapload	yes	full	proc

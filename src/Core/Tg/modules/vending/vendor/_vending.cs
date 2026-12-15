@@ -451,3 +451,7 @@ public partial class obj_machinery_vending
         return dot;
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/modules/vending/vendor/_vending.dm:473
+public partial class datum_aas_config_entry_vendomat_age_control : datum_aas_config_entry { }

@@ -250,7 +250,7 @@ leave for later:
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/datums/components/crafting/_crafting.dm:381` | `construct_item`: an inert result (D132) keeps its type's declared `custom_materials` instead of its parts' (`set_custom_materials` would remove material effects its skipped Initialize never applied); a part made of a material SSmaterials does not create (meat, pizza: DV25) adds nothing to the result's materials | a craft whose result or parts are not ported | with each result's type; M8 (food materials) | `datums/components/crafting/_crafting.cs` |
-| `code/game/objects/items/handcuffs.dm:236`, `pillow.dm:48`, `weaponry/ranged/flamethrower.dm:46`, `weaponry/melee/spear.dm:79`, `:405`, `:500`, `:524`, `weaponry/shields.dm:186`, `storage/backpack.dm:57`, `devices/flashlight.dm:64`, `devices/radio/radio.dm:123`, `scanners/gas_analyzer.dm:44`, `machinery/pipe/construction.dm:177`, `research/anomaly/anomaly_core.dm:187`, `wizard/equipment/soulstone.dm:37`, `clothing/glasses/_glasses.dm:416`, `:437`, `clothing/head/jobs.dm:439`, `clothing/glasses/hud.dm:115`, `:159`, `:205`, `clothing/gloves/boxing.dm:20`, `color.dm:18`, `:50`, `surgery/surgery_tools.dm:309`, `guns/energy/kinetic_accelerator.dm:35`, `laser.dm:19`, `energy_gun.dm:21`, `ammunition/ballistic/shotgun.dm:200`, `cups/glassbottle.dm:36`, `cups/soda.dm:34`, `crafting/guncrafting.dm:25`, `:41`, `:55` | the other slapcrafting hosts: their `Initialize` is not translated (their types are inert or their own init waits for its milestone), so they get the element with it; their recipes are listed in the window | the host's init | each host's milestone | (the hosts' files) |
+| `code/game/objects/items/handcuffs.dm:236`, `pillow.dm:48`, `weaponry/ranged/flamethrower.dm:46`, `weaponry/melee/spear.dm:79`, `:405`, `:500`, `:524`, `weaponry/shields.dm:186`, `storage/backpack.dm:57`, `devices/flashlight.dm:64`, `devices/radio/radio.dm:123`, `scanners/gas_analyzer.dm:44`, `machinery/pipe/construction.dm:177`, `research/anomaly/anomaly_core.dm:187`, `wizard/equipment/soulstone.dm:37`, `clothing/glasses/_glasses.dm:416`, `:437`, `clothing/head/jobs.dm:439`, `clothing/glasses/hud.dm:115`, `:159`, `:205`, `clothing/gloves/boxing.dm:20`, `color.dm:18`, `:50`, `surgery/surgery_tools.dm:309`, `guns/energy/kinetic_accelerator.dm:35`, `laser.dm:19`, `energy_gun.dm:21`, `ammunition/ballistic/shotgun.dm:200`, `cups/glassbottle.dm:36`, `cups/soda.dm:34` | the other slapcrafting hosts: their `Initialize` is not translated (their types are inert or their own init waits for its milestone), so they get the element with it; their recipes are listed in the window | the host's init | each host's milestone | (the hosts' files) |
 
 ## 12. Explosions left for later (M5x slice 1, 2026-10-15)
 
@@ -5143,3 +5143,15 @@ ships them; the server's `REOPEN_ROUNDSTART_SUICIDE_ROLES` keys) live. What is l
 | `roundend.dm:9` (`gather_roundend_feedback`) | the round-end data file and its blackbox statistics | the round end | never (class C: the round's feedback logs) | `__HELPERS/roundend.cs` |
 | `ticker.dm:309-322`, `:327-329` | PostSetup's database row of the round (SSdbcore) and `send2adminchat`'s round-start notice (TGS) | the round start | never (class C) | `controllers/subsystem/ticker.cs` |
 The credits' `contributors.dmi` and the nebula's parallax keep their own rows in this file (`screen_objects/credits.dm:11-22`, `negative_traits.dm:477`).
+## 377. The departments' tools (round-departments.md B31)
+The package translated `datums/components/crafting/guncrafting.dm` whole (the weaponcrafting parts' Initialize and the receiver's,
+the stock's and the giant wrench's slapcraft recipes; the gun kits are live and are slapped onto their guns), `reflex_hammer.dm`
+(the knee tap, the suicide), `crowbar.dm:236` and `:311` (the jaws of life's and the jaws of recovery's forced-door alerts on the
+security and, for the paramedic's, the medical channel), `inhand_holder.dm:139-150` (the destructible holder: the held bee dies
+with it, tg's double-qdel runtime kept) and the outfits' extras of `janitor.dm:48`, `lawyer.dm:47`, `scientist.dm:56` and
+`shaft_miner.dm:104`. It also declared the 15 announcement entries that were generated-only (DV25: `init_subtypes` skipped them, so
+the arrivals shuttle, the gulag, the requests console, the bounty cube, Orion Trail, the brig cell, the bitrunning server, cargo,
+the lost crew, the labour stacker, department orders, the turbine and the vendors' age check never announced); every sender of
+them is translated and live.
+Closed: nothing is left. The pipegun stays tg's learned recipe (`CRAFT_MUST_BE_LEARNED`): a receiver slapped onto a stock crafts
+it only for a player who learned it.

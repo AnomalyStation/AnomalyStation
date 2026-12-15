@@ -1443,9 +1443,9 @@ public partial class obj_item_udder_raptor
     }
 }
 
-// tg: code/datums/components/crafting/guncrafting.dm:5
-[DmPath("/obj/item/weaponcrafting"), DmGeneratedOnly, DmInert]
-public partial class obj_item_weaponcrafting : obj_item
+// tg: code/datums/components/crafting/guncrafting.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/weaponcrafting")]
+public partial class obj_item_weaponcrafting
 {
     // tg: code/datums/components/crafting/guncrafting.dm:5
     public obj_item_weaponcrafting()
@@ -1454,9 +1454,9 @@ public partial class obj_item_weaponcrafting : obj_item
     }
 }
 
-// tg: code/datums/components/crafting/guncrafting.dm:15
-[DmPath("/obj/item/weaponcrafting/receiver"), DmGeneratedOnly, DmInert]
-public partial class obj_item_weaponcrafting_receiver : obj_item_weaponcrafting
+// tg: code/datums/components/crafting/guncrafting.dm:15 (the var block of a hand-written class)
+[DmPath("/obj/item/weaponcrafting/receiver")]
+public partial class obj_item_weaponcrafting_receiver
 {
     // tg: code/datums/components/crafting/guncrafting.dm:15
     public obj_item_weaponcrafting_receiver()
@@ -1475,9 +1475,9 @@ public partial class obj_item_weaponcrafting_receiver : obj_item_weaponcrafting
     }
 }
 
-// tg: code/datums/components/crafting/guncrafting.dm:30
-[DmPath("/obj/item/weaponcrafting/stock"), DmGeneratedOnly, DmInert]
-public partial class obj_item_weaponcrafting_stock : obj_item_weaponcrafting
+// tg: code/datums/components/crafting/guncrafting.dm:30 (the var block of a hand-written class)
+[DmPath("/obj/item/weaponcrafting/stock")]
+public partial class obj_item_weaponcrafting_stock
 {
     // tg: code/datums/components/crafting/guncrafting.dm:30
     public obj_item_weaponcrafting_stock()
@@ -1497,9 +1497,9 @@ public partial class obj_item_weaponcrafting_stock : obj_item_weaponcrafting
     }
 }
 
-// tg: code/datums/components/crafting/guncrafting.dm:46
-[DmPath("/obj/item/weaponcrafting/giant_wrench"), DmGeneratedOnly, DmInert]
-public partial class obj_item_weaponcrafting_giant_wrench : obj_item_weaponcrafting
+// tg: code/datums/components/crafting/guncrafting.dm:46 (the var block of a hand-written class)
+[DmPath("/obj/item/weaponcrafting/giant_wrench")]
+public partial class obj_item_weaponcrafting_giant_wrench
 {
     // tg: code/datums/components/crafting/guncrafting.dm:46
     public obj_item_weaponcrafting_giant_wrench()
@@ -1512,7 +1512,7 @@ public partial class obj_item_weaponcrafting_giant_wrench : obj_item_weaponcraft
 }
 
 // tg: code/datums/components/crafting/guncrafting.dm:64
-[DmPath("/obj/item/weaponcrafting/gunkit"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/weaponcrafting/gunkit"), DmGeneratedOnly]
 public partial class obj_item_weaponcrafting_gunkit : obj_item_weaponcrafting
 {
     // tg: code/datums/components/crafting/guncrafting.dm:64
@@ -1526,7 +1526,7 @@ public partial class obj_item_weaponcrafting_gunkit : obj_item_weaponcrafting
 }
 
 // tg: code/datums/components/crafting/guncrafting.dm:70
-[DmPath("/obj/item/weaponcrafting/gunkit/nuclear"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/weaponcrafting/gunkit/nuclear"), DmGeneratedOnly]
 public partial class obj_item_weaponcrafting_gunkit_nuclear : obj_item_weaponcrafting_gunkit
 {
     // tg: code/datums/components/crafting/guncrafting.dm:70
@@ -1545,7 +1545,7 @@ public partial class obj_item_weaponcrafting_gunkit_nuclear : obj_item_weaponcra
 }
 
 // tg: code/datums/components/crafting/guncrafting.dm:80
-[DmPath("/obj/item/weaponcrafting/gunkit/tesla"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/weaponcrafting/gunkit/tesla"), DmGeneratedOnly]
 public partial class obj_item_weaponcrafting_gunkit_tesla : obj_item_weaponcrafting_gunkit
 {
     // tg: code/datums/components/crafting/guncrafting.dm:80
@@ -1565,7 +1565,7 @@ public partial class obj_item_weaponcrafting_gunkit_tesla : obj_item_weaponcraft
 }
 
 // tg: code/datums/components/crafting/guncrafting.dm:86
-[DmPath("/obj/item/weaponcrafting/gunkit/xray"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/weaponcrafting/gunkit/xray"), DmGeneratedOnly]
 public partial class obj_item_weaponcrafting_gunkit_xray : obj_item_weaponcrafting_gunkit
 {
     // tg: code/datums/components/crafting/guncrafting.dm:86
@@ -1584,7 +1584,7 @@ public partial class obj_item_weaponcrafting_gunkit_xray : obj_item_weaponcrafti
 }
 
 // tg: code/datums/components/crafting/guncrafting.dm:97
-[DmPath("/obj/item/weaponcrafting/gunkit/ion"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/weaponcrafting/gunkit/ion"), DmGeneratedOnly]
 public partial class obj_item_weaponcrafting_gunkit_ion : obj_item_weaponcrafting_gunkit
 {
     // tg: code/datums/components/crafting/guncrafting.dm:97
@@ -1603,7 +1603,7 @@ public partial class obj_item_weaponcrafting_gunkit_ion : obj_item_weaponcraftin
 }
 
 // tg: code/datums/components/crafting/guncrafting.dm:102
-[DmPath("/obj/item/weaponcrafting/gunkit/temperature"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/weaponcrafting/gunkit/temperature"), DmGeneratedOnly]
 public partial class obj_item_weaponcrafting_gunkit_temperature : obj_item_weaponcrafting_gunkit
 {
     // tg: code/datums/components/crafting/guncrafting.dm:102
@@ -1622,7 +1622,7 @@ public partial class obj_item_weaponcrafting_gunkit_temperature : obj_item_weapo
 }
 
 // tg: code/datums/components/crafting/guncrafting.dm:107
-[DmPath("/obj/item/weaponcrafting/gunkit/beam_rifle"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/weaponcrafting/gunkit/beam_rifle"), DmGeneratedOnly]
 public partial class obj_item_weaponcrafting_gunkit_beam_rifle : obj_item_weaponcrafting_gunkit
 {
     // tg: code/datums/components/crafting/guncrafting.dm:107
@@ -1641,7 +1641,7 @@ public partial class obj_item_weaponcrafting_gunkit_beam_rifle : obj_item_weapon
 }
 
 // tg: code/datums/components/crafting/guncrafting.dm:119
-[DmPath("/obj/item/weaponcrafting/gunkit/ebow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/weaponcrafting/gunkit/ebow"), DmGeneratedOnly]
 public partial class obj_item_weaponcrafting_gunkit_ebow : obj_item_weaponcrafting_gunkit
 {
     // tg: code/datums/components/crafting/guncrafting.dm:119
@@ -1660,7 +1660,7 @@ public partial class obj_item_weaponcrafting_gunkit_ebow : obj_item_weaponcrafti
 }
 
 // tg: code/datums/components/crafting/guncrafting.dm:129
-[DmPath("/obj/item/weaponcrafting/gunkit/hellgun"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/weaponcrafting/gunkit/hellgun"), DmGeneratedOnly]
 public partial class obj_item_weaponcrafting_gunkit_hellgun : obj_item_weaponcrafting_gunkit
 {
     // tg: code/datums/components/crafting/guncrafting.dm:129
@@ -1672,7 +1672,7 @@ public partial class obj_item_weaponcrafting_gunkit_hellgun : obj_item_weaponcra
 }
 
 // tg: code/datums/components/crafting/guncrafting.dm:133
-[DmPath("/obj/item/weaponcrafting/gunkit/photon"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/weaponcrafting/gunkit/photon"), DmGeneratedOnly]
 public partial class obj_item_weaponcrafting_gunkit_photon : obj_item_weaponcrafting_gunkit
 {
     // tg: code/datums/components/crafting/guncrafting.dm:133
@@ -1691,7 +1691,7 @@ public partial class obj_item_weaponcrafting_gunkit_photon : obj_item_weaponcraf
 }
 
 // tg: code/datums/components/crafting/guncrafting.dm:138
-[DmPath("/obj/item/weaponcrafting/gunkit/sks"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/weaponcrafting/gunkit/sks"), DmGeneratedOnly]
 public partial class obj_item_weaponcrafting_gunkit_sks : obj_item_weaponcrafting_gunkit
 {
     // tg: code/datums/components/crafting/guncrafting.dm:138
@@ -3364,9 +3364,9 @@ public partial class obj_item_crowbar_power_syndicate : obj_item_crowbar_power
     }
 }
 
-// tg: code/game/objects/items/tools/engineering/crowbar.dm:274
-[DmPath("/obj/item/crowbar/power/paramedic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_crowbar_power_paramedic : obj_item_crowbar_power
+// tg: code/game/objects/items/tools/engineering/crowbar.dm:274 (the var block of a hand-written class)
+[DmPath("/obj/item/crowbar/power/paramedic")]
+public partial class obj_item_crowbar_power_paramedic
 {
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:274
     public obj_item_crowbar_power_paramedic()
@@ -3395,7 +3395,7 @@ public partial class obj_item_crowbar_power_paramedic : obj_item_crowbar_power
 }
 
 // tg: code/game/objects/items/tools/engineering/crowbar.dm:336
-[DmPath("/obj/item/crowbar/power/paramedic/silent"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/crowbar/power/paramedic/silent"), DmGeneratedOnly]
 public partial class obj_item_crowbar_power_paramedic_silent : obj_item_crowbar_power_paramedic
 {
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:336
@@ -6195,9 +6195,9 @@ public partial class obj_item_mob_holder
 [DmPath("/obj/item/mob_holder/drone")]
 public partial class obj_item_mob_holder_drone { }
 
-// tg: code/modules/mob/living/inhand_holder.dm:139
-[DmPath("/obj/item/mob_holder/destructible"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mob_holder_destructible : obj_item_mob_holder { }
+// tg: code/modules/mob/living/inhand_holder.dm:139 (the var block of a hand-written class)
+[DmPath("/obj/item/mob_holder/destructible")]
+public partial class obj_item_mob_holder_destructible { }
 
 // tg: code/modules/mob/living/basic/lavaland/raptor/raptor_color.dm:161 (the var block of a hand-written class)
 [DmPath("/obj/item/mob_holder/purple_raptor")]
@@ -27839,9 +27839,9 @@ public partial class obj_item_shockpaddles_mod : obj_item_shockpaddles
     }
 }
 
-// tg: code/game/objects/items/tools/medical/reflex_hammer.dm:2
-[DmPath("/obj/item/reflexhammer"), DmGeneratedOnly, DmInert]
-public partial class obj_item_reflexhammer : obj_item
+// tg: code/game/objects/items/tools/medical/reflex_hammer.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/reflexhammer")]
+public partial class obj_item_reflexhammer
 {
     // tg: code/game/objects/items/tools/medical/reflex_hammer.dm:2
     public obj_item_reflexhammer()

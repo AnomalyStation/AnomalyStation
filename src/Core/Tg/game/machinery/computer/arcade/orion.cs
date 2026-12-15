@@ -708,3 +708,7 @@ public sealed partial class TgState
     // tg: code/game/machinery/computer/arcade/orion.dm:10
     internal DmList obj_machinery_computer_arcade_orion_trail__orion_events;
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/game/machinery/computer/arcade/orion.dm:547
+public partial class datum_aas_config_entry_orion_violent_behavior_alert : datum_aas_config_entry { }

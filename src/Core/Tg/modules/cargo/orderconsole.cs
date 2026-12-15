@@ -616,3 +616,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
         frequency.post_signal(this, status_signal);
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/modules/cargo/orderconsole.dm:523
+public partial class datum_aas_config_entry_cargo_orders_announcement : datum_aas_config_entry { }

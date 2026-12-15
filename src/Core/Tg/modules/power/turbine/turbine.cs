@@ -882,3 +882,7 @@ public partial class obj_machinery_power_turbine_core_rotor : obj_machinery_powe
         return dot;
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/modules/power/turbine/turbine.dm:698
+public partial class datum_aas_config_entry_engineering_turbine_failure : datum_aas_config_entry { }

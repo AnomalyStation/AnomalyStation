@@ -2200,9 +2200,9 @@ public partial class datum_outfit_job_hos_mod : datum_outfit_job_hos
     }
 }
 
-// tg: code/modules/jobs/job_types/janitor.dm:36
-[DmPath("/datum/outfit/job/janitor"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_job_janitor : datum_outfit_job
+// tg: code/modules/jobs/job_types/janitor.dm:36 (the var block of a hand-written class)
+[DmPath("/datum/outfit/job/janitor")]
+public partial class datum_outfit_job_janitor
 {
     // tg: code/modules/jobs/job_types/janitor.dm:36
     public datum_outfit_job_janitor()
@@ -2225,9 +2225,9 @@ public partial class datum_outfit_job_janitor : datum_outfit_job
     }
 }
 
-// tg: code/modules/jobs/job_types/lawyer.dm:33
-[DmPath("/datum/outfit/job/lawyer"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_job_lawyer : datum_outfit_job
+// tg: code/modules/jobs/job_types/lawyer.dm:33 (the var block of a hand-written class)
+[DmPath("/datum/outfit/job/lawyer")]
+public partial class datum_outfit_job_lawyer
 {
     // tg: code/modules/jobs/job_types/lawyer.dm:33
     public datum_outfit_job_lawyer()
@@ -2555,9 +2555,9 @@ public partial class datum_outfit_job_roboticist_mod : datum_outfit_job_robotici
     }
 }
 
-// tg: code/modules/jobs/job_types/scientist.dm:41
-[DmPath("/datum/outfit/job/scientist"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_job_scientist : datum_outfit_job
+// tg: code/modules/jobs/job_types/scientist.dm:41 (the var block of a hand-written class)
+[DmPath("/datum/outfit/job/scientist")]
+public partial class datum_outfit_job_scientist
 {
     // tg: code/modules/jobs/job_types/scientist.dm:41
     public datum_outfit_job_scientist()
@@ -2578,9 +2578,9 @@ public partial class datum_outfit_job_scientist : datum_outfit_job
     }
 }
 
-// tg: code/modules/jobs/job_types/scientist.dm:72
-[DmPath("/datum/outfit/job/scientist/consistent"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_job_scientist_consistent : datum_outfit_job_scientist
+// tg: code/modules/jobs/job_types/scientist.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/outfit/job/scientist/consistent")]
+public partial class datum_outfit_job_scientist_consistent
 {
     // tg: code/modules/jobs/job_types/scientist.dm:72
     public datum_outfit_job_scientist_consistent()
@@ -2716,9 +2716,9 @@ public partial class datum_outfit_job_miner_equipped_mod : datum_outfit_job_mine
     }
 }
 
-// tg: code/modules/jobs/job_types/shaft_miner.dm:87
-[DmPath("/datum/outfit/job/miner/equipped/combat"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_job_miner_equipped_combat : datum_outfit_job_miner_equipped
+// tg: code/modules/jobs/job_types/shaft_miner.dm:87 (the var block of a hand-written class)
+[DmPath("/datum/outfit/job/miner/equipped/combat")]
+public partial class datum_outfit_job_miner_equipped_combat
 {
     // tg: code/modules/jobs/job_types/shaft_miner.dm:87
     public datum_outfit_job_miner_equipped_combat()

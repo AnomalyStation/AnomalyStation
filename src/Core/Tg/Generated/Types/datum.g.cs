@@ -10650,9 +10650,9 @@ public partial class datum_aas_config_entry_researched_node
     }
 }
 
-// tg: code/game/machinery/announcement_system.dm:335
-[DmPath("/datum/aas_config_entry/arrivals_broken"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_arrivals_broken : datum_aas_config_entry
+// tg: code/game/machinery/announcement_system.dm:335 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/arrivals_broken")]
+public partial class datum_aas_config_entry_arrivals_broken
 {
     // tg: code/game/machinery/announcement_system.dm:335
     public datum_aas_config_entry_arrivals_broken()
@@ -10690,9 +10690,9 @@ public partial class datum_aas_config_entry_announce_officer
     }
 }
 
-// tg: code/game/machinery/prisonlabor.dm:213
-[DmPath("/datum/aas_config_entry/gulag_produce"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_gulag_produce : datum_aas_config_entry
+// tg: code/game/machinery/prisonlabor.dm:213 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/gulag_produce")]
+public partial class datum_aas_config_entry_gulag_produce
 {
     // tg: code/game/machinery/prisonlabor.dm:213
     public datum_aas_config_entry_gulag_produce()
@@ -10747,9 +10747,9 @@ public partial class datum_aas_config_entry_rc_reta_announcement
     }
 }
 
-// tg: code/game/machinery/requests_console.dm:638
-[DmPath("/datum/aas_config_entry/rc_new_message"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_rc_new_message : datum_aas_config_entry
+// tg: code/game/machinery/requests_console.dm:638 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/rc_new_message")]
+public partial class datum_aas_config_entry_rc_new_message
 {
     // tg: code/game/machinery/requests_console.dm:638
     public datum_aas_config_entry_rc_new_message()
@@ -10766,9 +10766,9 @@ public partial class datum_aas_config_entry_rc_new_message : datum_aas_config_en
     }
 }
 
-// tg: code/game/machinery/civilian_bounty/bounty_cube.dm:124
-[DmPath("/datum/aas_config_entry/bounty_cube_created"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_bounty_cube_created : datum_aas_config_entry
+// tg: code/game/machinery/civilian_bounty/bounty_cube.dm:124 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/bounty_cube_created")]
+public partial class datum_aas_config_entry_bounty_cube_created
 {
     // tg: code/game/machinery/civilian_bounty/bounty_cube.dm:124
     public datum_aas_config_entry_bounty_cube_created()
@@ -10785,9 +10785,9 @@ public partial class datum_aas_config_entry_bounty_cube_created : datum_aas_conf
     }
 }
 
-// tg: code/game/machinery/civilian_bounty/bounty_cube.dm:136
-[DmPath("/datum/aas_config_entry/bounty_cube_unsent"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_bounty_cube_unsent : datum_aas_config_entry
+// tg: code/game/machinery/civilian_bounty/bounty_cube.dm:136 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/bounty_cube_unsent")]
+public partial class datum_aas_config_entry_bounty_cube_unsent
 {
     // tg: code/game/machinery/civilian_bounty/bounty_cube.dm:136
     public datum_aas_config_entry_bounty_cube_unsent()
@@ -10804,9 +10804,9 @@ public partial class datum_aas_config_entry_bounty_cube_unsent : datum_aas_confi
     }
 }
 
-// tg: code/game/machinery/computer/arcade/orion.dm:549
-[DmPath("/datum/aas_config_entry/orion_violent_behavior_alert"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_orion_violent_behavior_alert : datum_aas_config_entry
+// tg: code/game/machinery/computer/arcade/orion.dm:549 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/orion_violent_behavior_alert")]
+public partial class datum_aas_config_entry_orion_violent_behavior_alert
 {
     // tg: code/game/machinery/computer/arcade/orion.dm:549
     public datum_aas_config_entry_orion_violent_behavior_alert()
@@ -10842,9 +10842,9 @@ public partial class datum_aas_config_entry_order_console
     }
 }
 
-// tg: code/game/machinery/doors/brigdoors.dm:280
-[DmPath("/datum/aas_config_entry/brig_cell_release_announcement"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_brig_cell_release_announcement : datum_aas_config_entry
+// tg: code/game/machinery/doors/brigdoors.dm:280 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/brig_cell_release_announcement")]
+public partial class datum_aas_config_entry_brig_cell_release_announcement
 {
     // tg: code/game/machinery/doors/brigdoors.dm:280
     public datum_aas_config_entry_brig_cell_release_announcement()
@@ -10861,9 +10861,9 @@ public partial class datum_aas_config_entry_brig_cell_release_announcement : dat
     }
 }
 
-// tg: code/game/objects/items/tools/engineering/crowbar.dm:241
-[DmPath("/datum/aas_config_entry/jaws_entry_alert"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_jaws_entry_alert : datum_aas_config_entry
+// tg: code/game/objects/items/tools/engineering/crowbar.dm:241 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/jaws_entry_alert")]
+public partial class datum_aas_config_entry_jaws_entry_alert
 {
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:241
     public datum_aas_config_entry_jaws_entry_alert()
@@ -10880,9 +10880,9 @@ public partial class datum_aas_config_entry_jaws_entry_alert : datum_aas_config_
     }
 }
 
-// tg: code/game/objects/items/tools/engineering/crowbar.dm:324
-[DmPath("/datum/aas_config_entry/jaws_entry_alert_paramedic"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_jaws_entry_alert_paramedic : datum_aas_config_entry
+// tg: code/game/objects/items/tools/engineering/crowbar.dm:324 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/jaws_entry_alert_paramedic")]
+public partial class datum_aas_config_entry_jaws_entry_alert_paramedic
 {
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:324
     public datum_aas_config_entry_jaws_entry_alert_paramedic()
@@ -10918,9 +10918,9 @@ public partial class datum_aas_config_entry_medical_cryo_announcements
     }
 }
 
-// tg: code/modules/bitrunning/server/_parent.dm:199
-[DmPath("/datum/aas_config_entry/bitrunning_QS_ready_announcement"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_bitrunning_QS_ready_announcement : datum_aas_config_entry
+// tg: code/modules/bitrunning/server/_parent.dm:199 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/bitrunning_QS_ready_announcement")]
+public partial class datum_aas_config_entry_bitrunning_QS_ready_announcement
 {
     // tg: code/modules/bitrunning/server/_parent.dm:199
     public datum_aas_config_entry_bitrunning_QS_ready_announcement()
@@ -10937,9 +10937,9 @@ public partial class datum_aas_config_entry_bitrunning_QS_ready_announcement : d
     }
 }
 
-// tg: code/modules/cargo/orderconsole.dm:524
-[DmPath("/datum/aas_config_entry/cargo_orders_announcement"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_cargo_orders_announcement : datum_aas_config_entry
+// tg: code/modules/cargo/orderconsole.dm:524 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/cargo_orders_announcement")]
+public partial class datum_aas_config_entry_cargo_orders_announcement
 {
     // tg: code/modules/cargo/orderconsole.dm:524
     public datum_aas_config_entry_cargo_orders_announcement()
@@ -10956,9 +10956,9 @@ public partial class datum_aas_config_entry_cargo_orders_announcement : datum_aa
     }
 }
 
-// tg: code/modules/lost_crew/lost_crew_manager.dm:164
-[DmPath("/datum/aas_config_entry/medical_lost_crew_reward"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_medical_lost_crew_reward : datum_aas_config_entry
+// tg: code/modules/lost_crew/lost_crew_manager.dm:164 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/medical_lost_crew_reward")]
+public partial class datum_aas_config_entry_medical_lost_crew_reward
 {
     // tg: code/modules/lost_crew/lost_crew_manager.dm:164
     public datum_aas_config_entry_medical_lost_crew_reward()
@@ -10976,9 +10976,9 @@ public partial class datum_aas_config_entry_medical_lost_crew_reward : datum_aas
     }
 }
 
-// tg: code/modules/mining/laborcamp/laborstacker.dm:242
-[DmPath("/datum/aas_config_entry/security_labor_stacker"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_security_labor_stacker : datum_aas_config_entry
+// tg: code/modules/mining/laborcamp/laborstacker.dm:242 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/security_labor_stacker")]
+public partial class datum_aas_config_entry_security_labor_stacker
 {
     // tg: code/modules/mining/laborcamp/laborstacker.dm:242
     public datum_aas_config_entry_security_labor_stacker()
@@ -10995,9 +10995,9 @@ public partial class datum_aas_config_entry_security_labor_stacker : datum_aas_c
     }
 }
 
-// tg: code/modules/modular_computers/file_system/programs/dept_order.dm:269
-[DmPath("/datum/aas_config_entry/department_orders"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_department_orders : datum_aas_config_entry
+// tg: code/modules/modular_computers/file_system/programs/dept_order.dm:269 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/department_orders")]
+public partial class datum_aas_config_entry_department_orders
 {
     // tg: code/modules/modular_computers/file_system/programs/dept_order.dm:269
     public datum_aas_config_entry_department_orders()
@@ -11014,9 +11014,9 @@ public partial class datum_aas_config_entry_department_orders : datum_aas_config
     }
 }
 
-// tg: code/modules/modular_computers/file_system/programs/dept_order.dm:280
-[DmPath("/datum/aas_config_entry/department_orders_cargo"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_department_orders_cargo : datum_aas_config_entry
+// tg: code/modules/modular_computers/file_system/programs/dept_order.dm:280 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/department_orders_cargo")]
+public partial class datum_aas_config_entry_department_orders_cargo
 {
     // tg: code/modules/modular_computers/file_system/programs/dept_order.dm:280
     public datum_aas_config_entry_department_orders_cargo()
@@ -11033,9 +11033,9 @@ public partial class datum_aas_config_entry_department_orders_cargo : datum_aas_
     }
 }
 
-// tg: code/modules/power/turbine/turbine.dm:699
-[DmPath("/datum/aas_config_entry/engineering_turbine_failure"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_engineering_turbine_failure : datum_aas_config_entry
+// tg: code/modules/power/turbine/turbine.dm:699 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/engineering_turbine_failure")]
+public partial class datum_aas_config_entry_engineering_turbine_failure
 {
     // tg: code/modules/power/turbine/turbine.dm:699
     public datum_aas_config_entry_engineering_turbine_failure()
@@ -11052,9 +11052,9 @@ public partial class datum_aas_config_entry_engineering_turbine_failure : datum_
     }
 }
 
-// tg: code/modules/vending/vendor/_vending.dm:474
-[DmPath("/datum/aas_config_entry/vendomat_age_control"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_vendomat_age_control : datum_aas_config_entry
+// tg: code/modules/vending/vendor/_vending.dm:474 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/vendomat_age_control")]
+public partial class datum_aas_config_entry_vendomat_age_control
 {
     // tg: code/modules/vending/vendor/_vending.dm:474
     public datum_aas_config_entry_vendomat_age_control()

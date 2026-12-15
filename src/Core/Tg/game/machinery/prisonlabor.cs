@@ -315,3 +315,7 @@ public partial class obj_item_producepad : obj_item
         return base.Destroy(force);
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/game/machinery/prisonlabor.dm:212
+public partial class datum_aas_config_entry_gulag_produce : datum_aas_config_entry { }
