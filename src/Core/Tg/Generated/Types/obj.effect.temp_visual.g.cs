@@ -2816,9 +2816,9 @@ public partial class obj_effect_temp_visual_teleporting_tornado
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:119
-[DmPath("/obj/effect/temp_visual/teleport_flux"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_teleport_flux : obj_effect_temp_visual
+// tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:119 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/teleport_flux")]
+public partial class obj_effect_temp_visual_teleport_flux
 {
     // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:119
     public obj_effect_temp_visual_teleport_flux()

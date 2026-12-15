@@ -2184,9 +2184,9 @@ public partial class datum_antagonist_wishgranter
     }
 }
 
-// tg: code/modules/antagonists/wizard/imp_antag.dm:8
-[DmPath("/datum/antagonist/imp"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_imp : datum_antagonist
+// tg: code/modules/antagonists/wizard/imp_antag.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/imp")]
+public partial class datum_antagonist_imp
 {
     // tg: code/modules/antagonists/wizard/imp_antag.dm:8
     public datum_antagonist_imp()
@@ -2200,7 +2200,7 @@ public partial class datum_antagonist_imp : datum_antagonist
 }
 
 // tg: code/modules/antagonists/wizard/slaughter_antag.dm:2 (the var block of a hand-written class)
-[DmPath("/datum/antagonist/slaughter"), DmInert]
+[DmPath("/datum/antagonist/slaughter")]
 public partial class datum_antagonist_slaughter
 {
     public string fluff = "You're a Demon of Wrath, often dragged into reality by wizards to terrorize their enemies."; // tg: code/modules/antagonists/wizard/slaughter_antag.dm:10
@@ -2223,7 +2223,7 @@ public partial class datum_antagonist_slaughter
 }
 
 // tg: code/modules/antagonists/wizard/slaughter_antag.dm:69
-[DmPath("/datum/antagonist/slaughter/laughter"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/slaughter/laughter"), DmGeneratedOnly]
 public partial class datum_antagonist_slaughter_laughter : datum_antagonist_slaughter
 {
     // tg: code/modules/antagonists/wizard/slaughter_antag.dm:69
@@ -2309,7 +2309,7 @@ public partial class datum_antagonist_wizard_apprentice_imposter
 }
 
 // tg: code/modules/antagonists/wizard/wizard.dm:383 (the var block of a hand-written class)
-[DmPath("/datum/antagonist/wizard/academy"), DmInert]
+[DmPath("/datum/antagonist/wizard/academy")]
 public partial class datum_antagonist_wizard_academy
 {
     // tg: code/modules/antagonists/wizard/wizard.dm:383
@@ -2324,7 +2324,7 @@ public partial class datum_antagonist_wizard_academy
 }
 
 // tg: code/modules/antagonists/wizard/wizard.dm:33 (the var block of a hand-written class)
-[DmPath("/datum/antagonist/wizard_minion"), DmInert]
+[DmPath("/datum/antagonist/wizard_minion")]
 public partial class datum_antagonist_wizard_minion
 {
     public datum_team_wizard wiz_team; // tg: code/modules/antagonists/wizard/wizard.dm:39

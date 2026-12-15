@@ -1504,9 +1504,9 @@ public partial class datum_outfit_contractor_partner
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/artefact.dm:300
-[DmPath("/datum/outfit/roman"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_roman : datum_outfit
+// tg: code/modules/antagonists/wizard/equipment/artefact.dm:300 (the var block of a hand-written class)
+[DmPath("/datum/outfit/roman")]
+public partial class datum_outfit_roman
 {
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:300
     public datum_outfit_roman()

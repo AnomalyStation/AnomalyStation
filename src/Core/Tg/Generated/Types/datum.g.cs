@@ -3933,9 +3933,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_morph
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1088
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1088 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1088
     public datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon()
@@ -28313,9 +28313,9 @@ public partial class datum_team_nation
     }
 }
 
-// tg: code/modules/antagonists/wizard/wizard.dm:114
-[DmPath("/datum/team/wizard"), DmGeneratedOnly, DmInert]
-public partial class datum_team_wizard : datum_team
+// tg: code/modules/antagonists/wizard/wizard.dm:114 (the var block of a hand-written class)
+[DmPath("/datum/team/wizard")]
+public partial class datum_team_wizard
 {
     public datum_antagonist_wizard master_wizard; // tg: code/modules/antagonists/wizard/wizard.dm:115
 

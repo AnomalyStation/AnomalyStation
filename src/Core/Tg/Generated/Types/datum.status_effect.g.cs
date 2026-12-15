@@ -4796,7 +4796,7 @@ public partial class datum_status_effect_void_chomped : datum_status_effect
 }
 
 // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:138 (the var block of a hand-written class)
-[DmPath("/datum/status_effect/teleport_flux"), DmInert]
+[DmPath("/datum/status_effect/teleport_flux")]
 public partial class datum_status_effect_teleport_flux
 {
     public float tp_damage = 15; // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:146
@@ -4815,7 +4815,7 @@ public partial class datum_status_effect_teleport_flux
 }
 
 // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:186 (the var block of a hand-written class)
-[DmPath("/datum/status_effect/teleport_flux/perma"), DmInert]
+[DmPath("/datum/status_effect/teleport_flux/perma")]
 public partial class datum_status_effect_teleport_flux_perma
 {
     // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:186

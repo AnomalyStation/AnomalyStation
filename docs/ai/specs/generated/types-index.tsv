@@ -9657,10 +9657,10 @@ type	/datum/dynamic_ruleset/midround/from_ghosts/morph	/datum/dynamic_ruleset/mi
 proc	/datum/dynamic_ruleset/midround/from_ghosts/morph	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1077		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/morph	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1080		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/morph	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1083	candidate	yes	full	proc
-type	/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1088	inert	datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1100		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1103		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1108	candidate	no	-	proc
+type	/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1088	live	datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1100		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1103		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1108	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_living	/datum/dynamic_ruleset/midround	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1112	live	datum_dynamic_ruleset_midround_from_living	1	0
 proc	/datum/dynamic_ruleset/midround/from_living	collect_candidates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1116		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_living	is_valid_candidate	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1119	candidate,candidate_client	yes	full	proc
@@ -11008,8 +11008,8 @@ type	/datum/outfit/traitor	/datum/outfit	code/modules/antagonists/traitor/datum_
 proc	/datum/outfit/traitor	post_equip	code/modules/antagonists/traitor/datum_traitor.dm:333	H,visuals_only	yes	full	proc
 type	/datum/outfit/contractor_partner	/datum/outfit	code/modules/antagonists/traitor/contractor/contract_teammate.dm:21	live	datum_outfit_contractor_partner	1	0
 proc	/datum/outfit/contractor_partner	post_equip	code/modules/antagonists/traitor/contractor/contract_teammate.dm:42	H,visuals_only	yes	full	proc
-type	/datum/outfit/roman	/datum/outfit	code/modules/antagonists/wizard/equipment/artefact.dm:300	inert	datum_outfit_roman	0	0
-proc	/datum/outfit/roman	pre_equip	code/modules/antagonists/wizard/equipment/artefact.dm:308	H,visuals_only	no	-	proc
+type	/datum/outfit/roman	/datum/outfit	code/modules/antagonists/wizard/equipment/artefact.dm:300	live	datum_outfit_roman	1	0
+proc	/datum/outfit/roman	pre_equip	code/modules/antagonists/wizard/equipment/artefact.dm:308	H,visuals_only	yes	full	proc
 type	/datum/outfit/job	/datum/outfit	code/modules/jobs/job_types/_job.dm:335	base	datum_outfit_job	1	0
 proc	/datum/outfit/job	pre_equip	code/modules/jobs/job_types/_job.dm:357	H,visuals_only	yes	full	proc
 proc	/datum/outfit/job	post_equip	code/modules/jobs/job_types/_job.dm:394	equipped,visuals_only	yes	full	proc
@@ -14021,13 +14021,13 @@ proc	/datum/status_effect/planet_allergy	tick	code/modules/antagonists/voidwalke
 type	/datum/status_effect/void_chomped	/datum/status_effect	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:20	inert	datum_status_effect_void_chomped	0	0
 proc	/datum/status_effect/void_chomped	on_apply	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:26		no	-	proc
 proc	/datum/status_effect/void_chomped	on_remove	code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:30		no	-	proc
-type	/datum/status_effect/teleport_flux	/datum/status_effect	code/modules/antagonists/wizard/equipment/teleport_rod.dm:138	inert	datum_status_effect_teleport_flux	1	0
+type	/datum/status_effect/teleport_flux	/datum/status_effect	code/modules/antagonists/wizard/equipment/teleport_rod.dm:138	live	datum_status_effect_teleport_flux	1	0
 proc	/datum/status_effect/teleport_flux	on_apply	code/modules/antagonists/wizard/equipment/teleport_rod.dm:150		yes	full	proc
 proc	/datum/status_effect/teleport_flux	on_remove	code/modules/antagonists/wizard/equipment/teleport_rod.dm:154		yes	full	proc
 proc	/datum/status_effect/teleport_flux	teleported	code/modules/antagonists/wizard/equipment/teleport_rod.dm:157	source,destination,channel	yes	full	proc root
-proc	/datum/status_effect/teleport_flux	update_particles	code/modules/antagonists/wizard/equipment/teleport_rod.dm:171		no	-	proc
-proc	/datum/status_effect/teleport_flux	refresh	code/modules/antagonists/wizard/equipment/teleport_rod.dm:181	effect	no	-	proc
-type	/datum/status_effect/teleport_flux/perma	/datum/status_effect/teleport_flux	code/modules/antagonists/wizard/equipment/teleport_rod.dm:186	inert	datum_status_effect_teleport_flux_perma	1	0
+proc	/datum/status_effect/teleport_flux	update_particles	code/modules/antagonists/wizard/equipment/teleport_rod.dm:171		yes	full	proc
+proc	/datum/status_effect/teleport_flux	refresh	code/modules/antagonists/wizard/equipment/teleport_rod.dm:181	effect	yes	full	proc
+type	/datum/status_effect/teleport_flux/perma	/datum/status_effect/teleport_flux	code/modules/antagonists/wizard/equipment/teleport_rod.dm:186	live	datum_status_effect_teleport_flux_perma	1	0
 proc	/datum/status_effect/teleport_flux/perma	on_apply	code/modules/antagonists/wizard/equipment/teleport_rod.dm:192		yes	full	proc
 proc	/datum/status_effect/teleport_flux/perma	on_remove	code/modules/antagonists/wizard/equipment/teleport_rod.dm:196		yes	full	proc
 proc	/datum/status_effect/teleport_flux/perma	gained_gift	code/modules/antagonists/wizard/equipment/teleport_rod.dm:200	source,trait	yes	full	proc root
@@ -29231,17 +29231,17 @@ proc	/datum/antagonist/wishgranter	forge_objectives	code/modules/antagonists/wis
 proc	/datum/antagonist/wishgranter	on_gain	code/modules/antagonists/wishgranter/wishgranter.dm:13		yes	full	proc
 proc	/datum/antagonist/wishgranter	greet	code/modules/antagonists/wishgranter/wishgranter.dm:18		yes	full	proc
 proc	/datum/antagonist/wishgranter	give_powers	code/modules/antagonists/wishgranter/wishgranter.dm:23		yes	full	proc root
-type	/datum/antagonist/imp	/datum/antagonist	code/modules/antagonists/wizard/imp_antag.dm:8	inert	datum_antagonist_imp	0	0
-proc	/datum/antagonist/imp	on_gain	code/modules/antagonists/wizard/imp_antag.dm:14		no	-	proc
-proc	/datum/antagonist/imp	give_objectives	code/modules/antagonists/wizard/imp_antag.dm:18		no	-	proc root
-proc	/datum/antagonist/imp	ui_static_data	code/modules/antagonists/wizard/imp_antag.dm:24	user	no	-	proc
-type	/datum/antagonist/slaughter	/datum/antagonist	code/modules/antagonists/wizard/slaughter_antag.dm:2	inert	datum_antagonist_slaughter	1	0
+type	/datum/antagonist/imp	/datum/antagonist	code/modules/antagonists/wizard/imp_antag.dm:8	live	datum_antagonist_imp	1	0
+proc	/datum/antagonist/imp	on_gain	code/modules/antagonists/wizard/imp_antag.dm:14		yes	full	proc
+proc	/datum/antagonist/imp	give_objectives	code/modules/antagonists/wizard/imp_antag.dm:18		yes	full	proc root
+proc	/datum/antagonist/imp	ui_static_data	code/modules/antagonists/wizard/imp_antag.dm:24	user	yes	full	proc
+type	/datum/antagonist/slaughter	/datum/antagonist	code/modules/antagonists/wizard/slaughter_antag.dm:2	live	datum_antagonist_slaughter	1	0
 proc	/datum/antagonist/slaughter	on_gain	code/modules/antagonists/wizard/slaughter_antag.dm:16		yes	full	proc
 proc	/datum/antagonist/slaughter	greet	code/modules/antagonists/wizard/slaughter_antag.dm:20		yes	full	proc
 proc	/datum/antagonist/slaughter	forge_objectives	code/modules/antagonists/wizard/slaughter_antag.dm:25		yes	full	proc
 proc	/datum/antagonist/slaughter	ui_static_data	code/modules/antagonists/wizard/slaughter_antag.dm:38	user	yes	full	proc
-proc	/datum/antagonist/slaughter	roundend_report	code/modules/antagonists/wizard/slaughter_antag.dm:45		no	-	proc
-type	/datum/antagonist/slaughter/laughter	/datum/antagonist/slaughter	code/modules/antagonists/wizard/slaughter_antag.dm:69	inert	datum_antagonist_slaughter_laughter	0	0
+proc	/datum/antagonist/slaughter	roundend_report	code/modules/antagonists/wizard/slaughter_antag.dm:45		yes	full	proc
+type	/datum/antagonist/slaughter/laughter	/datum/antagonist/slaughter	code/modules/antagonists/wizard/slaughter_antag.dm:69	live	datum_antagonist_slaughter_laughter	0	0
 type	/datum/antagonist/wizard	/datum/antagonist	code/modules/antagonists/wizard/wizard.dm:5	live	datum_antagonist_wizard	1	0
 proc	/datum/antagonist/wizard	on_gain	code/modules/antagonists/wizard/wizard.dm:80		yes	full	proc
 proc	/datum/antagonist/wizard	Destroy	code/modules/antagonists/wizard/wizard.dm:99		yes	full	proc
@@ -29271,17 +29271,17 @@ proc	/datum/antagonist/wizard/apprentice	create_objectives	code/modules/antagoni
 type	/datum/antagonist/wizard/apprentice/imposter	/datum/antagonist/wizard/apprentice	code/modules/antagonists/wizard/wizard.dm:346	live	datum_antagonist_wizard_apprentice_imposter	1	0
 proc	/datum/antagonist/wizard/apprentice/imposter	greet	code/modules/antagonists/wizard/wizard.dm:351		yes	full	proc
 proc	/datum/antagonist/wizard/apprentice/imposter	equip_wizard	code/modules/antagonists/wizard/wizard.dm:356		yes	full	proc
-type	/datum/antagonist/wizard/academy	/datum/antagonist/wizard	code/modules/antagonists/wizard/wizard.dm:383	inert	datum_antagonist_wizard_academy	1	0
+type	/datum/antagonist/wizard/academy	/datum/antagonist/wizard	code/modules/antagonists/wizard/wizard.dm:383	live	datum_antagonist_wizard_academy	1	0
 proc	/datum/antagonist/wizard/academy	assign_ritual	code/modules/antagonists/wizard/wizard.dm:389		yes	full	proc
-proc	/datum/antagonist/wizard/academy	equip_wizard	code/modules/antagonists/wizard/wizard.dm:392		no	-	proc
-proc	/datum/antagonist/wizard/academy	create_objectives	code/modules/antagonists/wizard/wizard.dm:408		no	-	proc
-type	/datum/antagonist/wizard_minion	/datum/antagonist	code/modules/antagonists/wizard/wizard.dm:33	inert	datum_antagonist_wizard_minion	1	0
+proc	/datum/antagonist/wizard/academy	equip_wizard	code/modules/antagonists/wizard/wizard.dm:392		yes	full	proc
+proc	/datum/antagonist/wizard/academy	create_objectives	code/modules/antagonists/wizard/wizard.dm:408		yes	full	proc
+type	/datum/antagonist/wizard_minion	/datum/antagonist	code/modules/antagonists/wizard/wizard.dm:33	live	datum_antagonist_wizard_minion	1	0
 proc	/datum/antagonist/wizard_minion	create_team	code/modules/antagonists/wizard/wizard.dm:41	new_team	yes	full	proc
 proc	/datum/antagonist/wizard_minion	apply_innate_effects	code/modules/antagonists/wizard/wizard.dm:48	mob_override	yes	full	proc
 proc	/datum/antagonist/wizard_minion	remove_innate_effects	code/modules/antagonists/wizard/wizard.dm:53	mob_override	yes	full	proc
 proc	/datum/antagonist/wizard_minion	on_gain	code/modules/antagonists/wizard/wizard.dm:57		yes	full	proc
 proc	/datum/antagonist/wizard_minion	on_removal	code/modules/antagonists/wizard/wizard.dm:64		yes	full	proc
-proc	/datum/antagonist/wizard_minion	create_objectives	code/modules/antagonists/wizard/wizard.dm:68		no	-	proc root
+proc	/datum/antagonist/wizard_minion	create_objectives	code/modules/antagonists/wizard/wizard.dm:68		yes	full	proc root
 proc	/datum/antagonist/wizard_minion	get_team	code/modules/antagonists/wizard/wizard.dm:77		yes	full	proc
 type	/datum/antagonist/wizard_prank_vendetta	/datum/antagonist	code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:71	live	datum_antagonist_wizard_prank_vendetta	0	0
 type	/datum/antagonist/xeno	/datum/antagonist	code/modules/antagonists/xeno/xeno.dm:19	live	datum_antagonist_xeno	1	0
@@ -33554,8 +33554,8 @@ proc	/datum/team/nation	new_possible_separatist	code/modules/antagonists/separat
 proc	/datum/team/nation	generate_nation_objectives	code/modules/antagonists/separatist/separatist.dm:44	are_we_hostile,target_nation	yes	full	proc root
 proc	/datum/team/nation	war_declared	code/modules/antagonists/separatist/separatist.dm:64	attacking_nation	yes	full	proc root
 proc	/datum/team/nation	update_all_member_objectives	code/modules/antagonists/separatist/separatist.dm:73	message	yes	full	proc root
-type	/datum/team/wizard	/datum/team	code/modules/antagonists/wizard/wizard.dm:114	inert	datum_team_wizard	0	0
-proc	/datum/team/wizard	roundend_report	code/modules/antagonists/wizard/wizard.dm:450		no	-	proc
+type	/datum/team/wizard	/datum/team	code/modules/antagonists/wizard/wizard.dm:114	live	datum_team_wizard	1	0
+proc	/datum/team/wizard	roundend_report	code/modules/antagonists/wizard/wizard.dm:450		yes	full	proc
 type	/datum/team/xeno	/datum/team	code/modules/antagonists/xeno/xeno.dm:9	live	datum_team_xeno	1	0
 proc	/datum/team/xeno	roundend_report	code/modules/antagonists/xeno/xeno.dm:12		yes	full	proc
 type	/datum/team/xeno/captive	/datum/team/xeno	code/modules/antagonists/xeno/xeno.dm:102	live	datum_team_xeno_captive	1	0
@@ -38587,8 +38587,8 @@ type	/datum/round_event/wizard/rpgloot	/datum/round_event/wizard	code/modules/ev
 proc	/datum/round_event/wizard/rpgloot	start	code/modules/events/wizard/rpgloot.dm:11		yes	full	proc
 type	/datum/round_event/wizard/rpgtitles	/datum/round_event/wizard	code/modules/events/wizard/rpgtitles.dm:11	live	datum_round_event_wizard_rpgtitles	1	0
 proc	/datum/round_event/wizard/rpgtitles	start	code/modules/events/wizard/rpgtitles.dm:11		yes	full	proc
-type	/datum/round_event/wizard/shuffle	/datum/round_event/wizard	code/modules/events/wizard/shuffle.dm:1	inert	datum_round_event_wizard_shuffle	0	0
-proc	/datum/round_event/wizard/shuffle	start	code/modules/events/wizard/shuffle.dm:1		no	-	proc
+type	/datum/round_event/wizard/shuffle	/datum/round_event/wizard	code/modules/events/wizard/shuffle.dm:1	live	datum_round_event_wizard_shuffle	1	0
+proc	/datum/round_event/wizard/shuffle	start	code/modules/events/wizard/shuffle.dm:1		yes	full	proc
 type	/datum/round_event/wizard/shuffleloc	/datum/round_event/wizard	code/modules/events/wizard/shuffle.dm:14	live	datum_round_event_wizard_shuffleloc	1	0
 proc	/datum/round_event/wizard/shuffleloc	start	code/modules/events/wizard/shuffle.dm:14		yes	full	proc
 type	/datum/round_event/wizard/shufflenames	/datum/round_event/wizard	code/modules/events/wizard/shuffle.dm:49	live	datum_round_event_wizard_shufflenames	1	0
@@ -73857,12 +73857,12 @@ proc	/obj/item/organ/heart/cursed	on_mob_insert	code/modules/surgery/organs/inte
 proc	/obj/item/organ/heart/cursed	on_mob_remove	code/modules/surgery/organs/internal/heart/_heart.dm:197	accursed,special,movement_flags	yes	full	proc
 proc	/obj/item/organ/heart/cursed	hear_beat_noise	code/modules/surgery/organs/internal/heart/_heart.dm:202	hearer	yes	full	proc
 type	/obj/item/organ/heart/cursed/wizard	/obj/item/organ/heart/cursed	code/modules/antagonists/wizard/equipment/artefact.dm:314	live	obj_item_organ_heart_cursed_wizard	0	0
-type	/obj/item/organ/heart/demon	/obj/item/organ/heart	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:3	inert	obj_item_organ_heart_demon	0	0
-proc	/obj/item/organ/heart/demon	Initialize	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:9	mapload	no	-	proc
-proc	/obj/item/organ/heart/demon	attack	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:13	target_mob,user,target	no	-	proc
-proc	/obj/item/organ/heart/demon	on_mob_insert	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:36	heart_owner	no	-	proc
-proc	/obj/item/organ/heart/demon	on_mob_remove	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:42	heart_owner,special,movement_flags	no	-	proc
-proc	/obj/item/organ/heart/demon	Stop	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:47		no	-	proc
+type	/obj/item/organ/heart/demon	/obj/item/organ/heart	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:3	live	obj_item_organ_heart_demon	1	0
+proc	/obj/item/organ/heart/demon	Initialize	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:9	mapload	yes	full	proc
+proc	/obj/item/organ/heart/demon	attack	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:13	target_mob,user,target	yes	full	proc
+proc	/obj/item/organ/heart/demon	on_mob_insert	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:36	heart_owner	yes	full	proc
+proc	/obj/item/organ/heart/demon	on_mob_remove	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:42	heart_owner,special,movement_flags	yes	full	proc
+proc	/obj/item/organ/heart/demon	Stop	code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:47		yes	full	proc
 type	/obj/item/organ/heart/vampire	/obj/item/organ/heart	code/modules/mob/living/carbon/human/species_types/vampire.dm:267	live	obj_item_organ_heart_vampire	0	0
 type	/obj/item/organ/heart/evolved	/obj/item/organ/heart	code/modules/surgery/organs/internal/heart/_heart.dm:348	live	obj_item_organ_heart_evolved	1	0
 proc	/obj/item/organ/heart/evolved	on_life	code/modules/surgery/organs/internal/heart/_heart.dm:358	seconds_per_tick	yes	full	proc
@@ -94752,8 +94752,8 @@ proc	/obj/effect/temp_visual/teleporting_tornado	Initialize	code/modules/antagon
 proc	/obj/effect/temp_visual/teleporting_tornado	check_teleport	code/modules/antagonists/wizard/equipment/artefact.dm:367	source,crossed	yes	full	proc root
 proc	/obj/effect/temp_visual/teleporting_tornado	send_away	code/modules/antagonists/wizard/equipment/artefact.dm:379		yes	full	proc root
 proc	/obj/effect/temp_visual/teleporting_tornado	Destroy	code/modules/antagonists/wizard/equipment/artefact.dm:388		yes	full	proc
-type	/obj/effect/temp_visual/teleport_flux	/obj/effect/temp_visual	code/modules/antagonists/wizard/equipment/teleport_rod.dm:119	inert	obj_effect_temp_visual_teleport_flux	0	0
-proc	/obj/effect/temp_visual/teleport_flux	Initialize	code/modules/antagonists/wizard/equipment/teleport_rod.dm:129	mapload,copy_dir	no	-	proc
+type	/obj/effect/temp_visual/teleport_flux	/obj/effect/temp_visual	code/modules/antagonists/wizard/equipment/teleport_rod.dm:119	live	obj_effect_temp_visual_teleport_flux	1	0
+proc	/obj/effect/temp_visual/teleport_flux	Initialize	code/modules/antagonists/wizard/equipment/teleport_rod.dm:129	mapload,copy_dir	yes	full	proc
 type	/obj/effect/temp_visual/wizard_rune	/obj/effect/temp_visual	code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:295	live	obj_effect_temp_visual_wizard_rune	1	0
 proc	/obj/effect/temp_visual/wizard_rune	Initialize	code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:305	mapload	yes	full	proc
 type	/obj/effect/temp_visual/wizard_rune/drawing	/obj/effect/temp_visual/wizard_rune	code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:313	live	obj_effect_temp_visual_wizard_rune_drawing	0	0

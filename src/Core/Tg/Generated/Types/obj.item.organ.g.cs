@@ -2123,9 +2123,9 @@ public partial class obj_item_organ_heart_cursed_wizard : obj_item_organ_heart_c
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:3
-[DmPath("/obj/item/organ/heart/demon"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_heart_demon : obj_item_organ_heart
+// tg: code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/heart/demon")]
+public partial class obj_item_organ_heart_demon
 {
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:3
     public obj_item_organ_heart_demon()

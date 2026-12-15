@@ -1370,9 +1370,9 @@ public partial class datum_round_event_wizard_rpgloot { }
 [DmPath("/datum/round_event/wizard/rpgtitles")]
 public partial class datum_round_event_wizard_rpgtitles { }
 
-// tg: code/modules/events/wizard/shuffle.dm:1
-[DmPath("/datum/round_event/wizard/shuffle"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_shuffle : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/shuffle.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/shuffle")]
+public partial class datum_round_event_wizard_shuffle { }
 
 // tg: code/modules/events/wizard/shuffle.dm:14 (the var block of a hand-written class)
 [DmPath("/datum/round_event/wizard/shuffleloc")]
