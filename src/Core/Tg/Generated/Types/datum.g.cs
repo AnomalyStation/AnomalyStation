@@ -4375,9 +4375,9 @@ public partial class datum_dynamic_ruleset_roundstart_revolution
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:470
-[DmPath("/datum/dynamic_ruleset/roundstart/spies"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_roundstart_spies : datum_dynamic_ruleset_roundstart
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:470 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/roundstart/spies")]
+public partial class datum_dynamic_ruleset_roundstart_spies
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:470
     public datum_dynamic_ruleset_roundstart_spies()
@@ -31931,9 +31931,9 @@ public partial class datum_pirate_gang_siren : datum_pirate_gang
 [DmPath("/datum/revolution_handler")]
 public partial class datum_revolution_handler { }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:13
-[DmPath("/datum/spy_bounty"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty : datum
+// tg: code/modules/antagonists/spy/spy_bounty.dm:13 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty")]
+public partial class datum_spy_bounty
 {
     public object name; // tg: code/modules/antagonists/spy/spy_bounty.dm:13
     public object help; // tg: code/modules/antagonists/spy/spy_bounty.dm:18
@@ -31947,15 +31947,15 @@ public partial class datum_spy_bounty : datum
     public datum_uplink_item reward_item; // tg: code/modules/antagonists/spy/spy_bounty.dm:37
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:235
-[DmPath("/datum/spy_bounty/objective_item"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_objective_item : datum_spy_bounty
+// tg: code/modules/antagonists/spy/spy_bounty.dm:235 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/objective_item")]
+public partial class datum_spy_bounty_objective_item
 {
     public datum_objective_item desired_item; // tg: code/modules/antagonists/spy/spy_bounty.dm:235
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:309
-[DmPath("/datum/spy_bounty/objective_item/random_easy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/objective_item/random_easy"), DmGeneratedOnly]
 public partial class datum_spy_bounty_objective_item_random_easy : datum_spy_bounty_objective_item
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:309
@@ -31967,7 +31967,7 @@ public partial class datum_spy_bounty_objective_item_random_easy : datum_spy_bou
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:313
-[DmPath("/datum/spy_bounty/objective_item/random_medium"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/objective_item/random_medium"), DmGeneratedOnly]
 public partial class datum_spy_bounty_objective_item_random_medium : datum_spy_bounty_objective_item
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:313
@@ -31979,7 +31979,7 @@ public partial class datum_spy_bounty_objective_item_random_medium : datum_spy_b
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:317
-[DmPath("/datum/spy_bounty/objective_item/random_hard"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/objective_item/random_hard"), DmGeneratedOnly]
 public partial class datum_spy_bounty_objective_item_random_hard : datum_spy_bounty_objective_item
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:317
@@ -31989,9 +31989,9 @@ public partial class datum_spy_bounty_objective_item_random_hard : datum_spy_bou
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:320
-[DmPath("/datum/spy_bounty/machine"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_machine : datum_spy_bounty
+// tg: code/modules/antagonists/spy/spy_bounty.dm:320 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/machine")]
+public partial class datum_spy_bounty_machine
 {
     public Type target_type; // tg: code/modules/antagonists/spy/spy_bounty.dm:323
     public Type location_type; // tg: code/modules/antagonists/spy/spy_bounty.dm:327
@@ -32011,9 +32011,9 @@ public partial class datum_spy_bounty_machine : datum_spy_bounty
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:417
-[DmPath("/datum/spy_bounty/machine/random"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_machine_random : datum_spy_bounty_machine
+// tg: code/modules/antagonists/spy/spy_bounty.dm:417 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/machine/random")]
+public partial class datum_spy_bounty_machine_random
 {
     public DmList random_options; // tg: code/modules/antagonists/spy/spy_bounty.dm:417
 
@@ -32026,7 +32026,7 @@ public partial class datum_spy_bounty_machine_random : datum_spy_bounty_machine
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:435
-[DmPath("/datum/spy_bounty/machine/random/easy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/machine/random/easy"), DmGeneratedOnly]
 public partial class datum_spy_bounty_machine_random_easy : datum_spy_bounty_machine_random
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:435
@@ -32045,7 +32045,7 @@ public partial class datum_spy_bounty_machine_random_easy : datum_spy_bounty_mac
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:454
-[DmPath("/datum/spy_bounty/machine/random/medium"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/machine/random/medium"), DmGeneratedOnly]
 public partial class datum_spy_bounty_machine_random_medium : datum_spy_bounty_machine_random
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:454
@@ -32063,9 +32063,9 @@ public partial class datum_spy_bounty_machine_random_medium : datum_spy_bounty_m
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:480
-[DmPath("/datum/spy_bounty/machine/random/hard"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_machine_random_hard : datum_spy_bounty_machine_random
+// tg: code/modules/antagonists/spy/spy_bounty.dm:480 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/machine/random/hard")]
+public partial class datum_spy_bounty_machine_random_hard
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:480
     public datum_spy_bounty_machine_random_hard()
@@ -32082,7 +32082,7 @@ public partial class datum_spy_bounty_machine_random_hard : datum_spy_bounty_mac
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:491
-[DmPath("/datum/spy_bounty/machine/random/hard/ai_sat_teleporter"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/machine/random/hard/ai_sat_teleporter"), DmGeneratedOnly]
 public partial class datum_spy_bounty_machine_random_hard_ai_sat_teleporter : datum_spy_bounty_machine_random_hard
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:495
@@ -32099,9 +32099,9 @@ public partial class datum_spy_bounty_machine_random_hard_ai_sat_teleporter : da
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:472
-[DmPath("/datum/spy_bounty/machine/engineering_emitter"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_machine_engineering_emitter : datum_spy_bounty_machine
+// tg: code/modules/antagonists/spy/spy_bounty.dm:472 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/machine/engineering_emitter")]
+public partial class datum_spy_bounty_machine_engineering_emitter
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:472
     public datum_spy_bounty_machine_engineering_emitter()
@@ -32112,9 +32112,9 @@ public partial class datum_spy_bounty_machine_engineering_emitter : datum_spy_bo
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:499
-[DmPath("/datum/spy_bounty/targets_person"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person : datum_spy_bounty
+// tg: code/modules/antagonists/spy/spy_bounty.dm:499 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person")]
+public partial class datum_spy_bounty_targets_person
 {
     public datum_weakref target_ref; // tg: code/modules/antagonists/spy/spy_bounty.dm:502
 
@@ -32126,17 +32126,17 @@ public partial class datum_spy_bounty_targets_person : datum_spy_bounty
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:560
-[DmPath("/datum/spy_bounty/targets_person/some_item"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person_some_item : datum_spy_bounty_targets_person
+// tg: code/modules/antagonists/spy/spy_bounty.dm:560 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person/some_item")]
+public partial class datum_spy_bounty_targets_person_some_item
 {
     public Type desired_type; // tg: code/modules/antagonists/spy/spy_bounty.dm:560
     public datum_weakref target_original_desired_ref; // tg: code/modules/antagonists/spy/spy_bounty.dm:562
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:605
-[DmPath("/datum/spy_bounty/targets_person/some_item/id"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person_some_item_id : datum_spy_bounty_targets_person_some_item
+// tg: code/modules/antagonists/spy/spy_bounty.dm:605 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person/some_item/id")]
+public partial class datum_spy_bounty_targets_person_some_item_id
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:605
     public datum_spy_bounty_targets_person_some_item_id()
@@ -32145,9 +32145,9 @@ public partial class datum_spy_bounty_targets_person_some_item_id : datum_spy_bo
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:620
-[DmPath("/datum/spy_bounty/targets_person/some_item/pda"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person_some_item_pda : datum_spy_bounty_targets_person_some_item
+// tg: code/modules/antagonists/spy/spy_bounty.dm:620 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person/some_item/pda")]
+public partial class datum_spy_bounty_targets_person_some_item_pda
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:620
     public datum_spy_bounty_targets_person_some_item_pda()
@@ -32156,9 +32156,9 @@ public partial class datum_spy_bounty_targets_person_some_item_pda : datum_spy_b
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:635
-[DmPath("/datum/spy_bounty/targets_person/some_item/heirloom"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person_some_item_heirloom : datum_spy_bounty_targets_person_some_item
+// tg: code/modules/antagonists/spy/spy_bounty.dm:635 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person/some_item/heirloom")]
+public partial class datum_spy_bounty_targets_person_some_item_heirloom
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:635
     public datum_spy_bounty_targets_person_some_item_heirloom()
@@ -32168,9 +32168,9 @@ public partial class datum_spy_bounty_targets_person_some_item_heirloom : datum_
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:648
-[DmPath("/datum/spy_bounty/targets_person/some_item/limb_or_organ"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person_some_item_limb_or_organ : datum_spy_bounty_targets_person_some_item
+// tg: code/modules/antagonists/spy/spy_bounty.dm:648 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person/some_item/limb_or_organ")]
+public partial class datum_spy_bounty_targets_person_some_item_limb_or_organ
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:648
     public datum_spy_bounty_targets_person_some_item_limb_or_organ()
@@ -32179,9 +32179,9 @@ public partial class datum_spy_bounty_targets_person_some_item_limb_or_organ : d
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:671
-[DmPath("/datum/spy_bounty/some_bot"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_some_bot : datum_spy_bounty
+// tg: code/modules/antagonists/spy/spy_bounty.dm:671 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/some_bot")]
+public partial class datum_spy_bounty_some_bot
 {
     public Type bot_type; // tg: code/modules/antagonists/spy/spy_bounty.dm:674
     public datum_weakref target_bot_ref; // tg: code/modules/antagonists/spy/spy_bounty.dm:676
@@ -32195,7 +32195,7 @@ public partial class datum_spy_bounty_some_bot : datum_spy_bounty
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:717
-[DmPath("/datum/spy_bounty/some_bot/beepsky"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/some_bot/beepsky"), DmGeneratedOnly]
 public partial class datum_spy_bounty_some_bot_beepsky : datum_spy_bounty_some_bot
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:717
@@ -32208,7 +32208,7 @@ public partial class datum_spy_bounty_some_bot_beepsky : datum_spy_bounty_some_b
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:723
-[DmPath("/datum/spy_bounty/some_bot/ofitser"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/some_bot/ofitser"), DmGeneratedOnly]
 public partial class datum_spy_bounty_some_bot_ofitser : datum_spy_bounty_some_bot
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:723
@@ -32221,7 +32221,7 @@ public partial class datum_spy_bounty_some_bot_ofitser : datum_spy_bounty_some_b
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:728
-[DmPath("/datum/spy_bounty/some_bot/armsky"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/some_bot/armsky"), DmGeneratedOnly]
 public partial class datum_spy_bounty_some_bot_armsky : datum_spy_bounty_some_bot
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:728
@@ -32234,7 +32234,7 @@ public partial class datum_spy_bounty_some_bot_armsky : datum_spy_bounty_some_bo
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:733
-[DmPath("/datum/spy_bounty/some_bot/pingsky"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/some_bot/pingsky"), DmGeneratedOnly]
 public partial class datum_spy_bounty_some_bot_pingsky : datum_spy_bounty_some_bot
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:733
@@ -32246,9 +32246,9 @@ public partial class datum_spy_bounty_some_bot_pingsky : datum_spy_bounty_some_b
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:738
-[DmPath("/datum/spy_bounty/some_bot/scrubs"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_some_bot_scrubs : datum_spy_bounty_some_bot
+// tg: code/modules/antagonists/spy/spy_bounty.dm:738 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/some_bot/scrubs")]
+public partial class datum_spy_bounty_some_bot_scrubs
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:738
     public datum_spy_bounty_some_bot_scrubs()
@@ -32259,9 +32259,9 @@ public partial class datum_spy_bounty_some_bot_scrubs : datum_spy_bounty_some_bo
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty_handler.dm:55
-[DmPath("/datum/spy_bounty_handler"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_handler : datum
+// tg: code/modules/antagonists/spy/spy_bounty_handler.dm:55 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty_handler")]
+public partial class datum_spy_bounty_handler
 {
     public float refresh_time = 7200; // tg: code/modules/antagonists/spy/spy_bounty_handler.dm:55
     public object refresh_timer; // tg: code/modules/antagonists/spy/spy_bounty_handler.dm:57

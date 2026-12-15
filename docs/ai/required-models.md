@@ -720,6 +720,9 @@ models.
 - **The syndicate's last guns** (LO23, `guns/ballistic/rifle.dm:134`, `pistol.dm:74`, `icons/obj/weapons/guns/ballistic.dmi` states
   `speargun` (the ballistic harpoon gun, with its inhands and back sprite) and `pistol_evil_fisher` (the Ansem/SC with its integral
   suppressor and the underbarrel disruptor)), the bioterror shotgun dart and the ball of ants (`trashball`). Meanwhile tg's sprites.
+- **The cycler shotgun and the spy's scan** (A16, `guns/ballistic/shotgun.dm:121`, `icons/obj/weapons/guns/ballistic.dmi` state
+  `cycler`, worn `cshotgun`; the spy uplink's holoray `icons/effects/effects.dmi` `scan_beam`, tinted blue): a pump shotgun with two
+  magazine tubes under the barrel; a flat blue cone of light from the spy to what they scan. Meanwhile tg's sprites, billboarded.
 - **Firing pins** (gaps GU1, `pins.dm`, `icons/obj/devices/gunmod.dmi` `firing_pin_dna`, `firing_pin_explorer`, the gold-tinted paywall
   pin): small parts in the hand. Meanwhile tg's sprites.
 - **Energy projectiles** (gaps GU1, `icons/obj/weapons/guns/projectiles.dmi` `scatterlaser` (scaled as it flies), `flare`, `u_laser`,

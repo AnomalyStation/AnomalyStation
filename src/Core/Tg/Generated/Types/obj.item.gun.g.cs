@@ -320,9 +320,9 @@ public partial class obj_item_gun_ballistic_shotgun_automatic_combat_compact
     }
 }
 
-// tg: code/modules/projectiles/guns/ballistic/shotgun.dm:122
-[DmPath("/obj/item/gun/ballistic/shotgun/automatic/dual_tube"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_ballistic_shotgun_automatic_dual_tube : obj_item_gun_ballistic_shotgun_automatic
+// tg: code/modules/projectiles/guns/ballistic/shotgun.dm:122 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/ballistic/shotgun/automatic/dual_tube")]
+public partial class obj_item_gun_ballistic_shotgun_automatic_dual_tube
 {
     public Type alt_mag_type; // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:135
     public float toggled = 0; // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:137
@@ -347,7 +347,7 @@ public partial class obj_item_gun_ballistic_shotgun_automatic_dual_tube : obj_it
 }
 
 // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:142
-[DmPath("/obj/item/gun/ballistic/shotgun/automatic/dual_tube/bounty"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/shotgun/automatic/dual_tube/bounty"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_shotgun_automatic_dual_tube_bounty : obj_item_gun_ballistic_shotgun_automatic_dual_tube
 {
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:142
@@ -360,7 +360,7 @@ public partial class obj_item_gun_ballistic_shotgun_automatic_dual_tube_bounty :
 }
 
 // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:147
-[DmPath("/obj/item/gun/ballistic/shotgun/automatic/dual_tube/deadly"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/shotgun/automatic/dual_tube/deadly"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_shotgun_automatic_dual_tube_deadly : obj_item_gun_ballistic_shotgun_automatic_dual_tube
 {
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:147

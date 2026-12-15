@@ -1909,9 +1909,9 @@ public partial class datum_antagonist_spider_flesh : datum_antagonist_spider
     }
 }
 
-// tg: code/modules/antagonists/spy/spy.dm:2
-[DmPath("/datum/antagonist/spy"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_spy : datum_antagonist
+// tg: code/modules/antagonists/spy/spy.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/spy")]
+public partial class datum_antagonist_spy
 {
     public float uplink_created = 0; // tg: code/modules/antagonists/spy/spy.dm:14
     public object uplink_location; // tg: code/modules/antagonists/spy/spy.dm:16

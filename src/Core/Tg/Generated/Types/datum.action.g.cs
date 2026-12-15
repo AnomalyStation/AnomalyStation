@@ -1165,9 +1165,9 @@ public partial class datum_action_cancel_crucible_soul : datum_action
     }
 }
 
-// tg: code/modules/antagonists/spy/spy.dm:216
-[DmPath("/datum/action/backup_uplink"), DmGeneratedOnly, DmInert]
-public partial class datum_action_backup_uplink : datum_action
+// tg: code/modules/antagonists/spy/spy.dm:216 (the var block of a hand-written class)
+[DmPath("/datum/action/backup_uplink")]
+public partial class datum_action_backup_uplink
 {
     public DmList valid_types; // tg: code/modules/antagonists/spy/spy.dm:218
 

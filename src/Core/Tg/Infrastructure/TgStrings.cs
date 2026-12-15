@@ -107,6 +107,7 @@ public static class TgStrings
         "strings/antagonist_flavor/heretic_influences.json",
         "strings/ion_laws.json", "strings/antagonist_flavor/traitor_flavor.json",
         "strings/antagonist_flavor/malfunction_flavor.json", // silicons SI8: the malfunctioning AI's flavor (malf_ai.dm:38)
+        "strings/antagonist_flavor/spy_objective.json", // the spies' custom missions (spy.dm:132, SPY_OBJECTIVE_FILE)
         // the round-start command report's flavour text (datums/communications.dm:165, through pick_list_replacements; syndicate A3)
         "strings/flavor_reports.json",
         // the cards (syndicate G3d): the Wiz-Off deck's (modules/cards/deck/wizoff.dm:10, through strings()); the CAS decks' texts

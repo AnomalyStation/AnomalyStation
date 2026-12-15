@@ -126,6 +126,9 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/antagonists.dm:295  #define GET_HERETIC(mob) (mob.mind?.has_antag_datum(/datum/antagonist/heretic))
     public static datum_antagonist_heretic GET_HERETIC(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_heretic)) as datum_antagonist_heretic;
 
+    // tg: code/__DEFINES/antagonists.dm:332  #define IS_SPY(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/spy))
+    public static object IS_SPY(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_spy));
+
     // tg: code/__DEFINES/antagonists.dm:273  #define IS_TRAITOR(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/traitor))
     public static object IS_TRAITOR(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_traitor));
 

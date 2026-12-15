@@ -82,7 +82,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A13 | The traitor's leftovers: steal targets, clown car, detomatix; the group's row sweep | 1 | 18 | 1 d | planned |
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
-| A16 | Spies | 1 | 3 | 1.5 d | planned |
+| A16 | Spies | 1 | 3 | 1.5 d | done |
 | A17 | Heretic | 6 (a-f) | 35 | 11 d | planned |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
@@ -346,3 +346,14 @@ Defile, Malfunction, Blight, Haunt Object, and the shared `list_target` and tele
 "Revenant" midround ruleset (weight 5, min pop 10, more than 10 station corpses, spawned at a corpse, a morgue tray or a carp
 spawn). No deviation beyond DV1449. Tests: RevenantTests 14, RevenantSpellsTests 8, the server's RevenantGameplayTests (Meta).
 Not-translated section 397 is closed.
+
+**A16. Spies (done).** `antagonists/spy/` is translated whole and live: the spy datum (its uplink made on the PDA, the PDA's pen,
+a pen or the headset, a backup uplink action when none fits, one to three custom missions from `spy_objective.json` with an
+escape, martyr, hijack or exile objective, the round-end report of bounties and rewards, the admin commands), the bounty
+handler (tg's config: refresh time, bounties per refresh, the hard-bounty ramp; the loot pools by uplink cost), every bounty kind
+(steal targets, department machines with their black-market resale, a crewman's ID, PDA, heirloom, limb or organ, the named
+bots) and the spy uplink component (right-click scan with its hologram and blue cone, the two-second steal, the reward in hand).
+The roundstart Spies ruleset is live with tg's weights (min pop 10), the cycler shotguns came with it as a reward, and the
+client draws AntagInfoSpy and SpyUplink. A reward whose uplink entry DV343 hides is not offered (DV343 extended); the info window is
+taller than tg's for this client's taller text lines (DV1452). Tests: `SpyTests` (seeds 19510-19515), `SpyWindowTests`, the Meta `SpyGameplayTests` (seed 19516); leftovers:
+not-translated section 398.

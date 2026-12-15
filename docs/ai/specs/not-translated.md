@@ -1779,7 +1779,7 @@ emergency console's hijack stages and its hijack examine. DV343: an uplink entry
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `uplink_items.dm:188-218` | `spawn_item_for_generic_use` and `replace_pin` are translated; their callers (the syndicate research nodes, the surplus crate's pack fill, `general.dm:224`, section 168, the spy's bounties) are not | research, cargo, the spy | research, the packs' own fills, the spy (no package) | `uplink_items.cs` |
+| `uplink_items.dm:188-218` | `spawn_item_for_generic_use` and `replace_pin` are translated, and the spy's bounties call them (section 398); their other callers (the syndicate research nodes, the surplus crate's pack fill, `general.dm:224`, section 168) are not | research, cargo | research, the packs' own fills | `uplink_items.cs` |
 
 ## 132. Dynamic, the round's mode (syndicate A3, D316)
 
@@ -2587,7 +2587,6 @@ windows. DV419.
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `market_item.dm:61`, `market_telepad.dm:230` | the items' pictures in the uplink and the LTSRBT (`icon2base64(getFlatIcon())`): the server renders no icons (D104), so they show their names | the black market uplink, the LTSRBT window | the client's sprite previews | `modules/cargo/markets/market_item.cs`, `market_telepad.cs` |
-| `spy_bounty.dm:228` | the spies' fenced goods: `/datum/market_item/stolen_good` is translated, but no spy steals one | a spy's bounty | the spy (antagonists) | `modules/cargo/markets/market_items/stolen_goods.cs` |
 | `events/market_crash.dm`, `admin_verbs` `new_blackmarket_item` | the market crash event and the admin's new black market item | the random events, an admin | the random events, admin tooling | (inert) |
 
 ## 171. The newscaster (silicons SI6b, D326)
@@ -3313,7 +3312,6 @@ Leaves:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `guns/special/hand_of_midas.dm` | the Hand of Midas and its gold-sucking round | the space pirates' outfit, the heretic gateway | the pirates and the heretics (D333) | (generated) |
-| `guns/ballistic/shotgun.dm:121-190` | the cycler shotgun (`automatic/dual_tube`, its bounty and deadly kinds) | the fugitive hunters, the spy's uplink | the antagonists (D333) | (generated) |
 | `projectile/beams.dm:430` | the abductors' alien shrink bolt (a var block under the inert magic bolts) | the abductors' shrink ray | the abductors (D333) | (generated) |
 | `capture_the_flag/ctf_equipment.dm`, `awaymissions/cold_stuff.dm:28-33`, `heretic/items/hunter_rifle.dm`, `cult/cult_items.dm`, `abductor_items.dm:237-250` | the guns defined outside `modules/projectiles` (22 CTF guns, the cold wands; Station Collision's guns, the heretic mission's shrink ray and napad, and the abductors' shrink ray base and alien pin came with the away missions, section 320; the heretics', the cult's and the abductors' guns with the abductor pin; the psyker chaplain's revolver is live with the chapel, section 244, the crossbreeds' blood chiller with section 243) | capture the flag, the away missions, the antagonists | with those packages (the antagonists: D333) | (generated) |
 
@@ -5192,3 +5190,14 @@ The package plays each Service and Silicon job's tg work loop on MetaStation thr
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `griddle.dm:50` (`IsContainedAtomAccessible`), `oven.dm:49`, `plate.dm:59`, `fish_mount.dm:106` (BYOND's click on an atom in a world object's `vis_contents`) | a thing drawn in a world object's `vis_contents` (the steak on a griddle, the food on a plate) is no click target of its own: the replicator flattens it into the holder's overlays (DV121) and the server takes only a screen object's `vis_contents` children (protocol 12), so the cook cannot pick the steak off the griddle by hand; tg's tray right click (`griddle.dm:118`) takes it | a click on a griddle's or plate's food | a protocol version: world `vis_contents` children as click targets (interaction.md 2) | `modules/food_and_drinks/machinery/griddle.cs`, `Server/ServerHost.World.cs` (`TryResolveTarget`) |
+
+## 398. The spies (antagonists.md A16)
+The package translated `antagonists/spy/` whole (the spy datum with its random objectives, the backup uplink action and the admin
+commands; the bounty handler with its config; every bounty kind: the steal targets, the department machines, a crewman's ID, PDA,
+heirloom, limb or organ, the named bots; the spy uplink component with its scan effects), the roundstart Spies ruleset
+(`dynamic_ruleset_roundstart.dm:470`, live with tg's weights, min pop 10), the cycler shotguns (`shotgun.dm:121-190`), the spy's
+custom missions (`strings/antagonist_flavor/spy_objective.json`) and the AntagInfoSpy and SpyUplink windows. A reward whose uplink
+entry the uplink hides is no reward either (DV343). What is left:
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `spy_uplink.dm:113-130` | the scan's look in first person: the hologram copy of the target and the blue `scan_beam` cone turned toward it (its `pixel_w`/`pixel_z` half-tile shift and `transform.Turn`) are translated; how the client draws a turned, shifted effect billboard needs a look in the real client | a spy scanning a bounty | the client's visual check (A16 shots) | `modules/antagonists/spy/spy_uplink.cs` |

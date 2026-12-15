@@ -565,7 +565,6 @@ not-translated s117		`mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:31
 not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and logo tgui assets				
 not-translated s135		syndicatebomb.dm:74 GLOB.active_cosmic_fields	B	4: antag: heretic (cosmic fields)				
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
-not-translated s131		uplink_items.dm:188-218	B	4: antag: spy (the only caller left is spy_uplink.dm:161)				
 not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (heretic, cult, ninja, spies, nations, pirates, spiders...); the blob infection with blob plan B7 (the wizard's and the blob's rulesets are live)				
 not-translated s132		dynamic_admin.dm:137	SITE					
 not-translated s132		_dynamic_ruleset.dm:120, dynamic_ruleset_latejoin.dm:11, _dynamic_tier.dm:106, t	B	2: admin VV (vv_edit_var)				B16
@@ -627,7 +626,6 @@ not-translated s165		asset_cache/assets/genetics.dm	C	DV44: the client draws the
 not-translated s167		account.dm:120-139	A	traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared	CRAB-17		crab17.dm:62-260, account.dm:120-139; modules/economy/account.cs	LO23
 not-translated s169		pirate_shuttle_equipment.dm:1-171, :423-end	B	4: antag: pirates				
 not-translated s170		market_item.dm:61, market_telepad.dm:230	C	D104: the server renders no icons (market item pictures)				
-not-translated s170		spy_bounty.dm:228	B	4: antag: spy				
 not-translated s170		events/market_crash.dm, admin_verbs new_blackmarket_item	B	2: admin verbs (new black market item); /datum/round_event/market_crash is live				B21
 not-translated s171		newscaster_data.dm:275, the windows' <Image>	SITE					
 not-translated s171		newscaster_data.dm:193-199, :229-235, newscaster_machine.dm:687-707, :717-735	C	one server: no linked servers (send2otherserver) and admin links never				
@@ -686,7 +684,6 @@ not-translated s213		structures/cannons/ (cannon.dm, cannonballs.dm, mounted_gun
 not-translated s214		stacks/sheets/runed_metal.dm	B	4: antag: cult (runed metal)				
 not-translated s214		tiles/tile_types.dm:497, :507, :1335, :1339	C	DV12: emissives				
 not-translated s215		guns/special/hand_of_midas.dm	B	4: antags: pirates, heretics				
-not-translated s215		guns/ballistic/shotgun.dm:121-190	B	4: antag: spy (spy_unique uplink), fugitive hunters				
 not-translated s215		projectile/beams.dm:430	B	4: antag: abductors				
 not-translated s215		capture_the_flag/ctf_equipment.dm, awaymissions/cold_stuff.dm:28-33, heretic/ite	B	2: minigames: CTF; 4: heretic, cult, abductor guns; the away missions' guns live (A11)				B24
 not-translated s216		implants/implant_abductor.dm	B	4: antag: abductors (the abductors' recall implant; CRAB-17 is live: crab17.cs)	abductor implant		implants/implant_abductor.dm; (generated, inert)	

@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (syndicate package A3, D316): the roundstart base (is_valid_candidate, ruleset_forced_job_check: its job_typepath is a Type,
 // Appendix A), the traitors, extended, (syndicate X4) the blood brothers, (N1) the nuclear operatives and (N3) the clown operatives,
-// (silicons SI8) the malfunctioning AI, (gaps V1) the revolution, (gaps K1) the changelings. Inert (DV346, never picked): the blood worms, the
-// heretics, the blood cult and the spies. The meteor and Nations rulesets (weight 0 as in tg: forced by an admin or the config): the
+// (silicons SI8) the malfunctioning AI, (gaps V1) the revolution, (gaps K1) the changelings, the spies. Inert (DV346, never picked): the blood
+// worms, the heretics and the blood cult. The meteor and Nations rulesets (weight 0 as in tg: forced by an admin or the config): the
 // meteor mode controller's waves, and every department but the assistants made a separatist nation under the United Nations' laws.
 
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:1
@@ -275,6 +275,16 @@ public partial class datum_dynamic_ruleset_roundstart_extended : datum_dynamic_r
         // No midrounds no latejoins
         foreach (object category in Dm.each(SSdynamic.rulesets_to_spawn))
             SSdynamic.rulesets_to_spawn[category] = 0;
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:470
+public partial class datum_dynamic_ruleset_roundstart_spies : datum_dynamic_ruleset_roundstart
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:483
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        await candidate.add_antag_datum(typeof(datum_antagonist_spy));
     }
 }
 

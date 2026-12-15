@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps P4d (D298): the whole file, the black market's fenced goods. The spies' bounties put them on the market
-// (spy_bounty.dm:228); the spy is not ported, so nothing makes one yet. The var block is generated (D111).
+// (spy_bounty.cs, send_to_black_market). The var block is generated (D111).
 
 ///A special category for goods stolen by spies for their bounties.
 // tg: code/modules/cargo/markets/market_items/stolen_goods.dm:2

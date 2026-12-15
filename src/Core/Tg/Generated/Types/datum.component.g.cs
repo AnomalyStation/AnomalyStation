@@ -5675,9 +5675,9 @@ public partial class datum_component_revenant_ability
     public image locked_overlay; // tg: code/modules/antagonists/revenant/revenant_skill.dm:15
 }
 
-// tg: code/modules/antagonists/spy/spy_uplink.dm:10
-[DmPath("/datum/component/spy_uplink"), DmGeneratedOnly, DmInert]
-public partial class datum_component_spy_uplink : datum_component
+// tg: code/modules/antagonists/spy/spy_uplink.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/component/spy_uplink")]
+public partial class datum_component_spy_uplink
 {
     public datum_weakref spy_ref; // tg: code/modules/antagonists/spy/spy_uplink.dm:10
 }
