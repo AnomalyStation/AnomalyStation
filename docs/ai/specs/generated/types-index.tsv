@@ -6926,28 +6926,28 @@ proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	is_valid_target	code/m
 proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	before_cast	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:24	cast_on	no	-	proc
 proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	get_things_to_cast_on	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:40	center,radius_override	no	-	proc
 proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:58	victim,caster	no	-	proc
-type	/datum/action/cooldown/spell/aoe/revenant	/datum/action/cooldown/spell/aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:49	inert	datum_action_cooldown_spell_aoe_revenant	0	0
-proc	/datum/action/cooldown/spell/aoe/revenant	New	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:65	Target	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/revenant	get_things_to_cast_on	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:74	center	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/revenant	vv_edit_var	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:77	var_name,var_value	no	-	proc
-type	/datum/action/cooldown/spell/aoe/revenant/overload	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:91	inert	datum_action_cooldown_spell_aoe_revenant_overload	0	0
-proc	/datum/action/cooldown/spell/aoe/revenant/overload	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:106	victim,caster	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/revenant/overload	overload_shock	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:116	to_shock,caster	no	-	proc root
-type	/datum/action/cooldown/spell/aoe/revenant/defile	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:130	inert	datum_action_cooldown_spell_aoe_revenant_defile	0	0
-proc	/datum/action/cooldown/spell/aoe/revenant/defile	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:140	target_turf,caster	no	-	proc
-type	/datum/action/cooldown/spell/aoe/revenant/malfunction	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:300	inert	datum_action_cooldown_spell_aoe_revenant_malfunction	0	0
-proc	/datum/action/cooldown/spell/aoe/revenant/malfunction	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:317	victim,caster	no	-	proc
-type	/datum/action/cooldown/spell/aoe/revenant/blight	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:349	inert	datum_action_cooldown_spell_aoe_revenant_blight	0	0
-proc	/datum/action/cooldown/spell/aoe/revenant/blight	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:358	victim,caster	no	-	proc
-type	/datum/action/cooldown/spell/aoe/revenant/haunt_object	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:398	inert	datum_action_cooldown_spell_aoe_revenant_haunt_object	0	0
-proc	/datum/action/cooldown/spell/aoe/revenant/haunt_object	get_things_to_cast_on	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:410	center	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/revenant/haunt_object	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:431	victim,caster	no	-	proc
-type	/datum/action/cooldown/spell/aoe/revenant/vortex	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:449	inert	datum_action_cooldown_spell_aoe_revenant_vortex	0	0
-proc	/datum/action/cooldown/spell/aoe/revenant/vortex	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:459	target_turf,caster	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/revenant/vortex	cast	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:467	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/revenant/vortex	movement_effect	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:471	cast_on	no	-	proc root
-type	/datum/action/cooldown/spell/aoe/revenant/vortex/scatter	/datum/action/cooldown/spell/aoe/revenant/vortex	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:477	inert	datum_action_cooldown_spell_aoe_revenant_vortex_scatter	0	0
-proc	/datum/action/cooldown/spell/aoe/revenant/vortex/scatter	movement_effect	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:486	cast_on	no	-	proc
+type	/datum/action/cooldown/spell/aoe/revenant	/datum/action/cooldown/spell/aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:49	live	datum_action_cooldown_spell_aoe_revenant	1	0
+proc	/datum/action/cooldown/spell/aoe/revenant	New	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:65	Target	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/revenant	get_things_to_cast_on	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:74	center	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/revenant	vv_edit_var	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:77	var_name,var_value	yes	full	proc
+type	/datum/action/cooldown/spell/aoe/revenant/overload	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:91	live	datum_action_cooldown_spell_aoe_revenant_overload	1	0
+proc	/datum/action/cooldown/spell/aoe/revenant/overload	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:106	victim,caster	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/revenant/overload	overload_shock	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:116	to_shock,caster	yes	full	proc root
+type	/datum/action/cooldown/spell/aoe/revenant/defile	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:130	live	datum_action_cooldown_spell_aoe_revenant_defile	1	0
+proc	/datum/action/cooldown/spell/aoe/revenant/defile	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:140	target_turf,caster	yes	full	proc
+type	/datum/action/cooldown/spell/aoe/revenant/malfunction	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:300	live	datum_action_cooldown_spell_aoe_revenant_malfunction	1	0
+proc	/datum/action/cooldown/spell/aoe/revenant/malfunction	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:317	victim,caster	yes	full	proc
+type	/datum/action/cooldown/spell/aoe/revenant/blight	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:349	live	datum_action_cooldown_spell_aoe_revenant_blight	1	0
+proc	/datum/action/cooldown/spell/aoe/revenant/blight	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:358	victim,caster	yes	full	proc
+type	/datum/action/cooldown/spell/aoe/revenant/haunt_object	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:398	live	datum_action_cooldown_spell_aoe_revenant_haunt_object	1	0
+proc	/datum/action/cooldown/spell/aoe/revenant/haunt_object	get_things_to_cast_on	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:410	center	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/revenant/haunt_object	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:431	victim,caster	yes	full	proc
+type	/datum/action/cooldown/spell/aoe/revenant/vortex	/datum/action/cooldown/spell/aoe/revenant	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:449	live	datum_action_cooldown_spell_aoe_revenant_vortex	1	0
+proc	/datum/action/cooldown/spell/aoe/revenant/vortex	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:459	target_turf,caster	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/revenant/vortex	cast	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:467	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/revenant/vortex	movement_effect	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:471	cast_on	yes	full	proc root
+type	/datum/action/cooldown/spell/aoe/revenant/vortex/scatter	/datum/action/cooldown/spell/aoe/revenant/vortex	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:477	live	datum_action_cooldown_spell_aoe_revenant_vortex_scatter	1	0
+proc	/datum/action/cooldown/spell/aoe/revenant/vortex/scatter	movement_effect	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:486	cast_on	yes	full	proc
 type	/datum/action/cooldown/spell/aoe/flicker_lights	/datum/action/cooldown/spell/aoe	code/modules/mob/living/basic/space_fauna/statue/statue.dm:86	live	datum_action_cooldown_spell_aoe_flicker_lights	1	0
 proc	/datum/action/cooldown/spell/aoe/flicker_lights	get_things_to_cast_on	code/modules/mob/living/basic/space_fauna/statue/statue.dm:94	center	yes	full	proc
 proc	/datum/action/cooldown/spell/aoe/flicker_lights	cast_on_thing_in_aoe	code/modules/mob/living/basic/space_fauna/statue/statue.dm:104	victim,caster	yes	full	proc
@@ -7120,17 +7120,17 @@ type	/datum/action/cooldown/spell/emp	/datum/action/cooldown/spell	code/modules/
 proc	/datum/action/cooldown/spell/emp	cast	code/modules/spells/spell_types/self/disable_tech.dm:14	cast_on	yes	full	proc
 type	/datum/action/cooldown/spell/emp/eldritch	/datum/action/cooldown/spell/emp	code/modules/antagonists/heretic/magic/eldritch_emplosion.dm:3	live	datum_action_cooldown_spell_emp_eldritch	0	0
 type	/datum/action/cooldown/spell/emp/disable_tech	/datum/action/cooldown/spell/emp	code/modules/spells/spell_types/self/disable_tech.dm:19	live	datum_action_cooldown_spell_emp_disable_tech	0	0
-type	/datum/action/cooldown/spell/list_target	/datum/action/cooldown/spell	code/modules/spells/spell_types/list_target/_list_target.dm:12	inert	datum_action_cooldown_spell_list_target	0	0
-proc	/datum/action/cooldown/spell/list_target	PreActivate	code/modules/spells/spell_types/list_target/_list_target.dm:16	caster	no	-	proc
-proc	/datum/action/cooldown/spell/list_target	get_list_targets	code/modules/spells/spell_types/list_target/_list_target.dm:33	center,target_radius	no	-	proc root
-type	/datum/action/cooldown/spell/list_target/telepathy	/datum/action/cooldown/spell/list_target	code/modules/spells/spell_types/list_target/telepathy.dm:3	inert	datum_action_cooldown_spell_list_target_telepathy	0	0
-proc	/datum/action/cooldown/spell/list_target/telepathy	before_cast	code/modules/spells/spell_types/list_target/telepathy.dm:20	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/list_target/telepathy	cast	code/modules/spells/spell_types/list_target/telepathy.dm:37	cast_on	no	-	proc
-type	/datum/action/cooldown/spell/list_target/telepathy/eldritch	/datum/action/cooldown/spell/list_target/telepathy	code/modules/antagonists/heretic/magic/eldritch_telepathy.dm:3	inert	datum_action_cooldown_spell_list_target_telepathy_eldritch	0	0
-type	/datum/action/cooldown/spell/list_target/telepathy/voidwalker	/datum/action/cooldown/spell/list_target/telepathy	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:80	inert	datum_action_cooldown_spell_list_target_telepathy_voidwalker	0	0
-type	/datum/action/cooldown/spell/list_target/telepathy/voidwalker/sunwalker	/datum/action/cooldown/spell/list_target/telepathy/voidwalker	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:87	inert	datum_action_cooldown_spell_list_target_telepathy_voidwalker_sunwalker	0	0
-type	/datum/action/cooldown/spell/list_target/telepathy/revenant	/datum/action/cooldown/spell/list_target/telepathy	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:6	inert	datum_action_cooldown_spell_list_target_telepathy_revenant	0	0
-proc	/datum/action/cooldown/spell/list_target/telepathy/revenant	get_list_targets	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:15	center,target_radius	no	-	proc
+type	/datum/action/cooldown/spell/list_target	/datum/action/cooldown/spell	code/modules/spells/spell_types/list_target/_list_target.dm:12	live	datum_action_cooldown_spell_list_target	1	0
+proc	/datum/action/cooldown/spell/list_target	PreActivate	code/modules/spells/spell_types/list_target/_list_target.dm:16	caster	yes	full	proc
+proc	/datum/action/cooldown/spell/list_target	get_list_targets	code/modules/spells/spell_types/list_target/_list_target.dm:33	center,target_radius	yes	full	proc root
+type	/datum/action/cooldown/spell/list_target/telepathy	/datum/action/cooldown/spell/list_target	code/modules/spells/spell_types/list_target/telepathy.dm:3	live	datum_action_cooldown_spell_list_target_telepathy	1	0
+proc	/datum/action/cooldown/spell/list_target/telepathy	before_cast	code/modules/spells/spell_types/list_target/telepathy.dm:20	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/list_target/telepathy	cast	code/modules/spells/spell_types/list_target/telepathy.dm:37	cast_on	yes	full	proc
+type	/datum/action/cooldown/spell/list_target/telepathy/eldritch	/datum/action/cooldown/spell/list_target/telepathy	code/modules/antagonists/heretic/magic/eldritch_telepathy.dm:3	live	datum_action_cooldown_spell_list_target_telepathy_eldritch	0	0
+type	/datum/action/cooldown/spell/list_target/telepathy/voidwalker	/datum/action/cooldown/spell/list_target/telepathy	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:80	live	datum_action_cooldown_spell_list_target_telepathy_voidwalker	0	0
+type	/datum/action/cooldown/spell/list_target/telepathy/voidwalker/sunwalker	/datum/action/cooldown/spell/list_target/telepathy/voidwalker	code/modules/antagonists/voidwalker/voidwalker_abilities.dm:87	live	datum_action_cooldown_spell_list_target_telepathy_voidwalker_sunwalker	0	0
+type	/datum/action/cooldown/spell/list_target/telepathy/revenant	/datum/action/cooldown/spell/list_target/telepathy	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:6	live	datum_action_cooldown_spell_list_target_telepathy_revenant	1	0
+proc	/datum/action/cooldown/spell/list_target/telepathy/revenant	get_list_targets	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:15	center,target_radius	yes	full	proc
 type	/datum/action/cooldown/spell/charged	/datum/action/cooldown/spell	code/modules/spells/spell_types/charged/_charged.dm:8	live	datum_action_cooldown_spell_charged	1	0
 proc	/datum/action/cooldown/spell/charged	New	code/modules/spells/spell_types/charged/_charged.dm:33	Target,original	yes	full	proc
 proc	/datum/action/cooldown/spell/charged	Destroy	code/modules/spells/spell_types/charged/_charged.dm:44		yes	full	proc
@@ -21187,17 +21187,17 @@ proc	/datum/component/haunted_item	RegisterWithParent	code/modules/antagonists/r
 proc	/datum/component/haunted_item	UnregisterFromParent	code/modules/antagonists/revenant/haunted_item.dm:87		yes	full	proc
 proc	/datum/component/haunted_item	clear_haunting	code/modules/antagonists/revenant/haunted_item.dm:91		yes	full	proc root
 proc	/datum/component/haunted_item	on_hit_by_holy_tool	code/modules/antagonists/revenant/haunted_item.dm:100	source,attacking_item,attacker,params	yes	full	proc root
-type	/datum/component/revenant_ability	/datum/component	code/modules/antagonists/revenant/revenant_skill.dm:4	inert	datum_component_revenant_ability	0	0
-proc	/datum/component/revenant_ability	Initialize	code/modules/antagonists/revenant/revenant_skill.dm:17	unlock_amount,cast_amount,reveal_duration,stun_duration	no	-	proc
-proc	/datum/component/revenant_ability	vv_edit_var	code/modules/antagonists/revenant/revenant_skill.dm:38	var_name,var_value	no	-	proc
-proc	/datum/component/revenant_ability	update_spell_name	code/modules/antagonists/revenant/revenant_skill.dm:50		no	-	proc root
-proc	/datum/component/revenant_ability	set_unlock_amount	code/modules/antagonists/revenant/revenant_skill.dm:58	new_value	no	-	proc root
-proc	/datum/component/revenant_ability	set_cast_amount	code/modules/antagonists/revenant/revenant_skill.dm:62	new_value	no	-	proc root
-proc	/datum/component/revenant_ability	set_durations	code/modules/antagonists/revenant/revenant_skill.dm:66	new_reveal_duration,new_stun_duration	no	-	proc root
-proc	/datum/component/revenant_ability	can_cast	code/modules/antagonists/revenant/revenant_skill.dm:70	source,feedback	no	-	proc root
-proc	/datum/component/revenant_ability	before_cast	code/modules/antagonists/revenant/revenant_skill.dm:89	source,cast_on	no	-	proc root
-proc	/datum/component/revenant_ability	after_cast	code/modules/antagonists/revenant/revenant_skill.dm:110	source,cast_on	no	-	proc root
-proc	/datum/component/revenant_ability	add_locked_overlay	code/modules/antagonists/revenant/revenant_skill.dm:119	source,current_button	no	-	proc root
+type	/datum/component/revenant_ability	/datum/component	code/modules/antagonists/revenant/revenant_skill.dm:4	live	datum_component_revenant_ability	1	0
+proc	/datum/component/revenant_ability	Initialize	code/modules/antagonists/revenant/revenant_skill.dm:17	unlock_amount,cast_amount,reveal_duration,stun_duration	yes	full	proc
+proc	/datum/component/revenant_ability	vv_edit_var	code/modules/antagonists/revenant/revenant_skill.dm:38	var_name,var_value	yes	full	proc
+proc	/datum/component/revenant_ability	update_spell_name	code/modules/antagonists/revenant/revenant_skill.dm:50		yes	full	proc root
+proc	/datum/component/revenant_ability	set_unlock_amount	code/modules/antagonists/revenant/revenant_skill.dm:58	new_value	yes	full	proc root
+proc	/datum/component/revenant_ability	set_cast_amount	code/modules/antagonists/revenant/revenant_skill.dm:62	new_value	yes	full	proc root
+proc	/datum/component/revenant_ability	set_durations	code/modules/antagonists/revenant/revenant_skill.dm:66	new_reveal_duration,new_stun_duration	yes	full	proc root
+proc	/datum/component/revenant_ability	can_cast	code/modules/antagonists/revenant/revenant_skill.dm:70	source,feedback	yes	full	proc root
+proc	/datum/component/revenant_ability	before_cast	code/modules/antagonists/revenant/revenant_skill.dm:89	source,cast_on	yes	full	proc root
+proc	/datum/component/revenant_ability	after_cast	code/modules/antagonists/revenant/revenant_skill.dm:110	source,cast_on	yes	full	proc root
+proc	/datum/component/revenant_ability	add_locked_overlay	code/modules/antagonists/revenant/revenant_skill.dm:119	source,current_button	yes	full	proc root
 type	/datum/component/spy_uplink	/datum/component	code/modules/antagonists/spy/spy_uplink.dm:10	inert	datum_component_spy_uplink	0	0
 proc	/datum/component/spy_uplink	Initialize	code/modules/antagonists/spy/spy_uplink.dm:14	spy	no	-	proc
 proc	/datum/component/spy_uplink	RegisterWithParent	code/modules/antagonists/spy/spy_uplink.dm:23		no	-	proc

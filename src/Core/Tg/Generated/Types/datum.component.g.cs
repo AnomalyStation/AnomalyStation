@@ -5663,9 +5663,9 @@ public partial class datum_component_haunted_item
     public DmList traits_which_dispell_us; // tg: code/modules/antagonists/revenant/haunted_item.dm:11
 }
 
-// tg: code/modules/antagonists/revenant/revenant_skill.dm:4
-[DmPath("/datum/component/revenant_ability"), DmGeneratedOnly, DmInert]
-public partial class datum_component_revenant_ability : datum_component
+// tg: code/modules/antagonists/revenant/revenant_skill.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/revenant_ability")]
+public partial class datum_component_revenant_ability
 {
     public float locked = 1; // tg: code/modules/antagonists/revenant/revenant_skill.dm:4
     public float unlock_amount = 100; // tg: code/modules/antagonists/revenant/revenant_skill.dm:6
