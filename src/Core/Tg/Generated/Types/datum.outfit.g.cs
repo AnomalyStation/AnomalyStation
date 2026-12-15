@@ -965,9 +965,9 @@ public partial class datum_outfit_heretic : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/nightmare/nightmare.dm:30
-[DmPath("/datum/outfit/nightmare"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_nightmare : datum_outfit
+// tg: code/modules/antagonists/nightmare/nightmare.dm:30 (the var block of a hand-written class)
+[DmPath("/datum/outfit/nightmare")]
+public partial class datum_outfit_nightmare
 {
     // tg: code/modules/antagonists/nightmare/nightmare.dm:30
     public datum_outfit_nightmare()

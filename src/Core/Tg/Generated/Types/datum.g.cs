@@ -3666,9 +3666,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_blood_worms : da
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:527
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/nightmare"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_nightmare : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:527 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/nightmare")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_nightmare
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:527
     public datum_dynamic_ruleset_midround_from_ghosts_nightmare()
@@ -3839,9 +3839,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_changeling
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:739
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_paradox_clone : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:739 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_paradox_clone
 {
     public float bonus_clone_chance = 20; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:750
     public datum_weakref clone_target_ref; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:752

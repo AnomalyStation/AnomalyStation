@@ -3413,9 +3413,9 @@ public partial class datum_status_effect_temperature_over_time_chip_overheat : d
     }
 }
 
-// tg: code/datums/status_effects/debuffs/terrified.dm:7
-[DmPath("/datum/status_effect/terrified"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_terrified : datum_status_effect
+// tg: code/datums/status_effects/debuffs/terrified.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/terrified")]
+public partial class datum_status_effect_terrified
 {
     // tg: code/datums/status_effects/debuffs/terrified.dm:7
     public datum_status_effect_terrified()

@@ -1534,9 +1534,9 @@ public partial class datum_antagonist_morph : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/nightmare/nightmare.dm:2
-[DmPath("/datum/antagonist/nightmare"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_nightmare : datum_antagonist
+// tg: code/modules/antagonists/nightmare/nightmare.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/nightmare")]
+public partial class datum_antagonist_nightmare
 {
     // tg: code/modules/antagonists/nightmare/nightmare.dm:2
     public datum_antagonist_nightmare()
@@ -1599,9 +1599,9 @@ public partial class datum_antagonist_former_obsessed : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:2
-[DmPath("/datum/antagonist/paradox_clone"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_paradox_clone : datum_antagonist
+// tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/paradox_clone")]
+public partial class datum_antagonist_paradox_clone
 {
     // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:2
     public datum_antagonist_paradox_clone()

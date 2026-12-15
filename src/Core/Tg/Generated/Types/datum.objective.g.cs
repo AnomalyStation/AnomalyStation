@@ -864,9 +864,9 @@ public partial class datum_objective_heretic_trapped : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/nightmare/nightmare.dm:37
-[DmPath("/datum/objective/nightmare_fluff"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_nightmare_fluff : datum_objective { }
+// tg: code/modules/antagonists/nightmare/nightmare.dm:37 (the var block of a hand-written class)
+[DmPath("/datum/objective/nightmare_fluff")]
+public partial class datum_objective_nightmare_fluff { }
 
 // tg: code/modules/antagonists/nukeop/datums/operative_support.dm:54 (the var block of a hand-written class)
 [DmPath("/datum/objective/overwatch")]
@@ -918,9 +918,9 @@ public partial class datum_objective_polaroid
     }
 }
 
-// tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:64
-[DmPath("/datum/objective/paradox_clone_replace"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_paradox_clone_replace : datum_objective
+// tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:64 (the var block of a hand-written class)
+[DmPath("/datum/objective/paradox_clone_replace")]
+public partial class datum_objective_paradox_clone_replace
 {
     public object name_and_job; // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:66
 

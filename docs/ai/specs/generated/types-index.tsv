@@ -6720,9 +6720,9 @@ proc	/datum/action/cooldown/spell/pointed/swap	Destroy	code/modules/spells/spell
 proc	/datum/action/cooldown/spell/pointed/swap	is_valid_target	code/modules/spells/spell_types/pointed/swap.dm:29	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/swap	InterceptClickOn	code/modules/spells/spell_types/pointed/swap.dm:38	clicker,params,target	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/swap	cast	code/modules/spells/spell_types/pointed/swap.dm:63	cast_on	yes	full	proc
-type	/datum/action/cooldown/spell/pointed/terrorize	/datum/action/cooldown/spell/pointed	code/modules/spells/spell_types/pointed/terrorize.dm:2	inert	datum_action_cooldown_spell_pointed_terrorize	0	0
-proc	/datum/action/cooldown/spell/pointed/terrorize	is_valid_target	code/modules/spells/spell_types/pointed/terrorize.dm:16	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/terrorize	cast	code/modules/spells/spell_types/pointed/terrorize.dm:35	cast_on	no	-	proc
+type	/datum/action/cooldown/spell/pointed/terrorize	/datum/action/cooldown/spell/pointed	code/modules/spells/spell_types/pointed/terrorize.dm:2	live	datum_action_cooldown_spell_pointed_terrorize	1	0
+proc	/datum/action/cooldown/spell/pointed/terrorize	is_valid_target	code/modules/spells/spell_types/pointed/terrorize.dm:16	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/terrorize	cast	code/modules/spells/spell_types/pointed/terrorize.dm:35	cast_on	yes	full	proc
 type	/datum/action/cooldown/spell/self_amputation	/datum/action/cooldown/spell	code/datums/mutations/autotomy.dm:13	live	datum_action_cooldown_spell_self_amputation	1	0
 proc	/datum/action/cooldown/spell/self_amputation	is_valid_target	code/datums/mutations/autotomy.dm:20	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/self_amputation	cast	code/datums/mutations/autotomy.dm:23	cast_on	yes	full	proc
@@ -9601,10 +9601,10 @@ proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	create_execute_args
 proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:515	candidate,vent_list	no	-	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	announce_worms	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:520		no	-	proc root
 proc	/datum/dynamic_ruleset/midround/from_ghosts/blood_worms	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:523		no	-	proc
-type	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:527	inert	datum_dynamic_ruleset_midround_from_ghosts_nightmare	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	apply_prefs_to_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:538	body	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:541		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:544	candidate	no	-	proc
+type	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:527	live	datum_dynamic_ruleset_midround_from_ghosts_nightmare	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	apply_prefs_to_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:538	body	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:541		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/nightmare	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:544	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:551	inert	datum_dynamic_ruleset_midround_from_ghosts_space_dragon	0	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:569		no	-	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_dragon	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:572		no	-	proc
@@ -9628,16 +9628,16 @@ type	/datum/dynamic_ruleset/midround/from_ghosts/space_changeling	/datum/dynamic
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_changeling	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:717		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/space_changeling	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:720	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts/space_changeling/mass	/datum/dynamic_ruleset/midround/from_ghosts/space_changeling	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:724	live	datum_dynamic_ruleset_midround_from_ghosts_space_changeling_mass	0	0
-type	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:739	inert	datum_dynamic_ruleset_midround_from_ghosts_paradox_clone	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	New	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:754	dynamic_config	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:758		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	configure_ruleset	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:765	admin	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	collect_candidates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:778		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:786		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:789		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:792	candidate,good_version	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	find_clone	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:802		no	-	proc root
-proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	find_clone_candidates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:809		no	-	proc root
+type	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:739	live	datum_dynamic_ruleset_midround_from_ghosts_paradox_clone	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	New	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:754	dynamic_config	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:758		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	configure_ruleset	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:765	admin	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	collect_candidates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:778		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:786		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:789		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:792	candidate,good_version	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	find_clone	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:802		yes	full	proc root
+proc	/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone	find_clone_candidates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:809		yes	full	proc root
 type	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822	inert	datum_dynamic_ruleset_midround_from_ghosts_voidwalker	0	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:836		no	-	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:839		no	-	proc
@@ -10969,8 +10969,8 @@ proc	/datum/outfit/mi13_hunter	pre_equip	code/modules/antagonists/fugitive/hunte
 proc	/datum/outfit/mi13_hunter	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:275	agent,visuals_only	no	-	proc
 type	/datum/outfit/mi13_hunter/chef	/datum/outfit/mi13_hunter	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:283	inert	datum_outfit_mi13_hunter_chef	0	0
 type	/datum/outfit/heretic	/datum/outfit	code/modules/antagonists/heretic/heretic_antag.dm:1176	live	datum_outfit_heretic	0	0
-type	/datum/outfit/nightmare	/datum/outfit	code/modules/antagonists/nightmare/nightmare.dm:30	inert	datum_outfit_nightmare	0	0
-proc	/datum/outfit/nightmare	post_equip	code/modules/antagonists/nightmare/nightmare.dm:32	human,visuals_only	no	-	proc
+type	/datum/outfit/nightmare	/datum/outfit	code/modules/antagonists/nightmare/nightmare.dm:30	live	datum_outfit_nightmare	1	0
+proc	/datum/outfit/nightmare	post_equip	code/modules/antagonists/nightmare/nightmare.dm:32	human,visuals_only	yes	full	proc
 type	/datum/outfit/nuclear_operative	/datum/outfit	code/modules/antagonists/nukeop/outfits.dm:204	live	datum_outfit_nuclear_operative	0	0
 type	/datum/outfit/nuclear_operative_elite	/datum/outfit	code/modules/antagonists/nukeop/outfits.dm:210	live	datum_outfit_nuclear_operative_elite	1	0
 proc	/datum/outfit/nuclear_operative_elite	post_equip	code/modules/antagonists/nukeop/outfits.dm:217	H,visuals_only	yes	full	proc
@@ -13621,10 +13621,10 @@ proc	/datum/status_effect/temperature_over_time	get_examine_text	code/datums/sta
 proc	/datum/status_effect/temperature_over_time	tick	code/datums/status_effects/debuffs/temperature_over_time.dm:53	seconds_between_ticks	yes	full	proc
 proc	/datum/status_effect/temperature_over_time	temperaturetion	code/datums/status_effects/debuffs/temperature_over_time.dm:59	seconds_per_tick	yes	full	proc root
 type	/datum/status_effect/temperature_over_time/chip_overheat	/datum/status_effect/temperature_over_time	code/datums/status_effects/debuffs/temperature_over_time.dm:80	live	datum_status_effect_temperature_over_time_chip_overheat	0	0
-type	/datum/status_effect/terrified	/datum/status_effect	code/datums/status_effects/debuffs/terrified.dm:7	inert	datum_status_effect_terrified	0	0
-proc	/datum/status_effect/terrified	on_apply	code/datums/status_effects/debuffs/terrified.dm:12		no	-	proc
-proc	/datum/status_effect/terrified	on_remove	code/datums/status_effects/debuffs/terrified.dm:18		no	-	proc
-proc	/datum/status_effect/terrified	refresh	code/datums/status_effects/debuffs/terrified.dm:21	effect	no	-	proc
+type	/datum/status_effect/terrified	/datum/status_effect	code/datums/status_effects/debuffs/terrified.dm:7	live	datum_status_effect_terrified	1	0
+proc	/datum/status_effect/terrified	on_apply	code/datums/status_effects/debuffs/terrified.dm:12		yes	full	proc
+proc	/datum/status_effect/terrified	on_remove	code/datums/status_effects/debuffs/terrified.dm:18		yes	full	proc
+proc	/datum/status_effect/terrified	refresh	code/datums/status_effects/debuffs/terrified.dm:21	effect	yes	full	proc
 type	/datum/status_effect/tower_of_babel	/datum/status_effect	code/datums/status_effects/debuffs/tower_of_babel.dm:2	live	datum_status_effect_tower_of_babel	1	0
 proc	/datum/status_effect/tower_of_babel	on_creation	code/datums/status_effects/debuffs/tower_of_babel.dm:7	new_owner,duration	yes	full	proc
 proc	/datum/status_effect/tower_of_babel	on_apply	code/datums/status_effects/debuffs/tower_of_babel.dm:13		yes	full	proc
@@ -28995,12 +28995,12 @@ proc	/datum/antagonist/malf_ai/infected	New	code/modules/antagonists/malf_ai/mal
 proc	/datum/antagonist/malf_ai/infected	forge_ai_objectives	code/modules/antagonists/malf_ai/malf_ai.dm:237		yes	full	proc
 proc	/datum/antagonist/malf_ai/infected	add_law_zero	code/modules/antagonists/malf_ai/malf_ai.dm:246		yes	full	proc
 type	/datum/antagonist/morph	/datum/antagonist	code/modules/antagonists/morph/morph_antag.dm:2	live	datum_antagonist_morph	0	0
-type	/datum/antagonist/nightmare	/datum/antagonist	code/modules/antagonists/nightmare/nightmare.dm:2	inert	datum_antagonist_nightmare	0	0
-proc	/datum/antagonist/nightmare	greet	code/modules/antagonists/nightmare/nightmare.dm:12		no	-	proc
-proc	/datum/antagonist/nightmare	on_gain	code/modules/antagonists/nightmare/nightmare.dm:16		no	-	proc
-proc	/datum/antagonist/nightmare	apply_innate_effects	code/modules/antagonists/nightmare/nightmare.dm:21	mob_override	no	-	proc
-proc	/datum/antagonist/nightmare	remove_innate_effects	code/modules/antagonists/nightmare/nightmare.dm:25	mob_override	no	-	proc
-proc	/datum/antagonist/nightmare	forge_objectives	code/modules/antagonists/nightmare/nightmare.dm:53		no	-	proc
+type	/datum/antagonist/nightmare	/datum/antagonist	code/modules/antagonists/nightmare/nightmare.dm:2	live	datum_antagonist_nightmare	1	0
+proc	/datum/antagonist/nightmare	greet	code/modules/antagonists/nightmare/nightmare.dm:12		yes	full	proc
+proc	/datum/antagonist/nightmare	on_gain	code/modules/antagonists/nightmare/nightmare.dm:16		yes	full	proc
+proc	/datum/antagonist/nightmare	apply_innate_effects	code/modules/antagonists/nightmare/nightmare.dm:21	mob_override	yes	full	proc
+proc	/datum/antagonist/nightmare	remove_innate_effects	code/modules/antagonists/nightmare/nightmare.dm:25	mob_override	yes	full	proc
+proc	/datum/antagonist/nightmare	forge_objectives	code/modules/antagonists/nightmare/nightmare.dm:53		yes	full	proc
 type	/datum/antagonist/obsessed	/datum/antagonist	code/modules/antagonists/obsessed/obsessed.dm:8	live	datum_antagonist_obsessed	1	0
 proc	/datum/antagonist/obsessed	can_be_owned	code/modules/antagonists/obsessed/obsessed.dm:27	new_owner	yes	full	proc
 proc	/datum/antagonist/obsessed	admin_add	code/modules/antagonists/obsessed/obsessed.dm:42	new_owner,admin	yes	full	proc
@@ -29011,11 +29011,11 @@ proc	/datum/antagonist/obsessed	forge_objectives	code/modules/antagonists/obsess
 proc	/datum/antagonist/obsessed	roundend_report_header	code/modules/antagonists/obsessed/obsessed.dm:145		yes	full	proc
 proc	/datum/antagonist/obsessed	roundend_report	code/modules/antagonists/obsessed/obsessed.dm:148		yes	full	proc
 type	/datum/antagonist/former_obsessed	/datum/antagonist	code/modules/antagonists/obsessed/obsessed.dm:32	live	datum_antagonist_former_obsessed	0	0
-type	/datum/antagonist/paradox_clone	/datum/antagonist	code/modules/antagonists/paradox_clone/paradox_clone.dm:2	inert	datum_antagonist_paradox_clone	0	0
-proc	/datum/antagonist/paradox_clone	get_preview_icon	code/modules/antagonists/paradox_clone/paradox_clone.dm:11		no	-	proc
-proc	/datum/antagonist/paradox_clone	make_background_clone_icon	code/modules/antagonists/paradox_clone/paradox_clone.dm:19	clone_fit	no	-	proc root
-proc	/datum/antagonist/paradox_clone	setup_clone	code/modules/antagonists/paradox_clone/paradox_clone.dm:28	original_mind	no	-	proc root
-proc	/datum/antagonist/paradox_clone	roundend_report_header	code/modules/antagonists/paradox_clone/paradox_clone.dm:60		no	-	proc
+type	/datum/antagonist/paradox_clone	/datum/antagonist	code/modules/antagonists/paradox_clone/paradox_clone.dm:2	live	datum_antagonist_paradox_clone	1	0
+proc	/datum/antagonist/paradox_clone	get_preview_icon	code/modules/antagonists/paradox_clone/paradox_clone.dm:11		yes	full	proc
+proc	/datum/antagonist/paradox_clone	make_background_clone_icon	code/modules/antagonists/paradox_clone/paradox_clone.dm:19	clone_fit	yes	full	proc root
+proc	/datum/antagonist/paradox_clone	setup_clone	code/modules/antagonists/paradox_clone/paradox_clone.dm:28	original_mind	yes	full	proc root
+proc	/datum/antagonist/paradox_clone	roundend_report_header	code/modules/antagonists/paradox_clone/paradox_clone.dm:60		yes	full	proc
 type	/datum/antagonist/pirate	/datum/antagonist	code/modules/antagonists/pirate/pirate.dm:2	inert	datum_antagonist_pirate	0	0
 proc	/datum/antagonist/pirate	greet	code/modules/antagonists/pirate/pirate.dm:14		no	-	proc
 proc	/datum/antagonist/pirate	get_team	code/modules/antagonists/pirate/pirate.dm:19		no	-	proc
@@ -31853,9 +31853,9 @@ proc	/datum/objective/heretic_summon	check_completion	code/modules/antagonists/h
 type	/datum/objective/lunatic	/datum/objective	code/modules/antagonists/heretic/moon_lunatic.dm:76	inert	datum_objective_lunatic	0	0
 proc	/datum/objective/lunatic	update_explanation_text	code/modules/antagonists/heretic/moon_lunatic.dm:81		no	-	proc
 type	/datum/objective/heretic_trapped	/datum/objective	code/modules/antagonists/heretic/soultrapped_heretic.dm:17	live	datum_objective_heretic_trapped	0	0
-type	/datum/objective/nightmare_fluff	/datum/objective	code/modules/antagonists/nightmare/nightmare.dm:37	inert	datum_objective_nightmare_fluff	0	0
-proc	/datum/objective/nightmare_fluff	New	code/modules/antagonists/nightmare/nightmare.dm:37		no	-	proc
-proc	/datum/objective/nightmare_fluff	check_completion	code/modules/antagonists/nightmare/nightmare.dm:50		no	-	proc
+type	/datum/objective/nightmare_fluff	/datum/objective	code/modules/antagonists/nightmare/nightmare.dm:37	live	datum_objective_nightmare_fluff	1	0
+proc	/datum/objective/nightmare_fluff	New	code/modules/antagonists/nightmare/nightmare.dm:37		yes	full	proc
+proc	/datum/objective/nightmare_fluff	check_completion	code/modules/antagonists/nightmare/nightmare.dm:50		yes	full	proc
 type	/datum/objective/overwatch	/datum/objective	code/modules/antagonists/nukeop/datums/operative_support.dm:54	live	datum_objective_overwatch	1	0
 proc	/datum/objective/overwatch	check_completion	code/modules/antagonists/nukeop/datums/operative_support.dm:56		yes	full	proc
 type	/datum/objective/spendtime	/datum/objective	code/modules/antagonists/obsessed/obsessed.dm:225	live	datum_objective_spendtime	1	0
@@ -31867,9 +31867,9 @@ proc	/datum/objective/hug	check_completion	code/modules/antagonists/obsessed/obs
 type	/datum/objective/polaroid	/datum/objective	code/modules/antagonists/obsessed/obsessed.dm:260	live	datum_objective_polaroid	1	0
 proc	/datum/objective/polaroid	update_explanation_text	code/modules/antagonists/obsessed/obsessed.dm:264		yes	full	proc
 proc	/datum/objective/polaroid	check_completion	code/modules/antagonists/obsessed/obsessed.dm:271		yes	full	proc
-type	/datum/objective/paradox_clone_replace	/datum/objective	code/modules/antagonists/paradox_clone/paradox_clone.dm:64	inert	datum_objective_paradox_clone_replace	0	0
-proc	/datum/objective/paradox_clone_replace	update_explanation_text	code/modules/antagonists/paradox_clone/paradox_clone.dm:68		no	-	proc
-proc	/datum/objective/paradox_clone_replace	check_completion	code/modules/antagonists/paradox_clone/paradox_clone.dm:71		no	-	proc
+type	/datum/objective/paradox_clone_replace	/datum/objective	code/modules/antagonists/paradox_clone/paradox_clone.dm:64	live	datum_objective_paradox_clone_replace	1	0
+proc	/datum/objective/paradox_clone_replace	update_explanation_text	code/modules/antagonists/paradox_clone/paradox_clone.dm:68		yes	full	proc
+proc	/datum/objective/paradox_clone_replace	check_completion	code/modules/antagonists/paradox_clone/paradox_clone.dm:71		yes	full	proc
 type	/datum/objective/loot	/datum/objective	code/modules/antagonists/pirate/pirate.dm:75	inert	datum_objective_loot	0	0
 proc	/datum/objective/loot	update_explanation_text	code/modules/antagonists/pirate/pirate.dm:80		no	-	proc
 proc	/datum/objective/loot	loot_listing	code/modules/antagonists/pirate/pirate.dm:85		no	-	proc root

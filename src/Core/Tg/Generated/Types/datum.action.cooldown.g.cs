@@ -5130,9 +5130,9 @@ public partial class datum_action_cooldown_spell_pointed_swap
     }
 }
 
-// tg: code/modules/spells/spell_types/pointed/terrorize.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/terrorize"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_terrorize : datum_action_cooldown_spell_pointed
+// tg: code/modules/spells/spell_types/pointed/terrorize.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/terrorize")]
+public partial class datum_action_cooldown_spell_pointed_terrorize
 {
     // tg: code/modules/spells/spell_types/pointed/terrorize.dm:2
     public datum_action_cooldown_spell_pointed_terrorize()
