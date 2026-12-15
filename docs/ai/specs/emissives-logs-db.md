@@ -421,7 +421,7 @@ DV1642-DV1649 go to the package that needs more, handed out by the lead.
 
 ## 10. Questions for the owner
 
-Answered: the database's engine and the player's identity (D447, section 5's DB1). Open:
+Answered: the database's engine and the player's identity (D447, section 5's DB1); Q1-Q4 below with the recommended option (a) each (D448), so Q1 revises D67. Q4 uses (b), the first seen, until the hub's token carries the creation date.
 
 1. **Q1. Addresses (D67).** D67 says IP addresses are not stored by default; the port already keeps the last address in
    the player row and in bans (tg's IP ban, which D447 keeps), and tg's access and admin logs write addresses.
