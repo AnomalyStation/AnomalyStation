@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 36 | 222 | 0 | 0 | 5 | 263 |
-| `live-partial.txt` rows | 0 | 83 | 28 | 0 | 0 | 0 | 111 |
-| `not-translated.md` rows | 2 | 207 | 226 | 2 | 161 | 0 | 598 |
+| `Dm.Deferred` sites | 0 | 35 | 208 | 0 | 0 | 5 | 248 |
+| `live-partial.txt` rows | 0 | 79 | 28 | 0 | 0 | 0 | 107 |
+| `not-translated.md` rows | 2 | 195 | 231 | 2 | 150 | 0 | 580 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 331 | 477 | 2 | 161 | 5 | 978 |
+| All | 2 | 314 | 468 | 2 | 150 | 5 | 941 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -572,7 +572,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (132 items)
+### Group 2: the interface and the admin tools (112 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -591,13 +591,13 @@ D359); the achievements (D332's, allowed by D359).
 
 | System | Items | Examples |
 |---|---|---|
-| admin VV | 23 | `code/modules/mob/living/carbon/carbon.d; `code/game/objects/effects/anomalies/_an; `code/modules/projectiles/guns/energy.dm; `code/modules/projectiles/guns/ballistic ... |
 | admin verbs | 15 | pai/debug.dm:1; robot/robot.dm make_scottish, claymore.d; code/modules/transport/admin.dm; events/market_crash.dm, admin_verbs new_ ... |
 | admin: the admin campaign's leftovers | 15 | code/modules/admin/known_alts.dm:78; `code/modules/admin/topic.dm:75`; `code/modules/admin/topic.dm:1218`; `code/modules/admin/smites/hitsplat.dm` ... |
-| admin: map export | 14 | /obj/machinery/door/airlock get_save_var; /obj/machinery/door/poddoor get_save_var; /obj/machinery/atmospherics get_save_var; /obj/machinery/atmospherics/components g ... |
+| admin: map export | 15 | /obj/machinery/door/airlock get_save_var; /obj/machinery/door/poddoor get_save_var; /obj/machinery/atmospherics get_save_var; /obj/machinery/atmospherics/components g ... |
 | admin: the path debugger's path maps | 9 | /datum/can_pass_info compare_against; /datum/controller/subsystem/pathfinder s; /datum/controller/subsystem/pathfinder p; /datum/controller/subsystem/pathfinder b ... |
-| admin: view variables | 7 | code/modules/power/singularity/narsie.dm; code/modules/wiremod/core/admin_panel.dm; code/controllers/subsystem/dynamic/dynam; /datum/component/deadchat_control handle ... |
+| admin VV | 7 | admin tooling: view variables and map sa; modules/mob/living/living.dm:2248; code/game/objects/items.dm:491; code/modules/mob/living/carbon/human/hum ... |
 | interface: achievements | 6 | code/modules/antagonists/wizard/equipmen; code/modules/antagonists/wizard/grand_ri; `antagonists/cult/cult_items.dm:668`, `c; `antagonists/heretic/heretic_knowledge.d ... |
+| admin: view variables | 2 | code/modules/wiremod/core/admin_panel.dm; code/controllers/subsystem/dynamic/dynam |
 | interface: the tgui kit and the client's presentation | 2 | `tgui/packages/tgui/interfaces/Hypertoru; `OperatingComputer.tsx` (the operations' |
 | admin: datum serialization | 2 | code/datums/martial/_martial.dm:46; /datum/memory serialize_list |
 | minigames: basketball | 2 | code/datums/minigames_menu.dm:58; modules/basketball/controller.dm, basket |
@@ -633,11 +633,11 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 
-### Group 4: everything else, the antagonists last (186 items; planned in `antagonists.md`)
+### Group 4: everything else, the antagonists last (188 items; planned in `antagonists.md`)
 
 | System | Items | Examples |
 |---|---|---|
-| antag: ninja | 40 | /obj/machinery/door/airlock ninjadrain_a; /obj/machinery/door/window ninjadrain_ac; /obj/structure/cable ninjadrain_act; /obj/structure/cable ninjadrain_charge ... |
+| antag: ninja | 42 | /obj/machinery/door/airlock ninjadrain_a; /obj/machinery/door/window ninjadrain_ac; /obj/structure/cable ninjadrain_act; /obj/structure/cable ninjadrain_charge ... |
 | antag: heretic | 31 | code/game/objects/items/grenades/_grenad; code/game/objects/items/devices/transfer; code/modules/hallucination/station_messa; code/modules/surgery/organs/internal/cyb ... |
 | antag: cult | 25 | code/game/turfs/open/floor/reinforced_fl; code/modules/library/bibles.dm:325; code/datums/elements/nullrod_core.dm:14; code/datums/elements/nullrod_core.dm:32 ... |
 | antag: abductors | 7 | camera_advanced.dm:150; construction_con; projectile/beams.dm:430; implants/implant_abductor.dm; abductor/equipment/glands/heal.dm, viral ... |
