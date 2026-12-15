@@ -30,7 +30,13 @@ RegenerationTests; the test classes of the files you touch.
 
 ## Visual check
 One shot script under `$C/logs/<package>/` from `tools/campaign/shots-template.sh` for what shows, its header saying what
-each picture must show (the antagonist in the world, its spells or powers taking effect, its HUD and windows); don't run it.
+each picture must show. Two or three key shots: one per new window and one per main visual effect; no frames that only
+prove timing. Write the script, then run it yourself before you report
+(`M=<worktree> tools/campaign/heavy.sh bash <script>`, in the background), and fix the script until each shot catches its
+moment. Look only at crops; a fresh reviewer per train judges the pictures.
+Clients' clocks differ by 1-4 s: when one client casts and another sees the effect, have the seeing client trigger the cast
+on its own clock (`CASTER=Living` in `.claude/campaign/logs/a15/shots.sh`: the dev command `action <caster's key> TYPE`).
+Source the env as `. "$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)/tools/campaign/env.sh"`.
 The Godot client (`godot/Anomaly.Client.csproj`) is not in the solution: build it too when you touch `godot/`.
 
 ## Git

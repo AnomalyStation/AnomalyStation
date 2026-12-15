@@ -67,6 +67,11 @@ structure and big item gets its row from its package (the client draws tg's spri
   the ruleset files merge by hand in the train.
 - **Computer B's department shifts** (B35-B38, D445) edit department files while they run. A package whose sites sit in
   them (section 5) adds procs only, pulls `campaign` before it starts, and where section 5 says so waits for the shift.
+- **The pipeline (the owner, 2026-12-15)**: one gate per train of 2-3 packages; the package helper writes and runs its shot
+  script before it reports (2-3 key shots: one per new window, one per main effect; `CASTER=Living` where one client casts and
+  another sees); one fresh reviewer per train judges all its shots in one pass, and small misses are noted, not reshot;
+  cosmetic findings go on the list in section 9 for one fix helper at the end of the group. A13 goes last in the group, after
+  computer B's department shifts, so it holds up no other package. Shots stay for every package (D142).
 
 ## 3. Packages (in order)
 
@@ -307,6 +312,11 @@ fix. Off-station (group 3): Ice Box's mounted guns come with A23's cannons only 
 ## 9. Results
 
 (one paragraph per package as it lands)
+
+**Cosmetic list** (for one fix helper at the end of the group; a line goes when its fix lands):
+- The revenant's clients: the top hotbar (Shift+1..9 spells) covers the build watermark and the Stat Panel button; the
+  "can't move!" balloon sits at screen centre and hides what the revenant looks at.
+- The revenant's spell buttons cut their labels ("Defile (..."), so the price can't be read without a hover.
 
 **A14**. The nightmare antagonist whole (`nightmare.dm`: the datum with its moods dulled by one, the preview
 outfit, the fluff objective), its Terrorize spell (granted by the brain to an antagonist only) and the terrified status (the fearful
