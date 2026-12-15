@@ -41,9 +41,9 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 |---|---|---|---|---|---|---|---|
 | `Dm.Deferred` sites | 0 | 36 | 222 | 0 | 0 | 5 | 263 |
 | `live-partial.txt` rows | 0 | 83 | 28 | 0 | 0 | 0 | 111 |
-| `not-translated.md` rows | 2 | 209 | 226 | 2 | 161 | 0 | 600 |
+| `not-translated.md` rows | 2 | 207 | 226 | 2 | 161 | 0 | 598 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 333 | 477 | 2 | 161 | 5 | 980 |
+| All | 2 | 331 | 477 | 2 | 161 | 5 | 978 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -572,7 +572,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (131 items)
+### Group 2: the interface and the admin tools (132 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -606,7 +606,7 @@ D359); the achievements (D332's, allowed by D359).
 | interface: the client checks | 2 | the client |
 | admin: one item each | 18 | code/game/gamemodes/objective.dm:665; code/controllers/subsystem/air.dm:217; /datum/parsed_map check_for_errors; /datum/admin_rank pretty_print_source ... |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2; `stat_entry` of SSaugury, SSipintel, SSp |
-| interface: one item each | 3 | `code/modules/client/verbs/ooc.dm:77-93`; `code/modules/antagonists/blob/overmind.; `tutorials/_tutorial.dm:117` |
+| interface: one item each | 4 | `code/modules/client/verbs/ooc.dm:77-93`; `code/modules/antagonists/blob/overmind.; `tutorials/_tutorial.dm:117`; `griddle.dm:50` (`IsContainedAtomAccessi |
 | one item each | 5 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; the game preferences window (every speci; the inert types' own `attack_ghost`: the ... |
 
 | admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
@@ -633,7 +633,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 
-### Group 4: everything else, the antagonists last (188 items; planned in `antagonists.md`)
+### Group 4: everything else, the antagonists last (186 items; planned in `antagonists.md`)
 
 | System | Items | Examples |
 |---|---|---|
@@ -646,7 +646,6 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | antag: pirates | 3 | pirate_shuttle_equipment.dm:1-171, :423-; antagonists/pirate/ silverscales, deathm; pirates.dm map |
 | antag: cult constructs | 3 | code/modules/power/singularity/narsie.dm; code/modules/mob/living/basic/cult/const |
 | antag: spiders | 3 | code/modules/reagents/chemistry/reagents; spiderwebs.dm:137-end, spider_abilities/; slime_extracts.dm:140 (slimemobspawn/spi |
-| antag: spy | 3 | uplink_items.dm:188-218; spy_bounty.dm:228; guns/ballistic/shotgun.dm:121-190 |
 | blob plan B7 | 3 | `code/modules/mob/living/brain/brain.dm:; cell_lines/common.dm blob spore, blobber; `code/modules/antagonists/blob/blob_anta |
 | antag: blood worms | 3 | code/modules/antagonists/changeling/powe; antagonists/blood_worm/blood_worm_mob.dm; `blood_worm/blood_worm_host_handling.dm: |
 | antags | 2 | dynamic_ruleset_roundstart.dm, dynamic_r; mod_types.dm (the ninja's, the wizard's, |
@@ -655,7 +654,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | per type | 2 | `code/controllers/subsystem/points_of_in; `code/game/objects/effects/anomalies/ano |
 | the CTF minigame | 2 | `code/modules/admin/verbs/secrets.dm`; `code/modules/admin/verbs/debug.dm:658` |
 | the only inert gold_core_spawnable mobs are six giant spider subtypes, group 4's spiders | 2 | __HELPERS/mobs.dm:327 (create_random_mob; stabilized.dm:130 |
-| antag: one item each | 31 | code/modules/antagonists/changeling/powe; code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls. ... |
+| antag: one item each | 32 | code/modules/antagonists/changeling/powe; code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls. ... |
 | one item each | 11 | `code/datums/elements/drag_activation.dm; `code/modules/mob/living/carbon/carbon_d; the products of the genes and mutations ; cannonball.dm:90-170 ... |
 
 ## 5. Never or not now (C)
