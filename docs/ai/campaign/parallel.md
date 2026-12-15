@@ -42,6 +42,11 @@ the ranges start well above the numbers in use on 2026-12-09 (D371, DV1077, not-
 | Test seeds | 18000-18999 | 19000-19999 |
 | Package ids | LO30, then A-prefixed (`A1`, `A2`, ...) | B-prefixed (`B1`, `B2`, ...) |
 
+Computer A's group 4 also uses computer B's DV1443-DV1496, sections 395-408 and seeds 19450-19969 (`antagonists.md` section 6).
+Computer B's further range from 2026-12-15 (D446): DV1500-DV1699, sections 410-469, seeds 20000-21999; the admin packages
+B15-B26 take DV1500-DV1599, sections 410-449 and seeds 20000-20999, the emissives, logs and database plan
+(`emissives-logs-db.md`) DV1600-DV1649, sections 450-459 and seeds 21000-21199.
+
 The wire protocol's version (107 on 2026-12-09) cannot be split: a package that changes it takes the next number only when it
 lands, after pulling `campaign`; if the other computer landed a bump meanwhile, it takes the one after. A release is made only
 when the owner asks, from either computer, after both have pulled.

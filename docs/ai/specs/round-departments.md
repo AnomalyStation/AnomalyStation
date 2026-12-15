@@ -218,7 +218,8 @@ department procs (`departments.dm:48`, `:57`, `:108`, B15). LV1-5 (D348): Lavala
 
 Decisions: D434-D439, then D445 on (D440-D444 are taken on main). Seeds 19260-19266 are B14's, so B28's stop at 19259.
 These numbers were interface.md's reservations for its waiting packages B15-B26 (DV1370-DV1429, sections 374-385, seeds
-19280-19519): when they resume they take new ones from DV1443, section 385 and seed 19520.
+19280-19519): they resume (D446) with new ones above every range, DV1500-DV1599, sections 410-449 and seeds 20000-20999
+(`parallel.md` section 2).
 
 ## 6. Results
 
