@@ -3630,7 +3630,6 @@ nebula nausea's `stage_act` on `/datum/disease/advance/nebula_nausea`, the event
 type. Left:
 | `events/disease_outbreak.dm:73-247` | the outbreaks' admin setups (`/datum/event_admin_setup`, as every event's) | an admin forcing the event | the admin tools | (generated, inert) |
 | `abductor/equipment/glands/heal.dm`, `viral.dm` | the abductor glands' cure and random virus | an abductee | the abductors (D333) | (inert) |
-| `revenant/revenant_abilities.dm:371-376` | the revenant's blight ability (the blight is live) | a revenant | the revenant (D333) | (inert) |
 | `modules/antagonists/disease` | the sentient disease: not in the snapshot (D333) | | | |
 
 ## 229. The organs, implants and the recovered crew (gaps OG1, D333, D339, D341)
