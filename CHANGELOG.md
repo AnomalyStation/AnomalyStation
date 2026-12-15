@@ -51,6 +51,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A restarted round loads MetaStation Tall again: the map rotation now holds only MetaStation Tall.
 - Personality cards keep their text inside the card frame instead of running over the border.
 - The loadout preview fills its panel and the item category tabs span the full width; antagonist icons stay round next to long names.
 - Object names no longer show a box glyph before them in tooltips (tg's \proper and \improper markers).
