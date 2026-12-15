@@ -497,7 +497,6 @@ not-translated s80		the talk logs, the admins' links and the requests manager of
 not-translated s80		the round's shuttle name in the database, the admins' fly-shuttle verb and var e	B	2: admin fly-shuttle verb and VV; round shuttle name in the database (C)				B15
 not-translated s80		the hulks' and rust's effect on titanium walls	B	4: antag: heretic rust (titanium wall rust_turf stub); hulk				
 not-translated s81		the HoP's traitor objective and mail goodies, the rust heretic on the spare ID s	B	4: antag: HoP traitor objective, rust heretic on the spare ID safe; safe frame emag				
-not-translated s82		the antagonists' round-end data and report, the antagonist HUD for all (SSdynami	B	4: antagonists' round-end data and report				
 not-translated s82		the hard reboot through TGS	C	TGS hard reboot (rules 13)				
 not-translated s83		the admin verbs and panels (the player panel, the ban and unban panels, the perm	B	2: admin verbs and panels (console commands stand in, D275)				B15
 not-translated s83		the database's admin tables, their sync and backup, the 2FA of admin connections	C	SQL: database admin tables, 2FA (DV193)				
@@ -713,7 +712,6 @@ not-translated s219		mod_types.dm (the ninja's, the wizard's, the syndicate's, t
 not-translated s219		suit_storage_unit.dm:736	C	tg runtime skipped on purpose				
 not-translated s220		ash_flora.dm:219	SITE					
 not-translated s220		elephantgraveyard.dm:15	C	DV499: see-through fade (first-person view)				
-not-translated s221		experimental_cloning_record.dm:31, :66	B	4: the experimental cloner (inert)				
 not-translated s221		space_dragon.dm:112-127, meteor_deflection.dm:33, :61	B	4: antag: space dragon; meteor deflection's athletics (recheck)				
 not-translated s221		deathmatch_modifier.dm:600	B	2: minigames: deathmatch				B26
 not-translated s222		module_kinesis.dm:80-92	C	DV98: the cursor catcher's 3D aim				
@@ -759,8 +757,7 @@ not-translated s234		laborshuttle.dm:25	C	tg's bug kept
 not-translated s234		the gear's 3D models	C	models: required-models.md (mining gear)				
 not-translated s235		goliath.dm:186, tentacle.dm:102, watcher.dm:72, legion.dm:95, legion_brood.dm:13	SITE					
 not-translated s235		the fauna's 3D models	C	models: required-models.md (Lavaland fauna)				
-not-translated s241		game/machinery/experimental_cloner/experimental_cloner_scanner.dm:136	B	4: the experimental cloner (inert)				
-not-translated s241		vehicles/cars/car.dm:27, cars/golfcart/golfcart.dm:207, golfcart_rear.dm:172	B	4: vehicles: cars and golf cart (inert)				
+not-translated s241		vehicles/cars/car.dm:27	B	4: vehicles: the clown car (inert)				
 not-translated s241		antagonists/abductor/machinery/experiment.dm:26, antagonists/fugitive/hunters/hu	B	4: antags: abductors, fugitive hunters				
 not-translated s241		species_parts/lizard_bodyparts.dm	C	models: required-models.md (the lizard's 3D body)				
 not-translated s241		modules_supply.dm:192 bump_mine	C	D355 (3): the MOD drill digs as the pickaxe does, no bump dig (DV354)				

@@ -1181,7 +1181,6 @@ Not translated, each recorded at its site:
 
 | What | When | Where |
 |---|---|---|
-| the antagonists' round-end data and report, the antagonist HUD for all (SSdynamic's round result and its report lines: syndicate A3) | the alpha | `roundend.cs` |
 | the round's data file, the blackbox's counts and first death, the logs, the TGS events | not ported (section 83; the round id is translated) | `roundend.cs`, `ticker.cs`, `world.cs` |
 | the hard reboot through TGS | not ported | `world.cs` |
 
@@ -3467,7 +3466,6 @@ fitness (`calculate_fitness`, `compare_fitness`); Pwr Game (`drink_reagents.dm:6
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `experimental_cloning_record.dm:31`, `:66` | the clone record's athletics level | the experimental cloner | with the cloner (not ported) | (not ported) |
 | `space_dragon.dm:112-127`, `meteor_deflection.dm:33`, `:61` | the space dragon's fishing (the lobstrosity's is live since gaps FI2), the meteor deflection's athletics (the crusher's mining speed is live since gaps LV2) | the lobstrosity, the space dragon, a deflected meteor | fishing; the space dragon an antagonist (D333); the meteor deflection with its file | (not ported) |
 | `deathmatch_modifier.dm:600` | the deathmatch's legendary athletics | a deathmatch | with the deathmatch (not ported) | (not ported) |
 ## 222. The MODsuit modules (gaps MO2, D333)
@@ -3870,8 +3868,7 @@ lizard and an ash walker with digitigrade legs, standing and lying, and his seve
 report); no 2D limb is a human's, so the owner's "own limbs" is asked back as the 3D models' question (D338). Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `game/machinery/experimental_cloner/experimental_cloner_scanner.dm:136` | the experimental cloner scanner's Climb in: the cloner is inert | the experimental cloner | with the cloner | (generated) |
-| `vehicles/cars/car.dm:27`, `cars/golfcart/golfcart.dm:207`, `golfcart_rear.dm:172` | the cars' Climb in (the clown car's kidnapping too) and the golf cart's drop: the cars are inert | the clown car, the golf cart | the vehicles' campaign | (generated) |
+| `vehicles/cars/car.dm:27` | the cars' Climb in (the clown car's kidnapping too): the cars are inert | the clown car | the vehicles' campaign | (generated) |
 | `antagonists/abductor/machinery/experiment.dm:26`, `antagonists/fugitive/hunters/hunter_gear.dm:16` | the abductors' experiment machine and the fugitive hunters' capture device: inert | their antagonists | their antagonists (D333) | (generated) |
 | `species_parts/lizard_bodyparts.dm` | an owner question: the lizard's 3D body (D338 draws the species on the human billboard with tg's lizard sprites, which the client already shows); the lizard body and its digitigrade legs are already in `required-models.md` (gaps SP1) | a lizard | the owner's answer | (none) |
 | `modules_supply.dm:192` `bump_mine` | an owner question: the sphere's excavation still digs on the bump (tg's), the drill's only bump-dig left | a mining MOD in sphere mode | the owner's answer | `modules/mod/modules/modules_supply.cs` |
