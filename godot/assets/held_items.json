@@ -274,6 +274,15 @@
     "y": 0.029,
     "flip_x": 1
   },
+  "icons/obj/service/hydroponics/equipment.dmi:plantbgone": {
+    "yaw": 30,
+    "roll": 30,
+    "scale": 1.18,
+    "x": -0.062,
+    "y": 0.062,
+    "recoil": 0.99,
+    "flip_x": 1
+  },
   "icons/obj/service/hydroponics/equipment.dmi:scythe0": {
     "yaw": -9,
     "pitch": 9,
