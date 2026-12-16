@@ -93,7 +93,8 @@ public partial class obj_machinery_minimap_table : obj_machinery
         // offsets along the floor, which stood the projection a tile behind the table's picture, hidden by it
         image img = image(hologram_icon_file, this, icon_state, ABOVE_MOB_LAYER, dir);
         img.transform = HologramFit();
-        // DEVIATION(DV12): the second image, the same frames on the emissive plane (_EMISSIVE_COLOR_NO_BLOOM), is not created
+        // DEVIATION(DV1358): the second image, the same frames on the emissive plane (_EMISSIVE_COLOR_NO_BLOOM), is not created: a lone image
+        // on the emissive plane has no picture of its own to light in the client (its emission mask lies over the picture it is an overlay of)
 
         flick_overlay_global(img, GLOB.clients, duration);
     }
@@ -230,14 +231,17 @@ public partial class obj_machinery_minimap_table : obj_machinery
         if (!Dm.truthy(is_operational))
             return dot;
         Dm.append(ref dot, mutable_appearance(icon, "idle"));
-        // DEVIATION(DV12): . += emissive_appearance(icon, "idle", src), the glow on the emissive plane, is not created
+        Dm.append(ref dot, emissive_appearance(icon, "idle", this));
         if (Dm.truthy(active))
         {
             string holo_state = "idle";
             var idle = (mutable_appearance)mutable_appearance(hologram_icon_file, holo_state, ABOVE_MOB_LAYER);
             idle.transform = HologramFit(); // DEVIATION(DV1359): with tg's pixel offsets (animation_x, animation_y) in it
             Dm.append(ref dot, idle);
-            // DEVIATION(DV12): the hologram's emissive_appearance (EMISSIVE_NO_BLOOM) at the same offset is not created
+
+            var emissive = (mutable_appearance)emissive_appearance(hologram_icon_file, holo_state, this, ABOVE_MOB_LAYER, effect_type: EMISSIVE_NO_BLOOM);
+            emissive.transform = HologramFit(); // DEVIATION(DV1359): the hologram's offsets, as the visible twin's
+            Dm.append(ref dot, emissive);
         }
         return dot;
     }

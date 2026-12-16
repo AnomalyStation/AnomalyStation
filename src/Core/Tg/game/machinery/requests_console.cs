@@ -146,8 +146,7 @@ public partial class obj_machinery_requests_console : obj_machinery
             screen_state = Dm.text("[]0", base_icon_state);
 
         Dm.append(ref dot, mutable_appearance(icon, screen_state));
-        // DEVIATION(DV12): . += emissive_appearance(icon, screen_state, src, alpha = src.alpha), the screen's glow on the emissive
-        // plane, is not created
+        Dm.append(ref dot, emissive_appearance(icon, screen_state, this, alpha: alpha));
         return dot;
     }
 

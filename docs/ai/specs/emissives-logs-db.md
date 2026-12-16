@@ -185,7 +185,7 @@ its commit and the escape shuttle's name (`controllers/subsystem/ticker.dm:309-3
 | Id | What | Rows | Size | Depends on | Status |
 |---|---|---|---|---|---|
 | E1 | The emissive foundation: helper, client mask, models, pilot sites | 14 | 1.5 d | - | done (branch e1; the turf shaders moved to E5) |
-| E2 | Station machines, displays and service machines | 11 | 1 d | E1 | planned |
+| E2 | Station machines, displays and service machines | 11 | 1 d | E1 | done (branch e2; the tram's s163 row left to E3) |
 | E3 | Engineering, atmospherics, power, transport | 15 | 1 d | E1 | planned |
 | E4 | Bodies, organs and worn things | 18 | 1.5 d | E1 | planned |
 | E5 | Floors, decals and effects | 17 | 1 d | E1 | planned |
@@ -459,3 +459,16 @@ entries (+19 emissive twins, 103 entries hold one), the Snapshot 601,933 -> 603,
 2,454,346 -> 2,456,695 bytes (+0.1%). The turf shaders (`turf_kit`, `turf_glass`) moved to E5 with the glass floor. Left for
 the later packages: a model part whose live frame carries a mask also gets its light layer's glow (none in E1: the switch and
 the lamps use their own textures); check it in E2 for the consoles.
+
+**E2 (station machines and displays).** tg's emissive lines are back in the computers' screens, the airlock's
+`get_airlock_overlay` (a blocker twin of each layer, an emissive twin of the lights and sparks), the firelock's hazard lights,
+the fire alarm, the camera, the holopad and the holoray (DV1605: a duplicate overlay for tg's render step), the turret control,
+the AI core and the law broadcaster, the bar sign, the ecto sniffer, the wall healer and the vitals display, the gulag reclaimer
+and the produce porter, the status, incident, requests and newscaster displays (a crack blocks the newscaster's glow), the
+reconnaissance table's idle overlay and hologram (its flick image stays out, DV1358), the vendors and the mail sorter, the
+hydroponics tray and the biogenerator (DV933's coloured light stays), the chem master and separator, the gibber, microwave,
+oven, smartfridges and stoves, the vat grower, the holodeck's ready button and the cursed slot machine. tg's slot machine and
+roulette wheel have no emissive (stale row). The risk E1 named was real: a model part whose live frame carries a mask (a console's
+`Screen_Overlay`, a vendor's light layer) got its light layer's glow on top of the mask, and a lit lamp box, masked since E1, fell
+into the shader's red `v_flag` branch; `prop_atlas.gdshaderinc` now lets a masked picture glow by its mask alone. The tram's
+emissives (s163: the cabinet, the rectifier, the controls, the signs, the signals, the sensors) are transport and stay for E3.

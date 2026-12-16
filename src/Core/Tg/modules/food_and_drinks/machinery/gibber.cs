@@ -77,20 +77,21 @@ public partial class obj_machinery_gibber : obj_machinery
         }
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER | BROKEN)) || Dm.truthy(panel_open))
             return dot;
-        // DEVIATION(DV12): the emissive_appearance copies of grinder_empty, grinder_active and grinder_loaded (the glow on the emissive
-        // plane) are not created
         if (occupant == null)
         {
             Dm.append(ref dot, "grinder_empty");
+            Dm.append(ref dot, emissive_appearance(icon, "grinder_empty", this, alpha: alpha));
             return dot;
         }
         if (Dm.truthy(operating))
         {
             Dm.append(ref dot, "grinder_active");
+            Dm.append(ref dot, emissive_appearance(icon, "grinder_active", this, alpha: alpha));
             Dm.append(ref dot, "grinder_jaws_active");
             return dot;
         }
         Dm.append(ref dot, "grinder_loaded");
+        Dm.append(ref dot, emissive_appearance(icon, "grinder_loaded", this, alpha: alpha));
         return dot;
     }
 

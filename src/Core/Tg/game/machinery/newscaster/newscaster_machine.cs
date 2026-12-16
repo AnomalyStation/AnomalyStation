@@ -13,8 +13,7 @@ namespace Anomaly.Core.Tg;
 // stories with comments and censorship, a new channel, a story, the wanted issue, the printed newspaper, the bounty board's requests
 // paid between bank accounts), its alerts, screen overlays and light, the paper it is loaded with, its welding repair, wrenching off
 // the wall, damage sounds and breaking, the pAI's newscaster, the wall frame. The photos' pictures go to the window as nothing
-// (`browse_rsc` of a picture's image: the server renders no icons, D104); the screen's glow on the emissive plane is not created
-// (DV12). The admins' approval notice of a cross-sector channel is admin tooling (no linked servers either). The var blocks are
+// (`browse_rsc` of a picture's image: the server renders no icons, D104). The admins' approval notice of a cross-sector channel is admin tooling (no linked servers either). The var blocks are
 // generated (D111).
 
 // tg: code/game/machinery/newscaster/newscaster_machine.dm:3
@@ -71,12 +70,12 @@ public partial class obj_machinery_newscaster : obj_machinery
         {
             string state = Dm.text("[]_[]", base_icon_state, Dm.truthy(GLOB.news_network.wanted_issue.active) ? "wanted" : "normal");
             Dm.append(ref dot, mutable_appearance(icon, state));
-            // DEVIATION(DV12): . += emissive_appearance(icon, state, src, alpha = src.alpha), the screen's glow, is not created
+            Dm.append(ref dot, emissive_appearance(icon, state, this, alpha: alpha));
 
             if (Dm.truthy(GLOB.news_network.wanted_issue.active) && Dm.truthy(alert))
             {
                 Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_alert", base_icon_state)));
-                // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]_alert", src, alpha = src.alpha)
+                Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_alert", base_icon_state), this, alpha: alpha));
             }
         }
 
@@ -84,11 +83,20 @@ public partial class obj_machinery_newscaster : obj_machinery
         if (hp_percent >= 75)
             return dot;
         if (hp_percent >= 50)
-            Dm.append(ref dot, "crack1"); // DEVIATION(DV12): . += emissive_blocker(icon, "crack1", src, alpha = src.alpha)
+        {
+            Dm.append(ref dot, "crack1");
+            Dm.append(ref dot, emissive_blocker(icon, "crack1", this, alpha: alpha));
+        }
         else if (hp_percent >= 25)
-            Dm.append(ref dot, "crack2"); // DEVIATION(DV12): . += emissive_blocker(icon, "crack2", src, alpha = src.alpha)
+        {
+            Dm.append(ref dot, "crack2");
+            Dm.append(ref dot, emissive_blocker(icon, "crack2", this, alpha: alpha));
+        }
         else
-            Dm.append(ref dot, "crack3"); // DEVIATION(DV12): . += emissive_blocker(icon, "crack3", src, alpha = src.alpha)
+        {
+            Dm.append(ref dot, "crack3");
+            Dm.append(ref dot, emissive_blocker(icon, "crack3", this, alpha: alpha));
+        }
         return dot;
     }
 

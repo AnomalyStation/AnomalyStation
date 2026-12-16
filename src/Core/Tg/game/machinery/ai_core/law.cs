@@ -744,7 +744,7 @@ public partial class obj_machinery_ai_law_rack_broadcaster : obj_machinery_ai_la
         if (Dm.truthy(is_operational))
         {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_[]", base_icon_state, get_parent_rack() != null ? "linked" : "unlinked"), alpha: this.alpha));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]_em", src, alpha = src.alpha), the glow on the emissive plane
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_em", base_icon_state), this, alpha: this.alpha));
         }
         return dot;
     }

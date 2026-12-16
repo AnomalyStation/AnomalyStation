@@ -14,8 +14,7 @@ namespace Anomaly.Core.Tg;
 // (the EKG and the breathing, each limb's damage, the blood, oxygen and toxin bars; a simple mob's outline) and beeps at each change
 // of the patient's state, examines into tg's condensed health and chemical scan, flickers when EMPed and reconnects with a
 // multitool. The var blocks are generated (D111), but for `connected` below.
-// Its USB port takes the vitals monitor's circuit component. Not here: the screen's outline on the emissive plane
-// (DEVIATION DV12).
+// Its USB port takes the vitals monitor's circuit component.
 
 // tg: code/game/machinery/wall_vitals.dm:24
 public partial class obj_machinery_vitals_reader : obj_machinery
@@ -387,8 +386,7 @@ public partial class obj_machinery_vitals_reader : obj_machinery
         if (!Dm.truthy(is_operational))
             return dot;
 
-        // DEVIATION(DV12): . += emissive_appearance(icon, "outline", src, alpha = src.alpha), the screen's outline on the emissive
-        // plane, is not created (lighting planes and emissives are not ported).
+        Dm.append(ref dot, emissive_appearance(icon, "outline", this, alpha: alpha));
         if (patient == null)
             return dot;
 

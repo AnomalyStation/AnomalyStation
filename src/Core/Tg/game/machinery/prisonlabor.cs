@@ -161,8 +161,8 @@ public partial class obj_machinery_produceporter : obj_machinery
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): if(is_operational) . += emissive_appearance(icon, "produceporter_emissive", src), the glow on the emissive
-        // plane, is not created
+        if (Dm.truthy(is_operational))
+            Dm.append(ref dot, emissive_appearance(icon, "produceporter_emissive", this));
         return dot;
     }
 

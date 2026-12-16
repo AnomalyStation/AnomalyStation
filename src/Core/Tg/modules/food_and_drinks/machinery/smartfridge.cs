@@ -340,8 +340,7 @@ public partial class obj_machinery_smartfridge : obj_machinery
         if (Dm.truthy(has_emissive) && Dm.truthy(powered__proc()) && !Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-powered", base_icon_state)));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]-light-mask", src, alpha = src.alpha), the glow on the
-            // emissive plane, is not created
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-light-mask", base_icon_state), this, alpha: alpha));
         }
         return dot;
     }
@@ -642,7 +641,7 @@ public partial class obj_machinery_smartfridge_drying : obj_machinery_smartfridg
         {
             string suffix = Dm.truthy(drying) ? "on" : "off";
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-[]", base_icon_state, suffix)));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]-[suffix]", src, alpha = src.alpha) is not created
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-[]", base_icon_state, suffix), this, alpha: alpha));
         }
         return dot;
     }

@@ -44,11 +44,18 @@ public static partial class GlobalProcs
         if (em_block == null)
             return dot;
 
-        // DEVIATION(DV12): the emissive blocker or emissive overlay (an EMISSIVE_PLANE mutable_appearance coloured
-        // GLOB.em_block_color or GLOB.emissive_color, :34-42) is not created: lighting planes and emissives are not ported
-        // (D24, lead decision D2). The appearance comes alone, where tg returns list(., em_blocker).
-        Dm.Deferred("code/game/machinery/doors/airlock.dm:34", "get_airlock_overlay: the em_block emissive blocker (DEVIATION DV12)");
-        return dot;
+        turf our_turf = get_turf(offset_spokesman);
+
+        string em_block_key = Dm.text("[][][]", base_icon_key, em_block, GET_TURF_PLANE_OFFSET(our_turf));
+        mutable_appearance em_blocker = get_airlock_overlay__airlock_overlays[em_block_key] as mutable_appearance;
+        if (em_blocker == null)
+        {
+            em_blocker = (mutable_appearance)mutable_appearance(icon_file, (string)icon_state, offset_spokesman: offset_spokesman, plane: EMISSIVE_PLANE, appearance_flags: EMISSIVE_APPEARANCE_FLAGS);
+            get_airlock_overlay__airlock_overlays[em_block_key] = em_blocker;
+            em_blocker.color = Dm.truthy(em_block) ? GLOB.em_block_color : GLOB.emissive_color;
+        }
+
+        return Dm.list(dot, em_blocker);
     }
 
     // tg: code/game/machinery/doors/airlock.dm:26  var/static/list/airlock_overlays (a proc-level static, rules 10.6)

@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (the engineering package E2, D287): the delamination and tram incident displays, their digits, trend arrows,
-// shame screen, SAFETY MOTH advert, light, repair, multitool mode switch and EMP scramble. Left out with a comment or a marked leaf:
-// the emissive overlays (DEVIATION DV12: the emissive plane is not ported). SStransport's tram collisions update the tram display. The var block is generated (D111).
+// shame screen, SAFETY MOTH advert, light, repair, multitool mode switch and EMP scramble. SStransport's tram collisions update the tram display. The var block is generated (D111).
 
 /**
  * List of incident displays on the map
@@ -56,6 +55,8 @@ public partial class obj_machinery_incident_display : obj_machinery
     private const int DISPLAY_PIXEL_1_Z = -2;
     private const int DISPLAY_PIXEL_2_W = 16;
     private const int DISPLAY_PIXEL_2_Z = -2;
+    private const float DISPLAY_BASE_ALPHA = 64;
+    private const float DISPLAY_PIXEL_ALPHA = 96;
 
     // tg: code/game/machinery/incident_display.dm:34-35  #define LIGHT_COLOR_NORMAL, LIGHT_COLOR_SHAME
     private const string LIGHT_COLOR_NORMAL = "#4b4290";
@@ -323,9 +324,7 @@ public partial class obj_machinery_incident_display : obj_machinery
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))))
             return dot;
 
-        // DEVIATION(DV12): emissive_appearance(icon, "display_emissive", src, alpha = DISPLAY_BASE_ALPHA) and the emissive copy of each
-        // overlay below (__HELPERS/lighting.dm:2), the display's glow on the emissive plane, are not created (lighting planes and
-        // emissives are not ported).
+        Dm.append(ref dot, emissive_appearance(icon, "display_emissive", this, alpha: DISPLAY_BASE_ALPHA));
 
         if (active_advert != 0) // COOLDOWN_STARTED(src, active_advert): we don't show the static content during adverts
             return dot;
@@ -333,70 +332,102 @@ public partial class obj_machinery_incident_display : obj_machinery
         if (Dm.truthy(Dm.bitand(sign_features, DISPLAY_DELAM)))
         {
             Dm.append(ref dot, mutable_appearance(icon, "overlay_delam"));
+            Dm.append(ref dot, emissive_appearance(icon, "overlay_delam", this, alpha: DISPLAY_PIXEL_ALPHA));
 
             float delam_pos1 = Dm.mod(clamp(last_delam, 0, 199), 10);
             mutable_appearance delam_pos1_overlay = mutable_appearance(icon, Dm.text("num_[]", delam_pos1)) as mutable_appearance;
+            mutable_appearance delam_pos1_emissive = (mutable_appearance)emissive_appearance(icon, Dm.text("num_[]", delam_pos1), this, alpha: DISPLAY_PIXEL_ALPHA);
             delam_pos1_overlay.color = delam_display_color;
             delam_pos1_overlay.pixel_w = DISPLAY_PIXEL_1_W;
+            delam_pos1_emissive.pixel_w = DISPLAY_PIXEL_1_W;
             delam_pos1_overlay.pixel_z = DISPLAY_PIXEL_1_Z;
+            delam_pos1_emissive.pixel_z = DISPLAY_PIXEL_1_Z;
             Dm.append(ref dot, delam_pos1_overlay);
+            Dm.append(ref dot, delam_pos1_emissive);
 
             float delam_pos2 = Dm.mod(clamp(last_delam, 0, 199) / 10, 10);
             mutable_appearance delam_pos2_overlay = mutable_appearance(icon, Dm.text("num_[]", delam_pos2)) as mutable_appearance;
+            mutable_appearance delam_pos2_emissive = (mutable_appearance)emissive_appearance(icon, Dm.text("num_[]", delam_pos2), this, alpha: DISPLAY_PIXEL_ALPHA);
             delam_pos2_overlay.color = delam_display_color;
             delam_pos2_overlay.pixel_w = DISPLAY_PIXEL_2_W;
+            delam_pos2_emissive.pixel_w = DISPLAY_PIXEL_2_W;
             delam_pos2_overlay.pixel_z = DISPLAY_PIXEL_2_Z;
+            delam_pos2_emissive.pixel_z = DISPLAY_PIXEL_2_Z;
             Dm.append(ref dot, delam_pos2_overlay);
+            Dm.append(ref dot, delam_pos2_emissive);
 
             if (last_delam >= 100)
+            {
                 Dm.append(ref dot, mutable_appearance(icon, "num_100_red"));
+                Dm.append(ref dot, emissive_appearance(icon, "num_100_red", this, alpha: DISPLAY_BASE_ALPHA));
+            }
 
             if (last_delam == delam_record)
             {
                 mutable_appearance delam_trend_overlay = mutable_appearance(icon, TREND_RISING) as mutable_appearance;
+                mutable_appearance delam_trend_emissive = (mutable_appearance)emissive_appearance(icon, Dm.text("[]", TREND_RISING), this, alpha: DISPLAY_PIXEL_ALPHA);
                 delam_trend_overlay.color = COLOR_DISPLAY_GREEN;
                 Dm.append(ref dot, delam_trend_overlay);
+                Dm.append(ref dot, delam_trend_emissive);
             }
             else
             {
                 mutable_appearance delam_trend_overlay = mutable_appearance(icon, TREND_FALLING) as mutable_appearance;
+                mutable_appearance delam_trend_emissive = (mutable_appearance)emissive_appearance(icon, Dm.text("[]", TREND_FALLING), this, alpha: DISPLAY_PIXEL_ALPHA);
                 delam_trend_overlay.color = COLOR_DISPLAY_RED;
                 Dm.append(ref dot, delam_trend_overlay);
+                Dm.append(ref dot, delam_trend_emissive);
             }
         }
 
         if (Dm.truthy(Dm.bitand(sign_features, DISPLAY_TRAM)))
         {
             Dm.append(ref dot, mutable_appearance(icon, "overlay_tram"));
+            Dm.append(ref dot, emissive_appearance(icon, "overlay_tram", this, alpha: DISPLAY_PIXEL_ALPHA));
 
             float tram_pos1 = Dm.mod(hit_count, 10);
             mutable_appearance tram_pos1_overlay = mutable_appearance(icon, Dm.text("num_[]", tram_pos1)) as mutable_appearance;
+            mutable_appearance tram_pos1_emissive = (mutable_appearance)emissive_appearance(icon, Dm.text("num_[]", tram_pos1), this, alpha: DISPLAY_PIXEL_ALPHA);
             tram_pos1_overlay.color = tram_display_color;
             tram_pos1_overlay.pixel_w = DISPLAY_PIXEL_1_W;
+            tram_pos1_emissive.pixel_w = DISPLAY_PIXEL_1_W;
             tram_pos1_overlay.pixel_z = DISPLAY_PIXEL_1_Z;
+            tram_pos1_emissive.pixel_z = DISPLAY_PIXEL_1_Z;
             Dm.append(ref dot, tram_pos1_overlay);
+            Dm.append(ref dot, tram_pos1_emissive);
 
             float tram_pos2 = Dm.mod(hit_count / 10, 10);
             mutable_appearance tram_pos2_overlay = mutable_appearance(icon, Dm.text("num_[]", tram_pos2)) as mutable_appearance;
+            mutable_appearance tram_pos2_emissive = (mutable_appearance)emissive_appearance(icon, Dm.text("num_[]", tram_pos2), this, alpha: DISPLAY_PIXEL_ALPHA);
             tram_pos2_overlay.color = tram_display_color;
             tram_pos2_overlay.pixel_w = DISPLAY_PIXEL_2_W;
+            tram_pos2_emissive.pixel_w = DISPLAY_PIXEL_2_W;
             tram_pos2_overlay.pixel_z = DISPLAY_PIXEL_2_Z;
+            tram_pos2_emissive.pixel_z = DISPLAY_PIXEL_2_Z;
             Dm.append(ref dot, tram_pos2_overlay);
+            Dm.append(ref dot, tram_pos2_emissive);
 
             if (hit_count >= 100)
+            {
                 Dm.append(ref dot, mutable_appearance(icon, "num_100_blue"));
+                Dm.append(ref dot, emissive_appearance(icon, "num_100_blue", this, alpha: DISPLAY_BASE_ALPHA));
+            }
 
             if (hit_count > SSpersistence.tram_hits_last_round)
             {
                 mutable_appearance tram_trend_overlay = mutable_appearance(icon, TREND_RISING) as mutable_appearance;
+                mutable_appearance tram_trend_emissive = (mutable_appearance)emissive_appearance(icon, Dm.text("[]", TREND_RISING), this, alpha: DISPLAY_PIXEL_ALPHA);
                 tram_trend_overlay.color = COLOR_DISPLAY_RED;
                 Dm.append(ref dot, tram_trend_overlay);
+                Dm.append(ref dot, tram_trend_emissive);
             }
             else
             {
                 mutable_appearance tram_trend_overlay = mutable_appearance(icon, TREND_FALLING) as mutable_appearance;
+                mutable_appearance tram_trend_emissive = (mutable_appearance)emissive_appearance(icon, Dm.text("[]", TREND_FALLING), this, alpha: DISPLAY_PIXEL_ALPHA);
                 tram_trend_overlay.color = COLOR_DISPLAY_GREEN;
                 Dm.append(ref dot, tram_trend_overlay);
+                Dm.append(ref dot, tram_trend_emissive);
             }
         }
         return dot;

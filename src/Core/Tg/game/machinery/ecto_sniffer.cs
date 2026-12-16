@@ -82,8 +82,8 @@ public partial class obj_machinery_ecto_sniffer : obj_machinery
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): if(is_operational && on) . += emissive_appearance(icon, "[base_icon_state]-light-mask", src, alpha = src.alpha),
-        // the glow on the emissive plane, is not created
+        if (Dm.truthy(is_operational) && Dm.truthy(on))
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-light-mask", base_icon_state), this, alpha: alpha));
         return dot;
     }
 

@@ -20,6 +20,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins' View Variables menu can add fantasy affixes, give hallucinations, delusions and guardian spirits, copy outfits and apply DNA infusions.
 - Admins' View Variables menu can modify traits and armour, toggle godmode, show hiddenprints, offer a mob to ghosts and navigate to the marked object.
 - Admins' View Variables menu opens the colour matrix editor, with a live preview, and the transform matrix tester.
+- Computer screens, vendors, displays, alarms, doors' lights and the kitchen's and botany's machines glow in the dark as in tg.
 - Dynamic can send a nightmare that terrorizes victims in the dark, or a paradox clone that hunts and replaces a crewmember.
 - Hosts can send a slaughter demon from the Dynamic panel; eating a demon's heart grants its blood crawl, and the demons get their info window.
 - The space dragon: Dynamic can send a fire-breathing dragon that opens carp rifts on the station; ghosts can come through them as carp.

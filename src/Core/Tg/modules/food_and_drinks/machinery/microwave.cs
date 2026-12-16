@@ -306,21 +306,32 @@ public partial class obj_machinery_microwave : obj_machinery
         if (!Dm.truthy(open))
             Dm.append(ref dot, Dm.text("[]door_handle", base_icon_state));
 
-        // DEVIATION(DV12): if(!(machine_stat & NOPOWER) || cell_powered) . += emissive_appearance(icon, "emissive_[border_icon_state]", src, alpha = src.alpha),
-        // the glow on the emissive plane, is not created
+        if (!Dm.truthy(Dm.bitand(machine_stat, NOPOWER)) || Dm.truthy(cell_powered))
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("emissive_[]", border_icon_state), this, alpha: alpha));
 
         if (Dm.truthy(cell_powered) && cell != null)
         {
-            // (each cell overlay's emissive_appearance copy is not created either, DV12)
             object sw__1 = cell.percent();
             if (Dm.in_to(sw__1, 75, 100))
+            {
                 Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]cell_100", base_icon_state)));
+                Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]cell_100", base_icon_state), this, alpha: alpha));
+            }
             else if (Dm.in_to(sw__1, 50, 75))
+            {
                 Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]cell_75", base_icon_state)));
+                Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]cell_75", base_icon_state), this, alpha: alpha));
+            }
             else if (Dm.in_to(sw__1, 25, 50))
+            {
                 Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]cell_25", base_icon_state)));
+                Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]cell_25", base_icon_state), this, alpha: alpha));
+            }
             else
+            {
                 Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]cell_0", base_icon_state)));
+                Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]cell_0", base_icon_state), this, alpha: alpha));
+            }
         }
 
         return dot;

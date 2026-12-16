@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Gaps P2 (D298): the hydroponics tray whole: water, nutrients, toxicity, pests, weeds, health, age and the growth stages,
 // harvesting, the auto-grow, mutations, the pollination, the snail, the tray's lights and plant picture, and its screentips. Left
-// out: the investigate and admin logs (comments, M10+), the emissive overlays
-// (DV12). The tray's USB port takes its circuit component. `myseed` is hand-declared (rule V3 types it Type).
+// out: the investigate and admin logs (comments, M10+). The tray's USB port takes its circuit component. `myseed` is hand-declared (rule V3 types it Type).
 
 // tg: code/modules/hydroponics/hydroponics.dm:2
 public partial class obj_machinery_hydroponics : obj_machinery
@@ -523,7 +522,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         if (Dm.truthy(self_sustaining) && Dm.truthy(self_sustaining_overlay_icon_state))
         {
             Dm.append(ref dot, mutable_appearance(icon, self_sustaining_overlay_icon_state, OBJ_LAYER + 0.002f));
-            // DEVIATION(DV12): . += emissive_appearance(icon, self_sustaining_overlay_icon_state, src, OBJ_LAYER + 0.002), the glow on the emissive plane
+            Dm.append(ref dot, emissive_appearance(icon, self_sustaining_overlay_icon_state, this, OBJ_LAYER + 0.002f));
         }
         return dot;
     }
@@ -533,17 +532,31 @@ public partial class obj_machinery_hydroponics : obj_machinery
     {
         DmList dot = Dm.list();
         string indicatorsuffix = Dm.truthy(alt_tray) ? "-alt" : "";
-        // DEVIATION(DV12): each light's emissive_appearance(icon, state, src, alpha = src.alpha) twin on the emissive plane is not created
         if (waterlevel <= 10)
+        {
             Dm.append(ref dot, mutable_appearance(Dm.resource("icons/obj/service/hydroponics/equipment.dmi"), Dm.text("over_lowwater3[]", indicatorsuffix)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("over_lowwater3[]", indicatorsuffix), this, alpha: alpha));
+        }
         if (Dm.num(((datum_reagents)reagents).total_volume) <= 2)
+        {
             Dm.append(ref dot, mutable_appearance(Dm.resource("icons/obj/service/hydroponics/equipment.dmi"), Dm.text("over_lownutri3[]", indicatorsuffix)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("over_lownutri3[]", indicatorsuffix), this, alpha: alpha));
+        }
         if (Dm.num(plant_health) <= (myseed.endurance / 2))
+        {
             Dm.append(ref dot, mutable_appearance(Dm.resource("icons/obj/service/hydroponics/equipment.dmi"), Dm.text("over_lowhealth3[]", indicatorsuffix)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("over_lowhealth3[]", indicatorsuffix), this, alpha: alpha));
+        }
         if (weedlevel >= 5 || pestlevel >= 5 || toxic >= 40)
+        {
             Dm.append(ref dot, mutable_appearance(Dm.resource("icons/obj/service/hydroponics/equipment.dmi"), Dm.text("over_alert3[]", indicatorsuffix)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("over_alert3[]", indicatorsuffix), this, alpha: alpha));
+        }
         if (plant_status == HYDROTRAY_PLANT_HARVESTABLE)
+        {
             Dm.append(ref dot, mutable_appearance(Dm.resource("icons/obj/service/hydroponics/equipment.dmi"), Dm.text("over_harvest3[]", indicatorsuffix)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("over_harvest3[]", indicatorsuffix), this, alpha: alpha));
+        }
         return dot;
     }
 

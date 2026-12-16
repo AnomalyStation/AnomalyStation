@@ -44,9 +44,6 @@ Dm.Deferred	161	code/game/objects/effects/decals/cleanable/blood.dm:758	C	DV12: 
 Dm.Deferred	182	code/game/machinery/mining_weather_monitor.dm:24	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the screen (DEVIATION DV12)	src/Core/Tg/game/machinery/mining_weather_monitor.cs:45	
 Dm.Deferred	188	code/game/machinery/doors/door.dm:382	C	logs, statistics and profiling (rules 13)		attempt_delayed_unres_open: SSblackbox.record_feedback(\"tally\", \"unrestricted_airlock_usage\", ...), round statistics (M10+)	src/Core/Tg/game/machinery/doors/door.cs:419	
 Dm.Deferred	189	code/game/machinery/doors/door.dm:391	C	logs, statistics and profiling (rules 13)		attempt_delayed_unres_open: SSblackbox.record_feedback of the success, round statistics (M10+)	src/Core/Tg/game/machinery/doors/door.cs:429	
-Dm.Deferred	191	code/game/machinery/doors/firedoor.dm:662	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the hazard lights (DEVIATION DV12)	src/Core/Tg/game/machinery/doors/firedoor.cs:804	
-Dm.Deferred	192	code/game/machinery/doors/airlock.dm:34	C	DV12: emissives are the client's lighting (D24)		get_airlock_overlay: the em_block emissive blocker (DEVIATION DV12)	src/Core/Tg/game/machinery/doors/airlock.cs:50	
-Dm.Deferred	194	code/game/machinery/computer/_computer.dm:84	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the screen (DEVIATION DV12)	src/Core/Tg/game/machinery/computer/_computer.cs:103	
 Dm.Deferred	195	code/game/machinery/computer/communications.dm:331	C	cross-server messages: one server (rules 13)		ui_act sendToOtherSector: the cross-server messages (other servers)	src/Core/Tg/game/machinery/computer/communications.cs:365	
 Dm.Deferred	199	code/game/machinery/newscaster/newscaster_data.dm:275	C	D104: the photo's PNG in the round's log folder		save_photo: the photo's PNG in the round's log folder (the server renders no icons, D104)	src/Core/Tg/game/machinery/newscaster/newscaster_data.cs:291	
 Dm.Deferred	217	code/_onclick/hud/screen_objects/map_view.dm:41	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		set_display: delete_parallax of the map (2D presentation, not drawn by the 3D client)	src/Core/Tg/_onclick/hud/screen_objects/map_view.cs:69	
@@ -363,10 +360,8 @@ not-translated s1	line 160	code/modules/surgery/organs/internal/eyes/_eyes.dm:14
 not-translated s1	line 177	code/modules/mob/living/carbon/human/human_update_icons.dm:441	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 181	code/datums/screentips/screentips.dm:8	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 182	code/datums/screentips/screentips.dm:30	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 183	code/game/machinery/doors/airlock.dm:34	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 185	code/game/machinery/doors/door.dm:382	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 186	code/game/machinery/doors/door.dm:391	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 188	code/game/machinery/doors/firedoor.dm:662	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 192	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:570	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 193	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 194	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725	SITE	the register row of a current Dm.Deferred site				
@@ -422,7 +417,6 @@ not-translated s41		`code/modules/clothing/glasses/engine_goggles.dm:189`	B	2: a
 not-translated s42		`code/modules/lighting/lighting_source.dm:297`, `:322`	C	debug only: light sheet dump (never)				
 not-translated s42		`code/modules/lighting/lighting_object.dm:1-123`, `code/controllers/subsystem/li	C	DV85, D24: the client draws the light; lighting object replaced by the turf's mark				
 not-translated s43		`code/game/gamemodes/objective_items.dm:703`	B	4: antag: traitor stealing objectives (stub's caller)				
-not-translated s44		`code/game/machinery/computer/_computer.dm:84`	SITE	_computer.dm:84 site (emissive DV12)				
 not-translated s45		`code/modules/projectiles/projectile.dm:623` (`can_hit_target`)	C	models: non-carbon mob hit boxes wait for their 3D models (required-models.md)				
 not-translated s45		(BYOND's mouse)	C	3D client input: right/middle MouseDown not sent; no mechanic needs it				
 not-translated s45		`code/modules/projectiles/projectile.dm:934` (`process_movement`)	C	unreachable: no floor type has flags_ricochet (DV97)				
@@ -466,7 +460,6 @@ not-translated s83		the talk logs (log_talk), the blackbox statistics, the round
 not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink (the blob and the wizard are live)				
 not-translated s84		moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, 	B	2: admin lag switch (SSlag_switch inert); honorifics; moods and memories done				B23
 not-translated s85		`controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355`	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
-not-translated s85		`incident_display.dm:277`, `:288` and the other `emissive_appearance` sites	C	DV12: incident displays' emissive glow				
 not-translated s85		the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner 	B	2/4: the inert types left with an attack_ghost of their own are the sound emitter (admin, 2), the CTF spawner (minigames, 2), the lock tear (antagonists, 4) and Hilbert's hotel door (the space ruin's leftover); the portals, ladders and gateway are live (A3, 2026-12-10), the carp rift (A21), the spider egg cluster (A22)				
 not-translated s87		`code/game/machinery/spaceheater.dm:123`, `:126`, `:516`	C	DV12: space heater emissives and blockers				
 not-translated s88		`turbine.dm:445`, `circulator.dm:76`	C	DV12: turbine rotor and circulator emissives				
@@ -486,7 +479,6 @@ not-translated s99		`code/game/turfs/open/floor/fancy_floor.dm:579`	SITE	fancy_f
 not-translated s99		`code/game/turfs/open/floor/glass.dm:51`	SITE	glass.dm:51 site (emissive DV12)				
 not-translated s99		`code/game/turfs/closed/minerals.dm:216`	SITE	minerals.dm:216 site (emissive blocker DV12)				
 not-translated s101		the memory callers of types that are not live: `antag.dm:145-170`, `_mind.dm:427	B	4: antagonists and other hosts' memory callers (revolution, brother, battlecruiser...)				
-not-translated s103		`code/modules/vending/vendor/_vending.dm:396`	C	DV12: vendor light mask emissive				
 not-translated s103		`code/modules/asset_cache/assets/vending.dm`	C	DV44: vending sprite sheet				
 not-translated s105		`code/modules/clothing/suits/wintercoats.dm:551`, `:564`, `suits/jobs.dm:471`	SITE	wintercoats.dm:551, :564, suits/jobs.dm:471 sites (emissive DV12)				
 not-translated s105		`code/game/gamemodes/objective_items.dm:267`, `:437`	B	4: antag: traitor stealing objectives (lawyer's badge, captain's medal)				
@@ -516,7 +508,6 @@ not-translated s115		`emissive_appearance` on the beacons and the radio	C	DV12: 
 not-translated s116		`heretic_grenade.dm` (`rust_sower`), `clown_weapons.dm:216` (`teargas/moustache`	B	4: antag: heretic rust sower, clown ops' moustache grenade				
 not-translated s116		`effects_foam.dm`, the foamed metal	C	DV247: foam drawn as a 3D volume				
 not-translated s119		`_bee.dm:67`	SITE	_bee.dm:67 site (2D clickbox)				
-not-translated s119		`hydroponics.dm:494-513`, `biogenerator.dm:184-191`	C	DV12: tray and biogenerator emissive twins				
 not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a cloned podman				
 not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543`	C	DV44, DV306: research design GAGS pictures and biogenerator design unlocking				
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
@@ -542,7 +533,6 @@ not-translated s136		modules/cards/deck/cas.dm (Cards Against Spess, its card te
 not-translated s136		stealth_box.dm:58	SITE					
 not-translated s120		cat2_medicines.dm, medicine.dm, others.dm (the impure and overheated messages)	D	stale: done on main (recipes/cat2_medicines.cs, medicine.cs, others.cs: icon2html of the container)				B7
 not-translated s120		pyrotechnics.dm:191 (holyboom)	B	4: antag: cult (IS_CULTIST)				
-not-translated s120		chem_master.dm:127, chem_separator.dm:144	C	DV12: emissives				
 not-translated s120		_globalvars/lists/reagents.dm:50 (GLOB.chemical_reagents_list)	C	DV309: lazy chemical_reagents_list, deliberate deviation				
 not-translated s120		holder/ui_data.dm:300 (search_recipe)	C	DV217: input() is tgui's text prompt				
 not-translated s120		ui_data.dm window (Reagents/index.tsx)	C	BYOND verb (wiki button); window state by design				
@@ -695,7 +685,6 @@ not-translated s237		mining_loot/megafauna/the_thing.dm:129, :165	C	DV624: delib
 not-translated s237		the megafauna's 3D models	C	models: required-models.md (megafauna)				
 not-translated s242		minebots/minebot_upgrades.dm:40	B	LV1-5 (D353): the minebot (/mob/living/basic/mining_drone) and its upgrades are still inert; the AI upgrade's after_success comes with them	minebot sentience		minebots/minebot_upgrades.dm:40; (generated)	
 not-translated s242		cell_lines/common.dm blob spore, blobbernaut	B	4: blob plan B7 (the independent spore), B5 (the blobbernaut)				
-not-translated s242		vatgrower.dm:140	C	DV12: emissives				
 not-translated s242		the 3D models	C	models: required-models.md (xenobiology)				
 not-translated s244		psyker.dm:403	SITE					
 not-translated s244		soulstone.dm:265	SITE					
@@ -715,11 +704,10 @@ not-translated s245		the 3D models	C	models: required-models.md (library scanner
 not-translated s240		cult/runes.dm, cult/cult_items.dm, cult/cult_structure_pylon.dm	B	4: antag: cult				
 not-translated s240		abductor/machinery/, abductor/abductor_structures.dm, abductor/equipment/gear/ab	B	4: antag: abductors				
 not-translated s240		computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, cards/deck/cas.dm, item	C	CAS decks (C, D343); the arcade, slots and dodgeball live, the hoverboard live since LO18	hoverboard		items/skateboards.dm:17; (inert)	
-not-translated s240		cursed_slot_machine.dm:55, surface.dm:20	C	DV12 and DV499				
+not-translated s240		surface.dm:20	C	DV499				
 not-translated s240		the ruins' 3D models	C	models: required-models.md (ruins)				
 not-translated s246		the restaurant's 3D models	C	models: required-models.md (restaurant)				
 not-translated s247		tcgsetup.dm:154-185	C	rules 10.7: no vars list				
-not-translated s247		holodeck/items.dm:135, slotmachine.dm, roulette_machine.dm	C	DV12: emissives				
 not-translated s247		the client	B	2: interface: the client checks (B9 part 4: checked in the code, shot by the B9 shot script; waiting for the lead's look at the shots and the hand checks section 247's row names)			holodeck, arcade, slots, roulette; client	B9
 not-translated s247		the 3D models	C	models: required-models.md (recreation)				
 not-translated s249		the 3D models	C	models: required-models.md (exploration drone)				

@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps P5): the ChemMaster 3000 and the CondiMaster 3000 with their buffer, the tubes, pills, patches, bottles
-// and condiments they print, the ChemMaster window and its screentips; the
-// lightmask's glow is DV12's (emissive_appearance). The var block is generated but selected_container (V2 typed it as the
+// and condiments they print, the ChemMaster window and its screentips. The var block is generated but selected_container (V2 typed it as the
 // container class: tg stores the selected container's typepath there).
 
 // tg: code/modules/reagents/chemistry/machinery/chem_master.dm:3
@@ -169,8 +168,7 @@ public partial class obj_machinery_chem_master : obj_machinery
             else if ((reagents as datum_reagents).total_volume > 0)
                 screen_overlay += "_main";
             Dm.append(ref dot, mutable_appearance(icon, screen_overlay));
-            // DEVIATION(DV12): . += emissive_appearance(icon, base_icon_state + "_overlay_lightmask", src, alpha = src.alpha), the
-            // screen's glow on the emissive plane (the machine's light, set_light above, still lights the room)
+            Dm.append(ref dot, emissive_appearance(icon, base_icon_state + "_overlay_lightmask", this, alpha: alpha));
         }
 
         // Buffer reagents overlay

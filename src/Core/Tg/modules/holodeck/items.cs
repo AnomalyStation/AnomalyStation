@@ -157,7 +157,7 @@ public partial class obj_machinery_readybutton : obj_machinery
         if (Dm.truthy(ready) && Dm.truthy(is_operational))
         {
             Dm.append(ref dot, mutable_appearance(icon, "auth_on"));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "auth_on", src, alpha = src.alpha), the glow on the emissive plane, is not created
+            Dm.append(ref dot, emissive_appearance(icon, "auth_on", this, alpha: alpha));
         }
         return dot;
     }

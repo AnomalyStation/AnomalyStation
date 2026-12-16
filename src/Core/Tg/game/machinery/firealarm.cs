@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // relationship (setup_area_power_relationship, on_enter_area, on_exit_area, handle_fire), update_name, set_status, the
 // pictures and the light, alarm and reset (pulling the alarm closes the area's firelocks, the right click cracks them
 // open), the hand clicks (also on the wall it is drawn on: redirect_attack_hand_from_turf), and the thermal sensor toggles, the EMP (M7); the siren (/datum/looping_sound/firealarm, M4b audio slice 5). Deferred
-// leaves: the wires (/datum/wires/firealarm: hacking, M7), the emissives (DEVIATION DV12) and the game log lines (M10). M5 slice 7 (D148): add_context,
+// leaves: the wires (/datum/wires/firealarm: hacking, M7), and the game log lines (M10). M5 slice 7 (D148): add_context,
 // the construction states and tool acts (the wires window a not-translated leaf, M7), the repair, the damage, the break
 // and the deconstruction; the wall frame (/obj/item/wallframe/firealarm) and its electronics are live. Generated
 // live-partial stubs: the AI and cyborg clicks (M10+; the pseudocircuit since silicons SI2) (E13: the RCD's procs),
@@ -191,11 +191,10 @@ public partial class obj_machinery_firealarm : obj_machinery
         if (Dm.truthy(panel_open))
             return dot;
 
-        // DEVIATION(DV12): the emissive_appearance overlays of every branch below (the glow on the emissive plane) are not
-        // created (lighting planes and emissives are not ported).
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
             Dm.append(ref dot, mutable_appearance(icon, "fire_emag"));
+            Dm.append(ref dot, emissive_appearance(icon, "fire_emag_e", this, alpha: alpha));
             await set_light(l_color: LIGHT_COLOR_BLUE);
         }
         else if (!(Dm.truthy(my_area?.fire) || Dm.truthy(LAZYLEN(my_area?.active_firelocks))))
@@ -206,29 +205,34 @@ public partial class obj_machinery_firealarm : obj_machinery
                 {
                     object current_level = SSsecurity_level?.get_current_level_as_number() ?? SEC_LEVEL_GREEN; // a test world without the subsystem: tg's starting level
                     Dm.append(ref dot, mutable_appearance(icon, Dm.text("fire_[]", current_level)));
+                    Dm.append(ref dot, emissive_appearance(icon, "fire_level_e", this, alpha: alpha));
                     object level_color = SSsecurity_level?.current_security_level?.fire_alarm_light_color;
                     await set_light(l_color: Dm.truthy(level_color) ? level_color : LIGHT_COLOR_BLUEGREEN);
                 }
                 else
                 {
                     Dm.append(ref dot, mutable_appearance(icon, "fire_offstation"));
+                    Dm.append(ref dot, emissive_appearance(icon, "fire_level_e", this, alpha: alpha));
                     await set_light(l_color: LIGHT_COLOR_FAINT_BLUE);
                 }
             }
             else
             {
                 Dm.append(ref dot, mutable_appearance(icon, "fire_disabled"));
+                Dm.append(ref dot, emissive_appearance(icon, "fire_level_e", this, alpha: alpha));
                 await set_light(l_color: COLOR_WHITE);
             }
         }
         else if (Dm.truthy(my_area?.fire_detect) && Dm.truthy(my_area?.fire))
         {
             Dm.append(ref dot, mutable_appearance(icon, "fire_alerting"));
+            Dm.append(ref dot, emissive_appearance(icon, "fire_alerting_e", this, alpha: alpha));
             await set_light(l_color: LIGHT_COLOR_INTENSE_RED);
         }
         else
         {
             Dm.append(ref dot, mutable_appearance(icon, "fire_alerting"));
+            Dm.append(ref dot, emissive_appearance(icon, "fire_alerting_e", this, alpha: alpha));
             await set_light(l_color: LIGHT_COLOR_INTENSE_RED);
         }
         return dot;

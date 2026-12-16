@@ -346,11 +346,14 @@ void fragment() {
 	}
 	vec3 lit = ALBEDO * light;
 	bool piece = v_mode > 1.5 && v_mode < 2.5 || v_mode > 5.5;
-	if (piece && v_part == 6.0 && !(masked && v_mode < 5.5)) {
+	if (piece && v_part == 6.0) {
 		// A lamp box without the replicated emissive (a colour swatch for an icon the client lacks) glows whole. A model's light layer (its
-		// Emission_Overlay: only tg's lighting_overlay pixels) glows over its lit picture (anomaly_model_glow).
-		float lamp = v_mode > 5.5 && v_flag > 1.5 ? 1.0 : 0.0;
-		lit += ALBEDO * (v_mode > 5.5 ? mix(anomaly_model_glow, anomaly_lamp_glow, lamp) : 1.6) * (v_flag - 2.0 * lamp);
+		// Emission_Overlay: only tg's lighting_overlay pixels) glows over its lit picture (anomaly_model_glow). A picture with its emission mask
+		// (a lit lamp box, a model's live frame: a console's screen) glows by the mask alone: the light layer on top would glow it twice.
+		if (!masked) {
+			float lamp = v_mode > 5.5 && v_flag > 1.5 ? 1.0 : 0.0;
+			lit += ALBEDO * (v_mode > 5.5 ? mix(anomaly_model_glow, anomaly_lamp_glow, lamp) : 1.6) * (v_flag - 2.0 * lamp);
+		}
 	} else if (piece && v_flag > 0.5) {
 		lit += vec3(0.7, 0.05, 0.05);
 	}
