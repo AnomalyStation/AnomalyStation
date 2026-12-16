@@ -377,6 +377,12 @@ These are images only the patient sees (tg's client images, `override` on an inv
   the **wisp** (`icons/obj/weapons/voidwalker_items.dmi`, `wisp`), a small glowing orb the void's victims ride, and the **cosmic
   skull** (`cosmic_skull_charged`, `cosmic_skull_drained`); the **void eater** arm blade (`tentacle`, with its in-hands in
   `icons/mob/inhands/antag/voidwalker_*hand.dmi`). Meanwhile tg's sprites as upright camera-facing pictures (D460).
+- **The heretic's mawed crucible and its brews** (A17, `antagonists/heretic/structures/mawed_crucible.dm`,
+  `icons/obj/antags/eldritch.dmi`): the crucible, a deep cast-iron basin held in place by steel teeth, full of glowing green extract
+  (`crucible`) or empty (`crucible_empty`); the three brews, small glass bottles of orange (`crucible_soul`), dull yellow (`clarity`)
+  and dark (`marshal`) liquid; the flask of eldritch essence (`eldritch_flask`), the phylactery (`phylactery`, filling `_1`, `_2`), the
+  ether (`poison_flask`), the warm eldritch medallion (`eye_medalion`) and the amber focus (`icons/obj/clothing/neck.dmi`,
+  `eldritch_necklace`). Meanwhile tg's sprites as upright camera-facing pictures (D460).
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 

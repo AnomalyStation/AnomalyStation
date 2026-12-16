@@ -17,7 +17,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// Grasp and the Living Heart, and the station gets his five influences. His client casts the grasp, takes a pen in the other hand
 /// and clicks the floor beside him: twenty seconds later the transmutation rune lies there. Back in his active hand, the grasp's click on another
 /// crewman knocks him down and spends a charge. A sacrifice target beaten into critical condition and offered on a rune is dragged
-/// into the shadow realm, the lazy template the heretic's arrival loaded, where his own client sees him wake.
+/// into the shadow realm, the lazy template the heretic's arrival loaded, where his own client sees him wake. A heretic's click on a
+/// mawed crucible opens tg's radial of its brews; the brew he picks lands at its foot, and his use key drinks it.
 /// </summary>
 public class HereticGameplayTests
 {
@@ -130,6 +131,56 @@ public class HereticGameplayTests
 
         Assert.Empty(runtimes);
     }
+    [MetaServerFact]
+    public void On_MetaStation_a_heretic_brews_dusk_and_dawn_at_the_crucible_and_drinks_it()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19582, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        // the crucible beside him, full, as the ritual leaves it
+        var crucible = In(w, () =>
+        {
+            turf east = get_step(heretic, Dm.EAST) as turf;
+            turf spot = east != null && !Dm.truthy(east.density) ? east : get_turf(heretic) as turf;
+            return Dm.@new<obj_structure_destructible_eldritch_crucible>(spot);
+        });
+        w.Run(4);
+        Assert.Contains(her.Session.Replica.Entities, e => e.Id == crucible.dm_id);
+
+        // his click with an empty hand opens tg's radial of the three brews; he picks dusk and dawn
+        Assert.True(her.Session.Click(Thing(w, crucible), ClickButton.Left, ClickModifiers.None));
+        w.Run(Second / 2);
+        RadialMenuMessage menu = her.Session.Replica.TopRadial;
+        Assert.True(menu != null, "no radial");
+        _output.WriteLine("radial: " + string.Join(", ", menu.Elements.Select(e => e.Name)));
+        Assert.Equal(3, menu.Elements.Count(e => !string.IsNullOrEmpty(e.Name)));
+        int slice = menu.Elements.FindIndex(e => (e.Name ?? "").Contains("dusk and dawn", StringComparison.OrdinalIgnoreCase));
+        Assert.True(slice >= 0, "no dusk and dawn slice");
+        Assert.True(her.Session.RadialPick(menu.MenuId, slice + 1));
+        w.Run(Second);
+        var potion = In(w, () => Dm.each<obj_item_eldritch_potion_duskndawn>(range(1, crucible)).FirstOrDefault());
+        Assert.NotNull(potion);
+        Assert.Equal("crucible_empty", In(w, () => Dm.str(crucible.icon_state)));
+
+        // in his hand, the use key drinks it: x-ray sight for ninety seconds
+        Do(w, () => Waiting.NoSleep(heretic.put_in_active_hand(potion)));
+        w.Run(4);
+        her.Session.Keybinding(KeybindingCode.ActivateInhand);
+        w.Run(Second);
+        Assert.True(In(w, () => QDELETED(potion)));
+        Assert.True(In(w, () => HAS_TRAIT(heretic, TRAIT_XRAY_VISION)));
+
+        Assert.Empty(runtimes);
+    }
+
     [MetaServerFact]
     public void On_MetaStation_a_sacrifice_on_the_rune_sends_the_target_to_the_shadow_realm()
     {

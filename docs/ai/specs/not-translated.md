@@ -5206,12 +5206,20 @@ Part b's sacrifice translated `knowledge/sacrifice_knowledge/` whole (the Heartb
 the shadow realm's chain, the reroll ritual, the unholy determination, the curse on the sacrificed, the landmarks and gates, the
 moods), the shadow realm itself (`_maps/templates/lazy_templates/heretic_sacrifice.dmm`, converted), `items/corrupted_organs.dm`
 whole with `elements/corrupted_organ.dm` (the corrupt heart's cell line is live with its heart) and the nebula vomit with its worms
-(`mess.dm:222-255`, its glow under DV12). Left:
+(`mess.dm:222-255`, its glow under DV12).
+Part b's tier one side knowledge translated `knowledge/side_knowledge/tier_one.dm` (the Codex Cicatrix ritual, Warren King's Welcome,
+the miraculous mirror's eye check, the Cloak of Shadow's living-heart check and the lodestone, DV1457; its data-only knowledges were
+live already) with its items: `items/heretic_necks.dm` (the amber focus, the warm and piercing eldritch medallions),
+`items/eldritch_flask.dm` whole (the phylactery of damnation, the ether of the newborn and its slumber), `structures/mawed_crucible.dm`
+whole with its three brews (`status_effects/buffs.dm:1-142`), `items/blessed_poppy.dm` whole and `magic/shadow_cloak.dm` whole.
+The heretic mirror and the eldritch coin were live before. Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `items/forbidden_book.dm:85-152` | the Codex Morbus (the curses cast on a rune with blood in the offhand; its type stays inert) | a heretic's side knowledge | antagonists.md A17 b | (not translated) |
-| `knowledge/` path lore, `side_knowledge/`, `magic/` but the grasp, `status_effects/` but the dreams (the paths' marks, the passives), `structures/` | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
+| `knowledge/` path lore, `side_knowledge/tier_two.dm`-`tier_four.dm`, `magic/` but the grasp and the shadow cloak, `status_effects/` but the dreams and the crucible's brews (the paths' marks, the passives), `structures/` but the crucible | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
+| `items/heretic_necks.dm:37-131`, `:171-330` | the crimson medallion (flesh) and the moon amulet (moon) | a heretic of that path | antagonists.md A17 c-f | (not translated) |
+| `knowledge/side_knowledge/tier_one.dm:5` | the void cloak's item (`/obj/item/clothing/suit/hooded/cultrobes/void`, the knowledge is live) | a heretic | antagonists.md A17 c | (not translated) |
 
 ## 404. The giant spiders (antagonists.md A22)
 The package translated `basic/space_fauna/spider/` whole (the growing young: `spider.dm:138-195`, the spiderlings and young spiders

@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2-1 done: tier one side knowledge) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -429,3 +429,10 @@ and its rituals, the influences' tracker, the Mansus Grasp, the base Codex Cicat
 hallucination's fake ascension and the AntagInfoHeretic window (Heretic theme; tabs Information, Paths, Research with tg's tree).
 The paths are left out until their parts land (DV1455, temporary; the sacrifice's starting knowledge with them); the ruleset goes
 live in part b. Tests: HereticTests 13, tg's antag_moodlets, the server's HereticGameplayTests (Meta). Not-translated section 399.
+
+**A17 b2-1** (the heretic's tier one side knowledge). `side_knowledge/tier_one.dm` (the Codex Cicatrix ritual, Warren King's
+Welcome, the mirror's eye check, Cloak of Shadow's living-heart check, the lodestone) with its items: the amber focus and the warm
+and piercing eldritch medallions, the phylactery, the ether and its slumber, the mawed crucible with its radial of three brews
+(crucible soul, dusk and dawn, wounded soldier), the blessed poppy and the Cloak of Shadow spell. DV1457 (the lodestone stores
+weakrefs, so the heart tracks it), DV1458 (a leather codex no longer crashes the rune). Tests: HereticSideKnowledgeTests 13, the
+server's crucible test in HereticGameplayTests (Meta). Not-translated section 399. Next: b2-2 (tier two and the curses), then b3.
