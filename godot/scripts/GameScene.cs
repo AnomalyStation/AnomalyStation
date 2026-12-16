@@ -1706,6 +1706,13 @@ public partial class GameScene : Node3D
                 }
                 case ScriptAction.Radial:
                 {
+                    if (_radialModel.ServerMenu != 0 && _radialModel.Phase == RadialPhase.Open)
+                    {
+                        // tg's radial is open: the right button would be its close button, so the slice is only aimed by its label now
+                        // and the script's next left click picks it (PickServerRadial), as a player aims and clicks
+                        AimScriptedRadial(step.Text);
+                        break;
+                    }
                     // slice T4c: the right button held at the crosshair (the radial opens after RadialModel.HoldSeconds), the entry aimed by its label
                     // at 0.5 s (fresh hints have come by then), then let go: the release chooses it (OnRightReleased)
                     Vector2 centre = GetViewport().GetVisibleRect().Size / 2f;

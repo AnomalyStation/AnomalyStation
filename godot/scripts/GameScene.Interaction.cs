@@ -746,16 +746,23 @@ public partial class GameScene
         if (_pendingRadial is { } radial && radial.At <= now)
         {
             _pendingRadial = null;
-            string offered = string.Join(", ", _radialModel.Entries.Select(e => "\"" + e.Label + "\""));
-            GD.Print(_radialModel.AimAtLabel(radial.Label)
-                ? $"[anomaly] radial: picked \"{radial.Label}\" on {Describe(_radialTarget)}"
-                : $"[anomaly] radial: \"{radial.Label}\" not offered on {Describe(_radialTarget)}{(_radialModel.Phase == RadialPhase.Open ? string.Empty : " (the radial is not open)")}; offered: {(offered.Length > 0 ? offered : "none")}");
+            AimScriptedRadial(radial.Label);
         }
         while (_pendingReleases.Count > 0 && _pendingReleases.Peek().At <= now)
         {
             var release = _pendingReleases.Dequeue();
             Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = release.Button, Pressed = false, Position = release.Point, GlobalPosition = release.Point });
         }
+    }
+
+    // An input script's radial=LABEL: the open radial's entry of that label aimed, logged so a script whose label was not offered shows it.
+    private void AimScriptedRadial(string label)
+    {
+        string offered = string.Join(", ", _radialModel.Entries.Select(e => "\"" + e.Label + "\""));
+        string on = _radialModel.ServerMenu != 0 ? "tg's radial" : Describe(_radialTarget);
+        GD.Print(_radialModel.AimAtLabel(label)
+            ? $"[anomaly] radial: picked \"{label}\" on {on}"
+            : $"[anomaly] radial: \"{label}\" not offered on {on}{(_radialModel.Phase == RadialPhase.Open ? string.Empty : " (the radial is not open)")}; offered: {(offered.Length > 0 ? offered : "none")}");
     }
 
     private static readonly List<ProgressBarInfo> NoBars = new();
