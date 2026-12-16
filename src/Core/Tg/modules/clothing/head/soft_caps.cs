@@ -65,7 +65,9 @@ public partial class obj_item_clothing_head_soft : obj_item_clothing_head
                 to_chat(user, span_notice(I18n.T("You flip the hat back in normal position.")));
             }
             await update_icon();
-            await usr.update_worn_head(); //so our mob-overlays update
+            // DEVIATION(DV1485): tg updates usr's worn head, and an outfit that flips the cap as its wearer spawns (the Siren
+            // Shimai's) has no usr: tg's runtime there stops the rest of the outfit; the wearer passed in is updated then
+            await (usr ?? user).update_worn_head(); //so our mob-overlays update
         }
     }
 

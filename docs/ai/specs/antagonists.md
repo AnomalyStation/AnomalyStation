@@ -89,7 +89,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
 | A21 | Space dragon and the carp rifts | 1 | 3 | 1.5 d | done |
 | A22 | Giant spiders | 1 | 9 | 1.5 d | done |
-| A23 | Pirates | 2 (a-b) | 6 | 2.5 d | planned |
+| A23 | Pirates | 2 (a-b) | 6 | 2.5 d | a done; b planned |
 | A24 | Space ninja | 2 (a-b) | 41 | 2.5 d | planned; b after B35-B38 |
 | A25 | Voidwalker and sunwalker | 1 | 2 | 1.5 d | done |
 | A26 | Fugitives and their hunters | 1 | 5 | 2 d | done |
@@ -436,3 +436,14 @@ and piercing eldritch medallions, the phylactery, the ether and its slumber, the
 (crucible soul, dusk and dawn, wounded soldier), the blessed poppy and the Cloak of Shadow spell. DV1457 (the lodestone stores
 weakrefs, so the heart tracks it), DV1458 (a leather codex no longer crashes the rune). Tests: HereticSideKnowledgeTests 13, the
 server's crucible test in HereticGameplayTests (Meta). Not-translated section 399. Next: b2-2 (tier two and the curses), then b3.
+
+**A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
+cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,
+silverscales, skeletons, Interdyne and the grey tide, the heavy pool of the IRS, Lustrous, the medieval warmongers and the
+Siren Shimai with her false-flag threat and reveal), their outfits (`pirate_outfits.dm`), the sleepers (`pirate_roles.dm`: names
+from `strings/pirates.json`, the medieval footsoldier's traits and dash, the warlord's hulk and gigantism, the siren's fish organs,
+looks and hangover), the "Pirates" and "Pirates (heavy)" midround rulesets with the threat and ransom through the communications
+console (paid, refused, underpaid and late answers), and the nine ships converted (`maps/shuttles/pirate/`). Dev verb `pirates`.
+DV1484 (a world without the pirates' strings leaves the ship unnamed), DV1485 (the soft cap's flip without `usr`). The ships'
+equipment, the exports, the cannons, the Hand of Midas and the deathmatch loadouts are part b. Tests: PirateTests 8, the server's
+PirateGameplayTests (Meta). Not-translated section 405.

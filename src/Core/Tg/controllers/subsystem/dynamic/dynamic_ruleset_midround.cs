@@ -14,7 +14,8 @@ namespace Anomaly.Core.Tg;
 // gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob;
 // the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare,
 // the paradox clone, the revenant, the space dragon, the spiders, the voidwalker and the fugitives (their hunters' ship ten minutes
-// later). Inert (DV346, never picked): pirates, the blood worms, the abductors, the space ninja and the blob infection. The obsessed: any
+// later); the pirates, light and heavy (a ransom threat at the communications consoles, the gang's ship two minutes later unless
+// paid). Inert (DV346, never picked): the blood worms, the abductors, the space ninja and the blob infection. The obsessed: any
 // living crewman with a brain, an antagonist
 // too, gets the obsession brain trauma.
 
@@ -78,6 +79,180 @@ public partial class datum_dynamic_ruleset_midround_spiders : datum_dynamic_rule
     public override async DmTask false_alarm()
     {
         await announce_spiders();
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:62
+public partial class datum_dynamic_ruleset_midround_pirates : datum_dynamic_ruleset_midround
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:74
+    public override async DmTask New(params object[] __extra)
+    {
+        await base.New(__extra);
+        pirate_pool = default_pirate_pool();
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:78
+    public override object can_be_selected()
+    {
+        return Dm.num(Dm.truthy(base.can_be_selected()) && !Dm.truthy(SSmapping.is_planetary()) && Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_MIDROUND_EVENT)) && Dm.length(default_pirate_pool()) > 0);
+    }
+
+    // An abornmal ruleset that selects no players, but just spawns a pirate ship
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:82
+    public override async DmTask execute()
+    {
+        await send_pirate_threat(pirate_pool);
+    }
+
+    /// Returns what pool of pirates to drawn from
+    /// Returned list is mutated by the ruleset
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:87
+    public virtual DmList default_pirate_pool()
+    {
+        return GLOB.light_pirate_gangs;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:103  #define RANDOM_PIRATE_POOL "Random" (#undef at :120)
+    private const string RANDOM_PIRATE_POOL = "Random";
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:105
+    public override async DmTask<object> configure_ruleset(mob admin = null)
+    {
+        DmList admin_pool = Dm.list(Dm.kv(RULESET_CONFIG_CANCEL, TRUE), Dm.kv(RANDOM_PIRATE_POOL, TRUE));
+        foreach (datum_pirate_gang gang in Dm.each<datum_pirate_gang>(default_pirate_pool()))
+            admin_pool[gang.name] = gang;
+        object picked = await tgui_input_list(admin, I18n.T("Select a pirate gang"), I18n.T("Pirate Gang Selection"), admin_pool);
+        if (!Dm.truthy(picked) || Dm.eq(picked, RULESET_CONFIG_CANCEL))
+            return RULESET_CONFIG_CANCEL;
+        if (Dm.eq(picked, RANDOM_PIRATE_POOL))
+            return null;
+
+        pirate_pool = Dm.list(admin_pool[picked]);
+        return null;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:122  #define NO_ANSWER 0 (and :123-124; #undef at :217-219)
+    private const int NEGATIVE_ANSWER = 2;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:124
+    public virtual async DmTask send_pirate_threat(DmList pirate_selection = null)
+    {
+        var chosen_gang = pick_n_take(pirate_selection) as datum_pirate_gang;
+        //If there was nothing to pull from our requested list, stop here.
+        if (chosen_gang == null)
+        {
+            message_admins("Error attempting to run the space pirate event, as the given pirate gangs list was empty.");
+            return;
+        }
+        //set payoff
+        float payoff = 0;
+        datum_bank_account account = SSeconomy.get_dep_account(ACCOUNT_CAR);
+        if (account != null)
+            payoff = Math.Max(PAYOFF_MIN, FLOOR(Dm.num(account.account_balance) * 0.80f, 1000));
+        var threat = await chosen_gang.generate_message(payoff) as datum_comm_message;
+        //send message
+        priority_announce(I18n.T("Incoming subspace communication. Secure channel opened at all communication consoles."), I18n.T("Incoming Message"), ((datum_centcom_announcer)SSstation.announcer).get_rand_report_sound());
+        threat.answer_callback = Dm.@new<datum_callback>(this, nameof(pirates_answered), threat, chosen_gang, payoff, Dm.world.time);
+        _addtimer(Dm.@new<datum_callback>(this, nameof(spawn_pirates), threat, chosen_gang), RESPONSE_MAX_TIME, file: "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", line: 139);
+        GLOB.communications_controller.send_message(threat, unique: TRUE);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:142
+    public virtual async DmTask pirates_answered(datum_comm_message threat = null, datum_pirate_gang chosen_gang = null, object payoff = null, object initial_send_time = null)
+    {
+        if (Dm.world.time > Dm.num(initial_send_time) + RESPONSE_MAX_TIME)
+        {
+            priority_announce(I18n.T(chosen_gang.response_too_late), sender_override: chosen_gang.ship_name, color_override: chosen_gang.announcement_color);
+            return;
+        }
+        if (!Dm.truthy(threat?.answered))
+            return;
+        if (Dm.num(threat.answered) == NEGATIVE_ANSWER)
+        {
+            priority_announce(I18n.T(chosen_gang.response_rejected), sender_override: chosen_gang.ship_name, color_override: chosen_gang.announcement_color);
+            return;
+        }
+
+        datum_bank_account plundered_account = SSeconomy.get_dep_account(ACCOUNT_CAR);
+        if (plundered_account != null)
+        {
+            if (Dm.truthy(plundered_account.adjust_money(-Dm.num(payoff))))
+            {
+                chosen_gang.paid_off = TRUE;
+                priority_announce(I18n.T(chosen_gang.response_received), sender_override: chosen_gang.ship_name, color_override: chosen_gang.announcement_color);
+            }
+            else
+                priority_announce(I18n.T(chosen_gang.response_not_enough), sender_override: chosen_gang.ship_name, color_override: chosen_gang.announcement_color);
+        }
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:160
+    public virtual async DmTask spawn_pirates(datum_comm_message threat = null, datum_pirate_gang chosen_gang = null)
+    {
+        if (Dm.truthy(chosen_gang.paid_off))
+            return;
+
+        DmList candidates = await SSpolling.poll_ghost_candidates(I18n.T("Do you wish to be considered for a []", span_notice(I18n.T("pirate crew of []?", chosen_gang.name))), check_jobban: ROLE_TRAITOR, alert_pic: typeof(obj_item_claymore_cutlass), role_name_text: I18n.T("pirate crew")) as DmList ?? Dm.list();
+        shuffle_inplace(candidates);
+
+        string template_key = Dm.text("pirate_[]", chosen_gang.ship_template_id);
+        var ship = SSmapping.shuttle_templates[template_key] as datum_map_template_shuttle_pirate;
+        float x = rand(TRANSITIONEDGE, world.maxx - TRANSITIONEDGE - ship.width);
+        float y = rand(TRANSITIONEDGE, world.maxy - TRANSITIONEDGE - ship.height);
+        float z = SSmapping.empty_space.z_value;
+        var T = locate(x, y, z) as turf;
+        if (T == null)
+            throw Dm.CRASH("Pirate event found no turf to load in", "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 174);
+
+        if (!Dm.truthy(await ship.load(T)))
+            throw Dm.CRASH("Loading pirate ship failed!", "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 177);
+
+        //if the pirate has a "leader" type, fill that first
+        DmList spawners = Dm.list();
+        foreach (turf area_turf in Dm.each<turf>(ship.get_affected_turfs(T) as DmList))
+        {
+            foreach (obj_effect_mob_spawn_ghost_role_human_pirate spawner in Dm.each<obj_effect_mob_spawn_ghost_role_human_pirate>(area_turf.contents))
+            {
+                if (Dm.truthy(spawner.is_leader))
+                    spawners.Insert(1, spawner);
+                else
+                    Dm.append(spawners, spawner);
+            }
+        }
+
+        foreach (obj_effect_mob_spawn_ghost_role_human_pirate spawner in Dm.each<obj_effect_mob_spawn_ghost_role_human_pirate>(spawners))
+        {
+            if (Dm.length(candidates) > 0)
+            {
+                mob our_candidate = candidates[1] as mob;
+                mob spawned_mob = spawner.create_from_ghost(our_candidate as mob_dead_observer) as mob;
+                candidates.Remove(our_candidate);
+                notify_ghosts(
+                    I18n.T("The [] has an object of interest: []!", chosen_gang.ship_name, spawned_mob),
+                    source: spawned_mob,
+                    header: I18n.T("Pirates!"));
+            }
+            else
+            {
+                notify_ghosts(
+                    I18n.T("The [] has an object of interest: []!", chosen_gang.ship_name, spawner),
+                    source: spawner,
+                    header: I18n.T("Pirate Spawn Here!"));
+            }
+        }
+
+        priority_announce(I18n.T(chosen_gang.arrival_announcement), sender_override: chosen_gang.ship_name);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:90
+public partial class datum_dynamic_ruleset_midround_pirates_heavy : datum_dynamic_ruleset_midround_pirates
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:100
+    public override DmList default_pirate_pool()
+    {
+        return GLOB.heavy_pirate_gangs;
     }
 }
 

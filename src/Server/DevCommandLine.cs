@@ -343,6 +343,12 @@ public enum DevVerb : byte
     /// flies to the station's auxiliary dock at once, as an admin's shuttle move does: the admins' way to the hunters without the
     /// fugitives' ten minute wait.</summary>
     Hunters,
+
+    /// <summary><c>pirates GANG [dock]</c> runs the Pirates midround ruleset for GANG (rogues, silverscales, skeletons, interdyne, grey,
+    /// irs, lustrous, medieval or siren): the ransom threat at the communications consoles, and the gang's ship two minutes later unless
+    /// the station pays; with <c>dock</c> there is no threat: the ghosts' poll, the gang's ship and its announcement come at once and
+    /// the ship flies to the station's auxiliary dock, as an admin's shuttle move does.</summary>
+    Pirates,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -925,6 +931,15 @@ public static class DevCommandLine
                 command = new DevCommand(verb, Mode: w[1].ToLowerInvariant(), Z: level);
                 return true;
             }
+            case DevVerb.Pirates:
+            {
+                string gang = w.Length >= 2 ? w[1].ToLowerInvariant() : "";
+                if (w.Length < 2 || w.Length > 3 || gang is not ("rogues" or "silverscales" or "skeletons" or "interdyne" or "grey" or "irs" or "lustrous" or "medieval" or "siren")
+                    || (w.Length == 3 && !w[2].Equals("dock", StringComparison.OrdinalIgnoreCase)))
+                    return Fail("usage: pirates rogues|silverscales|skeletons|interdyne|grey|irs|lustrous|medieval|siren [dock]", out error);
+                command = new DevCommand(verb, Mode: w.Length == 3 ? gang + " dock" : gang);
+                return true;
+            }
             case DevVerb.Hunters:
             {
                 string pack = w.Length >= 2 ? w[1].ToLowerInvariant() : "";
@@ -1465,6 +1480,7 @@ public static class DevCommandLine
             case "antag": verb = DevVerb.Antag; return true;
             case "rift": verb = DevVerb.Rift; return true;
             case "hunters": verb = DevVerb.Hunters; return true;
+            case "pirates": verb = DevVerb.Pirates; return true;
             case "trauma": verb = DevVerb.Trauma; return true;
             case "action": verb = DevVerb.Action; return true;
             case "quirk": verb = DevVerb.Quirk; return true;

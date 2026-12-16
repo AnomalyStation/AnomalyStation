@@ -826,6 +826,66 @@ public static class DevCommands
         return Inv($"hunters: the {backstory} are polled for 30 seconds, then their ship loads{(dock ? " and docks at the station" : "")}");
     }
 
+    /// <summary>
+    /// <c>pirates GANG [dock]</c>: the Pirates midround ruleset (light or heavy, by the gang) run for GANG, as an admin's configured
+    /// ruleset is: the ransom threat at every communications console and, two minutes later unless the station pays, the ghosts' poll
+    /// and the gang's ship. With <paramref name="dock"/> no threat is sent: the poll, the ship and its announcement come at once
+    /// (<c>spawn_pirates</c>) and the ship then moves to the station's auxiliary dock (<c>whiteship_home</c>).
+    /// </summary>
+    public static string Pirates(string gang, bool dock)
+    {
+        Type gangType = gang switch
+        {
+            "rogues" => typeof(datum_pirate_gang_rogues),
+            "silverscales" => typeof(datum_pirate_gang_silverscales),
+            "skeletons" => typeof(datum_pirate_gang_skeletons),
+            "interdyne" => typeof(datum_pirate_gang_interdyne),
+            "grey" => typeof(datum_pirate_gang_grey),
+            "irs" => typeof(datum_pirate_gang_irs),
+            "lustrous" => typeof(datum_pirate_gang_lustrous),
+            "medieval" => typeof(datum_pirate_gang_medieval),
+            "siren" => typeof(datum_pirate_gang_siren),
+            _ => null,
+        };
+        if (gangType == null)
+            return Inv($"pirates: no gang {gang}");
+        // the gang from its pool, as the admin's choice is; a gang already sent this round comes again as a new one
+        var chosen = Dm.each<datum_pirate_gang>(GLOB.light_pirate_gangs).Concat(Dm.each<datum_pirate_gang>(GLOB.heavy_pirate_gangs))
+            .FirstOrDefault(g => g.GetType() == gangType) ?? Dm.@new(gangType) as datum_pirate_gang;
+        var ruleset = Dm.truthy(chosen.is_heavy_threat)
+            ? Dm.@new<datum_dynamic_ruleset_midround_pirates_heavy>()
+            : Dm.@new<datum_dynamic_ruleset_midround_pirates>();
+        if (!dock)
+        {
+            Waiting.Detach(ruleset.send_pirate_threat(Dm.list(chosen)));
+            return Inv($"pirates: the {chosen.name} send their threat; their ship comes in two minutes unless paid");
+        }
+        Waiting.Detach(ArrivePirates(ruleset, chosen));
+        return Inv($"pirates: the {chosen.name} are polled for 30 seconds, then their ship loads and docks at the station");
+    }
+
+    private static async DmTask ArrivePirates(datum_dynamic_ruleset_midround_pirates ruleset, datum_pirate_gang chosen)
+    {
+        var existing = Dm.each<obj_docking_port_mobile>(SSshuttle.mobile_docking_ports).ToHashSet();
+        await ruleset.spawn_pirates(null, chosen);
+        // the ship's mobile port registers as its atoms initialize, after spawn_pirates returns
+        obj_docking_port_mobile ship = null;
+        for (int i = 0; i < 100 && ship == null; i++)
+        {
+            ship = Dm.each<obj_docking_port_mobile>(SSshuttle.mobile_docking_ports)
+                .LastOrDefault(p => p is obj_docking_port_mobile_pirate && !existing.Contains(p));
+            if (ship == null)
+                await Dm.sleep(Dm.world.tick_lag);
+        }
+        if (ship == null)
+        {
+            log_world("pirates: no pirate ship registered to dock");
+            return;
+        }
+        object result = await SSshuttle.moveShuttle(ship.shuttle_id, "whiteship_home", Dm.FALSE);
+        log_world(Inv($"pirates: {Dm.str(ship.shuttle_id)} docking at whiteship_home: {Dm.str(result)}"));
+    }
+
     private static async DmTask ArriveHunters(datum_dynamic_ruleset_midround_from_ghosts_fugitives ruleset, bool dock)
     {
         await ruleset.spawn_hunters();

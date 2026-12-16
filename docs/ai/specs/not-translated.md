@@ -1790,7 +1790,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates, xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker (live since A25), fugitives (live since A26), morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates (live since A23), xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker (live since A25), fugitives (live since A26), morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
 | `universal_icon.dm:443-452`, `:466-479` | `get_flat_uni_icon`'s runtime icon files and the state's dir count (the server reads no .dmi, D104: the recipe names no dir, so the client draws the picture's own dir; `icon_exists` reads the generated state table since silicons SI4) | an antagonist's picture | not ported (D104) | `universal_icon.cs` |
@@ -3483,7 +3483,7 @@ lizard's and felinid's features (`PreferencesMenu.cs`). The lizard and the felin
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `admin/topic.dm:824` `species_cookie` | the admin's species cookie (the species' `family_heirlooms` came with the family heirloom quirk) | the admin's cookie | the admin's topics | (generated) |
-| `antagonists/pirate/` silverscales, `deathmatch/deathmatch_loadouts.dm:779`, `:885`, `experimental_cloner/experimental_cloner_fuckup.dm:23` | the silverscale pirates, the deathmatch's lizard and felinid loadouts, the experimental cloner's felinisation | their antagonists and machines | with them | (generated) |
+| `deathmatch/deathmatch_loadouts.dm:779`, `:885`, `experimental_cloner/experimental_cloner_fuckup.dm:23` | the deathmatch's lizard and felinid loadouts (the silverscale pirates are live since A23), the experimental cloner's felinisation | the deathmatch and the cloner | the deathmatch loadouts with the pirates' second part (A23b); the cloner with its machine | (generated) |
 | `_species.dm:1975` | `dump_harddel_info` (SSgarbage's hard deletes are not ported, DV7) | a hard delete | (none) | `_species.cs` |
 
 ## 224. The drinks (gaps RG1, D333, D339)
@@ -3577,7 +3577,7 @@ reproduced); `add_personality_mood_to_viewers` passes its range on as the mood's
 sweet coffee and tea and sadness end where tg's unguarded `mob_mood` read would runtime on a moodless mob. The friendly hug of a
 moodless hugger is DV555. Left:
 | `modules/antagonists/heretic/` (`items/` crimson cleaver, eldritch painting, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
-| `antagonists/pirate/pirate_roles.dm`, `antagonists/survivalist/survivalist.dm`, `antagonists/blood_worm/blood_worm_tester.dm`, `brain_item.dm:600` (the abductor brain's peanut butter) | the pirates', survivalists', blood worm's and abductors' moods | those antagonists | their antagonists (antagonist-only, D333) | (not translated) |
+| `antagonists/survivalist/survivalist.dm`, `antagonists/blood_worm/blood_worm_tester.dm`, `brain_item.dm:600` (the abductor brain's peanut butter) | the survivalists', blood worm's and abductors' moods (the pirates' are live since A23) | those antagonists | their antagonists (antagonist-only, D333) | (not translated) |
 | `modules/mob/living/living.dm:2248` | the View Variables dropdown's "Add Mood Event" (VV is admin tooling; the admin procs it calls are translated) | an admin | the admin tools | `modules/mob/living/living.cs` |
 | `carbon/life.dm:322-391` | the smells' and the chemical euphoria's moods of a carbon breathing without a species' lungs (`check_breath` of carbons, section 1; the lungs give them to humans) | a monkey or alien breathing | with the carbon `check_breath` | `modules/mob/living/carbon/life.cs` |
 
@@ -5234,6 +5234,24 @@ gold core's and the stabilized gold extract's random creatures and the tray's hu
 has no info window of its own: tg's AntagInfoGeneric shows its objective. tg kept: `young_spider_subtypes.dm:75` defines the base
 young spider's `Initialize` a second time (meant for the hunter), so every young spider gets the fast web walker before its own.
 Closed: nothing is left.
+
+## 405. The space pirates, part a (antagonists.md A23)
+Part a translated `antagonists/pirate/pirate.dm` whole (the space pirate with its pirate tongue, the crew and its loot objective, the
+round end report with the five most valuable exports), `pirate_gangs.dm` whole (the nine gangs in their light and heavy pools, their
+threats, answers and arrivals; the Siren Shimai's false flag), `pirate_outfits.dm` whole (the pirates' faction, locked syndicate
+headset, named ID and removed sensors; the sirens' cap, glowstick, rolled-down skirt and lipstick), `pirate_roles.dm` whole (the
+sleepers, bones, crystals, body bags and cloning pods of the nine gangs with their names, the medieval footsoldiers' no-guns, unbreakable
+and dodge, the warlord's superhuman hulk and gigantism, the sirens' hangover, personalities, fish organs and looks), the two "Pirates"
+midround rulesets (`dynamic_ruleset_midround.dm:62-219`: the admin's gang, the ransom threat at the communications consoles, the
+station's answers, the ghosts' poll, the ship in deep space and the arrival) and the nine pirate shuttles converted
+(`_maps/shuttles/pirate/`). A dev verb `pirates GANG [dock]` runs the threat, or the arrival with the ship docked at the station's
+auxiliary dock. The pirate has no info window of its own: tg's AntagInfoGeneric shows its objective. Part b (A23b) keeps the rows below
+and those of sections 169 (`pirate_shuttle_equipment.dm`), 213 (the cannons), 215 (the Hand of Midas) and 223 (the deathmatch loadouts).
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `pirate_outfits.dm:41` (`/datum/outfit/pirate/captain/skeleton`'s belt) | the skeleton captain's Hand of Midas is an inert prop until the gun is ported | the Skeleton Pirates' captain | A23b (with `hand_of_midas.dm`) | `modules/antagonists/pirate/pirate_outfits.cs` |
+| `_maps/shuttles/pirate/*.dmm` (the shuttle scrambler, the loot locator, the cannons, cannonballs and the canister gatling) | inert props on the converted ships | the pirates' ships | A23b | (generated) |
 
 ## 407. The voidwalker and the sunwalker (antagonists.md A25)
 The package translated `antagonists/voidwalker/` whole (the voidwalker and sunwalker mobs, their antagonist datums and objectives,
