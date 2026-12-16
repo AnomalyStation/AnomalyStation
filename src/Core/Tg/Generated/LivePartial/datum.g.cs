@@ -145,19 +145,6 @@ public partial class datum_component_scope
     }
 }
 
-// tg: code/datums/memory/_memory.dm:15
-public partial class datum_memory
-{
-    // tg: code/datums/memory/_memory.dm:78
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object serialize_list(DmList options = null, DmList semvers = null)
-    {
-        Dm.Deferred("code/datums/memory/_memory.dm:78", "serialize_list: the datum serialization (the persistence of engravings and the logs; /datum/serialize_list is not translated, datum.cs) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:8
 public partial class datum_paintable_decal_category
 {

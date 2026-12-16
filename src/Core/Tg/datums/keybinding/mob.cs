@@ -168,8 +168,7 @@ public partial class datum_keybinding_mob_target : datum_keybinding_mob
             stack_trace(Dm.text("Target keybind pressed but not implemented! '[]'", keybind_signal), "code/datums/keybinding/mob.dm", 157);
             return FALSE;
         }
-        // tg: :159  user.mob.log_manual_zone_selected_update("keybind", old_target = original)
-        Dm.Deferred("code/datums/keybinding/mob.dm:159", "target down: log_manual_zone_selected_update (logging)");
+        user.mob.log_manual_zone_selected_update("keybind", old_target: original);
         return dot;
     }
 }

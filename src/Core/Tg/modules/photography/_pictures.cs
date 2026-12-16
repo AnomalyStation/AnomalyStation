@@ -232,11 +232,14 @@ public partial class datum_picture : datum
     }
 
     // The PNG of the picture's image as the client sent it, or null when the image is not one the world holds as a file.
-    private byte[] picture_png()
+    private byte[] picture_png() => IconPng(picture_image);
+
+    // The PNG of a picture's image as the client sent it, or null when the image is not one the world holds as a file.
+    internal static byte[] IconPng(icon image)
     {
-        if (picture_image == null || picture_image.dm_ops.Count > 0)
+        if (image == null || image.dm_ops.Count > 0)
             return null;
-        string path = picture_image.dm_file switch
+        string path = image.dm_file switch
         {
             DmResource r => r.Path,
             DmFileRef f => f.Path,

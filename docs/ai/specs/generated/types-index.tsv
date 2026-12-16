@@ -1899,7 +1899,7 @@ proc	/datum/controller/global_vars	InitGlobalbitflag_lists	code/__HELPERS/bitfla
 proc	/datum/controller/global_vars	InitGlobalduplicate_forbidden_vars	code/__HELPERS/duplicating.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalduplicate_forbidden_vars	code/__HELPERS/duplicating.dm:51		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaldynamic_human_appearances	code/__HELPERS/dynamic_human_icon_gen.dm:2		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalfileaccess_timer	code/__HELPERS/files.dm:6		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalfileaccess_timer	code/__HELPERS/files.dm:6		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmaster_filter_info	code/__HELPERS/filters.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalWALLITEMS_INTERIOR	code/__HELPERS/global_lists.dm:158		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalWALLITEMS_EXTERIOR	code/__HELPERS/global_lists.dm:193		yes	full	proc root
@@ -2954,7 +2954,7 @@ proc	/datum/controller/subsystem/ticker	handle_hearts	code/__HELPERS/hearted.dm:
 proc	/datum/controller/subsystem/ticker	gather_roundend_feedback	code/__HELPERS/roundend.dm:9		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	gather_antag_data	code/__HELPERS/roundend.dm:108		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	record_nuke_disk_location	code/__HELPERS/roundend.dm:137		yes	full	proc root
-proc	/datum/controller/subsystem/ticker	gather_newscaster	code/__HELPERS/roundend.dm:157		no	-	proc root
+proc	/datum/controller/subsystem/ticker	gather_newscaster	code/__HELPERS/roundend.dm:157		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	HandleRandomHardcoreScore	code/__HELPERS/roundend.dm:185	player_client	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	declare_completion	code/__HELPERS/roundend.dm:214	was_forced	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	TriggerRoundEndTgsEvent	code/__HELPERS/roundend.dm:301		no	-	proc root
@@ -4900,10 +4900,10 @@ type	/datum/admin_verb/toggle_fov	/datum/admin_verb	code/modules/admin/verbs/fov
 proc	/datum/admin_verb/toggle_fov	__avd_do_verb	code/modules/admin/verbs/fov.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/set_server_fps	/datum/admin_verb	code/modules/admin/verbs/fps.dm:1	live	datum_admin_verb_set_server_fps	1	0
 proc	/datum/admin_verb/set_server_fps	__avd_do_verb	code/modules/admin/verbs/fps.dm:2	user,structured_args	yes	full	proc
-type	/datum/admin_verb/get_server_logs	/datum/admin_verb	code/modules/admin/verbs/getlogs.dm:1	inert	datum_admin_verb_get_server_logs	0	0
-proc	/datum/admin_verb/get_server_logs	__avd_do_verb	code/modules/admin/verbs/getlogs.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/get_current_logs	/datum/admin_verb	code/modules/admin/verbs/getlogs.dm:4	inert	datum_admin_verb_get_current_logs	0	0
-proc	/datum/admin_verb/get_current_logs	__avd_do_verb	code/modules/admin/verbs/getlogs.dm:4	user,structured_args	no	-	proc
+type	/datum/admin_verb/get_server_logs	/datum/admin_verb	code/modules/admin/verbs/getlogs.dm:1	live	datum_admin_verb_get_server_logs	1	0
+proc	/datum/admin_verb/get_server_logs	__avd_do_verb	code/modules/admin/verbs/getlogs.dm:1	user,structured_args	yes	full	proc
+type	/datum/admin_verb/get_current_logs	/datum/admin_verb	code/modules/admin/verbs/getlogs.dm:4	live	datum_admin_verb_get_current_logs	1	0
+proc	/datum/admin_verb/get_current_logs	__avd_do_verb	code/modules/admin/verbs/getlogs.dm:4	user,structured_args	yes	full	proc
 type	/datum/admin_verb/ghost_pool_protection	/datum/admin_verb	code/modules/admin/verbs/ghost_pool_protection.dm:3	live	datum_admin_verb_ghost_pool_protection	1	0
 proc	/datum/admin_verb/ghost_pool_protection	__avd_do_verb	code/modules/admin/verbs/ghost_pool_protection.dm:3	user,structured_args	yes	full	proc
 type	/datum/admin_verb/upload_jukebox_music	/datum/admin_verb	code/modules/admin/verbs/jukebox_moderation.dm:1	live	datum_admin_verb_upload_jukebox_music	1	0
@@ -5172,7 +5172,7 @@ proc	/datum/mind	forget_crafting_recipe	code/datums/components/crafting/_craftin
 proc	/datum/mind	has_crafting_recipe	code/datums/components/crafting/_crafting.dm:789	potential_recipe	yes	full	proc root
 proc	/datum/mind	New	code/datums/mind/_mind.dm:113	_key	yes	full	proc
 proc	/datum/mind	Destroy	code/datums/mind/_mind.dm:118		yes	full	proc
-proc	/datum/mind	serialize_list	code/datums/mind/_mind.dm:127	options,semvers	no	-	proc
+proc	/datum/mind	serialize_list	code/datums/mind/_mind.dm:127	options,semvers	yes	full	proc
 proc	/datum/mind	vv_edit_var	code/datums/mind/_mind.dm:146	var_name,var_value	yes	full	proc
 proc	/datum/mind	set_current	code/datums/mind/_mind.dm:160	new_current	yes	full	proc root
 proc	/datum/mind	clear_current	code/datums/mind/_mind.dm:169	source	yes	full	proc root
@@ -10559,8 +10559,8 @@ proc	/datum/http_request	begin_async	code/datums/http.dm:38		no	-	proc root
 proc	/datum/http_request	build_options	code/datums/http.dm:50		yes	full	proc root
 proc	/datum/http_request	is_complete	code/datums/http.dm:57		no	-	proc root
 proc	/datum/http_request	into_response	code/datums/http.dm:73		yes	full	proc root
-type	/datum/http_response	/datum	code/datums/http.dm:88	inert	datum_http_response	1	0
-proc	/datum/http_response	serialize_list	code/datums/http.dm:95	options,semvers	no	-	proc
+type	/datum/http_response	/datum	code/datums/http.dm:88	live	datum_http_response	1	0
+proc	/datum/http_response	serialize_list	code/datums/http.dm:95	options,semvers	yes	full	proc
 type	/datum/atom_hud	/datum	code/datums/hud.dm:48	base	datum_atom_hud	1	0
 proc	/datum/atom_hud	New	code/datums/hud.dm:76		yes	full	proc
 proc	/datum/atom_hud	Destroy	code/datums/hud.dm:90		yes	full	proc
@@ -10726,7 +10726,7 @@ proc	/datum/json_savefile	remove_entry	code/datums/json_savefile.dm:38	key	yes	f
 proc	/datum/json_savefile	wipe	code/datums/json_savefile.dm:45		yes	full	proc root
 proc	/datum/json_savefile	load	code/datums/json_savefile.dm:48		yes	full	proc root
 proc	/datum/json_savefile	save	code/datums/json_savefile.dm:58		yes	full	proc root
-proc	/datum/json_savefile	serialize_list	code/datums/json_savefile.dm:62	options,semvers	no	-	proc
+proc	/datum/json_savefile	serialize_list	code/datums/json_savefile.dm:62	options,semvers	yes	full	proc
 proc	/datum/json_savefile	import_byond_savefile	code/datums/json_savefile.dm:68	savefile	no	-	proc root
 proc	/datum/json_savefile	export_json_to_client	code/datums/json_savefile.dm:90	requester,account_name	no	-	proc root
 proc	/datum/json_savefile	json_export_checks	code/datums/json_savefile.dm:112	requester	no	-	proc root
@@ -26136,7 +26136,7 @@ type	/datum/biome/lavaland/basalt	/datum/biome/lavaland	code/datums/mapgen/biome
 type	/datum/biome/lavaland/shale	/datum/biome/lavaland	code/datums/mapgen/biomes/lavaland.dm:44	live	datum_biome_lavaland_shale	0	0
 type	/datum/biome/lavaland/red_rock	/datum/biome/lavaland	code/datums/mapgen/biomes/lavaland.dm:79	live	datum_biome_lavaland_red_rock	0	0
 type	/datum/martial_art	/datum	code/datums/martial/_martial.dm:3	base	datum_martial_art	1	0
-proc	/datum/martial_art	serialize_list	code/datums/martial/_martial.dm:46	options,semvers	yes	deferred	proc
+proc	/datum/martial_art	serialize_list	code/datums/martial/_martial.dm:46	options,semvers	yes	full	proc
 proc	/datum/martial_art	New	code/datums/martial/_martial.dm:56	new_origin	yes	full	proc
 proc	/datum/martial_art	Destroy	code/datums/martial/_martial.dm:59		yes	full	proc
 proc	/datum/martial_art	set_origin	code/datums/martial/_martial.dm:66	new_origin	yes	full	proc root
@@ -26564,7 +26564,7 @@ type	/datum/material_requirement/rigid_material	/datum/material_requirement	code
 type	/datum/memory	/datum	code/datums/memory/_memory.dm:15	live	datum_memory	1	0
 proc	/datum/memory	New	code/datums/memory/_memory.dm:42	memorizer_mind,protagonist,deuteragonist,antagonist	yes	full	proc
 proc	/datum/memory	Destroy	code/datums/memory/_memory.dm:74	force	yes	full	proc
-proc	/datum/memory	serialize_list	code/datums/memory/_memory.dm:78	options,semvers	stub	deferred	proc
+proc	/datum/memory	serialize_list	code/datums/memory/_memory.dm:78	options,semvers	yes	full	proc
 proc	/datum/memory	generate_memory_name	code/datums/memory/_memory.dm:97		yes	full	proc root
 proc	/datum/memory	select_mood_verb	code/datums/memory/_memory.dm:114	story_mood	yes	full	proc root
 proc	/datum/memory	get_names	code/datums/memory/_memory.dm:145		yes	full	proc root
@@ -32545,7 +32545,7 @@ proc	/datum/feed_network	submit_article	code/game/machinery/newscaster/newscaste
 proc	/datum/feed_network	submit_comment	code/game/machinery/newscaster/newscaster_data.dm:243	user,comment_text,newscaster_username,current_message	yes	full	proc root
 proc	/datum/feed_network	submit_wanted	code/game/machinery/newscaster/newscaster_data.dm:253	criminal,body,scanned_user,picture,adminMsg,newMessage	yes	full	proc root
 proc	/datum/feed_network	delete_wanted	code/game/machinery/newscaster/newscaster_data.dm:266		yes	full	proc root
-proc	/datum/feed_network	save_photo	code/game/machinery/newscaster/newscaster_data.dm:275	photo	yes	deferred	proc root
+proc	/datum/feed_network	save_photo	code/game/machinery/newscaster/newscaster_data.dm:275	photo	yes	full	proc root
 type	/datum/station_request	/datum	code/game/machinery/newscaster/newscaster_data.dm:295	live	datum_station_request	1	0
 proc	/datum/station_request	New	code/game/machinery/newscaster/newscaster_data.dm:307	owned,newvalue,newdescription,reqnum,own_account	yes	full	proc
 type	/datum/data_tablet_msg	/datum	code/game/machinery/telecomms/machines/message_server.dm:242	live	datum_data_tablet_msg	1	0
@@ -51273,7 +51273,7 @@ proc	/mob	New	code/modules/mob/mob.dm:59		yes	full	proc
 proc	/mob	Initialize	code/modules/mob/mob.dm:81	mapload	yes	full	proc
 proc	/mob	GenerateTag	code/modules/mob/mob.dm:108		yes	full	proc
 proc	/mob	PossessByPlayer	code/modules/mob/mob.dm:113	ckey	yes	full	proc root
-proc	/mob	serialize_list	code/modules/mob/mob.dm:123	options,semvers	yes	skeleton	proc
+proc	/mob	serialize_list	code/modules/mob/mob.dm:123	options,semvers	yes	full	proc
 proc	/mob	Cell	code/modules/mob/mob.dm:202		no	-	proc root
 proc	/mob	__gvb_Cell	code/modules/mob/mob.dm:202	structured_args	no	-	proc root
 proc	/mob	get_photo_description	code/modules/mob/mob.dm:221	camera	yes	full	proc root
@@ -51371,7 +51371,7 @@ proc	/mob	get_policy_keywords	code/modules/mob/mob_helpers.dm:413		no	-	proc roo
 proc	/mob	can_see_reagents	code/modules/mob/mob_helpers.dm:429		yes	full	proc root
 proc	/mob	can_hold_items	code/modules/mob/mob_helpers.dm:433	I	yes	full	proc root
 proc	/mob	default_lighting_cutoff	code/modules/mob/mob_helpers.dm:437		yes	full	proc root
-proc	/mob	log_manual_zone_selected_update	code/modules/mob/mob_helpers.dm:505	source,new_target,old_target	no	-	proc root
+proc	/mob	log_manual_zone_selected_update	code/modules/mob/mob_helpers.dm:505	source,new_target,old_target	yes	full	proc root
 proc	/mob	copy_recent_speech	code/modules/mob/mob_helpers.dm:549	copy_amount,line_chance	yes	full	proc root
 proc	/mob	grant_actions_by_list	code/modules/mob/mob_helpers.dm:578	input	yes	full	proc root
 proc	/mob	is_touching_rust	code/modules/mob/mob_helpers.dm:593	check_flying	yes	full	proc root
@@ -110976,8 +110976,8 @@ type	/area/deathmatch/fullbright	/area/deathmatch	code/modules/deathmatch/deathm
 type	/area/template_noop	/area	code/modules/mapping/preloader.dm:36	base	area_template_noop	1	0
 type	/client	/datum	code/modules/admin/verbs/adminhelp.dm:2	base	client	1	0
 proc	/client	CanProcCall	code/__DEFINES/admin_verb.dm:1	procname	yes	full	proc
-proc	/client	browse_files	code/__HELPERS/files.dm:8	root_type,max_iterations,valid_extensions	no	-	proc root
-proc	/client	file_spam_check	code/__HELPERS/files.dm:62		no	-	proc root
+proc	/client	browse_files	code/__HELPERS/files.dm:8	root_type,max_iterations,valid_extensions	yes	full	proc root
+proc	/client	file_spam_check	code/__HELPERS/files.dm:62		yes	full	proc root
 proc	/client	__avd_debug_hallucination_weighted_list_per_type	code/__HELPERS/hallucinations.dm:172		no	-	proc root
 proc	/client	p_they	code/__HELPERS/pronouns.dm:100	temp_gender	no	-	proc
 proc	/client	p_their	code/__HELPERS/pronouns.dm:111	temp_gender	no	-	proc
@@ -111272,7 +111272,7 @@ proc	/client	__avd_toggle_fov	code/modules/admin/verbs/fov.dm:1		no	-	proc root
 proc	/client	__avd_set_server_fps	code/modules/admin/verbs/fps.dm:2		no	-	proc root
 proc	/client	__avd_get_server_logs	code/modules/admin/verbs/getlogs.dm:1		no	-	proc root
 proc	/client	__avd_get_current_logs	code/modules/admin/verbs/getlogs.dm:4		no	-	proc root
-proc	/client	browseserverlogs	code/modules/admin/verbs/getlogs.dm:7	current	no	-	proc root
+proc	/client	browseserverlogs	code/modules/admin/verbs/getlogs.dm:7	current	yes	full	proc root
 proc	/client	__avd_ghost_pool_protection	code/modules/admin/verbs/ghost_pool_protection.dm:3		no	-	proc root
 proc	/client	grant_dna_infusion	code/modules/admin/verbs/grant_dna_infusion.dm:6		yes	full	proc root
 proc	/client	__gvb_grant_dna_infusion	code/modules/admin/verbs/grant_dna_infusion.dm:6	structured_args	yes	full	proc root

@@ -24,10 +24,10 @@ public sealed class RoundLogGameplayTests : IDisposable
         try { File.Delete(_folder); } catch (IOException) { } catch (UnauthorizedAccessException) { }
     }
 
-    private static ServerConfig Config(string logs, bool devCommands = false) => new()
+    private static ServerConfig Config(string logs, bool devCommands = false, string configFile = ServerConfig.DefaultConfigFile) => new()
     {
         Seed = 9, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f,
-        DevCommands = devCommands, LogsFolder = logs,
+        DevCommands = devCommands, LogsFolder = logs, ConfigFile = configFile,
     };
 
     private static int Warnings(RealHeadlessWorld w) => w.Out.ToString().Split('\n').Count(l => l.TrimEnd('\r') == ServerHost.NoLogsWarning);
@@ -56,6 +56,125 @@ public sealed class RoundLogGameplayTests : IDisposable
             && l.Contains("\"The engine is on fire\"", StringComparison.Ordinal));
         Assert.Contains(lines, l => l.Contains("OOC: ", StringComparison.Ordinal) && l.Contains("Alice", StringComparison.Ordinal)
             && l.Contains("\"brb\"", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void A_round_with_logs_writes_tgs_attack_and_admin_logs_and_the_round_end_data_in_tgs_layout()
+    {
+        using (var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 21120, TimeoutSteps = 6000 }, Config(_folder), strict: false))
+        {
+            RealHeadlessWorld.Player alice = w.Join("Alice"), bob = w.Join("Bob");
+            w.Run(Second);
+            var a = (mob_living_carbon_human)w.MobOf(alice);
+            var b = (mob_living_carbon_human)w.MobOf(bob);
+            using (w.World.Enter())
+            {
+                GlobalProcs.log_combat(a, b, "punched"); // logging.txt's LOG_ATTACK
+                GlobalProcs.log_admin("Alice toggled the station's lights"); // LOG_ADMIN
+                Waiting.Detach(GlobalProcs.SSticker.declare_completion());
+                GlobalProcs.SSticker.gather_newscaster(); // the ticker's Shutdown at the world's reboot (ticker.dm:850)
+            }
+            w.Run(Second);
+            Assert.Equal(0, w.World.RuntimeErrorCount);
+        }
+        string round = Path.GetDirectoryName(Assert.Single(Directory.GetFiles(_folder, "attack.log", SearchOption.AllDirectories)));
+        Assert.Matches(@"[\\/]\d{4}[\\/]\d{2}[\\/]\d{2}[\\/]round-[^\\/]+$", round); // world.dm:227 SetupLogs: data/logs/YYYY/MM/DD/round-N
+        string attack = File.ReadAllText(Path.Combine(round, "attack.log"));
+        Assert.Contains("punched", attack, StringComparison.Ordinal);
+        Assert.Contains("Alice", attack, StringComparison.Ordinal);
+        Assert.Contains("Bob", attack, StringComparison.Ordinal);
+        string admin = File.ReadAllText(Path.Combine(round, "admin.log"));
+        Assert.Contains("Alice toggled the station's lights", admin, StringComparison.Ordinal);
+        // client_procs.dm:315-366: the two loopback players share an address, which tg's multikey check notes in the private admin log
+        string notice = File.ReadAllLines(Path.Combine(round, "game.log")).FirstOrDefault(l => l.Contains("ADMINPRIVATE: ", StringComparison.Ordinal)) ?? "";
+        Assert.True(notice.Contains("Notice: Connecting player Bob has the same IP 127.0.0.1 as Alice", StringComparison.Ordinal) && notice.EndsWith("in the current round ", StringComparison.Ordinal), notice);
+        Assert.Contains("Running Anomaly Station revision: ", File.ReadAllText(Path.Combine(round, "runtime.log")), StringComparison.Ordinal);
+        // log_manifest's data: the mind and the body serialized (mind.dm:127, mob.dm:123) into the JSON twin
+        string manifest = File.ReadAllText(Path.Combine(round, "manifest.log.json"));
+        Assert.Contains("\"assigned_role\"", manifest, StringComparison.Ordinal);
+        Assert.Contains("\"ckey\":\"alice\"", manifest, StringComparison.Ordinal);
+        // roundend.dm:9-95: every mob with a mind under abandoned or escapees by category, the station's integrity in additional data
+        var data = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(round, "round_end_data.json")))!;
+        var humans = data["abandoned"]!["humans"]!.AsObject();
+        Assert.Equal(new[] { "Alice", "Bob" }, humans.Select(h => (string)h.Value!["ckey"]!).Order());
+        Assert.All(humans, h => Assert.Equal("Human", (string)h.Value!["species"]!));
+        Assert.NotNull(data["additional data"]!["station integrity"]);
+        Assert.NotNull(data["escapees"]!["npcs"]);
+        // roundend.dm:157 gather_newscaster: the station's channels, in tg's json
+        Assert.Contains("\"channel name\"", File.ReadAllText(Path.Combine(round, "newscaster.json")), StringComparison.Ordinal);
+    }
+
+    private static UiWindowState Window(RealHeadlessWorld.Player p, string @interface)
+        => p.Session.Replica.UiWindows.Values.LastOrDefault(v => v.Interface == @interface);
+
+    private static List<string> ListItems(RealHeadlessWorld.Player p) => Window(p, "ListInputWindow").StaticData.Get("items").Items.Select(v => v.Text).ToList();
+
+    private static void Act(RealHeadlessWorld.Player p, string @interface, string action, params (string Key, UiValue Value)[] parameters)
+        => Assert.True(p.Session.UiAct(Window(p, @interface).Window, action,
+            parameters.Length == 0 ? null : UiValue.ObjectOf(parameters.Select(x => new KeyValuePair<string, UiValue>(x.Key, x.Value)).ToArray())));
+
+    private static string Page(UiWindowState window) => string.Concat(window.Merged.Get("html").Items.Select(i => i.Text));
+
+    [Fact]
+    public void An_admin_lists_the_rounds_log_files_and_views_one_read_only_with_only_its_end_when_it_is_large()
+    {
+        string config = _folder + "-config";
+        Directory.CreateDirectory(config);
+        try
+        {
+            File.WriteAllText(Path.Combine(config, "admin_ranks.txt"), "Name = Host\nInclude = EVERYTHING\nExclude =\nEdit = EVERYTHING\n");
+            File.WriteAllText(Path.Combine(config, "admins.txt"), "Boss = Host\n");
+            ServerConfig cfg = Config(_folder, configFile: Path.Combine(config, "server.txt"));
+            using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 21121, TimeoutSteps = 6000 }, cfg, strict: false);
+            RealHeadlessWorld.Player boss = w.Join("Boss");
+            w.Run(Second);
+            int runtimes = w.World.RuntimeErrorCount;
+            using (w.World.Enter())
+                GlobalProcs.log_admin("Boss <b>marked</b> the admin log");
+            string round = Path.GetDirectoryName(Assert.Single(Directory.GetFiles(_folder, "admin.log", SearchOption.AllDirectories)));
+            File.WriteAllText(Path.Combine(round, "big.log"), new string('x', client.MaxViewedLogChars + 1000) + "THE END");
+
+            // getlogs.dm:4 Get Current Logs: browse_files lists the round's folder, the file picked is shown html-encoded in a pre
+            boss.Session.DevCommand("admin-verb get_current_logs");
+            w.Run(Second);
+            List<string> files = ListItems(boss);
+            Assert.Contains("admin.log", files);
+            Assert.Contains("big.log", files);
+            Assert.Equal(files.Order(StringComparer.Ordinal), files); // sort_list
+            Act(boss, "ListInputWindow", "submit", ("entry", UiValue.Of("admin.log")));
+            w.Run(Second);
+            string page = Page(Assert.Single(boss.Session.Replica.UiWindows.Values, v => v.Interface == Limits.BrowseUiInterface));
+            Assert.Contains("<pre", page, StringComparison.Ordinal);
+            Assert.Contains("Boss &lt;b&gt;marked&lt;/b&gt; the admin log", page, StringComparison.Ordinal);
+
+            // file_spam_check: a second file within FTPDELAY * 0.5 (10 s for an admin) is refused
+            boss.Session.DevCommand("admin-verb get_current_logs");
+            w.Run(Second);
+            Act(boss, "ListInputWindow", "submit", ("entry", UiValue.Of("big.log")));
+            w.Run(Second);
+            Assert.DoesNotContain(boss.Session.Replica.UiWindows.Values, v => v.Interface == Limits.BrowseUiInterface && Page(v).Contains("THE END", StringComparison.Ordinal));
+
+            w.Run(10 * Second);
+            boss.Session.DevCommand("admin-verb get_current_logs");
+            w.Run(Second);
+            Act(boss, "ListInputWindow", "submit", ("entry", UiValue.Of("big.log")));
+            w.Run(Second);
+            string big = Page(Assert.Single(boss.Session.Replica.UiWindows.Values, v => v.Interface == Limits.BrowseUiInterface && Page(v).Contains("THE END", StringComparison.Ordinal)));
+            Assert.Contains($"(the last {client.MaxViewedLogChars} of {client.MaxViewedLogChars + 1007} characters)", big, StringComparison.Ordinal);
+            Assert.True(big.Length < client.MaxViewedLogChars + 1000, "only the file's end is sent");
+
+            // getlogs.dm:1 Get Server Logs: every round's folder, from data/logs/ (the year first)
+            boss.Session.DevCommand("admin-verb get_server_logs");
+            w.Run(Second);
+            Assert.Contains(ListItems(boss), f => System.Text.RegularExpressions.Regex.IsMatch(f, @"^\d{4}/$"));
+            Act(boss, "ListInputWindow", "cancel");
+            w.Run(Second);
+            Assert.Equal(runtimes, w.World.RuntimeErrorCount);
+        }
+        finally
+        {
+            try { Directory.Delete(config, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
     }
 
     [Fact]

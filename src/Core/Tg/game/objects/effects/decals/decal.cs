@@ -62,9 +62,7 @@ public partial class obj_effect_decal : obj_effect
         if (Dm.truthy(NeverShouldHaveComeHere(loc as turf)))
         {
             if (Dm.truthy(mapload))
-                // stack_trace("[name] spawned in a bad turf ([loc]) at [AREACOORD(src)] in \the [get_area(src)]. ..."): AREACOORD
-                // (__DEFINES/admin.dm:67) needs Admin_Coordinates_Readable, which the port does not have yet
-                Dm.Deferred("code/game/objects/effects/decals/decal.dm:16", "Initialize: the mapping error of a decal mapped on a bad turf (AREACOORD, the admin coordinates, M10+)");
+                stack_trace(Dm.text("[] spawned in a bad turf ([]) at [] in \\the []. Please remove it or allow it to pass NeverShouldHaveComeHere if it's intended.", name, loc, AREACOORD(this), get_area(this)), "code/game/objects/effects/decals/decal.dm", 16);
             return INITIALIZE_HINT_QDEL;
         }
         while (isopenspaceturf(loc) && Dm.truthy(can_z_move(DOWN, z_move_flags: ZMOVE_ALLOW_ANCHORED)))

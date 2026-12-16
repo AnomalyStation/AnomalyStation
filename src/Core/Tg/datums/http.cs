@@ -95,3 +95,18 @@ public partial class datum_http_request : datum
             Dm.kv("timeout_seconds", Dm.truthy(timeout_seconds) ? timeout_seconds : null)));
     }
 }
+
+public partial class datum_http_response : datum
+{
+    // tg: code/datums/http.dm:95
+    public override object serialize_list(DmList options = null, DmList semvers = null)
+    {
+        var dot = (DmList)base.serialize_list(options, semvers);
+        dot["status_code"] = status_code;
+        dot["body"] = body;
+        dot["headers"] = headers;
+        dot["errored"] = errored;
+        dot["error"] = error;
+        return dot;
+    }
+}

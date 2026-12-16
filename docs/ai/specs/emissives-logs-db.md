@@ -208,7 +208,7 @@ its commit and the escape shuttle's name (`controllers/subsystem/ticker.dm:309-3
 | E4 | Bodies, organs and worn things | 18 | 1.5 d | E1 | planned |
 | E5 | Floors, decals and effects | 17 | 1 d | E1 | planned |
 | E6 | Creatures, items, furniture; the DV12 sweep | 31 | 1.5 d | E1-E5 | planned |
-| L1 | The round logs on: every category, the log windows, the small log sites | 21 | 1 d | answers Q1, Q2 | planned |
+| L1 | The round logs on: every category, the log windows, the small log sites | 21 | 1 d | answers Q1, Q2 | done |
 | L2 | The blackbox: the round's statistics in the database | 18 | 1.5 d | L1 | planned |
 | L3 | Profiling: the time track, the profilers' files, the overlay stats | 5 | 1 d | L1 | planned |
 | DB1 | The launcher account as the key; first seen and the player's age; the connection log | 1 | 1.5 d | L2 (migration order), answers Q3, Q4 | planned |
@@ -490,3 +490,18 @@ roulette wheel have no emissive (stale row). The risk E1 named was real: a model
 `Screen_Overlay`, a vendor's light layer) got its light layer's glow on top of the mask, and a lit lamp box, masked since E1, fell
 into the shader's red `v_flag` branch; `prop_atlas.gdshaderinc` now lets a masked picture glow by its mask alone. The tram's
 emissives (s163: the cabinet, the rectifier, the controls, the signs, the signals, the sensors) are transport and stay for E3.
+
+**L1 (the round logs on).** The host writes tg's 33 `logging.txt` flags (`ServerHost.TgLoggingText`; a host's own
+`config/logging.txt` replaces them, one is shipped) and the shipped `server.txt` turns `LOGS` on: every category writes its file
+in tg's `data/logs/YYYY/MM/DD/round-N/` layout. The round's end writes `round_end_data.json` and the ticker's Shutdown
+`newscaster.json`; the runtime log names the build (DV1622). The logs' data needed `serialize_list` of the mob, the mind, the
+martial art, the memory, the HTTP response and the JSON savefile. Get Server Logs and Get Current Logs (`getlogs.dm`,
+`files.dm`'s `browse_files` and `file_spam_check`) list the folders and files in tgui's list prompt and show the chosen file
+html-encoded in a browse window, its newest 65536 characters, with no Open or Download (DV1623). The small sites: the zone
+selector's log (the screen selector and the target keys), the agent box's suicide log, the mapping logs (the decal's bad turf,
+the stacked pipenets, the air alarm's sensors), the explosion's `debug_world`, the PDA's talk and rigged-message logs, the
+processor overload's and nooartrium's explosion causes, the bots' sapience logs, the tippable's and ghost control's logs, and
+the newscaster's photos in the round's `photos/` folder (DV1624). `client/New`'s multikey check is translated (DV1625: the address only):
+with `LOG_ACCESS` on, its old `NotTranslated` disconnected every second player who joined. Stale: the replica pod's investigate log and the manifest
+log's antag roles were already done. Left (not-translated.md section 456): the blackbox (L2), the addresses' pruning (DB1).
+Tests: `RoundLogGameplayTests` (the round's files; the getlogs windows with the spam check and the bound).

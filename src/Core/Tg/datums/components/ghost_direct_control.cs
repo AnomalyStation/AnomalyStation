@@ -202,6 +202,7 @@ public partial class datum_component_ghost_direct_control : datum_component
         if (extra_control_checks != null && !Dm.truthy(await extra_control_checks.Invoke(harbinger)))
             return;
 
+        harbinger.log_message(Dm.text("took control of [].", new_body), LOG_GAME);
         // doesn't transfer mind because that transfers antag datum as well
         new_body.PossessByPlayer(harbinger.ckey);
 

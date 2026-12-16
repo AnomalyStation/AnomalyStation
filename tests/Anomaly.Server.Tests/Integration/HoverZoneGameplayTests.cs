@@ -1,3 +1,4 @@
+using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -17,10 +18,18 @@ namespace Anomaly.Server.Tests.Integration;
 /// for the looker the zone stays (the gun at the mouth keeps the mouth and fires), a click still sets it, and the look applies again after; a burst of
 /// hovers is held to the hover bucket; the client paces zone changes and the last one is the server's; and a hover's zone replays to the same world.
 /// </summary>
-public class HoverZoneGameplayTests
+public class HoverZoneGameplayTests : IDisposable
 {
     private const int Second = 20;
-    private const string ZoneLogSite = "code/_onclick/hud/screen_objects/screen_objects.dm:829"; // set_selected_zone's log_manual_zone_selected_update
+    private readonly string _logs = Path.Combine(Path.GetTempPath(), "anomaly-hoverzone-" + Guid.NewGuid().ToString("N"));
+
+    public void Dispose()
+    {
+        try { Directory.Delete(_logs, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+    }
+
+    // the entries of the zone selector's log (log_manual_zone_selected_update, mob_helpers.dm:504): Pair's world keeps the round logs, so its category is on
+    private static float ZoneLogs(RealHeadlessWorld w) => In(w, () => ((datum_log_category)logger.log_categories[LOG_CATEGORY_TARGET_ZONE_SWITCH]).entry_count);
 
     private static T In<T>(RealHeadlessWorld w, Func<T> f)
     {
@@ -37,9 +46,12 @@ public class HoverZoneGameplayTests
     private static ClickTarget On(atom target, AimZone zone) => new(TargetKind.Entity, target.dm_id, 0, 0, 0, 16, 20, zone);
 
     // Alice and Bob on neighbouring tiles, Alice's hands empty, out of combat mode.
-    private static (RealHeadlessWorld W, RealHeadlessWorld.Player Alice, mob_living_carbon_human AliceMob, mob_living_carbon_human BobMob) Pair(ulong seed)
+    private (RealHeadlessWorld W, RealHeadlessWorld.Player Alice, mob_living_carbon_human AliceMob, mob_living_carbon_human BobMob) Pair(ulong seed)
     {
-        var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 9000 });
+        var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 9000 }, new ServerConfig
+        {
+            Seed = 7, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f, LogsFolder = _logs,
+        });
         RealHeadlessWorld.Player alice = w.Join("Alice");
         RealHeadlessWorld.Player bob = w.Join("Bob");
         var aliceMob = (mob_living_carbon_human)w.MobOf(alice);
@@ -68,7 +80,7 @@ public class HoverZoneGameplayTests
         {
             var hints = new List<ContextHintsMessage>();
             alice.Client.ContextHintsReceived += hints.Add;
-            Assert.DoesNotContain(ZoneLogSite, In(w, () => DmWorldState.Of(w.World).DeferredSites));
+            float zoneLogs = ZoneLogs(w);
 
             Assert.True(alice.Session.Hover(On(bobMob, AimZone.Head), w.Now));
             w.Run(4);
@@ -95,14 +107,14 @@ public class HoverZoneGameplayTests
             Assert.True(alice.Session.Hover(On(bobMob, AimZone.Eyes) with { IconY = 22 }, w.Now + 1));
 
             // a look is no choice of the player's: tg's should_log = FALSE, so set_selected_zone never reached its log
-            Assert.DoesNotContain(ZoneLogSite, In(w, () => DmWorldState.Of(w.World).DeferredSites));
+            Assert.Equal(zoneLogs, ZoneLogs(w));
             Assert.Contains(w.Host.Log.Commands, c => c.Kind == CommandKind.Action && c.Action == ActionKind.Hover && c.AimZone == AimZone.Chest);
 
-            // the positive control: a click that changes the zone goes through the same zone selector with tg's log, which does reach the site
+            // the positive control: a click that changes the zone goes through the same zone selector with tg's log, which writes an entry
             Assert.True(alice.Session.Click(On(bobMob, AimZone.LeftArm), ClickButton.Left, ClickModifiers.None));
             w.Run(4);
             Assert.Equal(BODY_ZONE_L_ARM, In(w, () => aliceMob.zone_selected));
-            Assert.Contains(ZoneLogSite, In(w, () => DmWorldState.Of(w.World).DeferredSites));
+            Assert.Equal(zoneLogs + 1, ZoneLogs(w));
         }
     }
 
@@ -261,6 +273,7 @@ public class HoverZoneGameplayTests
         {
             var hints = new List<ContextHintsMessage>();
             alice.Client.ContextHintsReceived += hints.Add;
+            float zoneLogs = ZoneLogs(w);
             Assert.True(alice.Session.Hover(On(bobMob, AimZone.Head), w.Now));
             w.Run(4);
             Assert.Equal("Headpat", LeftClickLabel(LastHintsOn(hints, bobMob)));
@@ -283,7 +296,7 @@ public class HoverZoneGameplayTests
             Assert.Equal(sent, alice.Session.HoversSent);
             Assert.Equal(BODY_ZONE_CHEST, In(w, () => aliceMob.zone_selected));
             Assert.Equal("Hug", LeftClickLabel(LastHintsOn(hints, bobMob)));
-            Assert.DoesNotContain(ZoneLogSite, In(w, () => DmWorldState.Of(w.World).DeferredSites));
+            Assert.Equal(zoneLogs, ZoneLogs(w));
 
             // and how soon: a second do-after, the head looked at, watched tick by tick
             StartDoAfter(w, aliceMob, bobMob, 20);

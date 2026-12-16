@@ -130,14 +130,22 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
 - Jukebox music: an admin with the Server right uploads an Ogg Vorbis file with Jukebox Upload Music (named `Title+beat.ogg`, as tg's jukebox
   reads it); the files are kept in `config/jukebox_music/sounds/` next to `server.txt`, where Jukebox Browse Music lists and deletes them. An
   update keeps it, and a backup should include it.
-- `LOGS data/logs`: tg's round logs, off by default. Each round gets a folder with every log tg writes, each as a readable file and a JSON
-  twin: `game.log` keeps everything players say, whisper, emote and write in OOC, with their keys, for moderation, beside tg's other
-  logs (runtime, debug, dynamic, paper, config and the rest; the sample `config/server.txt` lists them). Nothing rotates the logs or
-  caps their size: each round's folder stays until you delete it. Without the key nothing is written to disk, the speech logs are off,
-  and each round starts with a warning in the server's log. Player text in the files is html-encoded as tg writes it; anything that
+- `LOGS data/logs`: tg's round logs, on in the shipped `config/server.txt`. Each round gets a folder with every log tg writes, each as a
+  readable file and a JSON twin: `game.log` keeps everything players say, whisper, emote and write in OOC, with their keys, for
+  moderation; `attack.log`, `admin.log`, `access.log`, `pda.log`, `uplink.log` and the other categories that `config/logging.txt`
+  switches on (all of tg's, as tg ships the file; comment a flag out there to turn its log off) sit beside tg's logs that have no
+  switch (runtime, debug, dynamic, paper, config and the rest) and `round_end_data.json`, every mob's name, key, job and fate at the
+  round's end. Admins read them in game (View Round Logs, investigate, the individual logging panel). Nothing rotates the logs or
+  caps their size: each round's folder stays until you delete it. Without the key nothing is written to disk, the speech logs and
+  the other categories are off, and each round starts with a warning in the server's log. Player text in the files is html-encoded as tg writes it; anything that
   shows it as HTML must still escape it. The JSON twin is the exact record: the readable file shows control characters as `\uXXXX`,
   which a player can imitate by typing those six characters. With an in-memory database, round IDs start over on every
   server start. Each start gets its own `run-<id>/` folder containing the usual date and round folders.
+- Privacy: as tg's do, the logs and the database hold personal data. `access.log` records each login's IP address and key, the admin
+  logs name addresses an admin looks up, and the database keeps a player's last address and the addresses of bans. The project's
+  default is to keep the logs and stored addresses for 90 days; until the server prunes them itself, delete round folders older than
+  that (for example a daily `find data/logs -type d -name 'round-*' -mtime +90 -prune -exec rm -r {} +`). You are the controller
+  of this data where you host: tell your players what you keep and for how long, and check what your country's law asks of you.
 - `RECORD_PATH data/commands.log`: the run's commands, to replay a bug (`--replay`). Keep it in `data/`: an update replaces every other
   folder.
 

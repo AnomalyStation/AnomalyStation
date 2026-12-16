@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the log lines (gaps package C3).
+// The whole file.
 
 /**
  * Tippable component. For making mobs able to be tipped, like cows and medibots.
@@ -111,6 +111,11 @@ public partial class datum_component_tippable : datum_component
 
             if (!Dm.truthy(await do_after(tipper, Dm.num(tip_time), target: tipped_mob)))
             {
+                if (tipped_mob.client != null)
+                {
+                    tipped_mob.log_message(Dm.text("was attempted to tip over by []", key_name(tipper)), LOG_VICTIM, log_globally: FALSE);
+                    tipper.log_message(Dm.text("failed to tip over []", key_name(tipped_mob)), LOG_ATTACK);
+                }
                 to_chat(tipper, span_danger(Dm.text("You fail to tip over [].", tipped_mob)));
                 return;
             }
@@ -135,6 +140,11 @@ public partial class datum_component_tippable : datum_component
             return;
 
         to_chat(tipper, span_warning(Dm.text("You tip over [].", tipped_mob)));
+        if (tipped_mob.client != null)
+        {
+            tipped_mob.log_message(Dm.text("has been tipped over by [].", key_name(tipper)), LOG_ATTACK);
+            tipper.log_message(Dm.text("has tipped over [].", key_name(tipped_mob)), LOG_ATTACK);
+        }
         tipped_mob.visible_message(
             span_warning(Dm.text("[] tips over [].", tipper, tipped_mob)),
             span_userdanger(Dm.text("You are tipped over by []!", tipper)),

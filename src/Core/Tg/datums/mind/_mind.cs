@@ -9,7 +9,6 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the whole file but serialize_list (datum serialization, docs/ai/specs/not-translated.md section 16).
 
 // tg: code/datums/mind/_mind.dm:32
 public partial class datum_mind : datum
@@ -711,5 +710,27 @@ public partial class datum_mind : datum
             return dot;
         }
         return await base.vv_edit_var(var_name, var_value);
+    }
+}
+
+public partial class datum_mind : datum
+{
+    // tg: code/datums/mind/_mind.dm:127  (what the logs write of a mind: log_manifest, the log holder's data)
+    public override object serialize_list(DmList options = null, DmList semvers = null)
+    {
+        var dot = (DmList)base.serialize_list(options, semvers);
+        dot["key"] = key;
+        dot["name"] = name;
+        dot["ghostname"] = ghostname;
+        dot["memories"] = memories;
+        dot["antag_datums"] = antag_datums;
+        dot["holy_role"] = holy_role;
+        dot["special_role"] = (get_special_roles() as DmList)?.Join(" | ") ?? "";
+        dot["assigned_role"] = assigned_role?.title;
+        dot["current"] = current;
+        dot["enslaved_to"] = enslaved_to?.resolve() as mob;
+        if (semvers != null)
+            semvers[type] = "1.0.0"; // SET_SERIALIZATION_SEMVER
+        return dot;
     }
 }

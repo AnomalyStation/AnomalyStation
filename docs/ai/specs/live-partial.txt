@@ -254,7 +254,6 @@
 /turf/closed/wall/mineral/plastitanium	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## Gaps G4 (D291): the memories
-/datum/memory	serialize_list	M10+	deferred	the datum serialization (the persistence of engravings and the logs; /datum/serialize_list is not translated, datum.cs)
 
 
 ## Gaps S1 (D291): eating, drinking and hunger

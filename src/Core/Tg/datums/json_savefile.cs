@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10 slice F: the preferences' savefile): the tree, its entries, load and save through the world's file seam (rust-g's
-// file_read and file_write). Not translated: serialize_list (the admin serialization), import_byond_savefile (the BYOND savefile
+// file_read and file_write). Not translated: import_byond_savefile (the BYOND savefile
 // migration; no BYOND savefiles exist) and the JSON export to the client (ftp, an admin and player download).
 
 /**
@@ -106,4 +106,16 @@ public partial class datum_json_savefile
 
     // tg: code/__DEFINES/_protect.dm:10 (WrapAdminProcCall asks it before an admin's proc call)
     public override object CanProcCall(object procname = null) => FALSE;
+}
+
+public partial class datum_json_savefile : datum
+{
+    // tg: code/datums/json_savefile.dm:62
+    public override object serialize_list(DmList options = null, DmList semvers = null)
+    {
+        // SHOULD_CALL_PARENT(FALSE): the tree itself
+        if (semvers != null)
+            semvers[type] = "1.0.0"; // SET_SERIALIZATION_SEMVER
+        return tree.Copy();
+    }
 }

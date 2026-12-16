@@ -20,9 +20,13 @@ public partial class datum_martial_art : datum
     // tg: code/datums/martial/_martial.dm:46
     public override object serialize_list(DmList options = null, DmList semvers = null)
     {
-        // . = ..(); .["name"] = name; .["id"] = id; .["pacifist_style"] = pacifist_style; SET_SERIALIZATION_SEMVER(semvers, "1.0.0")
-        Dm.Deferred("code/datums/martial/_martial.dm:46", "serialize_list: the datum serialization (datum.cs) (M10+)");
-        return default;
+        var dot = (DmList)base.serialize_list(options, semvers);
+        dot["name"] = name;
+        dot["id"] = id;
+        dot["pacifist_style"] = pacifist_style;
+        if (semvers != null)
+            semvers[type] = "1.0.0"; // SET_SERIALIZATION_SEMVER
+        return dot;
     }
 
     // tg: code/datums/martial/_martial.dm:56

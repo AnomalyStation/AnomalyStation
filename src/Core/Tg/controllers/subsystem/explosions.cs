@@ -470,10 +470,9 @@ public partial class datum_controller_subsystem_explosions : datum_controller_su
         float took = (REALTIMEOFDAY() - started_at) / 10;
 
         //You need to press the DebugGame verb to see these now....they were getting annoying and we've collected a fair bit of data. Just -test- changes to explosion code using this please so we can compare
-        // debug_world(...) (__DEFINES/chat.dm:34), expanded inline (it reads GLOB): GLOB.debugging_enabled is set only by the
-        // admins' DebugGame verb (admin tooling, M10), so the world chat line is never reached.
+        // debug_world(...) (__DEFINES/chat.dm:34), expanded inline (it reads GLOB)
         if (Dm.truthy(GLOB.debugging_enabled))
-            Dm.Deferred("code/controllers/subsystem/explosions.dm:470", "propagate_blastwave: debug_world, the explosion's timing line in the world chat (the admins' DebugGame verb, M10+)");
+            to_chat(world, type: MESSAGE_TYPE_DEBUG, text: Dm.text("DEBUG: Explosion([],[],[])(d[],h[],l[]): Took [] seconds.", x0, y0, z0, devastation_range, heavy_impact_range, light_impact_range, took));
 
         explosion_index += 1;
 

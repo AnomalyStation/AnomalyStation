@@ -159,13 +159,13 @@ NPC_SAVES data/npc_saves
 ## Back it up or empty it as one folder. Without it they live in memory and nothing outlives the round.
 PERSISTENCE_SAVES data/persistence
 
-## tg's round logs, in tg's layout: a folder per round (DATE/round-N/) with each log as a readable file and a JSON twin. game.log holds
-## every say, whisper, emote and OOC line with the speaker's key, and speech-indiciator.log (tg's spelling) the typing indicators; tg's
-## logs that have no switch are written too (runtime, debug, dynamic, transport, config, signal, qdel, paper, href, internal-error,
-## filter, cave-generation, silo, and the world's reta, perf and initialize logs). Nothing rotates them or caps their size: each round's
-## folder stays until you delete it. Off by default: without it nothing is written to disk, the speech logs are off, and each round
-## starts with a warning. With an in-memory database the date and round folders are grouped under a separate run folder per server start.
-#LOGS data/logs
+## tg's round logs, in tg's layout: a folder per round (DATE/round-N/) with each log as a readable file and a JSON twin, every
+## category tg's config/logging.txt switches on (that file says which: game, say, attack, admin, access, PDA, uplink and the rest),
+## tg's logs that have no switch (runtime, debug, dynamic, paper, config and the rest) and round_end_data.json. The access and admin
+## logs hold the players' IP addresses as tg's do. Nothing rotates them or caps their size: each round's folder stays until you
+## delete it. Commented out: nothing is written to disk, the logs an admin reads in game are off, and each round starts with a
+## warning. With an in-memory database the date and round folders are grouped under a separate run folder per server start.
+LOGS data/logs
 
 ## M10x slice G5: the Esc menu's bug reports, saved as DATE/ROUND-N/ (report.txt and screenshot.webp) in this folder, and posted with
 ## the screenshot to a Discord webhook when one is set (the channel's Edit Channel > Integrations > Webhooks). In a forum channel each

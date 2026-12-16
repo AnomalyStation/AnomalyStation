@@ -147,10 +147,13 @@ public partial class datum_pipeline : datum
                         continue;
                     if (item.parent != null)
                     {
-                        // var/static/pipenetwarnings = 10 and log_mapping("build_pipeline(): [item.type] added to a pipenet while
-                        // still having one. ... around [AREACOORD(item)].") (:107-113): the mapping log of the pipes stacked
-                        // in one turf, which reads nothing else (AREACOORD, the admin coordinates, M10)
-                        Dm.Deferred("code/modules/atmospherics/machinery/datum_pipeline.dm:107", "build_pipeline_blocking: the mapping log of pipes stacked into one pipenet (AREACOORD, M10+)");
+                        if (build_pipeline_blocking__pipenetwarnings > 0)
+                        {
+                            log_mapping(Dm.text("build_pipeline(): [] added to a pipenet while still having one. (pipes leading to the same spot stacking in one turf) around [].", item.type, AREACOORD(item)));
+                            build_pipeline_blocking__pipenetwarnings--;
+                            if (build_pipeline_blocking__pipenetwarnings == 0)
+                                log_mapping("build_pipeline(): further messages about pipenets will be suppressed");
+                        }
                     }
 
                     Dm.append(ref members, item);
@@ -477,6 +480,13 @@ public sealed partial class TgState
 {
     // tg: code/modules/atmospherics/machinery/datum_pipeline.dm:252  /datum/pipeline/proc/reconcile_air's var/static/process_id = 0
     internal float datum_pipeline__reconcile_air__process_id;
+    // tg: code/modules/atmospherics/machinery/datum_pipeline.dm:110  /datum/pipeline/proc/build_pipeline_blocking's var/static/pipenetwarnings = 10
+    internal float datum_pipeline__build_pipeline_blocking__pipenetwarnings = 10;
+}
+
+public partial class datum_pipeline
+{
+    private static ref float build_pipeline_blocking__pipenetwarnings => ref TgState.Current.datum_pipeline__build_pipeline_blocking__pipenetwarnings;
 }
 
 // tg: code/modules/atmospherics/machinery/datum_pipeline.dm:353

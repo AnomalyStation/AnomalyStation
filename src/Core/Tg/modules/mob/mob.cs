@@ -191,8 +191,14 @@ public partial class mob : atom_movable
     // tg: code/modules/mob/mob.dm:123
     public override object serialize_list(DmList options = null, DmList semvers = null)
     {
-        Dm.NotTranslated("code/modules/mob/mob.dm:123", "serialize_list: datum serialization has no M0 consumer");
-        return null;
+        var dot = (DmList)base.serialize_list(options, semvers);
+        dot["tag"] = tag;
+        dot["name"] = name;
+        dot["ckey"] = ckey;
+        dot["key"] = key;
+        if (semvers != null)
+            semvers[type] = "1.0.0"; // SET_SERIALIZATION_SEMVER
+        return dot;
     }
 }
 

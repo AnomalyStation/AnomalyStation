@@ -6490,10 +6490,6 @@ public partial class datum_http_request
     public object _raw_response; // tg: code/datums/http.dm:15
 }
 
-// tg: code/datums/http.dm:88 (the vars the hand-written class does not declare)
-[DmInert]
-public partial class datum_http_response { }
-
 // tg: code/datums/hud.dm:48 (the var block of a hand-written class)
 public partial class datum_atom_hud
 {

@@ -1,5 +1,22 @@
 # Not translated: deferred leaves, stubs and seams
 
+## 456. The round logs on (emissives-logs-db.md L1)
+The host writes every logging flag tg's `config/logging.txt` ships (33, `ServerHost.TgLoggingText`), or the host's own
+`config/logging.txt` (shipped in `config/`), and the shipped `server.txt` turns `LOGS` on (D448): attack, admin, access, PDA,
+uplink, manifest and the other categories write their files in tg's layout. `gather_roundend_feedback` writes
+`round_end_data.json` (`roundend.dm:9-95`); the runtime log names the build (`world.dm:263`, DV1622). The logs' data needed the
+datum serialization: `serialize_list` of the mob, the mind, the martial art, the memory, the HTTP response and the JSON savefile
+(`mob.dm:123`, `_mind.dm:127`, `_martial.dm:46`, `_memory.dm:78`, `http.dm:95`, `json_savefile.dm:62`) are translated here
+(interface.md's B23 listed the martial art's and the memory's). `docs/hosting.md` has the privacy note. The admins' Get Server Logs
+and Get Current Logs (`getlogs.dm`, `files.dm:8-74`) view a log file in game, bounded, with no download (DV1623). The small log
+sites are translated: the zone selector's log (`mob_helpers.dm:504`, from `screen_objects.dm:829` and `keybinding/mob.dm:159`),
+`suicide_log` of the agent box (`stealth_box.dm:58`), the mapping logs (`decal.dm:16`, `datum_pipeline.dm:107`,
+`_air_alarm.dm:722`, `:725`, `air.dm:456`), `debug_world` of the explosion (`explosions.dm:470`), `newscaster.json`
+(`roundend.dm:157`, `ticker.dm:850`), the newscaster's photos (`newscaster_data.dm:275`, DV1624), the PDA's talk log tag and
+rigged-message bomber log (`messenger_program.dm:633-641`), the explosion causes (`processor_overload.dm:38`,
+`impure_medicine_reagents.dm:541`, `:553`), the bots' `log_silicon` (`_bots.dm:248`, `:253`), the tippable's and ghost control's
+logs, and `client/New`'s multikey check (`client_procs.dm:315-366`, DV1625: with `LOG_ACCESS` on, a second player joining
+reached its old `NotTranslated` and was disconnected). What is left:
 Nothing is left. The bin's emissive overlays (`bin.dm:612, 617, 620`) glow in the dark as tg's. The package wrapper's attack log (`wrap.dm:208`) goes through
 | tg site | What is left | Reached by | Milestone | Port file |
 ## 455. The emissives of creatures, items and furniture (emissives-logs-db.md E6)
@@ -61,6 +78,9 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 
 | Where (tg) | What | Called from (M0) | Milestone that translates it | Port file |
 |---|---|---|---|---|
+| the windows' `<Image>` | the stories' and the wanted issue's photos: a picture has no image (the camera's picture, section 107; the server renders no icons, D104), so a story keeps its caption and no photo is drawn | a photo attached to a story or the wanted issue | the client's sprite previews | `newscaster_data.cs`, `Newscaster.cs`, `Newspaper.cs` |
+| `roundend.dm:97-100` | the round-end counts' blackbox statistics | the round end | emissives-logs-db.md L2 | `__HELPERS/roundend.cs` |
+| the stored addresses' 90-day pruning | nothing prunes old round folders or addresses yet (D448's retention) | the host | emissives-logs-db.md DB1 | `src/Server/` |
 | `__HELPERS/visual_effects.dm:129-145` | `makeHologram`'s render step that copies the atom onto the emissive plane (DV1618): a render-target relay has no picture for the client's emission mask | every hologram | never as such (DV1618) | `__HELPERS/visual_effects.cs` |
 | `code/game/turfs/open/floor/glass.dm:51` | `setup_glow`: `partially_block_emissives`, the render steps that let the space below glow (the glass floor's starlight `set_light` is translated; the space below is its own turf pictures) | a glass floor at the bottom of its stack | never as such | `game/turfs/open/floor/glass.cs` |
 | (none) | - | - | - | - |
@@ -70,9 +90,7 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/controllers/subsystem/blackbox.dm:231` | `SSblackbox.record_feedback`: round statistics (feedback tallies) | `Master.init_subsystem` (`controllers/master.dm:508`) records each subsystem's init time | M10 (round loop; its SQL part never, rules 13) | `controllers/subsystem/blackbox.cs` |
 | `code/controllers/master.dm:251` | `SStgui.update_uis(src)` in `check_and_perform_fast_update`: refreshes the MC overview UI for its viewers | `Master.Loop` (`controllers/master.dm:792`), only when `overview_fast_update` is set, which only the UI does (never in M0) | M9-M10 (tgui) | `controllers/master.cs` |
 | `code/__HELPERS/guid.dm:6` | `GUID`: a GUID-like id from md5 of BYOND's hub, address and port vars (the shim has neither md5 nor those vars) | `/world/proc/Genesis` (`game/world.dm:91`), naming the temporary config_error log | when md5 and the hub/address world vars reach the shim (M1 server, or M10) | `__HELPERS/guid.cs` |
-| `code/game/world.dm:263` | `SetupLogs`: `log_runtime(GLOB.revdata.get_log_message())`, the commit info for the runtime log (`/datum/getrev`) | `SetupLogs` | M10 | `game/world.cs` |
 | `code/controllers/subsystem/air.dm:217` | `fire`: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10) | `fire` | M10 (tgui) | `controllers/subsystem/air.cs` |
-| `code/controllers/subsystem/air.dm:456` | `expand_pipeline`: the mapping log of pipes stacked into one pipenet (AREACOORD, M10) | `expand_pipeline` | M10 (the mapping log) | `controllers/subsystem/air.cs` |
 | `code/controllers/subsystem/air.dm:609` | `log_active_turfs`: the per-level mapping log and SSblackbox feedback of roundstart active turfs (M10) | `log_active_turfs` | M10 | `controllers/subsystem/air.cs` |
 | `code/controllers/subsystem/air.dm:728` | `setup_turf_visuals`: the excited groups' debug overlays (the admin atmos control panel, M10) | `setup_turf_visuals` | M10 (the admin atmos control panel) | `controllers/subsystem/air.cs` |
 | `code/datums/cogbar.dm:24` | `/datum/cogbar/New`: the busy cog above a mob doing a timed action (an `SSvis_overlays` overlay, an `image` hiding it from the user, `animate`); the cogbar keeps no user, so `remove()` deletes it at once and `Destroy` touches nothing | `/datum/timed_action/New` (`datums/timed_actions.dm:41`) for every `do_after` of 1 second or more with a cog icon (the default) | never on the server: DV13, the 3D client draws the busy state from replicated state (lead decision D4, wave 4) | `datums/cogbar.cs` |
@@ -126,7 +144,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/_onclick/hud/hud.dm:307` | `show_hud`: `apply_clickcatcher` | `show_hud` (`create_mob_hud`, `mob/Login`) | never as such (the 3D client clicks by ray) | `_onclick/hud/hud.cs` |
 | `code/_onclick/hud/hud.dm:308` | `show_hud`: `apply_parallax` | `show_hud` | never as such (the 3D client draws space) | `_onclick/hud/hud.cs` |
 | `code/_onclick/hud/hud.dm:620` | `view_audit_buttons`: fitting the action groups and the floating buttons into a changed client view (`check_against_view`, `view_to_pixels`, `screen_loc_to_offset`, `offset_to_screen_loc`; the view is a fixed 15 x 15) | `update_for_view` of the fullscreens' view change | never (B9: a first-person client has no tile view size, DV349, D361, so the view never changes; the HUD lays the buttons on tg's 15 x 15 grid, D107) | `_onclick/hud/hud.cs` |
-| `code/_onclick/hud/screen_objects/screen_objects.dm:829` | `set_selected_zone`: log_manual_zone_selected_update (logging) | `set_selected_zone` | M10 (the game logs) | `_onclick/hud/screen_objects/screen_objects.cs` |
 | `code/modules/mob/living/carbon/carbon_update_icons.dm:343` | `update_worn_handcuffs`: the emissive blocker of the handcuff overlay | `update_worn_handcuffs` (restraints) | never as such (emissives, DV12) | `modules/mob/living/carbon/carbon_update_icons.cs` |
 | `code/modules/mob/living/carbon/carbon_update_icons.dm:360` | `worn_overlays`: the emissive blocker of a worn item | `build_worn_icon` (every worn item) | never as such (emissives, DV12) | `modules/mob/living/carbon/carbon_update_icons.cs` |
 | `code/modules/mob/living/carbon/human/human_update_icons.dm:980` | human `update_body_parts`: the overlays' cached icon dimensions (`get_icon_dimensions`) | `update_body_parts` | M9 (runechat and atom HUD heights; .dmi metadata) | `modules/mob/living/carbon/human/human_update_icons.cs` |
@@ -154,11 +171,7 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/datums/screentips/screentips.dm:30` | `build_context`: the \icon of the mouse button's cursor hint (GLOB.screentip_context_icons is not declared; presentation: the 3D client draws the buttons, DV28) | `build_context` | never as such (presentation, DV28) | `datums/screentips/screentips.cs` |
 | `code/game/machinery/doors/door.dm:382` | `/obj/machinery/door/attempt_delayed_unres_open`: `SSblackbox.record_feedback` of the attempt | an unrestricted-side open | M10 (round statistics) | `game/machinery/doors/door.cs` |
 | `code/game/machinery/doors/door.dm:391` | `/obj/machinery/door/attempt_delayed_unres_open`: `SSblackbox.record_feedback` of the success | an unrestricted-side open | M10 (round statistics) | `game/machinery/doors/door.cs` |
-| `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722` | `setup_chamber_link`: the mapping log of a missing sensor (AREACOORD, M10) | `setup_chamber_link` | M10 (the mapping log) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
-| `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725` | `setup_chamber_link`: the mapping log of a second sensor (AREACOORD, M10) | `setup_chamber_link` | M10 (the mapping log) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
-| `code/modules/atmospherics/machinery/datum_pipeline.dm:107` | `build_pipeline_blocking`: the mapping log of pipes stacked into one pipenet (AREACOORD, M10) | `build_pipeline_blocking` | M10 (the mapping log) | `modules/atmospherics/machinery/datum_pipeline.cs` |
 | `code/game/objects/structures/crates_lockers/closets.dm:314` | `animate_door`: the contents' masked clones during the closing animation (the clone, `/obj/effect/appearance_clone`, assigns BYOND's `appearance`; the client draws a closet as a 3D model, which shows no `vis_contents` pictures) | `animate_door` | never as such (presentation) | `game/objects/structures/crates_lockers/closets.cs` |
-| `code/game/objects/effects/decals/decal.dm:16` | `/obj/effect/decal/Initialize`: the `stack_trace` of a decal mapped on a bad turf (its `AREACOORD`, `__DEFINES/admin.dm:67`, needs `Admin_Coordinates_Readable`); the decal still deletes itself | a mapped decal on a closed or groundless turf | M10 (admin tools) | `game/objects/effects/decals/decal.cs` |
 | generated: every class marked `[DmInert]` (`src/Core/Tg/Generated/Types/**`, listed with `inert` in `docs/ai/specs/generated/types-index.tsv`) | an inert type's own procs, and those of its ancestors below its nearest live ancestor (D112): its `Initialize` is replaced by the presentation part of `/atom/Initialize` (`atom.dm_inert_initialize`, `docs/ai/specs/types-converter.md` section 7), its other procs dispatch to its translated ancestors | `SSatoms.InitAtom` (`atoms_initializing_EXPENSIVE.dm:2`) for every inert atom (M3: every map object whose type is not translated) | the milestone that translates the type (the tracker's totals per milestone: `tools/Anomaly.Tools.Types --summary`) | `Tg/Infrastructure/InertSeam.cs`, `Tg/Builtin/atom.inert.builtin.cs` |
 | generated: every stub of `docs/ai/specs/live-partial.txt` (`src/Core/Tg/Generated/LivePartial/**`) | a proc of a live type that its package leaves untranslated: `Dm.Deferred` or `Dm.NotTranslated` per row, with its milestone | the live types' callers (M3: doors, lights, windows, grilles, tables, railings, flaps, spawners, decals) | the row's milestone | `src/Core/Tg/Generated/LivePartial/**` |
 
@@ -292,7 +305,6 @@ The explosion engine (`controllers/subsystem/explosions.dm`, `EX_ACT`, the `/ato
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/controllers/subsystem/explosions.dm:375` | `propagate_blastwave`: `SSblackbox.record_feedback("associative", "explosion", ...)` | every explosion | M10 (round statistics) | `controllers/subsystem/explosions.cs` |
-| `code/controllers/subsystem/explosions.dm:470` | `propagate_blastwave`: `debug_world`, the explosion's timing line in the world chat, shown only while `GLOB.debugging_enabled` (the admins' DebugGame verb) | never (the flag is never set) | M10 (admin tooling) | `controllers/subsystem/explosions.cs` |
 
 ## 13. People and chained objects in blasts left for later (M5x slice 3, 2026-10-16)
 
@@ -331,7 +343,6 @@ Teleport buttons, the chat links (`Topic`, `observer_view`), the double click (`
 | `code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676` | the View Range and Add View Range verbs (DV390: the client has no view size); the ghost-see, darkness and manifest verbs and `_pointed` are translated (leftovers LO1), boo, possess, the darkness and HUD switches and the manifest are the ghost menu's (silicons SI6) | nothing (no command bar) | never as such (DV390) | `modules/mob/dead/observer/observer.cs` |
 | `code/modules/mob/dead/observer/observer.dm:378` | Re-enter Corpse: the lag switch's disabled-keyloop notice (`Dm.Deferred`; its measures are off) | a ghost re-entering a dead body | M10 (the lag switch) | `modules/mob/dead/observer/observer.cs` |
 | `code/modules/mob/dead/dead.dm:24`, `:36-77` | the Server Hop verb and its assignment with a cross-server config (`Dm.NotTranslated`) | a cross-server config | after the core version (one server) | `modules/mob/dead/dead.cs` |
-| `code/datums/mind/_mind.dm:127` | `serialize_list` (the rest of `_mind.dm` and `antag.dm` is translated: the antagonist panel and its Open VV since the View Variables pickers) | datum serialization | B23 | `datums/mind/_mind.cs` |
 
 ## 17. Blood in the world left for later (M6 slice 1, 2026-10-16)
 
@@ -1145,7 +1156,6 @@ Not translated, each recorded at its site:
 
 | What | Milestone | Where |
 |---|---|---|
-| the antag roles of the manifest log (SSdynamic's rulesets and the forced and prevented occupations: syndicate A3, section 132) | the alpha | `logging/manifest.cs` |
 | the game preferences window (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223; the Quirks half of the Quirks and Personality page with its middleware with group 3's A4, section 313, its Personality half with A6, section 315; the Loadout page, the loadout and the height and PDA preferences with A7, section 316) | interface B5 | `_preference.cs`, `preferences.cs`, `PreferencesMenu.cs` |
 
 ## 80. Shuttles (M10 slice G, D272, D273)
@@ -1557,7 +1567,6 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/cooldown_action.dm:80` | the action button's maptext (a shortcut's prefix, the seconds left): the client's bar draws no maptext | a player bot's bar | M10+ | `bot_announcement.cs` |
-| `modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and ghost control's logs | admin logs | | M10+ | the mirror files |
 | live-partial rows of section "Gaps C3" | the ninja's `ninjadrain_act` (the mop's fantasy bonuses and the cleanbot's `vv_edit_var` are translated) | antagonists | the ninja (group 4) | (generated stubs) |
 
 ## 110. Vermin, space fauna and farm animals (C4, D298)
@@ -1665,7 +1674,6 @@ honeycomb raid and nutriment's grown tastes. The deferred leaves and what stays 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `_bee.dm:67` | the bee's clickbox (`Dm.Deferred`): a bigger 2D click target | always | never as such (3D clicks) | `modules/mob/living/basic/farm_animals/bee/_bee.cs` |
-| `grown/replicapod.dm:224` | the investigate log of a podman cloned from a pod (the pod person is not made, `Dm.Deferred`) | a pod grown with a cloned mind | M10+ (admin logs) | `modules/hydroponics/grown/replicapod.cs` |
 | `germ_sensitive` (germs) | inert elements and components the package adds: they do nothing yet (the beekeeper suit's mesh came with leftovers LO5, the bug killer with LO8) | germs, the pest killer on bugs | their packages | (inert) |
 | `research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543` | the designs' GAGS pictures and colour transforms (the sheet draws the file's state as it is, DV44); the research web's unlocking of biogenerator designs (DV306: every BIOGENERATOR design of the initial category is offered) | the biogenerator's window | research | `godot/scripts/Shared/Tgui/RapidDeviceSheets.cs`, `biogenerator.cs` |
 | `grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`) | a plant whose distill reagent is no booze (the barrelmelon's antihol) reads `initial(booze.boozepwr)` of a non-ethanol path: a runtime in tg; the port skips it (provisional, open question) | barrelmelon in a barrel | open question | `modules/hydroponics/grown.cs` |
@@ -1882,7 +1890,6 @@ blood-red sneaksuit of `under/syndicate.dm`. Stage G3d: `modules/cards` whole (t
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `modules/cards/deck/cas.dm` (Cards Against Spess, its card texts `strings/cas_black.txt` and `strings/cas_white.txt`) | taken out (D343): a parody of Cards Against Humanity, whose texts are CC BY-NC-SA 2.0 and would keep the game from being sold or accepting donations; the decks stay generated and inert, and the card texts are not mounted or shipped | the games vendor; an admin's spawn | never (D336) | (generated, inert) |
-| `stealth_box.dm:58` | the suicide log of a suicide in the agent's box (`suicide_log`, the suicide verb; `Dm.Deferred`) | a suicide in the box | the suicide verb | `stealth_box.cs` |
 | `cosmetics.dm` (`/obj/item/razor`) | the razors, the barber's tools (the lipstick's `vv_edit_var` is translated) | shaving | the barber's tools | `cosmetics.cs` |
 | `cardboard_cutouts.dm:40`, `:120` | DV372: a cutout whose outfit or species is inert (the wizard, ash walker, deathsquad, pirate, ninja and abductor ones; the nuclear operative's since N1b is live) is not in the crayon's menu, and a cutout that starts as one stays blank (`Dm.Deferred`); the picture is the dressed dummy's look itself, not `getFlatIcon`'s 2D flattening | a crayon on a cutout | those outfits' and species' packages | `cardboard_cutouts.cs` |
 
@@ -2161,7 +2168,6 @@ Psychotic Brawling with the violent psychosis (`special.dm:244-267`) and the mar
 | `datums/martial/wrestling.dm` (the Wrestling and its champion belt) | not carried over: the file is Goon-derived (its header), and D80 keeps such files out of the port | an admin's spawn; the deathmatch | never (D80) | (generated, inert) |
 | `plasma_fist.dm:129` | the explosion's cause (the port's `explosion()` takes an atom, the art is a datum: the log names no cause) | the Apotheosis | the explosion's log | `plasma_fist.cs` |
 | `plasma_fist.dm:100`, `:129` | the attacker's purple screen flash (`flash_color`, the client colours), the explosion's cause (the port's `explosion()` takes an atom, the art is a datum: the log names no cause) (the Apotheosis' plasmaman body came with leftovers LO16) | the Plasma Fist; the Apotheosis | the client colours | `plasma_fist.cs` |
-| `datums/martial/_martial.dm:46-53` | `serialize_list` (the datum serialization, `datum.cs`) | the admin tools | M10+ | `_martial.cs` |
 
 ## 148. The nuclear operatives (syndicate N1, D316)
 
@@ -2582,11 +2588,9 @@ Newspaper, BountyBoard and NtosBountyBoard windows.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `newscaster_data.dm:275`, the windows' `<Image>` | the stories' and the wanted issue's photos: a picture has no image (the camera's picture, section 107; the server renders no icons, D104), so a story keeps its caption and no photo is drawn | a photo attached to a story or the wanted issue | the client's sprite previews | `newscaster_data.cs`, `Newscaster.cs`, `Newspaper.cs` |
 | `newscaster_data.dm:193-199`, `:229-235`, `newscaster_machine.dm:687-707`, `:717-735` | the cross-sector channels' other servers (`send2otherserver`) and the admins' notices and REJECT link: the port runs one server and links none, so a cross-sector channel is made locked after its approval time, as in tg without linked servers or an admin | a cross-sector channel | admin tooling, linked servers (never) | `newscaster_data.cs`, `newscaster_machine.cs` |
 | `newspaper.dm:105`, `:154`, `:165` | the read newspaper's field of view cone (`add_fov_trait`, the 2D client's; the 3D view is the client's, as the panic attack's) | reading a newspaper | never as such (presentation) | `newspaper.cs` |
 | `newspaper.dm:73` | the newspaper's suicide (`live-partial.txt` SI6b; its screentips are translated, leftovers LO3) | the suicide verb | M10+ | `Generated/LivePartial/obj.g.cs` |
-| `roundend.dm:157`, `ticker.dm:850` | the round's newscaster log (`gather_newscaster`, `newscaster.json` in the round's log folder; the ticker's Shutdown) | the round's end | never (class C, section 376) | (none) |
 | `betting.dm:182-193`, `admin_newscaster.dm`, `world_topic.dm:296-312` | the other writers of the news (the request console's announcement translated, gaps SC1; the library's book club feed, gaps LB1): the SpaceBet app, the admins' newscaster and the cross-server topics | their machines and apps | with them | (inert) |
 
 ## 172. Leaning, the table slam and the table flip (gaps L1, D327)
@@ -2641,7 +2645,6 @@ DEVIATION(DV380): the false alarm leaves out the midround rulesets that are not 
 |---|---|---|---|---|
 | `events/anomaly/*.dm` `/datum/event_admin_setup/*` | the admins' options of a forced anomaly event (its spot, the dimensional theme, the ectoplasm overrides) | the admins' Trigger Event panel | the admin tools (D275) | none |
 | `events/*.dm` `/datum/event_admin_setup/*` (E1b) | the admins' options of the brand intelligence's vendor, the supermatter surge's class and the false alarm's fake | the admins' Trigger Event panel | the admin tools (D275) | none |
-| `processor_overload.dm:38` | the overloaded processor's explosion cause (the event datum is no atom in the port's `explosion`: its log names no cause) | an overload's blown processor | the explosion logs | `processor_overload.cs` |
 
 ## 175. The aux base construction console (2026-11-14)
 
@@ -3522,7 +3525,6 @@ second parameter `reac_volume` (the methods); corazargh and the oculater call th
 old argument order (`MOB_VOMIT_BLOOD`, so its `vomit_type` is never read). Left:
 | `toxin_reagents.dm:1227-1243` | rotatium's turned game plane masters: the server animates their `transform`, the client draws no plane master transform | a player on rotatium | presentation (the plane masters' transform) | `modules/reagents/chemistry/reagents/toxin_reagents.cs` |
 | `generic_addictions.dm:85-97` | the hallucinogen withdrawal's `angular_blur` and `wave` filters on the game plane master: added and removed on the server; the client draws only the blur and colour filters of the game plane | a hallucinogen addict in withdrawal | presentation (the plane filters) | `modules/reagents/withdrawal/generic_addictions.cs` |
-| `impure_medicine_reagents.dm:541`, `:553` | nooartrium's heart explosion passes the reagent as `explosion_cause`, which the port's `explosion` types as an atom: left null (the explosion logs name the body instead) | a nooartrium heart exploding | never as such (logs only) | `impure_reagents/impure_medicine_reagents.cs` |
 | `crossbreeding/_misc.dm:127` (`icons/obj/science/slimecrossing.dmi` `frozen`) | the ice block's 3D model (docs/ai/required-models.md); meanwhile tg's sprite | cryogelidia on a body | the models | (models) |
 ## 226. The drugs, pyrotechnics and the other reagents (gaps RG3, D333, D339)
 
@@ -3756,7 +3758,6 @@ receiving computer, not the sender's, for a messenger's device; the radar compon
 the implanter's `close_machine` takes the user as its density. No new adaptation. Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `messenger_program.dm:633-636` | the circuit sender's creator in the PDA message's talk log tag (`shell_addendum`): the talk log | a circuit's PDA message | the logs (M10) | `programs/messenger/messenger_program.cs` |
 | the BCI's and the circuit implant's 3D model | the chip keeps tg's sprite (`circuits.dmi` state `bci`) until its model is made (required-models.md); the implanter has its model (`machines/medical_wave/bci_implanter.glb`) | a BCI in hand or on the floor | the 3D models | — |
 ## 234. The Lavaland shuttles' flights and the mining gear (gaps LV1, D339, D353)
 
@@ -4847,7 +4848,6 @@ and what is left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/datums/keybinding/mob.dm:159` | the target keys' `log_manual_zone_selected_update` (the game log), as `set_selected_zone`'s (section 1) | a target key | M10 (the game logs) | `datums/keybinding/mob.cs` |
 | `code/datums/keybinding/client.dm:21` | the screenshot keys (BYOND's `.screenshot`): the client has no screenshot key, so they are not on its Controls page | never (the client's own feature) | none | `datums/keybinding/client.cs` |
 | `code/datums/keybinding/robot.dm`, `living.dm` (combat mode) | the robot's module keys and tg's combat mode keys have no key in Classic TG: tg shares 1 to 3 between them and a cyborg's modules, the client gives a key one action and reserves the Classic TG number row for equipment (DV1321); a mob-aware share, as the blob overmind's keys have (DV918), would give them back | the Controls page | preserve equipment and targeting shortcuts | `godot/scripts/Shared/Play/TgKeybindings.cs` |
 
@@ -5061,7 +5061,7 @@ ships them; the server's `REOPEN_ROUNDSTART_SUICIDE_ROLES` keys) live. What is l
 | `ticker.dm:680` (`send_news_report`, `news_report`) | the cross-server news report of the round's end | the round end | never (class C: cross-server) | `__HELPERS/roundend.cs` |
 | `roundend.dm:301` (`TriggerRoundEndTgsEvent`) | TGS's round-end event | the round end | never (class C: TGS) | `__HELPERS/roundend.cs` |
 | `emergency.dm:136-147` | the escape shuttle's name in the round's database row | the shuttle's registration | never (class C: SSdbcore) | `modules/shuttle/mobile_port/variants/emergency/emergency.cs` |
-| `roundend.dm:9` (`gather_roundend_feedback`) | the round-end data file and its blackbox statistics | the round end | never (class C: the round's feedback logs) | `__HELPERS/roundend.cs` |
+| `roundend.dm:97-100` (`gather_roundend_feedback`) | the round-end counts' blackbox statistics (`round_end_data.json` is written since section 456) | the round end | the blackbox (emissives-logs-db.md L2) | `__HELPERS/roundend.cs` |
 | `ticker.dm:309-322`, `:327-329` | PostSetup's database row of the round (SSdbcore) and `send2adminchat`'s round-start notice (TGS) | the round start | never (class C) | `controllers/subsystem/ticker.cs` |
 The credits' `contributors.dmi` and the nebula's parallax keep their own rows in this file (`screen_objects/credits.dm:11-22`, `negative_traits.dm:477`).
 ## 377. The departments' tools (round-departments.md B31)

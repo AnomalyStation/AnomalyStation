@@ -73,8 +73,7 @@ public partial class datum_action_item_action_agent_box : datum_action_item_acti
         owner.visible_message(span_suicide(I18n.T("[] falls out of []! It looks like [] committed suicide!", owner, box, owner.p_they())));
         Waiting.NoSleep(owner.throw_at(get_turf(owner)));
         if (isliving(owner))
-            // tg: :57-58  suicider.suicide_log()
-            Dm.Deferred("code/datums/actions/items/stealth_box.dm:58", "suicide_act: suicide_log (the suicide verb's logs, not ported)");
+            ((mob_living)owner).suicide_log();
         return OXYLOSS;
     }
 }

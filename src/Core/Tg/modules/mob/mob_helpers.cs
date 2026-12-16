@@ -740,3 +740,45 @@ public partial class mob : atom_movable
         return Dm.num(HAS_TRAIT(our_turf, TRAIT_RUSTY));
     }
 }
+
+// tg: code/modules/mob/mob_helpers.dm:504 (the zone selector's log: the screen selector and the target keybinds)
+public partial class mob : atom_movable
+{
+    /**
+     * Generates a log message when a user manually changes their targeted zone.
+     * Only need to one of new_target or old_target, and the other will be auto populated with the current selected zone.
+     */
+    // tg: code/modules/mob/mob_helpers.dm:504
+    public virtual void log_manual_zone_selected_update(object source = null, object new_target = null, object old_target = null)
+    {
+        if (!Dm.truthy(new_target) && !Dm.truthy(old_target))
+            throw Dm.CRASH("Called log_manual_zone_selected_update without specifying a new or old target", "code/modules/mob/mob_helpers.dm", 506);
+
+        if (!Dm.truthy(old_target))
+            old_target = zone_selected;
+        if (!Dm.truthy(new_target))
+            new_target = zone_selected;
+        if (Dm.eq(old_target, new_target))
+            return;
+
+        DmList data = Dm.list(
+            Dm.kv("new_target", new_target),
+            Dm.kv("old_target", old_target));
+
+        if (mind?.assigned_role != null)
+            data["assigned_role"] = mind.assigned_role.title;
+        if (Dm.truthy(job))
+            data["assigned_job"] = job;
+
+        if (get_active_held_item() is atom handitem)
+            data["active_item"] = Dm.list(Dm.kv("type", handitem.type), Dm.kv("name", handitem.name));
+
+        if (get_inactive_held_item() is atom offhand)
+            data["offhand_item"] = Dm.list(Dm.kv("type", offhand.type), Dm.kv("name", offhand.name));
+
+        logger.Log(
+            LOG_CATEGORY_TARGET_ZONE_SWITCH,
+            Dm.text("[] manually changed selected zone", key_name(this)),
+            data);
+    }
+}

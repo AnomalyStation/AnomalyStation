@@ -112,7 +112,7 @@ public class TgConfigTests
     }
 
     [Fact]
-    public void TheSpeechLoggingFlagsComeWithTheLogsFolder()
+    public void TheLoggingFlagsComeWithTheLogsFolder()
     {
         ServerConfig fromFile = ServerConfig.Parse(new[] { "--ticks", "10" }, path => path == "config/server.txt" ? "LOGS data/logs\n" : null, out string error);
         Assert.Null(error);
@@ -134,7 +134,16 @@ public class TgConfigTests
             Assert.Equal("--logs needs a directory", error);
         }
         Assert.EndsWith(ServerHost.TgLoggingText, ServerHost.TgConfigText(fromFile));
-        Assert.Equal("LOG_EMOTE\nLOG_GAME\nLOG_OOC\nLOG_SAY\nLOG_SPEECH_INDICATORS\nLOG_WHISPER\n", ServerHost.TgLoggingText); // logging.txt:33-106
+        Assert.Equal(33, ServerHost.TgLoggingText.Split('\n', StringSplitOptions.RemoveEmptyEntries).Length); // every flag tg's logging.txt ships
+        Assert.Contains("LOG_ATTACK\n", ServerHost.TgLoggingText);
+        Assert.Contains("LOG_ADMIN\n", ServerHost.TgLoggingText);
+        // a host's own config/logging.txt replaces the list; a persistence folder still gets the picture log, named once
+        string own = ServerHost.TgConfigText(fromFile, "## the host's\nLOG_SAY");
+        Assert.EndsWith("## the host's\nLOG_SAY\n", own);
+        Assert.DoesNotContain("LOG_ATTACK", own);
+        ServerConfig kept = new() { LogsFolder = "data/logs", PersistenceSavesFolder = "data/persistence" };
+        Assert.EndsWith("LOG_SAY\nLOG_PICTURES\nPICTURE_LOGGING_CAMERA\n", ServerHost.TgConfigText(kept, "LOG_SAY\n"));
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(ServerHost.TgConfigText(kept), "(?m)^LOG_PICTURES$"));
         ServerConfig none = ServerConfig.Parse(new[] { "--ticks", "10" }, _ => null, out _);
         Assert.Null(none.LogsFolder);
         Assert.DoesNotContain("LOG_", ServerHost.TgConfigText(none));
