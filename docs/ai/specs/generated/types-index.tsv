@@ -6921,11 +6921,11 @@ type	/datum/action/cooldown/spell/aoe/void_pull	/datum/action/cooldown/spell/aoe
 proc	/datum/action/cooldown/spell/aoe/void_pull	before_cast	code/modules/antagonists/heretic/magic/void_pull.dm:19	cast_on	no	-	proc
 proc	/datum/action/cooldown/spell/aoe/void_pull	get_things_to_cast_on	code/modules/antagonists/heretic/magic/void_pull.dm:26	center	no	-	proc
 proc	/datum/action/cooldown/spell/aoe/void_pull	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/void_pull.dm:44	victim,caster	no	-	proc
-type	/datum/action/cooldown/spell/aoe/wave_of_desperation	/datum/action/cooldown/spell/aoe	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:2	inert	datum_action_cooldown_spell_aoe_wave_of_desperation	0	0
-proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	is_valid_target	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:20	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	before_cast	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:24	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	get_things_to_cast_on	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:40	center,radius_override	no	-	proc
-proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:58	victim,caster	no	-	proc
+type	/datum/action/cooldown/spell/aoe/wave_of_desperation	/datum/action/cooldown/spell/aoe	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:2	live	datum_action_cooldown_spell_aoe_wave_of_desperation	1	0
+proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	is_valid_target	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:20	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	before_cast	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:24	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	get_things_to_cast_on	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:40	center,radius_override	yes	full	proc
+proc	/datum/action/cooldown/spell/aoe/wave_of_desperation	cast_on_thing_in_aoe	code/modules/antagonists/heretic/magic/wave_of_desperation.dm:58	victim,caster	yes	full	proc
 type	/datum/action/cooldown/spell/aoe/revenant	/datum/action/cooldown/spell/aoe	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:49	live	datum_action_cooldown_spell_aoe_revenant	1	0
 proc	/datum/action/cooldown/spell/aoe/revenant	New	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:65	Target	yes	full	proc
 proc	/datum/action/cooldown/spell/aoe/revenant	get_things_to_cast_on	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:74	center	yes	full	proc
@@ -13735,11 +13735,11 @@ proc	/datum/status_effect/darkness_adapted	on_move	code/modules/antagonists/chan
 proc	/datum/status_effect/darkness_adapted	eye_implanted	code/modules/antagonists/changeling/powers/darkness_adaptation.dm:149	source,gained,special	yes	full	proc root
 proc	/datum/status_effect/darkness_adapted	eye_removed	code/modules/antagonists/changeling/powers/darkness_adaptation.dm:155	source,removed,special	yes	full	proc root
 proc	/datum/status_effect/darkness_adapted	tick	code/modules/antagonists/changeling/powers/darkness_adaptation.dm:162	seconds_between_ticks	yes	full	proc
-type	/datum/status_effect/race_swap	/datum/status_effect	code/modules/antagonists/heretic/heretic_curses.dm:240	inert	datum_status_effect_race_swap	0	0
-proc	/datum/status_effect/race_swap	on_creation	code/modules/antagonists/heretic/heretic_curses.dm:248	new_owner,new_species	no	-	proc
-proc	/datum/status_effect/race_swap	on_apply	code/modules/antagonists/heretic/heretic_curses.dm:252		no	-	proc
-proc	/datum/status_effect/race_swap	be_replaced	code/modules/antagonists/heretic/heretic_curses.dm:260		no	-	proc
-proc	/datum/status_effect/race_swap	on_remove	code/modules/antagonists/heretic/heretic_curses.dm:264		no	-	proc
+type	/datum/status_effect/race_swap	/datum/status_effect	code/modules/antagonists/heretic/heretic_curses.dm:240	live	datum_status_effect_race_swap	1	0
+proc	/datum/status_effect/race_swap	on_creation	code/modules/antagonists/heretic/heretic_curses.dm:248	new_owner,new_species	yes	full	proc
+proc	/datum/status_effect/race_swap	on_apply	code/modules/antagonists/heretic/heretic_curses.dm:252		yes	full	proc
+proc	/datum/status_effect/race_swap	be_replaced	code/modules/antagonists/heretic/heretic_curses.dm:260		yes	full	proc
+proc	/datum/status_effect/race_swap	on_remove	code/modules/antagonists/heretic/heretic_curses.dm:264		yes	full	proc
 type	/datum/status_effect/crimson_cleaver_curse	/datum/status_effect	code/modules/antagonists/heretic/items/crimson_cleaver.dm:158	inert	datum_status_effect_crimson_cleaver_curse	0	0
 proc	/datum/status_effect/crimson_cleaver_curse	on_apply	code/modules/antagonists/heretic/items/crimson_cleaver.dm:166		no	-	proc
 proc	/datum/status_effect/crimson_cleaver_curse	on_remove	code/modules/antagonists/heretic/items/crimson_cleaver.dm:171		no	-	proc
@@ -13835,9 +13835,9 @@ proc	/datum/status_effect/caretaker_refuge	prevent_cuff	code/modules/antagonists
 type	/datum/status_effect/moon_grasp_hide	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:346	inert	datum_status_effect_moon_grasp_hide	0	0
 proc	/datum/status_effect/moon_grasp_hide	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:352		no	-	proc
 proc	/datum/status_effect/moon_grasp_hide	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:356		no	-	proc
-type	/datum/status_effect/heretic_lastresort	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:366	inert	datum_status_effect_heretic_lastresort	0	0
-proc	/datum/status_effect/heretic_lastresort	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:377		no	-	proc
-proc	/datum/status_effect/heretic_lastresort	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:382		no	-	proc
+type	/datum/status_effect/heretic_lastresort	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:366	live	datum_status_effect_heretic_lastresort	1	0
+proc	/datum/status_effect/heretic_lastresort	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:377		yes	full	proc
+proc	/datum/status_effect/heretic_lastresort	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:382		yes	full	proc
 type	/datum/status_effect/forced_combat	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:3	inert	datum_status_effect_forced_combat	0	0
 proc	/datum/status_effect/forced_combat	on_creation	code/modules/antagonists/heretic/status_effects/debuffs.dm:11	new_owner,duration,num_attacks	no	-	proc
 proc	/datum/status_effect/forced_combat	tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:16	seconds_between_ticks	no	-	proc
@@ -13848,9 +13848,9 @@ type	/datum/status_effect/cloudstruck	/datum/status_effect	code/modules/antagoni
 proc	/datum/status_effect/cloudstruck	on_creation	code/modules/antagonists/heretic/status_effects/debuffs.dm:61	new_owner,duration	no	-	proc
 proc	/datum/status_effect/cloudstruck	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:67		no	-	proc
 proc	/datum/status_effect/cloudstruck	on_remove	code/modules/antagonists/heretic/status_effects/debuffs.dm:72		no	-	proc
-type	/datum/status_effect/corrosion_curse	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:77	inert	datum_status_effect_corrosion_curse	0	0
-proc	/datum/status_effect/corrosion_curse	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:82		no	-	proc
-proc	/datum/status_effect/corrosion_curse	tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:86	seconds_between_ticks	no	-	proc
+type	/datum/status_effect/corrosion_curse	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:77	live	datum_status_effect_corrosion_curse	1	0
+proc	/datum/status_effect/corrosion_curse	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:82		yes	full	proc
+proc	/datum/status_effect/corrosion_curse	tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:86	seconds_between_ticks	yes	full	proc
 type	/datum/status_effect/star_mark	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:123	inert	datum_status_effect_star_mark	0	0
 proc	/datum/status_effect/star_mark	on_creation	code/modules/antagonists/heretic/status_effects/debuffs.dm:142	new_owner,new_spell_caster	no	-	proc
 proc	/datum/status_effect/star_mark	Destroy	code/modules/antagonists/heretic/status_effects/debuffs.dm:148		no	-	proc
@@ -13867,21 +13867,21 @@ proc	/datum/status_effect/moon_converted	update_owner_overlay	code/modules/antag
 proc	/datum/status_effect/moon_converted	on_remove	code/modules/antagonists/heretic/status_effects/debuffs.dm:241		no	-	proc
 type	/datum/status_effect/moon_slept	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:254	inert	datum_status_effect_moon_slept	0	0
 proc	/datum/status_effect/moon_slept	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:260		no	-	proc
-type	/datum/status_effect/eldritch_painting	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:275	inert	datum_status_effect_eldritch_painting	0	0
-proc	/datum/status_effect/eldritch_painting	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:281		no	-	proc
-proc	/datum/status_effect/eldritch_painting	tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:290	seconds_between_ticks	no	-	proc
-proc	/datum/status_effect/eldritch_painting	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:300	seconds_between_ticks	no	-	proc root
-type	/datum/status_effect/eldritch_painting/weeping	/datum/status_effect/eldritch_painting	code/modules/antagonists/heretic/status_effects/debuffs.dm:310	inert	datum_status_effect_eldritch_painting_weeping	0	0
-proc	/datum/status_effect/eldritch_painting/weeping	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:314	seconds_between_ticks	no	-	proc
-type	/datum/status_effect/eldritch_painting/desire	/datum/status_effect/eldritch_painting	code/modules/antagonists/heretic/status_effects/debuffs.dm:328	inert	datum_status_effect_eldritch_painting_desire	0	0
-proc	/datum/status_effect/eldritch_painting/desire	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:333		no	-	proc
-proc	/datum/status_effect/eldritch_painting/desire	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:346	seconds_between_ticks	no	-	proc
-proc	/datum/status_effect/eldritch_painting/desire	on_remove	code/modules/antagonists/heretic/status_effects/debuffs.dm:353		no	-	proc
-type	/datum/status_effect/eldritch_painting/desire/permanent	/datum/status_effect/eldritch_painting/desire	code/modules/antagonists/heretic/status_effects/debuffs.dm:364	inert	datum_status_effect_eldritch_painting_desire_permanent	0	0
-type	/datum/status_effect/eldritch_painting/beauty	/datum/status_effect/eldritch_painting	code/modules/antagonists/heretic/status_effects/debuffs.dm:368	inert	datum_status_effect_eldritch_painting_beauty	0	0
-proc	/datum/status_effect/eldritch_painting/beauty	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:374	seconds_between_ticks	no	-	proc
-type	/datum/status_effect/eldritch_painting/rusting	/datum/status_effect/eldritch_painting	code/modules/antagonists/heretic/status_effects/debuffs.dm:397	inert	datum_status_effect_eldritch_painting_rusting	0	0
-proc	/datum/status_effect/eldritch_painting/rusting	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:401	seconds_between_ticks	no	-	proc
+type	/datum/status_effect/eldritch_painting	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:275	live	datum_status_effect_eldritch_painting	1	0
+proc	/datum/status_effect/eldritch_painting	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:281		yes	full	proc
+proc	/datum/status_effect/eldritch_painting	tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:290	seconds_between_ticks	yes	full	proc
+proc	/datum/status_effect/eldritch_painting	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:300	seconds_between_ticks	yes	full	proc root
+type	/datum/status_effect/eldritch_painting/weeping	/datum/status_effect/eldritch_painting	code/modules/antagonists/heretic/status_effects/debuffs.dm:310	live	datum_status_effect_eldritch_painting_weeping	1	0
+proc	/datum/status_effect/eldritch_painting/weeping	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:314	seconds_between_ticks	yes	full	proc
+type	/datum/status_effect/eldritch_painting/desire	/datum/status_effect/eldritch_painting	code/modules/antagonists/heretic/status_effects/debuffs.dm:328	live	datum_status_effect_eldritch_painting_desire	1	0
+proc	/datum/status_effect/eldritch_painting/desire	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:333		yes	full	proc
+proc	/datum/status_effect/eldritch_painting/desire	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:346	seconds_between_ticks	yes	full	proc
+proc	/datum/status_effect/eldritch_painting/desire	on_remove	code/modules/antagonists/heretic/status_effects/debuffs.dm:353		yes	full	proc
+type	/datum/status_effect/eldritch_painting/desire/permanent	/datum/status_effect/eldritch_painting/desire	code/modules/antagonists/heretic/status_effects/debuffs.dm:364	live	datum_status_effect_eldritch_painting_desire_permanent	0	0
+type	/datum/status_effect/eldritch_painting/beauty	/datum/status_effect/eldritch_painting	code/modules/antagonists/heretic/status_effects/debuffs.dm:368	live	datum_status_effect_eldritch_painting_beauty	1	0
+proc	/datum/status_effect/eldritch_painting/beauty	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:374	seconds_between_ticks	yes	full	proc
+type	/datum/status_effect/eldritch_painting/rusting	/datum/status_effect/eldritch_painting	code/modules/antagonists/heretic/status_effects/debuffs.dm:397	live	datum_status_effect_eldritch_painting_rusting	1	0
+proc	/datum/status_effect/eldritch_painting/rusting	on_tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:401	seconds_between_ticks	yes	full	proc
 type	/datum/status_effect/moon_parade	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:421	inert	datum_status_effect_moon_parade	0	0
 proc	/datum/status_effect/moon_parade	on_creation	code/modules/antagonists/heretic/status_effects/debuffs.dm:435	new_owner,leashed_by	no	-	proc
 proc	/datum/status_effect/moon_parade	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:439		no	-	proc
@@ -36103,25 +36103,25 @@ proc	/datum/heretic_knowledge	get_extra_requirements	code/modules/antagonists/he
 proc	/datum/heretic_knowledge	on_finished_recipe	code/modules/antagonists/heretic/heretic_knowledge.dm:174	user,selected_atoms,loc	yes	full	proc root
 proc	/datum/heretic_knowledge	cleanup_atoms	code/modules/antagonists/heretic/heretic_knowledge.dm:198	selected_atoms	yes	full	proc root
 proc	/datum/heretic_knowledge	summon_ritual_mob	code/modules/antagonists/heretic/heretic_knowledge.dm:617	user,loc,mob_to_summon	yes	full	proc root
-type	/datum/heretic_knowledge/curse	/datum/heretic_knowledge	code/modules/antagonists/heretic/heretic_curses.dm:6	inert	datum_heretic_knowledge_curse	0	0
-proc	/datum/heretic_knowledge/curse	recipe_snowflake_check	code/modules/antagonists/heretic/heretic_curses.dm:18	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/curse	on_finished_recipe	code/modules/antagonists/heretic/heretic_curses.dm:35	user,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/curse	curse	code/modules/antagonists/heretic/heretic_curses.dm:101	chosen_mob,cursing_book	no	-	proc root
-proc	/datum/heretic_knowledge/curse	uncurse	code/modules/antagonists/heretic/heretic_curses.dm:115	chosen_mob	no	-	proc root
-proc	/datum/heretic_knowledge/curse	ask_for_input	code/modules/antagonists/heretic/heretic_curses.dm:131	user	no	-	proc root
-type	/datum/heretic_knowledge/curse/paralysis	/datum/heretic_knowledge/curse	code/modules/antagonists/heretic/heretic_curses.dm:137	inert	datum_heretic_knowledge_curse_paralysis	0	0
-proc	/datum/heretic_knowledge/curse/paralysis	curse	code/modules/antagonists/heretic/heretic_curses.dm:152	chosen_mob	no	-	proc
-proc	/datum/heretic_knowledge/curse/paralysis	uncurse	code/modules/antagonists/heretic/heretic_curses.dm:161	chosen_mob	no	-	proc
-type	/datum/heretic_knowledge/curse/corrosion	/datum/heretic_knowledge/curse	code/modules/antagonists/heretic/heretic_curses.dm:173	inert	datum_heretic_knowledge_curse_corrosion	0	0
-proc	/datum/heretic_knowledge/curse/corrosion	curse	code/modules/antagonists/heretic/heretic_curses.dm:187	chosen_mob	no	-	proc
-proc	/datum/heretic_knowledge/curse/corrosion	uncurse	code/modules/antagonists/heretic/heretic_curses.dm:192	chosen_mob	no	-	proc
-type	/datum/heretic_knowledge/curse/transmutation	/datum/heretic_knowledge/curse	code/modules/antagonists/heretic/heretic_curses.dm:203	inert	datum_heretic_knowledge_curse_transmutation	0	0
-proc	/datum/heretic_knowledge/curse/transmutation	ask_for_input	code/modules/antagonists/heretic/heretic_curses.dm:210	user	no	-	proc
-proc	/datum/heretic_knowledge/curse/transmutation	curse	code/modules/antagonists/heretic/heretic_curses.dm:222	chosen_mob,cursing_book	no	-	proc
-proc	/datum/heretic_knowledge/curse/transmutation	uncurse	code/modules/antagonists/heretic/heretic_curses.dm:231	chosen_mob	no	-	proc
-type	/datum/heretic_knowledge/curse/indulgence	/datum/heretic_knowledge/curse	code/modules/antagonists/heretic/heretic_curses.dm:271	inert	datum_heretic_knowledge_curse_indulgence	0	0
-proc	/datum/heretic_knowledge/curse/indulgence	curse	code/modules/antagonists/heretic/heretic_curses.dm:276	chosen_mob	no	-	proc
-proc	/datum/heretic_knowledge/curse/indulgence	uncurse	code/modules/antagonists/heretic/heretic_curses.dm:281	chosen_mob	no	-	proc
+type	/datum/heretic_knowledge/curse	/datum/heretic_knowledge	code/modules/antagonists/heretic/heretic_curses.dm:6	live	datum_heretic_knowledge_curse	1	0
+proc	/datum/heretic_knowledge/curse	recipe_snowflake_check	code/modules/antagonists/heretic/heretic_curses.dm:18	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/curse	on_finished_recipe	code/modules/antagonists/heretic/heretic_curses.dm:35	user,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/curse	curse	code/modules/antagonists/heretic/heretic_curses.dm:101	chosen_mob,cursing_book	yes	full	proc root
+proc	/datum/heretic_knowledge/curse	uncurse	code/modules/antagonists/heretic/heretic_curses.dm:115	chosen_mob	yes	full	proc root
+proc	/datum/heretic_knowledge/curse	ask_for_input	code/modules/antagonists/heretic/heretic_curses.dm:131	user	yes	full	proc root
+type	/datum/heretic_knowledge/curse/paralysis	/datum/heretic_knowledge/curse	code/modules/antagonists/heretic/heretic_curses.dm:137	live	datum_heretic_knowledge_curse_paralysis	1	0
+proc	/datum/heretic_knowledge/curse/paralysis	curse	code/modules/antagonists/heretic/heretic_curses.dm:152	chosen_mob	yes	full	proc
+proc	/datum/heretic_knowledge/curse/paralysis	uncurse	code/modules/antagonists/heretic/heretic_curses.dm:161	chosen_mob	yes	full	proc
+type	/datum/heretic_knowledge/curse/corrosion	/datum/heretic_knowledge/curse	code/modules/antagonists/heretic/heretic_curses.dm:173	live	datum_heretic_knowledge_curse_corrosion	1	0
+proc	/datum/heretic_knowledge/curse/corrosion	curse	code/modules/antagonists/heretic/heretic_curses.dm:187	chosen_mob	yes	full	proc
+proc	/datum/heretic_knowledge/curse/corrosion	uncurse	code/modules/antagonists/heretic/heretic_curses.dm:192	chosen_mob	yes	full	proc
+type	/datum/heretic_knowledge/curse/transmutation	/datum/heretic_knowledge/curse	code/modules/antagonists/heretic/heretic_curses.dm:203	live	datum_heretic_knowledge_curse_transmutation	1	0
+proc	/datum/heretic_knowledge/curse/transmutation	ask_for_input	code/modules/antagonists/heretic/heretic_curses.dm:210	user	yes	full	proc
+proc	/datum/heretic_knowledge/curse/transmutation	curse	code/modules/antagonists/heretic/heretic_curses.dm:222	chosen_mob,cursing_book	yes	full	proc
+proc	/datum/heretic_knowledge/curse/transmutation	uncurse	code/modules/antagonists/heretic/heretic_curses.dm:231	chosen_mob	yes	full	proc
+type	/datum/heretic_knowledge/curse/indulgence	/datum/heretic_knowledge/curse	code/modules/antagonists/heretic/heretic_curses.dm:271	live	datum_heretic_knowledge_curse_indulgence	1	0
+proc	/datum/heretic_knowledge/curse/indulgence	curse	code/modules/antagonists/heretic/heretic_curses.dm:276	chosen_mob	yes	full	proc
+proc	/datum/heretic_knowledge/curse/indulgence	uncurse	code/modules/antagonists/heretic/heretic_curses.dm:281	chosen_mob	yes	full	proc
 type	/datum/heretic_knowledge/spell	/datum/heretic_knowledge	code/modules/antagonists/heretic/heretic_knowledge.dm:212	live	datum_heretic_knowledge_spell	1	0
 proc	/datum/heretic_knowledge/spell	New	code/modules/antagonists/heretic/heretic_knowledge.dm:234		yes	full	proc
 proc	/datum/heretic_knowledge/spell	Destroy	code/modules/antagonists/heretic/heretic_knowledge.dm:240		yes	full	proc
@@ -36445,16 +36445,16 @@ proc	/datum/heretic_knowledge/mansus_gate	cleanup_atoms	code/modules/antagonists
 proc	/datum/heretic_knowledge/mansus_gate	setup_link	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:254	locker	no	-	proc root
 proc	/datum/heretic_knowledge/mansus_gate	closet_teleport_logic	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:278	locker,sending_through	no	-	proc root
 proc	/datum/heretic_knowledge/mansus_gate	consents_to_entry	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:296	entering	no	-	proc root
-type	/datum/heretic_knowledge/codex_morbus	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:11	inert	datum_heretic_knowledge_codex_morbus	0	0
-proc	/datum/heretic_knowledge/codex_morbus	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:30	user,selected_atoms,loc	no	-	proc
+type	/datum/heretic_knowledge/codex_morbus	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:11	live	datum_heretic_knowledge_codex_morbus	1	0
+proc	/datum/heretic_knowledge/codex_morbus	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:30	user,selected_atoms,loc	yes	full	proc
 type	/datum/heretic_knowledge/greaves_of_the_prophet	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:41	live	datum_heretic_knowledge_greaves_of_the_prophet	0	0
 type	/datum/heretic_knowledge/rune_carver	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:78	live	datum_heretic_knowledge_rune_carver	0	0
 type	/datum/heretic_knowledge/ether	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:97	live	datum_heretic_knowledge_ether	0	0
-type	/datum/heretic_knowledge/painting	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:116	inert	datum_heretic_knowledge_painting	0	0
-proc	/datum/heretic_knowledge/painting	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:139	user,atoms,selected_atoms,loc	no	-	proc
-type	/datum/heretic_knowledge/hypnosis_ritual	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:184	inert	datum_heretic_knowledge_hypnosis_ritual	0	0
-proc	/datum/heretic_knowledge/hypnosis_ritual	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:203	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/hypnosis_ritual	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:221	user,selected_atoms,loc	no	-	proc
+type	/datum/heretic_knowledge/painting	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:116	live	datum_heretic_knowledge_painting	1	0
+proc	/datum/heretic_knowledge/painting	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:139	user,atoms,selected_atoms,loc	yes	full	proc
+type	/datum/heretic_knowledge/hypnosis_ritual	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:184	live	datum_heretic_knowledge_hypnosis_ritual	1	0
+proc	/datum/heretic_knowledge/hypnosis_ritual	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:203	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/hypnosis_ritual	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:221	user,selected_atoms,loc	yes	full	proc
 type	/datum/reality_smash_tracker	/datum	code/modules/antagonists/heretic/influences.dm:18	live	datum_reality_smash_tracker	1	0
 proc	/datum/reality_smash_tracker	Destroy	code/modules/antagonists/heretic/influences.dm:24	force	yes	full	proc
 proc	/datum/reality_smash_tracker	generate_new_influences	code/modules/antagonists/heretic/influences.dm:37		yes	full	proc root
@@ -80047,11 +80047,11 @@ proc	/obj/item/codex_cicatrix	close_book	code/modules/antagonists/heretic/items/
 proc	/obj/item/codex_cicatrix	interact_with_atom	code/modules/antagonists/heretic/items/forbidden_book.dm:59	interacting_with,user,modifiers	yes	full	proc
 proc	/obj/item/codex_cicatrix	open_animation	code/modules/antagonists/heretic/items/forbidden_book.dm:71		yes	full	proc root
 proc	/obj/item/codex_cicatrix	close_animation	code/modules/antagonists/heretic/items/forbidden_book.dm:77		yes	full	proc root
-type	/obj/item/codex_cicatrix/morbus	/obj/item/codex_cicatrix	code/modules/antagonists/heretic/items/forbidden_book.dm:84	inert	obj_item_codex_cicatrix_morbus	0	0
-proc	/obj/item/codex_cicatrix/morbus	examine	code/modules/antagonists/heretic/items/forbidden_book.dm:93	user	no	-	proc
-proc	/obj/item/codex_cicatrix/morbus	examine_more	code/modules/antagonists/heretic/items/forbidden_book.dm:106	user	no	-	proc
-proc	/obj/item/codex_cicatrix/morbus	interact_with_atom_secondary	code/modules/antagonists/heretic/items/forbidden_book.dm:109	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/codex_cicatrix/morbus	atom_destruction	code/modules/antagonists/heretic/items/forbidden_book.dm:144	damage_flag	no	-	proc
+type	/obj/item/codex_cicatrix/morbus	/obj/item/codex_cicatrix	code/modules/antagonists/heretic/items/forbidden_book.dm:84	live	obj_item_codex_cicatrix_morbus	1	0
+proc	/obj/item/codex_cicatrix/morbus	examine	code/modules/antagonists/heretic/items/forbidden_book.dm:93	user	yes	full	proc
+proc	/obj/item/codex_cicatrix/morbus	examine_more	code/modules/antagonists/heretic/items/forbidden_book.dm:106	user	yes	full	proc
+proc	/obj/item/codex_cicatrix/morbus	interact_with_atom_secondary	code/modules/antagonists/heretic/items/forbidden_book.dm:109	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/codex_cicatrix/morbus	atom_destruction	code/modules/antagonists/heretic/items/forbidden_book.dm:144	damage_flag	yes	full	proc
 type	/obj/item/ammo_box	/obj/item	code/modules/projectiles/boxes_magazines/_box_magazine.dm:3	live	obj_item_ammo_box	1	1
 proc	/obj/item/ammo_box	Initialize	code/modules/projectiles/boxes_magazines/_box_magazine.dm:46	mapload	yes	full	proc
 proc	/obj/item/ammo_box	Destroy	code/modules/projectiles/boxes_magazines/_box_magazine.dm:60	force	yes	full	proc
@@ -101938,23 +101938,23 @@ proc	/obj/structure/sign/painting	add_art_element	code/modules/art/paintings.dm:
 proc	/obj/structure/sign/painting	remove_art_element	code/modules/art/paintings.dm:731	patronage	yes	full	proc root
 proc	/obj/structure/sign/painting	get_art_value	code/modules/art/paintings.dm:736	patronage	yes	full	proc root
 proc	/obj/structure/sign/painting	save_persistent	code/modules/art/paintings.dm:746		yes	full	proc root
-type	/obj/structure/sign/painting/eldritch	/obj/structure/sign/painting	code/modules/antagonists/heretic/items/eldritch_painting.dm:13	inert	obj_structure_sign_painting_eldritch	0	0
-proc	/obj/structure/sign/painting/eldritch	Initialize	code/modules/antagonists/heretic/items/eldritch_painting.dm:31	mapload	no	-	proc
-proc	/obj/structure/sign/painting/eldritch	apply_status_effect	code/modules/antagonists/heretic/items/eldritch_painting.dm:37	source,viewer	no	-	proc root
-proc	/obj/structure/sign/painting/eldritch	wirecutter_act	code/modules/antagonists/heretic/items/eldritch_painting.dm:56	user,I	no	-	proc
-proc	/obj/structure/sign/painting/eldritch	examine	code/modules/antagonists/heretic/items/eldritch_painting.dm:64	user	no	-	proc
-proc	/obj/structure/sign/painting/eldritch	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:75	examiner	no	-	proc root
-type	/obj/structure/sign/painting/eldritch/weeping	/obj/structure/sign/painting/eldritch	code/modules/antagonists/heretic/items/eldritch_painting.dm:89	inert	obj_structure_sign_painting_eldritch_weeping	0	0
-proc	/obj/structure/sign/painting/eldritch/weeping	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:95	examiner	no	-	proc
-type	/obj/structure/sign/painting/eldritch/desire	/obj/structure/sign/painting/eldritch	code/modules/antagonists/heretic/items/eldritch_painting.dm:114	inert	obj_structure_sign_painting_eldritch_desire	0	0
-proc	/obj/structure/sign/painting/eldritch/desire	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:121	examiner	no	-	proc
-type	/obj/structure/sign/painting/eldritch/vines	/obj/structure/sign/painting/eldritch	code/modules/antagonists/heretic/items/eldritch_painting.dm:162	inert	obj_structure_sign_painting_eldritch_vines	0	0
-proc	/obj/structure/sign/painting/eldritch/vines	Initialize	code/modules/antagonists/heretic/items/eldritch_painting.dm:180	mapload	no	-	proc
-proc	/obj/structure/sign/painting/eldritch/vines	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:184	examiner	no	-	proc
-type	/obj/structure/sign/painting/eldritch/beauty	/obj/structure/sign/painting/eldritch	code/modules/antagonists/heretic/items/eldritch_painting.dm:207	inert	obj_structure_sign_painting_eldritch_beauty	0	0
-proc	/obj/structure/sign/painting/eldritch/beauty	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:216	examiner	no	-	proc
-type	/obj/structure/sign/painting/eldritch/rust	/obj/structure/sign/painting/eldritch	code/modules/antagonists/heretic/items/eldritch_painting.dm:237	inert	obj_structure_sign_painting_eldritch_rust	0	0
-proc	/obj/structure/sign/painting/eldritch/rust	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:244	examiner	no	-	proc
+type	/obj/structure/sign/painting/eldritch	/obj/structure/sign/painting	code/modules/antagonists/heretic/items/eldritch_painting.dm:13	live	obj_structure_sign_painting_eldritch	1	0
+proc	/obj/structure/sign/painting/eldritch	Initialize	code/modules/antagonists/heretic/items/eldritch_painting.dm:31	mapload	yes	full	proc
+proc	/obj/structure/sign/painting/eldritch	apply_status_effect	code/modules/antagonists/heretic/items/eldritch_painting.dm:37	source,viewer	yes	full	proc root
+proc	/obj/structure/sign/painting/eldritch	wirecutter_act	code/modules/antagonists/heretic/items/eldritch_painting.dm:56	user,I	yes	full	proc
+proc	/obj/structure/sign/painting/eldritch	examine	code/modules/antagonists/heretic/items/eldritch_painting.dm:64	user	yes	full	proc
+proc	/obj/structure/sign/painting/eldritch	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:75	examiner	yes	full	proc root
+type	/obj/structure/sign/painting/eldritch/weeping	/obj/structure/sign/painting/eldritch	code/modules/antagonists/heretic/items/eldritch_painting.dm:89	live	obj_structure_sign_painting_eldritch_weeping	1	0
+proc	/obj/structure/sign/painting/eldritch/weeping	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:95	examiner	yes	full	proc
+type	/obj/structure/sign/painting/eldritch/desire	/obj/structure/sign/painting/eldritch	code/modules/antagonists/heretic/items/eldritch_painting.dm:114	live	obj_structure_sign_painting_eldritch_desire	1	0
+proc	/obj/structure/sign/painting/eldritch/desire	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:121	examiner	yes	full	proc
+type	/obj/structure/sign/painting/eldritch/vines	/obj/structure/sign/painting/eldritch	code/modules/antagonists/heretic/items/eldritch_painting.dm:162	live	obj_structure_sign_painting_eldritch_vines	1	0
+proc	/obj/structure/sign/painting/eldritch/vines	Initialize	code/modules/antagonists/heretic/items/eldritch_painting.dm:180	mapload	yes	full	proc
+proc	/obj/structure/sign/painting/eldritch/vines	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:184	examiner	yes	full	proc
+type	/obj/structure/sign/painting/eldritch/beauty	/obj/structure/sign/painting/eldritch	code/modules/antagonists/heretic/items/eldritch_painting.dm:207	live	obj_structure_sign_painting_eldritch_beauty	1	0
+proc	/obj/structure/sign/painting/eldritch/beauty	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:216	examiner	yes	full	proc
+type	/obj/structure/sign/painting/eldritch/rust	/obj/structure/sign/painting/eldritch	code/modules/antagonists/heretic/items/eldritch_painting.dm:237	live	obj_structure_sign_painting_eldritch_rust	1	0
+proc	/obj/structure/sign/painting/eldritch/rust	examine_effects	code/modules/antagonists/heretic/items/eldritch_painting.dm:244	examiner	yes	full	proc
 type	/obj/structure/sign/painting/large	/obj/structure/sign/painting	code/modules/art/paintings.dm:808	live	obj_structure_sign_painting_large	1	1
 proc	/obj/structure/sign/painting/large	Initialize	code/modules/art/paintings.dm:816	mapload	yes	full	proc
 proc	/obj/structure/sign/painting/large	finalize_size	code/modules/art/paintings.dm:829		yes	full	proc root

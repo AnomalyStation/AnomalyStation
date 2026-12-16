@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 156 rows over 88 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 154 rows over 87 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -128,8 +128,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_cult_shift), "attack_self"), // /obj/item/cult_shift (tg: code/modules/antagonists/cult/cult_items.dm:767)
         (typeof(obj_item_blood_beam), "interact_with_atom"), // /obj/item/blood_beam (tg: code/modules/antagonists/cult/cult_items.dm:983)
         (typeof(obj_item_blood_beam), "ranged_interact_with_atom"), // /obj/item/blood_beam (tg: code/modules/antagonists/cult/cult_items.dm:986)
-        (typeof(obj_item_codex_cicatrix_morbus), "atom_destruction"), // /obj/item/codex_cicatrix/morbus (tg: code/modules/antagonists/heretic/items/forbidden_book.dm:144)
-        (typeof(obj_item_codex_cicatrix_morbus), "interact_with_atom_secondary"), // /obj/item/codex_cicatrix/morbus (tg: code/modules/antagonists/heretic/items/forbidden_book.dm:109)
         (typeof(obj_item_heretic_labyrinth_handbook), "interact_with_atom"), // /obj/item/heretic_labyrinth_handbook (tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:55)
         (typeof(obj_item_heretic_labyrinth_handbook), "ranged_interact_with_atom"), // /obj/item/heretic_labyrinth_handbook (tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:60)
         (typeof(obj_item_void_prison), "attack_self"), // /obj/item/void_prison (tg: code/modules/antagonists/heretic/items/voidballd.dm:13)

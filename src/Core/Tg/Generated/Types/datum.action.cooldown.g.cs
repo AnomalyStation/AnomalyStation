@@ -5976,9 +5976,9 @@ public partial class datum_action_cooldown_spell_aoe_void_pull : datum_action_co
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/wave_of_desperation.dm:2
-[DmPath("/datum/action/cooldown/spell/aoe/wave_of_desperation"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_wave_of_desperation : datum_action_cooldown_spell_aoe
+// tg: code/modules/antagonists/heretic/magic/wave_of_desperation.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/wave_of_desperation")]
+public partial class datum_action_cooldown_spell_aoe_wave_of_desperation
 {
     // tg: code/modules/antagonists/heretic/magic/wave_of_desperation.dm:2
     public datum_action_cooldown_spell_aoe_wave_of_desperation()

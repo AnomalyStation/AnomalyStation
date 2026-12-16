@@ -40,9 +40,9 @@ public partial class datum_heretic_knowledge
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_curses.dm:6
-[DmPath("/datum/heretic_knowledge/curse"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_curse : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/heretic_curses.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/curse")]
+public partial class datum_heretic_knowledge_curse
 {
     public float? max_range = 64; // tg: code/modules/antagonists/heretic/heretic_curses.dm:8
     public float? duration = 600; // tg: code/modules/antagonists/heretic/heretic_curses.dm:10
@@ -57,9 +57,9 @@ public partial class datum_heretic_knowledge_curse : datum_heretic_knowledge
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_curses.dm:137
-[DmPath("/datum/heretic_knowledge/curse/paralysis"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_curse_paralysis : datum_heretic_knowledge_curse
+// tg: code/modules/antagonists/heretic/heretic_curses.dm:137 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/curse/paralysis")]
+public partial class datum_heretic_knowledge_curse_paralysis
 {
     // tg: code/modules/antagonists/heretic/heretic_curses.dm:137
     public datum_heretic_knowledge_curse_paralysis()
@@ -76,9 +76,9 @@ public partial class datum_heretic_knowledge_curse_paralysis : datum_heretic_kno
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_curses.dm:173
-[DmPath("/datum/heretic_knowledge/curse/corrosion"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_curse_corrosion : datum_heretic_knowledge_curse
+// tg: code/modules/antagonists/heretic/heretic_curses.dm:173 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/curse/corrosion")]
+public partial class datum_heretic_knowledge_curse_corrosion
 {
     // tg: code/modules/antagonists/heretic/heretic_curses.dm:173
     public datum_heretic_knowledge_curse_corrosion()
@@ -95,9 +95,9 @@ public partial class datum_heretic_knowledge_curse_corrosion : datum_heretic_kno
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_curses.dm:203
-[DmPath("/datum/heretic_knowledge/curse/transmutation"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_curse_transmutation : datum_heretic_knowledge_curse
+// tg: code/modules/antagonists/heretic/heretic_curses.dm:203 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/curse/transmutation")]
+public partial class datum_heretic_knowledge_curse_transmutation
 {
     public object chosen_species; // tg: code/modules/antagonists/heretic/heretic_curses.dm:208
 
@@ -111,9 +111,9 @@ public partial class datum_heretic_knowledge_curse_transmutation : datum_heretic
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_curses.dm:271
-[DmPath("/datum/heretic_knowledge/curse/indulgence"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_curse_indulgence : datum_heretic_knowledge_curse
+// tg: code/modules/antagonists/heretic/heretic_curses.dm:271 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/curse/indulgence")]
+public partial class datum_heretic_knowledge_curse_indulgence
 {
     // tg: code/modules/antagonists/heretic/heretic_curses.dm:271
     public datum_heretic_knowledge_curse_indulgence()
@@ -2477,9 +2477,9 @@ public partial class datum_heretic_knowledge_mansus_gate : datum_heretic_knowled
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:11
-[DmPath("/datum/heretic_knowledge/codex_morbus"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_codex_morbus : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/codex_morbus")]
+public partial class datum_heretic_knowledge_codex_morbus
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:11
     public datum_heretic_knowledge_codex_morbus()
@@ -2581,9 +2581,9 @@ public partial class datum_heretic_knowledge_ether : datum_heretic_knowledge
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:116
-[DmPath("/datum/heretic_knowledge/painting"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_painting : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:116 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/painting")]
+public partial class datum_heretic_knowledge_painting
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:116
     public datum_heretic_knowledge_painting()
@@ -2607,9 +2607,9 @@ public partial class datum_heretic_knowledge_painting : datum_heretic_knowledge
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:184
-[DmPath("/datum/heretic_knowledge/hypnosis_ritual"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_hypnosis_ritual : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:184 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/hypnosis_ritual")]
+public partial class datum_heretic_knowledge_hypnosis_ritual
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:184
     public datum_heretic_knowledge_hypnosis_ritual()

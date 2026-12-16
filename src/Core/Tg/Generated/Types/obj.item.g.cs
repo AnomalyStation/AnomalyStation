@@ -30988,9 +30988,9 @@ public partial class obj_item_codex_cicatrix
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/forbidden_book.dm:84
-[DmPath("/obj/item/codex_cicatrix/morbus"), DmGeneratedOnly, DmInert]
-public partial class obj_item_codex_cicatrix_morbus : obj_item_codex_cicatrix
+// tg: code/modules/antagonists/heretic/items/forbidden_book.dm:84 (the var block of a hand-written class)
+[DmPath("/obj/item/codex_cicatrix/morbus")]
+public partial class obj_item_codex_cicatrix_morbus
 {
     public DmList transmuted_victims; // tg: code/modules/antagonists/heretic/items/forbidden_book.dm:91
 

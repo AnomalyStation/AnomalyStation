@@ -3795,9 +3795,9 @@ public partial class datum_status_effect_darkness_adapted
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_curses.dm:240
-[DmPath("/datum/status_effect/race_swap"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_race_swap : datum_status_effect
+// tg: code/modules/antagonists/heretic/heretic_curses.dm:240 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/race_swap")]
+public partial class datum_status_effect_race_swap
 {
     public object old_species; // tg: code/modules/antagonists/heretic/heretic_curses.dm:246
 
@@ -4121,9 +4121,9 @@ public partial class datum_status_effect_moon_grasp_hide : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:366
-[DmPath("/datum/status_effect/heretic_lastresort"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_lastresort : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:366 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_lastresort")]
+public partial class datum_status_effect_heretic_lastresort
 {
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:366
     public datum_status_effect_heretic_lastresort()
@@ -4182,9 +4182,9 @@ public partial class datum_status_effect_cloudstruck : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:77
-[DmPath("/datum/status_effect/corrosion_curse"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_corrosion_curse : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:77 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/corrosion_curse")]
+public partial class datum_status_effect_corrosion_curse
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:77
     public datum_status_effect_corrosion_curse()
@@ -4263,9 +4263,9 @@ public partial class datum_status_effect_moon_slept : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:275
-[DmPath("/datum/status_effect/eldritch_painting"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_painting : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:275 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_painting")]
+public partial class datum_status_effect_eldritch_painting
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:275
     public datum_status_effect_eldritch_painting()
@@ -4278,9 +4278,9 @@ public partial class datum_status_effect_eldritch_painting : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:310
-[DmPath("/datum/status_effect/eldritch_painting/weeping"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_painting_weeping : datum_status_effect_eldritch_painting
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:310 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_painting/weeping")]
+public partial class datum_status_effect_eldritch_painting_weeping
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:310
     public datum_status_effect_eldritch_painting_weeping()
@@ -4291,9 +4291,9 @@ public partial class datum_status_effect_eldritch_painting_weeping : datum_statu
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:328
-[DmPath("/datum/status_effect/eldritch_painting/desire"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_painting_desire : datum_status_effect_eldritch_painting
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:328 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_painting/desire")]
+public partial class datum_status_effect_eldritch_painting_desire
 {
     public float hunger_rate = 15; // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:331
 
@@ -4306,7 +4306,7 @@ public partial class datum_status_effect_eldritch_painting_desire : datum_status
 }
 
 // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:364
-[DmPath("/datum/status_effect/eldritch_painting/desire/permanent"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/status_effect/eldritch_painting/desire/permanent"), DmGeneratedOnly]
 public partial class datum_status_effect_eldritch_painting_desire_permanent : datum_status_effect_eldritch_painting_desire
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:364
@@ -4316,9 +4316,9 @@ public partial class datum_status_effect_eldritch_painting_desire_permanent : da
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:368
-[DmPath("/datum/status_effect/eldritch_painting/beauty"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_painting_beauty : datum_status_effect_eldritch_painting
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:368 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_painting/beauty")]
+public partial class datum_status_effect_eldritch_painting_beauty
 {
     public float scratch_damage = 3; // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:372
 
@@ -4331,9 +4331,9 @@ public partial class datum_status_effect_eldritch_painting_beauty : datum_status
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:397
-[DmPath("/datum/status_effect/eldritch_painting/rusting"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_painting_rusting : datum_status_effect_eldritch_painting
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:397 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_painting/rusting")]
+public partial class datum_status_effect_eldritch_painting_rusting
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:397
     public datum_status_effect_eldritch_painting_rusting()
