@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 176 rows over 100 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 175 rows over 99 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -36,7 +36,6 @@ internal static partial class UndeclaredOverrides
         (typeof(mob_living_carbon_human), "wash"), // /mob/living/carbon/human (tg: code/modules/mob/living/carbon/human/human.dm:621)
         (typeof(obj_item_clothing_head_helmet_abductor), "dropped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:641)
         (typeof(obj_item_clothing_head_helmet_abductor), "equipped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:634)
-        (typeof(obj_item_clothing_head_helmet_skull_cosmic), "attack_self"), // /obj/item/clothing/head/helmet/skull/cosmic (tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:16)
         (typeof(obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust), "equipped"), // /obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1020)
         (typeof(obj_item_clothing_mask_madness_mask), "dropped"), // /obj/item/clothing/mask/madness_mask (tg: code/modules/antagonists/heretic/items/madness_mask.dm:43)
         (typeof(obj_item_clothing_mask_madness_mask), "equipped"), // /obj/item/clothing/mask/madness_mask (tg: code/modules/antagonists/heretic/items/madness_mask.dm:27)

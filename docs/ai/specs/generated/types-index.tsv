@@ -2629,7 +2629,7 @@ proc	/datum/controller/global_vars	InitGlobalnarsie_effect_last_modified	code/mo
 proc	/datum/controller/global_vars	InitGlobalnarsie_summon_count	code/modules/antagonists/cult/runes.dm:612		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalheretic_path_knowledges	code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalheretic_path_datums	code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:4		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalheretic_sacrifice_landmarks	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:4		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalheretic_sacrifice_landmarks	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalheretic_start_knowledge	code/modules/antagonists/heretic/knowledge/starting_lore.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalblacklisted_malf_machines	code/modules/antagonists/malf_ai/malf_ai_modules.dm:13		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmalf_modules	code/modules/antagonists/malf_ai/malf_ai_modules.dm:56		yes	full	proc root
@@ -13755,23 +13755,23 @@ proc	/datum/status_effect/void_prison	on_creation	code/modules/antagonists/heret
 proc	/datum/status_effect/void_prison	on_remove	code/modules/antagonists/heretic/items/voidballd.dm:72		no	-	proc
 proc	/datum/status_effect/void_prison	enter_prison	code/modules/antagonists/heretic/items/voidballd.dm:89	prisoner	no	-	proc root
 proc	/datum/status_effect/void_prison	clear_overlay	code/modules/antagonists/heretic/items/voidballd.dm:95		no	-	proc root
-type	/datum/status_effect/unholy_determination	/datum/status_effect	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:12	inert	datum_status_effect_unholy_determination	0	0
-proc	/datum/status_effect/unholy_determination	on_creation	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:19	new_owner,set_duration	no	-	proc
-proc	/datum/status_effect/unholy_determination	on_apply	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:24		no	-	proc
-proc	/datum/status_effect/unholy_determination	on_remove	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:30		no	-	proc
-proc	/datum/status_effect/unholy_determination	tick	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:33	seconds_between_ticks	no	-	proc
-proc	/datum/status_effect/unholy_determination	adjust_all_damages	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:63	amount,seconds_between_ticks	no	-	proc root
-proc	/datum/status_effect/unholy_determination	adjust_temperature	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:79	seconds_between_ticks	no	-	proc root
-proc	/datum/status_effect/unholy_determination	adjust_bleed_wounds	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:96	seconds_between_ticks	no	-	proc root
-type	/datum/status_effect/heretic_curse	/datum/status_effect	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:3	inert	datum_status_effect_heretic_curse	0	0
-proc	/datum/status_effect/heretic_curse	on_creation	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:11	new_owner,the_curser	no	-	proc
-proc	/datum/status_effect/heretic_curse	Destroy	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:15		no	-	proc
-proc	/datum/status_effect/heretic_curse	on_apply	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:19		no	-	proc
-proc	/datum/status_effect/heretic_curse	on_remove	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:32		no	-	proc
-proc	/datum/status_effect/heretic_curse	on_curser_destroyed	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:39		no	-	proc root
-proc	/datum/status_effect/heretic_curse	on_curser_attacked	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:44	source,attacker	no	-	proc root
-proc	/datum/status_effect/heretic_curse	on_owner_attacked	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:52	source,attacker	no	-	proc root
-proc	/datum/status_effect/heretic_curse	experience_the_consequences	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:60		no	-	proc root
+type	/datum/status_effect/unholy_determination	/datum/status_effect	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:12	live	datum_status_effect_unholy_determination	1	0
+proc	/datum/status_effect/unholy_determination	on_creation	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:19	new_owner,set_duration	yes	full	proc
+proc	/datum/status_effect/unholy_determination	on_apply	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:24		yes	full	proc
+proc	/datum/status_effect/unholy_determination	on_remove	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:30		yes	full	proc
+proc	/datum/status_effect/unholy_determination	tick	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:33	seconds_between_ticks	yes	full	proc
+proc	/datum/status_effect/unholy_determination	adjust_all_damages	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:63	amount,seconds_between_ticks	yes	full	proc root
+proc	/datum/status_effect/unholy_determination	adjust_temperature	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:79	seconds_between_ticks	yes	full	proc root
+proc	/datum/status_effect/unholy_determination	adjust_bleed_wounds	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:96	seconds_between_ticks	yes	full	proc root
+type	/datum/status_effect/heretic_curse	/datum/status_effect	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:3	live	datum_status_effect_heretic_curse	1	0
+proc	/datum/status_effect/heretic_curse	on_creation	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:11	new_owner,the_curser	yes	full	proc
+proc	/datum/status_effect/heretic_curse	Destroy	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:15		yes	full	proc
+proc	/datum/status_effect/heretic_curse	on_apply	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:19		yes	full	proc
+proc	/datum/status_effect/heretic_curse	on_remove	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:32		yes	full	proc
+proc	/datum/status_effect/heretic_curse	on_curser_destroyed	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:39		yes	full	proc root
+proc	/datum/status_effect/heretic_curse	on_curser_attacked	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:44	source,attacker	yes	full	proc root
+proc	/datum/status_effect/heretic_curse	on_owner_attacked	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:52	source,attacker	yes	full	proc root
+proc	/datum/status_effect/heretic_curse	experience_the_consequences	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:60		yes	full	proc root
 type	/datum/status_effect/fire_ring	/datum/status_effect	code/modules/antagonists/heretic/magic/ash_ascension.dm:35	inert	datum_status_effect_fire_ring	0	0
 proc	/datum/status_effect/fire_ring	on_creation	code/modules/antagonists/heretic/magic/ash_ascension.dm:42	new_owner,duration,radius	no	-	proc
 proc	/datum/status_effect/fire_ring	tick	code/modules/antagonists/heretic/magic/ash_ascension.dm:47	seconds_between_ticks	no	-	proc
@@ -23912,10 +23912,10 @@ type	/datum/element/content_barfer	/datum/element	code/datums/elements/content_b
 proc	/datum/element/content_barfer	Attach	code/datums/elements/content_barfer.dm:8	target	yes	full	proc
 proc	/datum/element/content_barfer	Detach	code/datums/elements/content_barfer.dm:16	target	yes	full	proc
 proc	/datum/element/content_barfer	barf_contents	code/datums/elements/content_barfer.dm:20	target	yes	full	proc root
-type	/datum/element/corrupted_organ	/datum/element	code/datums/elements/corrupted_organ.dm:5	inert	datum_element_corrupted_organ	0	0
-proc	/datum/element/corrupted_organ	Attach	code/datums/elements/corrupted_organ.dm:5	target,add_color	no	-	proc
-proc	/datum/element/corrupted_organ	Detach	code/datums/elements/corrupted_organ.dm:26	source	no	-	proc
-proc	/datum/element/corrupted_organ	on_removed	code/datums/elements/corrupted_organ.dm:31	organ,remover,loser	no	-	proc root
+type	/datum/element/corrupted_organ	/datum/element	code/datums/elements/corrupted_organ.dm:5	live	datum_element_corrupted_organ	1	0
+proc	/datum/element/corrupted_organ	Attach	code/datums/elements/corrupted_organ.dm:5	target,add_color	yes	full	proc
+proc	/datum/element/corrupted_organ	Detach	code/datums/elements/corrupted_organ.dm:26	source	yes	full	proc
+proc	/datum/element/corrupted_organ	on_removed	code/datums/elements/corrupted_organ.dm:31	organ,remover,loser	yes	full	proc root
 type	/datum/element/crackable	/datum/element	code/datums/elements/crackable.dm:3	live	datum_element_crackable	1	0
 proc	/datum/element/crackable	Attach	code/datums/elements/crackable.dm:9	target,crack_icon,crack_states,crack_integrity	yes	full	proc
 proc	/datum/element/crackable	IntegrityChanged	code/datums/elements/crackable.dm:23	source,old_value,new_value	yes	full	proc root
@@ -36380,30 +36380,30 @@ proc	/datum/heretic_knowledge/void_conduit	is_valid_turf	code/modules/antagonist
 proc	/datum/heretic_knowledge/void_conduit	is_valid_turf_callback	code/modules/antagonists/heretic/knowledge/void_lore.dm:248	affected_turf,source,sword	no	-	proc root
 proc	/datum/heretic_knowledge/void_conduit	on_blade_preattack	code/modules/antagonists/heretic/knowledge/void_lore.dm:257	source,target,sword	no	-	proc root
 proc	/datum/heretic_knowledge/void_conduit	create_conduit	code/modules/antagonists/heretic/knowledge/void_lore.dm:273	affected_turf,source,sword	no	-	proc root
-type	/datum/heretic_knowledge/reroll_targets	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/reroll_targets.dm:6	inert	datum_heretic_knowledge_reroll_targets	0	0
-proc	/datum/heretic_knowledge/reroll_targets	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/reroll_targets.dm:21	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/reroll_targets	on_finished_recipe	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/reroll_targets.dm:32	user,selected_atoms,loc	no	-	proc
-type	/datum/heretic_knowledge/hunt_and_sacrifice	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:12	inert	datum_heretic_knowledge_hunt_and_sacrifice	0	0
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	Destroy	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:44	force	no	-	proc
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	on_research	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:48	user,our_heretic	no	-	proc
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	generate_heretic_z_level	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:61		no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:68	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	on_finished_recipe	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:125	user,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	obtain_targets	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:145	user,silent,heretic_datum	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	sacrifice_process	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:218	user,selected_atoms,loc	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	grant_reward	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:272	user,sacrifice,loc	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	deposit_reward	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:304	user,loc,loop,rune	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	begin_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:344	sac_target	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	after_target_sleeps	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:399	sac_target,destination	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	curse_organs	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:434	sac_target	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	after_target_wakes	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:460	sac_target	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	after_helgrasp_ends	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:492	sac_target	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	return_target	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:509	sac_target	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	on_target_death	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:572	sac_target,gibbed	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	on_target_escape	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:583	sac_target,old_z,new_z	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	after_return_live_target	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:595	sac_target	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	after_return_dead_target	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:628	sac_target	no	-	proc root
-proc	/datum/heretic_knowledge/hunt_and_sacrifice	disembowel_target	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:641	sac_target	no	-	proc root
+type	/datum/heretic_knowledge/reroll_targets	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/reroll_targets.dm:6	live	datum_heretic_knowledge_reroll_targets	1	0
+proc	/datum/heretic_knowledge/reroll_targets	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/reroll_targets.dm:21	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/reroll_targets	on_finished_recipe	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/reroll_targets.dm:32	user,selected_atoms,loc	yes	full	proc
+type	/datum/heretic_knowledge/hunt_and_sacrifice	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:12	live	datum_heretic_knowledge_hunt_and_sacrifice	1	0
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	Destroy	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:44	force	yes	full	proc
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	on_research	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:48	user,our_heretic	yes	full	proc
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	generate_heretic_z_level	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:61		yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:68	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	on_finished_recipe	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:125	user,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	obtain_targets	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:145	user,silent,heretic_datum	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	sacrifice_process	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:218	user,selected_atoms,loc	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	grant_reward	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:272	user,sacrifice,loc	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	deposit_reward	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:304	user,loc,loop,rune	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	begin_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:344	sac_target	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	after_target_sleeps	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:399	sac_target,destination	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	curse_organs	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:434	sac_target	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	after_target_wakes	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:460	sac_target	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	after_helgrasp_ends	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:492	sac_target	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	return_target	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:509	sac_target	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	on_target_death	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:572	sac_target,gibbed	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	on_target_escape	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:583	sac_target,old_z,new_z	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	after_return_live_target	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:595	sac_target	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	after_return_dead_target	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:628	sac_target	yes	full	proc root
+proc	/datum/heretic_knowledge/hunt_and_sacrifice	disembowel_target	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:641	sac_target	yes	full	proc root
 type	/datum/heretic_knowledge/unfathomable_curio	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:47	live	datum_heretic_knowledge_unfathomable_curio	0	0
 type	/datum/heretic_knowledge/rust_sower	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:66	live	datum_heretic_knowledge_rust_sower	0	0
 type	/datum/heretic_knowledge/crimson_cleave	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:89	inert	datum_heretic_knowledge_crimson_cleave	0	0
@@ -73476,10 +73476,10 @@ type	/obj/item/organ/lungs/lavaland	/obj/item/organ/lungs	code/modules/surgery/o
 proc	/obj/item/organ/lungs/lavaland	Initialize	code/modules/surgery/organs/internal/lungs/_lungs.dm:1067	mapload	yes	full	proc
 type	/obj/item/organ/lungs/lavaland/goliath	/obj/item/organ/lungs/lavaland	code/game/machinery/dna_infuser/organ_sets/goliath_organs.dm:40	live	obj_item_organ_lungs_lavaland_goliath	1	0
 proc	/obj/item/organ/lungs/lavaland/goliath	Initialize	code/game/machinery/dna_infuser/organ_sets/goliath_organs.dm:49	mapload	yes	full	proc
-type	/obj/item/organ/lungs/corrupt	/obj/item/organ/lungs	code/modules/antagonists/heretic/items/corrupted_organs.dm:228	inert	obj_item_organ_lungs_corrupt	0	0
-proc	/obj/item/organ/lungs/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:243	mapload	no	-	proc
-proc	/obj/item/organ/lungs/corrupt	check_breath	code/modules/antagonists/heretic/items/corrupted_organs.dm:247	breath,breather	no	-	proc
-proc	/obj/item/organ/lungs/corrupt	hear_breath_noise	code/modules/antagonists/heretic/items/corrupted_organs.dm:260	hearer	no	-	proc
+type	/obj/item/organ/lungs/corrupt	/obj/item/organ/lungs	code/modules/antagonists/heretic/items/corrupted_organs.dm:228	live	obj_item_organ_lungs_corrupt	1	0
+proc	/obj/item/organ/lungs/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:243	mapload	yes	full	proc
+proc	/obj/item/organ/lungs/corrupt	check_breath	code/modules/antagonists/heretic/items/corrupted_organs.dm:247	breath,breather	yes	full	proc
+proc	/obj/item/organ/lungs/corrupt	hear_breath_noise	code/modules/antagonists/heretic/items/corrupted_organs.dm:260	hearer	yes	full	proc
 type	/obj/item/organ/lungs/plasmaman	/obj/item/organ/lungs	code/modules/surgery/organs/internal/lungs/_lungs.dm:950	live	obj_item_organ_lungs_plasmaman	0	0
 type	/obj/item/organ/lungs/plasmaman/plasmaman_smoker	/obj/item/organ/lungs/plasmaman	code/modules/surgery/organs/internal/lungs/_lungs.dm:962	live	obj_item_organ_lungs_plasmaman_plasmaman_smoker	0	0
 type	/obj/item/organ/lungs/slime	/obj/item/organ/lungs	code/modules/surgery/organs/internal/lungs/_lungs.dm:970	live	obj_item_organ_lungs_slime	1	0
@@ -73572,11 +73572,11 @@ proc	/obj/item/organ/tongue/stoat	on_life	code/game/machinery/dna_infuser/organ_
 proc	/obj/item/organ/tongue/stoat	on_mob_insert	code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:172	receiver,special,movement_flags	yes	full	proc
 proc	/obj/item/organ/tongue/stoat	on_mob_remove	code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:177	organ_owner,special,movement_flags	yes	full	proc
 proc	/obj/item/organ/tongue/stoat	get_perceived_food_quality	code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:182	consumer,consumed_food,extra_quality	yes	full	proc root
-type	/obj/item/organ/tongue/corrupt	/obj/item/organ/tongue	code/modules/antagonists/heretic/items/corrupted_organs.dm:58	inert	obj_item_organ_tongue_corrupt	0	0
-proc	/obj/item/organ/tongue/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:62	mapload	no	-	proc
-proc	/obj/item/organ/tongue/corrupt	on_mob_insert	code/modules/antagonists/heretic/items/corrupted_organs.dm:67	organ_owner,special,movement_flags	no	-	proc
-proc	/obj/item/organ/tongue/corrupt	on_mob_remove	code/modules/antagonists/heretic/items/corrupted_organs.dm:71	organ_owner,special,movement_flags	no	-	proc
-proc	/obj/item/organ/tongue/corrupt	on_spoken	code/modules/antagonists/heretic/items/corrupted_organs.dm:76	organ_owner,speech_args	no	-	proc root
+type	/obj/item/organ/tongue/corrupt	/obj/item/organ/tongue	code/modules/antagonists/heretic/items/corrupted_organs.dm:58	live	obj_item_organ_tongue_corrupt	1	0
+proc	/obj/item/organ/tongue/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:62	mapload	yes	full	proc
+proc	/obj/item/organ/tongue/corrupt	on_mob_insert	code/modules/antagonists/heretic/items/corrupted_organs.dm:67	organ_owner,special,movement_flags	yes	full	proc
+proc	/obj/item/organ/tongue/corrupt	on_mob_remove	code/modules/antagonists/heretic/items/corrupted_organs.dm:71	organ_owner,special,movement_flags	yes	full	proc
+proc	/obj/item/organ/tongue/corrupt	on_spoken	code/modules/antagonists/heretic/items/corrupted_organs.dm:76	organ_owner,speech_args	yes	full	proc root
 type	/obj/item/organ/tongue/dullahan	/obj/item/organ/tongue	code/modules/mob/living/carbon/human/species_types/dullahan.dm:193	live	obj_item_organ_tongue_dullahan	1	0
 proc	/obj/item/organ/tongue/dullahan	handle_speech	code/modules/mob/living/carbon/human/species_types/dullahan.dm:197	source,speech_args	yes	full	proc
 type	/obj/item/organ/tongue/lizard	/obj/item/organ/tongue	code/modules/surgery/organs/internal/tongue/_tongue.dm:190	live	obj_item_organ_tongue_lizard	1	0
@@ -73838,10 +73838,10 @@ proc	/obj/item/organ/heart/gland/ventcrawling	activate	code/modules/antagonists/
 type	/obj/item/organ/heart/gland/viral	/obj/item/organ/heart/gland	code/modules/antagonists/abductor/equipment/glands/viral.dm:2	inert	obj_item_organ_heart_gland_viral	0	0
 proc	/obj/item/organ/heart/gland/viral	activate	code/modules/antagonists/abductor/equipment/glands/viral.dm:10		no	-	proc
 proc	/obj/item/organ/heart/gland/viral	random_virus	code/modules/antagonists/abductor/equipment/glands/viral.dm:16	max_symptoms,max_level	no	-	proc root
-type	/obj/item/organ/heart/corrupt	/obj/item/organ/heart	code/modules/antagonists/heretic/items/corrupted_organs.dm:196	inert	obj_item_organ_heart_corrupt	0	0
-proc	/obj/item/organ/heart/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:205	mapload	no	-	proc
-proc	/obj/item/organ/heart/corrupt	on_life	code/modules/antagonists/heretic/items/corrupted_organs.dm:209	seconds_per_tick	no	-	proc
-proc	/obj/item/organ/heart/corrupt	hear_beat_noise	code/modules/antagonists/heretic/items/corrupted_organs.dm:216	hearer	no	-	proc
+type	/obj/item/organ/heart/corrupt	/obj/item/organ/heart	code/modules/antagonists/heretic/items/corrupted_organs.dm:196	live	obj_item_organ_heart_corrupt	1	0
+proc	/obj/item/organ/heart/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:205	mapload	yes	full	proc
+proc	/obj/item/organ/heart/corrupt	on_life	code/modules/antagonists/heretic/items/corrupted_organs.dm:209	seconds_per_tick	yes	full	proc
+proc	/obj/item/organ/heart/corrupt	hear_beat_noise	code/modules/antagonists/heretic/items/corrupted_organs.dm:216	hearer	yes	full	proc
 type	/obj/item/organ/heart/nightmare	/obj/item/organ/heart	code/modules/antagonists/nightmare/nightmare_organs.dm:77	live	obj_item_organ_heart_nightmare	1	0
 proc	/obj/item/organ/heart/nightmare	Destroy	code/modules/antagonists/nightmare/nightmare_organs.dm:95		yes	full	proc
 proc	/obj/item/organ/heart/nightmare	attack	code/modules/antagonists/nightmare/nightmare_organs.dm:99	M,user,target	yes	full	proc
@@ -73996,12 +73996,12 @@ type	/obj/item/organ/stomach/rat	/obj/item/organ/stomach	code/game/machinery/dna
 proc	/obj/item/organ/stomach/rat	Initialize	code/game/machinery/dna_infuser/organ_sets/rat_organs.dm:50	mapload	yes	full	proc
 type	/obj/item/organ/stomach/roach	/obj/item/organ/stomach	code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:156	live	obj_item_organ_stomach_roach	1	0
 proc	/obj/item/organ/stomach/roach	Initialize	code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:169	mapload	yes	full	proc
-type	/obj/item/organ/stomach/corrupt	/obj/item/organ/stomach	code/modules/antagonists/heretic/items/corrupted_organs.dm:131	inert	obj_item_organ_stomach_corrupt	0	0
-proc	/obj/item/organ/stomach/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:141	mapload	no	-	proc
-proc	/obj/item/organ/stomach/corrupt	on_mob_insert	code/modules/antagonists/heretic/items/corrupted_organs.dm:146	organ_owner,special,movement_flags	no	-	proc
-proc	/obj/item/organ/stomach/corrupt	on_mob_remove	code/modules/antagonists/heretic/items/corrupted_organs.dm:150	organ_owner,special,movement_flags	no	-	proc
-proc	/obj/item/organ/stomach/corrupt	on_drank	code/modules/antagonists/heretic/items/corrupted_organs.dm:155	source,reagents,source_reagents,methods	no	-	proc root
-proc	/obj/item/organ/stomach/corrupt	handle_hunger	code/modules/antagonists/heretic/items/corrupted_organs.dm:170	human,seconds_per_tick	no	-	proc
+type	/obj/item/organ/stomach/corrupt	/obj/item/organ/stomach	code/modules/antagonists/heretic/items/corrupted_organs.dm:131	live	obj_item_organ_stomach_corrupt	1	0
+proc	/obj/item/organ/stomach/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:141	mapload	yes	full	proc
+proc	/obj/item/organ/stomach/corrupt	on_mob_insert	code/modules/antagonists/heretic/items/corrupted_organs.dm:146	organ_owner,special,movement_flags	yes	full	proc
+proc	/obj/item/organ/stomach/corrupt	on_mob_remove	code/modules/antagonists/heretic/items/corrupted_organs.dm:150	organ_owner,special,movement_flags	yes	full	proc
+proc	/obj/item/organ/stomach/corrupt	on_drank	code/modules/antagonists/heretic/items/corrupted_organs.dm:155	source,reagents,source_reagents,methods	yes	full	proc root
+proc	/obj/item/organ/stomach/corrupt	handle_hunger	code/modules/antagonists/heretic/items/corrupted_organs.dm:170	human,seconds_per_tick	yes	full	proc
 type	/obj/item/organ/stomach/alien	/obj/item/organ/stomach	code/modules/mob/living/carbon/alien/organs.dm:193	live	obj_item_organ_stomach_alien	1	0
 proc	/obj/item/organ/stomach/alien	stomach_acid_power	code/modules/mob/living/carbon/alien/organs.dm:199	nomnom	yes	full	proc
 proc	/obj/item/organ/stomach/alien	consume_thing	code/modules/mob/living/carbon/alien/organs.dm:202	thing	yes	full	proc
@@ -74079,11 +74079,11 @@ type	/obj/item/organ/liver/roach	/obj/item/organ/liver	code/game/machinery/dna_i
 proc	/obj/item/organ/liver/roach	Initialize	code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:188	mapload	yes	full	proc
 proc	/obj/item/organ/liver/roach	on_mob_insert	code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:192	organ_owner,special,movement_flags	yes	full	proc
 proc	/obj/item/organ/liver/roach	on_mob_remove	code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:196	organ_owner,special,movement_flags	yes	full	proc
-type	/obj/item/organ/liver/corrupt	/obj/item/organ/liver	code/modules/antagonists/heretic/items/corrupted_organs.dm:85	inert	obj_item_organ_liver_corrupt	0	0
-proc	/obj/item/organ/liver/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:103	mapload	no	-	proc
-proc	/obj/item/organ/liver/corrupt	on_mob_insert	code/modules/antagonists/heretic/items/corrupted_organs.dm:107	organ_owner,special,movement_flags	no	-	proc
-proc	/obj/item/organ/liver/corrupt	on_mob_remove	code/modules/antagonists/heretic/items/corrupted_organs.dm:111	organ_owner,special,movement_flags	no	-	proc
-proc	/obj/item/organ/liver/corrupt	on_drank	code/modules/antagonists/heretic/items/corrupted_organs.dm:116	human,reagents,source_reagents,methods	no	-	proc root
+type	/obj/item/organ/liver/corrupt	/obj/item/organ/liver	code/modules/antagonists/heretic/items/corrupted_organs.dm:85	live	obj_item_organ_liver_corrupt	1	0
+proc	/obj/item/organ/liver/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:103	mapload	yes	full	proc
+proc	/obj/item/organ/liver/corrupt	on_mob_insert	code/modules/antagonists/heretic/items/corrupted_organs.dm:107	organ_owner,special,movement_flags	yes	full	proc
+proc	/obj/item/organ/liver/corrupt	on_mob_remove	code/modules/antagonists/heretic/items/corrupted_organs.dm:111	organ_owner,special,movement_flags	yes	full	proc
+proc	/obj/item/organ/liver/corrupt	on_drank	code/modules/antagonists/heretic/items/corrupted_organs.dm:116	human,reagents,source_reagents,methods	yes	full	proc root
 type	/obj/item/organ/liver/alien	/obj/item/organ/liver	code/modules/surgery/organs/internal/liver/_liver.dm:227	live	obj_item_organ_liver_alien	0	0
 type	/obj/item/organ/liver/ghost	/obj/item/organ/liver	code/modules/surgery/organs/internal/liver/_liver.dm:234	live	obj_item_organ_liver_ghost	0	0
 type	/obj/item/organ/liver/cybernetic	/obj/item/organ/liver	code/modules/surgery/organs/internal/liver/_liver.dm:241	live	obj_item_organ_liver_cybernetic	1	0
@@ -74159,11 +74159,11 @@ proc	/obj/item/organ/eyes/night_vision/maintenance_adapted	on_life	code/modules/
 type	/obj/item/organ/eyes/night_vision/mushroom	/obj/item/organ/eyes/night_vision	code/modules/surgery/organs/internal/eyes/eyes_species.dm:2	live	obj_item_organ_eyes_night_vision_mushroom	0	0
 type	/obj/item/organ/eyes/stoat	/obj/item/organ/eyes	code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:191	live	obj_item_organ_eyes_stoat	1	0
 proc	/obj/item/organ/eyes/stoat	Initialize	code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:204	mapload	yes	full	proc
-type	/obj/item/organ/eyes/corrupt	/obj/item/organ/eyes	code/modules/antagonists/heretic/items/corrupted_organs.dm:3	inert	obj_item_organ_eyes_corrupt	0	0
-proc	/obj/item/organ/eyes/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:15	mapload	no	-	proc
-proc	/obj/item/organ/eyes/corrupt	on_mob_insert	code/modules/antagonists/heretic/items/corrupted_organs.dm:20	organ_owner,special,movement_flags	no	-	proc
-proc	/obj/item/organ/eyes/corrupt	on_mob_remove	code/modules/antagonists/heretic/items/corrupted_organs.dm:37	organ_owner,special,movement_flags	no	-	proc
-proc	/obj/item/organ/eyes/corrupt	penlight_examine	code/modules/antagonists/heretic/items/corrupted_organs.dm:44	viewer,examtool	no	-	proc
+type	/obj/item/organ/eyes/corrupt	/obj/item/organ/eyes	code/modules/antagonists/heretic/items/corrupted_organs.dm:3	live	obj_item_organ_eyes_corrupt	1	0
+proc	/obj/item/organ/eyes/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:15	mapload	yes	full	proc
+proc	/obj/item/organ/eyes/corrupt	on_mob_insert	code/modules/antagonists/heretic/items/corrupted_organs.dm:20	organ_owner,special,movement_flags	yes	full	proc
+proc	/obj/item/organ/eyes/corrupt	on_mob_remove	code/modules/antagonists/heretic/items/corrupted_organs.dm:37	organ_owner,special,movement_flags	yes	full	proc
+proc	/obj/item/organ/eyes/corrupt	penlight_examine	code/modules/antagonists/heretic/items/corrupted_organs.dm:44	viewer,examtool	yes	full	proc
 type	/obj/item/organ/eyes/dullahan	/obj/item/organ/eyes	code/modules/mob/living/carbon/human/species_types/dullahan.dm:215	live	obj_item_organ_eyes_dullahan	0	0
 type	/obj/item/organ/eyes/shadow	/obj/item/organ/eyes	code/modules/mob/living/carbon/human/species_types/shadowpeople.dm:102	live	obj_item_organ_eyes_shadow	0	0
 type	/obj/item/organ/eyes/robotic	/obj/item/organ/eyes	code/modules/surgery/organs/internal/eyes/eyes_augments.dm:2	live	obj_item_organ_eyes_robotic	1	0
@@ -74265,9 +74265,9 @@ proc	/obj/item/organ/appendix/fly	update_appearance	code/game/machinery/dna_infu
 type	/obj/item/organ/appendix/roach	/obj/item/organ/appendix	code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:206	live	obj_item_organ_appendix_roach	1	0
 proc	/obj/item/organ/appendix/roach	Initialize	code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:216	mapload	yes	full	proc
 proc	/obj/item/organ/appendix/roach	become_inflamed	code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:220		yes	full	proc
-type	/obj/item/organ/appendix/corrupt	/obj/item/organ/appendix	code/modules/antagonists/heretic/items/corrupted_organs.dm:271	inert	obj_item_organ_appendix_corrupt	0	0
-proc	/obj/item/organ/appendix/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:277	mapload	no	-	proc
-proc	/obj/item/organ/appendix/corrupt	on_life	code/modules/antagonists/heretic/items/corrupted_organs.dm:282	seconds_per_tick	no	-	proc
+type	/obj/item/organ/appendix/corrupt	/obj/item/organ/appendix	code/modules/antagonists/heretic/items/corrupted_organs.dm:271	live	obj_item_organ_appendix_corrupt	1	0
+proc	/obj/item/organ/appendix/corrupt	Initialize	code/modules/antagonists/heretic/items/corrupted_organs.dm:277	mapload	yes	full	proc
+proc	/obj/item/organ/appendix/corrupt	on_life	code/modules/antagonists/heretic/items/corrupted_organs.dm:282	seconds_per_tick	yes	full	proc
 type	/obj/item/organ/appendix/pod	/obj/item/organ/appendix	code/modules/surgery/organs/internal/appendix/_appendix.dm:127	live	obj_item_organ_appendix_pod	1	0
 proc	/obj/item/organ/appendix/pod	Initialize	code/modules/surgery/organs/internal/appendix/_appendix.dm:132	mapload	yes	full	proc
 proc	/obj/item/organ/appendix/pod	become_inflamed	code/modules/surgery/organs/internal/appendix/_appendix.dm:137		yes	full	proc
@@ -94490,8 +94490,8 @@ type	/obj/effect/temp_visual/point/callout	/obj/effect/temp_visual/point	code/da
 proc	/obj/effect/temp_visual/point/callout	set_callout	code/datums/components/callouts.dm:138	creator,callout	yes	full	proc root
 type	/obj/effect/temp_visual/point/holo	/obj/effect/temp_visual/point	code/modules/point/point.dm:88	live	obj_effect_temp_visual_point_holo	1	0
 proc	/obj/effect/temp_visual/point/holo	Initialize	code/modules/point/point.dm:90	mapload,set_invis	yes	full	proc
-type	/obj/effect/temp_visual/curse_blast	/obj/effect/temp_visual	code/datums/elements/corrupted_organ.dm:54	inert	obj_effect_temp_visual_curse_blast	0	0
-proc	/obj/effect/temp_visual/curse_blast	Initialize	code/datums/elements/corrupted_organ.dm:60	mapload	no	-	proc
+type	/obj/effect/temp_visual/curse_blast	/obj/effect/temp_visual	code/datums/elements/corrupted_organ.dm:54	live	obj_effect_temp_visual_curse_blast	1	0
+proc	/obj/effect/temp_visual/curse_blast	Initialize	code/datums/elements/corrupted_organ.dm:60	mapload	yes	full	proc
 type	/obj/effect/temp_visual/plasma_soul	/obj/effect/temp_visual	code/datums/martial/plasma_fist.dm:179	live	obj_effect_temp_visual_plasma_soul	1	0
 proc	/obj/effect/temp_visual/plasma_soul	Initialize	code/datums/martial/plasma_fist.dm:186	mapload,_beam_target	yes	full	proc
 proc	/obj/effect/temp_visual/plasma_soul	Destroy	code/datums/martial/plasma_fist.dm:194		yes	full	proc
@@ -95943,14 +95943,14 @@ proc	/obj/effect/landmark/river_waypoint	Destroy	code/game/turfs/open/river.dm:7
 type	/obj/effect/landmark/abductor	/obj/effect/landmark	code/modules/antagonists/abductor/abductor.dm:236	live	obj_effect_landmark_abductor	0	0
 type	/obj/effect/landmark/abductor/agent	/obj/effect/landmark/abductor	code/modules/antagonists/abductor/abductor.dm:239	live	obj_effect_landmark_abductor_agent	0	0
 type	/obj/effect/landmark/abductor/scientist	/obj/effect/landmark/abductor	code/modules/antagonists/abductor/abductor.dm:241	live	obj_effect_landmark_abductor_scientist	0	0
-type	/obj/effect/landmark/heretic	/obj/effect/landmark	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:8	inert	obj_effect_landmark_heretic	0	0
-proc	/obj/effect/landmark/heretic	Initialize	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:13	mapload	no	-	proc
-proc	/obj/effect/landmark/heretic	Destroy	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:17		no	-	proc
-type	/obj/effect/landmark/heretic/ash	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:22	inert	obj_effect_landmark_heretic_ash	0	0
-type	/obj/effect/landmark/heretic/flesh	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:26	inert	obj_effect_landmark_heretic_flesh	0	0
-type	/obj/effect/landmark/heretic/void	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:30	inert	obj_effect_landmark_heretic_void	0	0
-type	/obj/effect/landmark/heretic/rust	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:34	inert	obj_effect_landmark_heretic_rust	0	0
-type	/obj/effect/landmark/heretic/lock	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:38	inert	obj_effect_landmark_heretic_lock	0	0
+type	/obj/effect/landmark/heretic	/obj/effect/landmark	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:8	live	obj_effect_landmark_heretic	1	0
+proc	/obj/effect/landmark/heretic	Initialize	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:13	mapload	yes	full	proc
+proc	/obj/effect/landmark/heretic	Destroy	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:17		yes	full	proc
+type	/obj/effect/landmark/heretic/ash	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:22	live	obj_effect_landmark_heretic_ash	0	0
+type	/obj/effect/landmark/heretic/flesh	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:26	live	obj_effect_landmark_heretic_flesh	0	0
+type	/obj/effect/landmark/heretic/void	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:30	live	obj_effect_landmark_heretic_void	0	0
+type	/obj/effect/landmark/heretic/rust	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:34	live	obj_effect_landmark_heretic_rust	0	0
+type	/obj/effect/landmark/heretic/lock	/obj/effect/landmark/heretic	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:38	live	obj_effect_landmark_heretic_lock	0	0
 type	/obj/effect/landmark/voidwalker_void	/obj/effect/landmark	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:6	live	obj_effect_landmark_voidwalker_void	1	0
 proc	/obj/effect/landmark/voidwalker_void	Initialize	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:9	mapload	yes	full	proc
 proc	/obj/effect/landmark/voidwalker_void	Destroy	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:13		yes	full	proc
@@ -110540,13 +110540,13 @@ type	/area/centcom/ctf/flag_room2	/area/centcom/ctf	code/game/area/areas/centcom
 type	/area/centcom/asteroid	/area/centcom	code/game/area/areas/centcom.dm:274	live	area_centcom_asteroid	0	0
 type	/area/centcom/asteroid/nearstation	/area/centcom/asteroid	code/game/area/areas/centcom.dm:283	live	area_centcom_asteroid_nearstation	0	0
 type	/area/centcom/asteroid/nearstation/bomb_site	/area/centcom/asteroid/nearstation	code/game/area/areas/centcom.dm:290	live	area_centcom_asteroid_nearstation_bomb_site	0	0
-type	/area/centcom/heretic_sacrifice	/area/centcom	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:63	inert	area_centcom_heretic_sacrifice	0	0
-proc	/area/centcom/heretic_sacrifice	Initialize	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:70	mapload	no	-	proc
-type	/area/centcom/heretic_sacrifice/ash	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:76	inert	area_centcom_heretic_sacrifice_ash	0	0
-type	/area/centcom/heretic_sacrifice/void	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:79	inert	area_centcom_heretic_sacrifice_void	0	0
-type	/area/centcom/heretic_sacrifice/flesh	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:83	inert	area_centcom_heretic_sacrifice_flesh	0	0
-type	/area/centcom/heretic_sacrifice/rust	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:87	inert	area_centcom_heretic_sacrifice_rust	0	0
-type	/area/centcom/heretic_sacrifice/lock	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:92	inert	area_centcom_heretic_sacrifice_lock	0	0
+type	/area/centcom/heretic_sacrifice	/area/centcom	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:63	live	area_centcom_heretic_sacrifice	1	0
+proc	/area/centcom/heretic_sacrifice	Initialize	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:70	mapload	yes	full	proc
+type	/area/centcom/heretic_sacrifice/ash	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:76	live	area_centcom_heretic_sacrifice_ash	0	0
+type	/area/centcom/heretic_sacrifice/void	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:79	live	area_centcom_heretic_sacrifice_void	0	0
+type	/area/centcom/heretic_sacrifice/flesh	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:83	live	area_centcom_heretic_sacrifice_flesh	0	0
+type	/area/centcom/heretic_sacrifice/rust	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:87	live	area_centcom_heretic_sacrifice_rust	0	0
+type	/area/centcom/heretic_sacrifice/lock	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:92	live	area_centcom_heretic_sacrifice_lock	0	0
 type	/area/centcom/heretic_backdoor	/area/centcom	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:311	inert	area_centcom_heretic_backdoor	0	0
 proc	/area/centcom/heretic_backdoor	Entered	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:322	arrived,old_area	no	-	proc
 proc	/area/centcom/heretic_backdoor	Exited	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:333	gone,direction	no	-	proc
