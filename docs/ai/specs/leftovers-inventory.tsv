@@ -21,16 +21,10 @@ Dm.Deferred	42	code/game/objects/structures/containers.dm:17	C	DV499: the 2D fad
 Dm.Deferred	43	code/game/objects/structures/billboard.dm:16	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the billboard's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/billboard.cs:24	
 Dm.Deferred	48	code/game/objects/structures/flora.dm:318	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the tree's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/flora.cs:364	
 Dm.Deferred	49	code/game/objects/structures/flora.dm:1122	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the siderite growth's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/flora.cs:1027	
-Dm.Deferred	62	code/game/objects/structures/crates_lockers/closets.dm:262	C	DV12: emissives are the client's lighting (D24)		closet_update_overlays: emissive_blocker over the open door overlay (DEVIATION DV12)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:248	
-Dm.Deferred	63	code/game/objects/structures/crates_lockers/closets.dm:275	C	DV12: emissives are the client's lighting (D24)		closet_update_overlays: emissive_appearance of the broken lock (DEVIATION DV12)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:267	
-Dm.Deferred	64	code/game/objects/structures/crates_lockers/closets.dm:282	C	DV12: emissives are the client's lighting (D24)		closet_update_overlays: emissive_appearance of the lock light (DEVIATION DV12)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:275	
 Dm.Deferred	65	code/game/objects/structures/crates_lockers/closets.dm:314	C	a closet is a 3D model: the door animation's masked clones are 2D		animate_door: the contents' masked clones during the closing animation (appearance_clone needs BYOND's appearance assignment; a closet is a 3D model)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:295	
-Dm.Deferred	66	code/game/objects/structures/beds_chairs/chair.dm:105	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_blocker of the armrest (DEVIATION DV12)	src/Core/Tg/game/objects/structures/beds_chairs/chair.cs:177	
-Dm.Deferred	82	code/game/objects/items/puzzle_pieces.dm:266	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of a lit light (DEVIATION DV12)	src/Core/Tg/game/objects/items/puzzle_pieces.cs:248	
 Dm.Deferred	93	code/game/objects/items/stacks/stack_recipe.dm:67	C	D104: the server renders no icons; the window shows the untinted icon		New: result_image, the base64 picture of a coloured result (the server renders no icons, D104; the window shows the untinted icon)	src/Core/Tg/game/objects/items/stacks/stack_recipe.cs:72	
 Dm.Deferred	129	code/game/objects/items/grenades/_grenade.dm:183	B	4: antag: heretic (cosmic field)		detonate: a heretic's cosmic field near the grenade makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/grenades/_grenade.cs:168	
 Dm.Deferred	132	code/game/objects/items/devices/transfer_valve.dm:276	B	4: antag: heretic (cosmic field)		merge_gases: a heretic's cosmic field near the valve makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:355	
-Dm.Deferred	135	code/game/objects/items/devices/lightreplacer.dm:384	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the bluespace firefly (DEVIATION DV12)	src/Core/Tg/game/objects/items/devices/lightreplacer.cs:486	
 Dm.Deferred	154	code/game/objects/effects/anomalies/_anomalies.dm:102	C	logs, statistics and profiling (rules 13)		anomalyNeutralize: the blackbox tally (statistics, M10+)	src/Core/Tg/game/objects/effects/anomalies/_anomalies.cs:141	
 Dm.Deferred	158	code/game/objects/effects/decals/decal.dm:16	C	logs, statistics and profiling (rules 13)		Initialize: the mapping error of a decal mapped on a bad turf (AREACOORD, the admin coordinates, M10+)	src/Core/Tg/game/objects/effects/decals/decal.cs:57	
 Dm.Deferred	188	code/game/machinery/doors/door.dm:382	C	logs, statistics and profiling (rules 13)		attempt_delayed_unres_open: SSblackbox.record_feedback(\"tally\", \"unrestricted_airlock_usage\", ...), round statistics (M10+)	src/Core/Tg/game/machinery/doors/door.cs:419	
@@ -68,13 +62,7 @@ Dm.Deferred	332	code/modules/surgery/organs/internal/eyes/_eyes.dm:146	C	2D fiel
 Dm.Deferred	346	code/modules/surgery/bodyparts/_bodyparts.dm:1363	C	D104: .dmi metadata is the client's		get_limb_icon: icon_exists_or_scream (logs a missing icon state; .dmi metadata is the client's, D104)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.icons.cs:268	
 Dm.Deferred	350	code/modules/surgery/bodyparts/_bodyparts.dm:1832	C	D104: .dmi metadata is the client's		change_appearance: the icon_exists safety (.dmi metadata is the client's, D104)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.icons.cs:654	
 Dm.Deferred	352	code/modules/library/bibles.dm:325	B	4: antag: cult (haunted blade)		interact_with_atom: exorcising a bound haunted blade (the cult, not ported)	src/Core/Tg/modules/library/bibles.cs:392	
-Dm.Deferred	357	code/modules/mining/lavaland/ash_flora.dm:219	C	DV12: emissives are the client's lighting (D24)		update_overlays: . += emissive_appearance(icon, \"[icon_state]e\", src, alpha = 120), the glowgrowth's glow on the emissive plane (DEVIATION DV12)	src/Core/Tg/modules/mining/lavaland/ash_flora.cs:182	
-Dm.Deferred	361	code/modules/mining/equipment/miningradio.dm:13	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the radio (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/miningradio.cs:22	
-Dm.Deferred	362	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:117	
-Dm.Deferred	363	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:173	
 Dm.Deferred	366	code/modules/religion/burdened/psyker.dm:403	C	2D field of view: the first-person view is its own FOV (presentation)		spawn_wall: play_fov_effect (presentation)	src/Core/Tg/modules/religion/burdened/psyker.cs:458	
-Dm.Deferred	367	code/modules/bitrunning/antagonists/netguardian.dm:81	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the netguardian's lights (DEVIATION DV12)	src/Core/Tg/modules/bitrunning/antagonists/netguardian.cs:53	
-Dm.Deferred	368	code/modules/bitrunning/antagonists/netguardian.dm:101	C	DV12: emissives are the client's lighting (D24)		Activate: emissive_appearance of the scan (DEVIATION DV12)	src/Core/Tg/modules/bitrunning/antagonists/netguardian.cs:73	
 Dm.Deferred	380	code/modules/atmospherics/machinery/datum_pipeline.dm:107	C	logs, statistics and profiling (rules 13)		build_pipeline_blocking: the mapping log of pipes stacked into one pipenet (AREACOORD, M10+)	src/Core/Tg/modules/atmospherics/machinery/datum_pipeline.cs:152	
 Dm.Deferred	392	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722	C	logs, statistics and profiling (rules 13)		setup_chamber_link: the mapping log of a missing sensor (AREACOORD, M10+)	src/Core/Tg/modules/atmospherics/machinery/air_alarm/_air_alarm.cs:898	
 Dm.Deferred	393	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725	C	logs, statistics and profiling (rules 13)		setup_chamber_link: the mapping log of a second sensor (AREACOORD, M10+)	src/Core/Tg/modules/atmospherics/machinery/air_alarm/_air_alarm.cs:904	
@@ -90,22 +78,9 @@ Dm.Deferred	464	code/modules/mob/living/carbon/alien/adult/queen.dm:25	C	DV460: 
 Dm.Deferred	465	code/modules/mob/living/carbon/human/human_update_icons.dm:980	C	D104: .dmi metadata is the client's		update_body_parts: the overlays' icon dimensions (get_icon_dimensions needs .dmi metadata; runechat and atom HUD heights, M10+)	src/Core/Tg/modules/mob/living/carbon/human/human_update_icons.cs:831	
 Dm.Deferred	466	code/modules/mob/living/carbon/human/human_update_icons.dm:441	C	DV-F1a: the client composes the female cut		wear_female_version: the female cut of a uniform (a server-side icon Blend; DV-F1a, the client composes icons)	src/Core/Tg/modules/mob/living/carbon/human/human_update_icons.cs:858	
 Dm.Deferred	467	code/modules/mob/living/carbon/human/death.dm:33	C	logs, statistics and profiling (rules 13)		death: the blackbox entry and the death logs (admins, M10+)	src/Core/Tg/modules/mob/living/carbon/human/death.cs:78	
-Dm.Deferred	487	code/modules/mob/living/basic/lavaland/watcher/watcher.dm:72	C	DV12: emissives are the client's lighting (D24)		update_overlays: the watcher's emissive_appearance overlays, its glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/watcher/watcher.cs:49	
-Dm.Deferred	489	code/modules/mob/living/basic/lavaland/goldgrub/goldgrub.dm:151	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_state]_e\", src), the goldgrub's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/goldgrub/goldgrub.cs:153	
-Dm.Deferred	490	code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:70	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_living]_e\", src), the lobstrosity's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.cs:57	
-Dm.Deferred	491	code/modules/mob/living/basic/lavaland/goliath/tentacle.dm:102	C	DV12: emissives are the client's lighting (D24)		update_overlays: the tentacle's emissive_appearance overlays, its glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/goliath/tentacle.cs:132	
-Dm.Deferred	492	code/modules/mob/living/basic/lavaland/bileworm/_bileworm.dm:65	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, emissive_state, src), the bileworm's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/bileworm/_bileworm.cs:43	
-Dm.Deferred	493	code/modules/mob/living/basic/lavaland/tendril/tendril.dm:120	C	DV12: emissives are the client's lighting (D24)		update_overlays: the tendril's emissive and bloom overlays (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/tendril/tendril.cs:133	
-Dm.Deferred	494	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:179	C	DV12: emissives are the client's lighting (D24)		update_overlays: the bile glob's emissive_appearance, its glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.cs:220	
-Dm.Deferred	496	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:247	C	DV12: emissives are the client's lighting (D24)		update_overlays: the target circle's emissive_appearance, its glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.cs:308	
-Dm.Deferred	497	code/modules/mob/living/basic/lavaland/brimdemon/brimdemon.dm:65	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_living]_e\", src), the brimdemon's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/brimdemon/brimdemon.cs:58	
-Dm.Deferred	498	code/modules/mob/living/basic/lavaland/goliath/goliath.dm:186	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_living]_e\", src), the goliath's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/goliath/goliath.cs:187	
-Dm.Deferred	499	code/modules/mob/living/basic/lavaland/legion/legion.dm:95	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_living]_e\", src), the legion's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/legion/legion.cs:101	
-Dm.Deferred	500	code/modules/mob/living/basic/lavaland/legion/legion_brood.dm:130	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_living]_e\", src), the skull's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/legion/legion_brood.cs:143	
 Dm.Deferred	501	code/modules/mob/living/basic/farm_animals/bee/_bee.dm:67	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Initialize: the clickbox component (a 2D click target, inert)	src/Core/Tg/modules/mob/living/basic/farm_animals/bee/_bee.cs:41	
 Dm.Deferred	505	code/modules/mob/living/basic/cult/constructs/_construct.dm:67	B	4: antag: cult constructs		Initialize: the healing_touch component and the structure_repair element of artificers (with the cult)	src/Core/Tg/modules/mob/living/basic/cult/constructs/_construct.cs:30	
 Dm.Deferred	507	code/modules/mob/living/simple_animal/bot/bot_announcement.dm:197	C	the client's action bar draws no maptext (presentation)		apply_button_overlay: the line's prefix as maptext on the action button (the client's action bar draws no maptext)	src/Core/Tg/modules/mob/living/simple_animal/bot/bot_announcement.cs:252	
-Dm.Deferred	508	code/modules/mob/living/simple_animal/hostile/megafauna/legion.dm:114	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the small legion's eyes (DEVIATION DV12)	src/Core/Tg/modules/mob/living/simple_animal/hostile/megafauna/legion.cs:200	
 Dm.Deferred	531	code/modules/client/client_procs.dm:937	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:122	
 Dm.Deferred	532	code/modules/client/client_procs.dm:939	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:125	
 Dm.Deferred	544	code/modules/client/client_procs.dm:462	C	the BYOND skin and hub (rules 13)		client/New: winset .configure graphics-hwmode on (the BYOND skin, not ported)	src/Core/Tg/modules/client/client_procs.cs:344	
@@ -326,9 +301,6 @@ not-translated s1	line 186	code/game/machinery/doors/door.dm:391	SITE	the regist
 not-translated s1	line 193	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 194	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 195	code/modules/atmospherics/machinery/datum_pipeline.dm:107	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 205	code/game/objects/structures/crates_lockers/closets.dm:262	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 206	code/game/objects/structures/crates_lockers/closets.dm:275	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 207	code/game/objects/structures/crates_lockers/closets.dm:282	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 208	code/game/objects/structures/crates_lockers/closets.dm:314	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 214	code/game/objects/effects/decals/decal.dm:16	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 234	code/datums/materials/_material.dm:265	SITE	the register row of a current Dm.Deferred site				
@@ -358,7 +330,6 @@ not-translated s32		`code/game/objects/items/devices/multitool.dm:327-340`, `cod
 not-translated s33		`code/datums/beam.dm:470-527`, `:529-598`	B	4: antag: heretic beams; /datum/beam/held and ebeam/reacting live				
 not-translated s33		`code/datums/beam.dm:345`	C	DV12: beam segments' emissive overlay (no emissive plane)				
 not-translated s34		`code/modules/projectiles/projectile.dm:809`	SITE	projectile.dm:809 site (FOV effect)				
-not-translated s35		`code/game/objects/items/devices/lightreplacer.dm:384`	SITE	lightreplacer.dm:384 site (emissive DV12)				
 not-translated s36		the client	C	models: required-models.md (supermatter crystal)				
 not-translated s37		`code/_onclick/hud/rendering/render_plate.dm:337`	C	plane masters not ported (rules 13, D24); cutoffs go to the client as vision (DV81)				
 not-translated s37		`code/modules/mob/living/living.dm:2060`	C	D24: 3D client draws no see-invisible layers beyond the observer layer				
@@ -384,7 +355,6 @@ not-translated s53		`code/modules/mob/dead/observer/observer.dm:417`	SITE	observ
 not-translated s53		`code/game/gamemodes/objective_items.dm:922`	B	4: antag: traitor stealing objectives (CMO's defibrillator)				
 not-translated s55		the tests	B	4: antagonists' and event outfits in outfit_sanity (tests)				
 not-translated s56		`__HELPERS/hallucinations.dm:172`, `:225`, `:238`	B	2: admin tooling (hallucination debug pickers, tgui)				B23
-not-translated s61		`code/game/objects/structures/beds_chairs/bed.dm:208`, `:211`, `tables_racks.dm:	C	DV12: medical bed brakes and operating table emissives				
 not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client composition limit (one held visual per holder); no ported holder keeps two				
 not-translated s67		`code/datums/elements/strippable.dm:344`	C	DV44, DV150: tgui asset datum (client draws its own pictures)				
 not-translated s68		(port) `ShotGeometry`	C	DV157: climber's aimed shot leaves from the floor-standing eye				
@@ -431,7 +401,6 @@ not-translated s107		live-partial rows of section "Gaps J3"	B	2: admin: map expo
 not-translated s108		`code/datums/elements/pet_cult.dm`, `code/modules/mob/living/basic/pets/pet_cult	B	4: antag: cult (pet_cult element, cult pets)				
 not-translated s108		`corgi.dm`, `poly.dm`, `runtime.dm`	D	stale: done on main (corgi.cs examine: icon2html of the pinned card); the .sav branches stay section 108's				B7
 not-translated s109		`modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/	SITE	bot_announcement.dm:197 site (action maptext)				
-not-translated s109		`medbot.dm:220`, `:223`	C	DV12: medbot emissive overlays				
 not-translated s109		`modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and	C	logs: log_silicon and the bots' admin logs				
 not-translated s109		live-partial rows of section "Gaps C3"	B	4: antag: ninja (ninjadrain_act; the cleanbot's vv_edit_var is translated, B16)				
 not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
@@ -445,7 +414,6 @@ not-translated s106		`code/datums/elements/nullrod_core.dm:14`, `:32`	SITE	nullr
 not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp impressions drawn from bureaucracy.dmi				
 not-translated s114		`code/modules/clothing/masks/bandana.dm:62`	C	3D client billboards: the neckerchief's sprite widening transform				
 not-translated s114		`code/game/objects/items/wiki_manuals.dm:43`	C	no web view in the client (wiki manual display_content)				
-not-translated s115		`emissive_appearance` on the beacons and the radio	C	DV12: beacons' and radio's emissive glow				
 not-translated s116		`heretic_grenade.dm` (`rust_sower`), `clown_weapons.dm:216` (`teargas/moustache`	B	4: antag: heretic rust sower, clown ops' moustache grenade				
 not-translated s116		`effects_foam.dm`, the foamed metal	C	DV247: foam drawn as a 3D volume				
 not-translated s119		`_bee.dm:67`	SITE	_bee.dm:67 site (2D clickbox)				
@@ -561,14 +529,12 @@ not-translated s215		capture_the_flag/ctf_equipment.dm, awaymissions/cold_stuff.
 not-translated s216		implants/implant_abductor.dm	B	4: antag: abductors (the abductors' recall implant; CRAB-17 is live: crab17.cs)	abductor implant		implants/implant_abductor.dm; (generated, inert)	
 not-translated s216		devices/battle_royale.dm, implants/implant_battle_royale.dm	B	2: admin tooling (battle royale)				B22
 not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the shim				
-not-translated s217		puzzle_pieces.dm:266	SITE					
 not-translated s217		puzzle_pieces.dm:186	C	DV529: an /image has no ref() in the shim				
 not-translated s219		mod_types.dm:23-25, mod_control.dm:109, :619 (TEMPORARY SEAM, D132; narrowed by 	B	4: antag: ninja (MOD modules)				
 not-translated s219		mod_clothes.dm:51	C	server-side icon blending (cerulean modsuit cut, D104)				
 not-translated s219		mod_theme.dm:94-104	C	UNIT_TESTS-only check, inactive as in tg				
 not-translated s219		mod_types.dm (the ninja's, the wizard's, the syndicate's, the ERT's and the admi	B	4: antags (the ninja's outfit); 3: offstation: ERT (the wizard's suit is live)				
 not-translated s219		suit_storage_unit.dm:736	C	tg runtime skipped on purpose				
-not-translated s220		ash_flora.dm:219	SITE					
 not-translated s220		elephantgraveyard.dm:15	C	DV499: see-through fade (first-person view)				
 not-translated s221		deathmatch_modifier.dm:600	B	2: minigames: deathmatch				B26
 not-translated s222		module_kinesis.dm:80-92	C	DV98: the cursor catcher's 3D aim				
@@ -601,18 +567,15 @@ not-translated s233		messenger_program.dm:633-636	C	logs (talk log)
 not-translated s233		the BCI's and the circuit implant's 3D model	C	models: required-models.md (BCI chip)				
 not-translated s234		laborshuttle.dm:25	C	tg's bug kept				
 not-translated s234		the gear's 3D models	C	models: required-models.md (mining gear)				
-not-translated s235		goliath.dm:186, tentacle.dm:102, watcher.dm:72, legion.dm:95, legion_brood.dm:13	SITE					
 not-translated s235		the fauna's 3D models	C	models: required-models.md (Lavaland fauna)				
 not-translated s241		vehicles/cars/car.dm:27	B	4: vehicles: the clown car (inert)				
 not-translated s241		antagonists/abductor/machinery/experiment.dm:26	B	4: antag: abductors (the fugitive hunters' capture machine done, A26)				
 not-translated s241		species_parts/lizard_bodyparts.dm	C	models: required-models.md (the lizard's 3D body)				
 not-translated s241		modules_supply.dm:192 bump_mine	C	D355 (3): the MOD drill digs as the pickaxe does, no bump dig (DV354)				
 not-translated s236		datums/mapgen/Cavegens/IcemoonCaves.dm, _maps/RandomRuins/IceRuins/ (the lodge, 	B	3: offstation: ice moon (caves and ruins)				
-not-translated s236		goldgrub.dm:151	SITE					
 not-translated s236		raptor_dex.dm:32, :43-47, raptordex.dm:23, :34-38	C	DV619: the client draws the pictures from icon states				
 not-translated s236		the mobs' 3D models	C	models: required-models.md (Lavaland and ice moon mobs)				
 not-translated s237		_megafauna.dm:69, boss.dm:44	C	seethrough_mob: a 2D large-sprite trick (DV499)				
-not-translated s237		megafauna/legion.dm:114	SITE					
 not-translated s237		create_legion_turrets.dm:81	C	DV623: deliberate fix of a tg bug				
 not-translated s237		mining_loot/megafauna/the_thing.dm:129, :165	C	DV624: deliberate deviation				
 not-translated s237		the megafauna's 3D models	C	models: required-models.md (megafauna)				
@@ -622,7 +585,6 @@ not-translated s242		the 3D models	C	models: required-models.md (xenobiology)
 not-translated s244		psyker.dm:403	SITE					
 not-translated s244		soulstone.dm:265	SITE					
 not-translated s244		the chapel's 3D models	C	models: required-models.md (chapel)				
-not-translated s238		tendril.dm:120	SITE					
 not-translated s238		elites/elite.dm:34	C	seethrough_mob: a 2D large-sprite trick (DV499)				
 not-translated s238		structures/spawner.dm:253-297	B	4: antag: cult (eldritch gateway)				
 not-translated s238		the tendrils', elites' and loot's 3D models	C	models: required-models.md (tendrils, elites, loot)				
@@ -645,13 +607,11 @@ not-translated s247		the client	B	2: interface: the client checks (B9 part 4: ch
 not-translated s247		the 3D models	C	models: required-models.md (recreation)				
 not-translated s249		the 3D models	C	models: required-models.md (exploration drone)				
 not-translated s250		types/rift.dm:545	C	DV675: deliberate deviation				
-not-translated s250		types/air_space.dm, types/rift.dm:71	C	DV12: emissives				
 not-translated s250		the fish's 3D models	C	models: required-models.md (fish)				
 not-translated s254		the 3D models	C	models: required-models.md (anomaly cores, gizmos)				
 not-translated s251		sources/_fish_source.dm:603, structures.dm:55, :106, :242, :265, surgery.dm:43	C	tg's wiki generator (autowiki) not ported				
 not-translated s251		sources/subtypes/rifts.dm:155, :158, :162	B	4: antag: heretic				
 not-translated s251		the fishing models	C	models: required-models.md (fishing)				
-not-translated s252		fish_analyzer.dm:63	C	DV12: emissives				
 not-translated s252		the aquariums' 3D models	C	models: required-models.md (aquariums)				
 not-translated s257		camera_image_capturing.dm:18	SITE					
 not-translated s257		(client)	C	DV683: deliberate deviation				
@@ -691,8 +651,6 @@ Dm.Deferred		code/modules/admin/verbs/debug.dm:927	C	a seam or BYOND-only (rules
 Dm.Deferred		code/modules/admin/verbs/debug.dm:1054	C	a seam or BYOND-only (rules 13): Export Save as Dev Preferences: BYOND's savefile of a localhost guest		new since the plan: Export Save as Dev Preferences: BYOND's savefile of a localhost guest	src/Core/Tg/modules/admin/verbs/debug.cs:1468	
 Dm.Deferred		code/modules/admin/smites/become_object.dm:30	C	a seam or BYOND-only (rules 13): effect: target.transformation_animation (filters)		new since the plan: effect: target.transformation_animation (filters)	src/Core/Tg/modules/admin/smites/become_object.cs:55	
 Dm.Deferred		code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:15	C	a seam or BYOND-only (rules 13): Initialize: AddComponent(/datum/component/seethrough), the bone statue's fade for a top-do		new since the plan: Initialize: AddComponent(/datum/component/seethrough), the bone statue's fade for a top-down viewer behind it (DV499)	src/Core/Tg/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.cs:185	
-Dm.Deferred		code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:63	C	a seam or BYOND-only (rules 13): update_overlays: emissive_appearance(icon, lights_state, src), the lights' glow in the dar		new since the plan: update_overlays: emissive_appearance(icon, lights_state, src), the lights' glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/ruin_defender/cybersun_aicore.cs:56	
-Dm.Deferred		code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:73	C	a seam or BYOND-only (rules 13): update_overlays: emissive_appearance(icon, screen_state, src), the screen's glow in the da		new since the plan: update_overlays: emissive_appearance(icon, screen_state, src), the screen's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/ruin_defender/cybersun_aicore.cs:67	
 Dm.Deferred		code/modules/mob/living/basic/cult/constructs/_construct.dm:87	B	4: antag: cult constructs		new since the plan: Initialize: grant_actions_by_list(construct_spells) for the artificer, juggernaut, wraith, harvester and proteon lines, 	src/Core/Tg/modules/mob/living/basic/cult/constructs/_construct.cs:33	
 Dm.Deferred		code/modules/client/client_procs.dm:566	C	a seam or BYOND-only (rules 13): client/New: validate_key_in_db (the player table is the host's: the key's first connection		new since the plan: client/New: validate_key_in_db (the player table is the host's: the key's first connection claims it)	src/Core/Tg/modules/client/client_procs.cs:458	
 Dm.Deferred		code/modules/client/client_procs.dm:587	C	a seam or BYOND-only (rules 13): client/New: convert_notes_sql (the import of BYOND's old player_notes.sav, which this serv		new since the plan: client/New: convert_notes_sql (the import of BYOND's old player_notes.sav, which this server never had)	src/Core/Tg/modules/client/client_procs.cs:483	
@@ -828,7 +786,6 @@ not-translated s379		`_job_configs.dm:16-22`	C	a seam, BYOND-only or never: neve
 not-translated s384		`griddle.dm:50` (`IsContainedAtomAccessible`), `oven.dm:49`, `plate.dm:59`, `fis	B	2: interface: things drawn in a world object's vis_contents (the click catcher)		new since the plan: a thing drawn in a world object's `vis_contents` (the steak on a griddle, the food on a plate) is no click target of its	`modules/food_and_drinks/machinery/griddle.cs`, `Server/ServerHost.World.cs` (`TryResolveTarget`)	
 not-translated s398		`spy_uplink.dm:113-130`	B	4: antag: spies (the cosmetic list)		new since the plan: the scan's look in first person: the hologram copy of the target and the blue `scan_beam` cone turned toward it (its `pi	`modules/antagonists/spy/spy_uplink.cs`	
 not-translated s450		`__HELPERS/lighting.dm:77`	B	DV12: emissives (the glass floor's partial block, with the floors)		new since the plan: `partially_block_emissives`: a chain of BYOND render relays (`render_target`, `render_source`, the `render_step` objects	`__HELPERS/lighting.cs`	
-Dm.Deferred		code/game/objects/effects/decals/cleanable/mess.dm:240	B	DV12: emissives		new since the plan: update_overlays: emissive_appearance of the nebula vomit (DEVIATION DV12)	src/Core/Tg/game/objects/effects/decals/cleanable/mess.cs:246	
 not-translated s399		`knowledge/` path lore, `side_knowledge/tier_three.dm`-`tier_four.dm`, `magic/` bu	B	4: antag: heretic (A17b-f)		new since the plan: the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of th	(not translated)	
 not-translated s399		`items/heretic_necks.dm:37-131`, `:171-330`	B	4: antag: heretic (A17c-f)		new since the plan: the crimson medallion (flesh) and the moon amulet (moon)	(not translated)	
 not-translated s399		`knowledge/side_knowledge/tier_one.dm:5`	B	4: antag: heretic (A17c)		new since the plan: the void cloak's item (`/obj/item/clothing/suit/hooded/cultrobes/void`, the knowledge is live)	(not translated)	

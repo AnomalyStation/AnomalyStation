@@ -14,8 +14,7 @@ namespace Anomaly.Core.Tg;
 // chilly pepper, the ice moon's fonarstolbe, vahrezjia, podsneyzka, inozhakust and plasma flower, the drake beet), with their
 // picked sprite, regrowth and light (the fire blossom and the plasma flower dim, the glowgrowth goes dark), the cactus's spines;
 // the produce scattered where it drops and the shavings ground to mushroom powder. The seeds, the star cactus, the mushroom bowl
-// and its recipe were live (hydroponics, gaps P2). The raptors' food element came with the raptors. Left: the glowgrowth's
-// emissive glow (DV12), not-translated.md section 220. The var blocks are generated (D111).
+// and its recipe were live (hydroponics, gaps P2). The raptors' food element came with the raptors. The var blocks are generated (D111).
 
 // tg: code/modules/mining/lavaland/ash_flora.dm:4
 public partial class obj_structure_flora_ash : obj_structure_flora
@@ -179,7 +178,7 @@ public partial class obj_structure_flora_ash_glowgrowth : obj_structure_flora_as
     {
         object dot = await base.update_overlays(__extra);
         if (!Dm.truthy(harvested))
-            Dm.Deferred("code/modules/mining/lavaland/ash_flora.dm:219", "update_overlays: . += emissive_appearance(icon, \"[icon_state]e\", src, alpha = 120), the glowgrowth's glow on the emissive plane (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]e", icon_state), this, alpha: 120));
         return dot;
     }
 }

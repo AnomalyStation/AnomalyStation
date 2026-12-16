@@ -25,6 +25,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins' View Variables menu opens the colour matrix editor, with a live preview, and the transform matrix tester.
 - Computer screens, vendors, displays, alarms, doors' lights and the kitchen's and botany's machines glow in the dark as in tg.
 - Engineering, atmospherics and tram machines keep their lights lit in the dark: SMES, emitters, meters, air alarms, canisters, heaters, tram signals.
+- Lavaland creatures, bins, closets, the medbot, AI cards, fish and mining gear glow in the dark as in tg: eyes, cracks, lamps and screens.
 - Dynamic can send a nightmare that terrorizes victims in the dark, or a paradox clone that hunts and replaces a crewmember.
 - Hosts can send a slaughter demon from the Dynamic panel; eating a demon's heart grants its blood crawl, and the demons get their info window.
 - The space dragon: Dynamic can send a fire-breathing dragon that opens carp rifts on the station; ghosts can come through them as carp.

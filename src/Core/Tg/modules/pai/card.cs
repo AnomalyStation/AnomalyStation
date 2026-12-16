@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Silicons SI6 (D326): the whole file. The alert's emissive glow is DV12's.
+// Silicons SI6 (D326): the whole file.
 
 public partial class obj_item_pai_card : obj_item
 {
@@ -229,8 +229,7 @@ public partial class obj_item_pai_card : obj_item
         if (pai != null)
             return;
         string state = Dm.text("[]-alert", Dm.initial(this, (obj_item_pai_card c) => c.icon_state));
-        // DEVIATION(DV12): emissive_appearance(icon, "[initial(icon_state)]-alert", src, alpha = src.alpha)
-        add_overlay(Dm.list(mutable_appearance(icon, state)));
+        add_overlay(Dm.list(mutable_appearance(icon, state), emissive_appearance(icon, state, this, alpha: alpha)));
     }
 
     /** Removes any overlays */

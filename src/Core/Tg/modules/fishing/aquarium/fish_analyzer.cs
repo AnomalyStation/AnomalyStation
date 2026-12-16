@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file: the fish analyzer, a scanner in a case of a random colour that shows a fish's (or every fish of an aquarium's)
 // health, hunger, size, weight, food, fluid and temperature, traits, evolutions and breeding wait in the FishAnalyzer window, and
-// runs the fish scanning experiments. Its emissive screen glow is not drawn (DV12). The var blocks are generated (D111).
+// runs the fish scanning experiments. The var blocks are generated (D111).
 
 ///An item that can be used to gather information on the fish, such as but not limited to: health, hunger and traits.
 // tg: code/modules/fishing/aquarium/fish_analyzer.dm:2
@@ -69,7 +69,7 @@ public partial class obj_item_fish_analyzer : obj_item
         mutable_appearance @case = mutable_appearance(icon, "fish_analyzer_case") as mutable_appearance;
         @case.color = case_color;
         Dm.append(ref dot, @case);
-        // DEVIATION(DV12): . += emissive_appearance(icon, "fish_analyzer_emissive", src), the screen's glow on the emissive plane
+        Dm.append(ref dot, emissive_appearance(icon, "fish_analyzer_emissive", this));
         return dot;
     }
 

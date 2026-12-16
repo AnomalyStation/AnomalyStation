@@ -40,7 +40,7 @@ public partial class mob_living_basic_mining_bileworm : mob_living_basic_mining
     {
         object dot = await base.update_overlays(__extra);
         if (stat != DEAD && !Dm.truthy(jumping))
-            Dm.Deferred("code/modules/mob/living/basic/lavaland/bileworm/_bileworm.dm:65", "update_overlays: emissive_appearance(icon, emissive_state, src), the bileworm's glow in the dark (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon, emissive_state, this));
         return dot;
     }
 

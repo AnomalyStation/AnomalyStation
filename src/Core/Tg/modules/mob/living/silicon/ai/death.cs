@@ -54,7 +54,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             lights_overlay.layer = FLOAT_LAYER;
             lights_overlay.appearance_flags = Dm.bitor(RESET_COLOR, KEEP_APART);
             add_overlay(lights_overlay);
-            // DEVIATION(DV12): add_overlay(emissive_appearance(icon, lights_state, src))
+            add_overlay(emissive_appearance(icon, lights_state, this));
         }
 
         if (Dm.truthy(icon_exists(icon, screen_state)))
@@ -63,7 +63,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             screen_overlay.layer = FLOAT_LAYER + 0.1f;
             screen_overlay.appearance_flags = Dm.bitor(RESET_COLOR, KEEP_APART);
             add_overlay(screen_overlay);
-            // DEVIATION(DV12): add_overlay(emissive_appearance(icon, screen_state, src))
+            add_overlay(emissive_appearance(icon, screen_state, this));
         }
 
         if (Dm.truthy(is_anchored))

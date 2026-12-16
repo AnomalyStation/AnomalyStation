@@ -35,11 +35,11 @@ public partial class obj_item_aicard_syndie : obj_item_aicard
 
         string face_state = Dm.text("[][]", base_icon_state, Dm.eq(AI.stat, DEAD) ? "-404" : "-full");
         Dm.append(ref dot, mutable_appearance(icon, face_state));
-        // DEVIATION(DV12): . += emissive_appearance(icon, face_state, src, alpha = src.alpha)
+        Dm.append(ref dot, emissive_appearance(icon, face_state, this, alpha: alpha));
 
         string indicator_state = Dm.text("[][]", base_icon_state, Dm.truthy(AI.control_disabled) ? "-off" : "-on");
         Dm.append(ref dot, mutable_appearance(icon, indicator_state));
-        // DEVIATION(DV12): . += emissive_appearance(icon, indicator_state, src, alpha = src.alpha)
+        Dm.append(ref dot, emissive_appearance(icon, indicator_state, this, alpha: alpha));
         return dot;
     }
 }

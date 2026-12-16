@@ -232,7 +232,7 @@ public partial class obj_structure_transit_tube : obj_structure
         else
             tube_overlay.icon_state = "decorative";
 
-        // DEVIATION(DV12): tube_overlay.overlays += emissive_blocker(icon, tube_overlay.icon_state, src): emissives are not ported (D24, lead decision D2).
+        Dm.append(ref tube_overlay.overlays, emissive_blocker(icon, tube_overlay.icon_state, this));
         return tube_overlay;
     }
 }

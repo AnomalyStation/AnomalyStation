@@ -135,7 +135,8 @@ public partial class mob_living_basic_mining_tendril : mob_living_basic_mining
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/tendril/tendril.dm:120", "update_overlays: the tendril's emissive and bloom overlays (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e", icon_state), this, effect_type: EMISSIVE_NO_BLOOM));
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e_bloom", icon_state), this, effect_type: EMISSIVE_BLOOM));
         return dot;
     }
 

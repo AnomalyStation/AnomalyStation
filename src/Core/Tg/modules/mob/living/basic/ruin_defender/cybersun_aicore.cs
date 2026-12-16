@@ -53,7 +53,7 @@ public partial class mob_living_basic_cybersun_ai_core : mob_living_basic
         lights_overlay.layer = FLOAT_LAYER;
         lights_overlay.appearance_flags = Dm.bitor(RESET_COLOR, KEEP_APART);
         Dm.append(ref dot, lights_overlay);
-        Dm.Deferred("code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:63", "update_overlays: emissive_appearance(icon, lights_state, src), the lights' glow in the dark (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, lights_state, this));
 
         // Display
         string screen_state = "ai-red";
@@ -64,7 +64,7 @@ public partial class mob_living_basic_cybersun_ai_core : mob_living_basic
         screen_overlay.layer = FLOAT_LAYER + 0.1f;
         screen_overlay.appearance_flags = Dm.bitor(RESET_COLOR, KEEP_APART);
         Dm.append(ref dot, screen_overlay);
-        Dm.Deferred("code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:73", "update_overlays: emissive_appearance(icon, screen_state, src), the screen's glow in the dark (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, screen_state, this));
         return dot;
     }
 

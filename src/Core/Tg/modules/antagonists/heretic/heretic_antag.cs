@@ -486,8 +486,7 @@ public partial class datum_antagonist_heretic : datum_antagonist
         if (!Dm.truthy(should_show_aura()))
             return;
         Dm.append(overlays, eldritch_overlay);
-        // DEVIATION(DV12): the emissive copy, emissive_appearance(eldritch_overlay.icon, eldritch_overlay.icon_state, source),
-        // is not created (the emissive plane is not ported).
+        Dm.append(overlays, emissive_appearance(eldritch_overlay.icon, eldritch_overlay.icon_state, source));
     }
 
     /// Adds an overlay to the heretic

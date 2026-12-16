@@ -256,7 +256,7 @@ public partial class obj_item_fishing_lure_led : obj_item_fishing_lure
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): . += emissive_appearance(icon, "led_emissive", src), the LED's glow on the emissive plane
+        Dm.append(ref dot, emissive_appearance(icon, "led_emissive", this));
         return dot;
     }
 

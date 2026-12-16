@@ -203,8 +203,7 @@ public partial class obj_item_mod_module_anomaly_locked_kinesis : obj_item_mod_m
         RegisterSignal(grabbed_atom, COMSIG_MOVABLE_SET_ANCHORED, nameof(on_setanchored));
         playsound(grabbed_atom, Dm.resource("sound/items/weapons/contractor_baton/contractorbatonhit.ogg"), 75, TRUE);
         kinesis_icon = mutable_appearance(icon: Dm.resource("icons/effects/effects.dmi"), icon_state: "kinesis", layer: Dm.num(grabbed_atom.layer) - 0.1f, appearance_flags: Dm.num(Dm.bitor(Dm.bitor(Dm.bitor(RESET_ALPHA, RESET_COLOR), RESET_TRANSFORM), KEEP_APART))) as mutable_appearance;
-        // DEVIATION(DV12): kinesis_icon.overlays += emissive_appearance(icon = 'icons/effects/effects.dmi', icon_state = "kinesis",
-        // offset_spokesman = grabbed_atom), the glow on the emissive plane
+        Dm.append(ref kinesis_icon.overlays, emissive_appearance(icon: Dm.resource("icons/effects/effects.dmi"), icon_state: "kinesis", offset_spokesman: grabbed_atom));
         grabbed_atom.add_overlay(kinesis_icon);
         kinesis_beam = mod.wearer.Beam(grabbed_atom, "kinesis") as datum_beam;
         kinesis_catcher = mod.wearer.overlay_fullscreen("kinesis", typeof(atom_movable_screen_fullscreen_cursor_catcher_kinesis), 0) as atom_movable_screen_fullscreen_cursor_catcher_kinesis;

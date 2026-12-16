@@ -1,5 +1,16 @@
 # Not translated: deferred leaves, stubs and seams
 
+Nothing is left. The bin's emissive overlays (`bin.dm:612, 617, 620`) glow in the dark as tg's. The package wrapper's attack log (`wrap.dm:208`) goes through
+| tg site | What is left | Reached by | Milestone | Port file |
+## 455. The emissives of creatures, items and furniture (emissives-logs-db.md E6)
+The package gave tg's emissive lines back to the Lavaland fauna (the watcher, goliath and its tentacle, goldgrub, lobstrosity,
+bileworm and its jump frames, glob and target circle, brimdemon, legion and its brood, the small megafauna legion, the tendril),
+the netguardian, the cybersun AI core, the AI, its card and the pAI card, the medbot, the mining radio, the candela beacons, the
+extraction pack, the ore redemption arrows, the tapped ore vent, the fish (the starfish, the analyzer, the bait's LED, the portal
+machine, the lure and the anomaly core), the closets' lock lights and the open door's blocker, the chairs' armrest blocker, the
+medical bed's brakes, the linked operating table, the disposal and trash bins, the puzzle lights, the light replacer's firefly,
+the basketball scoreboard, the hierophant wall, the glowgrowth, the nebula vomit, the heretic's aura, the kinesis grab, the keycard
+device, the altars' candles and the transit tube's blocker. What is left:
 ## 454. The emissives of floors, decals and effects (emissives-logs-db.md E5)
 The package gave tg's emissive lines back to the emissive test floor and the neon carpet's second decal (and the neon tile's
 and the test tile's, worn and lying), the edge rock's blocker, the lava's glow, the volcanic pore, the ants' light, glowing blood
@@ -50,6 +61,7 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 
 | Where (tg) | What | Called from (M0) | Milestone that translates it | Port file |
 |---|---|---|---|---|
+| `__HELPERS/visual_effects.dm:129-145` | `makeHologram`'s render step that copies the atom onto the emissive plane (DV1618): a render-target relay has no picture for the client's emission mask | every hologram | never as such (DV1618) | `__HELPERS/visual_effects.cs` |
 | `code/game/turfs/open/floor/glass.dm:51` | `setup_glow`: `partially_block_emissives`, the render steps that let the space below glow (the glass floor's starlight `set_light` is translated; the space below is its own turf pictures) | a glass floor at the bottom of its stack | never as such | `game/turfs/open/floor/glass.cs` |
 | (none) | - | - | - | - |
 | `fields/gravity.dm:109` | the field tile's `emissive_appearance` (DEVIATION DV12; the manufacturing arrows and the weather monitor's screens are E3's, section 452) | the machines' overlays | with the emissive plane | the mirror files above |
@@ -145,9 +157,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722` | `setup_chamber_link`: the mapping log of a missing sensor (AREACOORD, M10) | `setup_chamber_link` | M10 (the mapping log) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
 | `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725` | `setup_chamber_link`: the mapping log of a second sensor (AREACOORD, M10) | `setup_chamber_link` | M10 (the mapping log) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
 | `code/modules/atmospherics/machinery/datum_pipeline.dm:107` | `build_pipeline_blocking`: the mapping log of pipes stacked into one pipenet (AREACOORD, M10) | `build_pipeline_blocking` | M10 (the mapping log) | `modules/atmospherics/machinery/datum_pipeline.cs` |
-| `code/game/objects/structures/crates_lockers/closets.dm:262` | `closet_update_overlays`: emissive_blocker over the open door overlay (DEVIATION DV12) | `closet_update_overlays` | never as such (emissives, DV12) | `game/objects/structures/crates_lockers/closets.cs` |
-| `code/game/objects/structures/crates_lockers/closets.dm:275` | `closet_update_overlays`: emissive_appearance of the broken lock (DEVIATION DV12) | `closet_update_overlays` | never as such (emissives, DV12) | `game/objects/structures/crates_lockers/closets.cs` |
-| `code/game/objects/structures/crates_lockers/closets.dm:282` | `closet_update_overlays`: emissive_appearance of the lock light (DEVIATION DV12) | `closet_update_overlays` | never as such (emissives, DV12) | `game/objects/structures/crates_lockers/closets.cs` |
 | `code/game/objects/structures/crates_lockers/closets.dm:314` | `animate_door`: the contents' masked clones during the closing animation (the clone, `/obj/effect/appearance_clone`, assigns BYOND's `appearance`; the client draws a closet as a 3D model, which shows no `vis_contents` pictures) | `animate_door` | never as such (presentation) | `game/objects/structures/crates_lockers/closets.cs` |
 | `code/game/objects/effects/decals/decal.dm:16` | `/obj/effect/decal/Initialize`: the `stack_trace` of a decal mapped on a bad turf (its `AREACOORD`, `__DEFINES/admin.dm:67`, needs `Admin_Coordinates_Readable`); the decal still deletes itself | a mapped decal on a closed or groundless turf | M10 (admin tools) | `game/objects/effects/decals/decal.cs` |
 | generated: every class marked `[DmInert]` (`src/Core/Tg/Generated/Types/**`, listed with `inert` in `docs/ai/specs/generated/types-index.tsv`) | an inert type's own procs, and those of its ancestors below its nearest live ancestor (D112): its `Initialize` is replaced by the presentation part of `/atom/Initialize` (`atom.dm_inert_initialize`, `docs/ai/specs/types-converter.md` section 7), its other procs dispatch to its translated ancestors | `SSatoms.InitAtom` (`atoms_initializing_EXPENSIVE.dm:2`) for every inert atom (M3: every map object whose type is not translated) | the milestone that translates the type (the tracker's totals per milestone: `tools/Anomaly.Tools.Types --summary`) | `Tg/Infrastructure/InertSeam.cs`, `Tg/Builtin/atom.inert.builtin.cs` |
@@ -264,7 +273,6 @@ for its milestone. The generated live-partial stubs are rows of `docs/ai/specs/l
 
 | Where (tg) | What | Reached from | Milestone | Port file |
 |---|---|---|---|---|
-| `code/game/objects/structures/beds_chairs/chair.dm:106` | the armrest's emissive blocker (DV12; its colour filter is translated, M6 slice 7b) | a chair's init and overlays | as noted | `game/objects/structures/beds_chairs/chair.cs` |
 
 ## 11. Crafting left for later (M5 slice 8, 2026-10-15)
 
@@ -576,7 +584,6 @@ translated. `dview` (`mobs.dm:664`) and its mob are translated with the bluespac
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/game/objects/items/devices/lightreplacer.dm:384` | `/obj/effect/temp_visual/blue_firefly/update_overlays`: `emissive_appearance(icon, icon_state, src, alpha = src.alpha)`, the firefly's glow (DEVIATION DV12) | the bluespace replacer's scan | never as such (DV12: no emissive plane) | `game/objects/items/devices/lightreplacer.cs` |
 
 Not a deferred leaf, a `Dm.NotTranslated` that throws when reached (rules 1.4): `lightreplacer.dm:317`, an emagged replacer's
 plasma in the bulb it fits (`create_reagents` and `add_reagent(/datum/reagent/toxin/plasma)`; the fixture's handling of a bulb with
@@ -917,7 +924,6 @@ table's rest in `tables_racks.dm`), the `soft_landing` element and `get_icon_dim
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/game/objects/structures/beds_chairs/bed.dm:208`, `:211`, `tables_racks.dm:1325` | the medical bed's brakes and the linked operating table's emissive appearances (DV12) | a braked medical bed, a linked table with a patient | with DV12 | `bed.cs`, `tables_racks.cs` |
 
 ## 62. The stasis bed's leaves (M8y slice B, D217, D220)
 
@@ -1098,7 +1104,7 @@ X into Y" line of a storage (`storage.dm:607`); the ID card's and PDA's rename w
 
 Translated: SScameras' camera list and the consoles' camera lists (`get_available_cameras_data`, `get_available_camera_by_tag_list`, the
 filter and the c_tag sort), the camera's `Initialize` (its networks, SScameras, its area, tg's 3% of station cameras off at the round
-start, the alarm handler, the wall mount), `Destroy`, its pictures (`update_icon_state`, `update_overlays` but the emissives, DV12),
+start, the alarm handler, the wall mount), `Destroy`, its pictures (`update_icon_state`, `update_overlays`),
 `toggle_cam` (the message, the wirecutter sound, the alarm, the viewers kicked to static), `can_use`, `setViewRange`, the watching
 hooks, `calculate_active_power`, `isXRay`, `isEmpProof`, `isMotion`; the security camera console whole but the shuttle's networks
 (`ui_interact` with the terminal's sounds and energy, `ui_data`, `ui_static_data`, `switch_camera`, `update_active_camera_screen` with
@@ -1551,7 +1557,6 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/cooldown_action.dm:80` | the action button's maptext (a shortcut's prefix, the seconds left): the client's bar draws no maptext | a player bot's bar | M10+ | `bot_announcement.cs` |
-| `medbot.dm:220`, `:223` | the medbot's emissive overlays (DV12) | a medbot | none | `medbot/medbot.cs` |
 | `modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and ghost control's logs | admin logs | | M10+ | the mirror files |
 | live-partial rows of section "Gaps C3" | the ninja's `ninjadrain_act` (the mop's fantasy bonuses and the cleanbot's `vv_edit_var` are translated) | antagonists | the ninja (group 4) | (generated stubs) |
 
@@ -1625,7 +1630,6 @@ Package J2 translates the job datums and outfits that were inert (security offic
 |---|---|---|---|---|
 | `datums/components/style/style.dm:100` | the style meter, the one source of `TRAIT_MINING_PARRYING`: the bolt's and the blown kiss's parry (`parriable_projectile`) is live, but no miner has the trait | Lavaland's items | not in the plan | leaf |
 | `minerals.dm` gibtonite's overlays on the rock, `flick_overlay_view` | the wall model does not draw a rock's overlays: a struck deposit is heard and read, not seen pulsing | gibtonite in rock | open question in the J6 report | server state is translated |
-| `emissive_appearance` on the beacons and the radio | their glow overlays (DV12) | always | DV12 | leaves |
 | `album.dm` persistence_load, populate_from_id_list, the storage's save_everything | albums across rounds | SSpersistence | later | live-partial rows |
 
 ## 116. Chem smoke and foam (F1, D298)
@@ -1948,7 +1952,7 @@ chassis built from its limbs and step by step, leftovers LO17). The walk is DV35
 
 Translated: `game/machinery/status_display.dm` (the base display, the shared text objects and their marquee, the evac, supply, shuttle
 and AI displays, the alert and status signal procs, `random_message`), `interface/fonts/fonts_datum.dm`'s `get_metrics`, the AI status
-display picture lists of `modules/mob/living/silicon/ai/_preferences.dm`. The emissive screen glow is DV12. The greenscreen came with
+display picture lists of `modules/mob/living/silicon/ai/_preferences.dm`. The greenscreen came with
 section 151; the alerts are posted from a virtual speaker and the status signals from tg's own senders (the program, the AI's emote,
 SSshuttle), the radio's source being any datum as in DM (LO20). Nothing is left.
 
@@ -2004,8 +2008,6 @@ Translated: `code/modules/recycling/disposal/` whole (the pipes and their networ
 trunks), `code/modules/recycling/sortingmachinery.dm` (the parcel, the destination and sales taggers), `stacks/wrap.dm`, the RPD's
 disposal segment, the monkey AI's `stuff_in_disposal` leaf, and the windows DisposalUnit and DestinationTagger.
 
-Nothing is left. The bin's emissive overlays (`bin.dm:612, 617, 620`) are DV12, as every emissive in the port: its 3D model's
-lamps glow and light in the dark with those overlays. The package wrapper's attack log (`wrap.dm:208`) goes through
 `/atom/proc/log_message` and `/mob/log_message`, translated with it.
 
 ## 137. The job-locked uplink items (syndicate G4, D316)
@@ -3087,7 +3089,7 @@ Translated whole: `game/objects/structures/curtains.dm` (with `assembly/doorcont
 `try_attach`), `broken_flooring.dm`, `modules/basketball/hoop.dm` and `basketball.dm`, `structures/plaques/_plaques.dm` and
 `static_plaques.dm`. The random books' query (`random_books.dm:71-90`) reads the library's archive in the server's database
 (section 245, leftovers LO29). A mapped bookcase leaves an inert book (the space law manual, the granters: no book data before their
-Initialize is translated) out of its area's library list (DV27). DV500 (the windows' pictures), DV501 (the vend-a-tray takes an item); the hoop's emissive digits are DV12's.
+Initialize is translated) out of its area's library list (DV27). DV500 (the windows' pictures), DV501 (the vend-a-tray takes an item).
 | `structures/displaycase.dm:45` | the display case's `vv_edit_var` (an admin's edit of `showpiece` or `start_showpiece_type` respawns the showpiece): a live-partial row (`docs/ai/specs/live-partial.txt`) | an admin's View Variables edit | M10+ (admin variable editing) | `Generated/LivePartial/obj.g.cs` |
 | `modules/basketball/controller.dm`, `basketball_map_loading.dm`, `basketball_teams.dm`, `referee.dm` | the basketball minigame: its controller and lobby (the BasketballPanel window), the stadium maps, the teams' outfits and the referee; the minigame hoop's `team_ckeys` are set by the controller only | a ghost's minigames menu | the minigames (PORT-CHECKLIST 11.3) | `modules/basketball/hoop.cs` |
 
@@ -3329,7 +3331,6 @@ Leaves:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `puzzle_pieces.dm:266` | the light mechanism's lit lights' emissive pictures (`emissive_appearance`, DV12) | a lit light | lighting planes | `game/objects/items/puzzle_pieces.cs` |
 | `puzzle_pieces.dm:186` | a hologrid hidden under a floor tile shows no outline on the tile (DV529, as the pressure plate's) | a map that hides one | an image ref in the shim | `game/objects/items/puzzle_pieces.cs` |
 ## 218. The items' odds, part 2 (gaps OD2, D333)
 Translated whole: `items/v8_engine.dm` (the V8 engine held in both hands, its roar and shake in hand, its label teaching the House
@@ -3401,7 +3402,6 @@ RPED), `machine_frame.dm` and `computer/buildandrepair.dm` (`install_parts_from_
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `ash_flora.dm:219` | the glowgrowth's glow overlay (`emissive_appearance`, DV12) | a glowgrowth not picked | never while DV12 stands | `modules/mining/lavaland/ash_flora.cs` |
 | `elephantgraveyard.dm:15` | the bone statues' see-through fade (`/datum/component/seethrough`, DV499) | a player behind a colossal bone | never as such (DV499: the first-person view) | `modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.cs` |
 ## 221. The skills (gaps SL1, D333)
 
@@ -3800,7 +3800,6 @@ removes stale parriers from the wrong list; the floor-loving element balloons on
 SSprocessing even when it started on the fast one. Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `goliath.dm:186`, `tentacle.dm:102`, `watcher.dm:72`, `legion.dm:95`, `legion_brood.dm:130`, `brimdemon.dm:65`, `lobstrosity.dm:70`, `_bileworm.dm:65`, `bileworm_actions.dm:179`, `:247` | the fauna's emissive glows in the dark (DV12) | always | DV12 | the mirror files |
 | the fauna's 3D models | the goliaths, watchers, legions, hivelords, basilisks, brimdemons, bileworms, lobstrosities and the node drone keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 241. Climb in, the MOD drill and the lizards' limbs (gaps FX1, D355)
 The radial's Climb in (DV639) is offered on every live receiver of tg's drag of a player's own mob onto a thing that would take him in
@@ -3854,7 +3853,6 @@ after it appears; `clever_girl`'s `Detach` is declared on `/datum/element/cleani
 unregisters its door signal. Left:
 | `datums/mapgen/Cavegens/IcemoonCaves.dm`, `_maps/RandomRuins/IceRuins/` (the lodge, the abandoned homestead, the plasma facility, the frozen comms, outpost 31) | the ice moon's caves, which place its cave entrances and demonic portals (live since gaps LV5), and its ruins: the ice moon is not loaded with MetaStation, so its mobs spawn only where a live site places them | the ice moon | the ice moon's map (lavaland.md) | (not loaded) |
 | `shuttles/emergency/emergency_ark.dmm`, `emergency_dep_sup.dmm` | the emergency shuttles that carry raptors, gutlunchers, polar bears or wolves | those shuttles | gaps SH1 | (not loaded) |
-| `goldgrub.dm:151` | the goldgrub's emissive glow in the dark (DV12) | always | DV12 | `basic/lavaland/goldgrub/goldgrub.cs` |
 | `raptor_dex.dm:32`, `:43-47`, `raptordex.dm:23`, `:34-38` | the scan's raptor picture and friendship hearts as base64 pictures: the client draws them from their icon and icon states (DV619) | a raptor scanned | DV619 | `basic/lavaland/raptor/raptor_dex.cs` |
 | the mobs' 3D models | the goldgrubs, gutlunchers, raptors (three stages, seven colours), mooks, ice demons, ice whelps, polar bears and wolves keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 
@@ -3891,7 +3889,6 @@ turf lists (two colossus bolts on one wall in a tick); a hotspot made on a wall 
 | `_megafauna.dm:79-87`, `boss.dm:118` | the achievements, the score and the medals of a megafauna or a boss kill; the `kill_achievement` element gives its awards since interface B1 | a megafauna's death | the achievements (D332, owner-deferred) | `datums/elements/kill_achievement.cs` |
 | `_megafauna.dm:69`, `boss.dm:44` | the see-through of a big mob (`seethrough_mob`: a client image trick for large sprites) stays inert | always | M10+ (the client) | (inert) |
 | `_maps/map_files/IceBoxStation`, the ice moon's ruins | the wendigo's, the frost miner's, the clockwork defender's and the Thing's arenas: the ice moon is not loaded, so they live only where something spawns them | the ice moon | the ice moon (not loaded) | (not loaded) |
-| `megafauna/legion.dm:114` | the small legion's eyes glowing (`emissive_appearance`) | always | DV12 | `megafauna/legion.cs` |
 | `create_legion_turrets.dm:81` | tg passes the sentinel's tracer icon and state swapped, so its tracer draws nothing; here it draws (DV623) | a legion sentinel | DV623 | `datums/actions/mobs/create_legion_turrets.cs` |
 | `mining_loot/megafauna/the_thing.dm:129`, `:165` | the AI's `deployed_shell` is not set to the human shell the AI-uplink brain puts it in (DV624) | an AI deployed into the brain's body | DV624 | `mining_loot/megafauna/the_thing.cs` |
 | the megafauna's 3D models | the drake, Bubblegum, the colossus, the hierophant, the legion, the frost miner, the wendigo, the knight, the blood-drunk miner and the Thing keep tg's sprites (required-models.md) | always | the models | `godot/assets/models/models.json` |
@@ -3968,7 +3965,6 @@ spawner that collapses into a chest or a tumor. Kept as tg has them: the chaser 
 the trails (`QDEL_LIST` on `WEAKREF`s), so its trails run on after a cross spike; the concussive gauntlets' bump passes no proximity,
 so only the punch mines; the aura healing's `self_heal` is never read; the broodmother calls `spawn_children` with no target, so its
 babies come without one. Left:
-| `tendril.dm:120` | the tendril's emissive and bloom overlays (DV12) | always | DV12 | `basic/lavaland/tendril/tendril.cs` |
 | `elites/elite.dm:34` | the elites' see-through (`seethrough_mob`, inert: a client image trick for large sprites, as the megafauna's) | always | M10+ (the client) | (inert) |
 | `structures/spawner.dm:253-297` | the cult's eldritch gateway (the proteon spawner) | a cult rune | the cult (antagonist-only, D333) | (inert) |
 | the tendrils', elites' and loot's 3D models | the tendril, the nests, the tumor, the four elites, the boats and the loot keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
@@ -4187,7 +4183,6 @@ iterations wrongly; the emulsify trait's `continue` does nothing; the anxiety tr
 electrogenesis trait registers a trait name as a signal; the hallucinogenic trait checks the fish instead of its eater; the
 nessie-fish evolution is never used.
 | `types/rift.dm:545` | the babbelfish's closer-look excerpt (DV675) | a closer look at a babbelfish | (a deviation) | `types/rift.cs` |
-| `types/air_space.dm`, `types/rift.dm:71` | the starfish's emissive glow (`emissive_appearance`, DV12) | a starfish seen in the dark | the emissive plane (DV12) | `types/air_space.cs` |
 | the fish's 3D models | the fish, the mount, the fish cases, the encyclopedia and the babbel ears keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 254. The anomaly cores, the gizmos and the pads (gaps OR2, D339)
 Live: `research/anomaly/` whole: the anomaly refinery (`anomaly_refinery.dm`: a raw core and a transfer valve go in, the implosion opens
@@ -4285,7 +4280,6 @@ Deviations: DV683 (the Aquarium window's locked sections).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 | --- | --- | --- | --- | --- |
-| `fish_analyzer.dm:63` | the analyzer's screen glow (`emissive_appearance`, DV12) | a fish analyzer seen in the dark | the emissive plane (DV12) | `fishing/aquarium/fish_analyzer.cs` |
 | the aquariums' 3D models | the aquariums, the fish tanks, the upgrade kits, the props, the fish analyzer, the athletic gloves and the fishing boxes keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 255. MetaStation's small leftovers (gaps MT1, the 2026-11-26 audit)
 Live: the blobstart, generic maintenance and security equipment landmarks (`effects/landmarks.dm:362-390`) fill `GLOB.blobstart`,
@@ -5189,7 +5183,7 @@ Part b's sacrifice translated `knowledge/sacrifice_knowledge/` whole (the Heartb
 the shadow realm's chain, the reroll ritual, the unholy determination, the curse on the sacrificed, the landmarks and gates, the
 moods), the shadow realm itself (`_maps/templates/lazy_templates/heretic_sacrifice.dmm`, converted), `items/corrupted_organs.dm`
 whole with `elements/corrupted_organ.dm` (the corrupt heart's cell line is live with its heart) and the nebula vomit with its worms
-(`mess.dm:222-255`, its glow under DV12).
+(`mess.dm:222-255`).
 Part b's tier one side knowledge translated `knowledge/side_knowledge/tier_one.dm` (the Codex Cicatrix ritual, Warren King's Welcome,
 the miraculous mirror's eye check, the Cloak of Shadow's living-heart check and the lodestone, DV1457; its data-only knowledges were
 live already) with its items: `items/heretic_necks.dm` (the amber focus, the warm and piercing eldritch medallions),

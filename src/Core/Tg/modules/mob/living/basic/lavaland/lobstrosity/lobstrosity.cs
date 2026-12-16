@@ -54,7 +54,7 @@ public partial class mob_living_basic_mining_lobstrosity : mob_living_basic_mini
     {
         object dot = await base.update_overlays(__extra);
         if (stat != DEAD)
-            Dm.Deferred("code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:70", "update_overlays: emissive_appearance(icon, \"[icon_living]_e\", src), the lobstrosity's glow in the dark (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e", icon_living), this, effect_type: EMISSIVE_NO_BLOOM));
         return dot;
     }
 

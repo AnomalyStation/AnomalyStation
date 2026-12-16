@@ -460,7 +460,7 @@ public partial class obj_structure_extraction_point : obj_structure
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): . += emissive_appearance(icon, "[icon_state]_light", src, alpha = src.alpha), the glow on the emissive plane, is not created
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_light", icon_state), this, alpha: alpha));
         return dot;
     }
 }

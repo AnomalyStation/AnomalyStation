@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Lavaland L2a (D304): the whole file; the alloys (the smelter's auto-unlocking techweb, SSresearch's designs) since silicons SI3
-// (D326). The emissive overlays are DV12's. The var block is generated (D111).
+// (D326). The var block is generated (D111).
 
 /**********************Ore Redemption Unit (ORM)**************************/
 //Turns all the various mining machines into a single unit to speed up mining and establish a point system
@@ -509,9 +509,16 @@ public partial class obj_machinery_mineral_ore_redemption : obj_machinery_minera
 
         ore_input.color = COLOR_MODERATE_BLUE;
         ore_output.color = COLOR_SECURITY_RED;
-        // DEVIATION(DV12): light_in and light_out, the two arrows' emissive_appearance copies (their glow in the dark)
+        mutable_appearance light_in = emissive_appearance(ore_input.icon, ore_input.icon_state, offset_spokesman: this, alpha: ore_input.alpha) as mutable_appearance;
+        light_in.pixel_z = ore_input.pixel_z;
+        light_in.pixel_w = ore_input.pixel_w;
+        mutable_appearance light_out = emissive_appearance(ore_output.icon, ore_output.icon_state, offset_spokesman: this, alpha: ore_output.alpha) as mutable_appearance;
+        light_out.pixel_z = ore_output.pixel_z;
+        light_out.pixel_w = ore_output.pixel_w;
         Dm.append(ref dot, ore_input);
         Dm.append(ref dot, ore_output);
+        Dm.append(ref dot, light_in);
+        Dm.append(ref dot, light_out);
         return dot;
     }
 }

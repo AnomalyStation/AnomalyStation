@@ -98,7 +98,7 @@ public partial class mob_living_basic_mining_legion : mob_living_basic_mining
     {
         object dot = await base.update_overlays(__extra);
         if (stat != DEAD && Dm.truthy(has_emissive)) // Shouldn't really happen but just in case
-            Dm.Deferred("code/modules/mob/living/basic/lavaland/legion/legion.dm:95", "update_overlays: emissive_appearance(icon, \"[icon_living]_e\", src), the legion's glow in the dark (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e", icon_living), this, effect_type: EMISSIVE_BLOOM));
         return dot;
     }
 

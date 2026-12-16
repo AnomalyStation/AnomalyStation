@@ -12,8 +12,7 @@ namespace Anomaly.Core.Tg;
 // Gaps ST2 (D333): the whole file (the basketball hoop: dunking an item or an aggressively grabbed mob into it, throws scored by the
 // distance and the aim, the two- and three-pointers on its scoreboard of tg's day-counter digits beside the backboard, turned by a
 // wrench, the score reset by a ctrl-click; the minigame's hoops that refuse their own team's balls). The minigame itself
-// (controller.dm, its stadium maps, teams and referee) is not ported: not-translated.md 204. The digits' emissive copies are not made
-// (DV12). The crafting recipe is var-only. The var blocks are generated (D111).
+// (controller.dm, its stadium maps, teams and referee) is not ported: not-translated.md 204. The crafting recipe is var-only. The var blocks are generated (D111).
 
 // tg: code/modules/basketball/hoop.dm:12
 public partial class obj_structure_hoop : obj_structure
@@ -98,17 +97,20 @@ public partial class obj_structure_hoop : obj_structure
         float ones = Dm.mod(total_score, 10);
         mutable_appearance ones_overlay = mutable_appearance(Dm.resource("icons/obj/signs.dmi"), Dm.text("days_[]", ones), layer + 0.01f) as mutable_appearance;
         ones_overlay.pixel_w = 4;
-        // DEVIATION(DV12): var/mutable_appearance/emissive_ones_overlay = emissive_appearance('icons/obj/signs.dmi', "days_[ones]", src,
-        // alpha = src.alpha), pixel_w 4, the digit's glow on the emissive plane, is not created
+        mutable_appearance emissive_ones_overlay = emissive_appearance(Dm.resource("icons/obj/signs.dmi"), Dm.text("days_[]", ones), this, alpha: alpha) as mutable_appearance;
+        emissive_ones_overlay.pixel_w = 4;
         // scoreboard.add_overlay(ones_overlay): /image/proc/add_overlay(x) is `overlays |= x` (controllers/subsystem/overlays.dm:113)
         Dm.combine(ref scoreboard.overlays, ones_overlay);
+        Dm.combine(ref scoreboard.overlays, emissive_ones_overlay);
 
         float tens = Dm.mod(total_score / 10, 10);
         mutable_appearance tens_overlay = mutable_appearance(Dm.resource("icons/obj/signs.dmi"), Dm.text("days_[]", tens), layer + 0.01f) as mutable_appearance;
         tens_overlay.pixel_w = -5;
 
-        // DEVIATION(DV12): emissive_tens_overlay (pixel_w -5), the tens digit's glow, is not created
+        mutable_appearance emissive_tens_overlay = emissive_appearance(Dm.resource("icons/obj/signs.dmi"), Dm.text("days_[]", tens), this, alpha: alpha) as mutable_appearance;
+        emissive_tens_overlay.pixel_w = -5;
         Dm.combine(ref scoreboard.overlays, tens_overlay); // scoreboard.add_overlay(tens_overlay), as the ones
+        Dm.combine(ref scoreboard.overlays, emissive_tens_overlay);
         return dot;
     }
 

@@ -195,9 +195,8 @@ public partial class mob_living_simple_animal_hostile_megafauna_legion_small : m
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // if (stat != DEAD) . += emissive_appearance(icon, "[icon_state]_e", src, effect_type = EMISSIVE_NO_BLOOM): the eyes' glow on
-        // the emissive plane (DEVIATION DV12)
-        Dm.Deferred("code/modules/mob/living/simple_animal/hostile/megafauna/legion.dm:114", "update_overlays: emissive_appearance of the small legion's eyes (DEVIATION DV12)");
+        if (stat != DEAD) // Shouldn't really happen but just in case
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e", icon_state), this, effect_type: EMISSIVE_NO_BLOOM));
         return dot;
     }
 }

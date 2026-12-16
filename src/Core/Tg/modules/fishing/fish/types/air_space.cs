@@ -57,8 +57,8 @@ public partial class obj_item_fish_starfish : obj_item_fish
     // tg: code/modules/fishing/fish/types/air_space.dm:106
     public virtual object add_emissive()
     {
-        // DEVIATION(DV12): if(status == FISH_ALIVE) return emissive_appearance(icon, "starfish_emissive", src, effect_type = EMISSIVE_NO_BLOOM),
-        // the dim glow on the emissive plane: the 3D client renders light itself
+        if (Dm.eq(status, FISH_ALIVE))
+            return emissive_appearance(icon, "starfish_emissive", this, effect_type: EMISSIVE_NO_BLOOM);
         return null;
     }
 

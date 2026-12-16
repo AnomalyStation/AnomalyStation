@@ -49,8 +49,7 @@ public partial class mob_living_basic_netguardian : mob_living_basic
         DmList dot = await base.update_overlays(__extra) as DmList;
         if (stat == DEAD)
             return dot;
-        // DEVIATION(DV12): . += emissive_appearance(icon, "netguardian_emissive", src), the glow on the emissive plane, is not created
-        Dm.Deferred("code/modules/bitrunning/antagonists/netguardian.dm:81", "update_overlays: emissive_appearance of the netguardian's lights (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, "netguardian_emissive", this));
         return dot;
     }
 }
@@ -69,8 +68,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
         DmList overlays = Dm.list();
         Dm.append(ref overlays, mutable_appearance(overlay_icon, "scan"));
         Dm.append(ref overlays, mutable_appearance(overlay_icon, "rockets"));
-        // DEVIATION(DV12): overlays += emissive_appearance(overlay_icon, "scan", player), the glow on the emissive plane, is not created
-        Dm.Deferred("code/modules/bitrunning/antagonists/netguardian.dm:101", "Activate: emissive_appearance of the scan (DEVIATION DV12)");
+        Dm.append(ref overlays, emissive_appearance(overlay_icon, "scan", player));
         player.add_overlay(overlays);
 
         StartCooldown();

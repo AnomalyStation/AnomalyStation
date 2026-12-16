@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the emissive overlays (DV12), the combat logs and the nukie's tactical map (gaps package C3); the linked techweb
+// The whole file but the combat logs and the nukie's tactical map (gaps package C3); the linked techweb
 // and its research upgrades since silicons SI3 (D326).
 
 // tg: code/modules/mob/living/basic/bots/medbot/medbot.dm:3
@@ -236,12 +236,12 @@ public partial class mob_living_basic_bot_medbot : mob_living_basic_bot
             if (HAS_TRAIT(this, TRAIT_INCAPACITATED))
             {
                 Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_overlay_incapacitated", base_icon_state)));
-                // emissive_appearance: DV12
+                Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_overlay_incapacitated", base_icon_state), this, alpha: alpha));
             }
             else if (Dm.truthy(Dm.bitand(bot_mode_flags, BOT_MODE_ON)))
             {
                 Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_overlay_on_[]", base_icon_state, mode_suffix)));
-                // emissive_appearance: DV12
+                Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_overlay_on_[]", base_icon_state, mode_suffix), this, alpha: alpha));
             }
         }
         return dot;

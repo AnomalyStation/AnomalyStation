@@ -1162,7 +1162,7 @@ public partial class obj_effect_fishing_float : obj_effect
         mutable_appearance overlay = mutable_appearance(icon, "lure_light") as mutable_appearance;
         overlay.color = Dm.truthy(spin_ready) ? COLOR_GREEN : COLOR_RED;
         Dm.append(ref dot, overlay);
-        // DEVIATION(DV12): . += emissive_appearance(icon, "lure_light_emissive", src, alpha = src.alpha, effect_type = EMISSIVE_NO_BLOOM), the light's glow on the emissive plane
+        Dm.append(ref dot, emissive_appearance(icon, "lure_light_emissive", this, alpha: alpha, effect_type: EMISSIVE_NO_BLOOM));
         return dot;
     }
 }

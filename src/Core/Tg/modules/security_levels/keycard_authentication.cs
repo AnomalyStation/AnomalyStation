@@ -205,7 +205,7 @@ public partial class obj_machinery_keycard_auth : obj_machinery
         if (event_source != null && !Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))))
         {
             dot.Add(mutable_appearance(icon, "auth_on"));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "auth_on", src, alpha = src.alpha)
+            dot.Add(emissive_appearance(icon, "auth_on", this, alpha: alpha));
         }
         return dot;
     }

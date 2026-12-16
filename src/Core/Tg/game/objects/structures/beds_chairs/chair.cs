@@ -174,10 +174,11 @@ public partial class obj_structure_chair : obj_structure
         if (!Dm.truthy(has_buckled_mobs()))
             return dot;
         mutable_appearance armrest = (mutable_appearance)mutable_appearance(icon, Dm.text("[]_armrest", icon_state), ABOVE_MOB_LAYER, this, appearance_flags: KEEP_APART);
-        Dm.Deferred("code/game/objects/structures/beds_chairs/chair.dm:105", "update_overlays: emissive_blocker of the armrest (DEVIATION DV12)");
+        object armrest_blocker = emissive_blocker(icon, Dm.text("[]_armrest", icon_state), this, ABOVE_MOB_LAYER);
         if (Dm.truthy(cached_color_filter)) // M6 slice 7b (D156): the colour filter reaches the client
             armrest = filter_appearance_recursive(armrest, cached_color_filter);
         Dm.append(ref dot, armrest);
+        Dm.append(ref dot, armrest_blocker);
         return dot;
     }
 

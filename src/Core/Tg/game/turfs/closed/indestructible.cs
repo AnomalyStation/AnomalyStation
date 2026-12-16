@@ -127,8 +127,7 @@ public partial class turf_closed_indestructible_riveted_hierophant : turf_closed
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // . += emissive_appearance('icons/turf/walls/hierophant_wall_e.dmi', icon_state, src): the runes' glow on the emissive plane
-        // (DEVIATION DV12)
+        Dm.append(ref dot, emissive_appearance(Dm.resource("icons/turf/walls/hierophant_wall_e.dmi"), icon_state, this));
         return dot;
     }
 }

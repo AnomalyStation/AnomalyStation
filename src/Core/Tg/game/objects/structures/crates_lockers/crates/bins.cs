@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // gaps ST3 (D333): the file whole, the trash bin: its fill drawn (empty, some, full), a trash bag filled from it with the lid's flick
-// and sounds, the push broom's garbage swept into it. Its emissive overlay is DV12's, as every emissive in the port: the client draws
-// lamps from the 3D model. The var block is generated (D111).
+// and sounds, the push broom's garbage swept into it. The var block is generated (D111).
 
 // tg: code/game/objects/structures/crates_lockers/crates/bins.dm:1
 public partial class obj_structure_closet_crate_bin : obj_structure_closet_crate
@@ -30,7 +29,7 @@ public partial class obj_structure_closet_crate_bin : obj_structure_closet_crate
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         DmList dot = await base.update_overlays(__extra) as DmList ?? Dm.list();
-        // DEVIATION(DV12): . += emissive_appearance(icon, base_icon_state + "_empty", src, alpha = src.alpha), the bin's glow
+        Dm.append(dot, emissive_appearance(icon, (string)base_icon_state + "_empty", this, alpha: alpha));
         if (contents.Count == 0)
         {
             Dm.append(dot, (string)base_icon_state + "_empty");
