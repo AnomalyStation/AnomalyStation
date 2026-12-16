@@ -334,6 +334,7 @@ fix. Off-station (group 3): Ice Box's mounted guns come with A23's cannons only 
   in front of the window (a25 window.png).
 - The void (a25 void.png): the wisp food reads dim, the wisp's own light is unseen on the black floor, and an orange-lit ceiling
   grid and grey edge haze show where tg's void is black.
+- The pirate captain's eyepatch can't be seen from 3 tiles (a23 outfit.png).
 - AntagInfoVoidwalker: the quote has no left bar, the divider is unseen, and the power labels are centred where tg aligns them
   with the first line.
 
