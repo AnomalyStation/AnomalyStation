@@ -2251,9 +2251,9 @@ public partial class obj_projectile_bullet_cannonball_meteorslug : obj_projectil
     }
 }
 
-// tg: code/modules/projectiles/projectile/bullets/cannonball.dm:94
-[DmPath("/obj/projectile/bullet/ballista_spear"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_bullet_ballista_spear : obj_projectile_bullet
+// tg: code/modules/projectiles/projectile/bullets/cannonball.dm:94 (the var block of a hand-written class)
+[DmPath("/obj/projectile/bullet/ballista_spear")]
+public partial class obj_projectile_bullet_ballista_spear
 {
     // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:94
     public obj_projectile_bullet_ballista_spear()
@@ -2273,9 +2273,9 @@ public partial class obj_projectile_bullet_ballista_spear : obj_projectile_bulle
     }
 }
 
-// tg: code/modules/projectiles/projectile/bullets/cannonball.dm:116
-[DmPath("/obj/projectile/bullet/ballista_spear/dragonator"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_bullet_ballista_spear_dragonator : obj_projectile_bullet_ballista_spear
+// tg: code/modules/projectiles/projectile/bullets/cannonball.dm:116 (the var block of a hand-written class)
+[DmPath("/obj/projectile/bullet/ballista_spear/dragonator")]
+public partial class obj_projectile_bullet_ballista_spear_dragonator
 {
     // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:116
     public obj_projectile_bullet_ballista_spear_dragonator()
@@ -2290,9 +2290,9 @@ public partial class obj_projectile_bullet_ballista_spear_dragonator : obj_proje
     }
 }
 
-// tg: code/modules/projectiles/projectile/bullets/cannonball.dm:133
-[DmPath("/obj/projectile/bullet/ballista_spear/prod"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_bullet_ballista_spear_prod : obj_projectile_bullet_ballista_spear
+// tg: code/modules/projectiles/projectile/bullets/cannonball.dm:133 (the var block of a hand-written class)
+[DmPath("/obj/projectile/bullet/ballista_spear/prod")]
+public partial class obj_projectile_bullet_ballista_spear_prod
 {
     public obj_item_melee_baton_security_cattleprod held_prod; // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:142
 
@@ -4453,9 +4453,9 @@ public partial class obj_projectile_magic_zap
     }
 }
 
-// tg: code/modules/projectiles/guns/special/hand_of_midas.dm:126
-[DmPath("/obj/projectile/magic/midas_round"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_magic_midas_round : obj_projectile_magic
+// tg: code/modules/projectiles/guns/special/hand_of_midas.dm:126 (the var block of a hand-written class)
+[DmPath("/obj/projectile/magic/midas_round")]
+public partial class obj_projectile_magic_midas_round
 {
     public float gold_charge = 0; // tg: code/modules/projectiles/guns/special/hand_of_midas.dm:136
 

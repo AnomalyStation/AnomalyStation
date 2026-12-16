@@ -2727,9 +2727,9 @@ public partial class datum_status_effect_careful_driving
     }
 }
 
-// tg: code/datums/status_effects/debuffs/debuffs.dm:1173
-[DmPath("/datum/status_effect/midas_blight"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_midas_blight : datum_status_effect
+// tg: code/datums/status_effects/debuffs/debuffs.dm:1173 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/midas_blight")]
+public partial class datum_status_effect_midas_blight
 {
     public string midas_state = "midas_1"; // tg: code/datums/status_effects/debuffs/debuffs.dm:1180
     public float goldscale = 30; // tg: code/datums/status_effects/debuffs/debuffs.dm:1182

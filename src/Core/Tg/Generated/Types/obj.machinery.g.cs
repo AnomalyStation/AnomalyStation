@@ -9849,9 +9849,9 @@ public partial class obj_machinery_ai_voicechanger
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:4
-[DmPath("/obj/machinery/shuttle_scrambler"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_shuttle_scrambler : obj_machinery
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/machinery/shuttle_scrambler")]
+public partial class obj_machinery_shuttle_scrambler
 {
     public float? active = 0; // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:10
     public float credits_stored = 0; // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:12
@@ -9868,9 +9868,9 @@ public partial class obj_machinery_shuttle_scrambler : obj_machinery
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:124
-[DmPath("/obj/machinery/loot_locator"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_loot_locator : obj_machinery
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:124 (the var block of a hand-written class)
+[DmPath("/obj/machinery/loot_locator")]
+public partial class obj_machinery_loot_locator
 {
     public float locate_cooldown = 0; // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:130
 

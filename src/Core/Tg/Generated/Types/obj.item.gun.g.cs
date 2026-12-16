@@ -6329,9 +6329,9 @@ public partial class obj_item_gun_magic_staff_shrink
     }
 }
 
-// tg: code/modules/projectiles/guns/special/hand_of_midas.dm:4
-[DmPath("/obj/item/gun/magic/midas_hand"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_midas_hand : obj_item_gun_magic
+// tg: code/modules/projectiles/guns/special/hand_of_midas.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/midas_hand")]
+public partial class obj_item_gun_magic_midas_hand
 {
     public float gold_timer = 30; // tg: code/modules/projectiles/guns/special/hand_of_midas.dm:24
     public float gold_suck_range = 2; // tg: code/modules/projectiles/guns/special/hand_of_midas.dm:26

@@ -112678,6 +112678,31 @@ public static partial class TypeOrder
 44911	n
 #range_boost
 34554	f0
+#rank
+6490	f1
+39011	sDeserter
+39012	sRenegade Leader
+39013	sRogue
+39014	sMate
+39015	sCaptain
+39016	sGunner
+39017	sHigh-born
+39018	sOld-guard
+39019	sTop-drawer
+39020	sPharmacist
+39021	sPharmacist Director
+39022	sPharmacist
+39023	sTider
+39024	sTidemaster
+39025	sAgent
+39026	sHead Auditor
+39027	sScintillant
+39028	sRadiant
+39029	sCoruscant
+39030	sFootsoldier
+39031	sWarlord
+39032	sGitarisuto
+39033	sBookaru
 #rarity
 32003	f0
 32006	f15

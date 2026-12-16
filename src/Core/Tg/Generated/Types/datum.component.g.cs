@@ -3138,9 +3138,9 @@ public partial class datum_component_profound_fisher
     public float delete_rod_when_deleted = 1; // tg: code/datums/components/profound_fisher.dm:6
 }
 
-// tg: code/datums/components/projectile_instance_drop.dm:3
-[DmPath("/datum/component/projectile_instance_drop"), DmGeneratedOnly, DmInert]
-public partial class datum_component_projectile_instance_drop : datum_component
+// tg: code/datums/components/projectile_instance_drop.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/projectile_instance_drop")]
+public partial class datum_component_projectile_instance_drop
 {
     public atom_movable dropped_atom; // tg: code/datums/components/projectile_instance_drop.dm:4
 

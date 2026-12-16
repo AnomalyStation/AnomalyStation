@@ -12281,9 +12281,9 @@ public partial class obj_structure_handrail
     }
 }
 
-// tg: code/game/objects/structures/cannons/cannon.dm:7
-[DmPath("/obj/structure/cannon"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_cannon : obj_structure
+// tg: code/game/objects/structures/cannons/cannon.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/structure/cannon")]
+public partial class obj_structure_cannon
 {
     public float anchorable_cannon = 1; // tg: code/game/objects/structures/cannons/cannon.dm:15
     public obj_item_stack_cannonball loaded_cannonball; // tg: code/game/objects/structures/cannons/cannon.dm:16
@@ -12305,9 +12305,9 @@ public partial class obj_structure_cannon : obj_structure
     }
 }
 
-// tg: code/game/objects/structures/cannons/cannon.dm:123
-[DmPath("/obj/structure/cannon/trash"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_cannon_trash : obj_structure_cannon
+// tg: code/game/objects/structures/cannons/cannon.dm:123 (the var block of a hand-written class)
+[DmPath("/obj/structure/cannon/trash")]
+public partial class obj_structure_cannon_trash
 {
     public float fires_before_deconstruction = 5; // tg: code/game/objects/structures/cannons/cannon.dm:129
 
@@ -12329,9 +12329,9 @@ public partial class obj_structure_cannon_trash : obj_structure_cannon
     }
 }
 
-// tg: code/game/objects/structures/cannons/cannon.dm:155
-[DmPath("/obj/structure/cannon/mystery_box"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_cannon_mystery_box : obj_structure_cannon
+// tg: code/game/objects/structures/cannons/cannon.dm:155 (the var block of a hand-written class)
+[DmPath("/obj/structure/cannon/mystery_box")]
+public partial class obj_structure_cannon_mystery_box
 {
     // tg: code/game/objects/structures/cannons/cannon.dm:155
     public obj_structure_cannon_mystery_box()
@@ -12342,9 +12342,9 @@ public partial class obj_structure_cannon_mystery_box : obj_structure_cannon
     }
 }
 
-// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:5
-[DmPath("/obj/structure/mounted_gun"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_mounted_gun : obj_structure
+// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/structure/mounted_gun")]
+public partial class obj_structure_mounted_gun
 {
     public string fire_suffix = "_fire"; // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:14
     public float anchorable_gun = 1; // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:16
@@ -12386,9 +12386,9 @@ public partial class obj_structure_mounted_gun : obj_structure
     }
 }
 
-// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:185
-[DmPath("/obj/structure/mounted_gun/organ_gun"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_mounted_gun_organ_gun : obj_structure_mounted_gun
+// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:185 (the var block of a hand-written class)
+[DmPath("/obj/structure/mounted_gun/organ_gun")]
+public partial class obj_structure_mounted_gun_organ_gun
 {
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:185
     public obj_structure_mounted_gun_organ_gun()
@@ -12418,7 +12418,7 @@ public partial class obj_structure_mounted_gun_organ_gun : obj_structure_mounted
 }
 
 // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:237
-[DmPath("/obj/structure/mounted_gun/canister_gatling"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/mounted_gun/canister_gatling"), DmGeneratedOnly]
 public partial class obj_structure_mounted_gun_canister_gatling : obj_structure_mounted_gun
 {
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:237
@@ -12447,9 +12447,9 @@ public partial class obj_structure_mounted_gun_canister_gatling : obj_structure_
     }
 }
 
-// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:268
-[DmPath("/obj/structure/mounted_gun/ratvarian_repeater"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_mounted_gun_ratvarian_repeater : obj_structure_mounted_gun
+// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:268 (the var block of a hand-written class)
+[DmPath("/obj/structure/mounted_gun/ratvarian_repeater")]
+public partial class obj_structure_mounted_gun_ratvarian_repeater
 {
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:268
     public obj_structure_mounted_gun_ratvarian_repeater()
@@ -12482,9 +12482,9 @@ public partial class obj_structure_mounted_gun_ratvarian_repeater : obj_structur
     }
 }
 
-// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:326
-[DmPath("/obj/structure/mounted_gun/ballista"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_mounted_gun_ballista : obj_structure_mounted_gun
+// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:326 (the var block of a hand-written class)
+[DmPath("/obj/structure/mounted_gun/ballista")]
+public partial class obj_structure_mounted_gun_ballista
 {
     public obj_item loaded_spear; // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:358
 

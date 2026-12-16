@@ -13380,11 +13380,11 @@ proc	/datum/status_effect/teleport_madness	tick	code/datums/status_effects/debuf
 type	/datum/status_effect/careful_driving	/datum/status_effect	code/datums/status_effects/debuffs/debuffs.dm:1150	live	datum_status_effect_careful_driving	1	0
 proc	/datum/status_effect/careful_driving	on_apply	code/datums/status_effects/debuffs/debuffs.dm:1155		yes	full	proc
 proc	/datum/status_effect/careful_driving	on_remove	code/datums/status_effects/debuffs/debuffs.dm:1159		yes	full	proc
-type	/datum/status_effect/midas_blight	/datum/status_effect	code/datums/status_effects/debuffs/debuffs.dm:1173	inert	datum_status_effect_midas_blight	0	0
-proc	/datum/status_effect/midas_blight	on_creation	code/datums/status_effects/debuffs/debuffs.dm:1184	new_owner,duration	no	-	proc
-proc	/datum/status_effect/midas_blight	tick	code/datums/status_effects/debuffs/debuffs.dm:1196	seconds_between_ticks	no	-	proc
-proc	/datum/status_effect/midas_blight	on_update_overlays	code/datums/status_effects/debuffs/debuffs.dm:1224	parent_atom,overlays	no	-	proc root
-proc	/datum/status_effect/midas_blight	on_remove	code/datums/status_effects/debuffs/debuffs.dm:1232		no	-	proc
+type	/datum/status_effect/midas_blight	/datum/status_effect	code/datums/status_effects/debuffs/debuffs.dm:1173	live	datum_status_effect_midas_blight	1	0
+proc	/datum/status_effect/midas_blight	on_creation	code/datums/status_effects/debuffs/debuffs.dm:1184	new_owner,duration	yes	full	proc
+proc	/datum/status_effect/midas_blight	tick	code/datums/status_effects/debuffs/debuffs.dm:1196	seconds_between_ticks	yes	full	proc
+proc	/datum/status_effect/midas_blight	on_update_overlays	code/datums/status_effects/debuffs/debuffs.dm:1224	parent_atom,overlays	yes	full	proc root
+proc	/datum/status_effect/midas_blight	on_remove	code/datums/status_effects/debuffs/debuffs.dm:1232		yes	full	proc
 type	/datum/status_effect/designated_target	/datum/status_effect	code/datums/status_effects/debuffs/debuffs.dm:1247	live	datum_status_effect_designated_target	1	0
 proc	/datum/status_effect/designated_target	on_apply	code/datums/status_effects/debuffs/debuffs.dm:1254		yes	full	proc
 proc	/datum/status_effect/designated_target	tick	code/datums/status_effects/debuffs/debuffs.dm:1260	seconds_between_ticks	yes	full	proc
@@ -19528,14 +19528,14 @@ proc	/datum/component/profound_fisher	should_fish_on	code/datums/components/prof
 proc	/datum/component/profound_fisher	begin_fishing	code/datums/components/profound_fisher.dm:112	user,target	yes	full	proc root
 proc	/datum/component/profound_fisher	stop_fishing	code/datums/components/profound_fisher.dm:116	source	yes	full	proc root
 proc	/datum/component/profound_fisher	pretend_fish	code/datums/components/profound_fisher.dm:120	source,target	yes	full	proc root
-type	/datum/component/projectile_instance_drop	/datum/component	code/datums/components/projectile_instance_drop.dm:3	inert	datum_component_projectile_instance_drop	0	0
-proc	/datum/component/projectile_instance_drop	Initialize	code/datums/components/projectile_instance_drop.dm:6	dropped_atom	no	-	proc
-proc	/datum/component/projectile_instance_drop	RegisterWithParent	code/datums/components/projectile_instance_drop.dm:14		no	-	proc
-proc	/datum/component/projectile_instance_drop	UnregisterFromParent	code/datums/components/projectile_instance_drop.dm:20		no	-	proc
-proc	/datum/component/projectile_instance_drop	Destroy	code/datums/components/projectile_instance_drop.dm:26	force	no	-	proc
-proc	/datum/component/projectile_instance_drop	on_projectile_hit	code/datums/components/projectile_instance_drop.dm:31	source,firer,target,angle,hit_limb_zone,blocked,pierce_hit	no	-	proc root
-proc	/datum/component/projectile_instance_drop	drop_item	code/datums/components/projectile_instance_drop.dm:37	source	no	-	proc root
-proc	/datum/component/projectile_instance_drop	on_instance_left	code/datums/components/projectile_instance_drop.dm:47		no	-	proc root
+type	/datum/component/projectile_instance_drop	/datum/component	code/datums/components/projectile_instance_drop.dm:3	live	datum_component_projectile_instance_drop	1	0
+proc	/datum/component/projectile_instance_drop	Initialize	code/datums/components/projectile_instance_drop.dm:6	dropped_atom	yes	full	proc
+proc	/datum/component/projectile_instance_drop	RegisterWithParent	code/datums/components/projectile_instance_drop.dm:14		yes	full	proc
+proc	/datum/component/projectile_instance_drop	UnregisterFromParent	code/datums/components/projectile_instance_drop.dm:20		yes	full	proc
+proc	/datum/component/projectile_instance_drop	Destroy	code/datums/components/projectile_instance_drop.dm:26	force	yes	full	proc
+proc	/datum/component/projectile_instance_drop	on_projectile_hit	code/datums/components/projectile_instance_drop.dm:31	source,firer,target,angle,hit_limb_zone,blocked,pierce_hit	yes	full	proc root
+proc	/datum/component/projectile_instance_drop	drop_item	code/datums/components/projectile_instance_drop.dm:37	source	yes	full	proc root
+proc	/datum/component/projectile_instance_drop	on_instance_left	code/datums/components/projectile_instance_drop.dm:47		yes	full	proc root
 type	/datum/component/item_as_prosthetic_limb	/datum/component	code/datums/components/prosthetic_item.dm:5	live	datum_component_item_as_prosthetic_limb	1	0
 proc	/datum/component/item_as_prosthetic_limb	Initialize	code/datums/components/prosthetic_item.dm:11	prosthetic_item,drop_prob	yes	full	proc
 proc	/datum/component/item_as_prosthetic_limb	InheritComponent	code/datums/components/prosthetic_item.dm:24	new_comp,i_am_original,prosthetic_item,drop_prob	yes	full	proc
@@ -36838,20 +36838,20 @@ proc	/datum/export	get_cost	code/modules/cargo/exports.dm:171	exported_item,appl
 proc	/datum/export	applies_to	code/modules/cargo/exports.dm:182	exported_item,apply_elastic,export_markets	yes	full	proc root
 proc	/datum/export	sell_object	code/modules/cargo/exports.dm:204	sold_item,report,dry_run,apply_elastic	yes	full	proc root
 proc	/datum/export	total_printout	code/modules/cargo/exports.dm:238	ex,notes	yes	full	proc root
-type	/datum/export/pirate	/datum/export	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:425	inert	datum_export_pirate	0	0
-proc	/datum/export/pirate	find_loot	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:429		no	-	proc root
-type	/datum/export/pirate/ransom	/datum/export/pirate	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:433	inert	datum_export_pirate_ransom	0	0
-proc	/datum/export/pirate/ransom	find_loot	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:437		no	-	proc
-proc	/datum/export/pirate/ransom	get_base_cost	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:445	ransomee	no	-	proc
-proc	/datum/export/pirate/ransom	sell_object	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:455	sold_item,report,dry_run,apply_elastic	no	-	proc
-proc	/datum/export/pirate/ransom	send_back_to_station	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:475	prisoner	no	-	proc root
-type	/datum/export/pirate/parrot	/datum/export/pirate	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:483	inert	datum_export_pirate_parrot	0	0
-proc	/datum/export/pirate/parrot	find_loot	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:487		no	-	proc
-type	/datum/export/pirate/cash	/datum/export/pirate	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:494	inert	datum_export_pirate_cash	0	0
-proc	/datum/export/pirate/cash	get_amount	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:499	cash	no	-	proc
-proc	/datum/export/pirate/cash	get_base_cost	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:502	cash	no	-	proc
-type	/datum/export/pirate/holochip	/datum/export/pirate	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:506	inert	datum_export_pirate_holochip	0	0
-proc	/datum/export/pirate/holochip	get_base_cost	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:510	chip	no	-	proc
+type	/datum/export/pirate	/datum/export	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:425	live	datum_export_pirate	1	0
+proc	/datum/export/pirate	find_loot	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:429		yes	full	proc root
+type	/datum/export/pirate/ransom	/datum/export/pirate	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:433	live	datum_export_pirate_ransom	1	0
+proc	/datum/export/pirate/ransom	find_loot	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:437		yes	full	proc
+proc	/datum/export/pirate/ransom	get_base_cost	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:445	ransomee	yes	full	proc
+proc	/datum/export/pirate/ransom	sell_object	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:455	sold_item,report,dry_run,apply_elastic	yes	full	proc
+proc	/datum/export/pirate/ransom	send_back_to_station	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:475	prisoner	yes	full	proc root
+type	/datum/export/pirate/parrot	/datum/export/pirate	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:483	live	datum_export_pirate_parrot	1	0
+proc	/datum/export/pirate/parrot	find_loot	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:487		yes	full	proc
+type	/datum/export/pirate/cash	/datum/export/pirate	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:494	live	datum_export_pirate_cash	1	0
+proc	/datum/export/pirate/cash	get_amount	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:499	cash	yes	full	proc
+proc	/datum/export/pirate/cash	get_base_cost	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:502	cash	yes	full	proc
+type	/datum/export/pirate/holochip	/datum/export/pirate	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:506	live	datum_export_pirate_holochip	1	0
+proc	/datum/export/pirate/holochip	get_base_cost	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:510	chip	yes	full	proc
 type	/datum/export/inert_anomaly	/datum/export	code/modules/cargo/exports/anomaly.dm:2	live	datum_export_inert_anomaly	0	0
 type	/datum/export/antique	/datum/export	code/modules/cargo/exports/antiques.dm:2	live	datum_export_antique	0	0
 type	/datum/export/bounty_box	/datum/export	code/modules/cargo/exports/civilain_bounty.dm:2	live	datum_export_bounty_box	1	0
@@ -61918,17 +61918,17 @@ type	/obj/item/gun/magic/staff/wipe	/obj/item/gun/magic/staff	code/modules/proje
 proc	/obj/item/gun/magic/staff/wipe	do_suicide	code/modules/projectiles/guns/magic/staff.dm:472	user	yes	full	proc
 type	/obj/item/gun/magic/staff/shrink	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:479	live	obj_item_gun_magic_staff_shrink	1	0
 proc	/obj/item/gun/magic/staff/shrink	do_suicide	code/modules/projectiles/guns/magic/staff.dm:492	user	yes	full	proc
-type	/obj/item/gun/magic/midas_hand	/obj/item/gun/magic	code/modules/projectiles/guns/special/hand_of_midas.dm:4	inert	obj_item_gun_magic_midas_hand	0	0
-proc	/obj/item/gun/magic/midas_hand	examine	code/modules/projectiles/guns/special/hand_of_midas.dm:28	user	no	-	proc
-proc	/obj/item/gun/magic/midas_hand	shoot_with_empty_chamber	code/modules/projectiles/guns/special/hand_of_midas.dm:35	user	no	-	proc
-proc	/obj/item/gun/magic/midas_hand	interact_with_atom_secondary	code/modules/projectiles/guns/special/hand_of_midas.dm:40	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/gun/magic/midas_hand	ranged_interact_with_atom_secondary	code/modules/projectiles/guns/special/hand_of_midas.dm:45	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/gun/magic/midas_hand	suck_gold	code/modules/projectiles/guns/special/hand_of_midas.dm:50	victim,user	no	-	proc root
-proc	/obj/item/gun/magic/midas_hand	item_interaction	code/modules/projectiles/guns/special/hand_of_midas.dm:78	user,tool,modifiers	no	-	proc
-proc	/obj/item/gun/magic/midas_hand	handle_gold_charges	code/modules/projectiles/guns/special/hand_of_midas.dm:89	user,gold_amount	no	-	proc root
-proc	/obj/item/gun/magic/midas_hand	gold_time_convert	code/modules/projectiles/guns/special/hand_of_midas.dm:97		no	-	proc root
-proc	/obj/item/gun/magic/midas_hand	check_gold_range	code/modules/projectiles/guns/special/hand_of_midas.dm:101	user,victim	no	-	proc root
-proc	/obj/item/gun/magic/midas_hand	suicide_act	code/modules/projectiles/guns/special/hand_of_midas.dm:104	user	no	-	proc
+type	/obj/item/gun/magic/midas_hand	/obj/item/gun/magic	code/modules/projectiles/guns/special/hand_of_midas.dm:4	live	obj_item_gun_magic_midas_hand	1	0
+proc	/obj/item/gun/magic/midas_hand	examine	code/modules/projectiles/guns/special/hand_of_midas.dm:28	user	yes	full	proc
+proc	/obj/item/gun/magic/midas_hand	shoot_with_empty_chamber	code/modules/projectiles/guns/special/hand_of_midas.dm:35	user	yes	full	proc
+proc	/obj/item/gun/magic/midas_hand	interact_with_atom_secondary	code/modules/projectiles/guns/special/hand_of_midas.dm:40	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/gun/magic/midas_hand	ranged_interact_with_atom_secondary	code/modules/projectiles/guns/special/hand_of_midas.dm:45	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/gun/magic/midas_hand	suck_gold	code/modules/projectiles/guns/special/hand_of_midas.dm:50	victim,user	yes	full	proc root
+proc	/obj/item/gun/magic/midas_hand	item_interaction	code/modules/projectiles/guns/special/hand_of_midas.dm:78	user,tool,modifiers	yes	full	proc
+proc	/obj/item/gun/magic/midas_hand	handle_gold_charges	code/modules/projectiles/guns/special/hand_of_midas.dm:89	user,gold_amount	yes	full	proc root
+proc	/obj/item/gun/magic/midas_hand	gold_time_convert	code/modules/projectiles/guns/special/hand_of_midas.dm:97		yes	full	proc root
+proc	/obj/item/gun/magic/midas_hand	check_gold_range	code/modules/projectiles/guns/special/hand_of_midas.dm:101	user,victim	yes	full	proc root
+proc	/obj/item/gun/magic/midas_hand	suicide_act	code/modules/projectiles/guns/special/hand_of_midas.dm:104	user	yes	full	proc
 type	/obj/item/gun/magic/hook	/obj/item/gun/magic	code/modules/projectiles/guns/special/meat_hook.dm:6	live	obj_item_gun_magic_hook	1	0
 proc	/obj/item/gun/magic/hook	shoot_with_empty_chamber	code/modules/projectiles/guns/special/meat_hook.dm:23	user	yes	full	proc
 proc	/obj/item/gun/magic/hook	can_trigger_gun	code/modules/projectiles/guns/special/meat_hook.dm:26	user,akimbo_usage	yes	full	proc
@@ -73161,18 +73161,18 @@ type	/obj/item/stack/tile/stained_glass/white	/obj/item/stack/tile/stained_glass
 type	/obj/item/stack/tile/stained_glass/black	/obj/item/stack/tile/stained_glass	code/game/objects/items/stacks/tiles/tile_types.dm:1535	live	obj_item_stack_tile_stained_glass_black	0	0
 type	/obj/item/stack/tile/bluespace	/obj/item/stack/tile	code/modules/research/xenobiology/xenobiology.dm:1132	live	obj_item_stack_tile_bluespace	0	0
 type	/obj/item/stack/tile/sepia	/obj/item/stack/tile	code/modules/research/xenobiology/xenobiology.dm:1149	live	obj_item_stack_tile_sepia	0	0
-type	/obj/item/stack/cannonball	/obj/item/stack	code/game/objects/structures/cannons/cannonballs.dm:2	inert	obj_item_stack_cannonball	0	0
-proc	/obj/item/stack/cannonball	update_icon_state	code/game/objects/structures/cannons/cannonballs.dm:18		no	-	proc
-type	/obj/item/stack/cannonball/fourteen	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:23	inert	obj_item_stack_cannonball_fourteen	0	0
-type	/obj/item/stack/cannonball/four	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:26	inert	obj_item_stack_cannonball_four	0	0
-type	/obj/item/stack/cannonball/shellball	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:29	inert	obj_item_stack_cannonball_shellball	0	0
-type	/obj/item/stack/cannonball/shellball/seven	/obj/item/stack/cannonball/shellball	code/game/objects/structures/cannons/cannonballs.dm:37	inert	obj_item_stack_cannonball_shellball_seven	0	0
-type	/obj/item/stack/cannonball/shellball/fourteen	/obj/item/stack/cannonball/shellball	code/game/objects/structures/cannons/cannonballs.dm:40	inert	obj_item_stack_cannonball_shellball_fourteen	0	0
-type	/obj/item/stack/cannonball/emp	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:43	inert	obj_item_stack_cannonball_emp	0	0
-type	/obj/item/stack/cannonball/the_big_one	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:53	inert	obj_item_stack_cannonball_the_big_one	0	0
-type	/obj/item/stack/cannonball/the_big_one/five	/obj/item/stack/cannonball/the_big_one	code/game/objects/structures/cannons/cannonballs.dm:63	inert	obj_item_stack_cannonball_the_big_one_five	0	0
-type	/obj/item/stack/cannonball/trashball	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:66	inert	obj_item_stack_cannonball_trashball	0	0
-type	/obj/item/stack/cannonball/trashball/four	/obj/item/stack/cannonball/trashball	code/game/objects/structures/cannons/cannonballs.dm:77	inert	obj_item_stack_cannonball_trashball_four	0	0
+type	/obj/item/stack/cannonball	/obj/item/stack	code/game/objects/structures/cannons/cannonballs.dm:2	live	obj_item_stack_cannonball	1	0
+proc	/obj/item/stack/cannonball	update_icon_state	code/game/objects/structures/cannons/cannonballs.dm:18		yes	full	proc
+type	/obj/item/stack/cannonball/fourteen	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:23	live	obj_item_stack_cannonball_fourteen	0	0
+type	/obj/item/stack/cannonball/four	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:26	live	obj_item_stack_cannonball_four	0	0
+type	/obj/item/stack/cannonball/shellball	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:29	live	obj_item_stack_cannonball_shellball	0	0
+type	/obj/item/stack/cannonball/shellball/seven	/obj/item/stack/cannonball/shellball	code/game/objects/structures/cannons/cannonballs.dm:37	live	obj_item_stack_cannonball_shellball_seven	0	0
+type	/obj/item/stack/cannonball/shellball/fourteen	/obj/item/stack/cannonball/shellball	code/game/objects/structures/cannons/cannonballs.dm:40	live	obj_item_stack_cannonball_shellball_fourteen	0	0
+type	/obj/item/stack/cannonball/emp	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:43	live	obj_item_stack_cannonball_emp	0	0
+type	/obj/item/stack/cannonball/the_big_one	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:53	live	obj_item_stack_cannonball_the_big_one	0	0
+type	/obj/item/stack/cannonball/the_big_one/five	/obj/item/stack/cannonball/the_big_one	code/game/objects/structures/cannons/cannonballs.dm:63	live	obj_item_stack_cannonball_the_big_one_five	0	0
+type	/obj/item/stack/cannonball/trashball	/obj/item/stack/cannonball	code/game/objects/structures/cannons/cannonballs.dm:66	live	obj_item_stack_cannonball_trashball	0	0
+type	/obj/item/stack/cannonball/trashball/four	/obj/item/stack/cannonball/trashball	code/game/objects/structures/cannons/cannonballs.dm:77	live	obj_item_stack_cannonball_trashball_four	0	0
 type	/obj/item/stack/marker_beacon	/obj/item/stack	code/modules/mining/equipment/marker_beacons.dm:18	live	obj_item_stack_marker_beacon	1	0
 proc	/obj/item/stack/marker_beacon	Initialize	code/modules/mining/equipment/marker_beacons.dm:36	mapload,new_amount,merge,mat_override,mat_amt	yes	full	proc
 proc	/obj/item/stack/marker_beacon	examine	code/modules/mining/equipment/marker_beacons.dm:40	user	yes	full	proc
@@ -91563,20 +91563,20 @@ proc	/obj/machinery/ai_voicechanger	ui_interact	code/modules/antagonists/malf_ai
 proc	/obj/machinery/ai_voicechanger	Destroy	code/modules/antagonists/malf_ai/malf_ai_modules.dm:1004		yes	full	proc
 proc	/obj/machinery/ai_voicechanger	ui_data	code/modules/antagonists/malf_ai/malf_ai_modules.dm:1010	user	yes	full	proc
 proc	/obj/machinery/ai_voicechanger	ui_act	code/modules/antagonists/malf_ai/malf_ai_modules.dm:1020	action,params,ui,state	yes	full	proc
-type	/obj/machinery/shuttle_scrambler	/obj/machinery	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:4	inert	obj_machinery_shuttle_scrambler	0	0
-proc	/obj/machinery/shuttle_scrambler	Initialize	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:16	mapload	no	-	proc
-proc	/obj/machinery/shuttle_scrambler	process	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:20		no	-	proc
-proc	/obj/machinery/shuttle_scrambler	toggle_on	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:34	user	no	-	proc root
-proc	/obj/machinery/shuttle_scrambler	interact	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:42	user	no	-	proc
-proc	/obj/machinery/shuttle_scrambler	interrupt_research	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:56		no	-	proc root
-proc	/obj/machinery/shuttle_scrambler	dump_loot	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:65	user	no	-	proc root
-proc	/obj/machinery/shuttle_scrambler	send_notification	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:74		no	-	proc root
-proc	/obj/machinery/shuttle_scrambler	toggle_off	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:78	user	no	-	proc root
-proc	/obj/machinery/shuttle_scrambler	update_icon_state	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:83		no	-	proc
-proc	/obj/machinery/shuttle_scrambler	Destroy	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:87		no	-	proc
-type	/obj/machinery/loot_locator	/obj/machinery	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:124	inert	obj_machinery_loot_locator	0	0
-proc	/obj/machinery/loot_locator	interact	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:132	user	no	-	proc
-proc	/obj/machinery/loot_locator	find_random_loot	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:145		no	-	proc root
+type	/obj/machinery/shuttle_scrambler	/obj/machinery	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:4	live	obj_machinery_shuttle_scrambler	1	0
+proc	/obj/machinery/shuttle_scrambler	Initialize	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:16	mapload	yes	full	proc
+proc	/obj/machinery/shuttle_scrambler	process	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:20		yes	full	proc
+proc	/obj/machinery/shuttle_scrambler	toggle_on	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:34	user	yes	full	proc root
+proc	/obj/machinery/shuttle_scrambler	interact	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:42	user	yes	full	proc
+proc	/obj/machinery/shuttle_scrambler	interrupt_research	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:56		yes	full	proc root
+proc	/obj/machinery/shuttle_scrambler	dump_loot	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:65	user	yes	full	proc root
+proc	/obj/machinery/shuttle_scrambler	send_notification	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:74		yes	full	proc root
+proc	/obj/machinery/shuttle_scrambler	toggle_off	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:78	user	yes	full	proc root
+proc	/obj/machinery/shuttle_scrambler	update_icon_state	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:83		yes	full	proc
+proc	/obj/machinery/shuttle_scrambler	Destroy	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:87		yes	full	proc
+type	/obj/machinery/loot_locator	/obj/machinery	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:124	live	obj_machinery_loot_locator	1	0
+proc	/obj/machinery/loot_locator	interact	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:132	user	yes	full	proc
+proc	/obj/machinery/loot_locator	find_random_loot	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:145		yes	full	proc root
 type	/obj/machinery/airalarm	/obj/machinery	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:4	live	obj_machinery_airalarm	1	1
 proc	/obj/machinery/airalarm	get_save_vars	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:90		stub	deferred	proc
 proc	/obj/machinery/airalarm	Initialize	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:93	mapload	yes	full	proc
@@ -104821,48 +104821,48 @@ proc	/obj/structure/handrail	post_unbuckle_mob	code/game/objects/structures/beds
 proc	/obj/structure/handrail	stop_buckle	code/game/objects/structures/beds_chairs/chair.dm:732	source	yes	full	proc root
 proc	/obj/structure/handrail	buckle_feedback	code/game/objects/structures/beds_chairs/chair.dm:742	being_buckled,buckler	yes	full	proc
 proc	/obj/structure/handrail	unbuckle_feedback	code/game/objects/structures/beds_chairs/chair.dm:750	being_unbuckled,unbuckler	yes	full	proc
-type	/obj/structure/cannon	/obj/structure	code/game/objects/structures/cannons/cannon.dm:7	inert	obj_structure_cannon	0	0
-proc	/obj/structure/cannon	Initialize	code/game/objects/structures/cannons/cannon.dm:22	mapload	no	-	proc
-proc	/obj/structure/cannon	examine	code/game/objects/structures/cannons/cannon.dm:27	user	no	-	proc
-proc	/obj/structure/cannon	fire	code/game/objects/structures/cannons/cannon.dm:32		no	-	proc root
-proc	/obj/structure/cannon	wrench_act	code/game/objects/structures/cannons/cannon.dm:50	user,tool	no	-	proc
-proc	/obj/structure/cannon	item_interaction	code/game/objects/structures/cannons/cannon.dm:57	user,tool,modifiers	no	-	proc
-type	/obj/structure/cannon/trash	/obj/structure/cannon	code/game/objects/structures/cannons/cannon.dm:123	inert	obj_structure_cannon_trash	0	0
-proc	/obj/structure/cannon/trash	fire	code/game/objects/structures/cannons/cannon.dm:131		no	-	proc
-proc	/obj/structure/cannon/trash	Destroy	code/game/objects/structures/cannons/cannon.dm:148		no	-	proc
-type	/obj/structure/cannon/mystery_box	/obj/structure/cannon	code/game/objects/structures/cannons/cannon.dm:155	inert	obj_structure_cannon_mystery_box	0	0
-proc	/obj/structure/cannon/mystery_box	Initialize	code/game/objects/structures/cannons/cannon.dm:159	mapload	no	-	proc
-type	/obj/structure/mounted_gun	/obj/structure	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:5	inert	obj_structure_mounted_gun	0	0
-proc	/obj/structure/mounted_gun	Initialize	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:52	mapload	no	-	proc
-proc	/obj/structure/mounted_gun	add_context	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:57	source,context,held_item,user	no	-	proc
-proc	/obj/structure/mounted_gun	update_icon_state	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:72		no	-	proc
-proc	/obj/structure/mounted_gun	wrench_act	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:76	user,tool	no	-	proc
-proc	/obj/structure/mounted_gun	item_interaction	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:84	user,tool,modifiers	no	-	proc
-proc	/obj/structure/mounted_gun	attack_hand	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:107	user,modifiers	no	-	proc
-proc	/obj/structure/mounted_gun	try_firing	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:117	user	no	-	proc root
-proc	/obj/structure/mounted_gun	fire_sequence	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:122	user	no	-	proc root
-proc	/obj/structure/mounted_gun	finish_firing	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:140		no	-	proc root
-proc	/obj/structure/mounted_gun	time_until_next_shot	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:145		no	-	proc root
-proc	/obj/structure/mounted_gun	atom_deconstruct	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:148	disassembled	no	-	proc
-proc	/obj/structure/mounted_gun	dump_contents	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:159		no	-	proc
-proc	/obj/structure/mounted_gun	fire_loop	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:163	user	no	-	proc root
-proc	/obj/structure/mounted_gun	fire_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:171	user	no	-	proc root
-proc	/obj/structure/mounted_gun	get_fired_projectile	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:180		no	-	proc root
-type	/obj/structure/mounted_gun/organ_gun	/obj/structure/mounted_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:185	inert	obj_structure_mounted_gun_organ_gun	0	0
-proc	/obj/structure/mounted_gun/organ_gun	examine_more	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:221	user	no	-	proc
-proc	/obj/structure/mounted_gun/organ_gun	get_fired_projectile	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:231		no	-	proc
-type	/obj/structure/mounted_gun/canister_gatling	/obj/structure/mounted_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:237	inert	obj_structure_mounted_gun_canister_gatling	0	0
-type	/obj/structure/mounted_gun/ratvarian_repeater	/obj/structure/mounted_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:268	inert	obj_structure_mounted_gun_ratvarian_repeater	0	0
-proc	/obj/structure/mounted_gun/ratvarian_repeater	add_context	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:295	source,context,held_item,user	no	-	proc
-proc	/obj/structure/mounted_gun/ratvarian_repeater	try_firing	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:308	user	no	-	proc
-proc	/obj/structure/mounted_gun/ratvarian_repeater	time_until_next_shot	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:321		no	-	proc
-type	/obj/structure/mounted_gun/ballista	/obj/structure/mounted_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:326	inert	obj_structure_mounted_gun_ballista	0	0
-proc	/obj/structure/mounted_gun/ballista	update_icon_state	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:360		no	-	proc
-proc	/obj/structure/mounted_gun/ballista	item_interaction	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:367	user,tool,modifiers	no	-	proc
-proc	/obj/structure/mounted_gun/ballista	get_fired_projectile	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:393		no	-	proc
-proc	/obj/structure/mounted_gun/ballista	fire_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:400	user	no	-	proc
-proc	/obj/structure/mounted_gun/ballista	on_spear_left	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:405		no	-	proc root
-proc	/obj/structure/mounted_gun/ballista	dump_contents	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:412		no	-	proc
+type	/obj/structure/cannon	/obj/structure	code/game/objects/structures/cannons/cannon.dm:7	live	obj_structure_cannon	1	0
+proc	/obj/structure/cannon	Initialize	code/game/objects/structures/cannons/cannon.dm:22	mapload	yes	full	proc
+proc	/obj/structure/cannon	examine	code/game/objects/structures/cannons/cannon.dm:27	user	yes	full	proc
+proc	/obj/structure/cannon	fire	code/game/objects/structures/cannons/cannon.dm:32		yes	full	proc root
+proc	/obj/structure/cannon	wrench_act	code/game/objects/structures/cannons/cannon.dm:50	user,tool	yes	full	proc
+proc	/obj/structure/cannon	item_interaction	code/game/objects/structures/cannons/cannon.dm:57	user,tool,modifiers	yes	full	proc
+type	/obj/structure/cannon/trash	/obj/structure/cannon	code/game/objects/structures/cannons/cannon.dm:123	live	obj_structure_cannon_trash	1	0
+proc	/obj/structure/cannon/trash	fire	code/game/objects/structures/cannons/cannon.dm:131		yes	full	proc
+proc	/obj/structure/cannon/trash	Destroy	code/game/objects/structures/cannons/cannon.dm:148		yes	full	proc
+type	/obj/structure/cannon/mystery_box	/obj/structure/cannon	code/game/objects/structures/cannons/cannon.dm:155	live	obj_structure_cannon_mystery_box	1	0
+proc	/obj/structure/cannon/mystery_box	Initialize	code/game/objects/structures/cannons/cannon.dm:159	mapload	yes	full	proc
+type	/obj/structure/mounted_gun	/obj/structure	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:5	live	obj_structure_mounted_gun	1	0
+proc	/obj/structure/mounted_gun	Initialize	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:52	mapload	yes	full	proc
+proc	/obj/structure/mounted_gun	add_context	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:57	source,context,held_item,user	yes	full	proc
+proc	/obj/structure/mounted_gun	update_icon_state	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:72		yes	full	proc
+proc	/obj/structure/mounted_gun	wrench_act	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:76	user,tool	yes	full	proc
+proc	/obj/structure/mounted_gun	item_interaction	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:84	user,tool,modifiers	yes	full	proc
+proc	/obj/structure/mounted_gun	attack_hand	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:107	user,modifiers	yes	full	proc
+proc	/obj/structure/mounted_gun	try_firing	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:117	user	yes	full	proc root
+proc	/obj/structure/mounted_gun	fire_sequence	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:122	user	yes	full	proc root
+proc	/obj/structure/mounted_gun	finish_firing	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:140		yes	full	proc root
+proc	/obj/structure/mounted_gun	time_until_next_shot	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:145		yes	full	proc root
+proc	/obj/structure/mounted_gun	atom_deconstruct	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:148	disassembled	yes	full	proc
+proc	/obj/structure/mounted_gun	dump_contents	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:159		yes	full	proc
+proc	/obj/structure/mounted_gun	fire_loop	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:163	user	yes	full	proc root
+proc	/obj/structure/mounted_gun	fire_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:171	user	yes	full	proc root
+proc	/obj/structure/mounted_gun	get_fired_projectile	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:180		yes	full	proc root
+type	/obj/structure/mounted_gun/organ_gun	/obj/structure/mounted_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:185	live	obj_structure_mounted_gun_organ_gun	1	0
+proc	/obj/structure/mounted_gun/organ_gun	examine_more	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:221	user	yes	full	proc
+proc	/obj/structure/mounted_gun/organ_gun	get_fired_projectile	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:231		yes	full	proc
+type	/obj/structure/mounted_gun/canister_gatling	/obj/structure/mounted_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:237	live	obj_structure_mounted_gun_canister_gatling	0	0
+type	/obj/structure/mounted_gun/ratvarian_repeater	/obj/structure/mounted_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:268	live	obj_structure_mounted_gun_ratvarian_repeater	1	0
+proc	/obj/structure/mounted_gun/ratvarian_repeater	add_context	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:295	source,context,held_item,user	yes	full	proc
+proc	/obj/structure/mounted_gun/ratvarian_repeater	try_firing	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:308	user	yes	full	proc
+proc	/obj/structure/mounted_gun/ratvarian_repeater	time_until_next_shot	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:321		yes	full	proc
+type	/obj/structure/mounted_gun/ballista	/obj/structure/mounted_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:326	live	obj_structure_mounted_gun_ballista	1	0
+proc	/obj/structure/mounted_gun/ballista	update_icon_state	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:360		yes	full	proc
+proc	/obj/structure/mounted_gun/ballista	item_interaction	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:367	user,tool,modifiers	yes	full	proc
+proc	/obj/structure/mounted_gun/ballista	get_fired_projectile	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:393		yes	full	proc
+proc	/obj/structure/mounted_gun/ballista	fire_gun	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:400	user	yes	full	proc
+proc	/obj/structure/mounted_gun/ballista	on_spear_left	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:405		yes	full	proc root
+proc	/obj/structure/mounted_gun/ballista	dump_contents	code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:412		yes	full	proc
 type	/obj/structure/punching_bag	/obj/structure	code/game/objects/structures/gym/punching_bag.dm:2	live	obj_structure_punching_bag	1	1
 proc	/obj/structure/punching_bag	Initialize	code/game/objects/structures/gym/punching_bag.dm:20	mapload	yes	full	proc
 proc	/obj/structure/punching_bag	attack_hand	code/game/objects/structures/gym/punching_bag.dm:41	user,modifiers	yes	full	proc
@@ -106636,15 +106636,15 @@ type	/obj/projectile/bullet/cannonball/biggest_one	/obj/projectile/bullet/cannon
 proc	/obj/projectile/bullet/cannonball/biggest_one	on_hit	code/modules/projectiles/projectile/bullets/cannonball.dm:68	target,blocked,pierce_hit	yes	full	proc
 type	/obj/projectile/bullet/cannonball/trashball	/obj/projectile/bullet/cannonball	code/modules/projectiles/projectile/bullets/cannonball.dm:74	live	obj_projectile_bullet_cannonball_trashball	0	0
 type	/obj/projectile/bullet/cannonball/meteorslug	/obj/projectile/bullet/cannonball	code/modules/projectiles/projectile/bullets/cannonball.dm:79	live	obj_projectile_bullet_cannonball_meteorslug	0	0
-type	/obj/projectile/bullet/ballista_spear	/obj/projectile/bullet	code/modules/projectiles/projectile/bullets/cannonball.dm:94	inert	obj_projectile_bullet_ballista_spear	0	0
-proc	/obj/projectile/bullet/ballista_spear	attach_spear	code/modules/projectiles/projectile/bullets/cannonball.dm:108	spear	no	-	proc root
-type	/obj/projectile/bullet/ballista_spear/dragonator	/obj/projectile/bullet/ballista_spear	code/modules/projectiles/projectile/bullets/cannonball.dm:116	inert	obj_projectile_bullet_ballista_spear_dragonator	0	0
-proc	/obj/projectile/bullet/ballista_spear/dragonator	Initialize	code/modules/projectiles/projectile/bullets/cannonball.dm:124	mapload	no	-	proc
-proc	/obj/projectile/bullet/ballista_spear/dragonator	attach_spear	code/modules/projectiles/projectile/bullets/cannonball.dm:128	spear	no	-	proc
-type	/obj/projectile/bullet/ballista_spear/prod	/obj/projectile/bullet/ballista_spear	code/modules/projectiles/projectile/bullets/cannonball.dm:133	inert	obj_projectile_bullet_ballista_spear_prod	0	0
-proc	/obj/projectile/bullet/ballista_spear/prod	attach_spear	code/modules/projectiles/projectile/bullets/cannonball.dm:144	spear	no	-	proc
-proc	/obj/projectile/bullet/ballista_spear/prod	on_hit	code/modules/projectiles/projectile/bullets/cannonball.dm:152	target,blocked,pierce_hit	no	-	proc
-proc	/obj/projectile/bullet/ballista_spear/prod	on_prod_left	code/modules/projectiles/projectile/bullets/cannonball.dm:159		no	-	proc root
+type	/obj/projectile/bullet/ballista_spear	/obj/projectile/bullet	code/modules/projectiles/projectile/bullets/cannonball.dm:94	live	obj_projectile_bullet_ballista_spear	1	0
+proc	/obj/projectile/bullet/ballista_spear	attach_spear	code/modules/projectiles/projectile/bullets/cannonball.dm:108	spear	yes	full	proc root
+type	/obj/projectile/bullet/ballista_spear/dragonator	/obj/projectile/bullet/ballista_spear	code/modules/projectiles/projectile/bullets/cannonball.dm:116	live	obj_projectile_bullet_ballista_spear_dragonator	1	0
+proc	/obj/projectile/bullet/ballista_spear/dragonator	Initialize	code/modules/projectiles/projectile/bullets/cannonball.dm:124	mapload	yes	full	proc
+proc	/obj/projectile/bullet/ballista_spear/dragonator	attach_spear	code/modules/projectiles/projectile/bullets/cannonball.dm:128	spear	yes	full	proc
+type	/obj/projectile/bullet/ballista_spear/prod	/obj/projectile/bullet/ballista_spear	code/modules/projectiles/projectile/bullets/cannonball.dm:133	live	obj_projectile_bullet_ballista_spear_prod	1	0
+proc	/obj/projectile/bullet/ballista_spear/prod	attach_spear	code/modules/projectiles/projectile/bullets/cannonball.dm:144	spear	yes	full	proc
+proc	/obj/projectile/bullet/ballista_spear/prod	on_hit	code/modules/projectiles/projectile/bullets/cannonball.dm:152	target,blocked,pierce_hit	yes	full	proc
+proc	/obj/projectile/bullet/ballista_spear/prod	on_prod_left	code/modules/projectiles/projectile/bullets/cannonball.dm:159		yes	full	proc root
 type	/obj/projectile/bullet/dart	/obj/projectile/bullet	code/modules/projectiles/projectile/bullets/dart_syringe.dm:2	live	obj_projectile_bullet_dart	1	0
 proc	/obj/projectile/bullet/dart	Initialize	code/modules/projectiles/projectile/bullets/dart_syringe.dm:9	mapload	yes	full	proc
 proc	/obj/projectile/bullet/dart	on_hit	code/modules/projectiles/projectile/bullets/dart_syringe.dm:13	target,blocked,pierce_hit	yes	full	proc
@@ -106873,9 +106873,9 @@ proc	/obj/projectile/magic/tentacle_staff	on_hit	code/modules/projectiles/guns/m
 type	/obj/projectile/magic/zap	/obj/projectile/magic	code/modules/projectiles/guns/magic/wands/wand_zap.dm:36	live	obj_projectile_magic_zap	1	0
 proc	/obj/projectile/magic/zap	on_hit	code/modules/projectiles/guns/magic/wands/wand_zap.dm:48	target,blocked,pierce_hit	yes	full	proc
 proc	/obj/projectile/magic/zap	on_range	code/modules/projectiles/guns/magic/wands/wand_zap.dm:59		yes	full	proc
-type	/obj/projectile/magic/midas_round	/obj/projectile/magic	code/modules/projectiles/guns/special/hand_of_midas.dm:126	inert	obj_projectile_magic_midas_round	0	0
-proc	/obj/projectile/magic/midas_round	fire	code/modules/projectiles/guns/special/hand_of_midas.dm:138	setAngle	no	-	proc
-proc	/obj/projectile/magic/midas_round	on_hit	code/modules/projectiles/guns/special/hand_of_midas.dm:146	target,blocked,pierce_hit	no	-	proc
+type	/obj/projectile/magic/midas_round	/obj/projectile/magic	code/modules/projectiles/guns/special/hand_of_midas.dm:126	live	obj_projectile_magic_midas_round	1	0
+proc	/obj/projectile/magic/midas_round	fire	code/modules/projectiles/guns/special/hand_of_midas.dm:138	setAngle	yes	full	proc
+proc	/obj/projectile/magic/midas_round	on_hit	code/modules/projectiles/guns/special/hand_of_midas.dm:146	target,blocked,pierce_hit	yes	full	proc
 type	/obj/projectile/magic/shrink	/obj/projectile/magic	code/modules/projectiles/projectile/magic.dm:599	live	obj_projectile_magic_shrink	1	0
 proc	/obj/projectile/magic/shrink	on_hit	code/modules/projectiles/projectile/magic.dm:609	target,blocked,pierce_hit	yes	full	proc
 proc	/obj/projectile/magic/shrink	is_hostile_projectile	code/modules/projectiles/projectile/magic.dm:615		yes	full	proc
