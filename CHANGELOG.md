@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.28.0-pre-alpha] - 2026-12-16
+
+### Protocol
+
+- Network protocol 117: clients and servers older than 1.28.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - The desk bell has a new 3D model whose plunger goes down when it is rung.
