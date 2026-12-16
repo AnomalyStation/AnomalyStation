@@ -69,7 +69,7 @@ merge of 1.16.0. Its deviations were DV599 to DV604 until the merge of 1.15.0, D
 hotbar, the Tab inventory's character panel and column, the first-person drag of oneself, the Tab inventory's
 server side). "Since the merge" in a row means since the last of them.
 
-The branch follows `origin/main` (https://github.com/Noardewyn/AnomalyStation): fetch at the start of a session and
+The branch follows `origin/main` (https://github.com/AnomalyStation/AnomalyStation): fetch at the start of a session and
 before any wire or server work, and merge upstream in before building on it; upstream's protocol and DV numbers win
 and ours are renumbered after them. Upstream's `CLAUDE.md` now forbids code comments that say who asked for something
 or when; builders write what the code does and why, with plain `DEVIATION(DVnnn)` and decision references.

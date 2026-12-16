@@ -90,29 +90,14 @@ public class PlayOptionsTests
     }
 
     [Fact]
-    public void DefaultsKeepTgsKeysAndTheOffSwitchesAreOn()
+    public void TheDefaultSwitchesAreOnAndTheHighlightsOff()
     {
         var options = new PlayOptions();
         Assert.True(options.HeadBob);
         Assert.True(options.CameraShake);
         Assert.Equal(ColorblindMode.Off, options.Colorblind);
         Assert.Equal(100, options.FullscreenStrengthPercent);
-        KeyBindings keys = options.Bindings;
-        // ui-overhaul.md section 3: SS14's keys where SS14 has the function (the whole table: TheDefaultKeysAreTheTableOfTheUiOverhaul)
-        Assert.Equal(new[] { "C" }, keys.KeysOf(PlayAction.Rest));
-        Assert.Equal(new[] { "F" }, keys.KeysOf(PlayAction.ToggleCombatMode));
-        Assert.Equal(new[] { "Shift" }, keys.KeysOf(PlayAction.ToggleMoveIntent));
-        Assert.Equal(new[] { "W", "Up" }, keys.KeysOf(PlayAction.MoveForward));
-        Assert.Equal(new[] { "MouseRight" }, keys.KeysOf(PlayAction.SecondaryClick));
-        Assert.Equal(new[] { "MouseLeft" }, keys.KeysOf(PlayAction.PrimaryClick));
-        Assert.Equal(new[] { "Backslash" }, keys.KeysOf(PlayAction.DevMenu)); // D137: the | key (F8 before)
-        Assert.Equal(new[] { "F12" }, keys.KeysOf(PlayAction.Fullscreen));
-        Assert.Equal(new[] { "H", "Delete" }, keys.KeysOf(PlayAction.StopPulling)); // tg's stop_pulling hotkeys (keybinding/mob.dm)
-        Assert.Equal(new[] { "Ctrl_MouseLeft" }, keys.KeysOf(PlayAction.Pull));
-        Assert.Equal(new[] { "Space" }, keys.KeysOf(PlayAction.MoveUpLevel)); // DV422: the owner's level keys
-        Assert.Equal(new[] { "Ctrl" }, keys.KeysOf(PlayAction.MoveDownLevel));
-        Assert.Equal(new[] { "Capslock" }, keys.KeysOf(PlayAction.Scoreboard)); // DV585: held, the deathmatch scoreboard; section 15: Caps Lock (K is the actions menu)
-        Assert.Equal(new[] { "K" }, keys.KeysOf(PlayAction.ActionsMenu)); // section 15: Space Station 14's OpenAbilitiesMenu
+        // the default keys are checked row by row in TheDefaultKeysAreTheTableOfTheUiOverhaul and as a whole in ANewPlayerHasTheDefaultKeysAndNoPresetLines
         Assert.Equal("stop_pulling", KeyBindings.IdOf(PlayAction.StopPulling));
         // the owner (2026-10-09, 2026-10-13): neither a tile nor a thing under the crosshair is outlined by default
         Assert.False(options.HighlightTile);
