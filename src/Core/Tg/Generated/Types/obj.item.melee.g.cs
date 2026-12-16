@@ -2370,9 +2370,9 @@ public partial class obj_item_melee_sickly_blade_training : obj_item_melee_sickl
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:3
-[DmPath("/obj/item/melee/rune_carver"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_rune_carver : obj_item_melee
+// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/rune_carver")]
+public partial class obj_item_melee_rune_carver
 {
     public float? drawing = 0; // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:22
     public float max_rune_amt = 3; // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:24

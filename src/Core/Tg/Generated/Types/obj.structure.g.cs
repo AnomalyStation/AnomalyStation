@@ -11660,9 +11660,9 @@ public partial class obj_structure_trap_cult
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:168
-[DmPath("/obj/structure/trap/eldritch"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_eldritch : obj_structure_trap
+// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:168 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/eldritch")]
+public partial class obj_structure_trap_eldritch
 {
     public object carver_tip; // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:173
     public datum_weakref owner; // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:175
@@ -11677,9 +11677,9 @@ public partial class obj_structure_trap_eldritch : obj_structure_trap
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:202
-[DmPath("/obj/structure/trap/eldritch/alert"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_eldritch_alert : obj_structure_trap_eldritch
+// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:202 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/eldritch/alert")]
+public partial class obj_structure_trap_eldritch_alert
 {
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:202
     public obj_structure_trap_eldritch_alert()
@@ -11693,9 +11693,9 @@ public partial class obj_structure_trap_eldritch_alert : obj_structure_trap_eldr
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:216
-[DmPath("/obj/structure/trap/eldritch/tentacle"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_eldritch_tentacle : obj_structure_trap_eldritch
+// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:216 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/eldritch/tentacle")]
+public partial class obj_structure_trap_eldritch_tentacle
 {
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:216
     public obj_structure_trap_eldritch_tentacle()
@@ -11708,9 +11708,9 @@ public partial class obj_structure_trap_eldritch_tentacle : obj_structure_trap_e
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:232
-[DmPath("/obj/structure/trap/eldritch/mad"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_eldritch_mad : obj_structure_trap_eldritch
+// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:232 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/eldritch/mad")]
+public partial class obj_structure_trap_eldritch_mad
 {
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:232
     public obj_structure_trap_eldritch_mad()

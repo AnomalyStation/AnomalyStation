@@ -7681,11 +7681,11 @@ type	/datum/action/item_action/camouflage	/datum/action/item_action	code/modules
 proc	/datum/action/item_action/camouflage	Remove	code/modules/antagonists/fugitive/fugitive_equipment.dm:24	remove_from	yes	full	proc
 proc	/datum/action/item_action/camouflage	do_effect	code/modules/antagonists/fugitive/fugitive_equipment.dm:30	trigger_flags	yes	full	proc
 proc	/datum/action/item_action/camouflage	remove_cloaking	code/modules/antagonists/fugitive/fugitive_equipment.dm:49		yes	full	proc root
-type	/datum/action/item_action/rune_shatter	/datum/action/item_action	code/modules/antagonists/heretic/structures/carving_knife.dm:130	inert	datum_action_item_action_rune_shatter	0	0
-proc	/datum/action/item_action/rune_shatter	New	code/modules/antagonists/heretic/structures/carving_knife.dm:137	Target	no	-	proc
-proc	/datum/action/item_action/rune_shatter	Grant	code/modules/antagonists/heretic/structures/carving_knife.dm:143	granted	no	-	proc
-proc	/datum/action/item_action/rune_shatter	IsAvailable	code/modules/antagonists/heretic/structures/carving_knife.dm:149	feedback	no	-	proc
-proc	/datum/action/item_action/rune_shatter	do_effect	code/modules/antagonists/heretic/structures/carving_knife.dm:159	trigger_flags	no	-	proc
+type	/datum/action/item_action/rune_shatter	/datum/action/item_action	code/modules/antagonists/heretic/structures/carving_knife.dm:130	live	datum_action_item_action_rune_shatter	1	0
+proc	/datum/action/item_action/rune_shatter	New	code/modules/antagonists/heretic/structures/carving_knife.dm:137	Target	yes	full	proc
+proc	/datum/action/item_action/rune_shatter	Grant	code/modules/antagonists/heretic/structures/carving_knife.dm:143	granted	yes	full	proc
+proc	/datum/action/item_action/rune_shatter	IsAvailable	code/modules/antagonists/heretic/structures/carving_knife.dm:149	feedback	yes	full	proc
+proc	/datum/action/item_action/rune_shatter	do_effect	code/modules/antagonists/heretic/structures/carving_knife.dm:159	trigger_flags	yes	full	proc
 type	/datum/action/item_action/chameleon	/datum/action/item_action	(implied by a subtype's path)	live	datum_action_item_action_chameleon	0	0
 type	/datum/action/item_action/chameleon/change	/datum/action/item_action/chameleon	code/modules/clothing/chameleon/_chameleon_action.dm:7	live	datum_action_item_action_chameleon_change	1	0
 proc	/datum/action/item_action/chameleon/change	New	code/modules/clothing/chameleon/_chameleon_action.dm:27	Target	yes	full	proc
@@ -13838,12 +13838,12 @@ proc	/datum/status_effect/moon_grasp_hide	on_remove	code/modules/antagonists/her
 type	/datum/status_effect/heretic_lastresort	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:366	live	datum_status_effect_heretic_lastresort	1	0
 proc	/datum/status_effect/heretic_lastresort	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:377		yes	full	proc
 proc	/datum/status_effect/heretic_lastresort	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:382		yes	full	proc
-type	/datum/status_effect/forced_combat	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:3	inert	datum_status_effect_forced_combat	0	0
-proc	/datum/status_effect/forced_combat	on_creation	code/modules/antagonists/heretic/status_effects/debuffs.dm:11	new_owner,duration,num_attacks	no	-	proc
-proc	/datum/status_effect/forced_combat	tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:16	seconds_between_ticks	no	-	proc
-proc	/datum/status_effect/forced_combat	will_attack	code/modules/antagonists/heretic/status_effects/debuffs.dm:40	friendly	no	-	proc root
-type	/datum/status_effect/forced_combat/amok	/datum/status_effect/forced_combat	code/modules/antagonists/heretic/status_effects/debuffs.dm:44	inert	datum_status_effect_forced_combat_amok	0	0
-proc	/datum/status_effect/forced_combat/amok	will_attack	code/modules/antagonists/heretic/status_effects/debuffs.dm:48	friendly	no	-	proc
+type	/datum/status_effect/forced_combat	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:3	live	datum_status_effect_forced_combat	1	0
+proc	/datum/status_effect/forced_combat	on_creation	code/modules/antagonists/heretic/status_effects/debuffs.dm:11	new_owner,duration,num_attacks	yes	full	proc
+proc	/datum/status_effect/forced_combat	tick	code/modules/antagonists/heretic/status_effects/debuffs.dm:16	seconds_between_ticks	yes	full	proc
+proc	/datum/status_effect/forced_combat	will_attack	code/modules/antagonists/heretic/status_effects/debuffs.dm:40	friendly	yes	full	proc root
+type	/datum/status_effect/forced_combat/amok	/datum/status_effect/forced_combat	code/modules/antagonists/heretic/status_effects/debuffs.dm:44	live	datum_status_effect_forced_combat_amok	1	0
+proc	/datum/status_effect/forced_combat/amok	will_attack	code/modules/antagonists/heretic/status_effects/debuffs.dm:48	friendly	yes	full	proc
 type	/datum/status_effect/cloudstruck	/datum/status_effect	code/modules/antagonists/heretic/status_effects/debuffs.dm:52	inert	datum_status_effect_cloudstruck	0	0
 proc	/datum/status_effect/cloudstruck	on_creation	code/modules/antagonists/heretic/status_effects/debuffs.dm:61	new_owner,duration	no	-	proc
 proc	/datum/status_effect/cloudstruck	on_apply	code/modules/antagonists/heretic/status_effects/debuffs.dm:67		no	-	proc
@@ -36337,15 +36337,15 @@ proc	/datum/heretic_knowledge/ultimate/void_final	on_life	code/modules/antagonis
 proc	/datum/heretic_knowledge/ultimate/void_final	on_death	code/modules/antagonists/heretic/knowledge/void_lore.dm:396	source	no	-	proc root
 proc	/datum/heretic_knowledge/ultimate/void_final	can_deflect	code/modules/antagonists/heretic/knowledge/void_lore.dm:409	ascended_heretic	no	-	proc root
 proc	/datum/heretic_knowledge/ultimate/void_final	hit_by_projectile	code/modules/antagonists/heretic/knowledge/void_lore.dm:416	ascended_heretic,hitting_projectile,def_zone	no	-	proc root
-type	/datum/heretic_knowledge/armor	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/heretic_armor_knowledge.dm:2	inert	datum_heretic_knowledge_armor	0	0
-proc	/datum/heretic_knowledge/armor	on_finished_recipe	code/modules/antagonists/heretic/knowledge/heretic_armor_knowledge.dm:21	user,selected_atoms,loc	no	-	proc
-type	/datum/heretic_knowledge/armor/ash	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/ash_lore.dm:115	inert	datum_heretic_knowledge_armor_ash	0	0
-type	/datum/heretic_knowledge/armor/blade	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/blade_lore.dm:180	inert	datum_heretic_knowledge_armor_blade	0	0
-type	/datum/heretic_knowledge/armor/cosmic	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:100	inert	datum_heretic_knowledge_armor_cosmic	0	0
-type	/datum/heretic_knowledge/armor/flesh	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/flesh_lore.dm:228	inert	datum_heretic_knowledge_armor_flesh	0	0
-type	/datum/heretic_knowledge/armor/lock	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/lock_lore.dm:178	inert	datum_heretic_knowledge_armor_lock	0	0
-type	/datum/heretic_knowledge/armor/moon	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/moon_lore.dm:127	inert	datum_heretic_knowledge_armor_moon	0	0
-type	/datum/heretic_knowledge/armor/rust	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/rust_lore.dm:131	inert	datum_heretic_knowledge_armor_rust	0	0
+type	/datum/heretic_knowledge/armor	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/heretic_armor_knowledge.dm:2	live	datum_heretic_knowledge_armor	1	0
+proc	/datum/heretic_knowledge/armor	on_finished_recipe	code/modules/antagonists/heretic/knowledge/heretic_armor_knowledge.dm:21	user,selected_atoms,loc	yes	full	proc
+type	/datum/heretic_knowledge/armor/ash	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/ash_lore.dm:115	live	datum_heretic_knowledge_armor_ash	0	0
+type	/datum/heretic_knowledge/armor/blade	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/blade_lore.dm:180	live	datum_heretic_knowledge_armor_blade	0	0
+type	/datum/heretic_knowledge/armor/cosmic	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:100	live	datum_heretic_knowledge_armor_cosmic	0	0
+type	/datum/heretic_knowledge/armor/flesh	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/flesh_lore.dm:228	live	datum_heretic_knowledge_armor_flesh	0	0
+type	/datum/heretic_knowledge/armor/lock	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/lock_lore.dm:178	live	datum_heretic_knowledge_armor_lock	0	0
+type	/datum/heretic_knowledge/armor/moon	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/moon_lore.dm:127	live	datum_heretic_knowledge_armor_moon	0	0
+type	/datum/heretic_knowledge/armor/rust	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/rust_lore.dm:131	live	datum_heretic_knowledge_armor_rust	0	0
 type	/datum/heretic_knowledge/armor/void	/datum/heretic_knowledge/armor	code/modules/antagonists/heretic/knowledge/void_lore.dm:145	inert	datum_heretic_knowledge_armor_void	0	0
 proc	/datum/heretic_knowledge/armor/void	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/void_lore.dm:159	user,atoms,selected_atoms,loc	no	-	proc
 type	/datum/heretic_knowledge/nightwatchers_lantern	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/ash_lore.dm:129	inert	datum_heretic_knowledge_nightwatchers_lantern	0	0
@@ -36435,9 +36435,9 @@ proc	/datum/heretic_knowledge/lodestone	recipe_snowflake_check	code/modules/anta
 proc	/datum/heretic_knowledge/lodestone	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:338	user,selected_atoms,loc	yes	full	proc
 proc	/datum/heretic_knowledge/lodestone	cleanup_atoms	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:371	selected_atoms	yes	full	proc
 type	/datum/heretic_knowledge/blessed_poppy	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:377	live	datum_heretic_knowledge_blessed_poppy	0	0
-type	/datum/heretic_knowledge/mad_mask	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:185	inert	datum_heretic_knowledge_mad_mask	0	0
-proc	/datum/heretic_knowledge/mad_mask	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:203	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/mad_mask	prepare_atom_for_ritual_test	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:209	what	no	-	proc
+type	/datum/heretic_knowledge/mad_mask	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:185	live	datum_heretic_knowledge_mad_mask	1	0
+proc	/datum/heretic_knowledge/mad_mask	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:203	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/mad_mask	prepare_atom_for_ritual_test	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:209	what	yes	full	proc
 type	/datum/heretic_knowledge/mansus_gate	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:215	inert	datum_heretic_knowledge_mansus_gate	0	0
 proc	/datum/heretic_knowledge/mansus_gate	can_be_invoked	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:236	invoker	no	-	proc
 proc	/datum/heretic_knowledge/mansus_gate	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:239	user,selected_atoms,loc	no	-	proc
@@ -57377,19 +57377,19 @@ proc	/obj/item/clothing/head/hooded/cult_hoodie/alt	Initialize	code/modules/anta
 type	/obj/item/clothing/head/hooded/cult_hoodie/hardened	/obj/item/clothing/head/hooded/cult_hoodie	code/modules/antagonists/cult/cult_armor.dm:173	inert	obj_item_clothing_head_hooded_cult_hoodie_hardened	0	0
 proc	/obj/item/clothing/head/hooded/cult_hoodie/hardened	Initialize	code/modules/antagonists/cult/cult_armor.dm:186	mapload	no	-	proc
 type	/obj/item/clothing/head/hooded/cult_hoodie/cult_shield	/obj/item/clothing/head/hooded/cult_hoodie	code/modules/antagonists/cult/cult_armor.dm:242	live	obj_item_clothing_head_hooded_cult_hoodie_cult_shield	0	0
-type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	/obj/item/clothing/head/hooded/cult_hoodie	code/modules/antagonists/heretic/items/heretic_armor.dm:68	inert	obj_item_clothing_head_hooded_cult_hoodie_eldritch	0	0
-proc	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:82	mapload	no	-	proc
-type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/ash	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:194	inert	obj_item_clothing_head_hooded_cult_hoodie_eldritch_ash	0	0
-type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/blade	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:324	inert	obj_item_clothing_head_hooded_cult_hoodie_eldritch_blade	0	0
+type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	/obj/item/clothing/head/hooded/cult_hoodie	code/modules/antagonists/heretic/items/heretic_armor.dm:68	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch	1	0
+proc	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:82	mapload	yes	full	proc
+type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/ash	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:194	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch_ash	0	0
+type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/blade	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:324	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch_blade	0	0
 type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/cosmic	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:399	inert	obj_item_clothing_head_hooded_cult_hoodie_eldritch_cosmic	0	0
 proc	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/cosmic	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:409	mapload	no	-	proc
-type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/flesh	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:466	inert	obj_item_clothing_head_hooded_cult_hoodie_eldritch_flesh	0	0
-type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/lock	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:513	inert	obj_item_clothing_head_hooded_cult_hoodie_eldritch_lock	0	0
-type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/moon	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:787	inert	obj_item_clothing_head_hooded_cult_hoodie_eldritch_moon	0	0
+type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/flesh	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:466	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch_flesh	0	0
+type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/lock	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:513	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch_lock	0	0
+type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/moon	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:787	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch_moon	0	0
 type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:1013	inert	obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust	0	0
 proc	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust	equipped	code/modules/antagonists/heretic/items/heretic_armor.dm:1020	user,slot	no	-	proc
 proc	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust	on_move	code/modules/antagonists/heretic/items/heretic_armor.dm:1032	source,old_loc,dir,forced,old_locs	no	-	proc root
-type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/void	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:1109	inert	obj_item_clothing_head_hooded_cult_hoodie_eldritch_void	0	0
+type	/obj/item/clothing/head/hooded/cult_hoodie/eldritch/void	/obj/item/clothing/head/hooded/cult_hoodie/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:1109	live	obj_item_clothing_head_hooded_cult_hoodie_eldritch_void	0	0
 type	/obj/item/clothing/head/hooded/cult_hoodie/void	/obj/item/clothing/head/hooded/cult_hoodie	code/modules/antagonists/heretic/items/heretic_armor.dm:1129	inert	obj_item_clothing_head_hooded_cult_hoodie_void	0	0
 proc	/obj/item/clothing/head/hooded/cult_hoodie/void	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:1147	mapload	no	-	proc
 type	/obj/item/clothing/head/hooded/ablative	/obj/item/clothing/head/hooded	code/modules/clothing/suits/ablativecoat.dm:2	live	obj_item_clothing_head_hooded_ablative	1	0
@@ -58146,12 +58146,12 @@ proc	/obj/item/clothing/mask/facehugger/toy	die	code/modules/mob/living/carbon/a
 type	/obj/item/clothing/mask/changeling	/obj/item/clothing/mask	code/modules/antagonists/changeling/powers/transform.dm:109	live	obj_item_clothing_mask_changeling	1	0
 proc	/obj/item/clothing/mask/changeling	attack_hand	code/modules/antagonists/changeling/powers/transform.dm:114	user,modifiers	yes	full	proc
 proc	/obj/item/clothing/mask/changeling	attack_paw	code/modules/antagonists/changeling/powers/transform.dm:121	user,modifiers	yes	full	proc
-type	/obj/item/clothing/mask/madness_mask	/obj/item/clothing/mask	code/modules/antagonists/heretic/items/madness_mask.dm:3	inert	obj_item_clothing_mask_madness_mask	0	0
-proc	/obj/item/clothing/mask/madness_mask	Destroy	code/modules/antagonists/heretic/items/madness_mask.dm:15		no	-	proc
-proc	/obj/item/clothing/mask/madness_mask	examine	code/modules/antagonists/heretic/items/madness_mask.dm:19	user	no	-	proc
-proc	/obj/item/clothing/mask/madness_mask	equipped	code/modules/antagonists/heretic/items/madness_mask.dm:27	user,slot	no	-	proc
-proc	/obj/item/clothing/mask/madness_mask	dropped	code/modules/antagonists/heretic/items/madness_mask.dm:43	M	no	-	proc
-proc	/obj/item/clothing/mask/madness_mask	process	code/modules/antagonists/heretic/items/madness_mask.dm:49	seconds_per_tick	no	-	proc
+type	/obj/item/clothing/mask/madness_mask	/obj/item/clothing/mask	code/modules/antagonists/heretic/items/madness_mask.dm:3	live	obj_item_clothing_mask_madness_mask	1	0
+proc	/obj/item/clothing/mask/madness_mask	Destroy	code/modules/antagonists/heretic/items/madness_mask.dm:15		yes	full	proc
+proc	/obj/item/clothing/mask/madness_mask	examine	code/modules/antagonists/heretic/items/madness_mask.dm:19	user	yes	full	proc
+proc	/obj/item/clothing/mask/madness_mask	equipped	code/modules/antagonists/heretic/items/madness_mask.dm:27	user,slot	yes	full	proc
+proc	/obj/item/clothing/mask/madness_mask	dropped	code/modules/antagonists/heretic/items/madness_mask.dm:43	M	yes	full	proc
+proc	/obj/item/clothing/mask/madness_mask	process	code/modules/antagonists/heretic/items/madness_mask.dm:49	seconds_per_tick	yes	full	proc
 type	/obj/item/clothing/mask/whistle	/obj/item/clothing/mask	code/modules/clothing/masks/hailer.dm:193	live	obj_item_clothing_mask_whistle	1	1
 proc	/obj/item/clothing/mask/whistle	ui_action_click	code/modules/clothing/masks/hailer.dm:204	user,action	yes	full	proc
 type	/obj/item/clothing/mask/whistle/minigame	/obj/item/clothing/mask/whistle	code/modules/basketball/referee.dm:2	live	obj_item_clothing_mask_whistle_minigame	0	0
@@ -58453,16 +58453,16 @@ type	/obj/item/clothing/suit/hooded/cultrobes/cult_shield	/obj/item/clothing/sui
 proc	/obj/item/clothing/suit/hooded/cultrobes/cult_shield	Initialize	code/modules/antagonists/cult/cult_armor.dm:215	mapload	no	-	proc
 proc	/obj/item/clothing/suit/hooded/cultrobes/cult_shield	equipped	code/modules/antagonists/cult/cult_armor.dm:225	user,slot	no	-	proc
 proc	/obj/item/clothing/suit/hooded/cultrobes/cult_shield	shield_damaged	code/modules/antagonists/cult/cult_armor.dm:235	wearer,attack_text,new_current_charges	no	-	proc root
-type	/obj/item/clothing/suit/hooded/cultrobes/eldritch	/obj/item/clothing/suit/hooded/cultrobes	code/modules/antagonists/heretic/items/heretic_armor.dm:7	inert	obj_item_clothing_suit_hooded_cultrobes_eldritch	0	0
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:27	mapload	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	equipped	code/modules/antagonists/heretic/items/heretic_armor.dm:32	user,slot,initial	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	dropped	code/modules/antagonists/heretic/items/heretic_armor.dm:42	user	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	on_robes_gained	code/modules/antagonists/heretic/items/heretic_armor.dm:47	user	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	on_robes_lost	code/modules/antagonists/heretic/items/heretic_armor.dm:51	user	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	robes_side_effect	code/modules/antagonists/heretic/items/heretic_armor.dm:55	user	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	is_equipped	code/modules/antagonists/heretic/items/heretic_armor.dm:58	wearer	no	-	proc root
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	on_hood_up	code/modules/antagonists/heretic/items/heretic_armor.dm:61	hood	no	-	proc
-proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	on_hood_down	code/modules/antagonists/heretic/items/heretic_armor.dm:64	hood	no	-	proc
+type	/obj/item/clothing/suit/hooded/cultrobes/eldritch	/obj/item/clothing/suit/hooded/cultrobes	code/modules/antagonists/heretic/items/heretic_armor.dm:7	live	obj_item_clothing_suit_hooded_cultrobes_eldritch	1	0
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:27	mapload	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	equipped	code/modules/antagonists/heretic/items/heretic_armor.dm:32	user,slot,initial	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	dropped	code/modules/antagonists/heretic/items/heretic_armor.dm:42	user	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	on_robes_gained	code/modules/antagonists/heretic/items/heretic_armor.dm:47	user	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	on_robes_lost	code/modules/antagonists/heretic/items/heretic_armor.dm:51	user	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	robes_side_effect	code/modules/antagonists/heretic/items/heretic_armor.dm:55	user	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	is_equipped	code/modules/antagonists/heretic/items/heretic_armor.dm:58	wearer	yes	full	proc root
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	on_hood_up	code/modules/antagonists/heretic/items/heretic_armor.dm:61	hood	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch	on_hood_down	code/modules/antagonists/heretic/items/heretic_armor.dm:64	hood	yes	full	proc
 type	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	/obj/item/clothing/suit/hooded/cultrobes/eldritch	code/modules/antagonists/heretic/items/heretic_armor.dm:103	inert	obj_item_clothing_suit_hooded_cultrobes_eldritch_ash	0	0
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:123	mapload	no	-	proc
 proc	/obj/item/clothing/suit/hooded/cultrobes/eldritch/ash	on_robes_gained	code/modules/antagonists/heretic/items/heretic_armor.dm:127	user	no	-	proc
@@ -66481,12 +66481,12 @@ proc	/obj/item/melee/sickly_blade/cursed	interact_with_atom	code/modules/antagon
 proc	/obj/item/melee/sickly_blade/cursed	hit_reaction	code/modules/antagonists/heretic/items/heretic_blades.dm:309	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	no	-	proc
 type	/obj/item/melee/sickly_blade/training	/obj/item/melee/sickly_blade	code/modules/antagonists/heretic/items/heretic_blades.dm:316	inert	obj_item_melee_sickly_blade_training	0	0
 proc	/obj/item/melee/sickly_blade/training	check_usability	code/modules/antagonists/heretic/items/heretic_blades.dm:322	user	no	-	proc
-type	/obj/item/melee/rune_carver	/obj/item/melee	code/modules/antagonists/heretic/structures/carving_knife.dm:3	inert	obj_item_melee_rune_carver	0	0
-proc	/obj/item/melee/rune_carver	Initialize	code/modules/antagonists/heretic/structures/carving_knife.dm:32	mapload	no	-	proc
-proc	/obj/item/melee/rune_carver	examine	code/modules/antagonists/heretic/structures/carving_knife.dm:47	user	no	-	proc
-proc	/obj/item/melee/rune_carver	interact_with_atom	code/modules/antagonists/heretic/structures/carving_knife.dm:58	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/melee/rune_carver	try_carve_rune	code/modules/antagonists/heretic/structures/carving_knife.dm:70	target_turf,user	no	-	proc root
-proc	/obj/item/melee/rune_carver	do_carve_rune	code/modules/antagonists/heretic/structures/carving_knife.dm:94	target_turf,user	no	-	proc root
+type	/obj/item/melee/rune_carver	/obj/item/melee	code/modules/antagonists/heretic/structures/carving_knife.dm:3	live	obj_item_melee_rune_carver	1	0
+proc	/obj/item/melee/rune_carver	Initialize	code/modules/antagonists/heretic/structures/carving_knife.dm:32	mapload	yes	full	proc
+proc	/obj/item/melee/rune_carver	examine	code/modules/antagonists/heretic/structures/carving_knife.dm:47	user	yes	full	proc
+proc	/obj/item/melee/rune_carver	interact_with_atom	code/modules/antagonists/heretic/structures/carving_knife.dm:58	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/melee/rune_carver	try_carve_rune	code/modules/antagonists/heretic/structures/carving_knife.dm:70	target_turf,user	yes	full	proc root
+proc	/obj/item/melee/rune_carver	do_carve_rune	code/modules/antagonists/heretic/structures/carving_knife.dm:94	target_turf,user	yes	full	proc root
 type	/obj/item/melee/ghost_sword	/obj/item/melee	code/modules/mining/lavaland/mining_loot/megafauna/ash_drake.dm:70	live	obj_item_melee_ghost_sword	1	0
 proc	/obj/item/melee/ghost_sword	Initialize	code/modules/mining/lavaland/mining_loot/megafauna/ash_drake.dm:93	mapload	yes	full	proc
 proc	/obj/item/melee/ghost_sword	Destroy	code/modules/mining/lavaland/mining_loot/megafauna/ash_drake.dm:107		yes	full	proc
@@ -104486,16 +104486,16 @@ type	/obj/structure/trap/ward	/obj/structure/trap	code/game/objects/structures/t
 proc	/obj/structure/trap/ward	Initialize	code/game/objects/structures/traps.dm:228	mapload	yes	full	proc
 type	/obj/structure/trap/cult	/obj/structure/trap	code/game/objects/structures/traps.dm:233	live	obj_structure_trap_cult	1	0
 proc	/obj/structure/trap/cult	trap_effect	code/game/objects/structures/traps.dm:237	victim	yes	full	proc
-type	/obj/structure/trap/eldritch	/obj/structure/trap	code/modules/antagonists/heretic/structures/carving_knife.dm:168	inert	obj_structure_trap_eldritch	0	0
-proc	/obj/structure/trap/eldritch	Initialize	code/modules/antagonists/heretic/structures/carving_knife.dm:177	mapload,new_owner	no	-	proc
-proc	/obj/structure/trap/eldritch	on_entered	code/modules/antagonists/heretic/structures/carving_knife.dm:182	source,entering_atom	no	-	proc
-proc	/obj/structure/trap/eldritch	item_interaction	code/modules/antagonists/heretic/structures/carving_knife.dm:192	user,tool,modifiers	no	-	proc
-type	/obj/structure/trap/eldritch/alert	/obj/structure/trap/eldritch	code/modules/antagonists/heretic/structures/carving_knife.dm:202	inert	obj_structure_trap_eldritch_alert	0	0
-proc	/obj/structure/trap/eldritch/alert	trap_effect	code/modules/antagonists/heretic/structures/carving_knife.dm:209	victim	no	-	proc
-type	/obj/structure/trap/eldritch/tentacle	/obj/structure/trap/eldritch	code/modules/antagonists/heretic/structures/carving_knife.dm:216	inert	obj_structure_trap_eldritch_tentacle	0	0
-proc	/obj/structure/trap/eldritch/tentacle	trap_effect	code/modules/antagonists/heretic/structures/carving_knife.dm:222	victim	no	-	proc
-type	/obj/structure/trap/eldritch/mad	/obj/structure/trap/eldritch	code/modules/antagonists/heretic/structures/carving_knife.dm:232	inert	obj_structure_trap_eldritch_mad	0	0
-proc	/obj/structure/trap/eldritch/mad	trap_effect	code/modules/antagonists/heretic/structures/carving_knife.dm:238	victim	no	-	proc
+type	/obj/structure/trap/eldritch	/obj/structure/trap	code/modules/antagonists/heretic/structures/carving_knife.dm:168	live	obj_structure_trap_eldritch	1	0
+proc	/obj/structure/trap/eldritch	Initialize	code/modules/antagonists/heretic/structures/carving_knife.dm:177	mapload,new_owner	yes	full	proc
+proc	/obj/structure/trap/eldritch	on_entered	code/modules/antagonists/heretic/structures/carving_knife.dm:182	source,entering_atom	yes	full	proc
+proc	/obj/structure/trap/eldritch	item_interaction	code/modules/antagonists/heretic/structures/carving_knife.dm:192	user,tool,modifiers	yes	full	proc
+type	/obj/structure/trap/eldritch/alert	/obj/structure/trap/eldritch	code/modules/antagonists/heretic/structures/carving_knife.dm:202	live	obj_structure_trap_eldritch_alert	1	0
+proc	/obj/structure/trap/eldritch/alert	trap_effect	code/modules/antagonists/heretic/structures/carving_knife.dm:209	victim	yes	full	proc
+type	/obj/structure/trap/eldritch/tentacle	/obj/structure/trap/eldritch	code/modules/antagonists/heretic/structures/carving_knife.dm:216	live	obj_structure_trap_eldritch_tentacle	1	0
+proc	/obj/structure/trap/eldritch/tentacle	trap_effect	code/modules/antagonists/heretic/structures/carving_knife.dm:222	victim	yes	full	proc
+type	/obj/structure/trap/eldritch/mad	/obj/structure/trap/eldritch	code/modules/antagonists/heretic/structures/carving_knife.dm:232	live	obj_structure_trap_eldritch_mad	1	0
+proc	/obj/structure/trap/eldritch/mad	trap_effect	code/modules/antagonists/heretic/structures/carving_knife.dm:238	victim	yes	full	proc
 type	/obj/structure/trap/ctf	/obj/structure/trap	code/modules/capture_the_flag/ctf_game.dm:402	inert	obj_structure_trap_ctf	0	0
 proc	/obj/structure/trap/ctf	examine	code/modules/capture_the_flag/ctf_game.dm:411	user	no	-	proc
 proc	/obj/structure/trap/ctf	trap_effect	code/modules/capture_the_flag/ctf_game.dm:414	living	no	-	proc

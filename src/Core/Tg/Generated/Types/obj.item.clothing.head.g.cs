@@ -3815,9 +3815,9 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_cult_shield : obj
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:68
-[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch : obj_item_clothing_head_hooded_cult_hoodie
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:68 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch")]
+public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch
 {
     public Type texture_type = typeof(datum_bodypart_texture_mesh_heretic); // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:80
 
@@ -3839,7 +3839,7 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch : obj_it
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:194
-[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/ash"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/ash"), DmGeneratedOnly]
 public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_ash : obj_item_clothing_head_hooded_cult_hoodie_eldritch
 {
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:194
@@ -3854,7 +3854,7 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_ash : ob
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:324
-[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/blade"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/blade"), DmGeneratedOnly]
 public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_blade : obj_item_clothing_head_hooded_cult_hoodie_eldritch
 {
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:324
@@ -3888,7 +3888,7 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_cosmic :
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:466
-[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/flesh"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/flesh"), DmGeneratedOnly]
 public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_flesh : obj_item_clothing_head_hooded_cult_hoodie_eldritch
 {
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:466
@@ -3909,7 +3909,7 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_flesh : 
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:513
-[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/lock"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/lock"), DmGeneratedOnly]
 public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_lock : obj_item_clothing_head_hooded_cult_hoodie_eldritch
 {
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:513
@@ -3923,7 +3923,7 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_lock : o
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:787
-[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/moon"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/moon"), DmGeneratedOnly]
 public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_moon : obj_item_clothing_head_hooded_cult_hoodie_eldritch
 {
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:787
@@ -3951,7 +3951,7 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust : o
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1109
-[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/void"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/head/hooded/cult_hoodie/eldritch/void"), DmGeneratedOnly]
 public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_void : obj_item_clothing_head_hooded_cult_hoodie_eldritch
 {
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1109

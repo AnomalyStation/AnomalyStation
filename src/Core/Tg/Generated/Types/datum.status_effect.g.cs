@@ -4136,9 +4136,9 @@ public partial class datum_status_effect_heretic_lastresort
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:3
-[DmPath("/datum/status_effect/forced_combat"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_forced_combat : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/forced_combat")]
+public partial class datum_status_effect_forced_combat
 {
     public float num_attacks = 1E+31f; // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:9
 
@@ -4153,9 +4153,9 @@ public partial class datum_status_effect_forced_combat : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:44
-[DmPath("/datum/status_effect/forced_combat/amok"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_forced_combat_amok : datum_status_effect_forced_combat
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:44 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/forced_combat/amok")]
+public partial class datum_status_effect_forced_combat_amok
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:44
     public datum_status_effect_forced_combat_amok()

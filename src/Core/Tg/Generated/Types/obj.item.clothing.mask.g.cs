@@ -945,9 +945,9 @@ public partial class obj_item_clothing_mask_changeling
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/madness_mask.dm:3
-[DmPath("/obj/item/clothing/mask/madness_mask"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_mask_madness_mask : obj_item_clothing_mask
+// tg: code/modules/antagonists/heretic/items/madness_mask.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/mask/madness_mask")]
+public partial class obj_item_clothing_mask_madness_mask
 {
     public mob_living_carbon_human local_user; // tg: code/modules/antagonists/heretic/items/madness_mask.dm:13
 

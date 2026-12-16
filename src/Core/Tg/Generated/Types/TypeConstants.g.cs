@@ -9686,6 +9686,11 @@ public static partial class TypeOrder
 12658	f1
 12728	f0
 12732	f0
+#carver_tip
+42928	n
+42929	sA nearly invisible rune that, when stepped on, alerts the carver who triggered it and where.
+42930	sWhen stepped on, causes heavy damage leg damage and stuns the victim for 5 seconds. Has 1 charge.
+42931	sWhen stepped on, causes heavy stamina damage, blindness, and a variety of ailments to the victim. Has 2 charges.
 #casedesc
 28196	sThis basic model accepts both beakers and bottles. It heats contents by 10 K upon ignition.
 28197	sThis casing affects a larger area than the basic model and can fit exotic containers, including slime cores and bluespace beakers. Heats contents by 25 K upon ignition.

@@ -988,9 +988,9 @@ public partial class datum_action_item_action_camouflage
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:130
-[DmPath("/datum/action/item_action/rune_shatter"), DmGeneratedOnly, DmInert]
-public partial class datum_action_item_action_rune_shatter : datum_action_item_action
+// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:130 (the var block of a hand-written class)
+[DmPath("/datum/action/item_action/rune_shatter")]
+public partial class datum_action_item_action_rune_shatter
 {
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:130
     public datum_action_item_action_rune_shatter()
