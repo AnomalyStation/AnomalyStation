@@ -4997,7 +4997,6 @@ a reservation reuses its own, and the port neither). Left:
 | `code/modules/awaymissions/zlevel.dm:3` | the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mounts no such folder, so the list stays empty (DV1190) | a host's own away map | a seam (the port loads converted maps only) | `modules/awaymissions/zlevel.cs` |
 | `basic/cult/constructs/artificer.dm:74`, `harvester.dm:2`, `:134`, `juggernaut.dm:56`, `wraith.dm:2` | the constructs on the Academy and heretic maps (the non-cult artificer, the harvesters, the angelic juggernaut, the wraith) | the Academy and heretic away missions | the cult and the heretics (D333) | their generated types |
 | `basic/heretic/ash_spirit.dm:5`, `fire_shark.dm:2`, `:39`, `maid_in_the_mirror.dm:3`, `raw_prophet.dm:7`, `flesh_stalker.dm:3` | the heretic summons on the Academy and heretic maps | the Academy and heretic away missions | the heretics (D333) | their generated types |
-| `heretic/items/eldritch_painting.dm:89` | the museum's weeping painting (the big rune and its drawing visual came with the heretic's core, the corrupt eyes and appendix with its sacrifice, section 399) | the heretic and museum away missions | the heretics (D333) | their generated types |
 | `antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/runed_metal.dm:72`, `:120`, `cult/cult_structure_archives.dm:9`, `wizard/equipment/soulstone.dm:277` | the cult's malformed and apocalypse runes, runed metal, the archives and the construct shell on the Academy, cabin and heretic maps; the hardened cult robes the Station Collision safe holds | the Academy, cabin and heretic away missions | the cult (D333) | their generated types |
 | `antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_posters.dm:6-8` | the heretic mission's abductor gland and the abductors' posters | the heretic away mission | the abductors (D333) | their generated types |
 
@@ -5212,12 +5211,21 @@ the miraculous mirror's eye check, the Cloak of Shadow's living-heart check and 
 live already) with its items: `items/heretic_necks.dm` (the amber focus, the warm and piercing eldritch medallions),
 `items/eldritch_flask.dm` whole (the phylactery of damnation, the ether of the newborn and its slumber), `structures/mawed_crucible.dm`
 whole with its three brews (`status_effects/buffs.dm:1-142`), `items/blessed_poppy.dm` whole and `magic/shadow_cloak.dm` whole.
-The heretic mirror and the eldritch coin were live before. Left:
+The heretic mirror and the eldritch coin were live before.
+Part b's tier two side knowledge translated `knowledge/side_knowledge/tier_two.dm` (the Codex Morbus ritual, Unsealed Arts' choice of
+painting, Unwrap Minds; the greaves, Wave of Desperation, the ether and the carving knife's knowledges are data only), the Codex Morbus
+(`items/forbidden_book.dm:82-152`: its right click on a big rune casts a curse), `heretic_curses.dm` whole (paralysis, corrosion,
+transmutation with the race swap, indulgence), `items/eldritch_painting.dm` whole (the five paintings; their wallframes were live),
+the corrosion curse and the paintings' effects of `status_effects/debuffs.dm` (`:76-120`, `:273-411`), `magic/wave_of_desperation.dm`
+whole and its last resort (`status_effects/buffs.dm:365-383`). This closes section 320's museum weeping painting. tg kept: the
+Codex Morbus's "no blood!" check tests a list for null, so it never fails (the curse matches prints as well as blood), and the
+transmutation curse compares the species datum with a type, so it never sees the victim's own species; Unsealed Arts changes its
+requirements after the rune has copied them, so a painting takes the requirements the previous painting chose. Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `items/forbidden_book.dm:85-152` | the Codex Morbus (the curses cast on a rune with blood in the offhand; its type stays inert) | a heretic's side knowledge | antagonists.md A17 b | (not translated) |
-| `knowledge/` path lore, `side_knowledge/tier_two.dm`-`tier_four.dm`, `magic/` but the grasp and the shadow cloak, `status_effects/` but the dreams and the crucible's brews (the paths' marks, the passives), `structures/` but the crucible | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
+| `knowledge/` path lore, `side_knowledge/tier_three.dm`-`tier_four.dm`, `magic/` but the grasp, the shadow cloak and Wave of Desperation, `status_effects/` but the dreams, the crucible's brews, the last resort, the corrosion curse and the paintings' effects (the paths' marks, the passives), `structures/` but the crucible | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
+| `status_effects/debuffs.dm:406` | the rusting painting's tile rust (`rust_heretic_act`, the root's no-op until the rust element) | Master of the Rusted Mountain's curse | antagonists.md A17 d (the rust path) | `status_effects/debuffs.cs` |
 | `items/heretic_necks.dm:37-131`, `:171-330` | the crimson medallion (flesh) and the moon amulet (moon) | a heretic of that path | antagonists.md A17 c-f | (not translated) |
 | `knowledge/side_knowledge/tier_one.dm:5` | the void cloak's item (`/obj/item/clothing/suit/hooded/cultrobes/void`, the knowledge is live) | a heretic | antagonists.md A17 c | (not translated) |
 

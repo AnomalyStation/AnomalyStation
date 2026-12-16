@@ -107,3 +107,77 @@ public partial class obj_item_codex_cicatrix : obj_item
         book_open = FALSE;
     }
 }
+
+// Upgraded version of the codex cicatrix that allows us to cast curses
+// tg: code/modules/antagonists/heretic/items/forbidden_book.dm:83
+public partial class obj_item_codex_cicatrix_morbus : obj_item_codex_cicatrix
+{
+    // tg: code/modules/antagonists/heretic/items/forbidden_book.dm:93
+    public override async DmTask<object> examine(mob user = null, params object[] __extra)
+    {
+        var result = await base.examine(user, __extra) as DmList;
+        if (IS_HERETIC(user))
+        {
+            Dm.append(result, span_info(I18n.T("Can be used to cast a curse with blood in your offhand by right clicking a rune.")));
+            return result;
+        }
+        Dm.append(result, span_danger(I18n.T("The eyes stop blinking. They stare at you. Their gaze burns...")));
+        if (user is not mob_living_carbon_human human_user)
+            return result;
+        to_chat(human_user, span_userdanger(I18n.T("Your mind burns as you stare at the pages!")));
+        await human_user.adjust_organ_loss(ORGAN_SLOT_BRAIN, 10, 190);
+        await human_user.add_mood_event("gates_of_mansus", typeof(datum_mood_event_gates_of_mansus));
+        return result;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/forbidden_book.dm:106
+    public override async DmTask<object> examine_more(mob user = null)
+        => await base.examine_more(user);
+
+    // tg: code/modules/antagonists/heretic/items/forbidden_book.dm:109
+    public override async DmTask<object> interact_with_atom_secondary(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
+    {
+        if (interacting_with is not obj_effect_heretic_rune_big)
+            return NONE;
+
+        DmList curse_list = Dm.list();
+        foreach (System.Type curses in Dm.each<System.Type>(subtypesof(typeof(datum_heretic_knowledge_curse))))
+            curse_list[Dm.initial(curses, (datum_heretic_knowledge_curse k) => k.name)] = curses;
+        object selected_curse = await tgui_input_list(user, I18n.T("Cast any curse"), I18n.T("Select a curse!"), curse_list, timeout: 0);
+        if (!Dm.truthy(selected_curse))
+            return NONE;
+
+        if (!Dm.truthy(await user.Adjacent(interacting_with)))
+            return NONE;
+
+        var held_offhand = user.get_inactive_held_item() as atom;
+        if (held_offhand == null)
+        {
+            user.balloon_alert(user, I18n.T("no catalyst!"));
+            return NONE;
+        }
+        // tg gathers the offhand's blood into a list here that nothing reads, and its "no blood!" check (a null test of
+        // that list) never fails: the curse's own check below collects the prints and the blood it matches.
+
+        var curse_type = curse_list[selected_curse] as System.Type;
+        var to_cast = Dm.@new(curse_type) as datum_heretic_knowledge_curse;
+        await to_cast.recipe_snowflake_check(user, Dm.list(held_offhand), loc: get_turf(user) as turf);
+        await to_cast.on_finished_recipe(user, Dm.list(this, held_offhand), loc: get_turf(user) as turf);
+        return ITEM_INTERACT_SUCCESS;
+    }
+
+    // tg: code/modules/antagonists/heretic/items/forbidden_book.dm:144
+    public override async DmTask atom_destruction(object damage_flag = null)
+    {
+        foreach (datum_weakref to_uncurse_ref in Dm.each<datum_weakref>(transmuted_victims))
+        {
+            var to_uncurse = to_uncurse_ref.resolve() as mob;
+            if (to_uncurse == null)
+                continue;
+            var to_undo = Dm.@new<datum_heretic_knowledge_curse_transmutation>();
+            await to_undo.uncurse(to_uncurse as mob_living_carbon_human);
+            Dm.remove(transmuted_victims, to_uncurse_ref);
+        }
+        await base.atom_destruction(damage_flag);
+    }
+}

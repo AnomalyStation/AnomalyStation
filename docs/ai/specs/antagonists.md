@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2-1 done: tier one side knowledge) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -435,7 +435,15 @@ Welcome, the mirror's eye check, Cloak of Shadow's living-heart check, the lodes
 and piercing eldritch medallions, the phylactery, the ether and its slumber, the mawed crucible with its radial of three brews
 (crucible soul, dusk and dawn, wounded soldier), the blessed poppy and the Cloak of Shadow spell. DV1457 (the lodestone stores
 weakrefs, so the heart tracks it), DV1458 (a leather codex no longer crashes the rune). Tests: HereticSideKnowledgeTests 13, the
-server's crucible test in HereticGameplayTests (Meta). Not-translated section 399. Next: b2-2 (tier two and the curses), then b3.
+server's crucible test in HereticGameplayTests (Meta). Not-translated section 399.
+
+**A17 b2-2** (the heretic's tier two side knowledge and the curses). `side_knowledge/tier_two.dm` (the Codex Morbus ritual, Unsealed
+Arts' choice of painting, Unwrap Minds' hypnosis) with the Codex Morbus (its right click on a big rune casts a curse on the crewmember
+whose prints or blood are on the offhand item), the four curses (paralysis, corrosion, transmutation with the race swap that the
+codex's destruction undoes, indulgence; the curse colour outlines the victim), the five eldritch paintings (a heathen who comes into
+view is cursed: weeping delusions, the desire's hunger, the beauty's scratching, the rust; the examine gives respite or the heretic's
+reward) with their effects, Wave of Desperation and its last resort. No deviations. Tests: HereticCurseTests 7 and a MetaStation gameplay test (the curse cast through a client right click). Not-translated
+section 399 (the rusting painting's tile rust waits for the rust path). Next: b3.
 
 **A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
 cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,

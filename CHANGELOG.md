@@ -14,6 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The voidwalker: Dynamic can send a glassy creature that hides in space, walks through windows and drags the fallen into the void.
 - The heretic's core: the Mansus Grasp, transmutation runes, the Living Heart, influences, the Codex Cicatrix and the knowledge window.
 - The heretic's first side knowledge: the mawed crucible and its brews, the phylactery, the ether, the medallion, the focus and the Cloak of Shadow.
+- The heretic's Codex Morbus casts curses through a rune with the victim's prints or blood, and eldritch paintings curse whoever sees them.
 - Heretics sacrifice their targets on the rune: victims fight to survive the shadow realm and come back with corrupt organs.
 - Dynamic can send a nightmare that terrorizes victims in the dark, or a paradox clone that hunts and replaces a crewmember.
 - Hosts can send a slaughter demon from the Dynamic panel; eating a demon's heart grants its blood crawl, and the demons get their info window.

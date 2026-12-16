@@ -1,7 +1,7 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/status_effects/buffs.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
-// The mawed crucible's three brews (buffs.dm:1-142). The protective blades, the caretaker's refuge, the moon's hiding and
-// the last resort wait for their paths.
+// The mawed crucible's three brews (buffs.dm:1-142) and Wave of Desperation's last resort (buffs.dm:365-383). The protective
+// blades, the caretaker's refuge and the moon's hiding wait for their paths. 
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -165,5 +165,25 @@ public partial class datum_status_effect_marshal : datum_status_effect
             }
         }
         return null;
+    }
+}
+
+// Last Resort
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:365
+public partial class datum_status_effect_heretic_lastresort : datum_status_effect
+{
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:377
+    public override DmTask<object> on_apply(params object[] __extra)
+    {
+        ADD_TRAIT(owner, TRAIT_IGNORESLOWDOWN, TRAIT_STATUS_EFFECT(id));
+        to_chat(owner, span_userdanger(I18n.T("You won't give up that easily!")));
+        return DmTask<object>.FromResult(TRUE);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:382
+    public override DmTask<object> on_remove()
+    {
+        REMOVE_TRAIT(owner, TRAIT_IGNORESLOWDOWN, TRAIT_STATUS_EFFECT(id));
+        return DmTask<object>.FromResult(null);
     }
 }

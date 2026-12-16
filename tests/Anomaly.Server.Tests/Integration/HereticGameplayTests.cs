@@ -227,4 +227,54 @@ public class HereticGameplayTests
 
         Assert.Empty(runtimes);
     }
+
+    [MetaServerFact]
+    public void On_MetaStation_a_heretic_curses_a_crewman_through_the_codex_morbus_on_a_rune()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19587, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        RealHeadlessWorld.Player crew = w.Join("Crew");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        var crewman = (mob_living_carbon_human)w.MobOf(crew);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        // a big rune beside him, the Codex Morbus in his hand and a pen the crewman touched in the other
+        var rune = In(w, () =>
+        {
+            turf stand = get_turf(heretic);
+            turf spot = Dm.each<turf>(range(1, stand)).OrderBy(t => t.dm_id).First(t => t != stand && t is turf_open_floor && !Dm.truthy(t.density));
+            var pen = Dm.@new<obj_item_pen>(stand);
+            pen.add_fingerprint(crewman);
+            Waiting.NoSleep(heretic.put_in_inactive_hand(pen));
+            Waiting.NoSleep(heretic.put_in_active_hand(Dm.@new<obj_item_codex_cicatrix_morbus>(stand)));
+            return Dm.@new<obj_effect_heretic_rune_big>(spot);
+        });
+        w.Run(4);
+
+        // his right click on the rune asks for the curse, then for the victim among the crew whose prints he holds
+        Assert.True(her.Session.Click(Thing(w, rune), ClickButton.Right, ClickModifiers.None));
+        w.Run(Second / 2);
+        Submit(w, her, "Curse of Paralysis");
+        string victim = In(w, () => Dm.str(crewman.real_name));
+        Submit(w, her, victim);
+        Assert.True(In(w, () => HAS_TRAIT(crewman, TRAIT_PARALYSIS_L_LEG) && HAS_TRAIT(crewman, TRAIT_PARALYSIS_R_LEG)));
+        Assert.NotNull(In(w, () => crewman.get_filter("Curse of Paralysis")));
+
+        Assert.Empty(runtimes);
+    }
+
+    private static void Submit(RealHeadlessWorld w, RealHeadlessWorld.Player p, string entry)
+    {
+        UiWindowState window = p.Session.Replica.UiWindows.Values.FirstOrDefault(v => v.Interface == "ListInputWindow");
+        Assert.True(window != null, "no ListInputWindow (" + string.Join(", ", p.Session.Replica.UiWindows.Values.Select(v => v.Interface)) + ")");
+        Assert.Contains(window.Merged.Get("items").Items, i => i.Text == entry);
+        Assert.True(p.Session.UiAct(window.Window, "submit", UiValue.ObjectOf(new[] { ("entry", UiValue.Of(entry)) })));
+        w.Run(Second);
+    }
 }
