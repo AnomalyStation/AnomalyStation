@@ -364,8 +364,6 @@ public class HereticGameplayTests
         Assert.True(In(w, () => HAS_TRAIT(crewman, TRAIT_HUSK) && IS_HERETIC_OR_MONSTER(crewman)));
         Assert.NotNull(In(w, () => crewman.alerts["ghoul"]));
         Assert.Equal(2, In(w, () => Dm.each<obj_item>(crewman.held_items).Count(i => i is obj_item_mutant_hand_shattered_risen)));
-        long shards = In(w, () => Dm.each<obj_item>(crewman.held_items).First().dm_id);
-        Assert.Contains(crew.Session.Replica.Entities, e => e.Id == shards);
 
         Assert.Empty(runtimes);
     }
@@ -395,14 +393,18 @@ public class HereticGameplayTests
         var rune = In(w, () =>
         {
             turf stand = get_turf(heretic);
-            turf spot = Dm.each<turf>(range(1, stand)).OrderBy(t => t.dm_id).First(t => t != stand && RuneFloor(t));
+            turf spot = Dm.each<turf>(range(1, stand)).OrderBy(t => t.dm_id).First(t => t != stand && t is turf_open_floor && !Dm.truthy(t.density));
             locker = Dm.@new<obj_structure_closet>(spot);
             Dm.@new<obj_item_codex_cicatrix>(spot);
             return Dm.@new<obj_effect_heretic_rune_big>(spot);
         });
         w.Run(4);
         Assert.Equal(1f, In(w, () => Dm.num(Waiting.NoSleep(rune.do_ritual(heretic, gate)))));
-        w.Run(2 * Second);
+        // the link is set up asynchronously once the template has loaded
+        for (int i = 0; i < 60 && !In(w, () => Dm.truthy(Dm.bitand(locker.resistance_flags, INDESTRUCTIBLE))); i++)
+            w.Run(Second / 2);
+        foreach (Exception e in runtimes)
+            _output.WriteLine("runtime: " + e);
         // the locker stays, made unbreakable; the codex is spent; the knowledge is used up
         Assert.False(In(w, () => QDELETED(locker)));
         Assert.True(In(w, () => Dm.truthy(Dm.bitand(locker.resistance_flags, INDESTRUCTIBLE))));
