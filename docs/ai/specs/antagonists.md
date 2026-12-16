@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 in progress, part 1 done: the rune carver, the armour, the Mask of Madness, the forced combat) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -444,6 +444,16 @@ codex's destruction undoes, indulgence; the curse colour outlines the victim), t
 view is cursed: weeping delusions, the desire's hunger, the beauty's scratching, the rust; the examine gives respite or the heretic's
 reward) with their effects, Wave of Desperation and its last resort. No deviations. Tests: HereticCurseTests 7 and a MetaStation gameplay test (the curse cast through a client right click). Not-translated
 section 399 (the rusting painting's tile rust waits for the rust path). Next: b3.
+
+**A17 b3-1** (the heretic's rune carver, armour and Mask of Madness). `structures/carving_knife.dm` whole (the rune carver with its
+radial of three carvings, the five second carve and its three-carving limit, Rune Break; the alert, grasping and mad carvings, which
+spare the carver and the heretics and are dispelled by a carver or a null rod; they lie flat on the floor through the world looks
+config), the eldritch robes and hood of `items/heretic_armor.dm:1-99` with the Armorer's Ritual root (`heretic_armor_knowledge.dm`;
+each path's robes come with it), the Mask of Madness (`tier_three.dm:184-212` and `items/madness_mask.dm` whole: only lit candles
+count, the worn mask drains the sanity and stamina of the heathens in view and clamps onto a heathen's face), the forced combat and
+its amok (`status_effects/debuffs.dm:1-49`, with the surgical processor's EMP caller) and the poet's dream's Mansus dreams. No
+deviations. Tests: HereticRuneCarverTests 7. Not-translated section 399. Next: b3-2 (the risen corpse and the ghoul, the Mansus
+backdoor), b3-3 (tier four: Space Phase, the crimson cleaver, the lionhunter rifle).
 
 **A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
 cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,

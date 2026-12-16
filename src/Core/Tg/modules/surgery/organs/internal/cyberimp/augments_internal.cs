@@ -582,7 +582,7 @@ public partial class obj_item_organ_cyberimp_brain_surgical_processor : obj_item
         }
 
         // causes the surgeon to go crazy and start stabbing people
-        Dm.Deferred("code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:439", "emp_act: owner.apply_status_effect(/datum/status_effect/forced_combat, ...) (the heretic's forced combat status effect is inert)");
+        await owner.apply_status_effect(typeof(datum_status_effect_forced_combat), duration, rand(8, 16) / Dm.num(severity));
         to_chat(owner, span_boldwarning(I18n.T("Your surgical processor malfunctions, giving you an overwhelming urge to incise, saw, and stitch!")));
         return dot;
     }

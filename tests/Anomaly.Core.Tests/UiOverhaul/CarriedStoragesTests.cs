@@ -754,14 +754,14 @@ public class CarriedStoragesTests
     [Fact]
     public void AnItemWhoseTgCodeIsNotPortedIsRefusedBeforeItLeavesItsPlace()
     {
-        // the madness mask's dropped is not translated (DV27): tg's equip_to_slot would refuse it only after it left the bag
+        // the moon path's eldritch robes' dropped is not translated (DV27): tg's equip_to_slot would refuse them only after they left the bag
         var g = Build(9734);
-        obj_item mask = Make<obj_item_clothing_mask_madness_mask>(g);
-        g.R.In(() => Waiting.NoSleep(mask.forceMove(g.Backpack.atom_storage.real_location)));
-        Move(g, mask, MoveTarget.Slot, index: ITEM_SLOT_MASK);
-        Assert.Equal(In(g.Backpack), Place(g, mask));
-        Move(g, mask, MoveTarget.Hand, index: Active(g.Alice));
-        Assert.Equal(In(g.Backpack), Place(g, mask));
+        obj_item robes = Make<obj_item_clothing_suit_hooded_cultrobes_eldritch_moon>(g);
+        g.R.In(() => Waiting.NoSleep(robes.forceMove(g.Backpack.atom_storage.real_location)));
+        Move(g, robes, MoveTarget.Slot, index: ITEM_SLOT_OCLOTHING);
+        Assert.Equal(In(g.Backpack), Place(g, robes));
+        Move(g, robes, MoveTarget.Hand, index: Active(g.Alice));
+        Assert.Equal(In(g.Backpack), Place(g, robes));
         Assert.Equal(2, Refusals(g));
     }
 

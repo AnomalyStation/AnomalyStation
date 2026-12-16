@@ -181,5 +181,8 @@
   },
   "/obj/structure/moisture_trap": {
     "mode": "floor"
+  },
+  "/obj/structure/trap/eldritch": {
+    "mode": "floor"
   }
 }

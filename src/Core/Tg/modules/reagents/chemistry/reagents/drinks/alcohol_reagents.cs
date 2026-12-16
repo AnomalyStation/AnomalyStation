@@ -2297,10 +2297,7 @@ public partial class datum_reagent_consumable_ethanol_poets_dream : datum_reagen
     public override async DmTask on_mob_metabolize(mob_living affected_mob = null, params object[] __extra)
     {
         await base.on_mob_metabolize(affected_mob, __extra);
-        if (InertSeam.IsInertType(typeof(datum_status_effect_grouped_heretic_dreams)))
-            Dm.Deferred("code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3457", "on_mob_metabolize: apply_status_effect(/datum/status_effect/grouped/heretic_dreams) (the heretic's dreams: the heretic is not ported, D333)");
-        else
-            await affected_mob.apply_status_effect(typeof(datum_status_effect_grouped_heretic_dreams), type);
+        await affected_mob.apply_status_effect(typeof(datum_status_effect_grouped_heretic_dreams), type);
     }
 
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3459

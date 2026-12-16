@@ -1,7 +1,7 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/status_effects/debuffs.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
-// The corrosion curse (debuffs.dm:76-120) and the effects the eldritch paintings apply (debuffs.dm:273-411). The other
-// debuffs wait for their paths and the forced combat for the rune carver.
+// The forced combat (debuffs.dm:1-49), the corrosion curse (debuffs.dm:76-120) and the effects the eldritch paintings apply
+// (debuffs.dm:273-411). The other debuffs wait for their paths.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -10,6 +10,62 @@ using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
+
+/// Forces the mob to attack nearby targets
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:2
+public partial class datum_status_effect_forced_combat : datum_status_effect
+{
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:11
+    [DmParams("new_owner", "duration", "num_attacks")]
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        duration = Dm.num(Dm.arg(__extra, 0) ?? 10 * SECONDS);
+        num_attacks = Dm.num(Dm.arg(__extra, 1) ?? INFINITY);
+        return await base.on_creation(new_owner, __extra);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:16
+    public override async DmTask<object> tick(object seconds_between_ticks = null)
+    {
+        object prev_combat_mode = owner.combat_mode;
+        owner.set_combat_mode(TRUE);
+
+        // If we're holding a gun, expand the range a bit.
+        // Otherwise, just look for adjacent targets
+        int search_radius = isgun(owner.get_active_held_item()) ? 3 : 1;
+
+        DmList targets = null;
+        foreach (mob_living potential_target in Dm.each<mob_living>(oview(search_radius, owner)))
+        {
+            if (!will_attack(potential_target))
+                continue;
+            LAZYADD(ref targets, potential_target);
+        }
+
+        if (LAZYLEN(targets) > 0)
+        {
+            owner.log_message(Dm.text(" attacked someone due to the [] debuff.", id), LOG_ATTACK); //the following attack will log itself
+            await owner.ClickOn(pick(targets) as atom);
+            num_attacks -= 1;
+        }
+
+        owner.set_combat_mode(prev_combat_mode);
+
+        if (num_attacks <= 0)
+            qdel(this);
+        return null;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:40
+    public virtual bool will_attack(mob_living friendly = null) => true;
+}
+
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:43
+public partial class datum_status_effect_forced_combat_amok : datum_status_effect_forced_combat
+{
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:48
+    public override bool will_attack(mob_living friendly = null) => !IS_HERETIC_OR_MONSTER(friendly);
+}
 
 // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:76
 public partial class datum_status_effect_corrosion_curse : datum_status_effect

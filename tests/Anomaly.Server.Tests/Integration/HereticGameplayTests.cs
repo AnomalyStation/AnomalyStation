@@ -18,7 +18,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// and clicks the floor beside him: twenty seconds later the transmutation rune lies there. Back in his active hand, the grasp's click on another
 /// crewman knocks him down and spends a charge. A sacrifice target beaten into critical condition and offered on a rune is dragged
 /// into the shadow realm, the lazy template the heretic's arrival loaded, where his own client sees him wake. A heretic's click on a
-/// mawed crucible opens tg's radial of its brews; the brew he picks lands at its foot, and his use key drinks it.
+/// mawed crucible opens tg's radial of its brews; the brew he picks lands at its foot, and his use key drinks it. His click on the floor
+/// with the carving knife opens the radial of its carvings, and the grasping carving he cuts fells the crewman who steps on it.
 /// </summary>
 public class HereticGameplayTests
 {
@@ -177,6 +178,56 @@ public class HereticGameplayTests
         w.Run(Second);
         Assert.True(In(w, () => QDELETED(potion)));
         Assert.True(In(w, () => HAS_TRAIT(heretic, TRAIT_XRAY_VISION)));
+
+        Assert.Empty(runtimes);
+    }
+
+    [MetaServerFact]
+    public void On_MetaStation_a_heretic_carves_a_grasping_rune_that_fells_a_crewman()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19597, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        RealHeadlessWorld.Player crew = w.Join("Crew");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        var crewman = (mob_living_carbon_human)w.MobOf(crew);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        // the carving knife in his hand, an open floor beside him
+        turf spot = In(w, () => Dm.each<turf>(RANGE_TURFS(1, heretic)).FirstOrDefault(t => t is turf_open_floor && !Dm.truthy(t.density)
+            && t != get_turf(heretic) && !Dm.each<atom>(t.contents).Any(a => Dm.truthy(a.density))));
+        Assert.NotNull(spot);
+        var carver = In(w, () => Dm.@new<obj_item_melee_rune_carver>(heretic.loc));
+        Do(w, () => Waiting.NoSleep(heretic.put_in_active_hand(carver)));
+        w.Run(4);
+
+        // his click on the floor opens tg's radial of the three carvings; he picks the grasping one and holds still for five seconds
+        Assert.True(her.Session.Click(TurfAt(spot), ClickButton.Left, ClickModifiers.None));
+        w.Run(Second / 2);
+        RadialMenuMessage menu = her.Session.Replica.TopRadial;
+        Assert.True(menu != null, "no radial");
+        _output.WriteLine("radial: " + string.Join(", ", menu.Elements.Select(e => e.Name)));
+        int slice = menu.Elements.FindIndex(e => (e.Name ?? "").Contains("grasping carving", StringComparison.OrdinalIgnoreCase));
+        Assert.True(slice >= 0, "no grasping carving slice");
+        Assert.True(her.Session.RadialPick(menu.MenuId, slice + 1));
+        w.Run(7 * Second);
+        var rune = In(w, () => Dm.locate<obj_structure_trap_eldritch_tentacle>(spot));
+        Assert.NotNull(rune);
+        Assert.Contains(her.Session.Replica.Entities, e => e.Id == rune.dm_id);
+
+        // a crewman who steps on it is paralyzed and his legs torn (past the rune's 45 s cooldown, which counts from world.time 0)
+        while (In(w, () => Dm.num(Dm.world.time)) < 46 * SECONDS)
+            w.Run(Second);
+        float brute = In(w, () => Dm.num(crewman.get_brute_loss()));
+        Do(w, () => Waiting.NoSleep(crewman.forceMove(spot)));
+        w.Run(4);
+        Assert.True(In(w, () => Dm.truthy(crewman.IsParalyzed())));
+        Assert.True(In(w, () => Dm.num(crewman.get_brute_loss())) >= brute + 39);
 
         Assert.Empty(runtimes);
     }

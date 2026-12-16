@@ -1687,7 +1687,7 @@ scanner's paper report (`autopsy_scanner.dm:51` `scan_cadaver`, gaps autopsy). T
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `cyberimp/augments_internal.dm:73`, `:431`, `:439` | the augment overlay's emissive (DV12), the surgical processor implant's forced combat (the heretic's inert status effect) (`Dm.Deferred`; its EMP insanity and moodlets are live since gaps MS1) | an EMP on a surgeon with the implant | DV12, the antagonists | `cyberimp/augments_internal.cs` |
+| `cyberimp/augments_internal.dm:73`, `:431` | the augment overlay's emissive (DV12) (the surgical processor implant's EMP insanity and moodlets are live since gaps MS1, its forced combat since section 399) | an EMP on a surgeon with the implant | DV12 | `cyberimp/augments_internal.cs` |
 | `OperatingComputer.tsx` (the operations' search) | tg's fuzzy search is a substring search here, as the ore silo's (`OperatingComputer.cs`) | searching the window's catalog | provisional | `godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs` |
 
 ## 117. The paperwork (S3, D298)
@@ -3506,7 +3506,6 @@ alcohol content (`status_procs.dm`, `blood.dm`). The hangover spawn's drunkennes
 types (cut, puncture, burn) are live. The client already drew what a drunk player sees: the dizziness's view turn (DV106), the eye
 blur, the held items' float, the alert and the reverb. Leaves:
 | `alcohol_reagents.dm:51` (`addiction_types`), `holder/mob_life.dm:124` | the alcohol addiction points (`/datum/addiction/alcohol`): the data is set as tg does, the points wait for the addictions | drinking any alcohol | RG2 (the addictions) | `reagents/drinks/alcohol_reagents.cs` |
-| `alcohol_reagents.dm:3457` | the poet's dream's heretic dreams (`/datum/status_effect/grouped/heretic_dreams`, inert: `Dm.Deferred`) | drinking a poet's dream | the antagonists (D333): the heretic | `reagents/drinks/alcohol_reagents.cs` |
 ## 225. The medicines, toxins and addictions (gaps RG2, D333, D339)
 Translated whole: `chemistry/reagents/medicine_reagents.dm` (strange reagent's revival and the fishy reagent's, the stimulants,
 ephedrine, the trauma, mutation and drunkenness cures, flumpuline's eye stalks, earthsblood, modafinil's overdose, the rest of the
@@ -3571,7 +3570,7 @@ read); the helped-up moodlet's `can_effect_mob` reads its `owner` before `on_add
 reproduced); `add_personality_mood_to_viewers` passes its range on as the mood's first argument; the mallet, the psy lens beam,
 sweet coffee and tea and sadness end where tg's unguarded `mob_mood` read would runtime on a moodless mob. The friendly hug of a
 moodless hugger is DV555. Left:
-| `modules/antagonists/heretic/` (`items/` crimson cleaver, eldritch painting, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
+| `modules/antagonists/heretic/` (`items/` crimson cleaver, eldritch painting, armour, necks, labyrinth handbook, `knowledge/moon_lore.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
 | `antagonists/survivalist/survivalist.dm`, `antagonists/blood_worm/blood_worm_tester.dm`, `brain_item.dm:600` (the abductor brain's peanut butter) | the survivalists', blood worm's and abductors' moods (the pirates' are live since A23) | those antagonists | their antagonists (antagonist-only, D333) | (not translated) |
 | `carbon/life.dm:322-391` | the smells' and the chemical euphoria's moods of a carbon breathing without a species' lungs (`check_breath` of carbons, section 1; the lungs give them to humans) | a monkey or alien breathing | with the carbon `check_breath` | `modules/mob/living/carbon/life.cs` |
 
@@ -3674,7 +3673,7 @@ SSicon_smooth (the beach bar's and the island's carts). Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 | --- | --- | --- | --- | --- |
 | `event.dm:38-69` | the glitch event's admin setups (`/datum/event_admin_setup`: the forced role, the candidates' minimum) | an admin running the event with its setup | the admins' event setups (as the other events) | (generated) |
-| `heretic_hunt.dm` map, `heretic_summon/raw_prophet` | the heretic hunt's raw prophets (inert; `setup_domain` gives them their AI) and the heretic's things on the map (the big rune, whose colour is set, with its flick; the sickly blade, rune carver, eldritch robes, lionhunter rifle, curio belt and wounded potion; the visible influence; the rust walls and plating) | the heretic hunt | the heretic (D333) | (generated) |
+| `heretic_hunt.dm` map, `heretic_summon/raw_prophet` | the heretic hunt's raw prophets (inert; `setup_domain` gives them their AI) and the heretic's things on the map (the big rune, whose colour is set, with its flick; the sickly blade, the rust path's eldritch robes, lionhunter rifle, curio belt and wounded potion; the visible influence; the rust walls and plating) | the heretic hunt | the heretic (D333) | (generated) |
 | `abductor_ship.dm` map | the abductor ship's machinery and gear (the console, experiment machine, gland dispenser, pad and camera console; the baton, silencer, mind device, tools, helmet and shrink ray; the fat sucker, the server, the abductor table frame, plating and glass) | the abductor ship | the abductors (D333) | (generated) |
 | `pirates.dm` map | the pirates' cannons, cannonballs, loot locator (the cutlasses are live) | the pirates domain | the pirates (D333) | (generated) |
 | the domains' maps | the props of other systems left on the maps: the beach bar's Cards Against Spess decks (the clown planet's staff of the honk is live with the wizard sweep, the hoverboard and the wheelchair with the vehicles; the other props, the meateor's fluff, the signpost, the claw hammer, the old computer, the broken television, the tomato smudge, the damaged window helper and the Blood Geometer poster are live since LO20) | the beach bar | the recreation row of section 240 | (generated) |
@@ -5209,11 +5208,18 @@ the corrosion curse and the paintings' effects of `status_effects/debuffs.dm` (`
 whole and its last resort (`status_effects/buffs.dm:365-383`). This closes section 320's museum weeping painting. tg kept: the
 Codex Morbus's "no blood!" check tests a list for null, so it never fails (the curse matches prints as well as blood), and the
 transmutation curse compares the species datum with a type, so it never sees the victim's own species; Unsealed Arts changes its
-requirements after the rune has copied them, so a painting takes the requirements the previous painting chose. Left:
+requirements after the rune has copied them, so a painting takes the requirements the previous painting chose.
+Part b3's first piece translated `structures/carving_knife.dm` whole (the rune carver, Rune Break, the alert, grasping and mad
+carvings; their static radial lists are built per use, and the blacklisted turfs' static typecache is an istype of the three roots),
+the eldritch robes and hood (`items/heretic_armor.dm:1-99`) with the Armorer's Ritual root (`knowledge/heretic_armor_knowledge.dm`),
+the Mask of Madness (`side_knowledge/tier_three.dm:184-212`, `items/madness_mask.dm` whole), the forced combat with its amok
+(`status_effects/debuffs.dm:1-49`), and the callers they unblocked: the surgical processor's EMP (`augments_internal.dm:439`) and
+the poet's dream (`alcohol_reagents.dm:3457`). The four summon knowledges of tier three were data only and live already (their
+mobs come with their paths). Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `knowledge/` path lore, `side_knowledge/tier_three.dm`-`tier_four.dm`, `magic/` but the grasp, the shadow cloak and Wave of Desperation, `status_effects/` but the dreams, the crucible's brews, the last resort, the corrosion curse and the paintings' effects (the paths' marks, the passives), `structures/` but the crucible | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
+| `knowledge/` path lore, `side_knowledge/tier_three.dm` (the risen corpse with `status_effects/ghoul.dm`, the Mansus backdoor) and `tier_four.dm`, `magic/` but the grasp, the shadow cloak and Wave of Desperation, `status_effects/` but the dreams, the crucible's brews, the last resort, the forced combat, the corrosion curse and the paintings' effects (the paths' marks, the passives), `structures/` but the crucible and the carving knife, `items/heretic_armor.dm:100-1252` (each path's robes) | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
 | `status_effects/debuffs.dm:406` | the rusting painting's tile rust (`rust_heretic_act`, the root's no-op until the rust element) | Master of the Rusted Mountain's curse | antagonists.md A17 d (the rust path) | `status_effects/debuffs.cs` |
 | `items/heretic_necks.dm:37-131`, `:171-330` | the crimson medallion (flesh) and the moon amulet (moon) | a heretic of that path | antagonists.md A17 c-f | (not translated) |
 | `knowledge/side_knowledge/tier_one.dm:5` | the void cloak's item (`/obj/item/clothing/suit/hooded/cultrobes/void`, the knowledge is live) | a heretic | antagonists.md A17 c | (not translated) |
