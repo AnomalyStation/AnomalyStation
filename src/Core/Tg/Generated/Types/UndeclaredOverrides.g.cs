@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 139 rows over 78 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 136 rows over 77 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -85,9 +85,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_card_id_advanced_heretic), "interact_with_atom"), // /obj/item/card/id/advanced/heretic (tg: code/modules/antagonists/heretic/items/keyring.dm:194)
         (typeof(obj_item_card_id_advanced_heretic), "item_interaction"), // /obj/item/card/id/advanced/heretic (tg: code/modules/antagonists/heretic/items/keyring.dm:178)
         (typeof(obj_item_bodypart), "atom_deconstruct"), // /obj/item/bodypart (tg: code/modules/surgery/bodyparts/_bodyparts.dm:1612)
-        (typeof(obj_item_knife_butcher_heretic), "afterattack"), // /obj/item/knife/butcher/heretic (tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:115)
-        (typeof(obj_item_knife_butcher_heretic), "equipped"), // /obj/item/knife/butcher/heretic (tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:26)
-        (typeof(obj_item_knife_butcher_heretic), "throw_impact"), // /obj/item/knife/butcher/heretic (tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:48)
         (typeof(obj_item_loot_table_maker), "attack_self"), // /obj/item/loot_table_maker (tg: code/game/objects/effects/spawners/random/_random.dm:166)
         (typeof(obj_item_restraints_legcuffs_bola_cult), "attack_hand"), // /obj/item/restraints/legcuffs/bola/cult (tg: code/modules/antagonists/cult/cult_items.dm:544)
         (typeof(obj_item_restraints_legcuffs_bola_cult), "throw_impact"), // /obj/item/restraints/legcuffs/bola/cult (tg: code/modules/antagonists/cult/cult_items.dm:561)
