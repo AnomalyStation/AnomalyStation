@@ -931,9 +931,9 @@ public partial class datum_objective_paradox_clone_replace
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate.dm:75
-[DmPath("/datum/objective/loot"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_loot : datum_objective
+// tg: code/modules/antagonists/pirate/pirate.dm:75 (the var block of a hand-written class)
+[DmPath("/datum/objective/loot")]
+public partial class datum_objective_loot
 {
     public obj_machinery_computer_piratepad_control cargo_hold; // tg: code/modules/antagonists/pirate/pirate.dm:75
     public float target_value = 50000; // tg: code/modules/antagonists/pirate/pirate.dm:77

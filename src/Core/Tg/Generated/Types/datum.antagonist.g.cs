@@ -1617,9 +1617,9 @@ public partial class datum_antagonist_paradox_clone
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate.dm:2
-[DmPath("/datum/antagonist/pirate"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_pirate : datum_antagonist
+// tg: code/modules/antagonists/pirate/pirate.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/pirate")]
+public partial class datum_antagonist_pirate
 {
     public datum_team_pirate crew; // tg: code/modules/antagonists/pirate/pirate.dm:12
 

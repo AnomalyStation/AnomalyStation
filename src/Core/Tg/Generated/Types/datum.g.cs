@@ -3454,9 +3454,9 @@ public partial class datum_dynamic_ruleset_midround_spiders
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:62
-[DmPath("/datum/dynamic_ruleset/midround/pirates"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_pirates : datum_dynamic_ruleset_midround
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:62 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/pirates")]
+public partial class datum_dynamic_ruleset_midround_pirates
 {
     public DmList pirate_pool; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:72
 
@@ -3474,9 +3474,9 @@ public partial class datum_dynamic_ruleset_midround_pirates : datum_dynamic_rule
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:91
-[DmPath("/datum/dynamic_ruleset/midround/pirates/heavy"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_pirates_heavy : datum_dynamic_ruleset_midround_pirates
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:91 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/pirates/heavy")]
+public partial class datum_dynamic_ruleset_midround_pirates_heavy
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:91
     public datum_dynamic_ruleset_midround_pirates_heavy()
@@ -28259,9 +28259,9 @@ public partial class datum_team_nuclear
 [DmPath("/datum/team/nuclear/loneop")]
 public partial class datum_team_nuclear_loneop { }
 
-// tg: code/modules/antagonists/pirate/pirate.dm:56
-[DmPath("/datum/team/pirate"), DmGeneratedOnly, DmInert]
-public partial class datum_team_pirate : datum_team
+// tg: code/modules/antagonists/pirate/pirate.dm:56 (the var block of a hand-written class)
+[DmPath("/datum/team/pirate")]
+public partial class datum_team_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate.dm:56
     public datum_team_pirate()
@@ -31661,9 +31661,9 @@ public partial class datum_species_zombie
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_gangs.dm:20
-[DmPath("/datum/pirate_gang"), DmGeneratedOnly, DmInert]
-public partial class datum_pirate_gang : datum
+// tg: code/modules/antagonists/pirate/pirate_gangs.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/pirate_gang")]
+public partial class datum_pirate_gang
 {
     public string name = "Space Bugs"; // tg: code/modules/antagonists/pirate/pirate_gangs.dm:20
     public float is_heavy_threat = 0; // tg: code/modules/antagonists/pirate/pirate_gangs.dm:23
@@ -31690,7 +31690,7 @@ public partial class datum_pirate_gang : datum
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:72
-[DmPath("/datum/pirate_gang/rogues"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/rogues"), DmGeneratedOnly]
 public partial class datum_pirate_gang_rogues : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:72
@@ -31717,7 +31717,7 @@ public partial class datum_pirate_gang_rogues : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:92
-[DmPath("/datum/pirate_gang/silverscales"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/silverscales"), DmGeneratedOnly]
 public partial class datum_pirate_gang_silverscales : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:92
@@ -31744,7 +31744,7 @@ public partial class datum_pirate_gang_silverscales : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:110
-[DmPath("/datum/pirate_gang/skeletons"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/skeletons"), DmGeneratedOnly]
 public partial class datum_pirate_gang_skeletons : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:110
@@ -31772,7 +31772,7 @@ public partial class datum_pirate_gang_skeletons : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:128
-[DmPath("/datum/pirate_gang/interdyne"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/interdyne"), DmGeneratedOnly]
 public partial class datum_pirate_gang_interdyne : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:128
@@ -31801,7 +31801,7 @@ public partial class datum_pirate_gang_interdyne : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:148
-[DmPath("/datum/pirate_gang/grey"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/grey"), DmGeneratedOnly]
 public partial class datum_pirate_gang_grey : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:148
@@ -31829,7 +31829,7 @@ public partial class datum_pirate_gang_grey : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:167
-[DmPath("/datum/pirate_gang/irs"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/irs"), DmGeneratedOnly]
 public partial class datum_pirate_gang_irs : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:167
@@ -31858,7 +31858,7 @@ public partial class datum_pirate_gang_irs : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:191
-[DmPath("/datum/pirate_gang/lustrous"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/lustrous"), DmGeneratedOnly]
 public partial class datum_pirate_gang_lustrous : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:191
@@ -31886,7 +31886,7 @@ public partial class datum_pirate_gang_lustrous : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:211
-[DmPath("/datum/pirate_gang/medieval"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/medieval"), DmGeneratedOnly]
 public partial class datum_pirate_gang_medieval : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:211
@@ -31913,9 +31913,9 @@ public partial class datum_pirate_gang_medieval : datum_pirate_gang
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_gangs.dm:233
-[DmPath("/datum/pirate_gang/siren"), DmGeneratedOnly, DmInert]
-public partial class datum_pirate_gang_siren : datum_pirate_gang
+// tg: code/modules/antagonists/pirate/pirate_gangs.dm:233 (the var block of a hand-written class)
+[DmPath("/datum/pirate_gang/siren")]
+public partial class datum_pirate_gang_siren
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:233
     public datum_pirate_gang_siren()

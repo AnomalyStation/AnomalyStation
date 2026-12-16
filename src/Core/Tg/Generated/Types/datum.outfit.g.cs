@@ -1035,9 +1035,9 @@ public partial class datum_outfit_paradox_clone : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_outfits.dm:2
-[DmPath("/datum/outfit/pirate"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_pirate : datum_outfit
+// tg: code/modules/antagonists/pirate/pirate_outfits.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/outfit/pirate")]
+public partial class datum_outfit_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:2
     public datum_outfit_pirate()
@@ -1055,7 +1055,7 @@ public partial class datum_outfit_pirate : datum_outfit
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:33
-[DmPath("/datum/outfit/pirate/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/captain"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_captain : datum_outfit_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:33
@@ -1068,7 +1068,7 @@ public partial class datum_outfit_pirate_captain : datum_outfit_pirate
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:39
-[DmPath("/datum/outfit/pirate/captain/skeleton"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/captain/skeleton"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_captain_skeleton : datum_outfit_pirate_captain
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:39
@@ -1081,7 +1081,7 @@ public partial class datum_outfit_pirate_captain_skeleton : datum_outfit_pirate_
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:45
-[DmPath("/datum/outfit/pirate/space"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/space"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_space : datum_outfit_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:45
@@ -1096,7 +1096,7 @@ public partial class datum_outfit_pirate_space : datum_outfit_pirate
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:53
-[DmPath("/datum/outfit/pirate/space/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/space/captain"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_space_captain : datum_outfit_pirate_space
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:53
@@ -1109,7 +1109,7 @@ public partial class datum_outfit_pirate_space_captain : datum_outfit_pirate_spa
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:60
-[DmPath("/datum/outfit/pirate/space/captain/cardboard"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/space/captain/cardboard"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_space_captain_cardboard : datum_outfit_pirate_space_captain
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:60
@@ -1121,7 +1121,7 @@ public partial class datum_outfit_pirate_space_captain_cardboard : datum_outfit_
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:74
-[DmPath("/datum/outfit/pirate/silverscale"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/silverscale"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_silverscale : datum_outfit_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:74
@@ -1148,7 +1148,7 @@ public partial class datum_outfit_pirate_silverscale : datum_outfit_pirate
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:88
-[DmPath("/datum/outfit/pirate/silverscale/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/silverscale/captain"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_silverscale_captain : datum_outfit_pirate_silverscale
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:88
@@ -1163,7 +1163,7 @@ public partial class datum_outfit_pirate_silverscale_captain : datum_outfit_pira
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:96
-[DmPath("/datum/outfit/pirate/interdyne"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/interdyne"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_interdyne : datum_outfit_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:96
@@ -1184,7 +1184,7 @@ public partial class datum_outfit_pirate_interdyne : datum_outfit_pirate
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:110
-[DmPath("/datum/outfit/pirate/interdyne/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/interdyne/captain"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_interdyne_captain : datum_outfit_pirate_interdyne
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:110
@@ -1196,7 +1196,7 @@ public partial class datum_outfit_pirate_interdyne_captain : datum_outfit_pirate
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:115
-[DmPath("/datum/outfit/pirate/grey"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/grey"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_grey : datum_outfit_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:115
@@ -1217,7 +1217,7 @@ public partial class datum_outfit_pirate_grey : datum_outfit_pirate
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:129
-[DmPath("/datum/outfit/pirate/irs"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/irs"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_irs : datum_outfit_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:129
@@ -1238,7 +1238,7 @@ public partial class datum_outfit_pirate_irs : datum_outfit_pirate
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:142
-[DmPath("/datum/outfit/pirate/irs/auditor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/irs/auditor"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_irs_auditor : datum_outfit_pirate_irs
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:142
@@ -1256,7 +1256,7 @@ public partial class datum_outfit_pirate_irs_auditor : datum_outfit_pirate_irs
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:152
-[DmPath("/datum/outfit/pirate/lustrous"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/lustrous"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_lustrous : datum_outfit_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:152
@@ -1274,7 +1274,7 @@ public partial class datum_outfit_pirate_lustrous : datum_outfit_pirate
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:163
-[DmPath("/datum/outfit/pirate/lustrous/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/lustrous/captain"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_lustrous_captain : datum_outfit_pirate_lustrous
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:163
@@ -1289,7 +1289,7 @@ public partial class datum_outfit_pirate_lustrous_captain : datum_outfit_pirate_
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:172
-[DmPath("/datum/outfit/pirate/medieval"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/medieval"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_medieval : datum_outfit_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:172
@@ -1312,7 +1312,7 @@ public partial class datum_outfit_pirate_medieval : datum_outfit_pirate
 }
 
 // tg: code/modules/antagonists/pirate/pirate_outfits.dm:188
-[DmPath("/datum/outfit/pirate/medieval/warlord"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/pirate/medieval/warlord"), DmGeneratedOnly]
 public partial class datum_outfit_pirate_medieval_warlord : datum_outfit_pirate_medieval
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:188
@@ -1340,9 +1340,9 @@ public partial class datum_outfit_pirate_medieval_warlord : datum_outfit_pirate_
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_outfits.dm:206
-[DmPath("/datum/outfit/pirate/siren"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_pirate_siren : datum_outfit_pirate
+// tg: code/modules/antagonists/pirate/pirate_outfits.dm:206 (the var block of a hand-written class)
+[DmPath("/datum/outfit/pirate/siren")]
+public partial class datum_outfit_pirate_siren
 {
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:206
     public datum_outfit_pirate_siren()

@@ -900,7 +900,7 @@ proc	/	init_main_girder_wall_recipes	code/_globalvars/lists/girder_wall_recipes.
 proc	/	init_material_girder_wall_recipes	code/_globalvars/lists/girder_wall_recipes.dm:77		yes	full	global
 proc	/	init_nullrod_variants	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5		yes	full	global
 proc	/	init_paper_blanks	code/modules/paperwork/photocopier.dm:47		yes	full	global
-proc	/	init_pirate_gangs	code/modules/antagonists/pirate/pirate_gangs.dm:6	is_heavy	no	-	global
+proc	/	init_pirate_gangs	code/modules/antagonists/pirate/pirate_gangs.dm:6	is_heavy	yes	full	global
 proc	/	init_plant_traits	code/__HELPERS/global_lists.dm:208		yes	full	global
 proc	/	init_poll_ignore	code/_globalvars/lists/poll_ignore.dm:91		yes	full	global
 proc	/	init_preference_entries	code/modules/client/preferences/_preference.dm:54		yes	full	global
@@ -2636,8 +2636,8 @@ proc	/datum/controller/global_vars	InitGlobalmalf_modules	code/modules/antagonis
 proc	/datum/controller/global_vars	InitGlobalstation_was_nuked	code/modules/antagonists/nukeop/equipment/nuclear_bomb/_nuclear_bomb.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalstation_nuke_source	code/modules/antagonists/nukeop/equipment/nuclear_bomb/_nuclear_bomb.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaljam_on_wardec	code/modules/antagonists/nukeop/equipment/nuclear_challenge.dm:5		yes	full	proc root
-proc	/datum/controller/global_vars	InitGloballight_pirate_gangs	code/modules/antagonists/pirate/pirate_gangs.dm:2		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalheavy_pirate_gangs	code/modules/antagonists/pirate/pirate_gangs.dm:3		no	-	proc root
+proc	/datum/controller/global_vars	InitGloballight_pirate_gangs	code/modules/antagonists/pirate/pirate_gangs.dm:2		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalheavy_pirate_gangs	code/modules/antagonists/pirate/pirate_gangs.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalrevolution_handler	code/modules/antagonists/revolution/revolution_handler.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalvoidwalker_void	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalwizard_spellbook_purchases_by_key	code/modules/antagonists/wizard/wizard.dm:2		yes	full	proc root
@@ -9552,17 +9552,17 @@ proc	/datum/dynamic_ruleset/midround/spiders	can_be_selected	code/controllers/su
 proc	/datum/dynamic_ruleset/midround/spiders	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:43		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/spiders	announce_spiders	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:55		yes	full	proc root
 proc	/datum/dynamic_ruleset/midround/spiders	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:58		yes	full	proc
-type	/datum/dynamic_ruleset/midround/pirates	/datum/dynamic_ruleset/midround	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:62	inert	datum_dynamic_ruleset_midround_pirates	0	0
-proc	/datum/dynamic_ruleset/midround/pirates	New	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:74	dynamic_config	no	-	proc
-proc	/datum/dynamic_ruleset/midround/pirates	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:78		no	-	proc
-proc	/datum/dynamic_ruleset/midround/pirates	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:82		no	-	proc
-proc	/datum/dynamic_ruleset/midround/pirates	default_pirate_pool	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:87		no	-	proc root
-proc	/datum/dynamic_ruleset/midround/pirates	configure_ruleset	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:105	admin	no	-	proc
-proc	/datum/dynamic_ruleset/midround/pirates	send_pirate_threat	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:124	pirate_selection	no	-	proc root
-proc	/datum/dynamic_ruleset/midround/pirates	pirates_answered	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:142	threat,chosen_gang,payoff,initial_send_time	no	-	proc root
-proc	/datum/dynamic_ruleset/midround/pirates	spawn_pirates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:160	threat,chosen_gang	no	-	proc root
-type	/datum/dynamic_ruleset/midround/pirates/heavy	/datum/dynamic_ruleset/midround/pirates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:91	inert	datum_dynamic_ruleset_midround_pirates_heavy	0	0
-proc	/datum/dynamic_ruleset/midround/pirates/heavy	default_pirate_pool	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:100		no	-	proc
+type	/datum/dynamic_ruleset/midround/pirates	/datum/dynamic_ruleset/midround	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:62	live	datum_dynamic_ruleset_midround_pirates	1	0
+proc	/datum/dynamic_ruleset/midround/pirates	New	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:74	dynamic_config	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/pirates	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:78		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/pirates	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:82		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/pirates	default_pirate_pool	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:87		yes	full	proc root
+proc	/datum/dynamic_ruleset/midround/pirates	configure_ruleset	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:105	admin	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/pirates	send_pirate_threat	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:124	pirate_selection	yes	full	proc root
+proc	/datum/dynamic_ruleset/midround/pirates	pirates_answered	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:142	threat,chosen_gang,payoff,initial_send_time	yes	full	proc root
+proc	/datum/dynamic_ruleset/midround/pirates	spawn_pirates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:160	threat,chosen_gang	yes	full	proc root
+type	/datum/dynamic_ruleset/midround/pirates/heavy	/datum/dynamic_ruleset/midround/pirates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:91	live	datum_dynamic_ruleset_midround_pirates_heavy	1	0
+proc	/datum/dynamic_ruleset/midround/pirates/heavy	default_pirate_pool	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:100		yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts	/datum/dynamic_ruleset/midround	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:224	live	datum_dynamic_ruleset_midround_from_ghosts	1	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:228		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts	get_candidate_mind	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:232	candidate	yes	full	proc
@@ -10977,27 +10977,27 @@ proc	/datum/outfit/nuclear_operative_elite	post_equip	code/modules/antagonists/n
 type	/datum/outfit/obsessed	/datum/outfit	code/modules/antagonists/obsessed/obsessed.dm:81	live	datum_outfit_obsessed	1	0
 proc	/datum/outfit/obsessed	post_equip	code/modules/antagonists/obsessed/obsessed.dm:90	H	yes	full	proc
 type	/datum/outfit/paradox_clone	/datum/outfit	code/modules/antagonists/paradox_clone/paradox_clone.dm:75	live	datum_outfit_paradox_clone	0	0
-type	/datum/outfit/pirate	/datum/outfit	code/modules/antagonists/pirate/pirate_outfits.dm:2	inert	datum_outfit_pirate	0	0
-proc	/datum/outfit/pirate	post_equip	code/modules/antagonists/pirate/pirate_outfits.dm:13	equipped	no	-	proc
-type	/datum/outfit/pirate/captain	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:33	inert	datum_outfit_pirate_captain	0	0
-type	/datum/outfit/pirate/captain/skeleton	/datum/outfit/pirate/captain	code/modules/antagonists/pirate/pirate_outfits.dm:39	inert	datum_outfit_pirate_captain_skeleton	0	0
-type	/datum/outfit/pirate/space	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:45	inert	datum_outfit_pirate_space	0	0
-type	/datum/outfit/pirate/space/captain	/datum/outfit/pirate/space	code/modules/antagonists/pirate/pirate_outfits.dm:53	inert	datum_outfit_pirate_space_captain	0	0
-type	/datum/outfit/pirate/space/captain/cardboard	/datum/outfit/pirate/space/captain	code/modules/antagonists/pirate/pirate_outfits.dm:60	inert	datum_outfit_pirate_space_captain_cardboard	0	0
-type	/datum/outfit/pirate/silverscale	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:74	inert	datum_outfit_pirate_silverscale	0	0
-type	/datum/outfit/pirate/silverscale/captain	/datum/outfit/pirate/silverscale	code/modules/antagonists/pirate/pirate_outfits.dm:88	inert	datum_outfit_pirate_silverscale_captain	0	0
-type	/datum/outfit/pirate/interdyne	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:96	inert	datum_outfit_pirate_interdyne	0	0
-type	/datum/outfit/pirate/interdyne/captain	/datum/outfit/pirate/interdyne	code/modules/antagonists/pirate/pirate_outfits.dm:110	inert	datum_outfit_pirate_interdyne_captain	0	0
-type	/datum/outfit/pirate/grey	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:115	inert	datum_outfit_pirate_grey	0	0
-type	/datum/outfit/pirate/irs	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:129	inert	datum_outfit_pirate_irs	0	0
-type	/datum/outfit/pirate/irs/auditor	/datum/outfit/pirate/irs	code/modules/antagonists/pirate/pirate_outfits.dm:142	inert	datum_outfit_pirate_irs_auditor	0	0
-type	/datum/outfit/pirate/lustrous	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:152	inert	datum_outfit_pirate_lustrous	0	0
-type	/datum/outfit/pirate/lustrous/captain	/datum/outfit/pirate/lustrous	code/modules/antagonists/pirate/pirate_outfits.dm:163	inert	datum_outfit_pirate_lustrous_captain	0	0
-type	/datum/outfit/pirate/medieval	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:172	inert	datum_outfit_pirate_medieval	0	0
-type	/datum/outfit/pirate/medieval/warlord	/datum/outfit/pirate/medieval	code/modules/antagonists/pirate/pirate_outfits.dm:188	inert	datum_outfit_pirate_medieval_warlord	0	0
-type	/datum/outfit/pirate/siren	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:206	inert	datum_outfit_pirate_siren	0	0
-proc	/datum/outfit/pirate/siren	pre_equip	code/modules/antagonists/pirate/pirate_outfits.dm:221	pre_equipped,visuals_only	no	-	proc
-proc	/datum/outfit/pirate/siren	post_equip	code/modules/antagonists/pirate/pirate_outfits.dm:227	equipped	no	-	proc
+type	/datum/outfit/pirate	/datum/outfit	code/modules/antagonists/pirate/pirate_outfits.dm:2	live	datum_outfit_pirate	1	0
+proc	/datum/outfit/pirate	post_equip	code/modules/antagonists/pirate/pirate_outfits.dm:13	equipped	yes	full	proc
+type	/datum/outfit/pirate/captain	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:33	live	datum_outfit_pirate_captain	0	0
+type	/datum/outfit/pirate/captain/skeleton	/datum/outfit/pirate/captain	code/modules/antagonists/pirate/pirate_outfits.dm:39	live	datum_outfit_pirate_captain_skeleton	0	0
+type	/datum/outfit/pirate/space	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:45	live	datum_outfit_pirate_space	0	0
+type	/datum/outfit/pirate/space/captain	/datum/outfit/pirate/space	code/modules/antagonists/pirate/pirate_outfits.dm:53	live	datum_outfit_pirate_space_captain	0	0
+type	/datum/outfit/pirate/space/captain/cardboard	/datum/outfit/pirate/space/captain	code/modules/antagonists/pirate/pirate_outfits.dm:60	live	datum_outfit_pirate_space_captain_cardboard	0	0
+type	/datum/outfit/pirate/silverscale	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:74	live	datum_outfit_pirate_silverscale	0	0
+type	/datum/outfit/pirate/silverscale/captain	/datum/outfit/pirate/silverscale	code/modules/antagonists/pirate/pirate_outfits.dm:88	live	datum_outfit_pirate_silverscale_captain	0	0
+type	/datum/outfit/pirate/interdyne	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:96	live	datum_outfit_pirate_interdyne	0	0
+type	/datum/outfit/pirate/interdyne/captain	/datum/outfit/pirate/interdyne	code/modules/antagonists/pirate/pirate_outfits.dm:110	live	datum_outfit_pirate_interdyne_captain	0	0
+type	/datum/outfit/pirate/grey	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:115	live	datum_outfit_pirate_grey	0	0
+type	/datum/outfit/pirate/irs	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:129	live	datum_outfit_pirate_irs	0	0
+type	/datum/outfit/pirate/irs/auditor	/datum/outfit/pirate/irs	code/modules/antagonists/pirate/pirate_outfits.dm:142	live	datum_outfit_pirate_irs_auditor	0	0
+type	/datum/outfit/pirate/lustrous	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:152	live	datum_outfit_pirate_lustrous	0	0
+type	/datum/outfit/pirate/lustrous/captain	/datum/outfit/pirate/lustrous	code/modules/antagonists/pirate/pirate_outfits.dm:163	live	datum_outfit_pirate_lustrous_captain	0	0
+type	/datum/outfit/pirate/medieval	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:172	live	datum_outfit_pirate_medieval	0	0
+type	/datum/outfit/pirate/medieval/warlord	/datum/outfit/pirate/medieval	code/modules/antagonists/pirate/pirate_outfits.dm:188	live	datum_outfit_pirate_medieval_warlord	0	0
+type	/datum/outfit/pirate/siren	/datum/outfit/pirate	code/modules/antagonists/pirate/pirate_outfits.dm:206	live	datum_outfit_pirate_siren	1	0
+proc	/datum/outfit/pirate/siren	pre_equip	code/modules/antagonists/pirate/pirate_outfits.dm:221	pre_equipped,visuals_only	yes	full	proc
+proc	/datum/outfit/pirate/siren	post_equip	code/modules/antagonists/pirate/pirate_outfits.dm:227	equipped	yes	full	proc
 type	/datum/outfit/revolutionary	/datum/outfit	code/modules/antagonists/revolution/revolution.dm:592	live	datum_outfit_revolutionary	0	0
 type	/datum/outfit/ninja	/datum/outfit	code/modules/antagonists/space_ninja/outfit.dm:2	inert	datum_outfit_ninja	0	0
 proc	/datum/outfit/ninja	post_equip	code/modules/antagonists/space_ninja/outfit.dm:15	ninja	no	-	proc
@@ -29016,13 +29016,13 @@ proc	/datum/antagonist/paradox_clone	get_preview_icon	code/modules/antagonists/p
 proc	/datum/antagonist/paradox_clone	make_background_clone_icon	code/modules/antagonists/paradox_clone/paradox_clone.dm:19	clone_fit	yes	full	proc root
 proc	/datum/antagonist/paradox_clone	setup_clone	code/modules/antagonists/paradox_clone/paradox_clone.dm:28	original_mind	yes	full	proc root
 proc	/datum/antagonist/paradox_clone	roundend_report_header	code/modules/antagonists/paradox_clone/paradox_clone.dm:60		yes	full	proc
-type	/datum/antagonist/pirate	/datum/antagonist	code/modules/antagonists/pirate/pirate.dm:2	inert	datum_antagonist_pirate	0	0
-proc	/datum/antagonist/pirate	greet	code/modules/antagonists/pirate/pirate.dm:14		no	-	proc
-proc	/datum/antagonist/pirate	get_team	code/modules/antagonists/pirate/pirate.dm:19		no	-	proc
-proc	/datum/antagonist/pirate	create_team	code/modules/antagonists/pirate/pirate.dm:22	new_team	no	-	proc
-proc	/datum/antagonist/pirate	on_gain	code/modules/antagonists/pirate/pirate.dm:39		no	-	proc
-proc	/datum/antagonist/pirate	apply_innate_effects	code/modules/antagonists/pirate/pirate.dm:44	mob_override	no	-	proc
-proc	/datum/antagonist/pirate	remove_innate_effects	code/modules/antagonists/pirate/pirate.dm:51	mob_override	no	-	proc
+type	/datum/antagonist/pirate	/datum/antagonist	code/modules/antagonists/pirate/pirate.dm:2	live	datum_antagonist_pirate	1	0
+proc	/datum/antagonist/pirate	greet	code/modules/antagonists/pirate/pirate.dm:14		yes	full	proc
+proc	/datum/antagonist/pirate	get_team	code/modules/antagonists/pirate/pirate.dm:19		yes	full	proc
+proc	/datum/antagonist/pirate	create_team	code/modules/antagonists/pirate/pirate.dm:22	new_team	yes	full	proc
+proc	/datum/antagonist/pirate	on_gain	code/modules/antagonists/pirate/pirate.dm:39		yes	full	proc
+proc	/datum/antagonist/pirate	apply_innate_effects	code/modules/antagonists/pirate/pirate.dm:44	mob_override	yes	full	proc
+proc	/datum/antagonist/pirate	remove_innate_effects	code/modules/antagonists/pirate/pirate.dm:51	mob_override	yes	full	proc
 type	/datum/antagonist/pyro_slime	/datum/antagonist	code/modules/antagonists/pyro_slime/pyro_slime.dm:2	live	datum_antagonist_pyro_slime	1	0
 proc	/datum/antagonist/pyro_slime	on_gain	code/modules/antagonists/pyro_slime/pyro_slime.dm:10		yes	full	proc
 proc	/datum/antagonist/pyro_slime	greet	code/modules/antagonists/pyro_slime/pyro_slime.dm:14		yes	full	proc
@@ -31870,11 +31870,11 @@ proc	/datum/objective/polaroid	check_completion	code/modules/antagonists/obsesse
 type	/datum/objective/paradox_clone_replace	/datum/objective	code/modules/antagonists/paradox_clone/paradox_clone.dm:64	live	datum_objective_paradox_clone_replace	1	0
 proc	/datum/objective/paradox_clone_replace	update_explanation_text	code/modules/antagonists/paradox_clone/paradox_clone.dm:68		yes	full	proc
 proc	/datum/objective/paradox_clone_replace	check_completion	code/modules/antagonists/paradox_clone/paradox_clone.dm:71		yes	full	proc
-type	/datum/objective/loot	/datum/objective	code/modules/antagonists/pirate/pirate.dm:75	inert	datum_objective_loot	0	0
-proc	/datum/objective/loot	update_explanation_text	code/modules/antagonists/pirate/pirate.dm:80		no	-	proc
-proc	/datum/objective/loot	loot_listing	code/modules/antagonists/pirate/pirate.dm:85		no	-	proc root
-proc	/datum/objective/loot	get_loot_value	code/modules/antagonists/pirate/pirate.dm:99		no	-	proc root
-proc	/datum/objective/loot	check_completion	code/modules/antagonists/pirate/pirate.dm:102		no	-	proc
+type	/datum/objective/loot	/datum/objective	code/modules/antagonists/pirate/pirate.dm:75	live	datum_objective_loot	1	0
+proc	/datum/objective/loot	update_explanation_text	code/modules/antagonists/pirate/pirate.dm:80		yes	full	proc
+proc	/datum/objective/loot	loot_listing	code/modules/antagonists/pirate/pirate.dm:85		yes	full	proc root
+proc	/datum/objective/loot	get_loot_value	code/modules/antagonists/pirate/pirate.dm:99		yes	full	proc root
+proc	/datum/objective/loot	check_completion	code/modules/antagonists/pirate/pirate.dm:102		yes	full	proc
 type	/datum/objective/pyro_slime	/datum/objective	code/modules/antagonists/pyro_slime/pyro_slime.dm:19	live	datum_objective_pyro_slime	1	0
 proc	/datum/objective/pyro_slime	check_completion	code/modules/antagonists/pyro_slime/pyro_slime.dm:21		yes	full	proc
 type	/datum/objective/destroy_nation	/datum/objective	code/modules/antagonists/separatist/objectives.dm:2	live	datum_objective_destroy_nation	1	0
@@ -33535,9 +33535,9 @@ proc	/datum/team/nuclear	assign_nuke_delayed	code/modules/antagonists/nukeop/dat
 proc	/datum/team/nuclear	assign_nuke	code/modules/antagonists/nukeop/datums/operative_team.dm:330		yes	full	proc root
 type	/datum/team/nuclear/loneop	/datum/team/nuclear	code/modules/antagonists/nukeop/datums/operative_team.dm:350	live	datum_team_nuclear_loneop	1	0
 proc	/datum/team/nuclear/loneop	assign_nuke	code/modules/antagonists/nukeop/datums/operative_team.dm:350		yes	full	proc
-type	/datum/team/pirate	/datum/team	code/modules/antagonists/pirate/pirate.dm:56	inert	datum_team_pirate	0	0
-proc	/datum/team/pirate	forge_objectives	code/modules/antagonists/pirate/pirate.dm:58		no	-	proc root
-proc	/datum/team/pirate	roundend_report	code/modules/antagonists/pirate/pirate.dm:105		no	-	proc
+type	/datum/team/pirate	/datum/team	code/modules/antagonists/pirate/pirate.dm:56	live	datum_team_pirate	1	0
+proc	/datum/team/pirate	forge_objectives	code/modules/antagonists/pirate/pirate.dm:58		yes	full	proc root
+proc	/datum/team/pirate	roundend_report	code/modules/antagonists/pirate/pirate.dm:105		yes	full	proc
 type	/datum/team/revolution	/datum/team	code/modules/antagonists/revolution/revolution.dm:418	live	datum_team_revolution	1	0
 proc	/datum/team/revolution	New	code/modules/antagonists/revolution/revolution.dm:437	starting_members	yes	full	proc
 proc	/datum/team/revolution	save_members	code/modules/antagonists/revolution/revolution.dm:446		yes	full	proc root
@@ -36812,22 +36812,22 @@ proc	/datum/species/zombie	get_physical_attributes	code/modules/mob/living/carbo
 proc	/datum/species/zombie	get_species_description	code/modules/mob/living/carbon/human/species_types/zombies.dm:25		yes	full	proc
 proc	/datum/species/zombie	get_species_lore	code/modules/mob/living/carbon/human/species_types/zombies.dm:28		yes	full	proc
 proc	/datum/species/zombie	create_pref_temperature_perks	code/modules/mob/living/carbon/human/species_types/zombies.dm:32		yes	full	proc
-type	/datum/pirate_gang	/datum	code/modules/antagonists/pirate/pirate_gangs.dm:20	inert	datum_pirate_gang	0	0
-proc	/datum/pirate_gang	New	code/modules/antagonists/pirate/pirate_gangs.dm:55		no	-	proc
-proc	/datum/pirate_gang	can_roll	code/modules/antagonists/pirate/pirate_gangs.dm:61		no	-	proc root
-proc	/datum/pirate_gang	generate_message	code/modules/antagonists/pirate/pirate_gangs.dm:65	payoff	no	-	proc root
-type	/datum/pirate_gang/rogues	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:72	inert	datum_pirate_gang_rogues	0	0
-type	/datum/pirate_gang/silverscales	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:92	inert	datum_pirate_gang_silverscales	0	0
-type	/datum/pirate_gang/skeletons	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:110	inert	datum_pirate_gang_skeletons	0	0
-type	/datum/pirate_gang/interdyne	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:128	inert	datum_pirate_gang_interdyne	0	0
-type	/datum/pirate_gang/grey	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:148	inert	datum_pirate_gang_grey	0	0
-type	/datum/pirate_gang/irs	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:167	inert	datum_pirate_gang_irs	0	0
-type	/datum/pirate_gang/lustrous	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:191	inert	datum_pirate_gang_lustrous	0	0
-type	/datum/pirate_gang/medieval	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:211	inert	datum_pirate_gang_medieval	0	0
-type	/datum/pirate_gang/siren	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:233	inert	datum_pirate_gang_siren	0	0
-proc	/datum/pirate_gang/siren	generate_message	code/modules/antagonists/pirate/pirate_gangs.dm:238	payoff	no	-	proc
-proc	/datum/pirate_gang/siren	false_flag	code/modules/antagonists/pirate/pirate_gangs.dm:243		no	-	proc root
-proc	/datum/pirate_gang/siren	reveal_yourself	code/modules/antagonists/pirate/pirate_gangs.dm:251		no	-	proc root
+type	/datum/pirate_gang	/datum	code/modules/antagonists/pirate/pirate_gangs.dm:20	live	datum_pirate_gang	1	0
+proc	/datum/pirate_gang	New	code/modules/antagonists/pirate/pirate_gangs.dm:55		yes	full	proc
+proc	/datum/pirate_gang	can_roll	code/modules/antagonists/pirate/pirate_gangs.dm:61		yes	full	proc root
+proc	/datum/pirate_gang	generate_message	code/modules/antagonists/pirate/pirate_gangs.dm:65	payoff	yes	full	proc root
+type	/datum/pirate_gang/rogues	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:72	live	datum_pirate_gang_rogues	0	0
+type	/datum/pirate_gang/silverscales	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:92	live	datum_pirate_gang_silverscales	0	0
+type	/datum/pirate_gang/skeletons	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:110	live	datum_pirate_gang_skeletons	0	0
+type	/datum/pirate_gang/interdyne	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:128	live	datum_pirate_gang_interdyne	0	0
+type	/datum/pirate_gang/grey	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:148	live	datum_pirate_gang_grey	0	0
+type	/datum/pirate_gang/irs	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:167	live	datum_pirate_gang_irs	0	0
+type	/datum/pirate_gang/lustrous	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:191	live	datum_pirate_gang_lustrous	0	0
+type	/datum/pirate_gang/medieval	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:211	live	datum_pirate_gang_medieval	0	0
+type	/datum/pirate_gang/siren	/datum/pirate_gang	code/modules/antagonists/pirate/pirate_gangs.dm:233	live	datum_pirate_gang_siren	1	0
+proc	/datum/pirate_gang/siren	generate_message	code/modules/antagonists/pirate/pirate_gangs.dm:238	payoff	yes	full	proc
+proc	/datum/pirate_gang/siren	false_flag	code/modules/antagonists/pirate/pirate_gangs.dm:243		yes	full	proc root
+proc	/datum/pirate_gang/siren	reveal_yourself	code/modules/antagonists/pirate/pirate_gangs.dm:251		yes	full	proc root
 type	/datum/export	/datum	code/modules/cargo/exports.dm:96	live	datum_export	1	0
 proc	/datum/export	New	code/modules/cargo/exports.dm:129		yes	full	proc
 proc	/datum/export	Destroy	code/modules/cargo/exports.dm:135		yes	full	proc
@@ -97659,43 +97659,43 @@ proc	/obj/effect/mob_spawn/ghost_role	special	code/modules/mob_spawn/mob_spawn.d
 proc	/obj/effect/mob_spawn/ghost_role	check_uses	code/modules/mob_spawn/mob_spawn.dm:315		yes	full	proc root
 proc	/obj/effect/mob_spawn/ghost_role	allow_spawn	code/modules/mob_spawn/mob_spawn.dm:320	user,silent	yes	full	proc root
 type	/obj/effect/mob_spawn/ghost_role/human	/obj/effect/mob_spawn/ghost_role	code/modules/mob_spawn/mob_spawn.dm:371	live	obj_effect_mob_spawn_ghost_role_human	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate	/obj/effect/mob_spawn/ghost_role/human	code/modules/antagonists/pirate/pirate_roles.dm:5	inert	obj_effect_mob_spawn_ghost_role_human_pirate	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate	special	code/modules/antagonists/pirate/pirate_roles.dm:31	spawned_mob,mob_possessor,apply_prefs	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate	generate_pirate_name	code/modules/antagonists/pirate/pirate_roles.dm:36	spawn_gender	no	-	proc root
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate	create	code/modules/antagonists/pirate/pirate_roles.dm:41	mob_possessor,newname,apply_prefs	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/captain	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:47	inert	obj_effect_mob_spawn_ghost_role_human_pirate_captain	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/gunner	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:52	inert	obj_effect_mob_spawn_ghost_role_human_pirate_gunner	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:55	inert	obj_effect_mob_spawn_ghost_role_human_pirate_skeleton	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton/captain	/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton	code/modules/antagonists/pirate/pirate_roles.dm:68	inert	obj_effect_mob_spawn_ghost_role_human_pirate_skeleton_captain	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton/gunner	/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton	code/modules/antagonists/pirate/pirate_roles.dm:73	inert	obj_effect_mob_spawn_ghost_role_human_pirate_skeleton_gunner	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:76	inert	obj_effect_mob_spawn_ghost_role_human_pirate_silverscale	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale	generate_pirate_name	code/modules/antagonists/pirate/pirate_roles.dm:86	spawn_gender	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale/captain	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale	code/modules/antagonists/pirate/pirate_roles.dm:99	inert	obj_effect_mob_spawn_ghost_role_human_pirate_silverscale_captain	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale/gunner	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale	code/modules/antagonists/pirate/pirate_roles.dm:104	inert	obj_effect_mob_spawn_ghost_role_human_pirate_silverscale_gunner	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:107	inert	obj_effect_mob_spawn_ghost_role_human_pirate_interdyne	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne	generate_pirate_name	code/modules/antagonists/pirate/pirate_roles.dm:118	spawn_gender	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne/senior	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne	code/modules/antagonists/pirate/pirate_roles.dm:131	inert	obj_effect_mob_spawn_ghost_role_human_pirate_interdyne_senior	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne/junior	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne	code/modules/antagonists/pirate/pirate_roles.dm:136	inert	obj_effect_mob_spawn_ghost_role_human_pirate_interdyne_junior	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/grey	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:139	inert	obj_effect_mob_spawn_ghost_role_human_pirate_grey	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/grey/shitter	/obj/effect/mob_spawn/ghost_role/human/pirate/grey	code/modules/antagonists/pirate/pirate_roles.dm:151	inert	obj_effect_mob_spawn_ghost_role_human_pirate_grey_shitter	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/irs	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:154	inert	obj_effect_mob_spawn_ghost_role_human_pirate_irs	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate/irs	generate_pirate_name	code/modules/antagonists/pirate/pirate_roles.dm:166	spawn_gender	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/irs/auditor	/obj/effect/mob_spawn/ghost_role/human/pirate/irs	code/modules/antagonists/pirate/pirate_roles.dm:180	inert	obj_effect_mob_spawn_ghost_role_human_pirate_irs_auditor	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:185	inert	obj_effect_mob_spawn_ghost_role_human_pirate_lustrous	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous/captain	/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous	code/modules/antagonists/pirate/pirate_roles.dm:200	inert	obj_effect_mob_spawn_ghost_role_human_pirate_lustrous_captain	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous/gunner	/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous	code/modules/antagonists/pirate/pirate_roles.dm:205	inert	obj_effect_mob_spawn_ghost_role_human_pirate_lustrous_gunner	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/medieval	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:208	inert	obj_effect_mob_spawn_ghost_role_human_pirate_medieval	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate/medieval	special	code/modules/antagonists/pirate/pirate_roles.dm:220	spawned_mob,mob_possessor,apply_prefs	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/medieval/warlord	/obj/effect/mob_spawn/ghost_role/human/pirate/medieval	code/modules/antagonists/pirate/pirate_roles.dm:229	inert	obj_effect_mob_spawn_ghost_role_human_pirate_medieval_warlord	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate/medieval/warlord	special	code/modules/antagonists/pirate/pirate_roles.dm:233	spawned_mob,mob_possessor,apply_prefs	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:239	inert	obj_effect_mob_spawn_ghost_role_human_pirate_siren	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	generate_pirate_name	code/modules/antagonists/pirate/pirate_roles.dm:256		no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	check_uses	code/modules/antagonists/pirate/pirate_roles.dm:259		no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	equip	code/modules/antagonists/pirate/pirate_roles.dm:268	spawned_mob	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	special	code/modules/antagonists/pirate/pirate_roles.dm:274	spawned_mob,mob_possessor,apply_prefs	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	load_features	code/modules/antagonists/pirate/pirate_roles.dm:290	siren	no	-	proc root
-proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	load_identity	code/modules/antagonists/pirate/pirate_roles.dm:315	siren	no	-	proc root
-type	/obj/effect/mob_spawn/ghost_role/human/pirate/siren/vocalist	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	code/modules/antagonists/pirate/pirate_roles.dm:254	inert	obj_effect_mob_spawn_ghost_role_human_pirate_siren_vocalist	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate	/obj/effect/mob_spawn/ghost_role/human	code/modules/antagonists/pirate/pirate_roles.dm:5	live	obj_effect_mob_spawn_ghost_role_human_pirate	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate	special	code/modules/antagonists/pirate/pirate_roles.dm:31	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate	generate_pirate_name	code/modules/antagonists/pirate/pirate_roles.dm:36	spawn_gender	yes	full	proc root
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate	create	code/modules/antagonists/pirate/pirate_roles.dm:41	mob_possessor,newname,apply_prefs	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/captain	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:47	live	obj_effect_mob_spawn_ghost_role_human_pirate_captain	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/gunner	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:52	live	obj_effect_mob_spawn_ghost_role_human_pirate_gunner	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:55	live	obj_effect_mob_spawn_ghost_role_human_pirate_skeleton	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton/captain	/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton	code/modules/antagonists/pirate/pirate_roles.dm:68	live	obj_effect_mob_spawn_ghost_role_human_pirate_skeleton_captain	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton/gunner	/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton	code/modules/antagonists/pirate/pirate_roles.dm:73	live	obj_effect_mob_spawn_ghost_role_human_pirate_skeleton_gunner	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:76	live	obj_effect_mob_spawn_ghost_role_human_pirate_silverscale	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale	generate_pirate_name	code/modules/antagonists/pirate/pirate_roles.dm:86	spawn_gender	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale/captain	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale	code/modules/antagonists/pirate/pirate_roles.dm:99	live	obj_effect_mob_spawn_ghost_role_human_pirate_silverscale_captain	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale/gunner	/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale	code/modules/antagonists/pirate/pirate_roles.dm:104	live	obj_effect_mob_spawn_ghost_role_human_pirate_silverscale_gunner	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:107	live	obj_effect_mob_spawn_ghost_role_human_pirate_interdyne	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne	generate_pirate_name	code/modules/antagonists/pirate/pirate_roles.dm:118	spawn_gender	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne/senior	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne	code/modules/antagonists/pirate/pirate_roles.dm:131	live	obj_effect_mob_spawn_ghost_role_human_pirate_interdyne_senior	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne/junior	/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne	code/modules/antagonists/pirate/pirate_roles.dm:136	live	obj_effect_mob_spawn_ghost_role_human_pirate_interdyne_junior	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/grey	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:139	live	obj_effect_mob_spawn_ghost_role_human_pirate_grey	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/grey/shitter	/obj/effect/mob_spawn/ghost_role/human/pirate/grey	code/modules/antagonists/pirate/pirate_roles.dm:151	live	obj_effect_mob_spawn_ghost_role_human_pirate_grey_shitter	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/irs	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:154	live	obj_effect_mob_spawn_ghost_role_human_pirate_irs	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate/irs	generate_pirate_name	code/modules/antagonists/pirate/pirate_roles.dm:166	spawn_gender	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/irs/auditor	/obj/effect/mob_spawn/ghost_role/human/pirate/irs	code/modules/antagonists/pirate/pirate_roles.dm:180	live	obj_effect_mob_spawn_ghost_role_human_pirate_irs_auditor	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:185	live	obj_effect_mob_spawn_ghost_role_human_pirate_lustrous	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous/captain	/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous	code/modules/antagonists/pirate/pirate_roles.dm:200	live	obj_effect_mob_spawn_ghost_role_human_pirate_lustrous_captain	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous/gunner	/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous	code/modules/antagonists/pirate/pirate_roles.dm:205	live	obj_effect_mob_spawn_ghost_role_human_pirate_lustrous_gunner	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/medieval	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:208	live	obj_effect_mob_spawn_ghost_role_human_pirate_medieval	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate/medieval	special	code/modules/antagonists/pirate/pirate_roles.dm:220	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/medieval/warlord	/obj/effect/mob_spawn/ghost_role/human/pirate/medieval	code/modules/antagonists/pirate/pirate_roles.dm:229	live	obj_effect_mob_spawn_ghost_role_human_pirate_medieval_warlord	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate/medieval/warlord	special	code/modules/antagonists/pirate/pirate_roles.dm:233	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	/obj/effect/mob_spawn/ghost_role/human/pirate	code/modules/antagonists/pirate/pirate_roles.dm:239	live	obj_effect_mob_spawn_ghost_role_human_pirate_siren	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	generate_pirate_name	code/modules/antagonists/pirate/pirate_roles.dm:256		yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	check_uses	code/modules/antagonists/pirate/pirate_roles.dm:259		yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	equip	code/modules/antagonists/pirate/pirate_roles.dm:268	spawned_mob	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	special	code/modules/antagonists/pirate/pirate_roles.dm:274	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	load_features	code/modules/antagonists/pirate/pirate_roles.dm:290	siren	yes	full	proc root
+proc	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	load_identity	code/modules/antagonists/pirate/pirate_roles.dm:315	siren	yes	full	proc root
+type	/obj/effect/mob_spawn/ghost_role/human/pirate/siren/vocalist	/obj/effect/mob_spawn/ghost_role/human/pirate/siren	code/modules/antagonists/pirate/pirate_roles.dm:254	live	obj_effect_mob_spawn_ghost_role_human_pirate_siren_vocalist	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/virtual_domain	/obj/effect/mob_spawn/ghost_role/human	code/modules/bitrunning/spawners.dm:2	live	obj_effect_mob_spawn_ghost_role_human_virtual_domain	1	0
 proc	/obj/effect/mob_spawn/ghost_role/human/virtual_domain	special	code/modules/bitrunning/spawners.dm:12	spawned_mob,mob_possessor,apply_prefs	yes	full	proc
 proc	/obj/effect/mob_spawn/ghost_role/human/virtual_domain	artificial_spawn	code/modules/bitrunning/spawners.dm:24	runner	yes	full	proc root
