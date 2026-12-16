@@ -335,6 +335,11 @@ fix. Off-station (group 3): Ice Box's mounted guns come with A23's cannons only 
 - The void (a25 void.png): the wisp food reads dim, the wisp's own light is unseen on the black floor, and an orange-lit ceiling
   grid and grey edge haze show where tg's void is black.
 - The pirate captain's eyepatch can't be seen from 3 tiles (a23 outfit.png).
+- The docked pirate ship's plastitanium walls draw as flat untextured slabs, so its interior doesn't read as a ship
+  (a23 docked.png, vis/docked-62.png).
+- The pirate cannon's ball is not seen in flight or at its impact in any frame (a23 vis-b/cannon-*.png): check that the
+  cannonball projectile is drawn (D142) before calling it cosmetic.
+- The Curse of Paralysis outline on a lying victim reads as a thick pink-white halo, not tg's one-pixel line (a17b2 curse.png).
 - AntagInfoVoidwalker: the quote has no left bar, the divider is unseen, and the power labels are centred where tg aligns them
   with the first line.
 
