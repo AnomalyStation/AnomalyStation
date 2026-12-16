@@ -278,7 +278,13 @@ public class HereticTierFourTests
         Assert.True(feed.Any("balloon: taking aim..."));
         Assert.True(r.In(() => Dm.truthy(casing.currently_aiming)));
         Assert.Equal(0f, r.In(() => Dm.num(alice.get_brute_loss())));
+        // the sniper_zoom reticle on her is in his client's images (animate gives it its full alpha at once; the client shows the fade)
+        image Reticle() => r.In(() => Dm.each<image>(bob.client.images).FirstOrDefault(i => i.icon_state == "sniper_zoom"));
+        Assert.NotNull(Reticle());
+        Assert.Same(alice, r.In(() => Reticle().loc));
+        Assert.Equal(255f, r.In(() => Reticle().alpha));
         r.Step(3 * Second);
+        Assert.Null(Reticle());
         Assert.False(r.In(() => Dm.truthy(casing.currently_aiming)));
         Assert.True(r.In(() => Dm.num(alice.get_brute_loss())) > 0);
         // the heretic rode the bullet to his victim

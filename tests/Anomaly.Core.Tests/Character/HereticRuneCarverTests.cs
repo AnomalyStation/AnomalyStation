@@ -250,6 +250,10 @@ public class HereticRuneCarverTests
         r.Step(10 * Second);
         Assert.True(r.In(() => Dm.num(alice.mob_mood.sanity)) < sanity);
         Assert.True(r.In(() => Dm.truthy(alice.has_status_effect(typeof(datum_status_effect_hallucination)))));
+        // her mood face takes the colour of her sanity (tg colours the face by sanity_level; the drain adds no mood event, so its
+        // shape stays): no longer the neutral green
+        Assert.True(r.In(() => Dm.num(alice.mob_mood.sanity_level)) >= SANITY_LEVEL_UNSTABLE);
+        Assert.NotEqual("#86d656", r.In(() => (alice.hud_used.screen_objects[HUD_MOB_MOOD] as atom_movable_screen_mood).color as string));
 
         // forced onto a heathen it stays on
         r.In(() => Waiting.NoSleep(bob.dropItemToGround(mask)));
