@@ -2531,7 +2531,17 @@ public partial class mob_living : mob
         }
 
         if (Dm.truthy(href_list[VV_HK_NAVIGATE_TO_MARKED_OBJECT]))
-            admin_deferred("code/modules/mob/living/living.dm:2279", "VV_HK_NAVIGATE_TO_MARKED_OBJECT: create_navigation_line (the admin navigation line) comes with the admin tools' later slices");
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return dot;
+
+            if (usr.client.holder.marked_datum == null)
+                to_chat(usr, span_warning("You don't have any object marked."));
+            else if (!isatom(usr.client.holder.marked_datum))
+                to_chat(usr, span_warning("The object you have marked cannot be used as a target. Target must be an atom."));
+            else
+                create_navigation_line(usr.client.holder.marked_datum);
+        }
 
         return dot;
     }
@@ -3297,19 +3307,103 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:2972
     public virtual async DmTask admin_give_hallucination(mob admin = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2972", "admin_give_hallucination: the View Variables dropdown and its tgui picker (the admin tools)");
+        if (admin == null || !Dm.truthy(check_rights(NONE)))
+            return;
+
+        object chosen = await select_hallucination_type(admin, Dm.text("What hallucination do you want to give to []?", this), "Give Hallucination");
+        if (!Dm.truthy(chosen) || QDELETED(this) || !Dm.truthy(check_rights(NONE)))
+            return;
+
+        if (!Dm.truthy(await cause_hallucination(chosen, Dm.text("admin forced by []", key_name_admin(admin)))))
+        {
+            to_chat(admin, Dm.text("That hallucination ([]) could not be run - it may be invalid with this type of mob or has no effects.", chosen));
+            return;
+        }
+
+        message_admins(Dm.text("[] gave [] a hallucination. (Type: [])", key_name_admin(admin), ADMIN_LOOKUPFLW(this), chosen));
+        log_admin(Dm.text("[] gave [] a hallucination. (Type: [])", key_name(admin), this, chosen));
     }
 
     // tg: code/modules/mob/living/living.dm:2988
     public virtual async DmTask admin_give_delusion(mob admin = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2988", "admin_give_delusion: the View Variables dropdown and its tgui picker (the admin tools)");
+        if (admin == null || !Dm.truthy(check_rights(NONE)))
+            return;
+
+        DmList delusion_args = await create_delusion(admin) as DmList;
+        if (QDELETED(this) || !Dm.truthy(check_rights(NONE)) || length(delusion_args) == 0)
+            return;
+
+        delusion_args[2] = "admin forced";
+        message_admins(Dm.text("[] gave [] a delusion hallucination. (Type: [])", key_name_admin(admin), ADMIN_LOOKUPFLW(this), delusion_args[1]));
+        log_admin(Dm.text("[] gave [] a delusion hallucination. (Type: [])", key_name(admin), this, delusion_args[1]));
+        // Not using the wrapper here because we already have a list / arglist
+        await _cause_hallucination(delusion_args);
     }
 
     // tg: code/modules/mob/living/living.dm:3002
     public virtual async DmTask admin_give_guardian(mob admin = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:3002", "admin_give_guardian: the View Variables dropdown, its player picker and ghost poll (the admin tools)");
+        if (admin == null || !Dm.truthy(check_rights(NONE)))
+            return;
+        bool del_mob = false;
+        mob old_mob = null;
+        DmList possible_players = Dm.add(Dm.list("Poll Ghosts"), sort_list(GLOB.clients)) as DmList;
+        object picked_player = await tgui_input_list(admin, "Pick the player to put in control.", "Guardian Controller", possible_players);
+        client guardian_client = picked_player as client;
+        if (picked_player == null)
+            return;
+        else if (Dm.eq(picked_player, "Poll Ghosts"))
+        {
+            mob chosen_one = await SSpolling.poll_ghost_candidates(
+                Dm.text("Do you want to play as an admin created [] of []?", span_notice("Guardian Spirit"), span_danger(Dm.str(real_name))),
+                check_jobban: ROLE_PAI,
+                poll_time: 10 * SECONDS,
+                ignore_category: POLL_IGNORE_HOLOPARASITE,
+                alert_pic: mutable_appearance(Dm.resource("icons/mob/nonhuman-player/guardian.dmi"), "magicexample"),
+                jump_target: this,
+                role_name_text: "guardian spirit",
+                amount_to_pick: 1) as mob;
+            if (chosen_one != null)
+                guardian_client = chosen_one.client;
+            else
+            {
+                await tgui_alert(admin, "No ghost candidates.", "Guardian Controller");
+                return;
+            }
+        }
+        else
+        {
+            old_mob = guardian_client?.mob;
+            if (isobserver(old_mob) || Dm.eq(await tgui_alert(admin, Dm.text("Do you want to delete []'s old mob?", guardian_client), "Guardian Controller", Dm.list("Yes", " No")), "Yes"))
+                del_mob = true;
+        }
+        object picked_type = await tgui_input_list(admin, "Pick the guardian type.", "Guardian Controller", subtypesof(typeof(mob_living_basic_guardian)));
+        object picked_theme = await tgui_input_list(admin, "Pick the guardian theme.", "Guardian Controller", Dm.list(GUARDIAN_THEME_TECH, GUARDIAN_THEME_MAGIC, GUARDIAN_THEME_CARP, GUARDIAN_THEME_MINER, "Random"));
+        if (Dm.eq(picked_theme, "Random"))
+            picked_theme = null; //holopara code handles not having a theme by giving a random one
+        object picked_name = await tgui_input_text(admin, "Name the guardian, leave empty to let player name it.", "Guardian Controller", max_length: MAX_NAME_LEN);
+        object picked_color = await tgui_color_picker(admin, "Set the guardian's color, cancel to let player set it.", "Guardian Controller", COLOR_WHITE);
+        if (!Dm.eq(await tgui_alert(admin, "Confirm creation.", "Guardian Controller", Dm.list("Yes", "No")), "Yes"))
+            return;
+        if (picked_type is not Type guardian_type)
+            return;
+        // DEVIATION(DV1511): tg hands Initialize the theme's name, which wants the theme datum (a runtime there); the picked name is
+        // looked up in GLOB.guardian_themes as the guardian creator does
+        datum_guardian_fluff theme = picked_theme == null ? null : GLOB.guardian_themes[picked_theme] as datum_guardian_fluff;
+        mob_living_basic_guardian summoned_guardian = Dm.@new(guardian_type, this, theme) as mob_living_basic_guardian;
+        await summoned_guardian.set_summoner(this, different_person: TRUE);
+        if (Dm.truthy(picked_name))
+            await summoned_guardian.fully_replace_character_name(null, picked_name, log_new_name: TRUE);
+        if (Dm.truthy(picked_color))
+            await summoned_guardian.set_guardian_colour(picked_color);
+        summoned_guardian.PossessByPlayer(guardian_client?.key);
+        guardian_client?.init_verbs();
+        if (del_mob)
+            qdel(old_mob);
+        message_admins(span_adminnotice(Dm.text("[] gave a guardian spirit controlled by [] to [].", key_name_admin(admin), (object)guardian_client ?? "AI", this)));
+        log_admin(Dm.text("[] gave a guardian spirit controlled by [] to [].", key_name(admin), guardian_client, this));
+        // BLACKBOX_LOG_ADMIN_VERB("Give Guardian Spirit"): the blackbox (not translated)
     }
 
     // tg: code/modules/mob/living/living.dm:3044

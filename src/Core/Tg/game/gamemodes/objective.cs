@@ -886,10 +886,19 @@ public partial class datum_objective_steal : datum_objective
 
         if (Dm.eq(new_target, "custom")) //Can set custom items.
         {
-            // the admin's search for a custom item type (pick_closest_path and make_types_fancy, :665-673): the admin's type picker is not
-            // ported (the spawn panel's helpers, D275)
-            Dm.Deferred("code/game/gamemodes/objective.dm:665", "admin_edit: a custom steal target by type search (pick_closest_path, the admin type picker, D275)");
-            return;
+            // DEVIATION(DV340): BYOND's input() as null|text is tgui's text prompt
+            object custom_path = await tgui_input_text(admin, "Search for target item type:", "Type");
+            if (!Dm.truthy(custom_path))
+                return;
+            Type custom_target = await pick_closest_path(custom_path, make_types_fancy(subtypesof(typeof(obj_item))) as DmList) as Type;
+            if (custom_target == null)
+                return;
+            object custom_name = Dm.initial(custom_target, (obj_item i) => i.name);
+            custom_name = await stripped_input(admin, "Enter target name:", "Objective target", Dm.str(custom_name));
+            if (!Dm.truthy(custom_name))
+                return;
+            steal_target = custom_target;
+            explanation_text = Dm.text("Steal [].", custom_name);
         }
 
         else

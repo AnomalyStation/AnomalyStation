@@ -368,6 +368,8 @@ public static class TguiInterfaces
         ["ColorBlindTester"] = ColorBlindTester.Render, // the admin's colour blindness test
         ["LuaEditor"] = LuaEditor.Render, // the admin's Lua editor
         ["Filterrific"] = Filterrific.Render, // the admin's atom filter editor
+        ["ColorMatrixEditor"] = ColorMatrixEditor.Render, // the admin's colour matrix editor
+        ["MatrixMathTester"] = MatrixMathTester.Render, // the admin's transform tester
         ["ChemRecipeDebug"] = ChemRecipeDebug.Render, // the admin's chemical reaction tester
         ["ForceEvent"] = ForceEvent.Render, // the admin's Trigger Event window
         ["CommandReport"] = CommandReport.Render, // the admin's Create Command Report window

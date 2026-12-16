@@ -335,7 +335,7 @@ proc	/	cmp_filter_data_priority	code/__HELPERS/cmp.dm:85	A,B	yes	full	global
 proc	/	cmp_fish_fluid	code/__HELPERS/cmp.dm:209	a,b	yes	full	global
 proc	/	cmp_generic_stat_item_time	code/__HELPERS/cmp.dm:103	A,B	yes	full	global
 proc	/	cmp_heretic_knowledge	code/__HELPERS/cmp.dm:191	knowledge_a,knowledge_b	yes	full	global
-proc	/	cmp_hiddenprint_lasttime_dsc	code/modules/admin/verbs/hiddenprints.dm:27	a,b	no	-	global
+proc	/	cmp_hiddenprint_lasttime_dsc	code/modules/admin/verbs/hiddenprints.dm:27	a,b	yes	full	global
 proc	/	cmp_init_name_asc	code/__HELPERS/cmp.dm:39	a,b	yes	full	global
 proc	/	cmp_item_vending_prices	code/__HELPERS/cmp.dm:226	a,b	yes	full	global
 proc	/	cmp_job_display_with_departments_asc	code/__HELPERS/cmp.dm:144	A,B	yes	full	global
@@ -378,8 +378,8 @@ proc	/	cmp_vending_prices	code/__HELPERS/cmp.dm:223	a,b	yes	full	global
 proc	/	cmp_wardrobe_performance	code/controllers/subsystem/wardrobe.dm:404	A,B	no	-	global
 proc	/	cmp_word_length_asc	code/controllers/subsystem/tts.dm:67	a,b	no	-	global
 proc	/	cmp_xy_desc	code/modules/mapfluff/ruins/lavalandruin_code/puzzle.dm:126	A,B	yes	full	global
-proc	/	collect_vv	code/modules/clothing/outfits/vv_outfit.dm:47	item	no	-	global
-proc	/	color_hex2color_matrix	code/__HELPERS/type2type.dm:333	string	no	-	global
+proc	/	collect_vv	code/modules/clothing/outfits/vv_outfit.dm:47	item	yes	full	global
+proc	/	color_hex2color_matrix	code/__HELPERS/type2type.dm:333	string	yes	full	global
 proc	/	color_matrix2color_hex	code/__HELPERS/type2type.dm:349	the_matrix	yes	full	global
 proc	/	color_matrix_add	code/__HELPERS/matrices.dm:143	A,B	yes	full	global
 proc	/	color_matrix_filter	code/__HELPERS/filters.dm:198	in_matrix,space	yes	full	global
@@ -428,7 +428,7 @@ proc	/	create_basketball_game	code/modules/basketball/controller.dm:411		no	-	gl
 proc	/	create_consistent_human_dna	code/modules/mob/living/carbon/human/dummy.dm:112	target	yes	full	global
 proc	/	create_cosmic_field	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:337	loc,creator,type	no	-	global
 proc	/	create_ctf_game	code/modules/capture_the_flag/ctf_controller.dm:235	game_id	no	-	global
-proc	/	create_delusion	code/__HELPERS/hallucinations.dm:247	user	yes	skeleton	global
+proc	/	create_delusion	code/__HELPERS/hallucinations.dm:247	user	yes	full	global
 proc	/	create_girder_wall_recipes	code/_globalvars/lists/girder_wall_recipes.dm:84	wall_types,falsewall_types,tram_types	yes	full	global
 proc	/	create_glass_styles	code/modules/reagents/reagent_containers/cups/_glass_datum.dm:17		yes	full	global
 proc	/	create_mafia_game	code/modules/mafia/controller.dm:915		yes	full	global
@@ -1134,7 +1134,7 @@ proc	/	nuke_request	code/modules/admin/verbs/pray.dm:78	text,sender	yes	full	glo
 proc	/	num2loadingbar	code/__HELPERS/text.dm:1056	percent,numSquares,reverse	yes	full	global
 proc	/	objectify	code/modules/admin/verbs/adminfun.dm:276	target,path_or_instance	yes	full	global
 proc	/	odd_organ_name	code/__HELPERS/names.dm:288		yes	full	global
-proc	/	offer_control	code/modules/mob/mob_helpers.dm:369	M	no	-	global
+proc	/	offer_control	code/modules/mob/mob_helpers.dm:369	M	yes	full	global
 proc	/	offset_to_screen_loc	code/__HELPERS/screen_objs.dm:51	x_offset,y_offset,view	no	-	global
 proc	/	on_user_set_dir_generic	code/modules/mod/mod_link.dm:38	mod_link,newdir	yes	full	global
 proc	/	onclose	code/datums/browser.dm:474	user,windowid,source	no	-	global
@@ -1358,7 +1358,7 @@ proc	/	seedify	code/modules/hydroponics/seed_extractor.dm:16	object,t_max,extrac
 proc	/	select_active_ai	code/__HELPERS/mobs.dm:420	user,z,skip_syndicate,only_syndicate	yes	full	global
 proc	/	select_active_ai_with_fewest_borgs	code/__HELPERS/mobs.dm:402	z	yes	full	global
 proc	/	select_active_free_borg	code/__HELPERS/mobs.dm:411	user	yes	full	global
-proc	/	select_hallucination_type	code/__HELPERS/hallucinations.dm:231	user,message,title	yes	skeleton	global
+proc	/	select_hallucination_type	code/__HELPERS/hallucinations.dm:231	user,message,title	yes	full	global
 proc	/	semver_to_list	code/__HELPERS/text.dm:1222	semver_string	yes	full	global
 proc	/	send2adminchat	code/__HELPERS/chat.dm:73	category,message,embed_links	no	-	global
 proc	/	send2adminchat_webhook	code/modules/admin/verbs/adminhelp.dm:317	message_or_embed,urgent	yes	full	global
@@ -8776,13 +8776,13 @@ type	/datum/verb_metadata/client/handle_popup_close	/datum/verb_metadata/client	
 type	/datum/verb_metadata/client/windowclose	/datum/verb_metadata/client	code/datums/browser.dm:487	live	datum_verb_metadata_client_windowclose	0	0
 type	/datum/verb_metadata/client/checkachievements	/datum/verb_metadata/client	code/datums/achievements/_achievement_data.dm:132	live	datum_verb_metadata_client_checkachievements	0	0
 type	/datum/verb_metadata/client/showrevinfo	/datum/verb_metadata/client	code/datums/helper_datums/getrev.dm:74	live	datum_verb_metadata_client_showrevinfo	0	0
-type	/datum/verb_metadata/client/cmd_admin_godmode	/datum/verb_metadata/client	code/modules/admin/verbs/admingame.dm:226	live	datum_verb_metadata_client_cmd_admin_godmode	0	0
+type	/datum/verb_metadata/client/cmd_admin_godmode	/datum/verb_metadata/client	code/modules/admin/verbs/admingame.dm:226	live	datum_verb_metadata_client_cmd_admin_godmode	1	0
 type	/datum/verb_metadata/client/no_tgui_adminhelp	/datum/verb_metadata/client	code/modules/admin/verbs/adminhelp.dm:795	live	datum_verb_metadata_client_no_tgui_adminhelp	0	0
 type	/datum/verb_metadata/client/adminhelp	/datum/verb_metadata/client	code/modules/admin/verbs/adminhelp.dm:804	live	datum_verb_metadata_client_adminhelp	0	0
 type	/datum/verb_metadata/client/view_latest_ticket	/datum/verb_metadata/client	code/modules/admin/verbs/adminhelp.dm:808	live	datum_verb_metadata_client_view_latest_ticket	0	0
 type	/datum/verb_metadata/client/triple_ai	/datum/verb_metadata/client	code/modules/admin/verbs/ai_triumvirate.dm:31	live	datum_verb_metadata_client_triple_ai	0	0
 type	/datum/verb_metadata/client/anon_names	/datum/verb_metadata/client	code/modules/admin/verbs/anonymousnames.dm:10	live	datum_verb_metadata_client_anon_names	0	0
-type	/datum/verb_metadata/client/grant_dna_infusion	/datum/verb_metadata/client	code/modules/admin/verbs/grant_dna_infusion.dm:6	live	datum_verb_metadata_client_grant_dna_infusion	0	0
+type	/datum/verb_metadata/client/grant_dna_infusion	/datum/verb_metadata/client	code/modules/admin/verbs/grant_dna_infusion.dm:6	live	datum_verb_metadata_client_grant_dna_infusion	1	0
 type	/datum/verb_metadata/client/show_verbs	/datum/verb_metadata/client	code/modules/admin/verbs/special_verbs.dm:3	live	datum_verb_metadata_client_show_verbs	0	0
 type	/datum/verb_metadata/client/readmin	/datum/verb_metadata/client	code/modules/admin/verbs/special_verbs.dm:11	live	datum_verb_metadata_client_readmin	0	0
 type	/datum/verb_metadata/client/admin_2fa_verify	/datum/verb_metadata/client	code/modules/admin/verbs/special_verbs.dm:33	live	datum_verb_metadata_client_admin_2fa_verify	0	0
@@ -11328,12 +11328,12 @@ type	/datum/outfit/vr	/datum/outfit	code/modules/clothing/outfits/vr.dm:2	inert	
 proc	/datum/outfit/vr	pre_equip	code/modules/clothing/outfits/vr.dm:10	H	no	-	proc
 type	/datum/outfit/vr/syndicate	/datum/outfit/vr	code/modules/clothing/outfits/vr.dm:14	inert	datum_outfit_vr_syndicate	0	0
 proc	/datum/outfit/vr/syndicate	post_equip	code/modules/clothing/outfits/vr.dm:27	H	no	-	proc
-type	/datum/outfit/varedit	/datum/outfit	code/modules/clothing/outfits/vv_outfit.dm:4	inert	datum_outfit_varedit	0	0
-proc	/datum/outfit/varedit	pre_equip	code/modules/clothing/outfits/vv_outfit.dm:9	equipping_mob,visuals_only	no	-	proc
-proc	/datum/outfit/varedit	set_equipment_by_slot	code/modules/clothing/outfits/vv_outfit.dm:13	slot,item_path	no	-	proc root
-proc	/datum/outfit/varedit	post_equip	code/modules/clothing/outfits/vv_outfit.dm:142	human,visuals_only	no	-	proc
-proc	/datum/outfit/varedit	get_json_data	code/modules/clothing/outfits/vv_outfit.dm:168		no	-	proc
-proc	/datum/outfit/varedit	load_from	code/modules/clothing/outfits/vv_outfit.dm:183	outfit_data	no	-	proc
+type	/datum/outfit/varedit	/datum/outfit	code/modules/clothing/outfits/vv_outfit.dm:4	live	datum_outfit_varedit	1	0
+proc	/datum/outfit/varedit	pre_equip	code/modules/clothing/outfits/vv_outfit.dm:9	equipping_mob,visuals_only	yes	full	proc
+proc	/datum/outfit/varedit	set_equipment_by_slot	code/modules/clothing/outfits/vv_outfit.dm:13	slot,item_path	yes	full	proc root
+proc	/datum/outfit/varedit	post_equip	code/modules/clothing/outfits/vv_outfit.dm:142	human,visuals_only	yes	full	proc
+proc	/datum/outfit/varedit	get_json_data	code/modules/clothing/outfits/vv_outfit.dm:168		yes	full	proc
+proc	/datum/outfit/varedit	load_from	code/modules/clothing/outfits/vv_outfit.dm:183	outfit_data	yes	full	proc
 type	/datum/outfit/deathmatch_loadout	/datum/outfit	code/modules/deathmatch/deathmatch_loadouts.dm:2	live	datum_outfit_deathmatch_loadout	1	0
 proc	/datum/outfit/deathmatch_loadout	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:15	user,visuals_only	yes	full	proc
 type	/datum/outfit/deathmatch_loadout/naked	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:35	live	datum_outfit_deathmatch_loadout_naked	0	0
@@ -33299,7 +33299,7 @@ proc	/datum/admins	CheckAdminHref	code/modules/admin/topic.dm:1	href,href_list	y
 proc	/datum/admins	Topic	code/modules/admin/topic.dm:14	href,href_list	yes	full	proc
 proc	/datum/admins	cmd_show_exp_panel	code/modules/admin/verbs/admin.dm:69	client_to_check	yes	full	proc root
 proc	/datum/admins	toggle_exempt_status	code/modules/admin/verbs/admin.dm:81	C	yes	full	proc root
-proc	/datum/admins	modify_traits	code/modules/admin/verbs/admin.dm:104	D	no	-	proc root
+proc	/datum/admins	modify_traits	code/modules/admin/verbs/admin.dm:104	D	yes	full	proc root
 proc	/datum/admins	manage_free_slots	code/modules/admin/verbs/admingame.dm:355		yes	full	proc root
 proc	/datum/admins	modify_goals	code/modules/admin/verbs/debug.dm:497		yes	full	proc root
 proc	/datum/admins	makeERTTemplateModified	code/modules/admin/verbs/ert.dm:9	settings	yes	full	proc root
@@ -33968,17 +33968,17 @@ proc	/datum/sdql_parser	expression	code/modules/admin/verbs/SDQL2/SDQL_2_parser.
 proc	/datum/sdql_parser	unary_expression	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:586	i,node	yes	full	proc root
 proc	/datum/sdql_parser	binary_operator	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:610	i,node	yes	full	proc root
 proc	/datum/sdql_parser	value	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:622	i,node	yes	full	proc root
-type	/datum/color_matrix_editor	/datum	code/modules/admin/view_variables/color_matrix_editor.dm:2	inert	datum_color_matrix_editor	0	0
-proc	/datum/color_matrix_editor	New	code/modules/admin/view_variables/color_matrix_editor.dm:8	user,_target	no	-	proc
-proc	/datum/color_matrix_editor	Destroy	code/modules/admin/view_variables/color_matrix_editor.dm:29	force	no	-	proc
-proc	/datum/color_matrix_editor	ui_state	code/modules/admin/view_variables/color_matrix_editor.dm:33	user	no	-	proc
-proc	/datum/color_matrix_editor	ui_static_data	code/modules/admin/view_variables/color_matrix_editor.dm:36	user	no	-	proc
-proc	/datum/color_matrix_editor	ui_data	code/modules/admin/view_variables/color_matrix_editor.dm:42	user	no	-	proc
-proc	/datum/color_matrix_editor	ui_interact	code/modules/admin/view_variables/color_matrix_editor.dm:48	user,ui	no	-	proc
-proc	/datum/color_matrix_editor	ui_act	code/modules/admin/view_variables/color_matrix_editor.dm:55	action,params,ui,state	no	-	proc
-proc	/datum/color_matrix_editor	ui_close	code/modules/admin/view_variables/color_matrix_editor.dm:67	user	no	-	proc
-proc	/datum/color_matrix_editor	on_confirm	code/modules/admin/view_variables/color_matrix_editor.dm:71		no	-	proc root
-proc	/datum/color_matrix_editor	wait	code/modules/admin/view_variables/color_matrix_editor.dm:76		no	-	proc root
+type	/datum/color_matrix_editor	/datum	code/modules/admin/view_variables/color_matrix_editor.dm:2	live	datum_color_matrix_editor	1	0
+proc	/datum/color_matrix_editor	New	code/modules/admin/view_variables/color_matrix_editor.dm:8	user,_target	yes	full	proc
+proc	/datum/color_matrix_editor	Destroy	code/modules/admin/view_variables/color_matrix_editor.dm:29	force	yes	full	proc
+proc	/datum/color_matrix_editor	ui_state	code/modules/admin/view_variables/color_matrix_editor.dm:33	user	yes	full	proc
+proc	/datum/color_matrix_editor	ui_static_data	code/modules/admin/view_variables/color_matrix_editor.dm:36	user	yes	full	proc
+proc	/datum/color_matrix_editor	ui_data	code/modules/admin/view_variables/color_matrix_editor.dm:42	user	yes	full	proc
+proc	/datum/color_matrix_editor	ui_interact	code/modules/admin/view_variables/color_matrix_editor.dm:48	user,ui	yes	full	proc
+proc	/datum/color_matrix_editor	ui_act	code/modules/admin/view_variables/color_matrix_editor.dm:55	action,params,ui,state	yes	full	proc
+proc	/datum/color_matrix_editor	ui_close	code/modules/admin/view_variables/color_matrix_editor.dm:67	user	yes	full	proc
+proc	/datum/color_matrix_editor	on_confirm	code/modules/admin/view_variables/color_matrix_editor.dm:71		yes	full	proc root
+proc	/datum/color_matrix_editor	wait	code/modules/admin/view_variables/color_matrix_editor.dm:76		yes	full	proc root
 type	/datum/filter_editor	/datum	code/modules/admin/view_variables/filterrific.dm:2	live	datum_filter_editor	1	0
 proc	/datum/filter_editor	New	code/modules/admin/view_variables/filterrific.dm:4	target	yes	full	proc
 proc	/datum/filter_editor	ui_state	code/modules/admin/view_variables/filterrific.dm:7	user	yes	full	proc
@@ -33986,15 +33986,15 @@ proc	/datum/filter_editor	ui_interact	code/modules/admin/view_variables/filterri
 proc	/datum/filter_editor	ui_static_data	code/modules/admin/view_variables/filterrific.dm:16	user	yes	full	proc
 proc	/datum/filter_editor	ui_data	code/modules/admin/view_variables/filterrific.dm:21		yes	full	proc
 proc	/datum/filter_editor	ui_act	code/modules/admin/view_variables/filterrific.dm:34	action,params,ui,state	yes	full	proc
-type	/datum/nobody_wants_to_learn_matrix_math	/datum	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:11	inert	datum_nobody_wants_to_learn_matrix_math	0	0
-proc	/datum/nobody_wants_to_learn_matrix_math	New	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:14	target	no	-	proc
-proc	/datum/nobody_wants_to_learn_matrix_math	Destroy	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:18	force	no	-	proc
-proc	/datum/nobody_wants_to_learn_matrix_math	ui_state	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:22	user	no	-	proc
-proc	/datum/nobody_wants_to_learn_matrix_math	ui_close	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:25	user	no	-	proc
-proc	/datum/nobody_wants_to_learn_matrix_math	ui_interact	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:28	user,ui	no	-	proc
-proc	/datum/nobody_wants_to_learn_matrix_math	ui_data	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:34		no	-	proc
-proc	/datum/nobody_wants_to_learn_matrix_math	ui_act	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:45	action,params,ui,state	no	-	proc
-proc	/datum/nobody_wants_to_learn_matrix_math	set_transform	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:73		no	-	proc root
+type	/datum/nobody_wants_to_learn_matrix_math	/datum	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:11	live	datum_nobody_wants_to_learn_matrix_math	1	0
+proc	/datum/nobody_wants_to_learn_matrix_math	New	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:14	target	yes	full	proc
+proc	/datum/nobody_wants_to_learn_matrix_math	Destroy	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:18	force	yes	full	proc
+proc	/datum/nobody_wants_to_learn_matrix_math	ui_state	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:22	user	yes	full	proc
+proc	/datum/nobody_wants_to_learn_matrix_math	ui_close	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:25	user	yes	full	proc
+proc	/datum/nobody_wants_to_learn_matrix_math	ui_interact	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:28	user,ui	yes	full	proc
+proc	/datum/nobody_wants_to_learn_matrix_math	ui_data	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:34		yes	full	proc
+proc	/datum/nobody_wants_to_learn_matrix_math	ui_act	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:45	action,params,ui,state	yes	full	proc
+proc	/datum/nobody_wants_to_learn_matrix_math	set_transform	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:73		yes	full	proc root
 type	/datum/particle_editor	/datum	code/modules/admin/view_variables/particle_editor.dm:3	inert	datum_particle_editor	0	0
 proc	/datum/particle_editor	New	code/modules/admin/view_variables/particle_editor.dm:5	target	no	-	proc
 proc	/datum/particle_editor	ui_state	code/modules/admin/view_variables/particle_editor.dm:8	user	no	-	proc
@@ -51886,9 +51886,9 @@ proc	/mob/living	lazarus_revive	code/modules/mob/living/living.dm:2910	reviver,m
 proc	/mob/living	befriend	code/modules/mob/living/living.dm:2925	new_friend	yes	full	proc root
 proc	/mob/living	unfriend	code/modules/mob/living/living.dm:2940	old_friend	yes	full	proc root
 proc	/mob/living	process_capture	code/modules/mob/living/living.dm:2955	ransom_price,black_market_price	yes	full	proc root
-proc	/mob/living	admin_give_hallucination	code/modules/mob/living/living.dm:2972	admin	yes	skeleton	proc root
-proc	/mob/living	admin_give_delusion	code/modules/mob/living/living.dm:2988	admin	yes	skeleton	proc root
-proc	/mob/living	admin_give_guardian	code/modules/mob/living/living.dm:3002	admin	yes	skeleton	proc root
+proc	/mob/living	admin_give_hallucination	code/modules/mob/living/living.dm:2972	admin	yes	full	proc root
+proc	/mob/living	admin_give_delusion	code/modules/mob/living/living.dm:2988	admin	yes	full	proc root
+proc	/mob/living	admin_give_guardian	code/modules/mob/living/living.dm:3002	admin	yes	full	proc root
 proc	/mob/living	lookup	code/modules/mob/living/living.dm:3044		yes	skeleton	proc root
 proc	/mob/living	lookdown	code/modules/mob/living/living.dm:3061		yes	skeleton	proc root
 proc	/mob/living	tally_physical_credits	code/modules/mob/living/living.dm:3081		yes	full	proc root
@@ -52533,7 +52533,7 @@ proc	/mob/living/carbon/human	machine_wash	code/game/machinery/washing_machine.d
 proc	/mob/living/carbon/human	petrify	code/game/objects/structures/petrified_statue.dm:113	statue_timer,save_brain,colorlist	yes	full	proc
 proc	/mob/living/carbon/human	make_scottish	code/modules/admin/verbs/highlander_datum.dm:96		no	-	proc
 proc	/mob/living/carbon/human	set_service_style	code/modules/bitrunning/util/service_style.dm:2		yes	full	proc root
-proc	/mob/living/carbon/human	copy_outfit	code/modules/clothing/outfits/vv_outfit.dm:80		no	-	proc root
+proc	/mob/living/carbon/human	copy_outfit	code/modules/clothing/outfits/vv_outfit.dm:80		yes	full	proc root
 proc	/mob/living/carbon/human	add_blood_DNA	code/modules/forensics/forensics_helpers.dm:182	blood_DNA_to_add,diseases	yes	full	proc
 proc	/mob/living/carbon/human	add_blood_DNA_to_items	code/modules/forensics/forensics_helpers.dm:186	blood_DNA_to_add,target_flags,diseases	yes	full	proc root
 proc	/mob/living/carbon/human	on_job_equipping	code/modules/jobs/job_types/_job.dm:209	equipping,player_client	yes	full	proc
@@ -111148,8 +111148,8 @@ proc	/client	punish_log	code/modules/admin/verbs/adminfun.dm:310	whom,punishment
 proc	/client	__avd_cmd_player_panel	code/modules/admin/verbs/admingame.dm:1		no	-	proc root
 proc	/client	__avd_show_player_panel	code/modules/admin/verbs/admingame.dm:4	__context_target	no	-	proc root
 proc	/client	__avd_show_occupants_player_panel	code/modules/admin/verbs/admingame.dm:155	__context_target	no	-	proc root
-proc	/client	__gvb_cmd_admin_godmode	code/modules/admin/verbs/admingame.dm:226	structured_args	no	-	proc root
-proc	/client	cmd_admin_godmode	code/modules/admin/verbs/admingame.dm:226		no	-	proc root
+proc	/client	__gvb_cmd_admin_godmode	code/modules/admin/verbs/admingame.dm:226	structured_args	yes	full	proc root
+proc	/client	cmd_admin_godmode	code/modules/admin/verbs/admingame.dm:226		yes	full	proc root
 proc	/client	__avd_respawn_character	code/modules/admin/verbs/admingame.dm:249		no	-	proc root
 proc	/client	__avd_manage_job_slots	code/modules/admin/verbs/admingame.dm:351		no	-	proc root
 proc	/client	__avd_toggle_view_range	code/modules/admin/verbs/admingame.dm:395		no	-	proc root
@@ -111274,9 +111274,9 @@ proc	/client	__avd_get_server_logs	code/modules/admin/verbs/getlogs.dm:1		no	-	p
 proc	/client	__avd_get_current_logs	code/modules/admin/verbs/getlogs.dm:4		no	-	proc root
 proc	/client	browseserverlogs	code/modules/admin/verbs/getlogs.dm:7	current	no	-	proc root
 proc	/client	__avd_ghost_pool_protection	code/modules/admin/verbs/ghost_pool_protection.dm:3		no	-	proc root
-proc	/client	grant_dna_infusion	code/modules/admin/verbs/grant_dna_infusion.dm:6		no	-	proc root
-proc	/client	__gvb_grant_dna_infusion	code/modules/admin/verbs/grant_dna_infusion.dm:6	structured_args	no	-	proc root
-proc	/client	cmd_show_hiddenprints	code/modules/admin/verbs/hiddenprints.dm:1	victim	no	-	proc root
+proc	/client	grant_dna_infusion	code/modules/admin/verbs/grant_dna_infusion.dm:6		yes	full	proc root
+proc	/client	__gvb_grant_dna_infusion	code/modules/admin/verbs/grant_dna_infusion.dm:6	structured_args	yes	full	proc root
+proc	/client	cmd_show_hiddenprints	code/modules/admin/verbs/hiddenprints.dm:1	victim	yes	full	proc root
 proc	/client	only_one	code/modules/admin/verbs/highlander_datum.dm:73	was_delayed	no	-	proc root
 proc	/client	only_one_delayed	code/modules/admin/verbs/highlander_datum.dm:87		no	-	proc root
 proc	/client	__avd_upload_jukebox_music	code/modules/admin/verbs/jukebox_moderation.dm:1		no	-	proc root
@@ -111350,7 +111350,7 @@ proc	/client	admin_2fa_verify	code/modules/admin/verbs/special_verbs.dm:33		no	-
 proc	/client	__gvb_admin_2fa_verify	code/modules/admin/verbs/special_verbs.dm:33	structured_args	no	-	proc root
 proc	/client	__avd_sprite_auditor	code/modules/admin/verbs/sprite_auditor.dm:38		no	-	proc root
 proc	/client	admin_delete	code/modules/admin/view_variables/admin_delete.dm:1	D	yes	full	proc root
-proc	/client	open_color_matrix_editor	code/modules/admin/view_variables/color_matrix_editor.dm:80	in_atom	no	-	proc root
+proc	/client	open_color_matrix_editor	code/modules/admin/view_variables/color_matrix_editor.dm:80	in_atom	yes	full	proc root
 proc	/client	vv_get_class	code/modules/admin/view_variables/get_variables.dm:1	var_name,var_value	yes	full	proc root
 proc	/client	vv_get_value	code/modules/admin/view_variables/get_variables.dm:56	class,default_class,current_value,restricted_classes,extra_classes,classes,var_name	yes	partial	proc root
 proc	/client	mark_datum	code/modules/admin/view_variables/mark_datum.dm:1	D	yes	full	proc root
@@ -111364,7 +111364,7 @@ proc	/client	mod_list_add_ass	code/modules/admin/view_variables/modify_variables
 proc	/client	mod_list_add	code/modules/admin/view_variables/modify_variables.dm:82	L,O,original_name,objectvar	yes	full	proc root
 proc	/client	mod_list	code/modules/admin/view_variables/modify_variables.dm:110	L,O,original_name,objectvar,index,autodetect_class	yes	full	proc root
 proc	/client	modify_variables	code/modules/admin/view_variables/modify_variables.dm:292	O,param_var_name,autodetect_class	yes	full	proc root
-proc	/client	open_matrix_tester	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:77	in_atom	no	-	proc root
+proc	/client	open_matrix_tester	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:77	in_atom	yes	full	proc root
 proc	/client	tag_datum	code/modules/admin/view_variables/tag_datum.dm:1	target_datum	yes	full	proc root
 proc	/client	toggle_tag_datum	code/modules/admin/view_variables/tag_datum.dm:6	target_datum	yes	full	proc root
 proc	/client	__avd_tag_datum	code/modules/admin/view_variables/tag_datum.dm:15	__context_target	no	-	proc root

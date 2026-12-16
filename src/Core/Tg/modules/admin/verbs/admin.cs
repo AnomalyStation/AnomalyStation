@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only show_tip, announce, drop_everything, cmd_admin_mute and the playtime verbs (Player Playtime, cmd_show_exp_panel,
+// PARTIAL: only show_tip, announce, drop_everything, cmd_admin_mute, modify_traits (View Variables' Modify Traits) and the playtime verbs (Player Playtime, cmd_show_exp_panel,
 // toggle_exempt_status); the rest of the file (UnPrison, the immersion helpers and the other admin verbs) comes with its own verbs.
 // BYOND's input(...) as message|null is tgui's multiline text prompt (DV217), raw as BYOND's input() returns it (encode = FALSE).
 // BLACKBOX_LOG_ADMIN_VERB at the end of each verb below: the blackbox (not translated).
@@ -250,6 +250,73 @@ public partial class datum_admins : datum
         {
             message_admins(Dm.text("[] has [] job exp exempt status on []", key_name_admin(usr), newstate ? "activated" : "deactivated", key_name_admin(C)));
             log_admin(Dm.text("[] has [] job exp exempt status on []", key_name(usr), newstate ? "activated" : "deactivated", key_name(C)));
+        }
+    }
+
+    /// Allow admin to add or remove traits of datum
+    // tg: code/modules/admin/verbs/admin.dm:104  (BYOND's input() as null|anything in ... is tgui's list prompt, DV217)
+    public virtual async DmTask modify_traits(datum D = null)
+    {
+        if (D == null)
+            return;
+        if (!Dm.truthy(check_rights(R_VAREDIT)))
+            return;
+
+        object add_or_remove = await tgui_input_list(usr, "Remove/Add?", "Trait Remove/Add", Dm.list("Add", "Remove"));
+        if (!Dm.truthy(add_or_remove))
+            return;
+        DmList available_traits = Dm.list();
+
+        switch (add_or_remove as string)
+        {
+            case "Add":
+                foreach (object key in Dm.each(GLOB.admin_visible_traits))
+                {
+                    if (Dm.istype(D, key as Type))
+                        Dm.append(ref available_traits, GLOB.admin_visible_traits[key]);
+                }
+                break;
+            case "Remove":
+                if (GLOB.admin_trait_name_map == null)
+                    GLOB.admin_trait_name_map = generate_admin_trait_name_map() as DmList;
+                foreach (object trait in Dm.each(D._status_traits))
+                {
+                    object name = GLOB.admin_trait_name_map[trait] is var mapped && Dm.truthy(mapped) ? mapped : trait;
+                    available_traits[name] = trait;
+                }
+                break;
+        }
+
+        object chosen_trait = await tgui_input_list(usr, "Select trait to modify", "Trait", sort_list(available_traits) as DmList);
+        if (!Dm.truthy(chosen_trait))
+            return;
+        chosen_trait = available_traits[chosen_trait];
+
+        object source = TRAIT_ADMIN_GRANTED;
+        switch (add_or_remove as string)
+        {
+            case "Add": //Not doing source choosing here intentionally to make this bit faster to use, you can always vv it.
+                if (Dm.truthy(GLOB.movement_type_trait_to_flag[chosen_trait])) //include the required element.
+                    await D.AddElement(typeof(datum_element_movetype_handler));
+                ADD_TRAIT(D, chosen_trait, source);
+                break;
+            case "Remove":
+                object specific = await tgui_input_list(usr, "All or specific source ?", "Trait Remove/Add", Dm.list("All", "Specific"));
+                if (!Dm.truthy(specific))
+                    return;
+                switch (specific as string)
+                {
+                    case "All":
+                        source = null;
+                        break;
+                    case "Specific":
+                        source = await tgui_input_list(usr, "Source to be removed", "Trait Remove/Add", sort_list(GET_TRAIT_SOURCES(D, chosen_trait) as DmList) as DmList);
+                        if (!Dm.truthy(source))
+                            return;
+                        break;
+                }
+                REMOVE_TRAIT(D, chosen_trait, source);
+                break;
         }
     }
 }

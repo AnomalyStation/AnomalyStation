@@ -17,6 +17,9 @@ client's top-right corner, in its window title and in the first line of the serv
 - The heretic's first side knowledge: the mawed crucible and its brews, the phylactery, the ether, the medallion, the focus and the Cloak of Shadow.
 - The heretic's Codex Morbus casts curses through a rune with the victim's prints or blood, and eldritch paintings curse whoever sees them.
 - Heretics sacrifice their targets on the rune: victims fight to survive the shadow realm and come back with corrupt organs.
+- Admins' View Variables menu can add fantasy affixes, give hallucinations, delusions and guardian spirits, copy outfits and apply DNA infusions.
+- Admins' View Variables menu can modify traits and armour, toggle godmode, show hiddenprints, offer a mob to ghosts and navigate to the marked object.
+- Admins' View Variables menu opens the colour matrix editor, with a live preview, and the transform matrix tester.
 - Dynamic can send a nightmare that terrorizes victims in the dark, or a paradox clone that hunts and replaces a crewmember.
 - Hosts can send a slaughter demon from the Dynamic panel; eating a demon's heart grants its blood crawl, and the demons get their info window.
 - The space dragon: Dynamic can send a fire-breathing dragon that opens carp rifts on the station; ghosts can come through them as carp.

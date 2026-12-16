@@ -24,6 +24,7 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 
 | Where (tg) | What | Called from (M0) | Milestone that translates it | Port file |
 |---|---|---|---|---|
+| `__HELPERS/hallucinations.dm:172` | the debug weights verb (`select_hallucination_type` and `create_delusion` are translated since the View Variables pickers) | admin tooling | M10 | `__HELPERS/hallucinations.cs` |
 | `code/controllers/subsystem/blackbox.dm:231` | `SSblackbox.record_feedback`: round statistics (feedback tallies) | `Master.init_subsystem` (`controllers/master.dm:508`) records each subsystem's init time | M10 (round loop; its SQL part never, rules 13) | `controllers/subsystem/blackbox.cs` |
 | `code/controllers/master.dm:251` | `SStgui.update_uis(src)` in `check_and_perform_fast_update`: refreshes the MC overview UI for its viewers | `Master.Loop` (`controllers/master.dm:792`), only when `overview_fast_update` is set, which only the UI does (never in M0) | M9-M10 (tgui) | `controllers/master.cs` |
 | `code/__HELPERS/guid.dm:6` | `GUID`: a GUID-like id from md5 of BYOND's hub, address and port vars (the shim has neither md5 nor those vars) | `/world/proc/Genesis` (`game/world.dm:91`), naming the temporary config_error log | when md5 and the hub/address world vars reach the shim (M1 server, or M10) | `__HELPERS/guid.cs` |
@@ -154,6 +155,7 @@ Template for a new row:
 
 | Where (tg) | What | The port | Port file |
 |---|---|---|---|
+| admin tooling: the rest has its own rows (View Variables' hooks on types: interface B16; the database panels: B15; map export: B18; the path maps: B19; the events' setups, the admin verbs, the smites and debug items: B20-B23); View Variables' windows and pickers came with interface B17 | their rows | the interface plan's packages | `docs/ai/specs/leftovers-inventory.tsv` |
 | BYOND `appearance` (`/atom/var/appearance`; tg's `flick_overlay_view` assigns it, `__HELPERS/game.dm:139`) | assigning an appearance sets every appearance var of the atom | the icon, state, dir, layer, plane, alpha, colour, pixel offsets, transform, appearance flags, blend mode, invisibility, overlays, underlays and a non-null name are set (M4v slice 3); maptext, mouse_opacity, filters, render_source/target and vis_flags are not copied (SHIM-GAP: nothing ported assigns an appearance that sets them); a read gives an immutable snapshot | `Builtin/atom.vis_locs.builtin.cs` |
 | `code/__DEFINES/tgs.dm:178` (body `modules/tgs/core/core.dm:76`) | `world.TgsInitializationComplete()`: tells tgstation-server the world is ready | a no-op (TGS is not ported); the Master's `Initialize` calls it (`controllers/master.dm:470`) | `__DEFINES/tgs.cs` |
 | `code/controllers/failsafe.dm` | the Failsafe, which pokes and recreates a hung Master | a skeleton that only registers itself, `processing_interval` 0 (DV10) | `controllers/failsafe.cs` |
@@ -297,7 +299,7 @@ Teleport buttons, the chat links (`Topic`, `observer_view`), the double click (`
 | `code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676` | the View Range and Add View Range verbs (DV390: the client has no view size); the ghost-see, darkness and manifest verbs and `_pointed` are translated (leftovers LO1), boo, possess, the darkness and HUD switches and the manifest are the ghost menu's (silicons SI6) | nothing (no command bar) | never as such (DV390) | `modules/mob/dead/observer/observer.cs` |
 | `code/modules/mob/dead/observer/observer.dm:378` | Re-enter Corpse: the lag switch's disabled-keyloop notice (`Dm.Deferred`; its measures are off) | a ghost re-entering a dead body | M10 (the lag switch) | `modules/mob/dead/observer/observer.cs` |
 | `code/modules/mob/dead/dead.dm:24`, `:36-77` | the Server Hop verb and its assignment with a cross-server config (`Dm.NotTranslated`) | a cross-server config | after the core version (one server) | `modules/mob/dead/dead.cs` |
-| `code/datums/mind/_mind.dm`, `antag.dm` (the rest) | the antagonist panel and procs (but `has_antag_datum`), `serialize_list`, `vv_edit_var` (`transfer_to` is translated, M6 slice 5; the memories, `witnessed_death` and `experienced_death` since G4, section 101) | antagonists, reagents | M8-M10 | `datums/mind/*.cs` |
+| `code/datums/mind/_mind.dm:127` | `serialize_list` (the rest of `_mind.dm` and `antag.dm` is translated: the antagonist panel and its Open VV since the View Variables pickers) | datum serialization | B23 | `datums/mind/_mind.cs` |
 
 ## 17. Blood in the world left for later (M6 slice 1, 2026-10-16)
 
@@ -870,7 +872,6 @@ hallucination anomaly's, the delamination's and the proto-nitrate BZ response's 
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `__HELPERS/hallucinations.dm:172`, `:225`, `:238` | the debug weights verb, `select_hallucination_type` and `create_delusion` (tgui pickers; `Dm.NotTranslated`) | admin tooling | M10 | `__HELPERS/hallucinations.cs` |
 | `modules/hallucination/eyes_in_dark.dm:75-76` | the emissive eyes (no emissive plane, DV12) | `eyes_in_dark` | with the lighting planes | `modules/hallucination/eyes_in_dark.cs` |
 | `game/atom/alternate_appearance.dm` the kinds `noncult`, `has_antagonist/cult`, `heretic`, `food_demands` | the kinds for roles (the overlay copy, the ghosts' version, the one-person kinds and the kinds for everyone, silicons, AIs, observers and the blessed-aware are translated) | alternate appearances | M10 | `game/atom/alternate_appearance.cs` |
 
@@ -1211,7 +1212,6 @@ What is left, by topic (about the number of sites):
 
 | Topic | Sites | Milestone | Where |
 |---|---|---|---|
-| admin tooling: view variables and map saving, the admin verbs and panels, debug items | 226 | M10+ (section 83: the console commands stand in) | the machines' and items' files, `Generated/LivePartial/*.g.cs` |
 | antagonists, objectives, the uplink, the blob, the wizard | 27 | the alpha (ROADMAP section 9) | their sites |
 | round statistics, persistence, playtime (the achievements came with interface B1; tg has no hub medals left to call) | 16 | M10+ | `blackbox.cs`, `supermatter.cs`, `_job.cs` |
 | moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, section 221) | 11 | M10+ | `living.cs`, `death.cs`, `observer.cs` |
@@ -1730,9 +1730,7 @@ these admin tools are tgui's prompts; the tools offer no inert antagonist or obj
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `_mind.dm:256` | the traitor panel's Open VV (`Dm.Deferred`): the variable editor is not ported | the panel's link | D275 | `_mind.cs` |
 | `code/modules/mob/living/living.dm:1489`, `:1603` | `wabbajack`'s random animal: six of tg's results are inert types (`/mob/living/basic/blob_minion/blobbernaut`, `blood_worm/hatchling/polymorph`, `living_limb_flesh`, `morph`, `seedling`, `seedling/meanie`; the flesh spider and the giant spiders are live since A22), so the new body appears but its `Initialize` (AI controller, abilities, elements) never runs | the staff of chaos, the Wabbajack, `curse_of_polymorph` and `cursed_spring` picking the animal class | each mob's own package | `modules/mob/living/living.wabbajack.cs` |
-| `objective.dm:665-673` | a custom steal target by type search in the admin's objective edit (`pick_closest_path`, `make_types_fancy`: the admin type picker; `Dm.Deferred`, the objective is unchanged) | the admin's steal objective edit, "custom" | the admin tools (D275) | `objective.cs` |
 
 ## 135. The traitor's weapons and explosives (syndicate G2, D316)
 
@@ -1791,7 +1789,6 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates (live since A23), xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker (live since A25), fugitives (live since A26), morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
-| `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
 | `universal_icon.dm:443-452`, `:466-479` | `get_flat_uni_icon`'s runtime icon files and the state's dir count (the server reads no .dmi, D104: the recipe names no dir, so the client draws the picture's own dir; `icon_exists` reads the generated state table since silicons SI4) | an antagonist's picture | not ported (D104) | `universal_icon.cs` |
 | `antags.dm:146` | the spritesheet's pictures are made the first time a menu asks (tg makes them at the assets' early init; a shortcut, so the dummies do not shift every round's world ids) | the Antagonists page | DV44 | `middleware/antags.cs` |
@@ -3181,7 +3178,7 @@ The emissive overlays of the press vest, the security jacket, the glow shoes, th
 and the helmets are DV12. The moods the clothes give (the garland, the propeller hat, the fresh laundry, the clown's and mime's
 pins, the salesman's glasses) are live since gaps MS1 (section 227).
 | `clothing/chameleon/` (`chameleon.dm`, `chameleon_drone.dm`, `generic_chameleon_clothing.dm`) and every `*/chameleon` subtype | the chameleon kit: the disguise action that copies a chosen item's look, the EMP's random look, the drone's chameleon projector; traitor gear | the syndicate uplink's chameleon kit | with the traitors (D333: the antagonists are the xenomorphs alone) | (none yet) |
-| `clothing/outfits/` (`standard.dm`, `ert.dm`, `vv_outfit.dm`, `vr.dm`) | the admin outfits, the ERT outfits, the outfit made from a mob's variables and the virtual reality outfits: no live job needs one | an admin's select-equipment, the ERT | with the admin tools and the ERT | (none yet) |
+| `clothing/outfits/` (`standard.dm`, `ert.dm`, `vr.dm`) | the admin outfits, the ERT outfits and the virtual reality outfits: no live job needs one | an admin's select-equipment, the ERT | with the admin tools and the ERT | (none yet) |
 | `clothing.dm:545` | `generate_female_clothing` (`GLOB.female_clothing_icons`, the female cut of a jumpsuit, `wear_female_version` deferred, DV-F1a) | a woman's jumpsuit drawn | the 3D pass of the bodies (C2) | `modules/clothing/clothing.cs` |
 
 ## 210. Buildable structures and the gym (gaps ST4, D333)
@@ -3576,7 +3573,6 @@ sweet coffee and tea and sadness end where tg's unguarded `mob_mood` read would 
 moodless hugger is DV555. Left:
 | `modules/antagonists/heretic/` (`items/` crimson cleaver, eldritch painting, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
 | `antagonists/survivalist/survivalist.dm`, `antagonists/blood_worm/blood_worm_tester.dm`, `brain_item.dm:600` (the abductor brain's peanut butter) | the survivalists', blood worm's and abductors' moods (the pirates' are live since A23) | those antagonists | their antagonists (antagonist-only, D333) | (not translated) |
-| `modules/mob/living/living.dm:2248` | the View Variables dropdown's "Add Mood Event" (VV is admin tooling; the admin procs it calls are translated) | an admin | the admin tools | `modules/mob/living/living.cs` |
 | `carbon/life.dm:322-391` | the smells' and the chemical euphoria's moods of a carbon breathing without a species' lungs (`check_breath` of carbons, section 1; the lungs give them to humans) | a monkey or alien breathing | with the carbon `check_breath` | `modules/mob/living/carbon/life.cs` |
 
 ## 228. The diseases and virology (gaps VI1, D333, D339, D341)
@@ -4416,11 +4412,10 @@ soul stealer, summoning, MIRV and curse of polymorph components, the chain light
 and every item's own `apply_fantasy_bonuses` and `remove_fantasy_bonuses` (storage, the grenade base with C4, the flashbang, the chem
 grenade, the clusterbuster and the hypnotic grenade, the gloves and insulated gloves, the handcuffs, the armor, the reagent
 containers, the mop and the magic guns); tg's unit test `modify_fantasy_variable.dm` runs on the item types that declare their own
-bonuses (FantasyItemBonusTests). The dev command `fantasy` (DevCommandLine) stands in for the admin's Add Fantasy Affix. Left:
+bonuses (FantasyItemBonusTests). The admin's Add Fantasy Affix on an item (`items.dm:487-538`) came with the View Variables pickers; the dev command `fantasy` (DevCommandLine) does the same. Nothing is left.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `game/objects/items.dm:487-538` | the view variables menu's Add Fantasy Affix on an item (`VV_HK_ADD_FANTASY_AFFIX`); the dev command `fantasy` does the same | an admin's view variables | 2: admin (view variables) | `game/objects/items.cs` (not declared) |
 ## 280. The legacy skeleton stubs left (leftovers LO24, D358)
 The sweep of section 77's legacy `not in M2 (...)` stubs from the first port of the mob tree and of its "the rest" row (done;
 both catch-all rows are closed). Translated: the
@@ -4445,7 +4440,6 @@ cooking (`food_and_drinks/machinery/`), the anomaly cores' signalers (`research/
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`, `:2472`, `:2498`, `:3044`, `:3061` | looking up and down: `can_look_up`, `end_look`, `look_up`, `get_looking_turf`, `look_down` and the Look Up and Look Down verbs | the keys, the verbs, the floor changer's right click | C: DV882 (the first-person camera's pitch looks at the levels the client draws) | `modules/mob/living/living.cs` |
-| `code/modules/mob/living/living.dm:2972`, `:2988`, `:3002` | `admin_give_hallucination`, `admin_give_delusion`, `admin_give_guardian`: the View Variables dropdown's give hallucination, delusion and guardian spirit (their tgui pickers, the ghost poll) | an admin | B, 2: admin VV | `modules/mob/living/living.cs` |
 | `code/modules/mob/living/carbon/life.dm:145`, `:401` | the carbon `check_breath` and its `handle_suffocation`: dead code in tg (every carbon is a human or an alien, and both override `check_breath`; section 227's row) | nothing | C: never | `modules/mob/living/carbon/life.cs` |
 | `code/__HELPERS/logging/manifest.dm:10`, `code/datums/records/manifest.dm:24` | `SSblackbox.ReportManifest` and `ReportRoundstartManifest`: the crew manifest's rows in the database's manifest table (comments) | a latejoin, the round start | C: never (the SQL database, translation-rules 13) | `__HELPERS/logging/manifest.cs`, `datums/records/manifest.cs` |
 

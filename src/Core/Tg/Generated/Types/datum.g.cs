@@ -29206,9 +29206,9 @@ public partial class datum_sdql_parser
     }
 }
 
-// tg: code/modules/admin/view_variables/color_matrix_editor.dm:2
-[DmPath("/datum/color_matrix_editor"), DmGeneratedOnly, DmInert]
-public partial class datum_color_matrix_editor : datum
+// tg: code/modules/admin/view_variables/color_matrix_editor.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/color_matrix_editor")]
+public partial class datum_color_matrix_editor
 {
     public client owner; // tg: code/modules/admin/view_variables/color_matrix_editor.dm:2
     public datum_weakref target; // tg: code/modules/admin/view_variables/color_matrix_editor.dm:3
@@ -29224,9 +29224,9 @@ public partial class datum_filter_editor
     public atom target; // tg: code/modules/admin/view_variables/filterrific.dm:2
 }
 
-// tg: code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:11
-[DmPath("/datum/nobody_wants_to_learn_matrix_math"), DmGeneratedOnly, DmInert]
-public partial class datum_nobody_wants_to_learn_matrix_math : datum
+// tg: code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/nobody_wants_to_learn_matrix_math")]
+public partial class datum_nobody_wants_to_learn_matrix_math
 {
     public atom target; // tg: code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:11
     public matrix testing_matrix; // tg: code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:12

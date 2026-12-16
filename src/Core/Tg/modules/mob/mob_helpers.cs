@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // Login and Logout), check_zone, ran_zone and get_random_valid_zone (M2 P2: the carbon damage procs' zone choice), and
 // findname (M2 F1: a unique random name) and shake_camera (M5x slice 1: an explosion's shake; the client's animate path goes
 // to the presentation's animate sink, which protocol 21 hands to the player's camera) and default_lighting_cutoff (the
-// ghosts, 2026-10-16), stars (M9 slice A) and Gibberish (M9 slice D: the radio), get_player_client (syndicate A1), health_percentage (syndicate X2), the cyborg's is_antag and notify_ghosts (silicons SI2), copy_recent_speech (gaps P3: the mind reader), stifled (gaps SL1: cuffed sign language) and get_path_by_slot (gaps MO2: the MOD chameleon module) and is_touching_rust (the rust healing element) and isAdminObserver (the chapel's altar) and isAdminGhostAI (the admin ghost's AI interaction) translated; the rest of the helpers come with their callers.
+// ghosts, 2026-10-16), stars (M9 slice A) and Gibberish (M9 slice D: the radio), get_player_client (syndicate A1), health_percentage (syndicate X2), the cyborg's is_antag and notify_ghosts (silicons SI2), copy_recent_speech (gaps P3: the mind reader), stifled (gaps SL1: cuffed sign language) and get_path_by_slot (gaps MO2: the MOD chameleon module) and is_touching_rust (the rust healing element) and isAdminObserver (the chapel's altar) and isAdminGhostAI (the admin ghost's AI interaction) and offer_control (View Variables' Offer Control to Ghosts) translated; the rest of the helpers come with their callers.
 
 // tg: code/modules/mob/mob_helpers.dm:4 (interleaved types, rules 1.9)
 public partial class mob : atom_movable
@@ -81,6 +81,50 @@ public static partial class GlobalProcs
         if (!HAS_TRAIT_FROM(((mob)user).client, TRAIT_AI_ACCESS, ADMIN_TRAIT)) // Do they have it enabled?
             return false;
         return true;
+    }
+
+    /**
+     * Offer control of the passed in mob to dead player
+     *
+     * Automatic logging and uses poll_candidates_for_mob, how convenient
+     */
+    // tg: code/modules/mob/mob_helpers.dm:369
+    public static async DmTask<object> offer_control(mob M = null)
+    {
+        if (isdead(M))
+        {
+            to_chat(usr, I18n.T("You can't give ghosts control of a ghost. They're already ghosts."));
+            return FALSE;
+        }
+
+        to_chat(M, I18n.T("Control of your mob has been offered to dead players."));
+        if (usr != null)
+        {
+            log_admin(Dm.text("[] has offered control of ([]) to ghosts.", key_name(usr), key_name(M)));
+            message_admins(Dm.text("[] has offered control of ([]) to ghosts", key_name_admin(usr), ADMIN_LOOKUPFLW(M)));
+        }
+        string whomst = span_danger(Dm.str(M.real_name));
+        if (M.mind != null && !is_unassigned_job(M.mind?.assigned_role))
+            whomst += I18n.T("Job: [].", span_notice(M.mind.assigned_role.title));
+        if (length(M.mind?.get_special_roles()) > 0)
+            whomst += I18n.T("Status: [].", span_boldnotice(Dm.str(english_list(M.mind?.get_special_roles() as DmList))));
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T("Do you want to play as []?", whomst), check_jobban: ROLE_PAI, poll_time: 10 * SECONDS, checked_target: M, alert_pic: M, role_name_text: "ghost control") as mob;
+
+        if (chosen_one != null)
+        {
+            to_chat(M, I18n.T("Your mob has been taken over by a ghost!"));
+            message_admins(Dm.text("[] has taken control of ([])", key_name_admin(chosen_one), ADMIN_LOOKUPFLW(M)));
+            M.ghostize(FALSE);
+            M.PossessByPlayer(chosen_one.key);
+            M.client?.init_verbs();
+            return TRUE;
+        }
+        else
+        {
+            to_chat(M, I18n.T("There were no ghosts willing to take control."));
+            message_admins(Dm.text("No ghosts were willing to take control of [])", ADMIN_LOOKUPFLW(M)));
+            return FALSE;
+        }
     }
 
     /**

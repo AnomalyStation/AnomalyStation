@@ -1,5 +1,21 @@
 # The interface and the admin tools' leftovers: group 2's plan (computer B)
 
+**B17, View Variables' windows.** The dropdown actions that open pickers are tg's: Give Hallucination and Give Delusion
+Hallucination (`living.dm:2972`, `:2988`, with `select_hallucination_type` and `create_delusion`), Give Guardian Spirit to a
+picked player (`:3002`), Add Fantasy Affix (`items.dm:487-538`), Copy Outfit (`human.dm:742`, `vv_outfit.dm`: the copy keeps the
+worn items' edited vars), Apply DNA Infusion (`human.dm:823`, `grant_dna_infusion.dm`), a steal objective's custom target by type
+search (`objective.dm:665`), and the variable editors opened from the circuit and Dynamic panels and the antagonist panel
+(`admin_panel.dm:62`, `dynamic_admin.dm:137`, `_mind.dm:256`); Add Mood Event was already live. The admin-deferred ones: Modify
+Traits (`admin.dm:104`), Show Hiddenprints (`hiddenprints.dm`, a browser page sorted by the last touch), Toggle Godmode
+(`admingame.dm:226`), Offer Control to Ghosts (`mob_helpers.dm:369` `offer_control`), Navigate To Marked Object (`living.dm:2279`)
+and Modify Armor (`atom_vv.dm:95`, one text prompt per rating, DV1514). Edit Color as Matrix and a colour matrix value typed in a
+prompt open the colour matrix editor (`color_matrix_editor.dm`): its window ColorMatrixEditor shows the matrix's twenty entries and
+a preview of the atom (the proxy map view drawn as a picture, as MODpaint's), recoloured live; confirm writes the colour (a sent
+matrix must be 20 finite numbers, DV1515). Test Matrices opens MatrixMathTester (`nobody_wants_to_learn_matrix_math.dm`): the
+transform's six components, Scale, Translate, Shear and Rotate, and the PIXEL_SCALE toggle, each change animated on the atom (only
+a to f are editable, DV1516). Section 84's umbrella row of admin tooling now points at the packages that hold its rest. Tests:
+`ViewVariablesPickerTests` (core, 20060-20074), `ViewVariablesPickerGameplayTests` (server, 20050), `AdminDebugWindowsTests`
+(the two windows). Deviations DV1510-DV1516. B17 is done.
 The plan of D358's group 2 after the admin campaign (`admin.md`, D362, AD1 to AD13, done), worked by computer B
 (`docs/ai/campaign/parallel.md`). Its items are the 346 group 2 rows of `leftovers-inventory.tsv` (section 4 of
 `leftovers.md`, recount of 2026-12-09). Each package adds its result paragraph to section 7 when it lands.
@@ -65,8 +81,8 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | **done**, section 7 |
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | resumed (D446, after the emissives, logs and database) |
+| B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | **done** (3 parts), section 7 |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | **done**, section 7 |
-| B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | resumed (D446, after the emissives, logs and database) |
 | B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | resumed (D446, after the emissives, logs and database) |
 | B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | resumed (D446, after the emissives, logs and database) |
 | B20 | The events' admin setups left | 10 | 4 | resumed (D446, after the emissives, logs and database) |

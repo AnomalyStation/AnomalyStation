@@ -189,8 +189,8 @@ public partial class datum_dynamic_panel : datum
                 return TRUE;
             }
             case "dynamic_vv":
-                // ui.user?.client?.debug_variables(SSdynamic) (:137): the variable editor is not ported (D275)
-                Dm.Deferred("code/controllers/subsystem/dynamic/dynamic_admin.dm:137", "ui_act dynamic_vv: the variable editor (debug_variables, D275)");
+                if (ui.user?.client != null)
+                    await ui.user.client.debug_variables(SSdynamic);
                 return TRUE;
             case "add_ruleset_category_count":
             {

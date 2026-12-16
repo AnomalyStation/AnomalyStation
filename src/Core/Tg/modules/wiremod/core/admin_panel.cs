@@ -116,8 +116,8 @@ public partial class datum_circuit_admin_panel : datum
                 circuit.attempt_save_to(usr.client);
                 break;
             case "vv_circuit":
-                // usr.client?.debug_variables(circuit): the variable editor is not ported (D275)
-                Dm.Deferred("code/modules/wiremod/core/admin_panel.dm:62", "ui_act vv_circuit: the variable editor (debug_variables, D275)");
+                if (usr.client != null)
+                    await usr.client.debug_variables(circuit);
                 break;
             case "open_circuit":
                 await circuit.ui_interact(usr);

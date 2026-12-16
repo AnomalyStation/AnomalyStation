@@ -6323,9 +6323,9 @@ public partial class datum_outfit_vr_syndicate : datum_outfit_vr
     }
 }
 
-// tg: code/modules/clothing/outfits/vv_outfit.dm:4
-[DmPath("/datum/outfit/varedit"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_varedit : datum_outfit
+// tg: code/modules/clothing/outfits/vv_outfit.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/outfit/varedit")]
+public partial class datum_outfit_varedit
 {
     public DmList vv_values; // tg: code/modules/clothing/outfits/vv_outfit.dm:5
     public DmList stored_access; // tg: code/modules/clothing/outfits/vv_outfit.dm:6

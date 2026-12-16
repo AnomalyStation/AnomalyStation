@@ -2668,7 +2668,7 @@ public partial class obj_item : obj
         return null;
     }
 
-    // tg: code/game/objects/items.dm:488
+    // tg: code/game/objects/items.dm:487
     public override async DmTask<object> vv_do_topic(DmList href_list = null)
     {
         object dot = await base.vv_do_topic(href_list);
@@ -2677,7 +2677,54 @@ public partial class obj_item : obj
             return dot;
 
         if (Dm.truthy(href_list[VV_HK_ADD_FANTASY_AFFIX]))
-            Dm.Deferred("code/game/objects/items.dm:491", "VV_HK_ADD_FANTASY_AFFIX: the fantasy affixes (datum/fantasy_affix validate and the fantasy component) are not translated yet");
+        {
+            if (!Dm.truthy(check_rights(R_FUN)))
+                return dot;
+            //gathering all affixes that make sense for this item
+            DmList prefixes = Dm.list();
+            DmList suffixes = Dm.list();
+            foreach (Type affix_type in Dm.each<Type>(subtypesof(typeof(datum_fantasy_affix))))
+            {
+                datum_fantasy_affix affix_choice = Dm.@new(affix_type) as datum_fantasy_affix;
+                if (!Dm.truthy(affix_choice.validate(this)))
+                    qdel(affix_choice);
+                else if (Dm.truthy(Dm.bitand(affix_choice.placement, AFFIX_PREFIX)))
+                    prefixes[affix_choice.name] = affix_choice;
+                else
+                    suffixes[affix_choice.name] = affix_choice;
+            }
+            //making it more presentable here (list.Add of an associative list keeps its values)
+            DmList affixes = Dm.list("---PREFIXES---");
+            foreach (object affix_name in Dm.each(prefixes))
+                affixes[affix_name] = prefixes[affix_name];
+            Dm.append(affixes, "---SUFFIXES---");
+            foreach (object affix_name in Dm.each(suffixes))
+                affixes[affix_name] = suffixes[affix_name];
+            //admin picks, cleanup the ones we didn't do and handle chosen
+            object picked_affix_name = await tgui_input_list(usr, Dm.text("Affix to add to []", this), Dm.text("Enchant []", this), affixes);
+            if (picked_affix_name == null)
+                return dot;
+            if (!Dm.truthy(affixes[picked_affix_name]) || QDELETED(this))
+                return dot;
+            datum_fantasy_affix affix = affixes[picked_affix_name] as datum_fantasy_affix;
+            affixes.Remove(affix);
+            int fantasy_quality = 0;
+            if (Dm.truthy(Dm.bitand(affix.alignment, AFFIX_GOOD)))
+                fantasy_quality++;
+            else
+                fantasy_quality--;
+            //name gets changed by the component so i want to store it for feedback later
+            object before_name = name;
+            //Apply fantasy with affix. failing this should never happen, but if it does it should not be silent.
+            if (Dm.eq(await AddComponent(typeof(datum_component_fantasy), fantasy_quality, Dm.list(affix), FALSE, FALSE), COMPONENT_INCOMPATIBLE))
+            {
+                to_chat(usr, span_warning(Dm.text("Fantasy component not compatible with [].", this)));
+                throw Dm.CRASH(Dm.text("fantasy component incompatible with object of type: []", type), "code/game/objects/items.dm", 533);
+            }
+            to_chat(usr, span_notice(Dm.text("[] now has []!", before_name, picked_affix_name)));
+            log_admin(Dm.text("[] has added [] fantasy affix to []", key_name(usr), picked_affix_name, before_name));
+            message_admins(span_notice(Dm.text("[] has added [] fantasy affix to []", key_name(usr), picked_affix_name, before_name)));
+        }
 
         return dot;
     }

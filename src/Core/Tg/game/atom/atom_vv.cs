@@ -118,10 +118,41 @@ public partial class atom
         }
 
         if (Dm.truthy(href_list[VV_HK_SHOW_HIDDENPRINTS]))
-            admin_deferred("code/game/atom/atom_vv.dm:90", "VV_HK_SHOW_HIDDENPRINTS: client.cmd_show_hiddenprints (the hiddenprint log window) comes with the admin tools' later slices");
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return dot;
+            usr.client.cmd_show_hiddenprints(this);
+        }
 
         if (Dm.truthy(href_list[VV_HK_ARMOR_MOD]))
-            admin_deferred("code/game/atom/atom_vv.dm:95", "VV_HK_ARMOR_MOD: present_picker (the armor picker window) comes with the admin tools' later slices");
+        {
+            DmList armor_list = get_armor().get_rating_list() as DmList;
+
+            // DEVIATION(DV1514): present_picker's form of text fields (a BYOND browser) is one tgui text prompt per rating, in the
+            // form's order, each filled with the current value; cancelling any prompt is the form's Cancel button.
+            DmList values = Dm.list();
+            foreach (object rating in Dm.each(armor_list))
+            {
+                object typed = await tgui_input_text(usr, Dm.text("Modify armor: []", rating), Dm.text("Modify armor: []", this), Dm.str(armor_list[rating]), encode: FALSE);
+                if (typed == null)
+                    return dot;
+                values[rating] = typed;
+            }
+
+            DmList armor_all = datum_armor.ARMOR_LIST_ALL__local();
+            // text2num conveniently returns a null on invalid values
+            DmList converted = Dm.list();
+            foreach (object armor_key in Dm.each(armor_all))
+                converted[armor_key] = text2num(values[armor_key]);
+            set_armor(get_armor().generate_new_with_specific(converted));
+
+            string message = Dm.text("[] modified the armor on [] ([]) to: ", key_name(usr), this, type);
+            foreach (object armor_key in Dm.each(armor_all))
+                message += Dm.text("[]=[],", armor_key, get_armor_rating(armor_key));
+            message = copytext(message, 1, -1);
+            log_admin(span_notice(message));
+            message_admins(span_notice(message));
+        }
 
         if (Dm.truthy(href_list[VV_HK_ADD_AI]))
         {
@@ -230,11 +261,11 @@ public partial class atom
                 await edit.ui_interact(usr);
         }
 
-        if (Dm.truthy(href_list[VV_HK_EDIT_COLOR_MATRIX]))
-            admin_deferred("code/game/atom/atom_vv.dm:189", "VV_HK_EDIT_COLOR_MATRIX: the color matrix editor window comes with the admin tools' later slices");
+        if (Dm.truthy(href_list[VV_HK_EDIT_COLOR_MATRIX]) && usr.client != null)
+            await usr.client.open_color_matrix_editor(this);
 
-        if (Dm.truthy(href_list[VV_HK_TEST_MATRIXES]))
-            admin_deferred("code/game/atom/atom_vv.dm:192", "VV_HK_TEST_MATRIXES: the matrix tester window comes with the admin tools' later slices");
+        if (Dm.truthy(href_list[VV_HK_TEST_MATRIXES]) && usr.client != null)
+            await usr.client.open_matrix_tester(this);
 
         if (Dm.truthy(href_list[VV_HK_DOWNLOAD_SPRITE]))
             Dm.NotTranslated("code/game/atom/atom_vv.dm:195", "VV_HK_DOWNLOAD_SPRITE: BYOND's flat icons and ftp file transfer (rules 13)");

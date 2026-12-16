@@ -788,7 +788,11 @@ public partial class mob_living_carbon_human : mob_living_carbon
             return dot;
 
         if (Dm.truthy(href_list[VV_HK_COPY_OUTFIT]))
-            Dm.Deferred("code/modules/mob/living/carbon/human/human.dm:742", "VV_HK_COPY_OUTFIT: copy_outfit (the outfit copy into a custom outfit) comes with the admin tools' later slices");
+        {
+            if (!Dm.truthy(check_rights(R_SPAWN)))
+                return dot;
+            await copy_outfit();
+        }
 
         if (Dm.truthy(href_list[VV_HK_MOD_MUTATIONS]))
         {
@@ -888,7 +892,28 @@ public partial class mob_living_carbon_human : mob_living_carbon
         }
 
         if (Dm.truthy(href_list[VV_HK_APPLY_DNA_INFUSION]))
-            Dm.Deferred("code/modules/mob/living/carbon/human/human.dm:823", "VV_HK_APPLY_DNA_INFUSION: client.grant_dna_infusion (the infusion picker) comes with the admin tools' later slices");
+        {
+            if (!Dm.truthy(check_rights(R_SPAWN)))
+                return dot;
+            if (!ishuman(this))
+            {
+                to_chat(usr, "This can only be done to human species.");
+                return dot;
+            }
+            // DEVIATION(DV1513): tg calls the verb proc, which only queues the verb (INVOKE_ASYNC) and returns null, so the admin always
+            // read "Failed"; the verb's body is awaited here and its result reported
+            object result = usr.client == null ? null : await usr.client.__gvb_grant_dna_infusion(Dm.list(Dm.kv("target", this)));
+            if (Dm.truthy(result))
+            {
+                to_chat(usr, Dm.text("Successfully applied DNA Infusion [] to [].", result, this));
+                log_admin(Dm.text("[] has applied DNA Infusion [] to [].", key_name(usr), result, key_name(this)));
+            }
+            else
+            {
+                to_chat(usr, Dm.text("Failed to apply DNA Infusion to [].", this));
+                log_admin(Dm.text("[] failed to apply a DNA Infusion to [].", key_name(usr), key_name(this)));
+            }
+        }
 
         if (Dm.truthy(href_list[VV_HK_TURN_INTO_MMI]))
         {
