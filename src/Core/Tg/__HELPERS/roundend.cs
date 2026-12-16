@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // their display in the report's browser window, its action button and its files (the player's and the server's last report), standard_reboot. Syndicate A1 (D316): the antagonists' data
 // and report (gather_antag_data, antag_report, cmp_antag_category, printplayer, printplayerlist, printobjectives), the antagonist HUD for
 // all and the antagonists in the game log at the round's end, build_roundend_report as far as its antagonists. Not here: the nuke disk
-// (N1), the round's statistics. The achievements: the
+// (N1). The achievements: the
 // speed round, the hardcore random score and its report, the service awards and the achievements' report. The AI laws' report came
 // with silicons SI5; the economic summary (market_report) with gaps P4d, its
 // restaurant venues' lines with the restaurant; the station goals' report (goal_report) with gaps R1; the end credits' roll and
@@ -138,7 +138,6 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         float station_integrity = min(PERCENT(GLOB.start_state?.score(end_state) ?? 0), 100);
         ((DmList)file_data["additional data"])["station integrity"] = station_integrity;
         Dm.output_to(json_file, Dm.json_encode(file_data)); // WRITE_FILE
-        // tg: :97-100  SSblackbox.record_feedback(...) of the counts: the statistics (the statistics database, not ported)
         SSblackbox.record_feedback("nested tally", "round_end_stats", num_survivors, Dm.list("survivors", "total"));
         SSblackbox.record_feedback("nested tally", "round_end_stats", num_escapees, Dm.list("escapees", "total"));
         SSblackbox.record_feedback("nested tally", "round_end_stats", length(GLOB.joined_player_list), Dm.list("players", "total"));

@@ -242,7 +242,6 @@ not-translated s7		`code/game/turfs/closed/wall/misc_walls.dm:22-30`	B	4: antago
 not-translated s7		`code/game/turfs/open/space/space.dm:307`	C	never reached in tg: the dimension theme's transform_floor, the only caller, takes floors (isfloorturf), never space				
 not-translated s8		`code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227	B	4: supermatter sliver (theft), ritual totem; pAI, repairbot, slime done, the spiderlings and young spiders with A22				
 not-translated s11		`code/datums/components/crafting/_crafting.dm:381`	B	4: per inert result type (GAP D112 in _crafting.cs:449, ends as the result types port)				
-not-translated s12		`code/controllers/subsystem/explosions.dm:375`	SITE	explosions.dm:375 site				
 not-translated s14		`code/game/objects/items/grenades/_grenade.dm:183`	SITE	_grenade.dm:183 site (heretic cosmic field)				
 not-translated s16		`code/controllers/subsystem/points_of_interest.dm` callers	B	4: per type (cult runes, the heretic's final lock, CTF; the blob core's and the others are live)				
 not-translated s16		`code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676`	C	DV390: the view range verbs (no client view size); the ghost-see, darkness and manifest verbs and _pointed translated by LO1	ghost toggles		observer.dm:497-536,:753; modules/mob/dead/observer/observer.cs	
@@ -303,7 +302,7 @@ not-translated s81		the HoP's traitor objective and mail goodies, the rust heret
 not-translated s82		the hard reboot through TGS	C	TGS hard reboot (rules 13)				
 not-translated s83		the admin verbs and panels (the player panel, the ban and unban panels, the perm	B	2: admin verbs and panels (console commands stand in, D275)				B15
 not-translated s83		the database's admin tables, their sync and backup, the 2FA of admin connections	C	SQL: database admin tables, 2FA (DV193)				
-not-translated s83		the talk logs (log_talk), the blackbox statistics, the round's data and log file	C	logs, blackbox, round data files, TGS relays				
+not-translated s83		the TGS relays	C	TGS relays				
 not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink (the blob and the wizard are live)				
 not-translated s84		moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, 	B	2: admin lag switch (SSlag_switch inert); honorifics; moods and memories done				B23
 not-translated s85		`controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355`	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
@@ -354,7 +353,6 @@ not-translated s132		universal_icon.dm:443-452, :466-479	C	D104: the server read
 not-translated s132		antags.dm:146	C	DV44: lazy spritesheet, a deliberate shortcut				
 not-translated s139		polling.dm:98	SITE					
 not-translated s139		alert.dm:1098	C	tg's own behaviour (bug) kept				
-not-translated s139		leash.dm:182	SITE					
 not-translated s139		ranged_mob_full_auto.dm:118, :160	C	2D click catcher; the first-person client sends the thing under the crosshair				
 not-translated s139		leash.dm:189	B	2: debug tooling (debug spawner)				B22
 not-translated spower-leftovers		code/modules/antagonists/cult/	B	4: antag: cult				
@@ -454,13 +452,11 @@ not-translated s226		drug_reagents.dm:568-579, :632-643, :755-765	C	DV553: game 
 not-translated s226		elements/rust.dm:97-139	B	4: antag: heretic (rust)				
 not-translated s227		antagonists/pirate/pirate_roles.dm, antagonists/survivalist/survivalist.dm, anta	B	4: antags: survivalists, blood worm, abductors (moods; the pirates' came with A23)				
 not-translated s227		carbon/life.dm:322-391	C	never: dead code in tg: every carbon is a human or an alien and both override check_breath (human/life.dm:79, alien/life.dm:7)	carbon check_breath		carbon/life.dm:145, :322-391; modules/mob/living/carbon/life.cs	
-not-translated s228		events/disease_outbreak.dm:73-247	B	2: admin verbs (forced event options)				B20
 not-translated s228		abductor/equipment/glands/heal.dm, viral.dm	B	4: antag: abductors				
 not-translated s228		modules/antagonists/disease	C	not in the snapshot (sentient disease)				
 not-translated s229		brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire	B	4: antagonists (D333): the species' organs and the Lavaland cores are all live (recount); the only inert organs left are the antagonists' 16 abductor glands (the slaughter demon's heart is live since A14, the heretic's 7 corrupted organs since A17 b)	species organs		brain_item.dm:528, :581, species_types/; (generated)	LO16
 not-translated s229		implants/implant_abductor.dm, implant_tacmap.dm, implant_battle_royale.dm	B	4: antag: abductors; 2: minimap; 2: admin battle royale				
 not-translated s229		surgery/organs/internal/eyes/_eyes.dm:130, :146	SITE					
-not-translated s230		event.dm:38-69	B	2: admin verbs (forced event options)				B20
 not-translated s230		heretic_hunt.dm map, heretic_summon/raw_prophet	B	4: antag: heretic				
 not-translated s230		abductor_ship.dm map	B	4: antag: abductors				
 not-translated s230		pirates.dm map	B	4: antag: pirates				
@@ -673,7 +669,6 @@ not-translated s376		`ticker.dm:861`	C	a seam, BYOND-only or never: never as suc
 not-translated s376		`ticker.dm:680` (`send_news_report`, `news_report`)	C	a seam, BYOND-only or never: never (class C: cross-server)		new since the plan: the cross-server news report of the round's end	`__HELPERS/roundend.cs`	
 not-translated s376		`roundend.dm:301` (`TriggerRoundEndTgsEvent`)	C	a seam, BYOND-only or never: never (class C: TGS)		new since the plan: TGS's round-end event	`__HELPERS/roundend.cs`	
 not-translated s376		`emergency.dm:136-147`	C	a seam, BYOND-only or never: never (class C: SSdbcore)		new since the plan: the escape shuttle's name in the round's database row	`modules/shuttle/mobile_port/variants/emergency/emergency.cs`	
-not-translated s376		`roundend.dm:97-100` (`gather_roundend_feedback`)	B	the blackbox (emissives-logs-db.md L2); round_end_data.json is written since L1		new since the plan: the round-end counts' blackbox statistics	`__HELPERS/roundend.cs`	L2
 not-translated s376		`ticker.dm:309-322`, `:327-329`	C	a seam, BYOND-only or never: never (class C)		new since the plan: PostSetup's database row of the round (SSdbcore) and `send2adminchat`'s round-start notice (TGS)	`controllers/subsystem/ticker.cs`	
 not-translated s379		`entries/jobs.dm:51-203` (`generate_config`, `import_config_from_txt`, `regenera	C	a seam, BYOND-only or never: waits for a file download to the client (BYOND's `ftp()`, none in the client, as		new since the plan: the admin verb Generate Job Configuration: a fresh `jobconfig.toml` from the codebase's values, `jobs.txt` or the old TO	`controllers/configuration/entries/jobs.cs`	
 not-translated s379		`_job_configs.dm:16-22`	C	a seam, BYOND-only or never: never (FALSE in production, rules 1.7)		new since the plan: `New`'s check that `datum_var_name` names a job var	`datums/job_configs/_job_configs.cs`	
@@ -687,3 +682,7 @@ not-translated s399		`knowledge/` path lore, `magic/` but the grasp, the shadow 
 not-translated s295		`code/modules/admin/verbs/path_debugger.dm:182-251`	B	2: admin: the path debugger's path maps		new since the plan: the Pathmap Test (`get_sssp`, path maps)	`modules/admin/verbs/path_debugger.cs`	
 not-translated s377		`code/modules/admin/verbs/map_export.dm:26`	B	the server-to-client file message (a protocol change), waits for the owner (D430 said the client's file prompt)		new since the plan: `send_exported_map`'s `ftp`: the file stays on the server (`data/NAME.as3dmap`, DV1386); giving it to the admin's comput	`modules/admin/verbs/map_export.cs`	
 not-translated s377		`code/modules/admin/verbs/map_export.dm:200`	C	a seam, BYOND-only or never: none		new since the plan: the TGM key table (`calculate_tgm_header_index`, `GLOB.save_file_chars`): the `.as3dmap` has no keys (DV1385)	`modules/admin/verbs/map_export.cs`	
+not-translated s458		`controllers/master.dm:899`, `:912`	C	a seam, BYOND-only or never: never		new since the plan: `world.Profile(PROFILE_START/STOP)` around a subsystem with `SS_PROFILE`'s fire: no subsystem of tg's sets it, and the h	`controllers/master.cs`	
+not-translated s458		`__HELPERS/stat_tracking.dm:17-50`	C	a seam, BYOND-only or never: never		new since the plan: `stat_tracking_export_to_json_later`, `stat_tracking_export_to_csv_later`: the set_cost defines' exports, no caller in t	`__HELPERS/stat_tracking.cs`	
+not-translated s380		`tgui_input/checkboxes.dm:30`	C	a seam, BYOND-only or never: none		new since the plan: `input(user, message, title)` when the `tgui_input` preference is off: the port has no input box, the tgui window opens 	`modules/tgui_input/checkboxes.cs`	
+not-translated s380		`tgui/interfaces/CheckboxInput.tsx`	C	a seam, BYOND-only or never: none		new since the plan: the candy-stripe rows of the checkbox table	`godot/scripts/Shared/Tgui/Interfaces/InputModals.cs`	

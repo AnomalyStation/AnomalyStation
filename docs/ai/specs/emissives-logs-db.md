@@ -1,53 +1,5 @@
 # Emissives, the game logs and statistics, the database: the plan (D446)
 
-**L3 (profiling).** Core: `SStime_track` (`time_track.cs`) writes tg's `perf-N-map.csv` in the round's log folder every 10 s and
-gives the Status tab's time dilation line and the escape menu's (client `EscMenu.cs`) their value back (DV1310 and DV205 updated);
-its real time is the host's clock through `IStepProfiler.RealTime`, its `maptick` the host's replication and sending
-(`MapCpu`), and its dilation stays out of the state hash and off `glide_size_multiplier` (DV1630). `world.Profile` is the host's
-`StepProfiler` (DV1631): `SSprofiler` and `SSinit_profiler` write tg's `init_profiler.json` and `profiler/profiler-N.json`,
-`sendmaps-N.json` with `AUTO_PROFILE` (passed through from `server.txt` with `PROFILER_INTERVAL`); the host times its
-replication and sending as tg's `SendMaps`. SSoverlays is live with tg's statistics (`STAT_LOG_ENTRY` in the five overlay procs,
-times 0 as tick usage is virtual), `overlay.log` at shutdown and the Display Overlay Log verb (`render_stats`). Server test
-`ProfilingLogGameplayTests` (seed 21160). Leftovers: not-translated.md section 458.
-**L2 (the blackbox).** `blackbox.dm` whole but Recover (rules 13): the feedback datums and `record_feedback`'s tallies, nested
-tallies, associative records and text with tg's JSON, the versions at Initialize, `CheckPlayerCount`, `FinalFeedback`, `Seal`,
-`LogBroadcast`, `ReportDeath`, `ReportCitation`, `ReportManifest` and `ReportRoundstartManifest`. Storage: migration 7 adds tg's
-`feedback`, `legacy_population`, `death`, `citation` and `manifest` tables to the host's SQLite file, written through
-`BlackboxDatabaseSeam` (`ServerDatabase.Blackbox.cs`); a replay writes nothing, and without a database the feedback stays in
-memory as in tg. DV1626: `server_ip` is 0 with the database's own port, the BYOND version feedback carries the engine's version,
-and the citation key covers the whole citation. The callers are tg's calls again: the security records and warrants (citations), the
-manifest, the human's, AI's and cyborg's deaths, the broadcasts, the round end's first death and counts (the round end report names
-the first death), the ticket tallies, about 115 `BLACKBOX_LOG_ADMIN_VERB` lines in the admin verbs, the Secrets panel's buttons, the
-doors, the keycard device, the anomalies, the explosions, the leash, the bar signs, the malf picker, the shades and
-`log_active_turfs`. Left (section 457): Recover, and the counts of the verbs and buttons that do nothing here (Toggle Medal Disable,
-the line profiling verbs, the deferred Secrets buttons). Tests: `BlackboxTests` (core, seeds 21140-21142), `BlackboxGameplayTests`
-(server, seed 21150: a round's end writes its `feedback` rows and a death writes a `death` row).
-**E5 (floors, decals and effects).** Core: tg's lines back at the emissive test floor, the neon carpet's emissive decal, the
-edge rock's blocker, the lava's mask (not its light overlays), the neon and test tiles, the volcanic pore, the ants, glowing blood
-(decal, footprints, the stain on an item), the flux anomaly, the telegraph, the holosign, the gravity field's tile, `make_fire_emissive`
-and the eyes in the dark; the glass floor's partial blocker and the beam's overlay stay out (DV1615). Client: the turf kit keeps a
-second Texture2DArray of emission masks beside its pictures (`TileKit`, DV1616) and `turf_kit` and `turf_glass` read it through
-`anomaly_emissive_light`.
-**E3 (engineering, atmospherics, power, transport).** tg's emissive lines are back in 31 files: the atmospherics devices
-(`components_base.dm:70` with tg's doubled `add_overlay`, the thermomachine likewise, the meter's buttons and pressure bars, the air
-alarm's screen, the canister's shielding and pressure light, the circulator, the HFR parts), the recharger, the space heater (its
-mode's emissive, the open panel's and the rigged heater's blockers), the shield wall, the holofield and its generator, the SMES, the
-portable generator, the emitter, the turbine, the supermatter (`sm-emissive` and the holiday lights' `_e` states; DV92 now says the
-model leaves them out and keeps its own pulse), the elevator panel and indicator, the tram's cabinet (nine), rectifier, controls,
-signs, crossing and static signals and guideway sensors, the manufacturing arrows (`generate_io_overlays` returns the arrow and its
-copy), the gateway's portal lights (tg's hand-made image on `EMISSIVE_PLANE`) and the weather monitors. The solar panel's, the
-tracker's and the tram platform's `blocks_emissive` are DV1600's. No new deviation (DV1608-DV1610 unused). Client: no change; E2's
-`prop_atlas.gdshaderinc` fix (a masked picture glows by its mask alone) covers E3's models whose light layer is also a live frame
-of the tg sheet (the air alarm, the turbine core); the SMES and the canister glow by their authored layers. The tram's s163 row
-(E2 left it to E3) is closed too. Tests: `EngineeringEmissiveTests` (seeds 21040-21041); `SmesTests` now expects the SMES's emissive twin among its overlays.
-D446 (the owner, 2026-12-15) takes three blocks out of the leftovers' class C (`leftovers.md` section 5) and ports them in
-this order: (1) tg's emissive overlays, (2) tg's game logs and round statistics, (3) the database. D447 answered the
-database's questions the same day (SQLite with tg's tables; the player is the launcher account). This file is the plan:
-what each block is in tg, what the port has, the packages, their order, the numbers and the open questions. Each package
-adds its result paragraph to section 11 when it lands.
-
-Survey of 2026-12-15 on `campaign-b`, protocol 117.
-
 ## 1. The emissives in tg and in the port
 
 ### 1.1 tg
@@ -230,8 +182,8 @@ its commit and the escape shuttle's name (`controllers/subsystem/ticker.dm:309-3
 | E4 | Bodies, organs and worn things | 18 | 1.5 d | E1 | planned |
 | E5 | Floors, decals and effects | 17 | 1 d | E1 | planned |
 | E6 | Creatures, items, furniture; the DV12 sweep | 31 | 1.5 d | E1-E5 | planned |
-| L3 | Profiling: the time track, the profilers' files, the overlay stats | 5 | 1 d | L1 | done (branch l3) |
-| L2 | The blackbox: the round's statistics in the database | 18 | 1.5 d | L1 | done (branch l2) |
+| L2 | The blackbox: the round's statistics in the database | 18 | 1.5 d | L1 | done |
+| L3 | Profiling: the time track, the profilers' files, the overlay stats | 5 | 1 d | L1 | done |
 | L1 | The round logs on: every category, the log windows, the small log sites | 21 | 1 d | answers Q1, Q2 | done |
 | DB1 | The launcher account as the key; first seen and the player's age; the connection log | 1 | 1.5 d | L2 (migration order), answers Q3, Q4 | planned |
 | DB2 | The round's row, the admins' tables, the last tables; the restart test | 5 | 1 d | DB1 | planned |
@@ -513,6 +465,33 @@ roulette wheel have no emissive (stale row). The risk E1 named was real: a model
 into the shader's red `v_flag` branch; `prop_atlas.gdshaderinc` now lets a masked picture glow by its mask alone. The tram's
 emissives (s163: the cabinet, the rectifier, the controls, the signs, the signals, the sensors) are transport and stay for E3.
 
+**E3 (engineering, atmospherics, power, transport).** tg's emissive lines are back in 31 files: the atmospherics devices
+(`components_base.dm:70` with tg's doubled `add_overlay`, the thermomachine likewise, the meter's buttons and pressure bars, the air
+alarm's screen, the canister's shielding and pressure light, the circulator, the HFR parts), the recharger, the space heater (its
+mode's emissive, the open panel's and the rigged heater's blockers), the shield wall, the holofield and its generator, the SMES, the
+portable generator, the emitter, the turbine, the supermatter (`sm-emissive` and the holiday lights' `_e` states; DV92 now says the
+model leaves them out and keeps its own pulse), the elevator panel and indicator, the tram's cabinet (nine), rectifier, controls,
+signs, crossing and static signals and guideway sensors, the manufacturing arrows (`generate_io_overlays` returns the arrow and its
+copy), the gateway's portal lights (tg's hand-made image on `EMISSIVE_PLANE`) and the weather monitors. The solar panel's, the
+tracker's and the tram platform's `blocks_emissive` are DV1600's. No new deviation (DV1608-DV1610 unused). Client: no change; E2's
+`prop_atlas.gdshaderinc` fix (a masked picture glows by its mask alone) covers E3's models whose light layer is also a live frame
+of the tg sheet (the air alarm, the turbine core); the SMES and the canister glow by their authored layers. The tram's s163 row
+(E2 left it to E3) is closed too. Tests: `EngineeringEmissiveTests` (seeds 21040-21041); `SmesTests` now expects the SMES's emissive twin among its overlays.
+D446 (the owner, 2026-12-15) takes three blocks out of the leftovers' class C (`leftovers.md` section 5) and ports them in
+this order: (1) tg's emissive overlays, (2) tg's game logs and round statistics, (3) the database. D447 answered the
+database's questions the same day (SQLite with tg's tables; the player is the launcher account). This file is the plan:
+what each block is in tg, what the port has, the packages, their order, the numbers and the open questions. Each package
+adds its result paragraph to section 11 when it lands.
+
+Survey of 2026-12-15 on `campaign-b`, protocol 117.
+
+**E5 (floors, decals and effects).** Core: tg's lines back at the emissive test floor, the neon carpet's emissive decal, the
+edge rock's blocker, the lava's mask (not its light overlays), the neon and test tiles, the volcanic pore, the ants, glowing blood
+(decal, footprints, the stain on an item), the flux anomaly, the telegraph, the holosign, the gravity field's tile, `make_fire_emissive`
+and the eyes in the dark; the glass floor's partial blocker and the beam's overlay stay out (DV1615). Client: the turf kit keeps a
+second Texture2DArray of emission masks beside its pictures (`TileKit`, DV1616) and `turf_kit` and `turf_glass` read it through
+`anomaly_emissive_light`.
+
 **L1 (the round logs on).** The host writes tg's 33 `logging.txt` flags (`ServerHost.TgLoggingText`; a host's own
 `config/logging.txt` replaces them, one is shipped) and the shipped `server.txt` turns `LOGS` on: every category writes its file
 in tg's `data/logs/YYYY/MM/DD/round-N/` layout. The round's end writes `round_end_data.json` and the ticker's Shutdown
@@ -527,3 +506,27 @@ the newscaster's photos in the round's `photos/` folder (DV1624). `client/New`'s
 with `LOG_ACCESS` on, its old `NotTranslated` disconnected every second player who joined. Stale: the replica pod's investigate log and the manifest
 log's antag roles were already done. Left (not-translated.md section 456): the blackbox (L2), the addresses' pruning (DB1).
 Tests: `RoundLogGameplayTests` (the round's files; the getlogs windows with the spam check and the bound).
+
+**L2 (the blackbox).** `blackbox.dm` whole but Recover (rules 13): the feedback datums and `record_feedback`'s tallies, nested
+tallies, associative records and text with tg's JSON, the versions at Initialize, `CheckPlayerCount`, `FinalFeedback`, `Seal`,
+`LogBroadcast`, `ReportDeath`, `ReportCitation`, `ReportManifest` and `ReportRoundstartManifest`. Storage: migration 7 adds tg's
+`feedback`, `legacy_population`, `death`, `citation` and `manifest` tables to the host's SQLite file, written through
+`BlackboxDatabaseSeam` (`ServerDatabase.Blackbox.cs`); a replay writes nothing, and without a database the feedback stays in
+memory as in tg. DV1626: `server_ip` is 0 with the database's own port, the BYOND version feedback carries the engine's version,
+and the citation key covers the whole citation. The callers are tg's calls again: the security records and warrants (citations), the
+manifest, the human's, AI's and cyborg's deaths, the broadcasts, the round end's first death and counts (the round end report names
+the first death), the ticket tallies, about 115 `BLACKBOX_LOG_ADMIN_VERB` lines in the admin verbs, the Secrets panel's buttons, the
+doors, the keycard device, the anomalies, the explosions, the leash, the bar signs, the malf picker, the shades and
+`log_active_turfs`. Left (section 457): Recover, and the counts of the verbs and buttons that do nothing here (Toggle Medal Disable,
+the line profiling verbs, the deferred Secrets buttons). Tests: `BlackboxTests` (core, seeds 21140-21142), `BlackboxGameplayTests`
+(server, seed 21150: a round's end writes its `feedback` rows and a death writes a `death` row).
+
+**L3 (profiling).** Core: `SStime_track` (`time_track.cs`) writes tg's `perf-N-map.csv` in the round's log folder every 10 s and
+gives the Status tab's time dilation line and the escape menu's (client `EscMenu.cs`) their value back (DV1310 and DV205 updated);
+its real time is the host's clock through `IStepProfiler.RealTime`, its `maptick` the host's replication and sending
+(`MapCpu`), and its dilation stays out of the state hash and off `glide_size_multiplier` (DV1630). `world.Profile` is the host's
+`StepProfiler` (DV1631): `SSprofiler` and `SSinit_profiler` write tg's `init_profiler.json` and `profiler/profiler-N.json`,
+`sendmaps-N.json` with `AUTO_PROFILE` (passed through from `server.txt` with `PROFILER_INTERVAL`); the host times its
+replication and sending as tg's `SendMaps`. SSoverlays is live with tg's statistics (`STAT_LOG_ENTRY` in the five overlay procs,
+times 0 as tick usage is virtual), `overlay.log` at shutdown and the Display Overlay Log verb (`render_stats`). Server test
+`ProfilingLogGameplayTests` (seed 21160). Leftovers: not-translated.md section 458.

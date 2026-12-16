@@ -1,5 +1,15 @@
 # Not translated: deferred leaves, stubs and seams
 
+## 458. Profiling (emissives-logs-db.md L3)
+The package translated tg's three profiling subsystems and SSoverlays' statistics: `SStime_track` (the time dilation in the Status
+tab and the escape menu, and the round's `perf-N-map.csv` every 10 seconds, DV1630), `SSprofiler` and `SSinit_profiler` (with
+`AUTO_PROFILE`, tg's JSON files over the host's profiler, DV1631), `world.Profile`, SSoverlays with `STAT_LOG_ENTRY` in the five
+overlay procs, `render_stats` and the Display Overlay Log verb, and `SSdbcore.reset_tracking`. What is left:
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `controllers/master.dm:899`, `:912` | `world.Profile(PROFILE_START/STOP)` around a subsystem with `SS_PROFILE`'s fire: no subsystem of tg's sets it, and the host's profiler times every fire anyway | none | never | `controllers/master.cs` |
+| `__HELPERS/stat_tracking.dm:17-50` | `stat_tracking_export_to_json_later`, `stat_tracking_export_to_csv_later`: the set_cost defines' exports, no caller in tg's build | none | never | `__HELPERS/stat_tracking.cs` |
+
 ## 457. The blackbox (emissives-logs-db.md L2)
 The package translated `controllers/subsystem/blackbox.dm` whole but Recover: `/datum/feedback_variable`, `find_feedback_datum`,
 `record_feedback` with its nested and associative forms, the versions at Initialize, `CheckPlayerCount`, `FinalFeedback`, `Seal`,
@@ -90,10 +100,7 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 
 | Where (tg) | What | Called from (M0) | Milestone that translates it | Port file |
 |---|---|---|---|---|
-| `tgui_input/checkboxes.dm:30` | `input(user, message, title)` when the `tgui_input` preference is off: the port has no input box, the tgui window opens either way (as the other tgui inputs, DV1323); the large and swapped button preferences keep their defaults | the preference menu | none | `modules/tgui_input/checkboxes.cs` |
-| `tgui/interfaces/CheckboxInput.tsx` | the candy-stripe rows of the checkbox table | the checkbox window | none | `godot/scripts/Shared/Tgui/Interfaces/InputModals.cs` |
 | the windows' `<Image>` | the stories' and the wanted issue's photos: a picture has no image (the camera's picture, section 107; the server renders no icons, D104), so a story keeps its caption and no photo is drawn | a photo attached to a story or the wanted issue | the client's sprite previews | `newscaster_data.cs`, `Newscaster.cs`, `Newspaper.cs` |
-| `roundend.dm:97-100` | the round-end counts' blackbox statistics | the round end | emissives-logs-db.md L2 | `__HELPERS/roundend.cs` |
 | the stored addresses' 90-day pruning | nothing prunes old round folders or addresses yet (D448's retention) | the host | emissives-logs-db.md DB1 | `src/Server/` |
 | `__HELPERS/visual_effects.dm:129-145` | `makeHologram`'s render step that copies the atom onto the emissive plane (DV1618): a render-target relay has no picture for the client's emission mask | every hologram | never as such (DV1618) | `__HELPERS/visual_effects.cs` |
 | `code/game/turfs/open/floor/glass.dm:51` | `setup_glow`: `partially_block_emissives`, the render steps that let the space below glow (the glass floor's starlight `set_light` is translated; the space below is its own turf pictures) | a glass floor at the bottom of its stack | never as such | `game/turfs/open/floor/glass.cs` |
@@ -1207,7 +1214,7 @@ Not translated, each recorded at its site:
 
 | What | When | Where |
 |---|---|---|
-| the round's data file, the blackbox's counts and first death, the logs, the TGS events | not ported (section 83; the round id is translated) | `roundend.cs`, `ticker.cs`, `world.cs` |
+| the TGS events | not ported (section 83; the round id is translated) | `roundend.cs`, `ticker.cs`, `world.cs` |
 | the hard reboot through TGS | not ported | `world.cs` |
 
 ## 83. Admin tools (M10 slice I, D275)
@@ -1227,7 +1234,7 @@ Not translated, each recorded at its site:
 | the admin verbs and panels (the player panel, the ban and unban panels, the permissions panel, the variable editor, the readmin and deadmin verbs, the admin say channel), the admins' memos and login greeting | not ported (the console's commands stand in, D275) | `client_procs.cs`, `holder2.cs`, `admin_ranks.cs` (live-partial stubs) |
 | the database's admin tables, their sync and backup, the 2FA of admin connections | not ported (DV193) | `admin_ranks.cs`, `holder2.cs` |
 | the panic bunker, the whitelist, the population cap, the computer id, the related accounts and the player's age | not ported (DV194) | `sql_ban_system.cs`, `client_procs.cs` |
-| the talk logs (log_talk), the blackbox statistics, the round's data and log files, the TGS relays | M10+ | their sites |
+| the TGS relays | M10+ | their sites |
 
 ## 84. M10's leftovers re-tagged (M10 slice K)
 
@@ -5041,7 +5048,6 @@ ships them; the server's `REOPEN_ROUNDSTART_SUICIDE_ROLES` keys) live. What is l
 | `ticker.dm:680` (`send_news_report`, `news_report`) | the cross-server news report of the round's end | the round end | never (class C: cross-server) | `__HELPERS/roundend.cs` |
 | `roundend.dm:301` (`TriggerRoundEndTgsEvent`) | TGS's round-end event | the round end | never (class C: TGS) | `__HELPERS/roundend.cs` |
 | `emergency.dm:136-147` | the escape shuttle's name in the round's database row | the shuttle's registration | never (class C: SSdbcore) | `modules/shuttle/mobile_port/variants/emergency/emergency.cs` |
-| `roundend.dm:97-100` (`gather_roundend_feedback`) | the round-end counts' blackbox statistics (`round_end_data.json` is written since section 456) | the round end | the blackbox (emissives-logs-db.md L2) | `__HELPERS/roundend.cs` |
 | `ticker.dm:309-322`, `:327-329` | PostSetup's database row of the round (SSdbcore) and `send2adminchat`'s round-start notice (TGS) | the round start | never (class C) | `controllers/subsystem/ticker.cs` |
 The credits' `contributors.dmi` and the nebula's parallax keep their own rows in this file (`screen_objects/credits.dm:11-22`, `negative_traits.dm:477`).
 ## 377. The departments' tools (round-departments.md B31)
@@ -5091,6 +5097,11 @@ battlecruiser's three outfits live (their spawners stay inert, group 4).
 Closed: nothing is left.
 ## 379b. The events' admin setups (interface.md B20)
 The package translated every `/datum/event_admin_setup` that was still generated-only: the stray and dark matter meteors, the sandstorm, the immovable rod, the stray cargo and syndicate pod, the shuttle catastrophe and loan, the heart attack, the mass hallucination, the wisdom cow, the space vines, the disease outbreaks, the bitrunning glitch, the supermatter surge, the department revolt, the scrubber overflow, the madness text and the object rain, with `tgui_input_checkboxes` (`tgui_input/checkboxes.dm` whole) and the client's CheckboxInput window. What is left:
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `tgui_input/checkboxes.dm:30` | `input(user, message, title)` when the `tgui_input` preference is off: the port has no input box, the tgui window opens either way (as the other tgui inputs, DV1323); the large and swapped button preferences keep their defaults | the preference menu | none | `modules/tgui_input/checkboxes.cs` |
+| `tgui/interfaces/CheckboxInput.tsx` | the candy-stripe rows of the checkbox table | the checkbox window | none | `godot/scripts/Shared/Tgui/Interfaces/InputModals.cs` |
+
 ## 378b. The path debugger's path maps (interface.md B19)
 The package translated `__HELPERS/paths/sssp.dm` whole (the path map and the single source shortest path search), SSpathfinder's
 path maps, `get_swarm_path_to`, `get_sssp`, `can_pass_info.compare_against` and the Pathmap Test (`path_debugger.dm:182-251`), and
@@ -5297,13 +5308,3 @@ blood on clothing, the worn stripes and glows (hazard vest, fire suit, atmos har
 traffic cone, the press helmet and vest, the security jacket, the pumpkin hat, the wreath, the glow shoes, the ghost sheet, the
 ethereal suit and tunic, the kheiral cuffs), the cerulean's skeleton and the drake's and dragonman's statues. What is left:
 | `antagonists/changeling/powers/mutations.dm` | the DV12 line stays: another branch is changing that file | the changeling's powers | after the blood worms | `antagonists/changeling/powers/mutations.cs` |
-
-## 458. Profiling (emissives-logs-db.md L3)
-The package translated tg's three profiling subsystems and SSoverlays' statistics: `SStime_track` (the time dilation in the Status
-tab and the escape menu, and the round's `perf-N-map.csv` every 10 seconds, DV1630), `SSprofiler` and `SSinit_profiler` (with
-`AUTO_PROFILE`, tg's JSON files over the host's profiler, DV1631), `world.Profile`, SSoverlays with `STAT_LOG_ENTRY` in the five
-overlay procs, `render_stats` and the Display Overlay Log verb, and `SSdbcore.reset_tracking`. What is left:
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `controllers/master.dm:899`, `:912` | `world.Profile(PROFILE_START/STOP)` around a subsystem with `SS_PROFILE`'s fire: no subsystem of tg's sets it, and the host's profiler times every fire anyway | none | never | `controllers/master.cs` |
-| `__HELPERS/stat_tracking.dm:17-50` | `stat_tracking_export_to_json_later`, `stat_tracking_export_to_csv_later`: the set_cost defines' exports, no caller in tg's build | none | never | `__HELPERS/stat_tracking.cs` |
