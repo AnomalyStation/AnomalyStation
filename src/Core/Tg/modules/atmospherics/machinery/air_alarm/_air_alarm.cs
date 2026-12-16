@@ -890,14 +890,12 @@ public partial class obj_machinery_airalarm : obj_machinery
         }
         if (sensor == null)
         {
-            // log_mapping("[src] at [AREACOORD(src)] tried to connect to a sensor, but no sensor with chamber_id:[air_sensor_chamber_id] found!")
-            Dm.Deferred("code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722", "setup_chamber_link: the mapping log of a missing sensor (AREACOORD, M10+)");
+            log_mapping(Dm.text("[] at [] tried to connect to a sensor, but no sensor with chamber_id:[] found!", this, AREACOORD(this), air_sensor_chamber_id));
             return;
         }
         if (connected_sensor != null)
         {
-            // log_mapping("[src] at [AREACOORD(src)] tried to connect to more than one sensor!")
-            Dm.Deferred("code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725", "setup_chamber_link: the mapping log of a second sensor (AREACOORD, M10+)");
+            log_mapping(Dm.text("[] at [] tried to connect to more than one sensor!", this, AREACOORD(this)));
             return;
         }
         connect_sensor(sensor);

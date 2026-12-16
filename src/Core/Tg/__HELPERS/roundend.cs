@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // their display in the report's browser window, its action button and its files (the player's and the server's last report), standard_reboot. Syndicate A1 (D316): the antagonists' data
 // and report (gather_antag_data, antag_report, cmp_antag_category, printplayer, printplayerlist, printobjectives), the antagonist HUD for
 // all and the antagonists in the game log at the round's end, build_roundend_report as far as its antagonists. Not here: the nuke disk
-// (N1), the newscaster, the round's statistics. The achievements: the
+// (N1), the round's statistics. The achievements: the
 // speed round, the hardcore random score and its report, the service awards and the achievements' report. The AI laws' report came
 // with silicons SI5; the economic summary (market_report) with gaps P4d, its
 // restaurant venues' lines with the restaurant; the station goals' report (goal_report) with gaps R1; the end credits' roll and
@@ -38,8 +38,13 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
     {
         gather_antag_data();
         record_nuke_disk_location();
-        // tg: :12-14  the round's end data file (round_end_data.json in the log directory) with every mob's data: the logs (M10+)
-        Dm.Deferred("code/__HELPERS/roundend.dm:12", "gather_roundend_feedback: the round end data file and its mob data (the logs, not ported)");
+        DmFileRef json_file = Dm.file(Dm.text("[]/round_end_data.json", GLOB.log_directory));
+        // All but npcs sublists and ghost category contain only mobs with minds
+        DmList file_data = Dm.list(
+            Dm.kv("escapees", Dm.list(Dm.kv("humans", Dm.list()), Dm.kv("silicons", Dm.list()), Dm.kv("others", Dm.list()), Dm.kv("npcs", Dm.list()))),
+            Dm.kv("abandoned", Dm.list(Dm.kv("humans", Dm.list()), Dm.kv("silicons", Dm.list()), Dm.kv("others", Dm.list()), Dm.kv("npcs", Dm.list()))),
+            Dm.kv("ghosts", Dm.list()),
+            Dm.kv("additional data", Dm.list()));
         float num_survivors = 0; //Count of non-brain non-eye mobs with mind that are alive
         float num_escapees = 0; //Above and on centcom z
         float num_shuttle_escapees = 0; //Above and on escape shuttle
@@ -49,25 +54,90 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
 
         foreach (mob M in Dm.each<mob>(GLOB.mob_list))
         {
+            DmList mob_data = Dm.list();
             if (isnewplayer(M))
                 continue;
-            if (M.mind == null)
-                continue;
-            if (!Dm.eq(M.stat, DEAD) && !isbrain(M) && !iseyemob(M))
+
+            string escape_status = "abandoned"; //default to abandoned
+            string category = "npcs"; //Default to simple count only bracket
+            bool count_only = true; //Count by name only or full info
+
+            mob_data["name"] = M.name;
+            if (M.mind != null)
             {
-                num_survivors++;
-                if (datum_controller_subsystem_shuttle.EMERGENCY_ESCAPED_OR_ENDGAMED() && (Dm.truthy(M.onCentCom()) || Dm.truthy(M.onSyndieBase())))
+                count_only = false;
+                mob_data["ckey"] = M.mind.key;
+                if (!Dm.eq(M.stat, DEAD) && !isbrain(M) && !iseyemob(M))
                 {
-                    num_escapees++;
-                    if (Dm.truthy(shuttle_areas?[get_area(M)]))
-                        num_shuttle_escapees++;
+                    num_survivors++;
+                    if (datum_controller_subsystem_shuttle.EMERGENCY_ESCAPED_OR_ENDGAMED() && (Dm.truthy(M.onCentCom()) || Dm.truthy(M.onSyndieBase())))
+                    {
+                        num_escapees++;
+                        escape_status = "escapees";
+                        if (Dm.truthy(shuttle_areas?[get_area(M)]))
+                            num_shuttle_escapees++;
+                    }
+                }
+                if (M is mob_living L)
+                {
+                    mob_data["location"] = get_area(L);
+                    mob_data["health"] = L.health;
+                    if (L is mob_living_carbon_human H)
+                    {
+                        category = "humans";
+                        mob_data["job"] = H.mind != null ? H.mind.assigned_role?.title : "Unknown";
+                        mob_data["species"] = (H.dna?.species as datum_species)?.name;
+                    }
+                    else if (issilicon(L))
+                    {
+                        category = "silicons";
+                        if (isAI(L))
+                            mob_data["module"] = "AI";
+                        else if (ispAI(L))
+                            mob_data["module"] = "pAI";
+                        else if (L is mob_living_silicon_robot R)
+                            mob_data["module"] = R.model != null ? R.model.name : "Null Model";
+                    }
+                    else
+                    {
+                        category = "others";
+                        mob_data["typepath"] = M.type;
+                    }
                 }
             }
+            //Ghosts don't care about minds, but we want to retain ckey data etc
+            if (isobserver(M))
+            {
+                count_only = false;
+                escape_status = "ghosts";
+                if (M.mind == null)
+                    mob_data["ckey"] = M.key;
+                category = null; //ghosts are one list deep
+            }
+            //All other mindless stuff just gets counts by name
+            var status_list = (DmList)file_data[escape_status];
+            if (count_only)
+            {
+                var npc_nest = (DmList)status_list["npcs"];
+                object name_to_use = Dm.initial(M, "name");
+                if (ishuman(M))
+                    name_to_use = "Unknown Human"; //Monkeymen and other mindless corpses
+                npc_nest[name_to_use] = npc_nest.Find(name_to_use) != 0 ? Dm.num(npc_nest[name_to_use]) + 1 : 1;
+            }
+            else if (category != null) //Mobs with minds and ghosts get detailed data
+            {
+                var category_list = (DmList)status_list[category];
+                category_list[Dm.text("[]", category_list.Count + 1)] = mob_data;
+            }
+            else
+                status_list[Dm.text("[]", status_list.Count + 1)] = mob_data;
         }
 
         var end_state = Dm.@new<datum_station_state>();
         end_state.count();
         float station_integrity = min(PERCENT(GLOB.start_state?.score(end_state) ?? 0), 100);
+        ((DmList)file_data["additional data"])["station integrity"] = station_integrity;
+        Dm.output_to(json_file, Dm.json_encode(file_data)); // WRITE_FILE
         // tg: :97-100  SSblackbox.record_feedback(...) of the counts: the statistics (the statistics database, not ported)
 
         DmList dot = Dm.list();
@@ -884,5 +954,57 @@ public partial class datum_action_report : datum_action
             return null;
         }
         return null;
+    }
+}
+
+// tg: code/__HELPERS/roundend.dm:157 (the newscaster's log, written at the ticker's Shutdown)
+public partial class datum_controller_subsystem_ticker
+{
+    // tg: code/__HELPERS/roundend.dm:157
+    public virtual void gather_newscaster()
+    {
+        if (GLOB.news_network == null)
+            return; // a test harness world without GLOB's init
+        DmFileRef json_file = Dm.file(Dm.text("[]/newscaster.json", GLOB.log_directory));
+        DmList file_data = Dm.list();
+        int pos = 1;
+        foreach (object c in Dm.each(GLOB.news_network.network_channels))
+        {
+            if (c is not datum_feed_channel channel)
+            {
+                stack_trace("Non-channel in newscaster channel list", "code/__HELPERS/roundend.dm", 163);
+                continue;
+            }
+            file_data[Dm.text("[]", pos)] = Dm.list(Dm.kv("channel name", Dm.text("[]", channel.channel_name)), Dm.kv("author", Dm.text("[]", channel.author)),
+                Dm.kv("censored", Dm.truthy(channel.censored) ? 1 : 0), Dm.kv("author censored", Dm.truthy(channel.author_censor) ? 1 : 0), Dm.kv("messages", Dm.list()));
+            foreach (object m in Dm.each(channel.messages))
+            {
+                if (m is not datum_feed_message message)
+                {
+                    stack_trace("Non-message in newscaster channel messages list", "code/__HELPERS/roundend.dm", 169);
+                    continue;
+                }
+                DmList comment_data = Dm.list();
+                foreach (object co in Dm.each(message.comments))
+                {
+                    if (co is not datum_feed_comment comment)
+                    {
+                        stack_trace("Non-message in newscaster message comments list", "code/__HELPERS/roundend.dm", 175);
+                        continue;
+                    }
+                    comment_data.Add(Dm.list(Dm.list(Dm.kv("author", Dm.text("[]", comment.author)), Dm.kv("time stamp", Dm.text("[]", comment.time_stamp)), Dm.kv("body", Dm.text("[]", comment.body)))));
+                }
+                ((DmList)((DmList)file_data[Dm.text("[]", pos)])["messages"]).Add(Dm.list(Dm.list(
+                    Dm.kv("author", Dm.text("[]", message.author)), Dm.kv("time stamp", Dm.text("[]", message.time_stamp)),
+                    Dm.kv("censored", Dm.truthy(message.body_censor) ? 1 : 0), Dm.kv("author censored", Dm.truthy(message.author_censor) ? 1 : 0),
+                    Dm.kv("photo file", Dm.text("[]", message.photo_file)), Dm.kv("photo caption", Dm.text("[]", message.caption)),
+                    Dm.kv("body", Dm.text("[]", message.body)), Dm.kv("comments", comment_data))));
+            }
+            pos++;
+        }
+        if (Dm.truthy(GLOB.news_network.wanted_issue.active))
+            file_data["wanted"] = Dm.list(Dm.kv("author", Dm.text("[]", GLOB.news_network.wanted_issue.scanned_user)), Dm.kv("criminal", Dm.text("[]", GLOB.news_network.wanted_issue.criminal)),
+                Dm.kv("description", Dm.text("[]", GLOB.news_network.wanted_issue.body)), Dm.kv("photo file", Dm.text("[]", GLOB.news_network.wanted_issue.photo_file)));
+        Dm.output_to(json_file, Dm.json_encode(file_data)); // WRITE_FILE
     }
 }

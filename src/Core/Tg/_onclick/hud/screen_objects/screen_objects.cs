@@ -1380,9 +1380,7 @@ public partial class atom_movable_screen_zone_sel : atom_movable_screen
         {
             if (Dm.truthy(should_log))
             {
-                // hud.mymob.log_manual_zone_selected_update("screen_hud", new_target = choice) (:829): GAP(lead):
-                // /mob/proc/log_manual_zone_selected_update (logging) is not declared (a deferred leaf: logs).
-                Dm.Deferred("code/_onclick/hud/screen_objects/screen_objects.dm:829", "set_selected_zone: log_manual_zone_selected_update (logging)");
+                hud.mymob.log_manual_zone_selected_update("screen_hud", new_target: choice);
             }
             hud.mymob.zone_selected = Dm.str(choice);
             update_appearance();

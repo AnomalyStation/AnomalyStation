@@ -53,6 +53,16 @@ public static partial class GlobalProcs
     // tg: code/game/world.dm:7  #define NO_INIT_PARAMETER "no-init" (file-local, #undef at :526)
     private const string NO_INIT_PARAMETER = "no-init";
 
+    /// <summary>The runtime log's revision lines in getrev.dm:24's form: the build's version, then its commit or "No commit information".</summary>
+    public static string RevisionLogMessage()
+    {
+        string informational = System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>(typeof(GlobalProcs).Assembly)?.InformationalVersion ?? "";
+        int plus = informational.IndexOf('+');
+        string version = plus < 0 ? informational : informational[..plus];
+        string commit = plus < 0 ? "" : informational[(plus + 1)..];
+        return "Running Anomaly Station revision: " + (version.Length > 0 ? version : "unknown") + "\n" + (commit.Length > 0 ? "HEAD: " + commit : "No commit information");
+    }
+
     /**
      * WORLD INITIALIZATION
      * THIS IS THE INIT ORDER:
@@ -308,7 +318,9 @@ public static partial class GlobalProcs
         // This was printed early in startup to the world log and config_error.log,
         // but those are both private, so let's put the commit info in the runtime
         // log which is ultimately public.
-        Dm.Deferred("code/game/world.dm:263", "SetupLogs: log_runtime(GLOB.revdata.get_log_message()), the commit info for the runtime log (/datum/getrev, M10+)");
+        // tg's GLOB.revdata.get_log_message() (getrev.dm:24) reads the revision TGS deployed, which the port has not (translation-rules.md
+        // 13): the lines name the port's own build instead, its version and the commit Version.props stamps on the assembly.
+        log_runtime(RevisionLogMessage());
 
         // tg: #ifndef USE_CUSTOM_ERROR_HANDLER ... #else: USE_CUSTOM_ERROR_HANDLER is defined (_compile_options.dm:8), so the #else
         // branch is the active one.

@@ -3219,9 +3219,9 @@ public partial class datum_admin_verb_set_server_fps
     }
 }
 
-// tg: code/modules/admin/verbs/getlogs.dm:1
-[DmPath("/datum/admin_verb/get_server_logs"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_get_server_logs : datum_admin_verb
+// tg: code/modules/admin/verbs/getlogs.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/get_server_logs")]
+public partial class datum_admin_verb_get_server_logs
 {
     // tg: code/modules/admin/verbs/getlogs.dm:1
     public datum_admin_verb_get_server_logs()
@@ -3234,9 +3234,9 @@ public partial class datum_admin_verb_get_server_logs : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/getlogs.dm:4
-[DmPath("/datum/admin_verb/get_current_logs"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_get_current_logs : datum_admin_verb
+// tg: code/modules/admin/verbs/getlogs.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/get_current_logs")]
+public partial class datum_admin_verb_get_current_logs
 {
     // tg: code/modules/admin/verbs/getlogs.dm:4
     public datum_admin_verb_get_current_logs()
@@ -3340,9 +3340,9 @@ public partial class datum_admin_verb_manipulate_organs
     }
 }
 
-// tg: code/modules/admin/verbs/map_export.dm:1
-[DmPath("/datum/admin_verb/map_export"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_map_export : datum_admin_verb
+// tg: code/modules/admin/verbs/map_export.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/map_export")]
+public partial class datum_admin_verb_map_export
 {
     // tg: code/modules/admin/verbs/map_export.dm:1
     public datum_admin_verb_map_export()

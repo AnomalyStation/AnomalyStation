@@ -463,9 +463,9 @@ public partial class datum_action_innate_path_debug_jps
     }
 }
 
-// tg: code/modules/admin/verbs/path_debugger.dm:182
-[DmPath("/datum/action/innate/path_debug/sssp"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_path_debug_sssp : datum_action_innate_path_debug
+// tg: code/modules/admin/verbs/path_debugger.dm:182 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/path_debug/sssp")]
+public partial class datum_action_innate_path_debug_sssp
 {
     public turf source_turf; // tg: code/modules/admin/verbs/path_debugger.dm:187
     public object max_distance; // tg: code/modules/admin/verbs/path_debugger.dm:188

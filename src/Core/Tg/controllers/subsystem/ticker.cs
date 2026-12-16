@@ -996,7 +996,7 @@ public partial class datum_controller_subsystem_ticker
     // tg: code/controllers/subsystem/ticker.dm:849
     public override async DmTask Shutdown()
     {
-        // gather_newscaster(): the cross-server news report's log (roundend.dm:157), a seam that is never ported
+        gather_newscaster(); //called here so we ensure the log is created even upon admin reboot
         if (!Dm.truthy(round_end_sound))
             round_end_sound = choose_round_end_song();
         foreach (object m in Dm.each(GLOB.player_list))

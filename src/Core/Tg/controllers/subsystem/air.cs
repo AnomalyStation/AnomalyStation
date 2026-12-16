@@ -613,10 +613,13 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
                     continue;
                 if (item.parent != null)
                 {
-                    // var/static/pipenetwarnings = 10 and log_mapping("build_pipeline(): [item.type] added to a pipenet while
-                    // still having one. ... around [AREACOORD(item)].") (:456-462): the mapping log of the pipes stacked in
-                    // one turf, which reads nothing else (AREACOORD, the admin coordinates, M10)
-                    Dm.Deferred("code/controllers/subsystem/air.dm:456", "expand_pipeline: the mapping log of pipes stacked into one pipenet (AREACOORD, M10+)");
+                    if (expand_pipeline__pipenetwarnings > 0)
+                    {
+                        log_mapping(Dm.text("build_pipeline(): [] added to a pipenet while still having one. (pipes leading to the same spot stacking in one turf) around [].", item.type, AREACOORD(item)));
+                        expand_pipeline__pipenetwarnings--;
+                        if (expand_pipeline__pipenetwarnings == 0)
+                            log_mapping("build_pipeline(): further messages about pipenets will be suppressed");
+                    }
                 }
 
                 Dm.append(ref net.members, item);
@@ -997,6 +1000,13 @@ public sealed partial class TgState
 {
     // tg: code/controllers/subsystem/air.dm:1  SUBSYSTEM_DEF(air): GLOBAL_REAL(SSair, /datum/controller/subsystem/air)
     internal datum_controller_subsystem_air SSair;
+    // tg: code/controllers/subsystem/air.dm:455  /datum/controller/subsystem/air/proc/expand_pipeline's var/static/pipenetwarnings = 10
+    internal float datum_controller_subsystem_air__expand_pipeline__pipenetwarnings = 10;
+}
+
+public partial class datum_controller_subsystem_air
+{
+    private static ref float expand_pipeline__pipenetwarnings => ref TgState.Current.datum_controller_subsystem_air__expand_pipeline__pipenetwarnings;
 }
 
 public static partial class GlobalProcs

@@ -1,5 +1,14 @@
 # The interface and the admin tools' leftovers: group 2's plan (computer B)
 
+**B19, the path debugger's path maps.** `__HELPERS/paths/sssp.dm` whole (`/datum/path_map`: `turfs_in_range`, `generate_path`,
+`get_path_to` and `get_path_from`, `display`, `copy_from`, the comparisons, `expand`, `sanity_check`; `/datum/pathfind/sssp`, the
+breadth first search with tg's diagonal handling), SSpathfinder's path maps (`swarmed_pathfind`, `path_map_cache`, `path_map_fill`,
+`build_map`, `can_pass_build_map`, `get_valid_map`, `get_valid_maps`, `path_map_passalong`), `can_pass_info.compare_against`,
+`get_swarm_path_to` and `get_sssp`. The Pathmap Test action is granted with the JPS Test: a left click draws an arrow on every turf
+the map reaches, a right click turns the view into the path to the target, drawn on the admin's client with the same arrow images
+as the JPS Test. Deviations DV1390, DV1391, DV1393, DV1394. Left: the turf blacklist prompt (as in the JPS Test, section 378b of
+not-translated). Tests: core `PathMapTests` (distances against the jump point search's path, the cache); server
+`AdminDebugWindowsGameplayTests` (the Pathmap Test draws its map and the path). B19 is done.
 **B17, View Variables' windows.** The dropdown actions that open pickers are tg's: Give Hallucination and Give Delusion
 Hallucination (`living.dm:2972`, `:2988`, with `select_hallucination_type` and `create_delusion`), Give Guardian Spirit to a
 picked player (`:3002`), Add Fantasy Affix (`items.dm:487-538`), Copy Outfit (`human.dm:742`, `vv_outfit.dm`: the copy keeps the
@@ -83,8 +92,8 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | resumed (D446, after the emissives, logs and database) |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | **done**, section 7 |
 | B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | **done** (3 parts), section 7 |
-| B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | resumed (D446, after the emissives, logs and database) |
-| B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | resumed (D446, after the emissives, logs and database) |
+| B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | **done**, section 7 (the client download waits for a protocol message) |
+| B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | **done**, section 7 |
 | B20 | The events' admin setups left | 10 | 4 | resumed (D446, after the emissives, logs and database) |
 | B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | resumed (D446, after the emissives, logs and database) |
 | B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | resumed (D446, after the emissives, logs and database) |
@@ -382,9 +391,9 @@ section 359+n; each package's section repeats them.
 - **Pieces.** `admin/verbs/map_export.dm` (the Map Export verb) and build mode's map export mode; `get_save_vars` and
   `on_object_saved` of the airlock, poddoor, atmospherics and their components, air alarm, portable atmospherics and
   canister, button, pipe item, photo, ore silo, noticeboard, photocopier (13 live-partial rows).
-- **The format** waits for the owner (question 3).
+- **The format** is `.as3dmap` (D430 question 3).
 - **Tests.** Core: an exported area reloads with the same objects and saved vars; gameplay: an admin exports a room.
-- **Numbers.** DV1385-DV1389, seeds 19340-19359, not-translated section 377.
+- **Numbers.** DV1385-DV1389, seeds 19340-19359, not-translated section 377 (taken by round-departments B31: the rows are in section 377b).
 
 ### B19. The path debugger's path maps
 
@@ -768,3 +777,13 @@ builds, each edit's side effect, the plushie's complaint, Delete Vines, the dead
 ## Progress
 
 Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, B11, B12.
+
+**B18: Map export.** tg's `write_map` is ported as a writer of the port's own `.as3dmap` (a `MapDocument` of the area, the same
+file the map editor saves and the loader reads): the objects, mobs, turf and area of each tile with the vars their
+`get_save_vars` name, and `on_object_saved` (the silo's sheets, a welded door's helper, the notice board's papers). The Map Export
+verb (Debug) and build mode's map export mode (corner selection, the toggled save flags on the mode button's right click) run it.
+All the `get_save_vars` of the base types and the thirteen live-partial rows are translated. The finished file is written under
+the server's `data/` folder and its path told to the admin (DV1386): giving it to the admin's own computer needs a new
+server-to-client file message (a protocol change), which waits for the lead. Tests: `MapExportTests` (19340-19342: an exported area
+reloads with the same objects and saved vars, the save flags, the encoding) and the server's `AdminMapExportGameplayTests` (19343).
+Deviations DV1385-DV1388. B18 is done except the download.

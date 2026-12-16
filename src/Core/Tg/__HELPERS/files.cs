@@ -96,3 +96,96 @@ public static partial class GlobalProcs
         return null;
     }
 }
+
+// tg: code/__HELPERS/files.dm:1-74 (the log windows of getlogs.dm)
+// DEVIATION(DV1623): browse_files has no "Download Folder" choice (BYOND's ftp() file transfer has no counterpart), and its
+// input() is tgui's list prompt (DV217).
+public partial class datum_controller_global_vars
+{
+    // tg: code/__HELPERS/files.dm:6  GLOBAL_VAR_INIT(fileaccess_timer, 0)
+    public float fileaccess_timer;
+
+    // tg: code/__HELPERS/files.dm:6  (GLOBAL_MANAGED(fileaccess_timer, 0), __DEFINES/__globals.dm:5)
+    public virtual void InitGlobalfileaccess_timer()
+    {
+        fileaccess_timer = 0;
+        Dm.append(ref gvars_datum_init_order, "fileaccess_timer");
+    }
+}
+
+public partial class client
+{
+    // tg: code/__HELPERS/files.dm:8
+    public async DmTask<object> browse_files(object root_type = null, float max_iterations = 10, DmList valid_extensions = null)
+    {
+        root_type ??= BROWSE_ROOT_ALL_LOGS;
+        valid_extensions ??= Dm.list("txt", "log", "htm", "html", "gz", "json");
+        // wow why was this ever a parameter
+        string root = "data/logs/";
+        if (Dm.eq(root_type, BROWSE_ROOT_ALL_LOGS))
+            root = "data/logs/";
+        else if (Dm.eq(root_type, BROWSE_ROOT_CURRENT_LOGS))
+            root = Dm.text("[]/", GLOB.log_directory);
+        string path = root;
+
+        for (int i = 1; i <= max_iterations; i++)
+        {
+            DmList choices = flist(path);
+            if (path != root)
+                choices.Insert(1, "/");
+            choices = (DmList)sort_list(choices);
+
+            object choice = await tgui_input_list(this, "Choose a file to access:", "Download", choices);
+            if (choice == null)
+                return null;
+            if (Dm.eq(choice, "/"))
+            {
+                path = root;
+                continue;
+            }
+            path += Dm.str(choice);
+
+            if (copytext_char(path, -1) != "/") //didn't choose a directory, no need to iterate again
+                break;
+        }
+        string extensions = null;
+        foreach (object ext in Dm.each(valid_extensions))
+        {
+            if (extensions != null)
+                extensions += "|";
+            extensions += Dm.str(ext);
+        }
+        var valid_ext = new System.Text.RegularExpressions.Regex(Dm.text("\\.([])$", extensions), System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        if (!Dm.truthy(fexists(path)) || !valid_ext.IsMatch(path))
+        {
+            to_chat(this, Dm.text("<font color='red'>Error: browse_files(): File not found/Invalid file([]).</font>", path));
+            return null;
+        }
+
+        return path;
+    }
+
+    private const float FTPDELAY = 200; //200 tick delay to discourage spam
+    private const float ADMIN_FTPDELAY_MODIFIER = 0.5f; //Admins get to spam files faster since we ~trust~ them!
+
+    /* This proc is a failsafe to prevent spamming of file requests.
+        It is just a timer that only permits a download every [FTPDELAY] ticks.
+        This can be changed by modifying FTPDELAY's value above.
+
+        PLEASE USE RESPONSIBLY, Some log files can reach sizes of 4MB! */
+    // tg: code/__HELPERS/files.dm:62
+    public bool file_spam_check()
+    {
+        float time_to_wait = GLOB.fileaccess_timer - world.time;
+        if (time_to_wait > 0)
+        {
+            to_chat(this, Dm.text("<font color='red'>Error: file_spam_check(): Spam. Please wait [].</font>", DisplayTimeText(time_to_wait)));
+            return true;
+        }
+        float delay = FTPDELAY;
+        if (holder != null)
+            delay *= ADMIN_FTPDELAY_MODIFIER;
+        GLOB.fileaccess_timer = world.time + delay;
+        return false;
+    }
+}

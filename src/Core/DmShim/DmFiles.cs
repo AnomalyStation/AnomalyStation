@@ -335,7 +335,13 @@ public sealed class DmMountedFiles : IDmFileSystem
     }
 
     /// <inheritdoc/>
-    public IReadOnlyList<string> List(string path) { var (f, p) = Route(path); return f.List(p); }
+    public IReadOnlyList<string> List(string path)
+    {
+        // the mount folder itself lists the mount's top (flist("data/logs/") of tg's browse_files)
+        if (DmFileSystemPaths.Normalize(path) == Prefix) return _mount.List("");
+        var (f, p) = Route(path);
+        return f.List(p);
+    }
 }
 
 /// <summary>

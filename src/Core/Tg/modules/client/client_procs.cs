@@ -238,9 +238,50 @@ public partial class client : datum
                 if (!Dm.truthy(joined_player_preferences))
                     continue; //this shouldn't happen.
 
-                // GAP(lead): /datum/preferences' last_ip and last_id (modules/client/preferences.dm) are not declared; the
-                // preferences are not translated (M9), so GLOB.preferences_datums stays empty and this is never reached.
-                Dm.NotTranslated("code/modules/client/client_procs.dm:325", "client/New: the multikey check against another player's preferences (last_ip, last_id; preferences, M10+)");
+                client potential_match = GLOB.directory[joined_player_ckey] as client;
+
+                object matched_ip = null;
+                object matched_cid = null;
+                float same_round = FALSE;
+
+                if (Dm.eq(joined_player_preferences.last_ip, address))
+                    matched_ip = Dm.text("IP []", address);
+
+                // DEVIATION(DV1625): the port's connections carry no computer id (null for every client), so only a real one matches
+                if (computer_id != null && Dm.eq(joined_player_preferences.last_id, computer_id))
+                {
+                    matched_cid = Dm.text("Computer ID []", computer_id);
+                    alert_mob_dupe_login = TRUE;
+                }
+
+                if (matched_ip == null && matched_cid == null)
+                    continue;
+
+                if (Dm.truthy(joined_players[joined_player_ckey]))
+                    same_round = TRUE;
+
+                bool double_match = matched_ip != null && matched_cid != null;
+
+                if (double_match && Dm.truthy(same_round))
+                    alert_admin_multikey = TRUE;
+
+                DmList concatables = Dm.list();
+                Dm.append(ref concatables, span_danger(span_bold(Dm.text("[]:", double_match ? "MULTIKEY" : "Notice"))));
+                Dm.append(ref concatables, Dm.text("<span class='notice'>Connecting player [] has the same", key_name_admin(this)));
+                if (double_match)
+                    Dm.append(ref concatables, Dm.text("!BOTH! [] and []", matched_ip, matched_cid));
+                else
+                    Dm.append(ref concatables, matched_ip ?? matched_cid);
+                Dm.append(ref concatables, Dm.text("as []", potential_match == null ? Dm.text("[] (no longer logged in)", joined_player_ckey) : key_name_admin(potential_match)));
+                if (Dm.truthy(same_round))
+                    Dm.append(ref concatables, span_bold("in the current round"));
+
+                Dm.append(ref concatables, "</span>");
+
+                object sendable_string = jointext(concatables, " ");
+
+                message_admins(sendable_string);
+                log_admin_private(strip_html_full(sendable_string, MAX_MESSAGE_LEN));
             }
         }
 
