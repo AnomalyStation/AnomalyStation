@@ -100,7 +100,8 @@ public partial class obj_effect_heretic_rune : obj_effect
                     Dm.append(ritual_requirements, ritual.parse_required_item(req_type, req_amount));
             }
 
-            var extra_requirements = ritual.get_extra_requirements() as DmList;
+            // a list or a single line of text (DM's length() counts both)
+            object extra_requirements = ritual.get_extra_requirements();
             if (Dm.length(extra_requirements) > 0)
                 Dm.append(ritual_requirements, extra_requirements);
 

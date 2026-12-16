@@ -383,6 +383,12 @@ These are images only the patient sees (tg's client images, `override` on an inv
   and dark (`marshal`) liquid; the flask of eldritch essence (`eldritch_flask`), the phylactery (`phylactery`, filling `_1`, `_2`), the
   ether (`poison_flask`), the warm eldritch medallion (`eye_medalion`) and the amber focus (`icons/obj/clothing/neck.dmi`,
   `eldritch_necklace`). Meanwhile tg's sprites as upright camera-facing pictures (D460).
+- **The heretic's tier four weapons** (A17, `antagonists/heretic/items/crimson_cleaver.dm`, `items/hunter_rifle.dm`): the Crimson
+  Cleaver, a war cleaver with an intricately designed red handle and a slightly curved back (`icons/obj/weapons/khopesh.dmi` state
+  `butch`, with a pulsing blood-red outline); the Lionhunter's Rifle, an antique, immaculate bolt-action rifle
+  (`icons/obj/weapons/guns/wide_guns.dmi` state `lionhunter`, its in-hands and back sprite `lionhunter`) and its stripper clip of
+  three rough iron balls (`icons/obj/weapons/guns/ammo.dmi` `lionhunter_strip`). Meanwhile tg's sprites as upright camera-facing
+  pictures (D460).
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 

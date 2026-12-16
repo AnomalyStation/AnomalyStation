@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 in progress, part 1 done: the rune carver, the armour, the Mask of Madness, the forced combat; part 2 done: the Shattered Ritual and the ghoul, the Mansus backdoor) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 in progress, part 1 done: the rune carver, the armour, the Mask of Madness, the forced combat; part 2 done: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3 done: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -468,7 +468,18 @@ monster, with bone-shard hands through the mutant hands component; one at a time
 `maps/templates/mansus_backdoor.as3dmap`, loads in an indestructible plating reservation and its locker is linked to the station's
 through the closet teleport controller; only heretics, their monsters and the willing pass; the Mansus slows everyone, curses
 heathens blind and greets each arrival). The dev command `buy` teaches a heretic a knowledge for the shots. No deviations. Tests:
-HereticRisenAndBackdoorTests 4, Meta HereticGameplayTests 2 more. Next: b3-3 (tier four).
+HereticRisenAndBackdoorTests 5, Meta HereticGameplayTests 2 more. Next: b3-3 (tier four).
+
+**A17 b3-3** (the heretic's tier four side knowledge). `side_knowledge/tier_four.dm` with `magic/space_crawl.dm` whole (Space Phase:
+over space or a low-pressure outdoor turf the heretic sinks out of sight with space hands that hold nothing, immune to the void; the
+way out costs the charge, and a bluespace crystal crushed beside a rune gives one back), `items/crimson_cleaver.dm` whole (the
+Crimson Cleaver forged from a butcher's knife and blood: its strikes and throws drink the victim's life into the wielder, a strike
+cleaves the tiles beside the victim, it comes back to a heretic's hand; a heathen who holds it is cursed, from a strange feeling to
+hunger, red eyes and echoing blood particles, and at last forced combat, with moods for losing and finding it; a full heal lifts it)
+and `items/hunter_rifle.dm` whole (the Lionhunter's Rifle with its scope and stripper clips, the ammunition only after the rifle and
+only from ballistic casings; an aimed shot at a living target past four tiles takes 0.2 s a tile under a spinning reticle its viewers
+see, then homes through walls with the heretic inside it). The rune's requirements now show a knowledge's single line of extra
+requirements (the cleaver's blood). No deviations. Tests: HereticTierFourTests 4, Meta HereticGameplayTests 1 more. Next: c.
 
 **A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
 cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,

@@ -21,7 +21,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// mawed crucible opens tg's radial of its brews; the brew he picks lands at its foot, and his use key drinks it. His click on the floor
 /// with the carving knife opens the radial of its carvings, and the grasping carving he cuts fells the crewman who steps on it. A dead
 /// crewman offered with a suit and latex gloves rises as a shattered risen in his own body; a locker offered with a codex links to
-/// the Mansus the ritual loads, which takes the heretic and refuses a stunned crewman.
+/// the Mansus the ritual loads, which takes the heretic and refuses a stunned crewman. A heretic's click on a crewman with the
+/// Crimson Cleaver cuts him and heals the heretic with his life.
 /// </summary>
 public class HereticGameplayTests
 {
@@ -444,6 +445,49 @@ public class HereticGameplayTests
         Assert.True(In(w, () => Dm.truthy(heretic.has_movespeed_modifier(typeof(datum_movespeed_modifier_heretic_backdoor_slowdown)))));
         Assert.False(In(w, () => Dm.truthy(heretic.has_status_effect(typeof(datum_status_effect_necropolis_curse)))));
         Assert.Contains(her.Session.Replica.Entities, e => e.Id == In(w, () => far.dm_id));
+
+        Assert.Empty(runtimes);
+    }
+
+    [MetaServerFact]
+    public void On_MetaStation_a_heretic_clicks_a_crewman_with_the_crimson_cleaver_and_drinks_his_life()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19609, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        RealHeadlessWorld.Player crew = w.Join("Crew");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        var crewman = (mob_living_carbon_human)w.MobOf(crew);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        // a wounded heretic with the Crimson Cleaver in his hand, the crewman beside him
+        var cleaver = In(w, () =>
+        {
+            turf stand = get_turf(heretic);
+            turf spot = Dm.each<turf>(range(1, stand)).OrderBy(t => t.dm_id).First(t => t != stand && t is turf_open_floor && !Dm.truthy(t.density) && !Dm.each<mob>(t.contents).Any());
+            Waiting.NoSleep(crewman.forceMove(spot));
+            Waiting.NoSleep(heretic.apply_damage(30, BRUTE, BODY_ZONE_CHEST));
+            var made = Dm.@new<obj_item_knife_butcher_heretic>(stand);
+            Waiting.NoSleep(heretic.put_in_active_hand(made));
+            return made;
+        });
+        w.Run(4);
+        float brute = In(w, () => Dm.num(heretic.get_brute_loss()));
+        float blood = In(w, () => Dm.num(crewman.blood_volume));
+
+        // his click on the crewman cuts him and the heretic drinks the life he spills
+        Assert.True(her.Session.Click(Thing(w, crewman), ClickButton.Left, ClickModifiers.None));
+        w.Run(Second);
+        Assert.True(In(w, () => Dm.num(crewman.get_brute_loss())) > 0);
+        Assert.True(In(w, () => Dm.num(crewman.blood_volume)) < blood);
+        Assert.True(In(w, () => Dm.num(heretic.get_brute_loss())) < brute);
+        Assert.True(In(w, () => cleaver.lifesteal_cd > Dm.world.time));
+        Assert.False(In(w, () => Dm.truthy(heretic.has_status_effect(typeof(datum_status_effect_crimson_cleaver_curse)))));
 
         Assert.Empty(runtimes);
     }

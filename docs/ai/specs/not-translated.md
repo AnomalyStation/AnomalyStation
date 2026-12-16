@@ -3285,7 +3285,7 @@ Leaves:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `projectile/beams.dm:430` | the abductors' alien shrink bolt (a var block under the inert magic bolts) | the abductors' shrink ray | the abductors (D333) | (generated) |
-| `capture_the_flag/ctf_equipment.dm`, `awaymissions/cold_stuff.dm:28-33`, `heretic/items/hunter_rifle.dm`, `cult/cult_items.dm`, `abductor_items.dm:237-250` | the guns defined outside `modules/projectiles` (22 CTF guns, the cold wands; Station Collision's guns, the heretic mission's shrink ray and napad, and the abductors' shrink ray base and alien pin came with the away missions, section 320; the heretics', the cult's and the abductors' guns with the abductor pin; the psyker chaplain's revolver is live with the chapel, section 244, the crossbreeds' blood chiller with section 243) | capture the flag, the away missions, the antagonists | with those packages (the antagonists: D333) | (generated) |
+| `capture_the_flag/ctf_equipment.dm`, `awaymissions/cold_stuff.dm:28-33`, `cult/cult_items.dm`, `abductor_items.dm:237-250` | the guns defined outside `modules/projectiles` (22 CTF guns, the cold wands; Station Collision's guns, the heretic mission's shrink ray and napad, and the abductors' shrink ray base and alien pin came with the away missions, section 320; the cult's and the abductors' guns with the abductor pin (the heretic's Lionhunter's Rifle is live with section 399); the psyker chaplain's revolver is live with the chapel, section 244, the crossbreeds' blood chiller with section 243) | capture the flag, the away missions, the antagonists | with those packages (the antagonists: D333) | (generated) |
 
 ## 216. Devices, implants, the RCD family and the disks (gaps DV2, D333)
 
@@ -5211,11 +5211,18 @@ a valid, minded and souled body, its two bone-shard hands through the mutant han
 `status_effects/ghoul.dm` whole (the revived husk of a set health, its servitude to the master's mind as a heretic monster, undone
 by death; the flesh path's ghouls will use it too), and the Keys to the Backdoor (the closet link to the Mansus with its consent
 check, the Mansus area's slowdown, blindness curse and greeting), with `_maps/templates/mansus_backdoor.dmm` converted (it loads in
-an indestructible plating reservation, as tg's). Left:
+an indestructible plating reservation, as tg's).
+Part b3's third piece translated `side_knowledge/tier_four.dm` (Space Phase with its recharge on a bluespace crystal crushed beside a
+rune, the Crimson Cleaver's blood check, the rifle ammunition's research check and caliber filter; the Unfathomable Curio and the
+Rust Sower are data only and live, their belt and grenade wait for their paths below), `magic/space_crawl.dm` whole (the jaunt over
+space or a low-pressure outdoor turf with its space hands), `items/crimson_cleaver.dm` whole (the lifesteal, the cleave, the
+boomerang throw, the curse on a heathen with its moods, particles and forced combat) and `items/hunter_rifle.dm` whole (the
+Lionhunter's Rifle with its scope, the aimed homing shot that carries the heretic to the victim, the reticle, the stripper clip).
+Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `knowledge/` path lore, `side_knowledge/tier_four.dm`, `magic/` but the grasp, the shadow cloak and Wave of Desperation, `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse and the paintings' effects (the paths' marks, the passives), `structures/` but the crucible and the carving knife, `items/heretic_armor.dm:100-1252` (each path's robes) | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
+| `knowledge/` path lore, `magic/` but the grasp, the shadow cloak, Wave of Desperation and Space Phase, `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse and the paintings' effects (the paths' marks, the passives), `structures/` but the crucible and the carving knife, `items/heretic_armor.dm:100-1252` (each path's robes) | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
 | `status_effects/debuffs.dm:406` | the rusting painting's tile rust (`rust_heretic_act`, the root's no-op until the rust element) | Master of the Rusted Mountain's curse | antagonists.md A17 d (the rust path) | `status_effects/debuffs.cs` |
 | `items/heretic_necks.dm:37-131`, `:171-330` | the crimson medallion (flesh) and the moon amulet (moon) | a heretic of that path | antagonists.md A17 c-f | (not translated) |
 | `knowledge/side_knowledge/tier_one.dm:5` | the void cloak's item (`/obj/item/clothing/suit/hooded/cultrobes/void`, the knowledge is live) | a heretic | antagonists.md A17 c | (not translated) |
