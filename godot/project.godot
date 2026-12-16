@@ -16,7 +16,9 @@ run/main_scene="res://scenes/connect.tscn"
 config/project_settings_override="user://first_window.cfg"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 boot_splash/bg_color=Color(0.055, 0.065, 0.085, 1)
-boot_splash/show_image=false
+boot_splash/image="res://assets/ui/boot_splash.png"
+boot_splash/stretch_mode=1
+boot_splash/use_filter=true
 config/icon="res://icon.png"
 config/windows_native_icon="res://icon.ico"
 config/use_custom_user_dir=true
@@ -39,6 +41,8 @@ file_logging/max_log_files=30
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/mode=3
+window/size/mode.editor=0
 
 [dotnet]
 

@@ -77,6 +77,7 @@ public partial class GameScene
             return true;
         Dev.FrameProbe.BeginFrame();
         Dev.FrameProbe.Record();
+        AssetPreload.Start(); // (the start's first frame starts it; a game that loads before that frame starts it here)
         if (!AssetPreload.FilesDone)
         {
             // the map's models and sheets come from the start's preload: it is waited for, not read a second time beside it

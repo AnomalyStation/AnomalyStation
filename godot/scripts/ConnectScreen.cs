@@ -38,6 +38,7 @@ public partial class ConnectScreen : Control
         _name = GetNode<LineEdit>("%Name");
         _button = GetNode<Button>("%ConnectButton");
         _formStatus = GetNode<Label>("%Status");
+        StyleForm();
         _button.Pressed += OnButton;
         _host.TextSubmitted += _ => OnButton();
         _port.TextSubmitted += _ => OnButton();
@@ -401,6 +402,68 @@ public partial class ConnectScreen : Control
     // (the connection's share of the bar: the game's scene fills the rest as it builds and loads the world, GameScene.Loading.cs)
     private static float Creep(float from, float to, double seconds)
         => (float)Hud.LoadingCover.ConnectShare * (from + (to - from) * (float)(seconds / (seconds + 2.0)));
+
+    private Control _center, _box;
+    private TextureRect _logo;
+    private readonly Theme _formTheme = new();
+
+    // The fields over the loading screen's picture and logo, in tg's pixel fonts (Grand9K text, a Pixellari button), sized by the window's height.
+    private void StyleForm()
+    {
+        _center = GetNode<Control>("Center");
+        _box = GetNode<Control>("Center/Box");
+        GetNode<Control>("Center/Box/Title").Visible = false; // the logo names the game
+        int at = GetNode<Control>("Background").GetIndex() + 1;
+        TextureRect picture = Hud.LoadingCover.Picture(Hud.LoadingCover.GamePicture);
+        AddChild(picture);
+        MoveChild(picture, at);
+        AddChild(_logo = Hud.LoadingCover.Logo());
+        MoveChild(_logo, at + 1);
+        _center.AnchorTop = 0.45f; // the form in the lower part, under the logo
+        _formTheme.DefaultFont = Hud.LoadingCover.PixelFont;
+        _formTheme.SetFont("font", "Button", Hud.LoadingCover.HeadingFont);
+        // dark, nearly opaque fields and button, so they read over the picture
+        StyleBoxFlat Box(float shade, float alpha, Color? border = null)
+        {
+            var box = new StyleBoxFlat { BgColor = new Color(shade, shade * 1.08f, shade * 1.25f, alpha), ContentMarginLeft = 8, ContentMarginRight = 8 };
+            if (border is Color b)
+            {
+                box.BorderColor = b;
+                box.SetBorderWidthAll(2);
+            }
+            return box;
+        }
+        _formTheme.SetStylebox("normal", "LineEdit", Box(0.06f, 0.88f));
+        _formTheme.SetStylebox("read_only", "LineEdit", Box(0.06f, 0.7f));
+        _formTheme.SetStylebox("focus", "LineEdit", Box(0.06f, 0f, new Color(0.45f, 0.68f, 1f)));
+        _formTheme.SetStylebox("normal", "Button", Box(0.09f, 0.9f));
+        _formTheme.SetStylebox("hover", "Button", Box(0.14f, 0.92f));
+        _formTheme.SetStylebox("pressed", "Button", Box(0.05f, 0.95f));
+        _formTheme.SetStylebox("disabled", "Button", Box(0.09f, 0.6f));
+        _formTheme.SetStylebox("focus", "Button", Box(0f, 0f, new Color(0.45f, 0.68f, 1f)));
+        _center.Theme = _formTheme;
+        foreach (Control label in new[] { "HostLabel", "PortLabel", "NameLabel" }.Select(n => GetNode<Control>("Center/Box/Form/" + n)))
+            label.AddThemeColorOverride("font_color", new Color(0.92f, 0.95f, 1f));
+        Resized += LayoutForm;
+        LayoutForm();
+    }
+
+    private void LayoutForm()
+    {
+        Vector2 screen = GetViewportRect().Size;
+        if (screen.Y <= 0)
+            return;
+        float unit = screen.Y / 100f;
+        Hud.LoadingCover.PlaceLogo(_logo, screen);
+        _formTheme.DefaultFontSize = Math.Max(12, (int)(unit * 2.4f));
+        _formTheme.SetFontSize("font_size", "Button", Math.Max(14, (int)(unit * 3.2f)));
+        _box.CustomMinimumSize = new Vector2(Math.Max(440f, unit * 52f), 0);
+        _box.AddThemeConstantOverride("separation", Math.Max(12, (int)(unit * 1.4f)));
+        _button.CustomMinimumSize = new Vector2(0, Math.Max(40f, unit * 6f));
+        foreach (LineEdit field in new[] { _host, _port, _name })
+            field.CustomMinimumSize = new Vector2(0, Math.Max(31f, unit * 4.4f));
+        _formStatus.CustomMinimumSize = new Vector2(0, Math.Max(48f, unit * 6f));
+    }
 
     /// <summary>
     /// The loading screen (the owner, 2026-11-18; <see cref="Hud.LoadingCover"/>) in place of the fields. The game shows it from Connect until the

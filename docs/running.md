@@ -32,6 +32,7 @@ Other ways to run it:
 | `dotnet run -c Release --project src/Server -- --realtime --map metastation --client-console` | players may also type the server console's commands (spawn of any type, teleport, list, kick, status, quit) in their dev console |
 | `dotnet run -c Release --project src/Server -- --realtime --map metastation --bind 0.0.0.0` | LAN play. Players' dev commands are then **off** unless `--dev-commands` is given (the server console always has them) |
 | `godot-mono --path godot -- --connect=127.0.0.1:7777 --sim-latency 100 --sim-loss 2` | a bad network, for the prediction |
+| `godot-mono --path godot --resolution 1280x720 -- --windowed --connect=127.0.0.1:7777` | the client in a window of that size: the game starts fullscreen otherwise (the fullscreen key switches it at any time) |
 | `dotnet tools/Anomaly.Tools.Bots/bin/Release/net10.0/Anomaly.Tools.Bots.dll --bots 10 --minutes 5 --behaviour mixed` | bots that join and walk around |
 
 Every server option (port, seed, record and replay, metrics) is in `config/server.txt`.

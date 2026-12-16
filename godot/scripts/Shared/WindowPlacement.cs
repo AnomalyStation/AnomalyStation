@@ -18,6 +18,17 @@ public static class WindowPlacement
     public static bool PositionGiven(IEnumerable<string> commandLine)
         => commandLine.TakeWhile(a => a != "--").Any(a => a == "--position" || a.StartsWith("--position=", StringComparison.Ordinal));
 
+    /// <summary>The window size the engine's <c>--resolution WxH</c> asks for (before the <c>--</c>), or null when it is not given or not a size.</summary>
+    public static (int Width, int Height)? ResolutionGiven(IEnumerable<string> commandLine)
+    {
+        string[] engine = commandLine.TakeWhile(a => a != "--").ToArray();
+        int at = Array.FindIndex(engine, a => a == "--resolution" || a.StartsWith("--resolution=", StringComparison.Ordinal));
+        string value = at < 0 ? null : engine[at].Length > "--resolution".Length ? engine[at]["--resolution=".Length..] : at + 1 < engine.Length ? engine[at + 1] : null;
+        string[] parts = value?.Split('x') ?? Array.Empty<string>();
+        return parts.Length == 2 && int.TryParse(parts[0], out int width) && int.TryParse(parts[1], out int height) && width > 0 && height > 0
+            ? (width, height) : null;
+    }
+
     public static WindowFrame Place(int roomX, int roomY, int roomWidth, int roomHeight, int width, int height, int titleBar)
     {
         // the height is strict: ProjectWindow counts no title bar, so a window exactly as tall as the room would start above the usable area

@@ -41,6 +41,14 @@ client's top-right corner, in its window title and in the first line of the serv
 - Personalities: pick up to your limit on the Character Setup's Personality page; they change how your character's mood reacts in the round.
 - Away missions: the gateway reaches the eight away missions (the museum, the beach, the academy and more), loaded by an admin or at round start.
 
+### Changed
+
+- The game starts fullscreen; the fullscreen key still switches it to a window.
+- The game opens straight into fullscreen on its title picture, without Godot's blank gray window and black screen.
+- The fullscreen key works on the connect screen too, and leaving fullscreen gives a normal-sized window in the middle of the screen.
+- The connect, loading and between-rounds screens show the game's logo over its picture, with tg's pixel fonts and a thicker loading bar.
+- The loading, lobby, connect and between-rounds screens show a new, darker picture of a station corridor.
+
 ### Fixed
 
 - Personality cards keep their text inside the card frame instead of running over the border.

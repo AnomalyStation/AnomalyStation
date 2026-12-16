@@ -32,6 +32,7 @@ public readonly record struct DevCommandRequest(double AfterSeconds, string Text
 /// <item><term><c>--fake-server</c></term><description>play against the scripted world in the client (development; no server needed)</description></item>
 /// <item><term><c>--camera=first|free|orbit</c>, <c>--yaw=DEG</c>, <c>--pitch=DEG</c></term><description>the starting camera mode and view (for screenshots)</description></item>
 /// <item><term><c>--keys=SCRIPT</c></term><description>scripted key presses and view turns (see <see cref="InputScript"/>), for input tests without a keyboard</description></item>
+/// <item><term><c>--windowed</c></term><description>start the game in a window (the engine's <c>--resolution</c> sizes it) instead of fullscreen; for test runs and screenshots</description></item>
 /// <item><term><c>--names</c></term><description>start with the names overlay (F4) on</description></item>
 /// <item><term><c>--fake-bots=N</c></term><description>the number of wandering bots of the fake world (default 8, at most 1000; the room grows with them)</description></item>
 /// <item><term><c>--sim-latency=MS</c>, <c>--sim-loss=PERCENT</c></term><description>M2: a network that is not instant: every message is held back MS milliseconds in total (half each way, so the ping grows by MS), and PERCENT of the Input messages sent are lost (the reliable channels lose nothing); for feeling prediction on localhost</description></item>
@@ -91,6 +92,9 @@ public sealed class ClientArgs
     public double? PitchDegrees { get; private set; }
 
     public bool Names { get; private set; }
+
+    /// <summary>True when <c>--windowed</c> was given: the game starts in a window, not fullscreen.</summary>
+    public bool Windowed { get; private set; }
 
     /// <summary>The <c>--keys</c> script; empty when absent.</summary>
     public List<ScriptedInput> Keys { get; } = new();
@@ -382,6 +386,9 @@ public sealed class ClientArgs
                 break;
             case "--names":
                 Names = true;
+                break;
+            case "--windowed":
+                Windowed = true;
                 break;
             case "--keys":
                 if (InputScript.TryParse(value, out List<ScriptedInput> steps, out string scriptError))

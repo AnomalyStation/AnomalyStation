@@ -101,4 +101,14 @@ public class WindowPlacementTests
         Assert.False(WindowPlacement.PositionGiven(new[] { "exe", "--resolution", "1280x720", "--positional", "--connect=x" }));
         Assert.False(WindowPlacement.PositionGiven(Array.Empty<string>()));
     }
+
+    [Fact]
+    public void ResolutionGiven_reads_the_engine_size_only()
+    {
+        Assert.Equal((1280, 720), WindowPlacement.ResolutionGiven(new[] { "exe", "--path", "godot", "--resolution", "1280x720", "--", "--windowed" }));
+        Assert.Equal((960, 540), WindowPlacement.ResolutionGiven(new[] { "exe", "--resolution=960x540" }));
+        Assert.Null(WindowPlacement.ResolutionGiven(new[] { "exe", "--", "--resolution", "1280x720" }));
+        Assert.Null(WindowPlacement.ResolutionGiven(new[] { "exe", "--resolution", "big" }));
+        Assert.Null(WindowPlacement.ResolutionGiven(new[] { "exe", "--resolution" }));
+    }
 }

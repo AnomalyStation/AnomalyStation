@@ -1,4 +1,6 @@
 using Godot;
+using Anomaly.Client.Hud.Maptext;
+using Anomaly.Client.Shared.Maptext;
 
 namespace Anomaly.Client.Hud;
 
@@ -13,10 +15,14 @@ public partial class LoadingCover : Control
     public const string EditorPicture = "res://assets/ui/editor_loading.webp";
     public const string GamePicture = "res://assets/ui/lobby_title.webp";
 
+    /// <summary>The game's logo (docs/logo/logo-dark-theme.webp), drawn in place of the name over the game's picture.</summary>
+    public const string GameLogo = "res://assets/ui/logo.webp";
+
     /// <summary>The bar's share the connection (or the map editor's world starting) fills; the game scene's loading fills the rest.</summary>
     public const double ConnectShare = 0.25;
 
     private readonly Label _title;
+    private readonly TextureRect _logo;
     private readonly Panel _edge;
     private readonly VBoxContainer _bottom;
     private readonly ProgressBar _bar;
@@ -33,6 +39,11 @@ public partial class LoadingCover : Control
         _title = new Label { Text = title, MouseFilter = MouseFilterEnum.Ignore };
         _title.AddThemeColorOverride("font_color", new Color(0.92f, 0.95f, 1f));
         AddChild(_title);
+        if (picture == GamePicture) // the game's cover shows its logo; the map editor's keeps its name
+        {
+            _title.Visible = false;
+            AddChild(_logo = Logo());
+        }
         var edge = new StyleBoxFlat { DrawCenter = false, BorderColor = new Color(1f, 1f, 1f, 0.16f) };
         edge.SetBorderWidthAll(2);
         _edge = new Panel { MouseFilter = MouseFilterEnum.Ignore };
@@ -41,6 +52,7 @@ public partial class LoadingCover : Control
         AddChild(_edge);
         StatusLabel = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill };
         StatusLabel.AddThemeColorOverride("font_color", new Color(0.8f, 0.85f, 0.95f));
+        StatusLabel.AddThemeFontOverride("font", PixelFont);
         _bar = new ProgressBar { MinValue = 0, MaxValue = 1, Step = 0, ShowPercentage = false, MouseFilter = MouseFilterEnum.Ignore };
         _bar.AddThemeStyleboxOverride("background", new StyleBoxFlat { BgColor = new Color(1f, 1f, 1f, 0.08f) });
         _bar.AddThemeStyleboxOverride("fill", new StyleBoxFlat { BgColor = new Color(0.45f, 0.68f, 1f) });
@@ -79,6 +91,30 @@ public partial class LoadingCover : Control
 
     public override void _Ready() => Layout();
 
+    /// <summary>tg's Grand9K Pixel, the loading screens' text.</summary>
+    public static Font PixelFont => MaptextRenderer.Shared.Fonts.Get(MaptextFont.Grand9K, false, false);
+
+    /// <summary>tg's Pixellari, the loading screens' buttons.</summary>
+    public static Font HeadingFont => MaptextRenderer.Shared.Fonts.Get(MaptextFont.Pixellari, false, false);
+
+    /// <summary>The game's logo, placed by <see cref="PlaceLogo"/>.</summary>
+    public static TextureRect Logo() => new()
+    {
+        Texture = GD.Load<Texture2D>(GameLogo),
+        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+        StretchMode = TextureRect.StretchModeEnum.KeepAspect,
+        TextureFilter = TextureFilterEnum.LinearWithMipmaps, // drawn several times smaller than its file
+        MouseFilter = MouseFilterEnum.Ignore,
+    };
+
+    /// <summary>The logo centred across a screen <paramref name="screen"/> pixels large, its middle a fifth of the height from the top.</summary>
+    public static void PlaceLogo(TextureRect logo, Vector2 screen, bool small = false)
+    {
+        float height = screen.Y / 100f * (small ? 45f : 30f), width = height * logo.Texture.GetWidth() / logo.Texture.GetHeight();
+        logo.Size = new Vector2(width, height);
+        logo.Position = new Vector2((screen.X - width) / 2f, screen.Y * 0.2f - height / 2f);
+    }
+
     /// <summary>A loading picture over the whole window, cut to fill it.</summary>
     public static TextureRect Picture(string path)
     {
@@ -105,8 +141,10 @@ public partial class LoadingCover : Control
         _title.AddThemeFontSizeOverride("font_size", Math.Max(16, (int)(unit * (small ? 11f : 8f))));
         _title.Size = Vector2.Zero; // shrink to the new sizes before the anchors place it
         _title.SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft, LayoutPresetMode.Minsize, margin);
+        if (_logo != null)
+            PlaceLogo(_logo, GetViewportRect().Size, small);
         StatusLabel.AddThemeFontSizeOverride("font_size", Math.Max(10, (int)(unit * (small ? 4.2f : 2f))));
-        _bar.CustomMinimumSize = new Vector2(0, Math.Max(4f, unit * (small ? 1.6f : 1.2f)));
+        _bar.CustomMinimumSize = new Vector2(0, Math.Max(6f, unit * (small ? 2.6f : 2f)));
         _bottom.AddThemeConstantOverride("separation", Math.Max(2, (int)(unit * (small ? 2f : 1f))));
         _bottom.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomWide, LayoutPresetMode.Minsize, margin);
     }
