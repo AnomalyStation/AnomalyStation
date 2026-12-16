@@ -84,11 +84,9 @@ public static partial class GlobalProcs
         return text;
     }
 
-    private static readonly Type[] save_blacklist_roots = { typeof(obj_effect), typeof(obj_projectile) };
-
     /// <summary>tg's default blacklist: effects and projectiles, except the decals, turf decals and landmarks.</summary>
     private static bool default_save_blacklist(Type type)
-        => save_blacklist_roots.Any(root => root.IsAssignableFrom(type))
+        => (typeof(obj_effect).IsAssignableFrom(type) || typeof(obj_projectile).IsAssignableFrom(type))
             && !typeof(obj_effect_decal).IsAssignableFrom(type) && !typeof(obj_effect_turf_decal).IsAssignableFrom(type) && !typeof(obj_effect_landmark).IsAssignableFrom(type);
 
     // tg: code/modules/admin/verbs/map_export.dm:166
@@ -569,11 +567,12 @@ public partial class datum_controller_global_vars
 // tg: code/modules/buildmode/submodes/map_export.dm:2
 public partial class datum_buildmode_mode_map_export : datum_buildmode_mode
 {
-    private static readonly (string Name, int Flag)[] export_options =
+    private static System.Collections.Immutable.ImmutableArray<(string Name, int Flag)> export_options { get; } =
+        System.Collections.Immutable.ImmutableArray.Create(new[]
     {
         ("Object Saving", SAVE_OBJECTS), ("Mob Saving", SAVE_MOBS), ("Turf Saving", SAVE_TURFS), ("Area Saving", SAVE_AREAS),
         ("Space Turf Saving", SAVE_SPACE), ("Object Property Saving", SAVE_OBJECT_PROPERTIES), ("Atmos Saving", SAVE_ATMOS),
-    };
+    });
 
     // tg: code/modules/buildmode/submodes/map_export.dm:10
     public override async DmTask change_settings(client builder = null)
