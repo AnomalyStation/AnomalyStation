@@ -687,9 +687,9 @@ public partial class obj_item_radio_headset_abductor : obj_item_radio_headset
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:213
-[DmPath("/obj/item/radio/headset/psyker"), DmGeneratedOnly, DmInert]
-public partial class obj_item_radio_headset_psyker : obj_item_radio_headset
+// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:213 (the var block of a hand-written class)
+[DmPath("/obj/item/radio/headset/psyker")]
+public partial class obj_item_radio_headset_psyker
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:213
     public obj_item_radio_headset_psyker()
@@ -702,9 +702,9 @@ public partial class obj_item_radio_headset_psyker : obj_item_radio_headset
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:236
-[DmPath("/obj/item/radio/headset/psyker_seer"), DmGeneratedOnly, DmInert]
-public partial class obj_item_radio_headset_psyker_seer : obj_item_radio_headset
+// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:236 (the var block of a hand-written class)
+[DmPath("/obj/item/radio/headset/psyker_seer")]
+public partial class obj_item_radio_headset_psyker_seer
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:236
     public obj_item_radio_headset_psyker_seer()

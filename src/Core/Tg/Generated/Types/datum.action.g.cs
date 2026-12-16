@@ -1151,9 +1151,9 @@ public partial class datum_action_changeling_expel_worm
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:34
-[DmPath("/datum/action/cancel_crucible_soul"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cancel_crucible_soul : datum_action
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:34 (the var block of a hand-written class)
+[DmPath("/datum/action/cancel_crucible_soul")]
+public partial class datum_action_cancel_crucible_soul
 {
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:34
     public datum_action_cancel_crucible_soul()

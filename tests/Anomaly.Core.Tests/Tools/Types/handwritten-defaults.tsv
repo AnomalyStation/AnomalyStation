@@ -880,6 +880,12 @@
 /datum/status_effect/temporary_blindness	tick_interval	override	code/datums/status_effects/debuffs/vision/blindness.dm:94	{"K":"num","N":20}
 /datum/status_effect/temporary_blindness	alert_type	override	code/datums/status_effects/debuffs/vision/blindness.dm:95	{"K":"null","N":0}
 /datum/status_effect/temporary_blindness	remove_on_fullheal	override	code/datums/status_effects/debuffs/vision/blindness.dm:96	{"K":"num","N":1}
+/datum/status_effect/crucible_soul	location	decl	code/modules/antagonists/heretic/status_effects/buffs.dm:11	{"K":"null","N":0}
+/datum/status_effect/crucible_soul	id	override	code/modules/antagonists/heretic/status_effects/buffs.dm:5	{"K":"str","N":0,"S":"Blessing of Crucible Soul"}
+/datum/status_effect/crucible_soul	status_type	override	code/modules/antagonists/heretic/status_effects/buffs.dm:6	{"K":"num","N":3}
+/datum/status_effect/crucible_soul	duration	override	code/modules/antagonists/heretic/status_effects/buffs.dm:7	{"K":"num","N":400}
+/datum/status_effect/crucible_soul	alert_type	override	code/modules/antagonists/heretic/status_effects/buffs.dm:8	{"K":"type","N":0,"S":"/atom/movable/screen/alert/status_effect/crucible_soul"}
+/datum/status_effect/crucible_soul	show_duration	override	code/modules/antagonists/heretic/status_effects/buffs.dm:9	{"K":"num","N":1}
 /datum/status_effect/slimerecall	bluespace	decl	code/modules/research/xenobiology/crossbreeding/_status_effects.dm:63	{"K":"null","N":0}
 /datum/status_effect/slimerecall	id	override	code/modules/research/xenobiology/crossbreeding/_status_effects.dm:57	{"K":"str","N":0,"S":"slime_recall"}
 /datum/status_effect/slimerecall	duration	override	code/modules/research/xenobiology/crossbreeding/_status_effects.dm:58	{"K":"num","N":-1}
@@ -4199,6 +4205,13 @@
 /obj/item/robot_suit	icon	override	code/game/objects/items/robot/robot_parts.dm:6	{"K":"res","N":0,"S":"icons/mob/augmentation/augments.dmi"}
 /obj/item/robot_suit	icon_state	override	code/game/objects/items/robot/robot_parts.dm:7	{"K":"str","N":0,"S":"robo_suit"}
 /obj/item/robot_suit	custom_materials	init	code/game/objects/items/robot/robot_parts.dm:8	{"K":"list","N":0,"L":[{"Key":{"K":"type","N":0,"S":"/datum/material/iron"},"Value":{"K":"num","N":750}}]}
+/obj/item/bountytrap	stored_trap	decl	code/game/objects/structures/traps.dm:145	{"K":"null","N":0}
+/obj/item/bountytrap	radio	decl	code/game/objects/structures/traps.dm:146	{"K":"null","N":0}
+/obj/item/bountytrap	spark_system	decl	code/game/objects/structures/traps.dm:147	{"K":"null","N":0}
+/obj/item/bountytrap	name	override	code/game/objects/structures/traps.dm:141	{"K":"str","N":0,"S":"bounty trap"}
+/obj/item/bountytrap	desc	override	code/game/objects/structures/traps.dm:142	{"K":"str","N":0,"S":"A trap that only goes off when a fugitive steps on it, announcing the location and stunning the target. It\u0027s currently inactive."}
+/obj/item/bountytrap	icon	override	code/game/objects/structures/traps.dm:143	{"K":"res","N":0,"S":"icons/obj/weapons/restraints.dmi"}
+/obj/item/bountytrap	icon_state	override	code/game/objects/structures/traps.dm:144	{"K":"str","N":0,"S":"bounty_trap_off"}
 /obj/item/seeds/replicapod	blood_type	decl	code/modules/hydroponics/grown/replicapod.dm:53	{"K":"null","N":0}
 /obj/item/seeds/replicapod	name	override	code/modules/hydroponics/grown/replicapod.dm:34	{"K":"str","N":0,"S":"replica pod seed pack"}
 /obj/item/seeds/replicapod	desc	override	code/modules/hydroponics/grown/replicapod.dm:35	{"K":"str","N":0,"S":"These seeds grow into replica pods. They say these are used to harvest humans."}

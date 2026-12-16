@@ -1104,9 +1104,9 @@ public partial class obj_item_storage_belt_holster_nukie_cowboy : obj_item_stora
 [DmPath("/obj/item/storage/belt/holster/nukie/cowboy/full")]
 public partial class obj_item_storage_belt_holster_nukie_cowboy_full { }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:249
-[DmPath("/obj/item/storage/belt/holster/psyker"), DmGeneratedOnly, DmInert]
-public partial class obj_item_storage_belt_holster_psyker : obj_item_storage_belt_holster { }
+// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:249 (the var block of a hand-written class)
+[DmPath("/obj/item/storage/belt/holster/psyker")]
+public partial class obj_item_storage_belt_holster_psyker { }
 
 // tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:4
 [DmPath("/obj/item/storage/belt/unfathomable_curio"), DmGeneratedOnly, DmInert]

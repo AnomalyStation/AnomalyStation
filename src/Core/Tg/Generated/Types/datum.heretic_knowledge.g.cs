@@ -637,9 +637,9 @@ public partial class datum_heretic_knowledge_spell_space_phase : datum_heretic_k
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:291
-[DmPath("/datum/heretic_knowledge/spell/cloak_of_shadows"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_spell_cloak_of_shadows : datum_heretic_knowledge_spell
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:291 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/spell/cloak_of_shadows")]
+public partial class datum_heretic_knowledge_spell_cloak_of_shadows
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:291
     public datum_heretic_knowledge_spell_cloak_of_shadows()
@@ -2262,9 +2262,9 @@ public partial class datum_heretic_knowledge_eldritch_coin : datum_heretic_knowl
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:118
-[DmPath("/datum/heretic_knowledge/codex_cicatrix"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_codex_cicatrix : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:118 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/codex_cicatrix")]
+public partial class datum_heretic_knowledge_codex_cicatrix
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:118
     public datum_heretic_knowledge_codex_cicatrix()
@@ -2289,9 +2289,9 @@ public partial class datum_heretic_knowledge_codex_cicatrix : datum_heretic_know
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:200
-[DmPath("/datum/heretic_knowledge/bookworm"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_bookworm : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:200 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/bookworm")]
+public partial class datum_heretic_knowledge_bookworm
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:200
     public datum_heretic_knowledge_bookworm()
@@ -2340,9 +2340,9 @@ public partial class datum_heretic_knowledge_amber_focus : datum_heretic_knowled
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:265
-[DmPath("/datum/heretic_knowledge/miraculous_mirror"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_miraculous_mirror : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:265 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/miraculous_mirror")]
+public partial class datum_heretic_knowledge_miraculous_mirror
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:265
     public datum_heretic_knowledge_miraculous_mirror()
@@ -2368,9 +2368,9 @@ public partial class datum_heretic_knowledge_miraculous_mirror : datum_heretic_k
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:311
-[DmPath("/datum/heretic_knowledge/lodestone"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_lodestone : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:311 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/lodestone")]
+public partial class datum_heretic_knowledge_lodestone
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:311
     public datum_heretic_knowledge_lodestone()

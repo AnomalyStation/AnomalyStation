@@ -1597,9 +1597,9 @@ public partial class obj_item_clothing_suit_armor_reactive_teleport
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:103
-[DmPath("/obj/item/clothing/suit/armor/reactive/psykerboost"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_armor_reactive_psykerboost : obj_item_clothing_suit_armor_reactive
+// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:103 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/armor/reactive/psykerboost")]
+public partial class obj_item_clothing_suit_armor_reactive_psykerboost
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:103
     public obj_item_clothing_suit_armor_reactive_psykerboost()

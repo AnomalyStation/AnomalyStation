@@ -971,9 +971,9 @@ public partial class datum_action_item_action_haunted_blade : datum_action_item_
     }
 }
 
-// tg: code/modules/antagonists/fugitive/fugitive_equipment.dm:15
-[DmPath("/datum/action/item_action/camouflage"), DmGeneratedOnly, DmInert]
-public partial class datum_action_item_action_camouflage : datum_action_item_action
+// tg: code/modules/antagonists/fugitive/fugitive_equipment.dm:15 (the var block of a hand-written class)
+[DmPath("/datum/action/item_action/camouflage")]
+public partial class datum_action_item_action_camouflage
 {
     public float camouflage_alpha = 35; // tg: code/modules/antagonists/fugitive/fugitive_equipment.dm:20
     public float cloaking = 0; // tg: code/modules/antagonists/fugitive/fugitive_equipment.dm:22

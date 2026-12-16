@@ -3136,9 +3136,9 @@ public partial class obj_structure_destructible_cult_pylon
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:3
-[DmPath("/obj/structure/destructible/eldritch_crucible"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_destructible_eldritch_crucible : obj_structure_destructible
+// tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/structure/destructible/eldritch_crucible")]
+public partial class obj_structure_destructible_eldritch_crucible
 {
     public float current_mass = 3; // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:14
     public float max_mass = 3; // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:16
@@ -11573,9 +11573,9 @@ public partial class obj_structure_trap_stun
     }
 }
 
-// tg: code/game/objects/structures/traps.dm:100
-[DmPath("/obj/structure/trap/stun/hunter"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_stun_hunter : obj_structure_trap_stun
+// tg: code/game/objects/structures/traps.dm:100 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/stun/hunter")]
+public partial class obj_structure_trap_stun_hunter
 {
     public obj_item_bountytrap stored_item; // tg: code/game/objects/structures/traps.dm:107
     public float caught = 0; // tg: code/game/objects/structures/traps.dm:108

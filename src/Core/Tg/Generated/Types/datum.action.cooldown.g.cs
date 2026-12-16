@@ -7339,9 +7339,9 @@ public partial class datum_action_cooldown_spell_basic_projectile_juggernaut
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:2
-[DmPath("/datum/action/cooldown/spell/shadow_cloak"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_shadow_cloak : datum_action_cooldown_spell
+// tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/shadow_cloak")]
+public partial class datum_action_cooldown_spell_shadow_cloak
 {
     public float uncloak_time = 1800; // tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:19
     public object uncloak_timer; // tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:21

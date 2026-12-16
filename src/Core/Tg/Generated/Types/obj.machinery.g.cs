@@ -9757,9 +9757,9 @@ public partial class obj_machinery_nuclearbomb_selfdestruct
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:4
-[DmPath("/obj/machinery/fugitive_capture"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_fugitive_capture : obj_machinery
+// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/machinery/fugitive_capture")]
+public partial class obj_machinery_fugitive_capture
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:4
     public obj_machinery_fugitive_capture()
@@ -9774,9 +9774,9 @@ public partial class obj_machinery_fugitive_capture : obj_machinery
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:79
-[DmPath("/obj/machinery/fugitive_capture/psyker"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_fugitive_capture_psyker : obj_machinery_fugitive_capture
+// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:79 (the var block of a hand-written class)
+[DmPath("/obj/machinery/fugitive_capture/psyker")]
+public partial class obj_machinery_fugitive_capture_psyker
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:79
     public obj_machinery_fugitive_capture_psyker()
@@ -9786,9 +9786,9 @@ public partial class obj_machinery_fugitive_capture_psyker : obj_machinery_fugit
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:176
-[DmPath("/obj/machinery/fugitive_locator"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_fugitive_locator : obj_machinery
+// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:176 (the var block of a hand-written class)
+[DmPath("/obj/machinery/fugitive_locator")]
+public partial class obj_machinery_fugitive_locator
 {
     public float locate_cooldown = 0; // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:183
 

@@ -590,9 +590,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_zombie
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:3
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_fugitive : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive")]
+public partial class obj_effect_mob_spawn_ghost_role_human_fugitive
 {
     public string back_story = "error"; // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:8
 
@@ -609,7 +609,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive : obj_effect
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:21
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/spacepol"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/spacepol"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_spacepol : obj_effect_mob_spawn_ghost_role_human_fugitive
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:21
@@ -628,7 +628,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_spacepol : o
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:32
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/russian"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/russian"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_russian : obj_effect_mob_spawn_ghost_role_human_fugitive
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:32
@@ -654,7 +654,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_russian : ob
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:45
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/russian/leader"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/russian/leader"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_russian_leader : obj_effect_mob_spawn_ghost_role_human_fugitive_russian
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:45
@@ -666,9 +666,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_russian_lead
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:50
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty : obj_effect_mob_spawn_ghost_role_human_fugitive
+// tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:50 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty")]
+public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:50
     public obj_effect_mob_spawn_ghost_role_human_fugitive_bounty()
@@ -685,7 +685,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty : obj
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:65
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/armor"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/armor"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_armor : obj_effect_mob_spawn_ghost_role_human_fugitive_bounty
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:65
@@ -696,7 +696,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_armor
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:68
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/hook"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/hook"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_hook : obj_effect_mob_spawn_ghost_role_human_fugitive_bounty
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:68
@@ -707,7 +707,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_hook 
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:71
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/synth"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/synth"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_synth : obj_effect_mob_spawn_ghost_role_human_fugitive_bounty
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:71
@@ -718,7 +718,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_synth
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:74
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker : obj_effect_mob_spawn_ghost_role_human_fugitive
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:74
@@ -736,7 +736,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker : obj
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:85
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/captain"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_captain : obj_effect_mob_spawn_ghost_role_human_fugitive_psyker
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:85
@@ -749,7 +749,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_capta
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:90
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/seer"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/seer"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_seer : obj_effect_mob_spawn_ghost_role_human_fugitive_psyker
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:90
@@ -768,7 +768,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_seer 
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:102
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_mi13 : obj_effect_mob_spawn_ghost_role_human_fugitive
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:102
@@ -787,7 +787,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_mi13 : obj_e
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:114
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13/chef"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13/chef"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_mi13_chef : obj_effect_mob_spawn_ghost_role_human_fugitive_mi13
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:114

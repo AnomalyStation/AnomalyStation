@@ -1304,9 +1304,9 @@ public partial class obj_effect_temp_visual_dir_setting_entropic : obj_effect_te
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:216
-[DmPath("/obj/effect/temp_visual/dir_setting/cloak_walk"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_dir_setting_cloak_walk : obj_effect_temp_visual_dir_setting
+// tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:216 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/dir_setting/cloak_walk")]
+public partial class obj_effect_temp_visual_dir_setting_cloak_walk
 {
     // tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:216
     public obj_effect_temp_visual_dir_setting_cloak_walk()

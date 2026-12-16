@@ -2685,9 +2685,9 @@ public partial class obj_item_implant_nuclear_operative_clown
     }
 }
 
-// tg: code/modules/antagonists/fugitive/fugitive_equipment.dm:2
-[DmPath("/obj/item/implant/camouflage"), DmGeneratedOnly, DmInert]
-public partial class obj_item_implant_camouflage : obj_item_implant
+// tg: code/modules/antagonists/fugitive/fugitive_equipment.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/implant/camouflage")]
+public partial class obj_item_implant_camouflage
 {
     // tg: code/modules/antagonists/fugitive/fugitive_equipment.dm:2
     public obj_item_implant_camouflage()
@@ -28995,23 +28995,9 @@ public partial class obj_item_training_toolbox
     }
 }
 
-// tg: code/game/objects/structures/traps.dm:141
-[DmPath("/obj/item/bountytrap"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bountytrap : obj_item
-{
-    public obj_structure_trap_stun_hunter stored_trap; // tg: code/game/objects/structures/traps.dm:145
-    public Type radio; // tg: code/game/objects/structures/traps.dm:146
-    public datum_effect_system_basic_spark_spread spark_system; // tg: code/game/objects/structures/traps.dm:147
-
-    // tg: code/game/objects/structures/traps.dm:141
-    public obj_item_bountytrap()
-    {
-        name = "bounty trap";
-        desc = "A trap that only goes off when a fugitive steps on it, announcing the location and stunning the target. It's currently inactive.";
-        icon = Dm.resource("icons/obj/weapons/restraints.dmi");
-        icon_state = "bounty_trap_off";
-    }
-}
+// tg: code/game/objects/structures/traps.dm:141 (the vars the hand-written class does not declare)
+[DmPath("/obj/item/bountytrap")]
+public partial class obj_item_bountytrap { }
 
 // tg: code/game/objects/structures/tripwire.dm:315 (the var block of a hand-written class)
 [DmPath("/obj/item/tripwire_cable")]
@@ -30967,9 +30953,9 @@ public partial class obj_item_blood_beam : obj_item
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:69
-[DmPath("/obj/item/ether"), DmGeneratedOnly, DmInert]
-public partial class obj_item_ether : obj_item
+// tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:69 (the var block of a hand-written class)
+[DmPath("/obj/item/ether")]
+public partial class obj_item_ether
 {
     // tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:69
     public obj_item_ether()
@@ -31095,9 +31081,9 @@ public partial class obj_item_space_crawl : obj_item
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:245
-[DmPath("/obj/item/eldritch_potion"), DmGeneratedOnly, DmInert]
-public partial class obj_item_eldritch_potion : obj_item
+// tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:245 (the var block of a hand-written class)
+[DmPath("/obj/item/eldritch_potion")]
+public partial class obj_item_eldritch_potion
 {
     public string crucible_tip = "Doesn't do anything."; // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:252
     public Type status_effect; // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:254
@@ -31115,9 +31101,9 @@ public partial class obj_item_eldritch_potion : obj_item
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:300
-[DmPath("/obj/item/eldritch_potion/crucible_soul"), DmGeneratedOnly, DmInert]
-public partial class obj_item_eldritch_potion_crucible_soul : obj_item_eldritch_potion
+// tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:300 (the var block of a hand-written class)
+[DmPath("/obj/item/eldritch_potion/crucible_soul")]
+public partial class obj_item_eldritch_potion_crucible_soul
 {
     // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:300
     public obj_item_eldritch_potion_crucible_soul()
@@ -31132,7 +31118,7 @@ public partial class obj_item_eldritch_potion_crucible_soul : obj_item_eldritch_
 }
 
 // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:314
-[DmPath("/obj/item/eldritch_potion/duskndawn"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/eldritch_potion/duskndawn"), DmGeneratedOnly]
 public partial class obj_item_eldritch_potion_duskndawn : obj_item_eldritch_potion
 {
     // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:314
@@ -31147,7 +31133,7 @@ public partial class obj_item_eldritch_potion_duskndawn : obj_item_eldritch_poti
 }
 
 // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:321
-[DmPath("/obj/item/eldritch_potion/wounded"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/eldritch_potion/wounded"), DmGeneratedOnly]
 public partial class obj_item_eldritch_potion_wounded : obj_item_eldritch_potion
 {
     // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:321

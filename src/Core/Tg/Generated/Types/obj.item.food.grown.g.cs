@@ -167,9 +167,9 @@ public partial class obj_item_food_grown_flower_poppy : obj_item_food_grown_flow
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/blessed_poppy.dm:2
-[DmPath("/obj/item/food/grown/flower/poppy/blessed"), DmGeneratedOnly, DmInert]
-public partial class obj_item_food_grown_flower_poppy_blessed : obj_item_food_grown_flower_poppy
+// tg: code/modules/antagonists/heretic/items/blessed_poppy.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/food/grown/flower/poppy/blessed")]
+public partial class obj_item_food_grown_flower_poppy_blessed
 {
     public float save_count = 0; // tg: code/modules/antagonists/heretic/items/blessed_poppy.dm:11
 

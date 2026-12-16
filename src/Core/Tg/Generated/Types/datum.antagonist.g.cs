@@ -1218,9 +1218,9 @@ public partial class datum_antagonist_evil_clone
     }
 }
 
-// tg: code/modules/antagonists/fugitive/fugitive.dm:3
-[DmPath("/datum/antagonist/fugitive"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_fugitive : datum_antagonist
+// tg: code/modules/antagonists/fugitive/fugitive.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/fugitive")]
+public partial class datum_antagonist_fugitive
 {
     public datum_team_fugitive fugitive_team; // tg: code/modules/antagonists/fugitive/fugitive.dm:13
     public float is_captured = 0; // tg: code/modules/antagonists/fugitive/fugitive.dm:14
@@ -1242,9 +1242,9 @@ public partial class datum_antagonist_fugitive : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter.dm:3
-[DmPath("/datum/antagonist/fugitive_hunter"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_fugitive_hunter : datum_antagonist
+// tg: code/modules/antagonists/fugitive/hunters/hunter.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/fugitive_hunter")]
+public partial class datum_antagonist_fugitive_hunter
 {
     public datum_team_fugitive_hunters hunter_team; // tg: code/modules/antagonists/fugitive/hunters/hunter.dm:12
     public string backstory = "error"; // tg: code/modules/antagonists/fugitive/hunters/hunter.dm:13

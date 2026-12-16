@@ -3889,9 +3889,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_voidwalker
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:848
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/fugitives"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:848 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/fugitives")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives
 {
     public object fugitive_backstory; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:861
     public object hunter_backstory; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:863
@@ -28232,13 +28232,13 @@ public partial class datum_team_ert
     }
 }
 
-// tg: code/modules/antagonists/fugitive/fugitive.dm:106
-[DmPath("/datum/team/fugitive"), DmGeneratedOnly, DmInert]
-public partial class datum_team_fugitive : datum_team { }
+// tg: code/modules/antagonists/fugitive/fugitive.dm:106 (the var block of a hand-written class)
+[DmPath("/datum/team/fugitive")]
+public partial class datum_team_fugitive { }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter.dm:83
-[DmPath("/datum/team/fugitive_hunters"), DmGeneratedOnly, DmInert]
-public partial class datum_team_fugitive_hunters : datum_team
+// tg: code/modules/antagonists/fugitive/hunters/hunter.dm:83 (the var block of a hand-written class)
+[DmPath("/datum/team/fugitive_hunters")]
+public partial class datum_team_fugitive_hunters
 {
     public string backstory = "error"; // tg: code/modules/antagonists/fugitive/hunters/hunter.dm:83
 }

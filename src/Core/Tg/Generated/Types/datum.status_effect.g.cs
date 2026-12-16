@@ -3828,9 +3828,9 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:85
-[DmPath("/datum/status_effect/eldritch_sleep"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_sleep : datum_status_effect
+// tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:85 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_sleep")]
+public partial class datum_status_effect_eldritch_sleep
 {
     public DmList sleeping_traits; // tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:92
 
@@ -3958,9 +3958,9 @@ public partial class datum_status_effect_realignment : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:117
-[DmPath("/datum/status_effect/shadow_cloak"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_shadow_cloak : datum_status_effect
+// tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:117 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/shadow_cloak")]
+public partial class datum_status_effect_shadow_cloak
 {
     public float damage_sustained = 0; // tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:121
     public float damage_before_reveal = 25; // tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:123
@@ -4000,22 +4000,9 @@ public partial class datum_status_effect_cosmic_beam : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:5
-[DmPath("/datum/status_effect/crucible_soul"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_crucible_soul : datum_status_effect
-{
-    public Type location; // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:11
-
-    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:5
-    public datum_status_effect_crucible_soul()
-    {
-        id = "Blessing of Crucible Soul";
-        status_type = 3;
-        duration = 400;
-        alert_type = typeof(atom_movable_screen_alert_status_effect_crucible_soul);
-        show_duration = 1;
-    }
-}
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:5 (the vars the hand-written class does not declare)
+[DmPath("/datum/status_effect/crucible_soul")]
+public partial class datum_status_effect_crucible_soul { }
 
 // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:48
 [DmPath("/datum/status_effect/crucible_soul_cooldown"), DmGeneratedOnly]
@@ -4033,9 +4020,9 @@ public partial class datum_status_effect_crucible_soul_cooldown : datum_status_e
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:57
-[DmPath("/datum/status_effect/duskndawn"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_duskndawn : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:57 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/duskndawn")]
+public partial class datum_status_effect_duskndawn
 {
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:57
     public datum_status_effect_duskndawn()
@@ -4048,9 +4035,9 @@ public partial class datum_status_effect_duskndawn : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:72
-[DmPath("/datum/status_effect/marshal"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_marshal : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/marshal")]
+public partial class datum_status_effect_marshal
 {
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:72
     public datum_status_effect_marshal()

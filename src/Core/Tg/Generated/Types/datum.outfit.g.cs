@@ -586,9 +586,9 @@ public partial class datum_outfit_cultist : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:2
-[DmPath("/datum/outfit/prisoner"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_prisoner : datum_outfit
+// tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/outfit/prisoner")]
+public partial class datum_outfit_prisoner
 {
     // tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:2
     public datum_outfit_prisoner()
@@ -616,9 +616,9 @@ public partial class datum_outfit_yalp_cultist : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:25
-[DmPath("/datum/outfit/waldo"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_waldo : datum_outfit
+// tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:25 (the var block of a hand-written class)
+[DmPath("/datum/outfit/waldo")]
+public partial class datum_outfit_waldo
 {
     // tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:25
     public datum_outfit_waldo()
@@ -633,9 +633,9 @@ public partial class datum_outfit_waldo : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:61
-[DmPath("/datum/outfit/synthetic"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_synthetic : datum_outfit
+// tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:61 (the var block of a hand-written class)
+[DmPath("/datum/outfit/synthetic")]
+public partial class datum_outfit_synthetic
 {
     // tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:61
     public datum_outfit_synthetic()
@@ -646,9 +646,9 @@ public partial class datum_outfit_synthetic : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:72
-[DmPath("/datum/outfit/invisible_man"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_invisible_man : datum_outfit
+// tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/outfit/invisible_man")]
+public partial class datum_outfit_invisible_man
 {
     // tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:72
     public datum_outfit_invisible_man()
@@ -670,9 +670,9 @@ public partial class datum_outfit_invisible_man : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:2
-[DmPath("/datum/outfit/spacepol"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_spacepol : datum_outfit
+// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/outfit/spacepol")]
+public partial class datum_outfit_spacepol
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:2
     public datum_outfit_spacepol()
@@ -694,9 +694,9 @@ public partial class datum_outfit_spacepol : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:35
-[DmPath("/datum/outfit/russian_hunter"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_russian_hunter : datum_outfit
+// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:35 (the var block of a hand-written class)
+[DmPath("/datum/outfit/russian_hunter")]
+public partial class datum_outfit_russian_hunter
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:35
     public datum_outfit_russian_hunter()
@@ -717,9 +717,9 @@ public partial class datum_outfit_russian_hunter : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:92
-[DmPath("/datum/outfit/russian_hunter/leader"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_russian_hunter_leader : datum_outfit_russian_hunter
+// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:92 (the var block of a hand-written class)
+[DmPath("/datum/outfit/russian_hunter/leader")]
+public partial class datum_outfit_russian_hunter_leader
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:92
     public datum_outfit_russian_hunter_leader()
@@ -730,9 +730,9 @@ public partial class datum_outfit_russian_hunter_leader : datum_outfit_russian_h
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:100
-[DmPath("/datum/outfit/bountyarmor"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_bountyarmor : datum_outfit
+// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:100 (the var block of a hand-written class)
+[DmPath("/datum/outfit/bountyarmor")]
+public partial class datum_outfit_bountyarmor
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:100
     public datum_outfit_bountyarmor()
@@ -763,7 +763,7 @@ public partial class datum_outfit_bountyarmor : datum_outfit
 }
 
 // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:296
-[DmPath("/datum/outfit/bountyarmor/ert"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/bountyarmor/ert"), DmGeneratedOnly]
 public partial class datum_outfit_bountyarmor_ert : datum_outfit_bountyarmor
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:296
@@ -773,9 +773,9 @@ public partial class datum_outfit_bountyarmor_ert : datum_outfit_bountyarmor
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:130
-[DmPath("/datum/outfit/bountyhook"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_bountyhook : datum_outfit
+// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:130 (the var block of a hand-written class)
+[DmPath("/datum/outfit/bountyhook")]
+public partial class datum_outfit_bountyhook
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:130
     public datum_outfit_bountyhook()
@@ -802,7 +802,7 @@ public partial class datum_outfit_bountyhook : datum_outfit
 }
 
 // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:299
-[DmPath("/datum/outfit/bountyhook/ert"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/bountyhook/ert"), DmGeneratedOnly]
 public partial class datum_outfit_bountyhook_ert : datum_outfit_bountyhook
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:299
@@ -850,9 +850,9 @@ public partial class datum_outfit_bountysynth_ert : datum_outfit_bountysynth
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:192
-[DmPath("/datum/outfit/psyker"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_psyker : datum_outfit
+// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:192 (the var block of a hand-written class)
+[DmPath("/datum/outfit/psyker")]
+public partial class datum_outfit_psyker
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:192
     public datum_outfit_psyker()
@@ -873,7 +873,7 @@ public partial class datum_outfit_psyker : datum_outfit
 }
 
 // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:184
-[DmPath("/datum/outfit/psyker/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/psyker/captain"), DmGeneratedOnly]
 public partial class datum_outfit_psyker_captain : datum_outfit_psyker
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:184
@@ -887,9 +887,9 @@ public partial class datum_outfit_psyker_captain : datum_outfit_psyker
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:217
-[DmPath("/datum/outfit/psyker_seer"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_psyker_seer : datum_outfit
+// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:217 (the var block of a hand-written class)
+[DmPath("/datum/outfit/psyker_seer")]
+public partial class datum_outfit_psyker_seer
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:217
     public datum_outfit_psyker_seer()
@@ -908,9 +908,9 @@ public partial class datum_outfit_psyker_seer : datum_outfit
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:239
-[DmPath("/datum/outfit/mi13_hunter"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_mi13_hunter : datum_outfit
+// tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:239 (the var block of a hand-written class)
+[DmPath("/datum/outfit/mi13_hunter")]
+public partial class datum_outfit_mi13_hunter
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:239
     public datum_outfit_mi13_hunter()
@@ -938,7 +938,7 @@ public partial class datum_outfit_mi13_hunter : datum_outfit
 }
 
 // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:283
-[DmPath("/datum/outfit/mi13_hunter/chef"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/mi13_hunter/chef"), DmGeneratedOnly]
 public partial class datum_outfit_mi13_hunter_chef : datum_outfit_mi13_hunter
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:283

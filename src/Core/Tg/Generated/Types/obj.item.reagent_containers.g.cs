@@ -1836,9 +1836,9 @@ public partial class obj_item_reagent_containers_cup_beaker_organ_jar_brain_in_a
     public float note_type = 0; // tg: code/modules/reagents/reagent_containers/cups/organ_jar.dm:108
 }
 
-// tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:13
-[DmPath("/obj/item/reagent_containers/cup/phylactery"), DmGeneratedOnly, DmInert]
-public partial class obj_item_reagent_containers_cup_phylactery : obj_item_reagent_containers_cup
+// tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:13 (the var block of a hand-written class)
+[DmPath("/obj/item/reagent_containers/cup/phylactery")]
+public partial class obj_item_reagent_containers_cup_phylactery
 {
     public float drain_cooldown = 0; // tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:22
 
