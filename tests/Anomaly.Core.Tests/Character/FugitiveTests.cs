@@ -194,7 +194,7 @@ public class FugitiveTests
         Assert.True(r.In(() => fugitive.IsParalyzed() != null && Dm.truthy(fugitive.IsParalyzed())));
         Assert.Same(spot, trap.loc);
         Assert.Same(trap, set.loc);
-        Assert.NotEmpty(r.Sounds.Heard.Where(h => h.File == "sound/machines/ding.ogg"));
+        Assert.Contains(r.Sounds.Heard, h => h.File == "sound/machines/ding.ogg");
         r.AssertNoRuntimes();
     }
 

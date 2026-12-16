@@ -191,7 +191,8 @@ public class HereticSideKnowledgeTests
         // the radial asks for the crucible within reach
         r.In(() => Waiting.NoSleep(bob.forceMove(locate(6, 5, 1))));
         r.Step(2);
-        r.In(() => Waiting.Detach(crucible.attack_hand(bob)));
+        // the player's empty-handed click (the client's path to attack_hand)
+        r.Command(() => ClientSeam.Click(bob.client, crucible, "icon-x=16;icon-y=16;left=1;button=left"));
         r.Step(2);
         // each slice shows its brew's bottle (mawed_crucible.dm:176)
         string[] pictures = r.In(() => Dm.each_cast<datum_radial_menu>(bob.client.dm_radial_menus).Single().dm_elements
