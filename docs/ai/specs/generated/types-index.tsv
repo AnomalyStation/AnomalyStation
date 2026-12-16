@@ -24903,7 +24903,7 @@ proc	/datum/element/window_smashing	Detach	code/datums/elements/window_smash.dm:
 type	/datum/element/decal	/datum/element	code/datums/elements/decals/_decal.dm:2	live	datum_element_decal	1	0
 proc	/datum/element/decal	get_rotated_parameters	code/datums/elements/decals/_decal.dm:43	old_dir,new_dir	yes	full	proc root
 proc	/datum/element/decal	Attach	code/datums/elements/decals/_decal.dm:68	target,_icon,_icon_state,_dir,_plane,_layer,_alpha,_color,_smoothing,_cleanable,_description,_pic	yes	full	proc
-proc	/datum/element/decal	generate_appearance	code/datums/elements/decals/_decal.dm:112	_icon,_icon_state,_dir,_plane,_layer,_color,_alpha,_smoothing,source	yes	partial	proc root
+proc	/datum/element/decal	generate_appearance	code/datums/elements/decals/_decal.dm:112	_icon,_icon_state,_dir,_plane,_layer,_color,_alpha,_smoothing,source	yes	full	proc root
 proc	/datum/element/decal	Detach	code/datums/elements/decals/_decal.dm:128	source	yes	full	proc
 proc	/datum/element/decal	late_update_icon	code/datums/elements/decals/_decal.dm:137	source	yes	full	proc root
 proc	/datum/element/decal	apply_overlay	code/datums/elements/decals/_decal.dm:145	source,overlay_list	yes	full	proc root
@@ -95720,7 +95720,7 @@ proc	/obj/effect/dummy/chameleon	Destroy	code/game/objects/items/devices/chamele
 type	/obj/effect/gravity_fluff_field	/obj/effect	code/datums/proximity_monitor/fields/gravity.dm:68	live	obj_effect_gravity_fluff_field	1	0
 proc	/obj/effect/gravity_fluff_field	Initialize	code/datums/proximity_monitor/fields/gravity.dm:82	mapload,strength	yes	full	proc
 proc	/obj/effect/gravity_fluff_field	Destroy	code/datums/proximity_monitor/fields/gravity.dm:102	force	yes	full	proc
-proc	/obj/effect/gravity_fluff_field	smoothed	code/datums/proximity_monitor/fields/gravity.dm:107	source	yes	deferred	proc root
+proc	/obj/effect/gravity_fluff_field	smoothed	code/datums/proximity_monitor/fields/gravity.dm:107	source	yes	full	proc root
 type	/obj/effect/timestop	/obj/effect	code/datums/proximity_monitor/fields/timestop.dm:3	live	obj_effect_timestop	1	0
 proc	/obj/effect/timestop	Initialize	code/datums/proximity_monitor/fields/timestop.dm:25	mapload,radius,time,immune_atoms,start,silent	yes	full	proc
 proc	/obj/effect/timestop	Destroy	code/datums/proximity_monitor/fields/timestop.dm:39		yes	full	proc
@@ -96401,7 +96401,7 @@ proc	/obj/effect/decal/cleanable/blood	update_name	code/game/objects/effects/dec
 proc	/obj/effect/decal/cleanable/blood	update_desc	code/game/objects/effects/decals/cleanable/blood.dm:104	updates	yes	full	proc
 proc	/obj/effect/decal/cleanable/blood	get_blood_string	code/game/objects/effects/decals/cleanable/blood.dm:111		yes	full	proc root
 proc	/obj/effect/decal/cleanable/blood	update_overlays	code/game/objects/effects/decals/cleanable/blood.dm:119		yes	full	proc
-proc	/obj/effect/decal/cleanable/blood	blood_emissive	code/game/objects/effects/decals/cleanable/blood.dm:124	icon_to_use,icon_state_to_use	no	-	proc root
+proc	/obj/effect/decal/cleanable/blood	blood_emissive	code/game/objects/effects/decals/cleanable/blood.dm:124	icon_to_use,icon_state_to_use	yes	full	proc root
 proc	/obj/effect/decal/cleanable/blood	lazy_init_reagents	code/game/objects/effects/decals/cleanable/blood.dm:127		yes	full	proc
 proc	/obj/effect/decal/cleanable/blood	replace_decal	code/game/objects/effects/decals/cleanable/blood.dm:145	merger	yes	full	proc
 proc	/obj/effect/decal/cleanable/blood	handle_merge_decal	code/game/objects/effects/decals/cleanable/blood.dm:150	merger	yes	full	proc

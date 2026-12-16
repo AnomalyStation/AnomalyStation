@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // /datum/proximity_monitor/advanced/gravity and its warns_on_entrance subtype (M4c slice 8: the gravity generator's graviton field,
 // gravitygenerator.dm:345); the subtle_effect subtype and /obj/effect/gravity_fluff_field (:67-125, the portable gravity unit's field,
-// engineering E16), with its particles (the client draws them, DV687); its emissive glow is not drawn (DV12). The var blocks are generated (D111).
+// engineering E16), with its particles (the client draws them, DV687). The var blocks are generated (D111).
 
 // Proximity monitor applies forced gravity to all turfs in range.
 // tg: code/datums/proximity_monitor/fields/gravity.dm:2
@@ -108,7 +108,7 @@ public partial class datum_proximity_monitor_advanced_gravity_warns_on_entrance 
 
 // Engineering E16 (the portable gravity unit): :67-125, the field's fluff tile and the subtype that lays one on every open turf of the
 // field. The tile smooths with its neighbours into tg's grav_field outline, takes the colour of its strength's particles and shows them
-// (add_shared_particles, /particles/grav_field_*); the tile's emissive copy is not drawn (DEVIATION DV12).
+// (add_shared_particles, /particles/grav_field_*).
 
 // tg: code/datums/proximity_monitor/fields/gravity.dm:67
 public partial class obj_effect_gravity_fluff_field : obj_effect
@@ -152,9 +152,11 @@ public partial class obj_effect_gravity_fluff_field : obj_effect
     // tg: code/datums/proximity_monitor/fields/gravity.dm:107
     public virtual void smoothed(datum source = null)
     {
-        // DEVIATION(DV12): cut_overlay(emissive); emissive = emissive_appearance('icons/obj/smooth_structures/grav_field_emissive.dmi',
-        // "grav_field_emissive-[splittext(icon_state, "-")[2]]", src); add_overlay(emissive): the glow on the emissive plane is not created
-        Dm.Deferred("code/datums/proximity_monitor/fields/gravity.dm:109", "smoothed: the field tile's emissive_appearance (DEVIATION DV12)");
+        cut_overlay(emissive);
+        // because it uses a different name
+        DmList icon_parts = splittext(icon_state, "-");
+        emissive = (mutable_appearance)emissive_appearance(Dm.resource("icons/obj/smooth_structures/grav_field_emissive.dmi"), Dm.text("grav_field_emissive-[]", icon_parts[2]), this);
+        add_overlay(emissive);
     }
 }
 

@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // any of them (the turned sprite); what is harvested regrows after a while; the random styles pick their look at init; the
 // Christmas tree with presents hands each player one gift (the holidays' tree spawner, D332); the festivus pole and the volcanic
 // pore that leaves lava. Leaves: the trees' and the siderite growth's see-through component (DV499: it fades a big sprite for a
-// top-down viewer standing behind it, which the first-person view has no use for) and the volcanic pore's emissive glow (DV12).
+// top-down viewer standing behind it, which the first-person view has no use for).
 // The var blocks are generated (D111).
 
 // tg: code/game/objects/structures/flora.dm:1
@@ -1051,8 +1051,7 @@ public partial class obj_structure_flora_rock_volcano : obj_structure_flora_rock
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // . += emissive_appearance(icon, "[icon_state]_e", src, alpha = 200): the lava's glow on the emissive plane (DEVIATION DV12)
-        Dm.Deferred("code/game/objects/structures/flora.dm:1144", "update_overlays: emissive_appearance of the volcanic pore's lava (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e", icon_state), this, alpha: 200));
         return dot;
     }
 

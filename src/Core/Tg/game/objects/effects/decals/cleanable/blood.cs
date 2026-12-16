@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // colour, its merging, stepping into it), the old blood, the splatter and the splatter over a window, the wheel tracks, the
 // trail holder and its trail pieces, the drip, the footprints and the hit splatter that flies from a wound; M6 slice 5
 // (gibbing): the gibs and the old gibs (:514-665); the blood reagents of a decal, with their DNA, in its lazily made holder.
-// Not here: the rot of dried gibs (diseases), the emissive glow of glowing blood (lighting, D24). The splattered-with-blood mood since gaps MS1. The var blocks are generated (D111).
+// Not here: the rot of dried gibs (diseases), The splattered-with-blood mood since gaps MS1. The var blocks are generated (D111).
 
 // tg: code/game/objects/effects/decals/cleanable/blood.dm:1
 [DmPath("/obj/effect/decal/cleanable/blood")]
@@ -143,12 +143,17 @@ public partial class obj_effect_decal_cleanable_blood : obj_effect_decal_cleanab
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        if (Dm.truthy(icon_state) && Dm.truthy(emissive_alpha) && emissive_alpha < alpha && !Dm.truthy(dried))
+        if (Dm.truthy(icon_state) && Dm.truthy(emissive_alpha) && Dm.num(emissive_alpha) < Dm.num(alpha) && !Dm.truthy(dried))
         {
-            // . += blood_emissive(icon, icon_state): the glow of glowing blood (emissive_appearance, lighting, D24)
-            Dm.Deferred("code/game/objects/effects/decals/cleanable/blood.dm:122", "update_overlays: blood_emissive, the glow of glowing blood (emissives, D24)");
+            Dm.append(ref dot, blood_emissive(icon, icon_state));
         }
         return dot;
+    }
+
+    // tg: code/game/objects/effects/decals/cleanable/blood.dm:124
+    public virtual object blood_emissive(object icon_to_use = null, string icon_state_to_use = null)
+    {
+        return emissive_appearance(icon_to_use, icon_state_to_use, this, alpha: 255 * Dm.num(emissive_alpha) / alpha, effect_type: EMISSIVE_NO_BLOOM);
     }
 
     // tg: code/game/objects/effects/decals/cleanable/blood.dm:127
@@ -687,10 +692,17 @@ public partial class obj_effect_decal_cleanable_blood_footprints : obj_effect_de
                 }
                 dot = Dm.add(dot, bloodstep_overlay);
 
-                if (Dm.truthy(emissive_alpha) && emissive_alpha < alpha && !Dm.truthy(dried))
+                if (Dm.truthy(emissive_alpha) && Dm.num(emissive_alpha) < Dm.num(alpha) && !Dm.truthy(dried))
                 {
-                    // the emissive copy of the step (blood_emissive, lighting, D24)
-                    Dm.Deferred("code/game/objects/effects/decals/cleanable/blood.dm:743", "update_overlays: the emissive footprint of glowing blood (emissives, D24)");
+                    string enter_emissive_state = Dm.text("[]_emissive-[]-[]", enter_state, Ddir, emissive_alpha);
+                    mutable_appearance emissive_overlay = bloody_footprints_cache[enter_emissive_state] as mutable_appearance;
+                    if (emissive_overlay == null)
+                    {
+                        emissive_overlay = (mutable_appearance)blood_emissive(icon, Dm.text("[]1", icon_state_to_use));
+                        emissive_overlay.dir = Dm.num(Ddir);
+                        bloody_footprints_cache[enter_emissive_state] = emissive_overlay;
+                    }
+                    dot = Dm.add(dot, emissive_overlay);
                 }
             }
 
@@ -705,10 +717,17 @@ public partial class obj_effect_decal_cleanable_blood_footprints : obj_effect_de
                 }
                 dot = Dm.add(dot, bloodstep_overlay);
 
-                if (Dm.truthy(emissive_alpha) && emissive_alpha < alpha && !Dm.truthy(dried))
+                if (Dm.truthy(emissive_alpha) && Dm.num(emissive_alpha) < Dm.num(alpha) && !Dm.truthy(dried))
                 {
-                    // the emissive copy of the step (blood_emissive, lighting, D24)
-                    Dm.Deferred("code/game/objects/effects/decals/cleanable/blood.dm:758", "update_overlays: the emissive footprint of glowing blood (emissives, D24)");
+                    string exit_emissive_state = Dm.text("[]_emissive-[]-[]", exit_state, Ddir, emissive_alpha);
+                    mutable_appearance emissive_overlay = bloody_footprints_cache[exit_emissive_state] as mutable_appearance;
+                    if (emissive_overlay == null)
+                    {
+                        emissive_overlay = (mutable_appearance)blood_emissive(icon, Dm.text("[]2", icon_state_to_use));
+                        emissive_overlay.dir = Dm.num(Ddir);
+                        bloody_footprints_cache[exit_emissive_state] = emissive_overlay;
+                    }
+                    dot = Dm.add(dot, emissive_overlay);
                 }
             }
         }

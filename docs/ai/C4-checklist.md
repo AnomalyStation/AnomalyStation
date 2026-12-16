@@ -75,7 +75,7 @@ The owner's playtest after M8 (D178). The README's "Run" section has the server 
 - No printing of the analyzer's last scan (ctrl-shift-click) yet; a held item's flick (the analyzer's scan flash) is not drawn in the hand or the first-person view.
 - Data HUDs: no diagnostic HUD (silicons, mechs, airlocks); only the station jobs' implants and skillchips (no explosive, storage, freedom or uplink implants, no prisoner console); the generic skillchips and the chef's martial art wait.
 - Basic interactions: the strong grabs (a second ctrl-click on a pulled mob still says "not ported"), the fireman carry and piggyback, the table slam and flip are M9's (D234); the last words are not whispered (say is M9's); the point arrow does not slide (DV159).
-- Hallucinations: the fake station announcements play without the announcer, the chat hallucination finds no crew names (no manifest yet), your mother does not follow you, the eyes in the dark do not glow (no emissive plane).
+- Hallucinations: the fake station announcements play without the announcer, the chat hallucination finds no crew names (no manifest yet), your mother does not follow you.
 
 ## 10. Report
 

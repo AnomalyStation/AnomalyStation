@@ -1,5 +1,11 @@
 # Emissives, the game logs and statistics, the database: the plan (D446)
 
+**E5 (floors, decals and effects).** Core: tg's lines back at the emissive test floor, the neon carpet's emissive decal, the
+edge rock's blocker, the lava's mask (not its light overlays), the neon and test tiles, the volcanic pore, the ants, glowing blood
+(decal, footprints, the stain on an item), the flux anomaly, the telegraph, the holosign, the gravity field's tile, `make_fire_emissive`
+and the eyes in the dark; the glass floor's partial blocker and the beam's overlay stay out (DV1615). Client: the turf kit keeps a
+second Texture2DArray of emission masks beside its pictures (`TileKit`, DV1616) and `turf_kit` and `turf_glass` read it through
+`anomaly_emissive_light`.
 **E3 (engineering, atmospherics, power, transport).** tg's emissive lines are back in 31 files: the atmospherics devices
 (`components_base.dm:70` with tg's doubled `add_overlay`, the thermomachine likewise, the meter's buttons and pressure bars, the air
 alarm's screen, the canister's shielding and pressure light, the circulator, the HFR parts), the recharger, the space heater (its

@@ -109,7 +109,7 @@ public partial class obj_item_stack_tile : obj_item_stack
     }
 }
 
-// Gaps SK1 (D333): the neon carpet's glow (its neon overlay; the emissive half is DV12), the material tile's materials carried onto
+// Gaps SK1 (D333): the neon carpet's glow (its neon overlay and its emissive twin), the material tile's materials carried onto
 // the floor it places, and the emissive test tile.
 // tg: code/game/objects/items/stacks/tiles/tile_types.dm:470
 public partial class obj_item_stack_tile_carpet_neon : obj_item_stack_tile_carpet
@@ -121,7 +121,7 @@ public partial class obj_item_stack_tile_carpet_neon : obj_item_stack_tile_carpe
         var neon_overlay = mutable_appearance(Dm.truthy(neon_icon) ? neon_icon : icon, (string)(Dm.truthy(neon_icon_state) ? neon_icon_state : icon_state), alpha: alpha) as mutable_appearance;
         neon_overlay.color = neon_color;
         Dm.append(ref dot, neon_overlay);
-        // DEVIATION(DV12): . += emissive_appearance(neon_icon || icon, neon_icon_state || icon_state, src, alpha = emissive_alpha)
+        Dm.append(ref dot, emissive_appearance(Dm.truthy(neon_icon) ? neon_icon : icon, (string)(Dm.truthy(neon_icon_state) ? neon_icon_state : icon_state), this, alpha: emissive_alpha));
         return dot;
     }
 
@@ -136,7 +136,7 @@ public partial class obj_item_stack_tile_carpet_neon : obj_item_stack_tile_carpe
         var neon_overlay = mutable_appearance(icon_file, (string)neon_inhand_icon_state) as mutable_appearance;
         neon_overlay.color = neon_color;
         Dm.append(ref dot, neon_overlay);
-        // DEVIATION(DV12): . += emissive_appearance(icon_file, neon_inhand_icon_state, src, alpha = emissive_alpha)
+        Dm.append(ref dot, emissive_appearance(icon_file, (string)neon_inhand_icon_state, this, alpha: emissive_alpha));
         return dot;
     }
 }
@@ -165,7 +165,7 @@ public partial class obj_item_stack_tile_emissive_test : obj_item_stack_tile
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): . += emissive_appearance(icon, icon_state, src, alpha = alpha)
+        Dm.append(ref dot, emissive_appearance(icon, icon_state, this, alpha: alpha));
         return dot;
     }
 
@@ -174,7 +174,7 @@ public partial class obj_item_stack_tile_emissive_test : obj_item_stack_tile
     {
         bodyshape ??= NONE;
         object dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape);
-        // DEVIATION(DV12): . += emissive_appearance(standing.icon, standing.icon_state, src, alpha = standing.alpha)
+        Dm.append(ref dot, emissive_appearance(standing.icon, standing.icon_state, this, alpha: standing.alpha));
         return dot;
     }
 }

@@ -271,7 +271,7 @@ public partial class obj_structure_lattice_catwalk_lava : obj_structure_lattice_
     }
 }
 
-// Lavaland L2c (D304): the boulder platform. Its emissive blocker stays under DV12 and its warning smoke is not drawn (particles
+// Lavaland L2c (D304): the boulder platform. Its warning smoke is not drawn (particles
 // are not ported).
 // tg: code/game/objects/structures/lattice.dm:195
 public partial class obj_structure_lattice_catwalk_boulder : obj_structure_lattice_catwalk
@@ -280,7 +280,7 @@ public partial class obj_structure_lattice_catwalk_boulder : obj_structure_latti
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // DEVIATION(DV12): fast_emissive_blocker(src)
+        fast_emissive_blocker(this); // tg discards the result: the call changes nothing
         Waiting.NoSleep(AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 8)));
         return dot;
     }

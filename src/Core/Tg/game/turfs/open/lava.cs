@@ -97,10 +97,11 @@ public partial class turf_open_lava : turf_open
     // tg: code/game/turfs/open/lava.dm:96
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
-        // DEVIATION(DV12): . += emissive_appearance(mask_icon, mask_state, src), with the additive light overlay and the
-        // multiplying light mask on the lighting plane (a lava tile glowing without a light source of its own): in 3D the
-        // edge tiles' lights (refresh_light) light the lava sheet
-        return await base.update_overlays(__extra);
+        object dot = await base.update_overlays(__extra);
+        Dm.append(ref dot, emissive_appearance(mask_icon, mask_state, this));
+        // DEVIATION(DV12): tg's additive light overlay and multiplying light mask on the lighting plane (a lava tile glowing
+        // without a light source of its own) are not made: in 3D the edge tiles' lights (refresh_light) light the lava sheet
+        return dot;
     }
 
     /// Refreshes this lava turf's lighting

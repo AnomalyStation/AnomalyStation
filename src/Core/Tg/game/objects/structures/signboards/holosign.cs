@@ -79,7 +79,7 @@ public partial class obj_structure_signboard_holosign : obj_structure_signboard
     {
         DmList dot = await base.update_overlays(__extra) as DmList ?? Dm.list();
         if (Dm.truthy(sign_text))
-            Dm.Deferred("code/game/objects/structures/signboards/holosign.dm:60", "update_overlays: emissive_appearance(icon, \"holographic_sign_e\", src), the text's glow in the dark (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon, "holographic_sign_e", this));
         return dot;
     }
 

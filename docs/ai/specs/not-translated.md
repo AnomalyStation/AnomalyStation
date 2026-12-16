@@ -1,5 +1,13 @@
 # Not translated: deferred leaves, stubs and seams
 
+## 454. The emissives of floors, decals and effects (emissives-logs-db.md E5)
+The package gave tg's emissive lines back to the emissive test floor and the neon carpet's second decal (and the neon tile's
+and the test tile's, worn and lying), the edge rock's blocker, the lava's glow, the volcanic pore, the ants' light, glowing blood
+(the decal, its footprints and the stain on an item), the flux anomaly, the telegraph's box, the holosign's text, the gravity
+field's tile, the burning mob's fire (`make_fire_emissive`) and the eyes in the dark. The boulder platform's blocker is a call
+whose result tg discards. The turf kit's shaders read each picture's mask from a second Texture2DArray beside the pictures. Left:
+the beam's segments (drawn unshaded already), the glass floor's `partially_block_emissives` (see the table), the lava's
+additive light overlay and multiplying light mask (the edge tiles' lights light the sheet, DV12).
 ## 452. The emissives of engineering, atmospherics, power and transport (emissives-logs-db.md E3)
 The package gave tg's `emissive_appearance` and `emissive_blocker` lines back to the atmospherics devices
 (`components_base.dm:70`, the thermomachine, the meter, the air alarm, the canister, the circulator, the HFR parts), the
@@ -42,6 +50,7 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 
 | Where (tg) | What | Called from (M0) | Milestone that translates it | Port file |
 |---|---|---|---|---|
+| `code/game/turfs/open/floor/glass.dm:51` | `setup_glow`: `partially_block_emissives`, the render steps that let the space below glow (the glass floor's starlight `set_light` is translated; the space below is its own turf pictures) | a glass floor at the bottom of its stack | never as such | `game/turfs/open/floor/glass.cs` |
 | (none) | - | - | - | - |
 | `fields/gravity.dm:109` | the field tile's `emissive_appearance` (DEVIATION DV12; the manufacturing arrows and the weather monitor's screens are E3's, section 452) | the machines' overlays | with the emissive plane | the mirror files above |
 | `minimap_table.dm:97-102` | the startup and closing flick's emissive image (`flick_overlay_global` of an image on `EMISSIVE_PLANE`): a lone image has no picture of its own for the client's emission mask (DV1358) | the table switched on or off | with the client's images on the emissive plane | `modules/minimap/minimap_table.cs` |
@@ -149,8 +158,6 @@ Template for a new row:
 ```
 | `code/path.dm:123` | `proc_name`: what it would do | who calls it in M0 (`file.dm:line`) | Mx (why then) | `src/Core/Tg/...cs` |
 ```
-| `code/datums/status_effects/debuffs/fire_stacks.dm:299` | `add_fire_overlay`: `make_fire_emissive`, the fire's emissive overlay | a burning mob's `update_overlays` | D24 (the client's light has no emissive plane) | `datums/status_effects/debuffs/fire_stacks.cs` |
-| `code/modules/mob/living/living.dm:1930` | `make_fire_emissive`: `emissive_appearance` | not called (its caller is the deferred `add_fire_overlay` line) | D24 | `modules/mob/living/living.cs` |
 | `code/datums/materials/_material.dm:265` | `/datum/material/setup_glow`: the starlight of a transparent material turf over space | a glass floor built over space | the starlight pass (space's own starlight is an M3 deferred leaf) | `datums/materials/_material.cs` |
 | `code/game/objects/items/stacks/stack_recipe.dm:67` | `/datum/stack_recipe/New`: `result_image`, the base64 picture of a coloured result (`icon2base64`) | every recipe with a coloured result (comfy chairs, ...) | never as such: the server renders no icons (D104); the StackCrafting window shows the result's untinted icon | `game/objects/items/stacks/stack_recipe.cs` |
 
@@ -328,8 +335,6 @@ the bloodied clothing, bloody hands, the attack's blood (`attack_effects`) and t
 
 | Where (tg) | What | Called from | Milestone that translates it | Port file |
 |---|---|---|---|---|
-| `code/datums/elements/decals/blood.dm:40` | `generate_appearance`: the emissive stain of glowing blood (`Dm.Deferred`) | blood on an item whose blood glows | D24 (emissives) | `datums/elements/decals/blood.cs` |
-| `code/game/objects/effects/decals/cleanable/blood.dm:122`, `:743`, `:758` | `update_overlays`: the emissive overlay of a glowing blood decal and footprint (`Dm.Deferred`) | glowing blood on the floor | D24 (emissives) | `game/objects/effects/decals/cleanable/blood.cs` |
 | `code/modules/clothing/clothing.dm:669` | `get_blood_overlay`: the emissive overlay of glowing blood on worn clothing (`Dm.Deferred`) | bloodied clothing whose blood glows | D24 (emissives) | `modules/clothing/clothing.cs` |
 
 ## 18. The wound engine left for later (M6 slice 2, 2026-10-16)
@@ -535,7 +540,7 @@ the icon's `DrawBox` and BYOND's `oview`, the powered grille's bolt (`grille.dm:
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/datums/beam.dm:470-527`, `:529-598` | `/obj/effect/ebeam/reacting` (a beam that reacts to what enters it: live with the stun baton's beam and gaps AS1's infrared emitter; the heretic's beams wait on the heretics) and `/datum/beam/held` (the vacuum hose, inert; the fishing line is live since gaps FI2) | their users | with their users (M10+) | `datums/beam.cs` (PARTIAL) |
-| `code/datums/beam.dm:345` | `Draw`: the segments' `emissive_appearance` overlay (DEVIATION(DV12): no emissive plane; the client draws the segments unshaded, DV77) | every beam | with the emissive plane (DV12) | `datums/beam.cs` |
+| `code/datums/beam.dm:345` | `Draw`: the segments' `emissive_appearance` overlay (not made on purpose: the client draws a segment unshaded, so it is as bright as an emissive in the dark; the overlay would only add traffic, DV77) | every beam | never | `datums/beam.cs` |
 
 ## 34. The projectiles left for later (the M7 projectiles slice, D165)
 
@@ -600,7 +605,6 @@ pressure and volume pumps' tgui window (`pump.dm:69-102`, `volume_pump.dm:122-15
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/modules/power/supermatter/supermatter.dm:577` | the ghosts' alert of a delamination (`Dm.Deferred`) | a countdown | M10 (ghosts) | `modules/power/supermatter/supermatter.cs` |
-| `code/game/objects/effects/anomalies/anomalies_flux.dm:27` | the flux anomaly's emissive overlay (DEVIATION(DV12): no emissive plane; it glows by its light) | every flux anomaly | with the emissive plane (DV12) | `game/objects/effects/anomalies/anomalies_flux.cs` |
 | the client | the crystal is drawn with tg's sprite (`icons/obj/machines/engine/supermatter.dmi`) on a billboard; a 3D model of the crystal is the lead's (models.json has none) | | the models (the lead) | (client) |
 
 ## 37. The engineering extras left for later (M7 slice T3, D164)
@@ -884,7 +888,6 @@ hallucination anomaly's, the delamination's and the proto-nitrate BZ response's 
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `modules/hallucination/eyes_in_dark.dm:75-76` | the emissive eyes (no emissive plane, DV12) | `eyes_in_dark` | with the lighting planes | `modules/hallucination/eyes_in_dark.cs` |
 | `game/atom/alternate_appearance.dm` the kinds `noncult`, `has_antagonist/cult`, `heretic`, `food_demands` | the kinds for roles (the overlay copy, the ghosts' version, the one-person kinds and the kinds for everyone, silicons, AIs, observers and the blessed-aware are translated) | alternate appearances | M10 | `game/atom/alternate_appearance.cs` |
 
 ## 57. The cryo cell left for later (M8x slice A, D205, D209)
@@ -1425,10 +1428,6 @@ live-partial row). The live-partial rows are in `live-partial.txt`'s G2 section.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/game/turfs/open/floor/fancy_floor.dm:550` | `update_overlays`: the emissive test floor's `emissive_appearance` (`Dm.Deferred`, DEVIATION DV12) | an admin-spawned emissive test floor | (DV12) | `game/turfs/open/floor/fancy_floor.cs` |
-| `code/game/turfs/open/floor/fancy_floor.dm:579` | `Initialize`: the neon carpet's second decal, on `EMISSIVE_PLANE` (`Dm.Deferred`, DEVIATION DV12); the visible decal is translated | a neon carpet | (DV12) | `game/turfs/open/floor/fancy_floor.cs` |
-| `code/game/turfs/open/floor/glass.dm:51` | `setup_glow`: `partially_block_emissives`, the render steps that let the space below glow (`Dm.Deferred`, DEVIATION DV12); the starlight `set_light` is translated | every glass floor at init | (DV12) | `game/turfs/open/floor/glass.cs` |
-| `code/game/turfs/closed/minerals.dm:216` | `update_overlays`: `fast_emissive_blocker` of an edge rock (`Dm.Deferred`, DEVIATION DV12) | every rock with an open neighbour | (DV12) | `game/turfs/closed/minerals.cs` |
 
 ## 100. Meta's mapping helpers and spawners (G3, D291)
 
@@ -1522,7 +1521,6 @@ The live-partial rows are in `live-partial.txt`'s C1 section.
 | `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_instrument.dm`, `heal_eye_damage.dm`, `basic_ai_behaviors/ventcrawling.dm`, `write_on_paper.dm` | inert leaves whose hosts are not live (instruments, the eyeball, `/datum/pet_command`, ventcrawling, paper); a tree that uses one blocks there (no `perform`, RUNNING) | none yet | C4 (ventcrawling), S3 (paper); `stuff_in_disposal.dm` done with the disposal system (D325); `issue_pet_command.dm` done by C2 | none |
 | `basic_mobs/targeting_strategies/` `beamable_hydro`, `befriendable_cultist`, `empty_paper`, `finished_stove`, `playable_synthesizer`, `slime_food`, `sniffable_hydro`, `treatable_hydro` (the raptors' and the mooks' four are live since gaps LV3) | strategies reading hosts not live: inert, so they only check the distance (the base's `is_valid_target`). The package of the mob that uses one translates it | none yet | C3-C5 | none |
 | `code/modules/mob/living/basic/cult/constructs/_construct.dm:67`, `:87` | a construct's `healing_touch`, `structure_repair` and spells (`Dm.Deferred`; the mystic juggernaut's spells are granted, every other construct's list holds cult actions): the proteon has none; the wraith, juggernaut, artificer and harvester stay inert with the cult | a player proteon, any construct's `Initialize` | the cult | `modules/mob/living/basic/cult/constructs/_construct.cs` |
-| `code/datums/ai/telegraph_effects.dm:13` | the telegraph's emissive overlay (DV12) | a telegraph | none | the mirror files |
 | `code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:49-71` | tg's own proximity field for idle searches is commented out at the snapshot ("TEMP DISABLED"); not translated, `update_combat_targets`' other procs are | tg neither | none | `datums/ai/basic_mobs/basic_ai_behaviors/targeting.cs` |
 
 ## 107. Smoking and the service tools (J3, D298)
@@ -3081,7 +3079,6 @@ Translated whole: `game/objects/structures/flora.dm` and `game/objects/items/kir
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `structures/flora.dm:318`, `:1122` (DV499) | the trees' and the siderite growth's see-through component (`datums/components/seethrough.dm`, inert) and the coordinate maps it reads (`GLOBAL_LIST_INIT(see_through_maps)`, `__HELPERS/see_through_maps.dm:25`): a fade of the big sprite for a top-down viewer standing behind it (`Dm.Deferred`) | every tree and siderite growth at init | a third-person or spectator view | `game/objects/structures/flora.cs`, `__HELPERS/see_through_maps.cs` |
-| `structures/flora.dm:1144` (DV12) | the volcanic pore's emissive lava glow (`emissive_appearance`, `Dm.Deferred`); its own light (lava coloured, range 3) is drawn | a volcanic pore (Lavaland) | with the emissive planes (DV12) | `game/objects/structures/flora.cs` |
 ## 204. Furniture and odd structures (gaps ST2, D333)
 Translated whole: `game/objects/structures/curtains.dm` (with `assembly/doorcontrol.dm`'s curtain controller and
 `machinery/buttons.dm`'s curtain button), `modules/library/bookcase.dm`, `modules/library/random_books.dm`,
@@ -3264,7 +3261,6 @@ affixes, the mythril coin's row (`basemats.dm:541`). Leaves:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `stacks/sheets/runed_metal.dm` | the cult's runed metal: its recipes (the runed door and girder, the pylon, the forge, the archives, the altar), its grinding into iron and blood, only a cultist works it and only where the veil is weak | a cultist with runed metal | the antagonists (D333), with the cult | (inert) |
-| `tiles/tile_types.dm:497`, `:507`, `:1335`, `:1339` | the neon carpet tiles' and the emissive test tile's glow in the dark (`emissive_appearance`; the neon overlay itself is drawn) | a neon carpet tile in the dark | never (client lighting, DV12) | `game/objects/items/stacks/tiles/tile_types.cs` |
 
 ## 215. The crew's guns (gaps GU1, D333)
 

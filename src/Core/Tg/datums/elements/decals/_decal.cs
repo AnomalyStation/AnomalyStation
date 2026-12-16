@@ -155,8 +155,7 @@ public partial class datum_element_decal : datum_element
 
         if (Dm.eq(_plane, EMISSIVE_PLANE))
         {
-            // pic = emissive_appearance(...) (__HELPERS/lighting.dm): emissives are lighting, not ported (D24, rules 13)
-            Dm.NotTranslated("code/datums/elements/decals/_decal.dm:117", "generate_appearance: emissive_appearance (lighting, D24)");
+            pic = (mutable_appearance)emissive_appearance(_icon, _smoothing == null ? Dm.str(_icon_state) : Dm.text("[]-[]", _icon_state, _smoothing), source as atom, _layer == null ? null : Dm.num(_layer), _alpha == null ? null : Dm.num(_alpha));
             return TRUE;
         }
 

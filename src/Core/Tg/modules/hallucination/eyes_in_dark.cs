@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M8 slice G (D187): the whole file. The eyes are an effect that every other viewer is shown an empty override image over (the alternate
-// appearance, protocol 35), so only the hallucinator sees them. The emissive eyes have no plane to draw on (DV12). The var blocks are generated (D111).
+// appearance, protocol 35), so only the hallucinator sees them. The var blocks are generated (D111).
 
 // tg: code/modules/hallucination/eyes_in_dark.dm:1
 public partial class datum_hallucination_eyes_in_dark : datum_hallucination
@@ -113,7 +113,8 @@ public partial class obj_effect_abstract_floating_eyes : obj_effect_abstract
         l_eye.color = COLOR_DARK_RED;
         Dm.append(dot as DmList, l_eye);
 
-        // . += emissive_appearance('icons/mob/human/human_eyes.dmi', "eyes_glow_l", src), "eyes_glow_r": DEVIATION(DV12), no emissive plane
+        Dm.append(ref dot, emissive_appearance(Dm.resource("icons/mob/human/human_eyes.dmi"), "eyes_glow_l", this));
+        Dm.append(ref dot, emissive_appearance(Dm.resource("icons/mob/human/human_eyes.dmi"), "eyes_glow_r", this));
         return dot;
     }
 

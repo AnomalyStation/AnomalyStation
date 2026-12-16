@@ -25,8 +25,9 @@ public partial class obj_effect_temp_visual_telegraphing : obj_effect_temp_visua
     // tg: code/datums/ai/telegraph_effects.dm:13
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
-        // DEVIATION(DV12): . += emissive_appearance(icon, icon_state, src, alpha = 90), the box's glow in the dark
-        return await base.update_overlays(__extra);
+        object dot = await base.update_overlays(__extra);
+        Dm.append(ref dot, emissive_appearance(icon, icon_state, this, alpha: 90));
+        return dot;
     }
 }
 

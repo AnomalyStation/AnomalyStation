@@ -7,10 +7,14 @@ render_mode cull_back, diffuse_burley;
 #include "res://shaders/light_grid.gdshaderinc"
 #include "res://shaders/world_light.gdshaderinc"
 #include "res://shaders/ai_coverage.gdshaderinc"
+#define ANOMALY_NO_MASK_SAMPLER
+#include "res://shaders/emission_mask.gdshaderinc"
 
 uniform sampler2DArray pictures : source_color, filter_nearest_mipmap_anisotropic, repeat_disable;
 uniform float ceiling_dim = 0.55;
 uniform bool ceilings = true;
+uniform sampler2DArray anomaly_emission_masks : filter_nearest, repeat_disable; // one layer per picture, tg's emissive overlays as the picture's emission mask
+uniform bool anomaly_masked = false; // the page has a layer that glows
 uniform bool hull = true; // the station's outer skin: the undersides (6, 8) and the roofs (7, 9)
 uniform float floors_above = 1e9; // the far camera: roof floors (INSTANCE_CUSTOM.z 1, MapRenderer.IsRoof) over this height are not drawn, they are the ceilings of the rooms under them
 uniform float tile_glow = 1.6; // a glowing tile's own light over its picture (as a lit model piece's, prop_atlas): over 1 it blooms
@@ -118,8 +122,9 @@ void fragment() {
 	// normal's vertical puts each in its own level of a multi-z stack
 	vec3 p = v_world + vec3(0.0, wn.y * 0.01, 0.0);
 	vec3 grid = anomaly_grid_light(p);
-	EMISSION = albedo * grid;
-	EMISSION += albedo * anomaly_sky_light(p, wn);
+	vec3 anomaly_lit = grid + anomaly_sky_light(p, wn);
+	if (anomaly_masked) { anomaly_lit = anomaly_emissive_light(anomaly_lit, textureLod(anomaly_emission_masks, vec3(centre, v_layer), 0.0).rgb); }
+	EMISSION = albedo * anomaly_lit;
 	// the grid's light is emission, which no specular sees: the water's sheen grows towards a grazing view (Schlick's fresnel)
 	if (wet) { EMISSION += grid * 0.55 * pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0); }
 	if (glows) { EMISSION += c.rgb * tile_glow; }
