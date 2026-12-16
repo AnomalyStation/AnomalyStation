@@ -57,6 +57,11 @@ public sealed class MaptextFonts : IMaptextMetrics
         return face;
     }
 
+    /// <summary>A fresh copy of a pixel face's file with its own settings (the menus' and the HUD's sizes snap apart); null when it is not there.</summary>
+    public FontFile Copy(MaptextFont font) => Face(font) is FontFile shared
+        ? new FontFile { Data = shared.Data, Antialiasing = shared.Antialiasing, SubpixelPositioning = shared.SubpixelPositioning, Hinting = shared.Hinting, GenerateMipmaps = false }
+        : null;
+
     private Font Face(MaptextFont font)
     {
         int index = (int)font;

@@ -27,7 +27,7 @@ public partial class OptionsPanel
     private float _settingsScale = 1;
 
     // Keep WindowChrome's drag and grip persistence. Settings needs the entire frame on screen,
-    // including the close button and grip. Scale is the menu control's own, independent of tgui.
+    // including the close button and grip. Scale follows the screen's height as the Esc menu's and tgui's windows do (2x at 2160 lines).
     private void PlaceSettings()
     {
         if (!IsInsideTree())
@@ -35,10 +35,14 @@ public partial class OptionsPanel
         Vector2 screen = GetViewportRect().Size;
         if (screen.X <= 0 || screen.Y <= 0)
             return;
+        _settingsScale = _options.WindowScaleFor(screen.Y);
         Vector2 minimum = GetCombinedMinimumSize();
         var frame = SettingsLayout.Window(_options, screen.X, screen.Y, _settingsScale,
             Math.Max(SettingsLayout.MinimumWidth, minimum.X), Math.Max(SettingsLayout.MinimumHeight, minimum.Y));
         Scale = Vector2.One * frame.Scale;
+        if (MenuStyle.SetRasterScale(frame.Scale))
+            Callable.From(RefreshMenuText).CallDeferred(); // the pixel text re-snaps to the new scale
+        TextureFilter = MenuStyle.FilterFor(FontRole.SettingsHeadings, FontRole.SettingsButtons, FontRole.SettingsText);
         Size = new Vector2(frame.Width, frame.Height);
         Position = new Vector2(frame.X, frame.Y);
         FitSettings();
@@ -105,6 +109,7 @@ public partial class OptionsPanel
                 Text = I18n.T(title), ToggleMode = true, CustomMinimumSize = new Vector2(0, SettingsLayout.TabHeight),
                 MouseDefaultCursorShape = CursorShape.PointingHand,
             };
+            button.AddThemeFontOverride("font", MenuStyle.TitleFont); // a tab: the headings' face, not the buttons' Pixellari
             button.AddThemeFontSizeOverride("font_size", 17);
             button.Pressed += () => ShowSettingsPage(title);
             nav.AddChild(button);

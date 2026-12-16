@@ -253,6 +253,7 @@ public partial class OptionsPanel : PanelContainer
         BuildChatTab(Tab(tabs, "Chat"), options); // OptionsPanel.Highlights.cs: tg's chat panel settings (chat.md 7.3)
 
         VBoxContainer access = Tab(tabs, "Accessibility");
+        AddFontRows(access, options);
         var palette = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         palette.AddItem("Standard: green to red", (int)ColorblindMode.Off);
         palette.AddItem("Colourblind: red-green", (int)ColorblindMode.RedGreen);
@@ -273,7 +274,6 @@ public partial class OptionsPanel : PanelContainer
         ApplyInterfaceTheme(); // DV740: the theme already in use (a later round of the same run raises no change)
         _groupHeaders.ForEach(show => show());
         SetAnchorsPreset(LayoutPreset.TopLeft);
-        _settingsScale = Scale.X;
         GetViewport().SizeChanged += PlaceSettings;
         PlaceSettings();
         _building = false;
@@ -371,6 +371,7 @@ public partial class OptionsPanel : PanelContainer
             Flat = true, Alignment = HorizontalAlignment.Left, AutowrapMode = TextServer.AutowrapMode.WordSmart,
             MouseDefaultCursorShape = CursorShape.PointingHand,
         };
+        header.AddThemeFontOverride("font", MenuStyle.TitleFont); // a group's heading, not a button's Pixellari
         header.AddThemeFontSizeOverride("font_size", 17);
         page.AddChild(header);
         VBoxContainer body = Framed(page);

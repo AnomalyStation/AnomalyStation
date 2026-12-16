@@ -35,6 +35,77 @@ public partial class OptionsPanel
         Text = text, AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = SizeFlags.ExpandFill,
     };
 
+    private readonly System.Collections.Generic.List<(FontRole Role, OptionButton Pick)> _fontPicks = new();
+    private OptionButton _fontPreset;
+
+    // Accessibility's Fonts group: a font for each kind of interface text, grouped by where it shows (the Sizes page's refresh keeps them in step)
+    private void AddFontRows(VBoxContainer page, PlayOptions options)
+    {
+        VBoxContainer body = Group(page, "access.fonts", I18n.T("Fonts"), false);
+        (string Heading, (FontRole Role, string Label)[] Rows)[] sections =
+        {
+            (I18n.T("HUD"), new[]
+            {
+                (FontRole.Hotbar, I18n.T("Hotbar and slot labels")), (FontRole.KeyCaps, I18n.T("Key caps")), (FontRole.ActionBar, I18n.T("Action bar")),
+                (FontRole.ThingsGrid, I18n.T("Things here")), (FontRole.Radial, I18n.T("Radial menus")), (FontRole.Screentips, I18n.T("Hover names")),
+                (FontRole.Tooltips, I18n.T("Tooltips")), (FontRole.Balloons, I18n.T("Balloon alerts")), (FontRole.ProgressBars, I18n.T("Progress bars")),
+                (FontRole.Minimap, I18n.T("Minimap labels")), (FontRole.HudText, I18n.T("HUD text (Stat Panel button, cursor mode hint)")),
+            }),
+            (I18n.T("Chat"), new[] { (FontRole.ChatLog, I18n.T("Chat log")), (FontRole.ChatOverlay, I18n.T("Chat lines over the view")), (FontRole.ChatTabs, I18n.T("Chat tabs and buttons")) }),
+            (I18n.T("Guidebook"), new[] { (FontRole.GuidebookHeadings, I18n.T("Headings")), (FontRole.Guidebook, I18n.T("Text")) }),
+            (I18n.T("Esc menu"), new[] { (FontRole.EscHeadings, I18n.T("Headings and buttons")), (FontRole.EscText, I18n.T("Text")) }),
+            (I18n.T("Settings"), new[] { (FontRole.SettingsHeadings, I18n.T("Headings and tabs")), (FontRole.SettingsButtons, I18n.T("Buttons")), (FontRole.SettingsText, I18n.T("Text")) }),
+            (I18n.T("Game windows"), new[] { (FontRole.TguiTitles, I18n.T("Titles")), (FontRole.TguiText, I18n.T("Text")) }),
+            (I18n.T("HUD windows (Stat Panel, say bar, popups)"), new[] { (FontRole.HudWindowTitles, I18n.T("Titles")), (FontRole.HudWindowText, I18n.T("Text")) }),
+            (I18n.T("Character Preferences and Late Join"), new[] { (FontRole.LobbyTitles, I18n.T("Titles")), (FontRole.LobbyText, I18n.T("Text")) }),
+        };
+        _fontPicks.Clear();
+        // presets set every row at once: Default (each row's default) or Plain (Verdana everywhere, without the pixel faces); Custom marks rows picked apart
+        string[] presetFonts = { FontRoles.Default, FontRoles.Verdana };
+        Control presets = Choice(I18n.T("Preset"), new[] { (I18n.T("Default"), 0), (I18n.T("Plain"), 1), (I18n.T("Custom"), 2) }, PresetOf(options), v =>
+        {
+            if (v >= presetFonts.Length)
+                return;
+            foreach (FontRole role in FontRoles.All)
+                options.SetFont(role, presetFonts[v]);
+            MenuStyle.SetFonts(options);
+            RefreshFontPicks(options);
+        });
+        _fontPreset = presets.GetChild<OptionButton>(1);
+        _fontPreset.TooltipText = I18n.T("Default: pixel fonts for HUD labels, tabs and titles, Verdana for chat and window text. Plain: Verdana for all text, no pixel fonts");
+        body.AddChild(presets);
+        foreach ((string heading, (FontRole Role, string Label)[] rows) in sections)
+        {
+            body.AddChild(Heading(heading));
+            foreach ((FontRole role, string label) in rows)
+            {
+                // "Default" names the font it stands for, so the list shows what the row draws in now
+                var choices = FontRoles.Fonts.Select((name, i) => (name == FontRoles.Default ? I18n.T("Default") + " (" + FontRoles.DefaultOf(role) + ")" : name, i)).ToArray();
+                Control row = Choice(label, choices, Array.IndexOf(FontRoles.Fonts, options.FontOf(role)), v =>
+                {
+                    options.SetFont(role, FontRoles.Fonts[v]);
+                    MenuStyle.SetFonts(options); // measure the new face before the preview's Changed callback
+                    _fontPreset.Selected = PresetOf(options);
+                });
+                _fontPicks.Add((role, row.GetChild<OptionButton>(1)));
+                body.AddChild(row);
+            }
+        }
+    }
+
+    private void RefreshFontPicks(PlayOptions options)
+    {
+        foreach ((FontRole role, OptionButton pick) in _fontPicks)
+            pick.Selected = Math.Max(0, Array.IndexOf(FontRoles.Fonts, options.FontOf(role)));
+        if (_fontPreset != null)
+            _fontPreset.Selected = PresetOf(options);
+    }
+
+    // the preset the rows match: 0 Default, 1 Plain, 2 Custom
+    private static int PresetOf(PlayOptions options) =>
+        FontRoles.All.All(r => FontRoles.Resolve(r, options.FontOf(r)) == FontRoles.DefaultOf(r)) ? 0
+        : FontRoles.All.All(r => FontRoles.Resolve(r, options.FontOf(r)) == FontRoles.Verdana) ? 1 : 2;
+
     private void BuildSizesTab(VBoxContainer page, PlayOptions options)
     {
         HudSizes sizes = options.Sizes;
@@ -74,13 +145,6 @@ public partial class OptionsPanel
             return caption;
         }
 
-        var fonts = new[] { (I18n.T("Sans (chat)"), (int)UiTypeface.Sans), (I18n.T("Game pixel"), (int)UiTypeface.Pixel), (I18n.T("Original"), (int)UiTypeface.Original) };
-        var fontRow = Choice(I18n.T("Interface font"), fonts, (int)options.Typeface, v =>
-        {
-            options.Typeface = (UiTypeface)v;
-            MenuStyle.SetTypeface(options.Typeface); // measure the new face before the preview's Changed callback
-        });
-        page.AddChild(fontRow);
         AddSlider(page, I18n.T("Overall size"), () => sizes.Overall, v => sizes.Overall = v, max: HudSizes.MaxOverall);
         var help = SizeNote("");
         page.AddChild(help);
@@ -119,7 +183,7 @@ public partial class OptionsPanel
         _refreshSizeRows = () =>
         {
             fill.BgColor = MenuStyle.ColorsOf(options.Theme).Accent;
-            fontRow.GetChild<OptionButton>(1).Selected = (int)options.Typeface;
+            RefreshFontPicks(options);
             refreshChat();
             HudSizeReadout measured = HudSizeReadout.For(options, _sizesPreviewHeight);
             chat.Text = ChatPlacement.UsesWindow(options.Hud)

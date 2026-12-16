@@ -40,6 +40,7 @@ public partial class StatsCorner : Control
 
     public override void _Ready()
     {
+        TextureFilter = TextureFilterEnum.Nearest; // HUD text is drawn 1:1 (MenuStyle): its pixel faces' whole-step scaling stays sharp
         Name = "StatsCorner";
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
@@ -59,7 +60,7 @@ public partial class StatsCorner : Control
 
     public override void _Draw()
     {
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.PixelHudFont;
         Vector2 size = GetViewportRect().Size;
         int fontSize = Px(11);
         float u = Unit;
@@ -89,7 +90,7 @@ public partial class StatsCorner : Control
             if (BottomEdge > 0f && y + font.GetDescent(lineSize) > BottomEdge)
                 break;
             var at = new Vector2(right - width, y);
-            DrawStringOutline(font, at, line, HorizontalAlignment.Left, -1, lineSize, Px(4), new Color(0, 0, 0, 0.85f));
+            MenuStyle.DrawOutline(this, font, at, line, HorizontalAlignment.Left, -1, lineSize, Px(4), new Color(0, 0, 0, 0.85f));
             DrawString(font, at, line, HorizontalAlignment.Left, -1, lineSize, new Color(0.85f, 0.95f, 0.85f));
             y += lineHeight;
         }

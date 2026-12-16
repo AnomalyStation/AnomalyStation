@@ -46,12 +46,21 @@ client's top-right corner, in its window title and in the first line of the serv
 - The game starts fullscreen; the fullscreen key still switches it to a window.
 - The game opens straight into fullscreen on its title picture, without Godot's blank gray window and black screen.
 - The fullscreen key works on the connect screen too, and leaving fullscreen gives a normal-sized window in the middle of the screen.
+- tg's radial menus (coffee maker, toolbox, suit storage and others) are drawn twice as large.
+- Cursor mode frames the screen in a thin white line; its hint and the Stat Panel button use the pixel font.
+- Settings → Accessibility → Fonts picks a font for each kind of text, with Default (pixel labels, titles and alerts) and Plain (all Verdana) presets.
+- The version line always shows, larger and in the pixel font; its Settings switch is gone.
+- Key caps on HUD buttons and slots are a quarter smaller, so they cover less of the icon.
+- The chat's settings gear sits at the header's left, and its panel uses the tabs' small text with tighter rows.
 - The connect, loading and between-rounds screens show the game's logo over its picture, with tg's pixel fonts and a thicker loading bar.
 - The loading, lobby, connect and between-rounds screens show a new, darker picture of a station corridor.
 
 ### Fixed
 
 - A restarted round loads MetaStation Tall again: the map rotation now holds only MetaStation Tall.
+- Pixel text is sharp in the HUD and scaled windows (Settings, Esc menu, tgui), at even pixel sizes with a clean bold; tgui section titles lose their white specks; job names clear their row's edge.
+- Buttons with their own rows of text, such as the latejoin menu's jobs, keep the text inside the frame.
+- Settings is drawn at the screen's scale again: on a 4K screen it is no longer half-size, as the Esc menu and machine windows are.
 - Personality cards keep their text inside the card frame instead of running over the border.
 - The loadout preview fills its panel and the item category tabs span the full width; antagonist icons stay round next to long names.
 - Object names no longer show a box glyph before them in tooltips (tg's \proper and \improper markers).

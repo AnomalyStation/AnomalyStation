@@ -20,6 +20,11 @@ public partial class TguiHost : Control
     // M10x slice D5 (the owner, 2026-10-28): the colour picker takes the Esc menu's look too
     private const string ColorPickerInterface = "ColorPickerModal";
 
+    // the character preferences and late join windows take their own fonts (Settings → Accessibility → Fonts)
+    private static bool IsLobby(TguiWindow window) => window.Interface is "PreferencesMenu" or "JobSelection";
+
+    private static (FontRole Titles, FontRole Text) RolesOf(TguiWindow window) => IsLobby(window) ? (FontRole.LobbyTitles, FontRole.LobbyText) : (FontRole.TguiTitles, FontRole.TguiText);
+
     private static bool InMenuStyle(TguiWindow window) => window.Interface is ChangelogInterface or ColorPickerInterface;
 
     private sealed class Frame
@@ -27,7 +32,7 @@ public partial class TguiHost : Control
         public TguiWindow Window; // the window its handlers act on
         public float ButtonOpacity = -1f; // TguiHost.Opacity its buttons were built with
         public UiTheme Theme; // DV740: the interface theme it was built in
-        public UiTypeface Typeface;
+        public int Fonts;
         public PanelContainer Root;
         public StyleBoxFlat Background;
         public PanelContainer Bar;
@@ -63,7 +68,7 @@ public partial class TguiHost : Control
     private readonly PanelContainer _tip = new() { MouseFilter = MouseFilterEnum.Ignore, Visible = false, ZIndex = (int)RenderingServer.CanvasItemZMax };
     private readonly Label _tipText = TguiRender.Text("", null, false, 14, null);
     private double _tipWait;
-    private UiTypeface _tipTypeface;
+    private int _tipFonts;
     private readonly List<Action> _afterLayout = new(); // a rebuild's, for the next frame
 
     /// <summary>D282: the lobby's Settings button opens the client's Settings window (the client's own options; tg's game preferences are not ported).</summary>
@@ -180,15 +185,16 @@ public partial class TguiHost : Control
                 frame = MakeFrame(window);
                 _frames[window.Index] = frame;
             }
-            if (frame.Version != window.Version || frame.ButtonOpacity != Opacity || frame.Theme != InterfaceThemes.Current || frame.Typeface != MenuStyle.Typeface)
+            if (frame.Version != window.Version || frame.ButtonOpacity != Opacity || frame.Theme != InterfaceThemes.Current || frame.Fonts != MenuStyle.FontsVersion)
             {
-                frame.Typeface = MenuStyle.Typeface;
+                frame.Fonts = MenuStyle.FontsVersion;
                 frame.ButtonOpacity = TguiRender.ButtonOpacity = Opacity;
                 frame.Theme = InterfaceThemes.Current; // DV740: a change in Settings redraws the open windows
                 Rebuild(window, frame);
                 TguiRender.ButtonOpacity = 1f;
             }
             frame.Root.Scale = new Vector2((float)scale, (float)scale);
+            frame.Root.TextureFilter = MenuStyle.FilterFor(RolesOf(window).Titles, RolesOf(window).Text);
             // self_modulate tints only the panel's own box, not the children (the text, the controls)
             frame.Root.SelfModulate = frame.Bar.SelfModulate = new Color(1, 1, 1, Opacity);
             frame.Root.Position = new Vector2((float)window.X, (float)window.Y);
@@ -213,10 +219,10 @@ public partial class TguiHost : Control
             _tipWait = text == null ? 0 : _tipWait;
             return;
         }
-        bool fresh = _tipText.Text != text || !_tip.Visible || _tipTypeface != MenuStyle.Typeface;
+        bool fresh = _tipText.Text != text || !_tip.Visible || _tipFonts != MenuStyle.FontsVersion;
         if (fresh)
         {
-            _tipTypeface = MenuStyle.Typeface;
+            _tipFonts = MenuStyle.FontsVersion;
             _tipText.Text = text;
             float width = _tipText.GetThemeFont("font").GetMultilineStringSize(text, fontSize: _tipText.GetThemeFontSize("font_size")).X;
             _tipText.CustomMinimumSize = new Vector2(Math.Min(width + 1, TipMaxWidth), 0);
@@ -225,6 +231,7 @@ public partial class TguiHost : Control
         _tip.Modulate = fresh ? Colors.Transparent : Colors.White; // a wrapped label knows its height only after a layout at its width
         _tip.ResetSize();
         _tip.Scale = new Vector2((float)_scale, (float)_scale);
+        _tip.TextureFilter = MenuStyle.FilterFor(FontRole.TguiText);
         Vector2 size = _tip.Size * _tip.Scale;
         _tip.Position = (GetLocalMousePosition() + new Vector2(10, 18)).Clamp(Vector2.Zero, (screen - size).Max(Vector2.Zero));
     }
@@ -297,8 +304,7 @@ public partial class TguiHost : Control
         frame.Root.AddThemeStyleboxOverride("panel", bg);
         frame.Background = bg;
         frame.Root.GuiInput += e => OnWindowInput(window, e);
-        if (InMenuStyle(window))
-            frame.Root.Theme = MenuStyle.Theme;
+        frame.Root.Theme = InMenuStyle(window) ? MenuStyle.Theme : IsLobby(window) ? MenuStyle.LobbyTheme : MenuStyle.WindowTheme;
 
         var column = new VBoxContainer();
         column.AddThemeConstantOverride("separation", 0);
@@ -321,11 +327,9 @@ public partial class TguiHost : Control
         frame.Title.AddThemeColorOverride("font_color", TguiTheme.TitleText);
         frame.Title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         frame.Title.ClipText = true;
+        frame.Title.AddThemeFontOverride("font", MenuStyle.FontOf(RolesOf(window).Titles));
         if (InMenuStyle(window))
-        {
-            frame.Title.AddThemeFontOverride("font", MenuStyle.TitleFont);
             frame.Title.AddThemeFontSizeOverride("font_size", 18);
-        }
         row.AddChild(frame.Title);
         var close = new Button { Text = "✕", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = "Close" };
         close.AddThemeColorOverride("font_color", TguiTheme.TitleText);
@@ -383,7 +387,7 @@ public partial class TguiHost : Control
         frame.Env = new TguiRenderEnv
         {
             Icon = window.Interface == "Spellbook" ? SpellbookIconTexture : IconTexture,
-            Local = window.Local, MapView = node => MapViewFor(frame, node, usedViews), AfterLayout = _afterLayout
+            Local = window.Local, MapView = node => MapViewFor(frame, node, usedViews), AfterLayout = _afterLayout, Titles = RolesOf(window).Titles
         };
         // the window's theme (tgui's Window theme prop, M9 slice E: an NtOS device's theme): its frame and its controls' colours
         // the changelog is in the Esc menu's look (the owner, 2026-10-28; MakeFrame sets its fonts); DV740: in the interface theme's colours

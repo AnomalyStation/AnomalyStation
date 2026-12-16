@@ -17,6 +17,8 @@ namespace Anomaly.Client.Hud;
 /// </summary>
 public partial class ContainerWindow : Control, IHudSurface
 {
+    public ContainerWindow() => TextureFilter = TextureFilterEnum.Nearest; // HUD text is drawn 1:1 (MenuStyle): its pixel faces' whole-step scaling stays sharp
+
     private readonly List<(ContainerCell Cell, Rect2 Rect)> _rects = new();
     private ContainerLayout _layout;
     private ReplicaWorld _replica;
@@ -251,7 +253,7 @@ public partial class ContainerWindow : Control, IHudSurface
     {
         if (!Visible || _rects.Count == 0)
             return;
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.Hotbar);
         DrawRect(_frame, new Color(0.04f, 0.05f, 0.08f, 0.82f));
         DrawRect(_frame, new Color(0.7f, 0.78f, 0.9f, 0.9f), false, 2f);
         DrawString(font, _frame.Position + new Vector2(10, 17), Title, HorizontalAlignment.Left, -1, 14, new Color(0.85f, 0.92f, 1f));

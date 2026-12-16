@@ -5,9 +5,6 @@ using Anomaly.Client.Shared.World;
 
 namespace Anomaly.Client.Shared;
 
-// DEVIATION(DV1112): one client preference for ordinary interface text, independent of sizing.
-public enum UiTypeface : byte { Sans, Pixel, Original }
-
 // Owner: M2 P8 (client play). Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
 
 /// <summary>What a key or a mouse button can be bound to (D53, D70: every key is remappable).</summary>
@@ -1059,9 +1056,6 @@ public sealed class PlayOptions
     /// <summary>D138: the FPS and the connection's numbers at the top right (F4, the dev menu's View tab); on by default (the owner, 2026-10-18).</summary>
     public bool ShowStats { get; set; } = true;
 
-    /// <summary>Whether the version line ("Anomaly Station, Development Build" and the build stamp) shows over the game's top right corner. The build is also in the window title and the log.</summary>
-    public bool ShowVersionLine { get; set; } = true;
-
     /// <summary>The floor or wall tile under the crosshair is outlined (the owner, 2026-10-09: off by default).</summary>
     public bool HighlightTile { get; set; }
 
@@ -1542,7 +1536,14 @@ public sealed class PlayOptions
 
     /// <summary>DV740: the interface theme; Classic (the default) changes nothing.</summary>
     public UiTheme Theme { get; set; }
-    public UiTypeface Typeface { get; set; }
+
+    private readonly string[] _fonts = FontRoles.All.Select(_ => FontRoles.Default).ToArray();
+
+    /// <summary>DV1112: the font a kind of interface text draws in, one of <see cref="FontRoles.Fonts"/> ("default": <see cref="FontRoles.DefaultOf"/>).</summary>
+    public string FontOf(FontRole role) => _fonts[(int)role];
+
+    public void SetFont(FontRole role, string font) =>
+        _fonts[(int)role] = Array.IndexOf(FontRoles.Fonts, font) >= 0 ? font : FontRoles.Default;
 
     /// <summary>The key bindings.</summary>
     public KeyBindings Bindings
@@ -1906,7 +1907,6 @@ public sealed class PlayOptions
             sb.Append("interact_to_sit=").Append(_interactToSit ? "true" : "false").Append('\n');
         sb.Append("head_bob=").Append(HeadBob ? "true" : "false").Append('\n');
         sb.Append("show_stats=").Append(ShowStats ? "true" : "false").Append('\n');
-        sb.Append("show_version_line=").Append(ShowVersionLine ? "true" : "false").Append('\n');
         sb.Append("minimap=").Append(Minimap ? "true" : "false").Append('\n');
         sb.Append("minimap_zoom=").Append(MinimapZoomPercent.ToString(c)).Append('\n');
         sb.Append("minimap_size=").Append(MinimapSizePercent.ToString(c)).Append('\n');
@@ -1941,8 +1941,9 @@ public sealed class PlayOptions
         sb.Append("hud_stats_scale=").Append(StatsScalePercent.ToString(c)).Append('\n');
         sb.Append("hud_tooltip_scale=").Append(TipScalePercent.ToString(c)).Append('\n');
         sb.Append("window_scale=").Append(WindowScalePercent.ToString(c)).Append('\n');
-        if (Typeface != UiTypeface.Sans)
-            sb.Append("ui_font=").Append(Typeface == UiTypeface.Pixel ? "pixel" : "original").Append('\n');
+        foreach (FontRole role in FontRoles.All)
+            if (FontOf(role) != FontRoles.Default)
+                sb.Append("font.").Append(FontRoles.IdOf(role)).Append('=').Append(FontOf(role)).Append('\n');
         if (Theme != UiTheme.Classic)
             sb.Append("ui_theme=").Append(InterfaceColors.IdOf(Theme)).Append('\n'); // DV740: the default writes no line
         sb.Append("chat_scale=").Append(ChatScalePercent.ToString(c)).Append('\n');
@@ -2109,7 +2110,7 @@ public sealed class PlayOptions
             case "show_stats":
                 return TryBool(value, v => ShowStats = v, out problem);
             case "show_version_line":
-                return TryBool(value, v => ShowVersionLine = v, out problem);
+                return true; // retired: the version line always shows, so a screenshot names its build
             case "minimap":
                 return TryBool(value, v => Minimap = v, out problem);
             case "minimap_zoom":
@@ -2275,13 +2276,18 @@ public sealed class PlayOptions
                 problem = $"expected {MinWindowScale} to {MaxWindowScale}";
                 return false;
             case "ui_font":
-                if (value is "sans" or "pixel" or "original")
+                return true; // the former one-choice interface font: the per-text fonts (font.*) replace it, from their defaults
+            case "chat_font":
+                // the former chat font, which the chat's lines and the guidebook's text followed; its sans and pixel faces are gone or renamed
+                string chat = value switch { "sans" => FontRoles.Default, "pixel" => FontRoles.Grand9K, _ => value };
+                if (Array.IndexOf(FontRoles.Fonts, chat) < 0)
                 {
-                    Typeface = value switch { "pixel" => UiTypeface.Pixel, "original" => UiTypeface.Original, _ => UiTypeface.Sans };
-                    return true;
+                    problem = "expected one of " + string.Join(", ", FontRoles.Fonts);
+                    return false;
                 }
-                problem = "expected sans, pixel or original";
-                return false;
+                foreach (FontRole role in new[] { FontRole.ChatLog, FontRole.ChatOverlay, FontRole.Guidebook })
+                    SetFont(role, chat);
+                return true;
             case "ui_theme":
                 foreach (UiTheme theme in Enum.GetValues<UiTheme>())
                 {
@@ -2621,6 +2627,16 @@ public sealed class PlayOptions
             }
             _chatDepartments[key.ToUpperInvariant()] = departments;
             return true;
+        }
+        if (name.StartsWith("font.", StringComparison.Ordinal) && FontRoles.TryParse(name[5..], out FontRole fontRole))
+        {
+            if (Array.IndexOf(FontRoles.Fonts, value) >= 0)
+            {
+                SetFont(fontRole, value);
+                return true;
+            }
+            problem = "expected one of " + string.Join(", ", FontRoles.Fonts);
+            return false;
         }
         if (name.StartsWith("bind.", StringComparison.Ordinal))
             return TrySetBinding(name.Substring(5), value, out problem);

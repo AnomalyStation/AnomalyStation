@@ -135,8 +135,6 @@ public partial class OptionsPanel
         details.AddChild(HudSwitch(I18n.T("Show chat"), () => hud.ShowChat, shown => hud.ShowChat = shown));
         details.AddChild(Tip(Check(I18n.T("Show minimap"), options.Minimap, v => options.Minimap = v),
             I18n.T("Drag the map to look around, drag the edge to move it and use the wheel to zoom.")));
-        details.AddChild(Tip(Check(I18n.T("Show version line"), options.ShowVersionLine, v => options.ShowVersionLine = v),
-            I18n.T("Show the build name and stamp in the corner. The window title and log always keep them.")));
         details.AddChild(PageLink("Chat", I18n.T("Chat placement and highlights →")));
         AddInteractionRows(Group(ui, "hud.interaction", I18n.T("Menus and interaction"), true), options);
         var dock = new VBoxContainer();

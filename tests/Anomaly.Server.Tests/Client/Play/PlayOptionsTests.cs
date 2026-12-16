@@ -33,22 +33,27 @@ public class PlayOptionsTests
         Assert.Empty(errors);
     }
 
-    [Theory]
-    [InlineData("sans", UiTypeface.Sans)]
-    [InlineData("pixel", UiTypeface.Pixel)]
-    [InlineData("original", UiTypeface.Original)]
-    public void InterfaceFontAndCustomRightClickScaleSurviveSizeResets(string id, UiTypeface face)
+    [Fact]
+    public void FontChoicesAndCustomRightClickScaleSurviveSizeResets()
     {
-        var options = PlayOptions.Parse("radial_scale=155\n", null);
-        Assert.Equal(UiTypeface.Sans, options.Typeface);
-        Assert.True(options.TrySet("ui_font", id, out _));
-        Assert.False(options.TrySet("ui_font", "unknown", out _));
+        var options = PlayOptions.Parse("radial_scale=155\nui_font=pixel\n", null);
+        Assert.All(FontRoles.All, role => Assert.Equal(FontRoles.Default, options.FontOf(role)));
+        Assert.Equal(FontRoles.Pixellari, FontRoles.Resolve(FontRole.Hotbar, options.FontOf(FontRole.Hotbar)));
+        Assert.Equal(FontRoles.Verdana, FontRoles.Resolve(FontRole.ChatLog, options.FontOf(FontRole.ChatLog)));
+        Assert.Equal(FontRoles.Grand9K, FontRoles.Resolve(FontRole.LobbyTitles, options.FontOf(FontRole.LobbyTitles)));
+        Assert.Equal(FontRoles.Pixellari, FontRoles.Resolve(FontRole.EscHeadings, options.FontOf(FontRole.EscHeadings)));
+        Assert.True(options.TrySet("font.radial", "Grand9K", out _));
+        Assert.False(options.TrySet("font.radial", "Wingdings", out _));
+        Assert.True(options.TrySet("chat_font", "Comic Sans MS", out _)); // the former chat font: the chat's lines and the guidebook's text
         options.Sizes.Overall = 120;
         Assert.Equal(1.86f, options.ListScale, 4);
         Assert.Equal(1.55f, options.RadialScale);
         options.Sizes.Reset();
         var restored = PlayOptions.Parse(options.ToText(), null);
-        Assert.Equal(face, restored.Typeface);
+        Assert.Equal("Grand9K", restored.FontOf(FontRole.Radial));
+        Assert.Equal("Comic Sans MS", restored.FontOf(FontRole.ChatLog));
+        Assert.Equal("Comic Sans MS", restored.FontOf(FontRole.Guidebook));
+        Assert.Equal(FontRoles.Default, restored.FontOf(FontRole.Hotbar));
         Assert.Equal(155, restored.RadialScalePercent);
         Assert.Equal(1.55f, restored.ListScale);
     }
@@ -354,14 +359,11 @@ public class PlayOptionsTests
     }
 
     [Fact]
-    public void TheVersionLineIsOnByDefaultAndSaved()
+    public void TheRetiredVersionLineOptionIsReadAndDropped()
     {
         var options = new PlayOptions();
-        Assert.True(options.ShowVersionLine);
-        Assert.Contains("show_version_line=true", options.ToText());
-        options.ShowVersionLine = false;
-        Assert.Contains("show_version_line=false", options.ToText());
-        Assert.False(PlayOptions.Parse(options.ToText(), null).ShowVersionLine);
+        Assert.True(options.TrySet("show_version_line", "false", out _));
+        Assert.DoesNotContain("show_version_line", options.ToText());
     }
 
     [Fact]

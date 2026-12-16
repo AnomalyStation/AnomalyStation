@@ -40,6 +40,7 @@ public partial class EscMenu : Control
     private Font _textFont;
     private HudSizes _sizes;
     private int _menuText;
+    private float _raster = 1f;
     private Control _corner;
     private PanelContainer _panel;
     private Label _station;
@@ -72,8 +73,8 @@ public partial class EscMenu : Control
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         _streams = streams;
         _sizes = sizes;
-        _titleFont = MenuStyle.TitleFont;
-        _textFont = MenuStyle.TextFont;
+        _titleFont = MenuStyle.FontOf(FontRole.EscHeadings);
+        _textFont = MenuStyle.FontOf(FontRole.EscText);
         // audio.ts: the one-shots at 0.6 (DEVIATION(DV208): tg's esc_middle ambient loop is not played, the dim is darker than tg's)
         _oneShot = new AudioStreamPlayer { Bus = Audio.SoundPlayer.UiBus, VolumeDb = Mathf.LinearToDb(0.6f) };
         AddChild(_oneShot);
@@ -87,7 +88,7 @@ public partial class EscMenu : Control
         stack.AddThemeConstantOverride("separation", 10);
         _panel.AddChild(stack);
         stack.AddChild(Text("Another day on...", _textFont, 17, new Color(0.7f, 0.7f, 0.7f)));
-        _station = Text("", _titleFont, 38, Colors.White);
+        _station = Text("", _titleFont, 48, Colors.White); // a Pixellari step (16 px) above the buttons' 32, which a snapped 38 is not
         _station.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         stack.AddChild(_station);
         _page = new VBoxContainer { CustomMinimumSize = new Vector2(0, 380) }; // the home page's height: the panel keeps its place between pages
@@ -102,9 +103,10 @@ public partial class EscMenu : Control
 
     internal void RefreshMenuText()
     {
-        if (_menuText == _sizes.MenuText)
+        if (_menuText == _sizes.MenuText && Mathf.IsEqualApprox(_raster, MenuStyle.EscRasterScale))
             return;
         _menuText = _sizes.MenuText;
+        _raster = MenuStyle.EscRasterScale;
         MenuStyle.ApplyText(_panel, _sizes);
         if (_corner != null)
         {
@@ -144,6 +146,9 @@ public partial class EscMenu : Control
         // the windows scale, but never past the screen (a long station name, the bug report form)
         float fit = Mathf.Min(Size.X / Mathf.Max(_panel.Size.X, 1f), Size.Y / Mathf.Max(_panel.Size.Y, 1f)) * 0.96f;
         _panel.Scale = Vector2.One * Mathf.Min(WindowScale?.Invoke() ?? 1f, fit);
+        if (MenuStyle.SetRasterScale(_panel.Scale.X, escMenu: true))
+            Callable.From(RefreshMenuText).CallDeferred(); // the pixel text re-snaps to the new scale
+        _panel.TextureFilter = MenuStyle.FilterFor(FontRole.EscHeadings, FontRole.EscText);
         _panel.Position = ((Size - _panel.Size * _panel.Scale) / 2f).Floor();
     }
 
@@ -439,7 +444,7 @@ public partial class EscMenu : Control
     {
         var label = new Label { Text = text, MouseFilter = MouseFilterEnum.Ignore };
         label.AddThemeFontOverride("font", font);
-        label.AddThemeFontSizeOverride("font_size", size);
+        MenuStyle.SetFontPixels(label, size, font);
         label.AddThemeColorOverride("font_color", color);
         return label;
     }
@@ -447,7 +452,7 @@ public partial class EscMenu : Control
     private Button MenuButton(string text, Action pressed, bool disabled = false)
     {
         var button = new Button { Text = text, Disabled = disabled, Alignment = HorizontalAlignment.Left, CustomMinimumSize = new Vector2(0, 46), FocusMode = FocusModeEnum.None };
-        button.AddThemeFontOverride("font", _titleFont);
+        button.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.EscHeadings));
         button.AddThemeFontSizeOverride("font_size", 32);
         ColorMenuButton(button);
         button.Pressed += pressed;

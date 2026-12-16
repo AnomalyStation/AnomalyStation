@@ -379,7 +379,8 @@ public static class PreferencesMenu
         };
         var nameColumn = new UiNode(UiKind.Stack) { Vertical = true }.With(new UiNode(UiKind.StackItem)
         {
-            Key = "jobName", Background = hovered ? JobSelection.Lighten(background, 15) : null,
+            // tg's pl 0.3em, pt 0.2em, widened so the name clears the row's edge in the pixel font
+            Key = "jobName", Background = hovered ? JobSelection.Lighten(background, 15) : null, Padding = (2.4, 0, 0, 6),
         }.With(nameNode));
 
         // the assigned character: "↳ name" and its times button

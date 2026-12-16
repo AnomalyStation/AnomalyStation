@@ -424,12 +424,15 @@ public static class UiTokens
     public const float CornerTile = 56f;
 
     /// <summary>The swap-hands key cap in the inactive hand box's top outer corner: its height ...</summary>
-    public const float SwapCapHeight = 18f;
+    public const float SwapCapHeight = 13.8f;
 
     /// <summary>... the room between it and the box's edges ...</summary>
     public const float SwapCapInset = 3f;
 
-    /// <summary>... and its text size.</summary>
+    /// <summary>... and its text size; every key cap (swap hands, bar cells, tg action buttons) uses this size and height.</summary>
+    public const float KeyCapFont = 9.2f;
+
+    /// <summary>The text size of the labels drawn beside the key caps: a slot's name, an item's count, a tg action's bound key.</summary>
     public const float SwapCapFont = 12f;
 
     /// <summary>A key cap's label too wide for its cap is drawn smaller, to this share of the cap's text size at least, then cut (LiveHud.CapLabel).</summary>

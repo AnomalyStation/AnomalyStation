@@ -201,6 +201,7 @@ public sealed partial class ChatWindow : Control
     public override void _Ready()
     {
         Name = "ChatWindow";
+        Theme = MenuStyle.ChatWindowTheme;
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
 
@@ -225,11 +226,10 @@ public sealed partial class ChatWindow : Control
         _header = header;
         var options = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         options.AddThemeConstantOverride("separation", 2);
-        _title = TguiRender.Text("  Chat", null, false, 14, null);
+        _title = TguiRender.Text("Chat", null, false, 14, null);
         _title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         _title.MouseFilter = MouseFilterEnum.Ignore;
-        options.AddChild(_title);
-        // tg's ChatPanel settings button: the current page's settings (ChatPageSettings) under the tabs
+        // tg's ChatPanel settings button: the current page's settings (ChatPageSettings) under the tabs; at the header's left, before the title
         var gear = new Button { Text = "⚙", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = "Chat settings" };
         gear.AddThemeColorOverride("font_color", TguiTheme.TitleText);
         gear.Pressed += () =>
@@ -238,6 +238,7 @@ public sealed partial class ChatWindow : Control
             _settingsKey = null;
         };
         options.AddChild(gear);
+        options.AddChild(_title);
         foreach (ChatChrome.HeaderOption option in ChatChrome.HeaderOptions(inBar: false))
         {
             Button button = option switch
@@ -263,6 +264,7 @@ public sealed partial class ChatWindow : Control
         _tabsRow.AddChild(_tabs);
         column.AddChild(_tabsRow);
         _settings = new VBoxContainer { Visible = false };
+        _settings.AddThemeConstantOverride("separation", 0); // compact: the panel sits over the log
         column.AddChild(_settings);
 
         // tg's ChatPanel: the log, and "Scroll to bottom" while it is scrolled up
@@ -781,6 +783,10 @@ public sealed partial class ChatWindow : Control
         _channel.CustomMinimumSize = new Vector2(narrow ? ChatChrome.ChipCompactWidth : ChatChrome.ChipWidth, 0);
         SyncTabs();
         SyncSettings();
+        // typed text as the log shows it; the empty field's hint ("Type here…") in the tabs' and buttons' font
+        Font inputFont = MenuStyle.FontOf(_edit.Text.Length > 0 ? FontRole.ChatLog : FontRole.ChatTabs);
+        if (_edit.GetThemeFont("font") != inputFont)
+            _edit.AddThemeFontOverride("font", inputFont);
         SaveChat();
         SyncLog();
         if (anchor is ChatScrollAnchor saved)
@@ -895,12 +901,14 @@ public sealed partial class ChatWindow : Control
         if (!page.IsMain)
             row.AddChild(SettingsButton("«", "Reorder tab to the left", () => _log.MovePage(-1)));
         var name = new LineEdit { Text = page.Name, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        name.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
         name.FocusExited += () => Rename(name.Text);
         name.TextSubmitted += Rename;
         row.AddChild(name);
         if (!page.IsMain)
             row.AddChild(SettingsButton("»", "Reorder tab to the right", () => _log.MovePage(1)));
         var mute = new CheckBox { Text = "Mute", ButtonPressed = page.HideUnreadCount, FocusMode = FocusModeEnum.None, TooltipText = "Disables unread counter" };
+        Compact(mute);
         mute.Toggled += on => Changed(() => _log.SetHideUnreadCount(on));
         row.AddChild(mute);
         if (!page.IsMain)
@@ -910,11 +918,14 @@ public sealed partial class ChatWindow : Control
 
         void Types(string heading, bool admin)
         {
-            _settings.AddChild(TguiRender.Text(heading, null, true, 13, null));
+            _settings.AddChild(TguiRender.Text(heading, null, true, TguiRender.FontSize, null));
             var flow = new HFlowContainer();
+            flow.AddThemeConstantOverride("h_separation", 2);
+            flow.AddThemeConstantOverride("v_separation", 0);
             foreach (ChatMessageType type in ChatLog.MessageTypes.Where(t => !t.Important && t.Admin == admin))
             {
                 var box = new CheckBox { Text = type.Name, ButtonPressed = page.AcceptedTypes.GetValueOrDefault(type.Type), FocusMode = FocusModeEnum.None, TooltipText = type.Description };
+                Compact(box);
                 string picked = type.Type;
                 box.Toggled += _ => Changed(() => _log.ToggleAcceptedType(picked));
                 flow.AddChild(box);
@@ -923,6 +934,15 @@ public sealed partial class ChatWindow : Control
         }
         Types("Messages to display", admin: false);
         Types("Admin stuff", admin: true);
+    }
+
+    // the settings' check boxes at the tabs' text size, without the theme's padding
+    private static void Compact(CheckBox box)
+    {
+        box.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
+        box.AddThemeConstantOverride("h_separation", 2);
+        foreach (string state in new[] { "normal", "hover", "pressed", "hover_pressed", "focus" })
+            box.AddThemeStyleboxOverride(state, new StyleBoxEmpty { ContentMarginLeft = 1, ContentMarginRight = 4 });
     }
 
     private void Rename(string name)

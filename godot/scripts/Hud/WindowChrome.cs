@@ -53,6 +53,7 @@ public sealed class WindowChrome
         var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         Label label = TguiRender.Text("  " + title, null, false, 14, null);
         label.AddThemeColorOverride("font_color", TguiTheme.TitleText);
+        label.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.HudWindowTitles));
         label.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         label.MouseFilter = Control.MouseFilterEnum.Ignore;
         row.AddChild(label);

@@ -36,6 +36,9 @@ public sealed class TguiRenderEnv
 
     /// <summary>M10 slice D: the control of a ByondUi map (the host keeps it across rebuilds), or null for an empty box.</summary>
     public Func<UiNode, Control> MapView;
+
+    /// <summary>The font role of the window's section titles (the character and job windows pick theirs apart).</summary>
+    public FontRole Titles = FontRole.TguiTitles;
 }
 
 public static class TguiRender
@@ -475,8 +478,17 @@ public static class TguiRender
         }
         // a coloured item (tgui's style background: the preferences' job rows in their department's colour)
         Container item = node.Background != null ? new PanelContainer() : new MarginContainer();
+        (double top, double right, double bottom, double left) = node.Padding ?? default; // tgui's pl/pt on the item
         if (node.Background != null)
-            item.AddThemeStyleboxOverride("panel", Flat(TguiTheme.Named(node.Background) ?? TguiTheme.Hex(node.Background), 0));
+        {
+            StyleBoxFlat panel = Flat(TguiTheme.Named(node.Background) ?? TguiTheme.Hex(node.Background), 0);
+            if (node.Padding != null)
+                (panel.ContentMarginTop, panel.ContentMarginRight, panel.ContentMarginBottom, panel.ContentMarginLeft) = ((float)top, (float)right, (float)bottom, (float)left);
+            item.AddThemeStyleboxOverride("panel", panel);
+        }
+        else if (node.Padding != null)
+            foreach ((string side, double pixels) in new[] { ("margin_top", top), ("margin_right", right), ("margin_bottom", bottom), ("margin_left", left) })
+                item.AddThemeConstantOverride(side, (int)Math.Round(pixels));
         item.AddChild(inner);
         if (node.Grow > 0)
         {
@@ -531,8 +543,12 @@ public static class TguiRender
             else
             {
                 Label text = Text(node.Title ?? "", null, true, 14, null);
-                if (node.Color != null)
-                    text.AddThemeColorOverride("font_color", TguiTheme.Named(node.Color) ?? TguiTheme.Hex(node.Color)); // a named colour (the orbit menu's "label") or a hex
+                text.AddThemeFontOverride("font", MenuStyle.FontOf(env.Titles)); // a section's title: the window's titles' font
+                if (MenuStyle.IsPixel(env.Titles))
+                    text.AddThemeConstantOverride("outline_size", 0); // tgui's bold drawn as an outline in the same ink smears a pixel face
+                if (node.Color != null) // a named colour (the orbit menu's "label") or a hex; the bold outline in the same ink, or the default shows round it
+                    foreach (string ink in new[] { "font_color", "font_outline_color" })
+                        text.AddThemeColorOverride(ink, TguiTheme.Named(node.Color) ?? TguiTheme.Hex(node.Color));
                 title = text;
             }
             title.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
@@ -864,6 +880,11 @@ public static class TguiRender
                 content.OffsetLeft = (float)left + outline;
                 content.ClipContents = true; // tgui's Button hides what overflows its box
             }
+            else if (node.Height == null) // a row of text (JobSelection's job): the button's own side padding, as a plain button's label has
+            {
+                (content.OffsetLeft, content.OffsetRight) = (6, -6);
+                content.ClipContents = true;
+            }
             button.AddChild(content);
             normal.ContentMarginLeft = normal.ContentMarginRight = normal.ContentMarginTop = normal.ContentMarginBottom = 0;
             // a Godot button's size takes no account of its children: an unsized one (FeatureColorInput's square and "Change") takes its
@@ -874,7 +895,7 @@ public static class TguiRender
                     Vector2 size = button.CustomMinimumSize;
                     foreach (Node child in content.GetChildren())
                         if (child is Control c)
-                            size = size.Max(c.GetCombinedMinimumSize() + new Vector2(8, 2));
+                            size = size.Max(c.GetCombinedMinimumSize() + new Vector2(Math.Max(8f, content.OffsetLeft - content.OffsetRight), 2));
                     button.CustomMinimumSize = size;
                 };
         }

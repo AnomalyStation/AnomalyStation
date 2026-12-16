@@ -81,6 +81,7 @@ public partial class StatPanelWindow : PanelContainer
         layer.AddChild(this);
         _chrome.Place(firstPlace.Position, firstPlace.Size);
         _toggle = new Button { Text = "Stat Panel", FocusMode = FocusModeEnum.None, Visible = false, Position = new Vector2(96, 8), TooltipText = "tg's stat panel: the status, the verbs and the admin tabs" };
+        _toggle.TextureFilter = TextureFilterEnum.Nearest; // HUD text is drawn 1:1 (MenuStyle): its pixel faces' whole-step scaling stays sharp
         _toggle.Pressed += Toggle;
         layer.AddChild(_toggle);
     }
@@ -91,6 +92,8 @@ public partial class StatPanelWindow : PanelContainer
     public override void _Process(double delta)
     {
         Rect2? dockedIn = _toggle.Visible ? DockedIn?.Invoke() : null;
+        if (MenuStyle.FontOf(FontRole.HudText) is var face && _toggle.GetThemeFont("font") != face)
+            _toggle.AddThemeFontOverride("font", face); // the HUD text font, which Settings can change
         if (_toggle.Flat != dockedIn.HasValue) // DV790: docked, flat and at the strip's text size as Settings; else upstream's button
         {
             _toggle.Flat = dockedIn.HasValue;
@@ -99,13 +102,13 @@ public partial class StatPanelWindow : PanelContainer
         }
         if (dockedIn is Rect2 info) // DV785: at the right end of the docked strip, as tall as it
         {
-            _toggle.AddThemeFontSizeOverride("font_size", DockedFont?.Invoke() ?? 14);
+            _toggle.AddThemeFontSizeOverride("font_size", MenuStyle.HudPixels(FontRole.HudText, DockedFont?.Invoke() ?? 14));
             HudRect at = HudFrame.CommandsPlace(new HudRect(info.Position.X, info.Position.Y, info.Size.X, info.Size.Y), _toggle.GetCombinedMinimumSize().X, info.Size.Y);
             (_toggle.Position, _toggle.Size) = (new Vector2(at.Left, at.Top), new Vector2(at.Width, at.Height));
         }
         else if (_toggle.Visible) // beside the action buttons, not over them
         {
-            _toggle.AddThemeFontSizeOverride("font_size", Mathf.RoundToInt(16 * PopupScale.For(GetViewportRect().Size.Y)));
+            _toggle.AddThemeFontSizeOverride("font_size", MenuStyle.HudPixels(FontRole.HudText, Mathf.RoundToInt(16 * PopupScale.For(GetViewportRect().Size.Y))));
             _toggle.Size = _toggle.GetCombinedMinimumSize();
             _toggle.Position = new Vector2(Mathf.Max(16f, (_rowRight?.Invoke() ?? 0f) + 8f), 8);
         }

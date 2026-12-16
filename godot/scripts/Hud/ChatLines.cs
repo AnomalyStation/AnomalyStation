@@ -59,6 +59,7 @@ public partial class ChatLines : Control
 
     public override void _Ready()
     {
+        TextureFilter = TextureFilterEnum.Nearest; // HUD text is drawn 1:1 (MenuStyle): its pixel faces' whole-step scaling stays sharp
         Name = "Feedback";
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
@@ -79,7 +80,7 @@ public partial class ChatLines : Control
     {
         Vector2 size = GetViewportRect().Size;
         Vector2 centre = size / 2f;
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.ChatOverlay);
         float k = TextScale, kc = k * ChatScale; // the chat block's own scale (kc); the screentip, the balloon and the bars below keep the HUD's
         // Chat: the newest at the bottom, above the hands' row and clear of the bottom row in the round (ChatPlace.LinesBottom).
         _links.Clear();
@@ -145,7 +146,7 @@ public partial class ChatLines : Control
                     colour = ToColor(ChatStyles.AnimatedColor(run.Style.Effect, Time.GetTicksMsec() / 1000.0), line.Alpha); // _Process redraws while lines show
                 int runSize = SizeOf(chatSize, run.Style);
                 // a glow (text-shadow: mansus, cyan) is an outline of its colour in the black one's place
-                DrawStringOutline(face, at, run.Text, HorizontalAlignment.Left, -1, runSize, Math.Max(1, (int)Math.Round((run.Style.Glow != 0 ? 7 : 5) * kc)),
+                MenuStyle.DrawOutline(this, face, at, run.Text, HorizontalAlignment.Left, -1, runSize, Math.Max(1, (int)Math.Round((run.Style.Glow != 0 ? 7 : 5) * kc)),
                     run.Style.Glow != 0 ? ToColor(run.Style.Glow, 0.6f * line.Alpha) : outline);
                 DrawString(face, at, run.Text, HorizontalAlignment.Left, -1, runSize, run.Href != null ? linkColour : colour);
                 if (run.Href == null)
@@ -159,15 +160,16 @@ public partial class ChatLines : Control
         }
         float u = UiTokens.Unit(Metrics);
         if (PromptName != null)
-            DrawPrompts(font, UiTokens.TipUnit(Metrics));
+            DrawPrompts(MenuStyle.FontOf(FontRole.Screentips), UiTokens.TipUnit(Metrics));
         if (!string.IsNullOrEmpty(Balloon))
         {
             HudRect row = KeyChips.BalloonRow(Metrics);
             float bu = u * Metrics.TextGrowth;
-            Text(font, new Vector2(row.Left, centre.Y + UiTokens.BalloonBaseline * bu), Balloon, FontPx(UiTokens.BalloonFont, bu), new Color(1f, 1f, 1f, BalloonAlpha), row.Width, BalloonAlpha, center: true);
+            Text(MenuStyle.FontOf(FontRole.Balloons), new Vector2(row.Left, centre.Y + UiTokens.BalloonBaseline * bu), Balloon, MenuStyle.HudPixels(FontRole.Balloons, FontPx(UiTokens.BalloonFont, bu)), new Color(1f, 1f, 1f, BalloonAlpha), row.Width, BalloonAlpha, center: true);
         }
         // The bars (ProgressBarLayout, the owner, 2026-10-18): an item's under its action button at the top left, the others in a column at
         // the top edge's middle with a label and the percent above each, out of the view's middle.
+        font = MenuStyle.FontOf(FontRole.ProgressBars);
         int barText = Px(ProgressBarLayout.FontSize);
         float barAscent = font.GetAscent(barText);
         var outlineColour = new Color(0, 0, 0, 0.85f);
@@ -182,13 +184,13 @@ public partial class ChatLines : Control
             if (!string.IsNullOrEmpty(bar.Label))
             {
                 var at = new Vector2(bar.LabelBox.Left, bar.LabelBox.Top + barAscent);
-                DrawStringOutline(font, at, bar.Label, HorizontalAlignment.Left, -1, barText, Px(4), outlineColour);
+                MenuStyle.DrawOutline(this, font, at, bar.Label, HorizontalAlignment.Left, -1, barText, Px(4), outlineColour);
                 DrawString(font, at, bar.Label, HorizontalAlignment.Left, -1, barText, Colors.White);
             }
             if (!string.IsNullOrEmpty(bar.Percent))
             {
                 var at = new Vector2(bar.PercentBox.Left, bar.PercentBox.Top + barAscent);
-                DrawStringOutline(font, at, bar.Percent, HorizontalAlignment.Left, -1, barText, Px(4), outlineColour);
+                MenuStyle.DrawOutline(this, font, at, bar.Percent, HorizontalAlignment.Left, -1, barText, Px(4), outlineColour);
                 DrawString(font, at, bar.Percent, HorizontalAlignment.Left, -1, barText, new Color(0.75f, 1f, 0.8f));
             }
         }
@@ -232,7 +234,7 @@ public partial class ChatLines : Control
     private void Outlined(Font font, Vector2 at, string text, int fontSize, float width, float alpha, float u)
     {
         int outline = Math.Max(1, (int)Math.Round(UiTokens.TextOutlineWidth * u));
-        DrawStringOutline(font, at, text, HorizontalAlignment.Left, width, fontSize, outline, Rgba(UiTokens.TextOutline, Math.Min(1f, 2f * alpha)));
+        MenuStyle.DrawOutline(this, font, at, text, HorizontalAlignment.Left, width, fontSize, outline, Rgba(UiTokens.TextOutline, Math.Min(1f, 2f * alpha)));
         DrawString(font, at, text, HorizontalAlignment.Left, width, fontSize, Rgba(UiTokens.LocalText, alpha));
     }
 
@@ -263,7 +265,7 @@ public partial class ChatLines : Control
         Bars.Clear();
         if (bars.Count == 0)
             return;
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.ProgressBars);
         int size = Px(ProgressBarLayout.FontSize);
         Bars.AddRange(ProgressBarLayout.Place(bars, ownEntity, TextScale, GetViewportRect().Size.X, font.GetHeight(size), buttonOf,
             text => font.GetStringSize(text, HorizontalAlignment.Left, -1, size).X));
@@ -292,7 +294,7 @@ public partial class ChatLines : Control
             return own; // the chat sheet's families (sans, papyrus, robot, the clown's) and code's monospace
         if (!style.Bold && !style.Italic)
             return font;
-        return MenuStyle.Styled(style.Bold, style.Italic);
+        return MenuStyle.FontOf(FontRole.ChatOverlay, style.Bold, style.Italic);
     }
 
     private static Color ToColor(uint rgba, float alpha) =>
@@ -392,7 +394,7 @@ public partial class ChatLines : Control
     private void Text(Font font, Vector2 position, string text, int fontSize, Color colour, float width, float alpha, bool center = false, HorizontalAlignment? align = null)
     {
         HorizontalAlignment alignment = align ?? (center ? HorizontalAlignment.Center : HorizontalAlignment.Left);
-        DrawStringOutline(font, position, text, alignment, width, fontSize, Px(5), new Color(0, 0, 0, 0.85f * alpha));
+        MenuStyle.DrawOutline(this, font, position, text, alignment, width, fontSize, Px(5), new Color(0, 0, 0, 0.85f * alpha));
         DrawString(font, position, text, alignment, width, fontSize, colour);
     }
 }

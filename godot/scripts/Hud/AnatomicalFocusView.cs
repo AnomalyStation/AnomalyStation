@@ -23,7 +23,7 @@ public sealed partial class AnatomicalFocusView : Control
     private const float BannerTop = 52f, BannerLine = 16f, DashLength = 6f, DashGap = 4f; // below the build title line at the top of the screen
 
     // The tags' titles and the banner's title: 12 px semibold (section 20), the maptext sans's family list at weight 600.
-    private static readonly Font Semibold = new SystemFont { FontNames = MaptextFonts.SansNames, FontWeight = 600, Antialiasing = TextServer.FontAntialiasing.Gray };
+    private static readonly Font Semibold = new SystemFont { FontNames = new[] { "Verdana", "DejaVu Sans", "Bitstream Vera Sans" }, FontWeight = 600, Antialiasing = TextServer.FontAntialiasing.Gray };
 
     // rgba(14,18,22,0.85) pill, a 1 px rim, the words in near white (section 20)
     private static readonly Color Pill = new(14f / 255f, 18f / 255f, 22f / 255f, 0.85f);
@@ -42,6 +42,7 @@ public sealed partial class AnatomicalFocusView : Control
 
     public override void _Ready()
     {
+        TextureFilter = TextureFilterEnum.Nearest; // HUD text is drawn 1:1 (MenuStyle): its pixel faces' whole-step scaling stays sharp
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsPreset(LayoutPreset.FullRect);
     }
@@ -136,7 +137,7 @@ public sealed partial class AnatomicalFocusView : Control
 
     private void DrawBanner()
     {
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.FontOf(FontRole.Hotbar);
         string first = "ANATOMICAL FOCUS", second = "hold " + _key;
         float width = Math.Max(Semibold.GetStringSize(first, HorizontalAlignment.Left, -1, (int)FontSize).X, font.GetStringSize(second, HorizontalAlignment.Left, -1, (int)SubFontSize).X) + 2 * TagPad;
         var box = new Rect2(GetViewportRect().Size.X / 2f - width / 2f, BannerTop, width, 2 * BannerLine + 6f);
@@ -148,7 +149,7 @@ public sealed partial class AnatomicalFocusView : Control
 
     private void DrawTag(TagBox tag)
     {
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.FontOf(FontRole.Hotbar);
         DrawLine(tag.Edge, tag.Dot, tag.Line, 1f, true);
         DrawCircle(tag.Dot, DotRadius, tag.Line);
         Color edge = tag.Hovered ? Cyan : Rim, words = tag.Hovered ? Cyan : Words;
@@ -177,7 +178,7 @@ public sealed partial class AnatomicalFocusView : Control
     // A tag on the left of the picture ends Gap short of its left edge, on the right starts Gap past its right edge; centred on centreY.
     private static TagBox TagAt(string text, string sub, Vector2 dot, Color line, bool hovered, TagSide side, float minX, float maxX, float centreY, float height)
     {
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.FontOf(FontRole.Hotbar);
         float width = Semibold.GetStringSize(text, HorizontalAlignment.Left, -1, (int)FontSize).X + 2 * TagPad;
         if (sub != null)
             width = Math.Max(width, font.GetStringSize(sub, HorizontalAlignment.Left, -1, (int)SubFontSize).X + 2 * TagPad);

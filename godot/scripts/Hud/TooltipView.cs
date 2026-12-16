@@ -23,10 +23,11 @@ public partial class TooltipView : Control
     private TooltipBox _box;
     private string _laidText, _laidTheme;
     private float _laidScale;
-    private UiTypeface _laidTypeface;
+    private int _laidFonts;
 
     public TooltipView()
     {
+        TextureFilter = TextureFilterEnum.Nearest; // HUD text is drawn 1:1 (MenuStyle): its pixel faces' whole-step scaling stays sharp
         MouseFilter = MouseFilterEnum.Ignore;
         Visible = false;
     }
@@ -49,9 +50,9 @@ public partial class TooltipView : Control
 
         scale = Mathf.Max(0.5f, scale);
         string theme = HudArt.TooltipTheme(tooltip.Theme); // DV741: the interface theme's style, while it is one of tg's
-        if (_box == null || tooltip.Text != _laidText || theme != _laidTheme || !Mathf.IsEqualApprox(scale, _laidScale) || _laidTypeface != MenuStyle.Typeface)
+        if (_box == null || tooltip.Text != _laidText || theme != _laidTheme || !Mathf.IsEqualApprox(scale, _laidScale) || _laidFonts != MenuStyle.FontsVersion)
         {
-            _laidTypeface = MenuStyle.Typeface;
+            _laidFonts = MenuStyle.FontsVersion;
             _box = TooltipLayout.Place(tooltip.Text, theme, new ScaledMetrics(_fonts, scale));
             _laidText = tooltip.Text;
             _laidTheme = theme;
@@ -87,7 +88,7 @@ public partial class TooltipView : Control
             int fontSize = MaptextFonts.ScreenSize(style.SizePx, s);
             var pos = new Vector2(Mathf.Round(origin.X + placed.X * s), Mathf.Round(origin.Y + placed.Baseline * s));
             Color color = ToColor(style.Rgba);
-            DrawString(font, pos, placed.Text, HorizontalAlignment.Left, -1, fontSize, color);
+            MenuStyle.DrawText(this, font, pos, placed.Text, HorizontalAlignment.Left, -1, fontSize, color); // a pixel bold strikes twice
             if (style.Underline)
                 DrawLine(pos + new Vector2(0, Mathf.Max(1f, s)), pos + new Vector2(placed.Width * s, Mathf.Max(1f, s)), color, Mathf.Max(1f, s));
         }
@@ -98,8 +99,8 @@ public partial class TooltipView : Control
 
     // Only the tooltip page's ordinary sans follows the UI. Explicit families and world maptext are independent.
     private static Font TipFace(MaptextFonts fonts, in MaptextStyle style) =>
-        style.Font == MaptextFont.Sans && MenuStyle.Typeface != UiTypeface.Original
-            ? MenuStyle.Styled(style.Bold, style.Italic) : fonts.Get(style.Font, style.Bold, style.Italic);
+        style.Font == MaptextFont.Sans
+            ? MenuStyle.FontOf(FontRole.Tooltips, style.Bold, style.Italic) : fonts.Get(style.Font, style.Bold, style.Italic);
 
     // The fonts' measurements at the drawn size, in CSS pixels: the box is laid out with the widths the text is drawn with.
     private sealed class ScaledMetrics : IMaptextMetrics

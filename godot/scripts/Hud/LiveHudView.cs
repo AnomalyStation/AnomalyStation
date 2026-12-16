@@ -170,7 +170,7 @@ public partial class LiveHudView : Control
 
     public override void _Draw()
     {
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.Hotbar);
         if (_dock != null)
         {
             Color back = ChatLines.Rgba(HudChrome.DockBack), edge = ChatLines.Rgba(HudChrome.DockEdge);
@@ -256,7 +256,7 @@ public partial class LiveHudView : Control
         if (h.Swap != null && (h.LeftActive ? h.HasRight : h.HasLeft))
         {
             float k = h.LeftActive ? h.Layout.RightUnit : h.Layout.LeftUnit;
-            int capSize = UiTokens.HudLabelFont(UiTokens.SwapCapFont * k, LabelPercent);
+            int capSize = UiTokens.HudLabelFont(UiTokens.KeyCapFont * k, LabelPercent);
             float capWidth = font.GetStringSize(h.Swap, HorizontalAlignment.Left, -1, capSize).X + 2 * UiTokens.SwapCapInset * k;
             HudRect cap = LiveHud.SwapCap(h.Layout, h.LeftActive, h.RightActive, capWidth);
             if (cap.Width > 0f) // over the corner of the item's picture
@@ -341,7 +341,8 @@ public partial class LiveHudView : Control
 
     public static void DrawCellCap(CanvasItem canvas, Font font, HudRect cell, string label, float k, float alpha, int labelPercent)
     {
-        int capSize = UiTokens.HudLabelFont(UiTokens.SwapCapFont * k, labelPercent);
+        font = MenuStyle.FontOf(FontRole.KeyCaps);
+        int capSize = UiTokens.HudLabelFont(UiTokens.KeyCapFont * k, labelPercent);
         HudRect cap = LiveHud.CellCap(cell, k, font.GetStringSize(label, HorizontalAlignment.Left, -1, capSize).X + 2 * UiTokens.SwapCapInset * k);
         if (cap.Width > 0f)
             DrawCap(canvas, font, cap, label, capSize, k, alpha, cell, labelPercent);
@@ -353,6 +354,7 @@ public partial class LiveHudView : Control
     /// </summary>
     private static void DrawCap(CanvasItem canvas, Font font, HudRect cap, string label, int size, float k, float alpha, HudRect cell, int labelPercent)
     {
+        font = MenuStyle.FontOf(FontRole.KeyCaps);
         (string text, int fitted) = LiveHud.CapLabel(label, cap.Width - 2 * UiTokens.SwapCapInset * k, size,
             (t, s) => font.GetStringSize(t, HorizontalAlignment.Left, -1, s).X);
         if (labelPercent > 100)
@@ -374,8 +376,8 @@ public partial class LiveHudView : Control
         /// <summary>The cap for <paramref name="label"/> in the button <paramref name="button"/> at <paramref name="unit"/> screen pixels per reference pixel; in its top right corner when <paramref name="right"/> (DV918, LiveHud.RightCap).</summary>
         public void Set(HudRect button, string label, float unit, int labelPercent, bool right = false)
         {
-            int size = UiTokens.HudLabelFont(UiTokens.SwapCapFont * unit, labelPercent);
-            float width = MenuStyle.BodyFont.GetStringSize(label, HorizontalAlignment.Left, -1, size).X + 2 * UiTokens.SwapCapInset * unit;
+            int size = UiTokens.HudLabelFont(UiTokens.KeyCapFont * unit, labelPercent);
+            float width = MenuStyle.FontOf(FontRole.KeyCaps).GetStringSize(label, HorizontalAlignment.Left, -1, size).X + 2 * UiTokens.SwapCapInset * unit;
             HudRect cap = right ? LiveHud.RightCap(button, unit, width) : LiveHud.CellCap(button, unit, width);
             if (cap == _cap && label == _label && unit == _unit && button == _button && labelPercent == _labelPercent)
                 return;
@@ -387,7 +389,7 @@ public partial class LiveHudView : Control
         public override void _Draw()
         {
             if (_label != null && _cap.Width > 0f)
-                DrawCap(this, MenuStyle.BodyFont, _cap, _label, _size, _unit, 1f, _button, _labelPercent);
+                DrawCap(this, MenuStyle.FontOf(FontRole.KeyCaps), _cap, _label, _size, _unit, 1f, _button, _labelPercent);
         }
     }
 
@@ -476,7 +478,7 @@ public partial class LiveHudView : Control
         public override void _Draw()
         {
             DrawSetTransform(-Position); // drawn in the screen's pixels, cut at this view's rectangle
-            Font font = MenuStyle.BodyFont;
+            Font font = MenuStyle.FontOf(FontRole.Hotbar);
             float k = _unit;
             _back.BgColor = ChatLines.Rgba(HudChrome.StorageBack);
             _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * k)));
@@ -609,7 +611,7 @@ public partial class LiveHudView : Control
                 return;
             DrawSetTransform(-Position); // drawn in the screen's pixels, cut at this view's rectangle
             StripScene s = _scene;
-            Font font = MenuStyle.BodyFont;
+            Font font = MenuStyle.FontOf(FontRole.Hotbar);
             float k = s.Unit;
             _back.BgColor = ChatLines.Rgba(HudChrome.CharacterBack); // opaque, so the target stands out from the room
             _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * k)));

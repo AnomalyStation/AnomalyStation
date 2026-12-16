@@ -41,7 +41,7 @@ public partial class MinimapPanel : Control
     private PlayOptions _options;
     private Action _saved;
     private readonly Dictionary<int, (MinimapLayout Layout, ImageTexture Texture)> _levels = new();
-    private readonly Dictionary<(string Code, int Size, UiTypeface Typeface), float> _labelWidths = new();
+    private readonly Dictionary<(string Code, int Size, int Fonts), float> _labelWidths = new();
     private (MinimapLayout Layout, ImageTexture Texture) _shown;
     private Vector2 _mob; // the own mob, world tiles
     private Vector2 _centre; // the view's centre of the last draw, world tiles
@@ -227,7 +227,7 @@ public partial class MinimapPanel : Control
 
     private void DrawLabels(MinimapLayout layout, float ppt)
     {
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.Minimap);
         float height = font.GetHeight(LabelFontSize);
         var panel = new Rect2(Vector2.Zero, Size);
         foreach (MinimapLayout.Label label in layout.Visible(ppt, LabelWidth, height))
@@ -237,15 +237,15 @@ public partial class MinimapPanel : Control
             if (!panel.Encloses(new Rect2(at.X - width / 2, at.Y - height / 2, width, height)))
                 continue; // a label cut by the edge reads as another code
             var baseline = new Vector2(at.X - width / 2, at.Y - height / 2 + font.GetAscent(LabelFontSize));
-            DrawStringOutline(font, baseline, label.Code, HorizontalAlignment.Left, -1, LabelFontSize, 3, Colors.Black);
+            MenuStyle.DrawOutline(this, font, baseline, label.Code, HorizontalAlignment.Left, -1, LabelFontSize, 3, Colors.Black);
             DrawString(font, baseline, label.Code, HorizontalAlignment.Left, -1, LabelFontSize, Colors.White);
         }
     }
 
     private float LabelWidth(string code)
     {
-        if (!_labelWidths.TryGetValue((code, LabelFontSize, MenuStyle.Typeface), out float width))
-            _labelWidths[(code, LabelFontSize, MenuStyle.Typeface)] = width = MenuStyle.BodyFont.GetStringSize(code, HorizontalAlignment.Left, -1, LabelFontSize).X;
+        if (!_labelWidths.TryGetValue((code, LabelFontSize, MenuStyle.FontsVersion), out float width))
+            _labelWidths[(code, LabelFontSize, MenuStyle.FontsVersion)] = width = MenuStyle.FontOf(FontRole.Minimap).GetStringSize(code, HorizontalAlignment.Left, -1, LabelFontSize).X;
         return width;
     }
 
@@ -326,7 +326,7 @@ public partial class MinimapPanel : Control
             ?? (_mobs?.Z == layout.Map.Z ? MinimapLayout.MobAt(_mobs, x, y) : null) ?? layout.AreaNameAt(x, y); // tg's hover: a blip first
         if (string.IsNullOrEmpty(name))
             return;
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.Minimap);
         Vector2 size = font.GetStringSize(name, HorizontalAlignment.Left, -1, HoverFontSize);
         var box = new Rect2(at + new Vector2(10, -size.Y - 4), size + new Vector2(8, 4));
         box.Position = new Vector2(Mathf.Clamp(box.Position.X, 0, Mathf.Max(0, Size.X - box.Size.X)), Mathf.Clamp(box.Position.Y, 0, Mathf.Max(0, Size.Y - box.Size.Y)));

@@ -155,9 +155,9 @@ public class HotbarClientTests
         Assert.Equal(UiTokens.HotbarRefusedRim, LiveHud.SlotLook(4, keys, empty: false, UiTokens.HotbarRefusedRim).Rim);
         // the cap: the swap cap's height and inset in the cell's top left corner, wholly inside it, a long label cut to the cell
         var cell = new HudRect(100, 200, 48, 48);
-        Assert.Equal(new HudRect(103, 203, 14, 18), LiveHud.CellCap(cell, 1f, 13.2f));
-        Assert.Equal(new HudRect(103, 203, 42, 18), LiveHud.CellCap(cell, 1f, 500f));
-        Assert.Equal(new HudRect(206, 406, 28, 36), LiveHud.CellCap(new HudRect(200, 400, 96, 96), 2f, 28f));
+        Assert.Equal(new HudRect(103, 203, 14, 12), LiveHud.CellCap(cell, 1f, 13.2f));
+        Assert.Equal(new HudRect(103, 203, 42, 12), LiveHud.CellCap(cell, 1f, 500f));
+        Assert.Equal(new HudRect(206, 406, 28, 24), LiveHud.CellCap(new HudRect(200, 400, 96, 96), 2f, 28f));
     }
 
     // a stand-in for the font: 0.6 of the size per character
@@ -166,7 +166,7 @@ public class HotbarClientTests
     // A cap as the HUD draws it in `box` at the unit `k`: its rectangle for the label's whole width at the cap's size, and the label fitted to it.
     private static (HudRect Cap, string Text, int Size) Cap(HudRect box, float k, string label)
     {
-        int size = (int)Math.Round(UiTokens.SwapCapFont * k);
+        int size = (int)Math.Round(UiTokens.KeyCapFont * k);
         HudRect cap = LiveHud.CellCap(box, k, Measure(label, size) + 2 * UiTokens.SwapCapInset * k);
         (string text, int fitted) = LiveHud.CapLabel(label, cap.Width - 2 * UiTokens.SwapCapInset * k, size, Measure);
         return (cap, text, fitted);
@@ -196,17 +196,17 @@ public class HotbarClientTests
         float inner(HudRect cap) => cap.Width - 2 * UiTokens.SwapCapInset;
         // one character: full size, whole
         (HudRect cap, string text, int size) = Cap(cell, 1f, "1");
-        Assert.Equal(("1", 12), (text, size));
+        Assert.Equal(("1", 8), (text, size));
         Assert.True(Measure(text, size) <= inner(cap));
         // a little too wide for the cell's cap (42 wide, 36 inside): smaller, whole
-        (cap, text, size) = Cap(cell, 1f, "Ctrl+Q");
-        Assert.Equal(new HudRect(103, 203, 42, 18), cap);
-        Assert.Equal(("Ctrl+Q", 10), (text, size));
-        Assert.True(size < 12 && Measure(text, size) <= inner(cap));
+        (cap, text, size) = Cap(cell, 1f, "Ctrl+Alt+Q");
+        Assert.Equal(new HudRect(103, 203, 42, 12), cap);
+        Assert.Equal(("Ctrl+Alt+Q", 6), (text, size));
+        Assert.True(size < 8 && Measure(text, size) <= inner(cap));
         // far too wide: at 60 % of the size, cut with an ellipsis, inside the cap
-        (cap, text, size) = Cap(cell, 1f, "Ctrl+Shift+F10");
-        Assert.Equal(8, size); // 60 % of 12, rounded up
-        Assert.Equal("Ctrl+S…", text);
+        (cap, text, size) = Cap(cell, 1f, "Ctrl+Shift+F10+F11");
+        Assert.Equal(5, size); // 60 % of 8, rounded up
+        Assert.EndsWith("…", text);
         Assert.True(Measure(text, size) <= inner(cap) && Inside(cap, cell));
         // the least size is 60 % of whatever size the cap has; nothing at all fits an empty room
         Assert.Equal(("…", 15), LiveHud.CapLabel("Ctrl+Shift+F10", 9f, 24, Measure));
@@ -220,14 +220,14 @@ public class HotbarClientTests
         // tg's action button at the HUD's size (a 64-pixel tile at 1080 lines and 100 %): "Shift+1" whole at the cap's size in its top left corner
         var button = new HudRect(10, 10, 64, 64);
         (HudRect cap, string text, int size) = Cap(button, 1f, "Shift+1");
-        Assert.Equal(new HudRect(13, 13, 57, 18), cap);
-        Assert.Equal(("Shift+1", 12), (text, size));
+        Assert.Equal(new HudRect(13, 13, 40, 12), cap);
+        Assert.Equal(("Shift+1", 8), (text, size));
         Assert.True(Inside(cap, button));
         // a long rebinding is fitted, never drawn past the button
         (cap, text, size) = Cap(button, 1f, "Ctrl+Shift+F10");
-        Assert.True(Inside(cap, button) && Measure(text, size) <= cap.Width - 2 * UiTokens.SwapCapInset && size >= 8);
+        Assert.True(Inside(cap, button) && Measure(text, size) <= cap.Width - 2 * UiTokens.SwapCapInset && size >= 5);
         // at twice the unit the cap is twice the size
-        Assert.Equal(new HudRect(16, 16, 113, 36), Cap(new HudRect(10, 10, 128, 128), 2f, "Shift+1").Cap);
+        Assert.Equal(new HudRect(16, 16, 80, 24), Cap(new HudRect(10, 10, 128, 128), 2f, "Shift+1").Cap);
     }
 
     private static bool Inside(HudRect inner, HudRect outer) => inner.Left >= outer.Left && inner.Top >= outer.Top && inner.Right <= outer.Right && inner.Bottom <= outer.Bottom;

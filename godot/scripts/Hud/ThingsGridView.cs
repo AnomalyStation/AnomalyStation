@@ -18,7 +18,7 @@ public partial class ThingsGridView : Control
     private ReplicaWorld _replica;
     private IAppearanceTextures _textures;
     private readonly StyleBoxFlat _box = new();
-    private static Font Bold => MenuStyle.Styled(true, false);
+    private static Font Bold => MenuStyle.FontOf(FontRole.ThingsGrid, bold: true);
 
     /// <summary>The panel this frame (null: hidden).</summary>
     public ThingsGridLayout? Layout { get; private set; }
@@ -69,7 +69,7 @@ public partial class ThingsGridView : Control
         if (Layout is not ThingsGridLayout l)
             return;
         WheelColors t = WheelColors.Of(InterfaceThemes.Current);
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.ThingsGrid);
         float s = l.Scale, line = Mathf.Max(1f, MathF.Round(s));
         Vector2 middle = GetViewportRect().Size / 2f;
         HudRect p = l.Panel;
@@ -109,7 +109,7 @@ public partial class ThingsGridView : Control
             if (number > 0)
             {
                 int size = Px(10f * s);
-                DrawString(Bold, new Vector2(cell.Left + 4f * s, cell.Top + 3f * s + Bold.GetAscent(size)), number.ToString(CultureInfo.InvariantCulture),
+                MenuStyle.DrawText(this, Bold, new Vector2(cell.Left + 4f * s, cell.Top + 3f * s + Bold.GetAscent(size)), number.ToString(CultureInfo.InvariantCulture),
                     HorizontalAlignment.Left, -1, size, lit ? C(t.Accent) : C(t.Dim));
             }
         }
@@ -157,7 +157,7 @@ public partial class ThingsGridView : Control
         => Left(font, text, new Vector2(at.X - font.GetStringSize(text, HorizontalAlignment.Left, -1, size).X / 2f, at.Y), size, colour);
 
     private void Left(Font font, string text, Vector2 at, int size, Color colour)
-        => DrawString(font, new Vector2(at.X, at.Y + (font.GetAscent(size) - font.GetDescent(size)) / 2f), text, HorizontalAlignment.Left, -1, size, colour);
+        => MenuStyle.DrawText(this, font, new Vector2(at.X, at.Y + (font.GetAscent(size) - font.GetDescent(size)) / 2f), text, HorizontalAlignment.Left, -1, size, colour);
 
     // an item's own sprite, its icon square centred on the point at `scale` screen pixels per sprite pixel (32 at 720 lines in a cell of 46)
     private void DrawPicture(TableRef appearance, Vector2 at, float scale, double seconds)

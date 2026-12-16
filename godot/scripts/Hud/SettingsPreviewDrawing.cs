@@ -13,7 +13,7 @@ internal sealed class SettingsPreviewDrawing
     private readonly Dictionary<PreviewSprite, (Texture2D Texture, Rect2 Ink)> _textures = new();
     private IconLibrary _icons;
     private Texture2D _corridor;
-    private static Font Font => MenuStyle.BodyFont;
+    private static Font Font => MenuStyle.FontOf(FontRole.Hotbar);
     private static Color Ink(string html) => Color.FromHtml(html);
     private static Rect2 Rect(HudRect r) => new(r.Left, r.Top, r.Width, r.Height);
     private static readonly Color Medical = Ink("#8edac9");
@@ -36,13 +36,14 @@ internal sealed class SettingsPreviewDrawing
         return _textures[sprite] = (ImageTexture.CreateFromImage(image), Rect(HudArt.OpaqueBounds(frame)));
     }
 
-    private static void Word(Control canvas, string text, Rect2 box, int size, Color color, bool center = false, int outline = 0, float opacity = 1f)
+    private static void Word(Control canvas, string text, Rect2 box, int size, Color color, bool center = false, int outline = 0, float opacity = 1f, Font face = null)
     {
-        Vector2 at = box.Position + new Vector2(0, (box.Size.Y - Font.GetHeight(size)) / 2 + Font.GetAscent(size));
+        face ??= Font;
+        Vector2 at = box.Position + new Vector2(0, (box.Size.Y - face.GetHeight(size)) / 2 + face.GetAscent(size));
         var align = center ? HorizontalAlignment.Center : HorizontalAlignment.Left;
         if (outline > 0)
-            canvas.DrawStringOutline(Font, at, text, align, box.Size.X, size, outline, Colors.Black with { A = opacity });
-        canvas.DrawString(Font, at, text, align, box.Size.X, size, color with { A = color.A * opacity });
+            MenuStyle.DrawOutline(canvas, face, at, text, align, box.Size.X, size, outline, Colors.Black with { A = opacity });
+        canvas.DrawString(face, at, text, align, box.Size.X, size, color with { A = color.A * opacity });
     }
 
     private static float Width(string text, int size) => Font.GetStringSize(text, HorizontalAlignment.Left, -1, size).X;
@@ -218,10 +219,10 @@ internal sealed class SettingsPreviewDrawing
     {
         if (!box.HasArea())
             return;
-        Word(canvas, name, box, size, color, outline: outline);
-        float width = Font.GetStringSize(name, HorizontalAlignment.Left, -1, size).X;
+        Word(canvas, name, box, size, color, outline: outline, face: MenuStyle.FontOf(FontRole.ChatLog));
+        float width = MenuStyle.FontOf(FontRole.ChatLog).GetStringSize(name, HorizontalAlignment.Left, -1, size).X;
         if (box.Size.X > width)
-            Word(canvas, words, new Rect2(box.Position.X + width, box.Position.Y, box.Size.X - width, box.Size.Y), size, Colors.White, outline: outline);
+            Word(canvas, words, new Rect2(box.Position.X + width, box.Position.Y, box.Size.X - width, box.Size.Y), size, Colors.White, outline: outline, face: MenuStyle.FontOf(FontRole.ChatLog));
     }
 
     private void Map(Control canvas, SettingsPreviewLayout layout, MinimapPanel.Preview level, int zoom, InterfaceColors palette)

@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Anomaly.Client.Hud.Maptext;
 using Anomaly.Client.Hud.Tgui;
@@ -7,8 +8,8 @@ using Anomaly.Client.Shared.Maptext;
 namespace Anomaly.Client.Hud;
 
 /// <summary>
-/// The Esc menu's look (D282), which Settings, the bug report and the changelog share. Original uses tg's Pixellari for
-/// titles, tabs and buttons, Grand9K Pixel for text. Each font falls back to the
+/// The Esc menu's look (D282), which Settings, the bug report and the changelog share, and the fonts of the game's own text: each
+/// <see cref="FontRole"/> draws in the font the player picked for it (<see cref="FontRoles.DefaultOf"/> by default). Each font falls back to the
 /// default one, so icons (Font Awesome is its fallback) and symbols such as the close button's still draw.
 /// </summary>
 internal static class MenuStyle
@@ -39,32 +40,219 @@ internal static class MenuStyle
         Fallbacks = new Godot.Collections.Array<Font> { ThemeDB.FallbackFont },
     };
 
-    private static readonly FontVariation Title = Face(), TextFace = Face(), Body = Face();
-    private static readonly FontVariation Bold = Face(), Italic = Face(), BoldItalic = Face();
-    private static readonly Theme GameTheme = new() { DefaultFont = Body };
-    public static UiTypeface Typeface { get; private set; }
+    // a role's four faces; their bases swap in place when the player picks another font
+    private sealed class RoleFaces
+    {
+        public readonly FontVariation Body = Face(), Bold = Face(), Italic = Face(), BoldItalic = Face();
+    }
+
+    private static readonly RoleFaces[] Roles = FontRoles.All.Select(_ => new RoleFaces()).ToArray();
+    private static readonly string[] RoleFonts = new string[FontRoles.All.Length];
+    // the default of the HUD layers' controls that set no font of their own (the Stat Panel, the say bar, a HUD window's buttons, the server's
+    // html popups): the HUD windows' text
+    private static readonly RoleFaces Controls = Roles[(int)FontRole.HudWindowText];
+    private static readonly Theme GameTheme = new() { DefaultFont = Controls.Body };
+    private static readonly Theme TguiWindowTheme = new() { DefaultFont = Roles[(int)FontRole.TguiText].Body };
+    private static readonly Theme LobbyWindowTheme = new() { DefaultFont = Roles[(int)FontRole.LobbyText].Body };
+    private static readonly Theme ChatTabsTheme = new() { DefaultFont = Roles[(int)FontRole.ChatTabs].Body };
+    private static readonly System.Collections.Generic.Dictionary<string, Font> SystemFonts = new();
+
+    /// <summary>Counts the font changes: what caches text laid out in the role fonts keys on it.</summary>
+    public static int FontsVersion { get; private set; }
 
     static MenuStyle()
     {
-        Bold.VariationEmbolden = BoldItalic.VariationEmbolden = 0.6f;
-        Italic.VariationTransform = BoldItalic.VariationTransform = new Transform2D(new Vector2(1, 0), new Vector2(0.2f, 1), Vector2.Zero);
-        GameTheme.SetFont("normal_font", "RichTextLabel", Body);
-        GameTheme.SetFont("bold_font", "RichTextLabel", Bold);
-        GameTheme.SetFont("italics_font", "RichTextLabel", Italic);
-        GameTheme.SetFont("bold_italics_font", "RichTextLabel", BoldItalic);
+        foreach (RoleFaces faces in Roles)
+        {
+            faces.Bold.VariationEmbolden = faces.BoldItalic.VariationEmbolden = 0.6f;
+            faces.Italic.VariationTransform = faces.BoldItalic.VariationTransform = new Transform2D(new Vector2(1, 0), new Vector2(0.2f, 1), Vector2.Zero);
+        }
+        SetFonts(null); // the defaults, for the screens drawn before a round loads the options
+        foreach ((Theme theme, RoleFaces faces) in new[] { (GameTheme, Controls), (TguiWindowTheme, Roles[(int)FontRole.TguiText]), (LobbyWindowTheme, Roles[(int)FontRole.LobbyText]) })
+        {
+            theme.SetFont("normal_font", "RichTextLabel", faces.Body);
+            theme.SetFont("bold_font", "RichTextLabel", faces.Bold);
+            theme.SetFont("italics_font", "RichTextLabel", faces.Italic);
+            theme.SetFont("bold_italics_font", "RichTextLabel", faces.BoldItalic);
+        }
     }
 
-    public static void SetTypeface(UiTypeface typeface)
+    private static readonly System.Collections.Generic.Dictionary<FontRole, float> DrawScales = new();
+
+    /// <summary>
+    /// The scale a window draws a role's text at, when the window samples whole pixels (the guidebook, for the wiki's pictures): its system
+    /// font then rasterizes at that scale, so a glyph's pixel is a screen pixel, not one dropped or doubled by the sampling.
+    /// </summary>
+    public static void SetDrawScale(FontRole role, float scale)
     {
-        if (Typeface == typeface)
+        if (DrawScales.TryGetValue(role, out float old) && Mathf.IsEqualApprox(old, scale))
             return;
-        Typeface = typeface;
-        Font sans = ThemeDB.FallbackFont;
-        Font pixel = typeface == UiTypeface.Sans ? sans : MaptextRenderer.Shared.Fonts.Get(MaptextFont.Grand9K, false, false);
-        TextFace.BaseFont = pixel;
-        Title.BaseFont = typeface == UiTypeface.Original ? MaptextRenderer.Shared.Fonts.Get(MaptextFont.Pixellari, false, false) : pixel;
-        Body.BaseFont = Bold.BaseFont = Italic.BaseFont = BoldItalic.BaseFont = typeface == UiTypeface.Pixel ? pixel : sans;
+        DrawScales[role] = scale;
+        if (Roles[(int)role].Body.BaseFont is SystemFont own && SystemFonts.TryGetValue(RoleFonts[(int)role] + "|" + role, out Font mine) && mine == own)
+        {
+            own.Oversampling = scale;
+            return;
+        }
+        RoleFaces faces = Roles[(int)role];
+        faces.Body.BaseFont = faces.Bold.BaseFont = faces.Italic.BaseFont = faces.BoldItalic.BaseFont = BaseOf(role, RoleFonts[(int)role]);
+    }
+
+    /// <summary>Takes the player's fonts (null: every role's default); open menus and windows redraw in them.</summary>
+    public static void SetFonts(PlayOptions options)
+    {
+        bool changed = false;
+        foreach (FontRole role in FontRoles.All)
+        {
+            string name = FontRoles.Resolve(role, options?.FontOf(role));
+            if (RoleFonts[(int)role] == name)
+                continue;
+            RoleFonts[(int)role] = name;
+            RoleFaces faces = Roles[(int)role];
+            faces.Body.BaseFont = faces.Bold.BaseFont = faces.Italic.BaseFont = faces.BoldItalic.BaseFont = BaseOf(role, name);
+            changed = true;
+        }
+        if (!changed)
+            return;
+        FontsVersion++;
+        Themes.Clear();
         GameTheme.EmitChanged();
+        TguiWindowTheme.EmitChanged();
+        LobbyWindowTheme.EmitChanged();
+        ChatTabsTheme.EmitChanged();
+    }
+
+    /// <summary>
+    /// How a scaled window samples its text: whole pixels (Nearest) when all its text is in a pixel face, which smoothing blurs between screen
+    /// pixels; smoothed otherwise, as nearest sampling at a fractional scale drops and doubles a system font's thin strokes.
+    /// </summary>
+    public static CanvasItem.TextureFilterEnum FilterFor(params FontRole[] roles) =>
+        roles.All(role => PixelOf(RoleFonts[(int)role]) != null) ? CanvasItem.TextureFilterEnum.Nearest : CanvasItem.TextureFilterEnum.ParentNode;
+
+    /// <summary>Whether the role draws in one of tg's pixel faces (Grand9K, Pixellari).</summary>
+    public static bool IsPixel(FontRole role) => PixelOf(RoleFonts[(int)role]) != null;
+
+    // (the guidebook's headings: in Settings' pixel copies, as the window shares Settings' scale)
+    private static bool IsMenu(FontRole role) => role is >= FontRole.EscHeadings and <= FontRole.SettingsText or FontRole.GuidebookHeadings;
+
+    // the HUD's roles draw their text 1:1, in HudFace's pixel copies (HUD text: in controls that sample whole pixels)
+    private static bool IsDrawn(FontRole role) => role <= FontRole.HudText;
+
+    /// <summary>A HUD control's font size in a role: a pixel face's at whole font pixels, no smaller than 16 (a size between draws uneven strokes).</summary>
+    public static int HudPixels(FontRole role, int pixels)
+    {
+        if (PixelOf(RoleFonts[(int)role]) is not MaptextFont pixel)
+            return pixels;
+        int grid = pixel == MaptextFont.Pixellari ? 16 : 8;
+        return Math.Max(16, Mathf.RoundToInt(pixels / (float)grid) * grid);
+    }
+
+    private static MaptextFont? PixelOf(string name) => name == FontRoles.Grand9K ? MaptextFont.Grand9K : name == FontRoles.Pixellari ? MaptextFont.Pixellari : null;
+
+    private static Font BaseOf(FontRole role, string name)
+    {
+        if (PixelOf(name) is MaptextFont pixel)
+            return IsMenu(role) ? CopiesOf(role).Face(pixel) : MaptextRenderer.Shared.Fonts.Get(pixel, false, false);
+        // tg's fonts besides its pixel ones are the player's system fonts; Verdana's nearest free match where it is missing, as on Linux, is
+        // DejaVu Sans (Bitstream Vera's design); a font the system lacks altogether draws in the faces' fallback. Text the HUD draws 1:1 takes
+        // its own instance rasterized at its size, not at the viewport's oversampling (which follows the chat's scale): its views sample whole
+        // pixels for tg's pixel art and pixel faces, and a glyph raster shrunk by whole-pixel sampling loses strokes. A window that samples
+        // whole pixels at its own scale (the guidebook) takes an instance rasterized at that scale (SetDrawScale)
+        bool oneToOne = IsDrawn(role) || role is FontRole.ChatOverlay or FontRole.HudWindowTitles or FontRole.HudWindowText;
+        bool scaled = DrawScales.TryGetValue(role, out float drawScale);
+        string key = scaled ? name + "|" + role : oneToOne ? name + "|1:1" : name;
+        if (!SystemFonts.TryGetValue(key, out Font font))
+            SystemFonts[key] = font = new SystemFont
+            {
+                FontNames = name == FontRoles.Verdana ? new[] { name, "DejaVu Sans", "Bitstream Vera Sans" } : new[] { name, FontRoles.Verdana, "DejaVu Sans" },
+                Oversampling = scaled ? drawScale : oneToOne ? 1f : 0f,
+            };
+        return font;
+    }
+
+    /// <summary>The font a kind of interface text draws in; the HUD's pixel text in its whole-pixel copies (<see cref="DrawText"/> bolds them).</summary>
+    public static Font FontOf(FontRole role, bool bold = false, bool italic = false)
+    {
+        if (IsDrawn(role) && !italic && PixelOf(RoleFonts[(int)role]) is MaptextFont pixel && HudFace(pixel, bold) is { } hud)
+            return hud;
+        RoleFaces faces = Roles[(int)role];
+        return bold && italic ? faces.BoldItalic : bold ? faces.Bold : italic ? faces.Italic : faces.Body;
+    }
+
+    // A menu's own copies of the pixel faces, drawn at its scale rather than the viewport's oversampling (which follows the chat), so a font
+    // pixel is a whole number of screen pixels in it. The Esc menu and Settings each keep theirs: both can be open at different scales
+    private sealed class MenuCopies
+    {
+        public FontFile Grand9K, Pixellari;
+        public float Scale = 1f;
+
+        public Font Face(MaptextFont font)
+        {
+            ref FontFile copy = ref font == MaptextFont.Pixellari ? ref Pixellari : ref Grand9K;
+            if (copy == null && (copy = MaptextRenderer.Shared.Fonts.Copy(font)) != null)
+                copy.Oversampling = Scale;
+            return (Font)copy ?? MaptextRenderer.Shared.Fonts.Get(font, false, false);
+        }
+
+        public bool SetScale(float scale)
+        {
+            if (Mathf.IsEqualApprox(Scale, scale))
+                return false;
+            Scale = scale;
+            foreach (FontFile copy in new[] { Grand9K, Pixellari })
+                if (copy != null)
+                    copy.Oversampling = scale;
+            return true;
+        }
+    }
+
+    private static readonly MenuCopies EscCopies = new(), SettingsCopies = new();
+
+    private static MenuCopies CopiesOf(FontRole role) => role is FontRole.EscHeadings or FontRole.EscText ? EscCopies : SettingsCopies;
+
+    /// <summary>The scale Settings (and the windows in its look) is drawn at; its pixel faces' sizes snap to it.</summary>
+    public static float RasterScale => SettingsCopies.Scale;
+
+    /// <summary>The scale the Esc menu is drawn at; its pixel faces' sizes snap to it.</summary>
+    public static float EscRasterScale => EscCopies.Scale;
+
+    /// <summary>True when it changed: the menu then re-snaps its text (its RefreshMenuText).</summary>
+    public static bool SetRasterScale(float scale, bool escMenu = false)
+    {
+        if (escMenu)
+            return EscCopies.SetScale(scale);
+        if (!SettingsCopies.SetScale(scale))
+            return false;
+        Themes.Clear(); // their sizes were snapped for the old scale
+        return true;
+    }
+
+    /// <summary>
+    /// A font size for <paramref name="font"/>: a pixel face (Grand9K's 8 px grid, Pixellari's 16) at the nearest size whose glyphs land on whole
+    /// screen pixels at its menu's scale, so every font pixel is the same number of screen pixels, and at least 16 of them; any other font as asked.
+    /// </summary>
+    public static int FontPixels(int pixels, Font font)
+    {
+        (int grid, float scale) = GridOf(font);
+        if (grid == 0)
+            return pixels;
+        // at least 16 screen pixels: one font pixel per screen pixel is Grand9K's map size, too small to read in a menu
+        int cells = Math.Max(Math.Max(1, 16 / grid), (int)Math.Round(pixels * scale / grid, MidpointRounding.AwayFromZero));
+        return Math.Max(1, Mathf.RoundToInt(cells * grid / scale));
+    }
+
+    // a pixel face's grid and the scale it is drawn at: a menu's copy at its menu's, the shared face (a tgui window's) at Settings'
+    private static (int Grid, float Scale) GridOf(Font font)
+    {
+        while (font is FontVariation variation && variation.BaseFont != null)
+            font = variation.BaseFont;
+        MaptextFonts fonts = MaptextRenderer.Shared.Fonts;
+        if (font == null)
+            return (0, 1f);
+        foreach (MenuCopies copies in new[] { EscCopies, SettingsCopies })
+            if (font == copies.Grand9K || font == copies.Pixellari)
+                return (font == copies.Pixellari ? 16 : 8, copies.Scale);
+        return font == fonts.Get(MaptextFont.Grand9K, false, false) ? (8, RasterScale)
+            : font == fonts.Get(MaptextFont.Pixellari, false, false) ? (16, RasterScale) : (0, 1f);
     }
 
     // CanvasLayer breaks theme inheritance. Include future top-level controls and leave custom themes intact.
@@ -74,16 +262,81 @@ internal static class MenuStyle
             control.Theme ??= GameTheme;
     };
 
-    public static Font BodyFont => Body;
+    // The HUD's draw calls take a pixel face's own copy, not a variation of it: a font file snaps to whole multiples of its pixel grid
+    // (FixedSizeScaleMode), drawn 1:1 whatever the viewport's oversampling, so every font pixel is the same number of screen pixels. A bold copy
+    // is the same glyphs (so DrawText can tell it apart), struck twice a font pixel apart, as BYOND bolds tg's pixel maptext; embolden smears them
+    private static readonly System.Collections.Generic.Dictionary<(MaptextFont, bool), FontFile> HudFaces = new();
+    private static readonly System.Collections.Generic.HashSet<Font> HudBolds = new();
 
-    public static Font Styled(bool bold, bool italic) =>
-        bold && italic ? BoldItalic : bold ? Bold : italic ? Italic : Body;
+    private static FontFile HudFace(MaptextFont pixel, bool bold)
+    {
+        if (HudFaces.TryGetValue((pixel, bold), out FontFile face))
+            return face;
+        face = MaptextRenderer.Shared.Fonts.Copy(pixel);
+        if (face != null)
+        {
+            face.FixedSize = pixel == MaptextFont.Pixellari ? 16 : 8;
+            face.FixedSizeScaleMode = TextServer.FixedSizeScaleMode.IntegerOnly;
+            face.Oversampling = 1f;
+            face.Fallbacks = new Godot.Collections.Array<Font> { ThemeDB.FallbackFont };
+            if (bold)
+                HudBolds.Add(face);
+        }
+        return HudFaces[(pixel, bold)] = face;
+    }
 
-    private static readonly System.Collections.Generic.Dictionary<(UiTheme, int), Theme> Themes = new();
+    /// <summary>The stats corner's and the version line's font, which the player does not pick: Grand9K Pixel, drawn whole-pixel.</summary>
+    public static Font PixelHudFont => (Font)HudFace(MaptextFont.Grand9K, false) ?? ThemeDB.FallbackFont;
 
-    public static Font TitleFont => Title;
+    /// <summary>
+    /// Draws an outline as <see cref="CanvasItem.DrawStringOutline"/> does. A HUD pixel copy's outline is the text itself in the outline's colour one
+    /// font pixel away in the eight directions, as BYOND outlines tg's maptext: the engine's own outline, drawn at the copy's 8 px raster and scaled
+    /// by whole steps, rounds away to nothing.
+    /// </summary>
+    public static void DrawOutline(CanvasItem canvas, Font font, Vector2 at, string text, HorizontalAlignment align, float width, int size, int outline, Color colour)
+    {
+        if (font is not FontFile file || !HudFaces.ContainsValue(file))
+        {
+            canvas.DrawStringOutline(font, at, text, align, width, size, outline, colour);
+            return;
+        }
+        float step = Mathf.Max(1, size / file.FixedSize);
+        float reach = HudBolds.Contains(file) ? step : 0f; // the bold's second strike, one font pixel to the right
+        for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+                if (dx != 0 || dy != 0)
+                {
+                    canvas.DrawString(font, at + new Vector2(dx * step, dy * step), text, align, width, size, colour);
+                    if (reach > 0f && dx == 1)
+                        canvas.DrawString(font, at + new Vector2(step + reach, dy * step), text, align, width, size, colour);
+                }
+    }
 
-    public static Font TextFont => TextFace;
+    /// <summary>Draws text as <see cref="CanvasItem.DrawString"/> does; a HUD pixel copy's bold struck a second time one font pixel to the right.</summary>
+    public static void DrawText(CanvasItem canvas, Font font, Vector2 at, string text, HorizontalAlignment align, float width, int size, Color colour)
+    {
+        canvas.DrawString(font, at, text, align, width, size, colour);
+        if (font is FontFile file && HudBolds.Contains(file))
+            canvas.DrawString(font, at + new Vector2(Mathf.Max(1, size / file.FixedSize), 0f), text, align, width, size, colour);
+    }
+
+    /// <summary>The chat window's theme: its tabs, header buttons and input in the chat tabs' font (the log sets its own).</summary>
+    public static Theme ChatWindowTheme => ChatTabsTheme;
+
+    /// <summary>The theme of a tgui window (its fonts; the colours are the window's own).</summary>
+    public static Theme WindowTheme => TguiWindowTheme;
+
+    /// <summary>The theme of the character preferences and late join windows, whose fonts are picked apart from the other game windows'.</summary>
+    public static Theme LobbyTheme => LobbyWindowTheme;
+
+    private static readonly System.Collections.Generic.Dictionary<(UiTheme, int, int, float), Theme> Themes = new();
+
+    /// <summary>Settings' headings and tabs (and the windows in its look: the guidebook's titles, the changelog's).</summary>
+    public static Font TitleFont => FontOf(FontRole.SettingsHeadings);
+
+    public static Font TextFont => FontOf(FontRole.SettingsText);
+
+    public static Font ButtonFont => FontOf(FontRole.SettingsButtons);
 
     /// <summary>The Godot theme of a window in this look: set it on the window's root.</summary>
     public static Theme Theme => ThemeFor(UiTheme.Classic);
@@ -91,7 +344,7 @@ internal static class MenuStyle
     /// <summary>DV740: <see cref="Theme"/> in an interface theme's colours (its text, accent, dim text and control colour; Classic: this look's own).</summary>
     public static Theme ThemeFor(UiTheme theme, HudSizes sizes = null)
     {
-        var key = (theme, sizes?.MenuText ?? 100);
+        var key = (theme, sizes?.MenuText ?? 100, FontsVersion, RasterScale);
         if (!Themes.TryGetValue(key, out Theme made))
             Themes[key] = made = BuildTheme(ColorsOf(theme), sizes);
         return made;
@@ -101,6 +354,13 @@ internal static class MenuStyle
     // Remember their original pixels on the control so repeated edits and retints never compound.
     private const string BaseFontPixels = "_menu_base_font_pixels";
 
+    /// <summary>Sets a menu control's font size, snapped (<see cref="FontPixels"/>), keeping the size asked for as its base for later re-snaps.</summary>
+    public static void SetFontPixels(Control control, int pixels, Font font)
+    {
+        control.SetMeta(BaseFontPixels, pixels);
+        control.AddThemeFontSizeOverride("font_size", FontPixels(pixels, font));
+    }
+
     public static void ApplyText(Control root, HudSizes sizes)
     {
         if (root.HasThemeFontSizeOverride("font_size"))
@@ -108,7 +368,7 @@ internal static class MenuStyle
             int current = root.GetThemeFontSize("font_size");
             if (!root.HasMeta(BaseFontPixels))
                 root.SetMeta(BaseFontPixels, current);
-            int target = sizes.MenuPixels(root.GetMeta(BaseFontPixels).AsInt32());
+            int target = FontPixels(sizes.MenuPixels(root.GetMeta(BaseFontPixels).AsInt32()), root.GetThemeFont("font"));
             if (target != current)
                 root.AddThemeFontSizeOverride("font_size", target);
         }
@@ -156,7 +416,7 @@ internal static class MenuStyle
         {
             var label = (Label)node;
             label.AddThemeFontOverride("font", TitleFont);
-            label.AddThemeFontSizeOverride("font_size", 20);
+            SetFontPixels(label, 20, TitleFont);
             label.AddThemeColorOverride("font_color", look.Accent);
         }
         return bar;
@@ -194,18 +454,19 @@ internal static class MenuStyle
     private static Theme BuildTheme(Look look, HudSizes sizes)
     {
         int Pixels(int original) => sizes?.MenuPixels(original) ?? original;
-        var theme = new Theme { DefaultFont = TextFont, DefaultFontSize = Pixels(16) };
+        var theme = new Theme { DefaultFont = TextFont, DefaultFontSize = FontPixels(Pixels(16), TextFont) };
         theme.SetColor("font_color", "Label", look.Text);
         if (sizes is { MenuText: not 100 })
         {
             foreach (string type in new[] { "Label", "LineEdit", "TextEdit", "PopupMenu", "TooltipLabel" })
-                theme.SetFontSize("font_size", type, Pixels(16));
-            theme.SetFontSize("font_separator_size", "PopupMenu", Pixels(16));
+                theme.SetFontSize("font_size", type, FontPixels(Pixels(16), TextFont));
+            theme.SetFontSize("font_separator_size", "PopupMenu", FontPixels(Pixels(16), TextFont));
         }
         foreach (string type in new[] { "Button", "TabContainer", "TabBar" })
         {
-            theme.SetFont("font", type, TitleFont);
-            theme.SetFontSize("font_size", type, Pixels(19));
+            Font face = type == "Button" ? ButtonFont : TitleFont;
+            theme.SetFont("font", type, face);
+            theme.SetFontSize("font_size", type, FontPixels(Pixels(19), face));
         }
         theme.SetColor("font_color", "Button", look.Text);
         theme.SetColor("font_hover_color", "Button", look.Accent);
