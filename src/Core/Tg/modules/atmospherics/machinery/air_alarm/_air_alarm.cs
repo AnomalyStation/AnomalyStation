@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // select_mode, the area relationship, update_name, the pictures and the light, the map helpers' procs (unlock, the
 // accesses, the cold room, kitchen and no-check thresholds) and the air sensor link (its multitool_act: package E5). Deferred leaves: the wires
 // (/datum/wires/airalarm: hacking, M7), the screentips (M9), the spoken warning (say:
-// speech, M9), the emissives (DEVIATION DV12) and the mapping log lines (AREACOORD, M10). Generated live-partial stubs:
+// speech, M9) and the mapping log lines (AREACOORD, M10). Generated live-partial stubs:
 // the map export (M10), add_context (M9) and air_alarm_interact.dm's emag proc (M10+); its tool and
 // construction procs are translated in air_alarm_interact.cs (M5 slice 7). The tgui window (ui_status, ui_interact,
 // ui_static_data, ui_data, ui_act; tg's AirAlarm interface, godot/scripts/Shared/Tgui/Interfaces/AirAlarm.cs) and the
@@ -664,9 +664,7 @@ public partial class obj_machinery_airalarm : obj_machinery
             state = "alarm0";
 
         Dm.append(ref dot, mutable_appearance(icon, state));
-        // DEVIATION(DV12): emissive_appearance(icon, state, src) (__HELPERS/lighting.dm:2), the screen's glow on the emissive
-        // plane, is not created (lighting planes and emissives are not ported).
-        Dm.Deferred("code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:570", "update_overlays: emissive_appearance of the alarm's screen (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, state, this, alpha: alpha));
         return dot;
     }
 

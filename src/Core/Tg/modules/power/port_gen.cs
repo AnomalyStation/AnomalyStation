@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M7 slice 2 (the placeholder power source, D162): the whole file. should_have_node and connect_to_network are from the owner's
-// play test 2026-10-09 and M7 slice 1. The var blocks are generated (D111). The glow on the emissive plane is DEVIATION(DV12)
-// (lighting planes and emissives are not ported); the generator's hum is tg's /datum/looping_sound/generator.
+// play test 2026-10-09 and M7 slice 1. The var blocks are generated (D111). The running light's emissive twin keeps it lit in
+// the dark; the generator's hum is tg's /datum/looping_sound/generator.
 
 //Baseline portable generator. Has all the default handling. Not intended to be used on its own (since it generates unlimited power).
 // tg: code/modules/power/port_gen.dm:2
@@ -106,7 +106,7 @@ public partial class obj_machinery_power_port_gen : obj_machinery_power
         if (Dm.truthy(panel_open) || !Dm.truthy(is_operational) || !Dm.truthy(active))
             return dot;
 
-        // . += emissive_appearance(icon, light_mask, src, alpha = src.alpha): DEVIATION(DV12), the glow on the emissive plane
+        Dm.append(ref dot, emissive_appearance(icon, light_mask, this, alpha: alpha));
         return dot;
     }
 

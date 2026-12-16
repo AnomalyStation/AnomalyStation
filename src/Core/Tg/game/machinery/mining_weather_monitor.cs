@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // its cable's idle power before the machines process and then shows its on or off overlay, keeps the weather anomaly core put into it
 // and, with one, opens tg's AnomalousWeatherTower window: the core's charges, the weather it could summon, the weather on its level to
 // clear (gaps E2a: SSweather summons, lists and winds down the weather, with the summon's ghost notice and logs).
-// Not here: the emissive overlays (DEVIATION DV12). The var blocks are generated.
+// The screens' emissive twins keep them lit in the dark. The var blocks are generated.
 
 /// Wall mounted mining weather tracker
 // tg: code/game/machinery/mining_weather_monitor.dm:2
@@ -40,9 +40,7 @@ public partial class obj_machinery_mining_weather_monitor : obj_machinery
         object dot = await base.update_overlays(__extra);
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)) || !Dm.truthy(powered__proc()))
             return dot;
-        // DEVIATION(DV12): . += emissive_appearance(icon, "emissive", src), the screen's glow on the emissive plane, is not created
-        // (lighting planes and emissives are not ported).
-        Dm.Deferred("code/game/machinery/mining_weather_monitor.dm:24", "update_overlays: emissive_appearance of the screen (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, "emissive", this));
         return dot;
     }
 }
@@ -133,7 +131,7 @@ public partial class obj_machinery_power_weather_tower : obj_machinery_power
         if (Dm.truthy(active))
         {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_on", base_icon_state), alpha: alpha));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]_em", src, alpha = src.alpha) is not created
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_em", base_icon_state), this, alpha: alpha));
         }
         else if (Dm.truthy(anchored))
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_off", base_icon_state), alpha: alpha));
@@ -141,7 +139,7 @@ public partial class obj_machinery_power_weather_tower : obj_machinery_power
         if (core != null)
         {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_core", base_icon_state), alpha: alpha));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]_core_em", src, alpha = src.alpha) is not created
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_core_em", base_icon_state), this, alpha: alpha));
         }
         return dot;
     }

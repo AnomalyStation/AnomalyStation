@@ -703,7 +703,7 @@ public partial class obj_machinery_shieldwall : obj_machinery
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): . += emissive_appearance(icon, icon_state, src, alpha = 200), the glow on the emissive plane, is not created
+        Dm.append(ref dot, emissive_appearance(icon, icon_state, this, alpha: 200));
         return dot;
     }
 

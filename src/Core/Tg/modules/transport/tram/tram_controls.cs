@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The tram port (2026-11-12): the whole file. The screen's emissive overlay is lighting (DEVIATION DV12).
+// The tram port (2026-11-12): the whole file.
 
 // tg: code/modules/transport/tram/tram_controls.dm:1
 public partial class obj_machinery_computer_tram_controls : obj_machinery_computer
@@ -281,7 +281,7 @@ public partial class obj_machinery_computer_tram_controls : obj_machinery_comput
         if (icon_screen == null)
             return dot;
 
-        // tg's emissive_appearance of the screen is lighting (DV12); /obj/machinery/computer's update_overlays already draws icon_screen
+        Dm.append(ref dot, emissive_appearance(icon, icon_screen, this, alpha: alpha));
         return dot;
     }
 

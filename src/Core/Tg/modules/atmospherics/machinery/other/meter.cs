@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M7 slice 4 (the engine's cooling loop): the gas flow meter, the whole file, with its USB port and circuit component. The emissive glow of its pressure bars is
-// DEVIATION(DV12). The var block is generated. The turf meter (tg's `meter/turf`, meter.dm:237) keeps a turf in `target`, which tg
+// M7 slice 4 (the engine's cooling loop): the gas flow meter, the whole file, with its USB port and circuit component. The emissive twins of its pressure bars and
+// buttons keep them lit in the dark. The var block is generated. The turf meter (tg's `meter/turf`, meter.dm:237) keeps a turf in `target`, which tg
 // types as a pipe and the generated field holds as one: its turf is `target_turf`, and `target_atom` reads either (GAP(types)).
 
 // tg: code/modules/atmospherics/machinery/other/meter.dm:1
@@ -212,9 +212,9 @@ public partial class obj_machinery_meter : obj_machinery
         if (!Dm.truthy(is_operational))
             return dot;
 
-        // . += emissive_appearance('icons/obj/pipes_n_cables/meter.dmi', "buttons[button_value]-emissive", src, alpha = src.alpha) and, with a pressure,
-        // "pressure[meter_value]": DEVIATION(DV12), the glow on the emissive plane
-        Dm.Deferred("code/modules/atmospherics/machinery/other/meter.dm:153", "update_overlays: emissive_appearance of the pressure bars and the buttons (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(Dm.resource("icons/obj/pipes_n_cables/meter.dmi"), Dm.text("buttons[]-emissive", button_value), this, alpha: alpha));
+        if (!Dm.eq(meter_value, "0"))
+            Dm.append(ref dot, emissive_appearance(Dm.resource("icons/obj/pipes_n_cables/meter.dmi"), Dm.text("pressure[]", meter_value), this, alpha: alpha));
         return dot;
     }
 

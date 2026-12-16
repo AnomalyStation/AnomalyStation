@@ -1,5 +1,17 @@
 # Emissives, the game logs and statistics, the database: the plan (D446)
 
+**E3 (engineering, atmospherics, power, transport).** tg's emissive lines are back in 31 files: the atmospherics devices
+(`components_base.dm:70` with tg's doubled `add_overlay`, the thermomachine likewise, the meter's buttons and pressure bars, the air
+alarm's screen, the canister's shielding and pressure light, the circulator, the HFR parts), the recharger, the space heater (its
+mode's emissive, the open panel's and the rigged heater's blockers), the shield wall, the holofield and its generator, the SMES, the
+portable generator, the emitter, the turbine, the supermatter (`sm-emissive` and the holiday lights' `_e` states; DV92 now says the
+model leaves them out and keeps its own pulse), the elevator panel and indicator, the tram's cabinet (nine), rectifier, controls,
+signs, crossing and static signals and guideway sensors, the manufacturing arrows (`generate_io_overlays` returns the arrow and its
+copy), the gateway's portal lights (tg's hand-made image on `EMISSIVE_PLANE`) and the weather monitors. The solar panel's, the
+tracker's and the tram platform's `blocks_emissive` are DV1600's. No new deviation (DV1608-DV1610 unused). Client: no change; E2's
+`prop_atlas.gdshaderinc` fix (a masked picture glows by its mask alone) covers E3's models whose light layer is also a live frame
+of the tg sheet (the air alarm, the turbine core); the SMES and the canister glow by their authored layers. The tram's s163 row
+(E2 left it to E3) is closed too. Tests: `EngineeringEmissiveTests` (seeds 21040-21041); `SmesTests` now expects the SMES's emissive twin among its overlays.
 D446 (the owner, 2026-12-15) takes three blocks out of the leftovers' class C (`leftovers.md` section 5) and ports them in
 this order: (1) tg's emissive overlays, (2) tg's game logs and round statistics, (3) the database. D447 answered the
 database's questions the same day (SQLite with tg's tables; the player is the launcher account). This file is the plan:
@@ -185,8 +197,8 @@ its commit and the escape shuttle's name (`controllers/subsystem/ticker.dm:309-3
 | Id | What | Rows | Size | Depends on | Status |
 |---|---|---|---|---|---|
 | E1 | The emissive foundation: helper, client mask, models, pilot sites | 14 | 1.5 d | - | done (branch e1; the turf shaders moved to E5) |
+| E3 | Engineering, atmospherics, power, transport | 15 | 1 d | E1 | done (branch e3) |
 | E2 | Station machines, displays and service machines | 11 | 1 d | E1 | done (branch e2; the tram's s163 row left to E3) |
-| E3 | Engineering, atmospherics, power, transport | 15 | 1 d | E1 | planned |
 | E4 | Bodies, organs and worn things | 18 | 1.5 d | E1 | planned |
 | E5 | Floors, decals and effects | 17 | 1 d | E1 | planned |
 | E6 | Creatures, items, furniture; the DV12 sweep | 31 | 1.5 d | E1-E5 | planned |

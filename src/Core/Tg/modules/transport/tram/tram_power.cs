@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The tram port (2026-11-12): the whole file. The emissive overlays are lighting (DEVIATION DV12).
+// The tram port (2026-11-12): the whole file.
 
 // tg: code/modules/transport/tram/tram_power.dm:1
 public partial class obj_machinery_transport_power_rectifier : obj_machinery_transport
@@ -66,13 +66,16 @@ public partial class obj_machinery_transport_power_rectifier : obj_machinery_tra
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
         {
             Dm.append(ref dot, mutable_appearance(icon, "rec-power-0"));
+            Dm.append(ref dot, emissive_appearance(icon, "rec-power-0", this, alpha: alpha));
             return dot;
         }
 
         Dm.append(ref dot, mutable_appearance(icon, "rec-power-1"));
+        Dm.append(ref dot, emissive_appearance(icon, "rec-power-1", this, alpha: alpha));
 
         bool is_active = Dm.eq(use_power, ACTIVE_POWER_USE);
         Dm.append(ref dot, mutable_appearance(icon, Dm.text("rec-active-[]", is_active ? 1 : 0)));
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("rec-active-[]", is_active ? 1 : 0), this, alpha: alpha));
         return dot;
     }
 

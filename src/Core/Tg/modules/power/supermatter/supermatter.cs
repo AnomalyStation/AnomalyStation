@@ -473,16 +473,16 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
             if (this is obj_machinery_power_supermatter_crystal_shard)
             {
                 Dm.append(ref dot, mutable_appearance(icon, "holiday_lights_shard"));
-                // . += emissive_appearance(icon, "holiday_lights_shard_e", src, alpha = src.alpha): DEVIATION(DV12), no emissive plane
+                Dm.append(ref dot, emissive_appearance(icon, "holiday_lights_shard_e", this, alpha: alpha));
             }
             else
             {
                 Dm.append(ref dot, mutable_appearance(icon, "holiday_lights"));
-                // . += emissive_appearance(icon, "holiday_lights_e", src, alpha = src.alpha): DEVIATION(DV12), no emissive plane
+                Dm.append(ref dot, emissive_appearance(icon, "holiday_lights_e", this, alpha: alpha));
             }
         }
-        // if(light_mask_icon) . += emissive_appearance(icon, light_mask_icon, src, alpha = src.alpha): DEVIATION(DV12), the
-        // crystal's emissive mask on the emissive plane; its glow is the light and the rays filter
+        if (Dm.truthy(light_mask_icon))
+            Dm.append(ref dot, emissive_appearance(icon, light_mask_icon, this, alpha: alpha));
         return dot;
     }
 

@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 // Engineering E16: the manufacturing machines' base. A machine takes what a conveyor pushes into it (Bumped), passes what it makes
 // to the machine or the tile in a direction (send_resource), merges stacks in its contents, turns with the simple rotation element,
 // anchors with a wrench (and then joins the cable under it), opens with a screwdriver and deconstructs with a crowbar; the in and out
-// arrows (generate_io_overlays) are the airlock's unrestricted-side arrows, tinted. The examine is translated (X1)
-// and the arrows' emissive copies (DEVIATION DV12). The var blocks are generated.
+// arrows (generate_io_overlays) are the airlock's unrestricted-side arrows, tinted. The examine is translated (X1),
+// and the arrows' emissive copies keep them lit in the dark. The var blocks are generated.
 //
 // The slot of send_resource types its second parameter `atom` (tg's `atom/what_or_dir`), but every caller passes a direction
 // number and the crafter, sorter and unloader a direction only: it is `object` (rules 3.5's "-" cell; translation-rules Appendix A).
@@ -124,10 +124,10 @@ public partial class obj_machinery_power_manufacturing : obj_machinery_power
         nonemissive.pixel_w = Dm.num(dir_offset[1]);
         nonemissive.pixel_z = Dm.num(dir_offset[2]);
         nonemissive.color = color;
-        // DEVIATION(DV12): the emissive copy, emissive_appearance(nonemissive.icon, nonemissive.icon_state, offset_spokesman = src,
-        // alpha = nonemissive.alpha) at the same offsets, is not created (the emissive plane is not ported); the list keeps only the arrow.
-        Dm.Deferred("code/modules/manufactorio/_manufacturing.dm:76", "generate_io_overlays: emissive_appearance of the arrow (DEVIATION DV12)");
-        return Dm.list(nonemissive);
+        mutable_appearance emissive = emissive_appearance(nonemissive.icon, nonemissive.icon_state, offset_spokesman: this, alpha: nonemissive.alpha) as mutable_appearance;
+        emissive.pixel_w = nonemissive.pixel_w;
+        emissive.pixel_z = nonemissive.pixel_z;
+        return Dm.list(nonemissive, emissive);
     }
 
     /// Returns whatever object it may output, or null if it cant do that

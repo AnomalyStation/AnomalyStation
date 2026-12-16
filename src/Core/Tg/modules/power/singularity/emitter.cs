@@ -153,7 +153,7 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
         mutable_appearance overlay = mutable_appearance(icon, "emitter_overlay") as mutable_appearance;
         overlay.color = laser_color;
         Dm.append(ref dot, overlay);
-        // . += emissive_appearance(icon, "emitter_overlay", src, alpha = src.alpha): DEVIATION(DV12), the glow on the emissive plane
+        Dm.append(ref dot, emissive_appearance(icon, "emitter_overlay", this, alpha: alpha));
         return dot;
     }
 

@@ -74,9 +74,10 @@ public partial class obj_machinery_atmospherics_components : obj_machinery_atmos
         cut_overlays();
         if (Dm.truthy(is_operational) && ((Dm.truthy(on) && Dm.truthy(light_mask_on)) || (!Dm.truthy(on) && Dm.truthy(light_mask_off))))
         {
-            // DEVIATION(DV12): emissive_appearance (__HELPERS/lighting.dm:2), the device's glow on the emissive plane (both the
-            // returned overlay and the add_overlay of :70-71), is not created (lighting planes and emissives are not ported).
-            Dm.Deferred("code/modules/atmospherics/machinery/components/components_base.dm:70", "update_overlays: emissive_appearance(icon, \"[icon_state]-emissive\", src), the device's emissive glow (DEVIATION DV12)");
+            // this is cursed but both these emissive_appearance() are needed one gives emissives to
+            // mapload machinery that are already on the other gives emissives when updates happen (on/off/pressure change/etc.)
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-emissive", icon_state), this, alpha: alpha));
+            add_overlay(emissive_appearance(icon, Dm.text("[]-emissive", icon_state), this, alpha: alpha));
         }
         return dot;
     }

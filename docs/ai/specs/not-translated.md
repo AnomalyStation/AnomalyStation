@@ -1,5 +1,14 @@
 # Not translated: deferred leaves, stubs and seams
 
+## 452. The emissives of engineering, atmospherics, power and transport (emissives-logs-db.md E3)
+The package gave tg's `emissive_appearance` and `emissive_blocker` lines back to the atmospherics devices
+(`components_base.dm:70`, the thermomachine, the meter, the air alarm, the canister, the circulator, the HFR parts), the
+engineering machines (the recharger, the space heater and its blockers, the shield wall, the atmospheric holofield and its
+generator, the SMES, the portable generator, the emitter, the turbine, the supermatter's three masks), transport (the elevator
+panel and indicator, the tram's cabinet, rectifier, controls, signs, signals and sensors), the manufacturing arrows, the gateway's
+portal lights and the weather monitors. The solar panel's, the tracker's and the tram platform's `blocks_emissive` are the
+movable's own blocker (DV1600). Model-drawn machines show the mask where a model face is a live frame of the tg sheet; the
+SMES and the canister keep their authored light layers (`models.json`). What is left:
 ## 451. The station machines' and displays' emissives (emissives-logs-db.md E2)
 The package gave tg's emissive lines back to the station machines: the computers' screens, the airlock's blockers and lights, the
 firelock's hazard lights, the fire alarm, the camera, the holopad and the holoray (DV1605), the turret control, the AI core and the
@@ -33,6 +42,8 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 
 | Where (tg) | What | Called from (M0) | Milestone that translates it | Port file |
 |---|---|---|---|---|
+| (none) | - | - | - | - |
+| `fields/gravity.dm:109` | the field tile's `emissive_appearance` (DEVIATION DV12; the manufacturing arrows and the weather monitor's screens are E3's, section 452) | the machines' overlays | with the emissive plane | the mirror files above |
 | `minimap_table.dm:97-102` | the startup and closing flick's emissive image (`flick_overlay_global` of an image on `EMISSIVE_PLANE`): a lone image has no picture of its own for the client's emission mask (DV1358) | the table switched on or off | with the client's images on the emissive plane | `modules/minimap/minimap_table.cs` |
 | `__HELPERS/hallucinations.dm:172` | the debug weights verb (`select_hallucination_type` and `create_delusion` are translated since the View Variables pickers) | admin tooling | M10 | `__HELPERS/hallucinations.cs` |
 | `code/controllers/subsystem/blackbox.dm:231` | `SSblackbox.record_feedback`: round statistics (feedback tallies) | `Master.init_subsystem` (`controllers/master.dm:508`) records each subsystem's init time | M10 (round loop; its SQL part never, rules 13) | `controllers/subsystem/blackbox.cs` |
@@ -43,7 +54,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/controllers/subsystem/air.dm:456` | `expand_pipeline`: the mapping log of pipes stacked into one pipenet (AREACOORD, M10) | `expand_pipeline` | M10 (the mapping log) | `controllers/subsystem/air.cs` |
 | `code/controllers/subsystem/air.dm:609` | `log_active_turfs`: the per-level mapping log and SSblackbox feedback of roundstart active turfs (M10) | `log_active_turfs` | M10 | `controllers/subsystem/air.cs` |
 | `code/controllers/subsystem/air.dm:728` | `setup_turf_visuals`: the excited groups' debug overlays (the admin atmos control panel, M10) | `setup_turf_visuals` | M10 (the admin atmos control panel) | `controllers/subsystem/air.cs` |
-| `code/modules/atmospherics/machinery/components/components_base.dm:70` | `update_overlays`: emissive_appearance(icon, "[icon_state]-emissive", src), the device's emissive glow (DEVIATION DV12) | `update_overlays` | never as such (emissives, DV12) | `modules/atmospherics/machinery/components/components_base.cs` |
 | `code/datums/cogbar.dm:24` | `/datum/cogbar/New`: the busy cog above a mob doing a timed action (an `SSvis_overlays` overlay, an `image` hiding it from the user, `animate`); the cogbar keeps no user, so `remove()` deletes it at once and `Destroy` touches nothing | `/datum/timed_action/New` (`datums/timed_actions.dm:41`) for every `do_after` of 1 second or more with a cog icon (the default) | never on the server: DV13, the 3D client draws the busy state from replicated state (lead decision D4, wave 4) | `datums/cogbar.cs` |
 | `code/game/turfs/turf.dm:176` | `/turf/Initialize`: `add_overlay(GLOB.starlight_overlays[...])`, the starlight overlay of a space-lit turf whose area has no base lighting (`GLOB.starlight_overlays`, `modules/lighting/static_lighting_area.dm:27`, is not declared) | `/turf/Initialize` (`turf.dm:175`), every space-lit turf | never as such: lighting is not ported (D24, rules 13); the client lights space | `game/turfs/turf.cs` |
 | `code/game/turfs/open/space/space_EXPENSIVE.dm:31` | `/turf/open/space/Initialize`: `overlays += GLOB.starlight_overlays[...]`, the same starlight overlay for space | `/turf/open/space/Initialize`, every space turf (`world.turf` of tg's map) | never as such (D24, rules 13) | `game/turfs/open/space/space_EXPENSIVE.cs` |
@@ -123,7 +133,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/datums/screentips/screentips.dm:30` | `build_context`: the \icon of the mouse button's cursor hint (GLOB.screentip_context_icons is not declared; presentation: the 3D client draws the buttons, DV28) | `build_context` | never as such (presentation, DV28) | `datums/screentips/screentips.cs` |
 | `code/game/machinery/doors/door.dm:382` | `/obj/machinery/door/attempt_delayed_unres_open`: `SSblackbox.record_feedback` of the attempt | an unrestricted-side open | M10 (round statistics) | `game/machinery/doors/door.cs` |
 | `code/game/machinery/doors/door.dm:391` | `/obj/machinery/door/attempt_delayed_unres_open`: `SSblackbox.record_feedback` of the success | an unrestricted-side open | M10 (round statistics) | `game/machinery/doors/door.cs` |
-| `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:570` | `update_overlays`: emissive_appearance of the alarm's screen (DEVIATION DV12) | `update_overlays` | never as such (emissives, DV12) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
 | `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722` | `setup_chamber_link`: the mapping log of a missing sensor (AREACOORD, M10) | `setup_chamber_link` | M10 (the mapping log) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
 | `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725` | `setup_chamber_link`: the mapping log of a second sensor (AREACOORD, M10) | `setup_chamber_link` | M10 (the mapping log) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
 | `code/modules/atmospherics/machinery/datum_pipeline.dm:107` | `build_pipeline_blocking`: the mapping log of pipes stacked into one pipenet (AREACOORD, M10) | `build_pipeline_blocking` | M10 (the mapping log) | `modules/atmospherics/machinery/datum_pipeline.cs` |
@@ -485,8 +494,6 @@ tg's temperature control units (`thermomachine.dm`: the freezer, the heater and 
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm:138` | `update_overlays`: both `emissive_appearance` copies of the lit screen (DEVIATION DV12) | a unit that is on, every appearance update | never as such (DV12: no emissive plane) | `modules/atmospherics/machinery/components/unary_devices/thermomachine.cs` |
-| `code/modules/atmospherics/machinery/other/meter.dm:153` | `update_overlays`: the `emissive_appearance` copies of the buttons and the pressure bars (DEVIATION DV12) | every meter appearance update | never as such (DV12: no emissive plane) | `modules/atmospherics/machinery/other/meter.cs` |
 
 ## 31. The shocks left for later (the M7 shocks slice, D162)
 
@@ -593,7 +600,6 @@ pressure and volume pumps' tgui window (`pump.dm:69-102`, `volume_pump.dm:122-15
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/modules/power/supermatter/supermatter.dm:577` | the ghosts' alert of a delamination (`Dm.Deferred`) | a countdown | M10 (ghosts) | `modules/power/supermatter/supermatter.cs` |
-| `code/modules/power/supermatter/supermatter.dm:526`, `:529`, `:531` | `update_overlays`: the emissive masks of the crystal and its holiday lights (DEVIATION(DV12): no emissive plane; the glow is its light and the rays filter) | every crystal | with the emissive plane (DV12) | `modules/power/supermatter/supermatter.cs` |
 | `code/game/objects/effects/anomalies/anomalies_flux.dm:27` | the flux anomaly's emissive overlay (DEVIATION(DV12): no emissive plane; it glows by its light) | every flux anomaly | with the emissive plane (DV12) | `game/objects/effects/anomalies/anomalies_flux.cs` |
 | the client | the crystal is drawn with tg's sprite (`icons/obj/machines/engine/supermatter.dmi`) on a billboard; a 3D model of the crystal is the lead's (models.json has none) | | the models (the lead) | (client) |
 
@@ -740,7 +746,6 @@ types tool's `ObjectHoldingVars` (the pin holds its typepath until Initialize, t
 | `code/modules/projectiles/ammunition/_firing.dm:99` | never: `spread` (`Dm.NotTranslated`), a 2D turf scatter that nothing in tg calls; the guns' spread is our own 3D cone (`ShotGeometry.Scatter`, `ShotSpread`), kept as it is | nothing | never | `modules/projectiles/ammunition/_firing.cs` |
 | `code/modules/projectiles/guns/energy.dm:574` (modules_ninja.dm) | `ninjadrain_act` of the energy guns (a live-partial stub; their `vv_edit_var` is translated) | a ninja | the ninja (group 4) | (generated stubs) |
 | `code/game/gamemodes/objective_items.dm:374`, `:805`, `:840` | `add_stealing_item_objective` of the HoS's gun, the laser and the security temperature gun (live-partial stubs) | the traitors' objectives | M10 | (generated stubs) |
-| `code/game/machinery/recharger.dm:231` | the recharger's emissive overlay (`emissive_appearance`; DV12) | any recharger | with the emissive plane | `game/machinery/recharger.cs` |
 
 ## 48. Ballistic guns, magazines and bullets left for later (M7x slice C)
 
@@ -1258,7 +1263,6 @@ Package E9 translates `spaceheater.dm` and `cell_charger.dm` whole (the heater, 
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/game/machinery/spaceheater.dm:123`, `:126`, `:516` | `update_overlays`: the `emissive_appearance` glow of a running heater and the `emissive_blocker` of its hatch and rigged wires (DEVIATION DV12) | every heater appearance update | never as such (DV12: no emissive plane) | `game/machinery/spaceheater.cs` |
 
 ## 88. The gas turbine, the thermoelectric generator and the RTG (E11, D287)
 
@@ -1270,7 +1274,6 @@ core); the client's `TurbineComputer` and `ThermoElectricGenerator` windows. Lef
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `turbine.dm:445`, `circulator.dm:76` | the core rotor's and the circulator's `emissive_appearance` overlays (DEVIATION DV12) | a running turbine, an operational circulator | with the emissive plane | `modules/power/turbine/turbine.cs`, `binary_devices/circulator.cs` |
 
 ## 89. The shield generators (E10, D287)
 
@@ -1285,7 +1288,6 @@ wire sets (`datums/wires/shieldwallgen.dm`, `atmosshieldgen.dm`, the modular gen
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `shieldgen.dm:80-137` | the cult's barriers (`/obj/structure/emergency_shield/cult` and its `narsie`, `weak` and `barrier` subtypes): their `Initialize`, the barrier's rune hand-off and `Toggle` are not translated, so the four types stay inert with the cult | a cult's runes and spells | M10+ (antagonists) | `game/machinery/shieldgen.cs` |
-| `shieldgen.dm:581`, `atmos_field_gen.dm:106`, `:304` | the shield wall's, the generator's and the holofield's emissive glow (DEVIATION DV12) | always | with the emissive plane | `game/machinery/shieldgen.cs`, `atmos_field_gen.cs` |
 
 ## 90. The crystallizer and the electrolyzer (E12a, D287)
 
@@ -1326,7 +1328,6 @@ RoundGauge `alertBefore`. Left out:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/atmospherics/machinery/components/fusion/hfr_parts.dm:67`, `:135` | `update_overlays`: the `emissive_appearance` glow of an active part (DEVIATION DV12) | every active part's appearance update | never as such (DV12: no emissive plane) | `modules/atmospherics/machinery/components/fusion/hfr_parts.cs` |
 | `tgui/packages/tgui/interfaces/Hypertorus/index.tsx:146`, `Temperatures.tsx`, `Recipes.tsx` | the client window: the clamp of its size to half and four fifths of the screen (the window host gives an interface no screen size; it opens at tg's ideal 850 by 980 and the player resizes it), the temperature chart's x axis and tick lines, the recipe table's column spans (empty cells) and the active row's highlight (its button is selected) | the Hypertorus window | with the kit's absolute positions and table spans | `godot/scripts/Shared/Tgui/Interfaces/Hypertorus.cs` |
 
 ## 93. The station blueprints, the airlock and decal painters (E14, D287)
@@ -1352,7 +1353,6 @@ doppler radar tower with its AnomalousWeatherTower window) and `datums/component
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `_manufacturing.dm:76`, `fields/gravity.dm:109`, `mining_weather_monitor.dm:24`, `:101`, `:106` | the arrows', the field tile's, the monitor screen's and the radar tower's `emissive_appearance` (DEVIATION DV12) | the machines' overlays | with the emissive plane | the mirror files above |
 
 
 ## 95. Object examines: structures, turfs, items, guns and organs (X2, D291)
@@ -1998,7 +1998,6 @@ elevator mode of `game/machinery/doors/door.dm`.
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/mod/modules/modules_ninja.dm:623` | the ninja's hack of an elevator panel | a ninja's gloves on a panel | the ninja (M10+) | `Generated/LivePartial` |
-| `code/modules/transport/elevator/elev_indicator.dm:156, 164`, `elev_panel.dm:392` | the emissive overlays | always | lighting (D24, DV12) | `modules/transport/elevator/*.cs` |
 
 ## 146. Disposals and the mail (the owner, 2026-11-09, D325)
 
@@ -2452,7 +2451,6 @@ the tram dispatch of `controllers/subsystem/transport.dm`, `controllers/subsyste
 | `code/modules/transport/tram/tram_controller.dm:765` | the arrival jingle's `/datum/threed_sound` (it re-mixes a playing sound for walking listeners; the 3D client places sounds itself) | an arrival | not needed in 3D | `modules/transport/tram/tram_controller.cs` |
 | `code/modules/transport/admin.dm` | the admin's tram reset verb (the tram malfunction event came with gaps E2c) | an admin | M10+ | (generated, inert) |
 | the tram controller's `vv_edit_var` (the screentips of the tram's machines, structures, plate and remote are translated, leftovers LO2 and LO3) | the variable editor | as their sections | M10+ | `Generated/LivePartial` |
-| the emissive overlays of the cabinet, the rectifier, the controls, the signs, the signals and the sensors | the glow on the emissive plane | always | lighting (D24, DV12) | `modules/transport/tram/*.cs` |
 
 ## 164. The PDA's and consoles' job apps (gaps S4, D327)
 
@@ -4319,7 +4317,6 @@ console lists no destination, as tg's does with no away map loaded.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `awaymissions/gateway.dm:239` | the portal lights' emissive copy (`GLOB.emissive_color` on `EMISSIVE_PLANE`) | an active gateway | DV12 (lighting planes) | `modules/awaymissions/gateway.cs` |
 
 ## 257. Photography (gaps MT3, the 2026-11-26 audit; DV685)
 

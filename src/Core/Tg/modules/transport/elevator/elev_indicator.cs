@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// D325 (multi-z, elevators): the whole file. The emissive overlays are lighting (DEVIATION DV12).
+// D325 (multi-z, elevators): the whole file. The emissive twins keep the display lit in the dark.
 
 /**
  * An indicator display aka an elevator hall lantern w/ floor number
@@ -169,8 +169,7 @@ public partial class obj_machinery_lift_indicator : obj_machinery
         if (!Dm.truthy(is_operational))
             return dot;
 
-        // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]e", offset_spokesman = src, alpha = src.alpha)
-        Dm.Deferred("code/modules/transport/elevator/elev_indicator.dm:156", "update_overlays: the display's emissive_appearance (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]e", base_icon_state), offset_spokesman: this, alpha: alpha));
 
         if (!Dm.truthy(current_lift_direction))
             return dot;
@@ -178,7 +177,7 @@ public partial class obj_machinery_lift_indicator : obj_machinery
         string arrow_icon_state = Dm.text("[][]", base_icon_state, Dm.eq(current_lift_direction, UP) ? "up" : "down");
 
         Dm.append(ref dot, mutable_appearance(icon, arrow_icon_state));
-        // DEVIATION(DV12): . += emissive_appearance(icon, "[arrow_icon_state]e", offset_spokesman = src, alpha = src.alpha)
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]e", arrow_icon_state), offset_spokesman: this, alpha: alpha));
         return dot;
     }
 }

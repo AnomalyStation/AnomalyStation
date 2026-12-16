@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The tram port (2026-11-12): the whole file. The lights' emissive
-// overlays are lighting (DEVIATION DV12); the signals' own lights (set_light) are tg's.
+// twins keep them lit in the dark; the signals' own lights (set_light) are tg's.
 
 /// Pedestrian crossing signal for tram
 // tg: code/modules/transport/tram/tram_signals.dm:2
@@ -448,7 +448,8 @@ public partial class obj_machinery_transport_crossing_signal : obj_machinery_tra
 
         Dm.append(ref dot, mutable_appearance(icon, lights_overlay));
         Dm.append(ref dot, mutable_appearance(icon, status_overlay));
-        // the two emissive_appearance copies are lighting (DV12)
+        Dm.append(ref dot, emissive_appearance(icon, lights_overlay, offset_spokesman: this, alpha: alpha));
+        Dm.append(ref dot, emissive_appearance(icon, status_overlay, offset_spokesman: this, alpha: alpha));
         return dot;
     }
 
@@ -592,7 +593,8 @@ public partial class obj_machinery_static_signal : obj_machinery
 
         Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-l0", base_icon_state)));
         Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-s0", base_icon_state)));
-        // the two emissive_appearance copies are lighting (DV12)
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-l0", base_icon_state), offset_spokesman: this, alpha: alpha));
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-s0", base_icon_state), offset_spokesman: this, alpha: alpha));
         return dot;
     }
 }
@@ -758,11 +760,11 @@ public partial class obj_machinery_transport_guideway_sensor : obj_machinery_tra
     {
         object dot = await base.update_overlays(__extra);
 
-        // the emissive_appearance copy of each state is lighting (DV12)
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)) || Dm.truthy(Dm.bitand(machine_stat, NOPOWER)) || Dm.truthy(malfunctioning))
         {
             operating_status = TRANSPORT_LOCAL_FAULT;
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("sensor-[]", TRANSPORT_LOCAL_FAULT)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("sensor-[]", TRANSPORT_LOCAL_FAULT), this, alpha: alpha));
             return dot;
         }
 
@@ -770,6 +772,7 @@ public partial class obj_machinery_transport_guideway_sensor : obj_machinery_tra
         {
             operating_status = TRANSPORT_REMOTE_FAULT;
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("sensor-[]", TRANSPORT_REMOTE_FAULT)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("sensor-[]", TRANSPORT_REMOTE_FAULT), this, alpha: alpha));
             return dot;
         }
 
@@ -780,11 +783,13 @@ public partial class obj_machinery_transport_guideway_sensor : obj_machinery_tra
             {
                 operating_status = TRANSPORT_REMOTE_WARNING;
                 Dm.append(ref dot, mutable_appearance(icon, Dm.text("sensor-[]", TRANSPORT_REMOTE_WARNING)));
+                Dm.append(ref dot, emissive_appearance(icon, Dm.text("sensor-[]", TRANSPORT_REMOTE_WARNING), this, alpha: alpha));
             }
             else
             {
                 operating_status = TRANSPORT_SYSTEM_NORMAL;
                 Dm.append(ref dot, mutable_appearance(icon, Dm.text("sensor-[]", TRANSPORT_SYSTEM_NORMAL)));
+                Dm.append(ref dot, emissive_appearance(icon, Dm.text("sensor-[]", TRANSPORT_SYSTEM_NORMAL), this, alpha: alpha));
                 return dot;
             }
         }
@@ -792,6 +797,7 @@ public partial class obj_machinery_transport_guideway_sensor : obj_machinery_tra
         {
             operating_status = TRANSPORT_REMOTE_FAULT;
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("sensor-[]", TRANSPORT_REMOTE_FAULT)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("sensor-[]", TRANSPORT_REMOTE_FAULT), this, alpha: alpha));
         }
         return dot;
     }

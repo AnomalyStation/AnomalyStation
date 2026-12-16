@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // Engineering package E11: the whole file. The thermoelectric generator's circulator (heat exchanger): it passes half the pressure
 // difference between its input and output pipes to its generator each atmos tick, shows its anchor, panel, fan, flow and mode
-// display overlays, connects to pipes on its two sides when anchored, and its multitool switches it between hot and cold. Not here:
-// the flow's emissive glow (DV12). The var block is generated.
+// display overlays, connects to pipes on its two sides when anchored, and its multitool switches it between hot and cold; the
+// flow's emissive twin keeps it lit in the dark. The var block is generated.
 
 //node2, air2, network2 correspond to input
 //node1, air1, network1 correspond to output
@@ -95,7 +95,7 @@ public partial class obj_machinery_atmospherics_components_binary_circulator : o
         }
 
         add_overlay("flow_on");
-        // DEVIATION(DV12): add_overlay(emissive_appearance(icon, "flow_on-emissive", src, alpha = src.alpha)), the glow on the emissive plane, is not created
+        add_overlay(emissive_appearance(icon, "flow_on-emissive", this, alpha: alpha));
 
         add_overlay(Dm.text("display_[]", mode));
         if (last_pressure_delta > 0)
