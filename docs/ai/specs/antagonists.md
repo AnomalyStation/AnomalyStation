@@ -384,6 +384,19 @@ The roundstart Spies ruleset is live with tg's weights (min pop 10), the cycler 
 client draws AntagInfoSpy and SpyUplink. A reward whose uplink entry DV343 hides is not offered (DV343 extended); the info window is
 taller than tg's for this client's taller text lines (DV1452). Tests: `SpyTests` (seeds 19510-19515), `SpyWindowTests`, the Meta `SpyGameplayTests` (seed 19516); leftovers:
 not-translated section 398.
+**A26. Fugitives and their hunters (done).** One part on branch a26. `antagonists/fugitive/**` whole: the fugitive (five
+backstories with their greetings and outfits: the escapee's CentCom number, Waldo's face, cursed clothes and knock spell, the
+synth's glowing eyes, the invisible man's camouflage implant; the team's round-end report and the preview icon), the hunter (five
+packs: Spacepol, the Russians with Spinwarder, the bounty hunters, the psykers, MI13; the graded team result, DV1495), the
+hunters' outfits and gear (the bluespace capture machine and its five-second drag-in, the psykers' cell that sucks a fugitive in,
+the bounty locator, the psykerboost armour, the psychic headsets, the holster), the pods (`fugitive_hunter_roles.dm`), the bounty
+trap (`traps.dm:99-181`), the "Fugitive" midround ruleset (weight 3, min pop 20, a maintenance spawn, the ten-minute hunters'
+timer, their poll, ship and announcement) and the five hunter ships converted. The info windows are tg's AntagInfoGeneric. Fixed
+on the way: the server's chat now sends a mind's line to its body's client (tg's CLIENT_FROM_VAR), so `to_chat(owner, ...)`
+greetings arrive. A dev verb `hunters PACK [dock]` runs the arrival and docks the ship at the auxiliary dock. Tests:
+FugitiveTests 10, the server's FugitiveGameplayTests (Meta: ruleset, cops' ship docked, a capture). Not-translated section 408
+is closed.
+
 **A21. Space dragon and the carp rifts (done).** One part on branch a21. The mob (`basic/space_fauna/space_dragon/` whole: the
 dragon of 400 health in its chosen colour with its untinted overlay, its flight, wall tearing and door prying, the swallowing of
 corpses and fish with the heal and the shark form, the carp fire breath that burns crew and invigorates carp, the wing buffet with

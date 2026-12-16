@@ -829,8 +829,24 @@ public static class DevCommands
     private static async DmTask ArriveHunters(datum_dynamic_ruleset_midround_from_ghosts_fugitives ruleset, bool dock)
     {
         await ruleset.spawn_hunters();
-        if (dock)
-            await SSshuttle.moveShuttle("huntership", "whiteship_home", Dm.FALSE);
+        if (!dock)
+            return;
+        // the ship's mobile port registers as its atoms initialize; a second ship's id gets a counter (huntership_2)
+        obj_docking_port_mobile ship = null;
+        for (int i = 0; i < 100 && ship == null; i++)
+        {
+            ship = Dm.each<obj_docking_port_mobile>(SSshuttle.mobile_docking_ports)
+                .LastOrDefault(p => Dm.str(p.shuttle_id).StartsWith("huntership", StringComparison.Ordinal));
+            if (ship == null)
+                await Dm.sleep(Dm.world.tick_lag);
+        }
+        if (ship == null)
+        {
+            log_world("hunters: no hunter ship registered to dock");
+            return;
+        }
+        object result = await SSshuttle.moveShuttle(ship.shuttle_id, "whiteship_home", Dm.FALSE);
+        log_world(Inv($"hunters: {Dm.str(ship.shuttle_id)} docking at whiteship_home: {Dm.str(result)}"));
     }
 
     /// <summary>Syndicate N3b (D316): <c>trauma [WHO] TYPE</c> is tg's admin "Give brain trauma": WHO gains a lobotomy-resilient brain
