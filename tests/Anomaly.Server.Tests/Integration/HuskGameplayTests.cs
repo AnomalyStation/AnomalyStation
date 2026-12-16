@@ -78,7 +78,8 @@ public class HuskGameplayTests(ITestOutputHelper output)
         List<(string Icon, string State, int Blend)> looks = Looks(replica, husk.State.Appearance);
         output.WriteLine(string.Join("\n", looks.Select(l => $"{l.Icon}:{l.State} blend {l.Blend}")));
         // the chest: new /icon(file) of the greyscale file, GrayScale's MapColors first and the husk tone multiplied in
-        (string Icon, string State, int Blend) chest = Assert.Single(looks, l => l.State == chestState);
+        // (the chest's emissive blocker draws no picture: the first of the two is the limb)
+        (string Icon, string State, int Blend) chest = looks.First(l => l.State == chestState);
         Assert.StartsWith("iconops:" + Greyscale + "||0|101,1,1,m,0.3,0.3,0.3,", chest.Icon);
         Assert.Contains("|2,1,1,c," + HUSK_COLOR_TONE + "|", chest.Icon);
         Assert.DoesNotContain(looks, l => l.Icon == null && l.State != ""); // every recipe fits a resource (Limits.MaxResourceBytes)

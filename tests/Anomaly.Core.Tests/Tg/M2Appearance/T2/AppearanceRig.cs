@@ -56,7 +56,8 @@ internal sealed class AppearanceRig
         Room.Step();
     }
 
-    public List<IDmAppearance> Overlays() => Room.In(() => Dm.each(Human.overlays).Cast<object>().Select(o => (IDmAppearance)o).ToList());
+    // the picture stack: the limbs' emissive blockers (tg's get_limb_icon, on the emissive plane) are left out
+    public List<IDmAppearance> Overlays() => Room.In(() => Dm.each(Human.overlays).Cast<object>().Select(o => (IDmAppearance)o).Where(a => a.plane != EMISSIVE_PLANE).ToList());
 
     public static string Icon(IDmAppearance a) => a.icon switch
     {

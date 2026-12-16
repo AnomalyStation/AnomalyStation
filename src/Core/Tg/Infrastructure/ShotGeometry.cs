@@ -857,7 +857,8 @@ public static class ShotGeometry
         foreach (object item in Dm.each(parts))
         {
             order++;
-            if (item is not image img || img.icon_state is not string state)
+            // a limb's emissive blocker (the same state on the emissive plane) is no second body part
+            if (item is not image img || img.icon_state is not string state || img.plane == EMISSIVE_PLANE)
                 continue;
             string zone = ZoneOfState(state);
             if (zone == null)

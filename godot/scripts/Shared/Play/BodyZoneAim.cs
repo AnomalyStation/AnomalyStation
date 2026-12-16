@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared.World;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 
@@ -180,10 +181,10 @@ public static class BodyZoneAim
         return map != null && map.IsPainted ? BodyZoneMap.FromAuthored(map) : null;
     }
 
-    // The body-part overlays (zoneOf names a zone for them) of the picture, the one drawn on top first (package T, slice T2: the compositor's own order,
+    // The body-part overlays (zoneOf names a zone for them; a limb's emissive blocker is not one) of the picture, the one drawn on top first (package T, slice T2: the compositor's own order,
     // so where the legs overlap seen from the side the near leg tg draws over the far one is found; the list order alone found the far one).
     private static List<TableRef> Parts(IAppearanceSource tables, AppearanceEntry entry, Func<string, string, AimZone> zoneOf)
-        => AppearanceCompositor.OverlaysOnTopFirst(tables, entry, overlay => zoneOf(tables.ResolveResource(overlay.Icon), tables.ResolveString(overlay.IconState)) != AimZone.None);
+        => AppearanceCompositor.OverlaysOnTopFirst(tables, entry, overlay => !FloorLayers.IsEmissive(overlay.Plane) && zoneOf(tables.ResolveResource(overlay.Icon), tables.ResolveString(overlay.IconState)) != AimZone.None);
 
     // A body part: a picture from one of tg's limb files whose state names a zone (an item's "screwdriver_head" is not one).
     private static AimZone LimbZone(string resource, string state) => LimbIcons.IsLimbFile(resource) ? ZoneOfState(state) : AimZone.None;

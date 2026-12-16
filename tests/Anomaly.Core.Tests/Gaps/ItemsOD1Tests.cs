@@ -106,7 +106,8 @@ public class ItemsOD1Tests
             for (int i = 0; i < 9; i++)
                 board += Dm.truthy(puzzle.light_list[i + 1]) ? (1 << i) : 0;
             Assert.DoesNotContain(board, new float[] { 47, 95, 203, 311, 325, 422, 473, 488, 500, 511 });
-            Assert.Equal(Dm.each(puzzle.light_list).Count(Dm.truthy), Dm.length(puzzle.overlays));
+            // each lit light is its picture and its emissive
+            Assert.Equal(2 * Dm.each(puzzle.light_list).Count(Dm.truthy), Dm.length(puzzle.overlays));
             // one click from solved: the centre's cross is dark, the corners lit
             foreach (int i in new[] { 1, 3, 7, 9 })
                 puzzle.light_list[i] = 1;

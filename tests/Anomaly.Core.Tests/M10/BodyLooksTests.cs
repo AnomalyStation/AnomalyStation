@@ -24,7 +24,8 @@ public class BodyLooksTests
         var found = new List<image>();
         void Walk(object o)
         {
-            if (o is image a)
+            // (an emissive blocker is no look)
+            if (o is image a && a.plane != EMISSIVE_PLANE)
             {
                 found.Add(a);
                 foreach (object inner in Dm.each(a.overlays))

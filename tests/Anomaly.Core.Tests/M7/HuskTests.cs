@@ -53,7 +53,7 @@ public class HuskTests
         // the chest: its greyscale file toned as a husk, drawn in the husk colour
         // the dummy's physique is a random pick (the seed's stream moved with gaps MS1): the dimorphic chest's state follows it
         string chestState = r.In(() => "human_chest_" + chest.limb_gender);
-        IDmAppearance limb = Assert.Single(overlays, a => a.icon_state == chestState && a.layer == -BODYPARTS_LAYER);
+        IDmAppearance limb = Assert.Single(overlays, a => a.icon_state == chestState && a.layer == -BODYPARTS_LAYER && a.plane != EMISSIVE_PLANE);
         icon toned = Assert.IsType<icon>(limb.icon);
         Assert.Null(toned.dm_state); // new /icon(file): every state of the file
         Assert.Equal(HuskRecipe(""), toned.dm_resource());
@@ -68,7 +68,7 @@ public class HuskTests
         // every limb has its blood (a leg's two halves masked, handle_masking), and an arm's hand is toned as well
         foreach (string zone in new[] { BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG })
             Assert.Contains(overlays, a => a.icon_state == "humanoid_husk_" + zone);
-        IDmAppearance hand = Assert.Single(overlays, a => a.icon_state == "human_l_hand");
+        IDmAppearance hand = Assert.Single(overlays, a => a.icon_state == "human_l_hand" && a.plane != EMISSIVE_PLANE);
         Assert.Equal(HuskRecipe(""), Assert.IsType<icon>(hand.icon).dm_resource());
         r.AssertNoRuntimes();
     }

@@ -98,7 +98,8 @@ public class SpeciesSP1Tests
                     continue;
                 foreach ((object image, object _) in Dm.pairs(Waiting.NoSleep(overlay.get_all_overlays(part)) as DmList))
                 {
-                    if (image is image img)
+                    // (the parts' emissive blockers are no picture)
+                    if (image is image img && img.plane != EMISSIVE_PLANE)
                         found.Add((Dm.str(img.icon is icon i ? i.dm_resource() : img.icon), Dm.str(img.icon_state), Dm.num(img.layer), img.color));
                 }
             }

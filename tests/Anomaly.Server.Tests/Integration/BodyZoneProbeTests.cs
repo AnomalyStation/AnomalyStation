@@ -107,7 +107,7 @@ public class BodyZoneProbeTests(ITestOutputHelper output)
     {
         Assert.True(tables.TryGetAppearance(root, out AppearanceEntry entry));
         List<(TableRef Reference, AimZone Zone)> parts = entry.Overlays
-            .Select(o => (o, tables.TryGetAppearance(o, out AppearanceEntry part) && LimbIcons.IsLimbFile(tables.ResolveResource(part.Icon))
+            .Select(o => (o, tables.TryGetAppearance(o, out AppearanceEntry part) && !FloorLayers.IsEmissive(part.Plane) && LimbIcons.IsLimbFile(tables.ResolveResource(part.Icon))
                 ? BodyZoneAim.ZoneOfState(tables.ResolveString(part.IconState)) : AimZone.None))
             .Where(p => p.Item2 != AimZone.None).ToList();
         Assert.InRange(parts.Count, 1, 12);
@@ -425,7 +425,7 @@ public class BodyZoneProbeTests(ITestOutputHelper output)
             Raster mask = BodyZoneAim.BodyMask(tables, compositor, look, dir, picture);
             Assert.NotNull(mask);
             // the truth from the compositor itself: the root drawn with its body parts alone, all of them and each one
-            List<TableRef> limbs = rootEntry.Overlays.Where(o => tables.TryGetAppearance(o, out AppearanceEntry part)
+            List<TableRef> limbs = rootEntry.Overlays.Where(o => tables.TryGetAppearance(o, out AppearanceEntry part) && !FloorLayers.IsEmissive(part.Plane)
                 && LimbIcons.IsLimbFile(tables.ResolveResource(part.Icon)) && BodyZoneAim.ZoneOfState(tables.ResolveString(part.IconState)) != AimZone.None).ToList();
             Assert.NotEmpty(limbs);
             ComposedRaster body = Only(tables, look, dir, limbs.Contains);
