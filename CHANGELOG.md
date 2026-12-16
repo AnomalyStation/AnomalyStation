@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Sprites in the world are one pixel thick instead of flat, and loose items stand upright instead of turning to the camera.
 - Hedges join into one bush as sandbags do, a bonfire shows its grill and stake in 3D, and the circuit money bot has a 3D model.
 - 3D models for plumbing, portable generators, floodlights, the modular shield, holo barriers, platforms, barricades, building frames and chairs.
 - Sandbags are waist-high 3D bag walls that join their neighbours, corners and runs, instead of flat pictures.

@@ -153,6 +153,27 @@ public static class WorldGeometry
     public static List<GeoQuad> PictureQuad()
         => new() { new GeoQuad(0, new(-0.5f, 0, 0), new(0.5f, 0, 0), new(0.5f, 1, 0), new(-0.5f, 1, 0), Vector3.UnitZ, new(0, 0), new(1, 0), new(1, 1), new(0, 1)) };
 
+    /// <summary>
+    /// The picture quad as a box one unit deep behind it (z from 0 to -1), for sprites drawn with thickness: the shader scales z to the
+    /// thickness and traces the picture's pixels through it. Every face's uv is its corners' (x + 0.5, y), so a point's uv is its place in the
+    /// picture on any face. Part 0 is the front face (the old quad), part 1 the back and the sides, which a picture without thickness collapses.
+    /// </summary>
+    public static List<GeoQuad> PictureBox()
+    {
+        Vector3 P(float x, float y, float z) => new(x, y, z);
+        Vector2 U(Vector3 p) => new(p.X + 0.5f, p.Y);
+        GeoQuad Face(int part, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 n) => new(part, a, b, c, d, n, U(a), U(b), U(c), U(d));
+        return new()
+        {
+            Face(0, P(-0.5f, 0, 0), P(0.5f, 0, 0), P(0.5f, 1, 0), P(-0.5f, 1, 0), Vector3.UnitZ),
+            Face(1, P(0.5f, 0, -1), P(-0.5f, 0, -1), P(-0.5f, 1, -1), P(0.5f, 1, -1), -Vector3.UnitZ),
+            Face(1, P(0.5f, 0, 0), P(0.5f, 0, -1), P(0.5f, 1, -1), P(0.5f, 1, 0), Vector3.UnitX),
+            Face(1, P(-0.5f, 0, -1), P(-0.5f, 0, 0), P(-0.5f, 1, 0), P(-0.5f, 1, -1), -Vector3.UnitX),
+            Face(1, P(-0.5f, 1, 0), P(0.5f, 1, 0), P(0.5f, 1, -1), P(-0.5f, 1, -1), Vector3.UnitY),
+            Face(1, P(-0.5f, 0, -1), P(0.5f, 0, -1), P(0.5f, 0, 0), P(-0.5f, 0, 0), -Vector3.UnitY),
+        };
+    }
+
     /// <summary>A rectangle of the picture a box's front and back faces map to: in the box's x and y (metres).</summary>
     private readonly record struct Ref(float X0, float X1, float Y0, float Y1);
 

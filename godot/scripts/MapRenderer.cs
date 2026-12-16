@@ -200,7 +200,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         BuildPhase = "Laying the floors and walls";
         yield return 0.1f;
 
-        _quadMesh = WorldMeshes.PictureQuad();
+        _quadMesh = WorldMeshes.PictureBox();
+        // shortcut: the sprites' thickness (pixels, 0 flat) is tuned by an environment variable; a setting when players should tune it
+        if (float.TryParse(System.Environment.GetEnvironmentVariable("ANOMALY_SPRITE_THICKNESS"), System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out float thickness))
+            RenderingServer.GlobalShaderParameterSet("anomaly_sprite_thickness", thickness);
         _pieceMesh = WorldMeshes.Pieces();
         ArrayMesh tileMesh = _tileMesh = WorldMeshes.TileKit();
         _tileKit = new TileKit(pictures ? textures : null, pictures ? _tables : null) { Stripper = _stripper };
@@ -1737,7 +1741,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             {
                 Transform = new Transform3D(TunedBasis(p.Scale, 0f), center + new Vector3(p.OffsetX, 0f, -p.OffsetY)), // (a tuned size about the tile's centre)
                 Color = new Color(PieceParts.ModeFloorDecal / 8f, p.Height * PieceParts.LiftScale, 0, 0),
-                Custom = new Color(id % 2048, id / 2048, 0, 1),
+                Custom = new Color(id % 2048, id / 2048, PropKinds.IsItem(record.Entity.TypePath) ? 1 : 0, 1), // z: a flat item is drawn thick, floor things stay flat
             };
         }
         else if (p.Fin)
@@ -3618,7 +3622,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                                 rect = rect with { Left = rect.Left + across, Right = rect.Right + across };
                             PickShape standing = PickShape.StandingPicture(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, cx + (across == 0f ? p.OffsetX : look.X), cy + p.OffsetY,
                                 (p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z) : p.Height) + look.Y, rect, image, raster.OriginX, raster.OriginY);
-                            standing.FacesEye = p.Kind == PlacedKind.Item; // (prop_atlas.gdshaderinc: an item faces the eye)
+                            standing.FacesEye = Billboard.FaceEyeEverywhere; // (prop_atlas.gdshaderinc: upright in the game, facing the eye in the editor)
                             into.Add(standing);
                         }
                     }

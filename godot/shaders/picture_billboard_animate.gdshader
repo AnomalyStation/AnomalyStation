@@ -12,6 +12,7 @@ render_mode cull_disabled, diffuse_burley, specular_disabled;
 #include "res://shaders/depth_order.gdshaderinc"
 
 uniform sampler2D picture : source_color, filter_nearest, repeat_disable;
+#include "res://shaders/picture_thick.gdshaderinc"
 uniform float scissor = 0.5;
 // DV67: a picture tg draws above the lighting (the singularity's ABOVE_LIGHTING_PLANE) glows in its own colours whatever the light, this many
 // times as bright (0: lit as any picture; Billboard.Fullbright)
@@ -42,6 +43,7 @@ varying vec3 v_world;
 #include "res://shaders/ai_coverage.gdshaderinc"
 
 void vertex() {
+	float box_z = thick_box(VERTEX, UV2, lie_flat);
 	vec2 p = VERTEX.xy - pivot;
 	VERTEX.xy = vec2(affine.x * p.x + affine.y * p.y, affine.z * p.x + affine.w * p.y) + pivot + offset;
 	VERTEX.xy = mat2(vec2(cos(sway), sin(sway)), vec2(-sin(sway), cos(sway))) * VERTEX.xy;
@@ -63,6 +65,7 @@ void vertex() {
 		MODELVIEW_MATRIX = depth_ordered(MODELVIEW_MATRIX, VIEW_MATRIX, PROJECTION_MATRIX, MODEL_MATRIX[3].xyz, depth_snap, depth_rank);
 		MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
 	}
+	THICK_RAY(mat2(vec2(cos(sway), sin(sway)), vec2(-sin(sway), cos(sway))) * mat2(vec2(affine.x, affine.z), vec2(affine.y, affine.w)), box_z);
 	NORMAL = vec3(0.0, 0.0, 1.0);
 	v_world = MODEL_MATRIX[3].xyz + vec3(0.0, 0.3, 0.0);
 	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
@@ -71,7 +74,13 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 c = texture(picture, UV) * modulate;
+	vec4 c = texture(picture, UV);
+	float vol_shade;
+	if (!thick_pixel(UV, FRONT_FACING, scissor, VERTEX, PROJECTION_MATRIX, c, vol_shade, NORMAL)) {
+		discard;
+	}
+	c *= modulate;
+	c.rgb *= vol_shade;
 	// Interleaved gradient noise: a stable threshold per screen pixel for a faded picture, the scissor otherwise.
 	float noise = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
 	if (c.a < (modulate.a < 0.999 ? max(noise, 0.004) : scissor)) {

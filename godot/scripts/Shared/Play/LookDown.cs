@@ -99,6 +99,12 @@ public static class LookDown
     /// </summary>
     public const double NearShownMetres = 0.7;
 
+    /// <summary>
+    /// The least of the own body a third-person camera over it draws (its <see cref="NearFade"/> alpha): it never vanishes
+    /// and stays, see-through enough to show what lies under it.
+    /// </summary>
+    public const float OwnBodyNearAlpha = 0.6f;
+
     /// <summary>Whether a standing picture is near enough the camera to be faded (<see cref="NearFade"/>) or looked down at: its name tag is not drawn.</summary>
     public static bool IsNear(double aheadMetres, double sideMetres) => aheadMetres * aheadMetres + sideMetres * sideMetres < NearShownMetres * NearShownMetres;
 

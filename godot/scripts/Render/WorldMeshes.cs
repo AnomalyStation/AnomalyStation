@@ -34,6 +34,13 @@ public static class WorldMeshes
 
         public ArrayMesh Build()
         {
+            var mesh = new ArrayMesh();
+            Fill(mesh);
+            return mesh;
+        }
+
+        public void Fill(ArrayMesh mesh)
+        {
             var arrays = new Godot.Collections.Array();
             arrays.Resize((int)Mesh.ArrayType.Max);
             arrays[(int)Mesh.ArrayType.Vertex] = Vertices.ToArray();
@@ -41,9 +48,7 @@ public static class WorldMeshes
             arrays[(int)Mesh.ArrayType.TexUV] = Uvs.ToArray();
             arrays[(int)Mesh.ArrayType.TexUV2] = Uv2.ToArray();
             arrays[(int)Mesh.ArrayType.Index] = Indices.ToArray();
-            var mesh = new ArrayMesh();
             mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
-            return mesh;
         }
     }
 
@@ -64,6 +69,24 @@ public static class WorldMeshes
 
     /// <summary>The unit picture quad of billboards and wall decals (<see cref="WorldGeometry.PictureQuad"/>).</summary>
     public static ArrayMesh PictureQuad() => FromQuads(WorldGeometry.PictureQuad());
+
+    /// <summary>The picture quad with a unit-deep box behind it, for thick sprites (<see cref="WorldGeometry.PictureBox"/>).</summary>
+    public static ArrayMesh PictureBox() => FromQuads(WorldGeometry.PictureBox());
+
+    /// <summary>
+    /// Refills <paramref name="mesh"/> with a billboard's picture box (picture_billboard.gdshader): <see cref="WorldGeometry.PictureBox"/> stretched over
+    /// the picture's rectangle in metres, its uv in a QuadMesh's convention (v down from the top), UV2.y the metres one picture pixel spans.
+    /// </summary>
+    public static void FillPictureBox(ArrayMesh mesh, float left, float right, float bottom, float top, float metresPerPixel)
+    {
+        var b = new Builder();
+        Vector3 Place(System.Numerics.Vector3 v) => new(left + (v.X + 0.5f) * (right - left), bottom + v.Y * (top - bottom), v.Z);
+        Vector2 Uv(System.Numerics.Vector2 u) => new(u.X, 1f - u.Y);
+        foreach (GeoQuad q in WorldGeometry.PictureBox())
+            b.Quad(Place(q.A), Place(q.B), Place(q.C), Place(q.D), V(q.Normal), Uv(q.Ua), Uv(q.Ub), Uv(q.Uc), Uv(q.Ud), q.Part, metresPerPixel);
+        mesh.ClearSurfaces();
+        b.Fill(mesh);
+    }
 
     /// <summary>The shaped pieces (<see cref="WorldGeometry.Pieces"/>): windows, bars, a table, a rail, flaps, a light box, two airlock panels, a pod door slab, a windoor pane.</summary>
     public static ArrayMesh Pieces() => FromQuads(WorldGeometry.Pieces());

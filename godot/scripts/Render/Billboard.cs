@@ -16,7 +16,7 @@ namespace Anomaly.Client.Render;
 public partial class Billboard : Node3D
 {
     private MeshInstance3D _instance;
-    private QuadMesh _quad;
+    private ArrayMesh _box; // the picture quad with its box behind it (WorldMeshes.FillPictureBox); flat while anomaly_sprite_thickness is 0
     private ComposedRaster _raster;
     private bool _lying;
     private float _itemScale = 1f;
@@ -67,7 +67,7 @@ public partial class Billboard : Node3D
             var material = new ShaderMaterial { Shader = _seeMobsShader, RenderPriority = MesonLayer.Priority };
             material.SetShaderParameter("tint", ThroughWallsTint);
             // IgnoreOcclusionCulling: the walls' occluders must not cull what is drawn through them
-            _throughWalls = new MeshInstance3D { Name = "ThroughWalls", Mesh = _quad, MaterialOverride = material, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, IgnoreOcclusionCulling = true };
+            _throughWalls = new MeshInstance3D { Name = "ThroughWalls", Mesh = _box, MaterialOverride = material, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, IgnoreOcclusionCulling = true };
             AddChild(_throughWalls); // after the picture's own instance: EntityLayer reads the quad as the first child
         }
         ((ShaderMaterial)_throughWalls.MaterialOverride).SetShaderParameter("picture", _pictureTexture);
@@ -221,7 +221,7 @@ public partial class Billboard : Node3D
         }
         _reflection.Visible = true;
         _reflection.MaterialOverride = picture.Standing;
-        _reflection.Mesh = _spriteDepth > 0f ? ProneSpriteMesh.Of(picture.Source, Rect, _spriteDepth) : _quad;
+        _reflection.Mesh = _box;
         _reflection.SetInstanceShaderParameter("sprite_volume", _spriteDepth > 0f);
         _reflection.SetInstanceShaderParameter("depth_rank", _depthRank);
         _reflection.SetInstanceShaderParameter("depth_snap", _depthSnap);
@@ -302,6 +302,22 @@ public partial class Billboard : Node3D
     public bool PickUsesSpin { get; set; }
     public float PickOpacity { get; set; } = 1f;
     private bool _translucent;
+
+    /// <summary>
+    /// The map editor: every standing picture faces the eye fully (its <see cref="FacesEye"/>, and the map's own pictures by the shader global
+    /// anomaly_face_eye), so the editor's view from straight above shows them; in the game they stand upright.
+    /// </summary>
+    public static bool FaceEyeEverywhere { get; private set; }
+
+    /// <summary>Sets <see cref="FaceEyeEverywhere"/> and the shaders' global with it.</summary>
+    public static void SetFaceEyeEverywhere(bool on)
+    {
+        FaceEyeEverywhere = on;
+        RenderingServer.GlobalShaderParameterSet("anomaly_face_eye", on);
+    }
+
+    /// <summary>Whether its picture is drawn blended (picture_billboard_translucent.gdshader), not by the opaque picture material.</summary>
+    public bool Translucent => _translucent;
 
     public float SpriteDepth
     {
@@ -388,8 +404,8 @@ public partial class Billboard : Node3D
 
     public override void _Ready()
     {
-        _quad = new QuadMesh();
-        _instance = new MeshInstance3D { Mesh = _quad };
+        _box = new ArrayMesh();
+        _instance = new MeshInstance3D { Mesh = _box };
         Apply();
         AddChild(_instance);
     }
@@ -504,9 +520,11 @@ public partial class Billboard : Node3D
     {
         SpriteRect rect = _unshifted with { Left = _unshifted.Left + _across, Right = _unshifted.Right + _across };
         Rect = rect;
-        _quad.Size = new Vector2((float)rect.Width, (float)rect.Height);
-        _quad.CenterOffset = new Vector3((float)(rect.Left + rect.Right) / 2f, (float)(rect.Bottom + rect.Top) / 2f, 0);
-        _instance.Mesh = _spriteDepth > 0f ? ProneSpriteMesh.Of(_raster.Image, rect, _spriteDepth) : _quad;
+        float left = (float)rect.Left, right = (float)rect.Right, bottom = (float)rect.Bottom, top = (float)rect.Top;
+        WorldMeshes.FillPictureBox(_box, left, right, bottom, top, (right - left) / Math.Max(_raster.Image.Width, 1));
+        // The shader turns the box upright or flat about its origin: keep every turn inside the culling bounds (the box is at most a metre deep).
+        float radius = new Vector3(Math.Max(Math.Abs(left), Math.Abs(right)), Math.Max(Math.Abs(top), Math.Abs(bottom)), 1f).Length();
+        _box.CustomAabb = new Aabb(-Vector3.One * radius, Vector3.One * (2f * radius));
         if (_wantThroughWalls)
             SyncThroughWalls();
     }

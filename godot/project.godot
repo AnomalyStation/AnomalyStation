@@ -127,6 +127,14 @@ anomaly_model_glow={
 "type": "float",
 "value": 0.5
 }
+anomaly_sprite_thickness={
+"type": "float",
+"value": 1.0
+}
+anomaly_face_eye={
+"type": "bool",
+"value": false
+}
 anomaly_light_cap={
 "type": "float",
 "value": 1.5

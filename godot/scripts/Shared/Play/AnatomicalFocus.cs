@@ -34,7 +34,7 @@ public enum TagSide : byte
 
 public static class AnatomicalFocus
 {
-    // Match picture_billboard's lie_flat axes and the visible cap of ProneSpriteMesh.
+    // Match picture_billboard's lie_flat axes and the visible cap of the thick picture box.
     // A standing picture retains its camera-relative right, including face_back.
     public static (float X, float Y, float Z) PictureOffset(float u, float v, float rightX, float rightZ,
         bool flat, float yaw, float depth)

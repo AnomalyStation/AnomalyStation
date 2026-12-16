@@ -9,6 +9,7 @@ render_mode cull_disabled, diffuse_burley, specular_disabled;
 #include "res://shaders/depth_order.gdshaderinc"
 
 uniform sampler2D picture : source_color, filter_nearest, repeat_disable;
+#include "res://shaders/picture_thick.gdshaderinc"
 uniform float scissor = 0.5;
 // The roll in radians and the point of the quad it turns about (metres, in the quad's own plane).
 uniform float spin = 0.0;
@@ -29,6 +30,7 @@ varying vec3 v_world;
 #include "res://shaders/ai_coverage.gdshaderinc"
 
 void vertex() {
+	float box_z = thick_box(VERTEX, UV2, lie_flat);
 	float c = cos(spin);
 	float s = sin(spin);
 	vec2 p = VERTEX.xy - pivot;
@@ -49,6 +51,7 @@ void vertex() {
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(right, 0.0), vec4(up, 0.0), vec4(back, 0.0), MODEL_MATRIX[3]);
 	MODELVIEW_MATRIX = depth_ordered(MODELVIEW_MATRIX, VIEW_MATRIX, PROJECTION_MATRIX, MODEL_MATRIX[3].xyz, depth_snap, depth_rank);
 	MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
+	THICK_RAY(mat2(vec2(c, s), vec2(-s, c)), box_z);
 	NORMAL = vec3(0.0, 0.0, 1.0);
 	v_world = MODEL_MATRIX[3].xyz + vec3(0.0, 0.3, 0.0);
 	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
@@ -58,6 +61,11 @@ void vertex() {
 
 void fragment() {
 	vec4 c = texture(picture, UV);
+	float vol_shade;
+	if (!thick_pixel(UV, FRONT_FACING, scissor, VERTEX, PROJECTION_MATRIX, c, vol_shade, NORMAL)) {
+		discard;
+	}
+	c.rgb *= vol_shade;
 	if (anomaly_ghosted(v_world - vec3(0.0, 0.3, 0.0), FRAGCOORD.xy)) { discard; } // a shuttle the editor shows at its dock
 	c.rgb = anomaly_previewed(c.rgb, v_world - vec3(0.0, 0.3, 0.0), 0.0); // the editor's preview, asked where the picture stands
 	ALBEDO = c.rgb;

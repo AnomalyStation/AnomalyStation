@@ -1007,6 +1007,8 @@ public partial class EntityLayer : Node3D
         bool nearApplies = _nearCamera && !onFloor && !(e.Entity.Id == _ownId && _hideOwn) && !NearEyeFade.Applies(e.Entity.TypePath)
             && e.Entity.TypePath?.StartsWith(PointArrowType, StringComparison.Ordinal) != true;
         e.NearFade = nearApplies ? LookDown.NearFade(nearAhead, nearSide, NearView.Pitch, NearView.FovDegrees, _nearPlane, NearView.EyeMetres, NearView.FirstPerson) : 1f;
+        if (nearApplies && e.Entity.Id == _ownId && !NearView.FirstPerson)
+            e.NearFade = Math.Max(e.NearFade, LookDown.OwnBodyNearAlpha); // the third person's own body never vanishes under the camera
         // its name tag stands over the eye: not drawn while it is near, even looked down at (the own body has none either)
         e.NearCamera = nearApplies && LookDown.IsNear(nearAhead, nearSide);
         e.EyeFade *= e.NearFade;
@@ -1079,8 +1081,8 @@ public partial class EntityLayer : Node3D
         else
             e.Billboard.SetDepthRank(e.IsVisual ? DepthRank.Of(float.PositiveInfinity, e.Entity.Id) : DepthRank.Of(_tables.TryGetAppearance(own, out AppearanceEntry layered) ? layered.Layer : 0f, e.Entity.Id), !onMob && !looseItem);
         // the owner (2026-11-20): a lying body faces the eye as an item does, tilted back about its lowest pixels; a standing one turns about the vertical
-        e.Billboard.FacesEye = (looseItem && groundDepth == 0f)
-            || lying && !prone && e.Entity.IsMob() && !e.IsVisual && e.Mount == null; // DV890: a carried body stands in its carrier's plane
+        // A loose item stands upright on its surface, turned about the vertical as a standing billboard is (thick pictures show its sides from above)
+        e.Billboard.FacesEye = Billboard.FaceEyeEverywhere || lying && !prone && e.Entity.IsMob() && !e.IsVisual && e.Mount == null; // DV890: a carried body stands in its carrier's plane
         e.DrawnDir = dir;
         e.Billboard.Visible = true;
         SyncTexts(e, raster, !lying && !e.IsVisual && !e.Entity.IsMob() && !e.Billboard.OnTop);
@@ -1276,7 +1278,16 @@ public partial class EntityLayer : Node3D
             look = AnimatedLook.None with { Alpha = root.Alpha / 255.0 };
             playing = true;
         }
-        if (e.EyeFade < 1f)
+        // A fade alone keeps the rest material, which dithers it itself (picture_billboard.gdshader's fade): the animation's material is flat, so a
+        // body faded near the camera turned into a flat card.
+        bool restFade = !playing && e.EyeFade < 1f && !e.Spinning && !e.Lunging && !e.Billboard.Translucent && !e.Billboard.OnTop;
+        float fade = restFade ? e.EyeFade : 1f;
+        if (fade != e.RestFade && quad != null)
+        {
+            quad.SetInstanceShaderParameter("fade", fade);
+            e.RestFade = fade;
+        }
+        if (e.EyeFade < 1f && !restFade)
         {
             // DV46: the fade near the own eye scales whatever alpha the picture is drawn with.
             look = (playing ? look : AnimatedLook.None) with { Alpha = (playing ? look.Alpha : 1.0) * e.EyeFade };
@@ -3005,6 +3016,7 @@ public partial class EntityLayer : Node3D
         public bool VisualFlat; // on a wall decal's face, not turned to the viewer
         public float EyeFade = 1f; // DV46: a particle effect's alpha near the own eye (NearEyeFade); with DV1442's NearFade
         public float NearFade = 1f; // DV1442: a standing picture's alpha at the camera (LookDown.NearFade)
+        public float RestFade = 1f; // the fade the rest material dithers (picture_billboard.gdshader's fade), as last set on the quad
         public bool NearCamera; // DV1442: within LookDown.NearShownMetres of the camera: no name tag
         public bool ShiftKnown; // DV46: a particle of the own body is drawn from the drawn body (NearEyeFade.OwnShift), fixed when it appears
         public float ShiftX, ShiftY;

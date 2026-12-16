@@ -201,6 +201,7 @@ public partial class GameScene
     private void StartEditor(App app, ClientArgs args)
     {
         _editor = app.Editing ? app.Editor : null; // (a round of the map that is played is the game's scene: GameScene.EditorPlay.cs)
+        Billboard.SetFaceEyeEverywhere(_editor != null); // the editor's view from above sees the pictures; the game's stand upright
         if (_editor == null)
             return;
         // the camera is already the free one (_Ready sets the mode before it places the view)

@@ -28,7 +28,7 @@ public sealed class WorldGeometryTests
     [Fact]
     public void EveryUvOfEveryMeshIsInsideTheUnitSquare()
     {
-        foreach (GeoQuad q in WorldGeometry.TileKit(Wall).Concat(WorldGeometry.Pieces(Wall)).Concat(WorldGeometry.PictureQuad()))
+        foreach (GeoQuad q in WorldGeometry.TileKit(Wall).Concat(WorldGeometry.Pieces(Wall)).Concat(WorldGeometry.PictureQuad()).Concat(WorldGeometry.PictureBox()))
         {
             foreach (Vector2 uv in q.Uvs)
             {
@@ -39,12 +39,28 @@ public sealed class WorldGeometryTests
     }
 
     [Fact]
+    public void ThePictureBoxIsAClosedUnitBoxBehindTheQuad()
+    {
+        List<GeoQuad> box = WorldGeometry.PictureBox();
+        Assert.Equal(6, box.Count);
+        foreach (GeoQuad q in box)
+        {
+            // listed counter-clockwise seen from outside: the corners' turn agrees with the outward normal
+            Vector3 turn = Vector3.Cross(q.B - q.A, q.C - q.A);
+            Assert.True(Vector3.Dot(turn, q.Normal) > 0f);
+            Vector3 centre = (q.A + q.B + q.C + q.D) / 4f;
+            Assert.True(Vector3.Dot(centre - new Vector3(0f, 0.5f, -0.5f), q.Normal) > 0f);
+        }
+    }
+
+    [Fact]
     public void FloorsCeilingsAndPicturesShowOneSpritePerTile()
     {
         List<GeoQuad> kit = WorldGeometry.TileKit(Wall);
         Assert.True(IsUnitSquare(kit.Single(q => q.Part == TileKitParts.Floor).Uvs));
         Assert.True(IsUnitSquare(kit.Single(q => q.Part == TileKitParts.Ceiling).Uvs));
         Assert.True(IsUnitSquare(WorldGeometry.PictureQuad().Single().Uvs));
+        Assert.True(IsUnitSquare(WorldGeometry.PictureBox().Single(q => q.Part == 0).Uvs));
         // The floor is one 2 x 2 m tile.
         GeoQuad floor = kit.Single(q => q.Part == TileKitParts.Floor);
         Assert.Equal(2f, floor.Corners.Max(c => c.X) - floor.Corners.Min(c => c.X));

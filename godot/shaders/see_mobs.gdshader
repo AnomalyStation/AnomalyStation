@@ -21,6 +21,10 @@ instance uniform float sway = 0.0;
 #include "res://shaders/ai_coverage.gdshaderinc"
 
 void vertex() {
+	// a billboard's mesh has a box behind its quad for thick pictures (UV2.x 1 on its other faces): drawn flat here
+	if (UV2.x > 0.5) {
+		VERTEX = vec3(0.0);
+	}
 	VERTEX.xy = mat2(vec2(cos(sway), sin(sway)), vec2(-sin(sway), cos(sway))) * VERTEX.xy;
 	vec3 right = normalize(vec3(MAIN_CAM_INV_VIEW_MATRIX[0].x, 0.0, MAIN_CAM_INV_VIEW_MATRIX[0].z));
 	vec3 up = vec3(0.0, 1.0, 0.0);
