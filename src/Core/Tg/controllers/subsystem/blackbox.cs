@@ -390,6 +390,16 @@ public partial class datum_controller_subsystem_blackbox : datum_controller_subs
 public partial class datum_feedback_variable : datum
 {
     public object key_type; // tg: code/controllers/subsystem/blackbox.dm:288 (text: the variable's format)
+    // tg: code/controllers/subsystem/blackbox.dm:289. Out of the state hash: the records are written out and never read in play,
+    // and the time track's records carry the host's real time, which a replay of the round does not share.
+    [NotHashed] public DmList json;
+
+    // tg: code/controllers/subsystem/blackbox.dm:289 (object-creating default, rules 10.2)
+    protected internal override void dm_init_vars()
+    {
+        base.dm_init_vars();
+        json = Dm.list();
+    }
 
     // tg: code/controllers/subsystem/blackbox.dm:291
     [DmParams("new_key", "new_key_type")]

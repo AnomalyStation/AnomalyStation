@@ -640,6 +640,7 @@
 /datum/config_entry/keyed_list	dupes_allowed	override	code/controllers/configuration/config_entry.dm:177	{"K":"num","N":1}
 /datum/config_entry/keyed_list	vv_VAS	override	code/controllers/configuration/config_entry.dm:178	{"K":"num","N":0}
 /datum/feedback_variable	key_type	decl	code/controllers/subsystem/blackbox.dm:288	{"K":"null","N":0}
+/datum/feedback_variable	json	init	code/controllers/subsystem/blackbox.dm:289	{"K":"list","N":0,"L":[]}
 /datum/qdel_item	name	decl	code/controllers/subsystem/garbage.dm:326	{"K":"str","N":0,"S":""}
 /datum/qdel_item	qdels	decl	code/controllers/subsystem/garbage.dm:327	{"K":"num","N":0}
 /datum/qdel_item	destroy_time	decl	code/controllers/subsystem/garbage.dm:328	{"K":"num","N":0}

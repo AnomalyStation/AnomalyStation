@@ -3084,14 +3084,6 @@ public partial class datum_screen_object_holder : datum
 public partial class datum_feedback_variable
 {
     public object key; // tg: code/controllers/subsystem/blackbox.dm:287
-    public DmList json; // tg: code/controllers/subsystem/blackbox.dm:289
-
-    // tg: code/controllers/subsystem/blackbox.dm:289
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        json = Dm.list(); // tg: code/controllers/subsystem/blackbox.dm:289
-    }
 }
 
 // tg: code/controllers/subsystem/dbcore.dm:551
