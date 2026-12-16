@@ -482,6 +482,8 @@ public static class Program
         "infiltrator/infiltrator_basic.dmm", "assault_pod_default.dmm",
         // Syndicate N3 (D316): the clown operatives' infiltrator (their leader loads it)
         "infiltrator/infiltrator_clown.dmm",
+        // the fugitive hunters' ships, which the Fugitive midround ruleset loads in empty space (code/datums/shuttles/hunter.dm)
+        "hunter/hunter_space_cop.dmm", "hunter/hunter_russian.dmm", "hunter/hunter_bounty.dmm", "hunter/hunter_psyker.dmm", "hunter/hunter_mi13_foodtruck.dmm",
         // the white ship: the templates the white ship dock of the whiteshipdock space ruin picks from (/obj/docking_port/stationary/picked/whiteship)
         "whiteship/whiteship_meta.dmm", "whiteship/whiteship_pubby.dmm", "whiteship/whiteship_box.dmm", "whiteship/whiteship_cere.dmm", "whiteship/whiteship_kilo.dmm", "whiteship/whiteship_donut.dmm", "whiteship/whiteship_delta.dmm", "whiteship/whiteship_tram.dmm", "whiteship/whiteship_birdshot.dmm", "whiteship/whiteship_personalshuttle.dmm", "whiteship/whiteship_obelisk.dmm",
         // the Arena emergency shuttle (its level is templates/the_arena.dmm, which its post_load loads), and the unsold pod and cramped ones

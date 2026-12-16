@@ -383,7 +383,7 @@ not-translated s1	line 227	code/datums/status_effects/debuffs/fire_stacks.dm:299
 not-translated s1	line 229	code/modules/mob/living/living.dm:1930	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 234	code/datums/materials/_material.dm:265	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 236	code/game/objects/items/stacks/stack_recipe.dm:67	SITE	the register row of a current Dm.Deferred site				
-not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	4: the receivers left (Generated/Types/UndeclaredOverrides.g.cs) are the abductors' experiment machine and the fugitive hunters' capture device (group 4) and the inert car's kidnapping (car.dm:27, with the cars) (A3, 2026-12-10)				
+not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	4: the receivers left (Generated/Types/UndeclaredOverrides.g.cs) are the abductors' experiment machine (group 4; the fugitive hunters' capture device done, A26) and the inert car's kidnapping (car.dm:27, with the cars) (A3, 2026-12-10)				
 not-translated s7		`code/game/turfs/closed/wall/misc_walls.dm:22-30`	B	4: antagonists: the cult (D333): the artificer's runed stone wall; the other mineral, cult, bronze, rust and material walls are live (LO6)	mineral walls		mineral_walls.dm; Generated/Types/turf.closed.g.cs	
 not-translated s7		`code/game/turfs/open/space/space.dm:307`	C	never reached in tg: the dimension theme's transform_floor, the only caller, takes floors (isfloorturf), never space				
 not-translated s8		`code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227	B	4: supermatter sliver (theft), ritual totem; pAI, repairbot, slime done, the spiderlings and young spiders with A22				
@@ -631,8 +631,7 @@ not-translated s208		datums/storage/subtypes/others/ (carpskin_bag.dm, fish_case
 not-translated s209		clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm)	B	2: admin tools (admin and VV outfits); 3: offstation: CentCom ERT				B22
 not-translated s209		clothing.dm:545	C	DV-F1a: 2D female cut; the 3D body pass				
 not-translated s210		guillotine.dm:249-252	C	models: required-models.md (guillotine)				
-not-translated s213		traps.dm:99-181	B	4: antag: fugitives				
-not-translated s213		antagonists/fugitive/hunters/hunter_gear.dm (all but the bouncy castle); antagon	B	4: antags: fugitive hunters, cult				
+not-translated s213		antagonists/cult/cult_structures.dm:91-	B	4: antag: cult (the fugitive hunters' gear done, A26)				
 not-translated s213		billboard.dm:16, containers.dm:17	SITE					
 not-translated s213		structures/cannons/ (cannon.dm, cannonballs.dm, mounted_guns/mounted_gun.dm), sp	B	4: antags: pirates (cannons), cult (gateway); 3: offstation: Ice Box mounted guns				
 not-translated s214		stacks/sheets/runed_metal.dm	B	4: antag: cult (runed metal)				
@@ -689,7 +688,7 @@ not-translated s234		the gear's 3D models	C	models: required-models.md (mining g
 not-translated s235		goliath.dm:186, tentacle.dm:102, watcher.dm:72, legion.dm:95, legion_brood.dm:13	SITE					
 not-translated s235		the fauna's 3D models	C	models: required-models.md (Lavaland fauna)				
 not-translated s241		vehicles/cars/car.dm:27	B	4: vehicles: the clown car (inert)				
-not-translated s241		antagonists/abductor/machinery/experiment.dm:26, antagonists/fugitive/hunters/hu	B	4: antags: abductors, fugitive hunters				
+not-translated s241		antagonists/abductor/machinery/experiment.dm:26	B	4: antag: abductors (the fugitive hunters' capture machine done, A26)				
 not-translated s241		species_parts/lizard_bodyparts.dm	C	models: required-models.md (the lizard's 3D body)				
 not-translated s241		modules_supply.dm:192 bump_mine	C	D355 (3): the MOD drill digs as the pickaxe does, no bump dig (DV354)				
 not-translated s236		datums/mapgen/Cavegens/IcemoonCaves.dm, _maps/RandomRuins/IceRuins/ (the lodge, 	B	3: offstation: ice moon (caves and ruins)				
@@ -734,7 +733,6 @@ not-translated s249		the 3D models	C	models: required-models.md (exploration dro
 not-translated s250		types/rift.dm:545	C	DV675: deliberate deviation				
 not-translated s250		types/air_space.dm, types/rift.dm:71	C	DV12: emissives				
 not-translated s250		the fish's 3D models	C	models: required-models.md (fish)				
-not-translated s254		suits/reactive_armour.dm (/psykerboost)	B	4: antag: fugitive hunters (psyker reactive armour)				
 not-translated s254		the 3D models	C	models: required-models.md (anomaly cores, gizmos)				
 not-translated s251		sources/_fish_source.dm:603, structures.dm:55, :106, :242, :265, surgery.dm:43	C	tg's wiki generator (autowiki) not ported				
 not-translated s251		sources/subtypes/rifts.dm:155, :158, :162	B	4: antag: heretic				

@@ -802,6 +802,37 @@ public static class DevCommands
         return Inv($"{Label(target)}: rift #{rift.dm_id} opened at ({Dm.str(rift.x)},{Dm.str(rift.y)},{Dm.str(rift.z)})");
     }
 
+    /// <summary>
+    /// <c>hunters PACK [dock]</c>: the Fugitive ruleset's hunter arrival for PACK (its <c>spawn_hunters</c>: the ghosts' poll, the ship in
+    /// deep space with its pods, the announcement), without the fugitives; with <paramref name="dock"/> the hunters' shuttle then moves to
+    /// the station's auxiliary dock (<c>whiteship_home</c>, one of its console's destinations) at once, as an admin's shuttle move does.
+    /// </summary>
+    public static string Hunters(string pack, bool dock)
+    {
+        string backstory = pack switch
+        {
+            "cops" => HUNTER_PACK_COPS,
+            "russian" => HUNTER_PACK_RUSSIAN,
+            "bounty" => HUNTER_PACK_BOUNTY,
+            "psyker" => HUNTER_PACK_PSYKER,
+            "mi13" => HUNTER_PACK_MI13,
+            _ => null,
+        };
+        if (backstory == null)
+            return Inv($"hunters: no pack {pack}");
+        var ruleset = Dm.@new<datum_dynamic_ruleset_midround_from_ghosts_fugitives>();
+        ruleset.hunter_backstory = backstory;
+        Waiting.Detach(ArriveHunters(ruleset, dock));
+        return Inv($"hunters: the {backstory} are polled for 30 seconds, then their ship loads{(dock ? " and docks at the station" : "")}");
+    }
+
+    private static async DmTask ArriveHunters(datum_dynamic_ruleset_midround_from_ghosts_fugitives ruleset, bool dock)
+    {
+        await ruleset.spawn_hunters();
+        if (dock)
+            await SSshuttle.moveShuttle("huntership", "whiteship_home", Dm.FALSE);
+    }
+
     /// <summary>Syndicate N3b (D316): <c>trauma [WHO] TYPE</c> is tg's admin "Give brain trauma": WHO gains a lobotomy-resilient brain
     /// trauma of TYPE (a <c>/datum/brain_trauma</c> path), as the admin verb does (<c>gain_trauma(type, TRAUMA_RESILIENCE_LOBOTOMY)</c>).</summary>
     public static string Trauma(mob_living target, string typePath)

@@ -1503,6 +1503,10 @@ public sealed partial class ServerHost
                 case mob m when m.client != null:
                     Send(_host.SessionOfClient(m.client), text);
                     return;
+                // tg's CLIENT_FROM_VAR (__DEFINES/mobs.dm:947): a mind's line goes to its current body's client
+                case datum_mind mind when mind.current?.client != null:
+                    Send(_host.SessionOfClient(mind.current.client), text);
+                    return;
                 case DmList list when depth < 4:
                     foreach (object item in Dm.each(list))
                         Route(item, text, depth + 1);

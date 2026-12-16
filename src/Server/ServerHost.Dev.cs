@@ -198,6 +198,8 @@ public sealed partial class ServerHost
                 return DevCommands.Gas(dev.Mix, dev.X, dev.Y, dev.Z);
             case DevVerb.StartNow:
                 return DevCommands.StartNow();
+            case DevVerb.Hunters:
+                return DevCommands.Hunters(dev.Mode.Split(' ')[0], dev.Mode.EndsWith(" dock", StringComparison.Ordinal));
             case DevVerb.Tram:
                 return DevCommands.Tram((int)dev.Number);
             case DevVerb.NukeCode:

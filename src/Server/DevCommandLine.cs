@@ -337,6 +337,12 @@ public enum DevVerb : byte
     /// links one, without that action's rule that the rift be in one of its chosen areas: the admins' way to a rift on a map without
     /// those areas.</summary>
     Rift,
+
+    /// <summary><c>hunters PACK [dock]</c> runs the Fugitive ruleset's hunter arrival for PACK (cops, russian, bounty, psyker or mi13):
+    /// the ghosts' 30 second poll, the pack's ship loaded in deep space with its pods, the announcement; with <c>dock</c> the ship then
+    /// flies to the station's auxiliary dock at once, as an admin's shuttle move does: the admins' way to the hunters without the
+    /// fugitives' ten minute wait.</summary>
+    Hunters,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -919,6 +925,15 @@ public static class DevCommandLine
                 command = new DevCommand(verb, Mode: w[1].ToLowerInvariant(), Z: level);
                 return true;
             }
+            case DevVerb.Hunters:
+            {
+                string pack = w.Length >= 2 ? w[1].ToLowerInvariant() : "";
+                if (w.Length < 2 || w.Length > 3 || pack is not ("cops" or "russian" or "bounty" or "psyker" or "mi13")
+                    || (w.Length == 3 && !w[2].Equals("dock", StringComparison.OrdinalIgnoreCase)))
+                    return Fail("usage: hunters cops|russian|bounty|psyker|mi13 [dock]", out error);
+                command = new DevCommand(verb, Mode: w.Length == 3 ? pack + " dock" : pack);
+                return true;
+            }
             case DevVerb.LazyLoad:
             {
                 // syndicate X1a: [WHO] KEY
@@ -1449,6 +1464,7 @@ public static class DevCommandLine
             case "outfit": verb = DevVerb.Outfit; return true;
             case "antag": verb = DevVerb.Antag; return true;
             case "rift": verb = DevVerb.Rift; return true;
+            case "hunters": verb = DevVerb.Hunters; return true;
             case "trauma": verb = DevVerb.Trauma; return true;
             case "action": verb = DevVerb.Action; return true;
             case "quirk": verb = DevVerb.Quirk; return true;

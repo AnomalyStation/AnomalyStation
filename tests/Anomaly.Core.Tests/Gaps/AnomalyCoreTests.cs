@@ -327,8 +327,8 @@ public class AnomalyCoreTests
         "/datum/action/cooldown/spell/pointed/percept_hallucination",
     };
 
-    // the kinds that stay inert with a row: the fugitive hunters' psyker armour (its antagonist, D333)
-    private static readonly string[] LeftInert = { "/obj/item/clothing/suit/armor/reactive/psykerboost" };
+    // the kinds that stay inert with a row: none (the fugitive hunters' psyker armour is live with its antagonist)
+    private static readonly string[] LeftInert = [];
 
     [Fact]
     public void EveryNewlyLiveTypeIsMadeAndDestroyed()

@@ -18,6 +18,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The space dragon: Dynamic can send a fire-breathing dragon that opens carp rifts on the station; ghosts can come through them as carp.
 - The revenant: an invisible spirit that harvests souls, defiles, blights and overloads lights, and glides through walls; Dynamic can spawn it midround.
 - Giant spiders: broodmothers lay eggs that ghosts hatch into eight castes, wrap victims in cocoons and spin webs; Dynamic can spawn a nest.
+- Fugitives: Dynamic can drop escapees on the station, and ten minutes later a hunter ship docks to drag them into its capture machine.
 - Spies: a roundstart antagonist whose PDA, pen or headset uplink lists bounties; scan a bounty's target to steal it for Syndicate gear.
 - Dynamic gets tg's Obsession and Nations rulesets (separatist departments under United Nations laws) and the hidden event that adds antagonists.
 - Ghosts can be shot at the fleeing escape shuttle as carp, hitchhikers, greytide or an alien queen; fireballs may burst past it in hyperspace.

@@ -92,7 +92,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A23 | Pirates | 2 (a-b) | 6 | 2.5 d | planned |
 | A24 | Space ninja | 2 (a-b) | 41 | 2.5 d | planned; b after B35-B38 |
 | A25 | Voidwalker and sunwalker | 1 | 2 | 1.5 d | done |
-| A26 | Fugitives and their hunters | 1 | 5 | 2 d | planned |
+| A26 | Fugitives and their hunters | 1 | 5 | 2 d | done |
 | A27 | Blood worms | 2 (a-b) | 4 | 2.5 d | planned |
 | A28 | The Starfury battlecruiser, highlander; the group's last sweep | 1 | 10 | 1.5 d | planned |
 

@@ -1514,3 +1514,14 @@ The demons (`basic/space_fauna/demon/`) and the demon heart, drawn as tg's 2D sp
   frame in a pink bow, hugging rather than tearing.
 - **The demon heart** (`icons/obj/medical/organs/organs.dmi` `demon_heart-on`): a black-red heart that never stops beating, the
   demon's loot; and the **pile of viscera** (`innards`) the demon leaves when it dies.
+
+## The fugitive hunters' machines
+The hunters' ships (`antagonists/fugitive/hunters/hunter_gear.dm`, `_maps/shuttles/hunter/`) bring machines drawn as tg's 2D sprites
+until their models exist:
+- **The bluespace capture machine** (`icons/obj/machines/research.dmi` `bluespace-prison`): a dense pod-like prison a fugitive is
+  dragged into; the psykers' **recreation cell** is the same machine.
+- **The bounty locator** (`icons/obj/machines/dominator.dmi` `dominator-Purple`): a tall purple tracking pylon that names a fugitive's
+  area aloud.
+- **The bounty trap** (`icons/obj/weapons/restraints.dmi` `bounty_trap_off`, set `bounty_trap_on`): a folding floor snare.
+- **The hunters' sleeper pods** (`icons/obj/machines/sleeper.dmi` `sleeper`, `sleeper_s`, the psykers' `psykerpod`): the pods the
+  hunters wake in, the sleeper model where one exists.

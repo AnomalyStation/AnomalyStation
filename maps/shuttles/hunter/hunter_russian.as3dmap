@@ -1,0 +1,183 @@
+anomaly-map 1
+source _maps/shuttles/hunter/hunter_russian.dmm tg 1d99bd7f
+size 15 16 1
+chunk 32
+default /turf/closed/wall/mineral/plastitanium/survival | /area/shuttle/hunter/russian
+
+[chunk 1 1 1]
+1,16: /turf/template_noop | /area/template_noop
+9,16: /turf/template_noop | /area/template_noop
+10,16: /turf/template_noop | /area/template_noop
+11,16: /turf/template_noop | /area/template_noop
+12,16: /turf/template_noop | /area/template_noop
+13,16: /turf/template_noop | /area/template_noop
+14,16: /turf/template_noop | /area/template_noop
+15,16: /turf/template_noop | /area/template_noop
+1,15: /turf/template_noop | /area/template_noop
+2,15: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+3,15: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/survival_pod/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+4,15: /obj/machinery/atmospherics/components/tank/air | /obj/effect/turf_decal/stripes/line | /obj/machinery/light/small/directional/north | /turf/open/floor/plating | /area/shuttle/hunter/russian
+5,15: /obj/structure/cable | /obj/effect/turf_decal/stripes/line | /obj/machinery/power/smes/ship | /turf/open/floor/plating | /area/shuttle/hunter/russian
+6,15: /obj/structure/cable | /obj/machinery/power/terminal{dir = 8} | /obj/machinery/power/port_gen/pacman{anchored = 1} | /obj/effect/turf_decal/stripes/line | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/plating | /area/shuttle/hunter/russian
+7,15: /obj/effect/turf_decal/stripes/line | /obj/structure/rack | /obj/item/storage/toolbox/mechanical{pixel_y = 4} | /obj/item/stack/sheet/mineral/plasma{amount = 10} | /obj/item/multitool | /obj/machinery/light/small/directional/north | /turf/open/floor/plating | /area/shuttle/hunter/russian
+9,15: /obj/machinery/door/airlock/external/glass/ruin{id_tag = "russia_ship_bolt_n"} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/effect/mapping_helpers/airlock/locked | /obj/effect/mapping_helpers/airlock/access/all/hunter | /turf/open/floor/plating | /area/shuttle/hunter/russian
+11,15: /turf/template_noop | /area/template_noop
+12,15: /turf/template_noop | /area/template_noop
+13,15: /turf/template_noop | /area/template_noop
+14,15: /turf/template_noop | /area/template_noop
+15,15: /turf/template_noop | /area/template_noop
+1,14: /turf/template_noop | /area/template_noop
+2,14: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+3,14: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/survival_pod/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+4,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/turf_decal/siding/red | /obj/effect/decal/cleanable/dirt | /obj/machinery/meter | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+5,14: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/turf_decal/siding/red | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+6,14: /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /obj/effect/turf_decal/siding/red | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+7,14: /obj/effect/turf_decal/siding/red | /obj/effect/decal/cleanable/generic | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+9,14: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/light/small/directional/west | /turf/open/floor/plating | /area/shuttle/hunter/russian
+11,14: /turf/template_noop | /area/template_noop
+12,14: /turf/template_noop | /area/template_noop
+13,14: /turf/template_noop | /area/template_noop
+14,14: /turf/template_noop | /area/template_noop
+15,14: /turf/template_noop | /area/template_noop
+1,13: /turf/template_noop | /area/template_noop
+4,13: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+5,13: /obj/machinery/door/airlock/security/glass{name = "Ship Support Systems"} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/mapping_helpers/airlock/access/all/hunter | /turf/open/floor/mineral/plastitanium/pod/light | /area/shuttle/hunter/russian
+6,13: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+9,13: /obj/machinery/door/airlock/external/glass/ruin{id_tag = "russia_ship_bolt_n"} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/effect/mapping_helpers/airlock/locked | /obj/effect/mapping_helpers/airlock/access/all/hunter | /turf/open/floor/mineral/plastitanium/pod/light | /area/shuttle/hunter/russian
+13,13: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+15,13: /turf/template_noop | /area/template_noop
+1,12: /turf/template_noop | /area/template_noop
+4,12: /obj/effect/turf_decal/bot | /obj/effect/decal/cleanable/dirt | /obj/structure/kitchenspike | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+5,12: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+6,12: /obj/effect/turf_decal/bot | /obj/structure/reagent_dispensers/fueltank | /obj/item/weldingtool/largetank | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+8,12: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/critter{anchorable = 0; anchored = 1; desc = "A large wood and steel-reinforced crate."; name = "voytek's crate"} | /mob/living/basic/bear{desc = "A very friendly yet still extremely menacing space-bear. Comrade until the end."; name = "Voytek"} | /obj/machinery/firealarm/directional/north | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+9,12: /obj/machinery/atmospherics/components/unary/vent_pump/on | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+10,12: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/north | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/rack | /obj/item/wrench | /obj/item/crowbar | /obj/machinery/button/door/directional/north{id = "russia_ship_bolt_n"; name = "External Bolt Control"; normaldoorcontrol = 1; req_access = list("hunter"); specialfunctions = 4} | /obj/item/soap | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+12,12: /obj/machinery/suit_storage_unit/standard_unit{mask_type = /obj/item/clothing/mask/gas; storage_type = /obj/item/tank/internals/oxygen/yellow} | /obj/effect/turf_decal/siding/red | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+13,12: /obj/effect/turf_decal/bot_red | /obj/effect/turf_decal/siding/red | /obj/effect/decal/cleanable/dirt | /obj/effect/mob_spawn/ghost_role/human/fugitive/russian/leader | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+14,12: /obj/effect/turf_decal/siding/red/corner{dir = 8} | /turf/closed/wall/mineral/plastitanium/survival | /area/shuttle/hunter/russian
+1,11: /turf/template_noop | /area/template_noop
+3,11: /obj/machinery/light/small/directional/west | /obj/effect/turf_decal/bot | /obj/effect/decal/cleanable/dirt | /obj/machinery/portable_atmospherics/canister/oxygen | /obj/structure/sign/poster/contraband/communist_state/directional/west | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+4,11: /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+5,11: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+6,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+7,11: /obj/machinery/door/airlock/security/glass{name = "Cargo Hold Access"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/mapping_helpers/airlock/access/all/hunter | /turf/open/floor/mineral/plastitanium/pod/light | /area/shuttle/hunter/russian
+8,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+9,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+10,11: /obj/effect/turf_decal/arrows{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/decal/cleanable/ash | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+11,11: /obj/machinery/door/airlock/security/glass{name = "Cockpit Access"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/mapping_helpers/airlock/access/all/hunter | /turf/open/floor/mineral/plastitanium/pod/light | /area/shuttle/hunter/russian
+12,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+13,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+14,11: /obj/structure/table | /obj/effect/turf_decal/siding/red{dir = 10} | /obj/machinery/light/small/directional/east | /obj/item/storage/fancy/cigarettes/cigars | /obj/item/storage/fancy/cigarettes/cigars/cohiba{pixel_y = 2} | /obj/item/lighter | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+3,10: /obj/effect/turf_decal/bot | /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/cardboard | /obj/item/storage/box/drinkingglasses | /obj/effect/decal/cleanable/dirt | /obj/item/reagent_containers/cup/glass/bottle/vodka | /obj/item/reagent_containers/cup/glass/bottle/vodka | /obj/item/reagent_containers/cup/glass/bottle/vodka | /obj/item/reagent_containers/cup/glass/bottle/vodka | /obj/item/crowbar/large/old | /obj/item/lighter/greyscale | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+4,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+5,10: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/decal/cleanable/generic | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+6,10: /obj/machinery/power/apc/auto_name/directional/east | /obj/structure/cable | /obj/machinery/suit_storage_unit/standard_unit{mask_type = /obj/item/clothing/mask/gas; storage_type = /obj/item/tank/internals/oxygen/yellow} | /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/siding/red{dir = 9} | /obj/effect/mapping_helpers/apc/cut_AI_wire | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+9,10: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+12,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/all_access | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+13,10: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+14,10: /obj/machinery/computer/crew/syndie{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+15,10: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+1,9: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+2,9: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/survival_pod/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+3,9: /obj/effect/turf_decal/bot | /obj/structure/closet/crate/medical | /obj/item/storage/medkit/ancient | /obj/item/storage/medkit/ancient | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+4,9: /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+5,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+6,9: /obj/machinery/suit_storage_unit/standard_unit{mask_type = /obj/item/clothing/mask/gas; storage_type = /obj/item/tank/internals/oxygen/yellow} | /obj/effect/turf_decal/siding/red{dir = 8} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+7,9: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+8,9: /turf/template_noop | /area/template_noop
+9,9: /turf/template_noop | /area/template_noop
+10,9: /turf/template_noop | /area/template_noop
+11,9: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+12,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+13,9: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+14,9: /obj/machinery/computer/shuttle/hunter{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+15,9: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+1,8: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+2,8: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/survival_pod/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+3,8: /obj/effect/turf_decal/bot | /obj/structure/closet/crate | /obj/effect/decal/cleanable/dirt | /obj/item/tank/internals/emergency_oxygen/engi | /obj/item/tank/internals/emergency_oxygen/engi | /obj/item/tank/internals/emergency_oxygen/engi | /obj/item/tank/internals/emergency_oxygen/engi | /obj/item/tank/internals/emergency_oxygen/engi | /obj/item/clothing/mask/breath | /obj/item/clothing/mask/breath | /obj/item/clothing/mask/breath | /obj/item/clothing/mask/breath | /obj/item/clothing/mask/breath | /obj/item/crowbar | /obj/item/crowbar | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+4,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+5,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+6,8: /obj/machinery/suit_storage_unit/standard_unit{mask_type = /obj/item/clothing/mask/gas; storage_type = /obj/item/tank/internals/oxygen/yellow} | /obj/effect/turf_decal/siding/red{dir = 8} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+7,8: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+8,8: /turf/template_noop | /area/template_noop
+9,8: /turf/template_noop | /area/template_noop
+10,8: /turf/template_noop | /area/template_noop
+11,8: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+12,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+13,8: /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+14,8: /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/hunter{dir = 8; x_offset = -2; y_offset = 6} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+15,8: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+3,7: /obj/effect/turf_decal/bot | /obj/structure/closet/crate/secure/weapon{name = "surplus crate"} | /obj/item/ammo_box/speedloader/strilka310 | /obj/item/ammo_box/speedloader/strilka310 | /obj/item/ammo_box/speedloader/strilka310 | /obj/item/ammo_box/speedloader/strilka310 | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+4,7: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/old | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+5,7: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+6,7: /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/all_access | /obj/machinery/suit_storage_unit/standard_unit{mask_type = /obj/item/clothing/mask/gas; storage_type = /obj/item/tank/internals/oxygen/yellow} | /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/siding/red{dir = 10} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+9,7: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+12,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/sign/poster/contraband/soviet_propaganda/directional/west | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+13,7: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+14,7: /obj/machinery/computer/camera_advanced/syndie{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+15,7: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+1,6: /turf/template_noop | /area/template_noop
+3,6: /obj/machinery/light/small/directional/west | /obj/effect/turf_decal/bot | /obj/effect/decal/cleanable/dirt | /obj/machinery/fugitive_capture | /obj/structure/sign/poster/contraband/bountyhunters/directional/west | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+4,6: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/loading_area{dir = 8} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+5,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+6,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+7,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/machinery/door/airlock/security/glass{name = "Cargo Hold Access"} | /obj/effect/mapping_helpers/airlock/access/all/hunter | /turf/open/floor/mineral/plastitanium/pod/light | /area/shuttle/hunter/russian
+8,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+9,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+10,6: /obj/effect/turf_decal/arrows{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+11,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/machinery/door/airlock/security/glass{name = "Cockpit Access"} | /obj/effect/mapping_helpers/airlock/access/all/hunter | /turf/open/floor/mineral/plastitanium/pod/light | /area/shuttle/hunter/russian
+12,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+13,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+14,6: /obj/structure/table | /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{pixel_x = -4; pixel_y = 5} | /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{pixel_x = -4; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/bottle/vodka/badminka{pixel_x = 6} | /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{pixel_x = -4} | /obj/effect/turf_decal/siding/red{dir = 9} | /obj/machinery/light/small/directional/east | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+1,5: /turf/template_noop | /area/template_noop
+4,5: /obj/effect/turf_decal/bot | /obj/machinery/fugitive_locator | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+5,5: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+6,5: /obj/effect/turf_decal/bot | /obj/structure/mecha_wreckage/ripley | /obj/item/book/manual/ripley_build_and_repair | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+8,5: /obj/effect/turf_decal/stripes/line | /obj/effect/decal/cleanable/dirt | /obj/structure/rack | /obj/item/binoculars | /obj/item/pinpointer/shuttle | /obj/machinery/button/door/directional/south{id = "russia_ship_bolt_s"; name = "External Bolt Control"; normaldoorcontrol = 1; req_access = list("hunter"); specialfunctions = 4} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+9,5: /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 1} | /obj/effect/turf_decal/stripes/line | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/hunter/russian
+10,5: /obj/machinery/light/small/directional/south | /obj/effect/turf_decal/stripes/line | /obj/effect/decal/cleanable/dirt | /obj/machinery/firealarm/directional/south | /obj/structure/closet/crate/preopen | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/russian
+12,5: /obj/effect/turf_decal/siding/red{dir = 1} | /obj/structure/mirror/directional/south | /obj/structure/dresser | /obj/item/razor{pixel_x = 5; pixel_y = 8} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+13,5: /obj/effect/turf_decal/siding/red{dir = 1} | /obj/structure/closet/crate/secure/gear{name = "commandant's crate"} | /obj/effect/decal/cleanable/dirt | /obj/item/gun/ballistic/automatic/pistol | /obj/item/ammo_box/magazine/m9mm | /obj/item/ammo_box/speedloader/strilka310 | /obj/item/crowbar | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+14,5: /obj/effect/turf_decal/siding/red/corner{dir = 1} | /turf/closed/wall/mineral/plastitanium/survival | /area/shuttle/hunter/russian
+1,4: /turf/template_noop | /area/template_noop
+4,4: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+5,4: /obj/machinery/door/airlock/security/glass{name = "Crew Storage"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/mapping_helpers/airlock/access/all/hunter | /turf/open/floor/mineral/plastitanium/pod/light | /area/shuttle/hunter/russian
+6,4: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+9,4: /obj/machinery/door/airlock/external/glass/ruin{id_tag = "russia_ship_bolt_s"} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/effect/mapping_helpers/airlock/locked | /obj/effect/mapping_helpers/airlock/access/all/hunter | /turf/open/floor/mineral/plastitanium/pod/light | /area/shuttle/hunter/russian
+13,4: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/hunter/russian
+15,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+3,3: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/survival_pod/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+4,3: /obj/effect/turf_decal/siding/red{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+5,3: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/turf_decal/siding/red{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+6,3: /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /obj/effect/turf_decal/siding/red{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+7,3: /obj/effect/turf_decal/siding/red{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+9,3: /obj/effect/turf_decal/stripes/line | /obj/machinery/light/small/directional/west | /turf/open/floor/plating | /area/shuttle/hunter/russian
+11,3: /turf/template_noop | /area/template_noop
+12,3: /turf/template_noop | /area/template_noop
+13,3: /turf/template_noop | /area/template_noop
+14,3: /turf/template_noop | /area/template_noop
+15,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+3,2: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/survival_pod/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/hunter/russian
+4,2: /obj/effect/mob_spawn/ghost_role/human/fugitive/russian{dir = 1} | /obj/effect/turf_decal/bot_red | /obj/machinery/light/small/directional/south | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+5,2: /obj/effect/mob_spawn/ghost_role/human/fugitive/russian{dir = 1} | /obj/effect/turf_decal/bot_red | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+6,2: /obj/effect/mob_spawn/ghost_role/human/fugitive/russian{dir = 1} | /obj/effect/turf_decal/bot_red | /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/kss13/directional/south | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+7,2: /obj/effect/mob_spawn/ghost_role/human/fugitive/russian{dir = 1} | /obj/effect/turf_decal/bot_red | /obj/machinery/light/small/directional/south | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/hunter/russian
+9,2: /obj/docking_port/mobile{movement_force = list("KNOCKDOWN"=0,"THROW"=0); name = "hunter shuttle"; rechargeTime = 1800; shuttle_id = "huntership"; port_direction = 4; preferred_direction = 4} | /obj/docking_port/stationary{dwidth = 11; height = 16; name = "Deep Space"; shuttle_id = "pirate_home"; width = 17} | /obj/machinery/door/airlock/external/glass/ruin{id_tag = "russia_ship_bolt_s"} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/effect/mapping_helpers/airlock/locked | /obj/effect/mapping_helpers/airlock/access/all/hunter | /turf/open/floor/plating | /area/shuttle/hunter/russian
+11,2: /turf/template_noop | /area/template_noop
+12,2: /turf/template_noop | /area/template_noop
+13,2: /turf/template_noop | /area/template_noop
+14,2: /turf/template_noop | /area/template_noop
+15,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+9,1: /turf/template_noop | /area/template_noop
+10,1: /turf/template_noop | /area/template_noop
+11,1: /turf/template_noop | /area/template_noop
+12,1: /turf/template_noop | /area/template_noop
+13,1: /turf/template_noop | /area/template_noop
+14,1: /turf/template_noop | /area/template_noop
+15,1: /turf/template_noop | /area/template_noop

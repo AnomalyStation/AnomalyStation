@@ -201,7 +201,7 @@ shows "not ported yet") or signals nobody registers yet:
 
 | Where (tg) | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/datums/elements/drag_activation.dm`, the receivers left in `Generated/Types/UndeclaredOverrides.g.cs` | the receivers of types not ported yet, which D132 refuses with "not ported yet": the abductors' experiment machine (`experiment.dm:26`), the fugitive hunters' capture device (`hunter_gear.dm:16`), the inert car's kidnapping (`car.dm:27`); the sleeper, the DNA scanner, the microwave, the implant chair and the pet carrier are live | a drag onto such a thing | with the abductors, the fugitives, the cars | `Generated/Types/UndeclaredOverrides.g.cs` |
+| `code/datums/elements/drag_activation.dm`, the receivers left in `Generated/Types/UndeclaredOverrides.g.cs` | the receivers of types not ported yet, which D132 refuses with "not ported yet": the abductors' experiment machine (`experiment.dm:26`), the inert car's kidnapping (`car.dm:27`); the sleeper, the DNA scanner, the microwave, the implant chair and the pet carrier are live | a drag onto such a thing | with the abductors, the cars | `Generated/Types/UndeclaredOverrides.g.cs` |
 
 ## 7. Construction left inert or for later (M5 slice 4, 2026-10-15)
 
@@ -1790,7 +1790,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates, xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker (live since A25), fugitives, morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies; pirates, xenomorphs, space dragon, abductors, space ninja, revenant (live since A15), spiders (live since A22), space changelings (K1), voidwalker (live since A25), fugitives (live since A26), morph, blob infection (blob plan B7); the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
 | `universal_icon.dm:443-452`, `:466-479` | `get_flat_uni_icon`'s runtime icon files and the state's dir count (the server reads no .dmi, D104: the recipe names no dir, so the client draws the picture's own dir; `icon_exists` reads the generated state table since silicons SI4) | an antagonist's picture | not ported (D104) | `universal_icon.cs` |
@@ -3243,8 +3243,7 @@ bedsheets and their bin, the syndicate crate's key and the tram plate stay live-
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `traps.dm:99-181` | the bounty trap (`/obj/structure/trap/stun/hunter`, `/obj/item/bountytrap`, its radio mistyped as a type by the converter): a fugitive hunter's tool that only fugitives set off | the fugitive hunters' gear | the antagonists (D333), with the fugitive hunters | `game/objects/structures/traps.cs` |
-| `antagonists/fugitive/hunters/hunter_gear.dm` (all but the bouncy castle); `antagonists/cult/cult_structures.dm:91-` | the fugitive hunters' gear (the bounty locator, the psychic's and the bounty hunters' items); the cult's structures (the altar, forge, archives, pylon and their item dispensers) | the fugitive hunters, the cult | the antagonists (D333) | `modules/antagonists/fugitive/hunters/hunter_gear.cs`, `modules/antagonists/cult/cult_structures.cs` |
+| `antagonists/cult/cult_structures.dm:91-` | the cult's structures (the altar, forge, archives, pylon and their item dispensers) | the cult | the antagonists (D333) | `modules/antagonists/cult/cult_structures.cs` |
 | `billboard.dm:16`, `containers.dm:17` | the see-through fade of the billboards and the shipping containers for a top-down viewer behind them (DV499, `Dm.Deferred`) | a player behind a billboard or a container | never (the first-person view, DV499) | `game/objects/structures/billboard.cs`, `containers.cs` |
 | `structures/cannons/` (`cannon.dm`, `cannonballs.dm`, `mounted_guns/mounted_gun.dm`), `spawner.dm:253-297` (the cult's eldritch gateway), `divine.dm`, `hivebot.dm` | the off-station structures: the pirates' cannons and their balls, the mounted guns (the pirates' and the Ice Box's) (the deployable turrets came with gaps JB1), the cult's proteon gateway (the other mob spawners and Ice Box's cave entrances are live since gaps LV5), the religion's sacrificial altar and sect structures, the hivebot beacon | the pirates, the ruins, Lavaland and Ice Box, the chaplain's sects | the antagonists, the ruins, Lavaland, the religions | (inert) |
 
@@ -3832,7 +3831,7 @@ report); no 2D limb is a human's, so the owner's "own limbs" is asked back as th
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `vehicles/cars/car.dm:27` | the cars' Climb in (the clown car's kidnapping too): the cars are inert | the clown car | the vehicles' campaign | (generated) |
-| `antagonists/abductor/machinery/experiment.dm:26`, `antagonists/fugitive/hunters/hunter_gear.dm:16` | the abductors' experiment machine and the fugitive hunters' capture device: inert | their antagonists | their antagonists (D333) | (generated) |
+| `antagonists/abductor/machinery/experiment.dm:26` | the abductors' experiment machine: inert | its antagonist | its antagonist (D333) | (generated) |
 | `species_parts/lizard_bodyparts.dm` | an owner question: the lizard's 3D body (D338 draws the species on the human billboard with tg's lizard sprites, which the client already shows); the lizard body and its digitigrade legs are already in `required-models.md` (gaps SP1) | a lizard | the owner's answer | (none) |
 | `modules_supply.dm:192` `bump_mine` | an owner question: the sphere's excavation still digs on the bump (tg's), the drill's only bump-dig left | a mining MOD in sphere mode | the owner's answer | `modules/mod/modules/modules_supply.cs` |
 
@@ -4214,7 +4213,7 @@ gravitational pull, the flux zap, the bluespace blink, the vortex pull, the bios
 turn of the tiles, the ectoplasmic haunt, the weather thunderbolt; the dimensional core's slapcrafting into the dimensional bomb core),
 with `effects/anomalies/_anomalies.dm`'s cores (made with the anomaly, dropped by a neutralized one, an inert anomaly past the limit).
 The signaler's `signal` is now a sleeping proc as in tg's slots (the bluespace core's blink sleeps), its callers detach it. The cores'
-users made live: the reactive armour shell and its armours (`suits/reactive_armour.dm` whole but the fugitive hunters' psyker armour:
+users made live: the reactive armour shell and its armours (`suits/reactive_armour.dm` whole, the fugitive hunters' psyker armour since A26:
 the teleport, incendiary, stealth, tesla, repulse, table, hallucinating, bioscrambling, barricade, ectoplasm and weather armours with
 their EMP'd effects; `reactive_armour_dimensional_themes.dm` whole), the polymorphic field inverter (`belts/polymorph_belt.dm` whole:
 the scan, the shapeshift with its channel and the status effect that follows an aging animal) and the perceptomatrix helm
@@ -4236,7 +4235,6 @@ dispenser list repeats a key, so one of its two kinds is lost (`giz_filler.dm`),
 thrower passes `GLOB.alldirs` as the direction when nothing is in reach (a runtime in tg too); the moo gizmo's loot table reads a
 list's initial value, which is null (`gizcode.dm`); the copier's scan plays its sound on a datum, which plays nothing.
 | `effects/anomalies/_anomalies.dm:102` | the blackbox tally of neutralized anomalies (`Dm.Deferred`) | a neutralized anomaly | M10+ (the round statistics) | `game/objects/effects/anomalies/_anomalies.cs` |
-| `suits/reactive_armour.dm` (`/psykerboost`) | the psyker reactive armour stays inert | the fugitive hunters' psyker | the fugitive hunters (antagonists, D333) | (inert) |
 | the 3D models | the refinery, the cores and raw cores, the quantum pad, the orbital pad, the sniffer, the gizmos, the reactive armours, the belt and the helm are tg's sprites (`required-models.md`) | always | the models | `godot/assets/models/models.json` |
 
 ## 251. Fishing: the rods, the minigame and the spots (gaps FI2, D339)
@@ -5242,3 +5240,16 @@ vomit with its worms (`mess.dm`), the energy cuffs' uncuffing that makes the voi
 tg kept: the sunwalker's `process` (`sunwalker_mob.dm:66`) is defined but nothing starts it, so it never runs.
 Closed: nothing is left of the voidwalker. The lazy templates row (s138) still waits for the abductor ships (A19) and the heretic
 room (A17).
+## 408. The fugitives and their hunters (antagonists.md A26)
+The package translated `antagonists/fugitive/` whole: the fugitive (its five backstories' greetings, its team's round end report, its
+preview of the prisoner between a Yalp Elor cultist and Waldo), the fugitives' outfits (the escapee's CentCom number, Waldo's name, face,
+cursed clothes and knock spell, the synth's glowing robotic eyes, the invisible man's camouflage implant and pens), the camouflage
+implant and its action, the fugitive hunter (the five packs' greetings, the Russians' Spinwarder) and its team's graded result, the
+hunters' outfits, and `hunter_gear.dm` whole (the bluespace capture machine and the psykers' recreation cell, the bounty locator, the
+psykerboost reactive armour, the psychic headsets, the psykers' holster); the hunters' pods (`fugitive_hunter_roles.dm` whole), the
+bounty trap (`traps.dm:99-181`; its radio, which the converter types as a typepath, is declared by hand), the "Fugitive" midround ruleset
+(`dynamic_ruleset_midround.dm:847-1063`: the maintenance spawn, the admin's backstories, the hunters' ten minute timer, their poll,
+ship and announcement) and the hunters' five shuttles converted (`_maps/shuttles/hunter/`). A dev verb `hunters PACK [dock]` runs the
+hunters' arrival and docks their ship at the station's auxiliary dock. Deviation: DV1495 (the hunters' result compares the lists'
+lengths). The fugitive and the hunter have no info window of their own: tg's AntagInfoGeneric shows their objective.
+Closed: nothing is left.
