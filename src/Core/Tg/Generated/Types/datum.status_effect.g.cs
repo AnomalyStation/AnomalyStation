@@ -4364,9 +4364,9 @@ public partial class datum_status_effect_moon_parade : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/ghoul.dm:2
-[DmPath("/datum/status_effect/ghoul"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_ghoul : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/ghoul.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/ghoul")]
+public partial class datum_status_effect_ghoul
 {
     public object new_max_health; // tg: code/modules/antagonists/heretic/status_effects/ghoul.dm:7
     public object stamina_mod_applied; // tg: code/modules/antagonists/heretic/status_effects/ghoul.dm:9

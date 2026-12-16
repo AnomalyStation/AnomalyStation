@@ -797,9 +797,9 @@ public partial class area_centcom_heretic_sacrifice_lock : area_centcom_heretic_
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:311
-[DmPath("/area/centcom/heretic_backdoor"), DmGeneratedOnly, DmInert]
-public partial class area_centcom_heretic_backdoor : area_centcom
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:311 (the var block of a hand-written class)
+[DmPath("/area/centcom/heretic_backdoor")]
+public partial class area_centcom_heretic_backdoor
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:311
     public area_centcom_heretic_backdoor()

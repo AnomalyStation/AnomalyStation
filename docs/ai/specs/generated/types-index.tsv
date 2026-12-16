@@ -13889,12 +13889,12 @@ proc	/datum/status_effect/moon_parade	on_remove	code/modules/antagonists/heretic
 proc	/datum/status_effect/moon_parade	delete_self	code/modules/antagonists/heretic/status_effects/debuffs.dm:456	source	no	-	proc root
 proc	/datum/status_effect/moon_parade	on_damage_received	code/modules/antagonists/heretic/status_effects/debuffs.dm:460	attacked,damage_amount,damagetype	no	-	proc root
 proc	/datum/status_effect/moon_parade	block_move	code/modules/antagonists/heretic/status_effects/debuffs.dm:471	source	no	-	proc root
-type	/datum/status_effect/ghoul	/datum/status_effect	code/modules/antagonists/heretic/status_effects/ghoul.dm:2	inert	datum_status_effect_ghoul	0	0
-proc	/datum/status_effect/ghoul	Destroy	code/modules/antagonists/heretic/status_effects/ghoul.dm:17		no	-	proc
-proc	/datum/status_effect/ghoul	on_creation	code/modules/antagonists/heretic/status_effects/ghoul.dm:23	new_owner,new_max_health,master_mind,on_made_callback,on_lost_callback	no	-	proc
-proc	/datum/status_effect/ghoul	on_apply	code/modules/antagonists/heretic/status_effects/ghoul.dm:46		no	-	proc
-proc	/datum/status_effect/ghoul	on_remove	code/modules/antagonists/heretic/status_effects/ghoul.dm:76		no	-	proc
-proc	/datum/status_effect/ghoul	remove_ghoul_status	code/modules/antagonists/heretic/status_effects/ghoul.dm:81	source	no	-	proc root
+type	/datum/status_effect/ghoul	/datum/status_effect	code/modules/antagonists/heretic/status_effects/ghoul.dm:2	live	datum_status_effect_ghoul	1	0
+proc	/datum/status_effect/ghoul	Destroy	code/modules/antagonists/heretic/status_effects/ghoul.dm:17		yes	full	proc
+proc	/datum/status_effect/ghoul	on_creation	code/modules/antagonists/heretic/status_effects/ghoul.dm:23	new_owner,new_max_health,master_mind,on_made_callback,on_lost_callback	yes	full	proc
+proc	/datum/status_effect/ghoul	on_apply	code/modules/antagonists/heretic/status_effects/ghoul.dm:46		yes	full	proc
+proc	/datum/status_effect/ghoul	on_remove	code/modules/antagonists/heretic/status_effects/ghoul.dm:76		yes	full	proc
+proc	/datum/status_effect/ghoul	remove_ghoul_status	code/modules/antagonists/heretic/status_effects/ghoul.dm:81	source	yes	full	proc root
 type	/datum/status_effect/heretic_passive	/datum/status_effect	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:6	inert	datum_status_effect_heretic_passive	0	0
 proc	/datum/status_effect/heretic_passive	on_apply	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:26		no	-	proc
 proc	/datum/status_effect/heretic_passive	on_remove	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:42		no	-	proc
@@ -36239,12 +36239,12 @@ proc	/datum/heretic_knowledge/limited_amount/flesh_ghoul	make_ghoul	code/modules
 proc	/datum/heretic_knowledge/limited_amount/flesh_ghoul	apply_to_ghoul	code/modules/antagonists/heretic/knowledge/flesh_lore.dm:206	ghoul	no	-	proc root
 proc	/datum/heretic_knowledge/limited_amount/flesh_ghoul	remove_from_ghoul	code/modules/antagonists/heretic/knowledge/flesh_lore.dm:211	ghoul	no	-	proc root
 type	/datum/heretic_knowledge/limited_amount/concierge_rite	/datum/heretic_knowledge/limited_amount	code/modules/antagonists/heretic/knowledge/lock_lore.dm:160	live	datum_heretic_knowledge_limited_amount_concierge_rite	0	0
-type	/datum/heretic_knowledge/limited_amount/risen_corpse	/datum/heretic_knowledge/limited_amount	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:64	inert	datum_heretic_knowledge_limited_amount_risen_corpse	0	0
-proc	/datum/heretic_knowledge/limited_amount/risen_corpse	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:83	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/limited_amount/risen_corpse	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:108	user,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/limited_amount/risen_corpse	make_risen	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:126	user,victim	no	-	proc root
-proc	/datum/heretic_knowledge/limited_amount/risen_corpse	apply_to_risen	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:140	risen	no	-	proc root
-proc	/datum/heretic_knowledge/limited_amount/risen_corpse	remove_from_risen	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:145	risen	no	-	proc root
+type	/datum/heretic_knowledge/limited_amount/risen_corpse	/datum/heretic_knowledge/limited_amount	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:64	live	datum_heretic_knowledge_limited_amount_risen_corpse	1	0
+proc	/datum/heretic_knowledge/limited_amount/risen_corpse	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:83	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/limited_amount/risen_corpse	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:108	user,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/limited_amount/risen_corpse	make_risen	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:126	user,victim	yes	full	proc root
+proc	/datum/heretic_knowledge/limited_amount/risen_corpse	apply_to_risen	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:140	risen	yes	full	proc root
+proc	/datum/heretic_knowledge/limited_amount/risen_corpse	remove_from_risen	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:145	risen	yes	full	proc root
 type	/datum/heretic_knowledge/blade_upgrade	/datum/heretic_knowledge	code/modules/antagonists/heretic/heretic_knowledge.dm:554	live	datum_heretic_knowledge_blade_upgrade	1	0
 proc	/datum/heretic_knowledge/blade_upgrade	on_gain	code/modules/antagonists/heretic/heretic_knowledge.dm:557	user,our_heretic	yes	full	proc
 proc	/datum/heretic_knowledge/blade_upgrade	on_lose	code/modules/antagonists/heretic/heretic_knowledge.dm:561	user,our_heretic	yes	full	proc
@@ -36438,13 +36438,13 @@ type	/datum/heretic_knowledge/blessed_poppy	/datum/heretic_knowledge	code/module
 type	/datum/heretic_knowledge/mad_mask	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:185	live	datum_heretic_knowledge_mad_mask	1	0
 proc	/datum/heretic_knowledge/mad_mask	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:203	user,atoms,selected_atoms,loc	yes	full	proc
 proc	/datum/heretic_knowledge/mad_mask	prepare_atom_for_ritual_test	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:209	what	yes	full	proc
-type	/datum/heretic_knowledge/mansus_gate	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:215	inert	datum_heretic_knowledge_mansus_gate	0	0
-proc	/datum/heretic_knowledge/mansus_gate	can_be_invoked	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:236	invoker	no	-	proc
-proc	/datum/heretic_knowledge/mansus_gate	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:239	user,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/mansus_gate	cleanup_atoms	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:249	selected_atoms	no	-	proc
-proc	/datum/heretic_knowledge/mansus_gate	setup_link	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:254	locker	no	-	proc root
-proc	/datum/heretic_knowledge/mansus_gate	closet_teleport_logic	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:278	locker,sending_through	no	-	proc root
-proc	/datum/heretic_knowledge/mansus_gate	consents_to_entry	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:296	entering	no	-	proc root
+type	/datum/heretic_knowledge/mansus_gate	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:215	live	datum_heretic_knowledge_mansus_gate	1	0
+proc	/datum/heretic_knowledge/mansus_gate	can_be_invoked	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:236	invoker	yes	full	proc
+proc	/datum/heretic_knowledge/mansus_gate	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:239	user,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/mansus_gate	cleanup_atoms	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:249	selected_atoms	yes	full	proc
+proc	/datum/heretic_knowledge/mansus_gate	setup_link	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:254	locker	yes	full	proc root
+proc	/datum/heretic_knowledge/mansus_gate	closet_teleport_logic	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:278	locker,sending_through	yes	full	proc root
+proc	/datum/heretic_knowledge/mansus_gate	consents_to_entry	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:296	entering	yes	full	proc root
 type	/datum/heretic_knowledge/codex_morbus	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:11	live	datum_heretic_knowledge_codex_morbus	1	0
 proc	/datum/heretic_knowledge/codex_morbus	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:30	user,selected_atoms,loc	yes	full	proc
 type	/datum/heretic_knowledge/greaves_of_the_prophet	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:41	live	datum_heretic_knowledge_greaves_of_the_prophet	0	0
@@ -110547,10 +110547,10 @@ type	/area/centcom/heretic_sacrifice/void	/area/centcom/heretic_sacrifice	code/m
 type	/area/centcom/heretic_sacrifice/flesh	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:83	live	area_centcom_heretic_sacrifice_flesh	0	0
 type	/area/centcom/heretic_sacrifice/rust	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:87	live	area_centcom_heretic_sacrifice_rust	0	0
 type	/area/centcom/heretic_sacrifice/lock	/area/centcom/heretic_sacrifice	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:92	live	area_centcom_heretic_sacrifice_lock	0	0
-type	/area/centcom/heretic_backdoor	/area/centcom	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:311	inert	area_centcom_heretic_backdoor	0	0
-proc	/area/centcom/heretic_backdoor	Entered	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:322	arrived,old_area	no	-	proc
-proc	/area/centcom/heretic_backdoor	Exited	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:333	gone,direction	no	-	proc
-proc	/area/centcom/heretic_backdoor	greet_message	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:342	arrived_mob	no	-	proc root
+type	/area/centcom/heretic_backdoor	/area/centcom	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:311	live	area_centcom_heretic_backdoor	1	0
+proc	/area/centcom/heretic_backdoor	Entered	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:322	arrived,old_area	yes	full	proc
+proc	/area/centcom/heretic_backdoor	Exited	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:333	gone,direction	yes	full	proc
+proc	/area/centcom/heretic_backdoor	greet_message	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:342	arrived_mob	yes	full	proc root
 type	/area/centcom/voidwalker_void	/area/centcom	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:19	live	area_centcom_voidwalker_void	0	0
 type	/area/centcom/basketball	/area/centcom	code/modules/basketball/basketball_map_loading.dm:26	live	area_centcom_basketball	0	0
 type	/area/centcom/ai_multicam_room	/area/centcom	code/modules/mob/living/silicon/ai/multicam.dm:103	live	area_centcom_ai_multicam_room	0	0

@@ -976,9 +976,9 @@ public partial class datum_heretic_knowledge_limited_amount_concierge_rite : dat
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:64
-[DmPath("/datum/heretic_knowledge/limited_amount/risen_corpse"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_limited_amount_risen_corpse : datum_heretic_knowledge_limited_amount
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:64 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/limited_amount/risen_corpse")]
+public partial class datum_heretic_knowledge_limited_amount_risen_corpse
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:64
     public datum_heretic_knowledge_limited_amount_risen_corpse()
@@ -2448,9 +2448,9 @@ public partial class datum_heretic_knowledge_mad_mask
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:215
-[DmPath("/datum/heretic_knowledge/mansus_gate"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_mansus_gate : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:215 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/mansus_gate")]
+public partial class datum_heretic_knowledge_mansus_gate
 {
     public float used = 0; // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:234
 
