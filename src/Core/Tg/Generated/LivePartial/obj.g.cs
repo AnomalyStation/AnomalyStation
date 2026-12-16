@@ -37,19 +37,6 @@ public partial class obj_item_book_manual_wiki
     }
 }
 
-// tg: code/game/machinery/pipe/construction.dm:11
-public partial class obj_item_pipe
-{
-    // tg: code/modules/admin/verbs/map_export.dm:139
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5
-    [DmGeneratedStub]
-    public override object get_save_vars()
-    {
-        Dm.Deferred("code/modules/admin/verbs/map_export.dm:139", "get_save_vars: admin variable editing and map saving (M10+)");
-        return default;
-    }
-}
-
 // tg: code/modules/power/cell.dm:8
 public partial class obj_item_stock_parts_power_store_cell
 {
@@ -103,31 +90,9 @@ public partial class obj_item_soulstone
     }
 }
 
-// tg: code/modules/photography/photos/photo.dm:5
-public partial class obj_item_photo
-{
-    // tg: code/modules/photography/photos/photo.dm:20
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object get_save_vars()
-    {
-        Dm.Deferred("code/modules/photography/photos/photo.dm:20", "get_save_vars: map saving (admin tooling) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/game/machinery/airlock_control.dm:3
 public partial class obj_machinery_door_airlock
 {
-    // tg: code/game/machinery/doors/airlock.dm:160
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override object get_save_vars()
-    {
-        Dm.Deferred("code/game/machinery/doors/airlock.dm:160", "get_save_vars: admin variable editing and map saving (M10+)");
-        return default;
-    }
-
     // tg: code/game/machinery/doors/airlock.dm:283
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
     [DmGeneratedStub]
@@ -157,19 +122,6 @@ public partial class obj_machinery_door_firedoor
     {
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:675", "ninjadrain_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
         return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/machinery/doors/poddoor.dm:2
-public partial class obj_machinery_door_poddoor
-{
-    // tg: code/game/machinery/doors/poddoor.dm:48
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override object get_save_vars()
-    {
-        Dm.Deferred("code/game/machinery/doors/poddoor.dm:48", "get_save_vars: admin variable editing and map saving (M10+)");
-        return default;
     }
 }
 
@@ -357,15 +309,6 @@ public partial class obj_machinery_computer_tram_controls
 // tg: code/game/machinery/buttons.dm:2
 public partial class obj_machinery_button
 {
-    // tg: code/game/machinery/buttons.dm:40
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override object get_save_vars()
-    {
-        Dm.Deferred("code/game/machinery/buttons.dm:40", "get_save_vars: admin variable editing and map saving (M10+)");
-        return default;
-    }
-
     // tg: code/modules/mod/modules/modules_ninja.dm:669
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
     [DmGeneratedStub]
@@ -386,84 +329,6 @@ public partial class obj_machinery_recycler
     {
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:608", "ninjadrain_act: the space ninja's draining gloves (antagonists, D333) (M10+)");
         return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/atmosmachinery.dm:14
-public partial class obj_machinery_atmospherics
-{
-    // tg: code/modules/admin/verbs/map_export.dm:133
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override object get_save_vars()
-    {
-        Dm.Deferred("code/modules/admin/verbs/map_export.dm:133", "get_save_vars: admin variable editing and map saving (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/components/components_base.dm:5
-public partial class obj_machinery_atmospherics_components
-{
-    // tg: code/modules/atmospherics/machinery/components/components_base.dm:26
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object get_save_vars()
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/components_base.dm:26", "get_save_vars: admin variable editing and map saving (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/mining/machine_silo.dm:27
-public partial class obj_machinery_ore_silo
-{
-    // tg: code/modules/admin/verbs/map_export.dm:57
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Lavaland
-    [DmGeneratedStub]
-    public virtual object on_object_saved()
-    {
-        Dm.Deferred("code/modules/admin/verbs/map_export.dm:57", "on_object_saved: the admin map export (the silo's stored sheets written as map text) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:4
-public partial class obj_machinery_airalarm
-{
-    // tg: code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:90
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object get_save_vars()
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:90", "get_save_vars: admin variable editing and map saving (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:4
-public partial class obj_machinery_portable_atmospherics
-{
-    // tg: code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:47
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object get_save_vars()
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:47", "get_save_vars: admin variable editing and map saving (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/portable/canister.dm:7
-public partial class obj_machinery_portable_atmospherics_canister
-{
-    // tg: code/modules/atmospherics/machinery/portable/canister.dm:53
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object get_save_vars()
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/portable/canister.dm:53", "get_save_vars: admin variable editing and map saving (M10+)");
-        return default;
     }
 }
 
@@ -521,32 +386,6 @@ public partial class obj_machinery_elevator_control_panel
     {
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:623", "ninjadrain_act: the ninja's hack (the ninja, not ported) (M10+)");
         return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/paperwork/photocopier.dm:61
-public partial class obj_machinery_photocopier
-{
-    // tg: code/modules/paperwork/photocopier.dm:122
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object get_save_vars()
-    {
-        Dm.Deferred("code/modules/paperwork/photocopier.dm:122", "get_save_vars: the admin map export (the paper stack saved with the map) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/game/objects/structures/noticeboard.dm:4
-public partial class obj_structure_noticeboard
-{
-    // tg: code/game/objects/structures/noticeboard.dm:16
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object on_object_saved()
-    {
-        Dm.Deferred("code/game/objects/structures/noticeboard.dm:16", "on_object_saved: the admin map export (the pinned papers written as map text) (M10+)");
-        return default;
     }
 }
 

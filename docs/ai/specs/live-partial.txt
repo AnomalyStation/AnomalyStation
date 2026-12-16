@@ -23,13 +23,11 @@
 ## P3 (M3): machinery, doors, access, lights
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
 # milestone translates. The package translates the rest of each type's procs (or adds rows) to make the type live.
-/obj/machinery/door/airlock	get_save_vars	M10+	deferred	admin variable editing and map saving
 /obj/machinery/door/airlock	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/airlock	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	rust_heretic_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/obj/machinery/door/poddoor	get_save_vars	M10+	deferred	admin variable editing and map saving
 
 ## P4 (M3): turfs, structures, smoothing, spawners, decals, undertile
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
@@ -40,7 +38,6 @@
 /turf/open/floor	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/open/floor	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 # M3 P4: the hidden infrastructure (pipes, cables, disposal pipes) is live for its undertile lines; the rest of their procs:
-/obj/machinery/atmospherics	get_save_vars	M10+	deferred	admin variable editing and map saving
 /obj/structure/cable	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/structure/cable	ninjadrain_charge	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
@@ -57,7 +54,6 @@
 
 ## M4b slice 2: pipenets, air vents and scrubbers
 # The atmospherics device base, the unary devices, the air vents and the air scrubbers are live; the procs they leave out:
-/obj/machinery/atmospherics/components	get_save_vars	M10+	deferred	admin variable editing and map saving
 
 ## M4b slice 2: firelocks and fire alarms
 # The firelocks and the fire alarms are live; the procs they leave out:
@@ -65,12 +61,9 @@
 
 ## M4b slice 2: air alarms
 # The air alarms are live; the procs they leave out:
-/obj/machinery/airalarm	get_save_vars	M10+	deferred	admin variable editing and map saving
 
 ## M4b slice 2: canisters and portable machines
 # The canisters, portable pumps and scrubbers and the pipe scrubber are live; the procs they leave out:
-/obj/machinery/portable_atmospherics	get_save_vars	M10+	deferred	admin variable editing and map saving
-/obj/machinery/portable_atmospherics/canister	get_save_vars	M10+	deferred	admin variable editing and map saving
 
 ## P1 (M4a): the click and item chain, screentips, examine, the inert guard
 # M4a P1 (docs/ai/specs/m4a-ownership.md): rows for the types P1 makes live with procs of a later milestone.
@@ -87,7 +80,6 @@
 # M4a P4a: the welder's and the base tools' later procs (the welder, the wrench, the screwdriver, the crowbar and the
 # wirecutters are live).
 # M4a P4b: the buttons, the assemblies and the door controllers (construction M5, tgui M9, the AI and shuttles later).
-/obj/machinery/button	get_save_vars	M10+	deferred	admin variable editing and map saving
 /obj/machinery/button	ninjadrain_act	M10+	deferred	the space ninja's drain (antagonists, after the core version)
 
 ## P5 (M4a): ID cards, trims, SSid_access, jobs, outfit
@@ -129,7 +121,6 @@
 # The table frame, the rack and its parts, the chair (with the stool, the bar stool, the office chair and the comfy chairs)
 # and the chair item made live by M5 slice 7 (game/objects/structures/table_frames.cs, tables_racks.cs,
 # beds_chairs/chair.cs): the procs left for their milestones.
-/obj/item/pipe	get_save_vars	M10+	deferred	admin variable editing and map saving
 # The machine frames (D148): the construction frame, the machine frame, the circuit boards and the stock part datums made live
 # by M5 slice 7 (game/machinery/constructable_frame.cs, machine_frame.cs, game/objects/items/circuitboards/circuitboard.cs,
 # modules/research/stock_parts/stock_part_datum.cs).
@@ -276,7 +267,6 @@
 /datum/controller/subsystem/pathfinder	get_valid_maps	M10+	deferred	the path maps (sssp.dm)
 
 ## Gaps J3 (D298): smoking and the service tools
-/obj/item/photo	get_save_vars	M10+	deferred	map saving (admin tooling)
 
 ## Gaps C2 (D298): Meta's pets
 
@@ -303,7 +293,6 @@
 # live; the procs they leave out:
 
 ## Lavaland L1 (D304): the level, lava and chasms
-/obj/machinery/ore_silo	on_object_saved	M10+	deferred	the admin map export (the silo's stored sheets written as map text)
 
 ## Speech D307: text to speech on the clients (DV262)
 /datum/controller/subsystem/tts	establish_connection_to_tts	M10+	deferred	the TTS server's voices: the clients synthesize (DV262), Initialize sets the port's voices
@@ -316,8 +305,6 @@
 ## Gaps S3 (D298): the paperwork
 # Paper with writing and stamping, pens, bins, folders, clipboards, the labeler, the cutter, planes, carbon paper, filing cabinets,
 # notice boards, the ticket machine, the photocopier and the faxes are live; the procs they leave out:
-/obj/structure/noticeboard	on_object_saved	M10+	deferred	the admin map export (the pinned papers written as map text)
-/obj/machinery/photocopier	get_save_vars	M10+	deferred	the admin map export (the paper stack saved with the map)
 
 
 ## Syndicate G2 (D316): the traitor's weapons and explosives; not-translated.md section 135.

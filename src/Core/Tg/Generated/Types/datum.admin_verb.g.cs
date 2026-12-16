@@ -3340,9 +3340,9 @@ public partial class datum_admin_verb_manipulate_organs
     }
 }
 
-// tg: code/modules/admin/verbs/map_export.dm:1
-[DmPath("/datum/admin_verb/map_export"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_map_export : datum_admin_verb
+// tg: code/modules/admin/verbs/map_export.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/map_export")]
+public partial class datum_admin_verb_map_export
 {
     // tg: code/modules/admin/verbs/map_export.dm:1
     public datum_admin_verb_map_export()

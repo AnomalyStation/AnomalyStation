@@ -640,7 +640,7 @@ proc	/	generate_space_underlay	code/game/atoms_movable.dm:298	underlay_appearanc
 proc	/	generate_specific_fish_icons	code/modules/fishing/sources/_fish_source.dm:13		yes	full	global
 proc	/	generate_status_text	code/game/machinery/status_display.dm:145	line_y,message,x_offset,text_color,header_text_color,line_pair	yes	full	global
 proc	/	generate_stock_part_datums	code/modules/research/stock_parts/stock_part_datum.dm:42		yes	full	global
-proc	/	generate_tgm_metadata	code/modules/admin/verbs/map_export.dm:325	object	no	-	global
+proc	/	generate_tgm_metadata	code/modules/admin/verbs/map_export.dm:325	object	yes	full	global
 proc	/	generate_timer_source_output	code/modules/admin/verbs/debug.dm:791	events	yes	full	global
 proc	/	generate_underwear_icon	code/modules/client/preferences/clothing.dm:1	accessory,base_icon,color	yes	full	global
 proc	/	generate_unique_announcement_header	code/__HELPERS/priority_announce.dm:188	title,sender_override	yes	full	global
@@ -838,7 +838,7 @@ proc	/	grawlix	code/__HELPERS/text.dm:1246	text	yes	full	global
 proc	/	greatest_common_factor	code/__HELPERS/_lists.dm:625	values	yes	full	global
 proc	/	hallucination_pulse	code/__HELPERS/hallucinations.dm:112	center,radius,hallucination_duration,hallucination_max_duration,optional_messages	yes	full	global
 proc	/	has_blood_flag	code/modules/mob/living/blood.dm:601	blood_DNA,blood_flags	yes	full	global
-proc	/	hashtag_newlines_and_tabs	code/modules/admin/verbs/map_export.dm:38	text,repl_chars	no	-	global
+proc	/	hashtag_newlines_and_tabs	code/modules/admin/verbs/map_export.dm:38	text,repl_chars	yes	full	global
 proc	/	haunt_outburst	code/modules/antagonists/revenant/haunted_item.dm:129	epicenter,range,haunt_chance,duration	yes	full	global
 proc	/	health_percentage	code/modules/mob/mob_helpers.dm:493	mob	yes	full	global
 proc	/	healthscan	code/game/objects/items/devices/scanners/health_analyzer.dm:151	user,target,mode,scanpower,tochat	yes	full	global
@@ -1333,7 +1333,7 @@ proc	/	safe_read_pref	code/modules/client/preferences.dm:477	prefs_holder,pref_t
 proc	/	sanitize	code/__HELPERS/text.dm:37	text	yes	full	global
 proc	/	sanitize_color	code/__HELPERS/sanitize_values.dm:97	color	no	-	global
 proc	/	sanitize_css_class_name	code/__HELPERS/text.dm:1217	name	yes	full	global
-proc	/	sanitize_filename	code/modules/admin/verbs/map_export.dm:35	text	no	-	global
+proc	/	sanitize_filename	code/modules/admin/verbs/map_export.dm:35	text	yes	full	global
 proc	/	sanitize_filepath	code/__HELPERS/files.dm:131	path	yes	full	global
 proc	/	sanitize_float	code/__HELPERS/sanitize_values.dm:9	number,min,max,accuracy,default	yes	full	global
 proc	/	sanitize_frequency	code/__HELPERS/radio.dm:2	frequency,free,syndie	yes	full	global
@@ -1366,7 +1366,7 @@ proc	/	send2chat	code/__HELPERS/chat.dm:47	message,channel_tag,admin_only	no	-	g
 proc	/	send2otherserver	code/modules/admin/verbs/adminhelp.dm:912	source,msg,type,target_servers,additional_data	no	-	global
 proc	/	send2tgs_adminless_only	code/modules/admin/verbs/adminhelp.dm:885	source,msg,requiredflags	yes	full	global
 proc	/	send_byjax	code/_js/byjax.dm:37	receiver,control_id,target_element,new_content,callback,callback_args	no	-	global
-proc	/	send_exported_map	code/modules/admin/verbs/map_export.dm:28	user,name,map	no	-	global
+proc	/	send_exported_map	code/modules/admin/verbs/map_export.dm:28	user,name,map	yes	full	global
 proc	/	send_fax_to_area	code/modules/paperwork/fax.dm:632	fax_item,area_type,sender,force,force_pod_type	yes	full	global
 proc	/	send_ooc_announcement	code/__HELPERS/announcements.dm:23	text,title,players,play_sound,sound_override,sender_override,encode_title,encode_text	yes	full	global
 proc	/	send_status_display_alert	code/game/machinery/status_display.dm:1204	alert_type	yes	full	global
@@ -1499,7 +1499,7 @@ proc	/	text2dir	code/__HELPERS/type2type.dm:42	direction	yes	full	global
 proc	/	text_in_list	code/__HELPERS/text.dm:310	haystack,needle_list,start,end	yes	full	global
 proc	/	text_in_list_case	code/__HELPERS/text.dm:317	haystack,needle_list,start,end	no	-	global
 proc	/	tg_alert	code/datums/browser.dm:207	user,message,title,button_1,button_2,button_3,steal_focus,timeout	no	-	global
-proc	/	tgm_encode	code/modules/admin/verbs/map_export.dm:176	value	no	-	global
+proc	/	tgm_encode	code/modules/admin/verbs/map_export.dm:176	value	yes	full	global
 proc	/	tgsadminwho	code/modules/admin/verbs/adminhelp.dm:947		no	-	global
 proc	/	tgui_Topic	code/modules/tgui/external.dm:198	href_list	no	-	global
 proc	/	tgui_alert	code/modules/tgui_input/alert.dm:13	user,message,title,buttons,timeout,autofocus,ui_state	yes	full	global
@@ -1515,7 +1515,7 @@ proc	/	timeleft	code/controllers/subsystem/timer.dm:687	id,timer_subsystem	yes	f
 proc	/	tkMaxRangeCheck	code/_onclick/telekinesis.dm:214	user,target	yes	full	global
 proc	/	to_chat	code/modules/tgchat/to_chat.dm:52	target,html,type,text,avoid_highlighting,handle_whitespace,trailing_newline,confidential	yes	full	global
 proc	/	to_chat_immediate	code/modules/tgchat/to_chat.dm:10	target,html,type,text,avoid_highlighting,handle_whitespace,trailing_newline,confidential	yes	full	global
-proc	/	to_list_string	code/modules/admin/verbs/map_export.dm:159	build_from	no	-	global
+proc	/	to_list_string	code/modules/admin/verbs/map_export.dm:159	build_from	yes	full	global
 proc	/	toggle_bluespace_artillery	code/modules/security_levels/keycard_authentication.dm:192		yes	full	global
 proc	/	toggle_dooc	code/modules/client/verbs/ooc.dm:141	toggle	yes	full	global
 proc	/	toggle_id_ctf	code/modules/capture_the_flag/ctf_game.dm:481	user,activated_id,automated,unload,ctf_area	no	-	global
@@ -1600,7 +1600,7 @@ proc	/	wendigo_slam	code/modules/mob/living/simple_animal/hostile/megafauna/wend
 proc	/	window_flash	code/__HELPERS/game.dm:197	flashed_client,ignorepref	yes	full	global
 proc	/	wipe_color_and_text	code/controllers/subsystem/explosions.dm:155	wiping	no	-	global
 proc	/	woundscan	code/game/objects/items/devices/scanners/health_analyzer.dm:642	user,patient,scanner,simple_scan	yes	full	global
-proc	/	write_map	code/modules/admin/verbs/map_export.dm:199	minx,miny,minz,maxx,maxy,maxz,save_flag,shuttle_area_flag,obj_blacklist	no	-	global
+proc	/	write_map	code/modules/admin/verbs/map_export.dm:199	minx,miny,minz,maxx,maxy,maxz,save_flag,shuttle_area_flag,obj_blacklist	yes	full	global
 proc	/	zebra_typecacheof	code/__HELPERS/_lists.dm:402	path,single_value,only_root_path,ignore_root_path,clear_nulls	yes	full	global
 type	/world	/	code/world.dm:12	base	DmWorld	0	0
 proc	/world	TgsNew	code/__DEFINES/tgs.dm:167	event_handler,minimum_required_security_level,http_handler	no	-	proc root
@@ -2663,7 +2663,7 @@ proc	/datum/controller/global_vars	InitGlobalbasketball_signup	code/modules/bask
 proc	/datum/controller/global_vars	InitGlobalbasketball_bad_signup	code/modules/basketball/controller.dm:11		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalbasketball_game	code/modules/basketball/controller.dm:13		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalvirtual_areas	code/modules/bitrunning/areas.dm:77		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalmap_writing_running	code/modules/buildmode/submodes/map_export.dm:57		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalmap_writing_running	code/modules/buildmode/submodes/map_export.dm:57		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalctf_spawner	code/modules/capture_the_flag/ctf_map_loading.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalctf_panel	code/modules/capture_the_flag/ctf_panel.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalctf_voting_controllers	code/modules/capture_the_flag/ctf_voting.dm:1		no	-	proc root
@@ -4916,8 +4916,8 @@ type	/datum/admin_verb/machine_upgrade	/datum/admin_verb	code/modules/admin/verb
 proc	/datum/admin_verb/machine_upgrade	__avd_do_verb	code/modules/admin/verbs/machine_upgrade.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/manipulate_organs	/datum/admin_verb	code/modules/admin/verbs/manipulate_organs.dm:1	live	datum_admin_verb_manipulate_organs	1	0
 proc	/datum/admin_verb/manipulate_organs	__avd_do_verb	code/modules/admin/verbs/manipulate_organs.dm:3	user,structured_args	yes	full	proc
-type	/datum/admin_verb/map_export	/datum/admin_verb	code/modules/admin/verbs/map_export.dm:1	inert	datum_admin_verb_map_export	0	0
-proc	/datum/admin_verb/map_export	__avd_do_verb	code/modules/admin/verbs/map_export.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/map_export	/datum/admin_verb	code/modules/admin/verbs/map_export.dm:1	live	datum_admin_verb_map_export	1	0
+proc	/datum/admin_verb/map_export	__avd_do_verb	code/modules/admin/verbs/map_export.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/map_template_load	/datum/admin_verb	code/modules/admin/verbs/map_template_loadverb.dm:1	live	datum_admin_verb_map_template_load	1	0
 proc	/datum/admin_verb/map_template_load	__avd_do_verb	code/modules/admin/verbs/map_template_loadverb.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/map_template_upload	/datum/admin_verb	code/modules/admin/verbs/map_template_loadverb.dm:41	live	datum_admin_verb_map_template_upload	1	0
@@ -39336,10 +39336,10 @@ proc	/datum/buildmode_mode/fill	show_help	code/modules/buildmode/submodes/fill.d
 proc	/datum/buildmode_mode/fill	change_settings	code/modules/buildmode/submodes/fill.dm:16	c	yes	full	proc
 proc	/datum/buildmode_mode/fill	handle_click	code/modules/buildmode/submodes/fill.dm:31	c,params,object	yes	full	proc
 proc	/datum/buildmode_mode/fill	handle_selected_area	code/modules/buildmode/submodes/fill.dm:38	c,params	yes	full	proc
-type	/datum/buildmode_mode/map_export	/datum/buildmode_mode	code/modules/buildmode/submodes/map_export.dm:2	inert	datum_buildmode_mode_map_export	0	0
-proc	/datum/buildmode_mode/map_export	change_settings	code/modules/buildmode/submodes/map_export.dm:9	builder	no	-	proc
-proc	/datum/buildmode_mode/map_export	show_help	code/modules/buildmode/submodes/map_export.dm:25	builder	no	-	proc
-proc	/datum/buildmode_mode/map_export	handle_selected_area	code/modules/buildmode/submodes/map_export.dm:31	builder,params	no	-	proc
+type	/datum/buildmode_mode/map_export	/datum/buildmode_mode	code/modules/buildmode/submodes/map_export.dm:2	live	datum_buildmode_mode_map_export	1	0
+proc	/datum/buildmode_mode/map_export	change_settings	code/modules/buildmode/submodes/map_export.dm:9	builder	yes	full	proc
+proc	/datum/buildmode_mode/map_export	show_help	code/modules/buildmode/submodes/map_export.dm:25	builder	yes	full	proc
+proc	/datum/buildmode_mode/map_export	handle_selected_area	code/modules/buildmode/submodes/map_export.dm:31	builder,params	yes	full	proc
 type	/datum/buildmode_mode/mapgen	/datum/buildmode_mode	code/modules/buildmode/submodes/mapgen.dm:2	live	datum_buildmode_mode_mapgen	1	0
 proc	/datum/buildmode_mode/mapgen	show_help	code/modules/buildmode/submodes/mapgen.dm:7	builder	yes	full	proc
 proc	/datum/buildmode_mode/mapgen	change_settings	code/modules/buildmode/submodes/mapgen.dm:13	c	yes	full	proc
@@ -49748,7 +49748,7 @@ proc	/atom/movable	GetJob	code/game/say.dm:397		yes	full	proc root
 proc	/atom/movable	GetSource	code/game/say.dm:399		yes	full	proc root
 proc	/atom/movable	GetRadio	code/game/say.dm:401		yes	full	proc root
 proc	/atom/movable	admin_teleport	code/modules/admin/verbs/adminjump.dm:87	new_location	yes	full	proc root
-proc	/atom/movable	get_save_vars	code/modules/admin/verbs/map_export.dm:101		no	-	proc
+proc	/atom/movable	get_save_vars	code/modules/admin/verbs/map_export.dm:101		yes	full	proc
 proc	/atom/movable	block_superconductivity	code/modules/atmospherics/environmental/LINDA_system.dm:53		yes	full	proc root
 proc	/atom/movable	move_update_air	code/modules/atmospherics/environmental/LINDA_system.dm:201	target_turf	yes	full	proc root
 proc	/atom/movable	experience_pressure_difference	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:398	pressure_difference,direction,pressure_resistance_prob_delta	yes	full	proc root
@@ -56635,8 +56635,8 @@ proc	/obj	nameformat	code/game/objects/objs.dm:374	input,user	yes	full	proc root
 proc	/obj	descformat	code/game/objects/objs.dm:378	input,user	yes	full	proc root
 proc	/obj	rename_reset	code/game/objects/objs.dm:382		yes	full	proc root
 proc	/obj	shock	code/game/objects/objs.dm:402	shocking,chance,shock_source,siemens_coeff	yes	full	proc root
-proc	/obj	on_object_saved	code/modules/admin/verbs/map_export.dm:53		no	-	proc root
-proc	/obj	get_save_vars	code/modules/admin/verbs/map_export.dm:113		no	-	proc
+proc	/obj	on_object_saved	code/modules/admin/verbs/map_export.dm:53		yes	full	proc root
+proc	/obj	get_save_vars	code/modules/admin/verbs/map_export.dm:113		yes	full	proc
 proc	/obj	gender_reveal	code/modules/antagonists/heretic/heretic_antag.dm:643	outline_color,ray_color,anim_time,do_float,do_layer	yes	full	proc root
 proc	/obj	remove_gender_reveal_fx	code/modules/antagonists/heretic/heretic_antag.dm:688	og_layer	yes	full	proc root
 proc	/obj	IsSpecialAssembly	code/modules/assembly/helpers.dm:8		yes	full	proc root
@@ -72335,7 +72335,7 @@ proc	/obj/item/stack	split_stack	code/game/objects/items/stacks/stack.dm:781	amo
 proc	/obj/item/stack	split_n_take	code/game/objects/items/stacks/stack.dm:797	user,amount	yes	full	proc root
 proc	/obj/item/stack	item_interaction	code/game/objects/items/stacks/stack.dm:808	user,tool,modifiers	yes	full	proc
 proc	/obj/item/stack	copy_evidences	code/game/objects/items/stacks/stack.dm:817	from	yes	full	proc root
-proc	/obj/item/stack	get_save_vars	code/modules/admin/verbs/map_export.dm:119		no	-	proc
+proc	/obj/item/stack	get_save_vars	code/modules/admin/verbs/map_export.dm:119		yes	full	proc
 type	/obj/item/stack/sheet	/obj/item/stack	code/game/objects/items/stacks/sheets/sheets.dm:2	base	obj_item_stack_sheet	1	1
 proc	/obj/item/stack/sheet	Initialize	code/game/objects/items/stacks/sheets/sheets.dm:31	mapload,new_amount,merge,mat_override,mat_amt	yes	full	proc
 proc	/obj/item/stack/sheet	Destroy	code/game/objects/items/stacks/sheets/sheets.dm:38	force	yes	full	proc
@@ -74762,7 +74762,7 @@ proc	/obj/item/pipe	build_pipe	code/game/machinery/pipe/construction.dm:408	A	ye
 proc	/obj/item/pipe	suicide_act	code/game/machinery/pipe/construction.dm:421	user	yes	full	proc
 proc	/obj/item/pipe	examine	code/game/machinery/pipe/construction.dm:433	user	yes	full	proc
 proc	/obj/item/pipe	attack_hand_secondary	code/game/machinery/pipe/construction.dm:438	user,modifiers	yes	full	proc
-proc	/obj/item/pipe	get_save_vars	code/modules/admin/verbs/map_export.dm:139		stub	deferred	proc
+proc	/obj/item/pipe	get_save_vars	code/modules/admin/verbs/map_export.dm:139		yes	full	proc
 type	/obj/item/pipe/directional	/obj/item/pipe	code/game/machinery/pipe/construction.dm:45	live	obj_item_pipe_directional	0	0
 type	/obj/item/pipe/directional/he_junction	/obj/item/pipe/directional	code/game/machinery/pipe/construction.dm:48	live	obj_item_pipe_directional_he_junction	0	0
 type	/obj/item/pipe/directional/vent	/obj/item/pipe/directional	code/game/machinery/pipe/construction.dm:53	live	obj_item_pipe_directional_vent	0	0
@@ -82738,7 +82738,7 @@ proc	/obj/item/ticket_machine_ticket	Destroy	code/modules/paperwork/ticketmachin
 type	/obj/item/camera_film	/obj/item	code/modules/photography/camera/film.dm:5	live	obj_item_camera_film	0	1
 type	/obj/item/photo	/obj/item	code/modules/photography/photos/photo.dm:5	live	obj_item_photo	1	0
 proc	/obj/item/photo	grind_results	code/modules/photography/photos/photo.dm:17		yes	full	proc
-proc	/obj/item/photo	get_save_vars	code/modules/photography/photos/photo.dm:20		stub	deferred	proc
+proc	/obj/item/photo	get_save_vars	code/modules/photography/photos/photo.dm:20		yes	full	proc
 proc	/obj/item/photo	Initialize	code/modules/photography/photos/photo.dm:23	mapload,P,datum_name,datum_desc,override_name	yes	full	proc
 proc	/obj/item/photo	Destroy	code/modules/photography/photos/photo.dm:31		yes	full	proc
 proc	/obj/item/photo	set_picture	code/modules/photography/photos/photo.dm:35	P,setname,setdesc,name_override	yes	full	proc root
@@ -83838,7 +83838,7 @@ proc	/obj/machinery	update_appearance	code/modules/power/power.dm:296	updates	ye
 proc	/obj/machinery	supermatter_zap	code/modules/power/supermatter/supermatter.dm:931	zapstart,range,zap_str,zap_flags,targets_hit,zap_cutoff,power_level,zap_icon,color	yes	full	proc root
 proc	/obj/machinery	mech_melee_attack	code/modules/vehicles/mecha/mech_melee_attack.dm:54	mecha_attacker,user	yes	full	proc
 type	/obj/machinery/door	/obj/machinery	code/game/machinery/doors/door.dm:7	base	obj_machinery_door	1	1
-proc	/obj/machinery/door	on_object_saved	code/game/machinery/doors/door.dm:101		no	-	proc
+proc	/obj/machinery/door	on_object_saved	code/game/machinery/doors/door.dm:101		yes	full	proc
 proc	/obj/machinery/door	Initialize	code/game/machinery/doors/door.dm:109	mapload	yes	full	proc
 proc	/obj/machinery/door	examine	code/game/machinery/doors/door.dm:145	user	yes	full	proc
 proc	/obj/machinery/door	add_context	code/game/machinery/doors/door.dm:155	source,context,held_item,user	yes	full	proc
@@ -83923,7 +83923,7 @@ proc	/obj/machinery/door/airlock	mouse_drop_receive	code/game/machinery/airlock_
 proc	/obj/machinery/door/airlock	secure_open	code/game/machinery/airlock_control.dm:18		yes	full	proc root
 proc	/obj/machinery/door/airlock	secure_close	code/game/machinery/airlock_control.dm:29	force_crush	yes	full	proc root
 proc	/obj/machinery/door/airlock	on_magic_unlock	code/game/machinery/airlock_control.dm:37	source,spell,caster	yes	full	proc
-proc	/obj/machinery/door/airlock	get_save_vars	code/game/machinery/doors/airlock.dm:160		stub	deferred	proc
+proc	/obj/machinery/door/airlock	get_save_vars	code/game/machinery/doors/airlock.dm:160		yes	full	proc
 proc	/obj/machinery/door/airlock	Initialize	code/game/machinery/doors/airlock.dm:166	mapload	yes	full	proc
 proc	/obj/machinery/door/airlock	drag_check	code/game/machinery/doors/airlock.dm:196	user	yes	full	proc root
 proc	/obj/machinery/door/airlock	grey_tide	code/game/machinery/doors/airlock.dm:201	source,grey_tide_areas	yes	full	proc root
@@ -84264,7 +84264,7 @@ proc	/obj/machinery/door/password/voice/sfc	Initialize	code/modules/mapfluff/rui
 type	/obj/machinery/door/poddoor	/obj/machinery/door	code/game/machinery/doors/poddoor.dm:2	live	obj_machinery_door_poddoor	1	1
 proc	/obj/machinery/door/poddoor	Initialize	code/game/machinery/doors/poddoor.dm:30	mapload	yes	full	proc
 proc	/obj/machinery/door/poddoor	Destroy	code/game/machinery/doors/poddoor.dm:35		yes	full	proc
-proc	/obj/machinery/door/poddoor	get_save_vars	code/game/machinery/doors/poddoor.dm:48		stub	deferred	proc
+proc	/obj/machinery/door/poddoor	get_save_vars	code/game/machinery/doors/poddoor.dm:48		yes	full	proc
 proc	/obj/machinery/door/poddoor	examine	code/game/machinery/doors/poddoor.dm:51	user	yes	full	proc
 proc	/obj/machinery/door/poddoor	add_context	code/game/machinery/doors/poddoor.dm:62	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/door/poddoor	on_craft_completion	code/game/machinery/doors/poddoor.dm:91	components,current_recipe,crafter	yes	full	proc
@@ -86961,7 +86961,7 @@ proc	/obj/machinery/botpad	multitool_act	code/game/machinery/botlaunchpad.dm:30	
 proc	/obj/machinery/botpad	launch	code/game/machinery/botlaunchpad.dm:39	user	yes	full	proc root
 proc	/obj/machinery/botpad	recall	code/game/machinery/botlaunchpad.dm:62	user	yes	full	proc root
 type	/obj/machinery/button	/obj/machinery	code/game/machinery/buttons.dm:2	live	obj_machinery_button	1	1
-proc	/obj/machinery/button	get_save_vars	code/game/machinery/buttons.dm:40		stub	deferred	proc
+proc	/obj/machinery/button	get_save_vars	code/game/machinery/buttons.dm:40		yes	full	proc
 proc	/obj/machinery/button	Initialize	code/game/machinery/buttons.dm:47	mapload	yes	full	proc
 proc	/obj/machinery/button	Destroy	code/game/machinery/buttons.dm:68		yes	full	proc
 proc	/obj/machinery/button	setup_device	code/game/machinery/buttons.dm:73	mapload	yes	full	proc root
@@ -88707,7 +88707,7 @@ type	/obj/machinery/air_sensor/ordnance_burn_chamber	/obj/machinery/air_sensor	c
 type	/obj/machinery/air_sensor/ordnance_freezer_chamber	/obj/machinery/air_sensor	code/game/machinery/computer/atmos_computers/air_sensors.dm:98	live	obj_machinery_air_sensor_ordnance_freezer_chamber	0	1
 type	/obj/machinery/air_sensor/engine_chamber	/obj/machinery/air_sensor	code/game/machinery/computer/atmos_computers/air_sensors.dm:102	live	obj_machinery_air_sensor_engine_chamber	0	1
 type	/obj/machinery/atmospherics	/obj/machinery	code/modules/atmospherics/machinery/atmosmachinery.dm:14	live	obj_machinery_atmospherics	1	1
-proc	/obj/machinery/atmospherics	get_save_vars	code/modules/admin/verbs/map_export.dm:133		stub	deferred	proc
+proc	/obj/machinery/atmospherics	get_save_vars	code/modules/admin/verbs/map_export.dm:133		yes	full	proc
 proc	/obj/machinery/atmospherics	Initialize	code/modules/atmospherics/machinery/atmosmachinery.dm:81	mapload,process,setdir,init_dir	yes	full	proc
 proc	/obj/machinery/atmospherics	post_machine_initialize	code/modules/atmospherics/machinery/atmosmachinery.dm:105		yes	full	proc
 proc	/obj/machinery/atmospherics	Destroy	code/modules/atmospherics/machinery/atmosmachinery.dm:109		yes	full	proc
@@ -88760,7 +88760,7 @@ proc	/obj/machinery/atmospherics	update_node_icon	code/modules/atmospherics/mach
 proc	/obj/machinery/atmospherics	lateShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:266	oldT,movement_force,move_dir	yes	full	proc
 proc	/obj/machinery/atmospherics	shuttleRotate	code/modules/shuttle/mobile_port/shuttle_rotate_callbacks.dm:82	rotation,params	yes	full	proc
 type	/obj/machinery/atmospherics/components	/obj/machinery/atmospherics	code/modules/atmospherics/machinery/components/components_base.dm:5	live	obj_machinery_atmospherics_components	1	1
-proc	/obj/machinery/atmospherics/components	get_save_vars	code/modules/atmospherics/machinery/components/components_base.dm:26		stub	deferred	proc
+proc	/obj/machinery/atmospherics/components	get_save_vars	code/modules/atmospherics/machinery/components/components_base.dm:26		yes	full	proc
 proc	/obj/machinery/atmospherics/components	Initialize	code/modules/atmospherics/machinery/components/components_base.dm:34	mapload	yes	full	proc
 proc	/obj/machinery/atmospherics/components	update_icon_nopipes	code/modules/atmospherics/machinery/components/components_base.dm:54		yes	full	proc root
 proc	/obj/machinery/atmospherics/components	update_overlays	code/modules/atmospherics/machinery/components/components_base.dm:57		yes	full	proc
@@ -91200,7 +91200,7 @@ type	/obj/machinery/shower/directional/south	/obj/machinery/shower/directional	c
 type	/obj/machinery/shower/directional/east	/obj/machinery/shower/directional	code/game/objects/structures/shower.dm:61	live	obj_machinery_shower_directional_east	0	1
 type	/obj/machinery/shower/directional/west	/obj/machinery/shower/directional	code/game/objects/structures/shower.dm:61	live	obj_machinery_shower_directional_west	0	1
 type	/obj/machinery/ore_silo	/obj/machinery	code/modules/mining/machine_silo.dm:27	live	obj_machinery_ore_silo	1	1
-proc	/obj/machinery/ore_silo	on_object_saved	code/modules/admin/verbs/map_export.dm:57		stub	deferred	proc
+proc	/obj/machinery/ore_silo	on_object_saved	code/modules/admin/verbs/map_export.dm:57		yes	full	proc
 proc	/obj/machinery/ore_silo	Initialize	code/modules/mining/machine_silo.dm:71	mapload	yes	full	proc
 proc	/obj/machinery/ore_silo	Destroy	code/modules/mining/machine_silo.dm:94		yes	full	proc
 proc	/obj/machinery/ore_silo	emag_act	code/modules/mining/machine_silo.dm:107	user	yes	full	proc
@@ -91578,7 +91578,7 @@ type	/obj/machinery/loot_locator	/obj/machinery	code/modules/antagonists/pirate/
 proc	/obj/machinery/loot_locator	interact	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:132	user	yes	full	proc
 proc	/obj/machinery/loot_locator	find_random_loot	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:145		yes	full	proc root
 type	/obj/machinery/airalarm	/obj/machinery	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:4	live	obj_machinery_airalarm	1	1
-proc	/obj/machinery/airalarm	get_save_vars	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:90		stub	deferred	proc
+proc	/obj/machinery/airalarm	get_save_vars	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:90		yes	full	proc
 proc	/obj/machinery/airalarm	Initialize	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:93	mapload	yes	full	proc
 proc	/obj/machinery/airalarm	process	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:139		yes	full	proc
 proc	/obj/machinery/airalarm	Destroy	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:146		yes	full	proc
@@ -91713,7 +91713,7 @@ proc	/obj/machinery/cryo_cell	click_alt	code/modules/atmospherics/machinery/comp
 proc	/obj/machinery/cryo_cell	mouse_drop_receive	code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:645	target,user,params	yes	full	proc
 proc	/obj/machinery/cryo_cell	get_remote_view_fullscreens	code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:659	user	yes	full	proc
 type	/obj/machinery/portable_atmospherics	/obj/machinery	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:4	live	obj_machinery_portable_atmospherics	1	1
-proc	/obj/machinery/portable_atmospherics	get_save_vars	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:47		stub	deferred	proc
+proc	/obj/machinery/portable_atmospherics	get_save_vars	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:47		yes	full	proc
 proc	/obj/machinery/portable_atmospherics	Initialize	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:54	mapload	yes	full	proc
 proc	/obj/machinery/portable_atmospherics	on_construction	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:67	user	yes	full	proc
 proc	/obj/machinery/portable_atmospherics	on_deconstruction	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:71	disassembled	yes	full	proc
@@ -91776,7 +91776,7 @@ proc	/obj/machinery/portable_atmospherics/gas_receiver	unregister_sender	code/mo
 proc	/obj/machinery/portable_atmospherics/gas_receiver	lose_senders	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:151		yes	full	proc root
 proc	/obj/machinery/portable_atmospherics/gas_receiver	wirecutter_act	code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:157	user,I	yes	full	proc
 type	/obj/machinery/portable_atmospherics/canister	/obj/machinery/portable_atmospherics	code/modules/atmospherics/machinery/portable/canister.dm:7	live	obj_machinery_portable_atmospherics_canister	1	1
-proc	/obj/machinery/portable_atmospherics/canister	get_save_vars	code/modules/atmospherics/machinery/portable/canister.dm:53		stub	deferred	proc
+proc	/obj/machinery/portable_atmospherics/canister	get_save_vars	code/modules/atmospherics/machinery/portable/canister.dm:53		yes	full	proc
 proc	/obj/machinery/portable_atmospherics/canister	Initialize	code/modules/atmospherics/machinery/portable/canister.dm:59	mapload	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/canister	interact	code/modules/atmospherics/machinery/portable/canister.dm:81	user	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/canister	add_context	code/modules/atmospherics/machinery/portable/canister.dm:88	source,context,held_item,user	yes	full	proc
@@ -93329,7 +93329,7 @@ proc	/obj/machinery/fax/admin	Initialize	code/modules/paperwork/fax.dm:123	maplo
 type	/obj/machinery/fax/admin/syndicate	/obj/machinery/fax/admin	code/modules/paperwork/fax.dm:112	live	obj_machinery_fax_admin_syndicate	1	0
 proc	/obj/machinery/fax/admin/syndicate	Initialize	code/modules/paperwork/fax.dm:114	mapload	yes	full	proc
 type	/obj/machinery/photocopier	/obj/machinery	code/modules/paperwork/photocopier.dm:61	live	obj_machinery_photocopier	1	1
-proc	/obj/machinery/photocopier	get_save_vars	code/modules/paperwork/photocopier.dm:122		stub	deferred	proc
+proc	/obj/machinery/photocopier	get_save_vars	code/modules/paperwork/photocopier.dm:122		yes	full	proc
 proc	/obj/machinery/photocopier	Initialize	code/modules/paperwork/photocopier.dm:127	mapload	yes	full	proc
 proc	/obj/machinery/photocopier	setup_components	code/modules/paperwork/photocopier.dm:137		yes	full	proc root
 proc	/obj/machinery/photocopier	RefreshParts	code/modules/paperwork/photocopier.dm:140		yes	full	proc
@@ -103832,7 +103832,7 @@ type	/obj/structure/mystery_box/fishing	/obj/structure/mystery_box	code/game/obj
 proc	/obj/structure/mystery_box/fishing	generate_valid_types	code/game/objects/structures/mystery_box.dm:296		yes	full	proc
 proc	/obj/structure/mystery_box/fishing	activate	code/game/objects/structures/mystery_box.dm:299	user	yes	full	proc
 type	/obj/structure/noticeboard	/obj/structure	code/game/objects/structures/noticeboard.dm:4	live	obj_structure_noticeboard	1	1
-proc	/obj/structure/noticeboard	on_object_saved	code/game/objects/structures/noticeboard.dm:16		stub	deferred	proc
+proc	/obj/structure/noticeboard	on_object_saved	code/game/objects/structures/noticeboard.dm:16		yes	full	proc
 proc	/obj/structure/noticeboard	Initialize	code/game/objects/structures/noticeboard.dm:25	mapload	yes	full	proc
 proc	/obj/structure/noticeboard	item_interaction	code/game/objects/structures/noticeboard.dm:42	user,tool,modifiers	yes	full	proc
 proc	/obj/structure/noticeboard	ui_state	code/game/objects/structures/noticeboard.dm:63	user	yes	full	proc
@@ -107722,7 +107722,7 @@ proc	/obj/vehicle/ridden/golfcart/loaded	Initialize	code/modules/vehicles/cars/g
 type	/obj/vehicle/ridden/golfcart/hotrod	/obj/vehicle/ridden/golfcart	code/modules/vehicles/cars/golfcart/golfcart.dm:495	live	obj_vehicle_ridden_golfcart_hotrod	1	0
 proc	/obj/vehicle/ridden/golfcart/hotrod	Initialize	code/modules/vehicles/cars/golfcart/golfcart.dm:495	mapload	yes	full	proc
 type	/obj/docking_port	/obj	code/modules/shuttle/shuttle.dm:3	base	obj_docking_port	1	1
-proc	/obj/docking_port	get_save_vars	code/modules/admin/verbs/map_export.dm:124		no	-	proc
+proc	/obj/docking_port	get_save_vars	code/modules/admin/verbs/map_export.dm:124		yes	full	proc
 proc	/obj/docking_port	register	code/modules/shuttle/shuttle.dm:38		yes	full	proc root
 proc	/obj/docking_port	unregister	code/modules/shuttle/shuttle.dm:46		yes	full	proc root
 proc	/obj/docking_port	Check_id	code/modules/shuttle/shuttle.dm:52		yes	full	proc root
@@ -108620,7 +108620,7 @@ proc	/turf/open	has_valid_support	code/game/turfs/open/_open.dm:670		yes	full	pr
 proc	/turf/open	build_with_transport_tiles	code/game/turfs/open/_open.dm:678	used_tiles,user	yes	full	proc root
 proc	/turf/open	apply_main_material_effects	code/game/turfs/open/_open.dm:690	main_material,amount,multiplier	yes	full	proc
 proc	/turf/open	build_with_titanium	code/game/turfs/open/_open.dm:700	used_stack,user	yes	full	proc root
-proc	/turf/open	get_save_vars	code/modules/admin/verbs/map_export.dm:106		no	-	proc
+proc	/turf/open	get_save_vars	code/modules/admin/verbs/map_export.dm:106		yes	full	proc
 proc	/turf/open	quake_gateway	code/modules/antagonists/cult/cult_items.dm:717	user	no	-	proc root
 proc	/turf/open	hotspot_expose	code/modules/atmospherics/environmental/LINDA_fire.dm:23	exposed_temperature,exposed_volume,soh	yes	full	proc
 proc	/turf/open	can_atmos_pass	code/modules/atmospherics/environmental/LINDA_system.dm:22	target_turf,vertical	yes	full	proc

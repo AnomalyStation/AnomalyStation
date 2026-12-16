@@ -121,31 +121,22 @@ Dm.Deferred	663	code/datums/elements/atmos_requirements.dm:96	C	logs, statistics
 Dm.Deferred	671	code/inert guard: " + path + " Trigger	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the action type's own tg procs are not translated (D132, DV27)	src/Core/Tg/datums/actions/action.cs:580	
 Dm.Deferred	684	code/datums/station_traits/negative_traits.dm:477	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		nebula New: SSparallax.swap_out_random_parallax_layer, the nebula's parallax layer (no parallax in the 3D view)	src/Core/Tg/datums/station_traits/negative_traits.cs:480	
 live-partial	1	/datum/parsed_map check_for_errors	B	2: admin: the map loader's verification report		the map verification report of the admin map loader (code/modules/mapping/verify.dm)	src/Core/Tg/Generated/LivePartial	B23
-live-partial	3	/obj/machinery/door/airlock get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
 live-partial	6	/obj/machinery/door/airlock narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	7	/obj/machinery/door/airlock ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	8	/obj/machinery/door/window narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	9	/obj/machinery/door/window rust_heretic_act	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	10	/obj/machinery/door/window ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	11	/obj/machinery/door/poddoor get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
 live-partial	16	/turf/closed/wall narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	17	/turf/closed/wall rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	18	/turf/closed/wall/r_wall rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	21	/turf/open/floor narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	22	/turf/open/floor rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	24	/obj/machinery/atmospherics get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
 live-partial	26	/obj/structure/cable ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	27	/obj/structure/cable ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	31	/obj/machinery/atmospherics/components get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
 live-partial	33	/obj/machinery/door/firedoor ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	34	/obj/machinery/airalarm get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
-live-partial	36	/obj/machinery/portable_atmospherics get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
-live-partial	38	/obj/machinery/portable_atmospherics/canister get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
-live-partial	51	/obj/machinery/button get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
 live-partial	52	/obj/machinery/button ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
 live-partial	56	/obj/item/stock_parts/power_store/cell ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	57	/obj/item/stock_parts/power_store/cell ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	62	/obj/item/pipe get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
 live-partial	80	/obj/machinery/power/smes ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	81	/obj/machinery/power/smes ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	82	/obj/machinery/power/apc ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonist gear, the parity tier after M10)	src/Core/Tg/Generated/LivePartial	
@@ -181,16 +172,12 @@ live-partial	188	/datum/controller/subsystem/pathfinder build_map	B	2: admin: th
 live-partial	189	/datum/controller/subsystem/pathfinder can_pass_build_map	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
 live-partial	190	/datum/controller/subsystem/pathfinder get_valid_map	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
 live-partial	191	/datum/controller/subsystem/pathfinder get_valid_maps	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
-live-partial	204	/obj/item/photo get_save_vars	B	2: admin: map export		map saving (admin tooling)	src/Core/Tg/Generated/LivePartial	B18
 live-partial	215	/mob/living/basic/bot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	216	/mob/living/basic/bot/medbot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	243	/obj/item/book/manual/wiki display_content	C	the wiki in a browser: no web view, no wikiurl (rules 13)		the wiki page in a browser window; the client has no web view (no wikiurl is configured either)	src/Core/Tg/Generated/LivePartial	
-live-partial	252	/obj/machinery/ore_silo on_object_saved	B	2: admin: map export		the admin map export (the silo's stored sheets written as map text)	src/Core/Tg/Generated/LivePartial	B18
 live-partial	255	/datum/controller/subsystem/tts establish_connection_to_tts	C	DV262: the clients synthesize speech		the TTS server's voices: the clients synthesize (DV262), Initialize sets the port's voices	src/Core/Tg/Generated/LivePartial	
 live-partial	256	/datum/controller/subsystem/tts Shutdown	C	DV262		the HTTP requests in flight: none (DV262)	src/Core/Tg/Generated/LivePartial	
 live-partial	257	/datum/controller/subsystem/tts fire	C	DV262		polls the HTTP requests and plays the audio: none (DV262), the subsystem has SS_NO_FIRE; its radio half is play_queued_radio	src/Core/Tg/Generated/LivePartial	
-live-partial	276	/obj/structure/noticeboard on_object_saved	B	2: admin: map export		the admin map export (the pinned papers written as map text)	src/Core/Tg/Generated/LivePartial	B18
-live-partial	277	/obj/machinery/photocopier get_save_vars	B	2: admin: map export		the admin map export (the paper stack saved with the map)	src/Core/Tg/Generated/LivePartial	B18
 live-partial	321	/datum/team/cult set_blood_target	B	4: antag: cult		the blood cult's target (the cult, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	322	/obj/vehicle/sealed/mecha ninjadrain_act	B	4: antag: ninja		the ninja's drain (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	323	/obj/vehicle/sealed/mecha ninjadrain_charge	B	4: antag: ninja		the ninja's drain (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	

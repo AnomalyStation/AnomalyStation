@@ -36298,9 +36298,9 @@ public partial class datum_buildmode_mode_fill
     }
 }
 
-// tg: code/modules/buildmode/submodes/map_export.dm:2
-[DmPath("/datum/buildmode_mode/map_export"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_map_export : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/map_export.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/map_export")]
+public partial class datum_buildmode_mode_map_export
 {
     public float shuttle_flag = 0; // tg: code/modules/buildmode/submodes/map_export.dm:5
     public float save_flag = 16777215; // tg: code/modules/buildmode/submodes/map_export.dm:7

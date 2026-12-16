@@ -1547,7 +1547,7 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 |---|---|---|---|---|
 | `code/game/objects/items/crayons.dm:867`, `:925`, `:1022` | the sprayed face's overlay (`face_decal`), restyling a robotic limb (a radial menu) | a spray can on a face or a robotic limb | M10+; the limb with J5 and P1 | `game/objects/items/crayons.cs` |
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:243` | the torn outline of a broken bottle (an icon `Blend` and `SwapColor`, both in the shim since syndicate G4c): the broken bottle draws the whole bottle | a smashed bottle | M10+ (icon operations) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
-| live-partial rows of section "Gaps J3" | the photo's `get_save_vars` (map export) (the key's `manual_suicide`, the balloon's `vv_edit_var`, the picture's `Copy`, its log and (de)serialization (section 317) and the screentips are translated) | admin tooling | M10+ | (generated stubs) |
+| live-partial rows of section "Gaps J3" | (the photo's `get_save_vars` is translated, section 377b) (the key's `manual_suicide`, the balloon's `vv_edit_var`, the picture's `Copy`, its log and (de)serialization (section 317) and the screentips are translated) | admin tooling | M10+ | (generated stubs) |
 
 ## 108. Meta's pets (C2, D298)
 
@@ -1721,7 +1721,7 @@ NoticeBoard, Photocopier, Fax, NtosFaxBond. The deferred leaves and what stays i
 |---|---|---|---|---|
 | `paperwork.dm:65` | the chameleon stamp's `update_look` (`Dm.Deferred`): the chameleon actions are inert | a chameleon stamp on paperwork | antagonists | `paperwork/paperwork.cs` |
 | `fax.dm:366` | `send_special`'s request manager entry and the admins' fax message (`Dm.Deferred`; the forced fax in a supply pod came with gaps P4d) | a fax to CentCom or the Syndicate | admin tooling | `paperwork/fax.cs` |
-| live-partial rows of section "Gaps S3" | the notice board's and photocopier's map export (the screentips, the label's `vv_edit_var`, the cabinets' telekinesis and the stealing objectives are translated) | an admin's map export | M10+ | (generated stubs) |
+| live-partial rows of section "Gaps S3" | (the notice board's and photocopier's map export are translated, section 377b) (the screentips, the label's `vv_edit_var`, the cabinets' telekinesis and the stealing objectives are translated) | an admin's map export | M10+ | (generated stubs) |
 | `mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:318`, `hilbertshotel.dm:653`, `pamphlet.dm:58-77`, `vday.dm:132`, `special.dm:235-311` | the papers whose own procs are their systems' (the red pill junk mail, the away mission's pamphlet, the forgotten ship's code, the abductors' guide, Hilbert's note, the valentine, the secret recipes; the scrambled password came with gaps OD1, the honorbound writ with gaps CH1, the human AI's lawset note with gaps JB1, Station Collision's safe hints with the away missions, section 320): 8 types stay inert (an inert Initialize stub would skip the paper's own) | their maps, events and systems | with those systems (P4, antagonists, ruins, away missions) | (inert) |
 | `paper.dm:516`, `stamps.dm:22` | the stamps' and logos' tgui assets: the client draws the stamps from tg's icons (DV44, DV300 proposed) | the PaperSheet window | DV300 | `paperwork/paper.cs` |
 
@@ -4545,7 +4545,6 @@ AD10 made build mode live: the verb, the View Variables entry, the pod launcher'
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/buildmode/submodes/map_export.dm` | the map export mode (it writes BYOND `.dmm`; the port's maps are `.as3dmap`) | the mode switch | none | `modules/buildmode/bm_mode.cs` |
 | `code/modules/buildmode/submodes/mapgen.dm:16` | the map generators other than the cave generator (not translated), and the station map reload check | the map generation mode | the procedural mapping pass | `modules/buildmode/submodes/mapgen.cs` |
 | `code/modules/buildmode/submodes/area_edit.dm` | the tint over the selected area: an image on an area does not reach the client | the area edit mode | none (images are drawn on turfs and movables) | `modules/buildmode/submodes/area_edit.cs` |
 
@@ -5076,6 +5075,18 @@ the lost crew, the labour stacker, department orders, the turbine and the vendor
 them is translated and live.
 Closed: nothing is left. The pipegun stays tg's learned recipe (`CRAFT_MUST_BE_LEARNED`): a receiver slapped onto a stock crafts
 it only for a player who learned it.
+## 377b. Map export (interface.md B18, D430; section 377 is round-departments B31's)
+
+B18 translated `admin/verbs/map_export.dm` whole (`write_map`, `generate_tgm_metadata`, `tgm_encode`, the `get_save_vars` of the atoms, movables,
+open turfs, objects, stacks, docking ports, atmospherics and pipe items, `on_object_saved` of the silo) and build mode's `map_export.dm`, with the
+`get_save_vars` / `on_object_saved` of the airlock, door, poddoor, components, air alarm, portable atmospherics, canister, button, photo,
+photocopier and notice board; the thirteen live-partial rows are closed. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/verbs/map_export.dm:26` | `send_exported_map`'s `ftp`: the file stays on the server (`data/NAME.as3dmap`, DV1386); giving it to the admin's computer needs a server-to-client file message (a protocol change) | the Map Export verb, build mode's map export mode | the protocol's next number | `modules/admin/verbs/map_export.cs` |
+| `code/modules/admin/verbs/map_export.dm:200` | the TGM key table (`calculate_tgm_header_index`, `GLOB.save_file_chars`): the `.as3dmap` has no keys (DV1385) | none | none | `modules/admin/verbs/map_export.cs` |
+
 ## 378. The departments' machines (round-departments.md B32)
 The package translated `game/machinery/dish_drive.dm` whole with its board's `examine`, `attack_self` and `click_alt`
 (`machine_circuitboards.dm:1297-1310`), `game/machinery/sheetifier.dm`, `atmospherics/machinery/portable/bluespace_scrubber.dm`
