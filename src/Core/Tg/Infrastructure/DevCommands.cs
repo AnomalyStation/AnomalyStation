@@ -990,6 +990,8 @@ public static class DevCommands
     {
         ArgumentNullException.ThrowIfNull(target);
         Type type = DmTypes.FromPath(typePath);
+        if (type != null && typeof(datum_heretic_knowledge).IsAssignableFrom(type))
+            return Research(target, type, typePath);
         if (type == null || !typeof(datum_uplink_item).IsAssignableFrom(type))
             return Inv($"buy: {typePath} is no /datum/uplink_item type of tg's");
         datum_uplink_handler handler = (target.mind?.has_antag_datum(typeof(datum_antagonist_traitor)) as datum_antagonist_traitor)?.uplink_handler;
@@ -1000,6 +1002,21 @@ public static class DevCommands
         float before = handler.telecrystals;
         Waiting.Detach(handler.purchase_item(target, item, target));
         return Inv($"{Label(target)}: {typePath} {(handler.telecrystals < before ? "bought" : "refused by tg")}, {handler.telecrystals} TC left");
+    }
+
+    /// <summary>
+    /// <c>buy WHO TYPE</c> with a <c>/datum/heretic_knowledge</c> type: WHO's heretic learns it through tg's <c>gain_knowledge</c>, as the
+    /// knowledge window's research does, free of its points and its tier (the way an admin hands out knowledge).
+    /// </summary>
+    private static string Research(mob_living target, Type type, string typePath)
+    {
+        datum_antagonist_heretic heretic = GET_HERETIC(target);
+        if (heretic == null)
+            return Inv($"buy: {Label(target)} is no heretic");
+        if (heretic.get_knowledge(type) != null)
+            return Inv($"buy: {Label(target)} already knows {typePath}");
+        Waiting.Detach(heretic.gain_knowledge(type));
+        return Inv($"{Label(target)}: {typePath} {(heretic.get_knowledge(type) != null ? "learned" : "refused by tg")}");
     }
 
     /// <summary>

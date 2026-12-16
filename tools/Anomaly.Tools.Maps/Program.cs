@@ -244,6 +244,9 @@ public static class Program
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(Shelters);
         // The Arena emergency shuttle's arena level (code/datums/shuttles/emergency.dm's /datum/map_template/arena), at maps/templates/the_arena.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.Add("templates/the_arena.dmm");
+        // The heretic's Mansus backdoor (the Keys to the Backdoor knowledge's /datum/map_template/masus_backdoor), at
+        // maps/templates/mansus_backdoor.as3dmap
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.Add("templates/mansus_backdoor.dmm");
         // Lavaland's ruins (tg's /datum/map_template/ruin/lavaland prefix and suffix values, and the syndicate base's modules), at
         // maps/RandomRuins/<folder>/<name>.as3dmap, which SSmapping's seedRuins places over the caves
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(LavaRuins);

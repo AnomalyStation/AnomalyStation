@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 in progress, part 1 done: the rune carver, the armour, the Mask of Madness, the forced combat) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 in progress, part 1 done: the rune carver, the armour, the Mask of Madness, the forced combat; part 2 done: the Shattered Ritual and the ghoul, the Mansus backdoor) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -460,6 +460,15 @@ count, the worn mask drains the sanity and stamina of the heathens in view and c
 its amok (`status_effects/debuffs.dm:1-49`, with the surgical processor's EMP caller) and the poet's dream's Mansus dreams. No
 deviations. Tests: HereticRuneCarverTests 7. Not-translated section 399. Next: b3-2 (the risen corpse and the ghoul, the Mansus
 backdoor), b3-3 (tier four: Space Phase, the crimson cleaver, the lionhunter rifle).
+
+**A17 b3-2** (the heretic's Shattered Ritual and the Mansus backdoor). The rest of `side_knowledge/tier_three.dm`: the Shattered
+Ritual (a dead human with a mind and a soul, a suit and latex gloves raise a husk of 125 health that serves the heretic as a heretic
+monster, with bone-shard hands through the mutant hands component; one at a time, freed when the risen dies) with
+`status_effects/ghoul.dm` whole, and the Keys to the Backdoor (a locker and a codex: the Mansus template, converted to
+`maps/templates/mansus_backdoor.as3dmap`, loads in an indestructible plating reservation and its locker is linked to the station's
+through the closet teleport controller; only heretics, their monsters and the willing pass; the Mansus slows everyone, curses
+heathens blind and greets each arrival). The dev command `buy` teaches a heretic a knowledge for the shots. No deviations. Tests:
+HereticRisenAndBackdoorTests 4, Meta HereticGameplayTests 2 more. Next: b3-3 (tier four).
 
 **A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
 cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,

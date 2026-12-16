@@ -5205,11 +5205,17 @@ the eldritch robes and hood (`items/heretic_armor.dm:1-99`) with the Armorer's R
 the Mask of Madness (`side_knowledge/tier_three.dm:184-212`, `items/madness_mask.dm` whole), the forced combat with its amok
 (`status_effects/debuffs.dm:1-49`), and the callers they unblocked: the surgical processor's EMP (`augments_internal.dm:439`) and
 the poet's dream (`alcohol_reagents.dm:3457`). The four summon knowledges of tier three were data only and live already (their
-mobs come with their paths). Left:
+mobs come with their paths).
+Part b3's second piece translated the rest of `side_knowledge/tier_three.dm`: the Shattered Ritual (the risen corpse, its checks for
+a valid, minded and souled body, its two bone-shard hands through the mutant hands component, one at a time) with
+`status_effects/ghoul.dm` whole (the revived husk of a set health, its servitude to the master's mind as a heretic monster, undone
+by death; the flesh path's ghouls will use it too), and the Keys to the Backdoor (the closet link to the Mansus with its consent
+check, the Mansus area's slowdown, blindness curse and greeting), with `_maps/templates/mansus_backdoor.dmm` converted (it loads in
+an indestructible plating reservation, as tg's). Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `knowledge/` path lore, `side_knowledge/tier_three.dm` (the risen corpse with `status_effects/ghoul.dm`, the Mansus backdoor) and `tier_four.dm`, `magic/` but the grasp, the shadow cloak and Wave of Desperation, `status_effects/` but the dreams, the crucible's brews, the last resort, the forced combat, the corrosion curse and the paintings' effects (the paths' marks, the passives), `structures/` but the crucible and the carving knife, `items/heretic_armor.dm:100-1252` (each path's robes) | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
+| `knowledge/` path lore, `side_knowledge/tier_four.dm`, `magic/` but the grasp, the shadow cloak and Wave of Desperation, `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse and the paintings' effects (the paths' marks, the passives), `structures/` but the crucible and the carving knife, `items/heretic_armor.dm:100-1252` (each path's robes) | the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 b-f | (not translated) |
 | `status_effects/debuffs.dm:406` | the rusting painting's tile rust (`rust_heretic_act`, the root's no-op until the rust element) | Master of the Rusted Mountain's curse | antagonists.md A17 d (the rust path) | `status_effects/debuffs.cs` |
 | `items/heretic_necks.dm:37-131`, `:171-330` | the crimson medallion (flesh) and the moon amulet (moon) | a heretic of that path | antagonists.md A17 c-f | (not translated) |
 | `knowledge/side_knowledge/tier_one.dm:5` | the void cloak's item (`/obj/item/clothing/suit/hooded/cultrobes/void`, the knowledge is live) | a heretic | antagonists.md A17 c | (not translated) |

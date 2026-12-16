@@ -459,6 +459,12 @@ public static partial class GlobalProcs
         return Dm.truthy(is_species(A, typeof(datum_species_plasmaman)));
     }
 
+    // tg: code/__DEFINES/is_helpers.dm:145  (a skeleton cannot be husked, so it cannot become a heretic's ghoul)
+    public static bool isskeleton(object A)
+    {
+        return Dm.truthy(is_species(A, typeof(datum_species_skeleton)));
+    }
+
     // tg: code/__DEFINES/is_helpers.dm:148  (the trailwarden clothes take an ethereal wearer's colour)
     public static bool isethereal(object A)
     {

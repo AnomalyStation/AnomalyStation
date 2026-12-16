@@ -120,6 +120,11 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/antagonists.dm:283  #define GET_CULTIST(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/cult))
     public static datum_antagonist_cult GET_CULTIST(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_cult)) as datum_antagonist_cult;
 
+    /// Checks if the passed mob can become a heretic ghoul: a human (type, not species), not a skeleton (they cannot be husked),
+    /// not a monkey.
+    // tg: code/__DEFINES/antagonists.dm:158  #define IS_VALID_GHOUL_MOB(mob) (ishuman(mob) && !isskeleton(mob) && !HAS_TRAIT(mob, TRAIT_LESSER_HUMANOID))
+    public static bool IS_VALID_GHOUL_MOB(object mob) => ishuman(mob) && !isskeleton(mob) && !HAS_TRAIT(mob, TRAIT_LESSER_HUMANOID);
+
     // tg: code/__DEFINES/antagonists.dm:293  #define IS_HERETIC(mob) (mob.mind?.has_antag_datum(/datum/antagonist/heretic) || HAS_TRAIT(mob, TRAIT_ACT_AS_HERETIC))
     public static bool IS_HERETIC(object mob) => Dm.truthy((mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_heretic))) || HAS_TRAIT(mob, TRAIT_ACT_AS_HERETIC);
 

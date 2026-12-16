@@ -19,7 +19,9 @@ namespace Anomaly.Server.Tests.Integration;
 /// crewman knocks him down and spends a charge. A sacrifice target beaten into critical condition and offered on a rune is dragged
 /// into the shadow realm, the lazy template the heretic's arrival loaded, where his own client sees him wake. A heretic's click on a
 /// mawed crucible opens tg's radial of its brews; the brew he picks lands at its foot, and his use key drinks it. His click on the floor
-/// with the carving knife opens the radial of its carvings, and the grasping carving he cuts fells the crewman who steps on it.
+/// with the carving knife opens the radial of its carvings, and the grasping carving he cuts fells the crewman who steps on it. A dead
+/// crewman offered with a suit and latex gloves rises as a shattered risen in his own body; a locker offered with a codex links to
+/// the Mansus the ritual loads, which takes the heretic and refuses a stunned crewman.
 /// </summary>
 public class HereticGameplayTests
 {
@@ -316,6 +318,130 @@ public class HereticGameplayTests
         Submit(w, her, victim);
         Assert.True(In(w, () => HAS_TRAIT(crewman, TRAIT_PARALYSIS_L_LEG) && HAS_TRAIT(crewman, TRAIT_PARALYSIS_R_LEG)));
         Assert.NotNull(In(w, () => crewman.get_filter("Curse of Paralysis")));
+
+        Assert.Empty(runtimes);
+    }
+
+    [MetaServerFact]
+    public void On_MetaStation_a_dead_crewman_on_the_rune_rises_as_a_shattered_risen_in_his_own_body()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19602, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        RealHeadlessWorld.Player crew = w.Join("Crew");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        var crewman = (mob_living_carbon_human)w.MobOf(crew);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        datum_antagonist_heretic role = In(w, () => GET_HERETIC(heretic));
+        Do(w, () => Waiting.NoSleep(role.gain_knowledge(typeof(datum_heretic_knowledge_limited_amount_risen_corpse))));
+        var knowledge = In(w, () => role.get_knowledge(typeof(datum_heretic_knowledge_limited_amount_risen_corpse)) as datum_heretic_knowledge_limited_amount_risen_corpse);
+
+        // the crewman lies dead beside the heretic, a suit and latex gloves by him, on a rune
+        var rune = In(w, () =>
+        {
+            turf stand = get_turf(heretic);
+            turf spot = Dm.each<turf>(range(1, stand)).OrderBy(t => t.dm_id).First(t => t != stand && t is turf_open_floor && !Dm.truthy(t.density));
+            Waiting.NoSleep(crewman.forceMove(spot));
+            Waiting.NoSleep(crewman.death());
+            Dm.@new<obj_item_clothing_suit_hazardvest>(spot);
+            Dm.@new<obj_item_clothing_gloves_latex>(spot);
+            return Dm.@new<obj_effect_heretic_rune_big>(spot);
+        });
+        w.Run(4);
+        Assert.Equal(1f, In(w, () => Dm.num(Waiting.NoSleep(rune.do_ritual(heretic, knowledge)))));
+        w.Run(Second);
+
+        // he is up in his own body with the Flesh Servant alert, a husk serving the heretic with bone-shards for hands
+        Assert.NotEqual(DEAD, In(w, () => Dm.num(crewman.stat)));
+        Assert.Same(crewman, w.MobOf(crew));
+        Assert.Equal(125f, In(w, () => Dm.num(crewman.maxHealth)));
+        Assert.True(In(w, () => HAS_TRAIT(crewman, TRAIT_HUSK) && IS_HERETIC_OR_MONSTER(crewman)));
+        Assert.NotNull(In(w, () => crewman.alerts["ghoul"]));
+        Assert.Equal(2, In(w, () => Dm.each<obj_item>(crewman.held_items).Count(i => i is obj_item_mutant_hand_shattered_risen)));
+        long shards = In(w, () => Dm.each<obj_item>(crewman.held_items).First().dm_id);
+        Assert.Contains(crew.Session.Replica.Entities, e => e.Id == shards);
+
+        Assert.Empty(runtimes);
+    }
+
+    [MetaServerFact]
+    public void On_MetaStation_the_keys_to_the_backdoor_link_a_locker_to_the_Mansus_that_refuses_a_stunned_crewman()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19603, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        RealHeadlessWorld.Player crew = w.Join("Crew");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        var crewman = (mob_living_carbon_human)w.MobOf(crew);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        datum_antagonist_heretic role = In(w, () => GET_HERETIC(heretic));
+        Do(w, () => Waiting.NoSleep(role.gain_knowledge(typeof(datum_heretic_knowledge_mansus_gate))));
+        var gate = In(w, () => role.get_knowledge(typeof(datum_heretic_knowledge_mansus_gate)) as datum_heretic_knowledge_mansus_gate);
+
+        // a locker and a Codex Cicatrix on a rune beside him
+        obj_structure_closet locker = null;
+        var rune = In(w, () =>
+        {
+            turf stand = get_turf(heretic);
+            turf spot = Dm.each<turf>(range(1, stand)).OrderBy(t => t.dm_id).First(t => t != stand && RuneFloor(t));
+            locker = Dm.@new<obj_structure_closet>(spot);
+            Dm.@new<obj_item_codex_cicatrix>(spot);
+            return Dm.@new<obj_effect_heretic_rune_big>(spot);
+        });
+        w.Run(4);
+        Assert.Equal(1f, In(w, () => Dm.num(Waiting.NoSleep(rune.do_ritual(heretic, gate)))));
+        w.Run(2 * Second);
+        // the locker stays, made unbreakable; the codex is spent; the knowledge is used up
+        Assert.False(In(w, () => QDELETED(locker)));
+        Assert.True(In(w, () => Dm.truthy(Dm.bitand(locker.resistance_flags, INDESTRUCTIBLE))));
+        Assert.Equal(0f, In(w, () => Dm.num(gate.can_be_invoked(role))));
+        // the Mansus is loaded in a reservation, its own locker anchored in it
+        var mansus = In(w, () => GLOB.areas_by_type[typeof(area_centcom_heretic_backdoor)] as area_centcom_heretic_backdoor);
+        Assert.NotNull(mansus);
+        obj_structure_closet far = In(w, () => Dm.each<turf>(get_area_turfs(mansus)).SelectMany(t => Dm.each<obj_structure_closet>(t.contents)).FirstOrDefault());
+        Assert.NotNull(far);
+        Assert.True(In(w, () => Dm.truthy(far.anchored)));
+
+        // a stunned crewman shut in the locker stays on the station
+        Do(w, () =>
+        {
+            Waiting.NoSleep(crewman.Paralyze(30 * SECONDS));
+            Waiting.NoSleep(locker.open(heretic));
+            Waiting.NoSleep(crewman.forceMove(get_turf(locker)));
+            Waiting.NoSleep(locker.close(heretic));
+        });
+        w.Run(Second);
+        Assert.NotSame(mansus, In(w, () => get_area(crewman)));
+        Do(w, () => Waiting.NoSleep(locker.open(heretic, force: 1)));
+        Do(w, () => Waiting.NoSleep(crewman.forceMove(get_step(get_turf(heretic), Dm.SOUTH) is turf s && !Dm.truthy(s.density) ? s : get_turf(heretic))));
+        w.Run(4);
+
+        // the heretic shuts himself in and comes out under the Mansus's hollow sun, slowed
+        Do(w, () =>
+        {
+            Waiting.NoSleep(heretic.forceMove(get_turf(locker)));
+            Waiting.NoSleep(locker.close(heretic));
+        });
+        w.Run(Second);
+        Assert.Same(mansus, In(w, () => get_area(heretic)));
+        Do(w, () => Waiting.NoSleep(far.open(heretic, force: 1)));
+        w.Run(3 * Second);
+        Assert.Same(mansus, In(w, () => get_area(heretic)));
+        Assert.True(In(w, () => Dm.truthy(heretic.has_movespeed_modifier(typeof(datum_movespeed_modifier_heretic_backdoor_slowdown)))));
+        Assert.False(In(w, () => Dm.truthy(heretic.has_status_effect(typeof(datum_status_effect_necropolis_curse)))));
+        Assert.Contains(her.Session.Replica.Entities, e => e.Id == In(w, () => far.dm_id));
 
         Assert.Empty(runtimes);
     }

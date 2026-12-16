@@ -616,7 +616,7 @@ gives an uplink purchase its picture in the round-end report, which a page now d
 (the "unknown" mark over it for a partly understood language, scaled to 9 pixels, cached by language) and puts its picture tag in
 front of the runechat text, after the emphasis so the recipe's separators stay intact; the client's runechat draws the line's
 pictures before its first line, after the radio or emote icon, and the over-the-head translation keeps them in front. A dev command
-`buy [WHO] TYPE` presses the uplink's buy button for a traitor (for the round-end report's shot). Tests: core `ChatPicturesTests`
+`buy [WHO] TYPE` presses the uplink's buy button for a traitor (for the round-end report's shot); with a `/datum/heretic_knowledge` type it teaches a heretic that knowledge, free. Tests: core `ChatPicturesTests`
 (seed 19125); client `RunechatModelTests`, `ChatTranslationTests`; server `ChatIconsGameplayTests` (seed 19126: an OOC emoji reaches
 the hearer's chat as the set's picture, a Draconic line's runechat carries the 9-pixel lizard icon). Section 366 closed.
 
