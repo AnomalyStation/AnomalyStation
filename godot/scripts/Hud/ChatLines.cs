@@ -163,7 +163,8 @@ public partial class ChatLines : Control
         if (!string.IsNullOrEmpty(Balloon))
         {
             HudRect row = KeyChips.BalloonRow(Metrics);
-            Text(font, new Vector2(row.Left, centre.Y + UiTokens.BalloonBaseline * u), Balloon, FontPx(UiTokens.BalloonFont, u), new Color(1f, 1f, 1f, BalloonAlpha), row.Width, BalloonAlpha, center: true);
+            float bu = u * Metrics.TextGrowth;
+            Text(font, new Vector2(row.Left, centre.Y + UiTokens.BalloonBaseline * bu), Balloon, FontPx(UiTokens.BalloonFont, bu), new Color(1f, 1f, 1f, BalloonAlpha), row.Width, BalloonAlpha, center: true);
         }
         // The bars (ProgressBarLayout, the owner, 2026-10-18): an item's under its action button at the top left, the others in a column at
         // the top edge's middle with a label and the percent above each, out of the view's middle.

@@ -43,6 +43,13 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Personality cards keep their text inside the card frame instead of running over the border.
+- The loadout preview fills its panel and the item category tabs span the full width; antagonist icons stay round next to long names.
+- Object names no longer show a box glyph before them in tooltips (tg's \proper and \improper markers).
+- Long tooltips in the settings and other windows wrap into a few lines instead of running off the screen.
+- The look-at hint by the crosshair shows only the name (no type path), and the Cursor mode hint grows on large screens.
+- On 4K and other large screens, menus, tooltips, the Guidebook, Stat Panel and minimap windows, and the crosshair prompt are larger.
+- On 4K, dropdowns in Settings are no longer doubled in size, and Settings keeps the size you gave it when the resolution changes.
 - Two-tile doors (wide glass airlocks, tram doors) draw both halves and slide open as a whole.
 - The State Laws window of the AI, cyborgs and pAIs shows its list of laws to pick again; it was drawn empty.
 - The tutorials' "Remind me later" button is dark with one line of text; the hint picture starts under the crosshair and fades out.

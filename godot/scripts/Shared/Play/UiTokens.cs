@@ -96,8 +96,8 @@ public static class UiTokens
     /// <inheritdoc cref="BarUnit"/>
     public static float AlertsUnit(HudMetrics metrics) => Unit(metrics) * metrics.AlertsScale;
 
-    /// <inheritdoc cref="BarUnit"/>
-    public static float TipUnit(HudMetrics metrics) => Unit(metrics) * metrics.TipScale;
+    /// <summary>The prompt by the crosshair (the name, the actions, their keys), with its advanced scale; grows above 1080 lines (<see cref="HudMetrics.TextGrowth"/>).</summary>
+    public static float TipUnit(HudMetrics metrics) => Unit(metrics) * metrics.TipScale * metrics.TextGrowth;
 
     /// <summary>The room the version tag and the ping and FPS chip take at the top, screen pixels (<see cref="CardTopRoom"/>, grown with a larger chip).</summary>
     public static float TopRoom(HudMetrics metrics) => CardTopRoom * Unit(metrics) * Math.Max(1f, metrics.StatsScale);

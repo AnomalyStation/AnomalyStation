@@ -68,7 +68,7 @@ public partial class StatPanelWindow : PanelContainer
         var column = new VBoxContainer();
         AddChild(column);
         // the saved place keeps the Commands window's name, which this window replaces
-        _chrome = new WindowChrome(this, "commands", options, saved) { MinSize = new Vector2(260, 180) };
+        _chrome = new WindowChrome(this, "commands", options, saved) { MinSize = new Vector2(260, 180), ScalesWithScreen = true };
         column.AddChild(_chrome.TitleBar("Stat Panel", Toggle));
         _tabs = new TabBar { ClipTabs = true, FocusMode = FocusModeEnum.None };
         _tabs.TabChanged += OnTab;
@@ -105,6 +105,7 @@ public partial class StatPanelWindow : PanelContainer
         }
         else if (_toggle.Visible) // beside the action buttons, not over them
         {
+            _toggle.AddThemeFontSizeOverride("font_size", Mathf.RoundToInt(16 * PopupScale.For(GetViewportRect().Size.Y)));
             _toggle.Size = _toggle.GetCombinedMinimumSize();
             _toggle.Position = new Vector2(Mathf.Max(16f, (_rowRight?.Invoke() ?? 0f) + 8f), 8);
         }

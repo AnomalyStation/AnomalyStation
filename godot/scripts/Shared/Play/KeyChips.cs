@@ -399,14 +399,12 @@ public static class KeyChips
     /// </summary>
     public static string ServerName(ContextHintsMessage answer) => string.IsNullOrEmpty(answer?.Name) ? null : answer.Name;
 
-    /// <summary>The turf name shown with the crosshair, qualified by the type on the replicated map.</summary>
+    /// <summary>The turf name shown with the crosshair: the server's name, else a plain one by the type on the replicated map.</summary>
     public static string TurfName(string path, string name)
     {
         path ??= string.Empty;
-        name ??= path.StartsWith("/turf/closed", StringComparison.Ordinal) ? "wall"
-            : path.StartsWith("/turf/open/space", StringComparison.Ordinal) ? "space" : "floor";
-        int slash = path.StartsWith("/turf/", StringComparison.Ordinal) ? path.IndexOf('/', 6) : -1;
-        return slash < 0 ? name : $"{name} ({path.Substring(slash + 1).Replace('_', ' ')})";
+        return name ?? (path.StartsWith("/turf/closed", StringComparison.Ordinal) ? "wall"
+            : path.StartsWith("/turf/open/space", StringComparison.Ordinal) ? "space" : "floor");
     }
 
     /// <summary>The prompt block's height in reference pixels: the name line and <paramref name="lines"/> prompt lines.</summary>
@@ -493,7 +491,7 @@ public static class KeyChips
     /// <summary>The row the balloon alert under the crosshair takes, in screen pixels (ChatLines draws it from the same tokens).</summary>
     public static HudRect BalloonRow(HudMetrics metrics)
     {
-        float u = UiTokens.Unit(metrics);
+        float u = UiTokens.Unit(metrics) * metrics.TextGrowth; // words, grown above 1080 lines as the prompt's
         float width = Math.Min(UiTokens.BalloonWidth * u, metrics.Width - 32f);
         float baseline = metrics.Height / 2f + UiTokens.BalloonBaseline * u;
         // the fallback font's ascent is about 1.07 of its size and its descent about 0.29: the row takes a little more of each

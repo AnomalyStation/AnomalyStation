@@ -29,6 +29,7 @@ driver/enable_input=true
 [autoload]
 
 App="*res://scripts/App.cs"
+PopupScale="*res://scripts/Hud/PopupScale.cs"
 
 [debug]
 

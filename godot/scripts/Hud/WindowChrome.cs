@@ -25,6 +25,14 @@ public sealed class WindowChrome
     /// <summary>The smallest the grip makes the window.</summary>
     public Vector2 MinSize { get; set; } = new(200, 120);
 
+    /// <summary>
+    /// The window's content grows with the screen as tg's windows do (the window scale, never below 1: 1.7 at 2160 by default); the window
+    /// keeps its share of the screen, its own size being that share over the scale.
+    /// </summary>
+    public bool ScalesWithScreen { get; set; }
+
+    private float Factor => ScalesWithScreen ? Math.Max(1f, _options.WindowScaleFor(_window.GetViewportRect().Size.Y)) : 1f;
+
     /// <param name="window">The window: placed from the top left of the screen by this frame.</param>
     /// <param name="name">Its key in the options file.</param>
     /// <param name="saved">Called when a drag or a resize ended, to write the options file.</param>
@@ -74,13 +82,15 @@ public sealed class WindowChrome
         var grip = new ResizeGrip();
         grip.Dragged += delta =>
         {
-            Vector2 screen = _window.GetViewportRect().Size;
+            float scale = _window.Scale.X; // (the screen's for ScalesWithScreen, Settings' own for Settings)
+            Vector2 screen = _window.GetViewportRect().Size / scale;
+            delta /= scale;
             _window.Size = new Vector2(Mathf.Clamp(_window.Size.X + delta.X, MinSize.X, Math.Max(MinSize.X, screen.X)),
                 Mathf.Clamp(_window.Size.Y + delta.Y, MinSize.Y, Math.Max(MinSize.Y, screen.Y)));
         };
         grip.Released += () =>
         {
-            _size = Saved(_window.Size);
+            _size = Saved(_window.Size * _window.Scale.X); // kept as the size seen on the screen, whatever the window's scale
             _options.WindowSizes[_name] = ((int)MathF.Round(_size.X), (int)MathF.Round(_size.Y));
             _saved();
         };
@@ -110,7 +120,9 @@ public sealed class WindowChrome
         }
         if (!_window.IsInsideTree())
             return;
-        _window.Size = OnScreen(_size);
+        if (ScalesWithScreen)
+            _window.Scale = Vector2.One * Factor;
+        _window.Size = OnScreen(_size) / _window.Scale.X;
         _window.Position = OnScreen(_at);
         Keep();
     }
@@ -132,7 +144,7 @@ public sealed class WindowChrome
     private void Keep()
     {
         Vector2 screen = _window.GetViewportRect().Size;
-        (double x, double y) = TguiWindows.KeepOnScreen(_window.Position.X, _window.Position.Y, _window.Size.X, screen.X, screen.Y, 28, 1);
+        (double x, double y) = TguiWindows.KeepOnScreen(_window.Position.X, _window.Position.Y, _window.Size.X * _window.Scale.X, screen.X, screen.Y, 28, 1);
         _window.Position = new Vector2((float)x, (float)y);
     }
 

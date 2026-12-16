@@ -49,7 +49,7 @@ public partial class MinimapWindow : PanelContainer
         layer.AddChild(_dimmer);
         layer.MoveChild(_dimmer, 0); // under the HUD: tg's dimmer is below the HUD planes, so only the world darkens
         AddThemeStyleboxOverride("panel", Tgui.TguiRender.Flat(Tgui.TguiTheme.WindowBg, 1));
-        var chrome = new WindowChrome(this, "tg_minimap", options, saved) { MinSize = new Vector2(240, 200) };
+        var chrome = new WindowChrome(this, "tg_minimap", options, saved) { MinSize = new Vector2(240, 200), ScalesWithScreen = true };
         var column = new VBoxContainer();
         AddChild(column);
         column.AddChild(chrome.TitleBar("Minimap", () => Send(MinimapInputKind.Close, 0, 0, false)));

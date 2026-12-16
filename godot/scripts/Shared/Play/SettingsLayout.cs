@@ -25,9 +25,10 @@ public readonly record struct SettingsLayout(int PageWidth, bool ShowPage, bool 
         float height = Math.Min(DefaultMaxHeight, availableHeight * 0.94f);
         if (options.WindowSizes.TryGetValue("settings", out var size))
         {
+            // the saved size is the one seen on the screen (WindowChrome's grip): the window's own is that over its scale
             var saved = options.WindowOnScreen(size.Width, size.Height, screenWidth, screenHeight);
-            width = (float)saved.X;
-            height = (float)saved.Y;
+            width = (float)saved.X / scale;
+            height = (float)saved.Y / scale;
         }
         width = Math.Clamp(width, minWidth, Math.Max(minWidth, availableWidth));
         height = Math.Clamp(height, minHeight, Math.Max(minHeight, availableHeight));

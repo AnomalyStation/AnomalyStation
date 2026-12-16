@@ -488,7 +488,7 @@ public static class TguiRender
         }
         else if (!horizontal)
             item.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
-        if (node.Align == "center")
+        if (node.Align == "center" && horizontal) // align-self works on the cross axis: in a column it must not undo the item's grow
             item.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
         return item;
     }
@@ -672,7 +672,17 @@ public static class TguiRender
         BoxContainer box = node.Vertical ? new VBoxContainer() : new HBoxContainer();
         box.AddThemeConstantOverride("separation", 1);
         foreach (UiNode tab in node.Children)
-            box.AddChild(Build(tab, env, !node.Vertical));
+        {
+            Control c = Build(tab, env, !node.Vertical);
+            if (node.Fluid && !node.Vertical && c is Godot.Button b) // tgui's fluid tabs share the row's width, their labels centred
+            {
+                b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+                b.Alignment = HorizontalAlignment.Center;
+            }
+            box.AddChild(c);
+        }
+        if (node.Fluid)
+            box.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         return box;
     }
 
@@ -845,6 +855,15 @@ public static class TguiRender
         {
             button.Text = "";
             Control content = OverlayContent(node, env, FullRect: true);
+            if (node.Padding is var (top, right, bottom, left))
+            {
+                float outline = node.StrokeColor != null ? 2 : 0;
+                content.OffsetTop = (float)top + outline;
+                content.OffsetRight = -(float)right - outline;
+                content.OffsetBottom = -(float)bottom - outline;
+                content.OffsetLeft = (float)left + outline;
+                content.ClipContents = true; // tgui's Button hides what overflows its box
+            }
             button.AddChild(content);
             normal.ContentMarginLeft = normal.ContentMarginRight = normal.ContentMarginTop = normal.ContentMarginBottom = 0;
             // a Godot button's size takes no account of its children: an unsized one (FeatureColorInput's square and "Change") takes its
@@ -865,6 +884,8 @@ public static class TguiRender
         button.AddThemeFontSizeOverride("font_size", px);
         if (node.Bold) button.AddThemeColorOverride("font_outline_color", text);
         if (node.Fluid) button.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        else if (node.Circular) // a round button keeps its size: a column widened by a long label beside it must not stretch it into an oval
+            button.SizeFlagsHorizontal = button.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
         if (node.OnClick != null && !node.Disabled)
             button.Pressed += node.OnClick;
         WireClickWith(button, node);

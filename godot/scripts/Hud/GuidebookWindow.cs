@@ -84,6 +84,7 @@ public partial class GuidebookWindow : PanelContainer
         Name = "Guidebook";
         Visible = false;
         chrome.MinSize = new Vector2(640, 400);
+        chrome.ScalesWithScreen = true;
         var column = new VBoxContainer();
         column.AddThemeConstantOverride("separation", 0);
         AddChild(column);

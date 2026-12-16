@@ -1170,6 +1170,7 @@ public partial class GameScene : Node3D
         if (_cursorHint.Visible)
         {
             _cursorHint.Text = "Cursor mode: " + KeyLabel(PlayAction.CursorMode) + " returns to the view";
+            _cursorHint.AddThemeFontSizeOverride("font_size", Mathf.RoundToInt(16 * windowScale)); // as the windows: larger on a tall screen
             // under the build's version tag in the top-right corner, which a centred hint reaches on a narrow window
             float top = Math.Max(8f, (App.Instance?.VersionTagBottom ?? 0f) + 4f);
             _cursorHint.OffsetTop = top;
