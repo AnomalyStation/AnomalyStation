@@ -459,12 +459,6 @@ public static partial class GlobalProcs
         return Dm.truthy(is_species(A, typeof(datum_species_plasmaman)));
     }
 
-    // tg: code/__DEFINES/is_helpers.dm:145  (a skeleton cannot be husked, so it cannot become a heretic's ghoul)
-    public static bool isskeleton(object A)
-    {
-        return Dm.truthy(is_species(A, typeof(datum_species_skeleton)));
-    }
-
     // tg: code/__DEFINES/is_helpers.dm:148  (the trailwarden clothes take an ethereal wearer's colour)
     public static bool isethereal(object A)
     {
@@ -674,7 +668,7 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/is_helpers.dm:143  #define isjellyperson(A) (is_species(A, /datum/species/jelly)) (gaps P1: the dissection's value)
     public static bool isjellyperson(object A) => Dm.truthy(is_species(A, typeof(datum_species_jelly)));
 
-    // tg: code/__DEFINES/is_helpers.dm:145  #define isskeleton(A) (is_species(A, /datum/species/skeleton)) (the Hand of Midas spares skeletons)
+    // tg: code/__DEFINES/is_helpers.dm:145  #define isskeleton(A) (is_species(A, /datum/species/skeleton)) (the Hand of Midas spares skeletons; a skeleton cannot be husked into a heretic's ghoul)
     public static bool isskeleton(object A) => Dm.truthy(is_species(A, typeof(datum_species_skeleton)));
 
     // tg: code/__DEFINES/is_helpers.dm:146  #define ismoth(A) (is_species(A, /datum/species/moth)) (silicons SI2: the flyswatter)
