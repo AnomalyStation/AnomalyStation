@@ -198,7 +198,6 @@ live-partial	388	/datum/fish_source/surgery generate_wiki_contents	C	the wiki ge
 live-partial	399	/turf/closed/wall/concrete/reinforced rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 not-translated s1	line 27	code/controllers/subsystem/blackbox.dm:231	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 29	code/__HELPERS/guid.dm:6	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 36	code/game/world.dm:263	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 37	code/controllers/subsystem/air.dm:217	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 43	code/controllers/subsystem/air.dm:609	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 46	code/datums/cogbar.dm:24	SITE	the register row of a current Dm.Deferred site				
@@ -419,7 +418,6 @@ not-translated s165		asset_cache/assets/genetics.dm	C	DV44: the client draws the
 not-translated s167		account.dm:120-139	A	traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared	CRAB-17		crab17.dm:62-260, account.dm:120-139; modules/economy/account.cs	LO23
 not-translated s170		market_item.dm:61, market_telepad.dm:230	C	D104: the server renders no icons (market item pictures)				
 not-translated s170		events/market_crash.dm, admin_verbs new_blackmarket_item	B	2: admin verbs (new black market item); /datum/round_event/market_crash is live				B21
-not-translated s171		the windows' <Image>	SITE					
 not-translated s171		newscaster_data.dm:193-199, :229-235, newscaster_machine.dm:687-707, :717-735	C	one server: no linked servers (send2otherserver) and admin links never				
 not-translated s171		newspaper.dm:105, :154, :165	C	FOV cone (2D presentation)				
 not-translated s171		betting.dm:182-193, admin_newscaster.dm, world_topic.dm:296-312	B	2: admin newscaster; the SpaceBet app (betting.dm, not declared) is A-able, cross-server topics never				B21
@@ -642,7 +640,6 @@ not-translated s290		`code/modules/admin/verbs/admingame.dm:395`	C	a seam, BYOND
 not-translated s290		`code/modules/admin/verbs/playsound.dm` (`set_round_end_sound`)	B	2: admin: the admin campaign's leftovers		new since the plan: Set Round End Sound: the round end plays no sound yet	`modules/admin/verbs/playsound.cs`	B21
 not-translated s290		`code/modules/admin/IsBanned.dm:35`, `code/modules/client/client_procs.dm:700`	C	a seam, BYOND-only or never: none		new since the plan: the panic bunker's connection checks: the bunker's switches change but no connecting player is held	`src/Server/ServerHost.Admin.cs`	
 not-translated s290		`code/controllers/subsystem/lag_switch.dm:117`	SITE	the register row of a current Dm.Deferred site		new since the plan: the parallax measure toggles and announces, but nothing changes	`controllers/subsystem/lag_switch.cs`	
-not-translated s292		`code/modules/buildmode/submodes/map_export.dm`	C	a seam, BYOND-only or never: none		new since the plan: the map export mode (it writes BYOND `.dmm`; the port's maps are `.as3dmap`)	`modules/buildmode/bm_mode.cs`	
 not-translated s292		`code/modules/buildmode/submodes/mapgen.dm:16`	SITE	the register row of a current Dm.Deferred site		new since the plan: the map generators other than the cave generator (not translated), and the station map reload check	`modules/buildmode/submodes/mapgen.cs`	
 not-translated s292		`code/modules/buildmode/submodes/area_edit.dm`	C	a seam, BYOND-only or never: none (images are drawn on turfs and movables)		new since the plan: the tint over the selected area: an image on an area does not reach the client	`modules/buildmode/submodes/area_edit.cs`	
 not-translated s293		`code/modules/admin/verbs/debug.dm:574`	C	a seam, BYOND-only or never: none		new since the plan: Edit/Debug Planes (BYOND render planes)	`modules/admin/verbs/debug.cs`	
@@ -726,3 +723,6 @@ not-translated s399		`knowledge/` path lore, `side_knowledge/tier_three.dm`-`tie
 not-translated s399		`items/heretic_necks.dm:37-131`, `:171-330`	B	4: antag: heretic (A17c-f)		new since the plan: the crimson medallion (flesh) and the moon amulet (moon)	(not translated)	
 not-translated s399		`knowledge/side_knowledge/tier_one.dm:5`	B	4: antag: heretic (A17c)		new since the plan: the void cloak's item (`/obj/item/clothing/suit/hooded/cultrobes/void`, the knowledge is live)	(not translated)	
 not-translated s399		`status_effects/debuffs.dm:406`	B	4: antag: heretic		new since the plan: the rusting painting's tile rust (`rust_heretic_act`, the root's no-op until the rust element)	`status_effects/debuffs.cs`	
+not-translated s295		`code/modules/admin/verbs/path_debugger.dm:182-251`	B	2: admin: the path debugger's path maps		new since the plan: the Pathmap Test (`get_sssp`, path maps)	`modules/admin/verbs/path_debugger.cs`	
+not-translated s377		`code/modules/admin/verbs/map_export.dm:26`	B	the server-to-client file message (a protocol change), waits for the owner (D430 said the client's file prompt)		new since the plan: `send_exported_map`'s `ftp`: the file stays on the server (`data/NAME.as3dmap`, DV1386); giving it to the admin's comput	`modules/admin/verbs/map_export.cs`	
+not-translated s377		`code/modules/admin/verbs/map_export.dm:200`	C	a seam, BYOND-only or never: none		new since the plan: the TGM key table (`calculate_tgm_header_index`, `GLOB.save_file_chars`): the `.as3dmap` has no keys (DV1385)	`modules/admin/verbs/map_export.cs`	
