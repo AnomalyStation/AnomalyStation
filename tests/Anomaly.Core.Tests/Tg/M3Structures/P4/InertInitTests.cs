@@ -168,7 +168,7 @@ public class InertInitTests
         var room = TgToyRoom.Create();
         using (room.World.Enter())
         {
-            Type areaType = FirstInertGenerated(typeof(area_centcom_heretic_sacrifice)); // the maintenance (D296), bar, AI and supply pod loading areas are live
+            Type areaType = FirstInertGenerated(typeof(area_ruin_comms_agent)); // the maintenance (D296), bar, AI, supply pod loading and heretic sacrifice areas are live
             var inert = Dm.@new(areaType) as area;
 
             Assert.Empty(room.RuntimeText);
