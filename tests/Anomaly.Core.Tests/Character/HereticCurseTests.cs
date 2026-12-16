@@ -137,6 +137,27 @@ public class HereticCurseTests
     }
 
     [Fact]
+    public void ACodexCastWithAnEmptyOffhandSaysNoCatalystAndTheRuneTakesTheHitQuietly()
+    {
+        var (r, feed, bob, _) = Room(19590);
+        MakeHeretic(r, bob);
+        var rune = Place<obj_effect_heretic_rune_big>(r, 5, 6);
+        var codex = Place<obj_item_codex_cicatrix_morbus>(r, 4, 4);
+        r.In(() =>
+        {
+            Assert.True(Dm.truthy(Waiting.NoSleep(bob.put_in_active_hand(codex))));
+            Waiting.NoSleep(bob.forceMove(locate(5, 5, 1)));
+        });
+        // the right click goes down the whole item chain: the codex's own use gives up, then the rune is hit with it
+        r.In(() => Waiting.Detach(codex.melee_attack_chain(bob, rune, Dm.list(Dm.kv(RIGHT_CLICK, "1")))));
+        Answer(r, bob, "ListInputWindow", "Curse of Paralysis");
+        Assert.True(feed.Any("balloon: no catalyst!"));
+        Assert.False(feed.Any("balloon: not ported yet"));
+        Assert.False(r.In(() => QDELETED(rune)));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void TheMorbusRitualMaimsTheBodyAndItsCurseOfTransmutationLastsUntilTheCodexIsDestroyed()
     {
         var (r, _, bob, alice) = Room(19584);
