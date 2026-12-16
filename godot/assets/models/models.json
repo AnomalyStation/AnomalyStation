@@ -9325,6 +9325,8 @@
     },
     {
       "id": "notice_board_1_notices",
+      "output": { "at": [ 0.12, 1.22, 0.5 ], "dir": [ 0, 0, 1 ] },
+      "scale": 1.513,
       "family": "furniture/notice_board",
       "icons": ["icons/obj/wallmounts.dmi"],
       "states": ["noticeboard"],
@@ -9333,7 +9335,7 @@
       "source": {"width": 0.9, "height": 0.9},
       "fit": {"width": "uniform", "height": 1.2},
       "overlayFrames": true,
-      "offset": [0, 0, -1.0],
+      "offset": [ 0, -0.292, -1 ],
       "allOverlays": ["notices_1"],
       "parts": {
         "model": {"file": "furniture/notice_board/notice_board_1_notices.glb"}
@@ -9341,6 +9343,8 @@
     },
     {
       "id": "notice_board_2_notices",
+      "output": { "at": [ 0.12, 1.22, 0.5 ], "dir": [ 0, 0, 1 ] },
+      "scale": 1.513,
       "family": "furniture/notice_board",
       "icons": ["icons/obj/wallmounts.dmi"],
       "states": ["noticeboard"],
@@ -9349,7 +9353,7 @@
       "source": {"width": 0.9, "height": 0.9},
       "fit": {"width": "uniform", "height": 1.2},
       "overlayFrames": true,
-      "offset": [0, 0, -1.0],
+      "offset": [ 0, -0.292, -1 ],
       "allOverlays": ["notices_2"],
       "parts": {
         "model": {"file": "furniture/notice_board/notice_board_2_notices.glb"}
@@ -9357,6 +9361,8 @@
     },
     {
       "id": "notice_board_3_notices",
+      "output": { "at": [ 0.12, 1.22, 0.5 ], "dir": [ 0, 0, 1 ] },
+      "scale": 1.513,
       "family": "furniture/notice_board",
       "icons": ["icons/obj/wallmounts.dmi"],
       "states": ["noticeboard"],
@@ -9365,7 +9371,7 @@
       "source": {"width": 0.9, "height": 0.9},
       "fit": {"width": "uniform", "height": 1.2},
       "overlayFrames": true,
-      "offset": [0, 0, -1.0],
+      "offset": [ 0, -0.292, -1 ],
       "allOverlays": ["notices_3"],
       "parts": {
         "model": {"file": "furniture/notice_board/notice_board_3_notices.glb"}
@@ -9373,6 +9379,8 @@
     },
     {
       "id": "notice_board_4_notices",
+      "output": { "at": [ 0.12, 1.22, 0.5 ], "dir": [ 0, 0, 1 ] },
+      "scale": 1.513,
       "family": "furniture/notice_board",
       "icons": ["icons/obj/wallmounts.dmi"],
       "states": ["noticeboard"],
@@ -9381,7 +9389,7 @@
       "source": {"width": 0.9, "height": 0.9},
       "fit": {"width": "uniform", "height": 1.2},
       "overlayFrames": true,
-      "offset": [0, 0, -1.0],
+      "offset": [ 0, -0.292, -1 ],
       "allOverlays": ["notices_4"],
       "parts": {
         "model": {"file": "furniture/notice_board/notice_board_4_notices.glb"}
@@ -9389,6 +9397,8 @@
     },
     {
       "id": "notice_board_5_notices",
+      "output": { "at": [ 0.12, 1.22, 0.5 ], "dir": [ 0, 0, 1 ] },
+      "scale": 1.513,
       "family": "furniture/notice_board",
       "icons": ["icons/obj/wallmounts.dmi"],
       "states": ["noticeboard"],
@@ -9397,7 +9407,7 @@
       "source": {"width": 0.9, "height": 0.9},
       "fit": {"width": "uniform", "height": 1.2},
       "overlayFrames": true,
-      "offset": [0, 0, -1.0],
+      "offset": [ 0, -0.292, -1 ],
       "allOverlays": ["notices_5"],
       "parts": {
         "model": {"file": "furniture/notice_board/notice_board_5_notices.glb"}
@@ -9405,6 +9415,8 @@
     },
     {
       "id": "notice_board_6_notices",
+      "output": { "at": [ 0.12, 1.22, 0.5 ], "dir": [ 0, 0, 1 ] },
+      "scale": 1.513,
       "family": "furniture/notice_board",
       "icons": ["icons/obj/wallmounts.dmi"],
       "states": ["noticeboard"],
@@ -9413,7 +9425,7 @@
       "source": {"width": 0.9, "height": 0.9},
       "fit": {"width": "uniform", "height": 1.2},
       "overlayFrames": true,
-      "offset": [0, 0, -1.0],
+      "offset": [ 0, -0.292, -1 ],
       "allOverlays": ["notices_6"],
       "parts": {
         "model": {"file": "furniture/notice_board/notice_board_6_notices.glb"}
@@ -9421,6 +9433,8 @@
     },
     {
       "id": "notice_board_7_notices",
+      "output": { "at": [ 0.12, 1.22, 0.5 ], "dir": [ 0, 0, 1 ] },
+      "scale": 1.513,
       "family": "furniture/notice_board",
       "icons": ["icons/obj/wallmounts.dmi"],
       "states": ["noticeboard"],
@@ -9429,7 +9443,7 @@
       "source": {"width": 0.9, "height": 0.9},
       "fit": {"width": "uniform", "height": 1.2},
       "overlayFrames": true,
-      "offset": [0, 0, -1.0],
+      "offset": [ 0, -0.292, -1 ],
       "allOverlays": ["notices_7"],
       "parts": {
         "model": {"file": "furniture/notice_board/notice_board_7_notices.glb"}
@@ -9437,6 +9451,8 @@
     },
     {
       "id": "notice_board_8_notices",
+      "output": { "at": [ 0.12, 1.22, 0.5 ], "dir": [ 0, 0, 1 ] },
+      "scale": 1.513,
       "family": "furniture/notice_board",
       "icons": ["icons/obj/wallmounts.dmi"],
       "states": ["noticeboard"],
@@ -9445,7 +9461,7 @@
       "source": {"width": 0.9, "height": 0.9},
       "fit": {"width": "uniform", "height": 1.2},
       "overlayFrames": true,
-      "offset": [0, 0, -1.0],
+      "offset": [ 0, -0.292, -1 ],
       "allOverlays": ["notices_8"],
       "parts": {
         "model": {"file": "furniture/notice_board/notice_board_8_notices.glb"}
