@@ -2885,12 +2885,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             _scanBusy = new bool[count * 2];
         }
         _records.Values.CopyTo(_scanRecords, 0);
-        System.Threading.Tasks.Parallel.ForEach(System.Collections.Concurrent.Partitioner.Create(0, count, Math.Max(1024, count / (4 * System.Environment.ProcessorCount) + 1)),
-            range =>
-            {
-                for (int i = range.Item1; i < range.Item2; i++)
-                    _scanBusy[i] = !Quiet(_scanRecords[i]);
-            });
+        if (count > 0) // Partitioner.Create throws on an empty range (no static things yet, as while a map loads)
+            System.Threading.Tasks.Parallel.ForEach(System.Collections.Concurrent.Partitioner.Create(0, count, Math.Max(1024, count / (4 * System.Environment.ProcessorCount) + 1)),
+                range =>
+                {
+                    for (int i = range.Item1; i < range.Item2; i++)
+                        _scanBusy[i] = !Quiet(_scanRecords[i]);
+                });
         for (int index = 0; index < count; index++)
         {
             if (!_scanBusy[index])
