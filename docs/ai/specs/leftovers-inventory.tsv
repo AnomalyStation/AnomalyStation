@@ -10,7 +10,6 @@ Dm.Deferred	7	code/game/world.dm:393	C	the BYOND skin and hub (rules 13)		update
 Dm.Deferred	8	code/game/turfs/turf.dm:176	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		add_overlay(GLOB.starlight_overlays[...]): the starlight overlay is lighting, not ported (D24, rules 13)	src/Core/Tg/game/turfs/turf.cs:308	
 Dm.Deferred	18	code/game/atoms_movable.dm:1450	C	D127: the client draws the thrown tumble		throw_at: SpinAnimation(5, 1): drawn by the client (the tumble of a Thrown entity, D127), never sent as such	src/Core/Tg/game/atoms_movable.cs:1976	
 Dm.Deferred	19	code/game/atoms_movable.dm:1568	C	2D field of view: the first-person view is its own FOV (presentation)		do_attack_animation: play_fov_effect (presentation)	src/Core/Tg/game/atoms_movable.cs:2158	
-Dm.Deferred	21	code/game/turfs/open/floor/glass.dm:51	C	DV12: emissives are the client's lighting (D24)		setup_glow: partially_block_emissives (DEVIATION DV12)	src/Core/Tg/game/turfs/open/floor/glass.cs:63	
 Dm.Deferred	22	code/game/turfs/open/floor/reinforced_floor.dm:203	B	4: antag: cult		Initialize: new /obj/effect/temp_visual/cult/turf/floor(src): the cult floor's glow (the cult antagonist, M10+)	src/Core/Tg/game/turfs/open/floor/reinforced_floor.cs:171	
 Dm.Deferred	23	code/game/turfs/open/floor/reinforced_floor.dm:205	B	4: antag: cult		Initialize: realappearance = new /obj/effect/cult_turf(src): the overlay that hides the floor from mesons (the cult antagonist, M10+)	src/Core/Tg/game/turfs/open/floor/reinforced_floor.cs:173	
 Dm.Deferred	24	code/game/turfs/open/space/space_EXPENSIVE.dm:31	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Initialize: overlays += GLOB.starlight_overlays[...]: the starlight overlay is lighting, not ported (D24, rules 13)	src/Core/Tg/game/turfs/open/space/space_EXPENSIVE.cs:51	
@@ -281,13 +280,8 @@ not-translated s1	line 114	code/_onclick/hud/hud.dm:307	SITE	the register row of
 not-translated s1	line 115	code/_onclick/hud/hud.dm:308	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 116	code/_onclick/hud/hud.dm:620	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 122	code/_onclick/hud/screen_objects/screen_objects.dm:829	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 136	code/modules/mob/living/carbon/carbon_update_icons.dm:343	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 137	code/modules/mob/living/carbon/carbon_update_icons.dm:360	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 138	code/modules/mob/living/carbon/human/human_update_icons.dm:980	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 139	code/modules/surgery/bodyparts/_bodyparts.dm:1363	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 140	code/modules/surgery/bodyparts/_bodyparts.dm:1386	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 141	code/modules/surgery/bodyparts/_bodyparts.dm:1398	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 142	code/modules/surgery/bodyparts/_bodyparts.dm:1513	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 143	code/modules/surgery/bodyparts/_bodyparts.dm:1832	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 144	code/game/objects/items.dm:1167	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 148	code/modules/mob/living/carbon/human/death.dm:33	SITE	the register row of a current Dm.Deferred site				
@@ -384,13 +378,11 @@ not-translated s85		the inert types' own `attack_ghost`: the sound emitter (admi
 not-translated s89		`shieldgen.dm:80-137`	B	4: antag: cult barriers (emergency_shield/cult inert)				
 not-translated s92		`tgui/packages/tgui/interfaces/Hypertorus/index.tsx:146`, `Temperatures.tsx`, `R	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			Hypertorus/index.tsx:146; godot/scripts/Shared/Tgui/Interfaces/Hypertorus.cs	B8
 not-translated s93		`code/game/objects/items/tools/engineering/painter/paintable_decals.dm:39`, `:54	C	DV44: decal painter sprite sheet assets (the server sends no assets)				
-not-translated s94		`fields/gravity.dm:109`	SITE	DV12: the gravity field tile's emissive (E5); the manufacturing arrows and the weather monitor are E3's				
 not-translated s96		`code/modules/asset_cache/assets/chemmaster.dm`, `plumbing.dm`	C	DV44: chemmaster and plumbing sprite sheets (no assets sent)				
 not-translated s98		`code/modules/lootpanel/misc.dm:9`	C	BYOND client version notice: the 3D client is no BYOND client				
 not-translated s98		`code/modules/mob/dead/observer/observer.dm:926`	C	tg's own gap (observer ClickOn sends alt-click to base_click_alt)				
 not-translated s98		`code/modules/asset_cache/assets/safe.dm`	C	DV44: safe dial asset				
 not-translated s98		`code/game/objects/structures/safe.dm:190`	C	DV150: browse_rsc of the jewel icon				
-not-translated s99		`code/game/turfs/open/floor/glass.dm:51`	SITE	glass.dm:51 site (emissive DV12)				
 not-translated s101		the memory callers of types that are not live: `antag.dm:145-170`, `_mind.dm:427	B	4: antagonists and other hosts' memory callers (revolution, brother, battlecruiser...)				
 not-translated s103		`code/modules/asset_cache/assets/vending.dm`	C	DV44: vending sprite sheet				
 not-translated s105		`code/game/gamemodes/objective_items.dm:267`, `:437`	B	4: antag: traitor stealing objectives (lawyer's badge, captain's medal)				
@@ -420,7 +412,6 @@ not-translated s119		`_bee.dm:67`	SITE	_bee.dm:67 site (2D clickbox)
 not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a cloned podman				
 not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543`	C	DV44, DV306: research design GAGS pictures and biogenerator design unlocking				
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
-not-translated s118		`cyberimp/augments_internal.dm:73`, `:431`, `:439`	SITE	augments_internal.dm:73, :439 sites				
 not-translated s118		`OperatingComputer.tsx` (the operations' search)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			OperatingComputer.tsx; godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs	B8
 not-translated s117		`paperwork.dm:65`	SITE	paperwork.dm:65 site (chameleon stamp)				
 not-translated s117		live-partial rows of section "Gaps S3"	B	2: admin: map export (the noticeboard's and photocopier's; the label's vv_edit_var and the stealing objectives are translated, B16)				B18
@@ -498,7 +489,6 @@ not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
 not-translated s185		the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the ex	B	4: heretic, wizard, abductors (their trauma calls)				
 not-translated s187		powers/expel_worm.dm:28	SITE					
 not-translated s189		alien/adult/queen.dm:25	SITE					
-not-translated s189		alien/adult/adult_update_icons.dm:68, :87, :97	SITE					
 not-translated s190		modules_ninja.dm:608	B	4: antag: ninja				
 not-translated s191		components/ingredients_holder.dm:143	SITE					
 not-translated s192		barsigns.dm:220	C	statistics: SSblackbox				

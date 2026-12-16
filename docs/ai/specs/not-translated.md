@@ -5283,4 +5283,3 @@ blood on clothing, the worn stripes and glows (hazard vest, fire suit, atmos har
 traffic cone, the press helmet and vest, the security jacket, the pumpkin hat, the wreath, the glow shoes, the ghost sheet, the
 ethereal suit and tunic, the kheiral cuffs), the cerulean's skeleton and the drake's and dragonman's statues. What is left:
 | `antagonists/changeling/powers/mutations.dm` | the DV12 line stays: another branch is changing that file | the changeling's powers | after the blood worms | `antagonists/changeling/powers/mutations.cs` |
-| `hallucination/eyes_in_dark.dm:75-76` | the hallucinated eyes' glow stays a client-only image | the hallucination | the hallucination package | `modules/hallucination/eyes_in_dark.cs` |
