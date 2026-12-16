@@ -45,7 +45,9 @@ Unzip it anywhere and keep its folders together.
   port 7777, which the firewall must let in); arguments go to it: `run-server.cmd --map metastation`,
   `./run-server.sh --map metastation --dev-commands`. A server on a VPS: [hosting.md](hosting.md).
 - The Windows client: `AnomalyStation.exe`, then the server's address
-  on the connect screen, or `AnomalyStation.exe -- --connect=SERVER_IP:7777 --name=YourName`.
+  on the connect screen, or `AnomalyStation.exe -- --connect=SERVER_IP:7777 --name=YourName`. It starts fullscreen;
+  `AnomalyStation.exe --resolution 1280x720 -- --windowed` starts it in a window of that size (1920x1080 without
+  `--resolution`), and the fullscreen key switches between the two at any time.
 - The macOS client: `Anomaly Station.app`. A copy that came over the internet or a chat is quarantined (macOS calls it
   damaged); clear that once with `xattr -dr com.apple.quarantine "Anomaly Station.app"`. From Terminal:
   `"Anomaly Station.app/Contents/MacOS/Anomaly Station" -- --connect=SERVER_IP:7777`.
