@@ -7059,17 +7059,17 @@ proc	/datum/action/cooldown/spell/jaunt/mirror_walk	enter_jaunt	code/modules/ant
 proc	/datum/action/cooldown/spell/jaunt/mirror_walk	exit_jaunt	code/modules/antagonists/heretic/magic/mirror_walk.dm:85	unjaunter,loc_override	no	-	proc
 proc	/datum/action/cooldown/spell/jaunt/mirror_walk	on_jaunt_exited	code/modules/antagonists/heretic/magic/mirror_walk.dm:108	jaunt,unjaunter	no	-	proc
 proc	/datum/action/cooldown/spell/jaunt/mirror_walk	is_reflection_nearby	code/modules/antagonists/heretic/magic/mirror_walk.dm:134	caster	no	-	proc root
-type	/datum/action/cooldown/spell/jaunt/space_crawl	/datum/action/cooldown/spell/jaunt	code/modules/antagonists/heretic/magic/space_crawl.dm:9	inert	datum_action_cooldown_spell_jaunt_space_crawl	0	0
-proc	/datum/action/cooldown/spell/jaunt/space_crawl	Grant	code/modules/antagonists/heretic/magic/space_crawl.dm:26	grant_to	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/space_crawl	Remove	code/modules/antagonists/heretic/magic/space_crawl.dm:30	remove_from	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/space_crawl	can_cast_spell	code/modules/antagonists/heretic/magic/space_crawl.dm:34	feedback	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/space_crawl	before_cast	code/modules/antagonists/heretic/magic/space_crawl.dm:49	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/space_crawl	is_valid_turf	code/modules/antagonists/heretic/magic/space_crawl.dm:54		no	-	proc root
-proc	/datum/action/cooldown/spell/jaunt/space_crawl	cast	code/modules/antagonists/heretic/magic/space_crawl.dm:59	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/jaunt/space_crawl	do_spacecrawl	code/modules/antagonists/heretic/magic/space_crawl.dm:69	our_turf,jaunter	no	-	proc root
-proc	/datum/action/cooldown/spell/jaunt/space_crawl	try_enter_jaunt	code/modules/antagonists/heretic/magic/space_crawl.dm:82	our_turf,jaunter	no	-	proc root
-proc	/datum/action/cooldown/spell/jaunt/space_crawl	try_exit_jaunt	code/modules/antagonists/heretic/magic/space_crawl.dm:113	our_turf,jaunter,force	no	-	proc root
-proc	/datum/action/cooldown/spell/jaunt/space_crawl	on_jaunt_exited	code/modules/antagonists/heretic/magic/space_crawl.dm:124	jaunt,unjaunter	no	-	proc
+type	/datum/action/cooldown/spell/jaunt/space_crawl	/datum/action/cooldown/spell/jaunt	code/modules/antagonists/heretic/magic/space_crawl.dm:9	live	datum_action_cooldown_spell_jaunt_space_crawl	1	0
+proc	/datum/action/cooldown/spell/jaunt/space_crawl	Grant	code/modules/antagonists/heretic/magic/space_crawl.dm:26	grant_to	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/space_crawl	Remove	code/modules/antagonists/heretic/magic/space_crawl.dm:30	remove_from	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/space_crawl	can_cast_spell	code/modules/antagonists/heretic/magic/space_crawl.dm:34	feedback	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/space_crawl	before_cast	code/modules/antagonists/heretic/magic/space_crawl.dm:49	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/space_crawl	is_valid_turf	code/modules/antagonists/heretic/magic/space_crawl.dm:54		yes	full	proc root
+proc	/datum/action/cooldown/spell/jaunt/space_crawl	cast	code/modules/antagonists/heretic/magic/space_crawl.dm:59	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/jaunt/space_crawl	do_spacecrawl	code/modules/antagonists/heretic/magic/space_crawl.dm:69	our_turf,jaunter	yes	full	proc root
+proc	/datum/action/cooldown/spell/jaunt/space_crawl	try_enter_jaunt	code/modules/antagonists/heretic/magic/space_crawl.dm:82	our_turf,jaunter	yes	full	proc root
+proc	/datum/action/cooldown/spell/jaunt/space_crawl	try_exit_jaunt	code/modules/antagonists/heretic/magic/space_crawl.dm:113	our_turf,jaunter,force	yes	full	proc root
+proc	/datum/action/cooldown/spell/jaunt/space_crawl	on_jaunt_exited	code/modules/antagonists/heretic/magic/space_crawl.dm:124	jaunt,unjaunter	yes	full	proc
 type	/datum/action/cooldown/spell/jaunt/creature_teleport	/datum/action/cooldown/spell/jaunt	code/modules/mob/living/basic/space_fauna/netherworld/creature.dm:71	live	datum_action_cooldown_spell_jaunt_creature_teleport	1	0
 proc	/datum/action/cooldown/spell/jaunt/creature_teleport	Grant	code/modules/mob/living/basic/space_fauna/netherworld/creature.dm:81	grant_to	yes	full	proc
 proc	/datum/action/cooldown/spell/jaunt/creature_teleport	Remove	code/modules/mob/living/basic/space_fauna/netherworld/creature.dm:87	remove_from	yes	full	proc
@@ -13740,13 +13740,13 @@ proc	/datum/status_effect/race_swap	on_creation	code/modules/antagonists/heretic
 proc	/datum/status_effect/race_swap	on_apply	code/modules/antagonists/heretic/heretic_curses.dm:252		yes	full	proc
 proc	/datum/status_effect/race_swap	be_replaced	code/modules/antagonists/heretic/heretic_curses.dm:260		yes	full	proc
 proc	/datum/status_effect/race_swap	on_remove	code/modules/antagonists/heretic/heretic_curses.dm:264		yes	full	proc
-type	/datum/status_effect/crimson_cleaver_curse	/datum/status_effect	code/modules/antagonists/heretic/items/crimson_cleaver.dm:158	inert	datum_status_effect_crimson_cleaver_curse	0	0
-proc	/datum/status_effect/crimson_cleaver_curse	on_apply	code/modules/antagonists/heretic/items/crimson_cleaver.dm:166		no	-	proc
-proc	/datum/status_effect/crimson_cleaver_curse	on_remove	code/modules/antagonists/heretic/items/crimson_cleaver.dm:171		no	-	proc
-proc	/datum/status_effect/crimson_cleaver_curse	update_particles	code/modules/antagonists/heretic/items/crimson_cleaver.dm:193		no	-	proc
-proc	/datum/status_effect/crimson_cleaver_curse	on_equipped_item	code/modules/antagonists/heretic/items/crimson_cleaver.dm:201	source,equipped	no	-	proc root
-proc	/datum/status_effect/crimson_cleaver_curse	on_unequipped_item	code/modules/antagonists/heretic/items/crimson_cleaver.dm:224	source,unequipped	no	-	proc root
-proc	/datum/status_effect/crimson_cleaver_curse	tick	code/modules/antagonists/heretic/items/crimson_cleaver.dm:247	seconds_between_ticks	no	-	proc
+type	/datum/status_effect/crimson_cleaver_curse	/datum/status_effect	code/modules/antagonists/heretic/items/crimson_cleaver.dm:158	live	datum_status_effect_crimson_cleaver_curse	1	0
+proc	/datum/status_effect/crimson_cleaver_curse	on_apply	code/modules/antagonists/heretic/items/crimson_cleaver.dm:166		yes	full	proc
+proc	/datum/status_effect/crimson_cleaver_curse	on_remove	code/modules/antagonists/heretic/items/crimson_cleaver.dm:171		yes	full	proc
+proc	/datum/status_effect/crimson_cleaver_curse	update_particles	code/modules/antagonists/heretic/items/crimson_cleaver.dm:193		yes	full	proc
+proc	/datum/status_effect/crimson_cleaver_curse	on_equipped_item	code/modules/antagonists/heretic/items/crimson_cleaver.dm:201	source,equipped	yes	full	proc root
+proc	/datum/status_effect/crimson_cleaver_curse	on_unequipped_item	code/modules/antagonists/heretic/items/crimson_cleaver.dm:224	source,unequipped	yes	full	proc root
+proc	/datum/status_effect/crimson_cleaver_curse	tick	code/modules/antagonists/heretic/items/crimson_cleaver.dm:247	seconds_between_ticks	yes	full	proc
 type	/datum/status_effect/eldritch_sleep	/datum/status_effect	code/modules/antagonists/heretic/items/eldritch_flask.dm:85	live	datum_status_effect_eldritch_sleep	1	0
 proc	/datum/status_effect/eldritch_sleep	on_apply	code/modules/antagonists/heretic/items/eldritch_flask.dm:94		yes	full	proc
 proc	/datum/status_effect/eldritch_sleep	on_remove	code/modules/antagonists/heretic/items/eldritch_flask.dm:99		yes	full	proc
@@ -36179,12 +36179,12 @@ proc	/datum/heretic_knowledge/spell/basic	on_influence_tap	code/modules/antagoni
 proc	/datum/heretic_knowledge/spell/basic	on_sacrifice	code/modules/antagonists/heretic/knowledge/starting_lore.dm:76		yes	full	proc root
 type	/datum/heretic_knowledge/spell/void_phase	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/void_lore.dm:91	live	datum_heretic_knowledge_spell_void_phase	0	0
 type	/datum/heretic_knowledge/spell/void_pull	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/void_lore.dm:172	live	datum_heretic_knowledge_spell_void_pull	0	0
-type	/datum/heretic_knowledge/spell/space_phase	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:6	inert	datum_heretic_knowledge_spell_space_phase	0	0
-proc	/datum/heretic_knowledge/spell/space_phase	has_charges	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:22	user	no	-	proc
-proc	/datum/heretic_knowledge/spell/space_phase	should_deduct_charge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:25	user	no	-	proc
-proc	/datum/heretic_knowledge/spell/space_phase	on_gain	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:28	user,our_heretic	no	-	proc
-proc	/datum/heretic_knowledge/spell/space_phase	on_lose	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:32	user,our_heretic	no	-	proc
-proc	/datum/heretic_knowledge/spell/space_phase	on_crystal_crushed	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:36	source,crystal	no	-	proc root
+type	/datum/heretic_knowledge/spell/space_phase	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:6	live	datum_heretic_knowledge_spell_space_phase	1	0
+proc	/datum/heretic_knowledge/spell/space_phase	has_charges	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:22	user	yes	full	proc
+proc	/datum/heretic_knowledge/spell/space_phase	should_deduct_charge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:25	user	yes	full	proc
+proc	/datum/heretic_knowledge/spell/space_phase	on_gain	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:28	user,our_heretic	yes	full	proc
+proc	/datum/heretic_knowledge/spell/space_phase	on_lose	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:32	user,our_heretic	yes	full	proc
+proc	/datum/heretic_knowledge/spell/space_phase	on_crystal_crushed	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:36	source,crystal	yes	full	proc root
 type	/datum/heretic_knowledge/spell/cloak_of_shadows	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:291	live	datum_heretic_knowledge_spell_cloak_of_shadows	1	0
 proc	/datum/heretic_knowledge/spell/cloak_of_shadows	spell_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:301	the_spell,feedback	yes	full	proc
 type	/datum/heretic_knowledge/spell/opening_blast	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:63	live	datum_heretic_knowledge_spell_opening_blast	0	0
@@ -36406,15 +36406,15 @@ proc	/datum/heretic_knowledge/hunt_and_sacrifice	after_return_dead_target	code/m
 proc	/datum/heretic_knowledge/hunt_and_sacrifice	disembowel_target	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:641	sac_target	yes	full	proc root
 type	/datum/heretic_knowledge/unfathomable_curio	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:47	live	datum_heretic_knowledge_unfathomable_curio	0	0
 type	/datum/heretic_knowledge/rust_sower	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:66	live	datum_heretic_knowledge_rust_sower	0	0
-type	/datum/heretic_knowledge/crimson_cleave	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:89	inert	datum_heretic_knowledge_crimson_cleave	0	0
-proc	/datum/heretic_knowledge/crimson_cleave	prepare_atom_for_ritual_test	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:107	what	no	-	proc
-proc	/datum/heretic_knowledge/crimson_cleave	get_extra_requirements	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:111		no	-	proc
-proc	/datum/heretic_knowledge/crimson_cleave	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:114	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/crimson_cleave	cleanup_atoms	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:145	selected_atoms	no	-	proc
+type	/datum/heretic_knowledge/crimson_cleave	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:89	live	datum_heretic_knowledge_crimson_cleave	1	0
+proc	/datum/heretic_knowledge/crimson_cleave	prepare_atom_for_ritual_test	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:107	what	yes	full	proc
+proc	/datum/heretic_knowledge/crimson_cleave	get_extra_requirements	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:111		yes	full	proc
+proc	/datum/heretic_knowledge/crimson_cleave	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:114	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/crimson_cleave	cleanup_atoms	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:145	selected_atoms	yes	full	proc
 type	/datum/heretic_knowledge/rifle	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:159	live	datum_heretic_knowledge_rifle	0	0
-type	/datum/heretic_knowledge/rifle_ammo	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:180	inert	datum_heretic_knowledge_rifle_ammo	0	0
-proc	/datum/heretic_knowledge/rifle_ammo	pre_research	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:204	user,our_heretic	no	-	proc
-proc	/datum/heretic_knowledge/rifle_ammo	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:211	user,atoms,selected_atoms,loc	no	-	proc
+type	/datum/heretic_knowledge/rifle_ammo	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:180	live	datum_heretic_knowledge_rifle_ammo	1	0
+proc	/datum/heretic_knowledge/rifle_ammo	pre_research	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:204	user,our_heretic	yes	full	proc
+proc	/datum/heretic_knowledge/rifle_ammo	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:211	user,atoms,selected_atoms,loc	yes	full	proc
 type	/datum/heretic_knowledge/void_cloak	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:6	live	datum_heretic_knowledge_void_cloak	0	0
 type	/datum/heretic_knowledge/medallion	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:24	live	datum_heretic_knowledge_medallion	0	0
 type	/datum/heretic_knowledge/essence	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:41	live	datum_heretic_knowledge_essence	0	0
@@ -61222,8 +61222,8 @@ proc	/obj/item/gun/ballistic/rifle	rack	code/modules/projectiles/guns/ballistic/
 proc	/obj/item/gun/ballistic/rifle	item_interaction	code/modules/projectiles/guns/ballistic/rifle.dm:33	user,tool,modifiers	yes	full	proc
 proc	/obj/item/gun/ballistic/rifle	can_shoot	code/modules/projectiles/guns/ballistic/rifle.dm:40		yes	full	proc
 proc	/obj/item/gun/ballistic/rifle	examine	code/modules/projectiles/guns/ballistic/rifle.dm:45	user	yes	full	proc
-type	/obj/item/gun/ballistic/rifle/lionhunter	/obj/item/gun/ballistic/rifle	code/modules/antagonists/heretic/items/hunter_rifle.dm:8	inert	obj_item_gun_ballistic_rifle_lionhunter	0	0
-proc	/obj/item/gun/ballistic/rifle/lionhunter	Initialize	code/modules/antagonists/heretic/items/hunter_rifle.dm:19	mapload	no	-	proc
+type	/obj/item/gun/ballistic/rifle/lionhunter	/obj/item/gun/ballistic/rifle	code/modules/antagonists/heretic/items/hunter_rifle.dm:8	live	obj_item_gun_ballistic_rifle_lionhunter	1	0
+proc	/obj/item/gun/ballistic/rifle/lionhunter	Initialize	code/modules/antagonists/heretic/items/hunter_rifle.dm:19	mapload	yes	full	proc
 type	/obj/item/gun/ballistic/rifle/boltaction	/obj/item/gun/ballistic/rifle	code/modules/projectiles/guns/ballistic/rifle.dm:54	live	obj_item_gun_ballistic_rifle_boltaction	1	0
 proc	/obj/item/gun/ballistic/rifle/boltaction	add_deep_lore	code/modules/projectiles/guns/ballistic/rifle.dm:82		yes	full	proc
 proc	/obj/item/gun/ballistic/rifle/boltaction	add_bayonet_point	code/modules/projectiles/guns/ballistic/rifle.dm:99		yes	full	proc
@@ -74671,16 +74671,16 @@ type	/obj/item/knife/bloodletter	/obj/item/knife	code/game/objects/items/weaponr
 proc	/obj/item/knife/bloodletter	afterattack	code/game/objects/items/weaponry/melee/knives.dm:101	target,user,modifiers,attack_modifiers	yes	full	proc
 type	/obj/item/knife/butcher	/obj/item/knife	code/game/objects/items/weaponry/melee/knives.dm:114	live	obj_item_knife_butcher	1	0
 proc	/obj/item/knife/butcher	make_stabby	code/game/objects/items/weaponry/melee/knives.dm:129		yes	full	proc
-type	/obj/item/knife/butcher/heretic	/obj/item/knife/butcher	code/modules/antagonists/heretic/items/crimson_cleaver.dm:2	inert	obj_item_knife_butcher_heretic	0	0
-proc	/obj/item/knife/butcher/heretic	Initialize	code/modules/antagonists/heretic/items/crimson_cleaver.dm:20	mapload	no	-	proc
-proc	/obj/item/knife/butcher/heretic	equipped	code/modules/antagonists/heretic/items/crimson_cleaver.dm:26	user,slot,initial	no	-	proc
-proc	/obj/item/knife/butcher/heretic	add_lifesteal_filter	code/modules/antagonists/heretic/items/crimson_cleaver.dm:36		no	-	proc root
-proc	/obj/item/knife/butcher/heretic	remove_lifesteal_filter	code/modules/antagonists/heretic/items/crimson_cleaver.dm:43		no	-	proc root
-proc	/obj/item/knife/butcher/heretic	throw_impact	code/modules/antagonists/heretic/items/crimson_cleaver.dm:48	hit_atom,throwingdatum	no	-	proc
-proc	/obj/item/knife/butcher/heretic	lifesteal	code/modules/antagonists/heretic/items/crimson_cleaver.dm:56	target,user,coefficient,amount	no	-	proc root
-proc	/obj/item/knife/butcher/heretic	start_lifesteal_cd	code/modules/antagonists/heretic/items/crimson_cleaver.dm:107	duration	no	-	proc root
-proc	/obj/item/knife/butcher/heretic	afterattack	code/modules/antagonists/heretic/items/crimson_cleaver.dm:115	target,user,modifiers,attack_modifiers	no	-	proc
-proc	/obj/item/knife/butcher/heretic	cleave_attack	code/modules/antagonists/heretic/items/crimson_cleaver.dm:143	cleaving_over,user,modifiers,attack_modifiers,blacklist_targets	no	-	proc root
+type	/obj/item/knife/butcher/heretic	/obj/item/knife/butcher	code/modules/antagonists/heretic/items/crimson_cleaver.dm:2	live	obj_item_knife_butcher_heretic	1	0
+proc	/obj/item/knife/butcher/heretic	Initialize	code/modules/antagonists/heretic/items/crimson_cleaver.dm:20	mapload	yes	full	proc
+proc	/obj/item/knife/butcher/heretic	equipped	code/modules/antagonists/heretic/items/crimson_cleaver.dm:26	user,slot,initial	yes	full	proc
+proc	/obj/item/knife/butcher/heretic	add_lifesteal_filter	code/modules/antagonists/heretic/items/crimson_cleaver.dm:36		yes	full	proc root
+proc	/obj/item/knife/butcher/heretic	remove_lifesteal_filter	code/modules/antagonists/heretic/items/crimson_cleaver.dm:43		yes	full	proc root
+proc	/obj/item/knife/butcher/heretic	throw_impact	code/modules/antagonists/heretic/items/crimson_cleaver.dm:48	hit_atom,throwingdatum	yes	full	proc
+proc	/obj/item/knife/butcher/heretic	lifesteal	code/modules/antagonists/heretic/items/crimson_cleaver.dm:56	target,user,coefficient,amount	yes	full	proc root
+proc	/obj/item/knife/butcher/heretic	start_lifesteal_cd	code/modules/antagonists/heretic/items/crimson_cleaver.dm:107	duration	yes	full	proc root
+proc	/obj/item/knife/butcher/heretic	afterattack	code/modules/antagonists/heretic/items/crimson_cleaver.dm:115	target,user,modifiers,attack_modifiers	yes	full	proc
+proc	/obj/item/knife/butcher/heretic	cleave_attack	code/modules/antagonists/heretic/items/crimson_cleaver.dm:143	cleaving_over,user,modifiers,attack_modifiers,blacklist_targets	yes	full	proc root
 type	/obj/item/knife/hunting	/obj/item/knife	code/game/objects/items/weaponry/melee/knives.dm:133	live	obj_item_knife_hunting	1	0
 proc	/obj/item/knife/hunting	set_butchering	code/game/objects/items/weaponry/melee/knives.dm:141		yes	full	proc
 proc	/obj/item/knife/hunting	make_stabby	code/game/objects/items/weaponry/melee/knives.dm:148		yes	full	proc
@@ -78469,11 +78469,11 @@ type	/obj/item/ammo_casing/magic/hook/bounty	/obj/item/ammo_casing/magic/hook	co
 type	/obj/item/ammo_casing/magic/bloodchill	/obj/item/ammo_casing/magic	code/modules/research/xenobiology/crossbreeding/_weapons.dm:125	live	obj_item_ammo_casing_magic_bloodchill	0	0
 type	/obj/item/ammo_casing/strilka310	/obj/item/ammo_casing	code/modules/projectiles/ammunition/ballistic/rifle.dm:4	live	obj_item_ammo_casing_strilka310	1	0
 proc	/obj/item/ammo_casing/strilka310	Initialize	code/modules/projectiles/ammunition/ballistic/rifle.dm:11	mapload	yes	full	proc
-type	/obj/item/ammo_casing/strilka310/lionhunter	/obj/item/ammo_casing/strilka310	code/modules/antagonists/heretic/items/hunter_rifle.dm:30	inert	obj_item_ammo_casing_strilka310_lionhunter	0	0
-proc	/obj/item/ammo_casing/strilka310/lionhunter	fire_casing	code/modules/antagonists/heretic/items/hunter_rifle.dm:38	target,user,params,distro,quiet,zone_override,spread,fired_from	no	-	proc
-proc	/obj/item/ammo_casing/strilka310/lionhunter	check_fire	code/modules/antagonists/heretic/items/hunter_rifle.dm:47	target,user	no	-	proc root
-proc	/obj/item/ammo_casing/strilka310/lionhunter	check_fire_callback	code/modules/antagonists/heretic/items/hunter_rifle.dm:101	target,user	no	-	proc root
-proc	/obj/item/ammo_casing/strilka310/lionhunter	ready_proj	code/modules/antagonists/heretic/items/hunter_rifle.dm:107	target,user,quiet,zone_override,fired_from	no	-	proc
+type	/obj/item/ammo_casing/strilka310/lionhunter	/obj/item/ammo_casing/strilka310	code/modules/antagonists/heretic/items/hunter_rifle.dm:30	live	obj_item_ammo_casing_strilka310_lionhunter	1	0
+proc	/obj/item/ammo_casing/strilka310/lionhunter	fire_casing	code/modules/antagonists/heretic/items/hunter_rifle.dm:38	target,user,params,distro,quiet,zone_override,spread,fired_from	yes	full	proc
+proc	/obj/item/ammo_casing/strilka310/lionhunter	check_fire	code/modules/antagonists/heretic/items/hunter_rifle.dm:47	target,user	yes	full	proc root
+proc	/obj/item/ammo_casing/strilka310/lionhunter	check_fire_callback	code/modules/antagonists/heretic/items/hunter_rifle.dm:101	target,user	yes	full	proc root
+proc	/obj/item/ammo_casing/strilka310/lionhunter	ready_proj	code/modules/antagonists/heretic/items/hunter_rifle.dm:107	target,user,quiet,zone_override,fired_from	yes	full	proc
 type	/obj/item/ammo_casing/strilka310/surplus	/obj/item/ammo_casing/strilka310	code/modules/projectiles/ammunition/ballistic/rifle.dm:17	live	obj_item_ammo_casing_strilka310_surplus	0	0
 type	/obj/item/ammo_casing/strilka310/enchanted	/obj/item/ammo_casing/strilka310	code/modules/projectiles/ammunition/ballistic/rifle.dm:22	live	obj_item_ammo_casing_strilka310_enchanted	0	0
 type	/obj/item/ammo_casing/strilka310/phasic	/obj/item/ammo_casing/strilka310	code/modules/projectiles/ammunition/ballistic/rifle.dm:25	live	obj_item_ammo_casing_strilka310_phasic	0	0
@@ -80295,8 +80295,8 @@ proc	/obj/item/heretic_labyrinth_handbook	recharge	code/modules/antagonists/here
 type	/obj/item/void_prison	/obj/item	code/modules/antagonists/heretic/items/voidballd.dm:2	inert	obj_item_void_prison	0	0
 proc	/obj/item/void_prison	Initialize	code/modules/antagonists/heretic/items/voidballd.dm:9	mapload	no	-	proc
 proc	/obj/item/void_prison	attack_self	code/modules/antagonists/heretic/items/voidballd.dm:13	user,modifiers	no	-	proc
-type	/obj/item/space_crawl	/obj/item	code/modules/antagonists/heretic/magic/space_crawl.dm:137	inert	obj_item_space_crawl	0	0
-proc	/obj/item/space_crawl	Initialize	code/modules/antagonists/heretic/magic/space_crawl.dm:142	mapload	no	-	proc
+type	/obj/item/space_crawl	/obj/item	code/modules/antagonists/heretic/magic/space_crawl.dm:137	live	obj_item_space_crawl	1	0
+proc	/obj/item/space_crawl	Initialize	code/modules/antagonists/heretic/magic/space_crawl.dm:142	mapload	yes	full	proc
 type	/obj/item/eldritch_potion	/obj/item	code/modules/antagonists/heretic/structures/mawed_crucible.dm:245	live	obj_item_eldritch_potion	1	0
 proc	/obj/item/eldritch_potion	examine	code/modules/antagonists/heretic/structures/mawed_crucible.dm:258	user	yes	full	proc
 proc	/obj/item/eldritch_potion	attack_self	code/modules/antagonists/heretic/structures/mawed_crucible.dm:265	user	yes	full	proc
@@ -106579,12 +106579,12 @@ proc	/obj/projectile/bullet/lollipop	Initialize	code/game/objects/items/robot/it
 proc	/obj/projectile/bullet/lollipop	handle_drop	code/game/objects/items/robot/items/food.dm:263	source,lollipop	yes	full	proc root
 type	/obj/projectile/bullet/lollipop/harmful	/obj/projectile/bullet/lollipop	code/game/objects/items/robot/items/food.dm:240	live	obj_projectile_bullet_lollipop_harmful	0	0
 type	/obj/projectile/bullet/strilka310	/obj/projectile/bullet	code/modules/projectiles/projectile/bullets/rifle.dm:22	live	obj_projectile_bullet_strilka310	0	0
-type	/obj/projectile/bullet/strilka310/lionhunter	/obj/projectile/bullet/strilka310	code/modules/antagonists/heretic/items/hunter_rifle.dm:129	inert	obj_projectile_bullet_strilka310_lionhunter	0	0
-proc	/obj/projectile/bullet/strilka310/lionhunter	fire	code/modules/antagonists/heretic/items/hunter_rifle.dm:138	angle,direct_target	no	-	proc
-proc	/obj/projectile/bullet/strilka310/lionhunter	Exited	code/modules/antagonists/heretic/items/hunter_rifle.dm:148	gone	no	-	proc
-proc	/obj/projectile/bullet/strilka310/lionhunter	on_range	code/modules/antagonists/heretic/items/hunter_rifle.dm:153		no	-	proc
-proc	/obj/projectile/bullet/strilka310/lionhunter	on_hit	code/modules/antagonists/heretic/items/hunter_rifle.dm:157	target,blocked,pierce_hit	no	-	proc
-proc	/obj/projectile/bullet/strilka310/lionhunter	Destroy	code/modules/antagonists/heretic/items/hunter_rifle.dm:170		no	-	proc
+type	/obj/projectile/bullet/strilka310/lionhunter	/obj/projectile/bullet/strilka310	code/modules/antagonists/heretic/items/hunter_rifle.dm:129	live	obj_projectile_bullet_strilka310_lionhunter	1	0
+proc	/obj/projectile/bullet/strilka310/lionhunter	fire	code/modules/antagonists/heretic/items/hunter_rifle.dm:138	angle,direct_target	yes	full	proc
+proc	/obj/projectile/bullet/strilka310/lionhunter	Exited	code/modules/antagonists/heretic/items/hunter_rifle.dm:148	gone	yes	full	proc
+proc	/obj/projectile/bullet/strilka310/lionhunter	on_range	code/modules/antagonists/heretic/items/hunter_rifle.dm:153		yes	full	proc
+proc	/obj/projectile/bullet/strilka310/lionhunter	on_hit	code/modules/antagonists/heretic/items/hunter_rifle.dm:157	target,blocked,pierce_hit	yes	full	proc
+proc	/obj/projectile/bullet/strilka310/lionhunter	Destroy	code/modules/antagonists/heretic/items/hunter_rifle.dm:170		yes	full	proc
 type	/obj/projectile/bullet/strilka310/surplus	/obj/projectile/bullet/strilka310	code/modules/projectiles/projectile/bullets/rifle.dm:29	live	obj_projectile_bullet_strilka310_surplus	0	0
 type	/obj/projectile/bullet/strilka310/enchanted	/obj/projectile/bullet/strilka310	code/modules/projectiles/projectile/bullets/rifle.dm:34	live	obj_projectile_bullet_strilka310_enchanted	0	0
 type	/obj/projectile/bullet/strilka310/phasic	/obj/projectile/bullet/strilka310	code/modules/projectiles/projectile/bullets/rifle.dm:39	live	obj_projectile_bullet_strilka310_phasic	0	0

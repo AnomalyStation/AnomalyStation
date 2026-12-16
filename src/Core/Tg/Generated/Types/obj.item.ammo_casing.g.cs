@@ -644,9 +644,9 @@ public partial class obj_item_ammo_casing_strilka310
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:30
-[DmPath("/obj/item/ammo_casing/strilka310/lionhunter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_ammo_casing_strilka310_lionhunter : obj_item_ammo_casing_strilka310
+// tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:30 (the var block of a hand-written class)
+[DmPath("/obj/item/ammo_casing/strilka310/lionhunter")]
+public partial class obj_item_ammo_casing_strilka310_lionhunter
 {
     public float currently_aiming = 0; // tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:32
     public float seconds_per_distance = 2; // tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:34

@@ -6828,9 +6828,9 @@ public partial class datum_action_cooldown_spell_jaunt_mirror_walk : datum_actio
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/space_crawl.dm:9
-[DmPath("/datum/action/cooldown/spell/jaunt/space_crawl"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_jaunt_space_crawl : datum_action_cooldown_spell_jaunt
+// tg: code/modules/antagonists/heretic/magic/space_crawl.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/jaunt/space_crawl")]
+public partial class datum_action_cooldown_spell_jaunt_space_crawl
 {
     // tg: code/modules/antagonists/heretic/magic/space_crawl.dm:9
     public datum_action_cooldown_spell_jaunt_space_crawl()

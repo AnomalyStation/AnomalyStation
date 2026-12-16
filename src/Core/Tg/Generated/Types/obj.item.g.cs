@@ -6561,9 +6561,9 @@ public partial class obj_item_knife_butcher
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:2
-[DmPath("/obj/item/knife/butcher/heretic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_knife_butcher_heretic : obj_item_knife_butcher
+// tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/knife/butcher/heretic")]
+public partial class obj_item_knife_butcher_heretic
 {
     public float lifesteal_cd = 0; // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:14
     public float boomerange_range = 5; // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:16
@@ -31067,9 +31067,9 @@ public partial class obj_item_void_prison : obj_item
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/space_crawl.dm:137
-[DmPath("/obj/item/space_crawl"), DmGeneratedOnly, DmInert]
-public partial class obj_item_space_crawl : obj_item
+// tg: code/modules/antagonists/heretic/magic/space_crawl.dm:137 (the var block of a hand-written class)
+[DmPath("/obj/item/space_crawl")]
+public partial class obj_item_space_crawl
 {
     // tg: code/modules/antagonists/heretic/magic/space_crawl.dm:137
     public obj_item_space_crawl()

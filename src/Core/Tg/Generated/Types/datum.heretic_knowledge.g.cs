@@ -614,9 +614,9 @@ public partial class datum_heretic_knowledge_spell_void_pull : datum_heretic_kno
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:6
-[DmPath("/datum/heretic_knowledge/spell/space_phase"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_spell_space_phase : datum_heretic_knowledge_spell
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/spell/space_phase")]
+public partial class datum_heretic_knowledge_spell_space_phase
 {
     public float seconds_in_eva = 0; // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:20
 
@@ -2027,9 +2027,9 @@ public partial class datum_heretic_knowledge_rust_sower : datum_heretic_knowledg
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:89
-[DmPath("/datum/heretic_knowledge/crimson_cleave"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_crimson_cleave : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:89 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/crimson_cleave")]
+public partial class datum_heretic_knowledge_crimson_cleave
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:89
     public datum_heretic_knowledge_crimson_cleave()
@@ -2080,9 +2080,9 @@ public partial class datum_heretic_knowledge_rifle : datum_heretic_knowledge
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:180
-[DmPath("/datum/heretic_knowledge/rifle_ammo"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_rifle_ammo : datum_heretic_knowledge
+// tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:180 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/rifle_ammo")]
+public partial class datum_heretic_knowledge_rifle_ammo
 {
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:180
     public datum_heretic_knowledge_rifle_ammo()

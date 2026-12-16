@@ -1694,9 +1694,9 @@ public partial class obj_projectile_bullet_strilka310 : obj_projectile_bullet
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:129
-[DmPath("/obj/projectile/bullet/strilka310/lionhunter"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_bullet_strilka310_lionhunter : obj_projectile_bullet_strilka310
+// tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:129 (the var block of a hand-written class)
+[DmPath("/obj/projectile/bullet/strilka310/lionhunter")]
+public partial class obj_projectile_bullet_strilka310_lionhunter
 {
     public mob stored_mob; // tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:136
 

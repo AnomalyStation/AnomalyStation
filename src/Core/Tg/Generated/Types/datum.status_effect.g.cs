@@ -3812,9 +3812,9 @@ public partial class datum_status_effect_race_swap
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:158
-[DmPath("/datum/status_effect/crimson_cleaver_curse"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_crimson_cleaver_curse : datum_status_effect
+// tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:158 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/crimson_cleaver_curse")]
+public partial class datum_status_effect_crimson_cleaver_curse
 {
     public float curse_timer = 0; // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:162
     public float curse_level = 0; // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:164

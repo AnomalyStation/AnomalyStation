@@ -1043,9 +1043,9 @@ public partial class obj_item_gun_ballistic_rifle
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:8
-[DmPath("/obj/item/gun/ballistic/rifle/lionhunter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_ballistic_rifle_lionhunter : obj_item_gun_ballistic_rifle
+// tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:8 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/ballistic/rifle/lionhunter")]
+public partial class obj_item_gun_ballistic_rifle_lionhunter
 {
     // tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:8
     public obj_item_gun_ballistic_rifle_lionhunter()
