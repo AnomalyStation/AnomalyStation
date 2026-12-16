@@ -11,6 +11,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Space pirates: nine gangs demand a ransom at the communications console; refuse it and their ship arrives with ghost-crewed sleepers.
 - Pirate gear: a credit siphon, a loot locator and a cargo hold pad to sell hostages and cash; cannons, mounted guns and the Hand of Midas.
+- Bodies, eyes, implants and worn things glow in the dark as tg draws them: hazard vest stripes, ethereal clothes, glowing eyes and burning mobs.
 - Screens, lamps and lights glow in the dark as tg's emissives do: an APC's screen, buttons and lamps stay lit when the room's power fails.
 - The voidwalker: Dynamic can send a glassy creature that hides in space, walks through windows and drags the fallen into the void.
 - The heretic's core: the Mansus Grasp, transmutation runes, the Living Heart, influences, the Codex Cicatrix and the knowledge window.

@@ -56,8 +56,8 @@ public partial class obj_item_clothing_shoes_glow : obj_item_clothing_shoes
     {
         bodyshape ??= NONE;
         object dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape);
-        // DEVIATION(DV12): if(!isinhands) . += emissive_appearance(DEFAULT_SHOES_FILE, "glow_shoes_emissive", src, alpha = src.alpha):
-        // the worn glow on the emissive plane is not created
+        if (!Dm.truthy(isinhands))
+            Dm.append(dot as DmList, emissive_appearance(Dm.resource("icons/mob/clothing/feet.dmi"), "glow_shoes_emissive", this, alpha: alpha));
         return dot;
     }
 
@@ -65,8 +65,7 @@ public partial class obj_item_clothing_shoes_glow : obj_item_clothing_shoes
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): . += emissive_appearance('icons/obj/clothing/shoes.dmi', "glow_shoes_emissive", offset_spokesman = src,
-        // alpha = src.alpha): the glow on the emissive plane is not created
+        Dm.append(dot as DmList, emissive_appearance(Dm.resource("icons/obj/clothing/shoes.dmi"), "glow_shoes_emissive", this, alpha: alpha));
         return dot;
     }
 }

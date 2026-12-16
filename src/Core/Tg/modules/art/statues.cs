@@ -98,8 +98,8 @@ public partial class obj_structure_statue_drake : obj_structure_statue
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): if (icon_state == "drake") . += emissive_appearance(icon, "drake_emissive", src): the glow on the emissive
-        // plane is not created
+        if (Dm.eq(icon_state, "drake"))
+            Dm.append(dot as DmList, emissive_appearance(icon, "drake_emissive", this));
         return dot;
     }
 }
@@ -119,7 +119,7 @@ public partial class obj_structure_statue_dragonman : obj_structure_statue
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): . += emissive_appearance(icon, "dragonman_emissive", src): the glow on the emissive plane is not created
+        Dm.append(dot as DmList, emissive_appearance(icon, "dragonman_emissive", this));
         return dot;
     }
 }

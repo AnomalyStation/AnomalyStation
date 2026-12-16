@@ -6582,8 +6582,8 @@ public partial class obj_item_clothing_suit_apron_surgical
     }
 }
 
-// tg: code/modules/clothing/suits/jobs.dm:184
-[DmPath("/obj/item/clothing/suit/hazardvest"), DmGeneratedOnly]
+// tg: code/modules/clothing/suits/jobs.dm:184 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hazardvest")]
 public partial class obj_item_clothing_suit_hazardvest : obj_item_clothing_suit
 {
     // tg: code/modules/clothing/suits/jobs.dm:184

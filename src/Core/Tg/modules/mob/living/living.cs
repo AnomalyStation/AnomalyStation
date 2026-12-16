@@ -2107,10 +2107,7 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:1929  (M4b slice 3)
     public virtual object make_fire_emissive(mutable_appearance fire_overlay = null)
     {
-        // return emissive_appearance(fire_overlay.icon, fire_overlay.icon_state, src, fire_overlay.layer): the emissive plane,
-        // which the client's light does not use (D24)
-        Dm.Deferred("code/modules/mob/living/living.dm:1930", "make_fire_emissive: emissive_appearance (the emissive plane, D24)");
-        return null;
+        return emissive_appearance(fire_overlay.icon as object, fire_overlay.icon_state, this, fire_overlay.layer);
     }
 
     /**

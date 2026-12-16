@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // J1 (D298): the quartermaster's overcoat's and the detective's trench coat's Initialize (the allowed lists), the apron's and the atmos
 // overalls' worn pictures. The digitigrade masks of the apron and the overalls (generate_digitigrade_icons) came with the lizards' legs
-// (gaps SP1); the overalls' emissive glow is DEVIATION DV12. Gaps CL1 (D333): the
+// (gaps SP1). Gaps CL1 (D333): the
 // detective's suit jacket's allowed list; the overalls' and the surgical apron's fishing difficulty. The var blocks
 // are generated.
 
@@ -108,10 +108,24 @@ public partial class obj_item_clothing_suit_atmos_overalls : obj_item_clothing_s
         bodyshape ??= NONE;
         DmList dot = null;
         dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape) as DmList;
-        // DEVIATION(DV12): . += emissive_appearance((bodyshape & BODYSHAPE_CERULEAN) ? CERULEAN_SUIT_FILE : icon_file, "[icon_state]-emissive", src,
-        // alpha = src.alpha, effect_type = EMISSIVE_SPECULAR), the overalls' glow on the emissive plane, which the 3D client does not have
         if (!Dm.truthy(isinhands))
-            Dm.Deferred("code/modules/clothing/suits/jobs.dm:471", "worn_overlays: emissive_appearance of the atmospherics overalls' lights (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(Dm.truthy(Dm.bitand(bodyshape, BODYSHAPE_CERULEAN)) ? Dm.resource("icons/mob/human/species/misc/cerulean_suit.dmi") : icon_file, Dm.text("[]-emissive", icon_state), this, alpha: alpha, effect_type: EMISSIVE_SPECULAR));
+        return dot;
+    }
+}
+
+// tg: code/modules/clothing/suits/jobs.dm:184
+public partial class obj_item_clothing_suit_hazardvest
+{
+    // tg: code/modules/clothing/suits/jobs.dm:208
+    public override object worn_overlays(mutable_appearance standing = null, float? isinhands = null, object icon_file = null, float? bodyshape = null)
+    {
+        isinhands ??= FALSE;
+        bodyshape ??= NONE;
+        DmList dot = null;
+        dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape) as DmList;
+        if (!Dm.truthy(isinhands))
+            Dm.append(ref dot, emissive_appearance(icon_file, Dm.text("[]-emissive", icon_state), this, alpha: alpha, effect_type: EMISSIVE_SPECULAR));
         return dot;
     }
 }

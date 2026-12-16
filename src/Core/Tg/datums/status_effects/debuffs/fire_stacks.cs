@@ -448,8 +448,7 @@ public partial class datum_status_effect_fire_handler_fire_stacks : datum_status
             return;
 
         Dm.combine(overlays, created_overlay);
-        // overlays |= source.make_fire_emissive(created_overlay): the emissive plane (the client's light does not use it, D24)
-        Dm.Deferred("code/datums/status_effects/debuffs/fire_stacks.dm:299", "add_fire_overlay: make_fire_emissive (the emissive plane, D24)");
+        Dm.combine(overlays, source.make_fire_emissive(created_overlay));
     }
 }
 

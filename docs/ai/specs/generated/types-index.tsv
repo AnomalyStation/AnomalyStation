@@ -51817,7 +51817,7 @@ proc	/mob/living	set_wet_stacks	code/modules/mob/living/living.dm:1852	stacks,we
 proc	/mob/living	spreadFire	code/modules/mob/living/living.dm:1867	spread_to	yes	full	proc root
 proc	/mob/living	get_fire_overlay	code/modules/mob/living/living.dm:1908	stacks,on_fire	yes	full	proc root
 proc	/mob/living	make_generic_fire_overlay	code/modules/mob/living/living.dm:1913		yes	full	proc root
-proc	/mob/living	make_fire_emissive	code/modules/mob/living/living.dm:1929	fire_overlay	yes	deferred	proc root
+proc	/mob/living	make_fire_emissive	code/modules/mob/living/living.dm:1929	fire_overlay	yes	full	proc root
 proc	/mob/living	on_fire_stack	code/modules/mob/living/living.dm:1941	seconds_per_tick,fire_handler	yes	full	proc root
 proc	/mob/living	knockOver	code/modules/mob/living/living.dm:1947	C	yes	full	proc root
 proc	/mob/living	can_be_pulled	code/modules/mob/living/living.dm:1958	user,force	yes	full	proc
@@ -57526,7 +57526,7 @@ proc	/obj/item/clothing/head/utility/hardhat/welding/white/up	Initialize	code/mo
 type	/obj/item/clothing/head/utility/hardhat/welding/dblue	/obj/item/clothing/head/utility/hardhat/welding	code/modules/clothing/head/hardhat.dm:202	live	obj_item_clothing_head_utility_hardhat_welding_dblue	0	0
 type	/obj/item/clothing/head/utility/hardhat/welding/atmos	/obj/item/clothing/head/utility/hardhat/welding	code/modules/clothing/head/hardhat.dm:207	live	obj_item_clothing_head_utility_hardhat_welding_atmos	1	0
 proc	/obj/item/clothing/head/utility/hardhat/welding/atmos	Initialize	code/modules/clothing/head/hardhat.dm:226	mapload	yes	full	proc
-proc	/obj/item/clothing/head/utility/hardhat/welding/atmos	worn_overlays	code/modules/clothing/head/hardhat.dm:230	standing,isinhands,icon_file,bodyshape	stub	deferred	proc
+proc	/obj/item/clothing/head/utility/hardhat/welding/atmos	worn_overlays	code/modules/clothing/head/hardhat.dm:230	standing,isinhands,icon_file,bodyshape	yes	full	proc
 type	/obj/item/clothing/head/utility/hardhat/pumpkinhead	/obj/item/clothing/head/utility/hardhat	code/modules/clothing/head/hardhat.dm:236	live	obj_item_clothing_head_utility_hardhat_pumpkinhead	1	0
 proc	/obj/item/clothing/head/utility/hardhat/pumpkinhead	Initialize	code/modules/clothing/head/hardhat.dm:258	mapload	yes	full	proc
 proc	/obj/item/clothing/head/utility/hardhat/pumpkinhead	set_light_on	code/modules/clothing/head/hardhat.dm:262	new_value	yes	full	proc
@@ -58855,7 +58855,7 @@ proc	/obj/item/clothing/suit/utility/radiation	Initialize	code/modules/clothing/
 type	/obj/item/clothing/suit/utility/radiation/cbrnsuit	/obj/item/clothing/suit/utility/radiation	code/modules/awaymissions/mission_code/heretic/cbrn.dm:18	live	obj_item_clothing_suit_utility_radiation_cbrnsuit	0	0
 type	/obj/item/clothing/suit/utility/fire	/obj/item/clothing/suit/utility	code/modules/clothing/suits/utility.dm:18	live	obj_item_clothing_suit_utility_fire	1	0
 proc	/obj/item/clothing/suit/utility/fire	Initialize	code/modules/clothing/suits/utility.dm:43	mapload	yes	full	proc
-proc	/obj/item/clothing/suit/utility/fire	worn_overlays	code/modules/clothing/suits/utility.dm:58	standing,isinhands,icon_file,bodyshape	stub	deferred	proc
+proc	/obj/item/clothing/suit/utility/fire	worn_overlays	code/modules/clothing/suits/utility.dm:58	standing,isinhands,icon_file,bodyshape	yes	full	proc
 type	/obj/item/clothing/suit/utility/fire/firefighter	/obj/item/clothing/suit/utility/fire	code/modules/clothing/suits/utility.dm:64	live	obj_item_clothing_suit_utility_fire_firefighter	0	0
 type	/obj/item/clothing/suit/utility/fire/heavy	/obj/item/clothing/suit/utility/fire	code/modules/clothing/suits/utility.dm:73	live	obj_item_clothing_suit_utility_fire_heavy	0	0
 type	/obj/item/clothing/suit/utility/fire/atmos	/obj/item/clothing/suit/utility/fire	code/modules/clothing/suits/utility.dm:80	live	obj_item_clothing_suit_utility_fire_atmos	0	0
@@ -59108,8 +59108,8 @@ proc	/obj/item/clothing/suit/apron/overalls	Initialize	code/modules/clothing/sui
 type	/obj/item/clothing/suit/apron/chef	/obj/item/clothing/suit/apron	code/modules/clothing/suits/jobs.dm:116	live	obj_item_clothing_suit_apron_chef	0	1
 type	/obj/item/clothing/suit/apron/surgical	/obj/item/clothing/suit/apron	code/modules/clothing/suits/jobs.dm:357	live	obj_item_clothing_suit_apron_surgical	1	1
 proc	/obj/item/clothing/suit/apron/surgical	Initialize	code/modules/clothing/suits/jobs.dm:380	mapload	yes	full	proc
-type	/obj/item/clothing/suit/hazardvest	/obj/item/clothing/suit	code/modules/clothing/suits/jobs.dm:184	live	obj_item_clothing_suit_hazardvest	0	1
-proc	/obj/item/clothing/suit/hazardvest	worn_overlays	code/modules/clothing/suits/jobs.dm:208	standing,isinhands,icon_file,bodyshape	stub	deferred	proc
+type	/obj/item/clothing/suit/hazardvest	/obj/item/clothing/suit	code/modules/clothing/suits/jobs.dm:184	live	obj_item_clothing_suit_hazardvest	1	1
+proc	/obj/item/clothing/suit/hazardvest	worn_overlays	code/modules/clothing/suits/jobs.dm:208	standing,isinhands,icon_file,bodyshape	yes	full	proc
 type	/obj/item/clothing/suit/hazardvest/press	/obj/item/clothing/suit/hazardvest	code/modules/clothing/suits/jobs.dm:214	live	obj_item_clothing_suit_hazardvest_press	0	0
 type	/obj/item/clothing/suit/atmos_overalls	/obj/item/clothing/suit	code/modules/clothing/suits/jobs.dm:431	live	obj_item_clothing_suit_atmos_overalls	1	0
 proc	/obj/item/clothing/suit/atmos_overalls	generate_digitigrade_icons	code/modules/clothing/suits/jobs.dm:460	base_icon,greyscale_colors	yes	full	proc

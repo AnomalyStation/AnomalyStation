@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M9 slice B (the emotes' overlays: the blush, the tears, the tongue): the whole file. The subtypes of other species (mutant parts,
-// markings, textures) come with those species. DEVIATION(DV12): the overlay's emissive blocker is not created (emissives are not
-// ported).
+// markings, textures) come with those species.
 
 ///Bodypart ovarlay datum. These can be added to any limb to give them a proper overlay, that'll even stay if the limb gets removed
 ///This is the abstract parent, don't use it!!
@@ -102,7 +101,11 @@ public partial class datum_bodypart_overlay : datum
 
         DmList created_overlays = Dm.list();
         created_overlays[main_image] = overlay_flags;
-        // tg: :93-95  the emissive blocker overlay (LIMB_OVERLAY_META): DEVIATION(DV12), emissives are not ported
+        if (blocks_emissive != EMISSIVE_BLOCK_NONE && limb != null)
+        {
+            object blocker_overlay = emissive_blocker(main_image.icon as object, main_image.icon_state, limb, main_image.layer, main_image.alpha);
+            created_overlays[blocker_overlay] = LIMB_OVERLAY_META;
+        }
         return created_overlays;
     }
 

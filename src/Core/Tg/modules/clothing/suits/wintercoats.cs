@@ -276,10 +276,8 @@ public partial class obj_item_clothing_suit_hooded_wintercoat_engineering : obj_
         bodyshape ??= NONE;
         DmList dot = null;
         dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape) as DmList;
-        // DEVIATION(DV12): . += emissive_appearance(icon_file, "[icon_state]-emissive", src, alpha = src.alpha, effect_type = EMISSIVE_SPECULAR), the
-        // coat's glow on the emissive plane, which the 3D client does not have
         if (!Dm.truthy(isinhands))
-            Dm.Deferred("code/modules/clothing/suits/wintercoats.dm:551", "worn_overlays: emissive_appearance of the engineering coat's lights (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon_file, Dm.text("[]-emissive", icon_state), this, alpha: alpha, effect_type: EMISSIVE_SPECULAR));
         return dot;
     }
 }
@@ -294,10 +292,8 @@ public partial class obj_item_clothing_head_hooded_winterhood_engineering : obj_
         bodyshape ??= NONE;
         DmList dot = null;
         dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape) as DmList;
-        // DEVIATION(DV12): . += emissive_appearance(icon_file, "[icon_state]-emissive", src, alpha = src.alpha, effect_type = EMISSIVE_SPECULAR), the
-        // hood's glow on the emissive plane, which the 3D client does not have
         if (!Dm.truthy(isinhands))
-            Dm.Deferred("code/modules/clothing/suits/wintercoats.dm:564", "worn_overlays: emissive_appearance of the engineering hood's lights (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon_file, Dm.text("[]-emissive", icon_state), this, alpha: alpha, effect_type: EMISSIVE_SPECULAR));
         return dot;
     }
 }

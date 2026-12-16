@@ -294,9 +294,6 @@
 ## Gaps J4 (D298): security and detective gear
 #
 # Gaps J5 (D298): the job gear of medical, science and engineering; not-translated.md section 114.
-/obj/item/clothing/suit/utility/fire	worn_overlays	M10+	deferred	the emissive stripe (DV12)
-/obj/item/clothing/head/utility/hardhat/welding/atmos	worn_overlays	M10+	deferred	the emissive stripe (DV12)
-/obj/item/clothing/suit/hazardvest	worn_overlays	M10+	deferred	the emissive stripe (DV12)
 /obj/item/book/manual/wiki	display_content	M10+	deferred	the wiki page in a browser window; the client has no web view (no wikiurl is configured either)
 
 ## Gaps J6 (D298): the mining and cargo gear

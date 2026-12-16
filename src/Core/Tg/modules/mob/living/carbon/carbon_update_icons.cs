@@ -295,8 +295,7 @@ public partial class mob_living_carbon : mob_living
             mutable_appearance handcuff_overlay = mutable_appearance(Dm.resource("icons/mob/simple/mob.dmi"), "handcuff1", -HANDCUFF_LAYER) as mutable_appearance;
             if (handcuffed.blocks_emissive != EMISSIVE_BLOCK_NONE)
             {
-                // DEVIATION(DV12): emissive blockers are not created (lighting planes are not ported)
-                Dm.Deferred("code/modules/mob/living/carbon/carbon_update_icons.dm:343", "update_worn_handcuffs: the emissive blocker of the handcuff overlay (DV12)");
+                Dm.append(ref handcuff_overlay.overlays, emissive_blocker(handcuff_overlay.icon, handcuff_overlay.icon_state, this, alpha: handcuff_overlay.alpha));
             }
             apply_height(handcuff_overlay, LOWER_BODY); // low hanging
             overlays_standing[HANDCUFF_LAYER] = handcuff_overlay;
@@ -650,8 +649,7 @@ public partial class obj_item : obj
         dot = Dm.list();
         if (blocks_emissive != EMISSIVE_BLOCK_NONE)
         {
-            // DEVIATION(DV12): emissive blockers are not created (lighting planes are not ported)
-            Dm.Deferred("code/modules/mob/living/carbon/carbon_update_icons.dm:360", "worn_overlays: the emissive blocker of a worn item (DV12)");
+            Dm.append(ref dot, emissive_blocker(standing.icon, standing.icon_state, this));
         }
         if (Dm.truthy(this._listen_lookup?[COMSIG_ITEM_GET_WORN_OVERLAYS]))
             this._SendSignal(COMSIG_ITEM_GET_WORN_OVERLAYS, Dm.list(this, dot, standing, isinhands, icon_file, bodyshape));

@@ -183,8 +183,8 @@ public partial class obj_item_clothing_head_utility_hardhat_pumpkinhead : obj_it
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): if(light_on) . += emissive_appearance(icon, "carved_pumpkin-emissive", src, alpha = src.alpha): the
-        // carved face's glow on the emissive plane is not created (the lamp itself lights the room)
+        if (Dm.truthy(light_on))
+            Dm.append(dot as DmList, emissive_appearance(icon, "carved_pumpkin-emissive", this, alpha: alpha));
         return dot;
     }
 
@@ -193,8 +193,8 @@ public partial class obj_item_clothing_head_utility_hardhat_pumpkinhead : obj_it
     {
         bodyshape ??= NONE;
         object dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape);
-        // DEVIATION(DV12): if(light_on && !isinhands) . += emissive_appearance(icon_file, "carved_pumpkin-emissive", src, alpha =
-        // src.alpha): the worn glow on the emissive plane is not created
+        if (Dm.truthy(light_on) && !Dm.truthy(isinhands))
+            Dm.append(dot as DmList, emissive_appearance(icon_file, "carved_pumpkin-emissive", this, alpha: alpha));
         return dot;
     }
 

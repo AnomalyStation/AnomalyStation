@@ -29,8 +29,8 @@ public partial class obj_item_clothing_suit_hooded_ethereal_raincoat : obj_item_
     {
         bodyshape ??= NONE;
         object dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape);
-        // DEVIATION(DV12): if(!isinhands) . += emissive_appearance('icons/mob/clothing/suits/ethereal.dmi', "eth_raincoat_glow_worn",
-        // offset_spokesman = src, alpha = src.alpha): the worn pattern's glow on the emissive plane is not created
+        if (!Dm.truthy(isinhands))
+            Dm.append(dot as DmList, emissive_appearance(Dm.resource("icons/mob/clothing/suits/ethereal.dmi"), "eth_raincoat_glow_worn", this, alpha: alpha));
         return dot;
     }
 
@@ -38,8 +38,7 @@ public partial class obj_item_clothing_suit_hooded_ethereal_raincoat : obj_item_
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): . += emissive_appearance('icons/obj/clothing/suits/ethereal.dmi', "eth_raincoat_glow", offset_spokesman = src,
-        // alpha = src.alpha): the pattern's glow on the emissive plane is not created
+        Dm.append(dot as DmList, emissive_appearance(Dm.resource("icons/obj/clothing/suits/ethereal.dmi"), "eth_raincoat_glow", this, alpha: alpha));
         return dot;
     }
 }

@@ -5285,3 +5285,12 @@ ship and announcement) and the hunters' five shuttles converted (`_maps/shuttles
 hunters' arrival and docks their ship at the station's auxiliary dock. Deviation: DV1495 (the hunters' result compares the lists'
 lengths). The fugitive and the hunter have no info window of their own: tg's AntagInfoGeneric shows their objective.
 Closed: nothing is left.
+## 453. Bodies, organs and worn things (emissives-logs-db.md E4)
+The package gave tg's emissive lines back to the bodies and what they wear: the limbs' blockers and glows (`_bodyparts.dm:1386-1513`,
+the husk blood), the hair's blockers, the mutant overlays' emissive layers, the eyes' glow or blocker, the inner cat ear, the
+augments and the autosurgeon, the carbon's handcuff and worn-item blockers (the alien's too), the fire overlay's glow, the glowing
+blood on clothing, the worn stripes and glows (hazard vest, fire suit, atmos hardhat, engineering coats, the atmos overalls, the
+traffic cone, the press helmet and vest, the security jacket, the pumpkin hat, the wreath, the glow shoes, the ghost sheet, the
+ethereal suit and tunic, the kheiral cuffs), the cerulean's skeleton and the drake's and dragonman's statues. What is left:
+| `antagonists/changeling/powers/mutations.dm` | the DV12 line stays: another branch is changing that file | the changeling's powers | after the blood worms | `antagonists/changeling/powers/mutations.cs` |
+| `hallucination/eyes_in_dark.dm:75-76` | the hallucinated eyes' glow stays a client-only image | the hallucination | the hallucination package | `modules/hallucination/eyes_in_dark.cs` |

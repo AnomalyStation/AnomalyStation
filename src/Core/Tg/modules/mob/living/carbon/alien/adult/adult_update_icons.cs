@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps X5 (D333): the whole file, the adult castes' icon states (alienX, _dead, _husked, _unconscious, _pounce, _sleep, _leap, the
-// spit overlay, the queen sheet's inhands). The emissive blockers are not made (DV12, as the carbons').
+// spit overlay, the queen sheet's inhands).
 
 // tg: code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:2
 public partial class mob_living_carbon_alien_adult : mob_living_carbon_alien
@@ -112,10 +112,7 @@ public partial class mob_living_carbon_alien_adult : mob_living_carbon_alien
         {
             mutable_appearance handcuff_overlay = mutable_appearance(dmi_file, cuff_icon, -HANDCUFF_LAYER) as mutable_appearance;
             if (handcuffed.blocks_emissive != EMISSIVE_BLOCK_NONE)
-            {
-                // DEVIATION(DV12): emissive blockers are not created (lighting planes are not ported)
-                Dm.Deferred("code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:68", "update_worn_handcuffs: the emissive blocker of the alien's handcuff overlay (DV12)");
-            }
+                Dm.append(ref handcuff_overlay.overlays, emissive_blocker(handcuff_overlay.icon as object, handcuff_overlay.icon_state, this, alpha: handcuff_overlay.alpha));
 
             overlays_standing[HANDCUFF_LAYER] = handcuff_overlay;
             apply_overlay(HANDCUFF_LAYER);
@@ -142,7 +139,7 @@ public partial class mob_living_carbon_alien_adult_royal : mob_living_carbon_ali
                 itm_state = l_hand.icon_state;
             mutable_appearance l_hand_item = mutable_appearance(alt_inhands_file, Dm.text("[][]_l", itm_state, caste), -HANDS_LAYER) as mutable_appearance;
             if (l_hand.blocks_emissive != EMISSIVE_BLOCK_NONE)
-                Dm.Deferred("code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:87", "update_held_items: the emissive blocker of the royal's left inhand (DV12)");
+                Dm.append(ref l_hand_item.overlays, emissive_blocker(l_hand_item.icon as object, l_hand_item.icon_state, this, alpha: l_hand_item.alpha));
             Dm.append(ref hands, l_hand_item);
         }
 
@@ -154,7 +151,7 @@ public partial class mob_living_carbon_alien_adult_royal : mob_living_carbon_ali
                 itm_state = r_hand.icon_state;
             mutable_appearance r_hand_item = mutable_appearance(alt_inhands_file, Dm.text("[][]_r", itm_state, caste), -HANDS_LAYER) as mutable_appearance;
             if (r_hand.blocks_emissive != EMISSIVE_BLOCK_NONE)
-                Dm.Deferred("code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:97", "update_held_items: the emissive blocker of the royal's right inhand (DV12)");
+                Dm.append(ref r_hand_item.overlays, emissive_blocker(r_hand_item.icon as object, r_hand_item.icon_state, this, alpha: r_hand_item.alpha));
             Dm.append(ref hands, r_hand_item);
         }
 

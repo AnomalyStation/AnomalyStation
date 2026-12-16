@@ -95,9 +95,12 @@ public partial class datum_bodypart_overlay_simple_augment : datum_bodypart_over
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:71
     public override async DmTask<object> get_overlay(obj_item_bodypart limb = null, object layer_index = null, object layer_real = null)
     {
-        object dot = await base.get_overlay(limb, layer_index, layer_real);
+        DmList dot = await base.get_overlay(limb, layer_index, layer_real) as DmList;
         if (Dm.truthy(emissive))
-            Dm.Deferred("code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:73", "get_overlay: the augment's emissive appearance (emissives, DV12)");
+        {
+            mutable_appearance emissive_overlay = (mutable_appearance)emissive_appearance(icon, Dm.text("[][][]_e", icon_state, Dm.truthy(layer_index) ? Dm.text("_[]", layer_index) : "", ""), limb, Dm.num(layer_real));
+            dot[emissive_overlay] = LIMB_OVERLAY_META;
+        }
         return dot;
     }
 }

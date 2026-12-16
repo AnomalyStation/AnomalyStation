@@ -546,8 +546,8 @@ public partial class obj_item_organ_eyes_robotic_tacvisor : obj_item_organ_eyes_
         {
             mutable_appearance display_overlay = mutable_appearance(eye_icon, Dm.text("[]_[]", eye_icon_state, LOWER_TEXT(visor_display)), -EYES_LAYER) as mutable_appearance;
             Dm.append(eye_overlays, display_overlay);
-            // if(!(parent.obscured_slots & HIDEEYES)) eye_overlays += emissive_appearance(...): DEVIATION(DV12): the emissive plane is not
-            // drawn (D24); the display overlay above shows the screen.
+            if (!Dm.truthy(Dm.bitand(parent.obscured_slots, HIDEEYES)))
+                Dm.append(eye_overlays, emissive_appearance(eye_icon, Dm.text("[]_[]", eye_icon_state, LOWER_TEXT(visor_display)), parent, -EYES_LAYER));
         }
 
         if (limb == null)

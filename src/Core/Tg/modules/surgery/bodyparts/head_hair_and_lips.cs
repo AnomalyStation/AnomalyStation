@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file (M2 P3): the head's lips, hair and eye overlays and the human's hair and lips setters. M10x slice D2: the hair,
 // facial hair and gradient overlays from SSaccessories' accessories and the eyes' body overlay (the blended icons are recipes the
-// client draws, icon.cs; DV12: no emissive blockers).
+// client draws, icon.cs).
 
 // tg: code/modules/surgery/bodyparts/head_hair_and_lips.dm:1
 public partial class obj_item_bodypart_head : obj_item_bodypart
@@ -122,13 +122,22 @@ public partial class obj_item_bodypart_head : obj_item_bodypart
         if (sprite_accessory == null || Dm.eq(sprite_accessory.icon_state, SPRITE_ACCESSORY_NONE))
             return dot;
 
+        atom location = (loc is var or__l && Dm.truthy(or__l) ? or__l : (owner is var or__o && Dm.truthy(or__o) ? or__o : (atom)this)) as atom;
         object image_dir = Dm.truthy(dropped) ? SOUTH : null;
 
         // Overlay
         image facial_hair_overlay = image(sprite_accessory.icon, icon_state: sprite_accessory.icon_state, layer: -HAIR_LAYER, dir: image_dir);
         facial_hair_overlay.alpha = facial_hair_alpha;
         set_overlay_hair_color(facial_hair_overlay, facial_hair_color);
-        // DEVIATION(DV12): no emissive blocker (:79-84).
+        // Emissive blocker
+        if (blocks_emissive != EMISSIVE_BLOCK_NONE)
+        {
+            image em_block = (image)emissive_blocker(facial_hair_overlay.icon as object, facial_hair_overlay.icon_state, location, -HAIR_LAYER, facial_hair_alpha);
+            if (Dm.truthy(dropped))
+                em_block = image(em_block, dir: SOUTH);
+            worn_face_offset?.apply_offset(em_block);
+            Dm.append(ref dot, em_block);
+        }
 
         //Offsets
         worn_face_offset?.apply_offset(facial_hair_overlay);
@@ -171,6 +180,7 @@ public partial class obj_item_bodypart_head : obj_item_bodypart
         if (hair_sprite_accessory == null || Dm.eq(hair_sprite_accessory.icon_state, SPRITE_ACCESSORY_NONE))
             return dot;
 
+        atom location = (loc is var or__l && Dm.truthy(or__l) ? or__l : (owner is var or__o && Dm.truthy(or__o) ? or__o : (atom)this)) as atom;
         object image_dir = Dm.truthy(dropped) ? SOUTH : null;
 
         DmList all_hair_overlays = Dm.list();
@@ -199,7 +209,15 @@ public partial class obj_item_bodypart_head : obj_item_bodypart
             set_overlay_hair_color(hair_overlay, hair_color);
             hair_overlay.alpha = hair_alpha;
             hair_overlay.pixel_z = hair_sprite_accessory.y_offset;
-            // DEVIATION(DV12): no emissive blocker (:142-148).
+            // Emissive blocker
+            if (blocks_emissive != EMISSIVE_BLOCK_NONE)
+            {
+                image em_block = (image)emissive_blocker(hair_overlay.icon as object, hair_overlay.icon_state, location, -HAIR_LAYER, hair_alpha);
+                if (Dm.truthy(dropped))
+                    em_block = image(em_block, dir: SOUTH);
+                em_block.pixel_z = hair_sprite_accessory.y_offset;
+                Dm.append(ref dot, em_block);
+            }
             // Offsets
             worn_face_offset?.apply_offset(hair_overlay);
             Dm.append(ref dot, hair_overlay);

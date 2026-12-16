@@ -11,45 +11,6 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// tg: code/modules/clothing/head/hardhat.dm:207
-public partial class obj_item_clothing_head_utility_hardhat_welding_atmos
-{
-    // tg: code/modules/clothing/head/hardhat.dm:230
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object worn_overlays(mutable_appearance standing = null, float? isinhands = null, object icon_file = null, float? bodyshape = null)
-    {
-        Dm.Deferred("code/modules/clothing/head/hardhat.dm:230", "worn_overlays: the emissive stripe (DV12) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/clothing/suits/utility.dm:18
-public partial class obj_item_clothing_suit_utility_fire
-{
-    // tg: code/modules/clothing/suits/utility.dm:58
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object worn_overlays(mutable_appearance standing = null, float? isinhands = null, object icon_file = null, float? bodyshape = null)
-    {
-        Dm.Deferred("code/modules/clothing/suits/utility.dm:58", "worn_overlays: the emissive stripe (DV12) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/clothing/suits/jobs.dm:184
-public partial class obj_item_clothing_suit_hazardvest
-{
-    // tg: code/modules/clothing/suits/jobs.dm:208
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object worn_overlays(mutable_appearance standing = null, float? isinhands = null, object icon_file = null, float? bodyshape = null)
-    {
-        Dm.Deferred("code/modules/clothing/suits/jobs.dm:208", "worn_overlays: the emissive stripe (DV12) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/modules/projectiles/guns/energy.dm:2
 public partial class obj_item_gun_energy
 {
