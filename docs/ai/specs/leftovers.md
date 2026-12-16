@@ -41,9 +41,9 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 |---|---|---|---|---|---|---|---|
 | `Dm.Deferred` sites | 0 | 32 | 208 | 0 | 0 | 5 | 245 |
 | `live-partial.txt` rows | 0 | 79 | 28 | 0 | 0 | 0 | 107 |
-| `not-translated.md` rows | 2 | 184 | 231 | 2 | 148 | 0 | 567 |
+| `not-translated.md` rows | 2 | 182 | 231 | 2 | 148 | 0 | 565 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 300 | 468 | 2 | 148 | 5 | 925 |
+| All | 2 | 298 | 468 | 2 | 148 | 5 | 923 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -633,14 +633,14 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 
-### Group 4: everything else, the antagonists last (174 items; planned in `antagonists.md`)
+### Group 4: everything else, the antagonists last (172 items; planned in `antagonists.md`)
 
 | System | Items | Examples |
 |---|---|---|
 | antag: ninja | 42 | /obj/machinery/door/airlock ninjadrain_a; /obj/machinery/door/window ninjadrain_ac; /obj/structure/cable ninjadrain_act; /obj/structure/cable ninjadrain_charge ... |
 | antag: heretic | 28 | code/game/objects/items/grenades/_grenad; code/game/objects/items/devices/transfer; code/modules/surgery/organs/internal/cyb; code/modules/reagents/chemistry/reagents ... |
-| antag: cult | 25 | code/game/turfs/open/floor/reinforced_fl; code/modules/library/bibles.dm:325; code/datums/elements/nullrod_core.dm:14; code/datums/elements/nullrod_core.dm:32 ... |
-| antag: abductors | 7 | camera_advanced.dm:150; construction_con; projectile/beams.dm:430; implants/implant_abductor.dm; abductor/equipment/glands/heal.dm, viral ... |
+| antag: cult | 26 | code/game/turfs/open/floor/reinforced_fl; code/modules/library/bibles.dm:325; code/datums/elements/nullrod_core.dm:14; code/datums/elements/nullrod_core.dm:32 ... |
+| antag: abductors | 8 | camera_advanced.dm:150; construction_con; projectile/beams.dm:430; implants/implant_abductor.dm; abductor/equipment/glands/heal.dm, viral ... |
 | blob plan B5 | 7 | code/modules/antagonists/blob/structures; /mob/eye/blob create_spore; /mob/eye/blob create_blobbernaut; /mob/eye/blob pick_blobbernaut_candidate ... |
 | antag: traitor stealing objectives | 6 | `code/game/gamemodes/objective_items.dm:; `code/game/objects/items/weaponry/melee/ |
 | antag: pirates | 3 | pirate_shuttle_equipment.dm:1-171, :423-; antagonists/pirate/ silverscales, deathm; pirates.dm map |
@@ -651,7 +651,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | antag: nukies' battlecruiser | 2 | emags.dm:227-252, computer/communication; communications.dm:122-135 |
 | per type | 2 | `code/controllers/subsystem/points_of_in; `code/game/objects/effects/anomalies/ano |
 | the CTF minigame | 2 | `code/modules/admin/verbs/secrets.dm`; `code/modules/admin/verbs/debug.dm:658` |
-| antag: one item each | 29 | code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls.; `code/_onclick/item_attack.dm:452` ... |
+| antag: one item each | 25 | code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls.; `code/_onclick/item_attack.dm:452` ... |
 | one item each | 10 | `code/datums/elements/drag_activation.dm; `code/modules/mob/living/carbon/carbon_d; cannonball.dm:90-170; /obj/vehicle/sealed/car (base, speedwago ... |
 
 ## 5. Never or not now (C)
