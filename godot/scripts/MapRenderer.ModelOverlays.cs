@@ -108,6 +108,16 @@ public partial class MapRenderer
             && _replica.ResolveResource(o.Icon) is string icon && _standingPrefixes.Any(p => icon.StartsWith(p, System.StringComparison.Ordinal));
     }
 
+    private HashSet<string> _modelOverlays;
+
+    // An overlay a part of the thing's model draws as a model of its own (ModelEntry.ModelOverlays: a bonfire's grill), left out of the live picture.
+    private bool IsModelOverlay(TableRef overlay)
+    {
+        _modelOverlays ??= _models?.Catalog.Entries.SelectMany(e => e.ModelOverlays.SelectMany(s => e.Icons.Select(i => i + "|" + s))).ToHashSet() ?? new HashSet<string>();
+        return _modelOverlays.Count > 0 && _replica != null && _replica.TryGetAppearance(overlay, out AppearanceEntry o)
+            && _modelOverlays.Contains(_replica.ResolveResource(o.Icon) + "|" + _tables.ResolveString(o.IconState));
+    }
+
     private readonly Dictionary<StaticRecord, List<MeshInstance3D>> _standing = new();
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Raster, Mesh> StandingMeshes = new();
     private static Shader _standingShader;

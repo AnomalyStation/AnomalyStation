@@ -212,9 +212,9 @@
     ]
   },
   "washing_machine": {
-    "triangles": 410,
+    "triangles": 840,
     "meshes": 7,
-    "notes": "Hollow cabinet, rotating drum and hinged circular door. Empty/full/bloody source content layers. Clothes are runtime attachments; running blood effect remains source metadata.",
+    "notes": "Closed cabinet and recessed spin drum. Shared left hinge for the glass and door, 90 degrees in 0.63 s. Original washing_machine atlas and mutually exclusive load states.",
     "parts": [
       "Washer_Shell",
       "Drum",
@@ -226,45 +226,56 @@
     ]
   },
   "coffee_machine_impressa": {
-    "triangles": 72,
-    "meshes": 1,
-    "notes": "Tabletop Impressa with actual pot cavity and dispenser nozzle. Pot, cups, sugar and bean attachments are dynamic; their original source overlays retained, not baked into body.",
+    "triangles": 336,
+    "meshes": 7,
+    "notes": "Open brewing bay with drip tray, separate pot, handle and lidded bean hopper.",
     "parts": [
-      "Coffee_Machine"
+      "Coffee_Machine",
+      "Brew_Head",
+      "Drip_Tray",
+      "Grinder_Hopper",
+      "Hopper_Lid",
+      "Coffee_Pot",
+      "Pot_Handle"
     ]
   },
   "kitchen_oven": {
-    "triangles": 180,
+    "triangles": 312,
     "meshes": 7,
-    "notes": "Hollow oven, tray and bottom-hinged framed glass door. Source on/off lamp. Range adds two burners; oven has a tall backguard. Food and flame visuals are runtime attachments.",
+    "notes": "Deep oven cavity with runners, sliding tray and bottom-hinged glazed door. Separate heat lamp states.",
     "parts": [
       "Oven_Shell",
-      "Oven_Tray",
-      "Oven_Door",
       "Door_Glass",
-      "Backguard",
+      "Oven_Door",
+      "Oven_Tray",
       "Heat_Lamp_oven_off",
-      "Heat_Lamp_oven_on"
+      "Heat_Lamp_oven_on",
+      "Backguard"
     ]
   },
   "kitchen_range": {
-    "triangles": 224,
-    "meshes": 7,
-    "notes": "Hollow oven, tray and bottom-hinged framed glass door. Source on/off lamp. Range adds two burners; oven has a tall backguard. Food and flame visuals are runtime attachments.",
+    "triangles": 416,
+    "meshes": 12,
+    "notes": "Twin burners with flame frames and pilot, sliding oven tray and hinged glazed door.",
     "parts": [
       "Oven_Shell",
-      "Oven_Tray",
-      "Oven_Door",
       "Door_Glass",
-      "Burners",
+      "Oven_Door",
+      "Oven_Tray",
       "Heat_Lamp_range_off",
-      "Heat_Lamp_range_on"
+      "Heat_Lamp_range_on",
+      "Burners",
+      "Burner_Flame_Frame_1",
+      "Burner_Flame_Frame_2",
+      "Burner_Flame_Frame_3",
+      "Burner_Flame_Frame_4",
+      "Burner_Green_Pilot"
     ]
   },
   "griddle": {
-    "triangles": 144,
+    "triangles": 308,
     "meshes": 7,
-    "notes": "One shared griddle for the three source control variants; original flat cooking surface remains clear for dynamically placed food. Food stand subtype is not present in this audit.",
+    "notes": "Raised cooking plate with splash guards, braced legs and three independent controls.",
     "parts": [
       "Griddle",
       "Control_griddle1_off",
@@ -276,9 +287,9 @@
     ]
   },
   "deep_fryer": {
-    "triangles": 216,
+    "triangles": 548,
     "meshes": 5,
-    "notes": "Two independently modelled baskets with handles and lowering/raising clips; off/on controls. Source start/stop interpreted as physical basket movement. Grease overlay and oil bubbles remain source metadata for runtime.",
+    "notes": "Twin oil wells with moving baskets, grips and power indicators.",
     "parts": [
       "Fryer_Cabinet",
       "Basket_0",
@@ -288,9 +299,9 @@
     ]
   },
   "food_processor": {
-    "triangles": 36,
+    "triangles": 180,
     "meshes": 2,
-    "notes": "Same geometry layout for food/slime variants; original palette atlas and separate side maintenance cover. No invented rotating exterior; processing uses contents and sound in source.",
+    "notes": "Recessed feed hopper, extrusion plate and hinged service hatch.",
     "parts": [
       "Processor",
       "Service_Hatch"
@@ -319,21 +330,29 @@
     ]
   },
   "food_cart": {
-    "triangles": 244,
+    "triangles": 412,
     "meshes": 2,
-    "notes": "Wheeled serving cart with original parasol silhouette and top compartments. Food and icecream selections supplied at runtime; no duplicate copies per menu item.",
+    "notes": "Food bins, worktop, push handle, wheels, supports and striped parasol.",
     "parts": [
       "Cart",
       "Parasol"
     ]
   },
   "icecream_cart": {
-    "triangles": 244,
+    "triangles": 396,
     "meshes": 2,
-    "notes": "Wheeled serving cart with original parasol silhouette and top compartments. Food and icecream selections supplied at runtime; no duplicate copies per menu item.",
+    "notes": "Lidded ice cream wells, push handle, wheels, supports and striped parasol.",
     "parts": [
       "Cart",
       "Parasol"
+    ]
+  },
+  "griddle_stand": {
+    "triangles": 144,
+    "meshes": 1,
+    "notes": "Counter griddle with FOOD sign, framed panels and rear vents.",
+    "parts": [
+      "Griddle stand"
     ]
   }
 }

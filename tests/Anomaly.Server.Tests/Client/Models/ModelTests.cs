@@ -949,16 +949,16 @@ public sealed class ModelTests
     }
 
     [Theory]
-    [InlineData("icons/obj/machines/camera.dmi", "camera")]
-    [InlineData("icons/obj/machines/camera.dmi", "camera_off")]
-    [InlineData("icons/obj/machines/camera.dmi", "xraycamera")]
-    [InlineData("icons/obj/machines/camera.dmi", "xraycamera_off")]
-    public void CamerasKeepTheirAnimatedSprites(string icon, string state)
-    {
-        // The owner, 2026-10-23: cameras must remain 2D in every operational state (the vents and scrubbers are models again, 2026-10-29).
-        Assert.Null(Catalog.Find(icon, state));
-        Assert.Null(Catalog.Find(icon, state, new[] { "broken", "overclocked", "vent_cap", "scrub_cap", "camera_panel", "camera_on", "camera_in_use", "camera_emp", "xraycamera_on", "xraycamera_in_use", "xraycamera_emp" }));
-    }
+    [InlineData("camera", null, "security_camera_on")]
+    [InlineData("camera", "camera_in_use", "security_camera_in_use")]
+    [InlineData("camera", "camera_panel", "security_camera_panel_open")]
+    [InlineData("camera_off", null, "security_camera_off")]
+    [InlineData("camera_off", "camera_emp", "security_camera_emp")]
+    [InlineData("xraycamera", null, "security_camera_xray_on")]
+    [InlineData("xraycamera", "xraycamera_in_use", "security_camera_xray_in_use")]
+    [InlineData("xraycamera_off", "xraycamera_emp", "security_camera_xray_emp")]
+    public void CamerasPickTheModelOfTheirStateAndOverlay(string state, string overlay, string id)
+        => Assert.Equal(id, Catalog.Find("icons/obj/machines/camera.dmi", state, overlay == null ? null : new[] { overlay })?.Id);
 
     [Theory]
     [InlineData("vent_off", "vent_pump_off")]

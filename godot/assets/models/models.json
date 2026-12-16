@@ -5806,144 +5806,234 @@
         "model": "machines/fire_alarm/fire_alarm_frame.glb"
       }
     },
-    // {
-    //   // tg's security camera (camera.dm update_icon_state, update_overlays): [xray]camera enabled, [xray]camera_off disabled or EMPed; overlays
-    //   // camera_panel, _in_use, _on, _emp. An enabled camera without an overlay (the port's camera has no procs yet) shows its on model.
-    //   "id": "security_camera_panel_open",
-    //   "icons": [ "icons/obj/machines/camera.dmi" ],
-    //   "states": [ "camera" ],
-    //   "overlays": [ "camera_panel" ],
-    //   "rule": "wall",
-    //   "texture": "model",
-    //   "source": { "width": 0.9, "height": 0.9 },
-    //   "fit": { "width": "uniform", "height": 2.0 },
-    //   "offset": [ 0, 0, -1.0 ],
-    //   "parts": {
-    //     "model": "machines/security_camera/security_camera_panel_open.glb"
-    //   }
-    // },
-    // {
-    //   "id": "security_camera_in_use",
-    //   "icons": [ "icons/obj/machines/camera.dmi" ],
-    //   "states": [ "camera" ],
-    //   "overlays": [ "camera_in_use" ],
-    //   "rule": "wall",
-    //   "texture": "model",
-    //   "source": { "width": 0.9, "height": 0.9 },
-    //   "fit": { "width": "uniform", "height": 2.0 },
-    //   "offset": [ 0, 0, -1.0 ],
-    //   "parts": {
-    //     "model": "machines/security_camera/security_camera_in_use.glb"
-    //   }
-    // },
-    // {
-    //   "id": "security_camera_on",
-    //   "icons": [ "icons/obj/machines/camera.dmi" ],
-    //   "states": [ "camera" ],
-    //   "rule": "wall",
-    //   "texture": "model",
-    //   "source": { "width": 0.9, "height": 0.9 },
-    //   "fit": { "width": "uniform", "height": 2.0 },
-    //   "offset": [ 0, 0, -1.0 ],
-    //   "parts": {
-    //     "model": "machines/security_camera/security_camera_on.glb"
-    //   }
-    // },
-    // {
-    //   "id": "security_camera_emp",
-    //   "icons": [ "icons/obj/machines/camera.dmi" ],
-    //   "states": [ "camera_off" ],
-    //   "overlays": [ "camera_emp" ],
-    //   "rule": "wall",
-    //   "texture": "model",
-    //   "source": { "width": 0.9, "height": 0.9 },
-    //   "fit": { "width": "uniform", "height": 2.0 },
-    //   "offset": [ 0, 0, -1.0 ],
-    //   "parts": {
-    //     "model": "machines/security_camera/security_camera_emp.glb"
-    //   }
-    // },
-    // {
-    //   "id": "security_camera_off",
-    //   "icons": [ "icons/obj/machines/camera.dmi" ],
-    //   "states": [ "camera_off" ],
-    //   "rule": "wall",
-    //   "texture": "model",
-    //   "source": { "width": 0.9, "height": 0.9 },
-    //   "fit": { "width": "uniform", "height": 2.0 },
-    //   "offset": [ 0, 0, -1.0 ],
-    //   "parts": {
-    //     "model": "machines/security_camera/security_camera_off.glb"
-    //   }
-    // },
-    // {
-    //   "id": "security_camera_xray_panel_open",
-    //   "icons": [ "icons/obj/machines/camera.dmi" ],
-    //   "states": [ "xraycamera" ],
-    //   "overlays": [ "camera_panel" ],
-    //   "rule": "wall",
-    //   "texture": "model",
-    //   "source": { "width": 0.9, "height": 0.9 },
-    //   "fit": { "width": "uniform", "height": 2.0 },
-    //   "offset": [ 0, 0, -1.0 ],
-    //   "parts": {
-    //     "model": "machines/security_camera/security_camera_xray_panel_open.glb"
-    //   }
-    // },
-    // {
-    //   "id": "security_camera_xray_in_use",
-    //   "icons": [ "icons/obj/machines/camera.dmi" ],
-    //   "states": [ "xraycamera" ],
-    //   "overlays": [ "xraycamera_in_use" ],
-    //   "rule": "wall",
-    //   "texture": "model",
-    //   "source": { "width": 0.9, "height": 0.9 },
-    //   "fit": { "width": "uniform", "height": 2.0 },
-    //   "offset": [ 0, 0, -1.0 ],
-    //   "parts": {
-    //     "model": "machines/security_camera/security_camera_xray_in_use.glb"
-    //   }
-    // },
-    // {
-    //   "id": "security_camera_xray_on",
-    //   "icons": [ "icons/obj/machines/camera.dmi" ],
-    //   "states": [ "xraycamera" ],
-    //   "rule": "wall",
-    //   "texture": "model",
-    //   "source": { "width": 0.9, "height": 0.9 },
-    //   "fit": { "width": "uniform", "height": 2.0 },
-    //   "offset": [ 0, 0, -1.0 ],
-    //   "parts": {
-    //     "model": "machines/security_camera/security_camera_xray_on.glb"
-    //   }
-    // },
-    // {
-    //   "id": "security_camera_xray_emp",
-    //   "icons": [ "icons/obj/machines/camera.dmi" ],
-    //   "states": [ "xraycamera_off" ],
-    //   "overlays": [ "xraycamera_emp" ],
-    //   "rule": "wall",
-    //   "texture": "model",
-    //   "source": { "width": 0.9, "height": 0.9 },
-    //   "fit": { "width": "uniform", "height": 2.0 },
-    //   "offset": [ 0, 0, -1.0 ],
-    //   "parts": {
-    //     "model": "machines/security_camera/security_camera_xray_emp.glb"
-    //   }
-    // },
-    // {
-    //   "id": "security_camera_xray_off",
-    //   "icons": [ "icons/obj/machines/camera.dmi" ],
-    //   "states": [ "xraycamera_off" ],
-    //   "rule": "wall",
-    //   "texture": "model",
-    //   "source": { "width": 0.9, "height": 0.9 },
-    //   "fit": { "width": "uniform", "height": 2.0 },
-    //   "offset": [ 0, 0, -1.0 ],
-    //   "parts": {
-    //     "model": "machines/security_camera/security_camera_xray_off.glb"
-    //   }
-    // },
+    {
+      // tg's security camera (camera.dm update_icon_state, update_overlays): [xray]camera enabled, [xray]camera_off disabled or EMPed; overlays camera_panel,
+      // [xray]camera_in_use, _on, _emp. The model is tg's side view of it standing out of the wall (the east picture, as the fin it replaces), one mesh for each
+      // frame of its sweep and of its light: the mesh of the frame its picture shows is drawn (animFrame), the body with the live picture. An EMPed camera is the off
+      // camera with the EMP model's sparks. An enabled camera with neither light overlay shows its on model.
+      "id": "security_camera_panel_open",
+      "icons": [ "icons/obj/machines/camera.dmi" ],
+      "states": [ "camera" ],
+      "overlays": [ "camera_panel" ],
+      "rule": "wall",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
+      "offset": [ 0, 0, -1.0 ],
+      "parts": {
+        "model": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Body_0.004", "animFrame": 0},
+        "Body_1": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Body_1.003", "animFrame": 1},
+        "Body_2": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Body_2.003", "animFrame": 2},
+        "Body_3": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Body_3.003", "animFrame": 3},
+        "Body_4": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Body_4.003", "animFrame": 4},
+        "Body_5": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Body_5.003", "animFrame": 5},
+        "Body_6": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Body_6.003", "animFrame": 6},
+        "Light_0": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Light_0.003", "animFrame": 0},
+        "Light_1": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Light_1.003", "animFrame": 1},
+        "Light_2": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Light_2.003", "animFrame": 2},
+        "Light_3": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Light_3.003", "animFrame": 3},
+        "Light_4": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Light_4.002", "animFrame": 4},
+        "Light_5": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Light_5.002", "animFrame": 5},
+        "Light_6": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Light_6.002", "animFrame": 6},
+        "Panel": {"file": "machines/security_camera/security_camera_panel_open.glb", "node": "Panel"}
+      }
+    },
+    {
+      "id": "security_camera_in_use",
+      "icons": [ "icons/obj/machines/camera.dmi" ],
+      "states": [ "camera" ],
+      "overlays": [ "camera_in_use" ],
+      "rule": "wall",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
+      "offset": [ 0, 0, -1.0 ],
+      "parts": {
+        "model": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Body_0.001", "animFrame": 0},
+        "Body_1": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Body_1.001", "animFrame": 1},
+        "Body_2": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Body_2.001", "animFrame": 2},
+        "Body_3": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Body_3.001", "animFrame": 3},
+        "Body_4": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Body_4.001", "animFrame": 4},
+        "Body_5": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Body_5.001", "animFrame": 5},
+        "Body_6": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Body_6.001", "animFrame": 6},
+        "Light_0": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Light_0.001", "animFrame": 0},
+        "Light_1": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Light_1.001", "animFrame": 1},
+        "Light_2": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Light_2.001", "animFrame": 2},
+        "Light_3": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Light_3.001", "animFrame": 3},
+        "Light_4": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Light_4.001", "animFrame": 4},
+        "Light_5": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Light_5.001", "animFrame": 5},
+        "Light_6": {"file": "machines/security_camera/security_camera_in_use.glb", "node": "Light_6.001", "animFrame": 6}
+      }
+    },
+    {
+      "id": "security_camera_on",
+      "icons": [ "icons/obj/machines/camera.dmi" ],
+      "states": [ "camera" ],
+      "rule": "wall",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
+      "offset": [ 0, 0, -1.0 ],
+      "parts": {
+        "model": {"file": "machines/security_camera/security_camera_on.glb", "node": "Body_0", "animFrame": 0},
+        "Body_1": {"file": "machines/security_camera/security_camera_on.glb", "node": "Body_1", "animFrame": 1},
+        "Body_2": {"file": "machines/security_camera/security_camera_on.glb", "node": "Body_2", "animFrame": 2},
+        "Body_3": {"file": "machines/security_camera/security_camera_on.glb", "node": "Body_3", "animFrame": 3},
+        "Body_4": {"file": "machines/security_camera/security_camera_on.glb", "node": "Body_4", "animFrame": 4},
+        "Body_5": {"file": "machines/security_camera/security_camera_on.glb", "node": "Body_5", "animFrame": 5},
+        "Body_6": {"file": "machines/security_camera/security_camera_on.glb", "node": "Body_6", "animFrame": 6},
+        "Light_0": {"file": "machines/security_camera/security_camera_on.glb", "node": "Light_0", "animFrame": 0},
+        "Light_1": {"file": "machines/security_camera/security_camera_on.glb", "node": "Light_1", "animFrame": 1},
+        "Light_2": {"file": "machines/security_camera/security_camera_on.glb", "node": "Light_2", "animFrame": 2},
+        "Light_3": {"file": "machines/security_camera/security_camera_on.glb", "node": "Light_3", "animFrame": 3},
+        "Light_4": {"file": "machines/security_camera/security_camera_on.glb", "node": "Light_4", "animFrame": 4},
+        "Light_5": {"file": "machines/security_camera/security_camera_on.glb", "node": "Light_5", "animFrame": 5},
+        "Light_6": {"file": "machines/security_camera/security_camera_on.glb", "node": "Light_6", "animFrame": 6}
+      }
+    },
+    {
+      "id": "security_camera_emp",
+      "icons": [ "icons/obj/machines/camera.dmi" ],
+      "states": [ "camera_off" ],
+      "overlays": [ "camera_emp" ],
+      "rule": "wall",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
+      "offset": [ 0, 0, -1.0 ],
+      "parts": {
+        "model": {"file": "machines/security_camera/security_camera_off.glb", "node": "Body_0.002"},
+        "Light_0": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_0.002", "animFrame": 0, "animState": "camera_emp"},
+        "Light_1": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_1.002", "animFrame": 1, "animState": "camera_emp"},
+        "Light_2": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_2.002", "animFrame": 2, "animState": "camera_emp"},
+        "Light_3": {"file": "machines/security_camera/security_camera_emp.glb", "node": "Light_3.002", "animFrame": 3, "animState": "camera_emp"}
+      }
+    },
+    {
+      "id": "security_camera_off",
+      "icons": [ "icons/obj/machines/camera.dmi" ],
+      "states": [ "camera_off" ],
+      "rule": "wall",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
+      "offset": [ 0, 0, -1.0 ],
+      "parts": {
+        "model": {"file": "machines/security_camera/security_camera_off.glb", "node": "Body_0.002"}
+      }
+    },
+    {
+      "id": "security_camera_xray_panel_open",
+      "icons": [ "icons/obj/machines/camera.dmi" ],
+      "states": [ "xraycamera" ],
+      "overlays": [ "camera_panel" ],
+      "rule": "wall",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
+      "offset": [ 0, 0, -1.0 ],
+      "parts": {
+        "model": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Body_0.009", "animFrame": 0},
+        "Body_1": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Body_1.007", "animFrame": 1},
+        "Body_2": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Body_2.007", "animFrame": 2},
+        "Body_3": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Body_3.007", "animFrame": 3},
+        "Body_4": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Body_4.007", "animFrame": 4},
+        "Body_5": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Body_5.007", "animFrame": 5},
+        "Body_6": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Body_6.007", "animFrame": 6},
+        "Light_0": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Light_0.007", "animFrame": 0},
+        "Light_1": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Light_1.007", "animFrame": 1},
+        "Light_2": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Light_2.007", "animFrame": 2},
+        "Light_3": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Light_3.007", "animFrame": 3},
+        "Light_4": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Light_4.005", "animFrame": 4},
+        "Light_5": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Light_5.005", "animFrame": 5},
+        "Light_6": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Light_6.005", "animFrame": 6},
+        "Panel": {"file": "machines/security_camera/security_camera_xray_panel_open.glb", "node": "Panel.001"}
+      }
+    },
+    {
+      "id": "security_camera_xray_in_use",
+      "icons": [ "icons/obj/machines/camera.dmi" ],
+      "states": [ "xraycamera" ],
+      "overlays": [ "xraycamera_in_use" ],
+      "rule": "wall",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
+      "offset": [ 0, 0, -1.0 ],
+      "parts": {
+        "model": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Body_0.006", "animFrame": 0},
+        "Body_1": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Body_1.005", "animFrame": 1},
+        "Body_2": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Body_2.005", "animFrame": 2},
+        "Body_3": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Body_3.005", "animFrame": 3},
+        "Body_4": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Body_4.005", "animFrame": 4},
+        "Body_5": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Body_5.005", "animFrame": 5},
+        "Body_6": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Body_6.005", "animFrame": 6},
+        "Light_0": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Light_0.005", "animFrame": 0},
+        "Light_1": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Light_1.005", "animFrame": 1},
+        "Light_2": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Light_2.005", "animFrame": 2},
+        "Light_3": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Light_3.005", "animFrame": 3},
+        "Light_4": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Light_4.004", "animFrame": 4},
+        "Light_5": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Light_5.004", "animFrame": 5},
+        "Light_6": {"file": "machines/security_camera/security_camera_xray_in_use.glb", "node": "Light_6.004", "animFrame": 6}
+      }
+    },
+    {
+      "id": "security_camera_xray_on",
+      "icons": [ "icons/obj/machines/camera.dmi" ],
+      "states": [ "xraycamera" ],
+      "rule": "wall",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
+      "offset": [ 0, 0, -1.0 ],
+      "parts": {
+        "model": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Body_0.005", "animFrame": 0},
+        "Body_1": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Body_1.004", "animFrame": 1},
+        "Body_2": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Body_2.004", "animFrame": 2},
+        "Body_3": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Body_3.004", "animFrame": 3},
+        "Body_4": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Body_4.004", "animFrame": 4},
+        "Body_5": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Body_5.004", "animFrame": 5},
+        "Body_6": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Body_6.004", "animFrame": 6},
+        "Light_0": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Light_0.004", "animFrame": 0},
+        "Light_1": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Light_1.004", "animFrame": 1},
+        "Light_2": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Light_2.004", "animFrame": 2},
+        "Light_3": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Light_3.004", "animFrame": 3},
+        "Light_4": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Light_4.003", "animFrame": 4},
+        "Light_5": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Light_5.003", "animFrame": 5},
+        "Light_6": {"file": "machines/security_camera/security_camera_xray_on.glb", "node": "Light_6.003", "animFrame": 6}
+      }
+    },
+    {
+      "id": "security_camera_xray_emp",
+      "icons": [ "icons/obj/machines/camera.dmi" ],
+      "states": [ "xraycamera_off" ],
+      "overlays": [ "xraycamera_emp" ],
+      "rule": "wall",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
+      "offset": [ 0, 0, -1.0 ],
+      "parts": {
+        "model": {"file": "machines/security_camera/security_camera_xray_off.glb", "node": "Body_0.007"},
+        "Light_0": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_0.006", "animFrame": 0, "animState": "xraycamera_emp"},
+        "Light_1": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_1.006", "animFrame": 1, "animState": "xraycamera_emp"},
+        "Light_2": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_2.006", "animFrame": 2, "animState": "xraycamera_emp"},
+        "Light_3": {"file": "machines/security_camera/security_camera_xray_emp.glb", "node": "Light_3.006", "animFrame": 3, "animState": "xraycamera_emp"}
+      }
+    },
+    {
+      "id": "security_camera_xray_off",
+      "icons": [ "icons/obj/machines/camera.dmi" ],
+      "states": [ "xraycamera_off" ],
+      "rule": "wall",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
+      "offset": [ 0, 0, -1.0 ],
+      "parts": {
+        "model": {"file": "machines/security_camera/security_camera_xray_off.glb", "node": "Body_0.007"}
+      }
+    },
     {
       // tg's APC (apc_appearance.dm update_icon_state, update_overlays): apc0 shut, and while it works its lock (apcox), charge (apco3) and channel lights
       // (apco0 equipment, apco1 lighting, apco2 environment); apc1 or apc2 open (without or with a cell), -nocover, apcmaint, apcewires, apc-b. The models are
@@ -11349,6 +11439,1527 @@
         "Pod_Glass_Capsule": {"file": "transit_tubes/transit_pod_temporary.glb", "node": "Pod_Glass_Capsule", "live": false},
         "Pod_Seat": {"file": "transit_tubes/transit_pod_temporary.glb", "node": "Pod_Seat", "live": false}
       }
+    },
+    {
+      // tg's chairs, stools and benches of other materials (chair.dm, sofa.dm; furniture/material_wave), made at their real size and turned by their dir.
+      "id": "plastic_chair",
+      "icons": ["icons/obj/chairs.dmi"],
+      "states": ["plastic_chair"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 0.842, "height": 1.032},
+      "fit": {"width": "uniform", "height": 1.032},
+      "parts": {"model": "furniture/material_wave/plastic_chair.glb"}
+    },
+    {
+      "id": "brass_chair",
+      "icons": ["icons/obj/chairs.dmi"],
+      "states": ["brass_chair"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 0.898, "height": 1.254},
+      "fit": {"width": "uniform", "height": 1.254},
+      "parts": {"model": "furniture/material_wave/brass_chair.glb"}
+    },
+    {
+      "id": "carp_chair",
+      "icons": ["icons/obj/chairs.dmi"],
+      "states": ["carp_chair"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 0.898, "height": 1.254},
+      "fit": {"width": "uniform", "height": 1.254},
+      "parts": {"model": "furniture/material_wave/carp_chair.glb"}
+    },
+    {
+      "id": "bamboo_stool",
+      "icons": ["icons/obj/chairs.dmi"],
+      "states": ["bamboo_stool"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 0.728, "height": 0.557},
+      "fit": {"width": "uniform", "height": 0.557},
+      "parts": {"model": "furniture/material_wave/bamboo_stool.glb"}
+    },
+    {
+      // A metal chair with a shock kit (tg's echair_over overlay, electrify_chair) is the electric chair; tg's own echair0 / echair1 states are drawn by no type.
+      "id": "electric_chair",
+      "icons": ["icons/obj/chairs.dmi"],
+      "states": ["chair"],
+      "rule": "dir4",
+      "overlays": ["echair_over"],
+      "texture": "model",
+      "source": {"width": 0.898, "height": 1.254},
+      "fit": {"width": "uniform", "height": 1.254},
+      "parts": {"model": "furniture/material_wave/echair0.glb"}
+    },
+    {
+      "id": "bamboo_bench_middle",
+      "icons": ["icons/obj/chairs_wide.dmi"],
+      "states": ["bamboo_sofamiddle"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 0.887},
+      "fit": {"width": "uniform", "height": 0.887},
+      "parts": {"model": "furniture/material_wave/bamboo_bench_middle.glb"}
+    },
+    {
+      "id": "bamboo_bench_left",
+      "icons": ["icons/obj/chairs_wide.dmi"],
+      "states": ["bamboo_sofaend_left"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 0.887},
+      "fit": {"width": "uniform", "height": 0.887},
+      "parts": {"model": "furniture/material_wave/bamboo_bench_end_left.glb"}
+    },
+    {
+      "id": "bamboo_bench_right",
+      "icons": ["icons/obj/chairs_wide.dmi"],
+      "states": ["bamboo_sofaend_right"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 0.887},
+      "fit": {"width": "uniform", "height": 0.887},
+      "parts": {"model": "furniture/material_wave/bamboo_bench_end_right.glb"}
+    },
+    {
+      // Beds: a lying body lies on their top.
+      "id": "double_bed",
+      "icons": ["icons/obj/bed.dmi"],
+      "states": ["bed_double"],
+      "rule": "dir4",
+      "rest": "top",
+      "texture": "model",
+      "source": {"width": 1.98, "height": 0.661},
+      "fit": {"width": "uniform", "height": 0.661},
+      "parts": {"model": "furniture/material_wave/double_bed.glb"}
+    },
+    {
+      "id": "abductor_bed",
+      "icons": ["icons/obj/antags/abductor.dmi"],
+      "states": ["bed"],
+      "rule": "single",
+      "rest": "top",
+      "texture": "model",
+      "source": {"width": 1.98, "height": 0.554},
+      "fit": {"width": "uniform", "height": 0.554},
+      "parts": {"model": "furniture/material_wave/alien_bed.glb"}
+    },
+    {
+      // Portable power (port_gen.dm, floodlight.dm, smesbank, portagrav; machines/engineering_power): each tg state of another shape is its own model; the live
+      // frames play tg's animations (a running generator's portgen1_1).
+      "id": "superpacman",
+      "icons": ["icons/obj/machines/engine/other.dmi"],
+      "states": ["portgen1_0"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.911, "height": 0.752},
+      "fit": {"width": "uniform", "height": 0.752},
+      "parts": {"model": "machines/engineering_power/superpacman.glb"}
+    },
+    {
+      "id": "superpacman_active",
+      "icons": ["icons/obj/machines/engine/other.dmi"],
+      "states": ["portgen1_1"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.911, "height": 0.752},
+      "fit": {"width": "uniform", "height": 0.752},
+      "parts": {"model": "machines/engineering_power/superpacman_active.glb"}
+    },
+    {
+      "id": "plankman",
+      "icons": ["icons/obj/machines/engine/other.dmi"],
+      "states": ["portgen3_0"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.889, "height": 0.705},
+      "fit": {"width": "uniform", "height": 0.705},
+      "parts": {"model": "machines/engineering_power/plankman.glb"}
+    },
+    {
+      "id": "plankman_active",
+      "icons": ["icons/obj/machines/engine/other.dmi"],
+      "states": ["portgen3_1"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.889, "height": 0.705},
+      "fit": {"width": "uniform", "height": 0.705},
+      "parts": {"model": "machines/engineering_power/plankman_active.glb"}
+    },
+    {
+      "id": "floodlight",
+      "icons": ["icons/obj/lighting.dmi"],
+      "states": ["floodlight"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.78, "height": 1.825},
+      "fit": {"width": "uniform", "height": 1.825},
+      "parts": {"model": "machines/engineering_power/floodlight.glb"}
+    },
+    {
+      "id": "floodlight_on",
+      "icons": ["icons/obj/lighting.dmi"],
+      "states": ["floodlight_on"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.78, "height": 1.825},
+      "fit": {"width": "uniform", "height": 1.825},
+      "parts": {"model": "machines/engineering_power/floodlight_on.glb"}
+    },
+    {
+      "id": "floodlight_frame_1",
+      "icons": ["icons/obj/lighting.dmi"],
+      "states": ["floodlight_c1"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.78, "height": 1.575},
+      "fit": {"width": "uniform", "height": 1.575},
+      "parts": {"model": "machines/engineering_power/floodlight_c1.glb"}
+    },
+    {
+      "id": "floodlight_frame_2",
+      "icons": ["icons/obj/lighting.dmi"],
+      "states": ["floodlight_c2"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.78, "height": 1.575},
+      "fit": {"width": "uniform", "height": 1.575},
+      "parts": {"model": "machines/engineering_power/floodlight_c2.glb"}
+    },
+    {
+      "id": "floodlight_frame_3",
+      "icons": ["icons/obj/lighting.dmi"],
+      "states": ["floodlight_c3"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.78, "height": 1.825},
+      "fit": {"width": "uniform", "height": 1.825},
+      "parts": {"model": "machines/engineering_power/floodlight_c3.glb"}
+    },
+    {
+      "id": "portable_smes",
+      "icons": ["icons/obj/machines/engine/other.dmi"],
+      "states": ["port_smes"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.604, "height": 1.04},
+      "fit": {"width": "uniform", "height": 1.04},
+      "parts": {"model": "machines/engineering_power/portable_smes.glb"}
+    },
+    {
+      "id": "portable_smes_open",
+      "icons": ["icons/obj/machines/engine/other.dmi"],
+      "states": ["port_smes-o"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.604, "height": 1.04},
+      "fit": {"width": "uniform", "height": 1.04},
+      "parts": {"model": "machines/engineering_power/portable_smes_open.glb"}
+    },
+    {
+      "id": "power_connector",
+      "icons": ["icons/obj/machines/engine/other.dmi"],
+      "states": ["battery_port"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.61, "height": 0.29},
+      "fit": {"width": "uniform", "height": 0.29},
+      "parts": {"model": "machines/engineering_power/power_connector.glb"}
+    },
+    {
+      "id": "power_connector_open",
+      "icons": ["icons/obj/machines/engine/other.dmi"],
+      "states": ["battery_port-o"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.61, "height": 0.29},
+      "fit": {"width": "uniform", "height": 0.29},
+      "parts": {"model": "machines/engineering_power/power_connector_open.glb"}
+    },
+    {
+      "id": "portable_gravity",
+      "icons": ["icons/obj/machines/gravity_generator.dmi"],
+      "states": ["portagrav"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.27, "height": 1.164},
+      "fit": {"width": "uniform", "height": 1.164},
+      "parts": {"model": "machines/engineering_power/portable_gravity.glb"}
+    },
+    {
+      "id": "portable_gravity_open",
+      "icons": ["icons/obj/machines/gravity_generator.dmi"],
+      "states": ["portagrav_o"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.27, "height": 1.164},
+      "fit": {"width": "uniform", "height": 1.164},
+      "parts": {"model": "machines/engineering_power/portable_gravity_open.glb"}
+    },
+    {
+      // The nebula shielding unit's 64 px sprite stands centred on its tile (pixel_x -16); its powered, open and broken states are variants of its frame.
+      "id": "nebula_shielding",
+      "icons": ["icons/obj/machines/nebula_shielding.dmi"],
+      "states": ["radioactive_shielding", "radioactive_shielding_on", "radioactive_shielding_open", "radioactive_shielding_broken"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.967, "height": 1.978},
+      "fit": {"width": "uniform", "height": 1.978},
+      "parts": {"model": "machines/engineering_power/nebula_shielding.glb"}
+    },
+    {
+      // Holographic barriers (holosign.dm): the projection's first frame node only, a live frame playing tg's flicker; an opened barrier shows holosign_pass.
+      "id": "holobarrier_security",
+      "icons": ["icons/effects/holosigns.dmi"],
+      "states": ["holosign_sec"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.938, "height": 1.702},
+      "fit": {"width": "uniform", "height": 1.702},
+      "parts": {"model": {"file": "machines/engineering_power/holobarrier_security.glb", "node": "Projection_0"}}
+    },
+    {
+      "id": "holobarrier_engineering",
+      "icons": ["icons/effects/holosigns.dmi"],
+      "states": ["holosign_engi"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.938, "height": 1.702},
+      "fit": {"width": "uniform", "height": 1.702},
+      "parts": {"model": {"file": "machines/engineering_power/holobarrier_engineering.glb", "node": "Projection_0.001"}}
+    },
+    {
+      "id": "holobarrier_dense",
+      "icons": ["icons/effects/holosigns.dmi"],
+      "states": ["holosign_dense"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.5, "height": 1.577},
+      "fit": {"width": "uniform", "height": 1.577},
+      "parts": {"model": {"file": "machines/engineering_power/holobarrier_cyborg.glb", "node": "Projection_0.002"}}
+    },
+    {
+      "id": "holobarrier_pass",
+      "icons": ["icons/effects/holosigns.dmi"],
+      "states": ["holosign_pass"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.938, "height": 1.702},
+      "fit": {"width": "uniform", "height": 1.702},
+      "parts": {"model": {"file": "machines/engineering_power/holobarrier_pass.glb", "node": "Projection_0.003"}}
+    },
+    {
+      // Foamed metal (foam.dm): a solid block over its tile.
+      "id": "metal_foam",
+      "icons": ["icons/effects/effects.dmi"],
+      "states": ["metalfoam"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2, "height": 2},
+      "fit": {"width": "uniform", "height": 2},
+      "parts": {"model": "machines/engineering_power/metalfoam.glb"}
+    },
+    {
+      "id": "iron_foam",
+      "icons": ["icons/effects/effects.dmi"],
+      "states": ["ironfoam"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2, "height": 2},
+      "fit": {"width": "uniform", "height": 2},
+      "parts": {"model": "machines/engineering_power/ironfoam.glb"}
+    },
+    {
+      // A placed marker beacon (marker_beacon.dm): one lens for every colour, each shown by the live frame.
+      "id": "marker_beacon",
+      "icons": ["icons/obj/mining.dmi"],
+      "states": ["markerburgundy-on", "markerbronze-on", "markeryellow-on", "markerlime-on", "markerolive-on", "markerjade-on", "markerteal-on", "markercerulean-on", "markerindigo-on", "markerpurple-on", "markerviolet-on", "markerfuchsia-on"],
+      "rule": "single",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 0.435, "height": 0.183},
+      "fit": {"width": "uniform", "height": 0.183},
+      "parts": {"model": "machines/engineering_power/marker_beacon.glb"}
+    },
+    {
+      // The modular shield generator and its modules (modular_shield.dm): one model each for all their power and panel states, drawn by the live frame, which plays
+      // tg's animations; the gate and the modules turn with the side they connect through.
+      "id": "modular_shield_generator",
+      "icons": ["icons/obj/machines/modular_shield_generator.dmi"],
+      "states": ["gen_no_power_closed", "gen_no_power_open", "gen_recovering_closed", "gen_recovering_open", "gen_ready_closed", "gen_ready_open"],
+      "rule": "single",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 2.0, "height": 1.001},
+      "fit": {"width": "uniform", "height": 1.001},
+      "parts": {"model": "machines/engineering_power/modular_shield_gen.glb"}
+    },
+    {
+      "id": "modular_shield_gate",
+      "icons": ["icons/obj/machines/modular_shield_generator.dmi"],
+      "states": ["gate_no_power_closed", "gate_no_power_open", "gate_recovering_closed", "gate_recovering_open", "gate_ready_closed", "gate_ready_open"],
+      "rule": "dir4",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 2.0, "height": 0.7},
+      "fit": {"width": "uniform", "height": 0.7},
+      "parts": {"model": "machines/engineering_power/modular_shield_gate.glb"}
+    },
+    {
+      "id": "modular_shield_node",
+      "icons": ["icons/obj/machines/modular_shield_generator.dmi"],
+      "states": ["node_on_closed", "node_on_open", "node_off_closed", "node_off_open"],
+      "rule": "dir4",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 2.0, "height": 0.422},
+      "fit": {"width": "uniform", "height": 0.422},
+      "parts": {"model": "machines/engineering_power/modular_shield_node.glb"}
+    },
+    {
+      "id": "modular_shield_cable",
+      "icons": ["icons/obj/machines/modular_shield_generator.dmi"],
+      "states": ["cable_node_closed_r_b_l", "cable_node_closed_r_b_nl", "cable_node_closed_r_nb_l", "cable_node_closed_r_nb_nl", "cable_node_closed_nr_b_l", "cable_node_closed_nr_b_nl", "cable_node_closed_nr_nb_l", "cable_node_closed_nr_nb_nl", "cable_node_open_r_b_l", "cable_node_open_r_b_nl", "cable_node_open_r_nb_l", "cable_node_open_r_nb_nl", "cable_node_open_nr_b_l", "cable_node_open_nr_b_nl", "cable_node_open_nr_nb_l", "cable_node_open_nr_nb_nl"],
+      "rule": "dir4",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 2.0, "height": 0.216},
+      "fit": {"width": "uniform", "height": 0.216},
+      "parts": {"model": "machines/engineering_power/modular_shield_cable.glb"}
+    },
+    {
+      "id": "modular_shield_charger",
+      "icons": ["icons/obj/machines/modular_shield_generator.dmi"],
+      "states": ["charger_on_closed", "charger_on_open", "charger_off_closed", "charger_off_open"],
+      "rule": "dir4",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 1.809, "height": 0.427},
+      "fit": {"width": "uniform", "height": 0.427},
+      "parts": {"model": "machines/engineering_power/modular_shield_charger.glb"}
+    },
+    {
+      "id": "modular_shield_well",
+      "icons": ["icons/obj/machines/modular_shield_generator.dmi"],
+      "states": ["well_on_closed", "well_on_open", "well_off_closed", "well_off_open"],
+      "rule": "dir4",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 1.548, "height": 0.484},
+      "fit": {"width": "uniform", "height": 0.484},
+      "parts": {"model": "machines/engineering_power/modular_shield_well.glb"}
+    },
+    {
+      "id": "modular_shield_relay",
+      "icons": ["icons/obj/machines/modular_shield_generator.dmi"],
+      "states": ["relay_on_closed", "relay_on_open", "relay_off_closed", "relay_off_open"],
+      "rule": "dir4",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 1.412, "height": 0.621},
+      "fit": {"width": "uniform", "height": 0.621},
+      "parts": {"model": "machines/engineering_power/modular_shield_relay.glb"}
+    },
+    {
+      // tg's energy shield (shield-old: the emergency and modular shields' field): its first frame node, a live frame playing tg's shimmer.
+      "id": "energy_shield",
+      "icons": ["icons/effects/effects.dmi"],
+      "states": ["shield-old"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2, "height": 2},
+      "fit": {"width": "uniform", "height": 2},
+      "parts": {"model": {"file": "machines/engineering_power/modular_energy_shield.glb", "node": "Field 0"}}
+    },
+    {
+      // Plumbing (plumbing/*.dm; machines/plumbing_wave): states of the same shape are variants of the model's frame; the live frames play tg's animations and flicks.
+      "id": "plumbing_acclimator",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["acclimator", "acclimator_fill", "acclimator_hot", "acclimator_cold", "acclimator_empty"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.299, "height": 1.112},
+      "fit": {"width": "uniform", "height": 1.112},
+      "parts": {"model": "machines/plumbing_wave/acclimator.glb"}
+    },
+    {
+      "id": "plumbing_tank",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["tank"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.987, "height": 1.256},
+      "fit": {"width": "uniform", "height": 1.256},
+      "parts": {"model": "machines/plumbing_wave/tank.glb"}
+    },
+    {
+      "id": "plumbing_buffer",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["buffer", "buffer_red", "buffer_yellow", "buffer_green"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.987, "height": 1.256},
+      "fit": {"width": "uniform", "height": 1.256},
+      "parts": {"model": "machines/plumbing_wave/buffer.glb"}
+    },
+    {
+      "id": "plumbing_filter",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["filter"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 1.25, "height": 0.145},
+      "fit": {"width": "uniform", "height": 0.145},
+      "parts": {"model": "machines/plumbing_wave/filter.glb"}
+    },
+    {
+      "id": "plumbing_splitter",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["splitter"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 1.25, "height": 0.145},
+      "fit": {"width": "uniform", "height": 0.145},
+      "parts": {"model": "machines/plumbing_wave/splitter.glb"}
+    },
+    {
+      "id": "plumbing_manifold",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["manifold"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 1.25, "height": 0.145},
+      "fit": {"width": "uniform", "height": 0.145},
+      "parts": {"model": "machines/plumbing_wave/manifold.glb"}
+    },
+    {
+      "id": "plumbing_input",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["pipe_input"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.938, "height": 0.145},
+      "fit": {"width": "uniform", "height": 0.145},
+      "parts": {"model": "machines/plumbing_wave/pipe_input.glb"}
+    },
+    {
+      "id": "plumbing_output",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["pipe_output"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.938, "height": 0.145},
+      "fit": {"width": "uniform", "height": 0.145},
+      "parts": {"model": "machines/plumbing_wave/pipe_output.glb"}
+    },
+    {
+      "id": "plumbing_tap",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["tap_output"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.786, "height": 0.93},
+      "fit": {"width": "uniform", "height": 0.93},
+      "parts": {"model": "machines/plumbing_wave/tap_output.glb"}
+    },
+    {
+      "id": "plumbing_disposer",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["disposal", "disposal_working"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.0, "height": 0.525},
+      "fit": {"width": "uniform", "height": 0.525},
+      "parts": {"model": "machines/plumbing_wave/disposal.glb"}
+    },
+    {
+      "id": "plumbing_sender",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["beacon", "beacon_idle", "beacon_flash"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.0, "height": 0.145},
+      "fit": {"width": "uniform", "height": 0.145},
+      "parts": {"model": "machines/plumbing_wave/beacon.glb"}
+    },
+    {
+      "id": "plumbing_receiver",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["recipient", "recipient_open", "recipient_flash"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.873, "height": 1.046},
+      "fit": {"width": "uniform", "height": 1.046},
+      "parts": {"model": "machines/plumbing_wave/recipient.glb"}
+    },
+    {
+      "id": "plumbing_synthesizer_soda",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["synthesizer_soda"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.19, "height": 1.009},
+      "fit": {"width": "uniform", "height": 1.009},
+      "parts": {"model": "machines/plumbing_wave/synthesizer_soda.glb"}
+    },
+    {
+      "id": "plumbing_synthesizer_booze",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["synthesizer_booze"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.19, "height": 1.009},
+      "fit": {"width": "uniform", "height": 1.009},
+      "parts": {"model": "machines/plumbing_wave/synthesizer_booze.glb"}
+    },
+    {
+      "id": "plumbing_grinder",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["grinder_chemical"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 1.383, "height": 0.975},
+      "fit": {"width": "uniform", "height": 0.975},
+      "parts": {"model": "machines/plumbing_wave/grinder_chemical.glb"}
+    },
+    {
+      "id": "plumbing_fermenter",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["fermenter"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 1.383, "height": 0.975},
+      "fit": {"width": "uniform", "height": 0.975},
+      "parts": {"model": "machines/plumbing_wave/fermenter.glb"}
+    },
+    {
+      "id": "plumbing_bottler",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["bottler"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 0.786, "height": 0.93},
+      "fit": {"width": "uniform", "height": 0.93},
+      "parts": {"model": "machines/plumbing_wave/bottler.glb"}
+    },
+    {
+      "id": "plumbing_pump",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["pump", "pump-on", "pump_open"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.007, "height": 0.608},
+      "fit": {"width": "uniform", "height": 0.608},
+      "parts": {"model": "machines/plumbing_wave/pump.glb"}
+    },
+    {
+      "id": "plumbing_reaction_chamber",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["reaction_chamber", "reaction_chamber_on"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.101, "height": 1.133},
+      "fit": {"width": "uniform", "height": 1.133},
+      "parts": {"model": "machines/plumbing_wave/reaction_chamber.glb"}
+    },
+    {
+      "id": "plumbing_pill_press",
+      "icons": ["icons/obj/pipes_n_cables/hydrochem/plumbers.dmi"],
+      "states": ["pill_press"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.057, "height": 1.206},
+      "fit": {"width": "uniform", "height": 1.206},
+      "parts": {"model": "machines/plumbing_wave/pill_press.glb"}
+    },
+    {
+      "id": "plumbing_iv",
+      "icons": ["icons/obj/medical/iv_drip.dmi"],
+      "states": ["plumb", "plumb_injectidle", "plumb_injecting", "plumb_donateidle", "plumb_donating"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.969, "height": 1.256},
+      "fit": {"width": "uniform", "height": 1.256},
+      "parts": {"model": "machines/plumbing_wave/plumb.glb"}
+    },
+    {
+      "id": "smoke_machine",
+      "icons": ["icons/obj/medical/chemical.dmi"],
+      "states": ["smoke0", "smoke0-o", "smoke1"],
+      "rule": "single",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 1.361, "height": 1.041},
+      "fit": {"width": "uniform", "height": 1.041},
+      "parts": {"model": "machines/plumbing_wave/smoke0.glb"}
+    },
+    {
+      "id": "medipen_refiller",
+      "icons": ["icons/obj/machines/medipen_refiller.dmi"],
+      "states": ["medipen_refiller", "medipen_refiller_open"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.894, "height": 1.309},
+      "fit": {"width": "uniform", "height": 1.309},
+      "parts": {"model": "machines/plumbing_wave/medipen_refiller.glb"}
+    },
+    {
+      // Barricades, frames and construction stages (structures/construction_wave).
+      "id": "wooden_barricade",
+      "icons": ["icons/obj/structures.dmi"],
+      "states": ["woodenbarricade", "woodenbarricade_snow"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.843, "height": 1.65},
+      "fit": {"width": "uniform", "height": 1.65},
+      "parts": {"model": "structures/construction_wave/woodenbarricade.glb"}
+    },
+    {
+      "id": "plank_barricade",
+      "icons": ["icons/obj/structures.dmi"],
+      "states": ["plankbarricade"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.947, "height": 1.62},
+      "fit": {"width": "uniform", "height": 1.62},
+      "parts": {"model": "structures/construction_wave/plankbarricade.glb"}
+    },
+    {
+      "id": "plank_barricade_snow",
+      "icons": ["icons/obj/structures.dmi"],
+      "states": ["plankbarricade_snow"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.947, "height": 1.62},
+      "fit": {"width": "uniform", "height": 1.62},
+      "parts": {"model": "structures/construction_wave/plankbarricade_snow.glb"}
+    },
+    {
+      "id": "security_barricade",
+      "icons": ["icons/obj/structures.dmi"],
+      "states": ["barrier1", "barrier0"],
+      "rule": "single",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 1.8, "height": 1.8},
+      "fit": {"width": "uniform", "height": 1.8},
+      "parts": {"model": "structures/construction_wave/security_barricade.glb"}
+    },
+    {
+      "id": "display_case_chassis",
+      "icons": ["icons/obj/structures.dmi"],
+      "states": ["glassbox_chassis"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.59, "height": 0.784},
+      "fit": {"width": "uniform", "height": 0.784},
+      "parts": {"model": "structures/construction_wave/display_chassis.glb"}
+    },
+    {
+      "id": "small_steps",
+      "icons": ["icons/obj/small_stairs.dmi"],
+      "states": ["iron"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 1.996, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/steps.glb"}
+    },
+    {
+      "id": "stairs_frame",
+      "icons": ["icons/obj/stairs.dmi"],
+      "states": ["stairs_frame"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 1.964, "height": 1.982},
+      "fit": {"width": "uniform", "height": 1.982},
+      "parts": {"model": "structures/construction_wave/stairs_frame.glb"}
+    },
+    {
+      "id": "stairs_frame_wood",
+      "icons": ["icons/obj/stairs.dmi"],
+      "states": ["stairs_frame_wood"],
+      "rule": "dir4",
+      "texture": "model",
+      "source": {"width": 1.964, "height": 1.982},
+      "fit": {"width": "uniform", "height": 1.982},
+      "parts": {"model": "structures/construction_wave/stairs_frame_wood.glb"}
+    },
+    {
+      // A windoor assembly stands on the tile edge its dir faces; the right-hinged (r_) assemblies take the left model as it is.
+      "id": "windoor_assembly",
+      "icons": ["icons/obj/doors/windoor.dmi"],
+      "states": ["l_windoor_assembly01", "r_windoor_assembly01"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {"model": "structures/construction_wave/windoor_frame_01.glb"}
+    },
+    {
+      "id": "windoor_assembly_wired",
+      "icons": ["icons/obj/doors/windoor.dmi"],
+      "states": ["l_windoor_assembly02", "r_windoor_assembly02"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {"model": "structures/construction_wave/windoor_frame_02.glb"}
+    },
+    {
+      "id": "windoor_assembly_secure",
+      "icons": ["icons/obj/doors/windoor.dmi"],
+      "states": ["l_secure_windoor_assembly01", "r_secure_windoor_assembly01"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {"model": "structures/construction_wave/windoor_secure_frame_01.glb"}
+    },
+    {
+      "id": "windoor_assembly_secure_wired",
+      "icons": ["icons/obj/doors/windoor.dmi"],
+      "states": ["l_secure_windoor_assembly02", "r_secure_windoor_assembly02"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {"model": "structures/construction_wave/windoor_secure_frame_02.glb"}
+    },
+    {
+      // The AI core's construction stages (ai_core.dm: build_[state], 3b with the brain in).
+      "id": "ai_core_build_0",
+      "icons": ["icons/mob/silicon/ai.dmi"],
+      "states": ["build_0"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.826, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {"model": "structures/construction_wave/ai_core_build_0.glb"}
+    },
+    {
+      "id": "ai_core_build_1",
+      "icons": ["icons/mob/silicon/ai.dmi"],
+      "states": ["build_1"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.826, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {"model": "structures/construction_wave/ai_core_build_1.glb"}
+    },
+    {
+      "id": "ai_core_build_2",
+      "icons": ["icons/mob/silicon/ai.dmi"],
+      "states": ["build_2"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.826, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {"model": "structures/construction_wave/ai_core_build_2.glb"}
+    },
+    {
+      "id": "ai_core_build_3",
+      "icons": ["icons/mob/silicon/ai.dmi"],
+      "states": ["build_3"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.826, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {"model": "structures/construction_wave/ai_core_build_3.glb"}
+    },
+    {
+      "id": "ai_core_build_3b",
+      "icons": ["icons/mob/silicon/ai.dmi"],
+      "states": ["build_3b"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.826, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {"model": "structures/construction_wave/ai_core_build_3b.glb"}
+    },
+    {
+      "id": "ai_core_build_4",
+      "icons": ["icons/mob/silicon/ai.dmi"],
+      "states": ["build_4"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.826, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {"model": "structures/construction_wave/ai_core_build_4.glb"}
+    },
+    {
+      // A built sink frame (sink.dm, /obj/structure/sink/greyscale) faces its dir with the wall behind it, as the washbasin; its material colour is the live frame's.
+      "id": "sink_greyscale",
+      "icons": ["icons/obj/watercloset.dmi"],
+      "states": ["sink_greyscale"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.78, "height": 1.072},
+      "fit": {"width": "uniform", "height": 1.072},
+      "offset": [0, 0, 0.087],
+      "parts": {"model": "structures/construction_wave/sink_greyscale.glb"}
+    },
+    {
+      // A shower frame's dir points at the wall its shower will hang on (shower.dm: the shower takes its reverse): the head hangs on that wall.
+      "id": "shower_frame",
+      "icons": ["icons/obj/watercloset.dmi"],
+      "states": ["shower_frame"],
+      "rule": "single",
+      "turn": 180,
+      "texture": "model",
+      "source": {"width": 0.566, "height": 0.127},
+      "fit": {"width": "uniform", "height": 0.127},
+      "offset": [0, 1.75, -0.85],
+      "parts": {"model": "structures/construction_wave/shower_frame.glb"}
+    },
+    {
+      // A turret frame (turret_construct.dm): turret_frame until its armour is on, turret_frame2 after.
+      "id": "turret_frame",
+      "icons": ["icons/obj/weapons/turrets.dmi"],
+      "states": ["turret_frame"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.88, "height": 0.51},
+      "fit": {"width": "uniform", "height": 0.51},
+      "parts": {"model": "structures/construction_wave/turret_frame.glb"}
+    },
+    {
+      "id": "turret_frame_armoured",
+      "icons": ["icons/obj/weapons/turrets.dmi"],
+      "states": ["turret_frame2"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.88, "height": 0.51},
+      "fit": {"width": "uniform", "height": 0.51},
+      "parts": {"model": "structures/construction_wave/turret_frame2.glb"}
+    },
+    {
+      // tg's platforms (platform.dm: window_frame_[material], SMOOTH_BITMASK): a raised slab; its top is the live frame of the thing's own junction picture, so
+      // its edges join its neighbours as tg's do.
+      "id": "platform_bamboo",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_bamboo.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_bronze",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_bronze.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_cult",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_cult.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_gold",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_gold.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_hotel",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_hotel.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_iron",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_iron.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_material",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_material.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_normal",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_normal.dmi"],
+      "states": [],
+      "rule": "single",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_paperframe",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_paperframe.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_pizza",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_pizza.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_plastitanium",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_plastitanium.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_rusty",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_rusty.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_sandstone",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_sandstone.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_shuttle",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_shuttle.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_silver",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_silver.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_uranium",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_uranium.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      "id": "platform_wood",
+      "icons": ["icons/obj/smooth_structures/platform/window_frame_wood.dmi"],
+      "states": [],
+      "rule": "single",
+      "frameSheet": "icons/obj/smooth_structures/platform/window_frame_normal.dmi",
+      "texture": "model",
+      "source": {"width": 2, "height": 0.75},
+      "fit": {"width": "uniform", "height": 0.75},
+      "parts": {"model": "structures/construction_wave/platform.glb"}
+    },
+    {
+      // tg's sandbags (deployable.dm: SMOOTH_BITMASK with sandbags, security barricades and walls): their junction picks a module of the kit and turns it,
+      // as the tables'; a full-tile kit, waist high (tg's 12 px climb elevation: 0.75 m).
+      "id": "sandbags",
+      "icons": [ "icons/obj/smooth_structures/sandbags.dmi" ],
+      "rule": "smooth4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 0.75 },
+      "fit": { "width": "tile", "height": 0.75 },
+      "parts": {
+        "single": "structures/sandbags/sandbags_single.glb",
+        "end": "structures/sandbags/sandbags_end.glb",
+        "straight": "structures/sandbags/sandbags_straight.glb",
+        "corner": "structures/sandbags/sandbags_corner.glb",
+        "cornerOpen": "structures/sandbags/sandbags_cornerOpen.glb",
+        "tee": "structures/sandbags/sandbags_tee.glb",
+        "center": "structures/sandbags/sandbags_center.glb"
+      }
+    },
+    {
+      // Department machines (machines/department_wave): drawn with the live frame of tg's own sheet, which shows each state of the same shape and plays tg's
+      // animations, overlays and flicks on it. The quantum pad's beam and its unpowered look are other states of its sheet (quantum_pad.dm).
+      "id": "quantum_pad",
+      "icons": ["icons/obj/machines/telepad.dmi"],
+      "states": ["qpad-idle", "qpad-idle-open", "qpad-beam"],
+      "rule": "single",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 1.674, "height": 0.258},
+      "fit": {"width": "uniform", "height": 0.258},
+      "parts": {"model": "machines/department_wave/quantum_pad.glb"}
+    },
+    {
+      "id": "bot_pad",
+      "icons": ["icons/obj/machines/telepad.dmi"],
+      "states": ["botpad", "botpad-open"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.48, "height": 0.139},
+      "fit": {"width": "uniform", "height": 0.139},
+      "parts": {"model": "machines/department_wave/bot_pad.glb"}
+    },
+    {
+      // relay.dm: relay[_o] with its panel open, _off unpowered.
+      "id": "telecomms_relay",
+      "icons": ["icons/obj/machines/telecomms.dmi"],
+      "states": ["relay", "relay_off", "relay_o", "relay_o_off", "relay_traitor", "relay_traitor_activate"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.492, "height": 1.584},
+      "fit": {"width": "uniform", "height": 1.584},
+      "parts": {"model": "machines/department_wave/telecomms_relay.glb"}
+    },
+    {
+      // law.dm: the module racks; their pcie module cards and the broadcaster's link lights are overlays on the live frame.
+      "id": "law_rack",
+      "icons": ["icons/obj/machines/law_rack.dmi"],
+      "states": ["law_rack"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.266, "height": 1.364},
+      "fit": {"width": "uniform", "height": 1.364},
+      "parts": {"model": "machines/department_wave/law_rack.glb"}
+    },
+    {
+      "id": "small_law_rack",
+      "icons": ["icons/obj/machines/law_rack.dmi"],
+      "states": ["small_rack"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.266, "height": 1.056},
+      "fit": {"width": "uniform", "height": 1.056},
+      "parts": {"model": "machines/department_wave/small_rack.glb"}
+    },
+    {
+      "id": "broadcast_law_rack",
+      "icons": ["icons/obj/machines/law_rack.dmi"],
+      "states": ["broadcast_rack"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.266, "height": 1.455},
+      "fit": {"width": "uniform", "height": 1.455},
+      "parts": {"model": "machines/department_wave/broadcast_rack.glb"}
+    },
+    {
+      // Circuit shells (wiremod/shell): the wall box hangs on its wall (its frame's pixel_shift), centred on the mount height; the bot, server and dispenser stand.
+      "id": "circuit_wall_box",
+      "icons": ["icons/obj/science/circuits.dmi"],
+      "states": ["wallmount"],
+      "rule": "wall",
+      "texture": "model",
+      "source": {"width": 0.731, "height": 0.719},
+      "fit": {"width": "uniform", "height": 0.719},
+      "offset": [0, -0.36, -1.0],
+      "parts": {"model": "machines/department_wave/circuit_wall_box.glb"}
+    },
+    {
+      "id": "circuit_bot",
+      "icons": ["icons/obj/science/circuits.dmi"],
+      "states": ["setup_medium_box"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.032, "height": 0.591},
+      "fit": {"width": "uniform", "height": 0.591},
+      "parts": {"model": "machines/department_wave/circuit_bot.glb"}
+    },
+    {
+      "id": "circuit_money_bot",
+      "icons": ["icons/obj/science/circuits.dmi"],
+      "states": ["setup_large"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.08, "height": 1.04},
+      "fit": {"width": "uniform", "height": 1.04},
+      "parts": {"model": "machines/department_wave/money_bot.glb"}
+    },
+    {
+      "id": "circuit_server",
+      "icons": ["icons/obj/science/circuits.dmi"],
+      "states": ["setup_stationary"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.688, "height": 1.437},
+      "fit": {"width": "uniform", "height": 1.437},
+      "parts": {"model": "machines/department_wave/circuit_server.glb"}
+    },
+    {
+      "id": "circuit_dispenser",
+      "icons": ["icons/obj/science/circuits.dmi"],
+      "states": ["setup_drone_arms"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.175, "height": 0.728},
+      "fit": {"width": "uniform", "height": 0.728},
+      "parts": {"model": "machines/department_wave/circuit_dispenser.glb"}
+    },
+    {
+      // sheetifier.dm: its buttons and the tinted processing overlay play on the live frame.
+      "id": "sheetifier",
+      "icons": ["icons/obj/machines/sheetifier.dmi"],
+      "states": ["base_machine", "base_machine_processing"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.592, "height": 1.39},
+      "fit": {"width": "uniform", "height": 1.39},
+      "parts": {"model": "machines/department_wave/sheetifier.glb"}
+    },
+    {
+      // market_telepad.dm: ltsrbt_idle, ltsrbt while it sends, _off; its open and closed tray overlays on the live frame.
+      "id": "long_range_transceiver",
+      "icons": ["icons/obj/machines/ltsrbt.dmi"],
+      "states": ["ltsrbt_idle", "ltsrbt", "ltsrbt_off"],
+      "rule": "single",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 1.113, "height": 1.295},
+      "fit": {"width": "uniform", "height": 1.295},
+      "parts": {"model": "machines/department_wave/long_range_transceiver.glb"}
+    },
+    {
+      "id": "materials_market",
+      "icons": ["icons/obj/economy.dmi"],
+      "states": ["mat_market", "mat_market_off", "mat_market_open"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.671, "height": 1.367},
+      "fit": {"width": "uniform", "height": 1.367},
+      "parts": {"model": "machines/department_wave/materials_market.glb"}
+    },
+    {
+      "id": "mail_sorter",
+      "icons": ["icons/obj/machines/mailsorter.dmi"],
+      "states": ["mailsorter", "mailsorter-off", "mailsorter-broken"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.345, "height": 1.833},
+      "fit": {"width": "uniform", "height": 1.833},
+      "parts": {"model": "machines/department_wave/mail_sorter.glb"}
+    },
+    {
+      // Manufactorio (modules/manufactorio): tg's sorter draws its router state and tg's router its splitter one; they turn with their dir.
+      "id": "manufacturing_sorter",
+      "icons": ["icons/obj/machines/manufactorio.dmi"],
+      "states": ["router"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.996, "height": 0.399},
+      "fit": {"width": "uniform", "height": 0.399},
+      "parts": {"model": "machines/department_wave/manufacturing_router.glb"}
+    },
+    {
+      "id": "manufacturing_router",
+      "icons": ["icons/obj/machines/manufactorio.dmi"],
+      "states": ["splitter"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.996, "height": 0.697},
+      "fit": {"width": "uniform", "height": 0.697},
+      "parts": {"model": "machines/department_wave/manufacturing_splitter.glb"}
+    },
+    {
+      "id": "manufacturing_smelter",
+      "icons": ["icons/obj/machines/manufactorio.dmi"],
+      "states": ["smelter", "smelter_on"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.945, "height": 1.143},
+      "fit": {"width": "uniform", "height": 1.143},
+      "parts": {"model": "machines/department_wave/manufacturing_smelter.glb"}
+    },
+    {
+      "id": "manufacturing_crafter",
+      "icons": ["icons/obj/machines/manufactorio.dmi"],
+      "states": ["crafter"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.996, "height": 0.399},
+      "fit": {"width": "uniform", "height": 0.399},
+      "parts": {"model": "machines/department_wave/manufacturing_crafter.glb"}
+    },
+    {
+      "id": "manufacturing_storage",
+      "icons": ["icons/obj/machines/manufactorio.dmi"],
+      "states": ["box"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.945, "height": 1.084},
+      "fit": {"width": "uniform", "height": 1.084},
+      "parts": {"model": "machines/department_wave/manufacturing_box.glb"}
+    },
+    {
+      "id": "manufacturing_lathe",
+      "icons": ["icons/obj/machines/manufactorio.dmi"],
+      "states": ["lathe"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.945, "height": 1.143},
+      "fit": {"width": "uniform", "height": 1.143},
+      "parts": {"model": "machines/department_wave/manufacturing_lathe.glb"}
+    },
+    {
+      "id": "manufacturing_crusher",
+      "icons": ["icons/obj/machines/manufactorio.dmi"],
+      "states": ["crusher"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.945, "height": 1.144},
+      "fit": {"width": "uniform", "height": 1.144},
+      "parts": {"model": "machines/department_wave/manufacturing_crusher.glb"}
+    },
+    {
+      "id": "manufacturing_unloader",
+      "icons": ["icons/obj/machines/mining_machines.dmi"],
+      "states": ["unloader-corner"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.945, "height": 1.084},
+      "fit": {"width": "uniform", "height": 1.084},
+      "parts": {"model": "machines/department_wave/manufacturing_unloader_corner.glb"}
+    },
+    {
+      // big_manipulator.dm: the core with its arm; tg's arm effect (the 96 px hand it turns) is the model's arm, so the effect itself draws nothing.
+      "id": "big_manipulator",
+      "icons": ["icons/obj/machines/big_manipulator_parts/big_manipulator_core.dmi"],
+      "states": ["core"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.607, "height": 0.83},
+      "fit": {"width": "uniform", "height": 0.83},
+      "parts": {"model": "machines/department_wave/big_manipulator.glb"}
+    },
+    {
+      "id": "dish_drive",
+      "icons": ["icons/obj/machines/kitchen.dmi"],
+      "states": ["synthesizer", "synthesizer-o", "synthesizer_beam"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.775, "height": 0.563},
+      "fit": {"width": "uniform", "height": 0.563},
+      "parts": {"model": "machines/department_wave/dish_drive.glb"}
+    },
+    {
+      // Hydroponics and crafting structures (beebox.dm, loom.dm, bonfire.dm): the bonfire's fire plays on its logs' live frame.
+      "id": "apiary",
+      "icons": ["icons/obj/service/hydroponics/equipment.dmi"],
+      "states": ["beebox", "random_beebox"],
+      "rule": "single",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 1.14, "height": 1.39},
+      "fit": {"width": "uniform", "height": 1.39},
+      "parts": {"model": "machines/department_wave/apiary.glb"}
+    },
+    {
+      "id": "loom",
+      "icons": ["icons/obj/service/hydroponics/equipment.dmi"],
+      "states": ["loom"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.634, "height": 1.436},
+      "fit": {"width": "uniform", "height": 1.436},
+      "parts": {"model": "machines/department_wave/loom.glb"}
+    },
+    {
+      "id": "bonfire",
+      "icons": ["icons/obj/service/hydroponics/equipment.dmi"],
+      "states": ["bonfire", "bonfire_on_fire", "bonfire_warm", "bonfire_on_fire_intense"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.55, "height": 0.992},
+      "fit": {"width": "uniform", "height": 0.992},
+      "modelOverlays": ["bonfire_grill"],
+      "parts": {
+        "model": "machines/department_wave/bonfire.glb",
+        "Grill": {"file": "machines/department_wave/bonfire_grill.glb", "overlays": ["bonfire_grill"]},
+        "Stake": {"file": "machines/department_wave/bonfire_rod.glb", "overlays": ["bonfire_rod"]}
+      }
+    },
+    {
+      // hedges.dm: SMOOTH_BITMASK; a row of hedges is one bush, its junction picking a module of the kit and turning it, as the sandbags'.
+      "id": "hedge",
+      "icons": ["icons/obj/smooth_structures/hedge.dmi"],
+      "states": [],
+      "rule": "smooth4",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 1.4},
+      "fit": {"width": "tile", "height": 1.4},
+      "parts": {
+        "single": {"file": "structures/hedge/hedge_single.glb", "live": false},
+        "end": {"file": "structures/hedge/hedge_end.glb", "live": false},
+        "straight": {"file": "structures/hedge/hedge_straight.glb", "live": false},
+        "corner": {"file": "structures/hedge/hedge_corner.glb", "live": false},
+        "cornerOpen": {"file": "structures/hedge/hedge_cornerOpen.glb", "live": false},
+        "tee": {"file": "structures/hedge/hedge_tee.glb", "live": false},
+        "center": {"file": "structures/hedge/hedge_center.glb", "live": false}
+      }
+    },
+    {
+      // fat_sucker.dm: its door is drawn while tg shows it shut (fat_door_on or _off); its lights and smoke are overlays on the live frame.
+      "id": "lipid_extractor",
+      "icons": ["icons/obj/machines/fat_sucker.dmi"],
+      "states": ["fat"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.541, "height": 1.765},
+      "fit": {"width": "uniform", "height": 1.765},
+      "parts": {"model": {"file": "machines/department_wave/lipid_extractor.glb", "node": "Pod"}, "Control": {"file": "machines/department_wave/lipid_extractor.glb", "node": "Control"}, "Coupler": {"file": "machines/department_wave/lipid_extractor.glb", "node": "Coupler.001"}, "Door": {"file": "machines/department_wave/lipid_extractor.glb", "node": "Door", "overlays": ["fat_door_off", "fat_door_on"]}}
+    },
+    {
+      // flasher.dm: the portable flasher, pflash1-p unpowered; its pflash_flash flick on the live frame.
+      "id": "portable_flasher",
+      "icons": ["icons/obj/machines/sec.dmi"],
+      "states": ["pflash1", "pflash1-p"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.493, "height": 1.064},
+      "fit": {"width": "uniform", "height": 1.064},
+      "parts": {"model": "machines/department_wave/portable_flasher.glb"}
+    },
+    {
+      // prisongate.dm: its field is drawn while it is on; the turning on and off flicks play on the live frame.
+      "id": "prison_gate_scanner",
+      "icons": ["icons/obj/machines/sec.dmi"],
+      "states": ["prisongate_on", "prisongate_off"],
+      "rule": "single",
+      "liveAnyState": true,
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "uniform", "height": 2.0},
+      "parts": {"model": {"file": "machines/department_wave/prison_gate_scanner.glb", "node": "Pillar"}, "Pillar_2": {"file": "machines/department_wave/prison_gate_scanner.glb", "node": "Pillar.001"}, "Field": {"file": "machines/department_wave/prison_gate_scanner.glb", "node": "Field", "states": ["prisongate_on"]}}
+    },
+    {
+      "id": "hypnochair",
+      "icons": ["icons/obj/machines/implant_chair.dmi"],
+      "states": ["hypnochair", "hypnochair_occupied", "hypnochair_active", "hypnochair_open"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.61, "height": 1.865},
+      "fit": {"width": "uniform", "height": 1.865},
+      "parts": {"model": "machines/department_wave/hypnochair.glb"}
+    },
+    {
+      // keycard_authentication.dm: the table-top device; its auth_on light is an overlay on the live frame.
+      "id": "keycard_auth_table",
+      "icons": ["icons/obj/machines/keycard_auth_table.dmi"],
+      "states": ["auth_off"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.573, "height": 0.154},
+      "fit": {"width": "uniform", "height": 0.154},
+      "parts": {"model": "machines/department_wave/keycard_table.glb"}
+    },
+    {
+      // secure_safe.dm: the captain's spare ID safe on its table.
+      "id": "captains_spare_safe",
+      "icons": ["icons/obj/storage/storage.dmi"],
+      "states": ["spare_safe", "spare_safe_locked", "spare_safe_broken"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 0.873, "height": 0.725},
+      "fit": {"width": "uniform", "height": 0.725},
+      "parts": {"model": "machines/department_wave/captains_spare_safe.glb"}
+    },
+    {
+      // safe.dm (floor): the vault under its tile, its lid a hair above the plating; open, its lid stands up.
+      "id": "floor_safe",
+      "icons": ["icons/obj/structures.dmi"],
+      "states": ["floorsafe_locked"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.065, "height": 0.388},
+      "fit": {"width": "uniform", "height": 0.388},
+      "offset": [0, 0.01, 0],
+      "parts": {"model": "machines/department_wave/floor_safe.glb"}
+    },
+    {
+      "id": "floor_safe_open",
+      "icons": ["icons/obj/structures.dmi"],
+      "states": ["floorsafe"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 1.103, "height": 1.342},
+      "fit": {"width": "uniform", "height": 1.342},
+      "offset": [0, 0.01, 0],
+      "parts": {"model": "machines/department_wave/floor_safe_open.glb"}
+    },
+    {
+      "id": "big_manipulator_hand",
+      "hidden": true,
+      "icons": ["icons/obj/machines/big_manipulator_parts/big_manipulator_hand.dmi"],
+      "states": ["hand"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {}
     },
       // Generated by tools/art/catalog_waves.py from catalog_wave_specs.py: edit the specs and run it again, not the entries below.
     {

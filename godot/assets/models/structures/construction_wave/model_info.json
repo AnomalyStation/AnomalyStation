@@ -1,0 +1,726 @@
+{
+  "platform": {
+    "source": "assets/tg/icons/obj/smooth_structures/platform/window_frame_normal.png",
+    "state": "window_frame_normal-0",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "c75aafa11d062d3f85784978fc6e963bba90e1a9465683985e3dd0f6c9832d73",
+    "nearest": true,
+    "materials": [
+      "window_frame_bamboo",
+      "window_frame_bronze",
+      "window_frame_cult",
+      "window_frame_gold",
+      "window_frame_hotel",
+      "window_frame_iron",
+      "window_frame_material",
+      "window_frame_normal",
+      "window_frame_paperframe",
+      "window_frame_pizza",
+      "window_frame_plastitanium",
+      "window_frame_rusty",
+      "window_frame_sandstone",
+      "window_frame_shuttle",
+      "window_frame_silver",
+      "window_frame_uranium",
+      "window_frame_wood"
+    ],
+    "junctions": [
+      "window_frame_normal-0",
+      "window_frame_normal-1",
+      "window_frame_normal-2",
+      "window_frame_normal-3",
+      "window_frame_normal-4",
+      "window_frame_normal-5",
+      "window_frame_normal-6",
+      "window_frame_normal-7",
+      "window_frame_normal-8",
+      "window_frame_normal-9",
+      "window_frame_normal-10",
+      "window_frame_normal-11",
+      "window_frame_normal-12",
+      "window_frame_normal-13",
+      "window_frame_normal-14",
+      "window_frame_normal-15",
+      "window_frame_normal-21",
+      "window_frame_normal-23",
+      "window_frame_normal-29",
+      "window_frame_normal-31",
+      "window_frame_normal-38",
+      "window_frame_normal-39",
+      "window_frame_normal-46",
+      "window_frame_normal-47",
+      "window_frame_normal-55",
+      "window_frame_normal-63",
+      "window_frame_normal-74",
+      "window_frame_normal-75",
+      "window_frame_normal-78",
+      "window_frame_normal-79",
+      "window_frame_normal-95",
+      "window_frame_normal-110",
+      "window_frame_normal-111",
+      "window_frame_normal-127",
+      "window_frame_normal-137",
+      "window_frame_normal-139",
+      "window_frame_normal-141",
+      "window_frame_normal-143",
+      "window_frame_normal-157",
+      "window_frame_normal-159",
+      "window_frame_normal-175",
+      "window_frame_normal-191",
+      "window_frame_normal-203",
+      "window_frame_normal-207",
+      "window_frame_normal-223",
+      "window_frame_normal-239",
+      "window_frame_normal-255"
+    ],
+    "triangles": 12
+  },
+  "steps": {
+    "source": "assets/tg/icons/obj/small_stairs.png",
+    "state": "iron",
+    "rect": [
+      0,
+      0,
+      32,
+      48
+    ],
+    "source_sha256": "118d4cf41aca1925fb739b17fc57d67a5d6d4648c61332d2151046ada7548132",
+    "nearest": true,
+    "triangles": 24
+  },
+  "woodenbarricade": {
+    "source": "assets/tg/icons/obj/structures.png",
+    "state": "woodenbarricade",
+    "rect": [
+      320,
+      128,
+      32,
+      32
+    ],
+    "source_sha256": "e7d166af2ca0e9bb30d2a613036ccebe47b19142312a5ec8ec375feb0d4ee2f7",
+    "nearest": true,
+    "triangles": 72
+  },
+  "plankbarricade": {
+    "source": "assets/tg/icons/obj/structures.png",
+    "state": "plankbarricade",
+    "rect": [
+      0,
+      512,
+      32,
+      32
+    ],
+    "source_sha256": "e7d166af2ca0e9bb30d2a613036ccebe47b19142312a5ec8ec375feb0d4ee2f7",
+    "nearest": true,
+    "triangles": 36
+  },
+  "plankbarricade_snow": {
+    "source": "assets/tg/icons/obj/structures.png",
+    "state": "plankbarricade_snow",
+    "rect": [
+      64,
+      512,
+      32,
+      32
+    ],
+    "source_sha256": "e7d166af2ca0e9bb30d2a613036ccebe47b19142312a5ec8ec375feb0d4ee2f7",
+    "nearest": true,
+    "triangles": 36
+  },
+  "security_barricade": {
+    "source": "assets/tg/icons/obj/structures.png",
+    "state": "barrier1",
+    "rect": [
+      128,
+      320,
+      32,
+      32
+    ],
+    "source_sha256": "e7d166af2ca0e9bb30d2a613036ccebe47b19142312a5ec8ec375feb0d4ee2f7",
+    "nearest": true,
+    "state_rects": {
+      "barrier1": [
+        128,
+        320,
+        32,
+        32
+      ],
+      "barrier0": [
+        96,
+        320,
+        32,
+        32
+      ]
+    },
+    "dimensions_m": [
+      1.8,
+      1.8,
+      1.8
+    ],
+    "triangles": 988,
+    "animation": "barrier1",
+    "animation_source": {
+      "name": "barrier1",
+      "dirs": 1,
+      "frames": 5,
+      "delays": [
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "loop": 0,
+      "rewind": true,
+      "movement": false,
+      "hotspot": null,
+      "first": 184,
+      "rects": [
+        [
+          128,
+          320,
+          32,
+          32
+        ],
+        [
+          160,
+          320,
+          32,
+          32
+        ],
+        [
+          192,
+          320,
+          32,
+          32
+        ],
+        [
+          224,
+          320,
+          32,
+          32
+        ],
+        [
+          256,
+          320,
+          32,
+          32
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "barrier1": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            32,
+            0
+          ],
+          [
+            8,
+            64,
+            0
+          ],
+          [
+            12,
+            96,
+            0
+          ],
+          [
+            16,
+            128,
+            0
+          ],
+          [
+            36,
+            96,
+            0
+          ],
+          [
+            40,
+            64,
+            0
+          ],
+          [
+            44,
+            32,
+            0
+          ],
+          [
+            48,
+            0,
+            0
+          ]
+        ]
+      },
+      "barrier0": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -32,
+            0
+          ],
+          [
+            4,
+            -32,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "stairs_frame": {
+    "source": "assets/tg/icons/obj/stairs.png",
+    "state": "stairs_frame",
+    "rect": [
+      0,
+      64,
+      32,
+      32
+    ],
+    "source_sha256": "0e069d98e3a016caaf0aaf0d93891826ff35239675ba02fe7915acb75b04bb64",
+    "nearest": true,
+    "triangles": 84
+  },
+  "stairs_frame_wood": {
+    "source": "assets/tg/icons/obj/stairs.png",
+    "state": "stairs_frame_wood",
+    "rect": [
+      128,
+      64,
+      32,
+      32
+    ],
+    "source_sha256": "0e069d98e3a016caaf0aaf0d93891826ff35239675ba02fe7915acb75b04bb64",
+    "nearest": true,
+    "triangles": 84
+  },
+  "windoor_frame_01": {
+    "source": "assets/tg/icons/obj/doors/windoor.png",
+    "state": "l_windoor_assembly01",
+    "rect": [
+      256,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "e677d1f5f1716bd3d0b5588743ff92f9bb128bffb6e8f57f4115423e32a12f46",
+    "nearest": true,
+    "triangles": 36
+  },
+  "windoor_frame_02": {
+    "source": "assets/tg/icons/obj/doors/windoor.png",
+    "state": "l_windoor_assembly02",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "e677d1f5f1716bd3d0b5588743ff92f9bb128bffb6e8f57f4115423e32a12f46",
+    "nearest": true,
+    "triangles": 48,
+    "animation": "l_windoor_assembly02",
+    "animation_source": {
+      "name": "l_windoor_assembly02",
+      "dirs": 4,
+      "frames": 2,
+      "delays": [
+        3,
+        3
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 0,
+      "rects": [
+        [
+          0,
+          0,
+          32,
+          32
+        ],
+        [
+          128,
+          0,
+          32,
+          32
+        ],
+        [
+          32,
+          0,
+          32,
+          32
+        ],
+        [
+          160,
+          0,
+          32,
+          32
+        ],
+        [
+          64,
+          0,
+          32,
+          32
+        ],
+        [
+          192,
+          0,
+          32,
+          32
+        ],
+        [
+          96,
+          0,
+          32,
+          32
+        ],
+        [
+          224,
+          0,
+          32,
+          32
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "l_windoor_assembly02": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            128,
+            0
+          ],
+          [
+            24,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "windoor_secure_frame_01": {
+    "source": "assets/tg/icons/obj/doors/windoor.png",
+    "state": "l_secure_windoor_assembly01",
+    "rect": [
+      640,
+      288,
+      32,
+      32
+    ],
+    "source_sha256": "e677d1f5f1716bd3d0b5588743ff92f9bb128bffb6e8f57f4115423e32a12f46",
+    "nearest": true,
+    "triangles": 36
+  },
+  "windoor_secure_frame_02": {
+    "source": "assets/tg/icons/obj/doors/windoor.png",
+    "state": "l_secure_windoor_assembly02",
+    "rect": [
+      256,
+      288,
+      32,
+      32
+    ],
+    "source_sha256": "e677d1f5f1716bd3d0b5588743ff92f9bb128bffb6e8f57f4115423e32a12f46",
+    "nearest": true,
+    "triangles": 48,
+    "animation": "l_secure_windoor_assembly02",
+    "animation_source": {
+      "name": "l_secure_windoor_assembly02",
+      "dirs": 4,
+      "frames": 3,
+      "delays": [
+        3,
+        3,
+        3
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 224,
+      "rects": [
+        [
+          256,
+          288,
+          32,
+          32
+        ],
+        [
+          384,
+          288,
+          32,
+          32
+        ],
+        [
+          512,
+          288,
+          32,
+          32
+        ],
+        [
+          288,
+          288,
+          32,
+          32
+        ],
+        [
+          416,
+          288,
+          32,
+          32
+        ],
+        [
+          544,
+          288,
+          32,
+          32
+        ],
+        [
+          320,
+          288,
+          32,
+          32
+        ],
+        [
+          448,
+          288,
+          32,
+          32
+        ],
+        [
+          576,
+          288,
+          32,
+          32
+        ],
+        [
+          352,
+          288,
+          32,
+          32
+        ],
+        [
+          480,
+          288,
+          32,
+          32
+        ],
+        [
+          608,
+          288,
+          32,
+          32
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "l_secure_windoor_assembly02": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            128,
+            0
+          ],
+          [
+            24,
+            256,
+            0
+          ],
+          [
+            36,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "display_chassis": {
+    "source": "assets/tg/icons/obj/structures.png",
+    "state": "glassbox_chassis",
+    "rect": [
+      288,
+      224,
+      32,
+      32
+    ],
+    "source_sha256": "e7d166af2ca0e9bb30d2a613036ccebe47b19142312a5ec8ec375feb0d4ee2f7",
+    "nearest": true,
+    "triangles": 60
+  },
+  "ai_core_build_0": {
+    "source": "assets/tg/icons/mob/silicon/ai.png",
+    "state": "build_0",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
+    "nearest": true,
+    "triangles": 140
+  },
+  "ai_core_build_1": {
+    "source": "assets/tg/icons/mob/silicon/ai.png",
+    "state": "build_1",
+    "rect": [
+      32,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
+    "nearest": true,
+    "triangles": 140
+  },
+  "ai_core_build_2": {
+    "source": "assets/tg/icons/mob/silicon/ai.png",
+    "state": "build_2",
+    "rect": [
+      64,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
+    "nearest": true,
+    "triangles": 140
+  },
+  "ai_core_build_3": {
+    "source": "assets/tg/icons/mob/silicon/ai.png",
+    "state": "build_3",
+    "rect": [
+      96,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
+    "nearest": true,
+    "triangles": 140
+  },
+  "ai_core_build_3b": {
+    "source": "assets/tg/icons/mob/silicon/ai.png",
+    "state": "build_3b",
+    "rect": [
+      128,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
+    "nearest": true,
+    "triangles": 140
+  },
+  "ai_core_build_4": {
+    "source": "assets/tg/icons/mob/silicon/ai.png",
+    "state": "build_4",
+    "rect": [
+      160,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "33776c1b986aa00f00f250d3b37ca7e5c5a885fee65afcec50adf0ec1c9cb7b1",
+    "nearest": true,
+    "triangles": 140
+  },
+  "sink_frame": {
+    "source": "assets/tg/icons/obj/watercloset.png",
+    "state": "sink_frame",
+    "rect": [
+      0,
+      192,
+      32,
+      32
+    ],
+    "source_sha256": "1db8ebf32103a759e047f566ddf5f17bc224f883b4ce3d174235ea7438682fee",
+    "nearest": true,
+    "triangles": 164
+  },
+  "sink_greyscale": {
+    "source": "assets/tg/icons/obj/watercloset.png",
+    "state": "sink_greyscale",
+    "rect": [
+      288,
+      160,
+      32,
+      32
+    ],
+    "source_sha256": "1db8ebf32103a759e047f566ddf5f17bc224f883b4ce3d174235ea7438682fee",
+    "nearest": true,
+    "triangles": 160
+  },
+  "shower_frame": {
+    "source": "assets/tg/icons/obj/watercloset.png",
+    "state": "shower_frame",
+    "rect": [
+      288,
+      96,
+      32,
+      32
+    ],
+    "source_sha256": "1db8ebf32103a759e047f566ddf5f17bc224f883b4ce3d174235ea7438682fee",
+    "nearest": true,
+    "triangles": 84
+  },
+  "turret_frame": {
+    "source": "assets/tg/icons/obj/weapons/turrets.png",
+    "state": "turret_frame",
+    "rect": [
+      160,
+      128,
+      32,
+      32
+    ],
+    "source_sha256": "077dea60521b72ab04d2dcef0bb68309b761349116f7a4e5d9e621113e0b6a5c",
+    "nearest": true,
+    "triangles": 160
+  },
+  "turret_frame2": {
+    "source": "assets/tg/icons/obj/weapons/turrets.png",
+    "state": "turret_frame2",
+    "rect": [
+      192,
+      128,
+      32,
+      32
+    ],
+    "source_sha256": "077dea60521b72ab04d2dcef0bb68309b761349116f7a4e5d9e621113e0b6a5c",
+    "nearest": true,
+    "triangles": 220
+  }
+}

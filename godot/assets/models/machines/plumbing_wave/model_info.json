@@ -1,0 +1,1225 @@
+{
+  "acclimator": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "acclimator",
+    "rect": [
+      256,
+      64,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "state_rects": {
+      "acclimator": [
+        256,
+        64,
+        32,
+        32
+      ],
+      "acclimator_fill": [
+        288,
+        64,
+        32,
+        32
+      ],
+      "acclimator_hot": [
+        320,
+        64,
+        32,
+        32
+      ],
+      "acclimator_cold": [
+        288,
+        96,
+        32,
+        32
+      ],
+      "acclimator_empty": [
+        256,
+        128,
+        32,
+        32
+      ]
+    },
+    "triangles": 116
+  },
+  "tank": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "tank",
+    "rect": [
+      288,
+      128,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 60
+  },
+  "buffer": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "buffer",
+    "rect": [
+      320,
+      288,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "state_rects": {
+      "buffer": [
+        320,
+        288,
+        32,
+        32
+      ],
+      "buffer_red": [
+        352,
+        288,
+        32,
+        32
+      ],
+      "buffer_green": [
+        0,
+        320,
+        32,
+        32
+      ],
+      "buffer_yellow": [
+        128,
+        320,
+        32,
+        32
+      ]
+    },
+    "triangles": 60
+  },
+  "filter": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "filter",
+    "rect": [
+      224,
+      32,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 28
+  },
+  "splitter": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "splitter",
+    "rect": [
+      352,
+      32,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 28
+  },
+  "manifold": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "manifold",
+    "rect": [
+      192,
+      320,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 28
+  },
+  "pipe_input": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "pipe_input",
+    "rect": [
+      320,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 28
+  },
+  "pipe_output": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "pipe_output",
+    "rect": [
+      288,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 28
+  },
+  "disposal": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "disposal",
+    "rect": [
+      64,
+      64,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "state_rects": {
+      "disposal": [
+        64,
+        64,
+        32,
+        32
+      ],
+      "disposal_working": [
+        96,
+        64,
+        32,
+        32
+      ]
+    },
+    "triangles": 88
+  },
+  "beacon": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "beacon",
+    "rect": [
+      224,
+      224,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "state_rects": {
+      "beacon": [
+        224,
+        224,
+        32,
+        32
+      ],
+      "beacon_idle": [
+        288,
+        224,
+        32,
+        32
+      ],
+      "beacon_flash": [
+        352,
+        224,
+        32,
+        32
+      ]
+    },
+    "triangles": 28,
+    "animation": "beacon",
+    "animation_source": {
+      "name": "beacon",
+      "dirs": 1,
+      "frames": 2,
+      "delays": [
+        5,
+        5
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 98,
+      "rects": [
+        [
+          224,
+          224,
+          32,
+          32
+        ],
+        [
+          256,
+          224,
+          32,
+          32
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "beacon": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            20,
+            32,
+            0
+          ],
+          [
+            40,
+            0,
+            0
+          ]
+        ]
+      },
+      "beacon_idle": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            20,
+            96,
+            0
+          ],
+          [
+            40,
+            64,
+            0
+          ]
+        ]
+      },
+      "beacon_flash": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            128,
+            0
+          ],
+          [
+            5,
+            160,
+            0
+          ],
+          [
+            8,
+            -224,
+            32
+          ],
+          [
+            10,
+            -192,
+            32
+          ],
+          [
+            12,
+            -160,
+            32
+          ],
+          [
+            13,
+            -128,
+            32
+          ],
+          [
+            15,
+            -96,
+            32
+          ],
+          [
+            17,
+            -64,
+            32
+          ],
+          [
+            19,
+            -32,
+            32
+          ],
+          [
+            22,
+            0,
+            32
+          ],
+          [
+            27,
+            128,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "synthesizer_soda": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "synthesizer_soda",
+    "rect": [
+      352,
+      320,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 172
+  },
+  "synthesizer_booze": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "synthesizer_booze",
+    "rect": [
+      320,
+      320,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 172
+  },
+  "grinder_chemical": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "grinder_chemical",
+    "rect": [
+      320,
+      128,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 192,
+    "animation": "grinder_chemical",
+    "animation_source": {
+      "name": "grinder_chemical",
+      "dirs": 4,
+      "frames": 2,
+      "delays": [
+        5,
+        5
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 62,
+      "rects": [
+        [
+          320,
+          128,
+          32,
+          32
+        ],
+        [
+          32,
+          160,
+          32,
+          32
+        ],
+        [
+          352,
+          128,
+          32,
+          32
+        ],
+        [
+          64,
+          160,
+          32,
+          32
+        ],
+        [
+          384,
+          128,
+          32,
+          32
+        ],
+        [
+          96,
+          160,
+          32,
+          32
+        ],
+        [
+          0,
+          160,
+          32,
+          32
+        ],
+        [
+          128,
+          160,
+          32,
+          32
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "grinder_chemical": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            20,
+            -288,
+            32
+          ],
+          [
+            40,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "fermenter": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "fermenter",
+    "rect": [
+      384,
+      192,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 192,
+    "animation": "fermenter",
+    "animation_source": {
+      "name": "fermenter",
+      "dirs": 4,
+      "frames": 2,
+      "delays": [
+        5,
+        5
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 90,
+      "rects": [
+        [
+          384,
+          192,
+          32,
+          32
+        ],
+        [
+          96,
+          224,
+          32,
+          32
+        ],
+        [
+          0,
+          224,
+          32,
+          32
+        ],
+        [
+          128,
+          224,
+          32,
+          32
+        ],
+        [
+          32,
+          224,
+          32,
+          32
+        ],
+        [
+          160,
+          224,
+          32,
+          32
+        ],
+        [
+          64,
+          224,
+          32,
+          32
+        ],
+        [
+          192,
+          224,
+          32,
+          32
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "fermenter": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            20,
+            -288,
+            32
+          ],
+          [
+            40,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "bottler": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "bottler",
+    "rect": [
+      160,
+      160,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 148,
+    "animation": "bottler",
+    "animation_source": {
+      "name": "bottler",
+      "dirs": 4,
+      "frames": 5,
+      "delays": [
+        1,
+        0.75,
+        0.75,
+        0.5,
+        1
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 70,
+      "rects": [
+        [
+          160,
+          160,
+          32,
+          32
+        ],
+        [
+          288,
+          160,
+          32,
+          32
+        ],
+        [
+          0,
+          192,
+          32,
+          32
+        ],
+        [
+          128,
+          192,
+          32,
+          32
+        ],
+        [
+          256,
+          192,
+          32,
+          32
+        ],
+        [
+          192,
+          160,
+          32,
+          32
+        ],
+        [
+          320,
+          160,
+          32,
+          32
+        ],
+        [
+          32,
+          192,
+          32,
+          32
+        ],
+        [
+          160,
+          192,
+          32,
+          32
+        ],
+        [
+          288,
+          192,
+          32,
+          32
+        ],
+        [
+          224,
+          160,
+          32,
+          32
+        ],
+        [
+          352,
+          160,
+          32,
+          32
+        ],
+        [
+          64,
+          192,
+          32,
+          32
+        ],
+        [
+          192,
+          192,
+          32,
+          32
+        ],
+        [
+          320,
+          192,
+          32,
+          32
+        ],
+        [
+          256,
+          160,
+          32,
+          32
+        ],
+        [
+          384,
+          160,
+          32,
+          32
+        ],
+        [
+          96,
+          192,
+          32,
+          32
+        ],
+        [
+          224,
+          192,
+          32,
+          32
+        ],
+        [
+          352,
+          192,
+          32,
+          32
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "bottler": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            128,
+            0
+          ],
+          [
+            7,
+            -160,
+            32
+          ],
+          [
+            10,
+            -32,
+            32
+          ],
+          [
+            12,
+            96,
+            32
+          ],
+          [
+            16,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "tap_output": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "tap_output",
+    "rect": [
+      32,
+      352,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 160
+  },
+  "pump": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "pump",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "state_rects": {
+      "pump": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "pump-on": [
+        32,
+        0,
+        32,
+        32
+      ],
+      "pump_open": [
+        192,
+        0,
+        32,
+        32
+      ]
+    },
+    "triangles": 88
+  },
+  "reaction_chamber": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "reaction_chamber",
+    "rect": [
+      384,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "state_rects": {
+      "reaction_chamber": [
+        384,
+        0,
+        32,
+        32
+      ],
+      "reaction_chamber_on": [
+        0,
+        32,
+        32,
+        32
+      ]
+    },
+    "triangles": 148
+  },
+  "pill_press": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "pill_press",
+    "rect": [
+      128,
+      32,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "triangles": 40,
+    "animation": "pill_press",
+    "animation_source": {
+      "name": "pill_press",
+      "dirs": 1,
+      "frames": 3,
+      "delays": [
+        1,
+        1,
+        1
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 17,
+      "rects": [
+        [
+          128,
+          32,
+          32,
+          32
+        ],
+        [
+          160,
+          32,
+          32,
+          32
+        ],
+        [
+          192,
+          32,
+          32,
+          32
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "pill_press": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            32,
+            0
+          ],
+          [
+            8,
+            64,
+            0
+          ],
+          [
+            12,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "recipient": {
+    "source": "assets/tg/icons/obj/pipes_n_cables/hydrochem/plumbers.png",
+    "state": "recipient",
+    "rect": [
+      256,
+      256,
+      32,
+      32
+    ],
+    "source_sha256": "6aefbe4981f54e5a6746e300861365b1cea574263930055ed49e5164cc5f7278",
+    "nearest": true,
+    "state_rects": {
+      "recipient": [
+        256,
+        256,
+        32,
+        32
+      ],
+      "recipient_open": [
+        0,
+        288,
+        32,
+        32
+      ],
+      "recipient_flash": [
+        32,
+        288,
+        32,
+        32
+      ]
+    },
+    "triangles": 40,
+    "animation": "recipient",
+    "animation_source": {
+      "name": "recipient",
+      "dirs": 1,
+      "frames": 5,
+      "delays": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 112,
+      "rects": [
+        [
+          256,
+          256,
+          32,
+          32
+        ],
+        [
+          288,
+          256,
+          32,
+          32
+        ],
+        [
+          320,
+          256,
+          32,
+          32
+        ],
+        [
+          352,
+          256,
+          32,
+          32
+        ],
+        [
+          384,
+          256,
+          32,
+          32
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "recipient": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            32,
+            0
+          ],
+          [
+            8,
+            64,
+            0
+          ],
+          [
+            12,
+            96,
+            0
+          ],
+          [
+            16,
+            128,
+            0
+          ],
+          [
+            20,
+            0,
+            0
+          ]
+        ]
+      },
+      "recipient_open": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -256,
+            32
+          ],
+          [
+            4,
+            -256,
+            32
+          ]
+        ]
+      },
+      "recipient_flash": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            -224,
+            32
+          ],
+          [
+            8,
+            -192,
+            32
+          ],
+          [
+            9,
+            -160,
+            32
+          ],
+          [
+            11,
+            -128,
+            32
+          ],
+          [
+            14,
+            -96,
+            32
+          ],
+          [
+            18,
+            -64,
+            32
+          ],
+          [
+            26,
+            -32,
+            32
+          ],
+          [
+            29,
+            0,
+            32
+          ],
+          [
+            30,
+            32,
+            32
+          ],
+          [
+            38,
+            -224,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "plumb": {
+    "source": "assets/tg/icons/obj/medical/iv_drip.png",
+    "state": "plumb",
+    "rect": [
+      128,
+      96,
+      32,
+      32
+    ],
+    "source_sha256": "cd00222a50c09679ddbeb749f3409eceac60b416c77cfbd6d82ec34436641ad6",
+    "nearest": true,
+    "state_rects": {
+      "plumb": [
+        128,
+        96,
+        32,
+        32
+      ],
+      "plumb_donating": [
+        160,
+        96,
+        32,
+        32
+      ],
+      "plumb_donateidle": [
+        0,
+        128,
+        32,
+        32
+      ],
+      "plumb_injecting": [
+        32,
+        128,
+        32,
+        32
+      ],
+      "plumb_injectidle": [
+        64,
+        128,
+        32,
+        32
+      ]
+    },
+    "triangles": 120
+  },
+  "smoke0": {
+    "source": "assets/tg/icons/obj/medical/chemical.png",
+    "state": "smoke0",
+    "rect": [
+      352,
+      288,
+      32,
+      32
+    ],
+    "source_sha256": "39070b44eeea7dfef7c95a3dabea00da67843e90bd5e910c61965efe53f15dba",
+    "nearest": true,
+    "state_rects": {
+      "smoke0": [
+        352,
+        288,
+        32,
+        32
+      ],
+      "smoke1": [
+        224,
+        288,
+        32,
+        32
+      ],
+      "smoke0-o": [
+        384,
+        288,
+        32,
+        32
+      ]
+    },
+    "triangles": 88
+  },
+  "medipen_refiller": {
+    "source": "assets/tg/icons/obj/machines/medipen_refiller.png",
+    "state": "medipen_refiller",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "a5434d4af7d2ee4d42252a5d681fa6f6fd3f61b3b46a84cb3e42804c5fac9782",
+    "nearest": true,
+    "state_rects": {
+      "medipen_refiller": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "medipen_refiller_open": [
+        64,
+        64,
+        32,
+        32
+      ]
+    },
+    "triangles": 56
+  }
+}

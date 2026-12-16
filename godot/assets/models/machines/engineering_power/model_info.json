@@ -1,0 +1,2480 @@
+{
+  "superpacman": {
+    "source": "assets/tg/icons/obj/machines/engine/other.png",
+    "state": "portgen1_0",
+    "rect": [
+      96,
+      288,
+      32,
+      32
+    ],
+    "source_sha256": "43d1e04e94647e806f5a0f6a9930e43baa9831426e231a32bd91c49084713e42",
+    "nearest": true,
+    "triangles": 1852
+  },
+  "superpacman_active": {
+    "source": "assets/tg/icons/obj/machines/engine/other.png",
+    "state": "portgen1_1",
+    "rect": [
+      128,
+      288,
+      32,
+      32
+    ],
+    "source_sha256": "43d1e04e94647e806f5a0f6a9930e43baa9831426e231a32bd91c49084713e42",
+    "nearest": true,
+    "triangles": 1852,
+    "animation": "portgen1_1",
+    "animation_source": {
+      "name": "portgen1_1",
+      "dirs": 1,
+      "frames": 21,
+      "delays": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "loop": 0,
+      "rewind": true,
+      "movement": false,
+      "hotspot": null,
+      "first": 139,
+      "rects": [
+        [
+          128,
+          288,
+          32,
+          32
+        ],
+        [
+          160,
+          288,
+          32,
+          32
+        ],
+        [
+          192,
+          288,
+          32,
+          32
+        ],
+        [
+          224,
+          288,
+          32,
+          32
+        ],
+        [
+          256,
+          288,
+          32,
+          32
+        ],
+        [
+          288,
+          288,
+          32,
+          32
+        ],
+        [
+          320,
+          288,
+          32,
+          32
+        ],
+        [
+          352,
+          288,
+          32,
+          32
+        ],
+        [
+          384,
+          288,
+          32,
+          32
+        ],
+        [
+          416,
+          288,
+          32,
+          32
+        ],
+        [
+          448,
+          288,
+          32,
+          32
+        ],
+        [
+          0,
+          320,
+          32,
+          32
+        ],
+        [
+          32,
+          320,
+          32,
+          32
+        ],
+        [
+          64,
+          320,
+          32,
+          32
+        ],
+        [
+          96,
+          320,
+          32,
+          32
+        ],
+        [
+          128,
+          320,
+          32,
+          32
+        ],
+        [
+          160,
+          320,
+          32,
+          32
+        ],
+        [
+          192,
+          320,
+          32,
+          32
+        ],
+        [
+          224,
+          320,
+          32,
+          32
+        ],
+        [
+          256,
+          320,
+          32,
+          32
+        ],
+        [
+          288,
+          320,
+          32,
+          32
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "portgen1_1": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            32,
+            0
+          ],
+          [
+            8,
+            64,
+            0
+          ],
+          [
+            12,
+            96,
+            0
+          ],
+          [
+            16,
+            128,
+            0
+          ],
+          [
+            20,
+            160,
+            0
+          ],
+          [
+            24,
+            192,
+            0
+          ],
+          [
+            28,
+            224,
+            0
+          ],
+          [
+            32,
+            256,
+            0
+          ],
+          [
+            36,
+            288,
+            0
+          ],
+          [
+            38,
+            320,
+            0
+          ],
+          [
+            40,
+            -128,
+            32
+          ],
+          [
+            42,
+            -96,
+            32
+          ],
+          [
+            44,
+            -64,
+            32
+          ],
+          [
+            46,
+            -32,
+            32
+          ],
+          [
+            48,
+            0,
+            32
+          ],
+          [
+            50,
+            32,
+            32
+          ],
+          [
+            52,
+            64,
+            32
+          ],
+          [
+            54,
+            96,
+            32
+          ],
+          [
+            56,
+            128,
+            32
+          ],
+          [
+            58,
+            160,
+            32
+          ],
+          [
+            60,
+            128,
+            32
+          ],
+          [
+            62,
+            96,
+            32
+          ],
+          [
+            64,
+            64,
+            32
+          ],
+          [
+            66,
+            32,
+            32
+          ],
+          [
+            68,
+            0,
+            32
+          ],
+          [
+            70,
+            -32,
+            32
+          ],
+          [
+            72,
+            -64,
+            32
+          ],
+          [
+            74,
+            -96,
+            32
+          ],
+          [
+            76,
+            -128,
+            32
+          ],
+          [
+            78,
+            320,
+            0
+          ],
+          [
+            80,
+            288,
+            0
+          ],
+          [
+            82,
+            256,
+            0
+          ],
+          [
+            86,
+            224,
+            0
+          ],
+          [
+            90,
+            192,
+            0
+          ],
+          [
+            94,
+            160,
+            0
+          ],
+          [
+            98,
+            128,
+            0
+          ],
+          [
+            102,
+            96,
+            0
+          ],
+          [
+            106,
+            64,
+            0
+          ],
+          [
+            110,
+            32,
+            0
+          ],
+          [
+            114,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "floodlight": {
+    "source": "assets/tg/icons/obj/lighting.png",
+    "state": "floodlight",
+    "rect": [
+      160,
+      448,
+      32,
+      32
+    ],
+    "source_sha256": "4f22d51c52aa1d69ebd7fc50a84c68660162ab28dd676e14cd146ad99b031c7d",
+    "nearest": true,
+    "triangles": 392
+  },
+  "floodlight_on": {
+    "source": "assets/tg/icons/obj/lighting.png",
+    "state": "floodlight_on",
+    "rect": [
+      128,
+      448,
+      32,
+      32
+    ],
+    "source_sha256": "4f22d51c52aa1d69ebd7fc50a84c68660162ab28dd676e14cd146ad99b031c7d",
+    "nearest": true,
+    "triangles": 392
+  },
+  "floodlight_c1": {
+    "source": "assets/tg/icons/obj/lighting.png",
+    "state": "floodlight_c1",
+    "rect": [
+      288,
+      448,
+      32,
+      32
+    ],
+    "source_sha256": "4f22d51c52aa1d69ebd7fc50a84c68660162ab28dd676e14cd146ad99b031c7d",
+    "nearest": true,
+    "triangles": 284
+  },
+  "floodlight_c2": {
+    "source": "assets/tg/icons/obj/lighting.png",
+    "state": "floodlight_c2",
+    "rect": [
+      320,
+      448,
+      32,
+      32
+    ],
+    "source_sha256": "4f22d51c52aa1d69ebd7fc50a84c68660162ab28dd676e14cd146ad99b031c7d",
+    "nearest": true,
+    "triangles": 284
+  },
+  "floodlight_c3": {
+    "source": "assets/tg/icons/obj/lighting.png",
+    "state": "floodlight_c3",
+    "rect": [
+      256,
+      448,
+      32,
+      32
+    ],
+    "source_sha256": "4f22d51c52aa1d69ebd7fc50a84c68660162ab28dd676e14cd146ad99b031c7d",
+    "nearest": true,
+    "triangles": 312
+  },
+  "portable_smes": {
+    "source": "assets/tg/icons/obj/machines/engine/other.png",
+    "state": "port_smes",
+    "rect": [
+      32,
+      224,
+      32,
+      32
+    ],
+    "source_sha256": "43d1e04e94647e806f5a0f6a9930e43baa9831426e231a32bd91c49084713e42",
+    "nearest": true,
+    "triangles": 340
+  },
+  "power_connector": {
+    "source": "assets/tg/icons/obj/machines/engine/other.png",
+    "state": "battery_port",
+    "rect": [
+      96,
+      224,
+      32,
+      32
+    ],
+    "source_sha256": "43d1e04e94647e806f5a0f6a9930e43baa9831426e231a32bd91c49084713e42",
+    "nearest": true,
+    "triangles": 60
+  },
+  "plankman": {
+    "source": "assets/tg/icons/obj/machines/engine/other.png",
+    "state": "portgen3_0",
+    "rect": [
+      64,
+      384,
+      32,
+      32
+    ],
+    "source_sha256": "43d1e04e94647e806f5a0f6a9930e43baa9831426e231a32bd91c49084713e42",
+    "nearest": true,
+    "triangles": 252
+  },
+  "portable_smes_open": {
+    "source": "assets/tg/icons/obj/machines/engine/other.png",
+    "state": "port_smes-o",
+    "rect": [
+      64,
+      224,
+      32,
+      32
+    ],
+    "source_sha256": "43d1e04e94647e806f5a0f6a9930e43baa9831426e231a32bd91c49084713e42",
+    "nearest": true,
+    "triangles": 340
+  },
+  "power_connector_open": {
+    "source": "assets/tg/icons/obj/machines/engine/other.png",
+    "state": "battery_port-o",
+    "rect": [
+      128,
+      224,
+      32,
+      32
+    ],
+    "source_sha256": "43d1e04e94647e806f5a0f6a9930e43baa9831426e231a32bd91c49084713e42",
+    "nearest": true,
+    "triangles": 60
+  },
+  "plankman_active": {
+    "source": "assets/tg/icons/obj/machines/engine/other.png",
+    "state": "portgen3_1",
+    "rect": [
+      96,
+      384,
+      32,
+      32
+    ],
+    "source_sha256": "43d1e04e94647e806f5a0f6a9930e43baa9831426e231a32bd91c49084713e42",
+    "nearest": true,
+    "triangles": 252,
+    "animation": "portgen3_1",
+    "animation_source": {
+      "name": "portgen3_1",
+      "dirs": 1,
+      "frames": 18,
+      "delays": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "loop": 0,
+      "rewind": true,
+      "movement": false,
+      "hotspot": null,
+      "first": 183,
+      "rects": [
+        [
+          96,
+          384,
+          32,
+          32
+        ],
+        [
+          128,
+          384,
+          32,
+          32
+        ],
+        [
+          160,
+          384,
+          32,
+          32
+        ],
+        [
+          192,
+          384,
+          32,
+          32
+        ],
+        [
+          224,
+          384,
+          32,
+          32
+        ],
+        [
+          256,
+          384,
+          32,
+          32
+        ],
+        [
+          288,
+          384,
+          32,
+          32
+        ],
+        [
+          320,
+          384,
+          32,
+          32
+        ],
+        [
+          352,
+          384,
+          32,
+          32
+        ],
+        [
+          384,
+          384,
+          32,
+          32
+        ],
+        [
+          416,
+          384,
+          32,
+          32
+        ],
+        [
+          448,
+          384,
+          32,
+          32
+        ],
+        [
+          0,
+          416,
+          32,
+          32
+        ],
+        [
+          32,
+          416,
+          32,
+          32
+        ],
+        [
+          64,
+          416,
+          32,
+          32
+        ],
+        [
+          96,
+          416,
+          32,
+          32
+        ],
+        [
+          128,
+          416,
+          32,
+          32
+        ],
+        [
+          160,
+          416,
+          32,
+          32
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "portgen3_1": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            32,
+            0
+          ],
+          [
+            16,
+            64,
+            0
+          ],
+          [
+            24,
+            96,
+            0
+          ],
+          [
+            32,
+            128,
+            0
+          ],
+          [
+            40,
+            160,
+            0
+          ],
+          [
+            44,
+            192,
+            0
+          ],
+          [
+            48,
+            224,
+            0
+          ],
+          [
+            52,
+            256,
+            0
+          ],
+          [
+            56,
+            288,
+            0
+          ],
+          [
+            60,
+            320,
+            0
+          ],
+          [
+            64,
+            352,
+            0
+          ],
+          [
+            68,
+            -96,
+            32
+          ],
+          [
+            72,
+            -64,
+            32
+          ],
+          [
+            76,
+            -32,
+            32
+          ],
+          [
+            80,
+            0,
+            32
+          ],
+          [
+            84,
+            32,
+            32
+          ],
+          [
+            88,
+            64,
+            32
+          ],
+          [
+            92,
+            32,
+            32
+          ],
+          [
+            96,
+            0,
+            32
+          ],
+          [
+            100,
+            -32,
+            32
+          ],
+          [
+            104,
+            -64,
+            32
+          ],
+          [
+            108,
+            -96,
+            32
+          ],
+          [
+            112,
+            352,
+            0
+          ],
+          [
+            116,
+            320,
+            0
+          ],
+          [
+            120,
+            288,
+            0
+          ],
+          [
+            124,
+            256,
+            0
+          ],
+          [
+            128,
+            224,
+            0
+          ],
+          [
+            132,
+            192,
+            0
+          ],
+          [
+            136,
+            160,
+            0
+          ],
+          [
+            140,
+            128,
+            0
+          ],
+          [
+            148,
+            96,
+            0
+          ],
+          [
+            156,
+            64,
+            0
+          ],
+          [
+            164,
+            32,
+            0
+          ],
+          [
+            172,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "holobarrier_security": {
+    "source": "assets/tg/icons/effects/holosigns.png",
+    "state": "holosign_sec",
+    "rect": [
+      64,
+      32,
+      32,
+      32
+    ],
+    "source_sha256": "d10d6c444545cc8e970d8c7c5f11b24146df3f5281a4f53790a4d97bfeafe4e8",
+    "nearest": true,
+    "triangles": 16,
+    "animation": "Cycle"
+  },
+  "holobarrier_engineering": {
+    "source": "assets/tg/icons/effects/holosigns.png",
+    "state": "holosign_engi",
+    "rect": [
+      192,
+      32,
+      32,
+      32
+    ],
+    "source_sha256": "d10d6c444545cc8e970d8c7c5f11b24146df3f5281a4f53790a4d97bfeafe4e8",
+    "nearest": true,
+    "triangles": 16,
+    "animation": "Cycle"
+  },
+  "holobarrier_cyborg": {
+    "source": "assets/tg/icons/effects/holosigns.png",
+    "state": "holosign_dense",
+    "rect": [
+      160,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "d10d6c444545cc8e970d8c7c5f11b24146df3f5281a4f53790a4d97bfeafe4e8",
+    "nearest": true,
+    "triangles": 16,
+    "animation": "Cycle"
+  },
+  "holobarrier_pass": {
+    "source": "assets/tg/icons/effects/holosigns.png",
+    "state": "holosign_pass",
+    "rect": [
+      96,
+      64,
+      32,
+      32
+    ],
+    "source_sha256": "d10d6c444545cc8e970d8c7c5f11b24146df3f5281a4f53790a4d97bfeafe4e8",
+    "nearest": true,
+    "triangles": 16,
+    "animation": "Cycle"
+  },
+  "metalfoam": {
+    "source": "assets/tg/icons/effects/effects.png",
+    "state": "metalfoam",
+    "rect": [
+      256,
+      160,
+      32,
+      32
+    ],
+    "source_sha256": "dc02006b97eb2541d160620befacc3058851ba38c4fc7d029443485bf3674673",
+    "nearest": true,
+    "triangles": 12
+  },
+  "ironfoam": {
+    "source": "assets/tg/icons/effects/effects.png",
+    "state": "ironfoam",
+    "rect": [
+      288,
+      160,
+      32,
+      32
+    ],
+    "source_sha256": "dc02006b97eb2541d160620befacc3058851ba38c4fc7d029443485bf3674673",
+    "nearest": true,
+    "triangles": 12
+  },
+  "marker_beacon": {
+    "source": "assets/tg/icons/obj/mining.png",
+    "state": "markerburgundy-on",
+    "rect": [
+      480,
+      288,
+      32,
+      32
+    ],
+    "source_sha256": "c3907d44837e372f3dc3c0b56015a2560f4d8aeb4df948a6eaad7456b589cfb5",
+    "nearest": true,
+    "state_rects": {
+      "markerburgundy-on": [
+        480,
+        288,
+        32,
+        32
+      ],
+      "markerbronze-on": [
+        0,
+        320,
+        32,
+        32
+      ],
+      "markeryellow-on": [
+        64,
+        320,
+        32,
+        32
+      ],
+      "markerlime-on": [
+        128,
+        320,
+        32,
+        32
+      ],
+      "markerolive-on": [
+        192,
+        320,
+        32,
+        32
+      ],
+      "markerjade-on": [
+        256,
+        320,
+        32,
+        32
+      ],
+      "markerteal-on": [
+        320,
+        320,
+        32,
+        32
+      ],
+      "markercerulean-on": [
+        384,
+        320,
+        32,
+        32
+      ],
+      "markerindigo-on": [
+        448,
+        320,
+        32,
+        32
+      ],
+      "markerpurple-on": [
+        512,
+        320,
+        32,
+        32
+      ],
+      "markerviolet-on": [
+        32,
+        352,
+        32,
+        32
+      ],
+      "markerfuchsia-on": [
+        96,
+        352,
+        32,
+        32
+      ]
+    },
+    "triangles": 60
+  },
+  "portable_gravity": {
+    "source": "assets/tg/icons/obj/machines/gravity_generator.png",
+    "state": "portagrav",
+    "rect": [
+      288,
+      224,
+      32,
+      32
+    ],
+    "source_sha256": "b4476ea09523b4ade46d23e34f89911e8aaf656366d5d4dd6d7df056b82d6d51",
+    "nearest": true,
+    "overlays": [
+      "portagrav_anchors",
+      "portagrav_lights"
+    ],
+    "triangles": 336
+  },
+  "portable_gravity_open": {
+    "source": "assets/tg/icons/obj/machines/gravity_generator.png",
+    "state": "portagrav_o",
+    "rect": [
+      0,
+      256,
+      32,
+      32
+    ],
+    "source_sha256": "b4476ea09523b4ade46d23e34f89911e8aaf656366d5d4dd6d7df056b82d6d51",
+    "nearest": true,
+    "overlays": [
+      "portagrav_anchors",
+      "portagrav_lights"
+    ],
+    "triangles": 336
+  },
+  "nebula_shielding": {
+    "source": "assets/tg/icons/obj/machines/nebula_shielding.png",
+    "state": "radioactive_shielding",
+    "rect": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "source_sha256": "3625fa2ddec622f654848ebc53b84f831332766c814ba67be0c2ada27f2a61f9",
+    "nearest": true,
+    "state_rects": {
+      "radioactive_shielding": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "radioactive_shielding_on": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "radioactive_shielding_open": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "radioactive_shielding_broken": [
+        64,
+        128,
+        64,
+        64
+      ]
+    },
+    "triangles": 396
+  },
+  "modular_shield_gen": {
+    "source": "assets/tg/icons/obj/machines/modular_shield_generator.png",
+    "state": "gen_ready_closed",
+    "rect": [
+      512,
+      0,
+      32,
+      40
+    ],
+    "source_sha256": "493debad94eb73bf4681702c451420e7862e9f035d7eed2ff35633ffaefd2173",
+    "nearest": true,
+    "state_rects": {
+      "gen_no_power_closed": [
+        0,
+        0,
+        32,
+        40
+      ],
+      "gen_no_power_open": [
+        128,
+        0,
+        32,
+        40
+      ],
+      "gen_recovering_closed": [
+        256,
+        0,
+        32,
+        40
+      ],
+      "gen_recovering_open": [
+        384,
+        0,
+        32,
+        40
+      ],
+      "gen_ready_closed": [
+        512,
+        0,
+        32,
+        40
+      ],
+      "gen_ready_open": [
+        576,
+        0,
+        32,
+        40
+      ]
+    },
+    "triangles": 208,
+    "animation": "gen_ready_closed",
+    "animation_source": {
+      "name": "gen_ready_closed",
+      "dirs": 1,
+      "frames": 2,
+      "delays": [
+        3,
+        3
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 16,
+      "rects": [
+        [
+          512,
+          0,
+          32,
+          40
+        ],
+        [
+          544,
+          0,
+          32,
+          40
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "gen_ready_closed": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            32,
+            0
+          ],
+          [
+            24,
+            0,
+            0
+          ]
+        ]
+      },
+      "gen_no_power_closed": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            -512,
+            0
+          ],
+          [
+            12,
+            -480,
+            0
+          ],
+          [
+            24,
+            -448,
+            0
+          ],
+          [
+            36,
+            -416,
+            0
+          ],
+          [
+            48,
+            -512,
+            0
+          ]
+        ]
+      },
+      "gen_no_power_open": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            -384,
+            0
+          ],
+          [
+            12,
+            -352,
+            0
+          ],
+          [
+            24,
+            -320,
+            0
+          ],
+          [
+            36,
+            -288,
+            0
+          ],
+          [
+            48,
+            -384,
+            0
+          ]
+        ]
+      },
+      "gen_recovering_closed": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            -256,
+            0
+          ],
+          [
+            12,
+            -224,
+            0
+          ],
+          [
+            24,
+            -192,
+            0
+          ],
+          [
+            36,
+            -160,
+            0
+          ],
+          [
+            48,
+            -256,
+            0
+          ]
+        ]
+      },
+      "gen_recovering_open": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            -128,
+            0
+          ],
+          [
+            12,
+            -96,
+            0
+          ],
+          [
+            24,
+            -64,
+            0
+          ],
+          [
+            36,
+            -32,
+            0
+          ],
+          [
+            48,
+            -128,
+            0
+          ]
+        ]
+      },
+      "gen_ready_open": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            12,
+            96,
+            0
+          ],
+          [
+            24,
+            64,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "modular_shield_gate": {
+    "source": "assets/tg/icons/obj/machines/modular_shield_generator.png",
+    "state": "gate_ready_closed",
+    "rect": [
+      576,
+      560,
+      32,
+      40
+    ],
+    "source_sha256": "493debad94eb73bf4681702c451420e7862e9f035d7eed2ff35633ffaefd2173",
+    "nearest": true,
+    "state_rects": {
+      "gate_no_power_closed": [
+        256,
+        480,
+        32,
+        40
+      ],
+      "gate_no_power_open": [
+        384,
+        480,
+        32,
+        40
+      ],
+      "gate_recovering_closed": [
+        512,
+        480,
+        32,
+        40
+      ],
+      "gate_recovering_open": [
+        608,
+        520,
+        32,
+        40
+      ],
+      "gate_ready_closed": [
+        576,
+        560,
+        32,
+        40
+      ],
+      "gate_ready_open": [
+        544,
+        600,
+        32,
+        40
+      ]
+    },
+    "triangles": 208,
+    "animation": "gate_ready_closed",
+    "animation_source": {
+      "name": "gate_ready_closed",
+      "dirs": 4,
+      "frames": 5,
+      "delays": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 312,
+      "rects": [
+        [
+          576,
+          560,
+          32,
+          40
+        ],
+        [
+          32,
+          600,
+          32,
+          40
+        ],
+        [
+          160,
+          600,
+          32,
+          40
+        ],
+        [
+          288,
+          600,
+          32,
+          40
+        ],
+        [
+          416,
+          600,
+          32,
+          40
+        ],
+        [
+          608,
+          560,
+          32,
+          40
+        ],
+        [
+          64,
+          600,
+          32,
+          40
+        ],
+        [
+          192,
+          600,
+          32,
+          40
+        ],
+        [
+          320,
+          600,
+          32,
+          40
+        ],
+        [
+          448,
+          600,
+          32,
+          40
+        ],
+        [
+          640,
+          560,
+          32,
+          40
+        ],
+        [
+          96,
+          600,
+          32,
+          40
+        ],
+        [
+          224,
+          600,
+          32,
+          40
+        ],
+        [
+          352,
+          600,
+          32,
+          40
+        ],
+        [
+          480,
+          600,
+          32,
+          40
+        ],
+        [
+          0,
+          600,
+          32,
+          40
+        ],
+        [
+          128,
+          600,
+          32,
+          40
+        ],
+        [
+          256,
+          600,
+          32,
+          40
+        ],
+        [
+          384,
+          600,
+          32,
+          40
+        ],
+        [
+          512,
+          600,
+          32,
+          40
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "gate_ready_closed": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            -544,
+            40
+          ],
+          [
+            8,
+            -416,
+            40
+          ],
+          [
+            12,
+            -288,
+            40
+          ],
+          [
+            16,
+            -160,
+            40
+          ],
+          [
+            20,
+            0,
+            0
+          ]
+        ]
+      },
+      "gate_no_power_closed": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -320,
+            -80
+          ],
+          [
+            4,
+            -320,
+            -80
+          ]
+        ]
+      },
+      "gate_no_power_open": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -192,
+            -80
+          ],
+          [
+            4,
+            -192,
+            -80
+          ]
+        ]
+      },
+      "gate_recovering_closed": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            -64,
+            -80
+          ],
+          [
+            4,
+            64,
+            -80
+          ],
+          [
+            8,
+            -480,
+            -40
+          ],
+          [
+            12,
+            -352,
+            -40
+          ],
+          [
+            16,
+            -224,
+            -40
+          ],
+          [
+            20,
+            -96,
+            -40
+          ],
+          [
+            24,
+            -64,
+            -80
+          ]
+        ]
+      },
+      "gate_recovering_open": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            32,
+            -40
+          ],
+          [
+            4,
+            -512,
+            0
+          ],
+          [
+            8,
+            -384,
+            0
+          ],
+          [
+            12,
+            -256,
+            0
+          ],
+          [
+            16,
+            -128,
+            0
+          ],
+          [
+            20,
+            32,
+            -40
+          ]
+        ]
+      },
+      "gate_ready_open": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            -32,
+            40
+          ],
+          [
+            4,
+            -576,
+            80
+          ],
+          [
+            8,
+            -448,
+            80
+          ],
+          [
+            12,
+            -320,
+            80
+          ],
+          [
+            16,
+            -192,
+            80
+          ],
+          [
+            20,
+            -32,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "modular_shield_node": {
+    "source": "assets/tg/icons/obj/machines/modular_shield_generator.png",
+    "state": "node_on_closed",
+    "rect": [
+      96,
+      40,
+      32,
+      40
+    ],
+    "source_sha256": "493debad94eb73bf4681702c451420e7862e9f035d7eed2ff35633ffaefd2173",
+    "nearest": true,
+    "state_rects": {
+      "node_off_open": [
+        640,
+        0,
+        32,
+        40
+      ],
+      "node_on_closed": [
+        96,
+        40,
+        32,
+        40
+      ],
+      "node_off_closed": [
+        224,
+        40,
+        32,
+        40
+      ],
+      "node_on_open": [
+        352,
+        40,
+        32,
+        40
+      ]
+    },
+    "triangles": 124,
+    "atlas_clips": {
+      "node_on_closed": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0
+          ]
+        ]
+      },
+      "node_off_open": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            544,
+            -40
+          ],
+          [
+            4,
+            544,
+            -40
+          ]
+        ]
+      },
+      "node_off_closed": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            128,
+            0
+          ],
+          [
+            4,
+            128,
+            0
+          ]
+        ]
+      },
+      "node_on_open": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            256,
+            0
+          ],
+          [
+            4,
+            256,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "modular_shield_cable": {
+    "source": "assets/tg/icons/obj/machines/modular_shield_generator.png",
+    "state": "cable_node_closed_r_b_l",
+    "rect": [
+      0,
+      160,
+      32,
+      40
+    ],
+    "source_sha256": "493debad94eb73bf4681702c451420e7862e9f035d7eed2ff35633ffaefd2173",
+    "nearest": true,
+    "state_rects": {
+      "cable_node_closed_r_b_l": [
+        0,
+        160,
+        32,
+        40
+      ],
+      "cable_node_open_r_b_l": [
+        640,
+        160,
+        32,
+        40
+      ],
+      "cable_node_closed_nr_b_l": [
+        96,
+        200,
+        32,
+        40
+      ],
+      "cable_node_open_nr_b_l": [
+        64,
+        240,
+        32,
+        40
+      ],
+      "cable_node_closed_nr_nb_l": [
+        192,
+        240,
+        32,
+        40
+      ],
+      "cable_node_open_nr_nb_l": [
+        160,
+        280,
+        32,
+        40
+      ],
+      "cable_node_closed_nr_nb_nl": [
+        288,
+        280,
+        32,
+        40
+      ],
+      "cable_node_open_nr_nb_nl": [
+        416,
+        280,
+        32,
+        40
+      ],
+      "cable_node_closed_nr_b_nl": [
+        544,
+        280,
+        32,
+        40
+      ],
+      "cable_node_open_nr_b_nl": [
+        512,
+        320,
+        32,
+        40
+      ],
+      "cable_node_closed_r_nb_nl": [
+        640,
+        320,
+        32,
+        40
+      ],
+      "cable_node_open_r_nb_nl": [
+        608,
+        360,
+        32,
+        40
+      ],
+      "cable_node_closed_r_nb_l": [
+        64,
+        400,
+        32,
+        40
+      ],
+      "cable_node_open_r_nb_l": [
+        32,
+        440,
+        32,
+        40
+      ],
+      "cable_node_closed_r_b_nl": [
+        160,
+        440,
+        32,
+        40
+      ],
+      "cable_node_open_r_b_nl": [
+        128,
+        480,
+        32,
+        40
+      ]
+    },
+    "triangles": 160,
+    "animation": "cable_node_closed_r_b_l",
+    "animation_source": {
+      "name": "cable_node_closed_r_b_l",
+      "dirs": 4,
+      "frames": 5,
+      "delays": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 84,
+      "rects": [
+        [
+          0,
+          160,
+          32,
+          40
+        ],
+        [
+          128,
+          160,
+          32,
+          40
+        ],
+        [
+          256,
+          160,
+          32,
+          40
+        ],
+        [
+          384,
+          160,
+          32,
+          40
+        ],
+        [
+          512,
+          160,
+          32,
+          40
+        ],
+        [
+          32,
+          160,
+          32,
+          40
+        ],
+        [
+          160,
+          160,
+          32,
+          40
+        ],
+        [
+          288,
+          160,
+          32,
+          40
+        ],
+        [
+          416,
+          160,
+          32,
+          40
+        ],
+        [
+          544,
+          160,
+          32,
+          40
+        ],
+        [
+          64,
+          160,
+          32,
+          40
+        ],
+        [
+          192,
+          160,
+          32,
+          40
+        ],
+        [
+          320,
+          160,
+          32,
+          40
+        ],
+        [
+          448,
+          160,
+          32,
+          40
+        ],
+        [
+          576,
+          160,
+          32,
+          40
+        ],
+        [
+          96,
+          160,
+          32,
+          40
+        ],
+        [
+          224,
+          160,
+          32,
+          40
+        ],
+        [
+          352,
+          160,
+          32,
+          40
+        ],
+        [
+          480,
+          160,
+          32,
+          40
+        ],
+        [
+          608,
+          160,
+          32,
+          40
+        ]
+      ]
+    },
+    "atlas_clips": {
+      "cable_node_closed_r_b_l": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            128,
+            0
+          ],
+          [
+            8,
+            256,
+            0
+          ],
+          [
+            12,
+            384,
+            0
+          ],
+          [
+            16,
+            512,
+            0
+          ],
+          [
+            20,
+            0,
+            0
+          ]
+        ]
+      },
+      "cable_node_open_r_b_l": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            640,
+            0
+          ],
+          [
+            4,
+            640,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "modular_shield_charger": {
+    "source": "assets/tg/icons/obj/machines/modular_shield_generator.png",
+    "state": "charger_on_closed",
+    "rect": [
+      448,
+      80,
+      32,
+      40
+    ],
+    "source_sha256": "493debad94eb73bf4681702c451420e7862e9f035d7eed2ff35633ffaefd2173",
+    "nearest": true,
+    "state_rects": {
+      "charger_off_closed": [
+        320,
+        80,
+        32,
+        40
+      ],
+      "charger_on_closed": [
+        448,
+        80,
+        32,
+        40
+      ],
+      "charger_on_open": [
+        576,
+        80,
+        32,
+        40
+      ],
+      "charger_off_open": [
+        32,
+        120,
+        32,
+        40
+      ]
+    },
+    "triangles": 120,
+    "atlas_clips": {
+      "charger_on_closed": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0
+          ]
+        ]
+      },
+      "charger_off_closed": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -128,
+            0
+          ],
+          [
+            4,
+            -128,
+            0
+          ]
+        ]
+      },
+      "charger_on_open": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            128,
+            0
+          ],
+          [
+            4,
+            128,
+            0
+          ]
+        ]
+      },
+      "charger_off_open": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -416,
+            40
+          ],
+          [
+            4,
+            -416,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "modular_shield_well": {
+    "source": "assets/tg/icons/obj/machines/modular_shield_generator.png",
+    "state": "well_on_closed",
+    "rect": [
+      480,
+      40,
+      32,
+      40
+    ],
+    "source_sha256": "493debad94eb73bf4681702c451420e7862e9f035d7eed2ff35633ffaefd2173",
+    "nearest": true,
+    "state_rects": {
+      "well_on_closed": [
+        480,
+        40,
+        32,
+        40
+      ],
+      "well_off_open": [
+        608,
+        40,
+        32,
+        40
+      ],
+      "well_off_closed": [
+        64,
+        80,
+        32,
+        40
+      ],
+      "well_on_open": [
+        192,
+        80,
+        32,
+        40
+      ]
+    },
+    "triangles": 72,
+    "atlas_clips": {
+      "well_on_closed": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0
+          ]
+        ]
+      },
+      "well_off_open": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            128,
+            0
+          ],
+          [
+            4,
+            128,
+            0
+          ]
+        ]
+      },
+      "well_off_closed": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -416,
+            40
+          ],
+          [
+            4,
+            -416,
+            40
+          ]
+        ]
+      },
+      "well_on_open": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -288,
+            40
+          ],
+          [
+            4,
+            -288,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "modular_shield_relay": {
+    "source": "assets/tg/icons/obj/machines/modular_shield_generator.png",
+    "state": "relay_on_closed",
+    "rect": [
+      416,
+      120,
+      32,
+      40
+    ],
+    "source_sha256": "493debad94eb73bf4681702c451420e7862e9f035d7eed2ff35633ffaefd2173",
+    "nearest": true,
+    "state_rects": {
+      "relay_off_open": [
+        160,
+        120,
+        32,
+        40
+      ],
+      "relay_on_open": [
+        288,
+        120,
+        32,
+        40
+      ],
+      "relay_on_closed": [
+        416,
+        120,
+        32,
+        40
+      ],
+      "relay_off_closed": [
+        544,
+        120,
+        32,
+        40
+      ]
+    },
+    "triangles": 100,
+    "atlas_clips": {
+      "relay_on_closed": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0
+          ]
+        ]
+      },
+      "relay_off_open": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -256,
+            0
+          ],
+          [
+            4,
+            -256,
+            0
+          ]
+        ]
+      },
+      "relay_on_open": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -128,
+            0
+          ],
+          [
+            4,
+            -128,
+            0
+          ]
+        ]
+      },
+      "relay_off_closed": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            128,
+            0
+          ],
+          [
+            4,
+            128,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "modular_energy_shield": {
+    "source": "assets/tg/icons/effects/effects.png",
+    "state": "shield-old",
+    "rect": [
+      608,
+      288,
+      32,
+      32
+    ],
+    "source_sha256": "dc02006b97eb2541d160620befacc3058851ba38c4fc7d029443485bf3674673",
+    "nearest": true,
+    "tint": "#00ffff",
+    "alpha": 100,
+    "alpha_range": [
+      40,
+      255
+    ],
+    "double_sided": true,
+    "triangles": 42,
+    "animation": "Cycle"
+  }
+}

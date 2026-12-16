@@ -199,7 +199,7 @@ the client draws meanwhile.
 - **Lipid extractor** (leftovers LO30, `game/machinery/fat_sucker.dm`, `icons/obj/machines/fat_sucker.dmi` state `fat` with the
   overlays `fat_door_off`, `fat_door_on`, `fat_stack`, `fat_smoke`, `fat_green`, `fat_yellow`, `fat_red`, `fat_panel`): the kitchen's
   body-sized pod with a hatch, its door shut or running, the fat stack and smoke while it drains, a green, yellow or red lamp and the
-  maintenance panel. Meanwhile the client draws tg's sprite with its overlays as a standing picture.
+  maintenance panel. Done (`machines/department_wave/lipid_extractor`): its lights, stack and smoke are tg's overlays on the live frame.
 
 - **Jukebox and radiant dance machine** (gaps H3, `game/machinery/dance_machine.dm`, `icons/obj/machines/music.dmi` states `jukebox`,
   `jukebox-active`, `disco`, `disco-active`): the bar's jukebox, its lights on while it plays, and the radiant dance machine, a disco
@@ -216,11 +216,11 @@ the client draws meanwhile.
 - **Nebula shielders** (gaps R2; live since LO14 with the Radioactive Nebula station trait, `game/machinery/nebula_shielding.dm`): the
   radioactive nebula shielder (`icons/obj/machines/nebula_shielding.dmi` states `radioactive_shielding`, `_on`, `_open`, `_broken`; a
   64 px wide machine, `pixel_x -16`) and the emergency shielder of the care package (`icons/obj/machines/engine/other.dmi` state
-  `portgen1_1`). Needed now: an admin can force the trait, and it rolls at random when weighted. Until then the client draws tg's sprites.
+  `portgen1_1`). Done (`machines/engineering_power/nebula_shielding`, `superpacman_active`).
 - **Mail sorter** (LO14, `modules/vending/mail.dm`, `icons/obj/machines/mailsorter.dmi` states `mailsorter`, `-off`, `-broken`, the
   status lights `idle`, `sorting`, `yes`, `no` and `panel` as overlays, the output arrow from the airlock overlays): a large mail
-  sorting cabinet with an intake slot and a front light panel; Meta does not map it, it is built from its board. Until then the client
-  draws tg's sprites.
+  sorting cabinet with an intake slot and a front light panel; Meta does not map it, it is built from its board. Done (`machines/department_wave/mail_sorter`);
+  the output arrow on the next tile is still tg's 2D overlay.
 - **Digital clock** (gaps DC1, `machinery/digital_clock.dm`, `icons/obj/digital_clock.dmi` state `digital_clock_base` with the digit
   overlays `+0` to `+9` and `+separator` at tg's offsets): a slim wall-mounted display with four blue seven-segment digits and a
   colon, lit blue, dark when broken or unpowered. Meanwhile the client draws tg's sprite and digits on the wall.
@@ -264,7 +264,7 @@ the client draws meanwhile.
 - **The enhanced interrogation chamber** (gaps SG1, `machinery/hypnochair.dm`, `icons/obj/machines/implant_chair.dmi`): a padded
   chair with a closing hood of strobing lights, one look per state: `hypnochair` (closed, empty), `hypnochair_open` (the hood up),
   `hypnochair_occupied` (closed with someone strapped in), `hypnochair_active` (the hood's lights strobing during an interrogation),
-  `hypnochair_open_occupied`. Meanwhile the client draws tg's sprite in 2D.
+  `hypnochair_open_occupied`. Done (`machines/department_wave/hypnochair`): one model, each state on its live frame.
 
 ## Kitchen
 
@@ -437,8 +437,9 @@ models.
   a push button), the money bot (`setup_large`, with a cash slot), the circuit drone (`setup_medium_med`, a small walking mob), the
   server (`setup_stationary`, a dense rack), the dispenser (`setup_drone_arms`, with its arms and a tray), the handheld scanner
   (`setup_small`) and keyboard (`setup_small_keyboard`), the circuit gun (`setup_gun`), the under-floor shell (`undertile`) and the
-  wall mount with its frame (`wallmount`, `wallmount_assembly`). Each lights with its light component (`light_color`). Meanwhile the
-  client draws tg's sprites.
+  wall mount with its frame (`wallmount`, `wallmount_assembly`). Each lights with its light component (`light_color`). The bot, server,
+  dispenser, wall mount and money bot are done (`machines/department_wave/circuit_*`, `money_bot`); the drone, handheld shells, gun and under-floor shell still
+  need models.
 - **The circuit scanner gate** (gaps CI2, `wiremod/shell/scanner_gate.dm`, `icons/obj/machines/scangate.dmi` state `scangate_black` with
   the `passive` and `scanning` overlays): tg's black gate. Meanwhile it is drawn by the security scanner gate's model
   (`station_props/station_extras/weapon_scanner_gate.glb`), whose scan field shows the two lines; a black variant is wanted.
@@ -506,7 +507,7 @@ models.
 
 - **Bonfire** (gaps ST4, `structures/bonfire.dm`, `icons/obj/service/hydroponics/equipment.dmi` states `bonfire`, `bonfire_on_fire`,
   `bonfire_warm`, the `bonfire_grill` overlay and the `bonfire_rod` stake underlay): a ring of logs, burning or not, with a grill on top or
-  a stake rising from it. Meanwhile the client draws tg's sprites.
+  a stake rising from it. Done (`machines/department_wave/bonfire`, `bonfire_grill`, `bonfire_rod`): the fire on its live frame, the grill and the stake models of their own.
 - **Fireplace** (gaps ST4, `structures/fireplace.dm`, `icons/obj/fluff/fireplace.dmi` state `fireplace` and its overlays
   `fireplace_fire0` to `fireplace_fire4` and `fireplace_glow`): a stone brick fireplace set into a wall, its fire in five sizes.
   Meanwhile the client draws tg's sprites.
@@ -518,11 +519,19 @@ models.
   `guillotine`, `guillotine_raise` and the `guillotine_bloody_overlay`, `_bloodier_`, `_bloodiest_` overlays): the frame, its blade
   raised, falling and down, the stocks a strapped human's head fits into, and its blood by the kill count. Meanwhile the client draws
   tg's sprites.
+- **Sandbag kit** (`game/machinery/deployable.dm`, `icons/obj/smooth_structures/sandbags.dmi`, SMOOTH_BITMASK): seven joining modules like the
+  table kit (single, end, straight, closed and open corner, tee, centre) on the 2 m cell, 0.75 m tall (tg's 12 px climb elevation), the bag line about
+  1.1 m thick, no end faces where it joins. Done (`structures/sandbags`).
+- **Hedge kit** (`modules/hydroponics/grown/hedges.dm`, `icons/obj/smooth_structures/hedge.dmi`, SMOOTH_BITMASK, 47 junction states): joining
+  modules like the sandbag kit, so a row of hedges grows into one bush. Done (`structures/hedge`).
+- **Round plumbing models, rework** (`machines/plumbing_wave`: tank, buffer, acclimator and any other cylinder): their sides wrap tg's three-quarter
+  sprite, whose arc-shaped bands show as curved stripes in 3D; the sides need uv that keeps the bands level. Done: the bands are level.
 - **Platforms** (gaps ST4, `structures/platform.dm`, `icons/obj/smooth_structures/platform/window_frame_*.dmi` and their
-  `frame_faces/`): a raised, smoothed half-height platform of each material. Meanwhile the client draws tg's sprites.
+  `frame_faces/`): a raised, smoothed half-height platform of each material. Done (`structures/construction_wave/platform`): one slab for every
+  material and junction, its top the live junction picture; the face overlays are not drawn.
 - **Loom and steps** (gaps ST4, `structures/loom.dm`, `icons/obj/service/hydroponics/equipment.dmi` state `loom`;
   `structures/steps.dm`, `icons/obj/small_stairs.dmi` state `iron`): a wooden weaving loom, and a short set of steps facing one way.
-  Meanwhile the client draws tg's sprites.
+  Done (`machines/department_wave/loom`, `structures/construction_wave/steps`).
 
 ## Storage
 
@@ -1319,7 +1328,8 @@ orbital pad (`mechpad`, `mechpad-open`), the ecto sniffer (`ecto_sniffer`, `-p`,
 (`gizmo_active_0`, `_on`) have their models already; the launchpad and orbital pad consoles are the computer's model. Meanwhile tg's
 sprites.
 - **The quantum pad** (`machinery/quantum_pad.dm`, `icons/obj/machines/telepad.dmi` `qpad-idle`, `qpad-idle-open`, the `qpad-beam`
-  flick): a round floor pad with a glowing ring, its panel open for maintenance, a column of light when it sends and receives.
+  flick): a round floor pad with a glowing ring, its panel open for maintenance, a column of light when it sends and receives. Done
+  (`machines/department_wave/quantum_pad`): the beam plays on its live frame.
 - **The gizmos** (`research/gizmo/gizmo_machines.dm`, `icons/obj/science/gizmos.dmi` `gizmo_0` to `gizmo_4`, `beyblade` with
   `beyblade_spinning`, `gizmo_active_1` to `gizmo_active_4` with their `_on` states): five odd machines of unknown purpose, a top-like
   gizmo that spins and wanders, and four more toggle gizmos that light up when they hum to life.

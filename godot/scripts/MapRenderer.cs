@@ -177,7 +177,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _tables = replica == null ? null : textures?.TablesOf(replica);
         // The overlays drawn as models on what they are stuck to (a C-4 charge) and those that stand in a model (a tray's plant) are left out of the pictures of
         // things drawn in 3D (Look).
-        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o) || IsPlumbingStub(o));
+        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o) || IsPlumbingStub(o) || IsModelOverlay(o));
         _tables = _stripper ?? _tables;
         bool pictures = _tables != null && IconPaths.Exists;
         _pictures = pictures;
@@ -1177,7 +1177,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _dirty.Add(batch);
         if (JoinsNeighbours(entity.TypePath))
             Rejoin(p.X, p.Y, p.Z); // M5 slice 5: a window or grille built beside others joins them, and they it
-        if (placed.Kind == PlacedKind.Piece && placed.Shape == RenderKind.FullWindow)
+        if (placed.Kind == PlacedKind.Piece && placed.Shape is RenderKind.FullWindow or RenderKind.DirectionalWindow or RenderKind.FalseWall)
             HangAgainAround(p.X, p.Y, p.Z);
         if (placed.Kind == PlacedKind.Piece && placed.Shape == RenderKind.DirectionalWindow)
             RedrawBorderWindowsAround(p.X, p.Y, p.Z, except: entity.Id);
@@ -1475,6 +1475,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         OverOpenSpace = (x, y, z) => z > 1 && InMap(x, y, z) && _replica.IsLinkedBelow(z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Void,
         Corners = _plan.Index.Corners,
         IsFullWindow = (x, y, z) => _plan.Index.Windows.Contains((x, y, z)),
+        MountsOn = (x, y, z, face) => _plan.Index.MountsOn(x, y, z, face),
     };
 
     private bool InMap(int x, int y, int z) => x >= 1 && y >= 1 && z >= 1 && x <= _width && y <= _height && z <= _levels;
@@ -1613,6 +1614,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.Hinged.Clear();
         record.Spinning.Clear();
         record.Blinking.Clear();
+        record.FrameParts.Clear();
         record.SunHeads.Clear();
         record.Batch.Dirty = true;
     }
@@ -2280,6 +2282,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             }
             if (live)
                 record.LiveFrames.Add(instance);
+            if (spec != null && spec.AnimFrame >= 0)
+            {
+                record.FrameParts.Add(new StaticRecord.FramePart { Instance = instance, At = instance.Transform, Part = spec });
+                _framers.Add(record);
+            }
             if (spec != null && spec.BlinkOn > 0f && spec.BlinkOff > 0f)
             {
                 int offPicture = spec.OffColor == null ? -1 : _atlas.Swatch(ModelColors.Swatch(null, System.Numerics.Vector4.One, null, color: spec.OffColor));
@@ -2308,6 +2315,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             record.ShownId = livePicture;
             Track(record);
         }
+        foreach (StaticRecord.FramePart framed in record.FrameParts)
+            framed.State = FrameStateOf(entry, framed.Part.AnimState ?? liveFrame?.State ?? record.SeenState);
         record.Model = model;
         record.ModelOrigin = origin;
         record.ModelYaw = parts[0].Yaw;
@@ -2599,6 +2608,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         StepPartFlicks(dt);
         StepSunHeads(dt);
         StepBlinks();
+        StepFrameParts();
         StepSpins();
         StepModelLights();
         StepModelOverlayFrames();
@@ -3168,8 +3178,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 continue;
             foreach (StaticRecord record in here.ToList())
             {
-                // (a model and a shaped piece stand by themselves; what lies on the floor's layers, the cables and the pipes, hangs on no wall)
-                if (record.Model != null || record.Placed.Kind is PlacedKind.Piece or PlacedKind.FloorDecal)
+                // (a model and a shaped piece stand by themselves, but a wall model hung on a wall follows its support: a camera that came before its
+                // window hung on another wall meanwhile; what lies on the floor's layers, the cables and the pipes, hangs on no wall)
+                if (record.Model != null && record.Placed.Kind != PlacedKind.WallDecal || record.Placed.Kind is PlacedKind.Piece or PlacedKind.FloorDecal)
                     continue;
                 EntityState s = record.Entity.State;
                 if (StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z))

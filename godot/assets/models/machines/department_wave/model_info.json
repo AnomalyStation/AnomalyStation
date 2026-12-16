@@ -1,0 +1,1953 @@
+{
+  "quantum_pad": {
+    "source": "assets/tg/icons/obj/machines/telepad.png",
+    "state": "qpad-idle",
+    "rect": [
+      64,
+      32,
+      32,
+      32
+    ],
+    "source_sha256": "59191f6f3498173ec5cd0d17c025135471fcc3df2d64e46f87274f180b74af0c",
+    "nearest": true,
+    "state_rects": {
+      "qpad-idle": [
+        64,
+        32,
+        32,
+        32
+      ],
+      "qpad-beam": [
+        192,
+        32,
+        32,
+        32
+      ],
+      "qpad-idle-open": [
+        96,
+        64,
+        32,
+        32
+      ]
+    },
+    "animation_source": {
+      "name": "qpad-idle",
+      "dirs": 1,
+      "frames": 4,
+      "delays": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 10,
+      "rects": [
+        [
+          64,
+          32,
+          32,
+          32
+        ],
+        [
+          96,
+          32,
+          32,
+          32
+        ],
+        [
+          128,
+          32,
+          32,
+          32
+        ],
+        [
+          160,
+          32,
+          32,
+          32
+        ]
+      ]
+    },
+    "triangles": 172,
+    "animation": "qpad-idle",
+    "atlas_clips": {
+      "qpad-idle": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            32,
+            0
+          ],
+          [
+            16,
+            64,
+            0
+          ],
+          [
+            24,
+            96,
+            0
+          ],
+          [
+            32,
+            0,
+            0
+          ]
+        ]
+      },
+      "qpad-beam": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            128,
+            0
+          ],
+          [
+            16,
+            160,
+            0
+          ],
+          [
+            20,
+            -64,
+            32
+          ],
+          [
+            24,
+            -32,
+            32
+          ],
+          [
+            28,
+            0,
+            32
+          ],
+          [
+            32,
+            128,
+            0
+          ]
+        ]
+      },
+      "qpad-idle-open": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            32,
+            32
+          ],
+          [
+            4,
+            32,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "bot_pad": {
+    "source": "assets/tg/icons/obj/machines/telepad.png",
+    "state": "botpad",
+    "rect": [
+      160,
+      224,
+      32,
+      32
+    ],
+    "source_sha256": "59191f6f3498173ec5cd0d17c025135471fcc3df2d64e46f87274f180b74af0c",
+    "nearest": true,
+    "state_rects": {
+      "botpad": [
+        160,
+        224,
+        32,
+        32
+      ],
+      "botpad-open": [
+        192,
+        224,
+        32,
+        32
+      ]
+    },
+    "triangles": 28
+  },
+  "telecomms_relay": {
+    "source": "assets/tg/icons/obj/machines/telecomms.png",
+    "state": "relay",
+    "rect": [
+      192,
+      32,
+      32,
+      32
+    ],
+    "source_sha256": "d49c98f930c0fbb59be0f7a9deed7e6a0bddf5821114e668db8930bb12484517",
+    "nearest": true,
+    "state_rects": {
+      "relay": [
+        192,
+        32,
+        32,
+        32
+      ],
+      "relay_off": [
+        160,
+        32,
+        32,
+        32
+      ],
+      "relay_o": [
+        224,
+        64,
+        32,
+        32
+      ],
+      "relay_o_off": [
+        256,
+        96,
+        32,
+        32
+      ],
+      "relay_traitor": [
+        288,
+        96,
+        32,
+        32
+      ]
+    },
+    "animation_source": {
+      "name": "relay",
+      "dirs": 1,
+      "frames": 16,
+      "delays": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 21,
+      "rects": [
+        [
+          192,
+          32,
+          32,
+          32
+        ],
+        [
+          224,
+          32,
+          32,
+          32
+        ],
+        [
+          256,
+          32,
+          32,
+          32
+        ],
+        [
+          288,
+          32,
+          32,
+          32
+        ],
+        [
+          320,
+          32,
+          32,
+          32
+        ],
+        [
+          352,
+          32,
+          32,
+          32
+        ],
+        [
+          384,
+          32,
+          32,
+          32
+        ],
+        [
+          416,
+          32,
+          32,
+          32
+        ],
+        [
+          448,
+          32,
+          32,
+          32
+        ],
+        [
+          0,
+          64,
+          32,
+          32
+        ],
+        [
+          32,
+          64,
+          32,
+          32
+        ],
+        [
+          64,
+          64,
+          32,
+          32
+        ],
+        [
+          96,
+          64,
+          32,
+          32
+        ],
+        [
+          128,
+          64,
+          32,
+          32
+        ],
+        [
+          160,
+          64,
+          32,
+          32
+        ],
+        [
+          192,
+          64,
+          32,
+          32
+        ]
+      ]
+    },
+    "triangles": 108,
+    "animation": "relay",
+    "atlas_clips": {
+      "relay": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            32,
+            0
+          ],
+          [
+            8,
+            64,
+            0
+          ],
+          [
+            12,
+            96,
+            0
+          ],
+          [
+            16,
+            128,
+            0
+          ],
+          [
+            20,
+            160,
+            0
+          ],
+          [
+            24,
+            192,
+            0
+          ],
+          [
+            28,
+            224,
+            0
+          ],
+          [
+            32,
+            256,
+            0
+          ],
+          [
+            36,
+            -192,
+            32
+          ],
+          [
+            40,
+            -160,
+            32
+          ],
+          [
+            44,
+            -128,
+            32
+          ],
+          [
+            48,
+            -96,
+            32
+          ],
+          [
+            52,
+            -64,
+            32
+          ],
+          [
+            56,
+            -32,
+            32
+          ],
+          [
+            60,
+            0,
+            32
+          ],
+          [
+            64,
+            0,
+            0
+          ]
+        ]
+      },
+      "relay_off": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -32,
+            0
+          ],
+          [
+            4,
+            -32,
+            0
+          ]
+        ]
+      },
+      "relay_o": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            32,
+            32
+          ],
+          [
+            4,
+            64,
+            32
+          ],
+          [
+            8,
+            96,
+            32
+          ],
+          [
+            12,
+            128,
+            32
+          ],
+          [
+            16,
+            160,
+            32
+          ],
+          [
+            20,
+            192,
+            32
+          ],
+          [
+            24,
+            224,
+            32
+          ],
+          [
+            28,
+            256,
+            32
+          ],
+          [
+            32,
+            -192,
+            64
+          ],
+          [
+            36,
+            -160,
+            64
+          ],
+          [
+            40,
+            -128,
+            64
+          ],
+          [
+            44,
+            -96,
+            64
+          ],
+          [
+            48,
+            -64,
+            64
+          ],
+          [
+            52,
+            -32,
+            64
+          ],
+          [
+            56,
+            0,
+            64
+          ],
+          [
+            60,
+            32,
+            64
+          ],
+          [
+            64,
+            32,
+            32
+          ]
+        ]
+      },
+      "relay_o_off": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            64,
+            64
+          ],
+          [
+            4,
+            64,
+            64
+          ]
+        ]
+      },
+      "relay_traitor": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            96,
+            64
+          ],
+          [
+            4,
+            96,
+            64
+          ]
+        ]
+      }
+    }
+  },
+  "law_rack": {
+    "source": "assets/tg/icons/obj/machines/law_rack.png",
+    "state": "law_rack",
+    "rect": [
+      32,
+      0,
+      32,
+      48
+    ],
+    "source_sha256": "87df97775911141ffcb78036235fd44f22eccefa4b0ce36aa4765a769d7ef569",
+    "nearest": true,
+    "triangles": 12
+  },
+  "small_rack": {
+    "source": "assets/tg/icons/obj/machines/law_rack.png",
+    "state": "small_rack",
+    "rect": [
+      64,
+      0,
+      32,
+      48
+    ],
+    "source_sha256": "87df97775911141ffcb78036235fd44f22eccefa4b0ce36aa4765a769d7ef569",
+    "nearest": true,
+    "triangles": 12
+  },
+  "broadcast_rack": {
+    "source": "assets/tg/icons/obj/machines/law_rack.png",
+    "state": "broadcast_rack",
+    "rect": [
+      96,
+      0,
+      32,
+      48
+    ],
+    "source_sha256": "87df97775911141ffcb78036235fd44f22eccefa4b0ce36aa4765a769d7ef569",
+    "nearest": true,
+    "triangles": 36
+  },
+  "circuit_wall_box": {
+    "source": "assets/tg/icons/obj/science/circuits.png",
+    "state": "wallmount",
+    "rect": [
+      96,
+      160,
+      32,
+      32
+    ],
+    "source_sha256": "31bda849e79c0610f1c1aca166840941bf3a8b467c265471c1b0c7cb8b350d9b",
+    "nearest": true,
+    "triangles": 28
+  },
+  "circuit_bot": {
+    "source": "assets/tg/icons/obj/science/circuits.png",
+    "state": "setup_medium_box",
+    "rect": [
+      64,
+      32,
+      32,
+      32
+    ],
+    "source_sha256": "31bda849e79c0610f1c1aca166840941bf3a8b467c265471c1b0c7cb8b350d9b",
+    "nearest": true,
+    "triangles": 28
+  },
+  "circuit_server": {
+    "source": "assets/tg/icons/obj/science/circuits.png",
+    "state": "setup_stationary",
+    "rect": [
+      64,
+      96,
+      32,
+      32
+    ],
+    "source_sha256": "31bda849e79c0610f1c1aca166840941bf3a8b467c265471c1b0c7cb8b350d9b",
+    "nearest": true,
+    "animation_source": {
+      "name": "setup_stationary",
+      "dirs": 1,
+      "frames": 4,
+      "delays": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 20,
+      "rects": [
+        [
+          64,
+          96,
+          32,
+          32
+        ],
+        [
+          96,
+          96,
+          32,
+          32
+        ],
+        [
+          128,
+          96,
+          32,
+          32
+        ],
+        [
+          160,
+          96,
+          32,
+          32
+        ]
+      ]
+    },
+    "triangles": 48,
+    "animation": "setup_stationary",
+    "atlas_clips": {
+      "setup_stationary": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            32,
+            0
+          ],
+          [
+            16,
+            64,
+            0
+          ],
+          [
+            24,
+            96,
+            0
+          ],
+          [
+            32,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "circuit_dispenser": {
+    "source": "assets/tg/icons/obj/science/circuits.png",
+    "state": "setup_drone_arms",
+    "rect": [
+      32,
+      128,
+      32,
+      32
+    ],
+    "source_sha256": "31bda849e79c0610f1c1aca166840941bf3a8b467c265471c1b0c7cb8b350d9b",
+    "nearest": true,
+    "triangles": 108
+  },
+  "sheetifier": {
+    "source": "assets/tg/icons/obj/machines/sheetifier.png",
+    "state": "base_machine",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "2eaadd2259bf5acadfb40b5d4fd6033490ec281ae0603dd9ff4b2cf2ef08334c",
+    "nearest": true,
+    "state_rects": {
+      "base_machine": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "base_machine_processing": [
+        32,
+        0,
+        32,
+        32
+      ]
+    },
+    "triangles": 64
+  },
+  "long_range_transceiver": {
+    "source": "assets/tg/icons/obj/machines/ltsrbt.png",
+    "state": "ltsrbt_idle",
+    "rect": [
+      64,
+      64,
+      32,
+      32
+    ],
+    "source_sha256": "25027a6dbc54bcae6e1ee69458b9801b769f84a4140940491e5e53d81b4080b6",
+    "nearest": true,
+    "state_rects": {
+      "ltsrbt_idle": [
+        64,
+        64,
+        32,
+        32
+      ],
+      "ltsrbt_off": [
+        96,
+        96,
+        32,
+        32
+      ],
+      "ltsrbt": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    "animation_source": {
+      "name": "ltsrbt_idle",
+      "dirs": 1,
+      "frames": 6,
+      "delays": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 12,
+      "rects": [
+        [
+          64,
+          64,
+          32,
+          32
+        ],
+        [
+          96,
+          64,
+          32,
+          32
+        ],
+        [
+          128,
+          64,
+          32,
+          32
+        ],
+        [
+          0,
+          96,
+          32,
+          32
+        ],
+        [
+          32,
+          96,
+          32,
+          32
+        ],
+        [
+          64,
+          96,
+          32,
+          32
+        ]
+      ]
+    },
+    "triangles": 36,
+    "animation": "ltsrbt_idle",
+    "atlas_clips": {
+      "ltsrbt_idle": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            32,
+            0
+          ],
+          [
+            16,
+            64,
+            0
+          ],
+          [
+            24,
+            -64,
+            32
+          ],
+          [
+            32,
+            -32,
+            32
+          ],
+          [
+            40,
+            0,
+            32
+          ],
+          [
+            48,
+            0,
+            0
+          ]
+        ]
+      },
+      "ltsrbt_off": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            32,
+            32
+          ],
+          [
+            4,
+            32,
+            32
+          ]
+        ]
+      },
+      "ltsrbt": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            -64,
+            -64
+          ],
+          [
+            4,
+            -32,
+            -64
+          ],
+          [
+            8,
+            0,
+            -64
+          ],
+          [
+            12,
+            32,
+            -64
+          ],
+          [
+            20,
+            64,
+            -64
+          ],
+          [
+            24,
+            -64,
+            -32
+          ],
+          [
+            28,
+            -32,
+            -32
+          ],
+          [
+            32,
+            0,
+            -32
+          ],
+          [
+            36,
+            32,
+            -32
+          ],
+          [
+            40,
+            64,
+            -32
+          ],
+          [
+            44,
+            -64,
+            -64
+          ]
+        ]
+      }
+    }
+  },
+  "materials_market": {
+    "source": "assets/tg/icons/obj/economy.png",
+    "state": "mat_market",
+    "rect": [
+      384,
+      320,
+      32,
+      32
+    ],
+    "source_sha256": "31b365cdef5e92779d3a276648948aec1f463338b840c60d16b74dbcb89b7260",
+    "nearest": true,
+    "animation_source": {
+      "name": "mat_market",
+      "dirs": 1,
+      "frames": 5,
+      "delays": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 152,
+      "rects": [
+        [
+          384,
+          320,
+          32,
+          32
+        ],
+        [
+          416,
+          320,
+          32,
+          32
+        ],
+        [
+          0,
+          352,
+          32,
+          32
+        ],
+        [
+          32,
+          352,
+          32,
+          32
+        ],
+        [
+          64,
+          352,
+          32,
+          32
+        ]
+      ]
+    },
+    "triangles": 76,
+    "animation": "mat_market",
+    "atlas_clips": {
+      "mat_market": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            32,
+            0
+          ],
+          [
+            8,
+            -384,
+            32
+          ],
+          [
+            12,
+            -352,
+            32
+          ],
+          [
+            16,
+            -320,
+            32
+          ],
+          [
+            20,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "mail_sorter": {
+    "source": "assets/tg/icons/obj/machines/mailsorter.png",
+    "state": "mailsorter",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "d56999a8717edfb6de3d6de12535906a7a7f24447ec55ce8b7c40f196f3cbabf",
+    "nearest": true,
+    "state_rects": {
+      "mailsorter": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "mailsorter-off": [
+        32,
+        0,
+        32,
+        32
+      ],
+      "mailsorter-broken": [
+        64,
+        0,
+        32,
+        32
+      ]
+    },
+    "triangles": 40
+  },
+  "manufacturing_router": {
+    "source": "assets/tg/icons/obj/machines/manufactorio.png",
+    "state": "router",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "1599e36d012cb3203dc5632694e6e0f80cf2629e5d3fcb12210d4347ae4705e3",
+    "nearest": true,
+    "triangles": 12
+  },
+  "manufacturing_smelter": {
+    "source": "assets/tg/icons/obj/machines/manufactorio.png",
+    "state": "smelter",
+    "rect": [
+      96,
+      64,
+      32,
+      32
+    ],
+    "source_sha256": "1599e36d012cb3203dc5632694e6e0f80cf2629e5d3fcb12210d4347ae4705e3",
+    "nearest": true,
+    "state_rects": {
+      "smelter": [
+        96,
+        64,
+        32,
+        32
+      ],
+      "smelter_on": [
+        160,
+        224,
+        32,
+        32
+      ]
+    },
+    "triangles": 40
+  },
+  "manufacturing_crafter": {
+    "source": "assets/tg/icons/obj/machines/manufactorio.png",
+    "state": "crafter",
+    "rect": [
+      128,
+      64,
+      32,
+      32
+    ],
+    "source_sha256": "1599e36d012cb3203dc5632694e6e0f80cf2629e5d3fcb12210d4347ae4705e3",
+    "nearest": true,
+    "triangles": 12
+  },
+  "manufacturing_box": {
+    "source": "assets/tg/icons/obj/machines/manufactorio.png",
+    "state": "box",
+    "rect": [
+      256,
+      64,
+      32,
+      32
+    ],
+    "source_sha256": "1599e36d012cb3203dc5632694e6e0f80cf2629e5d3fcb12210d4347ae4705e3",
+    "nearest": true,
+    "triangles": 28
+  },
+  "manufacturing_splitter": {
+    "source": "assets/tg/icons/obj/machines/manufactorio.png",
+    "state": "splitter",
+    "rect": [
+      32,
+      96,
+      32,
+      32
+    ],
+    "source_sha256": "1599e36d012cb3203dc5632694e6e0f80cf2629e5d3fcb12210d4347ae4705e3",
+    "nearest": true,
+    "triangles": 60
+  },
+  "manufacturing_lathe": {
+    "source": "assets/tg/icons/obj/machines/manufactorio.png",
+    "state": "lathe",
+    "rect": [
+      128,
+      224,
+      32,
+      32
+    ],
+    "source_sha256": "1599e36d012cb3203dc5632694e6e0f80cf2629e5d3fcb12210d4347ae4705e3",
+    "nearest": true,
+    "triangles": 40
+  },
+  "manufacturing_crusher": {
+    "source": "assets/tg/icons/obj/machines/manufactorio.png",
+    "state": "crusher",
+    "rect": [
+      256,
+      224,
+      32,
+      32
+    ],
+    "source_sha256": "1599e36d012cb3203dc5632694e6e0f80cf2629e5d3fcb12210d4347ae4705e3",
+    "nearest": true,
+    "animation_source": {
+      "name": "crusher",
+      "dirs": 1,
+      "frames": 2,
+      "delays": [
+        1,
+        1
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 71,
+      "rects": [
+        [
+          256,
+          224,
+          32,
+          32
+        ],
+        [
+          0,
+          256,
+          32,
+          32
+        ]
+      ]
+    },
+    "triangles": 84,
+    "animation": "crusher",
+    "atlas_clips": {
+      "crusher": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            -256,
+            32
+          ],
+          [
+            8,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "manufacturing_unloader_corner": {
+    "source": "assets/tg/icons/obj/machines/mining_machines.png",
+    "state": "unloader-corner",
+    "rect": [
+      128,
+      96,
+      32,
+      32
+    ],
+    "source_sha256": "7f1afe3a2867af9d0fc6f20371e92490992106fcaa7de6ebb50a7187ea3a1e35",
+    "nearest": true,
+    "animation_source": {
+      "name": "unloader-corner",
+      "dirs": 1,
+      "frames": 3,
+      "delays": [
+        1,
+        1,
+        1
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 34,
+      "rects": [
+        [
+          128,
+          96,
+          32,
+          32
+        ],
+        [
+          160,
+          96,
+          32,
+          32
+        ],
+        [
+          192,
+          96,
+          32,
+          32
+        ]
+      ]
+    },
+    "triangles": 28,
+    "animation": "unloader-corner",
+    "atlas_clips": {
+      "unloader-corner": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            32,
+            0
+          ],
+          [
+            8,
+            64,
+            0
+          ],
+          [
+            12,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "big_manipulator": {
+    "source": "assets/tg/icons/obj/machines/big_manipulator_parts/big_manipulator_core.png",
+    "state": "core",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "294d516a0cd60f72195ed43666677209301bf3ef3a71e5f5803d65c468ba5ec8",
+    "nearest": true,
+    "hand_source": "obj/machines/big_manipulator_parts/big_manipulator_hand",
+    "hand_rect": [
+      0,
+      0,
+      96,
+      96
+    ],
+    "triangles": 348
+  },
+  "dish_drive": {
+    "source": "assets/tg/icons/obj/machines/kitchen.png",
+    "state": "synthesizer",
+    "rect": [
+      160,
+      160,
+      32,
+      32
+    ],
+    "source_sha256": "30c311008415eb2d104f64339ac4c4b58a549ed5bc05d06e9659fef3d61d24f1",
+    "nearest": true,
+    "animation_source": {
+      "name": "synthesizer",
+      "dirs": 1,
+      "frames": 4,
+      "delays": [
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 60,
+      "rects": [
+        [
+          160,
+          160,
+          32,
+          32
+        ],
+        [
+          192,
+          160,
+          32,
+          32
+        ],
+        [
+          224,
+          160,
+          32,
+          32
+        ],
+        [
+          256,
+          160,
+          32,
+          32
+        ]
+      ]
+    },
+    "triangles": 28,
+    "animation": "synthesizer",
+    "atlas_clips": {
+      "synthesizer": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            32,
+            0
+          ],
+          [
+            12,
+            64,
+            0
+          ],
+          [
+            18,
+            96,
+            0
+          ],
+          [
+            24,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "apiary": {
+    "source": "assets/tg/icons/obj/service/hydroponics/equipment.png",
+    "state": "beebox",
+    "rect": [
+      192,
+      128,
+      32,
+      32
+    ],
+    "source_sha256": "e82ea969f5b806d9b135e1ec70d329a6fd40aa7a5be6c86263946182f10aa7ee",
+    "nearest": true,
+    "triangles": 112
+  },
+  "loom": {
+    "source": "assets/tg/icons/obj/service/hydroponics/equipment.png",
+    "state": "loom",
+    "rect": [
+      96,
+      192,
+      32,
+      32
+    ],
+    "source_sha256": "e82ea969f5b806d9b135e1ec70d329a6fd40aa7a5be6c86263946182f10aa7ee",
+    "nearest": true,
+    "triangles": 216
+  },
+  "bonfire": {
+    "source": "assets/tg/icons/obj/service/hydroponics/equipment.png",
+    "state": "bonfire",
+    "rect": [
+      256,
+      128,
+      32,
+      32
+    ],
+    "source_sha256": "e82ea969f5b806d9b135e1ec70d329a6fd40aa7a5be6c86263946182f10aa7ee",
+    "nearest": true,
+    "triangles": 252
+  },
+  "hedge": {
+    "source": "assets/tg/icons/obj/smooth_structures/hedge.png",
+    "state": "hedge-0",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "4fee2d848ead0d595875a7b25860f7474f51b3d41bee5c264954b92764e85490",
+    "nearest": true,
+    "triangles": 88
+  },
+  "lipid_extractor": {
+    "source": "assets/tg/icons/obj/machines/fat_sucker.png",
+    "state": "fat",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "9d5be1cd7da81fd53218a182c94c25293601284e2d5d371024f9468550744283",
+    "nearest": true,
+    "overlays": [
+      "fat_door_off",
+      "fat_door_on",
+      "fat_green",
+      "fat_yellow",
+      "fat_red",
+      "fat_stack",
+      "fat_smoke",
+      "fat_panel"
+    ],
+    "triangles": 128
+  },
+  "portable_flasher": {
+    "source": "assets/tg/icons/obj/machines/sec.png",
+    "state": "pflash1",
+    "rect": [
+      128,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "d82ecc535d08327af409dafeda7003075e2bd4c6843714b2ec68461bd2425bcb",
+    "nearest": true,
+    "state_rects": {
+      "pflash1": [
+        128,
+        0,
+        32,
+        32
+      ],
+      "pflash1-p": [
+        0,
+        32,
+        32,
+        32
+      ],
+      "pflash_flash": [
+        160,
+        0,
+        32,
+        32
+      ]
+    },
+    "triangles": 100
+  },
+  "prison_gate_scanner": {
+    "source": "assets/tg/icons/obj/machines/sec.png",
+    "state": "prisongate_on",
+    "rect": [
+      128,
+      96,
+      32,
+      32
+    ],
+    "source_sha256": "d82ecc535d08327af409dafeda7003075e2bd4c6843714b2ec68461bd2425bcb",
+    "nearest": true,
+    "animation_source": {
+      "name": "prisongate_on",
+      "dirs": 1,
+      "frames": 7,
+      "delays": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 28,
+      "rects": [
+        [
+          128,
+          96,
+          32,
+          32
+        ],
+        [
+          160,
+          96,
+          32,
+          32
+        ],
+        [
+          192,
+          96,
+          32,
+          32
+        ],
+        [
+          224,
+          96,
+          32,
+          32
+        ],
+        [
+          0,
+          128,
+          32,
+          32
+        ],
+        [
+          32,
+          128,
+          32,
+          32
+        ],
+        [
+          64,
+          128,
+          32,
+          32
+        ]
+      ]
+    },
+    "disable_when_off": "Field",
+    "triangles": 68,
+    "animation": "prisongate_on",
+    "atlas_clips": {
+      "prisongate_on": {
+        "fps": 40,
+        "repeat": true,
+        "frames": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            32,
+            0
+          ],
+          [
+            8,
+            64,
+            0
+          ],
+          [
+            12,
+            96,
+            0
+          ],
+          [
+            16,
+            -128,
+            32
+          ],
+          [
+            20,
+            -96,
+            32
+          ],
+          [
+            24,
+            -64,
+            32
+          ],
+          [
+            28,
+            0,
+            0
+          ]
+        ]
+      },
+      "prisongate_turningon": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            4,
+            32,
+            64
+          ],
+          [
+            8,
+            64,
+            64
+          ],
+          [
+            12,
+            96,
+            64
+          ],
+          [
+            16,
+            -128,
+            96
+          ],
+          [
+            20,
+            -96,
+            96
+          ],
+          [
+            24,
+            -64,
+            96
+          ],
+          [
+            28,
+            -32,
+            96
+          ],
+          [
+            32,
+            -32,
+            96
+          ]
+        ]
+      },
+      "prisongate_turningoff": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            0,
+            32
+          ],
+          [
+            4,
+            32,
+            32
+          ],
+          [
+            8,
+            64,
+            32
+          ],
+          [
+            12,
+            96,
+            32
+          ],
+          [
+            16,
+            -128,
+            64
+          ],
+          [
+            20,
+            -96,
+            64
+          ],
+          [
+            24,
+            -64,
+            64
+          ],
+          [
+            28,
+            -32,
+            64
+          ],
+          [
+            32,
+            -32,
+            64
+          ]
+        ]
+      },
+      "prisongate_off": {
+        "fps": 40,
+        "repeat": false,
+        "frames": [
+          [
+            0,
+            -32,
+            32
+          ],
+          [
+            4,
+            -32,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "hypnochair": {
+    "source": "assets/tg/icons/obj/machines/implant_chair.png",
+    "state": "hypnochair",
+    "rect": [
+      96,
+      64,
+      32,
+      32
+    ],
+    "source_sha256": "af25b3426e4aa04ea6328d17a4697f9b5da3a914f2f8c4fa77aa6502d1c3c0d3",
+    "nearest": true,
+    "state_rects": {
+      "hypnochair": [
+        96,
+        64,
+        32,
+        32
+      ],
+      "hypnochair_occupied": [
+        128,
+        64,
+        32,
+        32
+      ],
+      "hypnochair_active": [
+        0,
+        96,
+        32,
+        32
+      ],
+      "hypnochair_maintenance": [
+        32,
+        128,
+        32,
+        32
+      ],
+      "hypnochair_open": [
+        64,
+        128,
+        32,
+        32
+      ],
+      "hypnochair_open_maintenance": [
+        96,
+        128,
+        32,
+        32
+      ]
+    },
+    "triangles": 144
+  },
+  "keycard_table": {
+    "source": "assets/tg/icons/obj/machines/keycard_auth_table.png",
+    "state": "auth_off",
+    "rect": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "acb08348fa8620ccd3fdef7b3f5ddf6352e7b2a876840e505722a63b370a7e82",
+    "nearest": true,
+    "overlays": [
+      "auth_on"
+    ],
+    "triangles": 28
+  },
+  "captains_spare_safe": {
+    "source": "assets/tg/icons/obj/storage/storage.png",
+    "state": "spare_safe",
+    "rect": [
+      96,
+      256,
+      32,
+      32
+    ],
+    "source_sha256": "e5cb389fb681e66837a093d5402e3912a3cb1526964352435e54292ca98de9f2",
+    "nearest": true,
+    "state_rects": {
+      "spare_safe": [
+        96,
+        256,
+        32,
+        32
+      ],
+      "spare_safe_locked": [
+        128,
+        256,
+        32,
+        32
+      ],
+      "spare_safe_broken": [
+        160,
+        256,
+        32,
+        32
+      ]
+    },
+    "triangles": 28
+  },
+  "floor_safe": {
+    "source": "assets/tg/icons/obj/structures.png",
+    "state": "floorsafe_locked",
+    "rect": [
+      544,
+      128,
+      32,
+      32
+    ],
+    "source_sha256": "e7d166af2ca0e9bb30d2a613036ccebe47b19142312a5ec8ec375feb0d4ee2f7",
+    "nearest": true,
+    "triangles": 28
+  },
+  "floor_safe_open": {
+    "source": "assets/tg/icons/obj/structures.png",
+    "state": "floorsafe",
+    "rect": [
+      0,
+      160,
+      32,
+      32
+    ],
+    "source_sha256": "e7d166af2ca0e9bb30d2a613036ccebe47b19142312a5ec8ec375feb0d4ee2f7",
+    "nearest": true,
+    "triangles": 64
+  }
+}

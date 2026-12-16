@@ -217,6 +217,16 @@ public sealed record ModelPart(string File, string Node, System.Numerics.Vector2
 
     public float BlinkOff { get; init; }
 
+    /// <summary>
+    /// The frame (from 0) of the live picture's animation on which this part is drawn (the catalog's <c>"animFrame"</c>), or -1: always. A model made as one mesh
+    /// per frame of tg's animation (a security camera's sweep, each frame its own silhouette) shows the mesh of the frame its picture shows, back and forth with it.
+    /// </summary>
+    public int AnimFrame { get; init; } = -1;
+
+    /// <summary>The state of the thing's icon whose frames <see cref="AnimFrame"/> counts (the catalog's <c>"animState"</c>: an overlay's, an EMPed camera's
+    /// flashing light); null: the live picture's own state.</summary>
+    public string AnimState { get; init; }
+
     /// <summary>Seconds into the cycle its <c>on</c> starts (the catalog's third <c>"blink"</c> value): meshes that play as a state's frames blink in turn.</summary>
     public float BlinkAt { get; init; }
 
@@ -340,6 +350,12 @@ public sealed class ModelEntry
     /// plant in a hydroponics tray (seeds.dm get_tray_overlay, <c>icons/obj/service/hydroponics/growing</c>), at the model's <c>overlay</c> point, else on its top.
     /// </summary>
     public string[] StandingOverlays = Array.Empty<string>();
+
+    /// <summary>
+    /// Overlay states of the entry's icons (the catalog's <c>modelOverlays</c>) that a part of the model draws as a model of its own, so the live picture
+    /// leaves them out (a bonfire's grill: its bars are not painted on the logs under the grill's model as well).
+    /// </summary>
+    public string[] ModelOverlays = Array.Empty<string>();
 
     /// <summary>
     /// The pieces whose material name starts with this glow on <see cref="FlashFrames"/> of the picture's animation (the catalog's
@@ -470,6 +486,12 @@ public sealed class ModelEntry
     /// <c>icons/map_icons/objects.dmi</c>, for its GAGS picture): a material showing one frame of it is a live frame (<see cref="ModelFrame"/>) of any state.
     /// </summary>
     public string FrameSheet;
+
+    /// <summary>
+    /// A material showing a frame of the entry's own sheet is a live frame of any state the entry draws, not only of its frame's state and the variants named
+    /// after it: one model for states of the same shape whose names differ (a plumbing beacon's flash, a shield generator part's power states).
+    /// </summary>
+    public bool LiveAnyState;
 
     /// <summary>A crate: icon states that show it open besides <c>[base]open</c> (a mail crate's filled <c>mail</c>), and overlays that do (a cardboard box's lid).</summary>
     public string[] OpenStates = Array.Empty<string>(), OpenOverlays = Array.Empty<string>();
@@ -618,6 +640,7 @@ public sealed class ModelCatalog
                 AttachPoints = ReadAttachPoints(e),
                 Output = Anomaly.Core.Motion.MachineOutput.Read(e),
                 StandingOverlays = Strings(e, "standingOverlays"),
+                ModelOverlays = Strings(e, "modelOverlays"),
                 Rule = Enum.Parse<ModelRule>(e.GetProperty("rule").GetString() ?? string.Empty, ignoreCase: true),
                 Texture = Enum.Parse<ModelTexture>(e.GetProperty("texture").GetString() ?? string.Empty, ignoreCase: true),
             };
@@ -681,6 +704,8 @@ public sealed class ModelCatalog
                 entry.Image = image.GetString();
             if (e.TryGetProperty("frameSheet", out JsonElement frameSheet))
                 entry.FrameSheet = frameSheet.GetString();
+            if (e.TryGetProperty("liveAnyState", out JsonElement liveAnyState))
+                entry.LiveAnyState = liveAnyState.GetBoolean();
             if (e.TryGetProperty("flickFrame", out JsonElement flickFrame))
                 entry.FlickFrame = flickFrame.GetInt32();
             if (e.TryGetProperty("flash", out JsonElement flash))
@@ -733,6 +758,8 @@ public sealed class ModelCatalog
                         OffColor = v.TryGetProperty("offColor", out JsonElement offColor) ? Hex(offColor.GetString()) : null,
                         BlinkOn = v.TryGetProperty("blink", out JsonElement blink) ? blink[0].GetSingle() : 0f,
                         BlinkOff = v.TryGetProperty("blink", out JsonElement blinkOff) ? blinkOff[1].GetSingle() : 0f,
+                        AnimFrame = v.TryGetProperty("animFrame", out JsonElement animFrame) ? animFrame.GetInt32() : -1,
+                        AnimState = v.TryGetProperty("animState", out JsonElement animState) ? animState.GetString() : null,
                         BlinkAt = v.TryGetProperty("blink", out JsonElement blinkAt) && blinkAt.GetArrayLength() > 2 ? blinkAt[2].GetSingle() : 0f,
                         TintIcon = v.TryGetProperty("tintIcon", out JsonElement tintIcon) ? tintIcon.GetString() : null,
                         TintVisuals = v.TryGetProperty("tintVisuals", out JsonElement tintVisuals) ? tintVisuals.GetString() : null,

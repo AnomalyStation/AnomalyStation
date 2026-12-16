@@ -151,6 +151,21 @@ internal sealed class StaticRecord
     /// <summary>A model's blinking parts (ModelPart.BlinkOn: a canister's low-pressure light): their instances, where they stand lit, and their part.</summary>
     public readonly List<(PropInstance Instance, Transform3D At, Anomaly.Client.Shared.Models.ModelPart Part, Color LitColor, Color LitCustom, int OffPicture)> Blinking = new();
     public string SeenState;
+
+    /// <summary>
+    /// A model's parts drawn on one frame of its picture's animation (ModelPart.AnimFrame): their instances, where they stand, their frame, their part, and
+    /// the state whose frames they follow (null until it is looked up) and whether they are shown now.
+    /// </summary>
+    public readonly List<FramePart> FrameParts = new();
+
+    public sealed class FramePart
+    {
+        public PropInstance Instance;
+        public Transform3D At;
+        public Anomaly.Client.Shared.Models.ModelPart Part;
+        public Anomaly.Client.Shared.Icons.IIconState State;
+        public bool? Shown;
+    }
 }
 
 /// <summary>

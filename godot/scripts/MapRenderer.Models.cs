@@ -535,6 +535,7 @@ public partial class MapRenderer
 
     private readonly HashSet<StaticRecord> _blinkers = new();
     private readonly HashSet<StaticRecord> _spinners = new();
+    private readonly HashSet<StaticRecord> _framers = new();
     private readonly Dictionary<(string Icon, string State, bool Dominant), (float R, float G, float B, float Coverage)> _spriteColors = new();
 
     // A tg picture's colour (SpriteColors), once per icon state; false when the icon or the state is not there.
@@ -605,6 +606,36 @@ public partial class MapRenderer
                     record.Batch.SetPieceColor(instance, lit ? litColor : new Color(litColor.R, 0, 0, litColor.A));
                     record.Batch.SetPieceCustom(instance, lit ? litCustom : new Color(offPicture % 2048, offPicture / 2048, litCustom.B, litCustom.A));
                 }
+            }
+        }
+    }
+
+    // The meta of the state a model's frame parts follow (ModelPart.AnimFrame): the live picture's, else the thing's own; null when the icon is not loaded.
+    private Anomaly.Client.Shared.Icons.IIconState FrameStateOf(AppearanceEntry entry, string state)
+    {
+        string icon = _replica.ResolveResource(entry.Icon);
+        return icon != null && state != null && _textures?.Library != null && _textures.Library.TryGetIcon(icon, out Anomaly.Client.Shared.Icons.IIcon i)
+            && i.TryGetState(state, out Anomaly.Client.Shared.Icons.IIconState s) ? s : null;
+    }
+
+    // Once per frame: a model's frame parts (ModelPart.AnimFrame) show the mesh of the frame its picture's animation is on, by the same clock as its live frames;
+    // a still state shows its first. A record rebuilt without them leaves the set.
+    private void StepFrameParts()
+    {
+        if (_framers.Count == 0)
+            return;
+        _framers.RemoveWhere(r => r.FrameParts.Count == 0);
+        foreach (StaticRecord record in _framers)
+        {
+            foreach (StaticRecord.FramePart framed in record.FrameParts)
+            {
+                int frame = framed.State == null || record.Animation == null ? 0 : framed.State.FrameAt(_clock - record.AnimationStart);
+                bool shown = framed.Part.AnimFrame == frame;
+                if (framed.Shown == shown)
+                    continue;
+                framed.Shown = shown;
+                Transform3D placed = framed.At with { Origin = framed.At.Origin + record.CarryOffset };
+                record.Batch.SetModelTransform(framed.Instance, shown ? placed : placed with { Basis = Basis.FromScale(Vector3.Zero) });
             }
         }
     }

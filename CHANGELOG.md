@@ -9,6 +9,11 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Hedges join into one bush as sandbags do, a bonfire shows its grill and stake in 3D, and the circuit money bot has a 3D model.
+- 3D models for plumbing, portable generators, floodlights, the modular shield, holo barriers, platforms, barricades, building frames and chairs.
+- Sandbags are waist-high 3D bag walls that join their neighbours, corners and runs, instead of flat pictures.
+- 3D models for 36 department machines (manufactorio, quantum pad, law racks, circuit shells, mail sorter, bonfire, safes and more), with their states.
+- Security cameras are 3D on their walls, their body sweeping and lights blinking as tg's do; EMPed ones spark.
 - 3D doors: abductor, cult, bronze, pod, syndicate, material and lift airlocks, syndicate shutters, puzzle, mineral and paper doors, edge firelocks.
 - Ghosts get Auto Follow Debris while a meteor or rod flies; admin ghosts can toggle AI interaction with machines and drag ghosts into bodies.
 - Admins open asay with the admin say key (F3 in Classic TG) and use dead chat with :d; a station charter's custom name reaches them with a REJECT link.
@@ -57,6 +62,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Security cameras hang on directional windows and false walls too, and no camera floats in the air as a flat picture any more.
+- Portable flashers stand on the floor, and the captain's spare ID safe and the table keycard reader on their tables, instead of hanging on walls.
 - A restarted round loads MetaStation Tall again: the map rotation now holds only MetaStation Tall.
 - Pixel text is sharp in the HUD and scaled windows (Settings, Esc menu, tgui), at even pixel sizes with a clean bold; tgui section titles lose their white specks; job names clear their row's edge.
 - Buttons with their own rows of text, such as the latejoin menu's jobs, keep the text inside the frame.
