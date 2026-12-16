@@ -7176,16 +7176,16 @@ type	/datum/action/cooldown/spell/basic_projectile/rust_wave	/datum/action/coold
 type	/datum/action/cooldown/spell/basic_projectile/rust_wave/short	/datum/action/cooldown/spell/basic_projectile/rust_wave	code/modules/antagonists/heretic/magic/rust_wave.dm:118	live	datum_action_cooldown_spell_basic_projectile_rust_wave_short	0	0
 type	/datum/action/cooldown/spell/basic_projectile/juggernaut	/datum/action/cooldown/spell/basic_projectile	code/modules/spells/spell_types/projectile/juggernaut.dm:2	live	datum_action_cooldown_spell_basic_projectile_juggernaut	1	0
 proc	/datum/action/cooldown/spell/basic_projectile/juggernaut	fire_projectile	code/modules/spells/spell_types/projectile/juggernaut.dm:16	target,caster	yes	full	proc
-type	/datum/action/cooldown/spell/shadow_cloak	/datum/action/cooldown/spell	code/modules/antagonists/heretic/magic/shadow_cloak.dm:2	inert	datum_action_cooldown_spell_shadow_cloak	0	0
-proc	/datum/action/cooldown/spell/shadow_cloak	Remove	code/modules/antagonists/heretic/magic/shadow_cloak.dm:25	remove_from	no	-	proc
-proc	/datum/action/cooldown/spell/shadow_cloak	is_valid_target	code/modules/antagonists/heretic/magic/shadow_cloak.dm:30	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/shadow_cloak	is_action_active	code/modules/antagonists/heretic/magic/shadow_cloak.dm:36	current_button	no	-	proc
-proc	/datum/action/cooldown/spell/shadow_cloak	before_cast	code/modules/antagonists/heretic/magic/shadow_cloak.dm:39	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/shadow_cloak	cast	code/modules/antagonists/heretic/magic/shadow_cloak.dm:52	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/shadow_cloak	timed_uncloak	code/modules/antagonists/heretic/magic/shadow_cloak.dm:64	cast_on	no	-	proc root
-proc	/datum/action/cooldown/spell/shadow_cloak	cloak_mob	code/modules/antagonists/heretic/magic/shadow_cloak.dm:71	cast_on	no	-	proc root
-proc	/datum/action/cooldown/spell/shadow_cloak	uncloak_mob	code/modules/antagonists/heretic/magic/shadow_cloak.dm:81	cast_on,show_message	no	-	proc root
-proc	/datum/action/cooldown/spell/shadow_cloak	on_early_cloak_loss	code/modules/antagonists/heretic/magic/shadow_cloak.dm:99	source	no	-	proc root
+type	/datum/action/cooldown/spell/shadow_cloak	/datum/action/cooldown/spell	code/modules/antagonists/heretic/magic/shadow_cloak.dm:2	live	datum_action_cooldown_spell_shadow_cloak	1	0
+proc	/datum/action/cooldown/spell/shadow_cloak	Remove	code/modules/antagonists/heretic/magic/shadow_cloak.dm:25	remove_from	yes	full	proc
+proc	/datum/action/cooldown/spell/shadow_cloak	is_valid_target	code/modules/antagonists/heretic/magic/shadow_cloak.dm:30	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/shadow_cloak	is_action_active	code/modules/antagonists/heretic/magic/shadow_cloak.dm:36	current_button	yes	full	proc
+proc	/datum/action/cooldown/spell/shadow_cloak	before_cast	code/modules/antagonists/heretic/magic/shadow_cloak.dm:39	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/shadow_cloak	cast	code/modules/antagonists/heretic/magic/shadow_cloak.dm:52	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/shadow_cloak	timed_uncloak	code/modules/antagonists/heretic/magic/shadow_cloak.dm:64	cast_on	yes	full	proc root
+proc	/datum/action/cooldown/spell/shadow_cloak	cloak_mob	code/modules/antagonists/heretic/magic/shadow_cloak.dm:71	cast_on	yes	full	proc root
+proc	/datum/action/cooldown/spell/shadow_cloak	uncloak_mob	code/modules/antagonists/heretic/magic/shadow_cloak.dm:81	cast_on,show_message	yes	full	proc root
+proc	/datum/action/cooldown/spell/shadow_cloak	on_early_cloak_loss	code/modules/antagonists/heretic/magic/shadow_cloak.dm:99	source	yes	full	proc root
 type	/datum/action/cooldown/spell/wolves_among_sheep	/datum/action/cooldown/spell	code/modules/antagonists/heretic/magic/wolves_among_sheep.dm:7	inert	datum_action_cooldown_spell_wolves_among_sheep	0	0
 proc	/datum/action/cooldown/spell/wolves_among_sheep	cast	code/modules/antagonists/heretic/magic/wolves_among_sheep.dm:37	cast_on	no	-	proc
 proc	/datum/action/cooldown/spell/wolves_among_sheep	can_cast_spell	code/modules/antagonists/heretic/magic/wolves_among_sheep.dm:63	feedback	no	-	proc
@@ -7677,10 +7677,10 @@ proc	/datum/action/item_action/skybulge	land	code/game/objects/items/weaponry/me
 proc	/datum/action/item_action/skybulge	on_attack_during_jump	code/game/objects/items/weaponry/melee/spear.dm:664	source,target_mob,user,params	yes	full	proc root
 type	/datum/action/item_action/haunted_blade	/datum/action/item_action	code/modules/antagonists/cult/cult_items.dm:251	inert	datum_action_item_action_haunted_blade	0	0
 proc	/datum/action/item_action/haunted_blade	apply_button_icon	code/modules/antagonists/cult/cult_items.dm:255	button,force	no	-	proc
-type	/datum/action/item_action/camouflage	/datum/action/item_action	code/modules/antagonists/fugitive/fugitive_equipment.dm:15	inert	datum_action_item_action_camouflage	0	0
-proc	/datum/action/item_action/camouflage	Remove	code/modules/antagonists/fugitive/fugitive_equipment.dm:24	remove_from	no	-	proc
-proc	/datum/action/item_action/camouflage	do_effect	code/modules/antagonists/fugitive/fugitive_equipment.dm:30	trigger_flags	no	-	proc
-proc	/datum/action/item_action/camouflage	remove_cloaking	code/modules/antagonists/fugitive/fugitive_equipment.dm:49		no	-	proc root
+type	/datum/action/item_action/camouflage	/datum/action/item_action	code/modules/antagonists/fugitive/fugitive_equipment.dm:15	live	datum_action_item_action_camouflage	1	0
+proc	/datum/action/item_action/camouflage	Remove	code/modules/antagonists/fugitive/fugitive_equipment.dm:24	remove_from	yes	full	proc
+proc	/datum/action/item_action/camouflage	do_effect	code/modules/antagonists/fugitive/fugitive_equipment.dm:30	trigger_flags	yes	full	proc
+proc	/datum/action/item_action/camouflage	remove_cloaking	code/modules/antagonists/fugitive/fugitive_equipment.dm:49		yes	full	proc root
 type	/datum/action/item_action/rune_shatter	/datum/action/item_action	code/modules/antagonists/heretic/structures/carving_knife.dm:130	inert	datum_action_item_action_rune_shatter	0	0
 proc	/datum/action/item_action/rune_shatter	New	code/modules/antagonists/heretic/structures/carving_knife.dm:137	Target	no	-	proc
 proc	/datum/action/item_action/rune_shatter	Grant	code/modules/antagonists/heretic/structures/carving_knife.dm:143	granted	no	-	proc
@@ -8057,8 +8057,8 @@ proc	/datum/action/changeling/void_adaption	on_removed_adaption	code/modules/ant
 type	/datum/action/changeling_expel_worm	/datum/action	code/modules/antagonists/changeling/powers/expel_worm.dm:2	live	datum_action_changeling_expel_worm	1	0
 proc	/datum/action/changeling_expel_worm	IsAvailable	code/modules/antagonists/changeling/powers/expel_worm.dm:10	feedback	yes	full	proc
 proc	/datum/action/changeling_expel_worm	Trigger	code/modules/antagonists/changeling/powers/expel_worm.dm:21	clicker,trigger_flags	yes	full	proc
-type	/datum/action/cancel_crucible_soul	/datum/action	code/modules/antagonists/heretic/status_effects/buffs.dm:34	inert	datum_action_cancel_crucible_soul	0	0
-proc	/datum/action/cancel_crucible_soul	Trigger	code/modules/antagonists/heretic/status_effects/buffs.dm:39	clicker,trigger_flags	no	-	proc
+type	/datum/action/cancel_crucible_soul	/datum/action	code/modules/antagonists/heretic/status_effects/buffs.dm:34	live	datum_action_cancel_crucible_soul	1	0
+proc	/datum/action/cancel_crucible_soul	Trigger	code/modules/antagonists/heretic/status_effects/buffs.dm:39	clicker,trigger_flags	yes	full	proc
 type	/datum/action/backup_uplink	/datum/action	code/modules/antagonists/spy/spy.dm:216	live	datum_action_backup_uplink	1	0
 proc	/datum/action/backup_uplink	New	code/modules/antagonists/spy/spy.dm:224	Target	yes	full	proc
 proc	/datum/action/backup_uplink	Trigger	code/modules/antagonists/spy/spy.dm:230	clicker,trigger_flags	yes	full	proc
@@ -9642,17 +9642,17 @@ type	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	/datum/dynamic_rules
 proc	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:836		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:839		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/voidwalker	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:842	candidate	yes	full	proc
-type	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:848	inert	datum_dynamic_ruleset_midround_from_ghosts_fugitives	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:865		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	collect_candidates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:869		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:875		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	configure_ruleset	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:883	admin	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:919		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:942	candidate,team,team_spawn	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	equip_fugitive	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:949	fugitive,team	no	-	proc root
-proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	equip_fugitive_leader	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:969	fugitive	no	-	proc root
-proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	check_spawn_hunters	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:979	remaining_time	no	-	proc root
-proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	spawn_hunters	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:986		no	-	proc root
+type	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:848	live	datum_dynamic_ruleset_midround_from_ghosts_fugitives	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:865		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	collect_candidates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:869		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:875		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	configure_ruleset	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:883	admin	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:919		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:942	candidate,team,team_spawn	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	equip_fugitive	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:949	fugitive,team	yes	full	proc root
+proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	equip_fugitive_leader	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:969	fugitive	yes	full	proc root
+proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	check_spawn_hunters	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:979	remaining_time	yes	full	proc root
+proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	spawn_hunters	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:986		yes	full	proc root
 type	/datum/dynamic_ruleset/midround/from_ghosts/morph	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1066	live	datum_dynamic_ruleset_midround_from_ghosts_morph	1	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/morph	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1077		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/morph	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1080		yes	full	proc
@@ -10935,39 +10935,39 @@ type	/datum/outfit/syndicate/support	/datum/outfit/syndicate	code/modules/antago
 type	/datum/outfit/syndicate/support/plasmaman	/datum/outfit/syndicate/support	code/modules/antagonists/nukeop/outfits.dm:145	live	datum_outfit_syndicate_support_plasmaman	0	0
 type	/datum/outfit/cultist	/datum/outfit	code/modules/antagonists/cult/cult_other.dm:2	inert	datum_outfit_cultist	0	0
 proc	/datum/outfit/cultist	post_equip	code/modules/antagonists/cult/cult_other.dm:10	equipped,visuals_only	no	-	proc
-type	/datum/outfit/prisoner	/datum/outfit	code/modules/antagonists/fugitive/fugitive_outfits.dm:2	inert	datum_outfit_prisoner	0	0
-proc	/datum/outfit/prisoner	post_equip	code/modules/antagonists/fugitive/fugitive_outfits.dm:7	prisoner,visuals_only	no	-	proc
+type	/datum/outfit/prisoner	/datum/outfit	code/modules/antagonists/fugitive/fugitive_outfits.dm:2	live	datum_outfit_prisoner	1	0
+proc	/datum/outfit/prisoner	post_equip	code/modules/antagonists/fugitive/fugitive_outfits.dm:7	prisoner,visuals_only	yes	full	proc
 type	/datum/outfit/yalp_cultist	/datum/outfit	code/modules/antagonists/fugitive/fugitive_outfits.dm:17	live	datum_outfit_yalp_cultist	0	0
-type	/datum/outfit/waldo	/datum/outfit	code/modules/antagonists/fugitive/fugitive_outfits.dm:25	inert	datum_outfit_waldo	0	0
-proc	/datum/outfit/waldo	post_equip	code/modules/antagonists/fugitive/fugitive_outfits.dm:33	equipped_on,visuals_only	no	-	proc
-type	/datum/outfit/synthetic	/datum/outfit	code/modules/antagonists/fugitive/fugitive_outfits.dm:61	inert	datum_outfit_synthetic	0	0
-proc	/datum/outfit/synthetic	post_equip	code/modules/antagonists/fugitive/fugitive_outfits.dm:65	H,visuals_only	no	-	proc
-type	/datum/outfit/invisible_man	/datum/outfit	code/modules/antagonists/fugitive/fugitive_outfits.dm:72	inert	datum_outfit_invisible_man	0	0
-proc	/datum/outfit/invisible_man	post_equip	code/modules/antagonists/fugitive/fugitive_outfits.dm:84	equipee,visuals_only	no	-	proc
-type	/datum/outfit/spacepol	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:2	inert	datum_outfit_spacepol	0	0
-proc	/datum/outfit/spacepol	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:17	H,visuals_only	no	-	proc
-type	/datum/outfit/russian_hunter	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:35	inert	datum_outfit_russian_hunter	0	0
-proc	/datum/outfit/russian_hunter	pre_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:49	equip_to	no	-	proc
-proc	/datum/outfit/russian_hunter	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:75	equip_to,visuals_only	no	-	proc
-type	/datum/outfit/russian_hunter/leader	/datum/outfit/russian_hunter	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:92	inert	datum_outfit_russian_hunter_leader	0	0
-proc	/datum/outfit/russian_hunter/leader	pre_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:96	equip_to	no	-	proc
-type	/datum/outfit/bountyarmor	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:100	inert	datum_outfit_bountyarmor	0	0
-proc	/datum/outfit/bountyarmor	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:121	H,visuals_only	no	-	proc
-type	/datum/outfit/bountyarmor/ert	/datum/outfit/bountyarmor	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:296	inert	datum_outfit_bountyarmor_ert	0	0
-type	/datum/outfit/bountyhook	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:130	inert	datum_outfit_bountyhook	0	0
-proc	/datum/outfit/bountyhook	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:146	H,visuals_only	no	-	proc
-type	/datum/outfit/bountyhook/ert	/datum/outfit/bountyhook	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:299	inert	datum_outfit_bountyhook_ert	0	0
+type	/datum/outfit/waldo	/datum/outfit	code/modules/antagonists/fugitive/fugitive_outfits.dm:25	live	datum_outfit_waldo	1	0
+proc	/datum/outfit/waldo	post_equip	code/modules/antagonists/fugitive/fugitive_outfits.dm:33	equipped_on,visuals_only	yes	full	proc
+type	/datum/outfit/synthetic	/datum/outfit	code/modules/antagonists/fugitive/fugitive_outfits.dm:61	live	datum_outfit_synthetic	1	0
+proc	/datum/outfit/synthetic	post_equip	code/modules/antagonists/fugitive/fugitive_outfits.dm:65	H,visuals_only	yes	full	proc
+type	/datum/outfit/invisible_man	/datum/outfit	code/modules/antagonists/fugitive/fugitive_outfits.dm:72	live	datum_outfit_invisible_man	1	0
+proc	/datum/outfit/invisible_man	post_equip	code/modules/antagonists/fugitive/fugitive_outfits.dm:84	equipee,visuals_only	yes	full	proc
+type	/datum/outfit/spacepol	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:2	live	datum_outfit_spacepol	1	0
+proc	/datum/outfit/spacepol	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:17	H,visuals_only	yes	full	proc
+type	/datum/outfit/russian_hunter	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:35	live	datum_outfit_russian_hunter	1	0
+proc	/datum/outfit/russian_hunter	pre_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:49	equip_to	yes	full	proc
+proc	/datum/outfit/russian_hunter	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:75	equip_to,visuals_only	yes	full	proc
+type	/datum/outfit/russian_hunter/leader	/datum/outfit/russian_hunter	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:92	live	datum_outfit_russian_hunter_leader	1	0
+proc	/datum/outfit/russian_hunter/leader	pre_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:96	equip_to	yes	full	proc
+type	/datum/outfit/bountyarmor	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:100	live	datum_outfit_bountyarmor	1	0
+proc	/datum/outfit/bountyarmor	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:121	H,visuals_only	yes	full	proc
+type	/datum/outfit/bountyarmor/ert	/datum/outfit/bountyarmor	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:296	live	datum_outfit_bountyarmor_ert	0	0
+type	/datum/outfit/bountyhook	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:130	live	datum_outfit_bountyhook	1	0
+proc	/datum/outfit/bountyhook	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:146	H,visuals_only	yes	full	proc
+type	/datum/outfit/bountyhook/ert	/datum/outfit/bountyhook	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:299	live	datum_outfit_bountyhook_ert	0	0
 type	/datum/outfit/bountysynth	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:155	live	datum_outfit_bountysynth	0	0
 type	/datum/outfit/bountysynth/ert	/datum/outfit/bountysynth	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:302	live	datum_outfit_bountysynth_ert	0	0
-type	/datum/outfit/psyker	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:192	inert	datum_outfit_psyker	0	0
-proc	/datum/outfit/psyker	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:207	equipped	no	-	proc
-type	/datum/outfit/psyker/captain	/datum/outfit/psyker	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:184	inert	datum_outfit_psyker_captain	0	0
-type	/datum/outfit/psyker_seer	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:217	inert	datum_outfit_psyker_seer	0	0
-proc	/datum/outfit/psyker_seer	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:230	equipped	no	-	proc
-type	/datum/outfit/mi13_hunter	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:239	inert	datum_outfit_mi13_hunter	0	0
-proc	/datum/outfit/mi13_hunter	pre_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:253	agent,visuals_only	no	-	proc
-proc	/datum/outfit/mi13_hunter	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:275	agent,visuals_only	no	-	proc
-type	/datum/outfit/mi13_hunter/chef	/datum/outfit/mi13_hunter	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:283	inert	datum_outfit_mi13_hunter_chef	0	0
+type	/datum/outfit/psyker	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:192	live	datum_outfit_psyker	1	0
+proc	/datum/outfit/psyker	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:207	equipped	yes	full	proc
+type	/datum/outfit/psyker/captain	/datum/outfit/psyker	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:184	live	datum_outfit_psyker_captain	0	0
+type	/datum/outfit/psyker_seer	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:217	live	datum_outfit_psyker_seer	1	0
+proc	/datum/outfit/psyker_seer	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:230	equipped	yes	full	proc
+type	/datum/outfit/mi13_hunter	/datum/outfit	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:239	live	datum_outfit_mi13_hunter	1	0
+proc	/datum/outfit/mi13_hunter	pre_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:253	agent,visuals_only	yes	full	proc
+proc	/datum/outfit/mi13_hunter	post_equip	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:275	agent,visuals_only	yes	full	proc
+type	/datum/outfit/mi13_hunter/chef	/datum/outfit/mi13_hunter	code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:283	live	datum_outfit_mi13_hunter_chef	0	0
 type	/datum/outfit/heretic	/datum/outfit	code/modules/antagonists/heretic/heretic_antag.dm:1176	live	datum_outfit_heretic	0	0
 type	/datum/outfit/nightmare	/datum/outfit	code/modules/antagonists/nightmare/nightmare.dm:30	live	datum_outfit_nightmare	1	0
 proc	/datum/outfit/nightmare	post_equip	code/modules/antagonists/nightmare/nightmare.dm:32	human,visuals_only	yes	full	proc
@@ -13747,9 +13747,9 @@ proc	/datum/status_effect/crimson_cleaver_curse	update_particles	code/modules/an
 proc	/datum/status_effect/crimson_cleaver_curse	on_equipped_item	code/modules/antagonists/heretic/items/crimson_cleaver.dm:201	source,equipped	no	-	proc root
 proc	/datum/status_effect/crimson_cleaver_curse	on_unequipped_item	code/modules/antagonists/heretic/items/crimson_cleaver.dm:224	source,unequipped	no	-	proc root
 proc	/datum/status_effect/crimson_cleaver_curse	tick	code/modules/antagonists/heretic/items/crimson_cleaver.dm:247	seconds_between_ticks	no	-	proc
-type	/datum/status_effect/eldritch_sleep	/datum/status_effect	code/modules/antagonists/heretic/items/eldritch_flask.dm:85	inert	datum_status_effect_eldritch_sleep	0	0
-proc	/datum/status_effect/eldritch_sleep	on_apply	code/modules/antagonists/heretic/items/eldritch_flask.dm:94		no	-	proc
-proc	/datum/status_effect/eldritch_sleep	on_remove	code/modules/antagonists/heretic/items/eldritch_flask.dm:99		no	-	proc
+type	/datum/status_effect/eldritch_sleep	/datum/status_effect	code/modules/antagonists/heretic/items/eldritch_flask.dm:85	live	datum_status_effect_eldritch_sleep	1	0
+proc	/datum/status_effect/eldritch_sleep	on_apply	code/modules/antagonists/heretic/items/eldritch_flask.dm:94		yes	full	proc
+proc	/datum/status_effect/eldritch_sleep	on_remove	code/modules/antagonists/heretic/items/eldritch_flask.dm:99		yes	full	proc
 type	/datum/status_effect/void_prison	/datum/status_effect	code/modules/antagonists/heretic/items/voidballd.dm:58	inert	datum_status_effect_void_prison	0	0
 proc	/datum/status_effect/void_prison	on_creation	code/modules/antagonists/heretic/items/voidballd.dm:64	new_owner	no	-	proc
 proc	/datum/status_effect/void_prison	on_remove	code/modules/antagonists/heretic/items/voidballd.dm:72		no	-	proc
@@ -13784,14 +13784,14 @@ proc	/datum/status_effect/realignment	get_examine_text	code/modules/antagonists/
 proc	/datum/status_effect/realignment	on_apply	code/modules/antagonists/heretic/magic/realignment.dm:63		no	-	proc
 proc	/datum/status_effect/realignment	on_remove	code/modules/antagonists/heretic/magic/realignment.dm:71		no	-	proc
 proc	/datum/status_effect/realignment	tick	code/modules/antagonists/heretic/magic/realignment.dm:75	seconds_between_ticks	no	-	proc
-type	/datum/status_effect/shadow_cloak	/datum/status_effect	code/modules/antagonists/heretic/magic/shadow_cloak.dm:117	inert	datum_status_effect_shadow_cloak	0	0
-proc	/datum/status_effect/shadow_cloak	on_apply	code/modules/antagonists/heretic/magic/shadow_cloak.dm:127		no	-	proc
-proc	/datum/status_effect/shadow_cloak	on_remove	code/modules/antagonists/heretic/magic/shadow_cloak.dm:145		no	-	proc
-proc	/datum/status_effect/shadow_cloak	on_dir_change	code/modules/antagonists/heretic/magic/shadow_cloak.dm:163	source,old_dir,new_dir	no	-	proc root
-proc	/datum/status_effect/shadow_cloak	on_body_position_change	code/modules/antagonists/heretic/magic/shadow_cloak.dm:169	source,new_value,old_value	no	-	proc root
-proc	/datum/status_effect/shadow_cloak	on_stat_change	code/modules/antagonists/heretic/magic/shadow_cloak.dm:178	source,new_stat,old_stat	no	-	proc root
-proc	/datum/status_effect/shadow_cloak	on_damaged	code/modules/antagonists/heretic/magic/shadow_cloak.dm:185	source,damage,damagetype	no	-	proc root
-proc	/datum/status_effect/shadow_cloak	on_move	code/modules/antagonists/heretic/magic/shadow_cloak.dm:203	source,old_loc,movement_dir	no	-	proc root
+type	/datum/status_effect/shadow_cloak	/datum/status_effect	code/modules/antagonists/heretic/magic/shadow_cloak.dm:117	live	datum_status_effect_shadow_cloak	1	0
+proc	/datum/status_effect/shadow_cloak	on_apply	code/modules/antagonists/heretic/magic/shadow_cloak.dm:127		yes	full	proc
+proc	/datum/status_effect/shadow_cloak	on_remove	code/modules/antagonists/heretic/magic/shadow_cloak.dm:145		yes	full	proc
+proc	/datum/status_effect/shadow_cloak	on_dir_change	code/modules/antagonists/heretic/magic/shadow_cloak.dm:163	source,old_dir,new_dir	yes	full	proc root
+proc	/datum/status_effect/shadow_cloak	on_body_position_change	code/modules/antagonists/heretic/magic/shadow_cloak.dm:169	source,new_value,old_value	yes	full	proc root
+proc	/datum/status_effect/shadow_cloak	on_stat_change	code/modules/antagonists/heretic/magic/shadow_cloak.dm:178	source,new_stat,old_stat	yes	full	proc root
+proc	/datum/status_effect/shadow_cloak	on_damaged	code/modules/antagonists/heretic/magic/shadow_cloak.dm:185	source,damage,damagetype	yes	full	proc root
+proc	/datum/status_effect/shadow_cloak	on_move	code/modules/antagonists/heretic/magic/shadow_cloak.dm:203	source,old_loc,movement_dir	yes	full	proc root
 type	/datum/status_effect/cosmic_beam	/datum/status_effect	code/modules/antagonists/heretic/magic/star_touch.dm:137	inert	datum_status_effect_cosmic_beam	0	0
 proc	/datum/status_effect/cosmic_beam	on_creation	code/modules/antagonists/heretic/magic/star_touch.dm:161	new_owner,current_target	no	-	proc
 proc	/datum/status_effect/cosmic_beam	on_remove	code/modules/antagonists/heretic/magic/star_touch.dm:166		no	-	proc
@@ -13802,18 +13802,18 @@ proc	/datum/status_effect/cosmic_beam	beam_died	code/modules/antagonists/heretic
 proc	/datum/status_effect/cosmic_beam	start_beam	code/modules/antagonists/heretic/magic/star_touch.dm:213	target,user	no	-	proc root
 proc	/datum/status_effect/cosmic_beam	on_beam_hit	code/modules/antagonists/heretic/magic/star_touch.dm:231	target,user	no	-	proc root
 proc	/datum/status_effect/cosmic_beam	on_beam_release	code/modules/antagonists/heretic/magic/star_touch.dm:238	target	no	-	proc root
-type	/datum/status_effect/crucible_soul	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:5	inert	datum_status_effect_crucible_soul	0	0
-proc	/datum/status_effect/crucible_soul	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:13		no	-	proc
-proc	/datum/status_effect/crucible_soul	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:22		no	-	proc
-proc	/datum/status_effect/crucible_soul	get_examine_text	code/modules/antagonists/heretic/status_effects/buffs.dm:30	examiner	no	-	proc
+type	/datum/status_effect/crucible_soul	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:5	live	datum_status_effect_crucible_soul	1	0
+proc	/datum/status_effect/crucible_soul	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:13		yes	full	proc
+proc	/datum/status_effect/crucible_soul	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:22		yes	full	proc
+proc	/datum/status_effect/crucible_soul	get_examine_text	code/modules/antagonists/heretic/status_effects/buffs.dm:30	examiner	yes	full	proc
 type	/datum/status_effect/crucible_soul_cooldown	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:48	live	datum_status_effect_crucible_soul_cooldown	0	0
-type	/datum/status_effect/duskndawn	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:57	inert	datum_status_effect_duskndawn	0	0
-proc	/datum/status_effect/duskndawn	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:63		no	-	proc
-proc	/datum/status_effect/duskndawn	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:67		no	-	proc
-type	/datum/status_effect/marshal	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:72	inert	datum_status_effect_marshal	0	0
-proc	/datum/status_effect/marshal	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:79		no	-	proc
-proc	/datum/status_effect/marshal	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:83		no	-	proc
-proc	/datum/status_effect/marshal	tick	code/modules/antagonists/heretic/status_effects/buffs.dm:96	seconds_between_ticks	no	-	proc
+type	/datum/status_effect/duskndawn	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:57	live	datum_status_effect_duskndawn	1	0
+proc	/datum/status_effect/duskndawn	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:63		yes	full	proc
+proc	/datum/status_effect/duskndawn	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:67		yes	full	proc
+type	/datum/status_effect/marshal	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:72	live	datum_status_effect_marshal	1	0
+proc	/datum/status_effect/marshal	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:79		yes	full	proc
+proc	/datum/status_effect/marshal	on_remove	code/modules/antagonists/heretic/status_effects/buffs.dm:83		yes	full	proc
+proc	/datum/status_effect/marshal	tick	code/modules/antagonists/heretic/status_effects/buffs.dm:96	seconds_between_ticks	yes	full	proc
 type	/datum/status_effect/protective_blades	/datum/status_effect	code/modules/antagonists/heretic/status_effects/buffs.dm:149	inert	datum_status_effect_protective_blades	0	0
 proc	/datum/status_effect/protective_blades	on_creation	code/modules/antagonists/heretic/status_effects/buffs.dm:166	new_owner,new_duration,max_num_blades,blade_orbit_radius,time_between_initial_blades,blade_type	no	-	proc
 proc	/datum/status_effect/protective_blades	on_apply	code/modules/antagonists/heretic/status_effects/buffs.dm:182		no	-	proc
@@ -28867,24 +28867,24 @@ type	/datum/antagonist/evil_clone	/datum/antagonist	code/modules/antagonists/evi
 proc	/datum/antagonist/evil_clone	on_gain	code/modules/antagonists/evil_clone/evil_clone.dm:12		yes	full	proc
 proc	/datum/antagonist/evil_clone	greet	code/modules/antagonists/evil_clone/evil_clone.dm:18		yes	full	proc
 proc	/datum/antagonist/evil_clone	forge_objectives	code/modules/antagonists/evil_clone/evil_clone.dm:29		yes	full	proc
-type	/datum/antagonist/fugitive	/datum/antagonist	code/modules/antagonists/fugitive/fugitive.dm:3	inert	datum_antagonist_fugitive	0	0
-proc	/datum/antagonist/fugitive	get_preview_icon	code/modules/antagonists/fugitive/fugitive.dm:17		no	-	proc
-proc	/datum/antagonist/fugitive	make_background_fugitive_icon	code/modules/antagonists/fugitive/fugitive.dm:30	fugitive_fit	no	-	proc root
-proc	/datum/antagonist/fugitive	on_gain	code/modules/antagonists/fugitive/fugitive.dm:39		no	-	proc
-proc	/datum/antagonist/fugitive	on_removal	code/modules/antagonists/fugitive/fugitive.dm:44		no	-	proc
-proc	/datum/antagonist/fugitive	forge_objectives	code/modules/antagonists/fugitive/fugitive.dm:48		no	-	proc
-proc	/datum/antagonist/fugitive	greet	code/modules/antagonists/fugitive/fugitive.dm:54		no	-	proc
-proc	/datum/antagonist/fugitive	create_team	code/modules/antagonists/fugitive/fugitive.dm:86	new_team	no	-	proc
-proc	/datum/antagonist/fugitive	get_team	code/modules/antagonists/fugitive/fugitive.dm:100		no	-	proc
-proc	/datum/antagonist/fugitive	apply_innate_effects	code/modules/antagonists/fugitive/fugitive.dm:103	mob_override	no	-	proc
-type	/datum/antagonist/fugitive_hunter	/datum/antagonist	code/modules/antagonists/fugitive/hunters/hunter.dm:3	inert	datum_antagonist_fugitive_hunter	0	0
-proc	/datum/antagonist/fugitive_hunter	on_gain	code/modules/antagonists/fugitive/hunters/hunter.dm:15		no	-	proc
-proc	/datum/antagonist/fugitive_hunter	forge_objectives	code/modules/antagonists/fugitive/hunters/hunter.dm:19		no	-	proc
-proc	/datum/antagonist/fugitive_hunter	greet	code/modules/antagonists/fugitive/hunters/hunter.dm:25		no	-	proc
-proc	/datum/antagonist/fugitive_hunter	create_team	code/modules/antagonists/fugitive/hunters/hunter.dm:52	new_team	no	-	proc
-proc	/datum/antagonist/fugitive_hunter	get_team	code/modules/antagonists/fugitive/hunters/hunter.dm:68		no	-	proc
-proc	/datum/antagonist/fugitive_hunter	apply_innate_effects	code/modules/antagonists/fugitive/hunters/hunter.dm:71	mob_override	no	-	proc
-proc	/datum/antagonist/fugitive_hunter	remove_innate_effects	code/modules/antagonists/fugitive/hunters/hunter.dm:78	mob_override	no	-	proc
+type	/datum/antagonist/fugitive	/datum/antagonist	code/modules/antagonists/fugitive/fugitive.dm:3	live	datum_antagonist_fugitive	1	0
+proc	/datum/antagonist/fugitive	get_preview_icon	code/modules/antagonists/fugitive/fugitive.dm:17		yes	full	proc
+proc	/datum/antagonist/fugitive	make_background_fugitive_icon	code/modules/antagonists/fugitive/fugitive.dm:30	fugitive_fit	yes	full	proc root
+proc	/datum/antagonist/fugitive	on_gain	code/modules/antagonists/fugitive/fugitive.dm:39		yes	full	proc
+proc	/datum/antagonist/fugitive	on_removal	code/modules/antagonists/fugitive/fugitive.dm:44		yes	full	proc
+proc	/datum/antagonist/fugitive	forge_objectives	code/modules/antagonists/fugitive/fugitive.dm:48		yes	full	proc
+proc	/datum/antagonist/fugitive	greet	code/modules/antagonists/fugitive/fugitive.dm:54		yes	full	proc
+proc	/datum/antagonist/fugitive	create_team	code/modules/antagonists/fugitive/fugitive.dm:86	new_team	yes	full	proc
+proc	/datum/antagonist/fugitive	get_team	code/modules/antagonists/fugitive/fugitive.dm:100		yes	full	proc
+proc	/datum/antagonist/fugitive	apply_innate_effects	code/modules/antagonists/fugitive/fugitive.dm:103	mob_override	yes	full	proc
+type	/datum/antagonist/fugitive_hunter	/datum/antagonist	code/modules/antagonists/fugitive/hunters/hunter.dm:3	live	datum_antagonist_fugitive_hunter	1	0
+proc	/datum/antagonist/fugitive_hunter	on_gain	code/modules/antagonists/fugitive/hunters/hunter.dm:15		yes	full	proc
+proc	/datum/antagonist/fugitive_hunter	forge_objectives	code/modules/antagonists/fugitive/hunters/hunter.dm:19		yes	full	proc
+proc	/datum/antagonist/fugitive_hunter	greet	code/modules/antagonists/fugitive/hunters/hunter.dm:25		yes	full	proc
+proc	/datum/antagonist/fugitive_hunter	create_team	code/modules/antagonists/fugitive/hunters/hunter.dm:52	new_team	yes	full	proc
+proc	/datum/antagonist/fugitive_hunter	get_team	code/modules/antagonists/fugitive/hunters/hunter.dm:68		yes	full	proc
+proc	/datum/antagonist/fugitive_hunter	apply_innate_effects	code/modules/antagonists/fugitive/hunters/hunter.dm:71	mob_override	yes	full	proc
+proc	/datum/antagonist/fugitive_hunter	remove_innate_effects	code/modules/antagonists/fugitive/hunters/hunter.dm:78	mob_override	yes	full	proc
 type	/datum/antagonist/greentext	/datum/antagonist	code/modules/antagonists/greentext/greentext.dm:2	live	datum_antagonist_greentext	1	0
 proc	/datum/antagonist/greentext	forge_objectives	code/modules/antagonists/greentext/greentext.dm:9		yes	full	proc
 proc	/datum/antagonist/greentext	on_gain	code/modules/antagonists/greentext/greentext.dm:15		yes	full	proc
@@ -33512,14 +33512,14 @@ proc	/datum/team/cult	set_blood_target	code/modules/antagonists/cult/datums/cult
 proc	/datum/team/cult	unset_blood_target	code/modules/antagonists/cult/datums/cult_team.dm:180		no	-	proc root
 proc	/datum/team/cult	unset_blood_target_and_timer	code/modules/antagonists/cult/datums/cult_team.dm:201	source	no	-	proc root
 type	/datum/team/ert	/datum/team	code/modules/antagonists/ert/ert.dm:3	live	datum_team_ert	1	0
-type	/datum/team/fugitive	/datum/team	code/modules/antagonists/fugitive/fugitive.dm:106	inert	datum_team_fugitive	0	0
-proc	/datum/team/fugitive	roundend_report	code/modules/antagonists/fugitive/fugitive.dm:106		no	-	proc
-type	/datum/team/fugitive_hunters	/datum/team	code/modules/antagonists/fugitive/hunters/hunter.dm:83	inert	datum_team_fugitive_hunters	0	0
-proc	/datum/team/fugitive_hunters	update_objectives	code/modules/antagonists/fugitive/hunters/hunter.dm:85	initial	no	-	proc root
-proc	/datum/team/fugitive_hunters	assemble_fugitive_results	code/modules/antagonists/fugitive/hunters/hunter.dm:91		no	-	proc root
-proc	/datum/team/fugitive_hunters	all_hunters_dead	code/modules/antagonists/fugitive/hunters/hunter.dm:106		no	-	proc root
-proc	/datum/team/fugitive_hunters	get_result	code/modules/antagonists/fugitive/hunters/hunter.dm:114		no	-	proc root
-proc	/datum/team/fugitive_hunters	roundend_report	code/modules/antagonists/fugitive/hunters/hunter.dm:145		no	-	proc
+type	/datum/team/fugitive	/datum/team	code/modules/antagonists/fugitive/fugitive.dm:106	live	datum_team_fugitive	1	0
+proc	/datum/team/fugitive	roundend_report	code/modules/antagonists/fugitive/fugitive.dm:106		yes	full	proc
+type	/datum/team/fugitive_hunters	/datum/team	code/modules/antagonists/fugitive/hunters/hunter.dm:83	live	datum_team_fugitive_hunters	1	0
+proc	/datum/team/fugitive_hunters	update_objectives	code/modules/antagonists/fugitive/hunters/hunter.dm:85	initial	yes	full	proc root
+proc	/datum/team/fugitive_hunters	assemble_fugitive_results	code/modules/antagonists/fugitive/hunters/hunter.dm:91		yes	full	proc root
+proc	/datum/team/fugitive_hunters	all_hunters_dead	code/modules/antagonists/fugitive/hunters/hunter.dm:106		yes	full	proc root
+proc	/datum/team/fugitive_hunters	get_result	code/modules/antagonists/fugitive/hunters/hunter.dm:114		yes	full	proc root
+proc	/datum/team/fugitive_hunters	roundend_report	code/modules/antagonists/fugitive/hunters/hunter.dm:145		yes	full	proc
 type	/datum/team/nuclear	/datum/team	code/modules/antagonists/nukeop/datums/operative_team.dm:5	live	datum_team_nuclear	1	0
 proc	/datum/team/nuclear	New	code/modules/antagonists/nukeop/datums/operative_team.dm:12		yes	full	proc
 proc	/datum/team/nuclear	roundend_report	code/modules/antagonists/nukeop/datums/operative_team.dm:23		yes	full	proc
@@ -36185,8 +36185,8 @@ proc	/datum/heretic_knowledge/spell/space_phase	should_deduct_charge	code/module
 proc	/datum/heretic_knowledge/spell/space_phase	on_gain	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:28	user,our_heretic	no	-	proc
 proc	/datum/heretic_knowledge/spell/space_phase	on_lose	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:32	user,our_heretic	no	-	proc
 proc	/datum/heretic_knowledge/spell/space_phase	on_crystal_crushed	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:36	source,crystal	no	-	proc root
-type	/datum/heretic_knowledge/spell/cloak_of_shadows	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:291	inert	datum_heretic_knowledge_spell_cloak_of_shadows	0	0
-proc	/datum/heretic_knowledge/spell/cloak_of_shadows	spell_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:301	the_spell,feedback	no	-	proc
+type	/datum/heretic_knowledge/spell/cloak_of_shadows	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:291	live	datum_heretic_knowledge_spell_cloak_of_shadows	1	0
+proc	/datum/heretic_knowledge/spell/cloak_of_shadows	spell_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:301	the_spell,feedback	yes	full	proc
 type	/datum/heretic_knowledge/spell/opening_blast	/datum/heretic_knowledge/spell	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:63	live	datum_heretic_knowledge_spell_opening_blast	0	0
 type	/datum/heretic_knowledge/limited_amount	/datum/heretic_knowledge	code/modules/antagonists/heretic/heretic_knowledge.dm:403	live	datum_heretic_knowledge_limited_amount	1	0
 proc	/datum/heretic_knowledge/limited_amount	Destroy	code/modules/antagonists/heretic/heretic_knowledge.dm:411	force	yes	full	proc
@@ -36421,19 +36421,19 @@ type	/datum/heretic_knowledge/essence	/datum/heretic_knowledge	code/modules/anta
 type	/datum/heretic_knowledge/phylactery	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:58	live	datum_heretic_knowledge_phylactery	0	0
 type	/datum/heretic_knowledge/crucible	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:75	live	datum_heretic_knowledge_crucible	0	0
 type	/datum/heretic_knowledge/eldritch_coin	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:95	live	datum_heretic_knowledge_eldritch_coin	0	0
-type	/datum/heretic_knowledge/codex_cicatrix	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:118	inert	datum_heretic_knowledge_codex_cicatrix	0	0
-proc	/datum/heretic_knowledge/codex_cicatrix	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:143	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/codex_cicatrix	cleanup_atoms	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:160	selected_atoms	no	-	proc
-type	/datum/heretic_knowledge/bookworm	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:200	inert	datum_heretic_knowledge_bookworm	0	0
-proc	/datum/heretic_knowledge/bookworm	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:218	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/bookworm	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:226	user,selected_atoms,loc	no	-	proc
+type	/datum/heretic_knowledge/codex_cicatrix	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:118	live	datum_heretic_knowledge_codex_cicatrix	1	0
+proc	/datum/heretic_knowledge/codex_cicatrix	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:143	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/codex_cicatrix	cleanup_atoms	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:160	selected_atoms	yes	full	proc
+type	/datum/heretic_knowledge/bookworm	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:200	live	datum_heretic_knowledge_bookworm	1	0
+proc	/datum/heretic_knowledge/bookworm	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:218	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/bookworm	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:226	user,selected_atoms,loc	yes	full	proc
 type	/datum/heretic_knowledge/amber_focus	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:248	live	datum_heretic_knowledge_amber_focus	0	0
-type	/datum/heretic_knowledge/miraculous_mirror	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:265	inert	datum_heretic_knowledge_miraculous_mirror	0	0
-proc	/datum/heretic_knowledge/miraculous_mirror	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:284	user,atoms,selected_atoms,loc	no	-	proc
-type	/datum/heretic_knowledge/lodestone	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:311	inert	datum_heretic_knowledge_lodestone	0	0
-proc	/datum/heretic_knowledge/lodestone	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:327	user,atoms,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/lodestone	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:338	user,selected_atoms,loc	no	-	proc
-proc	/datum/heretic_knowledge/lodestone	cleanup_atoms	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:371	selected_atoms	no	-	proc
+type	/datum/heretic_knowledge/miraculous_mirror	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:265	live	datum_heretic_knowledge_miraculous_mirror	1	0
+proc	/datum/heretic_knowledge/miraculous_mirror	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:284	user,atoms,selected_atoms,loc	yes	full	proc
+type	/datum/heretic_knowledge/lodestone	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:311	live	datum_heretic_knowledge_lodestone	1	0
+proc	/datum/heretic_knowledge/lodestone	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:327	user,atoms,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/lodestone	on_finished_recipe	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:338	user,selected_atoms,loc	yes	full	proc
+proc	/datum/heretic_knowledge/lodestone	cleanup_atoms	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:371	selected_atoms	yes	full	proc
 type	/datum/heretic_knowledge/blessed_poppy	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:377	live	datum_heretic_knowledge_blessed_poppy	0	0
 type	/datum/heretic_knowledge/mad_mask	/datum/heretic_knowledge	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:185	inert	datum_heretic_knowledge_mad_mask	0	0
 proc	/datum/heretic_knowledge/mad_mask	recipe_snowflake_check	code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:203	user,atoms,selected_atoms,loc	no	-	proc
@@ -58660,10 +58660,10 @@ type	/obj/item/clothing/suit/armor/reactive/teleport	/obj/item/clothing/suit/arm
 proc	/obj/item/clothing/suit/armor/reactive/teleport	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:489		yes	full	proc
 proc	/obj/item/clothing/suit/armor/reactive/teleport	reactive_activation	code/modules/clothing/suits/reactive_armour.dm:129	owner,hitby,attack_text,final_block_chance,damage,attack_type	yes	full	proc
 proc	/obj/item/clothing/suit/armor/reactive/teleport	emp_activation	code/modules/clothing/suits/reactive_armour.dm:136	owner,hitby,attack_text,final_block_chance,damage,attack_type	yes	full	proc
-type	/obj/item/clothing/suit/armor/reactive/psykerboost	/obj/item/clothing/suit/armor/reactive	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:103	inert	obj_item_clothing_suit_armor_reactive_psykerboost	0	0
-proc	/obj/item/clothing/suit/armor/reactive/psykerboost	cooldown_activation	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:109	owner	no	-	proc
-proc	/obj/item/clothing/suit/armor/reactive/psykerboost	reactive_activation	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:113	owner,hitby,attack_text,final_block_chance,damage,attack_type	no	-	proc
-proc	/obj/item/clothing/suit/armor/reactive/psykerboost	emp_activation	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:121	owner,hitby,attack_text,final_block_chance,damage,attack_type	no	-	proc
+type	/obj/item/clothing/suit/armor/reactive/psykerboost	/obj/item/clothing/suit/armor/reactive	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:103	live	obj_item_clothing_suit_armor_reactive_psykerboost	1	0
+proc	/obj/item/clothing/suit/armor/reactive/psykerboost	cooldown_activation	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:109	owner	yes	full	proc
+proc	/obj/item/clothing/suit/armor/reactive/psykerboost	reactive_activation	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:113	owner,hitby,attack_text,final_block_chance,damage,attack_type	yes	full	proc
+proc	/obj/item/clothing/suit/armor/reactive/psykerboost	emp_activation	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:121	owner,hitby,attack_text,final_block_chance,damage,attack_type	yes	full	proc
 type	/obj/item/clothing/suit/armor/reactive/fire	/obj/item/clothing/suit/armor/reactive	code/modules/clothing/suits/reactive_armour.dm:148	live	obj_item_clothing_suit_armor_reactive_fire	1	0
 proc	/obj/item/clothing/suit/armor/reactive/fire	reactive_activation	code/modules/clothing/suits/reactive_armour.dm:153	owner,hitby,attack_text,final_block_chance,damage,attack_type	yes	full	proc
 proc	/obj/item/clothing/suit/armor/reactive/fire	emp_activation	code/modules/clothing/suits/reactive_armour.dm:164	owner,hitby,attack_text,final_block_chance,damage,attack_type	yes	full	proc
@@ -59641,19 +59641,19 @@ type	/obj/item/clothing/neck	/obj/item/clothing	code/modules/clothing/neck/_neck
 proc	/obj/item/clothing/neck	worn_overlays	code/modules/clothing/neck/_neck.dm:11	standing,isinhands	yes	full	proc
 proc	/obj/item/clothing/neck	separate_worn_overlays	code/modules/clothing/neck/_neck.dm:18	standing,draw_target,isinhands,icon_file,bodyshape	yes	full	proc
 type	/obj/item/clothing/neck/pillow_tag	/obj/item/clothing/neck	code/game/objects/items/pillow.dm:230	live	obj_item_clothing_neck_pillow_tag	0	0
-type	/obj/item/clothing/neck/heretic_focus	/obj/item/clothing/neck	code/modules/antagonists/heretic/items/heretic_necks.dm:2	inert	obj_item_clothing_neck_heretic_focus	0	0
-proc	/obj/item/clothing/neck/heretic_focus	equipped	code/modules/antagonists/heretic/items/heretic_necks.dm:12	user,slot	no	-	proc
-proc	/obj/item/clothing/neck/heretic_focus	dropped	code/modules/antagonists/heretic/items/heretic_necks.dm:19	user	no	-	proc
-proc	/obj/item/clothing/neck/heretic_focus	process	code/modules/antagonists/heretic/items/heretic_necks.dm:23	seconds_per_tick	no	-	proc
+type	/obj/item/clothing/neck/heretic_focus	/obj/item/clothing/neck	code/modules/antagonists/heretic/items/heretic_necks.dm:2	live	obj_item_clothing_neck_heretic_focus	1	0
+proc	/obj/item/clothing/neck/heretic_focus	equipped	code/modules/antagonists/heretic/items/heretic_necks.dm:12	user,slot	yes	full	proc
+proc	/obj/item/clothing/neck/heretic_focus	dropped	code/modules/antagonists/heretic/items/heretic_necks.dm:19	user	yes	full	proc
+proc	/obj/item/clothing/neck/heretic_focus	process	code/modules/antagonists/heretic/items/heretic_necks.dm:23	seconds_per_tick	yes	full	proc
 type	/obj/item/clothing/neck/heretic_focus/crimson_medallion	/obj/item/clothing/neck/heretic_focus	code/modules/antagonists/heretic/items/heretic_necks.dm:38	inert	obj_item_clothing_neck_heretic_focus_crimson_medallion	0	0
 proc	/obj/item/clothing/neck/heretic_focus/crimson_medallion	equipped	code/modules/antagonists/heretic/items/heretic_necks.dm:48	user,slot	no	-	proc
 proc	/obj/item/clothing/neck/heretic_focus/crimson_medallion	dropped	code/modules/antagonists/heretic/items/heretic_necks.dm:81	user	no	-	proc
 proc	/obj/item/clothing/neck/heretic_focus/crimson_medallion	attack_self	code/modules/antagonists/heretic/items/heretic_necks.dm:105	user,modifiers	no	-	proc
 proc	/obj/item/clothing/neck/heretic_focus/crimson_medallion	examine	code/modules/antagonists/heretic/items/heretic_necks.dm:120	user	no	-	proc
-type	/obj/item/clothing/neck/eldritch_amulet	/obj/item/clothing/neck	code/modules/antagonists/heretic/items/heretic_necks.dm:134	inert	obj_item_clothing_neck_eldritch_amulet	0	0
-proc	/obj/item/clothing/neck/eldritch_amulet	equipped	code/modules/antagonists/heretic/items/heretic_necks.dm:144	user,slot	no	-	proc
-proc	/obj/item/clothing/neck/eldritch_amulet	dropped	code/modules/antagonists/heretic/items/heretic_necks.dm:153	user	no	-	proc
-type	/obj/item/clothing/neck/eldritch_amulet/piercing	/obj/item/clothing/neck/eldritch_amulet	code/modules/antagonists/heretic/items/heretic_necks.dm:158	inert	obj_item_clothing_neck_eldritch_amulet_piercing	0	0
+type	/obj/item/clothing/neck/eldritch_amulet	/obj/item/clothing/neck	code/modules/antagonists/heretic/items/heretic_necks.dm:134	live	obj_item_clothing_neck_eldritch_amulet	1	0
+proc	/obj/item/clothing/neck/eldritch_amulet	equipped	code/modules/antagonists/heretic/items/heretic_necks.dm:144	user,slot	yes	full	proc
+proc	/obj/item/clothing/neck/eldritch_amulet	dropped	code/modules/antagonists/heretic/items/heretic_necks.dm:153	user	yes	full	proc
+type	/obj/item/clothing/neck/eldritch_amulet/piercing	/obj/item/clothing/neck/eldritch_amulet	code/modules/antagonists/heretic/items/heretic_necks.dm:158	live	obj_item_clothing_neck_eldritch_amulet_piercing	0	0
 type	/obj/item/clothing/neck/fake_heretic_amulet	/obj/item/clothing/neck	code/modules/antagonists/heretic/items/heretic_necks.dm:164	live	obj_item_clothing_neck_fake_heretic_amulet	0	0
 type	/obj/item/clothing/neck/moon_amulet	/obj/item/clothing/neck	code/modules/antagonists/heretic/items/heretic_necks.dm:172	inert	obj_item_clothing_neck_moon_amulet	0	0
 proc	/obj/item/clothing/neck/moon_amulet	examine	code/modules/antagonists/heretic/items/heretic_necks.dm:187	user	no	-	proc
@@ -62569,16 +62569,16 @@ proc	/obj/item/food/grown/banana/bunch/monkeybomb	examine	code/modules/hydroponi
 proc	/obj/item/food/grown/banana/bunch/monkeybomb	attack_self	code/modules/hydroponics/grown/banana.dm:204	user,modifiers	yes	full	proc
 type	/obj/item/food/grown/flower	/obj/item/food/grown	code/modules/hydroponics/grown/flowers.dm:3	live	obj_item_food_grown_flower	0	1
 type	/obj/item/food/grown/flower/poppy	/obj/item/food/grown/flower	code/modules/hydroponics/grown/flowers.dm:32	live	obj_item_food_grown_flower_poppy	0	1
-type	/obj/item/food/grown/flower/poppy/blessed	/obj/item/food/grown/flower/poppy	code/modules/antagonists/heretic/items/blessed_poppy.dm:2	inert	obj_item_food_grown_flower_poppy_blessed	0	0
-proc	/obj/item/food/grown/flower/poppy/blessed	Initialize	code/modules/antagonists/heretic/items/blessed_poppy.dm:13	mapload,new_seed	no	-	proc
-proc	/obj/item/food/grown/flower/poppy/blessed	Destroy	code/modules/antagonists/heretic/items/blessed_poppy.dm:20		no	-	proc
-proc	/obj/item/food/grown/flower/poppy/blessed	equipped	code/modules/antagonists/heretic/items/blessed_poppy.dm:24	user,slot,initial	no	-	proc
-proc	/obj/item/food/grown/flower/poppy/blessed	dropped	code/modules/antagonists/heretic/items/blessed_poppy.dm:30	user,silent	no	-	proc
-proc	/obj/item/food/grown/flower/poppy/blessed	process	code/modules/antagonists/heretic/items/blessed_poppy.dm:35	seconds_per_tick	no	-	proc
-proc	/obj/item/food/grown/flower/poppy/blessed	heal_crit	code/modules/antagonists/heretic/items/blessed_poppy.dm:47	seconds_per_tick	no	-	proc root
-proc	/obj/item/food/grown/flower/poppy/blessed	heal_limb	code/modules/antagonists/heretic/items/blessed_poppy.dm:68	seconds_per_tick	no	-	proc root
-proc	/obj/item/food/grown/flower/poppy/blessed	interact_with_atom	code/modules/antagonists/heretic/items/blessed_poppy.dm:101	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/food/grown/flower/poppy/blessed	applied_to_limb	code/modules/antagonists/heretic/items/blessed_poppy.dm:137	user,limb	no	-	proc root
+type	/obj/item/food/grown/flower/poppy/blessed	/obj/item/food/grown/flower/poppy	code/modules/antagonists/heretic/items/blessed_poppy.dm:2	live	obj_item_food_grown_flower_poppy_blessed	1	0
+proc	/obj/item/food/grown/flower/poppy/blessed	Initialize	code/modules/antagonists/heretic/items/blessed_poppy.dm:13	mapload,new_seed	yes	full	proc
+proc	/obj/item/food/grown/flower/poppy/blessed	Destroy	code/modules/antagonists/heretic/items/blessed_poppy.dm:20		yes	full	proc
+proc	/obj/item/food/grown/flower/poppy/blessed	equipped	code/modules/antagonists/heretic/items/blessed_poppy.dm:24	user,slot,initial	yes	full	proc
+proc	/obj/item/food/grown/flower/poppy/blessed	dropped	code/modules/antagonists/heretic/items/blessed_poppy.dm:30	user,silent	yes	full	proc
+proc	/obj/item/food/grown/flower/poppy/blessed	process	code/modules/antagonists/heretic/items/blessed_poppy.dm:35	seconds_per_tick	yes	full	proc
+proc	/obj/item/food/grown/flower/poppy/blessed	heal_crit	code/modules/antagonists/heretic/items/blessed_poppy.dm:47	seconds_per_tick	yes	full	proc root
+proc	/obj/item/food/grown/flower/poppy/blessed	heal_limb	code/modules/antagonists/heretic/items/blessed_poppy.dm:68	seconds_per_tick	yes	full	proc root
+proc	/obj/item/food/grown/flower/poppy/blessed	interact_with_atom	code/modules/antagonists/heretic/items/blessed_poppy.dm:101	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/food/grown/flower/poppy/blessed	applied_to_limb	code/modules/antagonists/heretic/items/blessed_poppy.dm:137	user,limb	yes	full	proc root
 type	/obj/item/food/grown/flower/poppy/lily	/obj/item/food/grown/flower/poppy	code/modules/hydroponics/grown/flowers.dm:58	live	obj_item_food_grown_flower_poppy_lily	0	1
 type	/obj/item/food/grown/flower/poppy/geranium	/obj/item/food/grown/flower/poppy	code/modules/hydroponics/grown/flowers.dm:112	live	obj_item_food_grown_flower_poppy_geranium	0	0
 type	/obj/item/food/grown/flower/poppy/geranium/fraxinella	/obj/item/food/grown/flower/poppy/geranium	code/modules/hydroponics/grown/flowers.dm:132	live	obj_item_food_grown_flower_poppy_geranium_fraxinella	0	0
@@ -64602,8 +64602,8 @@ type	/obj/item/storage/belt/holster/nukie	/obj/item/storage/belt/holster	code/ga
 type	/obj/item/storage/belt/holster/nukie/cowboy	/obj/item/storage/belt/holster/nukie	code/game/objects/items/storage/holsters.dm:101	live	obj_item_storage_belt_holster_nukie_cowboy	0	0
 type	/obj/item/storage/belt/holster/nukie/cowboy/full	/obj/item/storage/belt/holster/nukie/cowboy	code/game/objects/items/storage/holsters.dm:104	live	obj_item_storage_belt_holster_nukie_cowboy_full	1	0
 proc	/obj/item/storage/belt/holster/nukie/cowboy/full	PopulateContents	code/game/objects/items/storage/holsters.dm:104		yes	full	proc
-type	/obj/item/storage/belt/holster/psyker	/obj/item/storage/belt/holster	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:249	inert	obj_item_storage_belt_holster_psyker	0	0
-proc	/obj/item/storage/belt/holster/psyker	Initialize	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:249	mapload	no	-	proc
+type	/obj/item/storage/belt/holster/psyker	/obj/item/storage/belt/holster	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:249	live	obj_item_storage_belt_holster_psyker	1	0
+proc	/obj/item/storage/belt/holster/psyker	Initialize	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:249	mapload	yes	full	proc
 type	/obj/item/storage/belt/unfathomable_curio	/obj/item/storage/belt	code/modules/antagonists/heretic/items/unfathomable_curio.dm:4	inert	obj_item_storage_belt_unfathomable_curio	0	0
 proc	/obj/item/storage/belt/unfathomable_curio	Initialize	code/modules/antagonists/heretic/items/unfathomable_curio.dm:20	mapload	no	-	proc
 proc	/obj/item/storage/belt/unfathomable_curio	equipped	code/modules/antagonists/heretic/items/unfathomable_curio.dm:27	user,slot,initial	no	-	proc
@@ -66080,8 +66080,8 @@ proc	/obj/item/implant/nuclear_operative	removed	code/game/objects/items/storage
 proc	/obj/item/implant/nuclear_operative	is_valid_inductee	code/game/objects/items/storage/uplink_kits.dm:865	target	yes	full	proc root
 type	/obj/item/implant/nuclear_operative/clown	/obj/item/implant/nuclear_operative	code/game/objects/items/storage/uplink_kits.dm:869	live	obj_item_implant_nuclear_operative_clown	1	0
 proc	/obj/item/implant/nuclear_operative/clown	is_valid_inductee	code/game/objects/items/storage/uplink_kits.dm:873	target	yes	full	proc
-type	/obj/item/implant/camouflage	/obj/item/implant	code/modules/antagonists/fugitive/fugitive_equipment.dm:2	inert	obj_item_implant_camouflage	0	0
-proc	/obj/item/implant/camouflage	emp_act	code/modules/antagonists/fugitive/fugitive_equipment.dm:6	severity	no	-	proc
+type	/obj/item/implant/camouflage	/obj/item/implant	code/modules/antagonists/fugitive/fugitive_equipment.dm:2	live	obj_item_implant_camouflage	1	0
+proc	/obj/item/implant/camouflage	emp_act	code/modules/antagonists/fugitive/fugitive_equipment.dm:6	severity	yes	full	proc
 type	/obj/item/implant/mod	/obj/item/implant	code/modules/mod/modules/module_pathfinder.dm:196	live	obj_item_implant_mod	1	0
 proc	/obj/item/implant/mod	Initialize	code/modules/mod/modules/module_pathfinder.dm:209	mapload	yes	full	proc
 proc	/obj/item/implant/mod	Destroy	code/modules/mod/modules/module_pathfinder.dm:215		yes	full	proc
@@ -68657,10 +68657,10 @@ proc	/obj/item/reagent_containers/cup/beaker/organ_jar/brain_in_a_jar	examine	co
 proc	/obj/item/reagent_containers/cup/beaker/organ_jar/brain_in_a_jar	examine_more	code/modules/reagents/reagent_containers/cups/organ_jar.dm:114	user	yes	full	proc
 proc	/obj/item/reagent_containers/cup/beaker/organ_jar/brain_in_a_jar	Initialize	code/modules/reagents/reagent_containers/cups/organ_jar.dm:132	mapload	yes	full	proc
 proc	/obj/item/reagent_containers/cup/beaker/organ_jar/brain_in_a_jar	handle_revival	code/modules/reagents/reagent_containers/cups/organ_jar.dm:149	brain_to_scar	yes	full	proc root
-type	/obj/item/reagent_containers/cup/phylactery	/obj/item/reagent_containers/cup	code/modules/antagonists/heretic/items/eldritch_flask.dm:13	inert	obj_item_reagent_containers_cup_phylactery	0	0
-proc	/obj/item/reagent_containers/cup/phylactery	interact_with_atom_secondary	code/modules/antagonists/heretic/items/eldritch_flask.dm:24	target,user,modifiers	no	-	proc
-proc	/obj/item/reagent_containers/cup/phylactery	ranged_interact_with_atom_secondary	code/modules/antagonists/heretic/items/eldritch_flask.dm:52	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/reagent_containers/cup/phylactery	update_icon_state	code/modules/antagonists/heretic/items/eldritch_flask.dm:57		no	-	proc
+type	/obj/item/reagent_containers/cup/phylactery	/obj/item/reagent_containers/cup	code/modules/antagonists/heretic/items/eldritch_flask.dm:13	live	obj_item_reagent_containers_cup_phylactery	1	0
+proc	/obj/item/reagent_containers/cup/phylactery	interact_with_atom_secondary	code/modules/antagonists/heretic/items/eldritch_flask.dm:24	target,user,modifiers	yes	full	proc
+proc	/obj/item/reagent_containers/cup/phylactery	ranged_interact_with_atom_secondary	code/modules/antagonists/heretic/items/eldritch_flask.dm:52	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/reagent_containers/cup/phylactery	update_icon_state	code/modules/antagonists/heretic/items/eldritch_flask.dm:57		yes	full	proc
 type	/obj/item/reagent_containers/cup/bottle	/obj/item/reagent_containers/cup	code/modules/reagents/reagent_containers/cups/bottle.dm:4	live	obj_item_reagent_containers_cup_bottle	1	1
 proc	/obj/item/reagent_containers/cup/bottle	Initialize	code/modules/reagents/reagent_containers/cups/bottle.dm:17	mapload	yes	full	proc
 type	/obj/item/reagent_containers/cup/bottle/alchemist_basic	/obj/item/reagent_containers/cup/bottle	code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:30	live	obj_item_reagent_containers_cup_bottle_alchemist_basic	1	0
@@ -77462,12 +77462,12 @@ proc	/obj/item/radio/headset/silicon/human_ai	dropped	code/game/objects/items/de
 type	/obj/item/radio/headset/abductor	/obj/item/radio/headset	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:518	inert	obj_item_radio_headset_abductor	0	0
 proc	/obj/item/radio/headset/abductor	Initialize	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:524	mapload	no	-	proc
 proc	/obj/item/radio/headset/abductor	screwdriver_act	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:530	user,tool	no	-	proc
-type	/obj/item/radio/headset/psyker	/obj/item/radio/headset	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:213	inert	obj_item_radio_headset_psyker	0	0
-proc	/obj/item/radio/headset/psyker	Initialize	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:219	mapload	no	-	proc
-proc	/obj/item/radio/headset/psyker	equipped	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:224	user,slot,initial	no	-	proc
-proc	/obj/item/radio/headset/psyker	dropped	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:231	user,silent	no	-	proc
-type	/obj/item/radio/headset/psyker_seer	/obj/item/radio/headset	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:236	inert	obj_item_radio_headset_psyker_seer	0	0
-proc	/obj/item/radio/headset/psyker_seer	Initialize	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:242	mapload	no	-	proc
+type	/obj/item/radio/headset/psyker	/obj/item/radio/headset	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:213	live	obj_item_radio_headset_psyker	1	0
+proc	/obj/item/radio/headset/psyker	Initialize	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:219	mapload	yes	full	proc
+proc	/obj/item/radio/headset/psyker	equipped	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:224	user,slot,initial	yes	full	proc
+proc	/obj/item/radio/headset/psyker	dropped	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:231	user,silent	yes	full	proc
+type	/obj/item/radio/headset/psyker_seer	/obj/item/radio/headset	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:236	live	obj_item_radio_headset_psyker_seer	1	0
+proc	/obj/item/radio/headset/psyker_seer	Initialize	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:242	mapload	yes	full	proc
 type	/obj/item/radio/headset/chameleon	/obj/item/radio/headset	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:350	live	obj_item_radio_headset_chameleon	0	0
 type	/obj/item/radio/headset/chameleon/broken	/obj/item/radio/headset/chameleon	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:356	live	obj_item_radio_headset_chameleon_broken	1	0
 proc	/obj/item/radio/headset/chameleon/broken	Initialize	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:356	mapload	yes	full	proc
@@ -79526,11 +79526,11 @@ proc	/obj/item/training_toolbox	check_hit	code/game/objects/structures/training_
 proc	/obj/item/training_toolbox	throw_impact	code/game/objects/structures/training_machine.dm:402	hit_atom,throwingdatum	yes	full	proc
 proc	/obj/item/training_toolbox	click_alt	code/game/objects/structures/training_machine.dm:407	user	yes	full	proc
 proc	/obj/item/training_toolbox	examine	code/game/objects/structures/training_machine.dm:412	user	yes	full	proc
-type	/obj/item/bountytrap	/obj/item	code/game/objects/structures/traps.dm:141	inert	obj_item_bountytrap	0	0
-proc	/obj/item/bountytrap	Initialize	code/game/objects/structures/traps.dm:149	mapload	no	-	proc
-proc	/obj/item/bountytrap	announce_fugitive	code/game/objects/structures/traps.dm:162		no	-	proc root
-proc	/obj/item/bountytrap	attack_self	code/game/objects/structures/traps.dm:167	user	no	-	proc
-proc	/obj/item/bountytrap	Destroy	code/game/objects/structures/traps.dm:175		no	-	proc
+type	/obj/item/bountytrap	/obj/item	code/game/objects/structures/traps.dm:141	live	obj_item_bountytrap	1	0
+proc	/obj/item/bountytrap	Initialize	code/game/objects/structures/traps.dm:149	mapload	yes	full	proc
+proc	/obj/item/bountytrap	announce_fugitive	code/game/objects/structures/traps.dm:162		yes	full	proc root
+proc	/obj/item/bountytrap	attack_self	code/game/objects/structures/traps.dm:167	user	yes	full	proc
+proc	/obj/item/bountytrap	Destroy	code/game/objects/structures/traps.dm:175		yes	full	proc
 type	/obj/item/tripwire_cable	/obj/item	code/game/objects/structures/tripwire.dm:315	live	obj_item_tripwire_cable	1	0
 proc	/obj/item/tripwire_cable	attack_self	code/game/objects/structures/tripwire.dm:326	user,modifiers	yes	full	proc
 proc	/obj/item/tripwire_cable	wirecutter_act	code/game/objects/structures/tripwire.dm:332	user,tool	yes	full	proc
@@ -80036,8 +80036,8 @@ proc	/obj/item/blood_beam	interact_with_atom	code/modules/antagonists/cult/cult_
 proc	/obj/item/blood_beam	ranged_interact_with_atom	code/modules/antagonists/cult/cult_items.dm:986	interacting_with,user,modifiers	no	-	proc
 proc	/obj/item/blood_beam	charge	code/modules/antagonists/cult/cult_items.dm:1011	user	no	-	proc root
 proc	/obj/item/blood_beam	pewpew	code/modules/antagonists/cult/cult_items.dm:1027	user,proximity_flag	no	-	proc root
-type	/obj/item/ether	/obj/item	code/modules/antagonists/heretic/items/eldritch_flask.dm:69	inert	obj_item_ether	0	0
-proc	/obj/item/ether	attack_self	code/modules/antagonists/heretic/items/eldritch_flask.dm:74	user,modifiers	no	-	proc
+type	/obj/item/ether	/obj/item	code/modules/antagonists/heretic/items/eldritch_flask.dm:69	live	obj_item_ether	1	0
+proc	/obj/item/ether	attack_self	code/modules/antagonists/heretic/items/eldritch_flask.dm:74	user,modifiers	yes	full	proc
 type	/obj/item/codex_cicatrix	/obj/item	code/modules/antagonists/heretic/items/forbidden_book.dm:3	live	obj_item_codex_cicatrix	1	0
 proc	/obj/item/codex_cicatrix	Initialize	code/modules/antagonists/heretic/items/forbidden_book.dm:19	mapload	yes	full	proc
 proc	/obj/item/codex_cicatrix	after_clear_rune	code/modules/antagonists/heretic/items/forbidden_book.dm:28	target,user	yes	full	proc root
@@ -80297,14 +80297,14 @@ proc	/obj/item/void_prison	Initialize	code/modules/antagonists/heretic/items/voi
 proc	/obj/item/void_prison	attack_self	code/modules/antagonists/heretic/items/voidballd.dm:13	user,modifiers	no	-	proc
 type	/obj/item/space_crawl	/obj/item	code/modules/antagonists/heretic/magic/space_crawl.dm:137	inert	obj_item_space_crawl	0	0
 proc	/obj/item/space_crawl	Initialize	code/modules/antagonists/heretic/magic/space_crawl.dm:142	mapload	no	-	proc
-type	/obj/item/eldritch_potion	/obj/item	code/modules/antagonists/heretic/structures/mawed_crucible.dm:245	inert	obj_item_eldritch_potion	0	0
-proc	/obj/item/eldritch_potion	examine	code/modules/antagonists/heretic/structures/mawed_crucible.dm:258	user	no	-	proc
-proc	/obj/item/eldritch_potion	attack_self	code/modules/antagonists/heretic/structures/mawed_crucible.dm:265	user	no	-	proc
-proc	/obj/item/eldritch_potion	potion_effect	code/modules/antagonists/heretic/structures/mawed_crucible.dm:295	user	no	-	proc root
-type	/obj/item/eldritch_potion/crucible_soul	/obj/item/eldritch_potion	code/modules/antagonists/heretic/structures/mawed_crucible.dm:300	inert	obj_item_eldritch_potion_crucible_soul	0	0
-proc	/obj/item/eldritch_potion/crucible_soul	attack_self	code/modules/antagonists/heretic/structures/mawed_crucible.dm:307	user	no	-	proc
-type	/obj/item/eldritch_potion/duskndawn	/obj/item/eldritch_potion	code/modules/antagonists/heretic/structures/mawed_crucible.dm:314	inert	obj_item_eldritch_potion_duskndawn	0	0
-type	/obj/item/eldritch_potion/wounded	/obj/item/eldritch_potion	code/modules/antagonists/heretic/structures/mawed_crucible.dm:321	inert	obj_item_eldritch_potion_wounded	0	0
+type	/obj/item/eldritch_potion	/obj/item	code/modules/antagonists/heretic/structures/mawed_crucible.dm:245	live	obj_item_eldritch_potion	1	0
+proc	/obj/item/eldritch_potion	examine	code/modules/antagonists/heretic/structures/mawed_crucible.dm:258	user	yes	full	proc
+proc	/obj/item/eldritch_potion	attack_self	code/modules/antagonists/heretic/structures/mawed_crucible.dm:265	user	yes	full	proc
+proc	/obj/item/eldritch_potion	potion_effect	code/modules/antagonists/heretic/structures/mawed_crucible.dm:295	user	yes	full	proc root
+type	/obj/item/eldritch_potion/crucible_soul	/obj/item/eldritch_potion	code/modules/antagonists/heretic/structures/mawed_crucible.dm:300	live	obj_item_eldritch_potion_crucible_soul	1	0
+proc	/obj/item/eldritch_potion/crucible_soul	attack_self	code/modules/antagonists/heretic/structures/mawed_crucible.dm:307	user	yes	full	proc
+type	/obj/item/eldritch_potion/duskndawn	/obj/item/eldritch_potion	code/modules/antagonists/heretic/structures/mawed_crucible.dm:314	live	obj_item_eldritch_potion_duskndawn	0	0
+type	/obj/item/eldritch_potion/wounded	/obj/item/eldritch_potion	code/modules/antagonists/heretic/structures/mawed_crucible.dm:321	live	obj_item_eldritch_potion_wounded	0	0
 type	/obj/item/light_eater	/obj/item	code/modules/antagonists/nightmare/nightmare_equipment.dm:5	live	obj_item_light_eater	1	0
 proc	/obj/item/light_eater	Initialize	code/modules/antagonists/nightmare/nightmare_equipment.dm:27	mapload	yes	full	proc
 proc	/obj/item/light_eater	equipped	code/modules/antagonists/nightmare/nightmare_equipment.dm:36	user,slot,initial	yes	full	proc
@@ -91336,15 +91336,15 @@ type	/obj/machinery/nuclearbomb/selfdestruct	/obj/machinery/nuclearbomb	code/mod
 proc	/obj/machinery/nuclearbomb/selfdestruct	set_anchor	code/modules/antagonists/nukeop/equipment/nuclear_bomb/self_destruct.dm:8		yes	full	proc
 proc	/obj/machinery/nuclearbomb/selfdestruct	toggle_nuke_safety	code/modules/antagonists/nukeop/equipment/nuclear_bomb/self_destruct.dm:11		yes	full	proc
 proc	/obj/machinery/nuclearbomb/selfdestruct	toggle_nuke_armed	code/modules/antagonists/nukeop/equipment/nuclear_bomb/self_destruct.dm:18		yes	full	proc
-type	/obj/machinery/fugitive_capture	/obj/machinery	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:4	inert	obj_machinery_fugitive_capture	0	0
-proc	/obj/machinery/fugitive_capture	examine	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:12	user	no	-	proc
-proc	/obj/machinery/fugitive_capture	mouse_drop_receive	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:16	target,user,params	no	-	proc
-proc	/obj/machinery/fugitive_capture	add_prisoner	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:28	fugitive,antag	no	-	proc root
-type	/obj/machinery/fugitive_capture/psyker	/obj/machinery/fugitive_capture	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:79	inert	obj_machinery_fugitive_capture_psyker	0	0
-proc	/obj/machinery/fugitive_capture/psyker	process	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:82		no	-	proc
-type	/obj/machinery/fugitive_locator	/obj/machinery	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:176	inert	obj_machinery_fugitive_locator	0	0
-proc	/obj/machinery/fugitive_locator	interact	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:185	user	no	-	proc
-proc	/obj/machinery/fugitive_locator	locate_fugitive	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:198		no	-	proc root
+type	/obj/machinery/fugitive_capture	/obj/machinery	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:4	live	obj_machinery_fugitive_capture	1	0
+proc	/obj/machinery/fugitive_capture	examine	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:12	user	yes	full	proc
+proc	/obj/machinery/fugitive_capture	mouse_drop_receive	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:16	target,user,params	yes	full	proc
+proc	/obj/machinery/fugitive_capture	add_prisoner	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:28	fugitive,antag	yes	full	proc root
+type	/obj/machinery/fugitive_capture/psyker	/obj/machinery/fugitive_capture	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:79	live	obj_machinery_fugitive_capture_psyker	1	0
+proc	/obj/machinery/fugitive_capture/psyker	process	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:82		yes	full	proc
+type	/obj/machinery/fugitive_locator	/obj/machinery	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:176	live	obj_machinery_fugitive_locator	1	0
+proc	/obj/machinery/fugitive_locator	interact	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:185	user	yes	full	proc
+proc	/obj/machinery/fugitive_locator	locate_fugitive	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:198		yes	full	proc root
 type	/obj/machinery/light	/obj/machinery	code/modules/power/lighting/light.dm:3	live	obj_machinery_light	1	1
 proc	/obj/machinery/light	Initialize	code/modules/power/lighting/light.dm:88	mapload	yes	full	proc
 proc	/obj/machinery/light	get_turfs_to_mount_on	code/modules/power/lighting/light.dm:121		yes	full	proc
@@ -94588,8 +94588,8 @@ type	/obj/effect/temp_visual/dir_setting/ash_shift	/obj/effect/temp_visual/dir_s
 type	/obj/effect/temp_visual/dir_setting/ash_shift/out	/obj/effect/temp_visual/dir_setting/ash_shift	code/modules/antagonists/heretic/magic/ash_jaunt.dm:39	live	obj_effect_temp_visual_dir_setting_ash_shift_out	0	0
 type	/obj/effect/temp_visual/dir_setting/entropic	/obj/effect/temp_visual/dir_setting	code/modules/antagonists/heretic/magic/rust_wave.dm:52	inert	obj_effect_temp_visual_dir_setting_entropic	0	0
 proc	/obj/effect/temp_visual/dir_setting/entropic	setDir	code/modules/antagonists/heretic/magic/rust_wave.dm:56	dir	no	-	proc
-type	/obj/effect/temp_visual/dir_setting/cloak_walk	/obj/effect/temp_visual/dir_setting	code/modules/antagonists/heretic/magic/shadow_cloak.dm:216	inert	obj_effect_temp_visual_dir_setting_cloak_walk	0	0
-proc	/obj/effect/temp_visual/dir_setting/cloak_walk	Initialize	code/modules/antagonists/heretic/magic/shadow_cloak.dm:219	mapload,set_dir	no	-	proc
+type	/obj/effect/temp_visual/dir_setting/cloak_walk	/obj/effect/temp_visual/dir_setting	code/modules/antagonists/heretic/magic/shadow_cloak.dm:216	live	obj_effect_temp_visual_dir_setting_cloak_walk	1	0
+proc	/obj/effect/temp_visual/dir_setting/cloak_walk	Initialize	code/modules/antagonists/heretic/magic/shadow_cloak.dm:219	mapload,set_dir	yes	full	proc
 type	/obj/effect/temp_visual/dir_setting/miner_death	/obj/effect/temp_visual/dir_setting	code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_objects.dm:12	live	obj_effect_temp_visual_dir_setting_miner_death	1	0
 proc	/obj/effect/temp_visual/dir_setting/miner_death	Initialize	code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_objects.dm:15	mapload,set_dir	yes	full	proc
 proc	/obj/effect/temp_visual/dir_setting/miner_death	fade_out	code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_objects.dm:19		yes	full	proc root
@@ -97711,21 +97711,21 @@ type	/obj/effect/mob_spawn/ghost_role/human/skeleton	/obj/effect/mob_spawn/ghost
 proc	/obj/effect/mob_spawn/ghost_role/human/skeleton	special	code/modules/mob_spawn/ghost_roles/away_roles.dm:17	new_spawn,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/mob_spawn/ghost_role/human/zombie	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/away_roles.dm:23	live	obj_effect_mob_spawn_ghost_role_human_zombie	1	0
 proc	/obj/effect/mob_spawn/ghost_role/human/zombie	special	code/modules/mob_spawn/ghost_roles/away_roles.dm:33	new_spawn,mob_possessor,apply_prefs	yes	full	proc
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:3	inert	obj_effect_mob_spawn_ghost_role_human_fugitive	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/fugitive	special	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:11	spawned_human,mob_possessor,apply_prefs	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/spacepol	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:21	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_spacepol	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/russian	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:32	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_russian	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/russian/leader	/obj/effect/mob_spawn/ghost_role/human/fugitive/russian	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:45	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_russian_leader	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:50	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_bounty	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty	Destroy	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:59		no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/armor	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:65	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_armor	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/hook	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:68	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_hook	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/synth	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:71	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_synth	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:74	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_psyker	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/captain	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:85	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_captain	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/seer	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:90	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_seer	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:102	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_mi13	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13/chef	/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:114	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_mi13_chef	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:3	live	obj_effect_mob_spawn_ghost_role_human_fugitive	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/fugitive	special	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:11	spawned_human,mob_possessor,apply_prefs	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/spacepol	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:21	live	obj_effect_mob_spawn_ghost_role_human_fugitive_spacepol	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/russian	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:32	live	obj_effect_mob_spawn_ghost_role_human_fugitive_russian	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/russian/leader	/obj/effect/mob_spawn/ghost_role/human/fugitive/russian	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:45	live	obj_effect_mob_spawn_ghost_role_human_fugitive_russian_leader	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:50	live	obj_effect_mob_spawn_ghost_role_human_fugitive_bounty	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty	Destroy	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:59		yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/armor	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:65	live	obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_armor	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/hook	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:68	live	obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_hook	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/synth	/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:71	live	obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_synth	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:74	live	obj_effect_mob_spawn_ghost_role_human_fugitive_psyker	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/captain	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:85	live	obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_captain	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/seer	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:90	live	obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_seer	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:102	live	obj_effect_mob_spawn_ghost_role_human_fugitive_mi13	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13/chef	/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:114	live	obj_effect_mob_spawn_ghost_role_human_fugitive_mi13_chef	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/golem	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/golem_roles.dm:6	live	obj_effect_mob_spawn_ghost_role_human_golem	1	0
 proc	/obj/effect/mob_spawn/ghost_role/human/golem	Initialize	code/modules/mob_spawn/ghost_roles/golem_roles.dm:27	mapload,creator,made_of	yes	full	proc
 proc	/obj/effect/mob_spawn/ghost_role/human/golem	special	code/modules/mob_spawn/ghost_roles/golem_roles.dm:41	new_spawn,mob_possessor,apply_prefs	yes	full	proc
@@ -102675,20 +102675,20 @@ proc	/obj/structure/destructible/cult/pylon	Destroy	code/modules/antagonists/cul
 proc	/obj/structure/destructible/cult/pylon	process	code/modules/antagonists/cult/cult_structure_pylon.dm:38		yes	full	proc
 proc	/obj/structure/destructible/cult/pylon	conceal	code/modules/antagonists/cult/cult_structure_pylon.dm:77		yes	full	proc
 proc	/obj/structure/destructible/cult/pylon	reveal	code/modules/antagonists/cult/cult_structure_pylon.dm:81		yes	full	proc
-type	/obj/structure/destructible/eldritch_crucible	/obj/structure/destructible	code/modules/antagonists/heretic/structures/mawed_crucible.dm:3	inert	obj_structure_destructible_eldritch_crucible	0	0
-proc	/obj/structure/destructible/eldritch_crucible	Initialize	code/modules/antagonists/heretic/structures/mawed_crucible.dm:22	mapload	no	-	proc
-proc	/obj/structure/destructible/eldritch_crucible	process	code/modules/antagonists/heretic/structures/mawed_crucible.dm:27	seconds_per_tick	no	-	proc
-proc	/obj/structure/destructible/eldritch_crucible	atom_deconstruct	code/modules/antagonists/heretic/structures/mawed_crucible.dm:37	disassembled	no	-	proc
-proc	/obj/structure/destructible/eldritch_crucible	examine	code/modules/antagonists/heretic/structures/mawed_crucible.dm:51	user	no	-	proc
-proc	/obj/structure/destructible/eldritch_crucible	examine_status	code/modules/antagonists/heretic/structures/mawed_crucible.dm:71	user	no	-	proc
-proc	/obj/structure/destructible/eldritch_crucible	rust_heretic_act	code/modules/antagonists/heretic/structures/mawed_crucible.dm:77		no	-	proc
-proc	/obj/structure/destructible/eldritch_crucible	item_interaction	code/modules/antagonists/heretic/structures/mawed_crucible.dm:80	user,tool,modifiers	no	-	proc
-proc	/obj/structure/destructible/eldritch_crucible	attack_hand	code/modules/antagonists/heretic/structures/mawed_crucible.dm:131	user,modifiers	no	-	proc
-proc	/obj/structure/destructible/eldritch_crucible	show_radial	code/modules/antagonists/heretic/structures/mawed_crucible.dm:158	user	no	-	proc root
-proc	/obj/structure/destructible/eldritch_crucible	create_potion	code/modules/antagonists/heretic/structures/mawed_crucible.dm:167	user	no	-	proc root
-proc	/obj/structure/destructible/eldritch_crucible	bite_the_hand	code/modules/antagonists/heretic/structures/mawed_crucible.dm:207	user	no	-	proc root
-proc	/obj/structure/destructible/eldritch_crucible	consume_fuel	code/modules/antagonists/heretic/structures/mawed_crucible.dm:223	feeder,consumed	no	-	proc root
-proc	/obj/structure/destructible/eldritch_crucible	update_icon_state	code/modules/antagonists/heretic/structures/mawed_crucible.dm:239		no	-	proc
+type	/obj/structure/destructible/eldritch_crucible	/obj/structure/destructible	code/modules/antagonists/heretic/structures/mawed_crucible.dm:3	live	obj_structure_destructible_eldritch_crucible	1	0
+proc	/obj/structure/destructible/eldritch_crucible	Initialize	code/modules/antagonists/heretic/structures/mawed_crucible.dm:22	mapload	yes	full	proc
+proc	/obj/structure/destructible/eldritch_crucible	process	code/modules/antagonists/heretic/structures/mawed_crucible.dm:27	seconds_per_tick	yes	full	proc
+proc	/obj/structure/destructible/eldritch_crucible	atom_deconstruct	code/modules/antagonists/heretic/structures/mawed_crucible.dm:37	disassembled	yes	full	proc
+proc	/obj/structure/destructible/eldritch_crucible	examine	code/modules/antagonists/heretic/structures/mawed_crucible.dm:51	user	yes	full	proc
+proc	/obj/structure/destructible/eldritch_crucible	examine_status	code/modules/antagonists/heretic/structures/mawed_crucible.dm:71	user	yes	full	proc
+proc	/obj/structure/destructible/eldritch_crucible	rust_heretic_act	code/modules/antagonists/heretic/structures/mawed_crucible.dm:77		yes	full	proc
+proc	/obj/structure/destructible/eldritch_crucible	item_interaction	code/modules/antagonists/heretic/structures/mawed_crucible.dm:80	user,tool,modifiers	yes	full	proc
+proc	/obj/structure/destructible/eldritch_crucible	attack_hand	code/modules/antagonists/heretic/structures/mawed_crucible.dm:131	user,modifiers	yes	full	proc
+proc	/obj/structure/destructible/eldritch_crucible	show_radial	code/modules/antagonists/heretic/structures/mawed_crucible.dm:158	user	yes	full	proc root
+proc	/obj/structure/destructible/eldritch_crucible	create_potion	code/modules/antagonists/heretic/structures/mawed_crucible.dm:167	user	yes	full	proc root
+proc	/obj/structure/destructible/eldritch_crucible	bite_the_hand	code/modules/antagonists/heretic/structures/mawed_crucible.dm:207	user	yes	full	proc root
+proc	/obj/structure/destructible/eldritch_crucible	consume_fuel	code/modules/antagonists/heretic/structures/mawed_crucible.dm:223	feeder,consumed	yes	full	proc root
+proc	/obj/structure/destructible/eldritch_crucible	update_icon_state	code/modules/antagonists/heretic/structures/mawed_crucible.dm:239		yes	full	proc
 type	/obj/structure/detectiveboard	/obj/structure	code/game/objects/structures/detectiveboard.dm:10	live	obj_structure_detectiveboard	1	1
 proc	/obj/structure/detectiveboard	Initialize	code/game/objects/structures/detectiveboard.dm:29	mapload	yes	full	proc
 proc	/obj/structure/detectiveboard	item_interaction	code/game/objects/structures/detectiveboard.dm:43	user,tool,modifiers	yes	full	proc
@@ -104471,11 +104471,11 @@ proc	/obj/structure/trap	on_entered	code/game/objects/structures/traps.dm:66	sou
 proc	/obj/structure/trap	trap_effect	code/game/objects/structures/traps.dm:86	victim	yes	full	proc root
 type	/obj/structure/trap/stun	/obj/structure/trap	code/game/objects/structures/traps.dm:90	live	obj_structure_trap_stun	1	0
 proc	/obj/structure/trap/stun	trap_effect	code/game/objects/structures/traps.dm:95	victim	yes	full	proc
-type	/obj/structure/trap/stun/hunter	/obj/structure/trap/stun	code/game/objects/structures/traps.dm:100	inert	obj_structure_trap_stun_hunter	0	0
-proc	/obj/structure/trap/stun/hunter	Initialize	code/game/objects/structures/traps.dm:110	mapload	no	-	proc
-proc	/obj/structure/trap/stun/hunter	Destroy	code/game/objects/structures/traps.dm:115		no	-	proc
-proc	/obj/structure/trap/stun/hunter	on_entered	code/game/objects/structures/traps.dm:121	source,victim	no	-	proc
-proc	/obj/structure/trap/stun/hunter	flare	code/game/objects/structures/traps.dm:129		no	-	proc
+type	/obj/structure/trap/stun/hunter	/obj/structure/trap/stun	code/game/objects/structures/traps.dm:100	live	obj_structure_trap_stun_hunter	1	0
+proc	/obj/structure/trap/stun/hunter	Initialize	code/game/objects/structures/traps.dm:110	mapload	yes	full	proc
+proc	/obj/structure/trap/stun/hunter	Destroy	code/game/objects/structures/traps.dm:115		yes	full	proc
+proc	/obj/structure/trap/stun/hunter	on_entered	code/game/objects/structures/traps.dm:121	source,victim	yes	full	proc
+proc	/obj/structure/trap/stun/hunter	flare	code/game/objects/structures/traps.dm:129		yes	full	proc
 type	/obj/structure/trap/fire	/obj/structure/trap	code/game/objects/structures/traps.dm:184	live	obj_structure_trap_fire	1	0
 proc	/obj/structure/trap/fire	trap_effect	code/game/objects/structures/traps.dm:188	victim	yes	full	proc
 type	/obj/structure/trap/chill	/obj/structure/trap	code/game/objects/structures/traps.dm:194	live	obj_structure_trap_chill	1	0
