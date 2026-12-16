@@ -108,9 +108,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/game/turfs/open/space/space_EXPENSIVE.dm:31` | `/turf/open/space/Initialize`: `overlays += GLOB.starlight_overlays[...]`, the same starlight overlay for space | `/turf/open/space/Initialize`, every space turf (`world.turf` of tg's map) | never as such (D24, rules 13) | `game/turfs/open/space/space_EXPENSIVE.cs` |
 | `code/modules/lighting/lighting_area.dm:39` | `/area/proc/update_base_lighting`: the area's base lighting overlays on the area and its turfs (`area_has_base_lighting` stays FALSE) | `/area/Initialize` (`areas.dm:217`) | never as such: lighting is not ported (D24, rules 13) | `modules/lighting/lighting_area.cs` |
 | `code/modules/lighting/lighting_area.dm:23` | `/area/vv_edit_var`: a View Variables edit of `base_lighting_color`, `base_lighting_alpha` or `static_lighting` writes the var without re-applying the base lighting or creating/removing the area's lighting objects | View Variables and Mass Edit (D362 AD2b) | with the area's base lighting (never as such: D24, rules 13) | `modules/lighting/lighting_area.cs` |
-| `code/controllers/subsystem/overlays.dm:67` | `/atom/proc/cut_overlays`: `STAT_LOG_ENTRY(SSoverlays.stats, type)`, overlay profiling (SSoverlays is not declared) | `cut_overlays` | never: profiling (rules 13) | `controllers/subsystem/overlays.cs` |
-| `code/controllers/subsystem/overlays.dm:76` | `/atom/proc/cut_overlay`: `STAT_LOG_ENTRY(SSoverlays.stats, type)`, overlay profiling | `/atom/update_icon` (`atom_appearance.dm:88`), with changed overlays | never: profiling (rules 13) | `controllers/subsystem/overlays.cs` |
-| `code/controllers/subsystem/overlays.dm:86` | `/atom/proc/add_overlay`: `STAT_LOG_ENTRY(SSoverlays.stats, type)`, overlay profiling | `/atom/update_icon` (`atom_appearance.dm:96`, `:99`), with changed overlays | never: profiling (rules 13) | `controllers/subsystem/overlays.cs` |
 | `code/game/atom/_atom.dm:979` | `set_hover_maptext`: the screentip maptext measured on the client (client.MeasureText, maptext_y; presentation, DV28) | `set_hover_maptext` | never as such (presentation, DV28) | `game/atom/_atom.cs` |
 | `code/game/atoms_movable.dm:172` | `/atom/movable/Initialize`: the unique emissive blocker (`render_target = ref(src)`, `em_block = new(null, src)`, added to `overlays` and `managed_overlays`, `:172-182`; DEVIATION DV1600) | every movable `Initialize` with `blocks_emissive` `EMISSIVE_BLOCK_UNIQUE` (`/obj/machinery/door` and its subtypes but the airlock: windoors, pod doors, shutters, firelocks, `door.dm:26`) | never (DV1600: the movable's own blocker; in 3D the depth hides a glow behind a body) | `game/atoms_movable.cs` |
 | `code/game/atoms_movable.dm:183` | `/atom/movable/Initialize`: the generic emissive blocker (a static `mutable_appearance/emissive_blocker` copying the atom's icon, flattened into `overlays` and `managed_overlays`, `:183-203`; DEVIATION DV1600) | every movable `Initialize` with `blocks_emissive` `EMISSIVE_BLOCK_GENERIC` (every mob, `mob_defines.dm:18`) | never (DV1600: the movable's own blocker; in 3D the depth hides a glow behind a body) | `game/atoms_movable.cs` |
@@ -4554,7 +4551,6 @@ AD11a made tg's debug verbs live (`debug.dm`, `diagnostics.dm`, `atmosdebug.dm`,
 | `code/modules/admin/verbs/debug.dm:574` | Edit/Debug Planes (BYOND render planes) | the verb answers it cannot run | none | `modules/admin/verbs/debug.cs` |
 | `code/modules/admin/verbs/debug.dm:658` | Unload CTF (CTF is not ported; tg's "cannot be unloaded" answer is shown) | the verb | the CTF port | `modules/admin/verbs/debug.cs` |
 | `code/modules/admin/verbs/debug.dm:661`, `:698`, `:772`, `:783`, `:724-748`, `:1052` | Run Empty Query, Toggle Medal Disable, Re-establish TTS, Allow Browser Inspect, the line profiling verbs, Export Save as Dev Preferences | the verbs answer they cannot run | AD13 (the SQL panels) or none | `modules/admin/verbs/debug.cs` |
-| `code/modules/admin/verbs/debug.dm:561` | Display Overlay Log (SSoverlays keeps no statistics) | the verb answers it cannot run | none | `modules/admin/verbs/debug.cs` |
 | `code/modules/admin/verbs/debug.dm:840`, `:902`, `:926` | Debug Worn Item Sprites, Run Tracy Now, Toggle Tracy Next Round | not offered (tg's own exist check) | none | `modules/admin/verbs/debug.cs` |
 | `code/modules/admin/verbs/diagnostics.dm:75` | Toggle CDN | the verb answers it cannot run | none | `modules/admin/verbs/diagnostics.cs` |
 | `code/modules/admin/verbs/fps.dm:2` | Set Server FPS (the port's tick rate is fixed) | the verb answers it cannot run | none | `modules/admin/verbs/fps.cs` |
@@ -4799,7 +4795,7 @@ verb tabs and the client's stat panel window (DV1310-DV1312). What waits:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `stat_entry` of SSaugury, SSipintel, SSping, SSprofiler | their MC tab lines: the subsystems are generated only, not in `Master.subsystems` | an admin on the MC tab | each subsystem's port | (generated) |
+| `stat_entry` of SSaugury, SSipintel, SSping | their MC tab lines: the subsystems are generated only, not in `Master.subsystems` | an admin on the MC tab | each subsystem's port | (generated) |
 
 ## 363. Verbs (B4, D430)
 
@@ -5310,3 +5306,13 @@ blood on clothing, the worn stripes and glows (hazard vest, fire suit, atmos har
 traffic cone, the press helmet and vest, the security jacket, the pumpkin hat, the wreath, the glow shoes, the ghost sheet, the
 ethereal suit and tunic, the kheiral cuffs), the cerulean's skeleton and the drake's and dragonman's statues. What is left:
 | `antagonists/changeling/powers/mutations.dm` | the DV12 line stays: another branch is changing that file | the changeling's powers | after the blood worms | `antagonists/changeling/powers/mutations.cs` |
+
+## 458. Profiling (emissives-logs-db.md L3)
+The package translated tg's three profiling subsystems and SSoverlays' statistics: `SStime_track` (the time dilation in the Status
+tab and the escape menu, and the round's `perf-N-map.csv` every 10 seconds, DV1630), `SSprofiler` and `SSinit_profiler` (with
+`AUTO_PROFILE`, tg's JSON files over the host's profiler, DV1631), `world.Profile`, SSoverlays with `STAT_LOG_ENTRY` in the five
+overlay procs, `render_stats` and the Display Overlay Log verb, and `SSdbcore.reset_tracking`. What is left:
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `controllers/master.dm:899`, `:912` | `world.Profile(PROFILE_START/STOP)` around a subsystem with `SS_PROFILE`'s fire: no subsystem of tg's sets it, and the host's profiler times every fire anyway | none | never | `controllers/master.cs` |
+| `__HELPERS/stat_tracking.dm:17-50` | `stat_tracking_export_to_json_later`, `stat_tracking_export_to_csv_later`: the set_cost defines' exports, no caller in tg's build | none | never | `__HELPERS/stat_tracking.cs` |

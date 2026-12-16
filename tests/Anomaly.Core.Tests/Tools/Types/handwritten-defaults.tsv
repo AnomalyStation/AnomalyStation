@@ -251,6 +251,20 @@
 /datum/controller/subsystem/spatial_grid	can_fire	override	code/controllers/subsystem/spatial_gridmap.dm:87	{"K":"num","N":0}
 /datum/controller/subsystem/spatial_grid	dependencies	init	code/controllers/subsystem/spatial_gridmap.dm:88	{"K":"list","N":0,"L":[{"Value":{"K":"type","N":0,"S":"/datum/controller/subsystem/mapping"}}]}
 /datum/controller/subsystem/spatial_grid	name	override	code/controllers/subsystem/spatial_gridmap.dm:91	{"K":"str","N":0,"S":"Spatial Grid"}
+/datum/controller/subsystem/statpanels	global_data	decl	code/controllers/subsystem/statpanel.dm:8	{"K":"null","N":0}
+/datum/controller/subsystem/statpanels	name	override	code/controllers/subsystem/statpanel.dm:2	{"K":"str","N":0,"S":"Stat Panels"}
+/datum/controller/subsystem/statpanels	wait	override	code/controllers/subsystem/statpanel.dm:3	{"K":"num","N":4}
+/datum/controller/subsystem/statpanels	priority	override	code/controllers/subsystem/statpanel.dm:4	{"K":"num","N":390}
+/datum/controller/subsystem/statpanels	runlevels	override	code/controllers/subsystem/statpanel.dm:5	{"K":"num","N":15}
+/datum/controller/subsystem/statpanels	ss_flags	override	code/controllers/subsystem/statpanel.dm:6	{"K":"num","N":1}
+/datum/controller/subsystem/time_track	time_dilation_current	decl	code/controllers/subsystem/time_track.dm:6	{"K":"num","N":0}
+/datum/controller/subsystem/time_track	time_dilation_avg_fast	decl	code/controllers/subsystem/time_track.dm:8	{"K":"num","N":0}
+/datum/controller/subsystem/time_track	time_dilation_avg	decl	code/controllers/subsystem/time_track.dm:9	{"K":"num","N":0}
+/datum/controller/subsystem/time_track	time_dilation_avg_slow	decl	code/controllers/subsystem/time_track.dm:10	{"K":"num","N":0}
+/datum/controller/subsystem/time_track	last_tick_realtime	decl	code/controllers/subsystem/time_track.dm:14	{"K":"num","N":0}
+/datum/controller/subsystem/time_track	name	override	code/controllers/subsystem/time_track.dm:2	{"K":"str","N":0,"S":"Time Tracking"}
+/datum/controller/subsystem/time_track	wait	override	code/controllers/subsystem/time_track.dm:3	{"K":"num","N":100}
+/datum/controller/subsystem/time_track	runlevels	override	code/controllers/subsystem/time_track.dm:4	{"K":"num","N":15}
 /datum/controller/subsystem/vis_overlays	vis_overlay_cache	init	code/controllers/subsystem/vis_overlays.dm:7	{"K":"list","N":0,"L":[]}
 /datum/controller/subsystem/vis_overlays	currentrun	decl	code/controllers/subsystem/vis_overlays.dm:8	{"K":"null","N":0}
 /datum/controller/subsystem/vis_overlays	name	override	code/controllers/subsystem/vis_overlays.dm:2	{"K":"str","N":0,"S":"Vis contents overlays"}

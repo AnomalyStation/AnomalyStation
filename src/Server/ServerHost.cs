@@ -752,7 +752,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
         if (!_replay) ReadAccess();
         PollLogins();
 
-        // 4. Replication: the tick's Delta once, then the joins of the tick.
+        // 4. Replication: the tick's Delta once, then the joins of the tick. With the sending, tg's SendMaps for its profilers.
+        Profiler.Begin(StepProfiler.SendMapsPiece);
         DeltaFrame frame = _replicator.BuildDelta(World.Tick);
         if (frame.MapGrowth != null)
             _out.WriteLine(string.Create(CultureInfo.InvariantCulture,
@@ -780,6 +781,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             _replicator.Forget(ordinal);
         _forget.Clear();
         _transport?.Flush();
+        Profiler.End(StepProfiler.SendMapsPiece);
         long t4 = Stopwatch.GetTimestamp();
 
         // 6. Metrics.

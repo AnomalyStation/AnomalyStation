@@ -13,6 +13,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins' Map Export verb and build mode's map export mode write an area as an `.as3dmap` map file on the server.
 - Admin path debugger: the Pathmap Test draws every tile a start tile reaches, and the path to a clicked target.
 - The round end report names the round's first death; a host's database keeps tg's round statistics, deaths, citations and manifest.
+- The Status tab and the Esc menu show the time dilation; the round's logs get tg's perf CSV, and AUTO_PROFILE writes tg's profiler files.
 - Space pirates: nine gangs demand a ransom at the communications console; refuse it and their ship arrives with ghost-crewed sleepers.
 - Pirate gear: a credit siphon, a loot locator and a cargo hold pad to sell hostages and cash; cannons, mounted guns and the Hand of Midas.
 - Bodies, eyes, implants and worn things glow in the dark as tg draws them: hazard vest stripes, ethereal clothes, glowing eyes and burning mobs.

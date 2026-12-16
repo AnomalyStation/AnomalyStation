@@ -470,6 +470,21 @@ public sealed class AdminDebugGameplayTests : IDisposable
     }
 
     [Fact]
+    public void Display_overlay_log_lists_the_overlay_changes_of_each_type()
+    {
+        var (w, boss, _) = Start();
+        using (w)
+        {
+            Verb(w, boss, "display_overlay_log");
+            UiWindowState log = boss.Session.Replica.UiWindows.Values
+                .FirstOrDefault(v => v.Interface == Limits.BrowseUiInterface && Page(v).Contains("ms (", StringComparison.Ordinal));
+            Assert.True(log != null, Titles(w, boss));
+            // tg's render_stats: "type => time ms (count) (avg:...)", the times 0 as the port's tick usage is virtual
+            Assert.Matches(@"<li>/[a-z_0-9/]+ => 0ms \(\d+\) \(avg:0\)", Page(log));
+        }
+    }
+
+    [Fact]
     public void Count_atoms_and_datums_report_the_instances_of_each_type()
     {
         var (w, boss, _) = Start();
@@ -914,14 +929,13 @@ public sealed class AdminDebugGameplayTests : IDisposable
             float fps = In(w, () => Dm.world.fps);
             foreach (string verb in new[]
             {
-                "set_server_fps", "debug_plane_masters", "display_overlay_log", "toggle_cdn", "run_empty_query",
+                "set_server_fps", "debug_plane_masters", "toggle_cdn", "run_empty_query",
                 "toggle_medal_disable", "reestablish_tts_connection", "allow_browser_inspect", "start_line_profiling", "stop_line_profiling", "show_line_profiling",
                 "export_save_to_dev_preference", "unload_ctf",
             })
                 Verb(w, boss, verb);
             Assert.True(Heard(chat, "fixed 20 frames-per-second"));
             Assert.True(Heard(chat, "Plane masters are"));
-            Assert.True(Heard(chat, "keeps no statistics"));
             Assert.True(Heard(chat, "CDN asset transport"));
             Assert.True(Heard(chat, "no medal hub"));
             Assert.True(Heard(chat, "CTF cannot be unloaded"));

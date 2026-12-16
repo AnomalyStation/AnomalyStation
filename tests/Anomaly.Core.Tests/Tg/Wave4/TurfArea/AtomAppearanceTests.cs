@@ -329,13 +329,14 @@ public class AtomAppearanceTests
         using (t.World.Enter())
         {
             var thing = Thing(t);
+            var stats = Dm.@new<datum_controller_subsystem_overlays>(); // SSoverlays, whose statistics count each change
             Assert.Equal(0, thing.overlays.len);
             thing.add_overlay(5);
             thing.add_overlay(Dm.list(6, 7));
             Assert.Equal(new object[] { 5, 6, 7 }, Dm.each(thing.overlays).Cast<object>().ToArray());
             thing.add_overlay(null);   // nothing to add
             Assert.Equal(3, thing.overlays.len);
-            Assert.Contains(DmWorldState.Current.DeferredSites, s => s.Contains("overlays.dm:86"));
+            Assert.Equal(new object[] { 0f, 3f }, Dm.each((DmList)stats.stats[thing.type]).Cast<object>().ToArray()); // time (virtual), count
         }
     }
 
@@ -346,6 +347,7 @@ public class AtomAppearanceTests
         using (t.World.Enter())
         {
             var thing = Thing(t);
+            var stats = Dm.@new<datum_controller_subsystem_overlays>(); // SSoverlays, whose statistics count each change
             thing.add_overlay(Dm.list(5, 6, 7, 6));
             thing.cut_overlay(6);                 // list minus value takes the last occurrence
             Assert.Equal(new object[] { 5, 6, 7 }, Dm.each(thing.overlays).Cast<object>().ToArray());
@@ -356,8 +358,7 @@ public class AtomAppearanceTests
 
             thing.cut_overlays();
             Assert.Equal(0, thing.overlays.len);
-            Assert.Contains(DmWorldState.Current.DeferredSites, s => s.Contains("overlays.dm:67"));
-            Assert.Contains(DmWorldState.Current.DeferredSites, s => s.Contains("overlays.dm:76"));
+            Assert.Equal(new object[] { 0f, 5f }, Dm.each((DmList)stats.stats[thing.type]).Cast<object>().ToArray()); // one add, three cuts, one cut-all
             Assert.Empty(t.Runtimes);
         }
     }

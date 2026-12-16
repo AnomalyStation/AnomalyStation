@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading;
 using Anomaly.Core.Kernel;
 
@@ -11,7 +12,8 @@ namespace Anomaly.Server;
 /// The host's side of <see cref="World.Profiler"/> (M3 I1b, the stalls): times each named piece of a tick (the scheduler,
 /// the world's phases, each subsystem's fire, tg's MC costs; each subsystem's init at boot) with the host's clock, and
 /// keeps per-window totals and maxima. A tick whose step is slow is reported with its pieces and the GC's collections and
-/// pause during it. Host thread only; nothing here enters the world.
+/// pause during it. Host thread only; nothing here enters the world. It is also BYOND's <c>world.Profile</c> for tg's profilers
+/// (<see cref="Profile"/>) and the real clock of tg's time dilation.
 /// </summary>
 public sealed class StepProfiler : IStepProfiler
 {
@@ -42,6 +44,22 @@ public sealed class StepProfiler : IStepProfiler
     /// <summary>The init times of the subsystems at boot, in order (milliseconds).</summary>
     public List<(string Name, double Ms)> Inits { get; } = new();
 
+    /// <summary>The piece the host times around a tick's replication and sending, tg's <c>SendMaps</c>.</summary>
+    public const string SendMapsPiece = "SendMaps";
+
+    // world.Profile's data: the procs' (every other piece and init) and sendmaps', each kept while its profiling runs
+    private readonly Dictionary<string, Entry> _profile = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Entry> _sendMaps = new(StringComparer.Ordinal);
+    private bool _profiling = true, _profilingSendMaps = true;
+    private double _lastSendMapsMs;
+    private readonly long _created = Stopwatch.GetTimestamp();
+
+    /// <inheritdoc/>
+    public double? RealTime => (Stopwatch.GetTimestamp() - _created) * 10.0 / Stopwatch.Frequency;
+
+    /// <inheritdoc/>
+    public float MapCpu => (float)(_lastSendMapsMs / (World.TickLag * 100) * 100);
+
     private string _initNow;
     private int _initsDone;
 
@@ -67,6 +85,13 @@ public sealed class StepProfiler : IStepProfiler
             Open o = _open.Pop();
             if (!string.Equals(o.Name, name ?? "?", StringComparison.Ordinal)) continue;
             double ms = (now - o.Start) * 1000.0 / Stopwatch.Frequency;
+            if (o.Name == SendMapsPiece)
+            {
+                _lastSendMapsMs = ms;
+                if (_profilingSendMaps) Add(_sendMaps, o.Name, ms, track: false);
+                return;
+            }
+            if (_profiling) Add(_profile, o.Name, ms, track: false);
             if (o.Name.StartsWith("init ", StringComparison.Ordinal))
             {
                 Inits.Add((o.Name.Substring(5), ms));
@@ -129,6 +154,25 @@ public sealed class StepProfiler : IStepProfiler
             sb.Append(CultureInfo.InvariantCulture, $" {kv.Key} {kv.Value.TotalMs / Math.Max(1, ticks):0.00}/{kv.Value.MaxMs:0.0}");
         foreach (Entry e in _window.Values) { e.Count = 0; e.TotalMs = 0; e.MaxMs = 0; }
         return sb.ToString();
+    }
+
+    /// <inheritdoc/>
+    public string Profile(int command, string type, bool json)
+    {
+        bool sendMaps = type == "sendmaps";
+        Dictionary<string, Entry> data = sendMaps ? _sendMaps : _profile;
+        string dot = null;
+        // BYOND's JSON in seconds for the procs (self, total and real are the piece's time: pieces are not split into callees),
+        // tg's sendmaps entries as name, value and calls
+        if (json)
+            dot = sendMaps
+                ? JsonSerializer.Serialize(data.Select(kv => new { name = kv.Key, value = kv.Value.TotalMs, calls = kv.Value.Count }))
+                : JsonSerializer.Serialize(data.OrderByDescending(kv => kv.Value.TotalMs).Select(kv => new
+                    { name = kv.Key, self = kv.Value.TotalMs / 1000, total = kv.Value.TotalMs / 1000, real = kv.Value.TotalMs / 1000, over = 0, calls = kv.Value.Count }));
+        if ((command & 2) != 0) data.Clear(); // PROFILE_CLEAR
+        if (sendMaps) _profilingSendMaps = (command & 1) == 0; // PROFILE_STOP, else start
+        else _profiling = (command & 1) == 0;
+        return dot;
     }
 
     /// <summary>All the run's pieces (name, count, total ms, max ms), largest total first.</summary>

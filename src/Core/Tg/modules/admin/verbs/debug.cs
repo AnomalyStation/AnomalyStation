@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // Toggle Medal Disable (no medal hub), Re-establish Connection To TTS (no TTS server), Allow Browser Inspect (BYOND's browser), Export
 // Save as Dev Preferences (BYOND's savefiles) and Unload CTF (capture the flag is not ported, so nothing was ever loaded). Each of these is a
 // verb that says so. Colorblind Testing and Toggle Pathfind Testing are translated in color_blind_test.cs and path_debugger.cs.
-// DEVIATION(DV1043): Display Overlay Log (SSoverlays keeps no statistics), the instance counts (a table in a window instead of
+// DEVIATION(DV1043): the instance counts (a table in a window instead of
 // a JSON download), Hard-Del-All (BYOND's del() has no counterpart: qdel with force), Del-All of a type that would clear the world
 // (refused). Debug Worn Item Sprites is offered only in a debugging build, as in tg.
 // The three verbs with no counterpart here (Toggle Medal Disable, Start and Stop Line Profiling) leave out tg's BLACKBOX_LOG_ADMIN_VERB.
@@ -875,9 +875,7 @@ public partial class datum_admin_verb_display_overlay_log : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
-        // render_stats(SSoverlays.stats, user): SSoverlays keeps no statistics (the overlay compiling is not timed, rules 13)
-        Dm.Deferred("code/modules/admin/verbs/debug.dm:562", "Display Overlay Log: SSoverlays.stats, overlay profiling (rules 13)");
-        to_chat(user, span_warning("The overlays subsystem keeps no statistics in this game."), confidential: TRUE);
+        render_stats(SSoverlays.stats, user);
         await DmTask.CompletedTask;
     }
 }

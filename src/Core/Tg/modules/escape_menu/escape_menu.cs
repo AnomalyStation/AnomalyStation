@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M10x slice G4 (D282): the whole file but the suicide icon (the clown head drawn over tg's Suicide button: the port's client
-// draws its Suicide button as a plain menu button), the hidden verb reset_held_keys_verb (the port's client has no stuck keys to reset: its keys are the client's own) and
-// the time dilation (SStime_track is not translated, DV205).
+// draws its Suicide button as a plain menu button), the hidden verb reset_held_keys_verb (the port's client has no stuck keys to reset: its keys are the client's own).
+// The time dilation reads the host's real clock (DV1630).
 // DEVIATION(DV44): tg's page is the tgui-escape-menu bundle in a BYOND browser control; the port's client draws the menu natively from
 // the same messages ("init", "state") and sends the same "action" messages.
 
@@ -87,7 +87,7 @@ public partial class datum_escape_menu : datum
         send_update(Dm.list(
             Dm.kv("serverTime", server_timestamp(format: "hh:mm:ss")),
             Dm.kv("shiftTime", SSticker.round_start_time == 0 ? "Pre-Game" : round_timestamp()),
-            // "timeDilation": SStime_track (DV205)
+            Dm.kv("timeDilation", Dm.text("[]", round(SStime_track?.time_dilation_current ?? 0, 1))),
             Dm.kv("admins", build_admin_list()),
             Dm.kv("players", build_player_list()),
             Dm.kv("ignoredOffline", build_ignored_offline())));
@@ -122,7 +122,7 @@ public partial class datum_escape_menu : datum
     // tg: code/modules/escape_menu/escape_menu.dm:102
     public virtual void on_round_start()
     {
-        send_update(Dm.list(Dm.kv("shiftTime", round_timestamp())));
+        send_update(Dm.list(Dm.kv("shiftTime", round_timestamp()), Dm.kv("timeDilation", Dm.text("[]", round(SStime_track?.time_dilation_current ?? 0, 1)))));
     }
 
     // tg: code/modules/escape_menu/escape_menu.dm:109
@@ -138,6 +138,7 @@ public partial class datum_escape_menu : datum
             Dm.kv("roundId", GLOB.round_id ?? "Unset"),
             Dm.kv("serverTime", server_timestamp(format: "hh:mm:ss")),
             Dm.kv("shiftTime", SSticker.round_start_time == 0 ? "Pre-Game" : round_timestamp()),
+            Dm.kv("timeDilation", Dm.text("[]", round(SStime_track?.time_dilation_current ?? 0, 1))),
             Dm.kv("mapName", SSmapping.current_map?.map_name ?? "Loading..."),
             Dm.kv("mapFeedbackLink", SSmapping.current_map?.feedback_link),
             Dm.kv("mapWebmap", SSmapping.current_map?.mapping_url),

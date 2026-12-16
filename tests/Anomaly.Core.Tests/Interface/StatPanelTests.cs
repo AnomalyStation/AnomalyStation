@@ -59,6 +59,7 @@ public class StatPanelTests
         Assert.Contains(global, line => line.StartsWith("Round ID: ", StringComparison.Ordinal));
         Assert.Contains(global, line => line.StartsWith("Server Time/NST: ", StringComparison.Ordinal));
         Assert.Contains(global, line => line.StartsWith("Shift Time/PT: ", StringComparison.Ordinal));
+        Assert.Contains("Time Dilation: 0% AVG:(0%, 0%, 0%)", global); // no host clock in a core world: the dilation reads 0
         Assert.True(global[0] == "Loading" || global[0].StartsWith("Map: ", StringComparison.Ordinal), global[0]);
         // a human has no lines of its own: tg's offset line only
         Assert.Equal(new[] { "" }, status.GetProperty("other_str").EnumerateArray().Select(e => e.GetString()));
@@ -144,6 +145,11 @@ public class StatPanelTests
             foreach (datum_controller_subsystem ss in Dm.each<datum_controller_subsystem>(Master.subsystems))
             {
                 string line = Dm.str(ss.stat_entry());
+                if (ss is datum_controller_subsystem_profiler)
+                {
+                    Assert.Equal("F:0ms|W:0ms", line); // tg's profiler writes only its own costs (profiler.dm:9-12), 0 as tick usage is virtual
+                    continue;
+                }
                 // tg's subsystem line: its cost, tick usage and overrun, ticks, then its own text; or OFFLINE and its text
                 Assert.Matches(@"^(-?[\d.]+ms\|-?[\d.]+%\(-?[\d.]+%\)\|[\d.]+ |OFFLINE\t)", line);
             }

@@ -9,13 +9,14 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The /world procs are DmWorld extension methods (rules 1.5). Translated: Genesis (without byond-tracy, BYOND's profiler and
-// the debugger, rules 13), New, InitTgs (a no-op seam: TGS is not ported, rules 13), ConfigLoaded and SetupLogs (with deferred
+// The /world procs are DmWorld extension methods (rules 1.5). Translated: Genesis (without byond-tracy and the debugger,
+// rules 13), New, InitTgs (a no-op seam: TGS is not ported, rules 13), ConfigLoaded and SetupLogs (with deferred
 // leaves for the admin, poll, RETA, changelog and revision parts, M9-M10), RunUnattendedFunctions, get_world_state_for_logging,
-// Tick, increase_max_x, increase_max_y, incrementMaxZ, change_fps, change_tick_lag (both under DV6) and on_tickrate_change.
+// Tick, increase_max_x, increase_max_y, incrementMaxZ, change_fps, change_tick_lag (both under DV6), on_tickrate_change and
+// Profile (over the host's profiler, DV1631).
 // Not translated (M10 round loop, admin and hub tooling, or test-run only): HandleTestRun, queue_performance_tests,
 // run_performance_tests, Topic, AnnouncePR, FinishTestRun, check_hard_reboot, Reboot, Del, update_status,
-// update_hub_visibility and Profile (profiling, rules 13).
+// update_hub_visibility.
 
 public partial class datum_controller_global_vars
 {
@@ -126,8 +127,8 @@ public static partial class GlobalProcs
         // tg: code/game/world.dm:68-85  if(!tracy_initialized) Tracy = new ... Genesis(tracy_initialized = TRUE): PORT: byond-tracy, a
         // native profiler, is not ported (translation-rules.md 13), so Genesis never restarts itself with it.
 
-        // tg: code/game/world.dm:87-88  Profile(PROFILE_RESTART) and Profile(PROFILE_RESTART, type = "sendmaps"): PORT: BYOND's
-        // profiler is not ported (translation-rules.md 13).
+        world.Profile(PROFILE_RESTART);
+        world.Profile(PROFILE_RESTART, type: "sendmaps");
 
         // Write everything to this log file until we get to SetupLogs() later
         world._initialize_log_files(Dm.text("data/logs/config_error.[].log", GUID()));
@@ -530,9 +531,10 @@ public static partial class GlobalProcs
     }
 
     // tg: code/game/world.dm:522
+    // DEVIATION(DV1631): BYOND's profiler is the host's (World.Profiler): it times each subsystem's init and fire and the tick's
+    // pieces, not each proc; without a host profiler the data is empty.
     public static object Profile(this DmWorld world, object command = null, object type = null, object format = null)
     {
-        Dm.NotTranslated("code/game/world.dm:522", "Profile: BYOND's profiler is not ported (translation-rules.md 13)");
-        return null;
+        return World.CurrentOrNull?.Profiler?.Profile((int)Dm.num(command), type as string, Dm.text("[]", format) == "json");
     }
 }

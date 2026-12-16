@@ -1283,7 +1283,7 @@ proc	/	remove_radio_all	code/game/communications.dm:86	radio	yes	full	global
 proc	/	remove_verb	code/__HELPERS/verbs.dm:67	target,verb_or_list_to_remove	yes	full	global
 proc	/	remove_wibbly_filters	code/__HELPERS/filters.dm:358	in_atom,remove_duration	yes	full	global
 proc	/	rename_area	code/__HELPERS/areas.dm:314	area_to_rename,new_name	yes	full	global
-proc	/	render_stats	code/__HELPERS/stat_tracking.dm:2	stats,user,sort	no	-	global
+proc	/	render_stats	code/__HELPERS/stat_tracking.dm:2	stats,user,sort	yes	full	global
 proc	/	reorder_pixels	code/__HELPERS/icons.dm:1443	icon_width,icon_height,grid_width,grid_height,frames	no	-	global
 proc	/	repeat_string	code/__HELPERS/text.dm:448	times,string	yes	full	global
 proc	/	repopulate_lights	code/modules/admin/verbs/light_debug.dm:320	sources	yes	full	global
@@ -3385,7 +3385,7 @@ proc	/datum/controller/subsystem/dbcore	New	code/controllers/subsystem/dbcore.dm
 proc	/datum/controller/subsystem/dbcore	Initialize	code/controllers/subsystem/dbcore.dm:51		no	-	proc
 proc	/datum/controller/subsystem/dbcore	OnConfigLoad	code/controllers/subsystem/dbcore.dm:64		no	-	proc
 proc	/datum/controller/subsystem/dbcore	stat_entry	code/controllers/subsystem/dbcore.dm:90	msg	yes	full	proc
-proc	/datum/controller/subsystem/dbcore	reset_tracking	code/controllers/subsystem/dbcore.dm:95		no	-	proc root
+proc	/datum/controller/subsystem/dbcore	reset_tracking	code/controllers/subsystem/dbcore.dm:95		yes	full	proc root
 proc	/datum/controller/subsystem/dbcore	fire	code/controllers/subsystem/dbcore.dm:100	resumed	no	-	proc
 proc	/datum/controller/subsystem/dbcore	create_active_query	code/controllers/subsystem/dbcore.dm:135	query	no	-	proc root
 proc	/datum/controller/subsystem/dbcore	process_query	code/controllers/subsystem/dbcore.dm:145	query	no	-	proc root
@@ -3511,10 +3511,10 @@ proc	/datum/controller/subsystem/icon_smooth	Initialize	code/controllers/subsyst
 proc	/datum/controller/subsystem/icon_smooth	free_deferred	code/controllers/subsystem/icon_smooth.dm:68	source_to_free	yes	full	proc root
 proc	/datum/controller/subsystem/icon_smooth	add_to_queue	code/controllers/subsystem/icon_smooth.dm:74	thing	yes	full	proc root
 proc	/datum/controller/subsystem/icon_smooth	remove_from_queues	code/controllers/subsystem/icon_smooth.dm:88	thing	yes	full	proc root
-type	/datum/controller/subsystem/init_profiler	/datum/controller/subsystem	code/controllers/subsystem/init_profiler.dm:6	inert	datum_controller_subsystem_init_profiler	0	0
-proc	/datum/controller/subsystem/init_profiler	New	code/controllers/subsystem/init_profiler.dm:5		no	-	proc
-proc	/datum/controller/subsystem/init_profiler	Initialize	code/controllers/subsystem/init_profiler.dm:10		no	-	proc
-proc	/datum/controller/subsystem/init_profiler	write_init_profile	code/controllers/subsystem/init_profiler.dm:15		no	-	proc root
+type	/datum/controller/subsystem/init_profiler	/datum/controller/subsystem	code/controllers/subsystem/init_profiler.dm:6	live	datum_controller_subsystem_init_profiler	1	0
+proc	/datum/controller/subsystem/init_profiler	New	code/controllers/subsystem/init_profiler.dm:5		yes	full	proc
+proc	/datum/controller/subsystem/init_profiler	Initialize	code/controllers/subsystem/init_profiler.dm:10		yes	full	proc
+proc	/datum/controller/subsystem/init_profiler	write_init_profile	code/controllers/subsystem/init_profiler.dm:15		yes	full	proc root
 type	/datum/controller/subsystem/verb_manager	/datum/controller/subsystem	code/controllers/subsystem/verb_manager.dm:23	base	datum_controller_subsystem_verb_manager	1	0
 proc	/datum/controller/subsystem/verb_manager	New	code/controllers/subsystem/verb_manager.dm:22		yes	full	proc
 proc	/datum/controller/subsystem/verb_manager	can_queue_verb	code/controllers/subsystem/verb_manager.dm:118	incoming_callback	yes	full	proc root
@@ -3708,11 +3708,11 @@ proc	/datum/controller/subsystem/ore_generation	New	code/controllers/subsystem/o
 proc	/datum/controller/subsystem/ore_generation	Initialize	code/controllers/subsystem/ore_generation.dm:30		yes	full	proc
 proc	/datum/controller/subsystem/ore_generation	calculate_ore_spread	code/controllers/subsystem/ore_generation.dm:92		yes	full	proc root
 proc	/datum/controller/subsystem/ore_generation	fire	code/controllers/subsystem/ore_generation.dm:144	resumed	yes	full	proc
-type	/datum/controller/subsystem/overlays	/datum/controller/subsystem	code/controllers/subsystem/overlays.dm:2	inert	datum_controller_subsystem_overlays	0	0
-proc	/datum/controller/subsystem/overlays	New	code/controllers/subsystem/overlays.dm:1		no	-	proc
-proc	/datum/controller/subsystem/overlays	PreInit	code/controllers/subsystem/overlays.dm:6		no	-	proc
-proc	/datum/controller/subsystem/overlays	Shutdown	code/controllers/subsystem/overlays.dm:9		no	-	proc
-proc	/datum/controller/subsystem/overlays	Recover	code/controllers/subsystem/overlays.dm:12		no	-	proc
+type	/datum/controller/subsystem/overlays	/datum/controller/subsystem	code/controllers/subsystem/overlays.dm:2	live	datum_controller_subsystem_overlays	1	0
+proc	/datum/controller/subsystem/overlays	New	code/controllers/subsystem/overlays.dm:1		yes	full	proc
+proc	/datum/controller/subsystem/overlays	PreInit	code/controllers/subsystem/overlays.dm:6		yes	full	proc
+proc	/datum/controller/subsystem/overlays	Shutdown	code/controllers/subsystem/overlays.dm:9		yes	full	proc
+proc	/datum/controller/subsystem/overlays	Recover	code/controllers/subsystem/overlays.dm:12		yes	full	proc
 type	/datum/controller/subsystem/pai	/datum/controller/subsystem	code/controllers/subsystem/pai.dm:2	live	datum_controller_subsystem_pai	1	0
 proc	/datum/controller/subsystem/pai	New	code/controllers/subsystem/pai.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/pai	ui_interact	code/controllers/subsystem/pai.dm:12	user,ui	yes	full	proc
@@ -3785,16 +3785,16 @@ proc	/datum/controller/subsystem/polling	polling_finished	code/controllers/subsy
 proc	/datum/controller/subsystem/polling	stat_entry	code/controllers/subsystem/polling.dm:330	msg	yes	full	proc
 proc	/datum/controller/subsystem/polling	duplicate_message_check	code/controllers/subsystem/polling.dm:338	poll_to_check	yes	full	proc root
 proc	/datum/controller/subsystem/polling	get_next_poll_to_finish	code/controllers/subsystem/polling.dm:344		yes	full	proc root
-type	/datum/controller/subsystem/profiler	/datum/controller/subsystem	code/controllers/subsystem/profiler.dm:2	inert	datum_controller_subsystem_profiler	0	0
-proc	/datum/controller/subsystem/profiler	New	code/controllers/subsystem/profiler.dm:1		no	-	proc
-proc	/datum/controller/subsystem/profiler	stat_entry	code/controllers/subsystem/profiler.dm:9	msg	no	-	proc
-proc	/datum/controller/subsystem/profiler	Initialize	code/controllers/subsystem/profiler.dm:14		no	-	proc
-proc	/datum/controller/subsystem/profiler	OnConfigLoad	code/controllers/subsystem/profiler.dm:22		no	-	proc
-proc	/datum/controller/subsystem/profiler	fire	code/controllers/subsystem/profiler.dm:30		no	-	proc
-proc	/datum/controller/subsystem/profiler	Shutdown	code/controllers/subsystem/profiler.dm:33		no	-	proc
-proc	/datum/controller/subsystem/profiler	StartProfiling	code/controllers/subsystem/profiler.dm:39		no	-	proc root
-proc	/datum/controller/subsystem/profiler	StopProfiling	code/controllers/subsystem/profiler.dm:43		no	-	proc root
-proc	/datum/controller/subsystem/profiler	DumpFile	code/controllers/subsystem/profiler.dm:47	allow_yield	no	-	proc root
+type	/datum/controller/subsystem/profiler	/datum/controller/subsystem	code/controllers/subsystem/profiler.dm:2	live	datum_controller_subsystem_profiler	1	0
+proc	/datum/controller/subsystem/profiler	New	code/controllers/subsystem/profiler.dm:1		yes	full	proc
+proc	/datum/controller/subsystem/profiler	stat_entry	code/controllers/subsystem/profiler.dm:9	msg	yes	full	proc
+proc	/datum/controller/subsystem/profiler	Initialize	code/controllers/subsystem/profiler.dm:14		yes	full	proc
+proc	/datum/controller/subsystem/profiler	OnConfigLoad	code/controllers/subsystem/profiler.dm:22		yes	full	proc
+proc	/datum/controller/subsystem/profiler	fire	code/controllers/subsystem/profiler.dm:30		yes	full	proc
+proc	/datum/controller/subsystem/profiler	Shutdown	code/controllers/subsystem/profiler.dm:33		yes	full	proc
+proc	/datum/controller/subsystem/profiler	StartProfiling	code/controllers/subsystem/profiler.dm:39		yes	full	proc root
+proc	/datum/controller/subsystem/profiler	StopProfiling	code/controllers/subsystem/profiler.dm:43		yes	full	proc root
+proc	/datum/controller/subsystem/profiler	DumpFile	code/controllers/subsystem/profiler.dm:47	allow_yield	yes	full	proc root
 type	/datum/controller/subsystem/queuelinks	/datum/controller/subsystem	code/controllers/subsystem/queuelinks.dm:4	live	datum_controller_subsystem_queuelinks	1	0
 proc	/datum/controller/subsystem/queuelinks	New	code/controllers/subsystem/queuelinks.dm:3		yes	full	proc
 proc	/datum/controller/subsystem/queuelinks	add_to_queue	code/controllers/subsystem/queuelinks.dm:11	what,id,queue_max	yes	full	proc root
@@ -4030,10 +4030,10 @@ type	/datum/controller/subsystem/throwing	/datum/controller/subsystem	code/contr
 proc	/datum/controller/subsystem/throwing	New	code/controllers/subsystem/throwing.dm:4		yes	full	proc
 proc	/datum/controller/subsystem/throwing	stat_entry	code/controllers/subsystem/throwing.dm:14	msg	yes	full	proc
 proc	/datum/controller/subsystem/throwing	fire	code/controllers/subsystem/throwing.dm:19	resumed	yes	full	proc
-type	/datum/controller/subsystem/time_track	/datum/controller/subsystem	code/controllers/subsystem/time_track.dm:2	inert	datum_controller_subsystem_time_track	0	0
-proc	/datum/controller/subsystem/time_track	New	code/controllers/subsystem/time_track.dm:1		no	-	proc
-proc	/datum/controller/subsystem/time_track	Initialize	code/controllers/subsystem/time_track.dm:43		no	-	proc
-proc	/datum/controller/subsystem/time_track	fire	code/controllers/subsystem/time_track.dm:81		no	-	proc
+type	/datum/controller/subsystem/time_track	/datum/controller/subsystem	code/controllers/subsystem/time_track.dm:2	live	datum_controller_subsystem_time_track	1	0
+proc	/datum/controller/subsystem/time_track	New	code/controllers/subsystem/time_track.dm:1		yes	full	proc
+proc	/datum/controller/subsystem/time_track	Initialize	code/controllers/subsystem/time_track.dm:43		yes	full	proc
+proc	/datum/controller/subsystem/time_track	fire	code/controllers/subsystem/time_track.dm:81		yes	full	proc
 type	/datum/controller/subsystem/title	/datum/controller/subsystem	code/controllers/subsystem/title.dm:2	live	datum_controller_subsystem_title	1	0
 proc	/datum/controller/subsystem/title	New	code/controllers/subsystem/title.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/title	Initialize	code/controllers/subsystem/title.dm:10		yes	full	proc

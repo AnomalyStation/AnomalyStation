@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // neither initializes nor fires; SQL is not translated (rules 13). M10 slice I: the round row (InitializeRound, SetRoundStart,
 // SetRoundEnd) through the host's database (RoundDatabaseSeam). Connect, IsConnected and Disconnect are tg's own, down to the
 // sql_enabled check: with the database off (the port's case) they report no connection, so the callers take tg's no-database
-// paths (the library's consoles); the connection pool behind an enabled config is not translated.
+// paths (the library's consoles); the connection pool behind an enabled config is not translated. reset_tracking for SStime_track.
 
 // tg: code/controllers/subsystem/dbcore.dm:2 SUBSYSTEM_DEF(dbcore)
 [DmPath("/datum/controller/subsystem/dbcore")]
@@ -25,6 +25,14 @@ public partial class datum_controller_subsystem_dbcore : datum_controller_subsys
     {
         msg = Dm.text("\n  P:[]|Active:[]|Standby:[]", length(all_queries), length(queries_active), length(queries_standby));
         return base.stat_entry(msg);
+    }
+
+    // tg: code/controllers/subsystem/dbcore.dm:95
+    public virtual void reset_tracking()
+    {
+        all_queries_num = 0;
+        queries_active_num = 0;
+        queries_standby_num = 0;
     }
 
     // tg: code/controllers/subsystem/dbcore.dm:3

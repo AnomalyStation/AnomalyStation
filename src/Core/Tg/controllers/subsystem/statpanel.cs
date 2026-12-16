@@ -11,14 +11,26 @@ namespace Anomaly.Core.Tg;
 
 // The whole file. Each client's stat panel is its tgui window "statbrowser" (client/New); what this subsystem sends there goes
 // out as the window's messages (tgui_window send_message, DV44), which the replicator hands to the client's stat panel window.
-// DEVIATION(DV1310): the Status tab leaves out what has no source in the port: the
-// time dilation line (SStime_track is not ported, as DV205's escape menu) and BYOND's map feedback and web map links. The MC
-// tab's byond-tracy lines are under MC_TAB_TRACY_INFO, not defined in a build.
-// The var block (name, wait 4, priority, runlevels, SS_NO_INIT, currentrun, global_data, mc_data, the waits, num_fires) is generated.
+// DEVIATION(DV1310): the Status tab leaves out what has no source in the port: BYOND's map feedback and web map links. The MC
+// tab's byond-tracy lines are under MC_TAB_TRACY_INFO, not defined in a build. The time dilation line reads the host's real clock
+// (DV1630), so global_data, a display cache, stays out of the state hash.
+// The var block (currentrun, mc_data, the waits, num_fires) is generated.
 
 // tg: code/controllers/subsystem/statpanel.dm:1  SUBSYSTEM_DEF(statpanels)
 public partial class datum_controller_subsystem_statpanels : datum_controller_subsystem
 {
+    [NotHashed] public DmList global_data; // tg: code/controllers/subsystem/statpanel.dm:8
+
+    // tg: code/controllers/subsystem/statpanel.dm:2
+    public datum_controller_subsystem_statpanels()
+    {
+        name = "Stat Panels";
+        wait = 4;
+        priority = 390;
+        runlevels = 15;
+        ss_flags = 1;
+    }
+
     // The New() that SUBSYSTEM_DEF(statpanels) defines (__DEFINES/MC.dm:93-96), with NEW_SS_GLOBAL(SSstatpanels) inline.
     // tg: code/controllers/subsystem/statpanel.dm:1
     public override async DmTask New(params object[] __extra)
@@ -57,8 +69,9 @@ public partial class datum_controller_subsystem_statpanels : datum_controller_su
             global_data.Add(
                 Dm.text("Round ID: []", Dm.truthy(GLOB.round_id) ? GLOB.round_id : "NULL"),
                 Dm.text("Server Time/NST: []", server_timestamp(format: "YYYY-MM-DD hh:mm:ss", ic_time: TRUE)),
-                Dm.text("Shift Time/PT: []", SSticker.round_start_time == 0 ? "Pre-Game" : round_timestamp()));
-            // "Time Dilation: ...": DV1310
+                Dm.text("Shift Time/PT: []", SSticker.round_start_time == 0 ? "Pre-Game" : round_timestamp()),
+                Dm.text("Time Dilation: []% AVG:([]%, []%, []%)", round(SStime_track?.time_dilation_current ?? 0, 1), round(SStime_track?.time_dilation_avg_fast ?? 0, 1),
+                    round(SStime_track?.time_dilation_avg ?? 0, 1), round(SStime_track?.time_dilation_avg_slow ?? 0, 1)));
 
             if (Dm.truthy(SSshuttle?.emergency))
             {

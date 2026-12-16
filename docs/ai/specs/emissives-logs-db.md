@@ -1,5 +1,14 @@
 # Emissives, the game logs and statistics, the database: the plan (D446)
 
+**L3 (profiling).** Core: `SStime_track` (`time_track.cs`) writes tg's `perf-N-map.csv` in the round's log folder every 10 s and
+gives the Status tab's time dilation line and the escape menu's (client `EscMenu.cs`) their value back (DV1310 and DV205 updated);
+its real time is the host's clock through `IStepProfiler.RealTime`, its `maptick` the host's replication and sending
+(`MapCpu`), and its dilation stays out of the state hash and off `glide_size_multiplier` (DV1630). `world.Profile` is the host's
+`StepProfiler` (DV1631): `SSprofiler` and `SSinit_profiler` write tg's `init_profiler.json` and `profiler/profiler-N.json`,
+`sendmaps-N.json` with `AUTO_PROFILE` (passed through from `server.txt` with `PROFILER_INTERVAL`); the host times its
+replication and sending as tg's `SendMaps`. SSoverlays is live with tg's statistics (`STAT_LOG_ENTRY` in the five overlay procs,
+times 0 as tick usage is virtual), `overlay.log` at shutdown and the Display Overlay Log verb (`render_stats`). Server test
+`ProfilingLogGameplayTests` (seed 21160). Leftovers: not-translated.md section 458.
 **L2 (the blackbox).** `blackbox.dm` whole but Recover (rules 13): the feedback datums and `record_feedback`'s tallies, nested
 tallies, associative records and text with tg's JSON, the versions at Initialize, `CheckPlayerCount`, `FinalFeedback`, `Seal`,
 `LogBroadcast`, `ReportDeath`, `ReportCitation`, `ReportManifest` and `ReportRoundstartManifest`. Storage: migration 7 adds tg's
@@ -221,9 +230,9 @@ its commit and the escape shuttle's name (`controllers/subsystem/ticker.dm:309-3
 | E4 | Bodies, organs and worn things | 18 | 1.5 d | E1 | planned |
 | E5 | Floors, decals and effects | 17 | 1 d | E1 | planned |
 | E6 | Creatures, items, furniture; the DV12 sweep | 31 | 1.5 d | E1-E5 | planned |
+| L3 | Profiling: the time track, the profilers' files, the overlay stats | 5 | 1 d | L1 | done (branch l3) |
 | L2 | The blackbox: the round's statistics in the database | 18 | 1.5 d | L1 | done (branch l2) |
 | L1 | The round logs on: every category, the log windows, the small log sites | 21 | 1 d | answers Q1, Q2 | done |
-| L3 | Profiling: the time track, the profilers' files, the overlay stats | 5 | 1 d | L1 | planned |
 | DB1 | The launcher account as the key; first seen and the player's age; the connection log | 1 | 1.5 d | L2 (migration order), answers Q3, Q4 | planned |
 | DB2 | The round's row, the admins' tables, the last tables; the restart test | 5 | 1 d | DB1 | planned |
 
