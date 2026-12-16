@@ -494,6 +494,7 @@ public static class DevCommandLine
         + "  antag [WHO] TYPE                         tg's traitor panel: makes WHO's mind an antagonist of TYPE (/datum/antagonist/traitor)\n"
         + "  rift WHO                                 opens a carp rift at the feet of WHO, a space dragon, outside its chosen areas too\n"
         + "  buy [WHO] TYPE                           the uplink's buy button: WHO's traitor uplink buys TYPE (/datum/uplink_item/...)\n"
+        + "                                           or WHO's heretic learns TYPE (/datum/heretic_knowledge/...), free\n"
         + "  robotize WHO                             tg's admin Make Cyborg: WHO becomes a cyborg (Robotize)\n"
         + "  aiize WHO [here]                         tg's admin Make AI: WHO becomes an AI at an AI spawn (here: where WHO stands)\n"
         + "  paiize WHO                               tg's admin Make pAI: a pAI card at WHO's feet and WHO's player the pAI in it\n"
@@ -981,7 +982,8 @@ public static class DevCommandLine
             case DevVerb.Buy:
             {
                 if (w.Length != 2 && w.Length != 3) return Fail("usage: buy [WHO] TYPE", out error);
-                if (!IsTypePath(w[^1], "/datum/uplink_item")) return Fail($"'{w[^1]}' is not a type path (/datum/uplink_item/...)", out error);
+                if (!IsTypePath(w[^1], "/datum/uplink_item") && !IsTypePath(w[^1], "/datum/heretic_knowledge"))
+                    return Fail($"'{w[^1]}' is not a type path (/datum/uplink_item/... or /datum/heretic_knowledge/...)", out error);
                 command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
                 return true;
             }

@@ -195,4 +195,18 @@ public class HereticRisenAndBackdoorTests
         Assert.True(r.In(() => gate.consents_to_entry(bob)));
         r.AssertNoRuntimes();
     }
+    [Fact]
+    public void The_heretics_empty_hand_on_the_rune_offers_the_Shattered_Ritual_in_its_radial()
+    {
+        var (r, _, bob, _) = Room(19604);
+        datum_antagonist_heretic heretic = MakeHeretic(r, bob);
+        Learn<datum_heretic_knowledge_limited_amount_risen_corpse>(r, heretic);
+        var rune = Place<obj_effect_heretic_rune_big>(r, 4, 5);
+        r.In(() => { if (bob.get_active_held_item() is obj_item held) Waiting.NoSleep(bob.dropItemToGround(held)); });
+        r.In(() => Waiting.Detach(bob.ClickOn(rune)));
+        r.Step(2);
+        string[] names = r.In(() => Dm.each_cast<datum_radial_menu>(bob.client.dm_radial_menus).SelectMany(m => m.dm_elements.Select(e => e.Name)).ToArray());
+        Assert.Contains("Shattered Ritual", names);
+        r.AssertNoRuntimes();
+    }
 }
