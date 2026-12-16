@@ -192,6 +192,11 @@ public class HereticSideKnowledgeTests
         r.In(() => Waiting.NoSleep(bob.forceMove(locate(6, 5, 1))));
         r.Step(2);
         r.In(() => Waiting.Detach(crucible.attack_hand(bob)));
+        r.Step(2);
+        // each slice shows its brew's bottle (mawed_crucible.dm:176)
+        string[] pictures = r.In(() => Dm.each_cast<datum_radial_menu>(bob.client.dm_radial_menus).Single().dm_elements
+            .Select(e => e.Icon == null ? "none" : Dm.str(e.Icon.icon) + ":" + Dm.str(e.Icon.icon_state)).OrderBy(p => p, StringComparer.Ordinal).ToArray());
+        Assert.Equal(new[] { "icons/obj/antags/eldritch.dmi:clarity", "icons/obj/antags/eldritch.dmi:crucible_soul", "icons/obj/antags/eldritch.dmi:marshal" }, pictures);
         PickRadial(r, bob, "dusk and dawn");
         // the brew lands at the crucible's foot
         var potion = r.In(() => Dm.each<obj_item_eldritch_potion_duskndawn>(range(1, crucible)).FirstOrDefault());
