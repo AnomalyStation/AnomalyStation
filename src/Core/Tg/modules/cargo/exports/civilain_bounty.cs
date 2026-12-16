@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 public partial class datum_export_bounty_box : datum_export
 {
     // tg: code/modules/cargo/exports/civilain_bounty.dm:7
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var cube = (obj_item_bounty_cube)exported_item;
         return cube.bounty_value + (cube.bounty_value * cube.speed_bonus);

@@ -1531,3 +1531,16 @@ until their models exist:
 - **The bounty trap** (`icons/obj/weapons/restraints.dmi` `bounty_trap_off`, set `bounty_trap_on`): a folding floor snare.
 - **The hunters' sleeper pods** (`icons/obj/machines/sleeper.dmi` `sleeper`, `sleeper_s`, the psykers' `psykerpod`): the pods the
   hunters wake in, the sleeper model where one exists.
+
+The pirates' ships (`antagonists/pirate/pirate_shuttle_equipment.dm`, `structures/cannons/`, `_maps/shuttles/pirate/`, A23) bring gear
+drawn as tg's 2D sprites until their models exist:
+- **The data siphon** (shuttle scrambler, `icons/obj/machines/dominator.dmi` `dominator`, active `dominator-Blue`): a tall pylon that
+  glows blue while it siphons the station's credits.
+- **The booty locator** (`icons/obj/machines/research.dmi` `tdoppler`): a dense scanner console that names a valuable's area aloud.
+- **The cannons** (`icons/obj/weapons/cannons.dmi` `falconet_patina` with the firing flick `falconet_patina_fire`, the trash cannon
+  `garbagegun`): a rotatable deck cannon facing its muzzle's direction, and the junk version on a skateboard.
+- **The mounted guns** (`icons/obj/weapons/cannons.dmi` `canister_gatling`, `pipeorgangun`, `ratvarian_repeater`, `improvised_ballista`,
+  each with its `_fire` state; the ballista's `improvised_ballista_loaded` and `_loaded_prod`): rotatable floor guns that spin or
+  recoil while firing.
+- **The cannonball stacks** (`icons/obj/stack_objects.dmi` `cannonballs`, `cannonballs_2` to `_14`, `emp_cannonballs`,
+  `biggest_cannonballs`, `trashballs`): piles of balls that grow with the stack.

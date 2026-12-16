@@ -89,7 +89,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
 | A21 | Space dragon and the carp rifts | 1 | 3 | 1.5 d | done |
 | A22 | Giant spiders | 1 | 9 | 1.5 d | done |
-| A23 | Pirates | 2 (a-b) | 6 | 2.5 d | a done; b planned |
+| A23 | Pirates | 2 (a-b) | 6 | 2.5 d | done (a, b) |
 | A24 | Space ninja | 2 (a-b) | 41 | 2.5 d | planned; b after B35-B38 |
 | A25 | Voidwalker and sunwalker | 1 | 2 | 1.5 d | done |
 | A26 | Fugitives and their hunters | 1 | 5 | 2 d | done |
@@ -455,3 +455,10 @@ console (paid, refused, underpaid and late answers), and the nine ships converte
 DV1484 (a world without the pirates' strings leaves the ship unnamed), DV1485 (the soft cap's flip without `usr`). The ships'
 equipment, the exports, the cannons, the Hand of Midas and the deathmatch loadouts are part b. Tests: PirateTests 8, the server's
 PirateGameplayTests (Meta). Not-translated section 405.
+**A23 b** (the pirates' gear). The rest of `pirate_shuttle_equipment.dm` (the shuttle scrambler siphoning the cargo budget, blockading
+trade and jamming research; the loot locator; the pirates' exports of hostages, parrots, cash and holochips, sold at the cargo hold pad
+through tg's CargoHoldTerminal window), `structures/cannons/` whole (the cannons with their balls, gunpowder or welding fuel and lit
+fuse, the canister gatling, the pipe organ gun, the Ratvarian repeater and the improvised ballista with its spears and
+`projectile_instance_drop`), the Hand of Midas with Midas Blight, and the deathmatch's lizard and felinid loadouts (live already, now
+tested). Ice Box's mounted guns are the same types, live once Ice Box is converted. No new deviations. Tests: PirateGearTests 9,
+CargoHoldTerminalWindowTests, PirateGameplayTests (Meta: the terminal's window and sale, a cannon fired). Section 405 is closed.

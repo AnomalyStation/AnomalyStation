@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 public partial class datum_export_paperwork : datum_export
 {
     // tg: code/modules/cargo/exports/stamped_paperwork.dm:8
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var sold_paperwork = (obj_item_paperwork)exported_item;
         return Dm.truthy(sold_paperwork.stamped) ? base.get_base_cost(exported_item) : -cost;
@@ -26,7 +26,7 @@ public partial class datum_export_paperwork : datum_export
 public partial class datum_export_photocopy : datum_export
 {
     // tg: code/modules/cargo/exports/stamped_paperwork.dm:21
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var sold_paperwork = (obj_item_paperwork_photocopy)exported_item;
         if (Dm.truthy(sold_paperwork.stamped) && !Dm.truthy(backfired)) //Upon backfiring, no more photocopies are processed or sold until the next cargo shipment

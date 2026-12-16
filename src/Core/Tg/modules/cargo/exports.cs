@@ -99,7 +99,7 @@ public static partial class GlobalProcs
         object sold = EXPORT_NOT_SOLD;
         foreach (datum_export export in Dm.each_cast<datum_export>(GLOB.exports_list))
         {
-            if (Dm.truthy(export.applies_to(exported_atom as obj, apply_elastic, export_markets)))
+            if (Dm.truthy(export.applies_to(exported_atom, apply_elastic, export_markets)))
             {
                 if (!Dm.truthy(dry_run) && Dm.truthy(Dm.bitand(exported_atom.SEND_SIGNAL(COMSIG_ITEM_PRE_EXPORT, Dm.list(exported_atom)), COMPONENT_STOP_EXPORT)))
                     break;
@@ -109,7 +109,7 @@ public static partial class GlobalProcs
                     external_report.all_contents_scannable = FALSE;
                     break;
                 }
-                sold = await export.sell_object(exported_atom as obj, external_report, dry_run, apply_elastic);
+                sold = await export.sell_object(exported_atom, external_report, dry_run, apply_elastic);
                 break;
             }
         }
@@ -154,7 +154,7 @@ public partial class datum_export : datum
      * * obj/exported_item - the item we whos base cost we are trying to compute
     */
     // tg: code/modules/cargo/exports.dm:150
-    public virtual object get_base_cost(obj exported_item = null)
+    public virtual object get_base_cost(atom_movable exported_item = null)
     {
         return cost;
     }
@@ -167,7 +167,7 @@ public partial class datum_export : datum
      * * obj/exported_item - the amount of units in this exported item
     */
     // tg: code/modules/cargo/exports.dm:160
-    public virtual object get_amount(obj exported_item = null)
+    public virtual object get_amount(atom_movable exported_item = null)
     {
         return 1;
     }
@@ -180,7 +180,7 @@ public partial class datum_export : datum
      * * apply_elastic - should we use elasticity
     */
     // tg: code/modules/cargo/exports.dm:171  (SHOULD_NOT_OVERRIDE)
-    public float get_cost(obj exported_item = null, object apply_elastic = null)
+    public float get_cost(atom_movable exported_item = null, object apply_elastic = null)
     {
         apply_elastic ??= TRUE;
         float total = Dm.num(get_base_cost(exported_item)) * Dm.num(get_amount(exported_item));
@@ -193,7 +193,7 @@ public partial class datum_export : datum
 
     /// Checks if the item is fit for export datum.
     // tg: code/modules/cargo/exports.dm:182
-    public virtual object applies_to(obj exported_item = null, object apply_elastic = null, DmList export_markets = null)
+    public virtual object applies_to(atom_movable exported_item = null, object apply_elastic = null, DmList export_markets = null)
     {
         apply_elastic ??= TRUE;
         foreach (object found_market in Dm.each(export_markets))
@@ -222,7 +222,7 @@ public partial class datum_export : datum
      *
      */
     // tg: code/modules/cargo/exports.dm:204
-    public virtual async DmTask<object> sell_object(obj sold_item = null, datum_export_report report = null, object dry_run = null, object apply_elastic = null)
+    public virtual async DmTask<object> sell_object(atom_movable sold_item = null, datum_export_report report = null, object dry_run = null, object apply_elastic = null)
     {
         dry_run ??= TRUE;
         apply_elastic ??= TRUE;

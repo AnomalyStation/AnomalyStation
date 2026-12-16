@@ -582,7 +582,6 @@ not-translated s164		procedural_mapping/mapGenerator.dm:139-206	B	2: debug verbs
 not-translated s165		hulk.dm:97-251	C	D80: Goon-derived (hulk swing)				
 not-translated s165		asset_cache/assets/genetics.dm	C	DV44: the client draws the GIFs itself				
 not-translated s167		account.dm:120-139	A	traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared	CRAB-17		crab17.dm:62-260, account.dm:120-139; modules/economy/account.cs	LO23
-not-translated s169		pirate_shuttle_equipment.dm:1-171, :423-end	B	4: antag: pirates				
 not-translated s170		market_item.dm:61, market_telepad.dm:230	C	D104: the server renders no icons (market item pictures)				
 not-translated s170		events/market_crash.dm, admin_verbs new_blackmarket_item	B	2: admin verbs (new black market item); /datum/round_event/market_crash is live				B21
 not-translated s171		newscaster_data.dm:275, the windows' <Image>	SITE					
@@ -633,10 +632,9 @@ not-translated s209		clothing.dm:545	C	DV-F1a: 2D female cut; the 3D body pass
 not-translated s210		guillotine.dm:249-252	C	models: required-models.md (guillotine)				
 not-translated s213		antagonists/cult/cult_structures.dm:91-	B	4: antag: cult (the fugitive hunters' gear done, A26)				
 not-translated s213		billboard.dm:16, containers.dm:17	SITE					
-not-translated s213		structures/cannons/ (cannon.dm, cannonballs.dm, mounted_guns/mounted_gun.dm), sp	B	4: antags: pirates (cannons), cult (gateway); 3: offstation: Ice Box mounted guns				
+not-translated s213		spawner.dm:253-297 (the cult's eldritch gateway), divine.dm, hivebot.dm	B	4: antags: cult (gateway); the cannons, cannonballs and mounted guns (also Ice Box's) came with the pirates (A23)				
 not-translated s214		stacks/sheets/runed_metal.dm	B	4: antag: cult (runed metal)				
 not-translated s214		tiles/tile_types.dm:497, :507, :1335, :1339	C	DV12: emissives				
-not-translated s215		guns/special/hand_of_midas.dm	B	4: antags: pirates, heretics				
 not-translated s215		projectile/beams.dm:430	B	4: antag: abductors				
 not-translated s215		capture_the_flag/ctf_equipment.dm, awaymissions/cold_stuff.dm:28-33, heretic/ite	B	2: minigames: CTF; 4: heretic, cult, abductor guns; the away missions' guns live (A11)				B24
 not-translated s216		implants/implant_abductor.dm	B	4: antag: abductors (the abductors' recall implant; CRAB-17 is live: crab17.cs)	abductor implant		implants/implant_abductor.dm; (generated, inert)	
@@ -654,7 +652,7 @@ not-translated s220		elephantgraveyard.dm:15	C	DV499: see-through fade (first-pe
 not-translated s221		deathmatch_modifier.dm:600	B	2: minigames: deathmatch				B26
 not-translated s222		module_kinesis.dm:80-92	C	DV98: the cursor catcher's 3D aim				
 not-translated s223		admin/topic.dm:824 species_cookie	B	2: admin topics (species cookie)				
-not-translated s223		antagonists/pirate/ silverscales, deathmatch/deathmatch_loadouts.dm:779, :885, e	B	4: antag: pirates' part b A23b (the deathmatch's silverscale loadouts; the silverscale pirates came with A23a); 2: minigames: deathmatch; 4: experimental cloner				
+not-translated s223		experimental_cloner/experimental_cloner_fuckup.dm:23	B	4: experimental cloner (the deathmatch's lizard and felinid loadouts are live and tested since A23)				
 not-translated s223		_species.dm:1975	C	DV7: SSgarbage hard deletes not ported				
 not-translated s224		alcohol_reagents.dm:3457	SITE					
 not-translated s225		toxin_reagents.dm:1227-1243	C	presentation: plane master transforms (2D)				
@@ -924,6 +922,4 @@ Dm.Deferred		code/game/objects/effects/decals/cleanable/mess.dm:240	B	DV12: emis
 not-translated s399		`knowledge/` path lore, `side_knowledge/tier_three.dm`-`tier_four.dm`, `magic/` bu	B	4: antag: heretic (A17b-f)		new since the plan: the paths, side knowledge and their spells, marks and passives (their types stay inert; DV1455 keeps the paths out of th	(not translated)	
 not-translated s399		`items/heretic_necks.dm:37-131`, `:171-330`	B	4: antag: heretic (A17c-f)		new since the plan: the crimson medallion (flesh) and the moon amulet (moon)	(not translated)	
 not-translated s399		`knowledge/side_knowledge/tier_one.dm:5`	B	4: antag: heretic (A17c)		new since the plan: the void cloak's item (`/obj/item/clothing/suit/hooded/cultrobes/void`, the knowledge is live)	(not translated)	
-not-translated s405		`pirate_outfits.dm:41` (`/datum/outfit/pirate/captain/skeleton`'s belt)	B	4: antag: pirates (A23b)		new since the plan: the skeleton captain's Hand of Midas is an inert prop until the gun is ported	`modules/antagonists/pirate/pirate_outfits.cs`	
-not-translated s405		`_maps/shuttles/pirate/*.dmm` (the shuttle scrambler, the loot locator, the cann	B	4: antag: pirates (A23b)		new since the plan: inert props on the converted ships	(generated)	
 not-translated s399		`status_effects/debuffs.dm:406`	B	4: antag: heretic		new since the plan: the rusting painting's tile rust (`rust_heretic_act`, the root's no-op until the rust element)	`status_effects/debuffs.cs`	

@@ -9,9 +9,171 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps P4c, D298): the cargo hold pad and its control terminal (:172-422), the civilian bounty pad's base. The pirates'
-// shuttle equipment, their exports (the ransom and the loot) and their CargoHoldTerminal window wait for the pirates (PORT-CHECKLIST,
-// antagonists). The var blocks are generated (D111).
+// The whole file: the shuttle scrambler, the loot locator, the cargo hold pad and its terminal (also the civilian bounty pad's base)
+// and the pirates' exports. The var blocks are generated (D111).
+
+//Shuttle equipment
+
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:3
+public partial class obj_machinery_shuttle_scrambler : obj_machinery
+{
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:16
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        update_appearance();
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:20
+    public override object process(object seconds_per_tick = null, params object[] __extra)
+    {
+        if (!Dm.truthy(active))
+            return PROCESS_KILL;
+
+        if (!Dm.truthy(is_station_level(z)))
+            return null;
+
+        datum_bank_account account = SSeconomy.get_dep_account(ACCOUNT_CAR);
+        float siphoned = Dm.min(Dm.num(account.account_balance), siphon_per_tick);
+        account.adjust_money(-siphoned);
+        credits_stored += siphoned;
+        interrupt_research();
+        return null;
+    }
+
+    ///Turns on the siphoning, and its various side effects
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:34
+    public virtual async DmTask toggle_on(mob user = null)
+    {
+        SSshuttle.registerTradeBlockade(this);
+        await AddComponent(typeof(datum_component_gps), "Nautical Signal");
+        active = TRUE;
+        to_chat(user, span_notice(I18n.T("You toggle [] [].", this, Dm.truthy(active) ? I18n.T("on") : I18n.T("off"))));
+        to_chat(user, span_warning(I18n.T("The scrambling signal can now be tracked by GPS.")));
+        START_PROCESSING(SSobj, this);
+    }
+
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:42
+    public override async DmTask<object> interact(mob user = null, params object[] __extra)
+    {
+        if (Dm.truthy(active))
+        {
+            dump_loot(user);
+            return null;
+        }
+        object scramble_response = await tgui_alert(user, I18n.T("Turning the scrambler on will make the shuttle trackable by GPS. Are you sure you want to do it?"), I18n.T("Scrambler"), Dm.list(I18n.T("Yes"), I18n.T("Cancel")));
+        if (!Dm.eq(scramble_response, I18n.T("Yes")))
+            return null;
+        if (Dm.truthy(active) || !Dm.truthy(await user.can_perform_action(this)))
+            return null;
+        await toggle_on(user);
+        update_appearance();
+        send_notification();
+        return null;
+    }
+
+    /// Handles interrupting research
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:56
+    public virtual void interrupt_research()
+    {
+        datum_techweb science_web = Dm.locate<datum_techweb_science>(SSresearch.techwebs);
+        if (science_web == null)
+            return;
+        foreach (obj_machinery_rnd_server research_server in Dm.each_cast<obj_machinery_rnd_server>(science_web.techweb_servers))
+        {
+            if (Dm.truthy(Dm.bitand(research_server.machine_stat, Dm.bitor(Dm.bitor(NOPOWER, BROKEN), EMPED))))
+                continue;
+            Waiting.NoSleep(research_server.emp_act(EMP_LIGHT));
+            Dm.@new<obj_effect_temp_visual_emp>(get_turf(research_server));
+        }
+    }
+
+    /// Handles expelling all the siphoned credits as holochips
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:65
+    public virtual void dump_loot(mob user = null)
+    {
+        if (Dm.truthy(credits_stored)) // Prevents spamming empty holochips
+        {
+            Dm.@new<obj_item_holochip>(drop_location(), credits_stored);
+            to_chat(user, span_notice(I18n.T("You retrieve the siphoned []!", MONEY_NAME)));
+            credits_stored = 0;
+        }
+        else
+            to_chat(user, span_notice(I18n.T("There's nothing to withdraw.")));
+    }
+
+    /// Alerts the crew about the siphon
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:75
+    public virtual void send_notification()
+    {
+        priority_announce(I18n.T("Data theft signal detected; source registered on local GPS units."));
+    }
+
+    /// Switches off the siphon
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:79
+    public virtual void toggle_off(mob user = null)
+    {
+        SSshuttle?.clearTradeBlockade(this);
+        active = FALSE;
+        STOP_PROCESSING(SSobj, this);
+    }
+
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:84
+    public override async DmTask<object> update_icon_state(params object[] __extra)
+    {
+        icon_state = Dm.truthy(active) ? "dominator-Blue" : "dominator";
+        return await base.update_icon_state(__extra);
+    }
+
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:88
+    public override object Destroy(float? force = null)
+    {
+        toggle_off();
+        return base.Destroy(force);
+    }
+}
+
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:124
+public partial class obj_machinery_loot_locator : obj_machinery
+{
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:133
+    public override async DmTask<object> interact(mob user = null, params object[] __extra)
+    {
+        // COOLDOWN_FINISHED(src, locate_cooldown), inline (rules 11.1 (a))
+        if (locate_cooldown > world.time)
+        {
+            balloon_alert_to_viewers(I18n.T("locator recharging!"), vision_distance: 3);
+            return null;
+        }
+        atom_movable found_loot = find_random_loot();
+        if (found_loot == null)
+            await say(I18n.T("No valuables located. Try again later."));
+        else
+            await say(I18n.T("Located: [] at []", found_loot.name, get_area_name(found_loot)));
+
+        // COOLDOWN_START(src, locate_cooldown, 10 SECONDS)
+        locate_cooldown = world.time + 10 * SECONDS;
+        return null;
+    }
+
+    /// Looks across the station for items that are pirate specific exports
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:146
+    public virtual atom_movable find_random_loot()
+    {
+        DmList possible_loot = Dm.list();
+        foreach (datum_export_pirate possible_export in Dm.each<datum_export_pirate>(GLOB.exports_list))
+            Dm.append(ref possible_loot, possible_export);
+        datum_export_pirate selected_export;
+        atom_movable found_loot = null;
+        while (found_loot == null && possible_loot.len > 0)
+        {
+            selected_export = pick_n_take(possible_loot) as datum_export_pirate;
+            found_loot = selected_export.find_loot();
+        }
+        return found_loot;
+    }
+}
 
 //Pad & Pad Terminal
 // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:173
@@ -342,4 +504,122 @@ public sealed partial class TgState
 {
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:244  var/static/list/nosell_typecache
     internal DmList obj_machinery_computer_piratepad_control__nosell_typecache;
+}
+
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:423
+public partial class datum_export_pirate : datum_export
+{
+    /// Attempts to find the thing on station
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:429
+    public virtual atom_movable find_loot()
+    {
+        return null;
+    }
+}
+
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:433
+public partial class datum_export_pirate_ransom : datum_export_pirate
+{
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:437
+    public override atom_movable find_loot()
+    {
+        DmList head_minds = SSjob.get_living_heads() as DmList;
+        DmList head_mobs = Dm.list();
+        foreach (datum_mind M in Dm.each_cast<datum_mind>(head_minds))
+            Dm.append(ref head_mobs, M.current);
+        if (head_mobs.len > 0)
+            return Dm.pick(head_mobs) as atom_movable;
+        return null;
+    }
+
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:445
+    public override object get_base_cost(atom_movable exported_item = null)
+    {
+        var ransomee = exported_item as mob_living_carbon_human;
+        if (IS_UNCONSCIOUS_OR_CRIT(ransomee) || ransomee.mind == null || HAS_TRAIT(ransomee.mind, TRAIT_HAS_BEEN_KIDNAPPED)) //mint condition only
+            return 0;
+        else if (Dm.truthy(ransomee.has_faction(FACTION_PIRATE))) //can't ransom your fellow pirates to CentCom!
+            return 0;
+        else if (HAS_TRAIT(ransomee, TRAIT_HIGH_VALUE_RANSOM))
+            return 3000;
+        else
+            return 1000;
+    }
+
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:455
+    public override async DmTask<object> sell_object(atom_movable sold_item = null, datum_export_report report = null, object dry_run = null, object apply_elastic = null)
+    {
+        dry_run ??= TRUE;
+        apply_elastic ??= TRUE;
+        object dot = await base.sell_object(sold_item, report, dry_run, apply_elastic);
+        if (Dm.eq(dot, EXPORT_NOT_SOLD) || Dm.truthy(dry_run))
+            return dot;
+        var prisoner = (mob_living_carbon_human)sold_item;
+        var picked_turf = Dm.pick(GLOB.holdingfacility) as turf;
+        await prisoner.forceMove(picked_turf);
+        float mob_cost = get_cost(prisoner);
+        await prisoner.process_capture(mob_cost, mob_cost * 1.2f);
+        do_sparks(8, FALSE, prisoner);
+        playsound(picked_turf, Dm.resource("sound/items/weapons/emitter2.ogg"), 25, TRUE);
+        await prisoner.flash_act();
+        await prisoner.adjust_confusion(10 * SECONDS);
+        await prisoner.adjust_dizzy(10 * SECONDS);
+        _addtimer(Dm.@new<datum_callback>(this, nameof(send_back_to_station), prisoner), COME_BACK_FROM_CAPTURE_TIME, file: "code/modules/antagonists/pirate/pirate_shuttle_equipment.dm", line: 469);
+        to_chat(prisoner, span_hypnophrase(I18n.T("A million voices echo in your head... <i>\"Yaarrr, thanks for the booty, landlubber. You will be ransomed back to your station, so it's only a matter of time before we ship you back...</i>")));
+
+        return EXPORT_SOLD_DONT_DELETE;
+    }
+
+    ///Send them back to the station after a while.
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:475
+    public virtual async DmTask send_back_to_station(mob_living prisoner = null)
+    {
+        ///Deleted or already bailed out of the place.
+        if (QDELETED(prisoner) || get_area(prisoner) is not area_centcom_central_command_areas_holding)
+            return;
+        var return_pod = Dm.@new<obj_structure_closet_supplypod_back_to_station>();
+        await return_pod.return_from_capture(prisoner);
+    }
+}
+
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:483
+public partial class datum_export_pirate_parrot : datum_export_pirate
+{
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:487
+    public override atom_movable find_loot()
+    {
+        foreach (mob_living_basic_parrot current_parrot in Dm.each<mob_living_basic_parrot>(GLOB.alive_mob_list))
+        {
+            turf parrot_turf = get_turf(current_parrot);
+            if (parrot_turf != null && Dm.truthy(is_station_level(parrot_turf.z)))
+                return current_parrot;
+        }
+        return null;
+    }
+}
+
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:494
+public partial class datum_export_pirate_cash : datum_export_pirate
+{
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:499
+    public override object get_amount(atom_movable exported_item = null)
+    {
+        return ((obj_item_stack_spacecash)exported_item).amount;
+    }
+
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:502
+    public override object get_base_cost(atom_movable exported_item = null)
+    {
+        return ((obj_item_stack_spacecash)exported_item).value;
+    }
+}
+
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:506
+public partial class datum_export_pirate_holochip : datum_export_pirate
+{
+    // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:510
+    public override object get_base_cost(atom_movable exported_item = null)
+    {
+        return ((obj_item_holochip)exported_item).credits;
+    }
 }

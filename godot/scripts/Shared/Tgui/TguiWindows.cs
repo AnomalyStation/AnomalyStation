@@ -150,6 +150,7 @@ public static class TguiInterfaces
         ["NtosCouponMaster"] = NtosCouponMaster.Render, // gaps P4b
         ["CivCargoHoldTerminal"] = CivCargoHoldTerminal.Render, // gaps P4c
         ["NtosCivCargoHoldTerminal"] = NtosCivCargoHoldTerminal.Render, // gaps P4c
+        ["CargoHoldTerminal"] = CargoHoldTerminal.Render, // the pirates' cargo hold terminal
         ["CargoExpress"] = CargoExpress.Render, // gaps P4d
         ["NtosShipping"] = NtosShipping.Render, // gaps P4d
         ["LTSRBT"] = LTSRBT.Render, // gaps P4d

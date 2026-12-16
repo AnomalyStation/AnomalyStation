@@ -2552,7 +2552,6 @@ the living mob's bank account (`living.dm:661`); the client's CivCargoHoldTermin
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `pirate_shuttle_equipment.dm:1-171`, `:423-end` | the pirates' shuttle equipment, their exports (the ransom, the loot) and their CargoHoldTerminal window | the pirate event | the pirates (PORT-CHECKLIST, antagonists) | `modules/antagonists/pirate/pirate_shuttle_equipment.cs` |
 
 ## 170. The rest of cargo (gaps P4d, D327)
 
@@ -3245,7 +3244,7 @@ bedsheets and their bin, the syndicate crate's key and the tram plate stay live-
 |---|---|---|---|---|
 | `antagonists/cult/cult_structures.dm:91-` | the cult's structures (the altar, forge, archives, pylon and their item dispensers) | the cult | the antagonists (D333) | `modules/antagonists/cult/cult_structures.cs` |
 | `billboard.dm:16`, `containers.dm:17` | the see-through fade of the billboards and the shipping containers for a top-down viewer behind them (DV499, `Dm.Deferred`) | a player behind a billboard or a container | never (the first-person view, DV499) | `game/objects/structures/billboard.cs`, `containers.cs` |
-| `structures/cannons/` (`cannon.dm`, `cannonballs.dm`, `mounted_guns/mounted_gun.dm`), `spawner.dm:253-297` (the cult's eldritch gateway), `divine.dm`, `hivebot.dm` | the off-station structures: the pirates' cannons and their balls, the mounted guns (the pirates' and the Ice Box's) (the deployable turrets came with gaps JB1), the cult's proteon gateway (the other mob spawners and Ice Box's cave entrances are live since gaps LV5), the religion's sacrificial altar and sect structures, the hivebot beacon | the pirates, the ruins, Lavaland and Ice Box, the chaplain's sects | the antagonists, the ruins, Lavaland, the religions | (inert) |
+| `spawner.dm:253-297` (the cult's eldritch gateway), `divine.dm`, `hivebot.dm` | the off-station structures: the cult's proteon gateway (the other mob spawners and Ice Box's cave entrances are live since gaps LV5; the deployable turrets came with gaps JB1; the cannons, cannonballs and mounted guns with the pirates, A23), the religion's sacrificial altar and sect structures, the hivebot beacon | the ruins, Lavaland, the chaplain's sects | the antagonists, the ruins, Lavaland, the religions | (inert) |
 
 ## 214. The stacks' leftovers (gaps SK1, D333)
 
@@ -3290,7 +3289,6 @@ Leaves:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `guns/special/hand_of_midas.dm` | the Hand of Midas and its gold-sucking round | the space pirates' outfit, the heretic gateway | the pirates and the heretics (D333) | (generated) |
 | `projectile/beams.dm:430` | the abductors' alien shrink bolt (a var block under the inert magic bolts) | the abductors' shrink ray | the abductors (D333) | (generated) |
 | `capture_the_flag/ctf_equipment.dm`, `awaymissions/cold_stuff.dm:28-33`, `heretic/items/hunter_rifle.dm`, `cult/cult_items.dm`, `abductor_items.dm:237-250` | the guns defined outside `modules/projectiles` (22 CTF guns, the cold wands; Station Collision's guns, the heretic mission's shrink ray and napad, and the abductors' shrink ray base and alien pin came with the away missions, section 320; the heretics', the cult's and the abductors' guns with the abductor pin; the psyker chaplain's revolver is live with the chapel, section 244, the crossbreeds' blood chiller with section 243) | capture the flag, the away missions, the antagonists | with those packages (the antagonists: D333) | (generated) |
 
@@ -3483,7 +3481,7 @@ lizard's and felinid's features (`PreferencesMenu.cs`). The lizard and the felin
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `admin/topic.dm:824` `species_cookie` | the admin's species cookie (the species' `family_heirlooms` came with the family heirloom quirk) | the admin's cookie | the admin's topics | (generated) |
-| `deathmatch/deathmatch_loadouts.dm:779`, `:885`, `experimental_cloner/experimental_cloner_fuckup.dm:23` | the deathmatch's lizard and felinid loadouts (the silverscale pirates are live since A23), the experimental cloner's felinisation | the deathmatch and the cloner | the deathmatch loadouts with the pirates' second part (A23b); the cloner with its machine | (generated) |
+| `experimental_cloner/experimental_cloner_fuckup.dm:23` | the experimental cloner's felinisation (the deathmatch's lizard and felinid loadouts are live and tested since A23) | the cloner | the cloner with its machine | (generated) |
 | `_species.dm:1975` | `dump_harddel_info` (SSgarbage's hard deletes are not ported, DV7) | a hard delete | (none) | `_species.cs` |
 
 ## 224. The drinks (gaps RG1, D333, D339)
@@ -5243,7 +5241,7 @@ has no info window of its own: tg's AntagInfoGeneric shows its objective. tg kep
 young spider's `Initialize` a second time (meant for the hunter), so every young spider gets the fast web walker before its own.
 Closed: nothing is left.
 
-## 405. The space pirates, part a (antagonists.md A23)
+## 405. The space pirates (antagonists.md A23)
 Part a translated `antagonists/pirate/pirate.dm` whole (the space pirate with its pirate tongue, the crew and its loot objective, the
 round end report with the five most valuable exports), `pirate_gangs.dm` whole (the nine gangs in their light and heavy pools, their
 threats, answers and arrivals; the Siren Shimai's false flag), `pirate_outfits.dm` whole (the pirates' faction, locked syndicate
@@ -5253,13 +5251,16 @@ and dodge, the warlord's superhuman hulk and gigantism, the sirens' hangover, pe
 midround rulesets (`dynamic_ruleset_midround.dm:62-219`: the admin's gang, the ransom threat at the communications consoles, the
 station's answers, the ghosts' poll, the ship in deep space and the arrival) and the nine pirate shuttles converted
 (`_maps/shuttles/pirate/`). A dev verb `pirates GANG [dock]` runs the threat, or the arrival with the ship docked at the station's
-auxiliary dock. The pirate has no info window of its own: tg's AntagInfoGeneric shows its objective. Part b (A23b) keeps the rows below
-and those of sections 169 (`pirate_shuttle_equipment.dm`), 213 (the cannons), 215 (the Hand of Midas) and 223 (the deathmatch loadouts).
-
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `pirate_outfits.dm:41` (`/datum/outfit/pirate/captain/skeleton`'s belt) | the skeleton captain's Hand of Midas is an inert prop until the gun is ported | the Skeleton Pirates' captain | A23b (with `hand_of_midas.dm`) | `modules/antagonists/pirate/pirate_outfits.cs` |
-| `_maps/shuttles/pirate/*.dmm` (the shuttle scrambler, the loot locator, the cannons, cannonballs and the canister gatling) | inert props on the converted ships | the pirates' ships | A23b | (generated) |
+auxiliary dock. The pirate has no info window of its own: tg's AntagInfoGeneric shows its objective.
+Part b translated the rest of `pirate_shuttle_equipment.dm` (the shuttle scrambler that siphons the cargo budget, blockades trade and
+jams research; the loot locator; the pirates' exports of hostages, parrots, cash and holochips sold at the cargo hold pad, its
+CargoHoldTerminal window), `structures/cannons/` whole (the cannon, trash cannon and mystery box cannon, the cannonball stacks, the
+mounted guns: the pipe organ gun, the canister gatling and its canister shot, the Ratvarian repeater and the improvised ballista),
+the ballista's spears (`cannonball.dm:93-163`) with `components/projectile_instance_drop.dm`, `guns/special/hand_of_midas.dm` whole
+with Midas Blight (`debuffs.dm:1173-1237`) and `isskeleton`; the deathmatch's lizard and felinid loadouts were live already (now
+tested). The export procs take any movable (DM's `obj` hint is not enforced), so the pad sells a hostage or a parrot as tg does.
+tg kept: a fired cannon's `reagents.remove_all()` takes tg's default of one unit, so the rest of the charge stays in the barrel.
+Closed: nothing is left.
 
 ## 407. The voidwalker and the sunwalker (antagonists.md A25)
 The package translated `antagonists/voidwalker/` whole (the voidwalker and sunwalker mobs, their antagonist datums and objectives,

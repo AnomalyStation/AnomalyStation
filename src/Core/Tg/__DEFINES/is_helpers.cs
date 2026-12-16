@@ -668,6 +668,9 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/is_helpers.dm:143  #define isjellyperson(A) (is_species(A, /datum/species/jelly)) (gaps P1: the dissection's value)
     public static bool isjellyperson(object A) => Dm.truthy(is_species(A, typeof(datum_species_jelly)));
 
+    // tg: code/__DEFINES/is_helpers.dm:145  #define isskeleton(A) (is_species(A, /datum/species/skeleton)) (the Hand of Midas spares skeletons)
+    public static bool isskeleton(object A) => Dm.truthy(is_species(A, typeof(datum_species_skeleton)));
+
     // tg: code/__DEFINES/is_helpers.dm:146  #define ismoth(A) (is_species(A, /datum/species/moth)) (silicons SI2: the flyswatter)
     public static bool ismoth(object A) => Dm.truthy(is_species(A, typeof(datum_species_moth)));
 

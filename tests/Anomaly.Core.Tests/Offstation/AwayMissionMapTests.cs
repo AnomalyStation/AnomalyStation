@@ -25,7 +25,7 @@ public class AwayMissionMapTests
     public static readonly TheoryData<string> Maps = new(MapNames);
 
     /// <summary>The types on the away maps that are not live: the antagonists' (the cult's constructs, runes, runed metal, archives
-    /// and construct shell, the heretics' summons, organs, painting and Hand of Midas, the abductors' gland and posters), which
+    /// and construct shell, the heretics' summons, organs and painting, the abductors' gland and posters), which
     /// wait for their antagonist. A type not listed here must be live.</summary>
     private static readonly HashSet<string> NotYetLive = new(StringComparer.Ordinal)
     {
@@ -33,7 +33,7 @@ public class AwayMissionMapTests
         "mob_living_basic_construct_juggernaut_angelic", "mob_living_basic_construct_wraith", "mob_living_basic_heretic_summon_ash_spirit",
         "mob_living_basic_heretic_summon_fire_shark", "mob_living_basic_heretic_summon_fire_shark_wild", "mob_living_basic_heretic_summon_maid_in_the_mirror",
         "mob_living_basic_heretic_summon_raw_prophet", "mob_living_basic_heretic_summon_stalker", "obj_item_organ_appendix_corrupt", "obj_item_organ_eyes_corrupt",
-        "obj_structure_sign_painting_eldritch_weeping", "obj_item_gun_magic_midas_hand", "obj_effect_rune_apocalypse",
+        "obj_structure_sign_painting_eldritch_weeping", "obj_effect_rune_apocalypse",
         "obj_effect_rune_malformed", "obj_item_stack_sheet_runed_metal", "obj_item_stack_sheet_runed_metal_five",
         "obj_structure_destructible_cult_item_dispenser_archives", "obj_structure_constructshell", "obj_item_organ_heart_gland",
         "obj_structure_sign_poster_abductor_ayy_piping_directional_east", "obj_structure_sign_poster_abductor_ayy_recruitment_directional_south"

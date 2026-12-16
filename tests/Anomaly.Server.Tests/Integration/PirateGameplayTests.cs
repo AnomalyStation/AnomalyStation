@@ -1,7 +1,9 @@
+using Anomaly.Client.Shared.Tgui;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
+using Anomaly.Protocol;
 using Anomaly.Server.Tests.M3Maps.R4;
 using Xunit.Abstractions;
 using static Anomaly.Core.Tg.Builtins;
@@ -15,7 +17,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// incoming subspace communication and the bridge's communications console holds the ransom with its two answers. Nobody pays: two
 /// minutes later the ghosts are polled, the Rogues' ship loads in deep space with its sleepers and the crew hears the arrival. A
 /// ghost wakes in the captain's sleeper as a space pirate in the EVA outfit, and the ship docks at the station's auxiliary dock,
-/// where the crewman beside it sees its cargo hold terminal.
+/// where the crewman beside it opens its cargo hold terminal and sells a holochip on its pad to the pirates. A crewman loads a
+/// cannon with a ball and gunpowder and lights it: the cannon fires its ball with a bang.
 /// </summary>
 public class PirateGameplayTests
 {
@@ -104,6 +107,89 @@ public class PirateGameplayTests
         w.Run(Second);
         Assert.True(Sees(crew, terminal.dm_id), "the crewman sees the docked ship's cargo hold terminal");
 
+        // he opens the terminal and sends the holochip on its pad: the window counts the cargo's value
+        var pad = In(w, () => terminal.pad_ref?.resolve() as obj_machinery_piratepad);
+        Assert.NotNull(pad);
+        Do(w, () => terminal.load_holding_facility = Dm.FALSE); // no hostage here: the test does not load the holding facility
+        Do(w, () => Dm.@new<obj_item_holochip>(get_turf(pad), 250));
+        Do(w, () => Waiting.NoSleep(crewman.forceMove(Dm.each<turf>(orange(1, terminal)).OfType<turf_open>().First(t => !Dm.truthy(t.density) && t != pad.loc))));
+        w.Run(10);
+        Assert.True(crew.Session.Click(CryoGameplayTests.On(terminal), ClickButton.Left, ClickModifiers.None));
+        var windows = new TguiWindows { SendAct = (window, action, parameters) => crew.Session.UiAct(window, action, parameters), SendClose = window => crew.Session.UiClose(window) };
+        TguiWindow cargo = null;
+        for (int t = 0; t < 2 * Second && cargo == null; t++)
+        {
+            w.Run(1);
+            windows.Sync(crew.Session.Replica.UiWindows, 1280, 720, 1);
+            cargo = windows.Open.FirstOrDefault(x => x.Interface == "CargoHoldTerminal");
+        }
+        Assert.NotNull(cargo);
+        Assert.Contains("0 credits", cargo.Content.AllText());
+        Assert.Contains("Online", cargo.Content.AllText());
+        cargo.Context.Act("send");
+        float warmup = In(w, () => terminal.warmup_time); // deciseconds
+        w.Run((int)(warmup / 10 * Second) + 2 * Second);
+        Assert.Equal(250f, In(w, () => terminal.points));
+        windows.Sync(crew.Session.Replica.UiWindows, 1280, 720, 1);
+        cargo = windows.Open.First(x => x.Interface == "CargoHoldTerminal");
+        Assert.Contains("250 credits", cargo.Content.AllText());
+        Assert.Contains("Sold: ", cargo.Content.AllText());
+
+        Assert.Empty(runtimes);
+    }
+
+    [MetaServerFact]
+    public void On_MetaStation_a_crewman_loads_and_lights_a_cannon_and_it_fires()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19861, TimeoutSteps = 40000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder(), noInterest: true), strict: false);
+        RealHeadlessWorld.Player gunner = w.Join("Gunner");
+        var me = (mob_living_carbon_human)w.MobOf(gunner);
+        var heard = new List<SoundEvent>();
+        gunner.Session.Replica.SoundsReceived += e => heard.AddRange(e);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        // a cannon on the floor beside him, its muzzle to the east
+        var cannon = In(w, () =>
+        {
+            turf here = get_turf(me);
+            turf_open spot = Dm.each<turf>(orange(1, me)).OfType<turf_open>().First(t => !Dm.truthy(t.density) && !Dm.each<atom_movable>(t).Any(a => Dm.truthy(a.density)));
+            var c = Dm.@new<obj_structure_cannon>(spot);
+            Waiting.NoSleep(c.setDir(Dm.EAST));
+            return c;
+        });
+        w.Run(10);
+
+        void UseOnCannon(obj_item item)
+        {
+            Do(w, () => Waiting.NoSleep(me.put_in_active_hand(item, forced: Dm.TRUE)));
+            w.Run(2);
+            Assert.True(gunner.Session.Click(CryoGameplayTests.On(cannon), ClickButton.Left, ClickModifiers.None));
+            w.Run(Second); // past the click cooldown of the use
+        }
+
+        UseOnCannon(In(w, () => Dm.@new<obj_item_stack_cannonball>(get_turf(me))));
+        Assert.NotNull(In(w, () => cannon.loaded_cannonball));
+        UseOnCannon(In(w, () =>
+        {
+            var keg = Dm.@new<obj_item_reagent_containers_cup_beaker>(get_turf(me));
+            Waiting.NoSleep(((datum_reagents)keg.reagents).add_reagent(typeof(datum_reagent_gunpowder), 15));
+            return keg;
+        }));
+        Do(w, () => qdel(me.get_active_held_item()));
+        UseOnCannon(In(w, () =>
+        {
+            var lighter = Dm.@new<obj_item_lighter>(get_turf(me));
+            lighter.set_lit(Dm.TRUE);
+            return lighter;
+        }));
+        Assert.True(Dm.truthy(In(w, () => cannon.charge_ignited)));
+        w.Run(2 * Second);
+        Assert.Null(In(w, () => cannon.loaded_cannonball));
+        Assert.Contains(heard, e => e.File == "sound/items/weapons/gun/general/cannon.ogg");
         Assert.Empty(runtimes);
     }
 }

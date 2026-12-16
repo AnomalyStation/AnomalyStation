@@ -31,7 +31,7 @@ public partial class datum_export_crate : datum_export
 public partial class datum_export_reagent_dispenser : datum_export
 {
     // tg: code/modules/cargo/exports/large_objects.dm:54
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var dispenser = (obj_structure_reagent_dispensers)exported_item;
         var reagents = (datum_reagents)dispenser.reagents;
@@ -53,7 +53,7 @@ public partial class datum_export_gas_canister : datum_export
     private const float MAX_GAS_CREDITS = 15000;
 
     // tg: code/modules/cargo/exports/large_objects.dm:128
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var canister = (obj_machinery_portable_atmospherics_canister)exported_item;
         var canister_mix = Waiting.NoSleep(canister.return_air()) as datum_gas_mixture;

@@ -671,6 +671,9 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
         }
         supply_blocked = trade_blockade.len;
 
+        // a map without a cargo shuttle (a test room) has nothing to strand; tg always has one
+        if (supply == null)
+            return;
         if (Dm.truthy(supply_blocked) && Dm.eq(supply.mode, SHUTTLE_IGNITING))
         {
             supply.mode = SHUTTLE_STRANDED;
