@@ -106,6 +106,12 @@ public enum ModelTexture : byte
 /// </summary>
 public sealed record ModelFlick(string[] States, float[] Frames, float Seconds, System.Numerics.Vector3 Move, float Degrees, System.Numerics.Vector3 Scale)
 {
+    /// <summary>
+    /// The catalog's <c>"flickShown"</c>: true, the part is drawn only while the flick holds it past halfway; false, only otherwise; null: always. Two parts
+    /// swap so (a desk bell's dome and the same dome with its plunger pressed, <see cref="ModelPart.Shape"/>).
+    /// </summary>
+    public bool? Shown { get; init; }
+
     /// <summary>The pose the part goes toward on frame <paramref name="frame"/> of the flick (0: at rest, 1: its farthest).</summary>
     public float TargetAt(int frame) => Frames.Length == 0 ? 1f : frame >= 0 && frame < Frames.Length ? Frames[frame] : 0f;
 }
@@ -186,6 +192,9 @@ public sealed record ModelPart(string File, string Node, System.Numerics.Vector2
 
     /// <summary>A pivoted part's steady turn about its <see cref="Axis"/>, degrees per second of the renderer's clock (a gravity generator's field ring); 0: none.</summary>
     public float Spin { get; init; }
+
+    /// <summary>A shape key of the part's mesh applied at full weight (the catalog's <c>"shape"</c>: a desk bell's dome with its plunger pressed); null: none.</summary>
+    public string Shape { get; init; }
 
     /// <summary>False for authored surfaces that must retain their own pixels, including hinged cabinet glass.</summary>
     public bool Live { get; init; } = true;
@@ -744,6 +753,7 @@ public sealed class ModelCatalog
                         OpenScale = v.TryGetProperty("openScale", out JsonElement openScale) ? new System.Numerics.Vector3(openScale[0].GetSingle(), openScale[1].GetSingle(), openScale[2].GetSingle()) : System.Numerics.Vector3.One,
                         Spin = v.TryGetProperty("spin", out JsonElement spin) ? spin.GetSingle() : 0f,
                         Flick = v.TryGetProperty("flick", out JsonElement flick) ? FlickOf(flick) : null,
+                        Shape = v.TryGetProperty("shape", out JsonElement shape) ? shape.GetString() : null,
                         NodeScale = v.TryGetProperty("nodeScale", out JsonElement nodeScale) ? new System.Numerics.Vector3(nodeScale[0].GetSingle(), nodeScale[1].GetSingle(), nodeScale[2].GetSingle()) : null,
                         Opaque = v.TryGetProperty("opaque", out JsonElement opaque) && opaque.GetBoolean(),
                         Fill = v.TryGetProperty("fill", out JsonElement fill) && fill.GetBoolean(),
@@ -795,7 +805,10 @@ public sealed class ModelCatalog
             => f.TryGetProperty(name, out JsonElement v) ? new System.Numerics.Vector3(v[0].GetSingle(), v[1].GetSingle(), v[2].GetSingle()) : new System.Numerics.Vector3(or);
         return new ModelFlick(Strings(f, "states"),
             f.TryGetProperty("frames", out JsonElement frames) ? frames.EnumerateArray().Select(x => x.GetSingle()).ToArray() : Array.Empty<float>(),
-            f.GetProperty("seconds").GetSingle(), V("flickMove", 0f), f.TryGetProperty("flickDegrees", out JsonElement deg) ? deg.GetSingle() : 0f, V("flickScale", 1f));
+            f.GetProperty("seconds").GetSingle(), V("flickMove", 0f), f.TryGetProperty("flickDegrees", out JsonElement deg) ? deg.GetSingle() : 0f, V("flickScale", 1f))
+        {
+            Shown = f.TryGetProperty("flickShown", out JsonElement shown) ? shown.GetBoolean() : null,
+        };
     }
 
     private static string ShaderName(string name)

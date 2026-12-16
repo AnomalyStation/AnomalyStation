@@ -111,7 +111,9 @@ are in `station_props/bathroom/water_effects.glb` (`tools/models/make_water_effe
   differ (a modular shield part's power states, a marker beacon's colours, a platform's junctions). A part's `animFrame` (with an optional `animState`, else the live picture's state)
   draws it only on that frame of tg's animation, back and forth with a rewinding state: a model made as one mesh per frame of a sweep (the security
   camera) moves its silhouette with its picture. An entry's `modelOverlays` names overlays of its icons that a part draws as a model of its own (a
-  bonfire's grill): the live picture leaves them out, so they are not painted on the faces under that model as well.
+  bonfire's grill): the live picture leaves them out, so they are not painted on the faces under that model as well. A part's `shape` applies one of
+  its mesh's shape keys (glTF morph targets) at full weight, and a flick's `flickShown` (true or false) draws the part only while the flick holds it
+  past halfway, or only otherwise: a desk bell swaps its dome for the same dome with the `Press` key applied while tg flicks `desk_bell_ring`.
 - `sprite`: the entity's composed picture, with tg's overlays: every face takes the pixel of the front view of the source frame it
   stands on, half a pixel inside the face, so side faces continue the sprite's edge colours. The station airlocks use it, so the
   fill or the glass, the bolt and emergency lights, the panel and the weld are tg's overlays drawn on the model.

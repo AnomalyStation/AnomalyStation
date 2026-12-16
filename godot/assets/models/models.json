@@ -16850,7 +16850,9 @@
       "fit": {"width": "tile", "height": 2.0},
       "parts": {
         "model": {"file": "station_props/furniture_wave/desk_bell.glb", "node": "Bell_Base"},
-        "Bell_Dome": {"file": "station_props/furniture_wave/desk_bell.glb", "node": "Bell_Dome"}
+        // tg's ring (desk_bell.dm ring_bell: flick desk_bell_ring, three frames of 0.1 s) presses the plunger on its first frame: the model's Press shape key
+        "Bell_Dome": {"file": "station_props/furniture_wave/desk_bell.glb", "node": "Bell_Dome", "pivot": true, "flick": {"states": ["desk_bell_ring"], "frames": [1.0, 0.0, 0.0], "seconds": 0.05, "flickShown": false}},
+        "Bell_Pressed": {"file": "station_props/furniture_wave/desk_bell.glb", "node": "Bell_Dome", "shape": "Press", "pivot": true, "flick": {"states": ["desk_bell_ring"], "frames": [1.0, 0.0, 0.0], "seconds": 0.05, "flickShown": true}}
       }
     },
     {

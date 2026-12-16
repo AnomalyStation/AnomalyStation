@@ -146,7 +146,7 @@
     ]
   },
   "desk_bell": {
-    "triangles": 88,
+    "triangles": 544,
     "meshes": 2,
     "notes": "Small tabletop prop with local floor origin; ring clip, sound supplied by gameplay.",
     "parts": [

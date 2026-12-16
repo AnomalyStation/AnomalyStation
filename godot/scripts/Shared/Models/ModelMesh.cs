@@ -163,9 +163,10 @@ public static class ModelMesh
                 if (entry.Texture == ModelTexture.Cell)
                     cellUvs.AddRange(CellUvs(primitiveUvs, SheetSize(file, material), entry.CellWidth, entry.CellHeight));
                 int start = positions.Count;
+                Vector3[] shape = part.Shape != null && p.Shapes.TryGetValue(part.Shape, out Vector3[] offsets) ? offsets : null;
                 for (int i = 0; i < p.Positions.Length; i++)
                 {
-                    positions.Add(Vector3.Transform(p.Positions[i], world) + part.Offset);
+                    positions.Add(Vector3.Transform(shape == null ? p.Positions[i] : p.Positions[i] + shape[i], world) + part.Offset);
                     Vector3 n = Vector3.TransformNormal(p.Normals[i], world);
                     normals.Add(n.LengthSquared() > 0f ? Vector3.Normalize(n) : Vector3.UnitY);
                     // glTF's v runs down the image; the shader's runs up.

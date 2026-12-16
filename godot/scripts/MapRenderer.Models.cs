@@ -434,6 +434,8 @@ public partial class MapRenderer
             basis *= Basis.FromScale(Vector3.One.Lerp(squeeze, record.ClosetOpen));
         if (f > 0f && flick.Scale != System.Numerics.Vector3.One)
             basis *= Basis.FromScale(Vector3.One.Lerp(new Vector3(flick.Scale.X, flick.Scale.Y, flick.Scale.Z), f));
+        if (flick?.Shown is bool shown && shown != f >= 0.5f)
+            basis = Basis.FromScale(Vector3.Zero); // (the other of two swapped parts is drawn: ModelFlick.Shown)
         return new Transform3D(new Basis(Vector3.Up, record.ModelYaw), record.ModelOrigin + record.CarryOffset)
                * new Transform3D(basis, pivot + move * record.ClosetOpen + flickMove * f);
     }
