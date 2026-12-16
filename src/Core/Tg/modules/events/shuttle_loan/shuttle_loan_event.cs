@@ -34,15 +34,18 @@ public partial class datum_round_event_control_shuttle_loan : datum_round_event_
 // tg: code/modules/events/shuttle_loan/shuttle_loan_event.dm:20
 public partial class datum_round_event_shuttle_loan : datum_round_event
 {
+    /// The loan the admin picked (tg stores the typepath in `situation`).
+    public Type situation_override;
+
     // tg: code/modules/events/shuttle_loan/shuttle_loan_event.dm:30
     public override async DmTask<object> setup()
     {
         datum_round_event_control_shuttle_loan loan_control = control as datum_round_event_control_shuttle_loan;
         //by this point if situation is admin picked, it is a type, not an instance.
         // tg keeps the picked typepath in `situation` until it makes the datum; the port's var is typed (the generated var block), so the
-        // path waits in a local (the admin's pick, which tg stores there, is not ported: D275)
-        Type situation_path = null;
-        if (situation == null)
+        // admin's pick waits in situation_override
+        Type situation_path = situation_override;
+        if (situation_path == null)
         {
             DmList valid_situations = Dm.sub(subtypesof(typeof(datum_shuttle_loan_situation)), loan_control.unavailable_situations) as DmList;
             if (!Dm.truthy(valid_situations.len))
@@ -155,5 +158,24 @@ public partial class datum_round_event_shuttle_loan : datum_round_event
             object spawn_type = pick_n_take(spawn_list);
             await Dm.new_async((Type)spawn_type, spawn_turf);
         }
+    }
+}
+
+// tg: code/modules/events/shuttle_loan/shuttle_loan_event.dm:112
+public partial class datum_event_admin_setup_listed_options_shuttle_loan : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/shuttle_loan/shuttle_loan_event.dm:115
+    public override object get_list()
+    {
+        var loan_event = (datum_round_event_control_shuttle_loan)event_control;
+        DmList valid_situations = Dm.sub(subtypesof(typeof(datum_shuttle_loan_situation)), loan_event.unavailable_situations) as DmList;
+        return valid_situations;
+    }
+
+    // tg: code/modules/events/shuttle_loan/shuttle_loan_event.dm:120
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_shuttle_loan)@event).situation_override = chosen as Type;
+        return null;
     }
 }

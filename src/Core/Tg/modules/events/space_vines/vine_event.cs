@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps E4b (D327): the space vines event (kudzu takes root on a free hallway floor with one random mutation, a potency of 50 to 100
-// and a production of 1 to 4) but its admin options (/datum/event_admin_setup/*: the spot, the starting mutations, the potency and
-// the production; the admins' Trigger Event panel, D275). The var blocks are generated (D111).
+// and a production of 1 to 4) and its admin options (/datum/event_admin_setup/*: the spot, the starting mutations, the potency and
+// the production). The var blocks are generated.
 
 // tg: code/modules/events/space_vines/vine_event.dm:18
 public partial class datum_round_event_spacevine : datum_round_event
@@ -76,3 +76,92 @@ public partial class datum_round_event_spacevine : datum_round_event
 // tg: code/modules/events/space_vines/vine_event.dm:75-126  the admin options /datum/event_admin_setup/set_location/spacevine,
 // multiple_choice/spacevine, input_number/spacevine_potency and input_number/spacevine_production (prompt_admins, get_options,
 // apply_to_event): the admins' Trigger Event panel (D275), not translated (their var blocks are generated).
+
+// tg: code/modules/events/space_vines/vine_event.dm:75
+public partial class datum_event_admin_setup_set_location_spacevine : datum_event_admin_setup_set_location
+{
+    // tg: code/modules/events/space_vines/vine_event.dm:78
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_spacevine)@event).override_turf = chosen_turf as turf;
+        return null;
+    }
+}
+
+// tg: code/modules/events/space_vines/vine_event.dm:81
+public partial class datum_event_admin_setup_multiple_choice_spacevine : datum_event_admin_setup_multiple_choice
+{
+    // tg: code/modules/events/space_vines/vine_event.dm:85
+    public override async DmTask<object> prompt_admins()
+    {
+        object customize_mutations = await tgui_alert(usr, "Select mutations?", event_control.name, Dm.list("Custom", "Random", "Cancel"));
+        switch (Dm.str(customize_mutations))
+        {
+            case "Custom":
+                return await base.prompt_admins();
+            case "Random":
+                choices = Dm.list(Dm.text("[]", pick(valid_subtypesof(typeof(datum_spacevine_mutation)))));
+                return null;
+            default:
+                return ADMIN_CANCEL_EVENT;
+        }
+    }
+
+    // tg: code/modules/events/space_vines/vine_event.dm:95
+    public override object get_options()
+    {
+        return valid_subtypesof(typeof(datum_spacevine_mutation));
+    }
+
+    // tg: code/modules/events/space_vines/vine_event.dm:98
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var vines = (datum_round_event_spacevine)@event;
+        DmList type_choices = Dm.list();
+        // tgui_input_checkboxes answers each pick as list(name, place in the list); the random pick is a bare path text
+        foreach (object choice in Dm.each<object>(choices))
+        {
+            object path_text = choice is DmList pick_pair ? pick_pair[1] : choice;
+            Dm.append(type_choices, text2path(Dm.str(path_text)));
+        }
+        vines.mutations_overridden = TRUE;
+        vines.override_mutations = type_choices;
+        return null;
+    }
+}
+
+// tg: code/modules/events/space_vines/vine_event.dm:105
+public partial class datum_event_admin_setup_input_number_spacevine_potency : datum_event_admin_setup_input_number
+{
+    // tg: code/modules/events/space_vines/vine_event.dm:109
+    public override async DmTask<object> prompt_admins()
+    {
+        default_value = rand(50, 100);
+        return await base.prompt_admins();
+    }
+
+    // tg: code/modules/events/space_vines/vine_event.dm:113
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_spacevine)@event).potency = chosen_value;
+        return null;
+    }
+}
+
+// tg: code/modules/events/space_vines/vine_event.dm:116
+public partial class datum_event_admin_setup_input_number_spacevine_production : datum_event_admin_setup_input_number
+{
+    // tg: code/modules/events/space_vines/vine_event.dm:121
+    public override async DmTask<object> prompt_admins()
+    {
+        default_value = rand(1, 4);
+        return await base.prompt_admins();
+    }
+
+    // tg: code/modules/events/space_vines/vine_event.dm:125
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_spacevine)@event).production = chosen_value;
+        return null;
+    }
+}

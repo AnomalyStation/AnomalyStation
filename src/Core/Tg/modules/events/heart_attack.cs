@@ -105,3 +105,34 @@ public partial class datum_round_event_heart_attack : datum_round_event
         return false;
     }
 }
+
+// tg: code/modules/events/heart_attack.dm:86
+public partial class datum_event_admin_setup_minimum_candidate_requirement_heart_attack : datum_event_admin_setup_minimum_candidate_requirement
+{
+    // tg: code/modules/events/heart_attack.dm:89
+    public override object count_candidates()
+    {
+        var heart_control = (datum_round_event_control_heart_attack)event_control;
+        heart_control.generate_candidates(); //can_spawn_event() is bypassed by admin_setup, so this makes sure that the candidates are still generated
+        return length(heart_control.heart_attack_candidates);
+    }
+}
+
+// tg: code/modules/events/heart_attack.dm:94
+public partial class datum_event_admin_setup_input_number_heart_attack : datum_event_admin_setup_input_number
+{
+    // tg: code/modules/events/heart_attack.dm:100
+    public override async DmTask<object> prompt_admins()
+    {
+        var heart_control = (datum_round_event_control_heart_attack)event_control;
+        max_value = length(heart_control.heart_attack_candidates);
+        return await base.prompt_admins();
+    }
+
+    // tg: code/modules/events/heart_attack.dm:105
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_heart_attack)@event).quantity = Dm.num(chosen_value);
+        return null;
+    }
+}

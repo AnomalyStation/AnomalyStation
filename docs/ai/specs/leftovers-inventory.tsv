@@ -401,14 +401,7 @@ not-translated s172		leanable.dm:110, :135	C	FOV cone (2D presentation)
 not-translated s172		tables_racks.dm:175	C	models: required-models.md (flipped table)				
 not-translated s176		mob/living/login.dm:21	SITE					
 not-translated s176		weather.dm overlay_cache	C	D32: the client draws the weather				
-not-translated s177		events/meteors/stray_meteor_event.dm /datum/event_admin_setup/listed_options/str	B	2: admin verbs (forced event options)				B20
-not-translated s177		events/meteors/dark_matteor_event.dm /datum/event_admin_setup/warn_admin/dark_ma	B	2: admin verbs (forced event options)				B20
-not-translated s177		events/sandstorm.dm /datum/event_admin_setup/listed_options/sandstorm	B	2: admin verbs (forced event options)				B20
-not-translated s177		events/immovable_rod/immovable_rod_event.dm /datum/event_admin_setup/set_locatio	B	2: admin verbs (forced event options)				B20
 not-translated s178		events/portal_storm.dm:24-31 /datum/round_event/portal_storm/portal_storm_narsie	B	4: antag: cult (constructs)				
-not-translated s179		events/stray_cargo.dm, shuttle_catastrophe.dm, shuttle_loan_event.dm /datum/even	B	2: admin verbs (forced event options)				B20
-not-translated s180		events/carp_migration.dm, heart_attack.dm, mass_hallucination.dm, wisdomcow.dm /	B	2: admin verbs (forced event options)				B20
-not-translated s181		events/space_vines/vine_event.dm /datum/event_admin_setup/*	B	2: admin verbs (forced event options)				B20
 not-translated s184		negative_traits.dm:477, station.dm:29	SITE					
 not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
 not-translated s185		the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the ex	B	4: heretic, wizard, abductors (their trauma calls)				
@@ -599,7 +592,6 @@ not-translated s286		`code/modules/admin/outfits.dm:14`	C	a seam, BYOND-only or 
 not-translated s286		`code/modules/admin/spawn_panel/spawn_panel.dm:78`	C	a seam, BYOND-only or never: none		new since the plan: "Select new icon file" uploads an icon; here a typed icon path, checked against the client's icon-state table (DV1032)	`modules/admin/spawn_panel/spawn_panel.cs`	
 not-translated s286		`code/modules/admin/spawn_panel/spawn_panel.dm`	C	a seam, BYOND-only or never: none		new since the plan: the `winset` of the map's right-click in precise mode, and the settings tg keeps in the browser's storage between openin	`modules/admin/spawn_panel/spawn_panel.cs`	
 not-translated s287		`code/modules/admin/verbs/secrets.dm`	B	4: the CTF minigame		new since the plan: the Secrets buttons whose systems are not translated: List Laws, the CTF toggle and Instagib, Reset Thunderdome, Anonymo	`modules/admin/verbs/secrets.cs`	
-not-translated s287		`code/modules/events/*.dm` (`/datum/event_admin_setup/...`)	B	2: admin: the admin campaign's leftovers		new since the plan: the admin setups of the events whose setups are not translated (bitrunning, disease outbreak, heart attack, immovable ro	`modules/events/_event_admin_setup.cs`	B20
 not-translated s287		`code/modules/admin/verbs/commandreport.dm`	C	a seam, BYOND-only or never: none (no file upload)		new since the plan: the custom announcement sound uploaded as a file: the standard sound is kept and the admin told	`modules/admin/verbs/commandreport.cs`	
 not-translated s288		`code/modules/cargo/centcom_podlauncher.dm` (the sound buttons)	C	a seam, BYOND-only or never: none (no file upload)		new since the plan: uploading a custom fall, land, open or leave sound: the button clears a set sound and tells the admin	`modules/cargo/centcom_podlauncher.cs`	
 not-translated s288		`code/modules/admin/verbs/ert.dm:20-64`	C	a seam, BYOND-only or never: none (one prompt per setting)		new since the plan: the preview picture of the response team's outfit in the settings	`modules/admin/verbs/ert.cs`	

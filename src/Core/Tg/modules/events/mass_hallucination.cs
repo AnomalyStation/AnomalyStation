@@ -110,3 +110,55 @@ public sealed partial class TgState
     // tg: code/modules/events/mass_hallucination.dm:61  var/static/list/generic_hallucinations
     internal DmList datum_round_event_mass_hallucination__generic_hallucinations;
 }
+
+// tg: code/modules/events/mass_hallucination.dm:99
+public partial class datum_event_admin_setup_mass_hallucination : datum_event_admin_setup
+{
+    // tg: code/modules/events/mass_hallucination.dm:105
+    public override async DmTask<object> prompt_admins()
+    {
+        object force = await tgui_alert(usr, "Do you want to force a hallucination?", event_control.name, Dm.list("Yes", "No", "Cancel"));
+        if (Dm.eq(force, "Cancel"))
+            return ADMIN_CANCEL_EVENT;
+        if (!Dm.eq(force, "Yes"))
+            return null;
+
+        object force_what = await tgui_alert(usr, "Generic hallucination or Custom configured delusion? (Delusions are those which make people appear as other mobs)", event_control.name, Dm.list("Hallucination", "Custom Delusion", "Cancel"));
+        switch (Dm.str(force_what))
+        {
+            case "Cancel":
+                return ADMIN_CANCEL_EVENT;
+
+            case "Hallucination":
+            {
+                object chosen = await select_hallucination_type(usr, Dm.text("What hallucination should be forced for []?", event_control.name), Dm.str(event_control.name));
+                if (!Dm.truthy(chosen) || !Dm.truthy(check_rights(R_FUN)))
+                    return ADMIN_CANCEL_EVENT;
+
+                admin_forced_hallucination = chosen;
+                break;
+            }
+
+            case "Custom Delusion":
+            {
+                DmList chosen_args = await create_delusion(usr) as DmList;
+                if (!Dm.truthy(length(chosen_args)) || !Dm.truthy(check_rights(R_FUN)))
+                    return ADMIN_CANCEL_EVENT;
+
+                admin_forced_hallucination = chosen_args[HALLUCINATION_ARG_TYPE];
+                admin_forced_args = chosen_args.Copy(HALLUCINATION_ARGLIST);
+                break;
+            }
+        }
+        return null;
+    }
+
+    // tg: code/modules/events/mass_hallucination.dm:132
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var mass = (datum_round_event_mass_hallucination)@event;
+        mass.admin_forced_hallucination = admin_forced_hallucination;
+        mass.admin_forced_args = admin_forced_args;
+        return null;
+    }
+}

@@ -135,3 +135,23 @@ public partial class datum_round_event_scrubber_overflow : datum_round_event
         return null;
     }
 }
+
+// tg: code/modules/events/scrubber_overflow.dm:166
+public partial class datum_event_admin_setup_listed_options_scrubber_overflow : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/scrubber_overflow.dm:170
+    public override object get_list()
+    {
+        return sort_list(subtypesof(typeof(datum_reagent)), "/proc/" + nameof(cmp_typepaths_asc));
+    }
+
+    // tg: code/modules/events/scrubber_overflow.dm:173
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var overflow = (datum_round_event_scrubber_overflow)@event;
+        if (Dm.eq(chosen, special_run_option))
+            chosen = overflow.get_overflowing_reagent(dangerous: prob(overflow.danger_chance) ? TRUE : FALSE);
+        overflow.forced_reagent_type = chosen as Type;
+        return null;
+    }
+}

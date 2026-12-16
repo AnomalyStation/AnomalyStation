@@ -185,3 +185,30 @@ public partial class datum_round_event_space_dust : datum_round_event
         return null;
     }
 }
+
+// tg: code/modules/events/meteors/stray_meteor_event.dm:35
+public partial class datum_event_admin_setup_listed_options_stray_meteor : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/meteors/stray_meteor_event.dm:39
+    public override object get_list()
+    {
+        return subtypesof(typeof(obj_effect_meteor));
+    }
+
+    // tg: code/modules/events/meteors/stray_meteor_event.dm:42
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_stray_meteor)@event).chosen_meteor = chosen;
+        return null;
+    }
+}
+
+// tg: code/modules/events/meteors/dark_matteor_event.dm:30
+public partial class datum_event_admin_setup_warn_admin_dark_matteor : datum_event_admin_setup_warn_admin
+{
+    // tg: code/modules/events/meteors/dark_matteor_event.dm:34
+    public override object should_warn()
+    {
+        return TRUE;
+    }
+}

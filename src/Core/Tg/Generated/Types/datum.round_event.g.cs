@@ -822,14 +822,13 @@ public partial class datum_round_event_vent_clog_critical { }
 [DmPath("/datum/round_event/vent_clog/strange")]
 public partial class datum_round_event_vent_clog_strange { }
 
-// tg: code/modules/events/wisdomcow.dm:17 (the var block of a hand-written class)
+// tg: code/modules/events/wisdomcow.dm:17 (the vars the hand-written class does not declare)
 [DmPath("/datum/round_event/wisdomcow")]
 public partial class datum_round_event_wisdomcow
 {
     public turf spawn_location; // tg: code/modules/events/wisdomcow.dm:17
     public object selected_wisdom; // tg: code/modules/events/wisdomcow.dm:19
     public object selected_experience; // tg: code/modules/events/wisdomcow.dm:21
-    public datum_reagent forced_reagent_type; // tg: code/modules/events/wisdomcow.dm:23
 }
 
 // tg: code/modules/events/wormholes.dm:15 (the var block of a hand-written class)
@@ -1221,11 +1220,10 @@ public partial class datum_round_event_wizard_blobies { }
 [DmPath("/datum/round_event/wizard/cursed_items")]
 public partial class datum_round_event_wizard_cursed_items { }
 
-// tg: code/modules/events/wizard/departmentrevolt.dm:19 (the var block of a hand-written class)
+// tg: code/modules/events/wizard/departmentrevolt.dm:19 (the vars the hand-written class does not declare)
 [DmPath("/datum/round_event/wizard/deprevolt")]
 public partial class datum_round_event_wizard_deprevolt
 {
-    public datum_job_department picked_department; // tg: code/modules/events/wizard/departmentrevolt.dm:19
     public float? announce = 0; // tg: code/modules/events/wizard/departmentrevolt.dm:21
     public float dangerous_nation = 1; // tg: code/modules/events/wizard/departmentrevolt.dm:23
 }

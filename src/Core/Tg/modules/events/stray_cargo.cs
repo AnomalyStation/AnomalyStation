@@ -240,3 +240,91 @@ public sealed partial class TgState
     // tg: code/modules/events/stray_cargo.dm:162  var/static/list/unsafe_area_subtypes
     internal DmList datum_round_event_stray_cargo__find_event_area__unsafe_area_subtypes;
 }
+
+// tg: code/modules/events/stray_cargo.dm:12
+public partial class datum_event_admin_setup_set_location_stray_cargo : datum_event_admin_setup_set_location
+{
+    // tg: code/modules/events/stray_cargo.dm:15
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_stray_cargo)@event).admin_override_turf = chosen_turf;
+        return null;
+    }
+}
+
+// tg: code/modules/events/stray_cargo.dm:18
+public partial class datum_event_admin_setup_listed_options_stray_cargo : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/stray_cargo.dm:22
+    public override object get_list()
+    {
+        return sort_list(subtypesof(typeof(datum_supply_pack)), "/proc/" + nameof(cmp_typepaths_asc));
+    }
+
+    // tg: code/modules/events/stray_cargo.dm:25
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var cargo = (datum_round_event_stray_cargo)@event;
+        cargo.admin_override_contents = chosen;
+        string log_message = Dm.text("[] has aimed a stray cargo pod at []. The pod contents are [].", key_name_admin(usr), cargo.admin_override_turf != null ? AREACOORD(cargo.admin_override_turf) : "a random location", Dm.truthy(chosen) ? chosen : "random");
+        message_admins(log_message);
+        log_admin(log_message);
+        return null;
+    }
+}
+
+// tg: code/modules/events/stray_cargo.dm:180
+public partial class datum_event_admin_setup_syndicate_cargo_pod : datum_event_admin_setup
+{
+    // tg: code/modules/events/stray_cargo.dm:184
+    public override async DmTask<object> prompt_admins()
+    {
+        object admin_selected_pack = await tgui_alert(usr, "Customize Pod contents?", "Pod Contents", Dm.list("Yes", "No", "Cancel"));
+        switch (Dm.str(admin_selected_pack))
+        {
+            case "Yes":
+                return await override_contents();
+            case "No":
+                pack_type_override = null;
+                return null;
+            default:
+                return ADMIN_CANCEL_EVENT;
+        }
+    }
+
+    ///This proc prompts admins to set a TC value and uplink type for the crate, those values are then passed to a new syndicate pack's setup_contents() to generate the contents before spawning it.
+    // tg: code/modules/events/stray_cargo.dm:195
+    public virtual async DmTask<object> override_contents()
+    {
+        var syndicate_pack = Dm.@new<datum_supply_pack_misc_syndicate_custom_value>();
+        object pack_telecrystals = await tgui_input_number(usr, "Please input crate's value in telecrystals.", "Set Telecrystals.", 30);
+        if (pack_telecrystals == null)
+            return ADMIN_CANCEL_EVENT;
+        DmList possible_uplinks = Dm.list(
+            Dm.kv("Traitor", UPLINK_TRAITORS),
+            Dm.kv("Nuke Op", UPLINK_NUKE_OPS),
+            Dm.kv("Clown Op", UPLINK_CLOWN_OPS),
+            Dm.kv("Lone Op", UPLINK_LONE_OP),
+            Dm.kv("Spy", UPLINK_SPY));
+        object uplink_type = await tgui_input_list(usr, "Choose uplink to draw items from.", "Choose uplink type.", possible_uplinks);
+        object selection;
+        if (uplink_type != null)
+            selection = possible_uplinks[uplink_type];
+        else
+            return ADMIN_CANCEL_EVENT;
+        syndicate_pack.setup_contents(pack_telecrystals, selection);
+        pack_type_override = syndicate_pack;
+        return null;
+    }
+
+    // tg: code/modules/events/stray_cargo.dm:216
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var cargo = (datum_round_event_stray_cargo_syndicate)@event;
+        cargo.admin_override_contents = pack_type_override;
+        string log_message = Dm.text("[] has aimed a stray syndicate cargo pod at []. The pod contents are [].", key_name_admin(usr), cargo.admin_override_turf != null ? AREACOORD(cargo.admin_override_turf) : "a random location", Dm.truthy(pack_type_override) ? pack_type_override : "random");
+        message_admins(log_message);
+        log_admin(log_message);
+        return null;
+    }
+}

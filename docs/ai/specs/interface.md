@@ -1,5 +1,13 @@
 # The interface and the admin tools' leftovers: group 2's plan (computer B)
 
+- **Result.** Every `/datum/event_admin_setup` that was generated-only is translated in its event's file: the stray and dark
+  matter meteors, the sandstorm, the immovable rod, the stray cargo and syndicate pod, the shuttle catastrophe and loan, the
+  heart attack, the mass hallucination, the wisdom cow, the space vines, the disease outbreaks (classic and advanced), the
+  bitrunning glitch, the supermatter surge, the department revolt, the scrubber overflow, the madness text and the object
+  rain. `tgui_input_checkboxes` (`checkboxes.dm` whole) has its window, CheckboxInput, in the client's kit. The shuttle loan's
+  pick, the wise cow's milk and the department were typed as datums in the generated vars and now hold a path
+  (DV1396); the space vines' "Random" mutation starts with its mutation (DV1395). Tested: a forced stray meteor of a chosen
+  type, a sandstorm from a chosen side and the vines' checkbox window, in `AdminEventsGameplayTests`; not-translated 379b.
 **B19, the path debugger's path maps.** `__HELPERS/paths/sssp.dm` whole (`/datum/path_map`: `turfs_in_range`, `generate_path`,
 `get_path_to` and `get_path_from`, `display`, `copy_from`, the comparisons, `expand`, `sanity_check`; `/datum/pathfind/sssp`, the
 breadth first search with tg's diagonal handling), SSpathfinder's path maps (`swarmed_pathfind`, `path_map_cache`, `path_map_fill`,
@@ -92,9 +100,9 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | resumed (D446, after the emissives, logs and database) |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | **done**, section 7 |
 | B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | **done** (3 parts), section 7 |
+| B20 | The events' admin setups left | 10 | 4 | done (two parts folded into one) |
 | B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | **done**, section 7 (the client download waits for a protocol message) |
 | B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | **done**, section 7 |
-| B20 | The events' admin setups left | 10 | 4 | resumed (D446, after the emissives, logs and database) |
 | B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | resumed (D446, after the emissives, logs and database) |
 | B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | resumed (D446, after the emissives, logs and database) |
 | B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | resumed (D446, after the emissives, logs and database) |
@@ -412,7 +420,7 @@ section 359+n; each package's section repeats them.
   (`disease_outbreak.dm:73-247`), the bitrunning glitch (`event.dm:38-69`), and section 287's list (the supermatter surge,
   the department revolt, the scrubber overflow, the madness text).
 - **Tests.** Gameplay: an admin forces a stray meteor of a chosen type and a sandstorm from a chosen side.
-- **Numbers.** DV1395-DV1399, seeds 19380-19399, not-translated section 379.
+- **Numbers.** DV1395-DV1399, seeds 19380-19399, not-translated section 379 (taken: 379b).
 
 ### B21. The admin verbs left
 

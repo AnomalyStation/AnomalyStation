@@ -1643,6 +1643,8 @@
 /datum/round_event/scrubber_overflow	forced_reagent_type	decl	code/modules/events/scrubber_overflow.dm:21	{"K":"null","N":0}
 /datum/round_event/scrubber_overflow	announce_when	override	code/modules/events/scrubber_overflow.dm:12	{"K":"num","N":1}
 /datum/round_event/scrubber_overflow	start_when	override	code/modules/events/scrubber_overflow.dm:13	{"K":"num","N":5}
+/datum/round_event/wisdomcow	forced_reagent_type	decl	code/modules/events/wisdomcow.dm:23	{"K":"null","N":0}
+/datum/round_event/wizard/deprevolt	picked_department	decl	code/modules/events/wizard/departmentrevolt.dm:19	{"K":"null","N":0}
 /datum/buildmode_mode/outfit	dressuptime	decl	code/modules/buildmode/submodes/outfit.dm:3	{"K":"null","N":0}
 /datum/buildmode_mode/outfit	key	override	code/modules/buildmode/submodes/outfit.dm:2	{"K":"str","N":0,"S":"outfit"}
 /datum/bounty/reagent	required_volume	decl	code/modules/cargo/bounties/reagent.dm:2	{"K":"num","N":10}

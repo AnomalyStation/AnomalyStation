@@ -76,3 +76,51 @@ public partial class datum_round_event_ghost_role_bitrunning_glitch : datum_roun
         return SUCCESSFUL_SPAWN;
     }
 }
+
+// tg: code/modules/bitrunning/event.dm:37
+public partial class datum_event_admin_setup_listed_options_bitrunning_glitch : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/bitrunning/event.dm:40
+    public override object get_list()
+    {
+        DmList available = Dm.list("Random");
+        Dm.append(available, subtypesof(typeof(datum_antagonist_bitrunning_glitch)));
+
+        return available;
+    }
+
+    // tg: code/modules/bitrunning/event.dm:46
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var glitch = (datum_round_event_ghost_role_bitrunning_glitch)@event;
+        if (Dm.eq(chosen, "Random"))
+            glitch.forced_role = null;
+        else
+            glitch.forced_role = chosen;
+        return null;
+    }
+}
+
+// tg: code/modules/bitrunning/event.dm:52
+public partial class datum_event_admin_setup_minimum_candidate_requirement_bitrunning_glitch : datum_event_admin_setup_minimum_candidate_requirement
+{
+    // tg: code/modules/bitrunning/event.dm:55
+    public override object count_candidates()
+    {
+        var cyber_control = (datum_round_event_control_bitrunning_glitch)event_control;
+
+        cyber_control.validate_servers();
+
+        float total = 0;
+        foreach (datum_weakref server_ref in Dm.each<datum_weakref>(cyber_control.active_servers))
+        {
+            var server = server_ref?.resolve() as obj_machinery_quantum_server;
+            if (server == null || QDELETED(server))
+                continue;
+
+            total += length(server.mutation_candidate_refs);
+        }
+
+        return total;
+    }
+}

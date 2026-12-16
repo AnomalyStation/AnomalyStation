@@ -464,3 +464,31 @@ public partial class datum_round_event_immovable_rod : datum_round_event
         return null;
     }
 }
+
+/// Admins can pick a spot the rod will aim for
+// tg: code/modules/events/immovable_rod/immovable_rod_event.dm:32
+public partial class datum_event_admin_setup_set_location_immovable_rod : datum_event_admin_setup_set_location
+{
+    // tg: code/modules/events/immovable_rod/immovable_rod_event.dm:35
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_immovable_rod)@event).special_target = chosen_turf;
+        return null;
+    }
+}
+
+/// Admins can also force it to loop around forever, or at least until the RD gets their hands on it.
+// tg: code/modules/events/immovable_rod/immovable_rod_event.dm:39
+public partial class datum_event_admin_setup_question_immovable_rod : datum_event_admin_setup_question
+{
+    // tg: code/modules/events/immovable_rod/immovable_rod_event.dm:42
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var rod_event = (datum_round_event_immovable_rod)@event;
+        rod_event.force_looping = Dm.num(chosen);
+        string log_message = Dm.text("[] has aimed an immovable rod [] at [].", key_name_admin(usr), Dm.truthy(rod_event.force_looping) ? "(forced looping) " : "", rod_event.special_target != null ? AREACOORD(rod_event.special_target) : "a random location");
+        message_admins(log_message);
+        log_admin(log_message);
+        return null;
+    }
+}

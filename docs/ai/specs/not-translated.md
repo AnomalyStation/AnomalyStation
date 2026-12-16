@@ -90,6 +90,8 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 
 | Where (tg) | What | Called from (M0) | Milestone that translates it | Port file |
 |---|---|---|---|---|
+| `tgui_input/checkboxes.dm:30` | `input(user, message, title)` when the `tgui_input` preference is off: the port has no input box, the tgui window opens either way (as the other tgui inputs, DV1323); the large and swapped button preferences keep their defaults | the preference menu | none | `modules/tgui_input/checkboxes.cs` |
+| `tgui/interfaces/CheckboxInput.tsx` | the candy-stripe rows of the checkbox table | the checkbox window | none | `godot/scripts/Shared/Tgui/Interfaces/InputModals.cs` |
 | the windows' `<Image>` | the stories' and the wanted issue's photos: a picture has no image (the camera's picture, section 107; the server renders no icons, D104), so a story keeps its caption and no photo is drawn | a photo attached to a story or the wanted issue | the client's sprite previews | `newscaster_data.cs`, `Newscaster.cs`, `Newspaper.cs` |
 | `roundend.dm:97-100` | the round-end counts' blackbox statistics | the round end | emissives-logs-db.md L2 | `__HELPERS/roundend.cs` |
 | the stored addresses' 90-day pruning | nothing prunes old round folders or addresses yet (D448's retention) | the host | emissives-logs-db.md DB1 | `src/Server/` |
@@ -2210,7 +2212,6 @@ are hidden shuttles), `get_overlap`, `ISINRANGE_EX`, `get_linked_z_levels_in_ran
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `_event.dm:167` | an admin-forced event's options (`/datum/event_admin_setup`: the admin's prompts) | an admin forcing an event | the admin tools | `_event.cs` |
 | `camera_advanced.dm:150`; `construction_console.dm` | the abductor's and the base construction consoles (their own types, inert; the human AI's came with gaps JB1) | Meta's aux base console | their departments | (generated) |
 
 ## 149. The nukie arsenal (syndicate N2, D316)
@@ -2641,8 +2642,6 @@ DEVIATION(DV380): the false alarm leaves out the midround rulesets that are not 
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `events/anomaly/*.dm` `/datum/event_admin_setup/*` | the admins' options of a forced anomaly event (its spot, the dimensional theme, the ectoplasm overrides) | the admins' Trigger Event panel | the admin tools (D275) | none |
-| `events/*.dm` `/datum/event_admin_setup/*` (E1b) | the admins' options of the brand intelligence's vendor, the supermatter surge's class and the false alarm's fake | the admins' Trigger Event panel | the admin tools (D275) | none |
 
 ## 175. The aux base construction console (2026-11-14)
 
@@ -2685,10 +2684,6 @@ goals (gaps R1, section 182); the meteors' own `shield_defense` is in since D299
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `events/meteors/stray_meteor_event.dm` `/datum/event_admin_setup/listed_options/stray_meteor` | the admins' choice of the stray meteor's type | the admins' Trigger Event panel | the admin tools (D275) | none |
-| `events/meteors/dark_matteor_event.dm` `/datum/event_admin_setup/warn_admin/dark_matteor` | the warning before an admin forces the dark matt-eor | the admins' Trigger Event panel | the admin tools (D275) | none |
-| `events/sandstorm.dm` `/datum/event_admin_setup/listed_options/sandstorm` | the admins' choice of the sandstorm's side | the admins' Trigger Event panel | the admin tools (D275) | none |
-| `events/immovable_rod/immovable_rod_event.dm` `/datum/event_admin_setup/set_location/immovable_rod`, `/question/immovable_rod` | the admins' target and forced looping of a rod | the admins' Trigger Event panel | the admin tools (D275) | none |
 
 ## 178. The other space and station events and the troopers (gaps E2c, D327)
 
@@ -2723,7 +2718,6 @@ as in section 174. The syndicate infiltrators and the Russian mobsters the hijac
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `events/stray_cargo.dm`, `shuttle_catastrophe.dm`, `shuttle_loan_event.dm` `/datum/event_admin_setup/*` | the admins' options: the pod's aim and crate, the syndicate pod's telecrystal value and uplink, the catastrophe's warning and shuttle, the loan's offer | the admins' Trigger Event panel | the admin tools (D275) | none |
 
 ## 180. The creatures and crew events (gaps E4, D327)
 
@@ -2734,7 +2728,6 @@ disease outbreaks came with the diseases (gaps VI1, section 228).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `events/carp_migration.dm`, `heart_attack.dm`, `mass_hallucination.dm`, `wisdomcow.dm` `/datum/event_admin_setup/*` | the admins' carp directions, heart attack count, forced hallucination and the wise cow's place, wisdom and milk | the admins' Trigger Event panel | the admin tools (D275) | none |
 
 ## 181. The space vines (gaps E4b, D327)
 
@@ -2758,7 +2751,6 @@ counts.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `events/space_vines/vine_event.dm` `/datum/event_admin_setup/*` | the admins' spot, starting mutations, potency and production of a forced space vines event | the admins' Trigger Event panel | the admin tools (D275) | none |
 
 ## 182. The station goals (gaps R1, D327)
 
@@ -3586,7 +3578,6 @@ casts no unported spell). tg bugs kept: the cold's resistance check of a typepat
 comparisons, the transformation's `Copy` self-assignment, the advanced `update_stage` returning null, the string `>=` of a severity, the
 nebula nausea's `stage_act` on `/datum/disease/advance/nebula_nausea`, the event's `/datum/round_event/disease_outbreak/advance` typo
 type. Left:
-| `events/disease_outbreak.dm:73-247` | the outbreaks' admin setups (`/datum/event_admin_setup`, as every event's) | an admin forcing the event | the admin tools | (generated, inert) |
 | `abductor/equipment/glands/heal.dm`, `viral.dm` | the abductor glands' cure and random virus | an abductee | the abductors (D333) | (inert) |
 | `modules/antagonists/disease` | the sentient disease: not in the snapshot (D333) | | | |
 
@@ -3666,7 +3657,6 @@ goes on to read its deleted DNA (a runtime); the food cart's packed table, queue
 SSicon_smooth (the beach bar's and the island's carts). Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 | --- | --- | --- | --- | --- |
-| `event.dm:38-69` | the glitch event's admin setups (`/datum/event_admin_setup`: the forced role, the candidates' minimum) | an admin running the event with its setup | the admins' event setups (as the other events) | (generated) |
 | `heretic_hunt.dm` map, `heretic_summon/raw_prophet` | the heretic hunt's raw prophets (inert; `setup_domain` gives them their AI) and the heretic's things on the map (the big rune, whose colour is set, with its flick; the sickly blade, the rust path's eldritch robes, lionhunter rifle, curio belt and wounded potion; the visible influence; the rust walls and plating) | the heretic hunt | the heretic (D333) | (generated) |
 | `abductor_ship.dm` map | the abductor ship's machinery and gear (the console, experiment machine, gland dispenser, pad and camera console; the baton, silencer, mind device, tools, helmet and shrink ray; the fat sucker, the server, the abductor table frame, plating and glass) | the abductor ship | the abductors (D333) | (generated) |
 | `pirates.dm` map | the pirates' cannons, cannonballs, loot locator (the cutlasses are live) | the pirates domain | the pirates (D333) | (generated) |
@@ -4493,7 +4483,6 @@ AD6's first slice made Trigger Event with the events' admin setups, Command Repo
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/admin/verbs/secrets.dm` | the Secrets buttons whose systems are not translated: List Laws, the CTF toggle and Instagib, Reset Thunderdome, Anonymous Names, Triple AI, There Can Be Only One, Summon Guns, Magic and Events, Tower of Babel and its cure, Custom Portal Storm (`present_pref_like_picker`), Everyone is the antag (`secrets.dm:517`), Chinese Cartoons, Make N.E.R.D., Fully Immerse; each tells the admin it is not ported (`Dm.Deferred`) | the Secrets window | AD7-AD12 and the systems they need | `modules/admin/verbs/secrets.cs` |
-| `code/modules/events/*.dm` (`/datum/event_admin_setup/...`) | the admin setups of the events whose setups are not translated (bitrunning, disease outbreak, heart attack, immovable rod, mass hallucination, dark and stray meteors, sandstorm, scrubber overflow, shuttle catastrophe, shuttle loan, space vines (`tgui_input_checkboxes`), stray cargo, supermatter surge, wisdom cow, department revolt, madness, object rain, magicarp): the event runs with its defaults and the admins are told | Trigger Event | the events' own passes | `modules/events/_event_admin_setup.cs` |
 | `code/modules/admin/verbs/commandreport.dm` | the custom announcement sound uploaded as a file: the standard sound is kept and the admin told | Command Report, "Upload sound" | none (no file upload) | `modules/admin/verbs/commandreport.cs` |
 
 ## 288. The second batch of round-event admin tools (D362 AD6, D370)
@@ -5100,6 +5089,8 @@ dead slime's colour). tg kept: the exile's king or queen reads the spawner's gen
 its own gender, and the patron who closes the alert goes back into cryosleep too. `/datum/outfit/syndicate_empty` turned the
 battlecruiser's three outfits live (their spawners stay inert, group 4).
 Closed: nothing is left.
+## 379b. The events' admin setups (interface.md B20)
+The package translated every `/datum/event_admin_setup` that was still generated-only: the stray and dark matter meteors, the sandstorm, the immovable rod, the stray cargo and syndicate pod, the shuttle catastrophe and loan, the heart attack, the mass hallucination, the wisdom cow, the space vines, the disease outbreaks, the bitrunning glitch, the supermatter surge, the department revolt, the scrubber overflow, the madness text and the object rain, with `tgui_input_checkboxes` (`tgui_input/checkboxes.dm` whole) and the client's CheckboxInput window. What is left:
 ## 378b. The path debugger's path maps (interface.md B19)
 The package translated `__HELPERS/paths/sssp.dm` whole (the path map and the single source shortest path search), SSpathfinder's
 path maps, `get_swarm_path_to`, `get_sssp`, `can_pass_info.compare_against` and the Pathmap Test (`path_debugger.dm:182-251`), and

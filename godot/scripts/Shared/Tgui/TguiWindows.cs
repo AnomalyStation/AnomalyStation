@@ -41,6 +41,7 @@ public static class TguiInterfaces
         ["Adminhelp"] = Adminhelp.Render, // M10x slice G6
         ["AlertModal"] = AlertModal.Render,
         ["ListInputWindow"] = ListInputWindow.Render,
+        ["CheckboxInput"] = CheckboxInput.Render,
         ["StackCrafting"] = StackCrafting.Render,
         ["AirlockElectronics"] = AirlockElectronics.Render,
         ["ReligiousTool"] = ReligiousTool.Render,

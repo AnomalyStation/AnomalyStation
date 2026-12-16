@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The prototypes but multiple_choice (tgui_input_checkboxes is not translated: the one event that uses it, the space vines, keeps its
-// setup untranslated). The setups of the events are in the events' own files. An event whose setup type has no translated procs is
+// The prototypes. The setups of the events are in the events' own files. An event whose setup type has no translated procs is
 // asked through prompt_admin_setups below, which skips that setup and tells the admins.
 
 public partial class datum_round_event_control
@@ -235,6 +234,27 @@ public partial class datum_event_admin_setup_question : datum_event_admin_setup
             default:
                 return ADMIN_CANCEL_EVENT;
         }
+        return null;
+    }
+}
+
+// tg: code/modules/events/_event_admin_setup.dm:163
+public partial class datum_event_admin_setup_multiple_choice : datum_event_admin_setup
+{
+    // tg: code/modules/events/_event_admin_setup.dm:173
+    public virtual object get_options()
+    {
+        CRASH(Dm.text("Unimplemented get_options() on []'s admin setup.", event_control));
+        return null;
+    }
+
+    // tg: code/modules/events/_event_admin_setup.dm:177
+    public override async DmTask<object> prompt_admins()
+    {
+        DmList options = get_options() as DmList;
+        choices = await tgui_input_checkboxes(usr, input_text, event_control.name, options, min_choices, max_choices) as DmList;
+        if (choices == null)
+            return ADMIN_CANCEL_EVENT;
         return null;
     }
 }
