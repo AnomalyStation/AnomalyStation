@@ -352,7 +352,9 @@
 /datum/action/cooldown/spell/shapeshift	school	override	code/modules/spells/spell_types/shapeshift/_shapeshift.dm:11	{"K":"str","N":0,"S":"transmutation"}
 /datum/action/cooldown/spell/shapeshift	cooldown_time	override	code/modules/spells/spell_types/shapeshift/_shapeshift.dm:12	{"K":"num","N":100}
 /datum/pathfind	start	decl	code/__HELPERS/paths/path.dm:85	{"K":"null","N":0}
+/datum/pathfind/sssp	working_index	decl	code/__HELPERS/paths/sssp.dm:202	{"K":"null","N":0}
 /datum/can_pass_info	pass_flags	decl	code/__HELPERS/paths/path.dm:276	{"K":"num","N":0}
+/datum/path_map	start	decl	code/__HELPERS/paths/sssp.dm:10	{"K":"null","N":0}
 /datum/sort_instance	L	decl	code/__HELPERS/sorts/sort_instance.dm:15	{"K":"null","N":0}
 /datum/sort_instance	cmp	decl	code/__HELPERS/sorts/sort_instance.dm:18	{"K":"proc","N":0,"S":"/proc/cmp_numeric_asc"}
 /datum/sort_instance	associative	decl	code/__HELPERS/sorts/sort_instance.dm:21	{"K":"num","N":0}

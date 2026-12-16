@@ -1919,13 +1919,12 @@ public partial class datum_pathfind_jps
     public float diagonal_handling = 2; // tg: code/__HELPERS/paths/jps.dm:77
 }
 
-// tg: code/__HELPERS/paths/sssp.dm:198
-[DmPath("/datum/pathfind/sssp"), DmGeneratedOnly, DmInert]
-public partial class datum_pathfind_sssp : datum_pathfind
+// tg: code/__HELPERS/paths/sssp.dm:198 (the vars the hand-written class does not declare)
+[DmPath("/datum/pathfind/sssp")]
+public partial class datum_pathfind_sssp
 {
     public DmList working_queue; // tg: code/__HELPERS/paths/sssp.dm:198
     public DmList working_distances; // tg: code/__HELPERS/paths/sssp.dm:200
-    public object working_index; // tg: code/__HELPERS/paths/sssp.dm:202
 }
 
 // tg: code/__HELPERS/paths/path.dm:273 (the vars the hand-written class does not declare)
@@ -1951,13 +1950,12 @@ public partial class datum_can_pass_info
     public datum_weakref requester_ref; // tg: code/__HELPERS/paths/path.dm:317
 }
 
-// tg: code/__HELPERS/paths/sssp.dm:6
-[DmPath("/datum/path_map"), DmGeneratedOnly, DmInert]
-public partial class datum_path_map : datum
+// tg: code/__HELPERS/paths/sssp.dm:6 (the vars the hand-written class does not declare)
+[DmPath("/datum/path_map")]
+public partial class datum_path_map
 {
     public DmList next_closest; // tg: code/__HELPERS/paths/sssp.dm:6
     public DmList distances; // tg: code/__HELPERS/paths/sssp.dm:8
-    public Type start; // tg: code/__HELPERS/paths/sssp.dm:10
     public object creation_time; // tg: code/__HELPERS/paths/sssp.dm:12
     public datum_can_pass_info pass_info; // tg: code/__HELPERS/paths/sssp.dm:14
     public float pass_space = 1; // tg: code/__HELPERS/paths/sssp.dm:16

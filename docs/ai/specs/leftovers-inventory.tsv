@@ -164,14 +164,6 @@ live-partial	157	/datum/paintable_decal_category/warning generate_colored_decal_
 live-partial	165	/turf/open/floor/carpet narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	168	/turf/closed/wall/mineral/plastitanium rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	170	/obj/machinery/vending ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	184	/datum/can_pass_info compare_against	B	2: admin: the path debugger's path maps		only the path maps read it (sssp.dm, tg's admin path debugger at this snapshot)	src/Core/Tg/Generated/LivePartial	B19
-live-partial	185	/datum/controller/subsystem/pathfinder swarmed_pathfind	B	2: admin: the path debugger's path maps		the path maps (sssp.dm): only tg's admin path debugger reaches them at this snapshot	src/Core/Tg/Generated/LivePartial	B19
-live-partial	186	/datum/controller/subsystem/pathfinder path_map_cache	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
-live-partial	187	/datum/controller/subsystem/pathfinder path_map_fill	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
-live-partial	188	/datum/controller/subsystem/pathfinder build_map	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
-live-partial	189	/datum/controller/subsystem/pathfinder can_pass_build_map	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
-live-partial	190	/datum/controller/subsystem/pathfinder get_valid_map	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
-live-partial	191	/datum/controller/subsystem/pathfinder get_valid_maps	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
 live-partial	215	/mob/living/basic/bot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	216	/mob/living/basic/bot/medbot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	243	/obj/item/book/manual/wiki display_content	C	the wiki in a browser: no web view, no wikiurl (rules 13)		the wiki page in a browser window; the client has no web view (no wikiurl is configured either)	src/Core/Tg/Generated/LivePartial	
@@ -352,7 +344,6 @@ not-translated s101		the memory callers of types that are not live: `antag.dm:14
 not-translated s103		`code/modules/asset_cache/assets/vending.dm`	C	DV44: vending sprite sheet				
 not-translated s105		`code/game/gamemodes/objective_items.dm:267`, `:437`	B	4: antag: traitor stealing objectives (lawyer's badge, captain's medal)				
 not-translated s105		`code/datums/components/bubble_icon_override.dm`, `badges.dm:17`	C	tg's own behaviour kept (badge's accessory_equipped skips its parent)				
-not-translated s104		`code/__HELPERS/paths/sssp.dm`, `path.dm:50`, `:63`	B	2: admin path debugger (get_swarm_path_to, get_sssp not declared)				B19
 not-translated s104		`code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:49-71`	C	tg's own code disabled at the snapshot (TEMP DISABLED proximity field)				
 not-translated s107		live-partial rows of section "Gaps J3"	B	2: admin: map export (the photo's get_save_vars); the picture's log_to_file (class C) and (de)serialization (group 3's persistence) are live-partial rows 207-209; the key's manual_suicide, the balloon's vv_edit_var and the picture's Copy are live				B18
 not-translated s108		`code/datums/elements/pet_cult.dm`, `code/modules/mob/living/basic/pets/pet_cult	B	4: antag: cult (pet_cult element, cult pets)				
@@ -670,7 +661,6 @@ not-translated s295		`code/modules/admin/verbs/light_debug.dm:53-58`, `:76-80`	C
 not-translated s295		`code/datums/ai/basic_mobs/basic_subtrees/bot_subtrees.dm:49`, `:67`, `:160-187`	B	2: admin: the admin campaign's leftovers		new since the plan: the Event Logger lines of these behaviours (the helpers exist)	the matching `datums/ai` files	B23
 not-translated s295		`code/modules/admin/verbs/color_blind_test.dm:56-61`	C	a seam, BYOND-only or never: none		new since the plan: the colourblind plane master and the parallax blend reset	`modules/admin/verbs/color_blind_test.cs`	
 not-translated s295		`code/modules/admin/view_variables/filterrific.dm:92`	SITE	the register row of a current Dm.Deferred site		new since the plan: the icon file picker and the matrix resize	`modules/admin/view_variables/filterrific.cs`	
-not-translated s295		`code/modules/admin/verbs/path_debugger.dm:182-251`	B	2: admin: the path debugger's path maps		new since the plan: the Pathmap Test (`get_sssp`, path maps)	`modules/admin/verbs/path_debugger.cs`	B19
 not-translated s295		`code/modules/admin/verbs/appearance_debugger/`, `plane_debugger.dm`	C	a seam, BYOND-only or never: none		new since the plan: the appearance and plane master debuggers (BYOND's renderer)	`modules/admin/verbs/debug.cs`	
 not-translated s296		`code/modules/admin/chat_commands.dm:99`	C	a seam, BYOND-only or never: TGS		new since the plan: the TGS `sdql` chat command	(inert)	
 not-translated s296		`code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm`	C	a seam, BYOND-only or never: none		new since the plan: `_link`, `_output`, `_winset`, `_winget`, `_animate_filter`, `_walk`, `_walk_away`, `_walk_rand`, `_walk_to`, `_walk_tow	`modules/admin/verbs/SDQL2/SDQL_2_wrappers.cs`	

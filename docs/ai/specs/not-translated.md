@@ -5108,6 +5108,13 @@ dead slime's colour). tg kept: the exile's king or queen reads the spawner's gen
 its own gender, and the patron who closes the alert goes back into cryosleep too. `/datum/outfit/syndicate_empty` turned the
 battlecruiser's three outfits live (their spawners stay inert, group 4).
 Closed: nothing is left.
+## 378b. The path debugger's path maps (interface.md B19)
+The package translated `__HELPERS/paths/sssp.dm` whole (the path map and the single source shortest path search), SSpathfinder's
+path maps, `get_swarm_path_to`, `get_sssp`, `can_pass_info.compare_against` and the Pathmap Test (`path_debugger.dm:182-251`), and
+closed the eight live-partial rows and the two rows of the inventory.
+Closed: only the turf blacklist prompt is left, as in the JPS Test: tg's prompt hands a typepath to `exclude`, which is a turf
+instance, so tg's value never excludes anything (DV1394). tg kept: the Pathmap Test passes its "Are we allowed to path over
+space?" answer as `simulated_only`, so "Yes" keeps space blocked, exactly as the JPS Test does.
 ## 379. The job configuration (round-departments.md B33)
 The package translated `datums/job_configs/` whole (the seven config types: total and spawn positions, playtime, account and
 character age, the heads' human authority), the TOML path of `load_jobs_from_config` (`entries/jobs.dm:12-34`) and

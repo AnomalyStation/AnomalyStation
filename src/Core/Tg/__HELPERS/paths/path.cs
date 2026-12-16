@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The jump point search's entry and its datums (gaps package C1, the AI). Left as rows: get_swarm_path_to and get_sssp and the path maps (sssp.dm: only tg's
-// admin path debugger calls them at this snapshot) and /datum/can_pass_info/compare_against, which only the path maps read.
+// The jump point search's entry and its datums, the swarm pathfinder's entries (get_swarm_path_to, get_sssp: sssp.cs holds the path maps)
+// and the pass info's comparison the cached path maps use.
 
 public static partial class GlobalProcs
 {
@@ -49,6 +49,53 @@ public static partial class GlobalProcs
         DmList return_val = hand_around[1] as DmList;
         if (return_val == null || QDELETED(requester) || QDELETED(end)) // It's trash, just hand back empty to make it easy
             return Dm.list();
+        return return_val;
+    }
+
+    /**
+     * Like get_path_to, but built on a path map centred on the target: later requests for the same target reuse the map.
+     * See get_path_to for the arguments; age is how old a cached map may be (the MAP_REUSE_* defines).
+     */
+    // tg: code/__HELPERS/paths/path.dm:50
+    public static async DmTask<object> get_swarm_path_to(atom_movable requester = null, atom end = null, float? max_distance = null, object mintargetdist = null, float? age = null, object access = null, float? simulated_only = null, turf exclude = null, float? skip_first = null)
+    {
+        max_distance ??= 30;
+        age ??= MAP_REUSE_INSTANT;
+        access ??= Dm.list();
+        simulated_only ??= TRUE;
+        skip_first ??= TRUE;
+        DmList hand_around = Dm.list();
+        // We're guaranteed that list will be the first list in pathfinding_finished's argset because of how callback handles the arguments list
+        DmList await_ = Dm.list(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(pathfinding_finished), hand_around));
+        if (!Dm.truthy(await SSpathfinder.swarmed_pathfind(requester, end, max_distance, Dm.num(mintargetdist), age, access, simulated_only, exclude, skip_first, await_)))
+            return Dm.list();
+
+        while (!Dm.truthy(length(hand_around)))
+            await stoplag();
+        DmList return_val = hand_around[1] as DmList;
+        if (return_val == null || QDELETED(requester) || QDELETED(end)) // It's trash, just hand back empty to make it easy
+            return Dm.list();
+        return return_val;
+    }
+
+    /// Builds the path map around the requester (every turf it can reach within max_distance, each pointing at the one a step closer) and hands it back, or null
+    // tg: code/__HELPERS/paths/path.dm:63
+    public static async DmTask<object> get_sssp(atom_movable requester = null, float? max_distance = null, object access = null, float? simulated_only = null, turf exclude = null)
+    {
+        max_distance ??= 30;
+        access ??= Dm.list();
+        simulated_only ??= TRUE;
+        DmList hand_around = Dm.list();
+        // We're guaranteed that list will be the first list in pathfinding_finished's argset because of how callback handles the arguments list
+        DmList await_ = Dm.list(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(pathfinding_finished), hand_around));
+        if (!Dm.truthy(SSpathfinder.build_map(requester, get_turf(requester), max_distance, access, simulated_only, exclude, await_)))
+            return null;
+
+        while (!Dm.truthy(length(hand_around)))
+            await stoplag();
+        datum_path_map return_val = hand_around[1] as datum_path_map;
+        if (return_val == null || QDELETED(requester)) // It's trash, just hand back null to make it easy
+            return null;
         return return_val;
     }
 
@@ -364,5 +411,24 @@ public partial class datum_can_pass_info : datum
 
         if (Dm.truthy(construct_from.pulling))
             pulling_info = Dm.@new<datum_can_pass_info>(construct_from.pulling, access, no_id, Dm.num(call_depth) + 1);
+    }
+
+    /// Returns true if both infos describe the same passing rules (the requester itself is not compared; the pulled object's info is compared in turn)
+    // tg: code/__HELPERS/paths/path.dm:371
+    public virtual object compare_against(datum_can_pass_info check_against = null)
+    {
+        // tg walks GLOB.can_pass_info_vars, the vars the type adds to /datum minus requester_ref and pulling_info; written out as a list here
+        if (!Dm.equiv(no_id, check_against.no_id) || !Dm.equiv(pass_flags, check_against.pass_flags) || !Dm.equiv(access, check_against.access)
+            || !Dm.equiv(movement_type, check_against.movement_type) || !Dm.equiv(thrown, check_against.thrown) || !Dm.equiv(anchored, check_against.anchored)
+            || !Dm.equiv(is_observer, check_against.is_observer) || !Dm.equiv(is_living, check_against.is_living) || !Dm.equiv(is_bot, check_against.is_bot)
+            || !Dm.equiv(can_ventcrawl, check_against.can_ventcrawl) || !Dm.equiv(mob_size, check_against.mob_size) || !Dm.equiv(incapacitated, check_against.incapacitated)
+            || !Dm.equiv(incorporeal_move, check_against.incorporeal_move) || !Dm.equiv(rider_info, check_against.rider_info) || !Dm.equiv(buckled_info, check_against.buckled_info)
+            || !Dm.equiv(has_gravity, check_against.has_gravity) || !Dm.equiv(camera_type, check_against.camera_type))
+            return FALSE;
+        if ((pulling_info == null) != (check_against.pulling_info == null))
+            return FALSE;
+        if (pulling_info != null && !Dm.truthy(pulling_info.compare_against(check_against.pulling_info)))
+            return FALSE;
+        return TRUE;
     }
 }

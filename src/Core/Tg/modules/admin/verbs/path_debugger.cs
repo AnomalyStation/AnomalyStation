@@ -11,10 +11,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The path debugger: the JPS Test action (left click a start, right click an end, the found path is drawn as images on the tiles of the
-// admin's own client). Not translated: the Pathmap Test action (sssp.dm's path maps are not in the port: its action stays a
-// generated type and is not granted) and the turf blacklist prompt (the prompt takes a typepath but get_path_to's exclude is a turf
-// instance, so tg's value never excludes anything). DEVIATION(DV1049): the distances are bounded, and every click and prompt answer
-// is held to R_DEBUG again (the actions outlive a deadmin).
+// admin's own client) and the Pathmap Test action (left click a start: every turf it reaches is drawn with an arrow to the next turf closer
+// to it; right click a target to see only the path to it). Not translated: the turf blacklist prompts (the prompt takes a typepath but
+// the exclude is a turf instance, so tg's value never excludes anything). DEVIATION(DV1049, DV1394): the distances are bounded, and every click
+// and prompt answer is held to R_DEBUG again (the actions outlive a deadmin).
 
 public partial class datum_controller_global_vars
 {
@@ -52,7 +52,8 @@ public partial class datum_pathfind_debug : datum
         QDEL_NULL(ref sssp_debug);
         jps_debug = Dm.@new<datum_action_innate_path_debug_jps>();
         await jps_debug.Grant(owner.owner.mob);
-        // the Pathmap Test action (sssp_debug) needs the path maps: not granted (file header)
+        sssp_debug = Dm.@new<datum_action_innate_path_debug_sssp>();
+        await sssp_debug.Grant(owner.owner.mob);
         RegisterSignal(owner.owner.mob, COMSIG_MOB_LOGOUT, nameof(on_logout));
     }
 
@@ -294,6 +295,107 @@ public partial class datum_action_innate_path_debug_jps : datum_action_innate_pa
         await middle_man.forceMove(source_turf);
         // tg passes allowed_on_space where get_path_to takes simulated_only, and no blacklist (file header)
         display_turfs = await get_path_to(middle_man, target_turf, Dm.num(max_distance), min_distance, Dm.list(), Dm.num(allowed_on_space), null, FALSE, Dm.num(diagonal_handling)) as DmList ?? Dm.list();
+        // the search took time: the action may have been turned off or removed meanwhile
+        if (!Dm.truthy(active) || QDELETED(this))
+            return;
+        update_visuals();
+    }
+}
+
+// tg: code/modules/admin/verbs/path_debugger.dm:182
+public partial class datum_action_innate_path_debug_sssp : datum_action_innate_path_debug
+{
+    /// The longest distance a prompt may ask for.
+    private const float PATH_DEBUG_MAX_DISTANCE = 200;
+
+    // tg: code/modules/admin/verbs/path_debugger.dm:197
+    public override async DmTask<object> Activate()
+    {
+        object dot = await base.Activate();
+        if (!Dm.truthy(active))
+            return dot;
+        max_distance = await tgui_input_number(owner, "How far should we be allowed to try and path", "Max Distance", @default: 30, max_value: PATH_DEBUG_MAX_DISTANCE, min_value: 1);
+        allowed_on_space = Dm.eq(await tgui_alert(owner, "Are we allowed to path over space?", "Space Pathing", buttons: Dm.list("Yes", "No")), "Yes") ? TRUE : FALSE;
+        // the turf blacklist prompt is not asked (file header)
+        blacklisted_turf = null;
+        // the answer is clamped (a prompt's own bounds are the window's, not a promise of the server)
+        max_distance = clamp(Dm.num(max_distance) == 0 ? 30 : Dm.num(max_distance), 1, PATH_DEBUG_MAX_DISTANCE);
+        return dot;
+    }
+
+    // tg: code/modules/admin/verbs/path_debugger.dm:206
+    public override async DmTask<object> Deactivate()
+    {
+        source_turf = null;
+        target_turf = null;
+        shown_map = null;
+        return await base.Deactivate();
+    }
+
+    // tg: code/modules/admin/verbs/path_debugger.dm:212
+    public override void left_clicked(turf clicked_on = null)
+    {
+        source_turf = clicked_on;
+        shown_map = null;
+    }
+
+    // tg: code/modules/admin/verbs/path_debugger.dm:216
+    public override void right_clicked(turf clicked_on = null)
+    {
+        if (clicked_on == target_turf)
+        {
+            target_turf = null;
+            return;
+        }
+        target_turf = clicked_on;
+    }
+
+    // tg: code/modules/admin/verbs/path_debugger.dm:222
+    public override void build_visuals()
+    {
+        base.build_visuals();
+        if (source_turf != null)
+        {
+            image start = Dm.image(Dm.resource("icons/turf/debug.dmi"), source_turf, "start", PATH_DEBUG_LAYER);
+            SET_PLANE_EXPLICIT(start, BALLOON_CHAT_PLANE, source_turf);
+            Dm.append(ref display_images, start);
+        }
+
+        if (target_turf != null)
+        {
+            image end = Dm.image(Dm.resource("icons/turf/debug.dmi"), target_turf, "end", PATH_DEBUG_LAYER);
+            SET_PLANE_EXPLICIT(end, BALLOON_CHAT_PLANE, target_turf);
+            Dm.append(ref display_images, end);
+            if (shown_map != null)
+                Dm.append(ref display_images, render_path(shown_map.get_path_to(target_turf)));
+        }
+        else
+        {
+            if (shown_map == null)
+                return;
+            DmList next_closest = shown_map.next_closest;
+            turf start = shown_map.start;
+            foreach (turf next_dude in Dm.each_cast<turf>(next_closest))
+            {
+                if (next_dude == start)
+                    continue;
+                Dm.append(ref display_images, render_turf(next_dude, get_dir(next_dude, next_closest[next_dude] as turf)));
+            }
+        }
+    }
+
+    // tg: code/modules/admin/verbs/path_debugger.dm:243
+    public override object path_ready()
+    {
+        return source_turf != null && source_turf != shown_map?.start ? TRUE : FALSE;
+    }
+
+    // tg: code/modules/admin/verbs/path_debugger.dm:246
+    public override async DmTask run_the_path(atom_movable middle_man = null)
+    {
+        await middle_man.forceMove(source_turf);
+        // tg passes allowed_on_space where get_sssp takes simulated_only, and no blacklist (file header)
+        shown_map = await get_sssp(middle_man, Dm.num(max_distance), Dm.list(), Dm.num(allowed_on_space), null) as datum_path_map;
         // the search took time: the action may have been turned off or removed meanwhile
         if (!Dm.truthy(active) || QDELETED(this))
             return;

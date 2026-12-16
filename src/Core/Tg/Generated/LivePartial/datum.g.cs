@@ -11,71 +11,6 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// tg: code/controllers/subsystem/pathfinder.dm:3
-public partial class datum_controller_subsystem_pathfinder
-{
-    // tg: code/controllers/subsystem/pathfinder.dm:70
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual DmTask<object> swarmed_pathfind(atom_movable requester = null, atom end = null, float? max_distance = null, float? mintargetdist = null, float? age = null, object access = null, float? simulated_only = null, turf exclude = null, float? skip_first = null, DmList on_finish = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:70", "swarmed_pathfind: the path maps (sssp.dm): only tg's admin path debugger reaches them at this snapshot (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:104
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void path_map_cache(turf target = null, datum_path_map hand_back = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:104", "path_map_cache: the path maps (sssp.dm) (M10+)");
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:110
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void path_map_fill(turf target = null, datum_path_map fill_into = null, datum_path_map hand_back = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:110", "path_map_fill: the path maps (sssp.dm) (M10+)");
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:132
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object build_map(atom_movable requester = null, turf source = null, float? max_distance = null, object access = null, float? simulated_only = null, turf exclude = null, DmList on_finish = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:132", "build_map: the path maps (sssp.dm) (M10+)");
-        return default;
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:141
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object can_pass_build_map(datum_can_pass_info pass_info = null, turf source = null, float? max_distance = null, float? simulated_only = null, turf exclude = null, DmList on_finish = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:141", "can_pass_build_map: the path maps (sssp.dm) (M10+)");
-        return default;
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:158
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual DmTask<object> get_valid_map(datum_can_pass_info pass_info = null, turf target = null, float? simulated_only = null, turf exclude = null, float? age = null, float? min_range = null, float? include_building = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:158", "get_valid_map: the path maps (sssp.dm) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:220
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object get_valid_maps(datum_can_pass_info pass_info = null, turf target = null, float? simulated_only = null, turf exclude = null, float? age = null, float? min_range = null, float? include_building = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:220", "get_valid_maps: the path maps (sssp.dm) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/controllers/subsystem/shuttle.dm:13
 public partial class datum_controller_subsystem_shuttle
 {
@@ -116,19 +51,6 @@ public partial class datum_controller_subsystem_tts
     {
         Dm.Deferred("code/controllers/subsystem/tts.dm:247", "fire: polls the HTTP requests and plays the audio: none (DV262), the subsystem has SS_NO_FIRE; its radio half is play_queued_radio (M10+)");
         return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/__HELPERS/paths/path.dm:273
-public partial class datum_can_pass_info
-{
-    // tg: code/__HELPERS/paths/path.dm:371
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object compare_against(datum_can_pass_info check_against = null)
-    {
-        Dm.Deferred("code/__HELPERS/paths/path.dm:371", "compare_against: only the path maps read it (sssp.dm, tg's admin path debugger at this snapshot) (M10+)");
-        return default;
     }
 }
 

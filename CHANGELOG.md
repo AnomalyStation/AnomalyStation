@@ -11,6 +11,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Servers keep tg's round logs by default (attacks, admin actions, PDA and uplink use, round end data); admins can read them in game.
 - Admins' Map Export verb and build mode's map export mode write an area as an `.as3dmap` map file on the server.
+- Admin path debugger: the Pathmap Test draws every tile a start tile reaches, and the path to a clicked target.
 - Space pirates: nine gangs demand a ransom at the communications console; refuse it and their ship arrives with ghost-crewed sleepers.
 - Pirate gear: a credit siphon, a loot locator and a cargo hold pad to sell hostages and cash; cannons, mounted guns and the Hand of Midas.
 - Bodies, eyes, implants and worn things glow in the dark as tg draws them: hazard vest stripes, ethereal clothes, glowing eyes and burning mobs.

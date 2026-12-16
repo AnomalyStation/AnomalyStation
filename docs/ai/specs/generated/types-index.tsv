@@ -810,12 +810,12 @@ proc	/	get_sfx	code/game/sound/sound.dm:217	soundin	yes	full	global
 proc	/	get_size_in_tiles	code/__HELPERS/icons.dm:1266	target	yes	full	global
 proc	/	get_small_overlay	code/__HELPERS/icons.dm:1326	source	yes	full	global
 proc	/	get_sorted_areas	code/__HELPERS/areas.dm:215		yes	full	global
-proc	/	get_sssp	code/__HELPERS/paths/path.dm:63	requester,max_distance,access,simulated_only,exclude	no	-	global
+proc	/	get_sssp	code/__HELPERS/paths/path.dm:63	requester,max_distance,access,simulated_only,exclude	yes	full	global
 proc	/	get_status_text	code/game/machinery/status_display.dm:153	key	yes	full	global
 proc	/	get_step_multiz	code/modules/mapping/space_management/multiz_helpers.dm:1	ref,dir	yes	full	global
 proc	/	get_stickyban_from_ckey	code/modules/admin/stickyban.dm:409	ckey	yes	full	global
 proc	/	get_strippable_alternate_action_internals	code/modules/mob/living/carbon/human/human_stripping.dm:278	item,source	yes	full	global
-proc	/	get_swarm_path_to	code/__HELPERS/paths/path.dm:50	requester,end,max_distance,mintargetdist,age,access,simulated_only,exclude,skip_first	no	-	global
+proc	/	get_swarm_path_to	code/__HELPERS/paths/path.dm:50	requester,end,max_distance,mintargetdist,age,access,simulated_only,exclude,skip_first	yes	full	global
 proc	/	get_teleport_loc	code/__HELPERS/turfs.dm:2	location,target,distance,density_check,closed_turf_check,errorx,errory,eoffsetx,eoffsety	yes	full	global
 proc	/	get_temp_change_amount	code/__HELPERS/mobs.dm:438	temp_diff,change_rate	yes	full	global
 proc	/	get_transit_angle	code/game/turfs/open/space/transit.dm:118	T	yes	full	global
@@ -1151,7 +1151,7 @@ proc	/	parsemarkdown_basic_step1	code/__HELPERS/text.dm:517	t,limited	yes	full	g
 proc	/	parsemarkdown_basic_step2	code/__HELPERS/text.dm:619	t	yes	full	global
 proc	/	partially_block_emissives	code/__HELPERS/lighting.dm:77	make_blocker,alpha_to_leave	yes	skeleton	global
 proc	/	pass	code/__HELPERS/atoms.dm:415		yes	full	global
-proc	/	path_map_passalong	code/controllers/subsystem/pathfinder.dm:96	return_callbacks,target,mintargetdist,skip_first,hand_back	no	-	global
+proc	/	path_map_passalong	code/controllers/subsystem/pathfinder.dm:96	return_callbacks,target,mintargetdist,skip_first,hand_back	yes	full	global
 proc	/	pathfinding_finished	code/__HELPERS/paths/path.dm:78	return_list,hand_back	yes	full	global
 proc	/	pathflatten	code/__HELPERS/files.dm:105	path	no	-	global
 proc	/	pathwalk	code/__HELPERS/files.dm:80	path,extensions_filter	no	-	global
@@ -3736,17 +3736,17 @@ proc	/datum/controller/subsystem/pathfinder	Initialize	code/controllers/subsyste
 proc	/datum/controller/subsystem/pathfinder	stat_entry	code/controllers/subsystem/pathfinder.dm:20	msg	yes	full	proc
 proc	/datum/controller/subsystem/pathfinder	fire	code/controllers/subsystem/pathfinder.dm:26	resumed	yes	full	proc
 proc	/datum/controller/subsystem/pathfinder	pathfind	code/controllers/subsystem/pathfinder.dm:60	requester,end,max_distance,mintargetdist,access,simulated_only,exclude,skip_first,diagonal_handling,on_finish	yes	full	proc root
-proc	/datum/controller/subsystem/pathfinder	swarmed_pathfind	code/controllers/subsystem/pathfinder.dm:70	requester,end,max_distance,mintargetdist,age,access,simulated_only,exclude,skip_first,on_finish	stub	deferred	proc root
-proc	/datum/controller/subsystem/pathfinder	path_map_cache	code/controllers/subsystem/pathfinder.dm:104	target,hand_back	stub	deferred	proc root
-proc	/datum/controller/subsystem/pathfinder	path_map_fill	code/controllers/subsystem/pathfinder.dm:110	target,fill_into,hand_back	stub	deferred	proc root
-proc	/datum/controller/subsystem/pathfinder	build_map	code/controllers/subsystem/pathfinder.dm:132	requester,source,max_distance,access,simulated_only,exclude,on_finish	stub	deferred	proc root
-proc	/datum/controller/subsystem/pathfinder	can_pass_build_map	code/controllers/subsystem/pathfinder.dm:141	pass_info,source,max_distance,simulated_only,exclude,on_finish	stub	deferred	proc root
+proc	/datum/controller/subsystem/pathfinder	swarmed_pathfind	code/controllers/subsystem/pathfinder.dm:70	requester,end,max_distance,mintargetdist,age,access,simulated_only,exclude,skip_first,on_finish	yes	full	proc root
+proc	/datum/controller/subsystem/pathfinder	path_map_cache	code/controllers/subsystem/pathfinder.dm:104	target,hand_back	yes	full	proc root
+proc	/datum/controller/subsystem/pathfinder	path_map_fill	code/controllers/subsystem/pathfinder.dm:110	target,fill_into,hand_back	yes	full	proc root
+proc	/datum/controller/subsystem/pathfinder	build_map	code/controllers/subsystem/pathfinder.dm:132	requester,source,max_distance,access,simulated_only,exclude,on_finish	yes	full	proc root
+proc	/datum/controller/subsystem/pathfinder	can_pass_build_map	code/controllers/subsystem/pathfinder.dm:141	pass_info,source,max_distance,simulated_only,exclude,on_finish	yes	full	proc root
 proc	/datum/controller/subsystem/pathfinder	run_pathfind	code/controllers/subsystem/pathfinder.dm:151	run	yes	full	proc root
-proc	/datum/controller/subsystem/pathfinder	get_valid_map	code/controllers/subsystem/pathfinder.dm:158	pass_info,target,simulated_only,exclude,age,min_range,include_building	stub	deferred	proc root
+proc	/datum/controller/subsystem/pathfinder	get_valid_map	code/controllers/subsystem/pathfinder.dm:158	pass_info,target,simulated_only,exclude,age,min_range,include_building	yes	full	proc root
 proc	/datum/controller/subsystem/pathfinder	render_path_arrow	code/controllers/subsystem/pathfinder.dm:186	draw,direction	yes	full	proc root
 proc	/datum/controller/subsystem/pathfinder	render_path_images	code/controllers/subsystem/pathfinder.dm:192	draw_list	yes	full	proc root
 proc	/datum/controller/subsystem/pathfinder	render_path_images_full	code/controllers/subsystem/pathfinder.dm:203	draw_list	yes	full	proc root
-proc	/datum/controller/subsystem/pathfinder	get_valid_maps	code/controllers/subsystem/pathfinder.dm:220	pass_info,target,simulated_only,exclude,age,min_range,include_building	stub	deferred	proc root
+proc	/datum/controller/subsystem/pathfinder	get_valid_maps	code/controllers/subsystem/pathfinder.dm:220	pass_info,target,simulated_only,exclude,age,min_range,include_building	yes	full	proc root
 type	/datum/controller/subsystem/persistent_paintings	/datum/controller/subsystem	code/controllers/subsystem/persistent_paintings.dm:122	live	datum_controller_subsystem_persistent_paintings	1	0
 proc	/datum/controller/subsystem/persistent_paintings	New	code/controllers/subsystem/persistent_paintings.dm:121		yes	full	proc
 proc	/datum/controller/subsystem/persistent_paintings	Initialize	code/controllers/subsystem/persistent_paintings.dm:158		yes	full	proc
@@ -5440,14 +5440,14 @@ proc	/datum/action/innate/path_debug/jps	right_clicked	code/modules/admin/verbs/
 proc	/datum/action/innate/path_debug/jps	build_visuals	code/modules/admin/verbs/path_debugger.dm:160		yes	full	proc
 proc	/datum/action/innate/path_debug/jps	path_ready	code/modules/admin/verbs/path_debugger.dm:173		yes	full	proc
 proc	/datum/action/innate/path_debug/jps	run_the_path	code/modules/admin/verbs/path_debugger.dm:176	middle_man	yes	full	proc
-type	/datum/action/innate/path_debug/sssp	/datum/action/innate/path_debug	code/modules/admin/verbs/path_debugger.dm:182	inert	datum_action_innate_path_debug_sssp	0	0
-proc	/datum/action/innate/path_debug/sssp	Activate	code/modules/admin/verbs/path_debugger.dm:196		no	-	proc
-proc	/datum/action/innate/path_debug/sssp	Deactivate	code/modules/admin/verbs/path_debugger.dm:206		no	-	proc
-proc	/datum/action/innate/path_debug/sssp	left_clicked	code/modules/admin/verbs/path_debugger.dm:212	clicked_on	no	-	proc
-proc	/datum/action/innate/path_debug/sssp	right_clicked	code/modules/admin/verbs/path_debugger.dm:216	clicked_on	no	-	proc
-proc	/datum/action/innate/path_debug/sssp	build_visuals	code/modules/admin/verbs/path_debugger.dm:222		no	-	proc
-proc	/datum/action/innate/path_debug/sssp	path_ready	code/modules/admin/verbs/path_debugger.dm:245		no	-	proc
-proc	/datum/action/innate/path_debug/sssp	run_the_path	code/modules/admin/verbs/path_debugger.dm:248	middle_man	no	-	proc
+type	/datum/action/innate/path_debug/sssp	/datum/action/innate/path_debug	code/modules/admin/verbs/path_debugger.dm:182	live	datum_action_innate_path_debug_sssp	1	0
+proc	/datum/action/innate/path_debug/sssp	Activate	code/modules/admin/verbs/path_debugger.dm:196		yes	full	proc
+proc	/datum/action/innate/path_debug/sssp	Deactivate	code/modules/admin/verbs/path_debugger.dm:206		yes	full	proc
+proc	/datum/action/innate/path_debug/sssp	left_clicked	code/modules/admin/verbs/path_debugger.dm:212	clicked_on	yes	full	proc
+proc	/datum/action/innate/path_debug/sssp	right_clicked	code/modules/admin/verbs/path_debugger.dm:216	clicked_on	yes	full	proc
+proc	/datum/action/innate/path_debug/sssp	build_visuals	code/modules/admin/verbs/path_debugger.dm:222		yes	full	proc
+proc	/datum/action/innate/path_debug/sssp	path_ready	code/modules/admin/verbs/path_debugger.dm:245		yes	full	proc
+proc	/datum/action/innate/path_debug/sssp	run_the_path	code/modules/admin/verbs/path_debugger.dm:248	middle_man	yes	full	proc
 type	/datum/action/innate/teleport_in	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:47	inert	datum_action_innate_teleport_in	0	0
 proc	/datum/action/innate/teleport_in	Activate	code/modules/antagonists/abductor/machinery/camera.dm:54		no	-	proc
 type	/datum/action/innate/teleport_out	/datum/action/innate	code/modules/antagonists/abductor/machinery/camera.dm:79	inert	datum_action_innate_teleport_out	0	0
@@ -8478,27 +8478,27 @@ proc	/datum/pathfind/jps	finished	code/__HELPERS/paths/jps.dm:142		yes	full	proc
 proc	/datum/pathfind/jps	unwind_path	code/__HELPERS/paths/jps.dm:160	unwind_node	yes	full	proc root
 proc	/datum/pathfind/jps	lateral_scan_spec	code/__HELPERS/paths/jps.dm:185	original_turf,heading,parent_node	yes	full	proc root
 proc	/datum/pathfind/jps	diag_scan_spec	code/__HELPERS/paths/jps.dm:252	original_turf,heading,parent_node	yes	full	proc root
-type	/datum/pathfind/sssp	/datum/pathfind	code/__HELPERS/paths/sssp.dm:198	inert	datum_pathfind_sssp	0	0
-proc	/datum/pathfind/sssp	setup	code/__HELPERS/paths/sssp.dm:204	requester,access,center,max_distance,simulated_only,avoid,on_finish	no	-	proc root
-proc	/datum/pathfind/sssp	setup_from_canpass	code/__HELPERS/paths/sssp.dm:212	info,center,max_distance,simulated_only,avoid,on_finish	no	-	proc root
-proc	/datum/pathfind/sssp	start	code/__HELPERS/paths/sssp.dm:220		no	-	proc
-proc	/datum/pathfind/sssp	search_step	code/__HELPERS/paths/sssp.dm:231		no	-	proc
-proc	/datum/pathfind/sssp	finished	code/__HELPERS/paths/sssp.dm:290		no	-	proc
+type	/datum/pathfind/sssp	/datum/pathfind	code/__HELPERS/paths/sssp.dm:198	live	datum_pathfind_sssp	1	0
+proc	/datum/pathfind/sssp	setup	code/__HELPERS/paths/sssp.dm:204	requester,access,center,max_distance,simulated_only,avoid,on_finish	yes	full	proc root
+proc	/datum/pathfind/sssp	setup_from_canpass	code/__HELPERS/paths/sssp.dm:212	info,center,max_distance,simulated_only,avoid,on_finish	yes	full	proc root
+proc	/datum/pathfind/sssp	start	code/__HELPERS/paths/sssp.dm:220		yes	full	proc
+proc	/datum/pathfind/sssp	search_step	code/__HELPERS/paths/sssp.dm:231		yes	full	proc
+proc	/datum/pathfind/sssp	finished	code/__HELPERS/paths/sssp.dm:290		yes	full	proc
 type	/datum/can_pass_info	/datum	code/__HELPERS/paths/path.dm:273	base	datum_can_pass_info	1	0
 proc	/datum/can_pass_info	New	code/__HELPERS/paths/path.dm:319	construct_from,access,no_id,call_depth	yes	full	proc
-proc	/datum/can_pass_info	compare_against	code/__HELPERS/paths/path.dm:371	check_against	stub	deferred	proc root
-type	/datum/path_map	/datum	code/__HELPERS/paths/sssp.dm:6	inert	datum_path_map	0	0
-proc	/datum/path_map	turfs_in_range	code/__HELPERS/paths/sssp.dm:27	first,second	no	-	proc root
-proc	/datum/path_map	get_path_to	code/__HELPERS/paths/sssp.dm:56	path_to,skip_first,min_target_dist	no	-	proc root
-proc	/datum/path_map	get_path_from	code/__HELPERS/paths/sssp.dm:65	path_from,skip_first,min_target_dist	no	-	proc root
-proc	/datum/path_map	generate_path	code/__HELPERS/paths/sssp.dm:75	other_end,skip_first,min_target_dist,reverse	no	-	proc root
-proc	/datum/path_map	display	code/__HELPERS/paths/sssp.dm:93	delay	no	-	proc root
-proc	/datum/path_map	copy_from	code/__HELPERS/paths/sssp.dm:103	read_from	no	-	proc root
-proc	/datum/path_map	compare_against	code/__HELPERS/paths/sssp.dm:114	map	no	-	proc root
-proc	/datum/path_map	compare_against_args	code/__HELPERS/paths/sssp.dm:119	pass_info,start,pass_space,avoid	no	-	proc root
-proc	/datum/path_map	settings_to_path	code/__HELPERS/paths/sssp.dm:132		no	-	proc root
-proc	/datum/path_map	expand	code/__HELPERS/paths/sssp.dm:141	new_range	no	-	proc root
-proc	/datum/path_map	sanity_check	code/__HELPERS/paths/sssp.dm:180		no	-	proc root
+proc	/datum/can_pass_info	compare_against	code/__HELPERS/paths/path.dm:371	check_against	yes	full	proc root
+type	/datum/path_map	/datum	code/__HELPERS/paths/sssp.dm:6	live	datum_path_map	1	0
+proc	/datum/path_map	turfs_in_range	code/__HELPERS/paths/sssp.dm:27	first,second	yes	full	proc root
+proc	/datum/path_map	get_path_to	code/__HELPERS/paths/sssp.dm:56	path_to,skip_first,min_target_dist	yes	full	proc root
+proc	/datum/path_map	get_path_from	code/__HELPERS/paths/sssp.dm:65	path_from,skip_first,min_target_dist	yes	full	proc root
+proc	/datum/path_map	generate_path	code/__HELPERS/paths/sssp.dm:75	other_end,skip_first,min_target_dist,reverse	yes	full	proc root
+proc	/datum/path_map	display	code/__HELPERS/paths/sssp.dm:93	delay	yes	full	proc root
+proc	/datum/path_map	copy_from	code/__HELPERS/paths/sssp.dm:103	read_from	yes	full	proc root
+proc	/datum/path_map	compare_against	code/__HELPERS/paths/sssp.dm:114	map	yes	full	proc root
+proc	/datum/path_map	compare_against_args	code/__HELPERS/paths/sssp.dm:119	pass_info,start,pass_space,avoid	yes	full	proc root
+proc	/datum/path_map	settings_to_path	code/__HELPERS/paths/sssp.dm:132		yes	full	proc root
+proc	/datum/path_map	expand	code/__HELPERS/paths/sssp.dm:141	new_range	yes	full	proc root
+proc	/datum/path_map	sanity_check	code/__HELPERS/paths/sssp.dm:180		yes	full	proc root
 type	/datum/sort_instance	/datum	code/__HELPERS/sorts/sort_instance.dm:15	base	datum_sort_instance	1	0
 proc	/datum/sort_instance	timSort	code/__HELPERS/sorts/sort_instance.dm:34	start,end	yes	full	proc root
 proc	/datum/sort_instance	binarySort	code/__HELPERS/sorts/sort_instance.dm:99	lo,hi,start	yes	full	proc root
