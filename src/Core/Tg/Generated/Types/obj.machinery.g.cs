@@ -11370,9 +11370,9 @@ public partial class obj_machinery_ctf_spawner_yellow : obj_machinery_ctf_spawne
     }
 }
 
-// tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:8
-[DmPath("/obj/machinery/ctf/spawner/medisim"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_ctf_spawner_medisim : obj_machinery_ctf_spawner
+// tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:8 (the var block of a hand-written class)
+[DmPath("/obj/machinery/ctf/spawner/medisim")]
+public partial class obj_machinery_ctf_spawner_medisim
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:8
     public obj_machinery_ctf_spawner_medisim()
@@ -11390,7 +11390,7 @@ public partial class obj_machinery_ctf_spawner_medisim : obj_machinery_ctf_spawn
 }
 
 // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:40
-[DmPath("/obj/machinery/ctf/spawner/medisim/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/medisim/red"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_medisim_red : obj_machinery_ctf_spawner_medisim
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:40
@@ -11411,7 +11411,7 @@ public partial class obj_machinery_ctf_spawner_medisim_red : obj_machinery_ctf_s
 }
 
 // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:47
-[DmPath("/obj/machinery/ctf/spawner/medisim/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/medisim/blue"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_medisim_blue : obj_machinery_ctf_spawner_medisim
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:47

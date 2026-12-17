@@ -36455,9 +36455,9 @@ public partial class datum_ctf_team
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_panel.dm:5
-[DmPath("/datum/ctf_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_ctf_panel : datum { }
+// tg: code/modules/capture_the_flag/ctf_panel.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/ctf_panel")]
+public partial class datum_ctf_panel { }
 
 // tg: code/modules/capture_the_flag/ctf_voting.dm:5 (the var block of a hand-written class)
 [DmPath("/datum/ctf_voting_controller")]

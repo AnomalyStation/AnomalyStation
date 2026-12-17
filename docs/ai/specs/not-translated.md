@@ -1,5 +1,18 @@
 # Not translated: deferred leaves, stubs and seams
 
+## 383. The CTF minigame (interface.md B24)
+The package translated `modules/capture_the_flag` whole: the controller, the voting, the game's spawners, flags, control points, barricades
+and powerups, the player component, the map loading with the six arenas converted (`maps/minigame/CTF`), the equipment's procs (the
+laser shots that only hurt players of the game, the instakill gibbing, the shield vests, the delete-on-drop gear, the marksman's scope),
+the class outfit's `post_equip` (no-drop clothes, the locked team radio, no stuns), the ghost's panel with its `CTFPanel` window and
+the Minigames menu's entry, the medieval simulation shuttle's spawner (`medieval_sim`), Unload CTF, the Secrets CTF toggle and Instagib
+buttons and the admin panel's Enable/Disable CTF link. `stationCollision.dm` has no CTF code at this snapshot. Deviations DV1415-DV1417.
+The team spawners, flags, outfits and ammunition of each colour only set vars, so they stay generated types.
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `_maps/minigame/CTF/downtown.dmm` | the two `redtaghelm` / `bluetaghelm` items the map names; the types do not exist at this snapshot (DV1417) | the downtown arena | tg bug kept | `maps/minigame/CTF/downtown.as3dmap` |
+
 ## 459. The launcher account as the key; the round's row and the last tables (emissives-logs-db.md DB1, DB2)
 The package translated `set_client_age_from_db` (`client_procs.dm:661`) whole on the host's database: the related keys by address, the
 panic bunker's refusal with its interviews off, the player row's admin rank and account join date, the age query, `findJoinDate` from the

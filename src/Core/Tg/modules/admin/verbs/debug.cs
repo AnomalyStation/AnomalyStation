@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // Every verb of the file but the ones that only exist in BYOND's tooling: Edit/Debug Planes (BYOND's plane masters), the three line
 // profiling verbs and the two Tracy verbs (BYOND's profiler), Run Empty Query (the database seam has no query queue to stress),
 // Toggle Medal Disable (no medal hub), Re-establish Connection To TTS (no TTS server), Allow Browser Inspect (BYOND's browser), Export
-// Save as Dev Preferences (BYOND's savefiles) and Unload CTF (capture the flag is not ported, so nothing was ever loaded). Each of these is a
+// Save as Dev Preferences (BYOND's savefiles). Each of these is a
 // verb that says so. Colorblind Testing and Toggle Pathfind Testing are translated in color_blind_test.cs and path_debugger.cs.
 // DEVIATION(DV1043): the instance counts (a table in a window instead of
 // a JSON download), Hard-Del-All (BYOND's del() has no counterpart: qdel with force), Del-All of a type that would clear the world
@@ -1024,11 +1024,7 @@ public partial class datum_admin_verb_unload_ctf : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
-        // toggle_id_ctf(user, CTF_GHOST_CTF_GAME_ID, unload = TRUE): capture the flag is not ported, so it was never loaded
-        log_admin(Dm.text("[] is attempting to unload CTF.", key_name_admin(user)));
-        message_admins(Dm.text("[] is attempting to unload CTF.", key_name_admin(user)));
-        to_chat(user, span_warning("CTF cannot be unloaded if it was not loaded in the first place"));
-        await DmTask.CompletedTask;
+        await toggle_id_ctf(user, CTF_GHOST_CTF_GAME_ID, unload: TRUE);
     }
 }
 

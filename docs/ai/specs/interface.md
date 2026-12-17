@@ -69,7 +69,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | done (four parts; the verbs left are rows of not-translated 380b) |
 | B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | done |
 | B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | done (the helper's commit) |
-| B24 | The CTF minigame | 2 | 8 | |
+| B24 | The CTF minigame | 2 | 8 | done (the helper's commit) |
 | B25 | The basketball minigame | 2 | 5 | |
 | B26 | The deathmatch minigame | 2 | 8 | |
 
@@ -829,6 +829,12 @@ and the map template's loader now stop on a broken map as tg's do); the Show Hal
 first or last name. Found done: the hallucination pickers, the nature map generator's verb, the martial art's and the memory's
 `serialize_list`, the moods, memories and the lag switch (its parallax measure is section 290's row). No deviation. Tests: core
 `DebugSerializationTests` (19440-19442: the report on a broken and on a sound map, the JSON round trip of a martial art and a memory).
+
+**B24, the CTF minigame.** `modules/capture_the_flag` whole: the controller and its voting, the spawners, flags, control points,
+barricades and powerups, the player component, the map loading with tg's six arenas converted to `maps/minigame/CTF`, the equipment's
+procs and the class outfit's `post_equip`, the medieval simulation shuttle's spawner, the ghost's panel (the `CTFPanel` window, opened
+from the Minigames menu), Unload CTF, and the Secrets and check-antagonists toggles and the Instagib button. Deviations DV1415-DV1417;
+`stationCollision.dm` has no CTF code at this snapshot. Section 383. Tests: core `CaptureTheFlagTests` (19460-19467).
 
 ## Progress
 

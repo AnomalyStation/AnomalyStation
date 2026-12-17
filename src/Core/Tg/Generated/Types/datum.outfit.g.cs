@@ -3755,9 +3755,9 @@ public partial class datum_outfit_factory_qm : datum_outfit_factory
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_classes.dm:4
-[DmPath("/datum/outfit/ctf"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_ctf : datum_outfit
+// tg: code/modules/capture_the_flag/ctf_classes.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/outfit/ctf")]
+public partial class datum_outfit_ctf
 {
     public string class_description = "General purpose combat class. Armed with a laser rifle and backup pistol."; // tg: code/modules/capture_the_flag/ctf_classes.dm:17
     public float team_radio_freq = 1459; // tg: code/modules/capture_the_flag/ctf_classes.dm:19
@@ -3792,7 +3792,7 @@ public partial class datum_outfit_ctf : datum_outfit
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:62
-[DmPath("/datum/outfit/ctf/instagib"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/instagib"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_instagib : datum_outfit_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:62
@@ -3807,7 +3807,7 @@ public partial class datum_outfit_ctf_instagib : datum_outfit_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:69
-[DmPath("/datum/outfit/ctf/assault"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/assault"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_assault : datum_outfit_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:69
@@ -3826,7 +3826,7 @@ public partial class datum_outfit_ctf_assault : datum_outfit_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:106
-[DmPath("/datum/outfit/ctf/assault/red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/assault/red"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_assault_red : datum_outfit_ctf_assault
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:106
@@ -3843,7 +3843,7 @@ public partial class datum_outfit_ctf_assault_red : datum_outfit_ctf_assault
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:141
-[DmPath("/datum/outfit/ctf/assault/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/assault/blue"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_assault_blue : datum_outfit_ctf_assault
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:141
@@ -3860,7 +3860,7 @@ public partial class datum_outfit_ctf_assault_blue : datum_outfit_ctf_assault
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:176
-[DmPath("/datum/outfit/ctf/assault/green"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/assault/green"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_assault_green : datum_outfit_ctf_assault
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:176
@@ -3877,7 +3877,7 @@ public partial class datum_outfit_ctf_assault_green : datum_outfit_ctf_assault
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:211
-[DmPath("/datum/outfit/ctf/assault/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/assault/yellow"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_assault_yellow : datum_outfit_ctf_assault
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:211
@@ -3894,7 +3894,7 @@ public partial class datum_outfit_ctf_assault_yellow : datum_outfit_ctf_assault
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:80
-[DmPath("/datum/outfit/ctf/marksman"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/marksman"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_marksman : datum_outfit_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:80
@@ -3911,7 +3911,7 @@ public partial class datum_outfit_ctf_marksman : datum_outfit_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:115
-[DmPath("/datum/outfit/ctf/marksman/red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/marksman/red"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_marksman_red : datum_outfit_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:115
@@ -3928,7 +3928,7 @@ public partial class datum_outfit_ctf_marksman_red : datum_outfit_ctf_marksman
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:150
-[DmPath("/datum/outfit/ctf/marksman/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/marksman/blue"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_marksman_blue : datum_outfit_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:150
@@ -3945,7 +3945,7 @@ public partial class datum_outfit_ctf_marksman_blue : datum_outfit_ctf_marksman
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:185
-[DmPath("/datum/outfit/ctf/marksman/green"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/marksman/green"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_marksman_green : datum_outfit_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:185
@@ -3962,7 +3962,7 @@ public partial class datum_outfit_ctf_marksman_green : datum_outfit_ctf_marksman
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:220
-[DmPath("/datum/outfit/ctf/marksman/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/marksman/yellow"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_marksman_yellow : datum_outfit_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:220
@@ -3979,7 +3979,7 @@ public partial class datum_outfit_ctf_marksman_yellow : datum_outfit_ctf_marksma
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:91
-[DmPath("/datum/outfit/ctf/red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/red"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_red : datum_outfit_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:91
@@ -3996,7 +3996,7 @@ public partial class datum_outfit_ctf_red : datum_outfit_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:100
-[DmPath("/datum/outfit/ctf/red/instagib"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/red/instagib"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_red_instagib : datum_outfit_ctf_red
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:100
@@ -4010,7 +4010,7 @@ public partial class datum_outfit_ctf_red_instagib : datum_outfit_ctf_red
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:126
-[DmPath("/datum/outfit/ctf/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/blue"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_blue : datum_outfit_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:126
@@ -4027,7 +4027,7 @@ public partial class datum_outfit_ctf_blue : datum_outfit_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:135
-[DmPath("/datum/outfit/ctf/blue/instagib"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/blue/instagib"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_blue_instagib : datum_outfit_ctf_blue
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:135
@@ -4041,7 +4041,7 @@ public partial class datum_outfit_ctf_blue_instagib : datum_outfit_ctf_blue
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:161
-[DmPath("/datum/outfit/ctf/green"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/green"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_green : datum_outfit_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:161
@@ -4058,7 +4058,7 @@ public partial class datum_outfit_ctf_green : datum_outfit_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:170
-[DmPath("/datum/outfit/ctf/green/instagib"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/green/instagib"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_green_instagib : datum_outfit_ctf_green
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:170
@@ -4072,7 +4072,7 @@ public partial class datum_outfit_ctf_green_instagib : datum_outfit_ctf_green
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:196
-[DmPath("/datum/outfit/ctf/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/yellow"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_yellow : datum_outfit_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:196
@@ -4089,7 +4089,7 @@ public partial class datum_outfit_ctf_yellow : datum_outfit_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_classes.dm:205
-[DmPath("/datum/outfit/ctf/yellow/instagib"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/yellow/instagib"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_yellow_instagib : datum_outfit_ctf_yellow
 {
     // tg: code/modules/capture_the_flag/ctf_classes.dm:205
@@ -4103,7 +4103,7 @@ public partial class datum_outfit_ctf_yellow_instagib : datum_outfit_ctf_yellow
 }
 
 // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:2
-[DmPath("/datum/outfit/ctf/medisim"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/medisim"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_medisim : datum_outfit_ctf
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:2
@@ -4136,7 +4136,7 @@ public partial class datum_outfit_ctf_medisim : datum_outfit_ctf
 }
 
 // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:26
-[DmPath("/datum/outfit/ctf/medisim/archer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/medisim/archer"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_medisim_archer : datum_outfit_ctf_medisim
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:26
@@ -4152,7 +4152,7 @@ public partial class datum_outfit_ctf_medisim_archer : datum_outfit_ctf_medisim
 }
 
 // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:45
-[DmPath("/datum/outfit/ctf/medisim/archer/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/medisim/archer/blue"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_medisim_archer_blue : datum_outfit_ctf_medisim_archer
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:45
@@ -4167,7 +4167,7 @@ public partial class datum_outfit_ctf_medisim_archer_blue : datum_outfit_ctf_med
 }
 
 // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:36
-[DmPath("/datum/outfit/ctf/medisim/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/ctf/medisim/blue"), DmGeneratedOnly]
 public partial class datum_outfit_ctf_medisim_blue : datum_outfit_ctf_medisim
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:36

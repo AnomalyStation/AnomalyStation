@@ -12,6 +12,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins can ban, role ban, edit and lift bans from the Banning and Unbanning Panels.
 - Admins manage admins and ranks in the Permissions Panel, kept across restarts, and hosts can use a player whitelist (Whitelist CKey).
 - Admins get the shuttle chat links (CentCom recall, Move and Lock/Unlock Shuttle); by default the panel cannot change admins.txt admins and ranks.
+- Ghosts can play capture the flag: vote from the Minigames menu, join a team, take the enemy flag home; admins load, unload and instagib the arenas.
+
 - Admins' Hitsplat, Stackout and Fully Immerse smites, the admin imaging goggles' area view, the field debug multitool and the debug and VR outfits work.
 
 - Admins' Puzzgrid smite (a four-by-four puzzle window the others must solve to free the target) and its config check verb, and the traitors' rumble royale kit, work.

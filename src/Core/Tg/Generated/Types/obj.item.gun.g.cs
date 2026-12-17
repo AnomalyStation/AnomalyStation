@@ -394,9 +394,9 @@ public partial class obj_item_gun_ballistic_shotgun_riot
 [DmPath("/obj/item/gun/ballistic/shotgun/sc_pump")]
 public partial class obj_item_gun_ballistic_shotgun_sc_pump { }
 
-// tg: code/modules/capture_the_flag/ctf_equipment.dm:62
-[DmPath("/obj/item/gun/ballistic/shotgun/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_ballistic_shotgun_ctf : obj_item_gun_ballistic_shotgun
+// tg: code/modules/capture_the_flag/ctf_equipment.dm:62 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/ballistic/shotgun/ctf")]
+public partial class obj_item_gun_ballistic_shotgun_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:62
     public obj_item_gun_ballistic_shotgun_ctf()
@@ -417,7 +417,7 @@ public partial class obj_item_gun_ballistic_shotgun_ctf : obj_item_gun_ballistic
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:262
-[DmPath("/obj/item/gun/ballistic/shotgun/ctf/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/shotgun/ctf/red"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_shotgun_ctf_red : obj_item_gun_ballistic_shotgun_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:262
@@ -428,7 +428,7 @@ public partial class obj_item_gun_ballistic_shotgun_ctf_red : obj_item_gun_balli
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:324
-[DmPath("/obj/item/gun/ballistic/shotgun/ctf/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/shotgun/ctf/blue"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_shotgun_ctf_blue : obj_item_gun_ballistic_shotgun_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:324
@@ -439,7 +439,7 @@ public partial class obj_item_gun_ballistic_shotgun_ctf_blue : obj_item_gun_ball
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:382
-[DmPath("/obj/item/gun/ballistic/shotgun/ctf/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/shotgun/ctf/green"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_shotgun_ctf_green : obj_item_gun_ballistic_shotgun_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:382
@@ -450,7 +450,7 @@ public partial class obj_item_gun_ballistic_shotgun_ctf_green : obj_item_gun_bal
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:445
-[DmPath("/obj/item/gun/ballistic/shotgun/ctf/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/shotgun/ctf/yellow"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_shotgun_ctf_yellow : obj_item_gun_ballistic_shotgun_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:445
@@ -1741,9 +1741,9 @@ public partial class obj_item_gun_ballistic_automatic_laser : obj_item_gun_balli
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_equipment.dm:38
-[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_ballistic_automatic_laser_ctf : obj_item_gun_ballistic_automatic_laser
+// tg: code/modules/capture_the_flag/ctf_equipment.dm:38 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf")]
+public partial class obj_item_gun_ballistic_automatic_laser_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:38
     public obj_item_gun_ballistic_automatic_laser_ctf()
@@ -1756,9 +1756,9 @@ public partial class obj_item_gun_ballistic_automatic_laser_ctf : obj_item_gun_b
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_equipment.dm:96
-[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/marksman"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman : obj_item_gun_ballistic_automatic_laser_ctf
+// tg: code/modules/capture_the_flag/ctf_equipment.dm:96 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/marksman")]
+public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:96
     public obj_item_gun_ballistic_automatic_laser_ctf_marksman()
@@ -1772,7 +1772,7 @@ public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman : obj_i
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:277
-[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/marksman/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/marksman/red"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman_red : obj_item_gun_ballistic_automatic_laser_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:277
@@ -1783,7 +1783,7 @@ public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman_red : o
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:338
-[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/marksman/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/marksman/blue"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman_blue : obj_item_gun_ballistic_automatic_laser_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:338
@@ -1794,7 +1794,7 @@ public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman_blue : 
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:397
-[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/marksman/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/marksman/green"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman_green : obj_item_gun_ballistic_automatic_laser_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:397
@@ -1805,7 +1805,7 @@ public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman_green :
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:460
-[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/marksman/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/marksman/yellow"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman_yellow : obj_item_gun_ballistic_automatic_laser_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:460
@@ -1816,7 +1816,7 @@ public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman_yellow 
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:247
-[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/red"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_automatic_laser_ctf_red : obj_item_gun_ballistic_automatic_laser_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:247
@@ -1827,7 +1827,7 @@ public partial class obj_item_gun_ballistic_automatic_laser_ctf_red : obj_item_g
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:310
-[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/blue"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_automatic_laser_ctf_blue : obj_item_gun_ballistic_automatic_laser_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:310
@@ -1838,7 +1838,7 @@ public partial class obj_item_gun_ballistic_automatic_laser_ctf_blue : obj_item_
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:367
-[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/green"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_automatic_laser_ctf_green : obj_item_gun_ballistic_automatic_laser_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:367
@@ -1849,7 +1849,7 @@ public partial class obj_item_gun_ballistic_automatic_laser_ctf_green : obj_item
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:430
-[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/ballistic/automatic/laser/ctf/yellow"), DmGeneratedOnly]
 public partial class obj_item_gun_ballistic_automatic_laser_ctf_yellow : obj_item_gun_ballistic_automatic_laser_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:430
@@ -1923,9 +1923,9 @@ public partial class obj_item_gun_ballistic_automatic_pistol_deagle : obj_item_g
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_equipment.dm:124
-[DmPath("/obj/item/gun/ballistic/automatic/pistol/deagle/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_ballistic_automatic_pistol_deagle_ctf : obj_item_gun_ballistic_automatic_pistol_deagle
+// tg: code/modules/capture_the_flag/ctf_equipment.dm:124 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/ballistic/automatic/pistol/deagle/ctf")]
+public partial class obj_item_gun_ballistic_automatic_pistol_deagle_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:124
     public obj_item_gun_ballistic_automatic_pistol_deagle_ctf()
@@ -3420,9 +3420,9 @@ public partial class obj_item_gun_energy_laser_practice_sc_laser : obj_item_gun_
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_equipment.dm:148
-[DmPath("/obj/item/gun/energy/laser/instakill"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_energy_laser_instakill : obj_item_gun_energy_laser
+// tg: code/modules/capture_the_flag/ctf_equipment.dm:148 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/energy/laser/instakill")]
+public partial class obj_item_gun_energy_laser_instakill
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:148
     public obj_item_gun_energy_laser_instakill()
@@ -3447,12 +3447,12 @@ public partial class obj_item_gun_energy_laser_instakill : obj_item_gun_energy_l
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_equipment.dm:167
-[DmPath("/obj/item/gun/energy/laser/instakill/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_energy_laser_instakill_ctf : obj_item_gun_energy_laser_instakill { }
+// tg: code/modules/capture_the_flag/ctf_equipment.dm:167 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/energy/laser/instakill/ctf")]
+public partial class obj_item_gun_energy_laser_instakill_ctf { }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:293
-[DmPath("/obj/item/gun/energy/laser/instakill/ctf/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/energy/laser/instakill/ctf/red"), DmGeneratedOnly]
 public partial class obj_item_gun_energy_laser_instakill_ctf_red : obj_item_gun_energy_laser_instakill_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:293
@@ -3472,7 +3472,7 @@ public partial class obj_item_gun_energy_laser_instakill_ctf_red : obj_item_gun_
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:350
-[DmPath("/obj/item/gun/energy/laser/instakill/ctf/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/energy/laser/instakill/ctf/blue"), DmGeneratedOnly]
 public partial class obj_item_gun_energy_laser_instakill_ctf_blue : obj_item_gun_energy_laser_instakill_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:350
@@ -3492,7 +3492,7 @@ public partial class obj_item_gun_energy_laser_instakill_ctf_blue : obj_item_gun
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:413
-[DmPath("/obj/item/gun/energy/laser/instakill/ctf/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/energy/laser/instakill/ctf/green"), DmGeneratedOnly]
 public partial class obj_item_gun_energy_laser_instakill_ctf_green : obj_item_gun_energy_laser_instakill_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:413
@@ -3512,7 +3512,7 @@ public partial class obj_item_gun_energy_laser_instakill_ctf_green : obj_item_gu
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:476
-[DmPath("/obj/item/gun/energy/laser/instakill/ctf/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/energy/laser/instakill/ctf/yellow"), DmGeneratedOnly]
 public partial class obj_item_gun_energy_laser_instakill_ctf_yellow : obj_item_gun_energy_laser_instakill_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:476

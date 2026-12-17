@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps S4d, D327): the ghost's Minigames menu, with the HUD button and the verb that open it
-// (_onclick/hud/screen_objects/ghost.dm:65-72, mob/dead/observer/observer.dm:973). Mafia opens its panel; capture the flag,
+// (_onclick/hud/screen_objects/ghost.dm:65-72, mob/dead/observer/observer.dm:973). Mafia and capture the flag open their panels;
 // basketball and deathmatch are recorded leaves (their games are not ported, not-translated section 164). The var blocks are
 // generated (D111).
 
@@ -65,7 +65,7 @@ public partial class datum_minigames_menu : datum
                 return TRUE;
             case "ctf":
                 ui.close();
-                ctf();
+                await ctf();
                 return TRUE;
             case "basketball":
                 ui.close();
@@ -88,10 +88,9 @@ public partial class datum_minigames_menu : datum
     }
 
     // tg: code/datums/minigames_menu.dm:51
-    public virtual void ctf()
+    public virtual async DmTask ctf()
     {
-        // var/datum/ctf_panel/ctf_panel = new(src); ctf_panel.ui_interact(usr): capture the flag's panel (the CTF game is not ported)
-        Dm.Deferred("code/datums/minigames_menu.dm:52", "ctf: the capture the flag panel (CTF, not ported)");
+        await GLOB.ctf_panel.ui_interact(usr);
     }
 
     // tg: code/datums/minigames_menu.dm:57

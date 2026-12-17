@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The panel and its buttons but the ones whose systems are not translated: they tell the admin and leave a deferred leaf (the
-// `deferred` helper below): the lists of bombers, signalers, law changes, the manifest, DNA and fingerprints, the CTF toggles, the
+// `deferred` helper below): the lists of bombers, signalers, law changes, the manifest, DNA and fingerprints, the
 // Thunderdome reset, Anonymous Names, Triple AI, There Can Be Only One, Summon Guns, Magic and Events, the Tower of Babel, the Custom
 // Portal Storm, Everyone is the antag, Chinese Cartoons, Make N.E.R.D. and Fully Immerse. The deferred buttons
 // leave out their blackbox counts. Not translated: the everyone_is_an_antag_controller (it needs the antagonists of the deferred button).
@@ -192,9 +192,30 @@ public partial class datum_secrets_menu : datum
                 holder.holder.list_fingerprints(user);
                 break;
             case "ctfbutton":
-            case "ctf_instagib":
-                deferred(user, "Capture the Flag toggles", "capture_the_flag");
+                await toggle_id_ctf(holder, CTF_GHOST_CTF_GAME_ID);
                 break;
+            case "ctf_instagib":
+            {
+                if (!funmin)
+                    return dot;
+                if (GLOB.ctf_games.Count <= 0)
+                {
+                    await tgui_alert(usr, "No CTF games are set up.");
+                    return dot;
+                }
+                object selected_game = await tgui_input_list(usr, "Select a CTF game to ruin.", "Instagib Mode", GLOB.ctf_games);
+                if (selected_game == null)
+                    return dot;
+                datum_ctf_controller ctf_controller = GLOB.ctf_games[selected_game] as datum_ctf_controller;
+                object choice = await tgui_alert(usr, Dm.text("[] mode?", Dm.truthy(ctf_controller.instagib_mode) ? "Return to standard" : "Enable instagib"), "Instagib Mode", Dm.list("Yes", "No"));
+                if (!Dm.eq(choice, "Yes"))
+                    return dot;
+                ctf_controller.toggle_instagib_mode();
+                string mode_text = Dm.truthy(ctf_controller.instagib_mode) ? "enabled" : "disabled";
+                message_admins(Dm.text("[] [] instagib mode in CTF game: []", key_name_admin(holder), mode_text, selected_game));
+                log_admin(Dm.text("[] [] instagib mode in CTF game: []", key_name_admin(holder), mode_text, selected_game));
+                break;
+            }
             case "tdomereset":
                 deferred(user, "Reset Thunderdome", "the thunderdome map template");
                 break;

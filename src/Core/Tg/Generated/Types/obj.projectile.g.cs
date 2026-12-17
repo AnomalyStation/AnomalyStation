@@ -383,9 +383,9 @@ public partial class obj_projectile_beam_laser_repeater : obj_projectile_beam_la
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_equipment.dm:4
-[DmPath("/obj/projectile/beam/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_beam_ctf : obj_projectile_beam
+// tg: code/modules/capture_the_flag/ctf_equipment.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/projectile/beam/ctf")]
+public partial class obj_projectile_beam_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:4
     public obj_projectile_beam_ctf()
@@ -396,7 +396,7 @@ public partial class obj_projectile_beam_ctf : obj_projectile_beam
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:55
-[DmPath("/obj/projectile/beam/ctf/rifle"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/rifle"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_rifle : obj_projectile_beam_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:55
@@ -409,7 +409,7 @@ public partial class obj_projectile_beam_ctf_rifle : obj_projectile_beam_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:256
-[DmPath("/obj/projectile/beam/ctf/rifle/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/rifle/red"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_rifle_red : obj_projectile_beam_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:256
@@ -422,7 +422,7 @@ public partial class obj_projectile_beam_ctf_rifle_red : obj_projectile_beam_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:319
-[DmPath("/obj/projectile/beam/ctf/rifle/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/rifle/blue"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_rifle_blue : obj_projectile_beam_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:319
@@ -434,7 +434,7 @@ public partial class obj_projectile_beam_ctf_rifle_blue : obj_projectile_beam_ct
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:376
-[DmPath("/obj/projectile/beam/ctf/rifle/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/rifle/green"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_rifle_green : obj_projectile_beam_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:376
@@ -447,7 +447,7 @@ public partial class obj_projectile_beam_ctf_rifle_green : obj_projectile_beam_c
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:439
-[DmPath("/obj/projectile/beam/ctf/rifle/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/rifle/yellow"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_rifle_yellow : obj_projectile_beam_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:439
@@ -460,7 +460,7 @@ public partial class obj_projectile_beam_ctf_rifle_yellow : obj_projectile_beam_
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:89
-[DmPath("/obj/projectile/beam/ctf/shotgun"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/shotgun"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_shotgun : obj_projectile_beam_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:89
@@ -473,7 +473,7 @@ public partial class obj_projectile_beam_ctf_shotgun : obj_projectile_beam_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:271
-[DmPath("/obj/projectile/beam/ctf/shotgun/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/shotgun/red"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_shotgun_red : obj_projectile_beam_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:271
@@ -486,7 +486,7 @@ public partial class obj_projectile_beam_ctf_shotgun_red : obj_projectile_beam_c
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:333
-[DmPath("/obj/projectile/beam/ctf/shotgun/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/shotgun/blue"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_shotgun_blue : obj_projectile_beam_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:333
@@ -498,7 +498,7 @@ public partial class obj_projectile_beam_ctf_shotgun_blue : obj_projectile_beam_
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:391
-[DmPath("/obj/projectile/beam/ctf/shotgun/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/shotgun/green"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_shotgun_green : obj_projectile_beam_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:391
@@ -511,7 +511,7 @@ public partial class obj_projectile_beam_ctf_shotgun_green : obj_projectile_beam
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:454
-[DmPath("/obj/projectile/beam/ctf/shotgun/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/shotgun/yellow"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_shotgun_yellow : obj_projectile_beam_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:454
@@ -524,7 +524,7 @@ public partial class obj_projectile_beam_ctf_shotgun_yellow : obj_projectile_bea
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:114
-[DmPath("/obj/projectile/beam/ctf/marksman"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/marksman"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_marksman : obj_projectile_beam_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:114
@@ -540,7 +540,7 @@ public partial class obj_projectile_beam_ctf_marksman : obj_projectile_beam_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:286
-[DmPath("/obj/projectile/beam/ctf/marksman/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/marksman/red"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_marksman_red : obj_projectile_beam_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:286
@@ -554,11 +554,11 @@ public partial class obj_projectile_beam_ctf_marksman_red : obj_projectile_beam_
 }
 
 // tg: (implied by a subtype's path)
-[DmPath("/obj/projectile/beam/ctf/marksman/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/marksman/blue"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_marksman_blue : obj_projectile_beam_ctf_marksman { }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:406
-[DmPath("/obj/projectile/beam/ctf/marksman/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/marksman/green"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_marksman_green : obj_projectile_beam_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:406
@@ -572,7 +572,7 @@ public partial class obj_projectile_beam_ctf_marksman_green : obj_projectile_bea
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:469
-[DmPath("/obj/projectile/beam/ctf/marksman/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/marksman/yellow"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_marksman_yellow : obj_projectile_beam_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:469
@@ -586,7 +586,7 @@ public partial class obj_projectile_beam_ctf_marksman_yellow : obj_projectile_be
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:140
-[DmPath("/obj/projectile/beam/ctf/deagle"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/ctf/deagle"), DmGeneratedOnly]
 public partial class obj_projectile_beam_ctf_deagle : obj_projectile_beam_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:140
@@ -599,9 +599,9 @@ public partial class obj_projectile_beam_ctf_deagle : obj_projectile_beam_ctf
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_equipment.dm:178
-[DmPath("/obj/projectile/beam/instakill"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_beam_instakill : obj_projectile_beam
+// tg: code/modules/capture_the_flag/ctf_equipment.dm:178 (the var block of a hand-written class)
+[DmPath("/obj/projectile/beam/instakill")]
+public partial class obj_projectile_beam_instakill
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:178
     public obj_projectile_beam_instakill()
@@ -616,7 +616,7 @@ public partial class obj_projectile_beam_instakill : obj_projectile_beam
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:302
-[DmPath("/obj/projectile/beam/instakill/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/instakill/red"), DmGeneratedOnly]
 public partial class obj_projectile_beam_instakill_red : obj_projectile_beam_instakill
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:302
@@ -629,7 +629,7 @@ public partial class obj_projectile_beam_instakill_red : obj_projectile_beam_ins
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:359
-[DmPath("/obj/projectile/beam/instakill/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/instakill/blue"), DmGeneratedOnly]
 public partial class obj_projectile_beam_instakill_blue : obj_projectile_beam_instakill
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:359
@@ -642,7 +642,7 @@ public partial class obj_projectile_beam_instakill_blue : obj_projectile_beam_in
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:422
-[DmPath("/obj/projectile/beam/instakill/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/instakill/green"), DmGeneratedOnly]
 public partial class obj_projectile_beam_instakill_green : obj_projectile_beam_instakill
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:422
@@ -655,7 +655,7 @@ public partial class obj_projectile_beam_instakill_green : obj_projectile_beam_i
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:485
-[DmPath("/obj/projectile/beam/instakill/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/projectile/beam/instakill/yellow"), DmGeneratedOnly]
 public partial class obj_projectile_beam_instakill_yellow : obj_projectile_beam_instakill
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:485

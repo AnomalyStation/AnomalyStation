@@ -197,12 +197,12 @@ public partial class datum_admins : datum
             message_admins(span_adminnotice(Dm.text("[] decided against ending the round.", key_name_admin(usr))));
         }
 
-        // tg: code/modules/admin/topic.dm:1163  toggle_id_ctf(usr, CTF_GHOST_CTF_GAME_ID): capture the flag is not ported
+        // tg: code/modules/admin/topic.dm:1163
         else if (Dm.truthy(href_list["ctf_toggle"]))
         {
             if (!Dm.truthy(check_rights(R_ADMIN)))
                 return null;
-            to_chat(usr, span_warning("Capture the flag is not available on this server."), confidential: TRUE);
+            await toggle_id_ctf(usr, CTF_GHOST_CTF_GAME_ID);
         }
 
         // tg: code/modules/admin/topic.dm:1168
