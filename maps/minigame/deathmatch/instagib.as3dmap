@@ -1,0 +1,383 @@
+anomaly-map 1
+source _maps/minigame/deathmatch/instagib.dmm tg 1d99bd7f
+size 26 26 1
+chunk 32
+default /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+
+[chunk 1 1 1]
+1,26: /turf/template_noop | /area/template_noop
+2,26: /turf/template_noop | /area/template_noop
+3,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+4,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+5,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+6,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+7,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+8,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+9,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+10,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+11,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+12,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+13,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+14,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+15,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+16,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+17,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+18,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+19,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+20,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+21,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+22,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+23,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+24,26: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+25,26: /turf/template_noop | /area/template_noop
+26,26: /turf/template_noop | /area/template_noop
+1,25: /turf/template_noop | /area/template_noop
+2,25: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+3,25: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+11,25: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+12,25: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+13,25: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+14,25: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+15,25: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+16,25: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+24,25: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+25,25: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+26,25: /turf/template_noop | /area/template_noop
+1,24: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+2,24: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+11,24: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+12,24: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+13,24: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+14,24: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+15,24: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+16,24: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+25,24: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+26,24: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,23: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+4,23: /obj/effect/landmark/deathmatch_player_spawn | /obj/machinery/light/floor | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+6,23: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+7,23: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+10,23: /obj/machinery/light{dir = 4} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+11,23: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+12,23: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+13,23: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+14,23: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+15,23: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+16,23: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+17,23: /obj/machinery/light{dir = 8} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+20,23: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+21,23: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+23,23: /obj/effect/landmark/deathmatch_player_spawn | /obj/machinery/light/floor | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+26,23: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,22: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+7,22: /obj/machinery/light{dir = 1} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+12,22: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+13,22: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+14,22: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+15,22: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+20,22: /obj/machinery/light{dir = 1} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+26,22: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,21: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+4,21: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+13,21: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+14,21: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+23,21: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+26,21: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,20: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+4,20: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+5,20: /obj/machinery/light{dir = 8} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+9,20: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+18,20: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+22,20: /obj/machinery/light{dir = 4} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+23,20: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+26,20: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,19: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+8,19: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+9,19: /obj/machinery/light{dir = 8} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+12,19: /obj/machinery/light | /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+13,19: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+14,19: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+15,19: /obj/machinery/light | /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+18,19: /obj/machinery/light{dir = 4} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+19,19: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+26,19: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,18: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+7,18: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+8,18: /obj/machinery/light{dir = 1} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+9,18: /obj/effect/landmark/deathmatch_player_spawn | /obj/machinery/light/floor | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+11,18: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+12,18: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+13,18: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/mineral/abductor | /area/deathmatch/fullbright
+14,18: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/mineral/abductor | /area/deathmatch/fullbright
+15,18: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+16,18: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+18,18: /obj/effect/landmark/deathmatch_player_spawn | /obj/machinery/light/floor | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+19,18: /obj/machinery/light{dir = 1} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+20,18: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+26,18: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,17: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+4,17: /obj/machinery/light | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+9,17: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+10,17: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+11,17: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+12,17: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+13,17: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+14,17: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+15,17: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+16,17: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+17,17: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+18,17: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+23,17: /obj/machinery/light | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+26,17: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,16: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+2,16: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+3,16: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+4,16: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+9,16: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+10,16: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+11,16: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+12,16: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+13,16: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+14,16: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+15,16: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+16,16: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+17,16: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+18,16: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+23,16: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+24,16: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+25,16: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+26,16: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,15: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+2,15: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+3,15: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+4,15: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+5,15: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+8,15: /obj/machinery/light{dir = 4} | /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+9,15: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+10,15: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+11,15: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+12,15: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+13,15: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+14,15: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+15,15: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+16,15: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+17,15: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+18,15: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+19,15: /obj/machinery/light{dir = 8} | /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+22,15: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+23,15: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+24,15: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+25,15: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+26,15: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,14: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+2,14: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+3,14: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+4,14: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+5,14: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+6,14: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+8,14: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+9,14: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/mineral/abductor | /area/deathmatch/fullbright
+10,14: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+11,14: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+12,14: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+13,14: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+14,14: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+15,14: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+16,14: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+17,14: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+18,14: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/mineral/abductor | /area/deathmatch/fullbright
+19,14: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+21,14: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+22,14: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+23,14: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+24,14: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+25,14: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+26,14: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,13: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+2,13: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+3,13: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+4,13: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+5,13: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+6,13: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+8,13: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+9,13: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/mineral/abductor | /area/deathmatch/fullbright
+10,13: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+11,13: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+12,13: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+13,13: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+14,13: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+15,13: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+16,13: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+17,13: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+18,13: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/mineral/abductor | /area/deathmatch/fullbright
+19,13: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+21,13: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+22,13: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+23,13: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+24,13: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+25,13: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+26,13: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,12: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+2,12: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+3,12: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+4,12: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+5,12: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+8,12: /obj/machinery/light{dir = 4} | /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+9,12: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+10,12: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+11,12: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+12,12: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+13,12: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+14,12: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+15,12: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+16,12: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+17,12: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+18,12: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+19,12: /obj/machinery/light{dir = 8} | /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+22,12: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+23,12: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+24,12: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+25,12: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+26,12: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,11: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+2,11: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+3,11: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+4,11: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+9,11: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+10,11: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+11,11: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+12,11: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+13,11: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+14,11: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+15,11: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+16,11: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+17,11: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+18,11: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+23,11: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+24,11: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+25,11: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+26,11: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,10: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+4,10: /obj/machinery/light{dir = 1} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+10,10: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+11,10: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+12,10: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+13,10: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+14,10: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+15,10: /turf/open/floor/light/colour_cycle/dancefloor_b | /area/deathmatch/fullbright
+16,10: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+17,10: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+18,10: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+23,10: /obj/machinery/light{dir = 1} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+26,10: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,9: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+7,9: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+8,9: /obj/machinery/light | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+9,9: /obj/effect/landmark/deathmatch_player_spawn | /obj/machinery/light/floor | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+10,9: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+11,9: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+12,9: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+13,9: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/mineral/abductor | /area/deathmatch/fullbright
+14,9: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/mineral/abductor | /area/deathmatch/fullbright
+15,9: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+16,9: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+18,9: /obj/effect/landmark/deathmatch_player_spawn | /obj/machinery/light/floor | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+19,9: /obj/machinery/light | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+20,9: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+26,9: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,8: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+8,8: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+9,8: /obj/machinery/light{dir = 8} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+12,8: /obj/machinery/light{dir = 1} | /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+13,8: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+14,8: /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+15,8: /obj/machinery/light{dir = 1} | /turf/open/floor/circuit/green | /area/deathmatch/fullbright
+18,8: /obj/machinery/light{dir = 4} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+19,8: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+26,8: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,7: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+4,7: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+5,7: /obj/machinery/light{dir = 8} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+9,7: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+18,7: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+22,7: /obj/machinery/light{dir = 4} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+23,7: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+26,7: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,6: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+4,6: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+13,6: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+14,6: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+23,6: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+26,6: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,5: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+7,5: /obj/machinery/light | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+12,5: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+13,5: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+14,5: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+15,5: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+20,5: /obj/machinery/light | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+26,5: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,4: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+4,4: /obj/effect/landmark/deathmatch_player_spawn | /obj/machinery/light/floor | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+6,4: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+7,4: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+10,4: /obj/machinery/light{dir = 4} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+11,4: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+12,4: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+13,4: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+14,4: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+15,4: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+16,4: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+17,4: /obj/machinery/light{dir = 8} | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+20,4: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+21,4: /turf/closed/wall/mineral/titanium | /area/deathmatch/fullbright
+23,4: /obj/effect/landmark/deathmatch_player_spawn | /obj/machinery/light/floor | /turf/open/floor/vault/alien | /area/deathmatch/fullbright
+26,4: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,3: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+2,3: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+11,3: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+12,3: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+13,3: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+14,3: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+15,3: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+16,3: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+25,3: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+26,3: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+3,2: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+11,2: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+12,2: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+13,2: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+14,2: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+15,2: /turf/open/floor/light/colour_cycle/dancefloor_a | /area/deathmatch/fullbright
+16,2: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/plating/abductor2 | /area/deathmatch/fullbright
+24,2: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+25,2: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+26,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+4,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+5,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+6,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+7,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+8,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+9,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+10,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+11,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+12,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+13,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+14,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+15,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+16,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+17,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+18,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+19,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+20,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+21,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+22,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+23,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+24,1: /turf/closed/indestructible/alien | /area/deathmatch/fullbright
+25,1: /turf/template_noop | /area/template_noop
+26,1: /turf/template_noop | /area/template_noop

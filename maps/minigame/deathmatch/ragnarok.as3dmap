@@ -1,0 +1,539 @@
+anomaly-map 1
+source _maps/minigame/deathmatch/ragnarok.dmm tg 1d99bd7f
+size 31 29 1
+chunk 32
+default /turf/closed/indestructible/rock | /area/deathmatch
+
+[chunk 1 1 1]
+12,27: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+13,27: /obj/effect/turf_decal/weather/dirt{dir = 9} | /turf/open/water/jungle | /area/deathmatch
+14,27: /obj/effect/turf_decal/weather/dirt{dir = 5} | /turf/open/water/jungle | /area/deathmatch
+15,27: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,27: /obj/structure/flora/rock/style_random | /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/moon | /area/deathmatch
+17,27: /obj/item/food/grown/banana | /turf/open/misc/asteroid/moon | /area/deathmatch
+18,27: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+19,27: /obj/structure/flora/bush/jungle/c/style_random | /obj/structure/flora/rock/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+22,27: /turf/closed/wall/mineral/cult/artificer | /area/deathmatch
+23,27: /turf/closed/wall/mineral/cult/artificer | /area/deathmatch
+25,27: /turf/closed/wall/mineral/cult/artificer | /area/deathmatch
+9,26: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+10,26: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+11,26: /obj/structure/flora/bush/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+12,26: /obj/structure/bonfire/dense/prelit | /turf/open/misc/dirt/jungle | /area/deathmatch
+13,26: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/water/jungle | /area/deathmatch
+14,26: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/water/jungle | /area/deathmatch
+15,26: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,26: /obj/structure/flora/bush/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+17,26: /obj/structure/flora/grass/jungle/a/style_random | /mob/living/carbon/human/species/monkey | /turf/open/misc/grass/jungle | /area/deathmatch
+18,26: /obj/structure/flora/tree/jungle/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+19,26: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/moon | /area/deathmatch
+20,26: /obj/structure/flora/rock/pile/style_random | /obj/effect/decal/cleanable/rubble | /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/moon | /area/deathmatch
+21,26: /obj/structure/flora/rock/style_random | /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/moon | /area/deathmatch
+22,26: /turf/open/floor/cult | /area/deathmatch
+23,26: /obj/effect/decal/cleanable/blood | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/weather/dirt{dir = 4} | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/floor/cult | /area/deathmatch
+24,26: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+25,26: /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/floor/cult | /area/deathmatch
+26,26: /turf/closed/wall/mineral/cult/artificer | /area/deathmatch
+7,25: /obj/structure/flora/rock/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+8,25: /turf/open/misc/asteroid/moon | /area/deathmatch
+9,25: /turf/open/misc/grass/jungle | /area/deathmatch
+10,25: /turf/open/misc/grass/jungle | /area/deathmatch
+11,25: /turf/open/misc/grass/jungle | /area/deathmatch
+12,25: /turf/open/misc/dirt/jungle | /area/deathmatch
+13,25: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/water/jungle | /area/deathmatch
+14,25: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/water/jungle | /area/deathmatch
+15,25: /turf/open/misc/dirt/jungle | /area/deathmatch
+16,25: /turf/open/misc/grass/jungle | /area/deathmatch
+17,25: /obj/effect/forcefield/cult | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+18,25: /obj/structure/girder/cult | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+19,25: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+20,25: /obj/structure/girder/cult | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+21,25: /turf/closed/wall/mineral/cult/artificer | /area/deathmatch
+22,25: /obj/effect/turf_decal/weather/dirt{dir = 8} | /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/floor/cult | /area/deathmatch
+23,25: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+24,25: /obj/structure/girder/cult | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+25,25: /turf/open/floor/cult | /area/deathmatch
+26,25: /obj/effect/decal/cleanable/dirt | /obj/item/flashlight/flare/torch/red/on | /turf/open/floor/cult | /area/deathmatch
+27,25: /obj/structure/girder/cult | /turf/open/floor/cult | /area/deathmatch
+6,24: /obj/structure/flora/rock/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+7,24: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+8,24: /obj/structure/flora/bush/jungle/c/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+9,24: /turf/open/misc/grass/jungle | /area/deathmatch
+10,24: /turf/open/misc/grass/jungle | /area/deathmatch
+11,24: /obj/structure/flora/grass/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+12,24: /turf/open/misc/dirt/jungle | /area/deathmatch
+13,24: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/water/jungle | /area/deathmatch
+14,24: /obj/effect/turf_decal/weather/dirt{dir = 4} | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/water/jungle | /area/deathmatch
+15,24: /obj/structure/flora/coconuts | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,24: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+17,24: /obj/effect/rune/wall | /obj/effect/turf_decal/weather/dirt{dir = 10} | /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/floor/cult | /area/deathmatch
+18,24: /obj/effect/rune/blood_boil | /obj/effect/turf_decal/weather/dirt | /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/floor/cult | /area/deathmatch
+19,24: /obj/effect/decal/cleanable/blood | /obj/effect/turf_decal/weather/dirt{dir = 5} | /turf/open/floor/cult | /area/deathmatch
+20,24: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+21,24: /obj/structure/girder/cult | /obj/effect/turf_decal/weather/dirt{dir = 9} | /turf/open/floor/cult | /area/deathmatch
+22,24: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/floor/cult | /area/deathmatch
+23,24: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+24,24: /obj/effect/turf_decal/weather/dirt{dir = 9} | /turf/open/floor/cult | /area/deathmatch
+25,24: /obj/effect/rune/empower | /obj/effect/decal/cleanable/blood | /turf/open/floor/cult | /area/deathmatch
+26,24: /turf/open/floor/cult | /area/deathmatch
+27,24: /obj/effect/decal/cleanable/blood | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/floor/cult | /area/deathmatch
+28,24: /obj/structure/flora/bush/jungle/b/style_random | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+5,23: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+6,23: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+7,23: /turf/open/misc/grass/jungle | /area/deathmatch
+8,23: /obj/structure/flora/rock/pile/jungle/large/style_random | /obj/item/flashlight/flare/torch/red/on | /turf/open/misc/grass/jungle | /area/deathmatch
+9,23: /obj/structure/flora/grass/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+10,23: /obj/structure/flora/tree/jungle/style_random | /obj/structure/flora/coconuts | /turf/open/misc/grass/jungle | /area/deathmatch
+11,23: /obj/item/food/grown/banana/bunch | /turf/open/misc/grass/jungle | /area/deathmatch
+12,23: /turf/open/misc/dirt/jungle | /area/deathmatch
+13,23: /obj/effect/turf_decal/weather/dirt{dir = 10} | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/water/jungle | /area/deathmatch
+14,23: /obj/structure/flora/rock/style_4 | /turf/open/misc/dirt/jungle | /area/deathmatch
+15,23: /obj/effect/turf_decal/weather/dirt{dir = 5} | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,23: /obj/structure/bonfire/dense/prelit | /turf/open/misc/dirt/jungle | /area/deathmatch
+17,23: /obj/structure/girder/cult | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+18,23: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+19,23: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/floor/cult | /area/deathmatch
+20,23: /obj/effect/decal/cleanable/dirt | /turf/open/floor/cult | /area/deathmatch
+21,23: /obj/effect/decal/cleanable/blood/gibs/up | /turf/open/floor/cult | /area/deathmatch
+22,23: /turf/open/floor/cult | /area/deathmatch
+23,23: /obj/effect/decal/cleanable/blood/footprints | /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/floor/cult | /area/deathmatch
+24,23: /turf/open/floor/cult | /area/deathmatch
+25,23: /obj/effect/decal/cleanable/dirt | /turf/open/floor/cult | /area/deathmatch
+26,23: /obj/structure/girder/cult | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+27,23: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+28,23: /obj/structure/flora/rock/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+4,22: /turf/open/misc/asteroid/moon | /area/deathmatch
+5,22: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+6,22: /mob/living/carbon/human/species/monkey | /turf/open/misc/grass/jungle | /area/deathmatch
+7,22: /obj/structure/flora/bush/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+8,22: /turf/open/misc/grass/jungle | /area/deathmatch
+9,22: /turf/open/misc/grass/jungle | /area/deathmatch
+10,22: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/misc/grass/jungle | /area/deathmatch
+11,22: /obj/structure/bonfire/dense/prelit | /turf/open/misc/grass/jungle | /area/deathmatch
+12,22: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+13,22: /turf/open/misc/dirt/jungle | /area/deathmatch
+14,22: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/dirt/jungle | /area/deathmatch
+15,22: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,22: /turf/open/misc/dirt/jungle | /area/deathmatch
+17,22: /obj/effect/rune/wall | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+18,22: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+19,22: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/floor/cult | /area/deathmatch
+20,22: /turf/open/floor/cult | /area/deathmatch
+21,22: /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/cult | /area/deathmatch
+22,22: /obj/effect/decal/cleanable/blood/gibs | /turf/open/floor/cult | /area/deathmatch
+23,22: /obj/effect/decal/cleanable/blood/footprints | /turf/open/floor/cult | /area/deathmatch
+24,22: /obj/structure/destructible/cult/pylon | /turf/open/floor/cult | /area/deathmatch
+25,22: /turf/open/floor/cult | /area/deathmatch
+26,22: /obj/effect/rune/wall | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+27,22: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+28,22: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+4,21: /turf/open/misc/grass/jungle | /area/deathmatch
+5,21: /obj/item/food/grown/banana | /turf/open/misc/grass/jungle | /area/deathmatch
+6,21: /obj/structure/flora/grass/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+7,21: /turf/open/misc/grass/jungle | /area/deathmatch
+8,21: /obj/structure/flora/tree/jungle/small/style_random | /obj/structure/flora/coconuts | /turf/open/misc/grass/jungle | /area/deathmatch
+9,21: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+10,21: /obj/effect/visible_heretic_influence | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+11,21: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+12,21: /obj/structure/flora/grass/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+13,21: /turf/open/misc/dirt/jungle | /area/deathmatch
+14,21: /obj/effect/turf_decal/weather/dirt{dir = 10} | /turf/open/misc/dirt/jungle | /area/deathmatch
+15,21: /obj/effect/turf_decal/weather/dirt{dir = 4} | /obj/effect/turf_decal/siding/wood | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,21: /obj/effect/turf_decal/siding/wood | /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+17,21: /obj/effect/forcefield/cult/permanent | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+18,21: /obj/effect/decal/cleanable/blood | /obj/effect/turf_decal/weather/dirt{dir = 9} | /obj/effect/turf_decal/weather/dirt | /obj/item/flashlight/flare/torch/red/on | /turf/open/floor/cult | /area/deathmatch
+19,21: /turf/open/floor/cult | /area/deathmatch
+20,21: /obj/effect/decal/cleanable/blood/innards | /turf/open/floor/cult | /area/deathmatch
+21,21: /obj/structure/destructible/cult/pants_altar | /obj/effect/rune/apocalypse{req_cultists = 999} | /obj/item/knife/ritual | /turf/open/floor/cult | /area/deathmatch
+22,21: /turf/open/floor/cult | /area/deathmatch
+23,21: /obj/effect/decal/cleanable/blood/footprints | /obj/effect/turf_decal/weather/dirt | /obj/item/flashlight/flare/torch/red/on | /turf/open/floor/cult | /area/deathmatch
+24,21: /obj/effect/rune/wall | /obj/effect/turf_decal/weather/dirt | /turf/open/floor/cult | /area/deathmatch
+25,21: /obj/structure/girder/cult | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/floor/cult | /area/deathmatch
+26,21: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+27,21: /turf/open/misc/grass/jungle | /area/deathmatch
+28,21: /obj/structure/flora/rock/pile/jungle/style_random | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/misc/grass/jungle | /area/deathmatch
+3,20: /obj/structure/flora/rock/style_random | /obj/effect/decal/cleanable/cobweb | /obj/effect/decal/cleanable/rubble | /turf/open/misc/asteroid/moon | /area/deathmatch
+4,20: /obj/structure/flora/tree/jungle/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+5,20: /turf/open/misc/grass/jungle | /area/deathmatch
+6,20: /turf/open/misc/grass/jungle | /area/deathmatch
+7,20: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+8,20: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+9,20: /obj/structure/flora/grass/jungle/a/style_random | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+10,20: /turf/closed/wall/r_wall | /area/deathmatch
+11,20: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+12,20: /obj/structure/flora/bush/jungle/a/style_random | /obj/effect/decal/cleanable/ants/fire | /turf/open/misc/grass/jungle | /area/deathmatch
+13,20: /turf/open/misc/dirt/jungle | /area/deathmatch
+14,20: /turf/open/misc/dirt/jungle | /area/deathmatch
+15,20: /turf/open/floor/wood/large | /area/deathmatch
+16,20: /turf/open/floor/wood/large | /area/deathmatch
+17,20: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/floor/cult | /area/deathmatch
+18,20: /obj/effect/rune/wall | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+19,20: /obj/effect/decal/cleanable/blood/gibs/limb | /obj/effect/turf_decal/weather/dirt{dir = 10} | /turf/open/floor/cult | /area/deathmatch
+20,20: /turf/open/floor/cult | /area/deathmatch
+21,20: /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/cult | /area/deathmatch
+22,20: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/floor/cult | /area/deathmatch
+23,20: /obj/structure/girder/cult | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+24,20: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+25,20: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+26,20: /obj/structure/bonfire/dense/prelit | /turf/open/misc/grass/jungle | /area/deathmatch
+27,20: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+2,19: /turf/closed/wall/heretic_rust | /area/deathmatch
+3,19: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+4,19: /turf/open/misc/grass/jungle | /area/deathmatch
+5,19: /turf/open/misc/grass/jungle | /area/deathmatch
+6,19: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+7,19: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+8,19: /turf/closed/wall/r_wall/heretic_rust | /area/deathmatch
+9,19: /turf/closed/wall/r_wall/heretic_rust | /area/deathmatch
+10,19: /obj/effect/decal/cleanable/dirt/dust | /turf/closed/wall/r_wall/heretic_rust | /area/deathmatch
+11,19: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+12,19: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+13,19: /obj/structure/flora/grass/jungle/b/style_random | /obj/effect/turf_decal/weather/dirt{dir = 5} | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+14,19: /turf/open/misc/dirt/jungle | /area/deathmatch
+15,19: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,19: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/misc/dirt/jungle | /area/deathmatch
+17,19: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+18,19: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+19,19: /obj/effect/forcefield/cult | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+20,19: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/weather/dirt{dir = 10} | /turf/open/floor/cult | /area/deathmatch
+21,19: /obj/effect/decal/cleanable/blood/gibs/down | /turf/open/floor/cult | /area/deathmatch
+22,19: /obj/effect/rune/wall | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/floor/cult | /area/deathmatch
+23,19: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+24,19: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+25,19: /turf/open/misc/grass/jungle | /area/deathmatch
+26,19: /obj/structure/flora/tree/jungle/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+27,19: /turf/open/misc/grass/jungle | /area/deathmatch
+2,18: /turf/closed/wall/heretic_rust | /area/deathmatch
+3,18: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+4,18: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+5,18: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+6,18: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+7,18: /turf/closed/wall/heretic_rust | /area/deathmatch
+8,18: /turf/closed/wall/r_wall/heretic_rust | /area/deathmatch
+9,18: /obj/effect/decal/cleanable/cobweb | /obj/effect/decal/cleanable/dirt | /obj/item/wallframe/painting/eldritch/vines | /turf/open/indestructible/plating | /area/deathmatch
+10,18: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+11,18: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+12,18: /obj/effect/decal/cleanable/vomit | /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/indestructible/plating | /area/deathmatch
+13,18: /turf/open/misc/dirt/jungle | /area/deathmatch
+14,18: /obj/effect/turf_decal/weather/dirt{dir = 9} | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/water/jungle | /area/deathmatch
+15,18: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,18: /obj/structure/flora/coconuts | /turf/open/misc/dirt/jungle | /area/deathmatch
+17,18: /turf/open/misc/dirt/jungle | /area/deathmatch
+18,18: /turf/open/misc/grass/jungle | /area/deathmatch
+19,18: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+20,18: /obj/effect/rune/wall | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+21,18: /obj/effect/rune/blood_boil | /obj/effect/decal/cleanable/blood/tracks | /obj/effect/turf_decal/weather/dirt{dir = 10} | /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/floor/cult | /area/deathmatch
+22,18: /obj/structure/girder/cult | /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+23,18: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+24,18: /turf/open/misc/grass/jungle | /area/deathmatch
+25,18: /turf/open/misc/grass/jungle | /area/deathmatch
+26,18: /obj/structure/flora/bush/jungle/b/style_random | /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+27,18: /turf/open/misc/grass/jungle | /area/deathmatch
+2,17: /turf/closed/wall/heretic_rust | /area/deathmatch
+3,17: /obj/structure/flora/rock/pile/style_random | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/misc/asteroid/moon | /area/deathmatch
+4,17: /turf/open/indestructible/plating | /area/deathmatch
+5,17: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+6,17: /obj/effect/decal/cleanable/vomit | /obj/effect/spawner/random/decoration/glowstick/on | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+7,17: /obj/effect/visible_heretic_influence | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/plating | /area/deathmatch
+8,17: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+9,17: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+10,17: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/remains/human | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+11,17: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+12,17: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+13,17: /obj/effect/spawner/random/decoration/glowstick/on | /turf/open/misc/dirt/jungle | /area/deathmatch
+14,17: /obj/effect/turf_decal/weather/dirt{dir = 10} | /turf/open/misc/dirt/jungle | /area/deathmatch
+15,17: /turf/open/misc/dirt/jungle | /area/deathmatch
+16,17: /obj/effect/turf_decal/weather/dirt{dir = 5} | /turf/open/misc/dirt/jungle | /area/deathmatch
+17,17: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+18,17: /obj/structure/flora/bush/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+19,17: /obj/structure/flora/tree/jungle/small/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+20,17: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+21,17: /turf/closed/wall/mineral/cult/artificer | /area/deathmatch
+22,17: /turf/open/misc/dirt/jungle/dark | /area/deathmatch
+23,17: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+24,17: /turf/open/misc/grass/jungle | /area/deathmatch
+25,17: /turf/open/misc/grass/jungle | /area/deathmatch
+26,17: /obj/item/food/grown/banana | /turf/open/misc/grass/jungle | /area/deathmatch
+27,17: /turf/open/misc/grass/jungle | /area/deathmatch
+3,16: /turf/closed/wall/r_wall/heretic_rust | /area/deathmatch
+4,16: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+5,16: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/plating | /area/deathmatch
+6,16: /obj/item/wallframe/painting/eldritch/beauty | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+7,16: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+8,16: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+9,16: /obj/structure/destructible/eldritch_crucible | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/vomit | /obj/effect/heretic_rune/big | /turf/open/indestructible/plating | /area/deathmatch
+10,16: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+11,16: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/plating | /area/deathmatch
+12,16: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+13,16: /turf/closed/wall/heretic_rust | /area/deathmatch
+14,16: /obj/effect/turf_decal/siding/wood | /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+15,16: /obj/effect/turf_decal/weather/dirt{dir = 8} | /obj/effect/turf_decal/siding/wood | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,16: /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/dirt/jungle | /area/deathmatch
+17,16: /turf/open/misc/dirt/jungle | /area/deathmatch
+18,16: /turf/open/misc/grass/jungle | /area/deathmatch
+19,16: /turf/open/misc/grass/jungle | /area/deathmatch
+20,16: /turf/open/misc/grass/jungle | /area/deathmatch
+21,16: /turf/open/misc/grass/jungle | /area/deathmatch
+22,16: /turf/open/misc/grass/jungle | /area/deathmatch
+23,16: /mob/living/carbon/human/species/monkey | /obj/item/flashlight/flare/torch/red/on | /turf/open/misc/grass/jungle | /area/deathmatch
+24,16: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+25,16: /turf/open/misc/grass/jungle | /area/deathmatch
+26,16: /turf/open/misc/grass/jungle | /area/deathmatch
+27,16: /obj/structure/flora/rock/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+3,15: /turf/closed/wall/r_wall/heretic_rust | /area/deathmatch
+4,15: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+5,15: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+6,15: /turf/open/indestructible/plating | /area/deathmatch
+7,15: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+8,15: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+9,15: /obj/effect/decal/remains/human | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+10,15: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+11,15: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+12,15: /obj/effect/visible_heretic_influence | /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+13,15: /turf/open/misc/dirt/jungle | /area/deathmatch
+14,15: /turf/open/floor/wood/large | /area/deathmatch
+15,15: /obj/effect/turf_decal/siding/wood/end | /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,15: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/floor/wood/large | /area/deathmatch
+17,15: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+18,15: /turf/open/misc/grass/jungle | /area/deathmatch
+19,15: /obj/structure/bonfire/dense/prelit | /turf/open/misc/grass/jungle | /area/deathmatch
+20,15: /turf/open/misc/grass/jungle | /area/deathmatch
+21,15: /obj/effect/decal/cleanable/dirt | /turf/open/misc/grass/jungle | /area/deathmatch
+22,15: /turf/open/misc/grass/jungle | /area/deathmatch
+23,15: /turf/open/misc/grass/jungle | /area/deathmatch
+24,15: /obj/structure/flora/bush/jungle/c/style_random | /obj/structure/flora/grass/jungle/b/style_random | /obj/structure/flora/rock/pile/jungle/large/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+25,15: /turf/open/misc/grass/jungle | /area/deathmatch
+26,15: /obj/structure/flora/bush/jungle/c/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+27,15: /turf/open/misc/asteroid/moon | /area/deathmatch
+3,14: /turf/closed/wall/r_wall/heretic_rust | /area/deathmatch
+4,14: /turf/open/indestructible/plating | /area/deathmatch
+5,14: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+6,14: /turf/closed/wall/r_wall/heretic_rust | /area/deathmatch
+7,14: /obj/effect/cosmic_rune | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+8,14: /turf/open/indestructible/plating | /area/deathmatch
+9,14: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+10,14: /turf/open/floor/plating/heretic_rust | /area/deathmatch
+11,14: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/vomit | /turf/open/indestructible/plating | /area/deathmatch
+12,14: /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+13,14: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+14,14: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/turf_decal/weather/dirt{dir = 9} | /turf/open/misc/dirt/jungle | /area/deathmatch
+15,14: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,14: /obj/effect/turf_decal/siding/wood/corner | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/misc/dirt/jungle | /area/deathmatch
+17,14: /obj/effect/turf_decal/siding/wood | /turf/open/misc/dirt/jungle | /area/deathmatch
+18,14: /obj/effect/turf_decal/siding/wood | /obj/structure/flora/bush/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+19,14: /obj/effect/turf_decal/siding/wood | /turf/open/misc/grass/jungle | /area/deathmatch
+20,14: /obj/effect/turf_decal/siding/wood | /turf/open/misc/grass/jungle | /area/deathmatch
+21,14: /obj/effect/turf_decal/siding/wood | /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+22,14: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /obj/structure/flora/bush/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+23,14: /turf/open/misc/grass/jungle | /area/deathmatch
+24,14: /turf/open/misc/grass/jungle | /area/deathmatch
+25,14: /turf/open/misc/grass/jungle | /area/deathmatch
+26,14: /obj/structure/flora/rock/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+4,13: /turf/closed/wall/r_wall/heretic_rust | /area/deathmatch
+5,13: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+6,13: /obj/effect/visible_heretic_influence | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+7,13: /turf/closed/wall/r_wall | /area/deathmatch
+8,13: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/vomit | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+9,13: /obj/effect/decal/cleanable/dirt | /obj/item/wallframe/painting/eldritch/weeping | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+10,13: /turf/closed/wall/heretic_rust | /area/deathmatch
+11,13: /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+12,13: /turf/open/misc/dirt/jungle | /area/deathmatch
+13,13: /obj/effect/turf_decal/weather/dirt{dir = 9} | /turf/open/misc/dirt/jungle | /area/deathmatch
+14,13: /turf/open/misc/dirt/jungle | /area/deathmatch
+15,13: /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/misc/dirt/jungle | /area/deathmatch
+16,13: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/misc/dirt/jungle | /area/deathmatch
+17,13: /turf/closed/wall/mineral/wood/nonmetal | /area/deathmatch
+18,13: /obj/structure/rack/skeletal | /obj/item/clothing/head/helmet/chaplain/ancient{pixel_y = 6} | /turf/open/floor/wood/tile | /area/deathmatch
+19,13: /turf/open/floor/wood/tile | /area/deathmatch
+20,13: /obj/structure/rack/skeletal | /obj/item/clothing/head/helmet/chaplain{pixel_y = 9} | /turf/open/floor/wood/tile | /area/deathmatch
+21,13: /turf/closed/wall/mineral/wood/nonmetal | /area/deathmatch
+22,13: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/misc/grass/jungle | /area/deathmatch
+23,13: /turf/open/misc/grass/jungle | /area/deathmatch
+24,13: /turf/open/misc/grass/jungle | /area/deathmatch
+25,13: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+26,13: /obj/structure/flora/rock/pile/style_random | /obj/effect/decal/cleanable/dirt/dust | /turf/open/misc/asteroid/moon | /area/deathmatch
+27,13: /obj/structure/fluff/clockwork/alloy_shards | /obj/effect/decal/cleanable/dirt/dust | /turf/open/misc/asteroid/moon | /area/deathmatch
+28,13: /obj/structure/fluff/clockwork/alloy_shards/large | /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze | /area/deathmatch
+29,13: /turf/closed/wall/mineral/bronze | /area/deathmatch
+5,12: /obj/structure/flora/tree/jungle/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+6,12: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+7,12: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+8,12: /obj/item/food/grown/banana | /turf/open/floor/plating/heretic_rust | /area/deathmatch
+9,12: /obj/effect/spawner/random/decoration/glowstick/on | /turf/open/indestructible/plating | /area/deathmatch
+10,12: /obj/structure/flora/grass/jungle/b/style_random | /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+11,12: /obj/effect/turf_decal/siding/wood | /turf/open/misc/dirt/jungle | /area/deathmatch
+12,12: /obj/effect/turf_decal/siding/wood | /turf/open/misc/dirt/jungle | /area/deathmatch
+13,12: /obj/effect/turf_decal/weather/dirt{dir = 8} | /obj/effect/turf_decal/siding/wood | /turf/open/misc/dirt/jungle | /area/deathmatch
+14,12: /obj/effect/turf_decal/weather/dirt{dir = 6} | /obj/effect/turf_decal/siding/wood | /turf/open/misc/dirt/jungle | /area/deathmatch
+15,12: /turf/open/misc/dirt/jungle | /area/deathmatch
+16,12: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+17,12: /turf/open/floor/wood/tile | /area/deathmatch
+18,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/wood/tile | /area/deathmatch
+19,12: /turf/open/floor/wood/tile | /area/deathmatch
+20,12: /turf/open/floor/wood/tile | /area/deathmatch
+21,12: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/wood/tile | /area/deathmatch
+22,12: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/misc/grass/jungle | /area/deathmatch
+23,12: /turf/open/misc/grass/jungle | /area/deathmatch
+24,12: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+25,12: /turf/open/misc/grass/jungle | /area/deathmatch
+26,12: /obj/structure/fluff/clockwork/alloy_shards/medium | /obj/effect/decal/cleanable/dirt/dust | /turf/open/misc/asteroid/moon | /area/deathmatch
+27,12: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/rubble | /turf/open/misc/asteroid/moon | /area/deathmatch
+28,12: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze/filled | /area/deathmatch
+29,12: /obj/structure/girder/bronze | /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze/flat | /area/deathmatch
+6,11: /obj/structure/flora/grass/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+7,11: /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+8,11: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+9,11: /turf/closed/wall/heretic_rust | /area/deathmatch
+10,11: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/turf_decal/weather/dirt | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+11,11: /turf/open/floor/wood/large | /area/deathmatch
+12,11: /turf/open/floor/wood/large | /area/deathmatch
+13,11: /turf/open/floor/wood/large | /area/deathmatch
+14,11: /turf/open/floor/wood/large | /area/deathmatch
+15,11: /turf/open/misc/dirt/jungle | /area/deathmatch
+16,11: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/misc/grass/jungle | /area/deathmatch
+17,11: /turf/open/floor/wood/tile | /area/deathmatch
+18,11: /obj/structure/table/wood | /obj/item/food/grown/melonlike/holymelon | /turf/open/floor/wood/tile | /area/deathmatch
+19,11: /obj/structure/sacrificealtar | /obj/item/knife/bloodletter{name = "McGuffin"; desc = "An occult looking dagger that is cold to the touch. Somehow, the flawless orb on the pommel is made entirely of liquid blood. Honestly pretty disappointing as far as Mcguffins go."} | /turf/open/floor/wood/tile | /area/deathmatch
+20,11: /obj/structure/table/wood | /obj/item/food/grown/melonlike/holymelon | /turf/open/floor/wood/tile | /area/deathmatch
+21,11: /turf/open/floor/wood/tile | /area/deathmatch
+22,11: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/misc/grass/jungle | /area/deathmatch
+23,11: /turf/open/misc/grass/jungle | /area/deathmatch
+24,11: /obj/structure/flora/tree/jungle/style_random | /obj/structure/flora/coconuts | /turf/open/misc/grass/jungle | /area/deathmatch
+25,11: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+26,11: /obj/structure/fluff/clockwork/alloy_shards | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze/flat | /area/deathmatch
+27,11: /obj/structure/flora/rock/pile/style_random | /obj/structure/fluff/clockwork/alloy_shards/medium | /obj/effect/decal/cleanable/dirt/dust | /turf/open/misc/asteroid/moon | /area/deathmatch
+28,11: /obj/effect/decal/cleanable/dirt/dust | /turf/open/misc/asteroid/moon | /area/deathmatch
+29,11: /obj/structure/fluff/clockwork/alloy_shards/medium | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze | /area/deathmatch
+30,11: /obj/effect/spawner/structure/window/bronze | /turf/open/misc/asteroid/moon | /area/deathmatch
+7,10: /obj/structure/flora/bush/jungle/b/style_random | /mob/living/carbon/human/species/monkey | /turf/open/misc/grass/jungle | /area/deathmatch
+8,10: /obj/structure/flora/grass/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+9,10: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/dirt/jungle/wasteland | /area/deathmatch
+10,10: /obj/effect/visible_heretic_influence | /turf/open/misc/dirt/jungle | /area/deathmatch
+11,10: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+12,10: /obj/effect/turf_decal/weather/dirt{dir = 8} | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/flora/rock/style_4 | /turf/open/misc/dirt/jungle | /area/deathmatch
+13,10: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/misc/dirt/jungle | /area/deathmatch
+14,10: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/flora/coconuts | /turf/open/misc/dirt/jungle | /area/deathmatch
+15,10: /obj/structure/bonfire/dense/prelit | /turf/open/misc/grass/jungle | /area/deathmatch
+16,10: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/misc/grass/jungle | /area/deathmatch
+17,10: /turf/open/floor/wood/tile | /area/deathmatch
+18,10: /turf/open/floor/wood/tile | /area/deathmatch
+19,10: /obj/structure/chair/wood/wings{dir = 1} | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/wood/tile | /area/deathmatch
+20,10: /turf/open/floor/wood/tile | /area/deathmatch
+21,10: /turf/open/floor/wood/tile | /area/deathmatch
+22,10: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/misc/grass/jungle | /area/deathmatch
+23,10: /turf/open/misc/grass/jungle | /area/deathmatch
+24,10: /obj/structure/flora/grass/jungle/b/style_random | /obj/effect/decal/cleanable/ants/fire | /turf/open/misc/grass/jungle | /area/deathmatch
+25,10: /turf/open/misc/grass/jungle | /area/deathmatch
+26,10: /turf/closed/wall/mineral/bronze | /area/deathmatch
+27,10: /obj/structure/fluff/clockwork/clockgolem_remains | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze | /area/deathmatch
+28,10: /obj/effect/decal/cleanable/dirt/dust | /turf/open/misc/asteroid/moon | /area/deathmatch
+29,10: /obj/effect/rune/malformed{icon_state = "hierophant"; color = "#FFFF00"} | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/bronze/filled | /area/deathmatch
+30,10: /obj/structure/fluff/clockwork/alloy_shards/medium_gearbit | /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze | /area/deathmatch
+7,9: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+8,9: /obj/structure/flora/grass/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+9,9: /turf/open/misc/grass/jungle | /area/deathmatch
+10,9: /turf/open/misc/dirt/jungle | /area/deathmatch
+11,9: /obj/effect/turf_decal/weather/dirt{dir = 9} | /turf/open/misc/dirt/jungle | /area/deathmatch
+12,9: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/water/jungle | /area/deathmatch
+13,9: /turf/open/misc/dirt/jungle | /area/deathmatch
+14,9: /turf/open/misc/dirt/jungle | /area/deathmatch
+15,9: /obj/structure/flora/bush/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+16,9: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+17,9: /obj/structure/rack/skeletal | /obj/item/clothing/head/helmet/chaplain/cage{pixel_y = 11; pixel_x = -1} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/wood/tile | /area/deathmatch
+18,9: /turf/open/floor/wood/tile | /area/deathmatch
+19,9: /turf/open/floor/wood/tile | /area/deathmatch
+20,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/wood/tile | /area/deathmatch
+21,9: /obj/structure/rack/skeletal | /obj/item/clothing/head/helmet/chaplain/witchunter_hat{pixel_y = 8; pixel_x = -1} | /turf/open/floor/wood/tile | /area/deathmatch
+22,9: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/turf_decal/siding/wood/corner | /turf/open/misc/grass/jungle | /area/deathmatch
+23,9: /obj/effect/turf_decal/siding/wood | /turf/open/misc/grass/jungle | /area/deathmatch
+24,9: /obj/effect/turf_decal/siding/wood | /turf/open/misc/grass/jungle | /area/deathmatch
+25,9: /obj/structure/flora/bush/jungle/b/style_random | /obj/effect/turf_decal/siding/wood | /turf/open/misc/grass/jungle | /area/deathmatch
+27,9: /obj/structure/fluff/clockwork/alloy_shards/small | /obj/structure/fluff/clockwork/fallen_armor | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze | /area/deathmatch
+28,9: /obj/structure/fluff/clockwork/alloy_shards/medium | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/misc/asteroid/moon | /area/deathmatch
+29,9: /obj/structure/fluff/clockwork/blind_eye | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze/filled | /area/deathmatch
+30,9: /obj/structure/table/bronze | /obj/item/clothing/shoes/bronze | /obj/item/clothing/suit/costume/bronze | /obj/item/clothing/head/costume/bronze | /obj/effect/decal/cleanable/dirt/dust | /obj/item/flashlight/flare/torch/red/on | /turf/open/floor/bronze/flat | /area/deathmatch
+7,8: /obj/structure/flora/rock/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+8,8: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+9,8: /obj/structure/flora/tree/jungle/small/style_random | /obj/structure/flora/coconuts | /turf/open/misc/grass/jungle | /area/deathmatch
+10,8: /turf/open/misc/dirt/jungle | /area/deathmatch
+11,8: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/water/jungle | /area/deathmatch
+12,8: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/water/jungle | /area/deathmatch
+13,8: /turf/open/misc/dirt/jungle | /area/deathmatch
+14,8: /turf/open/misc/grass/jungle | /area/deathmatch
+15,8: /turf/open/misc/grass/jungle | /area/deathmatch
+16,8: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/structure/flora/tree/jungle/small/style_random | /obj/structure/flora/coconuts | /turf/open/misc/grass/jungle | /area/deathmatch
+17,8: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/misc/grass/jungle | /area/deathmatch
+18,8: /obj/structure/fake_stairs/wood | /turf/open/misc/grass/jungle | /area/deathmatch
+19,8: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/flora/bush/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+20,8: /obj/structure/fake_stairs/wood | /turf/open/misc/grass/jungle | /area/deathmatch
+21,8: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/turf_decal/siding/wood/corner | /turf/open/misc/grass/jungle | /area/deathmatch
+22,8: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/structure/flora/grass/jungle/b/style_random | /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/misc/grass/jungle | /area/deathmatch
+23,8: /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/wood/large | /area/deathmatch
+24,8: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/deathmatch
+25,8: /obj/effect/turf_decal/siding/wood | /obj/structure/bonfire/dense/prelit | /turf/open/floor/wood/large | /area/deathmatch
+27,8: /obj/structure/girder/bronze | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze/flat | /area/deathmatch
+28,8: /obj/structure/table/bronze | /obj/item/toy/clockwork_watch | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze | /area/deathmatch
+29,8: /obj/structure/table/bronze | /obj/item/clockwork_alloy | /obj/item/stack/sheet/bronze/thirty | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/bronze | /area/deathmatch
+30,8: /turf/closed/wall/mineral/bronze | /area/deathmatch
+9,7: /obj/structure/flora/bush/jungle/a/style_random | /obj/effect/decal/cleanable/ants/fire | /turf/open/misc/grass/jungle | /area/deathmatch
+10,7: /turf/open/misc/dirt/jungle | /area/deathmatch
+11,7: /obj/effect/turf_decal/weather/dirt{dir = 10} | /turf/open/water/jungle | /area/deathmatch
+12,7: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/dirt/jungle | /area/deathmatch
+13,7: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+14,7: /turf/open/misc/dirt/jungle | /area/deathmatch
+15,7: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+16,7: /obj/item/food/grown/banana | /turf/open/misc/grass/jungle | /area/deathmatch
+17,7: /turf/open/misc/grass/jungle | /area/deathmatch
+18,7: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+19,7: /turf/open/misc/grass/jungle | /area/deathmatch
+20,7: /obj/effect/turf_decal/siding/wood/corner | /turf/open/misc/grass/jungle | /area/deathmatch
+21,7: /obj/structure/flora/grass/jungle/b/style_random | /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/misc/grass/jungle | /area/deathmatch
+22,7: /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/wood/large | /area/deathmatch
+23,7: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/deathmatch
+24,7: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/chasm/jungle | /area/deathmatch
+25,7: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/chasm/jungle | /area/deathmatch
+27,7: /turf/closed/wall/mineral/bronze | /area/deathmatch
+28,7: /obj/effect/spawner/structure/window/bronze | /turf/open/misc/asteroid/moon | /area/deathmatch
+29,7: /obj/effect/spawner/structure/window/bronze | /turf/open/misc/asteroid/moon | /area/deathmatch
+10,6: /obj/structure/bonfire/dense/prelit | /turf/open/misc/dirt/jungle | /area/deathmatch
+11,6: /turf/open/misc/dirt/jungle | /area/deathmatch
+12,6: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/dirt/jungle | /area/deathmatch
+13,6: /obj/effect/turf_decal/weather/dirt{dir = 5} | /turf/open/misc/dirt/jungle | /area/deathmatch
+14,6: /turf/open/misc/dirt/jungle | /area/deathmatch
+15,6: /turf/open/misc/grass/jungle | /area/deathmatch
+16,6: /mob/living/carbon/human/species/monkey | /obj/item/flashlight/flare/torch/red/on | /turf/open/misc/grass/jungle | /area/deathmatch
+17,6: /obj/structure/flora/rock/pile/jungle/large/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+18,6: /turf/open/misc/grass/jungle | /area/deathmatch
+19,6: /obj/effect/turf_decal/siding/wood/corner | /turf/open/misc/grass/jungle | /area/deathmatch
+20,6: /obj/structure/flora/grass/jungle/b/style_random | /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/misc/grass/jungle | /area/deathmatch
+21,6: /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/wood/large | /area/deathmatch
+22,6: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/deathmatch
+23,6: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/chasm/jungle | /area/deathmatch
+24,6: /turf/open/chasm/jungle | /area/deathmatch
+25,6: /turf/open/chasm/jungle | /area/deathmatch
+11,5: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/dirt/jungle | /area/deathmatch
+12,5: /obj/effect/turf_decal/weather/dirt{dir = 4} | /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/dirt/jungle | /area/deathmatch
+13,5: /turf/open/misc/dirt/jungle | /area/deathmatch
+14,5: /turf/open/misc/dirt/jungle | /area/deathmatch
+15,5: /obj/structure/flora/bush/jungle/a/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+16,5: /turf/open/misc/grass/jungle | /area/deathmatch
+17,5: /obj/structure/flora/grass/jungle/b/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+18,5: /turf/open/misc/grass/jungle | /area/deathmatch
+19,5: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/misc/grass/jungle | /area/deathmatch
+20,5: /obj/effect/turf_decal/siding/wood/corner | /obj/structure/bonfire/dense/prelit | /turf/open/floor/wood/large | /area/deathmatch
+21,5: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/deathmatch
+22,5: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/chasm/jungle | /area/deathmatch
+23,5: /turf/open/chasm/jungle | /area/deathmatch
+24,5: /turf/open/chasm/jungle | /area/deathmatch
+12,4: /obj/effect/turf_decal/weather/dirt{dir = 8} | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/misc/dirt/jungle | /area/deathmatch
+13,4: /obj/structure/flora/grass/jungle/b/style_random | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/misc/dirt/jungle | /area/deathmatch
+14,4: /obj/structure/flora/rock/pile/style_random | /obj/effect/turf_decal/weather/dirt{dir = 9} | /obj/item/flashlight/flare/torch/red/on | /turf/open/misc/asteroid/moon | /area/deathmatch
+15,4: /obj/effect/decal/cleanable/shreds | /turf/open/misc/asteroid/moon | /area/deathmatch
+16,4: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch
+17,4: /obj/structure/flora/bush/jungle/c/style_random | /turf/open/misc/grass/jungle | /area/deathmatch
+18,4: /obj/structure/flora/tree/jungle/style_random | /obj/item/food/grown/banana/bunch | /turf/open/misc/grass/jungle | /area/deathmatch
+19,4: /obj/structure/flora/rock/pile/jungle/style_random | /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/misc/grass/jungle | /area/deathmatch
+21,4: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/chasm/jungle | /area/deathmatch
+22,4: /turf/open/chasm/jungle | /area/deathmatch
+23,4: /turf/open/chasm/jungle | /area/deathmatch
+15,3: /obj/structure/flora/rock/style_random | /turf/open/misc/asteroid/moon | /area/deathmatch

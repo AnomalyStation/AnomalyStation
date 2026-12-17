@@ -198,6 +198,8 @@ public static class TguiInterfaces
         ["MinigamesMenu"] = MinigamesMenu.Render, // gaps S4d
         ["CTFPanel"] = CTFPanel.Render,
         ["BasketballPanel"] = BasketballPanel.Render,
+        ["DeathmatchPanel"] = DeathmatchPanel.Render,
+        ["DeathmatchLobby"] = DeathmatchLobby.Render,
         ["Microscope"] = Microscope.Render, // cytology's microscope
         ["NtosRadar"] = NtosRadar.Render, // syndicate N1b
         ["NtosRadarSyndicate"] = NtosRadar.RenderSyndicate, // syndicate N1b: the Fission360

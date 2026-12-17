@@ -5,8 +5,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M10 slice H): the round-end report's globals and the heretics' reality smash tracker. The deathmatch controller is the
-// minigames' (not ported). M10 slice H also declares _nuclear_bomb.dm's station_was_nuked here (the nuke is not
+// PARTIAL (M10 slice H): the round-end report's globals and the heretics' reality smash tracker. M10 slice H also declares _nuclear_bomb.dm's station_was_nuked here (the nuke is not
 // ported; nothing sets it).
 
 // tg: code/_globalvars/game_modes.dm:1
@@ -51,6 +50,16 @@ public partial class datum_controller_global_vars : datum_controller
     {
         reality_smash_track = Dm.@new<datum_reality_smash_tracker>();
         Dm.append(ref gvars_datum_init_order, "reality_smash_track");
+    }
+
+    // Deathmatch Minigame controller
+    // tg: code/_globalvars/game_modes.dm:9  GLOBAL_DATUM(deathmatch_game, /datum/deathmatch_controller)
+    public datum_deathmatch_controller deathmatch_game;
+
+    // tg: code/_globalvars/game_modes.dm:9  (GLOBAL_UNMANAGED(deathmatch_game), __DEFINES/__globals.dm:11)
+    public virtual void InitGlobaldeathmatch_game()
+    {
+        return;
     }
 
     // tg: code/modules/antagonists/nukeop/equipment/nuclear_bomb/_nuclear_bomb.dm:2  GLOBAL_VAR_INIT(station_was_nuked, FALSE)

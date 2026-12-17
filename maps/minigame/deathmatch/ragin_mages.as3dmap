@@ -1,0 +1,531 @@
+anomaly-map 1
+source _maps/minigame/deathmatch/ragin_mages.dmm tg 1d99bd7f
+size 32 32 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+12,30: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+13,30: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+14,30: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+15,30: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+16,30: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+17,30: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+18,30: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+19,30: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+20,30: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+11,29: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+12,29: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+13,29: /obj/machinery/computer | /turf/open/floor/engine/cult | /area/deathmatch
+14,29: /obj/machinery/computer | /turf/open/floor/engine/cult | /area/deathmatch
+15,29: /obj/structure/table/wood | /turf/open/floor/carpet/red | /area/deathmatch
+16,29: /obj/machinery/computer | /turf/open/floor/carpet/red | /area/deathmatch
+17,29: /obj/structure/table/wood | /turf/open/floor/carpet/red | /area/deathmatch
+18,29: /obj/machinery/computer | /turf/open/floor/engine/cult | /area/deathmatch
+19,29: /obj/machinery/computer | /turf/open/floor/engine/cult | /area/deathmatch
+20,29: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+21,29: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+11,28: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+12,28: /obj/structure/table/wood | /obj/item/clothing/suit/wizrobe/black{pixel_y = 3; pixel_x = -1} | /obj/item/clothing/head/wizard/black{pixel_y = 13; pixel_x = 6} | /turf/open/floor/engine/cult | /area/deathmatch
+13,28: /obj/structure/chair/comfy/black{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+14,28: /turf/open/floor/engine/cult | /area/deathmatch
+15,28: /turf/open/floor/carpet/red | /area/deathmatch
+16,28: /obj/structure/chair/comfy/black{dir = 1} | /turf/open/floor/carpet/red | /area/deathmatch
+17,28: /turf/open/floor/carpet/red | /area/deathmatch
+18,28: /turf/open/floor/engine/cult | /area/deathmatch
+19,28: /obj/structure/chair/comfy/black{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+20,28: /obj/structure/table/wood | /turf/open/floor/engine/cult | /area/deathmatch
+21,28: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+11,27: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+12,27: /obj/structure/table/wood | /turf/open/floor/engine/cult | /area/deathmatch
+13,27: /obj/item/kirbyplants/organic/plant10{pixel_y = 1; pixel_x = -6} | /turf/open/floor/engine/cult | /area/deathmatch
+14,27: /turf/open/floor/engine/cult | /area/deathmatch
+15,27: /turf/open/floor/carpet/red | /area/deathmatch
+16,27: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/carpet/red | /area/deathmatch
+17,27: /turf/open/floor/carpet/red | /area/deathmatch
+18,27: /turf/open/floor/engine/cult | /area/deathmatch
+19,27: /obj/item/kirbyplants/organic/plant10{pixel_y = 2; pixel_x = 5} | /turf/open/floor/engine/cult | /area/deathmatch
+20,27: /obj/structure/table/wood | /turf/open/floor/engine/cult | /area/deathmatch
+21,27: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+7,26: /turf/closed/wall/mineral/wood | /area/deathmatch
+8,26: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+9,26: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+10,26: /turf/closed/wall/mineral/wood | /area/deathmatch
+11,26: /turf/closed/wall/mineral/wood | /area/deathmatch
+12,26: /turf/closed/wall/mineral/wood | /area/deathmatch
+13,26: /turf/closed/wall/mineral/wood | /area/deathmatch
+14,26: /obj/structure/mystery_box/wands | /turf/open/floor/engine/cult | /area/deathmatch
+15,26: /turf/open/floor/carpet/red | /area/deathmatch
+16,26: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/carpet/red | /area/deathmatch
+17,26: /turf/open/floor/carpet/red | /area/deathmatch
+18,26: /obj/machinery/vending/cigarette | /turf/open/floor/engine/cult | /area/deathmatch
+19,26: /turf/closed/wall/mineral/wood | /area/deathmatch
+20,26: /turf/closed/wall/mineral/wood | /area/deathmatch
+21,26: /turf/closed/wall/mineral/wood | /area/deathmatch
+22,26: /turf/closed/wall/mineral/wood | /area/deathmatch
+23,26: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+24,26: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/engine/cult | /area/deathmatch
+25,26: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,25: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,25: /turf/closed/wall/mineral/wood | /area/deathmatch
+8,25: /obj/structure/table/wood | /turf/open/floor/engine/cult | /area/deathmatch
+9,25: /obj/structure/table/wood | /obj/item/stack/medical/bruise_pack{pixel_x = -12} | /turf/open/floor/engine/cult | /area/deathmatch
+10,25: /obj/structure/rack | /obj/item/knife/ritual{pixel_y = 5} | /obj/item/staff{pixel_x = -4; pixel_y = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+11,25: /obj/structure/mystery_box/wands | /obj/structure/sign/poster/contraband/the_big_gas_giant_truth/directional/north | /turf/open/floor/engine/cult | /area/deathmatch
+12,25: /obj/structure/destructible/cult/item_dispenser/archives/library | /turf/open/floor/engine/cult | /area/deathmatch
+13,25: /turf/closed/wall/mineral/wood | /area/deathmatch
+14,25: /turf/closed/wall/mineral/wood | /area/deathmatch
+15,25: /turf/open/floor/carpet/red | /area/deathmatch
+16,25: /turf/open/floor/carpet/red | /area/deathmatch
+17,25: /turf/open/floor/carpet/red | /area/deathmatch
+18,25: /turf/closed/wall/mineral/wood | /area/deathmatch
+19,25: /turf/closed/wall/mineral/wood | /area/deathmatch
+20,25: /obj/structure/table/wood | /turf/open/floor/engine/cult | /area/deathmatch
+21,25: /obj/structure/table/wood | /turf/open/floor/engine/cult | /area/deathmatch
+22,25: /obj/structure/table/wood | /turf/open/floor/engine/cult | /area/deathmatch
+23,25: /obj/structure/closet | /turf/open/floor/engine/cult | /area/deathmatch
+24,25: /obj/effect/spawner/random/entertainment/arcade | /turf/open/floor/engine/cult | /area/deathmatch
+25,25: /turf/closed/wall/mineral/wood | /area/deathmatch
+26,25: /turf/closed/wall/mineral/wood | /area/deathmatch
+5,24: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,24: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,24: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+8,24: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+9,24: /turf/open/floor/engine/cult | /area/deathmatch
+10,24: /turf/open/floor/engine/cult | /area/deathmatch
+11,24: /turf/open/floor/engine/cult | /area/deathmatch
+12,24: /turf/open/floor/engine/cult | /area/deathmatch
+13,24: /obj/structure/mirror/directional/east | /turf/open/floor/engine/cult | /area/deathmatch
+14,24: /turf/closed/wall/mineral/wood | /area/deathmatch
+15,24: /turf/open/floor/carpet/red | /area/deathmatch
+16,24: /turf/open/floor/carpet/red | /area/deathmatch
+17,24: /turf/open/floor/carpet/red | /area/deathmatch
+18,24: /turf/closed/wall/mineral/wood | /area/deathmatch
+19,24: /obj/structure/table/wood | /turf/open/floor/engine/cult | /area/deathmatch
+20,24: /turf/open/floor/engine/cult | /area/deathmatch
+21,24: /turf/open/floor/engine/cult | /area/deathmatch
+22,24: /turf/open/floor/engine/cult | /area/deathmatch
+23,24: /turf/open/floor/engine/cult | /area/deathmatch
+24,24: /turf/open/floor/engine/cult | /area/deathmatch
+25,24: /turf/open/floor/engine/cult | /area/deathmatch
+26,24: /turf/closed/wall/mineral/wood | /area/deathmatch
+27,24: /turf/closed/wall/mineral/wood | /area/deathmatch
+5,23: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,23: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+7,23: /turf/open/floor/engine/cult | /area/deathmatch
+8,23: /turf/open/floor/engine/cult | /area/deathmatch
+9,23: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/engine/cult | /area/deathmatch
+10,23: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+11,23: /turf/open/floor/engine/cult | /area/deathmatch
+12,23: /turf/open/floor/engine/cult | /area/deathmatch
+13,23: /obj/item/kirbyplants/organic/plant10{pixel_y = 2; pixel_x = 5} | /turf/open/floor/engine/cult | /area/deathmatch
+14,23: /turf/closed/wall/mineral/wood | /area/deathmatch
+15,23: /turf/open/floor/carpet/red | /area/deathmatch
+16,23: /turf/open/floor/carpet/red | /area/deathmatch
+17,23: /turf/open/floor/carpet/red | /area/deathmatch
+18,23: /turf/closed/wall/mineral/wood | /area/deathmatch
+19,23: /obj/structure/mystery_box/wands | /turf/open/floor/engine/cult | /area/deathmatch
+20,23: /turf/open/floor/engine/cult | /area/deathmatch
+21,23: /turf/open/floor/engine/cult | /area/deathmatch
+22,23: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+23,23: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/engine/cult | /area/deathmatch
+24,23: /turf/open/floor/engine/cult | /area/deathmatch
+25,23: /obj/structure/chair/wood/wings | /turf/open/floor/engine/cult | /area/deathmatch
+26,23: /turf/open/floor/engine/cult | /area/deathmatch
+27,23: /turf/closed/wall/mineral/wood | /area/deathmatch
+5,22: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,22: /obj/structure/bed{dir = 1} | /obj/item/bedsheet/wiz{dir = 1} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+7,22: /turf/open/floor/engine/cult | /area/deathmatch
+8,22: /turf/open/floor/engine/cult | /area/deathmatch
+9,22: /obj/structure/closet/crate/bin | /turf/open/floor/engine/cult | /area/deathmatch
+10,22: /turf/closed/wall/mineral/wood | /area/deathmatch
+11,22: /turf/closed/wall/mineral/wood | /area/deathmatch
+12,22: /obj/machinery/door/airlock/wood | /turf/open/floor/engine/cult | /area/deathmatch
+13,22: /turf/closed/wall/mineral/wood | /area/deathmatch
+14,22: /turf/closed/wall/mineral/wood | /area/deathmatch
+15,22: /turf/open/floor/carpet/red | /area/deathmatch
+16,22: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/carpet/red | /area/deathmatch
+17,22: /turf/open/floor/carpet/red | /area/deathmatch
+18,22: /turf/closed/wall/mineral/wood | /area/deathmatch
+19,22: /turf/closed/wall/mineral/wood | /area/deathmatch
+20,22: /obj/machinery/door/airlock/wood | /turf/open/floor/engine/cult | /area/deathmatch
+21,22: /turf/closed/wall/mineral/wood | /area/deathmatch
+22,22: /turf/closed/wall/mineral/wood | /area/deathmatch
+23,22: /turf/open/floor/engine/cult | /area/deathmatch
+24,22: /obj/structure/chair/wood/wings{dir = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+25,22: /obj/structure/table/wood/poker | /turf/open/floor/engine/cult | /area/deathmatch
+26,22: /obj/structure/chair/wood/wings{dir = 8} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+27,22: /turf/closed/wall/mineral/wood | /area/deathmatch
+5,21: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,21: /obj/structure/dresser | /turf/open/floor/engine/cult | /area/deathmatch
+7,21: /turf/open/floor/engine/cult | /area/deathmatch
+8,21: /turf/open/floor/engine/cult | /area/deathmatch
+9,21: /turf/closed/wall/mineral/wood | /area/deathmatch
+10,21: /turf/closed/wall/mineral/wood | /area/deathmatch
+11,21: /obj/machinery/vending/magivend | /turf/open/floor/engine/cult | /area/deathmatch
+12,21: /turf/open/floor/engine/cult | /area/deathmatch
+13,21: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+14,21: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+15,21: /turf/open/floor/carpet/red | /area/deathmatch
+16,21: /turf/open/floor/carpet/red | /area/deathmatch
+17,21: /turf/open/floor/carpet/red | /area/deathmatch
+18,21: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+19,21: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+20,21: /turf/open/floor/engine/cult | /area/deathmatch
+21,21: /obj/machinery/vending/snack | /turf/open/floor/engine/cult | /area/deathmatch
+22,21: /turf/closed/wall/mineral/wood | /area/deathmatch
+23,21: /turf/closed/wall/mineral/wood | /area/deathmatch
+24,21: /turf/open/floor/engine/cult | /area/deathmatch
+25,21: /obj/structure/chair/wood/wings{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+26,21: /obj/item/kirbyplants/organic/plant10{pixel_y = 2; pixel_x = 5} | /turf/open/floor/engine/cult | /area/deathmatch
+27,21: /turf/closed/wall/mineral/wood | /area/deathmatch
+5,20: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,20: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,20: /turf/closed/wall/mineral/wood | /area/deathmatch
+8,20: /obj/machinery/door/airlock/wood | /turf/open/floor/engine/cult | /area/deathmatch
+9,20: /turf/closed/wall/mineral/wood | /area/deathmatch
+10,20: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/carpet/purple | /area/deathmatch
+11,20: /turf/open/floor/carpet/purple | /area/deathmatch
+12,20: /turf/open/floor/carpet/purple | /area/deathmatch
+13,20: /turf/open/floor/carpet/purple | /area/deathmatch
+14,20: /turf/open/floor/carpet/purple | /area/deathmatch
+15,20: /turf/open/floor/carpet/purple | /area/deathmatch
+16,20: /turf/open/floor/carpet/purple | /area/deathmatch
+17,20: /turf/open/floor/carpet/purple | /area/deathmatch
+18,20: /turf/open/floor/carpet/purple | /area/deathmatch
+19,20: /turf/open/floor/carpet/purple | /area/deathmatch
+20,20: /turf/open/floor/carpet/purple | /area/deathmatch
+21,20: /turf/open/floor/carpet/purple | /area/deathmatch
+22,20: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/carpet/purple | /area/deathmatch
+23,20: /turf/closed/wall/mineral/wood | /area/deathmatch
+24,20: /obj/machinery/door/airlock/wood | /turf/open/floor/engine/cult | /area/deathmatch
+25,20: /turf/closed/wall/mineral/wood | /area/deathmatch
+26,20: /turf/closed/wall/mineral/wood | /area/deathmatch
+27,20: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,19: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,19: /obj/structure/mystery_box/wands | /turf/open/floor/plastic | /area/deathmatch
+8,19: /turf/open/floor/plastic | /area/deathmatch
+9,19: /turf/closed/wall/mineral/wood | /area/deathmatch
+10,19: /obj/item/kirbyplants/organic/plant10{pixel_y = 1; pixel_x = -6} | /turf/open/floor/carpet/purple | /area/deathmatch
+11,19: /turf/open/floor/carpet/purple | /area/deathmatch
+12,19: /turf/open/floor/carpet/purple | /area/deathmatch
+13,19: /turf/open/floor/carpet/purple | /area/deathmatch
+14,19: /turf/open/floor/carpet/purple | /area/deathmatch
+15,19: /turf/open/floor/carpet/purple | /area/deathmatch
+16,19: /turf/open/floor/carpet/purple | /area/deathmatch
+17,19: /turf/open/floor/carpet/purple | /area/deathmatch
+18,19: /turf/open/floor/carpet/purple | /area/deathmatch
+19,19: /turf/open/floor/carpet/purple | /area/deathmatch
+20,19: /turf/open/floor/carpet/purple | /area/deathmatch
+21,19: /turf/open/floor/carpet/purple | /area/deathmatch
+22,19: /obj/item/kirbyplants/organic/plant10{pixel_y = 2; pixel_x = 5} | /turf/open/floor/carpet/purple | /area/deathmatch
+23,19: /turf/closed/wall/mineral/wood | /area/deathmatch
+24,19: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/deathmatch
+25,19: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/structure/mystery_box/wands | /turf/open/floor/iron | /area/deathmatch
+26,19: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,18: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,18: /obj/structure/toilet{dir = 4} | /turf/open/floor/plastic | /area/deathmatch
+8,18: /turf/open/floor/plastic | /area/deathmatch
+9,18: /turf/closed/wall/mineral/wood | /area/deathmatch
+10,18: /turf/closed/wall/mineral/wood | /area/deathmatch
+11,18: /obj/item/kirbyplants/organic/plant10{pixel_y = 1; pixel_x = -6} | /turf/open/floor/engine/cult | /area/deathmatch
+12,18: /turf/open/floor/engine/cult | /area/deathmatch
+13,18: /turf/open/floor/engine/cult | /area/deathmatch
+14,18: /turf/open/floor/engine/cult | /area/deathmatch
+15,18: /turf/open/floor/carpet/red | /area/deathmatch
+16,18: /turf/open/floor/carpet/red | /area/deathmatch
+17,18: /turf/open/floor/carpet/red | /area/deathmatch
+18,18: /turf/open/floor/engine/cult | /area/deathmatch
+19,18: /turf/open/floor/engine/cult | /area/deathmatch
+20,18: /turf/open/floor/engine/cult | /area/deathmatch
+21,18: /obj/item/kirbyplants/organic/plant10{pixel_y = 2; pixel_x = 5} | /turf/open/floor/engine/cult | /area/deathmatch
+22,18: /turf/closed/wall/mineral/wood | /area/deathmatch
+23,18: /turf/closed/wall/mineral/wood | /area/deathmatch
+24,18: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/deathmatch
+25,18: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/structure/chair/wood | /turf/open/floor/iron | /area/deathmatch
+26,18: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,17: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,17: /obj/structure/table/wood/fancy | /turf/open/floor/plastic | /area/deathmatch
+8,17: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/plastic | /area/deathmatch
+9,17: /obj/structure/sink/directional/south | /obj/structure/mirror/directional/north{pixel_y = 36} | /turf/open/floor/plastic | /area/deathmatch
+10,17: /turf/closed/wall/mineral/wood | /area/deathmatch
+11,17: /turf/closed/wall/mineral/wood | /area/deathmatch
+12,17: /obj/machinery/door/airlock/wood | /turf/open/floor/engine/cult | /area/deathmatch
+13,17: /turf/closed/wall/mineral/wood | /area/deathmatch
+14,17: /turf/closed/wall/mineral/wood | /area/deathmatch
+15,17: /obj/effect/spawner/structure/window | /turf/open/floor/engine/cult | /area/deathmatch
+16,17: /obj/effect/spawner/structure/window | /turf/open/floor/engine/cult | /area/deathmatch
+17,17: /obj/effect/spawner/structure/window | /turf/open/floor/engine/cult | /area/deathmatch
+18,17: /turf/closed/wall/mineral/wood | /area/deathmatch
+19,17: /turf/closed/wall/mineral/wood | /area/deathmatch
+20,17: /obj/machinery/door/airlock/wood | /turf/open/floor/engine/cult | /area/deathmatch
+21,17: /turf/closed/wall/mineral/wood | /area/deathmatch
+22,17: /turf/closed/wall/mineral/wood | /area/deathmatch
+23,17: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/gibber/autogibber | /turf/open/floor/iron | /area/deathmatch
+24,17: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/iron | /area/deathmatch
+25,17: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/structure/table/wood | /turf/open/floor/iron | /area/deathmatch
+26,17: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,16: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,16: /obj/structure/table | /obj/structure/bedsheetbin{pixel_y = 4; pixel_x = 3} | /turf/open/floor/plastic | /area/deathmatch
+8,16: /obj/structure/table | /obj/item/clothing/head/wizard{pixel_y = 14; pixel_x = 4} | /turf/open/floor/plastic | /area/deathmatch
+9,16: /turf/open/floor/plastic | /area/deathmatch
+10,16: /obj/machinery/door/airlock/wood | /turf/open/floor/plastic | /area/deathmatch
+11,16: /turf/open/floor/engine/cult | /area/deathmatch
+12,16: /turf/open/floor/engine/cult | /area/deathmatch
+13,16: /turf/closed/wall/mineral/wood | /area/deathmatch
+14,16: /obj/structure/flora/bush/grassy/style_random | /turf/open/floor/grass | /area/deathmatch
+15,16: /obj/structure/flora/bush/flowers_pp/style_random | /turf/open/floor/grass | /area/deathmatch
+16,16: /turf/open/floor/grass | /area/deathmatch
+17,16: /turf/open/floor/grass | /area/deathmatch
+18,16: /obj/structure/flora/bush/fullgrass/style_random | /turf/open/floor/grass | /area/deathmatch
+19,16: /turf/closed/wall/mineral/wood | /area/deathmatch
+20,16: /turf/open/floor/engine/cult | /area/deathmatch
+21,16: /turf/open/floor/engine/cult | /area/deathmatch
+22,16: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/door/airlock/wood | /turf/open/floor/iron | /area/deathmatch
+23,16: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/deathmatch
+24,16: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/deathmatch
+25,16: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/structure/sink/directional/west | /turf/open/floor/iron | /area/deathmatch
+26,16: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,15: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,15: /obj/structure/curtain | /obj/machinery/shower/directional/north | /obj/item/soap/syndie | /turf/open/floor/noslip | /area/deathmatch
+8,15: /obj/item/clothing/shoes/sandal/magic{pixel_y = 16} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/plastic | /area/deathmatch
+9,15: /turf/open/floor/plastic | /area/deathmatch
+10,15: /turf/closed/wall/mineral/wood | /area/deathmatch
+11,15: /obj/structure/sign/departments/restroom/directional/west | /turf/open/floor/engine/cult | /area/deathmatch
+12,15: /turf/open/floor/engine/cult | /area/deathmatch
+13,15: /turf/closed/wall/mineral/wood | /area/deathmatch
+14,15: /obj/structure/flora/bush/fullgrass/style_random | /mob/living/simple_animal/hostile/ooze/gelatinous{name = "Jimmy"; faction = list("slime", "Wizard")} | /turf/open/floor/grass | /area/deathmatch
+15,15: /turf/open/floor/grass | /area/deathmatch
+16,15: /obj/structure/flora/bush/grassy/style_random | /obj/machinery/light/floor | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/grass | /area/deathmatch
+17,15: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/floor/grass | /area/deathmatch
+18,15: /obj/structure/flora/bush/grassy/style_random | /mob/living/basic/pet/gondola{name = "Jommy"; faction = list("gondola", "Wizard")} | /turf/open/floor/grass | /area/deathmatch
+19,15: /turf/closed/wall/mineral/wood | /area/deathmatch
+20,15: /turf/open/floor/engine/cult | /area/deathmatch
+21,15: /turf/open/floor/engine/cult | /area/deathmatch
+22,15: /turf/closed/wall/mineral/wood | /area/deathmatch
+23,15: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/griddle | /obj/item/food/burger/spell{pixel_y = 11; pixel_x = -3} | /obj/item/stack/medical/ointment{pixel_y = -2; pixel_x = 9} | /turf/open/floor/iron | /area/deathmatch
+24,15: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/structure/table/reinforced | /obj/item/food/burger/rat{pixel_y = 9; pixel_x = -2} | /obj/item/food/bun{pixel_x = 8; pixel_y = 2} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/iron | /area/deathmatch
+25,15: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/item/food/burger/yellow{pixel_x = -11; pixel_y = 8} | /obj/item/food/burger/red{pixel_y = 13; pixel_x = 6} | /obj/item/food/burger/purple{pixel_y = 3} | /obj/structure/table/reinforced | /turf/open/floor/iron | /area/deathmatch
+26,15: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+8,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+9,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+10,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+11,14: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+12,14: /turf/open/floor/engine/cult | /area/deathmatch
+13,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+14,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+15,14: /obj/structure/flora/bush/grassy/style_random | /turf/open/floor/grass | /area/deathmatch
+16,14: /obj/item/gun/magic/wand/death | /obj/structure/window/reinforced/plasma/spawner/directional/east | /obj/structure/window/reinforced/plasma/spawner/directional/north | /obj/structure/window/reinforced/plasma/spawner/directional/west | /turf/open/floor/grass | /area/deathmatch
+17,14: /obj/structure/flora/bush/fullgrass/style_random | /turf/open/floor/grass | /area/deathmatch
+18,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+19,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+20,14: /turf/open/floor/engine/cult | /area/deathmatch
+21,14: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+22,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+23,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+24,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+25,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+26,14: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,13: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,13: /obj/item/target | /obj/structure/sign/flag/nanotrasen/directional/north | /turf/open/floor/iron | /area/deathmatch
+8,13: /obj/item/target | /obj/structure/sign/flag/nanotrasen/directional/north | /turf/open/floor/iron | /area/deathmatch
+9,13: /obj/item/target | /obj/structure/sign/flag/nanotrasen/directional/north | /turf/open/floor/iron | /area/deathmatch
+10,13: /obj/machinery/door/airlock/wood | /turf/open/floor/engine/cult | /area/deathmatch
+11,13: /turf/open/floor/engine/cult | /area/deathmatch
+12,13: /turf/open/floor/engine/cult | /area/deathmatch
+13,13: /obj/item/kirbyplants/organic/plant10{pixel_y = 21; pixel_x = 6} | /turf/open/floor/engine/cult | /area/deathmatch
+14,13: /turf/closed/wall/mineral/wood | /area/deathmatch
+15,13: /turf/closed/wall/mineral/wood | /area/deathmatch
+16,13: /turf/closed/wall/mineral/wood | /area/deathmatch
+17,13: /turf/closed/wall/mineral/wood | /area/deathmatch
+18,13: /turf/closed/wall/mineral/wood | /area/deathmatch
+19,13: /obj/item/kirbyplants/organic/plant10{pixel_y = 21; pixel_x = -7} | /turf/open/floor/engine/cult | /area/deathmatch
+20,13: /turf/open/floor/engine/cult | /area/deathmatch
+21,13: /turf/open/floor/engine/cult | /area/deathmatch
+22,13: /obj/machinery/door/airlock/wood | /turf/open/floor/engine/cult | /area/deathmatch
+23,13: /obj/item/cardboard_cutout/adaptive{pixel_y = 14; pixel_x = 8} | /obj/effect/decal/cleanable/cobweb | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+24,13: /obj/effect/decal/cleanable/dirt/dust | /obj/structure/mystery_box/wands | /turf/open/floor/engine/cult | /area/deathmatch
+25,13: /obj/structure/closet/crate/coffin | /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+26,13: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,12: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,12: /turf/open/floor/iron | /area/deathmatch
+8,12: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/iron | /area/deathmatch
+9,12: /obj/structure/railing/corner/end/flip | /turf/open/floor/iron | /area/deathmatch
+10,12: /turf/closed/wall/mineral/wood | /area/deathmatch
+11,12: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+12,12: /turf/open/floor/engine/cult | /area/deathmatch
+13,12: /turf/open/floor/engine/cult | /area/deathmatch
+14,12: /turf/open/floor/engine/cult | /area/deathmatch
+15,12: /obj/item/kirbyplants/organic/plant10{pixel_y = 21; pixel_x = 6} | /turf/open/floor/carpet/red | /area/deathmatch
+16,12: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/carpet/red | /area/deathmatch
+17,12: /obj/item/kirbyplants/organic/plant10{pixel_y = 21; pixel_x = -7} | /turf/open/floor/carpet/red | /area/deathmatch
+18,12: /turf/open/floor/engine/cult | /area/deathmatch
+19,12: /turf/open/floor/engine/cult | /area/deathmatch
+20,12: /turf/open/floor/engine/cult | /area/deathmatch
+21,12: /obj/structure/mystery_box/wands | /turf/open/floor/engine/cult | /area/deathmatch
+22,12: /turf/closed/wall/mineral/wood | /area/deathmatch
+23,12: /turf/open/floor/engine/cult | /area/deathmatch
+24,12: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+25,12: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+26,12: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,11: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,11: /obj/effect/turf_decal/stripes | /turf/open/floor/iron | /area/deathmatch
+8,11: /obj/item/target{pixel_y = 11} | /obj/effect/turf_decal/stripes | /turf/open/floor/iron | /area/deathmatch
+9,11: /obj/effect/turf_decal/stripes | /obj/structure/railing{dir = 4} | /turf/open/floor/iron | /area/deathmatch
+10,11: /turf/closed/wall/mineral/wood | /area/deathmatch
+11,11: /turf/closed/wall/mineral/wood | /area/deathmatch
+12,11: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+13,11: /turf/open/floor/engine/cult | /area/deathmatch
+14,11: /turf/open/floor/engine/cult | /area/deathmatch
+15,11: /turf/open/floor/carpet/red | /area/deathmatch
+16,11: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/carpet/red | /area/deathmatch
+17,11: /turf/open/floor/carpet/red | /area/deathmatch
+18,11: /turf/open/floor/engine/cult | /area/deathmatch
+19,11: /turf/open/floor/engine/cult | /area/deathmatch
+20,11: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+21,11: /turf/closed/wall/mineral/wood | /area/deathmatch
+22,11: /turf/closed/wall/mineral/wood | /area/deathmatch
+23,11: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+24,11: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+25,11: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+26,11: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,10: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,10: /obj/effect/turf_decal/stripes{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+8,10: /obj/effect/turf_decal/stripes{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+9,10: /obj/structure/railing{dir = 4} | /obj/effect/turf_decal/stripes{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+10,10: /obj/effect/turf_decal/stripes{dir = 1} | /obj/structure/mystery_box/wands | /turf/open/floor/engine/cult | /area/deathmatch
+11,10: /turf/closed/wall/mineral/wood | /area/deathmatch
+12,10: /turf/closed/wall/mineral/wood | /area/deathmatch
+13,10: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+14,10: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+15,10: /turf/open/floor/carpet/red | /area/deathmatch
+16,10: /turf/open/floor/carpet/red | /area/deathmatch
+17,10: /turf/open/floor/carpet/red | /area/deathmatch
+18,10: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+19,10: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+20,10: /turf/closed/wall/mineral/wood | /area/deathmatch
+21,10: /turf/closed/wall/mineral/wood | /area/deathmatch
+22,10: /obj/effect/decal/cleanable/cobweb | /turf/open/floor/engine/cult | /area/deathmatch
+23,10: /turf/open/floor/engine/cult | /area/deathmatch
+24,10: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+25,10: /turf/open/floor/engine/cult | /area/deathmatch
+26,10: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,9: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,9: /turf/open/floor/engine/cult | /area/deathmatch
+8,9: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/engine/cult | /area/deathmatch
+9,9: /obj/structure/railing{dir = 4} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+10,9: /turf/open/floor/engine/cult | /area/deathmatch
+11,9: /obj/structure/table | /obj/item/clothing/ears/earmuffs{pixel_y = 14; pixel_x = 4} | /obj/item/toy/gun{pixel_y = 2; pixel_x = -3} | /obj/item/clothing/head/wizard/red{pixel_x = 6; pixel_y = -10} | /turf/open/floor/engine/cult | /area/deathmatch
+12,9: /turf/closed/wall/mineral/wood | /area/deathmatch
+13,9: /turf/closed/wall/mineral/wood | /area/deathmatch
+14,9: /turf/closed/wall/mineral/wood | /area/deathmatch
+15,9: /turf/closed/wall/mineral/wood | /area/deathmatch
+16,9: /obj/machinery/door/airlock/wood | /obj/structure/railing/corner/end/flip | /obj/structure/railing/corner/end | /turf/open/floor/engine/cult | /area/deathmatch
+17,9: /turf/closed/wall/mineral/wood | /area/deathmatch
+18,9: /turf/closed/wall/mineral/wood | /area/deathmatch
+19,9: /turf/closed/wall/mineral/wood | /area/deathmatch
+20,9: /turf/closed/wall/mineral/wood | /area/deathmatch
+21,9: /obj/effect/decal/cleanable/cobweb | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+22,9: /turf/open/floor/engine/cult | /area/deathmatch
+23,9: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+24,9: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/engine/cult | /area/deathmatch
+25,9: /obj/structure/filingcabinet | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+26,9: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,8: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,8: /turf/open/floor/engine/cult | /area/deathmatch
+8,8: /turf/open/floor/engine/cult | /area/deathmatch
+9,8: /obj/structure/railing{dir = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+10,8: /turf/open/floor/engine/cult | /area/deathmatch
+11,8: /obj/structure/table | /obj/item/extinguisher{pixel_x = 7; pixel_y = -6} | /obj/item/clothing/suit/wizrobe/red{pixel_y = 3; pixel_x = -6} | /turf/open/floor/engine/cult | /area/deathmatch
+12,8: /turf/closed/wall/mineral/wood | /area/deathmatch
+13,8: /turf/open/lava | /area/deathmatch
+14,8: /turf/open/lava | /area/deathmatch
+15,8: /turf/open/lava | /area/deathmatch
+16,8: /obj/structure/railing{dir = 8} | /obj/structure/railing{dir = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+17,8: /turf/open/lava | /area/deathmatch
+18,8: /turf/open/lava | /area/deathmatch
+19,8: /turf/open/lava | /area/deathmatch
+20,8: /turf/closed/wall/mineral/wood | /area/deathmatch
+21,8: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+22,8: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+23,8: /obj/structure/bookcase/random | /turf/open/floor/engine/cult | /area/deathmatch
+24,8: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+25,8: /obj/structure/filingcabinet | /turf/open/floor/engine/cult | /area/deathmatch
+26,8: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,7: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,7: /turf/open/floor/engine/cult | /area/deathmatch
+8,7: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+9,7: /obj/machinery/door/window/left/directional/east | /turf/open/floor/engine/cult | /area/deathmatch
+10,7: /turf/open/floor/engine/cult | /area/deathmatch
+11,7: /turf/open/floor/engine/cult | /area/deathmatch
+12,7: /obj/structure/railing/corner/end{dir = 4} | /obj/machinery/door/airlock/wood | /obj/structure/railing/corner/end/flip{dir = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+13,7: /obj/structure/railing | /obj/structure/railing{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+14,7: /obj/structure/railing | /obj/structure/railing{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+15,7: /obj/structure/railing | /obj/structure/railing{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+16,7: /obj/structure/railing/corner | /obj/structure/railing/corner{dir = 8} | /obj/structure/railing/corner{dir = 4} | /obj/structure/railing/corner{dir = 1} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+17,7: /obj/structure/railing | /obj/structure/railing{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+18,7: /obj/structure/railing | /obj/structure/railing{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+19,7: /obj/structure/railing | /obj/structure/railing{dir = 1} | /turf/open/floor/engine/cult | /area/deathmatch
+20,7: /obj/structure/railing/corner/end/flip{dir = 8} | /obj/machinery/door/airlock/wood | /obj/structure/railing/corner/end{dir = 8} | /turf/open/floor/engine/cult | /area/deathmatch
+21,7: /obj/item/flashlight/flare{pixel_x = -5; pixel_y = -12} | /turf/open/floor/engine/cult | /area/deathmatch
+22,7: /turf/open/floor/engine/cult | /area/deathmatch
+23,7: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+24,7: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/engine/cult | /area/deathmatch
+25,7: /obj/structure/table/reinforced | /obj/item/paper_bin/carbon{pixel_y = 12; pixel_x = 7} | /turf/open/floor/engine/cult | /area/deathmatch
+26,7: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,6: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,6: /turf/open/floor/engine/cult | /area/deathmatch
+8,6: /turf/open/floor/engine/cult | /area/deathmatch
+9,6: /obj/machinery/door/window/right/directional/east | /turf/open/floor/engine/cult | /area/deathmatch
+10,6: /obj/item/kirbyplants/organic/plant10{pixel_y = 2; pixel_x = 5} | /turf/open/floor/engine/cult | /area/deathmatch
+11,6: /turf/closed/wall/mineral/wood | /area/deathmatch
+12,6: /turf/closed/wall/mineral/wood | /area/deathmatch
+13,6: /turf/closed/wall/mineral/wood | /area/deathmatch
+14,6: /turf/open/lava | /area/deathmatch
+15,6: /turf/open/lava | /area/deathmatch
+16,6: /obj/structure/railing{dir = 4} | /obj/structure/railing{dir = 8} | /turf/open/floor/engine/cult | /area/deathmatch
+17,6: /turf/open/lava | /area/deathmatch
+18,6: /turf/open/lava | /area/deathmatch
+19,6: /turf/closed/wall/mineral/wood | /area/deathmatch
+20,6: /turf/closed/wall/mineral/wood | /area/deathmatch
+21,6: /turf/closed/wall/mineral/wood | /area/deathmatch
+22,6: /obj/structure/closet/crate | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+23,6: /obj/structure/closet/crate | /turf/open/floor/engine/cult | /area/deathmatch
+24,6: /obj/vehicle/ridden/scooter/skateboard{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+25,6: /obj/structure/table/reinforced | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/engine/cult | /area/deathmatch
+26,6: /turf/closed/wall/mineral/wood | /area/deathmatch
+6,5: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,5: /obj/machinery/power/shuttle_engine/heater{resistance_flags = 3} | /obj/structure/window/reinforced/spawner/directional/north{resistance_flags = 3} | /turf/open/lava | /area/deathmatch
+8,5: /obj/machinery/power/shuttle_engine/heater{resistance_flags = 3} | /obj/structure/window/reinforced/spawner/directional/north{resistance_flags = 3} | /turf/open/lava | /area/deathmatch
+9,5: /obj/machinery/power/shuttle_engine/heater{resistance_flags = 3} | /obj/structure/window/reinforced/spawner/directional/north{resistance_flags = 3} | /turf/open/lava | /area/deathmatch
+10,5: /turf/closed/wall/mineral/wood | /area/deathmatch
+11,5: /turf/closed/wall/mineral/wood | /area/deathmatch
+13,5: /turf/closed/wall/mineral/wood | /area/deathmatch
+14,5: /turf/closed/wall/mineral/wood | /area/deathmatch
+15,5: /turf/open/lava | /area/deathmatch
+16,5: /obj/structure/railing{dir = 4} | /obj/structure/railing{dir = 8} | /obj/structure/mystery_box/tdome | /turf/open/floor/engine/cult | /area/deathmatch
+17,5: /turf/open/lava | /area/deathmatch
+18,5: /turf/closed/wall/mineral/wood | /area/deathmatch
+19,5: /turf/closed/wall/mineral/wood | /area/deathmatch
+21,5: /turf/closed/wall/mineral/wood | /area/deathmatch
+22,5: /turf/closed/wall/mineral/wood | /area/deathmatch
+23,5: /obj/machinery/power/shuttle_engine/heater{resistance_flags = 3} | /obj/structure/window/reinforced/spawner/directional/north{resistance_flags = 3} | /turf/open/lava | /area/deathmatch
+24,5: /obj/machinery/power/shuttle_engine/heater{resistance_flags = 3} | /obj/structure/window/reinforced/spawner/directional/north{resistance_flags = 3} | /turf/open/lava | /area/deathmatch
+25,5: /obj/machinery/power/shuttle_engine/heater{resistance_flags = 3} | /obj/structure/window/reinforced/spawner/directional/north{resistance_flags = 3} | /turf/open/lava | /area/deathmatch
+26,5: /turf/closed/wall/mineral/wood | /area/deathmatch
+7,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/deathmatch
+8,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/deathmatch
+9,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/deathmatch
+14,4: /turf/closed/wall/mineral/wood | /area/deathmatch
+15,4: /obj/machinery/power/shuttle_engine/heater{resistance_flags = 3} | /obj/structure/window/reinforced/spawner/directional/north{resistance_flags = 3} | /turf/open/lava | /area/deathmatch
+16,4: /obj/machinery/power/shuttle_engine/heater{resistance_flags = 3} | /obj/structure/window/reinforced/spawner/directional/north{resistance_flags = 3} | /turf/open/floor/engine/cult | /area/deathmatch
+17,4: /obj/machinery/power/shuttle_engine/heater{resistance_flags = 3} | /obj/structure/window/reinforced/spawner/directional/north{resistance_flags = 3} | /turf/open/lava | /area/deathmatch
+18,4: /turf/closed/wall/mineral/wood | /area/deathmatch
+23,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/deathmatch
+24,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/deathmatch
+25,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/deathmatch
+15,3: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/deathmatch
+16,3: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/deathmatch
+17,3: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/deathmatch

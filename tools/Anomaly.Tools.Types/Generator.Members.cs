@@ -126,6 +126,8 @@ internal sealed partial class Generator
         // The basketball controller holds the turf reservation of its arena; the name `location` is a typepath elsewhere in tg.
         "/datum/basketball_controller:location",
         "/obj/item/melee/baton/security:cell",
+        // The deathmatch lobby's location is the turf reservation of its arena; the name is a typepath elsewhere.
+        "/datum/deathmatch_lobby:location",
         "/obj/item/gun/energy:cell",
         // The gun's pin starts as the typepath tg names and becomes the pin object at Initialize: held as object (M7x slice B).
         "/obj/item/gun:pin",

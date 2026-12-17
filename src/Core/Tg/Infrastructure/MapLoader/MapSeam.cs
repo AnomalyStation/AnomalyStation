@@ -147,6 +147,15 @@ public static class MapSeam
                 seam.WriteText("_maps/minigame/basketball/" + Path.GetFileNameWithoutExtension(converted) + ".dmm", File.ReadAllText(converted));
         }
 
+        // The deathmatch minigame's arenas, <MapsFolder>/minigame/deathmatch/<name>.as3dmap, at tg's _maps/minigame/deathmatch/<name>.dmm,
+        // where /datum/lazy_template/deathmatch's lazy_load finds them
+        string deathmatchMaps = Path.Combine(selection.MapsFolder, "minigame", "deathmatch");
+        if (Directory.Exists(deathmatchMaps))
+        {
+            foreach (string converted in Directory.GetFiles(deathmatchMaps, "*" + MapText.Extension).OrderBy(f => f, StringComparer.Ordinal))
+                seam.WriteText("_maps/minigame/deathmatch/" + Path.GetFileNameWithoutExtension(converted) + ".dmm", File.ReadAllText(converted));
+        }
+
         // Gaps BR1 (D339): the converted virtual domains, <MapsFolder>/virtual_domains/<name>.as3dmap, at tg's _maps/virtual_domains/<name>.dmm,
         // where the quantum server's lazy_load finds them, and the safehouses their modular map roots load, at _maps/safehouses/<name>.dmm
         foreach (string folder in new[] { "virtual_domains", "safehouses" })

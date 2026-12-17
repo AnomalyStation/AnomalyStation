@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps S4d, D327): the ghost's Minigames menu, with the HUD button and the verb that open it
-// (_onclick/hud/screen_objects/ghost.dm:65-72, mob/dead/observer/observer.dm:973). Mafia and capture the flag open their panels;
-// basketball and deathmatch are recorded leaves (their games are not ported, not-translated section 164). The var blocks are
+// (_onclick/hud/screen_objects/ghost.dm:65-72, mob/dead/observer/observer.dm:973). Mafia, capture the flag and deathmatch open their
+// panels; basketball opens its lobby. The var blocks are
 // generated (D111).
 
 // tg: code/datums/minigames_menu.dm:1
@@ -73,7 +73,7 @@ public partial class datum_minigames_menu : datum
                 return TRUE;
             case "deathmatch":
                 ui.close();
-                deathmatch();
+                await deathmatch();
                 return TRUE;
         }
         return dot;
@@ -102,10 +102,11 @@ public partial class datum_minigames_menu : datum
     }
 
     // tg: code/datums/minigames_menu.dm:63
-    public virtual void deathmatch()
+    public virtual async DmTask deathmatch()
     {
-        // GLOB.deathmatch_game ||= new; GLOB.deathmatch_game.ui_interact(usr): the deathmatch lobby
-        Dm.Deferred("code/datums/minigames_menu.dm:64", "deathmatch: the deathmatch lobby (deathmatch, not ported)");
+        if (GLOB.deathmatch_game == null)
+            GLOB.deathmatch_game = Dm.@new<datum_deathmatch_controller>();
+        await GLOB.deathmatch_game.ui_interact(usr);
     }
 }
 

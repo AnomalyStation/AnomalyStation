@@ -1,0 +1,938 @@
+anomaly-map 1
+source _maps/minigame/deathmatch/meta_brig.dmm tg 1d99bd7f
+size 40 26 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+12,26: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,26: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,26: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+15,26: /obj/structure/marker_beacon/burgundy | /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+16,26: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,26: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+18,26: /turf/closed/indestructible/reinforced | /area/deathmatch
+19,26: /turf/closed/indestructible/reinforced | /area/deathmatch
+20,26: /obj/structure/extinguisher_cabinet/directional/east | /turf/closed/indestructible/reinforced | /area/deathmatch
+21,26: /turf/closed/indestructible/reinforced | /area/deathmatch
+22,26: /turf/closed/indestructible/reinforced | /area/deathmatch
+23,26: /turf/closed/wall/r_wall | /area/deathmatch
+24,26: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+25,26: /turf/closed/wall/r_wall | /area/deathmatch
+26,26: /turf/closed/wall/r_wall | /area/deathmatch
+27,26: /turf/closed/wall/r_wall | /area/deathmatch
+28,26: /turf/closed/wall/r_wall | /area/deathmatch
+29,26: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+30,26: /turf/closed/wall/r_wall | /area/deathmatch
+31,26: /turf/closed/wall/r_wall | /area/deathmatch
+32,26: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+1,25: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,25: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,25: /turf/closed/indestructible/reinforced | /area/deathmatch
+4,25: /turf/closed/indestructible/reinforced | /area/deathmatch
+5,25: /turf/closed/indestructible/reinforced | /area/deathmatch
+6,25: /turf/closed/indestructible/fakedoor | /area/deathmatch
+7,25: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+8,25: /turf/closed/indestructible/fakedoor | /area/deathmatch
+9,25: /turf/closed/indestructible/reinforced | /area/deathmatch
+12,25: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+18,25: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+19,25: /obj/structure/rack | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/turf_decal/tile/blue | /obj/item/gun/ballistic/shotgun/riot | /obj/item/gun/ballistic/shotgun/riot{pixel_y = 3} | /obj/item/gun/ballistic/shotgun/riot{pixel_y = 6} | /turf/open/indestructible/dark | /area/deathmatch
+20,25: /turf/open/indestructible/dark | /area/deathmatch
+21,25: /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+22,25: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+23,25: /obj/item/target | /obj/item/target | /obj/item/target/alien | /obj/item/target/alien | /obj/item/target/clown | /obj/item/target/clown | /obj/item/target/syndicate | /obj/item/target/syndicate | /obj/structure/closet/crate/secure{desc = "A secure crate containing various materials for building a customised test-site."; name = "Firing Range Gear Crate"} | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+24,25: /obj/structure/rack | /obj/item/gun/energy/laser/practice{pixel_x = 2; pixel_y = 5} | /obj/item/gun/energy/laser/practice{pixel_x = 2; pixel_y = 1} | /obj/item/gun/energy/laser/practice{pixel_x = 2; pixel_y = -2} | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+25,25: /obj/structure/table | /obj/machinery/recharger{pixel_y = 4} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+26,25: /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+27,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+28,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+29,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+30,25: /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+31,25: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+32,25: /turf/template_noop | /area/space
+1,24: /turf/closed/wall/r_wall | /area/deathmatch
+2,24: /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/machinery/suit_storage_unit | /turf/open/indestructible/dark | /area/deathmatch
+3,24: /obj/structure/tank_dispenser/oxygen | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+4,24: /obj/structure/extinguisher_cabinet/directional/east | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/machinery/suit_storage_unit | /turf/open/indestructible/dark | /area/deathmatch
+5,24: /turf/closed/wall | /area/deathmatch
+6,24: /obj/effect/turf_decal/delivery | /obj/machinery/door/poddoor{name = "Prison Lockdown"} | /turf/open/indestructible | /area/deathmatch
+7,24: /obj/effect/turf_decal/delivery | /obj/structure/cable | /obj/machinery/door/poddoor{name = "Prison Lockdown"} | /turf/open/indestructible | /area/deathmatch
+8,24: /obj/effect/turf_decal/delivery | /obj/machinery/door/poddoor{name = "Prison Lockdown"} | /turf/open/indestructible | /area/deathmatch
+9,24: /turf/closed/wall/r_wall | /area/deathmatch
+12,24: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+18,24: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+19,24: /obj/structure/rack | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/turf_decal/tile/blue | /obj/structure/cable | /obj/item/shield/riot{pixel_x = 3; pixel_y = -3} | /obj/item/shield/riot | /obj/item/shield/riot{pixel_x = -3; pixel_y = 3} | /turf/open/indestructible/dark | /area/deathmatch
+20,24: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+21,24: /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+22,24: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+23,24: /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+24,24: /obj/effect/turf_decal/box | /obj/structure/cable | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible/dark | /area/deathmatch
+25,24: /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+26,24: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+27,24: /turf/open/indestructible | /area/deathmatch
+28,24: /turf/open/indestructible | /area/deathmatch
+29,24: /obj/item/target/syndicate | /obj/structure/training_machine | /turf/open/indestructible | /area/deathmatch
+30,24: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/structure/cable | /obj/machinery/light/small/directional/east | /turf/open/indestructible | /area/deathmatch
+31,24: /turf/closed/wall/r_wall | /area/deathmatch
+32,24: /turf/template_noop | /area/space
+1,23: /turf/closed/wall/r_wall | /area/deathmatch
+2,23: /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+3,23: /obj/machinery/light/small/directional/south | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+4,23: /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+5,23: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security/glass{name = "Security E.V.A. Storage"} | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/locked | /turf/open/indestructible | /area/deathmatch
+6,23: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+7,23: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+8,23: /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/indestructible | /area/deathmatch
+9,23: /turf/closed/wall/r_wall | /area/deathmatch
+12,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+18,23: /turf/closed/indestructible/reinforced | /area/deathmatch
+19,23: /obj/structure/rack | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+20,23: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+21,23: /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+22,23: /turf/closed/indestructible/reinforced | /area/deathmatch
+23,23: /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/structure/extinguisher_cabinet/directional/west | /turf/open/indestructible/dark | /area/deathmatch
+24,23: /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+25,23: /obj/structure/table | /obj/item/clothing/glasses/sunglasses{pixel_x = 3; pixel_y = -3} | /obj/item/clothing/ears/earmuffs{pixel_y = 7} | /obj/machinery/light/small/directional/south | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+26,23: /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible | /area/deathmatch
+27,23: /obj/effect/turf_decal/stripes/line | /turf/open/indestructible | /area/deathmatch
+28,23: /obj/effect/turf_decal/stripes/line | /turf/open/indestructible | /area/deathmatch
+29,23: /obj/effect/turf_decal/stripes/line | /turf/open/indestructible | /area/deathmatch
+30,23: /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+31,23: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+32,23: /turf/template_noop | /area/space
+1,22: /turf/closed/wall/r_wall | /area/deathmatch
+2,22: /turf/closed/wall/r_wall | /area/deathmatch
+3,22: /turf/closed/wall | /area/deathmatch
+4,22: /obj/effect/decal/cleanable/blood/gibs/robot_debris/down | /turf/open/floor/plating | /area/deathmatch
+5,22: /turf/closed/wall | /area/deathmatch
+6,22: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security/glass{name = "Prison Wing"} | /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/mapping_helpers/airlock/locked | /turf/open/indestructible | /area/deathmatch
+7,22: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+8,22: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security/glass{name = "Prison Wing"} | /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/mapping_helpers/airlock/locked | /turf/open/indestructible | /area/deathmatch
+9,22: /turf/closed/wall/r_wall | /area/deathmatch
+10,22: /turf/closed/wall/r_wall | /area/deathmatch
+11,22: /turf/closed/wall/r_wall | /area/deathmatch
+12,22: /turf/closed/wall/r_wall | /area/deathmatch
+13,22: /turf/closed/wall/r_wall | /area/deathmatch
+14,22: /turf/closed/wall/r_wall | /area/deathmatch
+15,22: /turf/closed/wall/r_wall | /area/deathmatch
+16,22: /turf/closed/wall/r_wall | /area/deathmatch
+17,22: /turf/closed/wall/r_wall | /area/deathmatch
+18,22: /turf/closed/wall/r_wall | /area/deathmatch
+19,22: /turf/closed/indestructible/reinforced | /area/deathmatch
+20,22: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security/glass{name = "Secure Gear Storage"} | /obj/effect/turf_decal/delivery | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/locked | /turf/open/indestructible/dark | /area/deathmatch
+21,22: /turf/closed/indestructible/reinforced | /area/deathmatch
+22,22: /turf/closed/wall/r_wall | /area/deathmatch
+23,22: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+24,22: /obj/structure/cable | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible/dark | /area/deathmatch
+25,22: /turf/closed/wall | /area/deathmatch
+26,22: /turf/closed/wall | /area/deathmatch
+27,22: /turf/closed/wall | /area/deathmatch
+28,22: /turf/closed/wall | /area/deathmatch
+29,22: /turf/closed/wall | /area/deathmatch
+30,22: /turf/closed/wall | /area/deathmatch
+31,22: /turf/closed/wall/r_wall | /area/deathmatch
+32,22: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+1,21: /obj/structure/chair/stool/directional/east | /obj/effect/turf_decal/trimline/red/warning{dir = 4} | /obj/machinery/flasher/directional/north{id = "visitorflash"} | /turf/open/floor/iron | /area/deathmatch
+2,21: /obj/machinery/door/poddoor/shutters{id = "dm16"; name = "Visitation Shutters"} | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/table | /turf/open/indestructible | /area/deathmatch
+3,21: /obj/structure/chair/stool/directional/east | /obj/effect/turf_decal/trimline/red/warning{dir = 8} | /turf/open/indestructible | /area/deathmatch
+4,21: /turf/open/indestructible | /area/deathmatch
+5,21: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+6,21: /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+7,21: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+8,21: /obj/structure/sign/warning/pods{pixel_x = 32} | /turf/open/indestructible | /area/deathmatch
+9,21: /turf/closed/wall | /area/deathmatch
+10,21: /obj/structure/closet{name = "Evidence Closet 3"} | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red | /turf/open/indestructible/dark | /area/deathmatch
+11,21: /obj/machinery/light/small/directional/north | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+12,21: /obj/structure/closet/secure_closet/evidence | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/spawner/random/contraband/narcotics | /turf/open/indestructible/dark | /area/deathmatch
+13,21: /turf/closed/wall/r_wall | /area/deathmatch
+14,21: /obj/structure/rack | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/item/storage/toolbox/mechanical/old{pixel_x = 3; pixel_y = -3} | /obj/item/storage/toolbox/mechanical/old | /obj/item/storage/toolbox/mechanical/old{pixel_x = -3; pixel_y = 3} | /turf/open/indestructible/dark | /area/deathmatch
+15,21: /turf/open/indestructible/dark | /area/deathmatch
+16,21: /turf/open/indestructible/dark | /area/deathmatch
+17,21: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/machinery/light/directional/north | /obj/structure/reagent_dispensers/fueltank | /turf/open/indestructible/dark | /area/deathmatch
+18,21: /turf/closed/wall/r_wall | /area/deathmatch
+19,21: /obj/structure/extinguisher_cabinet/directional/north | /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/structure/closet/secure_closet/security/sec{anchored = 1} | /turf/open/indestructible/dark | /area/deathmatch
+20,21: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+21,21: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/machinery/light/directional/east | /obj/structure/closet/secure_closet/security/sec{anchored = 1} | /turf/open/indestructible/dark | /area/deathmatch
+22,21: /turf/closed/wall/r_wall | /area/deathmatch
+23,21: /obj/effect/turf_decal/trimline/red/filled/line{dir = 9} | /turf/open/indestructible | /area/deathmatch
+24,21: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+25,21: /turf/closed/wall | /area/deathmatch
+26,21: /obj/effect/turf_decal/bot | /turf/open/indestructible/dark | /area/deathmatch
+27,21: /obj/effect/turf_decal/bot | /turf/open/indestructible/dark | /area/deathmatch
+28,21: /obj/effect/turf_decal/bot | /turf/open/indestructible/dark | /area/deathmatch
+29,21: /obj/effect/turf_decal/bot | /turf/open/indestructible/dark | /area/deathmatch
+30,21: /turf/closed/wall | /area/deathmatch
+31,21: /obj/machinery/microwave{pixel_x = -3; pixel_y = 6} | /obj/structure/table | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red | /turf/open/indestructible/dark | /area/deathmatch
+32,21: /obj/structure/table | /obj/item/storage/box/donkpockets{pixel_x = -13; pixel_y = 9} | /obj/item/storage/fancy/donut_box{pixel_x = 4} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red | /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+1,20: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+2,20: /obj/machinery/door/poddoor/shutters{id = "dm16"; name = "Visitation Shutters"} | /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+3,20: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+4,20: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+5,20: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+6,20: /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+7,20: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+8,20: /obj/machinery/light/directional/east | /turf/open/indestructible | /area/deathmatch
+9,20: /turf/closed/wall | /area/deathmatch
+10,20: /obj/structure/closet{name = "Evidence Closet 2"} | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red | /turf/open/indestructible/dark | /area/deathmatch
+11,20: /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible/dark | /area/deathmatch
+12,20: /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+13,20: /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/structure/grille/broken | /turf/open/indestructible/dark | /area/deathmatch
+14,20: /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+15,20: /obj/effect/turf_decal/trimline/red/filled/corner | /turf/open/indestructible/dark | /area/deathmatch
+16,20: /obj/effect/turf_decal/trimline/neutral/filled/corner{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+17,20: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+18,20: /obj/structure/cable | /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/deathmatch
+19,20: /obj/structure/table | /obj/machinery/recharger{pixel_y = 4} | /obj/structure/cable | /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+20,20: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+21,20: /obj/structure/table | /obj/machinery/recharger{pixel_y = 4} | /obj/structure/cable | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+22,20: /turf/closed/wall/r_wall | /area/deathmatch
+23,20: /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+24,20: /obj/structure/cable | /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/indestructible | /area/deathmatch
+25,20: /obj/effect/turf_decal/tile/red | /obj/machinery/light/directional/north | /turf/open/indestructible | /area/deathmatch
+26,20: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+27,20: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+28,20: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+29,20: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+30,20: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red | /obj/machinery/light/directional/north | /turf/open/indestructible | /area/deathmatch
+31,20: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/indestructible | /area/deathmatch
+32,20: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+1,19: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/stool/directional/east | /obj/effect/turf_decal/trimline/red/warning{dir = 4} | /turf/open/floor/iron | /area/deathmatch
+2,19: /obj/machinery/door/poddoor/shutters{id = "dm16"; name = "Visitation Shutters"} | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/table | /turf/open/indestructible | /area/deathmatch
+3,19: /obj/structure/chair/stool/directional/east | /obj/effect/turf_decal/trimline/red/warning{dir = 8} | /turf/open/indestructible | /area/deathmatch
+4,19: /obj/machinery/light/small/directional/south | /turf/open/indestructible | /area/deathmatch
+5,19: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible | /area/deathmatch
+6,19: /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+7,19: /obj/structure/cable | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible | /area/deathmatch
+8,19: /obj/effect/turf_decal/trimline/red/filled/corner | /turf/open/indestructible | /area/deathmatch
+9,19: /turf/closed/wall | /area/deathmatch
+10,19: /obj/structure/closet{name = "Evidence Closet 1"} | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red | /turf/open/indestructible/dark | /area/deathmatch
+11,19: /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+12,19: /obj/structure/closet{name = "Evidence Closet 4"} | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/item/storage/toolbox/emergency/old | /turf/open/indestructible/dark | /area/deathmatch
+13,19: /turf/closed/wall/r_wall | /area/deathmatch
+14,19: /obj/structure/rack | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/spawner/random/contraband/armory | /turf/open/indestructible/dark | /area/deathmatch
+15,19: /obj/effect/turf_decal/trimline/neutral/filled/corner{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+16,19: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+17,19: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+18,19: /obj/structure/cable | /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/deathmatch
+19,19: /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+20,19: /obj/structure/cable | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible/dark | /area/deathmatch
+21,19: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+22,19: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+23,19: /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+24,19: /obj/effect/turf_decal/tile/red | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+25,19: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/indestructible | /area/deathmatch
+26,19: /turf/open/indestructible/dark | /area/deathmatch
+27,19: /obj/machinery/photocopier/prebuilt{pixel_y = 3} | /turf/open/indestructible/dark | /area/deathmatch
+28,19: /obj/structure/chair/comfy/black | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible/dark | /area/deathmatch
+29,19: /obj/machinery/computer/old{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+30,19: /turf/open/indestructible/dark | /area/deathmatch
+31,19: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+32,19: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+1,18: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,18: /turf/closed/wall/r_wall | /area/deathmatch
+3,18: /turf/closed/wall | /area/deathmatch
+4,18: /turf/closed/wall | /area/deathmatch
+5,18: /turf/closed/wall | /area/deathmatch
+6,18: /obj/effect/turf_decal/trimline/blue/filled/corner{dir = 8} | /obj/effect/turf_decal/trimline/red/filled/corner{dir = 1} | /turf/open/indestructible | /area/deathmatch
+7,18: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+8,18: /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /turf/open/indestructible | /area/deathmatch
+9,18: /obj/machinery/door/firedoor | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible/dark | /area/deathmatch
+10,18: /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+11,18: /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+12,18: /obj/structure/filingcabinet/security{pixel_x = 4} | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+13,18: /turf/closed/wall/r_wall | /area/deathmatch
+14,18: /obj/structure/rack | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/item/weldingtool | /turf/open/indestructible/dark | /area/deathmatch
+15,18: /obj/effect/turf_decal/trimline/red/filled/corner | /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/indestructible/dark | /area/deathmatch
+16,18: /obj/effect/turf_decal/trimline/neutral/filled/corner{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+17,18: /obj/structure/rack | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/spawner/random/contraband/plus | /turf/open/indestructible/dark | /area/deathmatch
+18,18: /turf/closed/wall/r_wall | /area/deathmatch
+19,18: /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/structure/closet/secure_closet/security/sec{anchored = 1} | /turf/open/indestructible/dark | /area/deathmatch
+20,18: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+21,18: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+22,18: /obj/machinery/door/firedoor | /obj/effect/turf_decal/delivery | /obj/structure/cable | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible/dark | /area/deathmatch
+23,18: /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+24,18: /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red | /obj/structure/cable | /obj/structure/chair{dir = 4} | /turf/open/indestructible | /area/deathmatch
+25,18: /obj/structure/table | /obj/item/implanter{pixel_x = 5; pixel_y = 12} | /obj/item/storage/box/evidence{pixel_x = -5; pixel_y = 12} | /obj/item/toy/crayon/white{pixel_y = -4} | /obj/item/toy/crayon/white{pixel_x = -5; pixel_y = -4} | /turf/open/indestructible/dark | /area/deathmatch
+26,18: /turf/open/indestructible/dark | /area/deathmatch
+27,18: /obj/structure/table | /obj/effect/decal/cleanable/blood | /turf/open/indestructible/dark | /area/deathmatch
+28,18: /obj/item/storage/box/deputy | /obj/structure/table | /turf/open/indestructible/dark | /area/deathmatch
+29,18: /obj/item/paper_bin/carbon | /obj/item/pen/fountain | /obj/structure/table | /turf/open/indestructible/dark | /area/deathmatch
+30,18: /turf/open/indestructible/dark | /area/deathmatch
+31,18: /obj/structure/table | /obj/item/storage/backpack/duffelbag/sec{pixel_y = 7} | /obj/item/storage/backpack/duffelbag/sec | /turf/open/indestructible/dark | /area/deathmatch
+32,18: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 6} | /obj/structure/chair{dir = 8} | /turf/open/indestructible | /area/deathmatch
+1,17: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,17: /obj/structure/table | /obj/item/clothing/mask/surgical | /obj/item/reagent_containers/spray/cleaner | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 9} | /turf/open/floor/iron/white | /area/deathmatch
+3,17: /obj/structure/table | /obj/machinery/light/small/directional/north | /obj/item/folder/red{pixel_x = 3} | /obj/item/folder/white{pixel_x = -4; pixel_y = 2} | /obj/item/healthanalyzer | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 1} | /turf/open/floor/iron/white | /area/deathmatch
+4,17: /obj/structure/table | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 1} | /turf/open/floor/iron/white | /area/deathmatch
+5,17: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/east | /obj/item/paper_bin{pixel_x = -3; pixel_y = 7} | /obj/item/pen | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 5} | /turf/open/floor/iron/white | /area/deathmatch
+6,17: /obj/effect/turf_decal/trimline/blue/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+7,17: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+8,17: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 4} | /turf/open/indestructible | /area/deathmatch
+9,17: /turf/closed/wall | /area/deathmatch
+10,17: /turf/closed/wall/r_wall | /area/deathmatch
+11,17: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+12,17: /turf/closed/wall/r_wall | /area/deathmatch
+13,17: /turf/closed/wall/r_wall | /area/deathmatch
+14,17: /obj/structure/rack | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/machinery/light/directional/west | /obj/item/reagent_containers/cup/bucket | /turf/open/indestructible/dark | /area/deathmatch
+15,17: /obj/effect/turf_decal/trimline/neutral/filled/corner{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+16,17: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+17,17: /obj/structure/rack | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/item/restraints/handcuffs/fake{desc = "Commonly used for stopping criminals."; name = "handcuffs"} | /turf/open/indestructible/dark | /area/deathmatch
+18,17: /turf/closed/wall/r_wall | /area/deathmatch
+19,17: /obj/machinery/light/directional/west | /turf/open/indestructible/dark | /area/deathmatch
+20,17: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+21,17: /obj/machinery/vending/security{active = 0} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+22,17: /turf/closed/wall | /area/deathmatch
+23,17: /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+24,17: /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red | /obj/structure/cable | /obj/structure/chair{dir = 4} | /turf/open/indestructible | /area/deathmatch
+25,17: /obj/structure/table | /obj/item/poster/random_official{pixel_y = 13} | /obj/item/poster/random_official{pixel_y = 5} | /obj/item/poster/random_official | /turf/open/indestructible/dark | /area/deathmatch
+26,17: /turf/open/indestructible/dark | /area/deathmatch
+27,17: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+28,17: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+29,17: /turf/open/indestructible/dark | /area/deathmatch
+30,17: /turf/open/indestructible/dark | /area/deathmatch
+31,17: /obj/structure/table | /obj/item/clothing/mask/gas/sechailer{pixel_x = 3; pixel_y = -3} | /obj/item/clothing/mask/gas/sechailer{pixel_x = -6; pixel_y = 4} | /turf/open/indestructible/dark | /area/deathmatch
+32,17: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/cable | /obj/structure/disposalpipe/segment | /obj/structure/chair{dir = 8} | /turf/open/indestructible | /area/deathmatch
+1,16: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,16: /obj/structure/table | /obj/item/reagent_containers/cup/bottle/epinephrine | /obj/item/reagent_containers/cup/bottle/multiver | /obj/item/reagent_containers/syringe | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 8} | /turf/open/floor/iron/white | /area/deathmatch
+3,16: /turf/open/floor/iron/white | /area/deathmatch
+4,16: /turf/open/floor/iron/white | /area/deathmatch
+5,16: /obj/effect/turf_decal/trimline/blue/filled/line{dir = 4} | /turf/open/floor/iron/white | /area/deathmatch
+6,16: /obj/effect/turf_decal/trimline/blue/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+7,16: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+8,16: /turf/open/indestructible | /area/deathmatch
+9,16: /obj/structure/table | /obj/item/storage/box/evidence{pixel_x = 9; pixel_y = 8} | /obj/item/hand_labeler{pixel_x = -8; pixel_y = 10} | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/item/storage/box/evidence{pixel_x = 9; pixel_y = 8} | /obj/item/storage/box/evidence{pixel_x = 9; pixel_y = 8} | /obj/item/storage/box/prisoner{pixel_x = 9} | /obj/machinery/recharger{pixel_x = -5; pixel_y = -3} | /turf/open/indestructible/dark | /area/deathmatch
+10,16: /turf/closed/wall/r_wall | /area/deathmatch
+11,16: /obj/structure/rack | /obj/machinery/light/directional/west | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/structure/cable | /obj/item/storage/fancy/cigarettes/cigpack_syndicate | /turf/open/indestructible/dark | /area/deathmatch
+12,16: /obj/structure/rack | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/item/soap/nanotrasen | /turf/open/indestructible/dark | /area/deathmatch
+13,16: /obj/structure/rack | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+14,16: /obj/effect/turf_decal/bot | /turf/open/indestructible/dark | /area/deathmatch
+15,16: /obj/effect/turf_decal/trimline/red/filled/corner | /turf/open/indestructible/dark | /area/deathmatch
+16,16: /obj/effect/turf_decal/trimline/neutral/filled/corner{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+17,16: /obj/structure/rack | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/item/reagent_containers/cup/bucket | /turf/open/indestructible/dark | /area/deathmatch
+18,16: /turf/closed/wall/r_wall | /area/deathmatch
+19,16: /turf/open/indestructible/dark | /area/deathmatch
+20,16: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+21,16: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/cable | /obj/structure/closet/secure_closet/security/sec{anchored = 1} | /turf/open/indestructible/dark | /area/deathmatch
+22,16: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+23,16: /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+24,16: /obj/effect/turf_decal/tile/red{dir = 4} | /obj/structure/cable | /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+25,16: /obj/structure/table | /obj/item/folder/blue{pixel_x = -2; pixel_y = 3} | /turf/open/indestructible/dark | /area/deathmatch
+26,16: /obj/structure/table | /obj/item/folder/blue{pixel_x = -18; pixel_y = 3} | /obj/item/paper_bin{pixel_x = 3; pixel_y = 7} | /obj/item/pen{pixel_x = 3; pixel_y = 8} | /turf/open/indestructible/dark | /area/deathmatch
+27,16: /obj/structure/table | /obj/item/flashlight | /turf/open/indestructible/dark | /area/deathmatch
+28,16: /obj/effect/decal/cleanable/blood/tracks | /turf/open/indestructible/dark | /area/deathmatch
+29,16: /obj/structure/table | /obj/item/folder/red{pixel_x = 14} | /obj/item/paper_bin{pixel_x = -3; pixel_y = 7} | /obj/item/pen{pixel_x = -3; pixel_y = 8} | /turf/open/indestructible/dark | /area/deathmatch
+30,16: /obj/structure/table | /obj/item/folder/red{pixel_x = -5} | /obj/item/storage/fancy/cigarettes/cigpack_syndicate | /turf/open/indestructible/dark | /area/deathmatch
+31,16: /obj/structure/table | /obj/item/inspector{pixel_x = -5; pixel_y = 12} | /obj/item/inspector{pixel_x = 5} | /turf/open/indestructible/dark | /area/deathmatch
+32,16: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/cable | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/disposalpipe/segment | /turf/open/indestructible | /area/deathmatch
+1,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,15: /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/bodycontainer/morgue | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 8} | /turf/open/floor/iron/white | /area/deathmatch
+3,15: /turf/open/floor/iron/white | /area/deathmatch
+4,15: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/iron/white | /area/deathmatch
+5,15: /obj/effect/turf_decal/trimline/blue/filled/line{dir = 4} | /turf/open/floor/iron/white | /area/deathmatch
+6,15: /obj/effect/turf_decal/trimline/blue/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+7,15: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+8,15: /turf/open/indestructible | /area/deathmatch
+9,15: /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/machinery/computer/old{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+10,15: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+11,15: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+12,15: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+13,15: /obj/structure/cable | /obj/machinery/button/door/directional/south{id = "dm4"; name = "Armory Shutters"} | /turf/open/indestructible/dark | /area/deathmatch
+14,15: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+15,15: /obj/effect/turf_decal/trimline/neutral/filled/corner{dir = 4} | /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+16,15: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+17,15: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+18,15: /turf/closed/wall/r_wall | /area/deathmatch
+19,15: /obj/structure/table | /obj/item/folder/red | /obj/item/clothing/head/cone{pixel_x = -4; pixel_y = 4} | /obj/item/clothing/head/cone{pixel_x = -4; pixel_y = 4} | /obj/item/clothing/head/cone{pixel_x = -4; pixel_y = 4} | /obj/item/clothing/head/cone{pixel_x = -4; pixel_y = 4} | /obj/item/clothing/head/cone{pixel_x = -4; pixel_y = 4} | /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+20,15: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+21,15: /obj/machinery/vending/wardrobe/sec_wardrobe{active = 0} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/indestructible/dark | /area/deathmatch
+22,15: /turf/closed/wall | /area/deathmatch
+23,15: /obj/structure/table | /obj/item/wirecutters | /obj/item/screwdriver{pixel_x = -2; pixel_y = 10} | /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /obj/machinery/syndicatebomb/training | /turf/open/indestructible | /area/deathmatch
+24,15: /obj/structure/cable | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/indestructible | /area/deathmatch
+25,15: /obj/effect/turf_decal/tile/red{dir = 4} | /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 6} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/chair{dir = 1} | /turf/open/indestructible | /area/deathmatch
+26,15: /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/chair{dir = 1} | /turf/open/indestructible | /area/deathmatch
+27,15: /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/chair{dir = 1} | /turf/open/indestructible | /area/deathmatch
+28,15: /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/disposalpipe/segment{dir = 4} | /obj/effect/decal/cleanable/blood/tracks | /obj/effect/decal/cleanable/blood | /turf/open/indestructible | /area/deathmatch
+29,15: /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/chair{dir = 1} | /turf/open/indestructible | /area/deathmatch
+30,15: /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/chair{dir = 1} | /turf/open/indestructible | /area/deathmatch
+31,15: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/chair{dir = 1} | /turf/open/indestructible | /area/deathmatch
+32,15: /obj/structure/cable | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/disposalpipe/segment{dir = 9} | /turf/open/indestructible | /area/deathmatch
+1,14: /turf/closed/indestructible/fakedoor | /area/deathmatch
+2,14: /obj/structure/cable | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 10} | /turf/open/floor/iron/white | /area/deathmatch
+3,14: /obj/machinery/light/small/directional/south | /obj/structure/cable | /obj/effect/turf_decal/trimline/blue/filled/line | /turf/open/floor/iron/white | /area/deathmatch
+4,14: /obj/structure/bed | /obj/item/bedsheet | /obj/machinery/iv_drip | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /obj/effect/turf_decal/trimline/blue/filled/line | /turf/open/floor/iron/white | /area/deathmatch
+5,14: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/rack | /obj/item/healthanalyzer{pixel_y = -2} | /obj/structure/cable | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 6} | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /turf/open/floor/iron/white | /area/deathmatch
+6,14: /obj/effect/turf_decal/trimline/blue/filled/line{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+7,14: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+8,14: /turf/open/indestructible | /area/deathmatch
+9,14: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/machinery/computer/old{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+10,14: /turf/closed/wall/r_wall | /area/deathmatch
+11,14: /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/machinery/door/poddoor/shutters/window/preopen{id = "dm4"; name = "Armory Shutters"} | /turf/open/indestructible/dark | /area/deathmatch
+12,14: /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/machinery/door/poddoor/shutters/window/preopen{id = "dm4"; name = "Armory Shutters"} | /turf/open/indestructible/dark | /area/deathmatch
+13,14: /turf/closed/wall/r_wall | /area/deathmatch
+14,14: /turf/closed/wall/r_wall | /area/deathmatch
+15,14: /obj/structure/table/reinforced | /obj/machinery/door/window/brigdoor/left/directional/north{name = "Weapon Distribution"; req_access = list("armory")} | /obj/item/paper | /obj/machinery/door/firedoor | /obj/structure/cable | /obj/item/pen | /turf/open/indestructible/dark | /area/deathmatch
+16,14: /obj/machinery/door/firedoor | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/effect/turf_decal/tile/neutral{dir = 1} | /obj/effect/turf_decal/tile/neutral | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/structure/cable | /obj/effect/turf_decal/delivery | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible/dark | /area/deathmatch
+17,14: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+18,14: /turf/closed/wall/r_wall | /area/deathmatch
+19,14: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+20,14: /obj/machinery/door/firedoor | /obj/effect/turf_decal/delivery | /obj/structure/cable | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible/dark | /area/deathmatch
+21,14: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+22,14: /turf/closed/wall | /area/deathmatch
+23,14: /turf/closed/wall | /area/deathmatch
+24,14: /obj/effect/turf_decal/tile/red | /obj/machinery/light/directional/west | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/indestructible | /area/deathmatch
+25,14: /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /obj/structure/disposalpipe/segment | /turf/open/indestructible | /area/deathmatch
+26,14: /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /obj/effect/decal/cleanable/blood/splatter | /turf/open/indestructible | /area/deathmatch
+27,14: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+28,14: /obj/machinery/computer/security/telescreen/prison/directional/south | /obj/structure/cable | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/indestructible | /area/deathmatch
+29,14: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+30,14: /obj/structure/cable | /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/indestructible | /area/deathmatch
+31,14: /obj/machinery/light/directional/south | /obj/machinery/firealarm/directional/south | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+32,14: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+1,13: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,13: /turf/closed/wall/r_wall | /area/deathmatch
+3,13: /turf/closed/wall/r_wall | /area/deathmatch
+4,13: /turf/closed/wall | /area/deathmatch
+5,13: /turf/closed/wall | /area/deathmatch
+6,13: /obj/effect/turf_decal/trimline/blue/filled/corner{dir = 1} | /obj/structure/extinguisher_cabinet/directional/west | /obj/effect/decal/cleanable/blood/drip | /turf/open/indestructible | /area/deathmatch
+7,13: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+8,13: /turf/open/indestructible | /area/deathmatch
+9,13: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/frame/machine/secured | /turf/open/indestructible/dark | /area/deathmatch
+10,13: /obj/structure/closet/bombcloset/security | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible | /area/deathmatch
+11,13: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+12,13: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+13,13: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 1} | /obj/machinery/light/directional/north | /turf/open/indestructible | /area/deathmatch
+14,13: /obj/structure/fluff/fake_camera{dir = 9} | /turf/open/indestructible | /area/deathmatch
+15,13: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 4} | /turf/open/indestructible | /area/deathmatch
+16,13: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/cable | /obj/effect/decal/cleanable/blood/drip | /turf/open/indestructible | /area/deathmatch
+17,13: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 1} | /turf/open/indestructible | /area/deathmatch
+18,13: /obj/machinery/light/directional/north | /turf/open/indestructible | /area/deathmatch
+19,13: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 4} | /turf/open/indestructible | /area/deathmatch
+20,13: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+21,13: /obj/effect/turf_decal/trimline/brown/filled/line{dir = 8} | /obj/effect/turf_decal/trimline/red/filled/warning{dir = 8} | /obj/machinery/computer{dir = 8} | /turf/open/indestructible | /area/deathmatch
+22,13: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+23,13: /obj/vehicle/ridden/secway | /obj/effect/turf_decal/bot | /turf/open/indestructible/dark | /area/deathmatch
+24,13: /turf/open/indestructible/dark | /area/deathmatch
+25,13: /obj/structure/cable | /obj/structure/disposalpipe/segment | /turf/open/indestructible/dark | /area/deathmatch
+26,13: /turf/open/indestructible/dark | /area/deathmatch
+27,13: /turf/open/indestructible/dark | /area/deathmatch
+28,13: /turf/closed/wall | /area/deathmatch
+29,13: /obj/structure/cable | /obj/machinery/computer/old{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/indestructible | /area/deathmatch
+30,13: /obj/structure/cable | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/indestructible | /area/deathmatch
+31,13: /turf/closed/wall | /area/deathmatch
+32,13: /obj/structure/rack | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red{dir = 1} | /obj/structure/cable | /obj/item/crowbar | /turf/open/indestructible | /area/deathmatch
+2,12: /turf/closed/indestructible/fakeglass | /area/deathmatch
+3,12: /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red | /obj/machinery/computer/old{dir = 4} | /turf/open/indestructible | /area/deathmatch
+4,12: /obj/machinery/light/directional/north | /turf/open/indestructible | /area/deathmatch
+5,12: /turf/open/indestructible | /area/deathmatch
+6,12: /turf/open/indestructible | /area/deathmatch
+7,12: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+8,12: /turf/open/indestructible | /area/deathmatch
+9,12: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/machinery/photocopier/prebuilt{pixel_y = 3} | /turf/open/indestructible/dark | /area/deathmatch
+10,12: /obj/structure/closet/l3closet/security | /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible | /area/deathmatch
+11,12: /obj/effect/decal/cleanable/blood/drip | /turf/open/indestructible | /area/deathmatch
+12,12: /obj/structure/disposalpipe/segment{dir = 6} | /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /obj/effect/turf_decal/trimline/red/filled/corner | /turf/open/indestructible | /area/deathmatch
+13,12: /obj/effect/turf_decal/trimline/red/filled/line | /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+14,12: /obj/effect/turf_decal/trimline/red/filled/line | /obj/structure/cable | /obj/structure/disposalpipe/junction{dir = 4} | /turf/open/indestructible | /area/deathmatch
+15,12: /obj/effect/turf_decal/trimline/red/filled/line | /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+16,12: /obj/effect/turf_decal/trimline/red/filled/line | /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+17,12: /obj/effect/turf_decal/trimline/red/filled/line | /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /turf/open/indestructible | /area/deathmatch
+18,12: /obj/effect/turf_decal/trimline/red/filled/line | /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /turf/open/indestructible | /area/deathmatch
+19,12: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 8} | /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 10} | /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /turf/open/indestructible | /area/deathmatch
+20,12: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+21,12: /obj/effect/turf_decal/trimline/brown/filled/line{dir = 10} | /obj/effect/turf_decal/trimline/red/filled/warning{dir = 10} | /obj/machinery/computer{dir = 8} | /turf/open/indestructible | /area/deathmatch
+22,12: /turf/closed/wall | /area/deathmatch
+23,12: /turf/closed/wall | /area/deathmatch
+24,12: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+25,12: /obj/machinery/door/firedoor | /obj/structure/disposalpipe/segment | /obj/structure/cable | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible/dark | /area/deathmatch
+26,12: /obj/machinery/door/firedoor | /obj/structure/cable | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible/dark | /area/deathmatch
+27,12: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+28,12: /turf/closed/wall | /area/deathmatch
+29,12: /obj/structure/cable | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+30,12: /obj/structure/cable | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+31,12: /turf/closed/wall | /area/deathmatch
+32,12: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+2,11: /turf/closed/indestructible/fakeglass | /area/deathmatch
+3,11: /turf/closed/indestructible/fakeglass | /area/deathmatch
+4,11: /turf/closed/wall | /area/deathmatch
+5,11: /obj/structure/disposalpipe/segment{dir = 6} | /obj/effect/turf_decal/trimline/red/filled/corner{dir = 8} | /obj/structure/sign/warning/vacuum/external/directional/west | /turf/open/indestructible | /area/deathmatch
+6,11: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/indestructible | /area/deathmatch
+7,11: /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 10} | /turf/open/indestructible | /area/deathmatch
+8,11: /turf/open/indestructible | /area/deathmatch
+9,11: /obj/structure/sign/warning/pods | /turf/closed/wall/r_wall | /area/deathmatch
+10,11: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+11,11: /turf/open/indestructible | /area/deathmatch
+12,11: /obj/structure/disposalpipe/segment | /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /turf/open/indestructible | /area/deathmatch
+13,11: /turf/closed/wall/r_wall | /area/deathmatch
+14,11: /obj/structure/disposalpipe/segment | /turf/closed/wall/r_wall | /area/deathmatch
+15,11: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+16,11: /obj/structure/cable | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible | /area/deathmatch
+17,11: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+18,11: /turf/closed/wall/r_wall | /area/deathmatch
+19,11: /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /obj/structure/disposalpipe/segment{dir = 1} | /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /turf/open/indestructible | /area/deathmatch
+20,11: /obj/structure/cable | /obj/effect/decal/cleanable/blood/drip | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /turf/open/indestructible | /area/deathmatch
+21,11: /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /turf/open/indestructible | /area/deathmatch
+22,11: /obj/structure/extinguisher_cabinet/directional/north | /obj/machinery/light/directional/north | /obj/effect/decal/cleanable/blood/splatter | /turf/open/indestructible | /area/deathmatch
+23,11: /obj/effect/decal/cleanable/blood/gibs | /turf/open/indestructible | /area/deathmatch
+24,11: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 4} | /turf/open/indestructible | /area/deathmatch
+25,11: /obj/structure/disposalpipe/segment | /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+26,11: /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+27,11: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 1} | /turf/open/indestructible | /area/deathmatch
+28,11: /turf/open/indestructible | /area/deathmatch
+29,11: /turf/open/indestructible | /area/deathmatch
+30,11: /turf/open/indestructible | /area/deathmatch
+31,11: /turf/open/indestructible | /area/deathmatch
+32,11: /obj/effect/turf_decal/trimline/red/filled/corner | /turf/open/indestructible | /area/deathmatch
+2,10: /turf/closed/indestructible/fakedoor/glass_airlock | /area/deathmatch
+3,10: /turf/open/indestructible/dark | /area/deathmatch
+4,10: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security/glass{name = "Labor Camp Shuttle Airlock"} | /obj/effect/mapping_helpers/airlock/locked | /turf/open/indestructible/dark | /area/deathmatch
+5,10: /obj/structure/disposalpipe/segment | /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+6,10: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+7,10: /obj/structure/disposalpipe/segment{dir = 5} | /obj/structure/cable | /obj/effect/decal/cleanable/blood | /turf/open/indestructible | /area/deathmatch
+8,10: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /obj/effect/decal/cleanable/blood/drip | /turf/open/indestructible | /area/deathmatch
+9,10: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+10,10: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+11,10: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+12,10: /obj/structure/disposalpipe/segment{dir = 9} | /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /turf/open/indestructible | /area/deathmatch
+13,10: /obj/structure/cable | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+14,10: /obj/structure/cable | /obj/structure/disposalpipe/segment | /obj/structure/bed/dogbed/mcgriff | /obj/effect/turf_decal/trimline/red/filled/line{dir = 9} | /turf/open/indestructible | /area/deathmatch
+15,10: /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+16,10: /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+17,10: /obj/structure/chair/office{dir = 4} | /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /obj/effect/turf_decal/trimline/red/filled/line{dir = 5} | /turf/open/indestructible | /area/deathmatch
+18,10: /obj/structure/table/reinforced | /obj/machinery/door/window/brigdoor/left/directional/north{name = "Brig Control Desk"} | /obj/item/folder/red | /obj/item/folder/red | /obj/item/poster/random_official | /obj/structure/cable | /obj/item/book/manual/wiki/security_space_law{pixel_x = -3; pixel_y = 5} | /turf/open/floor/iron/showroomfloor | /area/deathmatch
+19,10: /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /obj/structure/disposalpipe/segment{dir = 1} | /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/indestructible | /area/deathmatch
+20,10: /obj/structure/cable | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible | /area/deathmatch
+21,10: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+22,10: /obj/structure/cable | /obj/effect/decal/cleanable/blood/gibs/limb | /turf/open/indestructible | /area/deathmatch
+23,10: /obj/structure/cable | /obj/effect/decal/cleanable/blood | /turf/open/indestructible | /area/deathmatch
+24,10: /obj/structure/cable | /obj/effect/decal/cleanable/blood/gibs/body | /turf/open/indestructible | /area/deathmatch
+25,10: /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 5} | /turf/open/indestructible | /area/deathmatch
+26,10: /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/indestructible | /area/deathmatch
+27,10: /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/indestructible | /area/deathmatch
+28,10: /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/indestructible | /area/deathmatch
+29,10: /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/indestructible | /area/deathmatch
+30,10: /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 10} | /turf/open/indestructible | /area/deathmatch
+31,10: /turf/open/indestructible | /area/deathmatch
+32,10: /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /turf/open/indestructible | /area/deathmatch
+2,9: /turf/closed/indestructible/fakeglass | /area/deathmatch
+3,9: /turf/closed/indestructible/fakeglass | /area/deathmatch
+4,9: /turf/closed/wall | /area/deathmatch
+5,9: /obj/structure/disposalpipe/trunk{dir = 1} | /obj/effect/turf_decal/trimline/red/filled/corner{dir = 1} | /obj/machinery/button/door/directional/west{id = "dm8"; name = "Labor Camp Shuttle Lockdown"} | /obj/machinery/disposal/delivery_chute{dir = 1} | /turf/open/indestructible | /area/deathmatch
+6,9: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+7,9: /obj/machinery/light/directional/south | /turf/open/indestructible | /area/deathmatch
+8,9: /turf/open/indestructible | /area/deathmatch
+9,9: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+10,9: /obj/machinery/light/directional/south | /turf/open/indestructible | /area/deathmatch
+11,9: /turf/open/indestructible | /area/deathmatch
+12,9: /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+13,9: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+14,9: /obj/structure/disposalpipe/segment | /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /obj/vehicle/ridden/secway | /obj/item/spear | /turf/open/indestructible | /area/deathmatch
+15,9: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible | /area/deathmatch
+16,9: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+17,9: /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /obj/machinery/computer/old{dir = 8} | /turf/open/indestructible | /area/deathmatch
+18,9: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+19,9: /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /obj/structure/disposalpipe/segment{dir = 1} | /turf/open/indestructible | /area/deathmatch
+20,9: /turf/open/indestructible | /area/deathmatch
+21,9: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+22,9: /obj/machinery/button/flasher{id = "dm1"; name = "Brig Entrance Flasher"; pixel_x = -6; pixel_y = -38} | /obj/machinery/button/flasher{id = "dm2"; name = "Holding Cell Flasher"; pixel_x = 6; pixel_y = -38} | /turf/open/indestructible | /area/deathmatch
+23,9: /obj/effect/decal/cleanable/blood/gibs/torso | /turf/open/indestructible | /area/deathmatch
+24,9: /turf/open/indestructible | /area/deathmatch
+25,9: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+26,9: /turf/open/indestructible | /area/deathmatch
+27,9: /turf/open/indestructible | /area/deathmatch
+28,9: /obj/machinery/light/directional/south | /obj/structure/fluff/fake_camera{dir = 5} | /turf/open/indestructible | /area/deathmatch
+29,9: /obj/effect/turf_decal/trimline/red/filled/corner | /turf/open/indestructible | /area/deathmatch
+30,9: /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line | /obj/structure/disposalpipe/segment | /turf/open/indestructible | /area/deathmatch
+31,9: /obj/effect/turf_decal/trimline/red/filled/corner{dir = 8} | /obj/structure/rack | /turf/open/indestructible | /area/deathmatch
+32,9: /obj/structure/extinguisher_cabinet/directional/east | /obj/effect/turf_decal/trimline/red/filled/corner{dir = 4} | /obj/structure/table | /obj/machinery/recharger{pixel_y = 4} | /turf/open/indestructible | /area/deathmatch
+4,8: /turf/closed/wall | /area/deathmatch
+5,8: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+6,8: /obj/machinery/door/window/brigdoor/left/directional/south{name = "Cell 1"} | /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+7,8: /turf/closed/wall | /area/deathmatch
+8,8: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+9,8: /obj/machinery/door/window/brigdoor/left/directional/south{name = "Cell 2"} | /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+10,8: /turf/closed/wall | /area/deathmatch
+11,8: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+12,8: /obj/machinery/door/window/brigdoor/left/directional/south{name = "Cell 3"} | /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+13,8: /turf/closed/wall/r_wall | /area/deathmatch
+14,8: /obj/structure/disposalpipe/segment | /obj/structure/table | /obj/machinery/button/door{desc = "Controls the shutters over the cell windows."; id = "dm10"; name = "Cell Window Control"; pixel_x = -6; pixel_y = 7; specialfunctions = 4} | /obj/machinery/button/door{desc = "Controls the shutters over the brig windows."; id = "dm11"; name = "Brig Lockdown Control"; pixel_x = 6; pixel_y = 7} | /obj/item/key/security | /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+15,8: /turf/open/indestructible | /area/deathmatch
+16,8: /obj/structure/table | /obj/structure/cable | /obj/machinery/button/flasher{id = "dm1"; name = "Brig Entrance Flasher"; pixel_y = -3} | /turf/open/indestructible | /area/deathmatch
+17,8: /obj/machinery/light/directional/east | /obj/structure/table | /obj/machinery/recharger{pixel_x = 6; pixel_y = 4} | /obj/item/paper_bin{pixel_x = -11; pixel_y = 7} | /obj/item/pen{pixel_x = -11; pixel_y = 7} | /obj/item/hand_labeler{pixel_x = -10; pixel_y = -6} | /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /turf/open/indestructible | /area/deathmatch
+18,8: /turf/closed/wall/r_wall | /area/deathmatch
+19,8: /obj/machinery/door/firedoor | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/corner{dir = 1} | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /obj/structure/disposalpipe/segment{dir = 1} | /turf/open/indestructible | /area/deathmatch
+20,8: /obj/structure/cable | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+21,8: /obj/machinery/door/firedoor | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/structure/cable | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible | /area/deathmatch
+22,8: /turf/closed/wall/r_wall | /area/deathmatch
+23,8: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+24,8: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+25,8: /obj/machinery/door/window/brigdoor/security/holding{id = "Holding Cell"; name = "Holding Cell"} | /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+26,8: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+27,8: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+28,8: /turf/closed/wall/r_wall | /area/deathmatch
+29,8: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/shutters/preopen{id = "dm7"; name = "Detective's Office Shutters"} | /obj/structure/cable | /turf/open/floor/iron/grimy | /area/deathmatch
+30,8: /obj/machinery/door/firedoor | /obj/structure/cable | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /obj/structure/disposalpipe/segment | /turf/open/indestructible | /area/deathmatch
+31,8: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/shutters/preopen{id = "dm7"; name = "Detective's Office Shutters"} | /obj/structure/cable | /turf/open/floor/carpet | /area/deathmatch
+32,8: /turf/closed/wall/r_wall | /area/deathmatch
+2,7: /turf/closed/indestructible/fakeglass | /area/deathmatch
+3,7: /turf/closed/wall | /area/deathmatch
+4,7: /turf/closed/wall/r_wall | /area/deathmatch
+5,7: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+6,7: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+7,7: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+8,7: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+9,7: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+10,7: /obj/structure/cable | /obj/structure/grille/broken | /turf/open/floor/plating | /area/deathmatch
+11,7: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+12,7: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+13,7: /obj/structure/cable | /obj/structure/grille/broken | /turf/open/floor/plating | /area/deathmatch
+14,7: /obj/structure/disposalpipe/segment | /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /turf/open/indestructible | /area/deathmatch
+15,7: /turf/open/indestructible | /area/deathmatch
+16,7: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+17,7: /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /obj/machinery/computer/old{dir = 8} | /turf/open/indestructible | /area/deathmatch
+18,7: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+19,7: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/filled/line{dir = 9} | /obj/structure/disposalpipe/segment{dir = 1} | /turf/open/indestructible | /area/deathmatch
+20,7: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+21,7: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 5} | /turf/open/indestructible | /area/deathmatch
+22,7: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+23,7: /obj/effect/decal/cleanable/dirt | /obj/structure/chair | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+24,7: /obj/structure/chair | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+25,7: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+26,7: /obj/effect/decal/cleanable/dirt | /obj/structure/chair | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+27,7: /obj/effect/decal/cleanable/dirt | /obj/structure/chair | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+28,7: /turf/closed/wall/r_wall | /area/deathmatch
+29,7: /obj/structure/rack | /obj/item/storage/briefcase{pixel_x = -3; pixel_y = 2} | /turf/open/floor/iron/grimy | /area/deathmatch
+30,7: /obj/structure/disposalpipe/segment | /turf/open/floor/carpet | /area/deathmatch
+31,7: /obj/structure/table/wood | /obj/item/storage/fancy/cigarettes/cigpack_syndicate | /turf/open/floor/carpet | /area/deathmatch
+32,7: /obj/structure/table/wood | /obj/machinery/computer/security/telescreen/prison/directional/north | /obj/item/flashlight/lamp/green{pixel_x = 1; pixel_y = 5} | /turf/open/floor/carpet | /area/deathmatch
+2,6: /turf/closed/indestructible/fakedoor/glass_airlock | /area/deathmatch
+3,6: /obj/machinery/light/small/directional/east | /turf/open/indestructible/dark | /area/deathmatch
+4,6: /turf/closed/wall/r_wall | /area/deathmatch
+5,6: /obj/effect/decal/cleanable/dirt | /obj/structure/bed | /obj/item/bedsheet | /turf/open/indestructible | /area/deathmatch
+6,6: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+7,6: /obj/structure/cable | /obj/structure/grille/broken | /turf/open/floor/plating | /area/deathmatch
+8,6: /obj/effect/decal/cleanable/dirt | /obj/structure/bed | /obj/item/bedsheet | /turf/open/indestructible | /area/deathmatch
+9,6: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/secure_closet/brig{id = "Cell 2"; name = "Cell 2 Locker"} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+10,6: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+11,6: /obj/effect/decal/cleanable/dirt | /obj/structure/bed | /obj/item/bedsheet | /turf/open/indestructible | /area/deathmatch
+12,6: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/secure_closet/brig{id = "Cell 3"; name = "Cell 3 Locker"} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+13,6: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+14,6: /obj/structure/cable | /obj/structure/disposalpipe/trunk{dir = 1} | /obj/effect/turf_decal/trimline/red/filled/line{dir = 10} | /obj/machinery/disposal/delivery_chute{dir = 1} | /turf/open/indestructible | /area/deathmatch
+15,6: /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line | /obj/machinery/computer/old{dir = 4} | /turf/open/indestructible | /area/deathmatch
+16,6: /obj/structure/chair/office | /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line | /turf/open/indestructible | /area/deathmatch
+17,6: /obj/effect/turf_decal/trimline/red/filled/line{dir = 6} | /obj/machinery/computer/old{dir = 8} | /turf/open/indestructible | /area/deathmatch
+18,6: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+19,6: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/filled/line{dir = 10} | /obj/structure/disposalpipe/segment{dir = 1} | /turf/open/indestructible | /area/deathmatch
+20,6: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/filled/line | /turf/open/indestructible | /area/deathmatch
+21,6: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 6} | /turf/open/indestructible | /area/deathmatch
+22,6: /obj/structure/cable | /obj/structure/grille/broken | /turf/open/floor/plating | /area/deathmatch
+23,6: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+24,6: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+25,6: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible | /area/deathmatch
+26,6: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+27,6: /obj/machinery/light/small/directional/east | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/flasher/directional/east{id = "dm2"} | /turf/open/indestructible | /area/deathmatch
+28,6: /turf/closed/wall/r_wall | /area/deathmatch
+29,6: /turf/open/floor/iron/grimy | /area/deathmatch
+30,6: /obj/structure/disposalpipe/segment | /turf/open/floor/carpet | /area/deathmatch
+31,6: /obj/structure/table/wood | /obj/item/folder/red | /obj/item/hand_labeler | /obj/item/camera/detective | /turf/open/floor/carpet | /area/deathmatch
+32,6: /obj/structure/chair/office{dir = 8} | /turf/open/floor/carpet | /area/deathmatch
+2,5: /turf/closed/indestructible/fakeglass | /area/deathmatch
+3,5: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security/glass{name = "Labor Camp Shuttle Airlock"} | /obj/effect/mapping_helpers/airlock/locked | /turf/open/indestructible/dark | /area/deathmatch
+4,5: /turf/closed/wall/r_wall | /area/deathmatch
+5,5: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "dm10"; name = "Brig Shutters"} | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+6,5: /obj/machinery/door/poddoor/preopen{id = "dm10"; name = "Brig Shutters"} | /obj/structure/cable | /obj/structure/grille/broken | /turf/open/floor/plating | /area/deathmatch
+7,5: /turf/closed/wall/r_wall | /area/deathmatch
+8,5: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "dm10"; name = "Brig Shutters"} | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+9,5: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "dm10"; name = "Brig Shutters"} | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+10,5: /turf/closed/wall/r_wall | /area/deathmatch
+11,5: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "dm10"; name = "Brig Shutters"} | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+12,5: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "dm10"; name = "Brig Shutters"} | /obj/structure/cable | /turf/open/floor/plating | /area/deathmatch
+13,5: /turf/closed/wall/r_wall | /area/deathmatch
+14,5: /turf/closed/wall/r_wall | /area/deathmatch
+15,5: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /obj/machinery/door/poddoor/preopen{id = "briglockdown"; name = "Brig Shutters"} | /turf/open/floor/iron/showroomfloor | /area/deathmatch
+16,5: /obj/structure/table/reinforced | /obj/machinery/door/window/brigdoor/left/directional/north{name = "Brig Control Desk"} | /obj/item/paper | /obj/machinery/door/firedoor | /obj/structure/cable | /obj/item/storage/fancy/donut_box | /obj/machinery/door/poddoor/shutters/preopen{id = "dm11"; name = "Warden Desk Shutters"} | /turf/open/floor/iron/showroomfloor | /area/deathmatch
+17,5: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "briglockdown"; name = "Brig Shutters"} | /obj/structure/cable | /turf/open/floor/iron/showroomfloor | /area/deathmatch
+18,5: /turf/closed/wall/r_wall | /area/deathmatch
+19,5: /obj/machinery/door/firedoor | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /obj/structure/disposalpipe/segment{dir = 1} | /turf/open/indestructible | /area/deathmatch
+20,5: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /obj/machinery/door/poddoor/preopen{id = "dm11"; name = "Brig Shutters"} | /turf/open/floor/plating | /area/deathmatch
+21,5: /obj/machinery/door/firedoor | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/flasher/directional/east{id = "dm1"} | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible | /area/deathmatch
+22,5: /turf/closed/wall/r_wall | /area/deathmatch
+23,5: /obj/structure/rack | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/item/restraints/handcuffs/fake{desc = "Commonly used for stopping criminals."; name = "handcuffs"} | /turf/open/indestructible | /area/deathmatch
+24,5: /obj/structure/chair{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+25,5: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+26,5: /obj/structure/chair{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/deathmatch
+27,5: /turf/closed/wall/r_wall | /area/deathmatch
+28,5: /turf/closed/wall/r_wall | /area/deathmatch
+29,5: /turf/open/floor/iron/grimy | /area/deathmatch
+30,5: /obj/structure/disposalpipe/segment | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/carpet | /area/deathmatch
+31,5: /obj/structure/table/wood | /obj/item/paper_bin/carbon{pixel_x = -3; pixel_y = 7} | /obj/item/pen | /obj/item/book/manual/wiki/security_space_law | /turf/open/floor/carpet | /area/deathmatch
+32,5: /turf/open/floor/carpet | /area/deathmatch
+2,4: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,4: /obj/machinery/door/poddoor/preopen{id = "dm8"; name = "Prisoner Processing"} | /obj/effect/turf_decal/delivery | /obj/machinery/button/door/directional/west{id = "dm8"; name = "Labor Camp Shuttle Lockdown"} | /turf/open/indestructible | /area/deathmatch
+4,4: /turf/closed/wall | /area/deathmatch
+5,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/chair/stool/directional/south | /turf/open/indestructible | /area/deathmatch
+6,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+7,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+8,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/chair/stool/directional/south | /turf/open/indestructible | /area/deathmatch
+9,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+10,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+11,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/chair/stool/directional/south | /turf/open/indestructible | /area/deathmatch
+12,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+13,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/disposalpipe/segment{dir = 6} | /turf/open/indestructible | /area/deathmatch
+14,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/indestructible | /area/deathmatch
+15,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/indestructible | /area/deathmatch
+16,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/indestructible | /area/deathmatch
+17,4: /obj/machinery/light/directional/north | /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/indestructible | /area/deathmatch
+18,4: /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/indestructible | /area/deathmatch
+19,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 9} | /turf/open/indestructible | /area/deathmatch
+20,4: /obj/structure/cable | /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /turf/open/indestructible | /area/deathmatch
+21,4: /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+22,4: /obj/structure/cable | /turf/closed/indestructible/reinforced | /area/deathmatch
+23,4: /turf/closed/wall/r_wall | /area/deathmatch
+24,4: /turf/closed/wall/r_wall | /area/deathmatch
+25,4: /obj/structure/cable | /turf/closed/indestructible/reinforced | /area/deathmatch
+26,4: /turf/closed/wall/r_wall | /area/deathmatch
+27,4: /turf/closed/indestructible/reinforced | /area/deathmatch
+28,4: /obj/machinery/light/small/directional/west | /obj/structure/disposalpipe/trunk{dir = 4} | /obj/machinery/disposal/delivery_chute{dir = 4} | /turf/open/floor/iron/grimy | /area/deathmatch
+29,4: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron/grimy | /area/deathmatch
+30,4: /obj/structure/disposalpipe/segment{dir = 9} | /turf/open/floor/iron/grimy | /area/deathmatch
+31,4: /obj/machinery/light/small/directional/south | /turf/open/floor/iron/grimy | /area/deathmatch
+32,4: /turf/open/floor/iron/grimy | /area/deathmatch
+2,3: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,3: /obj/machinery/airalarm/directional/west | /turf/open/indestructible | /area/deathmatch
+4,3: /obj/machinery/light/small/directional/north | /obj/structure/sign/warning/vacuum/external/directional/north | /turf/open/indestructible | /area/deathmatch
+5,3: /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/indestructible | /area/deathmatch
+6,3: /turf/open/indestructible | /area/deathmatch
+7,3: /turf/open/indestructible | /area/deathmatch
+8,3: /turf/open/indestructible | /area/deathmatch
+9,3: /turf/open/indestructible | /area/deathmatch
+10,3: /obj/structure/cable | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible | /area/deathmatch
+11,3: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+12,3: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+13,3: /obj/structure/cable | /obj/structure/disposalpipe/segment{dir = 1} | /turf/open/indestructible | /area/deathmatch
+14,3: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+15,3: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+16,3: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+17,3: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+18,3: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+19,3: /turf/open/indestructible | /area/deathmatch
+20,3: /turf/open/indestructible | /area/deathmatch
+21,3: /obj/machinery/light/directional/east | /turf/open/indestructible | /area/deathmatch
+22,3: /obj/structure/cable | /turf/closed/indestructible/reinforced | /area/deathmatch
+23,3: /obj/structure/cable | /obj/machinery/power/rtg/debug | /turf/open/indestructible/dark | /area/deathmatch
+24,3: /obj/structure/cable | /obj/machinery/power/rtg/debug | /turf/open/indestructible/dark | /area/deathmatch
+25,3: /obj/structure/cable | /turf/open/indestructible/dark | /area/deathmatch
+26,3: /obj/machinery/light/small/directional/east | /obj/item/toy/plush/beeplushie | /turf/open/indestructible/dark | /area/deathmatch
+27,3: /turf/closed/indestructible/reinforced | /area/deathmatch
+28,3: /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/iron/grimy | /area/deathmatch
+29,3: /obj/machinery/door/window/left/directional/north | /turf/open/floor/iron/grimy | /area/deathmatch
+30,3: /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/iron/grimy | /area/deathmatch
+31,3: /turf/closed/indestructible/reinforced | /area/deathmatch
+32,3: /turf/closed/indestructible/fakedoor | /area/deathmatch
+2,2: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+3,2: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+4,2: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+5,2: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+6,2: /obj/structure/extinguisher_cabinet/directional/south | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+7,2: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+8,2: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+9,2: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+10,2: /obj/machinery/light/directional/south | /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+11,2: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/indestructible | /area/deathmatch
+12,2: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/disposaloutlet{dir = 4; name = "Cargo Deliveries"} | /obj/structure/disposalpipe/trunk{dir = 4} | /obj/effect/turf_decal/trimline/brown/warning{dir = 9} | /obj/effect/turf_decal/trimline/brown/warning{dir = 9} | /obj/structure/window/reinforced/spawner/directional/west | /obj/effect/turf_decal/siding/red{dir = 1} | /turf/open/indestructible | /area/deathmatch
+13,2: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/cable | /obj/effect/turf_decal/trimline/brown/warning{dir = 1} | /obj/effect/turf_decal/trimline/brown/warning{dir = 1} | /obj/effect/turf_decal/siding/red{dir = 1} | /obj/structure/disposalpipe/segment{dir = 9} | /turf/open/indestructible | /area/deathmatch
+14,2: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/turf_decal/trimline/brown/warning{dir = 5} | /obj/effect/turf_decal/trimline/brown/warning{dir = 5} | /obj/effect/turf_decal/siding/red{dir = 1} | /obj/structure/reagent_dispensers/fueltank | /turf/open/indestructible | /area/deathmatch
+15,2: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/indestructible | /area/deathmatch
+16,2: /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+17,2: /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+18,2: /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+19,2: /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+20,2: /obj/effect/turf_decal/tile/red | /turf/open/indestructible | /area/deathmatch
+21,2: /obj/effect/turf_decal/tile/red | /obj/machinery/computer/old{dir = 8} | /turf/open/indestructible | /area/deathmatch
+22,2: /turf/closed/indestructible/reinforced | /area/deathmatch
+23,2: /turf/open/indestructible/dark | /area/deathmatch
+24,2: /turf/open/indestructible/dark | /area/deathmatch
+25,2: /turf/open/indestructible/dark | /area/deathmatch
+26,2: /turf/open/indestructible/dark | /area/deathmatch
+27,2: /turf/closed/indestructible/reinforced | /area/deathmatch
+28,2: /obj/structure/table/wood | /obj/item/taperecorder{pixel_x = 3} | /obj/item/storage/box/evidence | /obj/item/flashlight/seclite | /turf/open/floor/iron/grimy | /area/deathmatch
+29,2: /obj/structure/filingcabinet | /turf/open/floor/iron/grimy | /area/deathmatch
+30,2: /obj/machinery/light/small/directional/south | /obj/structure/reagent_dispensers/fueltank | /turf/open/floor/iron/grimy | /area/deathmatch
+31,2: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,1: /turf/closed/wall/r_wall | /area/deathmatch
+3,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+4,1: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+5,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+6,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+7,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+8,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+9,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+10,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+11,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+12,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+13,1: /obj/structure/cable | /turf/closed/indestructible/fakeglass | /area/deathmatch
+14,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+15,1: /obj/machinery/door/poddoor{name = "Lockdown Door"} | /turf/open/floor/plating | /area/deathmatch
+16,1: /obj/machinery/door/poddoor{name = "Lockdown Door"} | /turf/open/floor/plating | /area/deathmatch
+17,1: /obj/machinery/door/poddoor{name = "Lockdown Door"} | /turf/open/floor/plating | /area/deathmatch
+18,1: /obj/structure/sign/directions/security{dir = 1; pixel_y = 8} | /turf/closed/indestructible/reinforced | /area/deathmatch
+19,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+20,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+21,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+22,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+23,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+24,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+25,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+26,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+27,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+28,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+29,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+30,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+31,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+
+[chunk 33 1 1]
+33,26: /turf/closed/wall/r_wall | /area/deathmatch
+34,26: /turf/closed/wall/r_wall | /area/deathmatch
+35,26: /obj/structure/cable | /obj/machinery/door/poddoor/preopen{id = "dm5"; name = "Space Shutters"} | /turf/closed/indestructible/fakeglass | /area/deathmatch
+36,26: /obj/structure/cable | /obj/machinery/door/poddoor/preopen{id = "dm5"; name = "Space Shutters"} | /turf/closed/indestructible/fakeglass | /area/deathmatch
+37,26: /obj/structure/cable | /obj/machinery/door/poddoor/preopen{id = "dm5"; name = "Space Shutters"} | /turf/closed/indestructible/fakeglass | /area/deathmatch
+38,26: /turf/closed/wall/r_wall | /area/deathmatch
+39,26: /turf/closed/wall/r_wall | /area/deathmatch
+40,26: /turf/closed/wall/r_wall | /area/deathmatch
+33,25: /turf/closed/wall/r_wall | /area/deathmatch
+34,25: /obj/machinery/button/door/directional/north{id = "dm5"; name = "Space Shutters Control"; pixel_x = -24} | /obj/machinery/computer/old{dir = 4} | /turf/open/indestructible/hotelwood | /area/deathmatch
+35,25: /turf/open/indestructible/hotelwood | /area/deathmatch
+36,25: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/indestructible/hotelwood | /area/deathmatch
+37,25: /obj/structure/cable | /turf/open/floor/carpet | /area/deathmatch
+38,25: /obj/machinery/status_display/evac/directional/north | /obj/machinery/light/directional/north | /obj/structure/cable | /turf/open/floor/carpet | /area/deathmatch
+39,25: /obj/structure/cable | /obj/structure/reagent_dispensers/fueltank | /turf/open/indestructible/dark | /area/deathmatch
+40,25: /obj/structure/cable | /obj/machinery/door/poddoor/preopen{id = "dm5"; name = "Space Shutters"} | /turf/closed/indestructible/fakeglass | /area/deathmatch
+33,24: /obj/structure/cable | /obj/machinery/door/poddoor/preopen{id = "dm5"; name = "Space Shutters"} | /turf/closed/indestructible/fakeglass | /area/deathmatch
+34,24: /obj/structure/cable | /obj/machinery/computer/old{dir = 4} | /turf/open/indestructible/hotelwood | /area/deathmatch
+35,24: /obj/structure/cable | /turf/open/indestructible/hotelwood | /area/deathmatch
+36,24: /obj/structure/table/wood | /obj/item/phone{desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in."; pixel_x = -3; pixel_y = 3} | /obj/item/cigbutt/cigarbutt{pixel_x = 5; pixel_y = -1} | /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/cable | /turf/open/indestructible/hotelwood | /area/deathmatch
+37,24: /obj/structure/cable | /turf/open/floor/carpet | /area/deathmatch
+38,24: /turf/open/floor/carpet | /area/deathmatch
+39,24: /obj/machinery/suit_storage_unit | /turf/open/indestructible/dark | /area/deathmatch
+40,24: /turf/closed/wall/r_wall | /area/deathmatch
+33,23: /turf/closed/wall/r_wall | /area/deathmatch
+34,23: /obj/machinery/computer/old{dir = 4} | /turf/open/indestructible/hotelwood | /area/deathmatch
+35,23: /obj/structure/chair/comfy/black{dir = 4} | /turf/open/indestructible/hotelwood | /area/deathmatch
+36,23: /obj/structure/table/wood | /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/item/reagent_containers/cup/glass/drinkingglass{pixel_x = 4; pixel_y = 4} | /obj/item/reagent_containers/cup/glass/drinkingglass{pixel_x = -2; pixel_y = -3} | /obj/item/reagent_containers/cup/glass/bottle/amaretto{pixel_x = -10; pixel_y = 10} | /turf/open/indestructible/hotelwood | /area/deathmatch
+37,23: /obj/structure/chair/wood{dir = 8} | /obj/structure/cable | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/carpet | /area/deathmatch
+38,23: /turf/open/floor/carpet | /area/deathmatch
+39,23: /obj/structure/table/wood | /obj/item/folder/red{pixel_x = -7; pixel_y = 6} | /obj/item/folder/red{pixel_x = -7} | /turf/open/indestructible/dark | /area/deathmatch
+40,23: /turf/closed/wall/r_wall | /area/deathmatch
+33,22: /turf/closed/wall/r_wall | /area/deathmatch
+34,22: /turf/closed/wall/r_wall | /area/deathmatch
+35,22: /obj/structure/table/wood | /obj/machinery/light/small/directional/west | /obj/machinery/button/door/directional/west{id = "dm6"; name = "Privacy Shutters Control"} | /turf/open/indestructible/hotelwood | /area/deathmatch
+36,22: /obj/structure/table/wood | /obj/machinery/recharger | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/indestructible/hotelwood | /area/deathmatch
+37,22: /obj/structure/chair/wood{dir = 8} | /obj/structure/cable | /turf/open/floor/carpet | /area/deathmatch
+38,22: /turf/open/floor/carpet | /area/deathmatch
+39,22: /obj/machinery/photocopier/prebuilt | /turf/open/indestructible/dark | /area/deathmatch
+40,22: /turf/closed/wall/r_wall | /area/deathmatch
+33,21: /obj/effect/turf_decal/tile/red{dir = 8} | /obj/effect/turf_decal/tile/red | /obj/structure/cable | /obj/structure/disposalpipe/trunk{dir = 2} | /obj/structure/disposaloutlet | /turf/open/indestructible/dark | /area/deathmatch
+34,21: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /obj/machinery/door/poddoor/preopen{id = "dm6"; name = "Privacy Shutters"} | /turf/open/floor/plating | /area/deathmatch
+35,21: /turf/open/indestructible/hotelwood | /area/deathmatch
+36,21: /obj/structure/cable | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/indestructible/hotelwood | /area/deathmatch
+37,21: /obj/structure/cable | /turf/open/floor/carpet | /area/deathmatch
+38,21: /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/carpet | /area/deathmatch
+39,21: /turf/closed/wall/r_wall | /area/deathmatch
+40,21: /turf/closed/wall/r_wall | /area/deathmatch
+33,20: /obj/structure/extinguisher_cabinet/directional/east | /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /obj/structure/disposalpipe/segment | /turf/open/indestructible | /area/deathmatch
+34,20: /turf/closed/wall/r_wall | /area/deathmatch
+35,20: /turf/closed/wall/r_wall | /area/deathmatch
+36,20: /obj/machinery/door/airlock/command{name = "Head of Security's Office"} | /obj/structure/cable | /obj/machinery/door/firedoor | /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/indestructible/hotelwood | /area/deathmatch
+37,20: /turf/closed/wall/r_wall | /area/deathmatch
+38,20: /turf/closed/wall/r_wall | /area/deathmatch
+39,20: /turf/closed/wall/r_wall | /area/deathmatch
+33,19: /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /obj/structure/disposalpipe/segment | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+34,19: /obj/structure/rack | /obj/item/book/manual/wiki/security_space_law{pixel_x = -5; pixel_y = 7} | /obj/item/book/manual/wiki/security_space_law{pixel_y = 4} | /obj/item/book/manual/wiki/security_space_law{pixel_x = 5; pixel_y = 2} | /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/cable | /turf/open/indestructible/hotelwood | /area/deathmatch
+35,19: /obj/structure/chair | /obj/structure/cable | /turf/open/indestructible/hotelwood | /area/deathmatch
+36,19: /obj/structure/cable | /turf/open/indestructible/hotelwood | /area/deathmatch
+37,19: /turf/open/indestructible/hotelwood | /area/deathmatch
+38,19: /turf/closed/wall/r_wall | /area/deathmatch
+33,18: /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /obj/structure/disposalpipe/segment{dir = 9} | /turf/open/indestructible | /area/deathmatch
+34,18: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/indestructible/hotelwood | /area/deathmatch
+35,18: /turf/open/indestructible/hotelwood | /area/deathmatch
+36,18: /turf/open/indestructible/hotelwood | /area/deathmatch
+37,18: /obj/machinery/light/directional/east | /turf/open/indestructible/hotelwood | /area/deathmatch
+38,18: /turf/closed/wall/r_wall | /area/deathmatch
+33,17: /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /turf/open/indestructible | /area/deathmatch
+34,17: /turf/closed/wall/r_wall | /area/deathmatch
+35,17: /turf/closed/wall/r_wall | /area/deathmatch
+36,17: /obj/machinery/door/airlock/maintenance{name = "Security Maintenance"} | /obj/effect/mapping_helpers/airlock/locked | /turf/open/floor/plating | /area/deathmatch
+37,17: /turf/closed/wall/r_wall | /area/deathmatch
+38,17: /turf/closed/wall/r_wall | /area/deathmatch
+33,16: /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /turf/open/indestructible | /area/deathmatch
+34,16: /obj/effect/turf_decal/delivery | /turf/open/indestructible | /area/deathmatch
+35,16: /obj/effect/turf_decal/bot | /obj/structure/plasticflaps/opaque{name = "Security Deliveries"} | /turf/open/indestructible | /area/deathmatch
+36,16: /turf/open/floor/plating | /area/deathmatch
+37,16: /turf/open/floor/plating | /area/deathmatch
+38,16: /turf/closed/indestructible/fakedoor | /area/deathmatch
+33,15: /obj/machinery/recharger{pixel_y = 4} | /obj/structure/table | /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /turf/open/indestructible | /area/deathmatch
+34,15: /turf/closed/wall/r_wall | /area/deathmatch
+35,15: /turf/closed/wall/r_wall | /area/deathmatch
+36,15: /turf/closed/wall | /area/deathmatch
+37,15: /turf/closed/wall | /area/deathmatch
+38,15: /turf/closed/wall | /area/deathmatch
+39,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,14: /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /obj/structure/cable | /turf/open/indestructible | /area/deathmatch
+34,14: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/floor/iron/grimy | /area/deathmatch
+35,14: /turf/open/floor/iron/grimy | /area/deathmatch
+36,14: /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/floor/iron/grimy | /area/deathmatch
+37,14: /obj/machinery/light/small/directional/north | /turf/open/floor/iron/grimy | /area/deathmatch
+38,14: /obj/item/phone{desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in."; pixel_x = -3; pixel_y = 3} | /obj/item/cigbutt/cigarbutt{pixel_x = 5; pixel_y = -1} | /obj/structure/table/wood | /turf/open/floor/iron/grimy | /area/deathmatch
+39,14: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,13: /obj/structure/rack | /obj/effect/turf_decal/tile/red{dir = 4} | /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/indestructible | /area/deathmatch
+34,13: /turf/closed/wall/r_wall | /area/deathmatch
+35,13: /obj/structure/chair | /turf/open/floor/iron/grimy | /area/deathmatch
+36,13: /obj/structure/chair | /turf/open/floor/iron/grimy | /area/deathmatch
+37,13: /obj/structure/chair | /turf/open/floor/iron/grimy | /area/deathmatch
+38,13: /obj/item/paper_bin{pixel_x = -3; pixel_y = 7} | /obj/structure/table/wood | /obj/item/taperecorder{pixel_x = 8; pixel_y = -1} | /turf/open/floor/iron/grimy | /area/deathmatch
+39,13: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,12: /turf/closed/wall/r_wall | /area/deathmatch
+34,12: /turf/closed/wall/r_wall | /area/deathmatch
+35,12: /obj/structure/grille/broken | /turf/open/floor/plating | /area/deathmatch
+36,12: /obj/effect/spawner/structure/window/reinforced/tinted | /turf/open/floor/plating | /area/deathmatch
+37,12: /obj/effect/spawner/structure/window/reinforced/tinted | /turf/open/floor/plating | /area/deathmatch
+38,12: /turf/closed/wall | /area/deathmatch
+39,12: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,11: /turf/closed/wall/r_wall | /area/deathmatch
+34,11: /turf/open/indestructible/dark | /area/deathmatch
+35,11: /turf/open/indestructible/dark | /area/deathmatch
+36,11: /turf/open/indestructible/dark | /area/deathmatch
+37,11: /turf/open/indestructible/dark | /area/deathmatch
+38,11: /turf/open/indestructible/dark | /area/deathmatch
+39,11: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,10: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security/glass{name = "Security Airlock"} | /turf/open/indestructible/dark | /area/deathmatch
+34,10: /turf/open/indestructible/dark | /area/deathmatch
+35,10: /obj/structure/chair{dir = 4} | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible/dark | /area/deathmatch
+36,10: /obj/structure/table | /obj/item/flashlight/lamp | /turf/open/indestructible/dark | /area/deathmatch
+37,10: /obj/structure/chair{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+38,10: /turf/open/indestructible/dark | /area/deathmatch
+39,10: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,9: /turf/closed/wall/r_wall | /area/deathmatch
+34,9: /turf/open/indestructible/dark | /area/deathmatch
+35,9: /obj/structure/chair{dir = 4} | /turf/open/indestructible/dark | /area/deathmatch
+36,9: /obj/structure/table | /obj/item/folder/red | /obj/item/taperecorder | /turf/open/indestructible/dark | /area/deathmatch
+37,9: /obj/structure/chair{dir = 8} | /turf/open/indestructible/dark | /area/deathmatch
+38,9: /turf/open/indestructible/dark | /area/deathmatch
+39,9: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,8: /turf/closed/wall/r_wall | /area/deathmatch
+34,8: /turf/closed/indestructible/reinforced | /area/deathmatch
+35,8: /turf/closed/indestructible/reinforced | /area/deathmatch
+36,8: /turf/closed/indestructible/reinforced | /area/deathmatch
+37,8: /turf/closed/indestructible/reinforced | /area/deathmatch
+38,8: /turf/closed/indestructible/reinforced | /area/deathmatch
+39,8: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,7: /obj/structure/table/wood | /obj/machinery/computer/security/wooden_tv{pixel_x = 3; pixel_y = 2} | /obj/machinery/button/door/directional/north{id = "dm7"; name = "detective's office shutters control"} | /turf/open/floor/carpet | /area/deathmatch
+34,7: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,6: /obj/machinery/computer/old{dir = 8} | /turf/open/floor/carpet | /area/deathmatch
+34,6: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,5: /obj/machinery/computer/old{dir = 8} | /turf/open/floor/carpet | /area/deathmatch
+34,5: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,4: /obj/machinery/vending/wardrobe/det_wardrobe | /turf/open/floor/iron/grimy | /area/deathmatch
+34,4: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,3: /turf/closed/indestructible/reinforced | /area/deathmatch
+34,3: /turf/closed/indestructible/reinforced | /area/deathmatch

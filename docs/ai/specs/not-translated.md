@@ -3454,7 +3454,7 @@ fitness (`calculate_fitness`, `compare_fitness`); Pwr Game (`drink_reagents.dm:6
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `deathmatch_modifier.dm:600` | the deathmatch's legendary athletics | a deathmatch | with the deathmatch (not ported) | (not ported) |
+| `deathmatch_modifier.dm:600` | nothing: the deathmatch's legendary athletics is ported with the deathmatch (section 385) | | | `modules/deathmatch/deathmatch_modifier.cs` |
 ## 222. The MODsuit modules (gaps MO2, D333)
 Translated whole: `modules/mod/modules/` `modules_engineering.dm`, `modules_medical.dm`, `modules_security.dm` (with the mirage
 grenade), `modules_service.dm`, `modules_science.dm`, `modules_maint.dm`, `modules_timeline.dm`, `module_holding.dm`,

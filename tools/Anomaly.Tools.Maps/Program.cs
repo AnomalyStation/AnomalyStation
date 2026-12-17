@@ -240,6 +240,8 @@ public static class Program
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(CtfMaps);
         // The basketball minigame's stadiums (/datum/lazy_template/basketball's map_name values), at maps/minigame/basketball/<name>.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(BasketballMaps);
+        // The deathmatch minigame's arenas (the lazy templates of code/modules/deathmatch/deathmatch_maps.dm), at maps/minigame/deathmatch/<name>.as3dmap
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(DeathmatchMaps);
         // Gaps BR1 (D339): the virtual domains the quantum server loads (lazy templates at maps/virtual_domains/<name>.as3dmap) and the
         // safehouses their modular map roots load (maps/safehouses/<name>.as3dmap)
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(VirtualDomains);
@@ -340,6 +342,15 @@ public static class Program
     internal static readonly string[] BasketballMaps = ["minigame/basketball/stadium.dmm", "minigame/basketball/lusty_xenomorphs.dmm",
         "minigame/basketball/space_surfers.dmm", "minigame/basketball/greytide_worldwide.dmm", "minigame/basketball/ass_blast_usa.dmm",
         "minigame/basketball/soviet_bear.dmm", "minigame/basketball/ash_gladiators.dmm", "minigame/basketball/beach_bums.dmm"];
+
+    /// <summary>
+    /// The deathmatch minigame's arenas: every map of tg's _maps/minigame/deathmatch (the map_name of each subtype of
+    /// /datum/lazy_template/deathmatch).
+    /// </summary>
+    internal static readonly string[] DeathmatchMaps = new[] { "OSHA_violator", "arena_station", "backalley", "deep_space", "finaldestination",
+        "instagib", "lattice_battles", "maint_mania", "meat_tower", "mech_madness", "meta_brig", "ragecage", "ragin_mages", "ragnarok",
+        "secu_ring", "shooting_range", "sniper_elite", "species_warfare", "sunrise", "train", "underground_arena" }
+        .Select(name => "minigame/deathmatch/" + name + ".dmm").ToArray();
 
     /// <summary>
     /// Gaps BR1 (D339): every virtual domain of tg's _maps/virtual_domains (the subtypes of /datum/lazy_template/virtual_domain, their

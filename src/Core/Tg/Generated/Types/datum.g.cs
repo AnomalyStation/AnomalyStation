@@ -38654,7 +38654,7 @@ public partial class datum_deathmatch_lobby : datum
     public DmList players; // tg: code/modules/deathmatch/deathmatch_lobby.dm:5
     public DmList observers; // tg: code/modules/deathmatch/deathmatch_lobby.dm:7
     public datum_lazy_template_deathmatch map; // tg: code/modules/deathmatch/deathmatch_lobby.dm:9
-    public Type location; // tg: code/modules/deathmatch/deathmatch_lobby.dm:11
+    public object location; // tg: code/modules/deathmatch/deathmatch_lobby.dm:11
     public float playing = 0; // tg: code/modules/deathmatch/deathmatch_lobby.dm:13
     public object ready_count; // tg: code/modules/deathmatch/deathmatch_lobby.dm:15
     public DmList loadouts; // tg: code/modules/deathmatch/deathmatch_lobby.dm:17

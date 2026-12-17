@@ -1,0 +1,644 @@
+anomaly-map 1
+source _maps/minigame/deathmatch/underground_arena.dmm tg 1d99bd7f
+size 30 30 1
+chunk 32
+default /turf/open/chasm/true | /area/deathmatch
+
+[chunk 1 1 1]
+1,30: /turf/closed/indestructible/riveted | /area/deathmatch
+2,30: /turf/closed/indestructible/riveted | /area/deathmatch
+3,30: /turf/closed/indestructible/riveted | /area/deathmatch
+4,30: /turf/closed/indestructible/riveted | /area/deathmatch
+5,30: /turf/closed/indestructible/riveted | /area/deathmatch
+6,30: /turf/closed/indestructible/riveted | /area/deathmatch
+7,30: /turf/closed/indestructible/riveted | /area/deathmatch
+8,30: /turf/closed/indestructible/riveted | /area/deathmatch
+9,30: /turf/closed/indestructible/riveted | /area/deathmatch
+10,30: /turf/closed/indestructible/riveted | /area/deathmatch
+11,30: /turf/closed/indestructible/riveted | /area/deathmatch
+12,30: /turf/closed/indestructible/riveted | /area/deathmatch
+13,30: /turf/closed/indestructible/riveted | /area/deathmatch
+14,30: /turf/closed/indestructible/riveted | /area/deathmatch
+15,30: /turf/closed/indestructible/riveted | /area/deathmatch
+16,30: /turf/closed/indestructible/riveted | /area/deathmatch
+17,30: /turf/closed/indestructible/riveted | /area/deathmatch
+18,30: /turf/closed/indestructible/riveted | /area/deathmatch
+19,30: /turf/closed/indestructible/riveted | /area/deathmatch
+20,30: /turf/closed/indestructible/riveted | /area/deathmatch
+21,30: /turf/closed/indestructible/riveted | /area/deathmatch
+22,30: /turf/closed/indestructible/riveted | /area/deathmatch
+23,30: /turf/closed/indestructible/riveted | /area/deathmatch
+24,30: /turf/closed/indestructible/riveted | /area/deathmatch
+25,30: /turf/closed/indestructible/riveted | /area/deathmatch
+26,30: /turf/closed/indestructible/riveted | /area/deathmatch
+27,30: /turf/closed/indestructible/riveted | /area/deathmatch
+28,30: /turf/closed/indestructible/riveted | /area/deathmatch
+29,30: /turf/closed/indestructible/riveted | /area/deathmatch
+30,30: /turf/closed/indestructible/riveted | /area/deathmatch
+1,29: /turf/closed/indestructible/riveted | /area/deathmatch
+30,29: /turf/closed/indestructible/riveted | /area/deathmatch
+1,28: /turf/closed/indestructible/riveted | /area/deathmatch
+30,28: /turf/closed/indestructible/riveted | /area/deathmatch
+1,27: /turf/closed/indestructible/riveted | /area/deathmatch
+4,27: /turf/closed/indestructible/riveted | /area/deathmatch
+5,27: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+6,27: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+7,27: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+8,27: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+9,27: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+10,27: /turf/closed/indestructible/riveted | /area/deathmatch
+11,27: /turf/closed/indestructible/riveted | /area/deathmatch
+12,27: /obj/effect/turf_decal/siding/wideplating/dark{dir = 9} | /turf/open/indestructible/vault | /area/deathmatch
+16,27: /obj/effect/turf_decal/siding/wideplating/dark{dir = 5} | /obj/machinery/deployable_turret | /turf/open/indestructible/vault | /area/deathmatch
+17,27: /turf/closed/indestructible/riveted | /area/deathmatch
+18,27: /turf/closed/indestructible/riveted | /area/deathmatch
+19,27: /turf/closed/indestructible/riveted | /area/deathmatch
+20,27: /obj/structure/railing{dir = 1} | /obj/structure/table/reinforced | /obj/machinery/microwave | /obj/item/kitchen/fork | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/indestructible/vault | /area/deathmatch
+21,27: /obj/structure/railing{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/indestructible/vault | /area/deathmatch
+22,27: /obj/structure/railing{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/indestructible/vault | /area/deathmatch
+23,27: /obj/item/stack/rods/ten | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/indestructible/vault | /area/deathmatch
+24,27: /obj/item/stack/rods/ten | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/indestructible/vault | /area/deathmatch
+25,27: /obj/structure/railing{dir = 1} | /obj/structure/table/reinforced | /obj/item/shield/roman | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/indestructible/vault | /area/deathmatch
+26,27: /turf/closed/indestructible/riveted | /area/deathmatch
+27,27: /turf/closed/indestructible/riveted | /area/deathmatch
+30,27: /turf/closed/indestructible/riveted | /area/deathmatch
+1,26: /turf/closed/indestructible/riveted | /area/deathmatch
+4,26: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/spawner/random/contraband/grenades/cluster | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,26: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,26: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,26: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+8,26: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+9,26: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+10,26: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,26: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,26: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+16,26: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /obj/structure/barricade/security/murderdome | /turf/open/indestructible/vault | /area/deathmatch
+17,26: /turf/closed/indestructible/riveted | /area/deathmatch
+18,26: /obj/effect/decal/cleanable/dirt/dust | /obj/item/storage/medkit/tactical/premium | /obj/structure/table/reinforced | /obj/structure/window/spawner/directional/south | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+19,26: /turf/closed/indestructible/riveted | /area/deathmatch
+20,26: /obj/structure/table/reinforced | /obj/item/storage/box/donkpockets/donkpocketpizza | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+21,26: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,26: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,26: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+24,26: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,26: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,26: /obj/machinery/light/floor | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,26: /turf/closed/indestructible/riveted | /area/deathmatch
+30,26: /turf/closed/indestructible/riveted | /area/deathmatch
+1,25: /turf/closed/indestructible/riveted | /area/deathmatch
+4,25: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,25: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,25: /obj/machinery/light/floor | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,25: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+8,25: /obj/structure/lattice/catwalk | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/chasm/true | /area/deathmatch
+9,25: /obj/structure/lattice/catwalk | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/chasm/true | /area/deathmatch
+10,25: /obj/machinery/light/floor | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,25: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+13,25: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+14,25: /obj/structure/lattice/catwalk | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/chasm/true | /area/deathmatch
+15,25: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+16,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+17,25: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+18,25: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+19,25: /turf/closed/indestructible/riveted | /area/deathmatch
+20,25: /turf/closed/indestructible/riveted | /area/deathmatch
+21,25: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+22,25: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+23,25: /turf/closed/indestructible/riveted | /area/deathmatch
+24,25: /turf/closed/indestructible/riveted | /area/deathmatch
+25,25: /obj/item/food/roast_dinner | /obj/structure/table/reinforced | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,25: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,25: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+30,25: /turf/closed/indestructible/riveted | /area/deathmatch
+1,24: /turf/closed/indestructible/riveted | /area/deathmatch
+4,24: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,24: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,24: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,24: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+8,24: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+9,24: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+10,24: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,24: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,24: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+16,24: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+17,24: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+18,24: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+19,24: /obj/structure/barricade/security/murderdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,24: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+21,24: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,24: /obj/item/gun/ballistic/automatic/pistol/m1911 | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,24: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+24,24: /turf/closed/indestructible/riveted | /area/deathmatch
+25,24: /turf/closed/indestructible/riveted | /area/deathmatch
+26,24: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+27,24: /turf/closed/indestructible/riveted | /area/deathmatch
+30,24: /turf/closed/indestructible/riveted | /area/deathmatch
+1,23: /turf/closed/indestructible/riveted | /area/deathmatch
+4,23: /turf/closed/indestructible/riveted | /area/deathmatch
+5,23: /obj/structure/mystery_box/tdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,23: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,23: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+8,23: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+9,23: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+10,23: /obj/structure/table/reinforced | /obj/item/gun/ballistic/revolver/c38 | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,23: /obj/structure/table/reinforced | /obj/item/clothing/suit/armor/vest/alt | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+16,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /obj/item/gun/ballistic/automatic/m90/unrestricted | /turf/open/indestructible/vault | /area/deathmatch
+17,23: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 2} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+18,23: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+19,23: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,23: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+21,23: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,23: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,23: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+24,23: /obj/structure/barricade/wooden | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+26,23: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 2} | /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+27,23: /obj/structure/railing{dir = 4} | /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+30,23: /turf/closed/indestructible/riveted | /area/deathmatch
+1,22: /turf/closed/indestructible/riveted | /area/deathmatch
+4,22: /turf/closed/indestructible/riveted | /area/deathmatch
+5,22: /turf/closed/indestructible/riveted | /area/deathmatch
+6,22: /turf/closed/indestructible/riveted | /area/deathmatch
+7,22: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+8,22: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /obj/structure/barricade/security/murderdome | /turf/open/indestructible/vault | /area/deathmatch
+9,22: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+10,22: /turf/closed/indestructible/riveted | /area/deathmatch
+11,22: /turf/closed/indestructible/riveted | /area/deathmatch
+12,22: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/structure/barricade/security/murderdome | /turf/open/indestructible/vault | /area/deathmatch
+16,22: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/vault | /area/deathmatch
+17,22: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+18,22: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+19,22: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,22: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+21,22: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,22: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,22: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+24,22: /obj/structure/barricade/wooden | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,22: /obj/item/gun/ballistic/revolver/nagant | /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+26,22: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+27,22: /obj/structure/railing{dir = 4} | /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+30,22: /turf/closed/indestructible/riveted | /area/deathmatch
+1,21: /turf/closed/indestructible/riveted | /area/deathmatch
+4,21: /turf/closed/indestructible/riveted | /area/deathmatch
+5,21: /obj/structure/mystery_box/tdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,21: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,21: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+8,21: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+9,21: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+10,21: /obj/structure/table/reinforced | /obj/item/storage/medkit/tactical/premium | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,21: /obj/structure/table/reinforced | /obj/item/clothing/suit/armor/vest/alt | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,21: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+16,21: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+17,21: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+18,21: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+19,21: /obj/structure/barricade/security/murderdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,21: /obj/structure/mystery_box/tdome | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+21,21: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,21: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,21: /obj/structure/mystery_box/tdome | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+24,21: /obj/structure/barricade/security/murderdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,21: /turf/closed/indestructible/riveted | /area/deathmatch
+26,21: /obj/structure/barricade/security/murderdome | /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+27,21: /turf/closed/indestructible/riveted | /area/deathmatch
+30,21: /turf/closed/indestructible/riveted | /area/deathmatch
+1,20: /turf/closed/indestructible/riveted | /area/deathmatch
+4,20: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,20: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,20: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,20: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+8,20: /obj/effect/decal/cleanable/blood/old | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+9,20: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+10,20: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,20: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,20: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+13,20: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+14,20: /obj/structure/lattice/catwalk | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/chasm/true | /area/deathmatch
+15,20: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+16,20: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/vault | /area/deathmatch
+17,20: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+18,20: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+19,20: /obj/structure/barricade/security/murderdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,20: /obj/structure/barricade/security/murderdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+21,20: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,20: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,20: /obj/structure/barricade/security/murderdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+24,20: /obj/structure/barricade/security/murderdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,20: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,20: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,20: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+30,20: /turf/closed/indestructible/riveted | /area/deathmatch
+1,19: /turf/closed/indestructible/riveted | /area/deathmatch
+4,19: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,19: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,19: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,19: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+8,19: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+9,19: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+10,19: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,19: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,19: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+16,19: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+17,19: /obj/effect/turf_decal/siding/wideplating/dark{dir = 5} | /turf/open/indestructible/vault | /area/deathmatch
+18,19: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+19,19: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,19: /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+21,19: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,19: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,19: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+24,19: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,19: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,19: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,19: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+30,19: /turf/closed/indestructible/riveted | /area/deathmatch
+1,18: /turf/closed/indestructible/riveted | /area/deathmatch
+4,18: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/machinery/light/floor | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,18: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,18: /turf/closed/indestructible/riveted | /area/deathmatch
+7,18: /turf/closed/indestructible/riveted | /area/deathmatch
+8,18: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/vault | /area/deathmatch
+9,18: /turf/closed/indestructible/riveted | /area/deathmatch
+10,18: /turf/closed/indestructible/riveted | /area/deathmatch
+11,18: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,18: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/machinery/light/floor | /turf/open/indestructible/vault | /area/deathmatch
+17,18: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+18,18: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+19,18: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,18: /turf/closed/indestructible/riveted | /area/deathmatch
+21,18: /obj/structure/table/reinforced | /obj/item/ammo_box/speedloader/strilka310/surplus | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,18: /obj/item/gun/ballistic/rifle/boltaction/prime | /obj/structure/table/reinforced | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,18: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 2} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+24,18: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,18: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,18: /obj/machinery/light/floor | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,18: /turf/closed/indestructible/riveted | /area/deathmatch
+30,18: /turf/closed/indestructible/riveted | /area/deathmatch
+1,17: /turf/closed/indestructible/riveted | /area/deathmatch
+4,17: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/railing/corner/end | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,17: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,17: /turf/closed/indestructible/riveted | /area/deathmatch
+7,17: /obj/structure/mystery_box/tdome | /turf/open/indestructible/vault | /area/deathmatch
+8,17: /turf/open/indestructible/vault | /area/deathmatch
+9,17: /obj/effect/spawner/random/contraband/armory | /obj/item/clothing/suit/armor/bone | /obj/structure/table/reinforced | /turf/open/indestructible/vault | /area/deathmatch
+10,17: /turf/closed/indestructible/riveted | /area/deathmatch
+11,17: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,17: /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /turf/open/indestructible/vault | /area/deathmatch
+13,17: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+14,17: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+15,17: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+16,17: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+17,17: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+18,17: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+19,17: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,17: /turf/closed/indestructible/riveted | /area/deathmatch
+21,17: /turf/closed/indestructible/riveted | /area/deathmatch
+22,17: /turf/closed/indestructible/riveted | /area/deathmatch
+23,17: /turf/closed/indestructible/riveted | /area/deathmatch
+24,17: /turf/closed/indestructible/riveted | /area/deathmatch
+25,17: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/vault | /area/deathmatch
+26,17: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+27,17: /turf/closed/indestructible/riveted | /area/deathmatch
+30,17: /turf/closed/indestructible/riveted | /area/deathmatch
+1,16: /turf/closed/indestructible/riveted | /area/deathmatch
+4,16: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/landmark/deathmatch_player_spawn | /obj/structure/railing{dir = 8} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,16: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,16: /obj/effect/spawner/structure/window | /turf/open/indestructible/plating | /area/deathmatch
+7,16: /turf/open/indestructible/vault | /area/deathmatch
+8,16: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible/vault | /area/deathmatch
+9,16: /obj/structure/chair/office/tactical{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+10,16: /obj/effect/spawner/structure/window | /turf/open/indestructible/plating | /area/deathmatch
+11,16: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,16: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+13,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+14,16: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+15,16: /obj/structure/lattice/catwalk | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/chasm/true | /area/deathmatch
+16,16: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+17,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+18,16: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+19,16: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 2} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,16: /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/indestructible/plating | /area/deathmatch
+21,16: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+22,16: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+23,16: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/remains/human | /turf/open/indestructible/plating | /area/deathmatch
+24,16: /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/indestructible/plating | /area/deathmatch
+25,16: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,16: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,16: /turf/closed/indestructible/riveted | /area/deathmatch
+30,16: /turf/closed/indestructible/riveted | /area/deathmatch
+1,15: /turf/closed/indestructible/riveted | /area/deathmatch
+4,15: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/railing{dir = 8} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,15: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,15: /obj/effect/spawner/structure/window | /turf/open/indestructible/plating | /area/deathmatch
+7,15: /obj/effect/spawner/random/medical/medkit_rare | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/vault | /area/deathmatch
+8,15: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/indestructible/vault | /area/deathmatch
+9,15: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/vault | /area/deathmatch
+10,15: /obj/effect/spawner/structure/window | /turf/open/indestructible/plating | /area/deathmatch
+11,15: /obj/item/gun/ballistic/shotgun/sc_pump | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,15: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+13,15: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+14,15: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+15,15: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+16,15: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+17,15: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+18,15: /obj/effect/turf_decal/siding/wideplating/dark{dir = 5} | /turf/open/indestructible/vault | /area/deathmatch
+19,15: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,15: /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/indestructible/plating | /area/deathmatch
+21,15: /obj/lightning_thrower | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+22,15: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+23,15: /obj/lightning_thrower | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+24,15: /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/plating | /area/deathmatch
+25,15: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,15: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,15: /obj/structure/railing{dir = 4} | /obj/structure/table/reinforced | /obj/item/gun/ballistic/revolver/c38 | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+30,15: /turf/closed/indestructible/riveted | /area/deathmatch
+1,14: /turf/closed/indestructible/riveted | /area/deathmatch
+4,14: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/railing/corner/end{dir = 8} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,14: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,14: /turf/closed/indestructible/riveted | /area/deathmatch
+7,14: /obj/effect/spawner/random/contraband/armory | /obj/item/clothing/suit/armor/bone | /turf/open/indestructible/vault | /area/deathmatch
+8,14: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/vault | /area/deathmatch
+9,14: /obj/structure/mystery_box/tdome | /turf/open/indestructible/vault | /area/deathmatch
+10,14: /turf/closed/indestructible/riveted | /area/deathmatch
+11,14: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,14: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+13,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/vault | /area/deathmatch
+18,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+19,14: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,14: /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/plating | /area/deathmatch
+21,14: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/remains/human | /turf/open/indestructible/plating | /area/deathmatch
+22,14: /obj/item/clothing/suit/armor/swat | /obj/item/clothing/head/helmet/swat/nanotrasen | /obj/effect/decal/cleanable/dirt/dust | /obj/item/melee/energy/sword | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/plating | /area/deathmatch
+23,14: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+24,14: /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/indestructible/plating | /area/deathmatch
+25,14: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,14: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,14: /obj/structure/railing{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+30,14: /turf/closed/indestructible/riveted | /area/deathmatch
+1,13: /turf/closed/indestructible/riveted | /area/deathmatch
+4,13: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/blood/old | /obj/machinery/light/floor | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,13: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,13: /turf/closed/indestructible/riveted | /area/deathmatch
+7,13: /turf/closed/indestructible/riveted | /area/deathmatch
+8,13: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/indestructible/vault | /area/deathmatch
+9,13: /turf/closed/indestructible/riveted | /area/deathmatch
+10,13: /turf/closed/indestructible/riveted | /area/deathmatch
+11,13: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,13: /obj/effect/decal/cleanable/blood/old | /obj/machinery/light/floor | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+13,13: /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /turf/open/indestructible/vault | /area/deathmatch
+14,13: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+18,13: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/vault | /area/deathmatch
+19,13: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,13: /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/indestructible/plating | /area/deathmatch
+21,13: /obj/lightning_thrower | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+22,13: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/remains/human | /turf/open/indestructible/plating | /area/deathmatch
+23,13: /obj/lightning_thrower | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+24,13: /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/indestructible/plating | /area/deathmatch
+25,13: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,13: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,13: /obj/structure/railing{dir = 4} | /obj/structure/mystery_box/tdome | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+30,13: /turf/closed/indestructible/riveted | /area/deathmatch
+1,12: /turf/closed/indestructible/riveted | /area/deathmatch
+4,12: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,12: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,12: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,12: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+8,12: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+9,12: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+10,12: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,12: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,12: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+13,12: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+14,12: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+16,12: /obj/structure/lattice/catwalk | /obj/item/storage/toolbox/guncase/rocketlauncher{weapon_to_spawn = /obj/item/gun/ballistic/rocketlauncher/unrestricted} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 2} | /turf/open/chasm/true | /area/deathmatch
+17,12: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+18,12: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+19,12: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+20,12: /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/plating | /area/deathmatch
+21,12: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+22,12: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+23,12: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/plating | /area/deathmatch
+24,12: /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/indestructible/plating | /area/deathmatch
+25,12: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,12: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,12: /turf/closed/indestructible/riveted | /area/deathmatch
+30,12: /turf/closed/indestructible/riveted | /area/deathmatch
+1,11: /turf/closed/indestructible/riveted | /area/deathmatch
+4,11: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,11: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,11: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,11: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+8,11: /obj/item/gun/ballistic/revolver/reverse | /obj/effect/decal/cleanable/blood/old | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+9,11: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+10,11: /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,11: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,11: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+13,11: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+14,11: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+18,11: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/vault | /area/deathmatch
+19,11: /obj/effect/turf_decal/siding/wideplating/dark{dir = 5} | /obj/machinery/light/floor | /turf/open/indestructible/vault | /area/deathmatch
+20,11: /turf/closed/indestructible/riveted | /area/deathmatch
+21,11: /turf/closed/indestructible/riveted | /area/deathmatch
+22,11: /turf/closed/indestructible/riveted | /area/deathmatch
+23,11: /turf/closed/indestructible/riveted | /area/deathmatch
+24,11: /turf/closed/indestructible/riveted | /area/deathmatch
+25,11: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+26,11: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+27,11: /turf/closed/indestructible/riveted | /area/deathmatch
+30,11: /turf/closed/indestructible/riveted | /area/deathmatch
+1,10: /turf/closed/indestructible/riveted | /area/deathmatch
+4,10: /turf/closed/indestructible/riveted | /area/deathmatch
+5,10: /obj/structure/mystery_box/tdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,10: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,10: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+8,10: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+9,10: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+10,10: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,10: /obj/structure/table/reinforced | /obj/item/grenade/frag/mega | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,10: /obj/structure/table/reinforced | /obj/item/ammo_casing/shotgun/frag12 | /obj/item/ammo_casing/shotgun/frag12 | /obj/item/ammo_casing/shotgun/frag12 | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+13,10: /obj/structure/table/reinforced | /obj/item/gun/ballistic/automatic/pistol/m1911 | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+14,10: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+19,10: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+20,10: /turf/closed/indestructible/riveted | /area/deathmatch
+21,10: /obj/effect/landmark/deathmatch_player_spawn | /obj/structure/bed/maint | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,10: /obj/effect/spawner/random/entertainment/drugs | /obj/effect/spawner/random/entertainment/drugs | /obj/effect/spawner/random/entertainment/drugs | /obj/effect/spawner/random/entertainment/drugs | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,10: /turf/closed/indestructible/riveted | /area/deathmatch
+24,10: /obj/item/clothing/suit/armor/vest/russian_coat | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,10: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,10: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,10: /turf/closed/indestructible/riveted | /area/deathmatch
+30,10: /turf/closed/indestructible/riveted | /area/deathmatch
+1,9: /turf/closed/indestructible/riveted | /area/deathmatch
+4,9: /turf/closed/indestructible/riveted | /area/deathmatch
+5,9: /turf/closed/indestructible/riveted | /area/deathmatch
+6,9: /turf/closed/indestructible/riveted | /area/deathmatch
+7,9: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+8,9: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /obj/structure/barricade/security/murderdome | /turf/open/indestructible/vault | /area/deathmatch
+9,9: /obj/effect/turf_decal/siding/wideplating/dark | /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/indestructible/vault | /area/deathmatch
+10,9: /turf/closed/indestructible/riveted | /area/deathmatch
+11,9: /turf/closed/indestructible/riveted | /area/deathmatch
+12,9: /turf/closed/indestructible/riveted | /area/deathmatch
+13,9: /turf/closed/indestructible/riveted | /area/deathmatch
+14,9: /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /obj/structure/barricade/security/murderdome | /turf/open/indestructible/vault | /area/deathmatch
+15,9: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 8} | /obj/structure/barricade/security/murderdome | /turf/open/indestructible/vault | /area/deathmatch
+19,9: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+20,9: /obj/machinery/door/airlock/grunge | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+21,9: /obj/machinery/light/floor | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,9: /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,9: /turf/closed/indestructible/riveted | /area/deathmatch
+24,9: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,9: /obj/structure/barricade/security/murderdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,9: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,9: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/machinery/conveyor/auto{dir = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+30,9: /turf/closed/indestructible/riveted | /area/deathmatch
+1,8: /turf/closed/indestructible/riveted | /area/deathmatch
+4,8: /turf/closed/indestructible/riveted | /area/deathmatch
+5,8: /obj/structure/mystery_box/tdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,8: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,8: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+8,8: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+9,8: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+10,8: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,8: /turf/closed/indestructible/riveted | /area/deathmatch
+12,8: /obj/structure/mystery_box/tdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+13,8: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+14,8: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+15,8: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+19,8: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+20,8: /obj/structure/table/reinforced | /obj/structure/window/plasma/spawner/directional/north | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+21,8: /obj/structure/chair/office/tactical{dir = 8} | /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,8: /obj/structure/mystery_box/tdome | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,8: /turf/closed/indestructible/riveted | /area/deathmatch
+24,8: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,8: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,8: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,8: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/machinery/conveyor/auto{dir = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+30,8: /turf/closed/indestructible/riveted | /area/deathmatch
+1,7: /turf/closed/indestructible/riveted | /area/deathmatch
+4,7: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,7: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,7: /obj/machinery/light/floor | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,7: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+8,7: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+9,7: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+10,7: /obj/machinery/light/floor | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,7: /obj/structure/barricade/wooden | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,7: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+13,7: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+14,7: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+15,7: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+19,7: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+20,7: /turf/closed/indestructible/riveted | /area/deathmatch
+21,7: /turf/closed/indestructible/riveted | /area/deathmatch
+22,7: /turf/closed/indestructible/riveted | /area/deathmatch
+23,7: /turf/closed/indestructible/riveted | /area/deathmatch
+24,7: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,7: /obj/structure/barricade/security/murderdome | /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,7: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,7: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/machinery/conveyor/auto{dir = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+30,7: /turf/closed/indestructible/riveted | /area/deathmatch
+1,6: /turf/closed/indestructible/riveted | /area/deathmatch
+4,6: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+5,6: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,6: /obj/machinery/light/floor | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,6: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+8,6: /obj/structure/lattice/catwalk | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/chasm/true | /area/deathmatch
+9,6: /obj/structure/lattice/catwalk | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/chasm/true | /area/deathmatch
+10,6: /obj/machinery/light/floor | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,6: /obj/structure/barricade/wooden | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+12,6: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+13,6: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+14,6: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+15,6: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/indestructible/vault | /area/deathmatch
+16,6: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+17,6: /obj/structure/lattice/catwalk | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/chasm/true | /area/deathmatch
+18,6: /obj/structure/lattice/catwalk | /turf/open/chasm/true | /area/deathmatch
+19,6: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+20,6: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+21,6: /obj/structure/barricade/security/murderdome | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,6: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,6: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+24,6: /obj/item/gun/ballistic/rifle/rebarxbow/syndie | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,6: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,6: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,6: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/machinery/conveyor/auto{dir = 4} | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+30,6: /turf/closed/indestructible/riveted | /area/deathmatch
+1,5: /turf/closed/indestructible/riveted | /area/deathmatch
+4,5: /turf/closed/indestructible/riveted | /area/deathmatch
+5,5: /obj/structure/table/reinforced | /obj/item/reagent_containers/spray/waterflower/superlube | /obj/structure/window/plasma/spawner/directional/east | /obj/structure/window/plasma/spawner/directional/north | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+6,5: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+7,5: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+8,5: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+9,5: /obj/structure/table/reinforced | /obj/item/clothing/suit/armor/vest/alt | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+10,5: /obj/item/gun/ballistic/automatic/wt550 | /obj/structure/table/reinforced | /obj/item/ammo_box/magazine/wt550m9 | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+11,5: /turf/closed/indestructible/riveted | /area/deathmatch
+12,5: /obj/structure/table/reinforced | /obj/item/grenade/mirage | /obj/item/grenade/mirage | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+13,5: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+14,5: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+15,5: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/vault | /area/deathmatch
+19,5: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/indestructible/vault | /area/deathmatch
+20,5: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+21,5: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+22,5: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+23,5: /obj/structure/barricade/security/murderdome | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+24,5: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,5: /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,5: /obj/structure/mystery_box/tdome | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+27,5: /turf/closed/indestructible/riveted | /area/deathmatch
+30,5: /turf/closed/indestructible/riveted | /area/deathmatch
+1,4: /turf/closed/indestructible/riveted | /area/deathmatch
+4,4: /turf/closed/indestructible/riveted | /area/deathmatch
+5,4: /turf/closed/indestructible/riveted | /area/deathmatch
+6,4: /turf/closed/indestructible/riveted | /area/deathmatch
+7,4: /turf/closed/indestructible/riveted | /area/deathmatch
+8,4: /turf/closed/indestructible/riveted | /area/deathmatch
+9,4: /turf/closed/indestructible/riveted | /area/deathmatch
+10,4: /turf/closed/indestructible/riveted | /area/deathmatch
+11,4: /turf/closed/indestructible/riveted | /area/deathmatch
+12,4: /turf/closed/indestructible/riveted | /area/deathmatch
+13,4: /obj/structure/railing | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+14,4: /obj/effect/spawner/random/contraband/grenades/cluster | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+15,4: /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /turf/open/indestructible/vault | /area/deathmatch
+19,4: /obj/effect/turf_decal/siding/wideplating/dark{dir = 6} | /turf/open/indestructible/vault | /area/deathmatch
+20,4: /turf/closed/indestructible/riveted | /area/deathmatch
+21,4: /turf/closed/indestructible/riveted | /area/deathmatch
+22,4: /turf/closed/indestructible/riveted | /area/deathmatch
+23,4: /turf/closed/indestructible/riveted | /area/deathmatch
+24,4: /obj/effect/turf_decal/stripes/line{dir = 2} | /obj/machinery/conveyor/auto | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+25,4: /obj/effect/turf_decal/stripes/line{dir = 2} | /obj/machinery/conveyor/auto | /turf/open/indestructible/dark/smooth_large | /area/deathmatch
+26,4: /turf/closed/indestructible/riveted | /area/deathmatch
+27,4: /turf/closed/indestructible/riveted | /area/deathmatch
+30,4: /turf/closed/indestructible/riveted | /area/deathmatch
+1,3: /turf/closed/indestructible/riveted | /area/deathmatch
+30,3: /turf/closed/indestructible/riveted | /area/deathmatch
+1,2: /turf/closed/indestructible/riveted | /area/deathmatch
+30,2: /turf/closed/indestructible/riveted | /area/deathmatch
+1,1: /turf/closed/indestructible/riveted | /area/deathmatch
+2,1: /turf/closed/indestructible/riveted | /area/deathmatch
+3,1: /turf/closed/indestructible/riveted | /area/deathmatch
+4,1: /turf/closed/indestructible/riveted | /area/deathmatch
+5,1: /turf/closed/indestructible/riveted | /area/deathmatch
+6,1: /turf/closed/indestructible/riveted | /area/deathmatch
+7,1: /turf/closed/indestructible/riveted | /area/deathmatch
+8,1: /turf/closed/indestructible/riveted | /area/deathmatch
+9,1: /turf/closed/indestructible/riveted | /area/deathmatch
+10,1: /turf/closed/indestructible/riveted | /area/deathmatch
+11,1: /turf/closed/indestructible/riveted | /area/deathmatch
+12,1: /turf/closed/indestructible/riveted | /area/deathmatch
+13,1: /turf/closed/indestructible/riveted | /area/deathmatch
+14,1: /turf/closed/indestructible/riveted | /area/deathmatch
+15,1: /turf/closed/indestructible/riveted | /area/deathmatch
+16,1: /turf/closed/indestructible/riveted | /area/deathmatch
+17,1: /turf/closed/indestructible/riveted | /area/deathmatch
+18,1: /turf/closed/indestructible/riveted | /area/deathmatch
+19,1: /turf/closed/indestructible/riveted | /area/deathmatch
+20,1: /turf/closed/indestructible/riveted | /area/deathmatch
+21,1: /turf/closed/indestructible/riveted | /area/deathmatch
+22,1: /turf/closed/indestructible/riveted | /area/deathmatch
+23,1: /turf/closed/indestructible/riveted | /area/deathmatch
+24,1: /turf/closed/indestructible/riveted | /area/deathmatch
+25,1: /turf/closed/indestructible/riveted | /area/deathmatch
+26,1: /turf/closed/indestructible/riveted | /area/deathmatch
+27,1: /turf/closed/indestructible/riveted | /area/deathmatch
+28,1: /turf/closed/indestructible/riveted | /area/deathmatch
+29,1: /turf/closed/indestructible/riveted | /area/deathmatch
+30,1: /turf/closed/indestructible/riveted | /area/deathmatch
