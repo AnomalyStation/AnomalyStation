@@ -111117,7 +111117,7 @@ proc	/client	__avd_show_tip	code/modules/admin/verbs/admin.dm:1		no	-	proc root
 proc	/client	__avd_announce	code/modules/admin/verbs/admin.dm:19		no	-	proc root
 proc	/client	__avd_unprison	code/modules/admin/verbs/admin.dm:30		no	-	proc root
 proc	/client	__avd_cmd_admin_check_player_exp	code/modules/admin/verbs/admin.dm:41		no	-	proc root
-proc	/client	trigger_centcom_recall	code/modules/admin/verbs/admin.dm:53		no	-	proc root
+proc	/client	trigger_centcom_recall	code/modules/admin/verbs/admin.dm:53		yes	full	proc root
 proc	/client	__avd_drop_everything	code/modules/admin/verbs/admin.dm:153		no	-	proc root
 proc	/client	__avd_access_news_network	code/modules/admin/verbs/admin_newscaster.dm:1		no	-	proc root
 proc	/client	__avd_cmd_admin_subtle_message	code/modules/admin/verbs/adminevents.dm:3	__context_target	no	-	proc root

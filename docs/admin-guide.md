@@ -43,6 +43,12 @@ At every start the server copies the admins of `admins.txt` and the ranks of `ad
 loads the database's admins and ranks after the files' own. So an admin removed from `admins.txt` stays an admin until you
 also remove him with the Permissions Panel.
 
+The files win over the panel. A rank from `admin_ranks.txt` cannot be edited on the Ranks page (edit the file). With the
+shipped config (`PROTECT_LEGACY_ADMINS` and `PROTECT_LEGACY_RANKS` in `config/server.txt`) the panel also refuses to change
+the rank of an admin from `admins.txt` or the rights of an admin holding a rank from `admin_ranks.txt`, for the round or
+permanently: it says "blocked by server configuration". The host turns this off by commenting those lines out
+([hosting.md](hosting.md)).
+
 ### Rights
 
 | Right | What it unlocks |

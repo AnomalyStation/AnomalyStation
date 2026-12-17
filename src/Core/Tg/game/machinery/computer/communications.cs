@@ -138,7 +138,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                 // If either of these aren't numbers, then bad voodoo.
                 if (!isnum(answer_index) || !isnum(message_index))
                 {
-                    message_admins(Dm.text("[] provided an invalid index type when replying to a message on []. This should not happen. Please check with a maintainer and/or consult tgui logs.", key_name_admin(user), this));
+                    message_admins(Dm.text("[] provided an invalid index type when replying to a message on [] []. This should not happen. Please check with a maintainer and/or consult tgui logs.", ADMIN_LOOKUPFLW(user), this, ADMIN_JMP(this)));
                     throw Dm.CRASH("Non-numeric index provided when answering comms console message.", "code/game/machinery/computer/communications.dm", 171);
                 }
 
@@ -204,7 +204,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
 
                 // Only notify people if an actual change happened
                 user.log_message(Dm.text("changed the security level to [] with [].", @params["newSecurityLevel"], this), LOG_GAME);
-                message_admins(Dm.text("[] has changed the security level to [] with [] at [].", key_name_admin(user), @params["newSecurityLevel"], this, AREACOORD(user)));
+                message_admins(Dm.text("[] has changed the security level to [] with [] at [].", ADMIN_LOOKUPFLW(user), @params["newSecurityLevel"], this, AREACOORD(user)));
                 deadchat_broadcast(I18n.T(" has changed the security level to [] with [] at [].", @params["newSecurityLevel"], this, span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
 
                 alert_level_tick += 1;
@@ -322,7 +322,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                 object purchaser_name = Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) ? scramble_message_replace_chars("AUTHENTICATION FAILURE: CVE-2018-17107", 60) : user.real_name;
                 minor_announce(I18n.T("[] has purchased [] for [] [].[]", purchaser_name, shuttle.name, shuttle.credit_cost, MONEY_NAME, Dm.truthy(shuttle.extra_desc) ? Dm.text(" []", shuttle.extra_desc) : ""), I18n.T("Shuttle Purchase"));
 
-                message_admins(Dm.text("[] purchased [].", key_name_admin(user), shuttle.name));
+                message_admins(Dm.text("[] purchased [].", ADMIN_LOOKUPFLW(user), shuttle.name));
                 log_shuttle(Dm.text("[] has purchased [].", key_name(user), shuttle.name));
                 SSblackbox.record_feedback("text", "shuttle_purchase", 1, shuttle.name);
                 this.state = STATE_MAIN;
@@ -453,14 +453,14 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                 {
                     await revoke_maint_all_access();
                     user.log_message("disabled emergency maintenance access.", LOG_GAME);
-                    message_admins(Dm.text("[] disabled emergency maintenance access.", key_name_admin(user)));
+                    message_admins(Dm.text("[] disabled emergency maintenance access.", ADMIN_LOOKUPFLW(user)));
                     deadchat_broadcast(I18n.T(" disabled emergency maintenance access at [].", span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
                 }
                 else
                 {
                     await make_maint_all_access();
                     user.log_message("enabled emergency maintenance access.", LOG_GAME);
-                    message_admins(Dm.text("[] enabled emergency maintenance access.", key_name_admin(user)));
+                    message_admins(Dm.text("[] enabled emergency maintenance access.", ADMIN_LOOKUPFLW(user)));
                     deadchat_broadcast(I18n.T(" enabled emergency maintenance access at [].", span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
                 }
                 break;

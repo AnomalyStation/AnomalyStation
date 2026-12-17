@@ -121,6 +121,11 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
   admin to approve it. Admins also switch the bunker during the round ([admin-guide.md](admin-guide.md)).
 - `USEWHITELIST`: tg's player whitelist, off by default. Only the keys in `config/whitelist.txt` (one a line) may join; admins always may.
   An admin with the ban right adds a key with the Whitelist CKey verb, which also writes it into the file.
+- `PROTECT_LEGACY_ADMINS` and `PROTECT_LEGACY_RANKS`: on in the shipped config (tg ships them off). The admins you list in `config/admins.txt`
+  and the ranks in `config/admin_ranks.txt` are then safe from the in-game Permissions Panel: no admin can change the rank of an admin from
+  `admins.txt` (`PROTECT_LEGACY_ADMINS`) or edit the rights of an admin holding a rank from `admin_ranks.txt` (`PROTECT_LEGACY_RANKS`), neither for
+  the round nor in the database. You change them by editing the two files. To let admins with the permissions right change them in game too,
+  comment the line out (`#PROTECT_LEGACY_ADMINS`). Admins and ranks made in the panel itself are never protected.
 - `ROUNDSTART_AWAY`: tg's away missions, off by default. At the round start the server loads one of the maps `config/awaymissionconfig.txt`
   enables (tg ships it with all eight commented out: uncomment the ones you want) as a new level behind the station's gateway;
   `GATEWAY_DELAY` (deciseconds, default 18000) is how long the gateway waits before it reaches it, and `CONFIG_GATEWAY_CHANCE` is tg's

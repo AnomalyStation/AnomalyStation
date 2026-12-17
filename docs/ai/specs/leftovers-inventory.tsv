@@ -285,12 +285,9 @@ not-translated s77		the view's bounds of the HUD (screentip width, action button
 not-translated s78		the map view's popup plane master groups and the map's parallax	C	2D presentation: map view popup plane masters and parallax (D24)				
 not-translated s79		the game preferences window (every species feature preference is live: the hair,	B	2: the game preferences window (interface B5); the Loadout page and the height and PDA preferences are live (A7, not-translated 316); the Quirks and Personality page is live (A4, not-translated 313; A6, 315); every species feature preference is live (gaps SP1; A3, 2026-12-10)				
 not-translated s80		the console's ninja drain and battlecruiser card, the cross-server messages (the	B	4: antag: ninja drain, nukies' battlecruiser card; cross-server messages (C)				
-not-translated s80		the talk logs, the admins' links and the requests manager of the console and the	B	2: admin logs, links and requests manager				B15
-not-translated s80		the round's shuttle name in the database, the admins' fly-shuttle verb and var e	B	2: admin fly-shuttle verb and VV; round shuttle name in the database (C)				B15
 not-translated s80		the hulks' and rust's effect on titanium walls	B	4: antag: heretic rust (titanium wall rust_turf stub); hulk				
 not-translated s81		the HoP's traitor objective and mail goodies, the rust heretic on the spare ID s	B	4: antag: HoP traitor objective, rust heretic on the spare ID safe; safe frame emag				
 not-translated s82		the hard reboot through TGS	C	TGS hard reboot (rules 13)				
-not-translated s83		the admin verbs and panels (the player panel, the ban and unban panels, the perm	B	2: admin verbs and panels (console commands stand in, D275)				B15
 not-translated s83		the TGS relays	C	TGS relays				
 not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink (the blob and the wizard are live)				
 not-translated s85		`controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355`	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				

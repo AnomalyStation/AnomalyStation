@@ -1192,15 +1192,16 @@ CentCom's stand-in docks, DV190, `setup_shuttles`, fire, the call, recall, evacu
 `load_template`), SSsecurity_level and its level datums, the communications console (`communications.dm` and tg's
 CommunicationsConsole window), the communications controller's announcements and messages, `message_centcom`, `message_syndicate`,
 `revoke_maint_all_access`, `reject_bad_text`, the status display picture lists, `print_command_report`'s messages, `turf/empty`,
-the titanium walls, a dev command for tg's admin Call/Cancel Shuttle (D273).
+the titanium walls, a dev command for tg's admin Call/Cancel Shuttle (D273). Later: the round's shuttle name in the database
+(`ShuttleDBStuff`), the Fly Shuttle choice and the arrivals shuttle's var editing came with the admin campaign; the talk logs, the
+requests manager and the admins' links of the console, the shuttle call (its CentCom recall link) and the shuttle consoles' requests
+(Move Shuttle, Lock/Unlock) with interface B15.
 
 Not translated, each recorded at its site:
 
 | What | When | Where |
 |---|---|---|
 | the console's ninja drain and battlecruiser card, the cross-server messages (the emag came with G1a; the hacks, the syndicate console, the nuke codes and the spare ID safe codes with gaps CM1: section 200 lists what is left) | after M10 (antagonists, other servers) | `communications.cs` (live-partial stubs) |
-| the talk logs, the admins' links and the requests manager of the console and the shuttle calls | M10+ (the admin logs and panels, section 83) | `communications.cs`, `datums/communications.cs`, `pray.cs`, `supply.cs` |
-| the round's shuttle name in the database, the admins' fly-shuttle verb and var editing of the arrivals shuttle | M10+ (section 83) | `emergency.cs`, `arrivals.cs` (live-partial stubs) |
 | the hulks' and rust's effect on titanium walls | after M10 | `mineral_walls.cs` (live-partial stubs) |
 
 ## 81. The heads of staff (M10 slice G2, D274)
@@ -1240,15 +1241,16 @@ from the text files, DV193); `holder2.dm` (the holder's creation, activation, as
 and lobby's auto deadmin; the ticker's `Reboot` rights; `SSdbcore`'s round row through the host (`RoundDatabaseSeam`); `rights2text`,
 `log_suspicious_login`. The host (rules 13: SQL) runs tg's `world/IsBanned`, `create_ban`, `unban`, `notify_all_banned_players`,
 `create_message`, `delete_message`, `display_unread_notes`, `scream_about_watchlists` and the player row (ServerHost.Admin.cs, DV194,
-DV195).
+DV195). Later: the admin verbs and panels (the player panel, View Variables, the deadmin and readmin verbs, the admin say
+channel, the memos and the login greeting) came with the admin campaign; the ban, unban and permissions panels, the database's admins and
+ranks with their sync, and the whitelist with interface B15.
 
 Not translated, each recorded at its site:
 
 | What | When | Where |
 |---|---|---|
-| the admin verbs and panels (the player panel, the ban and unban panels, the permissions panel, the variable editor, the readmin and deadmin verbs, the admin say channel), the admins' memos and login greeting | not ported (the console's commands stand in, D275) | `client_procs.cs`, `holder2.cs`, `admin_ranks.cs` (live-partial stubs) |
-| the database's admin tables' sync and backup, the 2FA of admin connections (the `admin`, `admin_ranks`, `admin_log` tables are in the host's database, empty, since migration 9) | not ported (DV193) | `admin_ranks.cs`, `holder2.cs` |
-| the panic bunker, the whitelist, the population cap, the computer id, the related accounts and the player's age | not ported (DV194) | `sql_ban_system.cs`, `client_procs.cs` |
+| the admins' backup file (`data/admins_backup.json`, tg's fallback when the database fails) and the 2FA of admin connections (the tables' sync and the permissions panel came with interface B15) | not ported (DV193) | `admin_ranks.cs`, `holder2.cs` |
+| the population cap, the computer id, the related accounts and the player's age | not ported (DV194) | `sql_ban_system.cs`, `client_procs.cs` |
 | the TGS relays | M10+ | their sites |
 
 ## 84. M10's leftovers re-tagged (M10 slice K)

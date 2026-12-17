@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only show_tip, announce, drop_everything, cmd_admin_mute, modify_traits (View Variables' Modify Traits) and the playtime verbs (Player Playtime, cmd_show_exp_panel,
-// toggle_exempt_status); the rest of the file (UnPrison, the immersion helpers and the other admin verbs) comes with its own verbs.
+// PARTIAL: only show_tip, announce, drop_everything, cmd_admin_mute, modify_traits (View Variables' Modify Traits), the playtime verbs (Player Playtime, cmd_show_exp_panel,
+// toggle_exempt_status) and the shuttle call's CentCom recall (trigger_centcom_recall); the rest of the file (UnPrison, the immersion helpers and the other admin verbs) comes with its own verbs.
 // BYOND's input(...) as message|null is tgui's multiline text prompt (DV217), raw as BYOND's input() returns it (encode = FALSE).
 
 // tg: code/modules/admin/verbs/admin.dm:1  ADMIN_VERB(show_tip, R_ADMIN, "Show Tip", "Sends a tip to all players.", ADMIN_CATEGORY_MAIN)
@@ -220,6 +220,27 @@ public partial class datum_admin_verb_cmd_admin_check_player_exp : datum_admin_v
         msg.Add("</UL></BODY></HTML>");
         ClientSeam.Browse(user, msg.Join(""), "window=Player_playtime_check"); // user << browse(msg.Join(), ...)
         await DmTask.CompletedTask;
+    }
+}
+
+public partial class client
+{
+    // tg: code/modules/admin/verbs/admin.dm:53  (BYOND's input() as text|null is tgui's text prompt, DV217)
+    public virtual async DmTask trigger_centcom_recall()
+    {
+        if (!Dm.truthy(check_rights(R_ADMIN)))
+            return;
+        object message = pick(GLOB.admiral_messages);
+        message = await tgui_input_text(usr, "Enter message from the on-call admiral to be put in the recall report.", "Admiral Message", message, encode: FALSE);
+
+        if (!Dm.truthy(message))
+            return;
+
+        if (!Dm.truthy(await SSshuttle.centcom_recall(usr, SSshuttle.emergency.timer, message))) // feedback handled within
+            return;
+
+        message_admins(Dm.text("[] triggered a CentCom recall, with the admiral message of: []", key_name_admin(usr), message));
+        usr.log_message(Dm.text("triggered a CentCom recall, with the message of: []", message), LOG_GAME);
     }
 }
 

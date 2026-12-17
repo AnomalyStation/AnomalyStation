@@ -60,7 +60,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | **done**, section 7 |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | **done**, section 7 |
-| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | in progress (parts 1-2 of 3: the ban and unban panels, the permissions panel and the whitelist) |
+| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | done |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | **done**, section 7 |
 | B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | **done** (3 parts), section 7 |
 | B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | **done**, section 7 (the client download waits for a protocol message) |
@@ -810,6 +810,15 @@ loads the database's ranks and admins after the text files' and syncs the files'
 prompt and link is checked again; the bitfield picker is a toggle list. `whitelist.dm` is live (the load, the check at connection with the
 admin bypass, the Whitelist CKey verb, which also writes the host's file; `USEWHITELIST` passes through). Gameplay tests: a rank made and
 given survives a restart; a lesser admin cannot raise its rights or touch a greater admin; a whitelisted key joins, another is refused.
+
+**B15 part 3 of 3: the shuttle links and the protected text files.** Section 80's round shuttle name (`ShuttleDBStuff`), Fly Shuttle and the
+arrivals shuttle's var editing were already done by the admin campaign; topic.dm's `trigger_centcom_recall`, `move_shuttle` and
+`unlock_shuttle` keys are live with `client/trigger_centcom_recall` (admin.dm:53), and the links that use them are sent as tg sends them:
+the shuttle call's TRIGGER CENTCOM RECALL, the shuttle consoles' request (Move Shuttle, Lock/Unlock Shuttle), `ADMIN_LOOKUPFLW` in the
+communications console's and controller's admin lines. `PROTECT_LEGACY_ADMINS` and `PROTECT_LEGACY_RANKS` pass through as host keys and the
+shipped `config/server.txt` turns both on (DV1371; docs/hosting.md, docs/admin-guide.md). Section 83's umbrella rows are closed but the
+admins' backup file and the 2FA (DV193); no not-translated section was needed. Gameplay test: with the text files protected, a DBRANKS
+admin's change of an `admins.txt` admin's rank or rights is refused. B15 is done.
 
 **B22, the smites and admin items left.** The Hitsplat and Stackout smites (`components/hitsplat.dm`), Fully Immerse with manual breathing, the Puzzgrid smite with its client window and Validate Puzzgrids (`config/puzzgrids.txt` shipped), the battle royale (implanter, remote, implant, controller, contestant role, kit box), the admin goggles' area view (lying flat over the floor, DV1405), the field debug multitool, the debug leash spawner, and the debug, admin, special and VR outfits. Deviations DV1405-DV1408. Tests: `AdminSmitesLeftGameplayTests` and `PuzzgridAndRoyaleGameplayTests` (19420-19421). B22 is done.
 

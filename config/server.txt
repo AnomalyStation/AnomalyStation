@@ -214,6 +214,12 @@ USE_EXP_TRACKING
 ## Admins with the ban right add a key with the Whitelist CKey verb. Off by default, as in tg.
 #USEWHITELIST
 
+## tg's protection of the admins in admins.txt and the ranks in admin_ranks.txt: the Permissions Panel refuses to change such an admin's rank
+## (PROTECT_LEGACY_ADMINS) or the rights of an admin holding such a rank (PROTECT_LEGACY_RANKS), for the round or in the database. On here
+## (tg ships both off): edit the text files to change them, or comment a line out to let admins with the permissions right change them in game.
+PROTECT_LEGACY_ADMINS
+PROTECT_LEGACY_RANKS
+
 ## tg's VPN check (ipintel): each connecting address is looked up at the service named by IPINTEL_BASE (the contact address in
 ## IPINTEL_EMAIL goes with the request, so use a real one; tg's example address is refused) and the answer is cached in the server's
 ## database. Off until IPINTEL_EMAIL is set. IPINTEL_RATING_BAD is the probability (0 to 1) from which an address counts as bad; the

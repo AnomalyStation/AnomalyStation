@@ -1310,6 +1310,60 @@ public sealed class AdminSqlPanelsGameplayTests : IDisposable
     }
 
     [Fact]
+    public void With_the_text_files_protected_the_panel_refuses_to_change_their_admins_rank_or_rights()
+    {
+        using var w = new RealHeadlessWorld(config: Config(tg: ["PROTECT_LEGACY_ADMINS", "PROTECT_LEGACY_RANKS"]), strict: false);
+        RealHeadlessWorld.Player boss = w.Join("Boss"); // the host's rank holds DBRANKS: its changes may be permanent
+        RealHeadlessWorld.Player dbg = w.Join("Dbg");
+        w.Run(4 * Second);
+        List<ServerText> chat = Listen(boss);
+
+        Verb(w, boss, "edit_admin_permissions");
+        Click(w, boss, "editrights=rank;key=Dbg");
+        Assert.False(Prompted(boss), Open(boss)); // refused before the Permanent or Temporary question
+        Assert.True(Heard(chat, "Editing the rank of this admin is blocked by server configuration."));
+
+        Click(w, boss, "editrights=permissions;key=Dbg");
+        Assert.False(Prompted(boss), Open(boss));
+        Assert.True(Heard(chat, "Editing the flags of this rank is blocked by server configuration."));
+
+        Assert.Equal("Debugger", Assert.Single(Db(w).Admins(), a => a.Ckey == "dbg").Rank);
+        Assert.Equal("Debugger", In(w, () => Dm.str(((datum_admins)GLOB.admin_datums["dbg"]).rank_names())));
+        Assert.Equal(0, Runtimes(w));
+    }
+
+    [Fact]
+    public void The_shuttle_links_lock_a_shuttle_console_and_ask_for_the_admirals_recall_message()
+    {
+        var (w, boss, _, pleb) = Start();
+        using (w)
+        {
+            List<ServerText> chat = Listen(boss);
+            var console = In(w, () => (obj_machinery_computer_shuttle)Waiting.NoSleep(Dm.new_async<obj_machinery_computer_shuttle>(get_turf(w.MobOf(boss)))));
+
+            // a shuttle console's request carries the Lock/Unlock link: it locks the console, and again unlocks it
+            string unlock = "unlock_shuttle=" + In(w, () => Dm.str(REF(console)));
+            ForgeHolder(w, "boss", unlock);
+            Assert.Equal(1f, console.admin_controlled);
+            Assert.True(Heard(chat, "was locked"));
+            ForgeHolder(w, "boss", unlock);
+            Assert.Equal(0f, console.admin_controlled);
+
+            // not an admin: the link does nothing
+            ForgeHolder(w, "pleb", unlock);
+            Assert.Equal(0f, console.admin_controlled);
+
+            // the shuttle call's TRIGGER CENTCOM RECALL asks for the admiral's message; a cancel sends nothing
+            ForgeHolder(w, "boss", "trigger_centcom_recall=1");
+            UiWindowState prompt = Window(boss, "TextInputModal");
+            Assert.NotNull(prompt);
+            Act(w, boss, prompt, "cancel");
+            Assert.False(Heard(chat, "triggered a CentCom recall"));
+            Assert.Equal(0, Runtimes(w));
+        }
+    }
+
+    [Fact]
     public void A_key_added_with_whitelist_ckey_may_join_and_another_is_refused()
     {
         File.WriteAllText(Path.Combine(_folder, "whitelist.txt"), "# the keys that may join\nPleb\n");

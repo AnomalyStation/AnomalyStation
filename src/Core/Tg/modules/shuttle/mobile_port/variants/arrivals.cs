@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M10 slice G3 (D272): the whole file but the text-to-speech voice of its requests console (SStts, not ported) and vv_edit_var (the
-// admin's var editing) and NukeDiskCheck's disks (the nuclear disk is the antagonists'). The arrivals shuttle's chairs are the late joiners' spawns (LateInitialize: SSjob.latejoin_trackers).
+// M10 slice G3 (D272): the whole file but the text-to-speech voice of its requests console (SStts, not ported) and NukeDiskCheck's
+// disks (the nuclear disk is the antagonists'). The arrivals shuttle's chairs are the late joiners' spawns (LateInitialize: SSjob.latejoin_trackers).
 
 // tg: code/modules/shuttle/mobile_port/variants/arrivals.dm:1
 [DmPath("/obj/docking_port/mobile/arrivals")]

@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 21 | 117 | 0 | 0 | 5 | 143 |
-| `live-partial.txt` rows | 0 | 55 | 24 | 0 | 0 | 0 | 79 |
-| `not-translated.md` rows | 2 | 148 | 209 | 2 | 88 | 0 | 449 |
+| `Dm.Deferred` sites | 0 | 20 | 117 | 0 | 0 | 5 | 142 |
+| `live-partial.txt` rows | 0 | 54 | 24 | 0 | 0 | 0 | 78 |
+| `not-translated.md` rows | 2 | 141 | 209 | 2 | 88 | 0 | 442 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 229 | 351 | 2 | 88 | 5 | 677 |
+| All | 2 | 220 | 351 | 2 | 88 | 5 | 668 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -572,7 +572,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (43 items)
+### Group 2: the interface and the admin tools (34 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -591,15 +591,15 @@ D359); the achievements (D332's, allowed by D359).
 
 | System | Items | Examples |
 |---|---|---|
-| admin: the admin campaign's leftovers | 8 | code/modules/admin/known_alts.dm:78; `code/modules/admin/topic.dm:75`; `code/modules/admin/topic.dm:1218`; `code/modules/admin/known_alts.dm` (afte ... |
 | interface: achievements | 5 | code/modules/antagonists/wizard/equipmen; code/modules/antagonists/wizard/grand_ri; `antagonists/cult/cult_items.dm:668`, `c; `antagonists/heretic/heretic_knowledge.d ... |
+| admin: the admin campaign's leftovers | 3 | `code/datums/components/jukebox.dm`; `code/controllers/subsystem/ticker.dm:78; `code/controllers/subsystem/air.dm` (ui) |
 | admin: map export | 2 | live-partial rows of section "Gaps J3"; live-partial rows of section "Gaps S3" |
 | interface: the tgui kit and the client's presentation | 2 | `tgui/packages/tgui/interfaces/Hypertoru; `OperatingComputer.tsx` (the operations' |
 | minigames: basketball | 2 | code/datums/minigames_menu.dm:58; modules/basketball/controller.dm, basket |
 | minigames: deathmatch | 2 | code/datums/minigames_menu.dm:64; deathmatch_modifier.dm:600 |
 | interface: the client checks | 2 | the client |
-| admin: one item each | 8 | /datum/admin_rank pretty_print_source; the talk logs, the admins' links and the; the round's shuttle name in the database; the admin verbs and panels (the player p ... |
 | interface: one item each | 4 | `code/modules/client/verbs/ooc.dm:77-93`; `code/modules/antagonists/blob/overmind.; `tutorials/_tutorial.dm:117`; `griddle.dm:50` (`IsContainedAtomAccessi |
+| admin: one item each | 4 | admin/verbs/jukebox_moderation.dm; clothing/outfits/ (standard.dm, ert.dm, ; admin/topic.dm:824 species_cookie; `code/modules/admin/verbs/path_debugger. |
 | one item each | 8 | the game preferences window (every speci; the inert types' own `attack_ghost`: the; world_topic.dm:296-312; code/datums/minigames_menu.dm:52 ... |
 
 | admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |

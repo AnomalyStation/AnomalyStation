@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: CheckAdminHref and the holder's Topic with most of topic.dm's keys: the player panel's, the message system's, the tickets', the job
 // slots', the antagonist tools', the SDQL2 query links, the sticky ban panel's, the banning and unbanning panels', the polls', the Round Status
-// page's, the permissions panel's and the chat lines' links. Not translated (a click on one tells the admin it is not available): the shuttle keys trigger_centcom_recall, move_shuttle and unlock_shuttle, makerobot, adminchecklaws,
+// page's, the permissions panel's and the chat lines' links. Not translated (a click on one tells the admin it is not available): makerobot, adminchecklaws,
 // player_ticket_history, slowquery, ctf_toggle, tag_datum and debug_z_levels.
 
 // tg: code/modules/admin/holder2.dm:12
@@ -118,6 +118,40 @@ public partial class datum_admins : datum
             log_admin(Dm.text("[] edited the Emergency Shuttle's timeleft to [] seconds.", key_name(usr), timer));
             minor_announce(Dm.text("The emergency shuttle will reach its destination in [].", DisplayTimeText(Dm.num(timer) * SECONDS)));
             message_admins(span_adminnotice(Dm.text("[] edited the Emergency Shuttle's timeleft to [] seconds.", key_name_admin(usr), timer)));
+        }
+
+        // tg: code/modules/admin/topic.dm:120
+        else if (Dm.truthy(href_list["trigger_centcom_recall"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            await usr.client.trigger_centcom_recall();
+        }
+
+        // tg: code/modules/admin/topic.dm:126
+        else if (Dm.truthy(href_list["move_shuttle"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            var shuttle = SSshuttle.getShuttle(href_list["move_shuttle"]) as obj_docking_port_mobile;
+            if (shuttle == null)
+                return null;
+            await shuttle.admin_fly_shuttle(usr);
+        }
+
+        // tg: code/modules/admin/topic.dm:135
+        else if (Dm.truthy(href_list["unlock_shuttle"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            var shuttle_console = Dm.locate_ref(href_list["unlock_shuttle"]) as obj_machinery_computer_shuttle;
+            if (shuttle_console == null)
+                return null;
+            shuttle_console.admin_controlled = Dm.truthy(shuttle_console.admin_controlled) ? FALSE : TRUE;
+            to_chat(usr, Dm.text("[] was [].", shuttle_console, Dm.truthy(shuttle_console.admin_controlled) ? "locked" : "unlocked"), confidential: TRUE);
         }
 
         // tg: code/modules/admin/topic.dm:145
