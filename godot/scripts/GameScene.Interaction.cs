@@ -103,11 +103,28 @@ public partial class GameScene
     private readonly List<(double At, Action Do)> _shotSteps = new();
     private int _shotNext;
 
+    // Version 119: the topmost clickable vis_contents child of an entity with a pixel at a point of its picture (the steak on a griddle), each child
+    // drawn alone as the HUD draws a slot's item (HudPicker.HitsChild); 0 for none.
+    private static long WorldVisChildAt(ReplicaWorld replica, IAppearanceTextures textures, long id, int px, int py)
+    {
+        if (textures == null || !replica.TryGet(id, out ReplicaEntity entity) || entity.State.VisChildren?.Items is not { Length: > 0 } items)
+            return 0;
+        for (int k = items.Length - 1; k >= 0; k--)
+        {
+            if (!textures.TryCompose(replica, items[k].Appearance, entity.State.Dir, App.NowSeconds, out ComposedAppearance composed) || composed.Texture == null)
+                continue;
+            var drawn = new HudChildDrawn(items[k].Id, HudPictures.RasterOf(composed.Texture), composed.OriginX, composed.OriginY, WholeBox: items[k].MouseOpaque);
+            if (HudPicker.HitsChild(drawn, px - 1, py - 1))
+                return items[k].Id;
+        }
+        return 0;
+    }
+
     private void BuildInteractionUi(CanvasLayer ui, IAppearanceTextures textures)
     {
         ReplicaWorld replica = _feed.Replica;
         _pickWorld = new WorldPickAdapter(_map, _entities);
-        _picker = new WorldPicker(_pickWorld);
+        _picker = new WorldPicker(_pickWorld) { VisChildAt = (id, px, py) => WorldVisChildAt(replica, textures, id, px, py) };
         _hudPicker = new HudPicker(new CompositeSurface(this));
         _highlight = new HoverHighlight();
         AddChild(_highlight);

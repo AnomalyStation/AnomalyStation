@@ -5158,9 +5158,7 @@ Closed: nothing is left.
 ## 384. The department shift of Service and Silicon (round-departments.md B38)
 The package plays each Service and Silicon job's tg work loop on MetaStation through the real server
 (`Integration/ServiceShiftGameplayTests`, `Integration/SiliconShiftGameplayTests`). What the shifts found left:
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `griddle.dm:50` (`IsContainedAtomAccessible`), `oven.dm:49`, `plate.dm:59`, `fish_mount.dm:106` (BYOND's click on an atom in a world object's `vis_contents`) | a thing drawn in a world object's `vis_contents` (the steak on a griddle, the food on a plate) is no click target of its own: the replicator flattens it into the holder's overlays (DV121) and the server takes only a screen object's `vis_contents` children (protocol 12), so the cook cannot pick the steak off the griddle by hand; tg's tray right click (`griddle.dm:118`) takes it | a click on a griddle's or plate's food | a protocol version: world `vis_contents` children as click targets (interaction.md 2) | `modules/food_and_drinks/machinery/griddle.cs`, `Server/ServerHost.World.cs` (`TryResolveTarget`) |
+Closed: nothing is left (the click on a thing drawn in a world object's `vis_contents`, the steak on a griddle: protocol 119).
 
 ## 398. The spies (antagonists.md A16)
 The package translated `antagonists/spy/` whole (the spy datum with its random objectives, the backup uplink action and the admin

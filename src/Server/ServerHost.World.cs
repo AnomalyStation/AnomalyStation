@@ -615,7 +615,17 @@ public sealed partial class ServerHost
         switch (kind)
         {
             case TargetKind.Entity:
-                if (!World.Objects.TryGet(id, out object found) || !ReplicatedFields.IsEntity(found, out atom_movable entity, out turf on) || QDELETED(entity))
+                if (!World.Objects.TryGet(id, out object found))
+                    return false;
+                // Version 119: BYOND gives a click on an object drawn in a world atom's vis_contents to that object (the steak on a griddle)
+                if (found is atom child && !ReplicatedFields.IsEntity(found, out _, out _))
+                {
+                    if (mob == null || !ShownInView(child, mob, here))
+                        return false;
+                    target = child;
+                    return true;
+                }
+                if (!ReplicatedFields.IsEntity(found, out atom_movable entity, out turf on) || QDELETED(entity))
                     return false;
                 // Version 22: BYOND shows no atom above the viewer's see_invisible, so a client cannot target one (a living player
                 // never has a ghost's id; one that guesses it is refused like an unknown id).
@@ -644,6 +654,21 @@ public sealed partial class ServerHost
             default:
                 return false;
         }
+    }
+
+    // Version 119: the child is one the replicator sends as a world entity's vis_contents child (ReplicatedFields.IsWorldVisChild), held in the
+    // vis_contents of an entity the mob may target (not invisible to it, in view). Reach is tg's own (IsContainedAtomAccessible).
+    private static bool ShownInView(atom child, mob mob, turf here)
+    {
+        if (!ReplicatedFields.IsWorldVisChild(child))
+            return false;
+        foreach (object holder in Dm.each_cast<object>(child.vis_locs))
+        {
+            if (ReplicatedFields.IsEntity(holder, out atom_movable shown, out turf on) && !QDELETED(shown) && Dm.@in(child, shown.vis_contents)
+                && shown.invisibility <= mob.see_invisible && InViewOf(here, on))
+                return true;
+        }
+        return false;
     }
 
     private static bool InViewOf(turf here, turf there)

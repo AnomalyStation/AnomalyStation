@@ -71,6 +71,13 @@ public sealed class WorldPicker : IWorldPicker
     public Func<int, int, int, TargetKind, bool> AiCameraTarget { get; set; }
     public bool CeilingsHidden { get; set; }
 
+    /// <summary>
+    /// Version 119: the clickable vis_contents child of an entity (its id) with an opaque pixel at a point of the entity's picture (tg's icon
+    /// pixel, 1 at the icon square's lower left), topmost first; 0 for none. A model's box gives its face's pixel (the top face as seen from
+    /// above, east x and north y), which stands for the sprite's. Null: no children are tried.
+    /// </summary>
+    public Func<long, int, int, long> VisChildAt { get; set; }
+
     private bool CeilingAt(int x, int y, int z)
         => AiCameraTarget == null ? PickEmptyCeilings || _world.HasCeiling(x, y, z)
             : !CeilingsHidden && _world.HasCeiling(x, y, z);
@@ -336,7 +343,8 @@ public sealed class WorldPicker : IWorldPicker
         if (best != null)
         {
             LastShape = best;
-            return new PickHit(best.Surface, TargetKind.Entity, best.EntityId, best.TileX, best.TileY, best.TileZ, bestT, bestE, bestN, bestU, bestIx, bestIy, (bestPx, bestPy));
+            long child = VisChildAt?.Invoke(best.EntityId, bestPx, bestPy) ?? 0;
+            return new PickHit(best.Surface, TargetKind.Entity, best.EntityId, best.TileX, best.TileY, best.TileZ, bestT, bestE, bestN, bestU, bestIx, bestIy, (bestPx, bestPy), child);
         }
         // D325: a ray that reaches the floor over open space goes on into the level below, one that reaches a cell with no ceiling under a level into the level
         // above (through its open space) or hits that level's turf, whose underside is the ceiling (the owner: hovering, examining and pointing see the other levels)

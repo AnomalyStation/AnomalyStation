@@ -31,7 +31,7 @@ public readonly record struct ClickTarget(TargetKind Kind, long Id, int X, int Y
         {
             case TargetKind.Entity:
             case TargetKind.Screen:
-                return new ClickTarget(hit.Kind, hit.Id, 0, 0, 0, hit.IconX, hit.IconY, Picture: hit.Picture);
+                return new ClickTarget(hit.Kind, hit.Child != 0 ? hit.Child : hit.Id, 0, 0, 0, hit.IconX, hit.IconY, Picture: hit.Picture);
             case TargetKind.Ceiling:
             case TargetKind.Turf:
                 return new ClickTarget(hit.Kind, 0, hit.X, hit.Y, hit.Z, hit.IconX, hit.IconY);

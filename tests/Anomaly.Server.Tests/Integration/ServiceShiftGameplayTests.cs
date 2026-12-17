@@ -276,8 +276,8 @@ public class ServiceShiftGameplayTests(ITestOutputHelper output)
         Click(w, alice, griddle);
         Assert.False(In(w, () => Dm.truthy(griddle.on)));
 
-        // off the griddle onto a serving tray by the tray's right click (griddle.dm:118): a thing drawn on the griddle is not a
-        // click target of its own in the port (only a screen object's vis_contents children are), so tg's plain pick-up is out
+        // off the griddle onto a serving tray by the tray's right click (griddle.dm:118); a plain click on the steak takes it too
+        // (WorldVisChildClickTests)
         var tray = In(w, () => Dm.each<obj_item_storage_bag_tray>().Where(t => t.GetType() == typeof(obj_item_storage_bag_tray) && t.loc is turf && t.z == griddle.z)
             .OrderBy(t => get_dist(t, griddle)).First());
         output.WriteLine(In(w, () => $"the tray {get_dist(tray, griddle)} tiles from the griddle, in {get_area(tray)?.GetType().Name}"));

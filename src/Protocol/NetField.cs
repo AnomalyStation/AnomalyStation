@@ -153,8 +153,15 @@ public enum NetField : uint
     /// </summary>
     Mount = 1 << 25,
 
+    /// <summary>
+    /// Version 119: the clickable <c>vis_contents</c> children drawn in the entity's picture (<see cref="EntityState.VisChildren"/>, null for none):
+    /// BYOND makes each a click target of its own (the steak on a griddle, <c>griddle.dm:153</c>; the food on a plate), as a screen object's
+    /// (<see cref="ScreenChildren"/>, version 12). Only children inside something (not in nullspace) and not drawn as entities of their own.
+    /// </summary>
+    VisChildren = 1 << 26,
+
     /// <summary>The bits a change mask may hold (version 103): every field but <see cref="Id"/>, <see cref="Type"/> and <see cref="OwnMob"/>.</summary>
-    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight | GasColour | Mount,
+    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight | GasColour | Mount | VisChildren,
 
     /// <summary>Every field (version 34).</summary>
     All = Id | Type | Changeable | OwnMob,

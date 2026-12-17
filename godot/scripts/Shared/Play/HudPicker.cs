@@ -114,8 +114,8 @@ public sealed class HudPicker : IHudPicker
     }
 
     // The holder's icon-square pixel (qx right, qy up from its lower left corner) on the child's own picture: a pixel with any alpha, or the
-    // whole picture box for mouse_opacity 2.
-    private static bool HitsChild(in HudChildDrawn c, int qx, int qy)
+    // whole picture box for mouse_opacity 2. Version 119: the world picker's test of an entity's children too.
+    internal static bool HitsChild(in HudChildDrawn c, int qx, int qy)
     {
         if (c.Image == null || c.Image.Width <= 0 || c.Image.Height <= 0)
             return false;

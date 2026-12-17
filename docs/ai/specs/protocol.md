@@ -3951,3 +3951,15 @@ channel is not ordered against the State channel's sounds, so the client holds a
 parked starts, keyed by voice; a later command on the voice drops it) and plays it when the file comes; after 30 seconds it counts as missing.
 
 Tests: `Protocol/ProtocolV119Tests`, `Client/ServerFileClientTests`.
+
+### 123b. Version 119, also: a world entity's vis_contents children
+
+`NetField.VisChildren` (bit 26, `Codec.V119.VisChildren.cs`): the clickable `vis_contents` children of an entity, as a screen entry's (section 21) without
+the item and flick parts: BYOND gives a click on such a child to the child (the steak on a griddle, the food on a plate). Only children in
+something (not nullspace) and not drawn as entities of their own (`ReplicatedFields.IsWorldVisChild`); appearances in the public tables.
+Entity record: extension bit 7 (128), then the children. Change record: `[u8 0 none | 1]`, then the children. The client hit-tests them in the
+entity's picture topmost first (`WorldPicker.VisChildAt`; a model's box at its face point, DV1580) and a click or hover names the child's id as an
+entity target; the server takes it only when the child is such a child of an entity the mob may target and that is in view (`TryResolveTarget`),
+and tg's reach (`IsContainedAtomAccessible`) decides the rest. No new message, no new action field.
+
+Tests: `Protocol/ProtocolV119VisChildrenTests`, `Integration/WorldVisChildClickTests`.

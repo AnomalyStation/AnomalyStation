@@ -238,6 +238,11 @@ public readonly record struct EntityState(long Id, int Type, int X, int Y, int Z
 
     /// <summary><see cref="NetField.Mount"/>: the world id of what carries it, 0 for none: what a buckled mob is buckled to (DV890, DV573), else its puller (DV533).</summary>
     public long Mount { get; init; }
+
+    // ---- protocol version 119 ----
+
+    /// <summary><see cref="NetField.VisChildren"/>: the clickable vis_contents children, bottom to top, each drawn alone (public appearances); null for none.</summary>
+    public ScreenChildren VisChildren { get; init; }
 }
 
 /// <summary>
@@ -339,6 +344,11 @@ public struct EntityChange
 
     /// <summary><see cref="NetField.Mount"/>: what carries it now (what it is buckled to, else its puller), 0 for nothing.</summary>
     public long Mount;
+
+    // ---- protocol version 119 ----
+
+    /// <summary><see cref="NetField.VisChildren"/>: the clickable vis_contents children now, null when it has none.</summary>
+    public ScreenChildren VisChildren;
 }
 
 /// <summary>
