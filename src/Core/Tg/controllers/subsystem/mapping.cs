@@ -632,7 +632,8 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         if (Dm.truthy(Dm.fexists("_maps/map_files/generic/CentCom.dmm")))
             await LoadGroup(FailedZs, "CentCom", "map_files/generic", "CentCom.dmm", default_traits: Dm.list(Dm.kv(ZTRAIT_CENTCOM, TRUE), Dm.kv(ZTRAIT_NOPHASE, TRUE)), silent: TRUE); // ZTRAITS_CENTCOM
 
-        // tg: :476-481  if(SSdbcore.Connect()) the round's map_name query: no database (D76, a later milestone)
+        if (RoundDatabaseSeam.Current is IRoundDatabase database && GLOB.round_id != null) // SSdbcore.Connect(): the host's database (DV1638)
+            database.SetRoundValue(Dm.text("[]", GLOB.round_id), "map_name", Dm.text("[]", current_map.map_name));
 
         // tg: :483-488  #ifndef SKIP_LAVALAND (D304); a maps folder without Lavaland keeps its stand-in docks (DV236)
         if (current_map.minetype == MINETYPE_LAVALAND)

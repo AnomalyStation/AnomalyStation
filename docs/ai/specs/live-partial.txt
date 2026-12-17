@@ -202,7 +202,6 @@
 
 ## M10 slice G (D272): shuttles
 /datum/controller/subsystem/shuttle	Recover	M10+	deferred	the Master's restart of a subsystem (slice H)
-/obj/docking_port/mobile/emergency	ShuttleDBStuff	M10+	deferred	the round's shuttle name in the database (the statistics, M10+)
 /turf/closed/wall/mineral/titanium	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/computer/communications	send_cross_comms_message	M10+	deferred	the cross-server messages (no other server is configured)
 /obj/machinery/computer/communications	Topic	M10+	deferred	the admins' cross-server message links (admin tools, M10+)

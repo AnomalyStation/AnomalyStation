@@ -3,7 +3,8 @@ using Anomaly.Core.Kernel;
 namespace Anomaly.Core.Tg;
 
 // M10 slice I (D275). A host seam, not tg code: tg's SSdbcore gives the round its id from the database's round table
-// (InitializeRound, SetRoundStart, SetRoundEnd; controllers/subsystem/dbcore.dm:325-358) through rust-g's SQL, which is not
+// (InitializeRound, SetRoundStart, SetRoundEnd; controllers/subsystem/dbcore.dm:325-358) and fills the rest of its row (the commit, the
+// escape shuttle, the map, the shutdown) through rust-g's SQL, which is not
 // translated (rules 13). The server's database answers through this seam; a world without one (the Core tests) has no round id,
 // as tg without a database.
 
@@ -18,6 +19,13 @@ public interface IRoundDatabase
 
     /// <summary>tg's SetRoundEnd: the round's end time, the mode's result and the station's name.</summary>
     void SetRoundEnd(string roundId, string modeResult, string stationName);
+
+    /// <summary>One column of the round row: <c>commit_hash</c> (ticker.dm:318), <c>shuttle_name</c> (emergency.dm:141) or <c>map_name</c>
+    /// (mapping.dm:476).</summary>
+    void SetRoundValue(string roundId, string column, string value);
+
+    /// <summary>SSdbcore's Shutdown (dbcore.dm:207): the round's shutdown time and the ticker's end state.</summary>
+    void SetRoundShutdown(string roundId, string endState);
 }
 
 /// <summary>The world's round database (none by default).</summary>

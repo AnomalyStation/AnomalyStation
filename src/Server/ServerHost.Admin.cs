@@ -206,6 +206,10 @@ public sealed partial class ServerHost
         public void SetRoundStart(string roundId) => host._db?.SetRoundStart(roundId);
 
         public void SetRoundEnd(string roundId, string modeResult, string stationName) => host._db?.SetRoundEnd(roundId, modeResult, stationName);
+
+        public void SetRoundValue(string roundId, string column, string value) => host._db?.SetRoundValue(roundId, column, value);
+
+        public void SetRoundShutdown(string roundId, string endState) => host._db?.SetRoundShutdown(roundId, endState);
     }
 
     // The blackbox's tables: writes the world never reads back, so nothing is recorded; a replay, which has no database, writes nothing.

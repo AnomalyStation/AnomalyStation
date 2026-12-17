@@ -1,15 +1,22 @@
 # Not translated: deferred leaves, stubs and seams
 
-## 459. The launcher account as the key (emissives-logs-db.md DB1)
+## 459. The launcher account as the key; the round's row and the last tables (emissives-logs-db.md DB1, DB2)
 The package translated `set_client_age_from_db` (`client_procs.dm:661`) whole on the host's database: the related keys by address, the
 panic bunker's refusal with its interviews off, the player row's admin rank and account join date, the age query, `findJoinDate` from the
 hub's token (DV1634), the connection log; and client/New's new-player and new-account notices (`:538-563`) with
 `USE_ACCOUNT_AGE_FOR_JOBS`. Migration 8 adds `player.account_id` (DV1633), tg's `computerid`, `lastadminrank` and `accountjoindate`
-columns and the `connection_log` table; the host's `KEEP_DAYS` forgets old addresses and round logs (DV1636). What is left:
+columns and the `connection_log` table; the host's `KEEP_DAYS` forgets old addresses and round logs (DV1636). The round's row and the last
+tables followed: tg fills the round row again (the map at `mapping.dm:476`, the build's commit at `ticker.dm:309-322` (DV1639), the escape
+shuttle's name in `ShuttleDBStuff`, `emergency.dm:136`, and SSdbcore's Shutdown with the end state, `dbcore.dm:183`); migration 9 adds those
+columns and tg's `admin`, `admin_ranks`, `admin_log` and `schema_revision` tables, empty (DV193 stays: the admins are `admins.txt`'s; the
+schema's version is SQLite's `user_version`); SSdbcore's `IsConnected` and `stat_entry` report the host's database while `Connect` reports no
+rust-g pool (DV1638). What is left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/client/client_procs.dm:714` | the panic bunker's redirect of a refused player to `PANIC_SERVER_ADDRESS` (`winset`, `src << link`) | a refused login with the address set | never (a BYOND server link) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:790` | `SSserver_maint.UpdateHubStatus()` after a login | every login | never (the BYOND hub) | `modules/client/client_procs.cs` |
+| `controllers/subsystem/dbcore.dm:189-205`, `:220` | Shutdown's wait for rust-g's queued queries and `stop_db_daemon`: the host's database answers every query at once and runs no daemon (DV1638) | a reboot | never | `controllers/subsystem/dbcore.cs` |
+| `datums/helper_datums/getrev.dm:44-60` | `GetDatabaseCommitSha`'s GitHub lookup of a test-merged commit: the round row takes the build's own commit (DV1639) | the round start | never (TGS's test merges, rules 13) | `controllers/subsystem/ticker.cs` |
 | the hub (AnomalyLauncher's `GameToken`) | the token's `created` claim, the day the account was made: until the hub sends it the first seen here stands in (DV1634) | every hub login | the hub's next release | `src/Server/LoginToken.cs` |
 
 ## 458. Profiling (emissives-logs-db.md L3)
@@ -1243,7 +1250,7 @@ Not translated, each recorded at its site:
 | What | When | Where |
 |---|---|---|
 | the admin verbs and panels (the player panel, the ban and unban panels, the permissions panel, the variable editor, the readmin and deadmin verbs, the admin say channel), the admins' memos and login greeting | not ported (the console's commands stand in, D275) | `client_procs.cs`, `holder2.cs`, `admin_ranks.cs` (live-partial stubs) |
-| the database's admin tables, their sync and backup, the 2FA of admin connections | not ported (DV193) | `admin_ranks.cs`, `holder2.cs` |
+| the database's admin tables' sync and backup, the 2FA of admin connections (the `admin`, `admin_ranks`, `admin_log` tables are in the host's database, empty, since migration 9) | not ported (DV193) | `admin_ranks.cs`, `holder2.cs` |
 | the panic bunker, the whitelist, the population cap, the computer id, the related accounts and the player's age | not ported (DV194) | `sql_ban_system.cs`, `client_procs.cs` |
 | the TGS relays | M10+ | their sites |
 
@@ -4018,7 +4025,7 @@ been severed. Aborting.", the admins' window closing). The scanner's and the bin
 (`models.json`). Kept as tg has it: the
 news post without a news network says so and goes on into it; the check-out's period is `max(params, 1)`; the admins' window reads the
 `author_ckey` of the uploader its page query sends. Left:
-| `controllers/subsystem/dbcore.dm:266-301`, `:363`, `:371` | the SQL connection pool (rust-g, rules 13) | `SQL_ENABLED` in the config | never (rules 13) | `controllers/subsystem/dbcore.cs` |
+| `controllers/subsystem/dbcore.dm:266-301`, `:363`, `:371` | the SQL connection pool (rust-g, rules 13): the host's database answers through seams (DV1638) | `SQL_ENABLED` in the config | never (DV1638) | `controllers/subsystem/dbcore.cs` |
 | `lib_machines.dm:584` | the forbidden lore's cult dagger (`/obj/item/melee/cultblade/dagger`) is inert | an emagged console's lore | the cult (antagonists, D333) | (generated) |
 | Meta's library | the cult's archives in the library (`structures/destructible/cult/item_dispenser/archives/library`) are inert | always | the cult (antagonists, D333) | (generated) |
 | `tgui/.../DSMBook.tsx`, `IDCBook.tsx` | a blank page's DeForest logo (an SVG mask in tg's stylesheet) is its name in text | an empty page | the kit | `godot/scripts/Shared/Tgui/Interfaces/PaginatedBook.cs` |
@@ -5058,8 +5065,7 @@ ships them; the server's `REOPEN_ROUNDSTART_SUICIDE_ROLES` keys) live. What is l
 | `ticker.dm:861` | a host's own round-end songs: the server names the songs of the clone's `config/reboot_themes/`, which the clients carry; a song a host drops in its config folder would not be on the clients (DV1379) | the round end | never as such (the clients play only their own files) | `Infrastructure/TgStrings.cs` |
 | `ticker.dm:680` (`send_news_report`, `news_report`) | the cross-server news report of the round's end | the round end | never (class C: cross-server) | `__HELPERS/roundend.cs` |
 | `roundend.dm:301` (`TriggerRoundEndTgsEvent`) | TGS's round-end event | the round end | never (class C: TGS) | `__HELPERS/roundend.cs` |
-| `emergency.dm:136-147` | the escape shuttle's name in the round's database row | the shuttle's registration | never (class C: SSdbcore) | `modules/shuttle/mobile_port/variants/emergency/emergency.cs` |
-| `ticker.dm:309-322`, `:327-329` | PostSetup's database row of the round (SSdbcore) and `send2adminchat`'s round-start notice (TGS) | the round start | never (class C) | `controllers/subsystem/ticker.cs` |
+| `ticker.dm:327-329` | `send2adminchat`'s round-start notice (TGS) | the round start | never (class C) | `controllers/subsystem/ticker.cs` |
 The credits' `contributors.dmi` and the nebula's parallax keep their own rows in this file (`screen_objects/credits.dm:11-22`, `negative_traits.dm:477`).
 ## 377. The departments' tools (round-departments.md B31)
 The package translated `datums/components/crafting/guncrafting.dm` whole (the weaponcrafting parts' Initialize and the receiver's,

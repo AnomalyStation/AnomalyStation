@@ -135,7 +135,6 @@ live-partial	106	/atom/movable/screen/fullscreen/cursor_catcher calculate_params
 live-partial	107	/atom/movable/screen/fullscreen/cursor_catcher/scope Click	C	DV98		the 2D cursor tracking of the scope's tracker (DV98)	src/Core/Tg/Generated/LivePartial	
 live-partial	108	/atom/movable/screen/fullscreen/cursor_catcher/scope calculate_params	C	DV98		the cursor's pixel to a turf, scaled by the range modifier (DV98)	src/Core/Tg/Generated/LivePartial	
 live-partial	130	/datum/controller/subsystem/shuttle Recover	C	the Master's subsystem Recover (rules 13: no MC restart)		the Master's restart of a subsystem (slice H)	src/Core/Tg/Generated/LivePartial	
-live-partial	136	/obj/docking_port/mobile/emergency ShuttleDBStuff	C	the database (rules 13)		the round's shuttle name in the database (the statistics, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	139	/turf/closed/wall/mineral/titanium rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	140	/obj/machinery/computer/communications send_cross_comms_message	C	cross-server messages (rules 13)		the cross-server messages (no other server is configured)	src/Core/Tg/Generated/LivePartial	
 live-partial	141	/obj/machinery/computer/communications Topic	C	cross-server messages (rules 13)		the admins' cross-server message links (admin tools, M10+)	src/Core/Tg/Generated/LivePartial	
@@ -299,7 +298,7 @@ not-translated s80		the hulks' and rust's effect on titanium walls	B	4: antag: h
 not-translated s81		the HoP's traitor objective and mail goodies, the rust heretic on the spare ID s	B	4: antag: HoP traitor objective, rust heretic on the spare ID safe; safe frame emag				
 not-translated s82		the hard reboot through TGS	C	TGS hard reboot (rules 13)				
 not-translated s83		the admin verbs and panels (the player panel, the ban and unban panels, the perm	B	2: admin verbs and panels (console commands stand in, D275)				B15
-not-translated s83		the database's admin tables, their sync and backup, the 2FA of admin connections	C	SQL: database admin tables, 2FA (DV193)				
+not-translated s83		the database's admin tables' sync and backup, the 2FA of admin connections (the tables themselves: migration 9)	C	SQL: database admin tables, 2FA (DV193)				
 not-translated s83		the TGS relays	C	TGS relays				
 not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink (the blob and the wizard are live)				
 not-translated s84		moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, 	B	2: admin lag switch (SSlag_switch inert); honorifics; moods and memories done				B23
@@ -490,7 +489,6 @@ not-translated s243		heretic/magic/ascended_shapeshift.dm, flesh_ascension.dm	B	
 not-translated s243		shapeshift/shapechange.dm	B	4: antags: cult (juggernaut); the wizard viper spider is live				
 not-translated s243		the client	B	2: interface: the client checks (B9 part 4: checked in the code, shot by the B9 shot script; waiting for the lead's look at the shots and the hand checks section 243's row names)			crossbreeding/*; client	B9
 not-translated s243		the 3D models	C	models: required-models.md (crossbreeds)				
-not-translated s245		controllers/subsystem/dbcore.dm:266-301, :363, :371	C	rust-g / SQL (rules 13)				
 not-translated s245		lib_machines.dm:584	B	4: antag: cult				
 not-translated s245		Meta's library	B	4: antag: cult				
 not-translated s245		the 3D models	C	models: required-models.md (library scanner)				
@@ -666,8 +664,7 @@ not-translated s373		`code/modules/interview/interview_manager.dm:105`	C	a seam,
 not-translated s376		`ticker.dm:861`	C	a seam, BYOND-only or never: never as such (the clients play only their own files)		new since the plan: a host's own round-end songs: the server names the songs of the clone's `config/reboot_themes/`, which the clients carry	`Infrastructure/TgStrings.cs`	
 not-translated s376		`ticker.dm:680` (`send_news_report`, `news_report`)	C	a seam, BYOND-only or never: never (class C: cross-server)		new since the plan: the cross-server news report of the round's end	`__HELPERS/roundend.cs`	
 not-translated s376		`roundend.dm:301` (`TriggerRoundEndTgsEvent`)	C	a seam, BYOND-only or never: never (class C: TGS)		new since the plan: TGS's round-end event	`__HELPERS/roundend.cs`	
-not-translated s376		`emergency.dm:136-147`	C	a seam, BYOND-only or never: never (class C: SSdbcore)		new since the plan: the escape shuttle's name in the round's database row	`modules/shuttle/mobile_port/variants/emergency/emergency.cs`	
-not-translated s376		`ticker.dm:309-322`, `:327-329`	C	a seam, BYOND-only or never: never (class C)		new since the plan: PostSetup's database row of the round (SSdbcore) and `send2adminchat`'s round-start notice (TGS)	`controllers/subsystem/ticker.cs`	
+not-translated s376		`ticker.dm:327-329`	C	a seam, BYOND-only or never: never (class C)		new since the plan: `send2adminchat`'s round-start notice (TGS); the round row's commit is done	`controllers/subsystem/ticker.cs`	
 not-translated s379		`entries/jobs.dm:51-203` (`generate_config`, `import_config_from_txt`, `regenera	C	a seam, BYOND-only or never: waits for a file download to the client (BYOND's `ftp()`, none in the client, as		new since the plan: the admin verb Generate Job Configuration: a fresh `jobconfig.toml` from the codebase's values, `jobs.txt` or the old TO	`controllers/configuration/entries/jobs.cs`	
 not-translated s379		`_job_configs.dm:16-22`	C	a seam, BYOND-only or never: never (FALSE in production, rules 1.7)		new since the plan: `New`'s check that `datum_var_name` names a job var	`datums/job_configs/_job_configs.cs`	
 not-translated s384		`griddle.dm:50` (`IsContainedAtomAccessible`), `oven.dm:49`, `plate.dm:59`, `fis	B	2: interface: things drawn in a world object's vis_contents (the click catcher)		new since the plan: a thing drawn in a world object's `vis_contents` (the steak on a griddle, the food on a plate) is no click target of its	`modules/food_and_drinks/machinery/griddle.cs`, `Server/ServerHost.World.cs` (`TryResolveTarget`)	

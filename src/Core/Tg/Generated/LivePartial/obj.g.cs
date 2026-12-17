@@ -453,15 +453,3 @@ public partial class obj_vehicle_sealed_mecha
         return DmTask.CompletedTask;
     }
 }
-
-// tg: code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:2
-public partial class obj_docking_port_mobile_emergency
-{
-    // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:136
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual void ShuttleDBStuff()
-    {
-        Dm.Deferred("code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:136", "ShuttleDBStuff: the round's shuttle name in the database (the statistics, M10+) (M10+)");
-    }
-}

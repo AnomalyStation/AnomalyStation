@@ -370,6 +370,39 @@ public sealed partial class ServerDatabase : IRoundDatabase, IDisposable
             ip TEXT NULL,
             computerid TEXT NULL);
         """,
+        // 9: the round row's last columns (tg's shutdown time, commit, end state, escape shuttle and map), and tg's admin, admin_ranks,
+        // admin_log and schema_revision tables (SQL/tgstation_schema.sql), empty: the admins are config/admins.txt's (DV193), and this
+        // file's schema version is PRAGMA user_version
+        """
+        ALTER TABLE round ADD COLUMN shutdown_datetime TEXT NULL;
+        ALTER TABLE round ADD COLUMN commit_hash TEXT NULL;
+        ALTER TABLE round ADD COLUMN end_state TEXT NULL;
+        ALTER TABLE round ADD COLUMN shuttle_name TEXT NULL;
+        ALTER TABLE round ADD COLUMN map_name TEXT NULL;
+        CREATE TABLE admin (
+            ckey TEXT PRIMARY KEY,
+            rank TEXT NOT NULL,
+            feedback TEXT NULL);
+        CREATE TABLE admin_ranks (
+            rank TEXT PRIMARY KEY,
+            flags INTEGER NOT NULL,
+            exclude_flags INTEGER NOT NULL,
+            can_edit_flags INTEGER NOT NULL);
+        CREATE TABLE admin_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            datetime TEXT NOT NULL,
+            round_id INTEGER NULL,
+            adminckey TEXT NOT NULL,
+            adminip INTEGER NOT NULL,
+            operation TEXT NOT NULL CHECK (operation IN ('add admin', 'remove admin', 'change admin rank', 'add rank', 'remove rank', 'change rank flags')),
+            target TEXT NOT NULL,
+            log TEXT NOT NULL);
+        CREATE TABLE schema_revision (
+            major INTEGER NOT NULL,
+            minor INTEGER NOT NULL,
+            date TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            PRIMARY KEY (major, minor));
+        """,
     };
 
     /// <summary>Opens (and migrates) the database at <paramref name="path"/>; null: a database in memory, gone with the host.</summary>
@@ -464,6 +497,21 @@ public sealed partial class ServerDatabase : IRoundDatabase, IDisposable
     public void SetRoundEnd(string roundId, string modeResult, string stationName)
         => Execute("UPDATE round SET end_datetime = $now, game_mode_result = $result, station_name = $station WHERE id = $id",
             ("$now", Now()), ("$result", modeResult), ("$station", stationName), ("$id", roundId));
+
+    // The round row's columns a translated query may set alone: ticker.dm:318's commit, emergency.dm:141's shuttle, mapping.dm:476's map.
+    private static readonly HashSet<string> RoundColumns = new(StringComparer.Ordinal) { "commit_hash", "shuttle_name", "map_name" };
+
+    /// <inheritdoc/>
+    public void SetRoundValue(string roundId, string column, string value)
+    {
+        if (!RoundColumns.Contains(column))
+            throw new ArgumentException("not a round column a query sets: " + column, nameof(column));
+        Execute("UPDATE round SET " + column + " = $value WHERE id = $id", ("$value", value), ("$id", roundId));
+    }
+
+    /// <inheritdoc/>
+    public void SetRoundShutdown(string roundId, string endState)
+        => Execute("UPDATE round SET shutdown_datetime = $now, end_state = $state WHERE id = $id", ("$now", Now()), ("$state", endState), ("$id", roundId));
 
     // ---- keys (D275; tg's player table, client_procs.dm:719-791) ----
 

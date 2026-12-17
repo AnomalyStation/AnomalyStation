@@ -186,7 +186,7 @@ its commit and the escape shuttle's name (`controllers/subsystem/ticker.dm:309-3
 | L3 | Profiling: the time track, the profilers' files, the overlay stats | 5 | 1 d | L1 | done |
 | L1 | The round logs on: every category, the log windows, the small log sites | 21 | 1 d | answers Q1, Q2 | done |
 | DB1 | The launcher account as the key; first seen and the player's age; the connection log | 1 | 1.5 d | L2 (migration order), answers Q3, Q4 | done (see section 11) |
-| DB2 | The round's row, the admins' tables, the last tables; the restart test | 5 | 1 d | DB1 | planned |
+| DB2 | The round's row, the admins' tables, the last tables; the restart test | 5 | 1 d | DB1 | done (see section 11) |
 
 E: 106 rows (105 of section 5's DV12 count, plus `cursed_slot_machine.dm:55`, filed under DV12 and DV499), about 7.5
 helper-days. L: 44 rows (43 distinct: row 499 is split between L1 and L2), 3.5 days. DB: 6 rows, 2.5 days. In all about 13.5 helper-days. The row numbers below are
@@ -540,3 +540,14 @@ reads the token's optional `created` claim; until the hub sends it the first see
 new-account notices and `USE_ACCOUNT_AGE_FOR_JOBS` work. `KEEP_DAYS` (90) forgets old addresses and log folders (DV1636); the shipped
 config turns `USE_EXP_TRACKING` on; `docs/hosting.md` has the privacy note. Tests: `LauncherAccountGameplayTests`. The hub's side
 (the `created` claim) is AnomalyLauncher's change, not made here.
+
+**DB2 (the round's row and the last tables).** Migration 9: the round row's `shutdown_datetime`, `commit_hash`, `end_state`,
+`shuttle_name` and `map_name`, and tg's `admin`, `admin_ranks`, `admin_log` and `schema_revision` tables, empty (DV193 stays until B15;
+the schema's version stays SQLite's `user_version`). tg fills the row again through `RoundDatabaseSeam` (`SetRoundValue`,
+`SetRoundShutdown`): the map at SSmapping's load (`mapping.dm:476`), the build's commit at PostSetup (DV1639), the escape shuttle's name
+when it docks (`ShuttleDBStuff`, out of live-partial), and SSdbcore's Shutdown (now translated, at a reboot) with the ticker's end state.
+DV1638: `Connect` still reports no rust-g pool, so no untranslated `NewQuery` path wakes; `IsConnected` is true when the host's database
+gave the round its id, and `stat_entry` says Connected or No database. Test: `DatabaseRestartGameplayTests` (seeds 21190-21191): a server
+stopped and started on the same SQLite file, persistence and log folders finds the ban, the playtime, the note, the poll, the next round
+id and the painting, and the first round's row holds its commit, shuttle and end state (a test room has no map load, so no map name). Rows 259, 498 (the tables part), 776 (DV1638),
+976, 978 (the TGS notice stays class C) closed.

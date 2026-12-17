@@ -86,7 +86,7 @@ public sealed class RoundLogGameplayTests : IDisposable
         string admin = File.ReadAllText(Path.Combine(round, "admin.log"));
         Assert.Contains("Alice toggled the station's lights", admin, StringComparison.Ordinal);
         // client_procs.dm:315-366: the two loopback players share an address, which tg's multikey check notes in the private admin log
-        string notice = File.ReadAllLines(Path.Combine(round, "game.log")).FirstOrDefault(l => l.Contains("ADMINPRIVATE: ", StringComparison.Ordinal)) ?? "";
+        string notice = File.ReadAllLines(Path.Combine(round, "game.log")).FirstOrDefault(l => l.Contains("ADMINPRIVATE: Notice: Connecting player", StringComparison.Ordinal)) ?? "";
         Assert.True(notice.Contains("Notice: Connecting player Bob has the same IP 127.0.0.1 as Alice", StringComparison.Ordinal) && notice.EndsWith("in the current round ", StringComparison.Ordinal), notice);
         Assert.Contains("Running Anomaly Station revision: ", File.ReadAllText(Path.Combine(round, "runtime.log")), StringComparison.Ordinal);
         // log_manifest's data: the mind and the body serialized (mind.dm:127, mob.dm:123) into the JSON twin

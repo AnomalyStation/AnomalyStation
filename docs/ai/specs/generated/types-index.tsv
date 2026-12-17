@@ -3393,7 +3393,7 @@ proc	/datum/controller/subsystem/dbcore	run_query_sync	code/controllers/subsyste
 proc	/datum/controller/subsystem/dbcore	run_query	code/controllers/subsystem/dbcore.dm:164	query	no	-	proc root
 proc	/datum/controller/subsystem/dbcore	queue_query	code/controllers/subsystem/dbcore.dm:169	query	no	-	proc root
 proc	/datum/controller/subsystem/dbcore	Recover	code/controllers/subsystem/dbcore.dm:180		no	-	proc
-proc	/datum/controller/subsystem/dbcore	Shutdown	code/controllers/subsystem/dbcore.dm:183		no	-	proc
+proc	/datum/controller/subsystem/dbcore	Shutdown	code/controllers/subsystem/dbcore.dm:183		yes	full	proc
 proc	/datum/controller/subsystem/dbcore	can_vv_get	code/controllers/subsystem/dbcore.dm:223	var_name	no	-	proc
 proc	/datum/controller/subsystem/dbcore	vv_edit_var	code/controllers/subsystem/dbcore.dm:237	var_name,var_value	yes	full	proc
 proc	/datum/controller/subsystem/dbcore	Connect	code/controllers/subsystem/dbcore.dm:250		yes	partial	proc root
@@ -3402,7 +3402,7 @@ proc	/datum/controller/subsystem/dbcore	InitializeRound	code/controllers/subsyst
 proc	/datum/controller/subsystem/dbcore	SetRoundStart	code/controllers/subsystem/dbcore.dm:340		yes	full	proc root
 proc	/datum/controller/subsystem/dbcore	SetRoundEnd	code/controllers/subsystem/dbcore.dm:350		yes	full	proc root
 proc	/datum/controller/subsystem/dbcore	Disconnect	code/controllers/subsystem/dbcore.dm:360		yes	partial	proc root
-proc	/datum/controller/subsystem/dbcore	IsConnected	code/controllers/subsystem/dbcore.dm:366		yes	partial	proc root
+proc	/datum/controller/subsystem/dbcore	IsConnected	code/controllers/subsystem/dbcore.dm:366		yes	full	proc root
 proc	/datum/controller/subsystem/dbcore	ErrorMsg	code/controllers/subsystem/dbcore.dm:373		no	-	proc root
 proc	/datum/controller/subsystem/dbcore	ReportError	code/controllers/subsystem/dbcore.dm:378	error	no	-	proc root
 proc	/datum/controller/subsystem/dbcore	NewQuery	code/controllers/subsystem/dbcore.dm:381	sql_query,arguments,allow_during_shutdown	no	-	proc root
@@ -107806,7 +107806,7 @@ proc	/obj/docking_port/mobile/emergency	request	code/modules/shuttle/mobile_port
 proc	/obj/docking_port/mobile/emergency	cancel	code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:68	signal_origin	yes	full	proc
 proc	/obj/docking_port/mobile/emergency	elimination_hijack	code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:100	filter_by_human,solo_hijack	yes	full	proc root
 proc	/obj/docking_port/mobile/emergency	is_hijacked	code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:133		yes	full	proc root
-proc	/obj/docking_port/mobile/emergency	ShuttleDBStuff	code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:136		stub	deferred	proc root
+proc	/obj/docking_port/mobile/emergency	ShuttleDBStuff	code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:136		yes	full	proc root
 proc	/obj/docking_port/mobile/emergency	check	code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:146		yes	full	proc
 proc	/obj/docking_port/mobile/emergency	transit_failure	code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:297		yes	full	proc
 proc	/obj/docking_port/mobile/emergency	setup_shuttle_events	code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:312		yes	full	proc root

@@ -64,6 +64,21 @@ public static partial class GlobalProcs
         return "Running Anomaly Station revision: " + (version.Length > 0 ? version : "unknown") + "\n" + (commit.Length > 0 ? "HEAD: " + commit : "No commit information");
     }
 
+    /// <summary>
+    /// The round row's commit in getrev.dm:44 GetDatabaseCommitSha's place: the commit the build was made from (a build with local
+    /// changes is based on it too), or null without commit information. TGS's revision (originmastercommit) is not ported (rules 13).
+    /// </summary>
+    public static string BuildCommitSha()
+    {
+        string informational = System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>(typeof(GlobalProcs).Assembly)?.InformationalVersion ?? "";
+        int plus = informational.IndexOf('+');
+        string commit = plus < 0 ? "" : informational[(plus + 1)..];
+        int dot = commit.IndexOf('.');
+        if (dot >= 0)
+            commit = commit[..dot];
+        return commit.Length > 0 ? commit : null;
+    }
+
     /**
      * WORLD INITIALIZATION
      * THIS IS THE INIT ORDER:

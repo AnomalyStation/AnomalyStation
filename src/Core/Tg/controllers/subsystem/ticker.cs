@@ -374,7 +374,15 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
                 delay = 4 * MINUTES;
             _addtimer(Dm.@new<datum_callback>(this, nameof(reopen_roundstart_suicide_roles)), delay, file: "code/controllers/subsystem/ticker.dm", line: 307);
         }
-        // tg: :309-322  the round's database row (SSdbcore is not ported); :327-329 send2adminchat's round-start notice (the TGS relay, not ported)
+        // Handle database
+        if (RoundDatabaseSeam.Current is IRoundDatabase database && GLOB.round_id != null) // SSdbcore.Connect(): the host's database (DV1638)
+        {
+            // GLOB.revdata.originmastercommit, GetDatabaseCommitSha(): the build's own commit (TGS's revision is not ported)
+            string commit_hash = BuildCommitSha();
+            if (commit_hash != null)
+                database.SetRoundValue(Dm.text("[]", GLOB.round_id), "commit_hash", commit_hash);
+        }
+        // tg: :327-329  send2adminchat's round-start notice (the TGS relay, not ported)
 
         GLOB.start_state = Dm.@new<datum_station_state>();
         GLOB.start_state.count();
