@@ -1,5 +1,17 @@
 # Not translated: deferred leaves, stubs and seams
 
+## 459. The launcher account as the key (emissives-logs-db.md DB1)
+The package translated `set_client_age_from_db` (`client_procs.dm:661`) whole on the host's database: the related keys by address, the
+panic bunker's refusal with its interviews off, the player row's admin rank and account join date, the age query, `findJoinDate` from the
+hub's token (DV1634), the connection log; and client/New's new-player and new-account notices (`:538-563`) with
+`USE_ACCOUNT_AGE_FOR_JOBS`. Migration 8 adds `player.account_id` (DV1633), tg's `computerid`, `lastadminrank` and `accountjoindate`
+columns and the `connection_log` table; the host's `KEEP_DAYS` forgets old addresses and round logs (DV1636). What is left:
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/client/client_procs.dm:714` | the panic bunker's redirect of a refused player to `PANIC_SERVER_ADDRESS` (`winset`, `src << link`) | a refused login with the address set | never (a BYOND server link) | `modules/client/client_procs.cs` |
+| `code/modules/client/client_procs.dm:790` | `SSserver_maint.UpdateHubStatus()` after a login | every login | never (the BYOND hub) | `modules/client/client_procs.cs` |
+| the hub (AnomalyLauncher's `GameToken`) | the token's `created` claim, the day the account was made: until the hub sends it the first seen here stands in (DV1634) | every hub login | the hub's next release | `src/Server/LoginToken.cs` |
+
 ## 458. Profiling (emissives-logs-db.md L3)
 The package translated tg's three profiling subsystems and SSoverlays' statistics: `SStime_track` (the time dilation in the Status
 tab and the escape menu, and the round's `perf-N-map.csv` every 10 seconds, DV1630), `SSprofiler` and `SSinit_profiler` (with
@@ -125,7 +137,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/game/atoms_movable.dm:302` | `/proc/generate_space_underlay`: the underlay's 2D lighting (`generate_for.render_target`, an `/atom/movable/render_step/emissive_blocker` overlay, the `GLOB.starlight_objects` light masked by a `BLEND_MULTIPLY` copy of the turf and that mask on the `LIGHTING_PLANE`, `:302-342`); the space look (`space.dmi` `space` on `PLANE_SPACE`) is translated | a diagonal wall over space (`walls.dm:55`, the `/overspace` shuttle walls) and a space neighbour's `get_smooth_underlay_icon` (`space.dm:160`) | never as such (render relays, emissives and lighting planes are not ported, D24, DV12; the client's starlight, D116/DV22) | `game/atoms_movable.cs` |
 | `code/modules/client/client_procs.dm:462` | client/New: `winset(... ".configure graphics-hwmode on")` | `client/New` | never (the BYOND skin, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:529` | client/New: the player's last-seen time and unread admin notes (`SSdbcore.NewQuery`, `display_unread_notes`) | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
-| `code/modules/client/client_procs.dm:538` | client/New: `set_client_age_from_db(tdata)`, the player's age and related accounts (null without a database, as in tg, :719) | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:565` | client/New: `scream_about_watchlists`, `validate_key_in_db` | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:572` | client/New: `send_resources` (the asset cache) | `client/New` | M9 (assets, if any) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:574` | client/New: `apply_clickcatcher` (the screen's click catcher) | `client/New` | M2-M9 (the HUD) | `modules/client/client_procs.cs` |
@@ -4519,7 +4530,7 @@ AD8 made the Game Panel, the `server.dm` verbs, Manage Job Slots, the lag switch
 | `code/modules/admin/verbs/server.dm:23` | Reboot World's TGS options and `TriggerRoundEndTgsEvent` | Reboot World | none (no TGS) | `modules/admin/verbs/server.cs` |
 | `code/modules/admin/verbs/admingame.dm:395` | Change View Range | the verb | none (the client view is a 3D camera) | `modules/admin/verbs/admingame.cs` |
 | `code/modules/admin/verbs/playsound.dm` (`set_round_end_sound`) | Set Round End Sound: the round end plays no sound yet | the verb | the round end sound pass | `modules/admin/verbs/playsound.cs` |
-| `code/modules/admin/IsBanned.dm:35`, `code/modules/client/client_procs.dm:700` | the panic bunker's connection checks with its interviews off (`set_client_age_from_db`): no connecting player is refused; with the interviews on, the new players under the living minutes are interviewed (section 373) | a connecting player | none | `src/Server/ServerHost.Admin.cs` |
+| `code/modules/admin/IsBanned.dm:35` | the panic bunker's connection check in IsBanned with its interviews off (the refusal of `set_client_age_from_db`, `client_procs.dm:700`, is translated, section 459); with the interviews on, the new players under the living minutes are interviewed (section 373) | a connecting player | none | `src/Server/ServerHost.Admin.cs` |
 | `code/controllers/subsystem/lag_switch.dm:117` | the parallax measure toggles and announces, but nothing changes | the lag switch panel | none (the 3D client has no parallax) | `controllers/subsystem/lag_switch.cs` |
 
 ## 291. The investigation admin tools (D362 AD9, D370)

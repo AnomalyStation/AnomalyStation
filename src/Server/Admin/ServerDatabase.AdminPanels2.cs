@@ -608,9 +608,60 @@ public sealed partial class ServerDatabase
             return true;
         });
 
+
     /// <inheritdoc/>
-    public string PlayerJoinDate(string ckey)
-        => Failed(() => Scalar("SELECT firstseen FROM player WHERE ckey = $ckey", ("$ckey", ckey)) as string);
+    public List<string> RelatedCkeysByIp(string address, string ckey)
+        => Failed(() =>
+        {
+            var keys = new List<string>();
+            using SqliteCommand c = Command("SELECT ckey FROM player WHERE ip = $address AND ckey != $ckey", ("$address", address), ("$ckey", ckey));
+            using SqliteDataReader r = c.ExecuteReader();
+            while (r.Read())
+                keys.Add(r.GetString(0));
+            return keys;
+        });
+
+    /// <inheritdoc/>
+    public bool? ClientInDb(string ckey) => Failed(() => (bool?)(Scalar("SELECT 1 FROM player WHERE ckey = $ckey", ("$ckey", ckey)) != null));
+
+    /// <inheritdoc/>
+    public string AccountJoinDate(string ckey) => null; // the host answers it from the connecting session's token
+
+    /// <inheritdoc/>
+    public bool SetPlayerLoginColumns(string ckey, string adminRank, string accountJoinDate)
+        => Failed(() =>
+        {
+            Execute("UPDATE player SET lastadminrank = $rank, accountjoindate = $joined WHERE ckey = $ckey",
+                ("$rank", adminRank), ("$joined", accountJoinDate), ("$ckey", ckey));
+            return true;
+        });
+
+    // MariaDB's DATEDIFF(Now(), date): whole days between the two dates
+    private const string DaysSinceSql = "CAST(julianday(date($now)) - julianday(date({0})) AS INTEGER)";
+
+    /// <inheritdoc/>
+    public ClientAgeRow ClientAge(string ckey)
+        => Failed(() =>
+        {
+            using SqliteCommand c = Command(string.Format(CultureInfo.InvariantCulture, "SELECT firstseen, {0}, accountjoindate, {1} FROM player WHERE ckey = $ckey",
+                string.Format(CultureInfo.InvariantCulture, DaysSinceSql, "firstseen"), string.Format(CultureInfo.InvariantCulture, DaysSinceSql, "accountjoindate")),
+                ("$now", Now()), ("$ckey", ckey));
+            using SqliteDataReader r = c.ExecuteReader();
+            return r.Read() ? new ClientAgeRow(r.GetString(0), r.IsDBNull(1) ? null : r.GetInt64(1), r.IsDBNull(2) ? null : r.GetString(2), r.IsDBNull(3) ? null : r.GetInt64(3)) : null;
+        });
+
+    /// <inheritdoc/>
+    public long? DaysSince(string date)
+        => Failed(() => Scalar("SELECT " + string.Format(CultureInfo.InvariantCulture, DaysSinceSql, "$date"), ("$now", Now()), ("$date", date)) is long days ? days : (long?)null);
+
+    /// <inheritdoc/>
+    public bool LogConnection(string ckey, string address, string roundId)
+        => Failed(() =>
+        {
+            Execute("INSERT INTO connection_log (datetime, server_port, round_id, ckey, ip, computerid) VALUES ($now, $port, $round, $ckey, $ip, NULL)",
+                ("$now", Now()), ("$port", Port), ("$round", roundId), ("$ckey", ckey), ("$ip", address));
+            return true;
+        });
 
     private List<AchievementCount> Counts(string sql, params (string, object)[] parameters)
         => Failed(() =>

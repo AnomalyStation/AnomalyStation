@@ -495,12 +495,9 @@ public partial class client : datum
             display_unread_notes(this, time_stamp);
 
         // tg: :538  var/cached_player_age = set_client_age_from_db(tdata)
-        // set_client_age_from_db returns null without a database (`if(!SSdbcore.Connect()) return`, :719), which the port never has.
-        object cached_player_age = null; //we have to cache this because other shit may change it and we need its current value now down below.
-        Dm.Deferred("code/modules/client/client_procs.dm:538", "client/New: set_client_age_from_db(tdata), the player's age and related accounts from the database (never, rules 13; null without a database, as in tg)");
-        // Of set_client_age_from_db, its age query's first column (client_procs.dm:747-754): player_join_date, the player row's firstseen,
-        // which the tutorials read; the host made the row before the client (null without a database, as in tg)
-        player_join_date = admin_sql()?.PlayerJoinDate(Dm.str(ckey));
+        object cached_player_age = set_client_age_from_db(tdata); //we have to cache this because other shit may change it and we need its current value now down below.
+        if (QDELETED(this)) // the panic bunker refused the key (BYOND ends a proc whose src is deleted)
+            return dot;
         if (isnum(cached_player_age) && Dm.eq(cached_player_age, -1)) //first connection
             player_age = 0;
         object nnpa = config.Get(typeof(datum_config_entry_number_notify_new_player_age));
@@ -508,9 +505,13 @@ public partial class client : datum
         {
             if (Dm.ge(nnpa, 0))
             {
-                // GAP(lead): log_admin_private and send2tgs_adminless_only (the first-connection notices) come with the
-                // admin tooling (M10); cached_player_age is null without a database.
-                Dm.NotTranslated("code/modules/client/client_procs.dm:544", "client/New: the first-connection notices to admins (admin tooling, M10+)");
+                log_admin_private(Dm.text("New login: [] (IP: [], ID: []) logged onto the servers for the first time.", key_name(key, FALSE, TRUE), address, computer_id));
+                message_admins(Dm.text("New user: [] is connecting here for the first time.", key_name_admin(this)));
+                if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_irc_first_connection_alert))))
+                {
+                    object new_player_alert_role = config.Get(typeof(datum_config_entry_string_new_player_alert_role_id));
+                    send2tgs_adminless_only("New-user", Dm.text("[] is connecting for the first time![]", key_name(this), Dm.truthy(new_player_alert_role) ? Dm.text(" <@&[]>", new_player_alert_role) : ""));
+                }
             }
         }
         else if (isnum(cached_player_age) && Dm.lt(cached_player_age, nnpa))
@@ -519,7 +520,13 @@ public partial class client : datum
             player_age = account_age;
         if (account_age >= 0 && Dm.lt(account_age, nnpa))
         {
-            Dm.NotTranslated("code/modules/client/client_procs.dm:557", "client/New: the new BYOND account notice to admins (account_age comes from the database, never; admin tooling, M10+)");
+            // DEVIATION(DV1634): a launcher account, not a BYOND one
+            message_admins(Dm.text("[] (IP: [], ID: []) is a new account [] day[] old, created on [].", key_name_admin(this), address, computer_id, account_age, account_age == 1 ? "" : "s", account_join_date));
+            if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_irc_first_connection_alert))))
+            {
+                object new_player_alert_role = config.Get(typeof(datum_config_entry_string_new_player_alert_role_id));
+                send2tgs_adminless_only("new_byond_user", Dm.text("[] (IP: [], ID: []) is a new account [] day[] old, created on [].[]", key_name(this), address, computer_id, account_age, account_age == 1 ? "" : "s", account_join_date, Dm.truthy(new_player_alert_role) ? Dm.text(" <@&[]>", new_player_alert_role) : ""));
+            }
         }
         // tg: :565-566  scream_about_watchlists(src); validate_key_in_db()
         scream_about_watchlists(this);
@@ -663,6 +670,130 @@ public partial class client : datum
         base.Destroy(force); //Even though we're going to be hard deleted there are still some things that want to know the destroy is happening
         return QDEL_HINT_HARDDEL_NOW;
     }
+
+    // tg: code/modules/client/client_procs.dm:661
+    // tg's queries are the host's (rules 13): admin_sql() answers them, and a world without a database (null) returns as tg does without SSdbcore.
+    public virtual object set_client_age_from_db(object connectiontopic = null)
+    {
+        if (is_guest_key(key))
+            return null;
+        IAdminSql sql = admin_sql();
+        if (sql == null) // if(!SSdbcore.Connect())
+            return null;
+        List<string> related_ip = sql.RelatedCkeysByIp(Dm.str(address), Dm.str(ckey));
+        if (related_ip == null)
+            return null;
+        related_accounts_ip = "";
+        foreach (string related in related_ip)
+            related_accounts_ip += Dm.text("[], ", related);
+        // tg: :675-684  the computer id query. DEVIATION(DV1635): the port's clients have no computer id (every row's is empty), so no key is
+        // related by it
+        related_accounts_cid = "";
+        object admin_rank = Dm.truthy(holder?.rank_names()) ? holder.rank_names() : "Player";
+        object new_player = null;
+        bool? client_in_db = sql.ClientInDb(Dm.str(ckey));
+        if (client_in_db == null)
+            return null;
+
+        bool client_is_in_db = client_in_db.Value;
+        // If we aren't an admin, and the flag is set (the panic bunker is enabled).
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_panic_bunker))) && !Dm.truthy(holder) && !Dm.truthy(GLOB.deadmins[ckey]))
+        {
+            // The amount of hours needed to bypass the panic bunker.
+            object living_recs = config.Get(typeof(datum_config_entry_number_panic_bunker_living));
+            // This relies on prefs existing, but this proc is only called after that occurs, so we're fine.
+            object minutes = get_exp_living(pure_numeric: TRUE);
+
+            // Check to see if our client should be rejected.
+            // If interviews are on, we should let anyone through, ideally.
+            if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_panic_bunker_interview))))
+            {
+                // If we don't have panic_bunker_living set and the client is not in the DB, reject them.
+                // Otherwise, if we do have a panic_bunker_living set, check if they have enough minutes played.
+                if ((Dm.eq(living_recs, 0) && !client_is_in_db) || Dm.ge(living_recs, minutes))
+                {
+                    string reject_message = Dm.text("Failed Login: [] - []Account attempting to connect during panic bunker, but[].", key, client_is_in_db ? "" : "New ",
+                        Dm.eq(living_recs, 0) ? " was rejected due to no prior connections to game servers (no database entry)" : Dm.text(" they do not have the required living time []/[]", minutes, living_recs));
+                    log_access(reject_message);
+                    message_admins(span_adminnotice(Dm.text("[]", reject_message)));
+                    string message = Dm.str(config.Get(typeof(datum_config_entry_string_panic_bunker_message)));
+                    message = Dm.replacetext(message, "%minutes%", living_recs) as string;
+                    to_chat_immediate(this, message);
+                    DmList connectiontopic_a = Dm.params2list(connectiontopic);
+                    object panic_addr = config.Get(typeof(datum_config_entry_string_panic_server_address));
+                    if (Dm.truthy(panic_addr) && !Dm.truthy(connectiontopic_a["redirect"]))
+                    {
+                        // tg: :714-717  the redirect to the panic server (to_chat, winset .options and src << link): BYOND's own server link
+                        Dm.Deferred("code/modules/client/client_procs.dm:714", "set_client_age_from_db: the panic bunker's redirect to PANIC_SERVER_ADDRESS (a BYOND link; the client cannot follow it)");
+                    }
+                    qdel(this);
+                    return null;
+                }
+            }
+        }
+
+        if (!client_is_in_db)
+        {
+            new_player = 1;
+            account_join_date = findJoinDate();
+            // tg: :733-741  INSERT INTO player. The host made the key's row at the accept (the key's claim, D275, D447); the columns it lacks are set here
+            if (!sql.SetPlayerLoginColumns(Dm.str(ckey), Dm.str(admin_rank), Dm.truthy(account_join_date) ? Dm.str(account_join_date) : null))
+                return null;
+            if (!Dm.truthy(account_join_date))
+            {
+                account_join_date = "Error";
+                account_age = -1;
+            }
+        }
+        ClientAgeRow age = sql.ClientAge(Dm.str(ckey));
+        if (age != null)
+        {
+            player_join_date = age.FirstSeen;
+            player_age = age.PlayerAge ?? 0;
+            if (!Dm.truthy(account_join_date))
+            {
+                account_join_date = age.AccountJoinDate;
+                long? days = age.AccountAge;
+                account_age = days ?? 0;
+                if (days is null or 0) // if(!account_age): text2num(null) and 0 both
+                {
+                    account_join_date = findJoinDate();
+                    if (!Dm.truthy(account_join_date))
+                        account_age = -1;
+                    else
+                    {
+                        long? since = sql.DaysSince(Dm.str(account_join_date));
+                        if (since == null)
+                            return null;
+                        account_age = since.Value;
+                    }
+                }
+            }
+        }
+        if (!Dm.truthy(new_player))
+            sql.SetPlayerLoginColumns(Dm.str(ckey), Dm.str(admin_rank), Dm.truthy(account_join_date) ? Dm.str(account_join_date) : null);
+        // DEVIATION(DV1634): until the hub's token names the day the account was made, the key's first seen here stands in. It is not stored, so the
+        // hub's date takes its place once the hub sends it.
+        if (!Dm.truthy(new_player) && account_age == -1 && age?.FirstSeen is { Length: >= 10 } first_seen)
+        {
+            account_join_date = first_seen[..10];
+            account_age = player_age;
+        }
+        if (!Dm.truthy(account_join_date))
+            account_join_date = "Error";
+        sql.LogConnection(Dm.str(ckey), Dm.truthy(address) ? Dm.str(address) : null, GLOB.round_id == null ? null : Dm.str(GLOB.round_id));
+
+        // tg: :790  SSserver_maint.UpdateHubStatus()
+        Dm.Deferred("code/modules/client/client_procs.dm:790", "set_client_age_from_db: SSserver_maint's hub status (the BYOND hub, not ported)");
+
+        if (Dm.truthy(new_player))
+            player_age = -1;
+        return player_age;
+    }
+
+    // tg: code/modules/client/client_procs.dm:793
+    // DEVIATION(DV1634): the day the launcher account was made, from the hub's login token (BYOND's member page in tg); null when unknown
+    public virtual object findJoinDate() => admin_sql()?.AccountJoinDate(Dm.str(ckey));
 
     // tg: code/modules/client/client_procs.dm:1016
     public virtual async DmTask set_eye(object new_eye = null)

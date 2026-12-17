@@ -319,6 +319,12 @@ public sealed class ServerConfig
     public string DatabasePath { get; init; }
 
     /// <summary>
+    /// D448: the days the stored addresses and the round logs are kept (<c>--keep-days N</c>, <c>KEEP_DAYS</c>; default 90): at each round's
+    /// start the database forgets older addresses and the logs folder's older day folders are deleted. 0 keeps everything.
+    /// </summary>
+    public int KeepDays { get; init; } = 90;
+
+    /// <summary>
     /// M10x slice G5: the folder the Esc menu's bug reports are saved in, <c>DATE/ROUND-N/</c> each (<c>--bug-reports DIR</c>,
     /// <c>BUG_REPORTS</c>; the shipped config/server.txt names data/bug_reports); null: not saved (the tests that do not set it).
     /// </summary>
@@ -463,6 +469,7 @@ public sealed class ServerConfig
         + "  --npc-saves DIR       the folder of the pets' memories between rounds (default: in memory)\n"
         + "  --persistence-saves DIR  the folder of what rounds keep: paintings, framed photos, piggy banks, counters (default: in memory)\n"
         + "  --logs DIR            the folder of tg's round logs, chat with each speaker's key included (default: not written to disk)\n"
+        + "  --keep-days N         the days stored addresses and round logs are kept, 0 for ever (default 90)\n"
         + "  --bug-reports DIR     the folder the Esc menu's bug reports are saved in (default: not saved)\n"
         + "  --bug-report-webhook URL  a Discord webhook each bug report is posted to (default: none)\n"
         + "  --adminhelp-webhook URL   a Discord webhook an admin help goes to when no admin is on (default: none)\n"
@@ -558,6 +565,7 @@ public sealed class ServerConfig
         ["npc_saves"] = ("npc_saves", Kind.Text),
         ["persistence_saves"] = ("persistence_saves", Kind.Text),
         ["logs"] = ("logs", Kind.Text),
+        ["keep_days"] = ("keep_days", Kind.Int),
         ["bug_report_webhook_url"] = ("bug_report_webhook_url", Kind.Text),
         ["bug_report_webhook"] = ("bug_report_webhook_url", Kind.Text),
         ["adminhelp_webhook_url"] = ("adminhelp_webhook_url", Kind.Text),
@@ -732,6 +740,8 @@ public sealed class ServerConfig
         error = null;
         var d = new ServerConfig();
         int port = d.Port, maxPlayers = d.MaxPlayers, width = d.RoomWidth, height = d.RoomHeight, statusEvery = d.StatusEveryTicks;
+        int keepDays = d.KeepDays;
+        if (!Int(values, "keep_days", 0, 100000, ref keepDays, out error)) return null;
         int hashEvery = d.HashEvery, smoke = d.SmokeActors, roomSpace = d.RoomSpace, airflowRadius = d.AirflowRadius;
         ulong seed = d.Seed;
         long? ticks = null;
@@ -889,6 +899,7 @@ public sealed class ServerConfig
             StatusEveryTicks = statusEvery,
             NetworkTimeoutSeconds = networkTimeout,
             HashEvery = hashEvery,
+            KeepDays = keepDays,
             RecordPath = record,
             ReplayPath = replay,
             Console = console,

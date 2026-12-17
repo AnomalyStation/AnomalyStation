@@ -56,7 +56,7 @@ public sealed partial class ServerHost
         // D335: a server that holds the hub's key takes players through the launcher, and the login token names the player. A
         // Hello without a good one passes only with the reconnect token of a session that logged in since this server started
         // (a drop, a round restart: the two-minute login is over by then).
-        string login = LoginName(hello.LoginToken, out long loginExpires);
+        string login = LoginName(hello.LoginToken, out long loginExpires, out string account, out string accountJoined);
         if (_hubKey != null && login == null && hello.ReconnectToken.IsNone)
         {
             Reject(request, DisconnectReason.LoginRequired, hello.LoginToken == null
@@ -88,6 +88,17 @@ public sealed partial class ServerHost
         _players.TryGetValue(ckey, out PlayerRecord player);
         // D275: a key the database knows from an earlier run is that key's, with its token
         ServerDatabase.PlayerRow seen = _db?.FindPlayer(ckey);
+        // D447: with the hub, a key belongs to the launcher account that first joined with it, and an account holds one key
+        if (login != null && seen?.AccountId != null && seen.AccountId != account)
+        {
+            Reject(request, DisconnectReason.NameInUse, "That name is held by another account on this server.");
+            return;
+        }
+        if (login != null && _db?.AccountCkey(account) is string held && held != ckey)
+        {
+            Reject(request, DisconnectReason.NameInUse, "Your account plays on this server under another name.");
+            return;
+        }
         if (player == null && seen != null)
         {
             player = new PlayerRecord(seen.Key, seen.Token);
@@ -158,12 +169,13 @@ public sealed partial class ServerHost
             player.LoggedIn = true;
             MarkLoginUsed(hello.LoginToken, loginExpires);
         }
-        var session = new Session(++_lastOrdinal, key, player.Token, connection) { State = SessionState.Joining, Address = address, LastSeenBefore = seen?.LastSeen, WaitsForLoad = hello.WaitsForLoad };
+        var session = new Session(++_lastOrdinal, key, player.Token, connection) { State = SessionState.Joining, Address = address, LastSeenBefore = seen?.LastSeen, WaitsForLoad = hello.WaitsForLoad,
+            AccountJoinDate = login != null ? accountJoined : null };
         // tg's player row (client_procs.dm:719-791): the key's first connection claims it with its token (D275), a later one is seen again
         if (seen == null)
-            _db?.AddPlayer(ckey, key, player.Token, address, RoundId);
+            _db?.AddPlayer(ckey, key, player.Token, address, RoundId, login != null ? account : null);
         else
-            _db?.UpdatePlayerSeen(ckey, address, RoundId);
+            _db?.UpdatePlayerSeen(ckey, address, RoundId, login != null ? account : null);
         AddSession(session);
         _byConnection[connection.Id] = session;
         _sessionsServed++;

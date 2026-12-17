@@ -12,6 +12,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Servers keep tg's round logs by default (attacks, admin actions, PDA and uplink use, round end data); admins can read them in game.
 - Admins' Map Export verb and build mode's map export mode write an area as an `.as3dmap` map file on the server.
 - Admin path debugger: the Pathmap Test draws every tile a start tile reaches, and the path to a clicked target.
+- On a launcher server a name belongs to the account that first joined with it; admins hear of new players, and playtime is counted.
 - The round end report names the round's first death; a host's database keeps tg's round statistics, deaths, citations and manifest.
 - The Status tab and the Esc menu show the time dilation; the round's logs get tg's perf CSV, and AUTO_PROFILE writes tg's profiler files.
 - Admins forcing an event are asked for its options as in tg: the meteor type, sandstorm side, cargo crate, disease, vine mutations (a new checkbox window) and more.

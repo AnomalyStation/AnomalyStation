@@ -1019,6 +1019,8 @@ public sealed class AdminSqlPanelsGameplayTests : IDisposable
                 ALTER TABLE messages DROP COLUMN server; ALTER TABLE messages DROP COLUMN server_ip; ALTER TABLE messages DROP COLUMN server_port;
                 ALTER TABLE messages DROP COLUMN playtime; ALTER TABLE messages DROP COLUMN lasteditor; ALTER TABLE messages DROP COLUMN edits;
                 ALTER TABLE player DROP COLUMN flags;
+                DROP TABLE connection_log; DROP INDEX idx_player_account; ALTER TABLE player DROP COLUMN account_id; ALTER TABLE player DROP COLUMN computerid;
+                ALTER TABLE player DROP COLUMN lastadminrank; ALTER TABLE player DROP COLUMN accountjoindate;
                 PRAGMA user_version = 2;
                 """;
             downgrade.ExecuteNonQuery();

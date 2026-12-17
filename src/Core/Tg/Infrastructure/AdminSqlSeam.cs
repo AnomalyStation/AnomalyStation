@@ -359,9 +359,38 @@ public interface IAdminSql
     /// <summary>log_completion_to_database's INSERT (_tutorial.dm:237); a row already there stays.</summary>
     bool SaveTutorialCompletion(string ckey, string key);
 
-    /// <summary>The player's <c>firstseen</c> (set_client_age_from_db's query, client_procs.dm:747): tg's player_join_date; null for a key never seen.</summary>
-    string PlayerJoinDate(string ckey);
+    // ---- set_client_age_from_db (client_procs.dm:661-791) ----
+
+    /// <summary>The related-address query (:666): the other keys whose last address is <paramref name="address"/>; null when it fails.</summary>
+    List<string> RelatedCkeysByIp(string address, string ckey);
+
+    /// <summary>
+    /// The in-database query (:689): true when the key had its row before this connection. The host makes a connecting key's row (it claims the
+    /// key, D275, D447) before the client exists, so a first connection answers false as tg's does. Null when it fails.
+    /// </summary>
+    bool? ClientInDb(string ckey);
+
+    /// <summary>findJoinDate (:793): the date the launcher account was made (<c>yyyy-MM-dd</c>, from the hub's token), or null when it is not known.</summary>
+    string AccountJoinDate(string ckey);
+
+    /// <summary>
+    /// The player row's columns tg's INSERT (:735) and UPDATE (:778) give at a login that the host's row has not: the admin rank and the
+    /// account's join date (the host wrote the times and the address). False when it fails.
+    /// </summary>
+    bool SetPlayerLoginColumns(string ckey, string adminRank, string accountJoinDate);
+
+    /// <summary>The age query (:747): the first seen, the days since, the account's join date and the days since; null when it fails or there is no row.</summary>
+    ClientAgeRow ClientAge(string ckey);
+
+    /// <summary><c>SELECT DATEDIFF(Now(), :account_join_date)</c> (:763): null when it fails.</summary>
+    long? DaysSince(string date);
+
+    /// <summary>The connection log's INSERT (:784).</summary>
+    bool LogConnection(string ckey, string address, string roundId);
 }
+
+/// <summary>set_client_age_from_db's age query (client_procs.dm:747); a day count is null where its date is.</summary>
+public sealed record ClientAgeRow(string FirstSeen, long? PlayerAge, string AccountJoinDate, long? AccountAge);
 
 /// <summary>The world's admin SQL database (none by default).</summary>
 public static class AdminSqlSeam

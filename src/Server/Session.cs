@@ -77,6 +77,9 @@ public sealed class Session
     /// <summary>M10 slice I: when the key was last seen before this connection (tg's lastseen), for its unread notes; null for a new key.</summary>
     public string LastSeenBefore { get; set; }
 
+    /// <summary>D448: the day the launcher account was made (<c>yyyy-MM-dd</c>, tg's account_join_date), when the login's token names it; else null.</summary>
+    public string AccountJoinDate { get; init; }
+
     /// <summary>The transport connection (null in a replay).</summary>
     public IConnection Connection { get; }
 

@@ -36,6 +36,30 @@ public sealed partial class ServerHost
             _db = new ServerDatabase(_config.DatabasePath, _config.Port);
     }
 
+    // D448: what is older than KEEP_DAYS goes at each round's start: the database's addresses, and the logs' day folders (DATE is
+    // yyyy/MM/dd) not written to since. The folder's write time, not its name: without the real date every round logs under 2000/01/01.
+    private void ForgetOld()
+    {
+        if (_config.KeepDays <= 0 || _db == null)
+            return;
+        _db.ForgetOldAddresses(_config.KeepDays);
+        if (_logsFolder == null || !Directory.Exists(_logsFolder))
+            return;
+        DateTime before = DateTime.Now.AddDays(-_config.KeepDays);
+        try
+        {
+            foreach (string year in Directory.EnumerateDirectories(_logsFolder, "????"))
+                foreach (string month in Directory.EnumerateDirectories(year, "??"))
+                    foreach (string day in Directory.EnumerateDirectories(month, "??"))
+                        if (Directory.GetLastWriteTime(day) < before)
+                            Directory.Delete(day, recursive: true);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            _err.WriteLine("could not delete old round logs: " + e.Message);
+        }
+    }
+
     private string ReadConfigText(string name)
     {
         string path = Path.Combine(_config.ConfigFolder, name);
@@ -173,6 +197,7 @@ public sealed partial class ServerHost
     {
         public string InitializeRound()
         {
+            host.ForgetOld();
             string id = host._db != null ? host._db.InitializeRound() : host._replayLog?.RoundId;
             host.Log.RoundId ??= id;
             return id;
@@ -356,7 +381,23 @@ public sealed partial class ServerHost
 
         public bool SaveTutorialCompletion(string ckey, string key) => A(db => db.SaveTutorialCompletion(ckey, key));
 
-        public string PlayerJoinDate(string ckey) => A(db => db.PlayerJoinDate(ckey));
+        public List<string> RelatedCkeysByIp(string address, string ckey) => A(db => db.RelatedCkeysByIp(address, ckey));
+
+        // The connecting key's row was made or seen again at the accept; whether it was there before is the session's
+        public bool? ClientInDb(string ckey)
+            => A(db => host._connecting is { } connecting && connecting.Ckey == ckey ? connecting.LastSeenBefore != null : db.ClientInDb(ckey));
+
+        // DEVIATION(DV1634): BYOND's member page is the hub's token, read when the account logged in
+        public string AccountJoinDate(string ckey)
+            => A(db => host._connecting is { } connecting && connecting.Ckey == ckey ? connecting.AccountJoinDate : null);
+
+        public bool SetPlayerLoginColumns(string ckey, string adminRank, string accountJoinDate) => A(db => db.SetPlayerLoginColumns(ckey, adminRank, accountJoinDate));
+
+        public ClientAgeRow ClientAge(string ckey) => A(db => db.ClientAge(ckey));
+
+        public long? DaysSince(string date) => A(db => db.DaysSince(date));
+
+        public bool LogConnection(string ckey, string address, string roundId) => A(db => db.LogConnection(ckey, address, roundId));
     }
 
     /// <summary>The IP address of a transport end point (<c>ADDRESS:PORT</c>), or null for one that names none (a loopback test client).</summary>

@@ -190,7 +190,7 @@ public class TutorialsTests
 }
 
 /// <summary>
-/// The tutorials' tables of a test database in memory: tutorial_completions and the player rows' firstseen, answered as the server's
+/// The tutorials' tables of a test database in memory: tutorial_completions and the player rows' firstseen (the age query of a key seen before), answered as the server's
 /// SQLite answers them; every other query answers nothing.
 /// </summary>
 public class TutorialsDb
@@ -210,7 +210,9 @@ public class TutorialsDb
     {
         nameof(IAdminSql.TutorialCompletions) => Completions.Where(c => ((IReadOnlyList<string>)a[0]).Contains(c.Ckey)).ToList(),
         nameof(IAdminSql.SaveTutorialCompletion) => Save((string)a[0], (string)a[1]),
-        nameof(IAdminSql.PlayerJoinDate) => JoinDates.TryGetValue((string)a[0], out string date) ? date : null,
+        nameof(IAdminSql.RelatedCkeysByIp) => new List<string>(),
+        nameof(IAdminSql.ClientInDb) => true,
+        nameof(IAdminSql.ClientAge) => JoinDates.TryGetValue((string)a[0], out string date) ? new ClientAgeRow(date, 0, null, null) : null,
         _ => null,
     };
 

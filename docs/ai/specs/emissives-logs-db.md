@@ -185,7 +185,7 @@ its commit and the escape shuttle's name (`controllers/subsystem/ticker.dm:309-3
 | L2 | The blackbox: the round's statistics in the database | 18 | 1.5 d | L1 | done |
 | L3 | Profiling: the time track, the profilers' files, the overlay stats | 5 | 1 d | L1 | done |
 | L1 | The round logs on: every category, the log windows, the small log sites | 21 | 1 d | answers Q1, Q2 | done |
-| DB1 | The launcher account as the key; first seen and the player's age; the connection log | 1 | 1.5 d | L2 (migration order), answers Q3, Q4 | planned |
+| DB1 | The launcher account as the key; first seen and the player's age; the connection log | 1 | 1.5 d | L2 (migration order), answers Q3, Q4 | done (see section 11) |
 | DB2 | The round's row, the admins' tables, the last tables; the restart test | 5 | 1 d | DB1 | planned |
 
 E: 106 rows (105 of section 5's DV12 count, plus `cursed_slot_machine.dm:55`, filed under DV12 and DV499), about 7.5
@@ -530,3 +530,13 @@ its real time is the host's clock through `IStepProfiler.RealTime`, its `maptick
 replication and sending as tg's `SendMaps`. SSoverlays is live with tg's statistics (`STAT_LOG_ENTRY` in the five overlay procs,
 times 0 as tick usage is virtual), `overlay.log` at shutdown and the Display Overlay Log verb (`render_stats`). Server test
 `ProfilingLogGameplayTests` (seed 21160). Leftovers: not-translated.md section 458.
+
+**DB1 (the launcher account as the key).** Migration 8: `player.account_id` (the hub token's `sub`, unique), tg's `computerid`,
+`lastadminrank` and `accountjoindate` columns, `connection_log`. With `HUB_KEY` a key belongs to the account that first joined with it
+and an account holds one key (DV1633, `ServerHost.Network.cs`); bans stay keyed by ckey, so a ban of the name is the account's.
+`set_client_age_from_db` whole (`client_procs.cs`, seven `IAdminSql` queries) with the panic bunker's refusal, the related keys by
+address (no computer id, DV1635), the age query and the connection log; the host makes the row at the accept (DV1637). `findJoinDate`
+reads the token's optional `created` claim; until the hub sends it the first seen stands in (DV1634). client/New's first-connection and
+new-account notices and `USE_ACCOUNT_AGE_FOR_JOBS` work. `KEEP_DAYS` (90) forgets old addresses and log folders (DV1636); the shipped
+config turns `USE_EXP_TRACKING` on; `docs/hosting.md` has the privacy note. Tests: `LauncherAccountGameplayTests`. The hub's side
+(the `created` claim) is AnomalyLauncher's change, not made here.

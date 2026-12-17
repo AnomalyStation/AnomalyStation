@@ -143,8 +143,13 @@ HASH_EVERY 0
 
 ## M10 slice I (D76, D275): the SQLite file of the keys (a name with its client's token, claimed by its first connection), the bans,
 ## the notes and the round ids. Without it they live in memory and are gone when the server stops. The admins are tg's
-## config/admins.txt with the ranks of config/admin_ranks.txt.
+## config/admins.txt with the ranks of config/admin_ranks.txt. With HUB_KEY a name belongs to the launcher account that first joined
+## with it, and an account to one name.
 DATABASE data/anomaly.sqlite
+
+## The days the players' stored IP addresses (the player rows, the connection log, ended bans, the library's and the polls' rows) and the
+## round logs' day folders are kept; older ones are deleted at each round's start. 0 keeps them for ever. An active ban keeps its address.
+KEEP_DAYS 90
 
 ## tg's character savefiles (each player's slots and game preferences, data/player_saves/C/CKEY/preferences.json in tg). Without it
 ## they live in memory and are gone when the server stops.
@@ -186,8 +191,9 @@ BUG_REPORTS data/bug_reports
 #FFMPEG /usr/bin
 
 ## tg's playtime tracking (USE_EXP_TRACKING): the living and job minutes of each key are kept in the server's database and show in the
-## player panel, the Check Players Playtime verb and a card's playtime report. Off by default, as in tg.
-#USE_EXP_TRACKING
+## player panel, the Check Players Playtime verb and a card's playtime report. On here (tg ships it off); the job restrictions on playtime
+## (USE_EXP_RESTRICTIONS_*) stay off as in tg.
+USE_EXP_TRACKING
 
 ## tg's profiling (AUTO_PROFILE), into the round's log folder (LOGS): init_profiler.json with each subsystem's init time at the
 ## start, and every PROFILER_INTERVAL deciseconds (default 3000, five minutes) profiler/profiler-N.json and sendmaps-N.json with the

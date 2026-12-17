@@ -1243,6 +1243,8 @@ public sealed class AdminSqlPanels2GameplayTests : IDisposable
                 DROP TABLE ipintel; DROP TABLE ipintel_whitelist; DROP TABLE achievements; DROP TABLE achievement_metadata;
                 DROP TABLE fish_progress; DROP TABLE pda_themes_progress; DROP TABLE tutorial_completions;
                 DROP TABLE feedback; DROP TABLE legacy_population; DROP TABLE death; DROP TABLE citation; DROP TABLE manifest;
+                DROP TABLE connection_log; DROP INDEX idx_player_account; ALTER TABLE player DROP COLUMN account_id; ALTER TABLE player DROP COLUMN computerid;
+                ALTER TABLE player DROP COLUMN lastadminrank; ALTER TABLE player DROP COLUMN accountjoindate;
                 PRAGMA user_version = 3;
                 """;
             downgrade.ExecuteNonQuery();

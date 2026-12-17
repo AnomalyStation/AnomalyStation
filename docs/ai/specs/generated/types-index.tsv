@@ -111390,8 +111390,8 @@ proc	/client	AllowUpload	code/modules/client/client_procs.dm:238	filename,filele
 proc	/client	New	code/modules/client/client_procs.dm:255	TopicData	yes	partial	proc
 proc	/client	Del	code/modules/client/client_procs.dm:604		yes	full	proc
 proc	/client	Destroy	code/modules/client/client_procs.dm:616		yes	full	proc
-proc	/client	set_client_age_from_db	code/modules/client/client_procs.dm:661	connectiontopic	no	-	proc root
-proc	/client	findJoinDate	code/modules/client/client_procs.dm:794		no	-	proc root
+proc	/client	set_client_age_from_db	code/modules/client/client_procs.dm:661	connectiontopic	yes	full	proc root
+proc	/client	findJoinDate	code/modules/client/client_procs.dm:794		yes	full	proc root
 proc	/client	validate_key_in_db	code/modules/client/client_procs.dm:807		no	-	proc root
 proc	/client	add_system_note	code/modules/client/client_procs.dm:838	system_ckey,message	no	-	proc root
 proc	/client	Click	code/modules/client/client_procs.dm:866	object,location,control,params	yes	partial	proc root

@@ -69,7 +69,6 @@ Dm.Deferred	507	code/modules/mob/living/simple_animal/bot/bot_announcement.dm:19
 Dm.Deferred	531	code/modules/client/client_procs.dm:937	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:122	
 Dm.Deferred	532	code/modules/client/client_procs.dm:939	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:125	
 Dm.Deferred	544	code/modules/client/client_procs.dm:462	C	the BYOND skin and hub (rules 13)		client/New: winset .configure graphics-hwmode on (the BYOND skin, not ported)	src/Core/Tg/modules/client/client_procs.cs:344	
-Dm.Deferred	548	code/modules/client/client_procs.dm:538	C	the database (rules 13, D76)		client/New: set_client_age_from_db(tdata), the player's age and related accounts from the database (never, rules 13; null without a database, as in tg)	src/Core/Tg/modules/client/client_procs.cs:431	
 Dm.Deferred	551	code/modules/client/client_procs.dm:572	C	the asset cache: the client has its assets (DV44)		client/New: send_resources (the asset cache, M10+)	src/Core/Tg/modules/client/client_procs.cs:460	
 Dm.Deferred	552	code/modules/client/client_procs.dm:574	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		client/New: apply_clickcatcher (the screen's click catcher, the HUD, M10+)	src/Core/Tg/modules/client/client_procs.cs:463	
 Dm.Deferred	555	code/modules/client/client_procs.dm:589	C	the BYOND skin and hub (rules 13)		client/New: winexists(src, \"asset_cache_browser\"), the custom skin warning (the BYOND skin, not ported)	src/Core/Tg/modules/client/client_procs.cs:479	
@@ -195,7 +194,6 @@ not-translated s1	line 58	code/game/atoms_movable.dm:183	C	a seam, BYOND-only or
 not-translated s1	line 59	code/game/atoms_movable.dm:284	C	a seam, BYOND-only or never: never (DV1600: the movable's own emissive blocker; the 3D depth hides a glow behind a body)				
 not-translated s1	line 60	code/game/atoms_movable.dm:293	C	a seam, BYOND-only or never: never (DV1600: the movable's own emissive blocker; the 3D depth hides a glow behind a body)				
 not-translated s1	line 67	code/modules/client/client_procs.dm:462	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 70	code/modules/client/client_procs.dm:538	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 73	code/modules/client/client_procs.dm:572	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 74	code/modules/client/client_procs.dm:574	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 77	code/modules/client/client_procs.dm:589	SITE	the register row of a current Dm.Deferred site				
