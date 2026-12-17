@@ -39,9 +39,9 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 18 | 117 | 0 | 0 | 5 | 140 |
+| `Dm.Deferred` sites | 0 | 17 | 117 | 0 | 0 | 5 | 139 |
 | `live-partial.txt` rows | 0 | 54 | 24 | 0 | 0 | 0 | 78 |
-| `not-translated.md` rows | 2 | 140 | 208 | 2 | 88 | 0 | 440 |
+| `not-translated.md` rows | 2 | 141 | 208 | 2 | 88 | 0 | 441 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
 | All | 2 | 217 | 350 | 2 | 88 | 5 | 664 |
 
@@ -572,7 +572,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (30 items)
+### Group 2: the interface and the admin tools (28 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -595,7 +595,6 @@ D359); the achievements (D332's, allowed by D359).
 | admin: the admin campaign's leftovers | 3 | `code/datums/components/jukebox.dm`; `code/controllers/subsystem/ticker.dm:78; `code/controllers/subsystem/air.dm` (ui) |
 | admin: map export | 2 | live-partial rows of section "Gaps J3"; live-partial rows of section "Gaps S3" |
 | interface: the tgui kit and the client's presentation | 2 | `tgui/packages/tgui/interfaces/Hypertoru; `OperatingComputer.tsx` (the operations' |
-| minigames: deathmatch | 2 | code/datums/minigames_menu.dm:64; deathmatch_modifier.dm:600 |
 | interface: the client checks | 2 | the client |
 | interface: one item each | 4 | `code/modules/client/verbs/ooc.dm:77-93`; `code/modules/antagonists/blob/overmind.; `tutorials/_tutorial.dm:117`; `griddle.dm:50` (`IsContainedAtomAccessi |
 | admin: one item each | 4 | admin/verbs/jukebox_moderation.dm; clothing/outfits/ (standard.dm, ert.dm, ; admin/topic.dm:824 species_cookie; `code/modules/admin/verbs/path_debugger. |
@@ -625,13 +624,13 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 
-### Group 4: everything else, the antagonists last (168 items; planned in `antagonists.md`)
+### Group 4: everything else, the antagonists last (170 items; planned in `antagonists.md`)
 
 | System | Items | Examples |
 |---|---|---|
 | antag: ninja | 42 | /obj/machinery/door/airlock ninjadrain_a; /obj/machinery/door/window ninjadrain_ac; /obj/structure/cable ninjadrain_act; /obj/structure/cable ninjadrain_charge ... |
-| antag: heretic | 26 | code/game/objects/items/grenades/_grenad; code/game/objects/items/devices/transfer; /obj/machinery/door/window rust_heretic_; /turf/closed/wall rust_turf ... |
-| antag: cult | 26 | code/game/turfs/open/floor/reinforced_fl; code/modules/library/bibles.dm:325; code/datums/elements/nullrod_core.dm:14; code/datums/elements/nullrod_core.dm:32 ... |
+| antag: heretic | 27 | code/game/objects/items/grenades/_grenad; code/game/objects/items/devices/transfer; /obj/machinery/door/window rust_heretic_; /turf/closed/wall rust_turf ... |
+| antag: cult | 27 | code/game/turfs/open/floor/reinforced_fl; code/modules/library/bibles.dm:325; code/datums/elements/nullrod_core.dm:14; code/datums/elements/nullrod_core.dm:32 ... |
 | antag: abductors | 8 | camera_advanced.dm:150; construction_con; projectile/beams.dm:430; implants/implant_abductor.dm; abductor/equipment/glands/heal.dm, viral ... |
 | blob plan B5 | 7 | code/modules/antagonists/blob/structures; /mob/eye/blob create_spore; /mob/eye/blob create_blobbernaut; /mob/eye/blob pick_blobbernaut_candidate ... |
 | antag: traitor stealing objectives | 6 | `code/game/gamemodes/objective_items.dm:; `code/game/objects/items/weaponry/melee/ |

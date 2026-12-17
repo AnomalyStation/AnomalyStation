@@ -2519,7 +2519,6 @@ Translated (S4d, Mafia): `modules/mafia` whole (the controller with its phases, 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `virtual_pet.dm:193-198` | a photo the pet takes saved as the PDA's image file (`on_photo_captured`, a `Dm.Deferred` leaf: NtOS's image files, `icon2base64`) | the Orbie's take-photo command at level 3 | with NtOS's image files | `programs/virtual_pet.cs` |
-| `datums/minigames_menu.dm:51-66` | capture the flag and deathmatch from the Minigames menu (`Dm.Deferred` leaves: their games are not ported) | the menu's other buttons | with those minigames | `datums/minigames_menu.cs` |
 
 ## 165. DNA and genetics (gaps P3, D327)
 
@@ -5366,3 +5365,16 @@ and the map template's loader); the Show Hallucination Weights verb (`hallucinat
 first or the last name (`cards_ids.dm:1008`, `:1010`). Found done before: the hallucination pickers (`hallucinations.dm:225`, `:238`), the
 nature map generator's verb (`mapGenerator.dm:139`), the martial art's and the memory's `serialize_list`, the moods, memories and
 the lag switch (only its parallax measure stays, section 290). Nothing of the package is left.
+
+## 385. The deathmatch minigame (interface.md B26)
+
+Translated whole: `modules/deathmatch` (the controller, the lobby, the loadouts left, every modifier, the map templates and the areas), the
+two windows (DeathmatchPanel, DeathmatchLobby) and the Minigames menu's entry. The wrestling martial art is left out for good (D80, DV1425).
+tg's own quirks kept: the end of a match ghosts the remaining fighters without a way back and deletes them, so the temporary body component
+stack-traces that it found no ghost (a logged runtime, the players still return to their old bodies); the teleport and random modifiers keep
+their reads as tg has them.
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `deathmatch_loadouts.dm` cultish and cultish_artificer `spells_to_add` | the cult's blood spells (and the artificer's 300 charges of its manipulation spell): the cult is not ported, so the cultist loadouts get no spells | the Cultish loadouts | the cult | `modules/deathmatch/deathmatch_loadouts.cs` |
+| `deathmatch_modifier.dm` forcefield trail | the trail's `/obj/effect/forcefield/cosmic_field/extrafast` is inert: the heretic's cosmic path is not ported | the Forcefield Trail modifier | the heretic's cosmic path | `modules/deathmatch/deathmatch_modifier.cs` |

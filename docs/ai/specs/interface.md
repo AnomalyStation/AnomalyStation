@@ -71,7 +71,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | done (the helper's commit) |
 | B24 | The CTF minigame | 2 | 8 | done (the helper's commit) |
 | B25 | The basketball minigame | 2 | 5 | **done**, section 7 |
-| B26 | The deathmatch minigame | 2 | 8 | |
+| B26 | The deathmatch minigame | 2 | 8 | **done**, section 7 |
 
 315 rows in packages (4 of them partly done, narrowed), 29 stale on main (section 5), 2 handed to computer A's wizard
 sweep (section 4): 346 in all. About 147 hours. Each row's package id is in the inventory's
@@ -848,6 +848,18 @@ controller's vars are cleared), DV1421 (a disconnected player's mind is read wit
 server `BasketballGameplayTests` (19480: two ghosts sign up from the menu, a stadium loads, each gets a team body, they dunk the ball
 into their hoops by clicking them, the hoops count the points, and the end of the game dusts the losing player).
 
+**B26, the deathmatch minigame.** `modules/deathmatch` whole: the controller (the lobby list and its DeathmatchPanel window, the twenty-one
+maps as lazy templates, the loadouts and the modifiers), the lobby (hosting, joining and spectating, the map, loadout and modifier choices in
+the DeathmatchLobby window with its modifier menu, the ready-up, the arena loaded as a lazy template, each player put into a temporary body
+in their loadout with the chosen modifiers applied, the deaths, the winner's announcement, the cleanup) and every modifier of
+`deathmatch_modifier.dm` (health, speed, fog, drop pods, monkeys, the martial arts, the explosive implants and the rest). The twenty-one
+arenas are converted to `maps/minigame/deathmatch` by the maps tool and mounted by MapSeam at tg's paths; the Minigames menu's Deathmatch
+button opens the lobby list. The wrestling martial art stays out (DV1425, a Goonstation file, D80); the random modifier rebuilds its pool
+on every call, as the simulation keeps no static state (DV1426). Left: the cult's blood spells and the artificer's charges (the cult is
+not ported) and the forcefield trail's cosmic field (the heretic's cosmic path), a row each in section 385. Tests: core
+`DeathmatchMinigameTests` (19500-19509), the window test `DeathmatchWindowTests`, and the server gameplay test `DeathmatchGameplayTests`
+(19510: two ghosts host and join from the panel, ready up, fight on Ragecage, and the survivor is announced the winner).
+
 ## Progress
 
-Planned 2026-12-09: B1 to B26. Done: B1 to B25.
+Planned 2026-12-09: B1 to B26. Done: B1 to B26.
