@@ -194,6 +194,8 @@ public static class NtosMessenger
         bool sendingVirus = c.Data.Truthy("sending_virus");
         string messageKey = "message:" + (chatRef ?? recipient.Str("ref"));
         string message = c.UseState(messageKey, chat?.Str("message_draft") ?? "");
+        // the box shows this chat's own message: the text typed in another chat is not kept for it (the field redraws from its typed copy)
+        c.Local.SetQuiet("input:chatInput", message);
         string selectedPhoto = c.Data.Str("selected_photo_path", null);
         bool selectingPhoto = c.UseState("selectingPhoto", false);
         string previewingImage = c.UseState<string>("previewingImage", null);
@@ -208,12 +210,11 @@ public static class NtosMessenger
 
         void SendMessage()
         {
-            string text = c.UseState(messageKey, "");
+            string text = c.UseState(messageKey, message); // the box's text: a draft that was never typed over is still sent
             if (text == "")
                 return;
             c.Act("PDA_sendMessage", ("ref", chatRef ?? recipient.Str("ref")), ("message", text));
             c.SetState(messageKey, "");
-            c.SetState("input:chatInput", ""); // the field redraws the text typed under its own key until it is cleared (Enter and the button both come here)
         }
 
         var log = new List<UiNode>();
@@ -318,7 +319,7 @@ public static class NtosMessenger
                 OnClick = () =>
                 {
                     if (chatRef != null)
-                        c.Act("PDA_saveMessageDraft", ("ref", chatRef), ("message", c.UseState(messageKey, "")));
+                        c.Act("PDA_saveMessageDraft", ("ref", chatRef), ("message", message));
                     c.Act("PDA_viewMessages", ("ref", null));
                 },
             },
