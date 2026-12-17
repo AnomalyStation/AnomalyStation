@@ -28914,9 +28914,9 @@ public partial class datum_admin_help_ui_handler
     }
 }
 
-// tg: code/modules/admin/verbs/ai_triumvirate.dm:12
-[DmPath("/datum/triple_ai_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_triple_ai_controller : datum { }
+// tg: code/modules/admin/verbs/ai_triumvirate.dm:12 (the vars the hand-written class does not declare)
+[DmPath("/datum/triple_ai_controller"), DmInert]
+public partial class datum_triple_ai_controller { }
 
 // tg: code/modules/admin/verbs/anonymousnames.dm:42 (the var block of a hand-written class)
 [DmPath("/datum/anonymous_theme")]

@@ -2593,7 +2593,7 @@ proc	/datum/controller/global_vars	InitGlobalsdql2_queries	code/modules/admin/ve
 proc	/datum/controller/global_vars	InitGlobalsdql2_vv_statobj	code/modules/admin/verbs/SDQL2/SDQL_2.dm:309		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalahelp_tickets	code/modules/admin/verbs/adminhelp.dm:6		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_help_ui_handler	code/modules/admin/verbs/adminhelp.dm:717		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobaltriple_ai_controller	code/modules/admin/verbs/ai_triumvirate.dm:3		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobaltriple_ai_controller	code/modules/admin/verbs/ai_triumvirate.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcurrent_anonymous_theme	code/modules/admin/verbs/anonymousnames.dm:3		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalhighlander_controller	code/modules/admin/verbs/highlander_datum.dm:2		no	-	proc root
 proc	/datum/controller/global_vars	InitGloballight_debugged_atoms	code/modules/admin/verbs/light_debug.dm:44		yes	full	proc root
@@ -3000,7 +3000,7 @@ proc	/datum/controller/subsystem/ticker	Recover	code/controllers/subsystem/ticke
 proc	/datum/controller/subsystem/ticker	send_news_report	code/controllers/subsystem/ticker.dm:680		no	-	proc root
 proc	/datum/controller/subsystem/ticker	GetTimeLeft	code/controllers/subsystem/ticker.dm:779		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	SetTimeLeft	code/controllers/subsystem/ticker.dm:782	newtime	yes	full	proc root
-proc	/datum/controller/subsystem/ticker	SetRoundEndSound	code/controllers/subsystem/ticker.dm:786	the_sound	no	-	proc root
+proc	/datum/controller/subsystem/ticker	SetRoundEndSound	code/controllers/subsystem/ticker.dm:786	the_sound	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	Reboot	code/controllers/subsystem/ticker.dm:797	reason,end_string,delay	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	reboot_callback	code/controllers/subsystem/ticker.dm:826	reason,end_string	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	cancel_reboot	code/controllers/subsystem/ticker.dm:840	user	yes	full	proc root
@@ -4620,8 +4620,8 @@ type	/datum/admin_verb/open_event_logger	/datum/admin_verb	code/modules/admin/ad
 proc	/datum/admin_verb/open_event_logger	__avd_do_verb	code/modules/admin/admin_verbs.dm:776	user,structured_args	yes	full	proc
 type	/datum/admin_verb/view_behavior_tree	/datum/admin_verb	code/modules/admin/admin_verbs.dm:779	live	datum_admin_verb_view_behavior_tree	1	0
 proc	/datum/admin_verb/view_behavior_tree	__avd_do_verb	code/modules/admin/admin_verbs.dm:779	user,structured_args	yes	full	proc
-type	/datum/admin_verb/new_blackmarket_item	/datum/admin_verb	code/modules/admin/admin_verbs.dm:782	inert	datum_admin_verb_new_blackmarket_item	0	0
-proc	/datum/admin_verb/new_blackmarket_item	__avd_do_verb	code/modules/admin/admin_verbs.dm:782	user,structured_args	no	-	proc
+type	/datum/admin_verb/new_blackmarket_item	/datum/admin_verb	code/modules/admin/admin_verbs.dm:782	live	datum_admin_verb_new_blackmarket_item	1	0
+proc	/datum/admin_verb/new_blackmarket_item	__avd_do_verb	code/modules/admin/admin_verbs.dm:782	user,structured_args	yes	full	proc
 type	/datum/admin_verb/force_event	/datum/admin_verb	code/modules/admin/force_event.dm:2	live	datum_admin_verb_force_event	1	0
 proc	/datum/admin_verb/force_event	__avd_do_verb	code/modules/admin/force_event.dm:2	user,structured_args	yes	full	proc
 type	/datum/admin_verb/known_alts_panel	/datum/admin_verb	code/modules/admin/known_alts.dm:184	live	datum_admin_verb_known_alts_panel	1	0
@@ -4977,8 +4977,8 @@ proc	/datum/admin_verb/play_direct_mob_sound	__avd_do_verb	code/modules/admin/ve
 type	/datum/admin_verb/play_web_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:189	live	datum_admin_verb_play_web_sound	1	0
 proc	/datum/admin_verb/play_web_sound	__avd_check_should_exist	code/modules/admin/verbs/playsound.dm:186		yes	full	proc
 proc	/datum/admin_verb/play_web_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:189	user,structured_args	yes	full	proc
-type	/datum/admin_verb/set_round_end_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:207	inert	datum_admin_verb_set_round_end_sound	0	0
-proc	/datum/admin_verb/set_round_end_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:207	user,structured_args	no	-	proc
+type	/datum/admin_verb/set_round_end_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:207	live	datum_admin_verb_set_round_end_sound	1	0
+proc	/datum/admin_verb/set_round_end_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:207	user,structured_args	yes	full	proc
 type	/datum/admin_verb/stop_sounds	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:219	live	datum_admin_verb_stop_sounds	1	0
 proc	/datum/admin_verb/stop_sounds	__avd_do_verb	code/modules/admin/verbs/playsound.dm:219	user,structured_args	yes	full	proc
 type	/datum/admin_verb/policy_panel	/datum/admin_verb	code/modules/admin/verbs/policy_panel.dm:1	live	datum_admin_verb_policy_panel	1	0
@@ -5057,16 +5057,16 @@ type	/datum/admin_verb/toggle_lobby_transparency	/datum/admin_verb	code/modules/
 proc	/datum/admin_verb/toggle_lobby_transparency	__avd_do_verb	code/modules/lobby_menu/lobby_menu.dm:25	user,structured_args	no	-	proc
 type	/datum/admin_verb/log_viewer_new	/datum/admin_verb	code/modules/logging/log_holder.dm:35	live	datum_admin_verb_log_viewer_new	1	0
 proc	/datum/admin_verb/log_viewer_new	__avd_do_verb	code/modules/logging/log_holder.dm:35	user,structured_args	yes	full	proc
-type	/datum/admin_verb/makepAI	/datum/admin_verb	code/modules/pai/debug.dm:1	inert	datum_admin_verb_makepAI	0	0
-proc	/datum/admin_verb/makepAI	__avd_do_verb	code/modules/pai/debug.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/makepAI	/datum/admin_verb	code/modules/pai/debug.dm:1	live	datum_admin_verb_makepAI	1	0
+proc	/datum/admin_verb/makepAI	__avd_do_verb	code/modules/pai/debug.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/debug_nature_map_generator	/datum/admin_verb	code/modules/procedural_mapping/mapGenerator.dm:139	live	datum_admin_verb_debug_nature_map_generator	1	0
 proc	/datum/admin_verb/debug_nature_map_generator	__avd_do_verb	code/modules/procedural_mapping/mapGenerator.dm:139	user,structured_args	yes	full	proc
 type	/datum/admin_verb/generate_wikichem_list	/datum/admin_verb	code/modules/reagents/chemistry/chem_wiki_render.dm:1	inert	datum_admin_verb_generate_wikichem_list	0	0
 proc	/datum/admin_verb/generate_wikichem_list	__avd_do_verb	code/modules/reagents/chemistry/chem_wiki_render.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/reta_manual_trigger	/datum/admin_verb	code/modules/reta/reta_debug.dm:6	inert	datum_admin_verb_reta_manual_trigger	0	0
 proc	/datum/admin_verb/reta_manual_trigger	__avd_do_verb	code/modules/reta/reta_debug.dm:6	user,structured_args	no	-	proc
-type	/datum/admin_verb/reset_tram	/datum/admin_verb	code/modules/transport/admin.dm:1	inert	datum_admin_verb_reset_tram	0	0
-proc	/datum/admin_verb/reset_tram	__avd_do_verb	code/modules/transport/admin.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/reset_tram	/datum/admin_verb	code/modules/transport/admin.dm:1	live	datum_admin_verb_reset_tram	1	0
+proc	/datum/admin_verb/reset_tram	__avd_do_verb	code/modules/transport/admin.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/view_all_circuits	/datum/admin_verb	code/modules/wiremod/core/admin_panel.dm:2	live	datum_admin_verb_view_all_circuits	1	0
 proc	/datum/admin_verb/view_all_circuits	__avd_do_verb	code/modules/wiremod/core/admin_panel.dm:2	user,structured_args	yes	full	proc
 type	/datum/admin_verb/load_circuit	/datum/admin_verb	code/modules/wiremod/core/duplicator.dm:223	inert	datum_admin_verb_load_circuit	0	0
@@ -33726,10 +33726,10 @@ proc	/datum/admin_help_ui_handler	ui_static_data	code/modules/admin/verbs/adminh
 proc	/datum/admin_help_ui_handler	ui_interact	code/modules/admin/verbs/adminhelp.dm:738	user,ui	yes	full	proc
 proc	/datum/admin_help_ui_handler	ui_act	code/modules/admin/verbs/adminhelp.dm:745	action,params,ui,state	yes	full	proc
 proc	/datum/admin_help_ui_handler	perform_adminhelp	code/modules/admin/verbs/adminhelp.dm:762	user_client,message,urgent	yes	full	proc root
-type	/datum/triple_ai_controller	/datum	code/modules/admin/verbs/ai_triumvirate.dm:12	inert	datum_triple_ai_controller	0	0
+type	/datum/triple_ai_controller	/datum	code/modules/admin/verbs/ai_triumvirate.dm:12	inert	datum_triple_ai_controller	1	0
 proc	/datum/triple_ai_controller	New	code/modules/admin/verbs/ai_triumvirate.dm:12		no	-	proc
-proc	/datum/triple_ai_controller	on_occupations_divided	code/modules/admin/verbs/ai_triumvirate.dm:16	source,pure,allow_all	no	-	proc root
-proc	/datum/triple_ai_controller	Destroy	code/modules/admin/verbs/ai_triumvirate.dm:26	force	no	-	proc
+proc	/datum/triple_ai_controller	on_occupations_divided	code/modules/admin/verbs/ai_triumvirate.dm:16	source,pure,allow_all	yes	full	proc root
+proc	/datum/triple_ai_controller	Destroy	code/modules/admin/verbs/ai_triumvirate.dm:26	force	yes	full	proc
 type	/datum/anonymous_theme	/datum	code/modules/admin/verbs/anonymousnames.dm:42	live	datum_anonymous_theme	1	0
 proc	/datum/anonymous_theme	New	code/modules/admin/verbs/anonymousnames.dm:48	extras_enabled,alert_players	yes	full	proc
 proc	/datum/anonymous_theme	Destroy	code/modules/admin/verbs/anonymousnames.dm:57	force	yes	full	proc
@@ -111196,8 +111196,8 @@ proc	/client	__avd_hostile_environment	code/modules/admin/verbs/adminshuttle.dm:
 proc	/client	__avd_shuttle_panel	code/modules/admin/verbs/adminshuttle.dm:132		no	-	proc root
 proc	/client	__avd_run_weather	code/modules/admin/verbs/adminweather.dm:1		no	-	proc root
 proc	/client	__avd_stop_weather	code/modules/admin/verbs/adminweather.dm:87		no	-	proc root
-proc	/client	__gvb_triple_ai	code/modules/admin/verbs/ai_triumvirate.dm:31	structured_args	no	-	proc root
-proc	/client	triple_ai	code/modules/admin/verbs/ai_triumvirate.dm:31		no	-	proc root
+proc	/client	__gvb_triple_ai	code/modules/admin/verbs/ai_triumvirate.dm:31	structured_args	yes	full	proc root
+proc	/client	triple_ai	code/modules/admin/verbs/ai_triumvirate.dm:31		yes	full	proc root
 proc	/client	__gvb_anon_names	code/modules/admin/verbs/anonymousnames.dm:10	structured_args	no	-	proc root
 proc	/client	anon_names	code/modules/admin/verbs/anonymousnames.dm:10		no	-	proc root
 proc	/client	__avd_atmos_debug	code/modules/admin/verbs/atmosdebug.dm:2		no	-	proc root

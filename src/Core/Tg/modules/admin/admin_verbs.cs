@@ -631,3 +631,64 @@ public partial class datum_admin_verb_load_lazy_template : datum_admin_verb
         message_admins(Dm.text("[] has loaded lazy template '[]'", key_name_admin(user), choice));
     }
 }
+
+// tg: code/modules/admin/admin_verbs.dm:782  ADMIN_VERB(new_blackmarket_item, R_BUILD, "Create Black Market Item", ...)
+public partial class datum_admin_verb_new_blackmarket_item : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_new_blackmarket_item), "/datum/admin_verb/new_blackmarket_item/proc/__avd_do_verb", "object", VERB_ARG_TYPE_TYPEPATH, null, VERB_ARG_SOURCE_INPUT);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        object @object = structured_args["object"];
+        if (!Dm.truthy(@object))
+        {
+            to_chat(user, span_boldwarning("Failed! Provide a full or partial typepath!"));
+            return;
+        }
+        // first: have admins select a typepath for the item they want to offer.
+        Type chosen = await pick_closest_path(@object, make_types_fancy(subtypesof(typeof(obj))) as DmList) as Type;
+        // second: poll admins for the name, description, price, and quantity.
+        if (chosen == null)
+            return;
+        object name = await tgui_input_text(user, "Name of the item to sell?", "Item listing name", "Arcane Object", max_length: MAX_NAME_LEN);
+        if (name == null)
+            return;
+        object description = await tgui_input_text(user, "Custom description of the item to sell?", "Item listing description", Dm.text("[]", Dm.initial(chosen, (atom a) => a.desc)), max_length: 200);
+        if (description == null)
+            return;
+        object price = await tgui_input_number(user, "Price for the item listing?", "Item listing price", max_value: float.PositiveInfinity, min_value: 1, round_value: TRUE);
+        if (price == null)
+            return;
+        object quantity = await tgui_input_number(user, "Quantity of the item to sell?", "Item listing quantity", @default: 1, max_value: 100, min_value: 1, round_value: TRUE);
+        if (quantity == null)
+            return;
+        // lastly: pick a category for the item to go under
+        object category = await tgui_input_list(user, "Category to list the item under?", "Item listing category", Dm.list(BLACKMARKET_CATEGORY_CLOTHING, BLACKMARKET_CATEGORY_CONSUMABLES, BLACKMARKET_CATEGORY_HOSTAGES, BLACKMARKET_CATEGORY_LOCAL_GOODS, BLACKMARKET_CATEGORY_MISC, BLACKMARKET_CATEGORY_FENCED_GOODS, BLACKMARKET_CATEGORY_TOOLS, BLACKMARKET_CATEGORY_WEAPONS));
+        if (category == null)
+            return;
+
+        var admin_item = Dm.@new<datum_market_item>();
+        // tg notes that the market type needs no pick while there is only one market.
+        admin_item.item = chosen;
+        SSblackbox.record_feedback("tally", "admin blackmarket items", 1, chosen);
+
+        admin_item.name = name;
+        admin_item.desc = description;
+        admin_item.price = price;
+        admin_item.stock = quantity;
+        admin_item.category = category;
+        admin_item.restockable = FALSE;
+
+        SSmarket.admin_items_spawned++;
+        admin_item.identifier = Dm.text("admin_[]", SSmarket.admin_items_spawned);
+
+        SSmarket.initialize_admin_item(admin_item);
+        log_admin(Dm.text("[] created a new black market item: [] ([]) for [] credits, of quantity [].", key_name(user), name, chosen, price, quantity));
+        message_admins(Dm.text("[] created a new black market item: [] ([]) for [] credits, of quantity [].", key_name(user), name, chosen, price, quantity));
+
+        BLACKBOX_LOG_ADMIN_VERB("Create Black Market Item");
+    }
+}

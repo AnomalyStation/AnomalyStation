@@ -752,6 +752,17 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         return timeLeft;
     }
 
+
+    // tg: code/controllers/subsystem/ticker.dm:786
+    // DEVIATION(DV1400): tg copies the sound into the cache and Exports it to every client's cache (load_rsc); the port's clients read the
+    // game's sound library themselves, so the verb names a game sound and only the choice is kept
+    public virtual void SetRoundEndSound(object the_sound = null)
+    {
+        round_end_sound_sent = FALSE;
+        round_end_sound = fcopy_rsc(the_sound);
+        round_end_sound_sent = TRUE;
+    }
+
     // tg: code/controllers/subsystem/ticker.dm:768
     public virtual void SetTimeLeft(float newtime)
     {

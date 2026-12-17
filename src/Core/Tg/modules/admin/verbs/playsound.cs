@@ -449,3 +449,29 @@ public partial class datum_admin_verb_play_web_sound : datum_admin_verb
             await web_sound(user.mob, null);
     }
 }
+
+// tg: code/modules/admin/verbs/playsound.dm:207  ADMIN_VERB(set_round_end_sound, R_SOUND, "Set Round End Sound", "Set the sound that plays on round end.", ADMIN_CATEGORY_FUN)
+public partial class datum_admin_verb_set_round_end_sound : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_set_round_end_sound), "/datum/admin_verb/set_round_end_sound/proc/__avd_do_verb", "sound", VERB_ARG_TYPE_SOUND, null, VERB_ARG_SOURCE_INPUT);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        object sound_file = structured_args["sound"];
+        if (!is_game_sound(sound_file))
+            return;
+        object volume = await tgui_input_number(user, "What volume would you like this sound to play at?", max_value: 100);
+        sound admin_sound = Dm.sound(Dm.resource(Dm.str(sound_file)));
+        if (Dm.truthy(volume))
+            admin_sound.volume = Dm.num(volume);
+        // tg hands SetRoundEndSound the argument, not the volume-set copy; the round end plays it at each player's own volume preference
+        SSticker.SetRoundEndSound(Dm.resource(Dm.str(sound_file)));
+
+        log_admin(Dm.text("[] set the round end sound to []", key_name(user), sound_file));
+        message_admins(Dm.text("[] set the round end sound to []", key_name_admin(user), sound_file));
+        BLACKBOX_LOG_ADMIN_VERB("Set Round End Sound");
+    }
+}

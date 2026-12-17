@@ -1132,9 +1132,9 @@ public partial class datum_admin_verb_view_behavior_tree
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:782
-[DmPath("/datum/admin_verb/new_blackmarket_item"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_new_blackmarket_item : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:782 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/new_blackmarket_item")]
+public partial class datum_admin_verb_new_blackmarket_item
 {
     // tg: code/modules/admin/admin_verbs.dm:782
     public datum_admin_verb_new_blackmarket_item()
@@ -3807,9 +3807,9 @@ public partial class datum_admin_verb_play_web_sound
     }
 }
 
-// tg: code/modules/admin/verbs/playsound.dm:207
-[DmPath("/datum/admin_verb/set_round_end_sound"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_set_round_end_sound : datum_admin_verb
+// tg: code/modules/admin/verbs/playsound.dm:207 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/set_round_end_sound")]
+public partial class datum_admin_verb_set_round_end_sound
 {
     // tg: code/modules/admin/verbs/playsound.dm:207
     public datum_admin_verb_set_round_end_sound()
@@ -4407,9 +4407,9 @@ public partial class datum_admin_verb_log_viewer_new
     }
 }
 
-// tg: code/modules/pai/debug.dm:1
-[DmPath("/datum/admin_verb/makepAI"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_makepAI : datum_admin_verb
+// tg: code/modules/pai/debug.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/makepAI")]
+public partial class datum_admin_verb_makepAI
 {
     // tg: code/modules/pai/debug.dm:1
     public datum_admin_verb_makepAI()
@@ -4467,9 +4467,9 @@ public partial class datum_admin_verb_reta_manual_trigger : datum_admin_verb
     }
 }
 
-// tg: code/modules/transport/admin.dm:1
-[DmPath("/datum/admin_verb/reset_tram"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_reset_tram : datum_admin_verb
+// tg: code/modules/transport/admin.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/reset_tram")]
+public partial class datum_admin_verb_reset_tram
 {
     // tg: code/modules/transport/admin.dm:1
     public datum_admin_verb_reset_tram()
