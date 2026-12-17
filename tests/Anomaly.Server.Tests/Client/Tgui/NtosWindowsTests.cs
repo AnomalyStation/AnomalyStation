@@ -101,6 +101,39 @@ public class NtosWindowsTests
     }
 
     [Fact]
+    public void ASentLineEmptiesTheFieldByTheButtonByEnterAndInSendToAll()
+    {
+        // the field redraws the text typed under "input:" + its key (TguiRender), so a send must clear that copy as well
+        string chat = "\"saved_chats\":{\"[0x9]\":{\"ref\":\"[0x9]\",\"recipient\":{\"name\":\"Bob Roe\",\"job\":\"Cook\",\"ref\":\"[0x2]\"},\"messages\":[],"
+            + "\"message_draft\":\"\",\"visible\":1,\"can_reply\":1,\"unread_messages\":0}},\"open_chat\":\"[0x9]\"";
+        var local = new TguiLocalState();
+        var (c, acts) = Context("NtosMessenger", "{" + Header + "," + Messenger + "," + chat + "}", local);
+        void Type(string text)
+        {
+            NtosMessenger.Render(c).Walk().Single(n => n.Key == "chatInput").OnInput(text);
+            local.SetQuiet("input:chatInput", text); // the field's TextChanged keeps what is typed
+        }
+
+        Type("on my way");
+        NtosMessenger.Render(c).Walk().Single(n => n.Key == "send").OnClick();
+        Assert.Equal(("PDA_sendMessage", "{\"ref\":\"[0x9]\",\"message\":\"on my way\"}"), acts.Last());
+        Assert.Equal("", local.Get("input:chatInput", "not cleared"));
+
+        Type("running late");
+        NtosMessenger.Render(c).Walk().Single(n => n.Key == "chatInput").OnEnter();
+        Assert.Equal(("PDA_sendMessage", "{\"ref\":\"[0x9]\",\"message\":\"running late\"}"), acts.Last());
+        Assert.Equal("", local.Get("input:chatInput", "not cleared"));
+
+        // Send To All (can_spam): the text area keeps what is typed under its own key the same way
+        var (everyone, everyoneActs) = Context("NtosMessenger", "{" + Header + "," + Messenger.Replace("\"can_spam\":0", "\"can_spam\":1") + ",\"saved_chats\":[],\"open_chat\":null}", local);
+        NtosMessenger.Render(everyone).Walk().Single(n => n.Key == "everyoneMessage").OnInput("hi all");
+        local.SetQuiet("input:everyoneMessage", "hi all");
+        NtosMessenger.Render(everyone).Walk().Single(n => n.Key == "sendeveryone").OnClick();
+        Assert.Equal(("PDA_sendEveryone", "{\"message\":\"hi all\"}"), everyoneActs.Last());
+        Assert.Equal("", local.Get("input:everyoneMessage", "not cleared"));
+    }
+
+    [Fact]
     public void AChatAttachesAStoredPhotoAndPreviewsAMessagesPhoto()
     {
         const string photo = "rsc/0123456789abcdef0123456789abcdef.png";

@@ -159,6 +159,7 @@ public static class NtosMessenger
         {
             c.Act("PDA_sendEveryone", ("message", c.UseState("everyoneMessage", "")));
             c.SetState("everyoneMessage", "");
+            c.SetState("input:everyoneMessage", ""); // the text area redraws the text typed under its own key until it is cleared
         }
         return new UiNode(UiKind.Fragment).With(
             new UiNode(UiKind.Section).With(new UiNode(UiKind.Stack) { Justify = "space-between" }.With(
@@ -212,6 +213,7 @@ public static class NtosMessenger
                 return;
             c.Act("PDA_sendMessage", ("ref", chatRef ?? recipient.Str("ref")), ("message", text));
             c.SetState(messageKey, "");
+            c.SetState("input:chatInput", ""); // the field redraws the text typed under its own key until it is cleared (Enter and the button both come here)
         }
 
         var log = new List<UiNode>();
