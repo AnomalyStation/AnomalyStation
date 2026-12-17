@@ -68,7 +68,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B20 | The events' admin setups left | 10 | 4 | done (two parts folded into one) |
 | B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | resumed (D446, after the emissives, logs and database) |
 | B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | resumed (D446, after the emissives, logs and database) |
-| B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | resumed (D446, after the emissives, logs and database) |
+| B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | done (the helper's commit) |
 | B24 | The CTF minigame | 2 | 8 | |
 | B25 | The basketball minigame | 2 | 5 | |
 | B26 | The deathmatch minigame | 2 | 8 | |
@@ -796,3 +796,11 @@ the server's `data/` folder and its path told to the admin (DV1386): giving it t
 server-to-client file message (a protocol change), which waits for the lead. Tests: `MapExportTests` (19340-19342: an exported area
 reloads with the same objects and saved vars, the save flags, the encoding) and the server's `AdminMapExportGameplayTests` (19343).
 Deviations DV1385-DV1388. B18 is done except the download.
+
+**B23, debug and serialization.** The Event Logger's lines of the bot search, the beacon finders, the cleanbot, honkbot and medbot
+behaviours and the two target pickers; `qdel` of a non-datum clears its Lua references; SSair refreshes the Atmos Control Panel every
+cycle; `parsed_map.check_for_errors` makes the map report (bad paths, tiles without a turf or an area, stacked turfs; `load_new_z_level`
+and the map template's loader now stop on a broken map as tg's do); the Show Hallucination Weights verb; an ID's honorific before the
+first or last name. Found done: the hallucination pickers, the nature map generator's verb, the martial art's and the memory's
+`serialize_list`, the moods, memories and the lag switch (its parallax measure is section 290's row). No deviation. Tests: core
+`DebugSerializationTests` (19440-19442: the report on a broken and on a sound map, the JSON round trip of a martial art and a memory).

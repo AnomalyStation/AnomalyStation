@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the EVLOG lines (gaps package C3).
+// The whole file, the admin event logger's EVLOG lines included.
 
 // tg: code/modules/mob/living/basic/bots/honkbots/honkbot_ai.dm:1
 public partial class datum_ai_controller_basic_controller_bot_honkbot : datum_ai_controller_basic_controller_bot
@@ -76,7 +76,13 @@ public partial class datum_bt_node_ai_behavior_release_and_slip : datum_bt_node_
         mob_living victim = controller.blackboard[victim_key] as mob_living;
         mob_living our_mob = controller.pawn as mob_living;
         if (QDELETED(victim) || our_mob.pulling != victim)
+        {
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] release_and_slip: not pulling victim", our_mob));
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
+        }
+        if (EVLOG_ON(controller))
+            EVLOG_MAPTEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] releasing []!", our_mob, victim), get_turf(our_mob), "HONK!");
         DmList possible_dirs = GLOB.alldirs.Copy();
         Dm.remove(ref possible_dirs, get_dir(our_mob, victim));
         foreach (object direction in Dm.each<object>(possible_dirs.Copy()))

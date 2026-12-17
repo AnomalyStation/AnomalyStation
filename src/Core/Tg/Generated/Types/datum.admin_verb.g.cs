@@ -22,9 +22,9 @@ public partial class datum_admin_verb
     public DmList arguments; // tg: code/modules/admin/verb_datums/_admin_verb_datum.dm:15
 }
 
-// tg: code/__HELPERS/hallucinations.dm:172
-[DmPath("/datum/admin_verb/debug_hallucination_weighted_list_per_type"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_debug_hallucination_weighted_list_per_type : datum_admin_verb
+// tg: code/__HELPERS/hallucinations.dm:172 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/debug_hallucination_weighted_list_per_type")]
+public partial class datum_admin_verb_debug_hallucination_weighted_list_per_type
 {
     // tg: code/__HELPERS/hallucinations.dm:172
     public datum_admin_verb_debug_hallucination_weighted_list_per_type()

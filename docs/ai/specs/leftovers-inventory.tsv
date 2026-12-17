@@ -80,7 +80,6 @@ Dm.Deferred	562	code/modules/client/client_procs.dm:1024	C	2D render planes, par
 Dm.Deferred	564	code/modules/client/client_procs.dm:1181	C	the BYOND skin and hub (rules 13)		set_right_click_menu_mode: winset of the map's right-click mode and the Shift macros (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.cs:701	
 Dm.Deferred	571	code/modules/paperwork/paperwork.dm:65	B	4: antag: chameleon kit		item_interaction: the chameleon stamp's update_look (the chameleon actions are inert, antagonists)	src/Core/Tg/modules/paperwork/paperwork.cs:63	
 Dm.Deferred	585	code/controllers/subsystem/polling.dm:98	C	the BYOND skin and hub (rules 13)		poll_candidates: window_flash(client), the game window's taskbar flash (the client window)	src/Core/Tg/controllers/subsystem/polling.cs:123	
-Dm.Deferred	587	code/controllers/subsystem/air.dm:217	B	2: admin: the atmos control panel		fire: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10+)	src/Core/Tg/controllers/subsystem/air.cs:266	B23
 Dm.Deferred	592	code/controllers/subsystem/minor_mapping.dm:108	B	4: antag: void raptor's hull weakpoints		place_weakpoints: the hull weakpoints (the weakpoint stays inert, with the void raptor's assault)	src/Core/Tg/controllers/subsystem/minor_mapping.cs:98	
 Dm.Deferred	596	code/controllers/subsystem/mapping.dm:113	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Initialize: the plane cube (create_plane_offsets) is BYOND client presentation	src/Core/Tg/controllers/subsystem/mapping.cs:107	
 Dm.Deferred	604	code/controllers/subsystem/processing/station.dm:29	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Initialize: SSparallax.post_station_setup, the parallax layer's global effects (no parallax in the 3D view)	src/Core/Tg/controllers/subsystem/processing/station.cs:48	
@@ -106,7 +105,6 @@ Dm.Deferred	661	code/datums/elements/turf_transparency.dm:228	C	2D render planes
 Dm.Deferred	663	code/datums/elements/atmos_requirements.dm:96	C	logs, statistics and profiling (rules 13)		check_safe_environment: a tg unit test's map check (never called in production, PERFORM_ALL_TESTS)	src/Core/Tg/datums/elements/atmos_requirements.cs:133	
 Dm.Deferred	671	code/inert guard: " + path + " Trigger	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the action type's own tg procs are not translated (D132, DV27)	src/Core/Tg/datums/actions/action.cs:580	
 Dm.Deferred	684	code/datums/station_traits/negative_traits.dm:477	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		nebula New: SSparallax.swap_out_random_parallax_layer, the nebula's parallax layer (no parallax in the 3D view)	src/Core/Tg/datums/station_traits/negative_traits.cs:480	
-live-partial	1	/datum/parsed_map check_for_errors	B	2: admin: the map loader's verification report		the map verification report of the admin map loader (code/modules/mapping/verify.dm)	src/Core/Tg/Generated/LivePartial	B23
 live-partial	6	/obj/machinery/door/airlock narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	7	/obj/machinery/door/airlock ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	8	/obj/machinery/door/window narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
@@ -182,7 +180,6 @@ live-partial	387	/datum/fish_source/vending generate_wiki_contents	C	the wiki ge
 live-partial	388	/datum/fish_source/surgery generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	399	/turf/closed/wall/concrete/reinforced rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 not-translated s1	line 29	code/__HELPERS/guid.dm:6	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 37	code/controllers/subsystem/air.dm:217	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 46	code/datums/cogbar.dm:24	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 49	code/game/turfs/turf.dm:176	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 50	code/game/turfs/open/space/space_EXPENSIVE.dm:31	SITE	the register row of a current Dm.Deferred site				
@@ -279,7 +276,6 @@ not-translated s52		`code/datums/status_effects/debuffs/dizziness.dm:68-81`	C	DV
 not-translated s53		`code/modules/mob/dead/observer/observer.dm:417`	SITE	observer.dm:417 site (window_flash)				
 not-translated s53		`code/game/gamemodes/objective_items.dm:922`	B	4: antag: traitor stealing objectives (CMO's defibrillator)				
 not-translated s55		the tests	B	4: antagonists' and event outfits in outfit_sanity (tests)				
-not-translated s56		`__HELPERS/hallucinations.dm:172`, `:225`, `:238`	B	2: admin tooling (hallucination debug pickers, tgui)				B23
 not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client composition limit (one held visual per holder); no ported holder keeps two				
 not-translated s67		`code/datums/elements/strippable.dm:344`	C	DV44, DV150: tgui asset datum (client draws its own pictures)				
 not-translated s68		(port) `ShotGeometry`	C	DV157: climber's aimed shot leaves from the floor-standing eye				
@@ -301,7 +297,6 @@ not-translated s83		the admin verbs and panels (the player panel, the ban and un
 not-translated s83		the database's admin tables' sync and backup, the 2FA of admin connections (the tables themselves: migration 9)	C	SQL: database admin tables, 2FA (DV193)				
 not-translated s83		the TGS relays	C	TGS relays				
 not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink (the blob and the wizard are live)				
-not-translated s84		moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, 	B	2: admin lag switch (SSlag_switch inert); honorifics; moods and memories done				B23
 not-translated s85		`controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355`	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s85		the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner 	B	2/4: the inert types left with an attack_ghost of their own are the sound emitter (admin, 2), the CTF spawner (minigames, 2), the lock tear (antagonists, 4) and Hilbert's hotel door (the space ruin's leftover); the portals, ladders and gateway are live (A3, 2026-12-10), the carp rift (A21), the spider egg cluster (A22)				
 not-translated s89		`shieldgen.dm:80-137`	B	4: antag: cult barriers (emergency_shield/cult inert)				
@@ -383,7 +378,6 @@ not-translated s158		pai/debug.dm:1	B	2: admin verbs (Make pAI)				B21
 not-translated s161		robot/robot.dm make_scottish, claymore.dm (the highlander robot claymore)	B	2: admin verbs (highlander)				B21
 not-translated s163		code/modules/transport/tram/tram_controller.dm:765	C	3D sound placed by the client (threed_sound not needed)				
 not-translated s163		code/modules/transport/admin.dm	B	2: admin verbs (tram reset)				B21
-not-translated s164		procedural_mapping/mapGenerator.dm:139-206	B	2: debug verbs (map generator)				B23
 not-translated s165		hulk.dm:97-251	C	D80: Goon-derived (hulk swing)				
 not-translated s165		asset_cache/assets/genetics.dm	C	DV44: the client draws the GIFs itself				
 not-translated s167		account.dm:120-139	A	traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared	CRAB-17		crab17.dm:62-260, account.dm:120-139; modules/economy/account.cs	LO23
@@ -608,7 +602,6 @@ not-translated s294		`code/modules/admin/verbs/mapping.dm:198`	SITE	the register
 not-translated s294		`code/modules/admin/verbs/map_template_loadverb.dm:41`	SITE	the register row of a current Dm.Deferred site		new since the plan: Map Template - Upload (a client's `.dmm` file), and `check_for_errors`' map reports	`modules/admin/verbs/map_template_loadverb.cs`	
 not-translated s294		`code/controllers/subsystem/mapping.dm:614`	SITE	the register row of a current Dm.Deferred site		new since the plan: Load Away Mission's "Custom" (a client file); the away-mission maps load since A11	`controllers/subsystem/mapping.cs`	
 not-translated s295		`code/modules/admin/verbs/light_debug.dm:53-58`, `:76-80`	C	a seam, BYOND-only or never: none (the 3D client lights the world itself)		new since the plan: the glow overlay of a debugged light and its render target	`modules/admin/verbs/light_debug.cs`	
-not-translated s295		`code/datums/ai/basic_mobs/basic_subtrees/bot_subtrees.dm:49`, `:67`, `:160-187`	B	2: admin: the admin campaign's leftovers		new since the plan: the Event Logger lines of these behaviours (the helpers exist)	the matching `datums/ai` files	B23
 not-translated s295		`code/modules/admin/verbs/color_blind_test.dm:56-61`	C	a seam, BYOND-only or never: none		new since the plan: the colourblind plane master and the parallax blend reset	`modules/admin/verbs/color_blind_test.cs`	
 not-translated s295		`code/modules/admin/view_variables/filterrific.dm:92`	SITE	the register row of a current Dm.Deferred site		new since the plan: the icon file picker and the matrix resize	`modules/admin/view_variables/filterrific.cs`	
 not-translated s295		`code/modules/admin/verbs/appearance_debugger/`, `plane_debugger.dm`	C	a seam, BYOND-only or never: none		new since the plan: the appearance and plane master debuggers (BYOND's renderer)	`modules/admin/verbs/debug.cs`	
@@ -616,7 +609,6 @@ not-translated s296		`code/modules/admin/chat_commands.dm:99`	C	a seam, BYOND-on
 not-translated s296		`code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm`	C	a seam, BYOND-only or never: none		new since the plan: `_link`, `_output`, `_winset`, `_winget`, `_animate_filter`, `_walk`, `_walk_away`, `_walk_rand`, `_walk_to`, `_walk_tow	`modules/admin/verbs/SDQL2/SDQL_2_wrappers.cs`	
 not-translated s297		`tgui/packages/tgui/interfaces/LuaEditor/index.tsx` (Open)	C	a seam, BYOND-only or never: none		new since the plan: Open, loading a file from the admin's computer into the text area (DV1058)	`godot/scripts/Shared/Tgui/Interfaces/LuaEditor.cs`	
 not-translated s297		`code/controllers/subsystem/lua.dm:140-160`	C	a seam, BYOND-only or never: none		new since the plan: `log_involved_runtime`, a runtime's Lua context in the runtime log	`controllers/subsystem/lua.cs`	
-not-translated s297		`code/controllers/subsystem/garbage.dm:355`	B	2: admin: the admin campaign's leftovers		new since the plan: the hard-delete clear of a datum's Lua references	`controllers/subsystem/garbage.cs`	B23
 not-translated s297		`code/game/world.dm:519`	C	a seam, BYOND-only or never: none (the tick rate is constant)		new since the plan: resetting the execution limit on a tick rate change	`game/world.cs`	
 not-translated s297		dreamluau `pointer.read`, `pointer.write`, static appearances	C	a seam, BYOND-only or never: none		new since the plan: reading and writing through pointers (DV1057)	`Infrastructure/DreamLuau/DreamLuauState.cs`	
 not-translated s298		`code/modules/client/client_procs.dm:587`	SITE	the register row of a current Dm.Deferred site		new since the plan: `convert_notes_sql`, the import of BYOND's old notes savefile	`modules/client/client_procs.cs`	

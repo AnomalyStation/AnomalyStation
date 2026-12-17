@@ -1246,13 +1246,9 @@ public partial class obj_item_card_id : obj_item_card
     {
         float sw__1 = honorific_position;
         if (sw__1 == HONORIFIC_POSITION_FIRST)
-        {
-            // first_name(registered_name) (__HELPERS/names.dm:379): a static regex helper, not declared; a card's honorific
-            // is chosen with Ctrl-click (item_ctrl_click, M10), so no M4a card reaches this branch
-            Dm.NotTranslated("code/game/objects/items/cards_ids.dm:1008", "update_honorific: first_name (__HELPERS/names.dm, with the honorific toggle, M10+)");
-        }
+            honorific_title = I18n.T("[] []", chosen_honorific, first_name(registered_name));
         else if (sw__1 == HONORIFIC_POSITION_LAST)
-            Dm.NotTranslated("code/game/objects/items/cards_ids.dm:1010", "update_honorific: last_name (__HELPERS/names.dm, with the honorific toggle, M10+)");
+            honorific_title = I18n.T("[] []", chosen_honorific, last_name(registered_name));
         else if (sw__1 == HONORIFIC_POSITION_FIRST_FULL)
             honorific_title = I18n.T("[] []", chosen_honorific, registered_name);
         else if (sw__1 == HONORIFIC_POSITION_LAST_FULL)

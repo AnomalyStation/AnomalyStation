@@ -126,10 +126,8 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | (none) | - | - | - | - |
 | `fields/gravity.dm:109` | the field tile's `emissive_appearance` (DEVIATION DV12; the manufacturing arrows and the weather monitor's screens are E3's, section 452) | the machines' overlays | with the emissive plane | the mirror files above |
 | `minimap_table.dm:97-102` | the startup and closing flick's emissive image (`flick_overlay_global` of an image on `EMISSIVE_PLANE`): a lone image has no picture of its own for the client's emission mask (DV1358) | the table switched on or off | with the client's images on the emissive plane | `modules/minimap/minimap_table.cs` |
-| `__HELPERS/hallucinations.dm:172` | the debug weights verb (`select_hallucination_type` and `create_delusion` are translated since the View Variables pickers) | admin tooling | M10 | `__HELPERS/hallucinations.cs` |
 | `code/controllers/master.dm:251` | `SStgui.update_uis(src)` in `check_and_perform_fast_update`: refreshes the MC overview UI for its viewers | `Master.Loop` (`controllers/master.dm:792`), only when `overview_fast_update` is set, which only the UI does (never in M0) | M9-M10 (tgui) | `controllers/master.cs` |
 | `code/__HELPERS/guid.dm:6` | `GUID`: a GUID-like id from md5 of BYOND's hub, address and port vars (the shim has neither md5 nor those vars) | `/world/proc/Genesis` (`game/world.dm:91`), naming the temporary config_error log | when md5 and the hub/address world vars reach the shim (M1 server, or M10) | `__HELPERS/guid.cs` |
-| `code/controllers/subsystem/air.dm:217` | `fire`: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10) | `fire` | M10 (tgui) | `controllers/subsystem/air.cs` |
 | `code/controllers/subsystem/air.dm:728` | `setup_turf_visuals`: the excited groups' debug overlays (the admin atmos control panel, M10) | `setup_turf_visuals` | M10 (the admin atmos control panel) | `controllers/subsystem/air.cs` |
 | `code/datums/cogbar.dm:24` | `/datum/cogbar/New`: the busy cog above a mob doing a timed action (an `SSvis_overlays` overlay, an `image` hiding it from the user, `animate`); the cogbar keeps no user, so `remove()` deletes it at once and `Destroy` touches nothing | `/datum/timed_action/New` (`datums/timed_actions.dm:41`) for every `do_after` of 1 second or more with a cog icon (the default) | never on the server: DV13, the 3D client draws the busy state from replicated state (lead decision D4, wave 4) | `datums/cogbar.cs` |
 | `code/game/turfs/turf.dm:176` | `/turf/Initialize`: `add_overlay(GLOB.starlight_overlays[...])`, the starlight overlay of a space-lit turf whose area has no base lighting (`GLOB.starlight_overlays`, `modules/lighting/static_lighting_area.dm:27`, is not declared) | `/turf/Initialize` (`turf.dm:175`), every space-lit turf | never as such: lighting is not ported (D24, rules 13); the client lights space | `game/turfs/turf.cs` |
@@ -1271,7 +1269,7 @@ What is left, by topic (about the number of sites):
 |---|---|---|---|
 | antagonists, objectives, the uplink, the blob, the wizard | 27 | the alpha (ROADMAP section 9) | their sites |
 | persistence, playtime (the achievements came with interface B1; tg has no hub medals left to call) | 16 | M10+ | `supermatter.cs`, `_job.cs` |
-| moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, section 221) | 11 | M10+ | `living.cs`, `death.cs`, `observer.cs` |
+| the lag switch's parallax measure only (`lag_switch.dm:117`, a BYOND-only seam, section 290); the moods, memories and honorifics are done (the honorific title's first and last name came with the debug package, section 382) | 1 | never as such | `lag_switch.cs` |
 | the rest: the TGS hard reboot (never, rules 13), the verbs, the HUD's buttons, the chat icons, the client's login notices (the beacons, safes, planets, alternate appearances, holodeck and shelters have no stub left: rechecked 2026-12-10, section 312) | about 40 | M10+ | the files `grep "M10+"` lists |
 
 ## 85. The supermatter monitor, the modular computer consoles, the incident displays (E2, D287)
@@ -2502,7 +2500,6 @@ Translated (S4d, Mafia): `modules/mafia` whole (the controller with its phases, 
 |---|---|---|---|---|
 | `virtual_pet.dm:193-198` | a photo the pet takes saved as the PDA's image file (`on_photo_captured`, a `Dm.Deferred` leaf: NtOS's image files, `icon2base64`) | the Orbie's take-photo command at level 3 | with NtOS's image files | `programs/virtual_pet.cs` |
 | `datums/minigames_menu.dm:51-66` | capture the flag, basketball and deathmatch from the Minigames menu (`Dm.Deferred` leaves: their games are not ported) | the menu's other buttons | with those minigames | `datums/minigames_menu.cs` |
-| `procedural_mapping/mapGenerator.dm:139-206` | the nature map generator's debug verb | admins | M10 (admin tools) | — |
 
 ## 165. DNA and genetics (gaps P3, D327)
 
@@ -4571,7 +4568,7 @@ AD11b made tg's `mapping.dm` verbs live, with Map Template - Place, Load/Jump La
 |---|---|---|---|---|
 | `code/modules/admin/verbs/mapping.dm:22` | Dirty Varedits (tg builds it only with `TESTING`) | none | none | `modules/admin/verbs/mapping.cs` |
 | `code/modules/admin/verbs/mapping.dm:198` | Generate job landmarks icons (writes a `.dmi` with BYOND's icon procs and `fcopy`) | the verb answers it cannot run | none | `modules/admin/verbs/mapping.cs` |
-| `code/modules/admin/verbs/map_template_loadverb.dm:41` | Map Template - Upload (a client's `.dmm` file), and `check_for_errors`' map reports | the verb answers it cannot run | none | `modules/admin/verbs/map_template_loadverb.cs` |
+| `code/modules/admin/verbs/map_template_loadverb.dm:41` | Map Template - Upload (a client's `.dmm` file) | the verb answers it cannot run | none | `modules/admin/verbs/map_template_loadverb.cs` |
 | `code/controllers/subsystem/mapping.dm:614` | Load Away Mission's "Custom" (a client file from the admin's computer; the eight away maps are listed and load since the away missions, section 320) | the verb's list | a seam (an admin's file upload) | `controllers/subsystem/mapping.cs` |
 
 ## 295. The debug windows (D362 AD12, D370)
@@ -4581,7 +4578,6 @@ AD12 made the light debugger's windows and buttons, Colorblind Testing, the Even
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/admin/verbs/light_debug.dm:53-58`, `:76-80` | the glow overlay of a debugged light and its render target | Toggle Light Debug | none (the 3D client lights the world itself) | `modules/admin/verbs/light_debug.cs` |
-| `code/datums/ai/basic_mobs/basic_subtrees/bot_subtrees.dm:49`, `:67`, `:160-187`; `code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:119-120`; `code/datums/ai/monkey/monkey_bt_nodes.dm:211-212`; the cleanbot, honkbot and medbot AI | the Event Logger lines of these behaviours (the helpers exist) | an admin logging those mobs | the next AI pass | the matching `datums/ai` files |
 | `code/modules/admin/verbs/color_blind_test.dm:56-61` | the colourblind plane master and the parallax blend reset | Colorblind Testing | none | `modules/admin/verbs/color_blind_test.cs` |
 | `code/modules/admin/view_variables/filterrific.dm:92` | the icon file picker and the matrix resize | Filterrific | none | `modules/admin/view_variables/filterrific.cs` |
 | `code/modules/admin/verbs/path_debugger.dm:182-251` | the Pathmap Test (`get_sssp`, path maps) | Toggle Pathfind Testing | the pathfinding maps | `modules/admin/verbs/path_debugger.cs` |
@@ -4604,7 +4600,6 @@ AD13c made tg's Lua editor live on a native Luau build (SSlua, the Lua states, t
 |---|---|---|---|---|
 | `tgui/packages/tgui/interfaces/LuaEditor/index.tsx` (Open) | Open, loading a file from the admin's computer into the text area (DV1058) | the editor's File menu | none | `godot/scripts/Shared/Tgui/Interfaces/LuaEditor.cs` |
 | `code/controllers/subsystem/lua.dm:140-160` | `log_involved_runtime`, a runtime's Lua context in the runtime log | a runtime inside a proc a script called | none | `controllers/subsystem/lua.cs` |
-| `code/controllers/subsystem/garbage.dm:355` | the hard-delete clear of a datum's Lua references | `del()` | the hard delete | `controllers/subsystem/garbage.cs` |
 | `code/game/world.dm:519` | resetting the execution limit on a tick rate change | changing `tick_lag` | none (the tick rate is constant) | `game/world.cs` |
 | dreamluau `pointer.read`, `pointer.write`, static appearances | reading and writing through pointers (DV1057) | a script | none | `Infrastructure/DreamLuau/DreamLuauState.cs` |
 
@@ -5330,3 +5325,14 @@ server build, `/datum/component/puzzgrid`, `/obj/structure/puzzgrid_effect`, the
 and the rumble royale (the implanter, the remote, `/datum/battle_royale_master` and the controller, the royale implant with its body camera,
 GPS and out-of-zone timer, the contestant antagonist, the kit box). The Puzzgrid window draws the lives and the countdown in a strip above
 the board (tg lays them absolutely over its corners). Nothing of the package is left.
+
+## 382. The debug tools and the datum serialization left (interface.md B23)
+
+Translated: the Event Logger's lines in the bot search, the beacon finders, the cleanbot, honkbot and medbot behaviours and the target
+pickers (`bot_subtrees.dm`, `targeting.dm:119`, `monkey_bt_nodes.dm:211`, `cleanbot_ai.dm`, `honkbot_ai.dm`, `medbot_ai.dm`); the Lua
+references' clear in `qdel` of a value that is no datum (`garbage.dm:355`); the Atmos Control Panel's refresh at the end of every SSair
+cycle (`air.dm:217`); the map loader's verification report (`parsed_map.check_for_errors`, `mapping/verify.dm:66`, used by `load_new_z_level`
+and the map template's loader); the Show Hallucination Weights verb (`hallucinations.dm:172`); an ID card's honorific placed before the
+first or the last name (`cards_ids.dm:1008`, `:1010`). Found done before: the hallucination pickers (`hallucinations.dm:225`, `:238`), the
+nature map generator's verb (`mapGenerator.dm:139`), the martial art's and the memory's `serialize_list`, the moods, memories and
+the lag switch (only its parallax measure stays, section 290). Nothing of the package is left.

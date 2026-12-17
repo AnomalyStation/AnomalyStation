@@ -4472,8 +4472,8 @@ proc	/datum/admin_verb	Destroy	code/modules/admin/verb_datums/_admin_verb_datum.
 proc	/datum/admin_verb	assign_to_client	code/modules/admin/verb_datums/_admin_verb_datum.dm:23	admin	yes	full	proc root
 proc	/datum/admin_verb	unassign_from_client	code/modules/admin/verb_datums/_admin_verb_datum.dm:27	admin	yes	full	proc root
 proc	/datum/admin_verb	get_verb_path	code/modules/admin/verb_datums/_admin_verb_datum.dm:30		yes	full	proc root
-type	/datum/admin_verb/debug_hallucination_weighted_list_per_type	/datum/admin_verb	code/__HELPERS/hallucinations.dm:172	inert	datum_admin_verb_debug_hallucination_weighted_list_per_type	0	0
-proc	/datum/admin_verb/debug_hallucination_weighted_list_per_type	__avd_do_verb	code/__HELPERS/hallucinations.dm:172	user,structured_args	no	-	proc
+type	/datum/admin_verb/debug_hallucination_weighted_list_per_type	/datum/admin_verb	code/__HELPERS/hallucinations.dm:172	live	datum_admin_verb_debug_hallucination_weighted_list_per_type	1	0
+proc	/datum/admin_verb/debug_hallucination_weighted_list_per_type	__avd_do_verb	code/__HELPERS/hallucinations.dm:172	user,structured_args	yes	full	proc
 type	/datum/admin_verb/test_movable_UI	/datum/admin_verb	code/_onclick/hud/screen_objects/movable_screen_objects.dm:47	inert	datum_admin_verb_test_movable_UI	0	0
 proc	/datum/admin_verb/test_movable_UI	__avd_do_verb	code/_onclick/hud/screen_objects/movable_screen_objects.dm:47	user,structured_args	no	-	proc
 type	/datum/admin_verb/test_snap_ui	/datum/admin_verb	code/_onclick/hud/screen_objects/movable_screen_objects.dm:61	inert	datum_admin_verb_test_snap_ui	0	0
@@ -45672,7 +45672,7 @@ proc	/datum/parsed_map	find_next_delimiter_position	code/modules/mapping/reader.
 proc	/datum/parsed_map	readlist	code/modules/mapping/reader.dm:1004	text,delimiter	yes	full	proc root
 proc	/datum/parsed_map	parse_constant	code/modules/mapping/reader.dm:1063	text	yes	full	proc root
 proc	/datum/parsed_map	Destroy	code/modules/mapping/reader.dm:1104		yes	full	proc
-proc	/datum/parsed_map	check_for_errors	code/modules/mapping/verify.dm:66		stub	deferred	proc root
+proc	/datum/parsed_map	check_for_errors	code/modules/mapping/verify.dm:66		yes	full	proc root
 type	/datum/map_report	/datum	code/modules/mapping/verify.dm:6	live	datum_map_report	1	0
 proc	/datum/map_report	New	code/modules/mapping/verify.dm:15	map	yes	full	proc
 proc	/datum/map_report	Destroy	code/modules/mapping/verify.dm:19	force	yes	full	proc
@@ -66612,7 +66612,7 @@ proc	/obj/item/card/id	GetID	code/game/objects/items/cards_ids.dm:961		yes	full	
 proc	/obj/item/card/id	remove_id	code/game/objects/items/cards_ids.dm:964		yes	full	proc
 proc	/obj/item/card/id	update_in_wallet	code/game/objects/items/cards_ids.dm:968		yes	full	proc root
 proc	/obj/item/card/id	update_label	code/game/objects/items/cards_ids.dm:978		yes	full	proc root
-proc	/obj/item/card/id	update_honorific	code/game/objects/items/cards_ids.dm:1005		yes	partial	proc root
+proc	/obj/item/card/id	update_honorific	code/game/objects/items/cards_ids.dm:1005		yes	full	proc root
 proc	/obj/item/card/id	get_trim_assignment	code/game/objects/items/cards_ids.dm:1018		yes	full	proc root
 proc	/obj/item/card/id	get_trim_sechud_icon	code/game/objects/items/cards_ids.dm:1022		yes	full	proc root
 proc	/obj/item/card/id	get_trim_sechud_icon_state	code/game/objects/items/cards_ids.dm:1026		yes	full	proc root

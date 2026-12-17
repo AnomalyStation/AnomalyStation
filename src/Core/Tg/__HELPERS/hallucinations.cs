@@ -312,6 +312,62 @@ public static partial class GlobalProcs
     }
 }
 
+// tg: code/__HELPERS/hallucinations.dm:172  ADMIN_VERB(debug_hallucination_weighted_list_per_type, R_DEBUG, "Show Hallucination Weights", ...)
+public partial class datum_admin_verb_debug_hallucination_weighted_list_per_type : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        string header = "<tr><th>Type</th> <th>Weight</th> <th>Tier</th> <th>Percent</th>";
+
+        float total_weight = Dm.num(GlobalProcs.debug_hallucination_weighted_list());
+        DmList all_weights = Dm.list();
+        Type last_type = null;
+        float last_type_weight = 0;
+        foreach (object tier in Dm.each(GLOB.random_hallucination_weighted_list))
+        {
+            foreach (Type hallucination_type in Dm.each_cast<Type>(((DmList)GLOB.random_hallucination_weighted_list)[tier]))
+            {
+                float this_weight = Dm.num(((DmList)((DmList)GLOB.random_hallucination_weighted_list)[tier])[hallucination_type]);
+                // Last_type is the abstract parent of the last hallucination type we iterated over
+                if (last_type != null)
+                {
+                    // If this hallucination is the same path as the last type (subtype), add it to the total of the last type weight
+                    if (ispath(hallucination_type, last_type))
+                    {
+                        last_type_weight += this_weight;
+                        continue;
+                    }
+
+                    // Otherwise we moved onto the next hallucination subtype so we can stop
+                    all_weights[Dm.text("<tr><td>[]</td> <td>[] / []</td> <td>[]</td> <td>[]% chance</td></tr>", last_type, last_type_weight, total_weight, Dm.initial(hallucination_type, (datum_hallucination p) => p.hallucination_tier), round(100 * (last_type_weight / total_weight), 0.01f))] = last_type_weight;
+                }
+
+                // Set last_type to the abstract parent of this hallucination
+                last_type = Dm.initial(hallucination_type, (datum_hallucination p) => p.abstract_hallucination_parent);
+                // If last_type is the base hallucination it has no distinct subtypes so we can total it up immediately
+                if (last_type == typeof(datum_hallucination))
+                {
+                    all_weights[Dm.text("<tr><td>[]</td> <td>[] / []</td> <td>[]</td> <td>[]% chance</td></tr>", hallucination_type, this_weight, total_weight, Dm.initial(hallucination_type, (datum_hallucination p) => p.hallucination_tier), round(100 * (this_weight / total_weight), 0.01f))] = this_weight;
+                    last_type = null;
+                }
+                // Otherwise we start the weight sum for the next entry here
+                else
+                    last_type_weight = this_weight;
+            }
+        }
+
+        // Sort by weight descending, where weight is the values (not the keys). We assoc_to_keys later to get JUST the text
+        sortTim(all_weights, "/proc/" + nameof(GlobalProcs.cmp_numeric_dsc), associative: TRUE);
+
+        string page_style = "<style>table, th, td {border: 1px solid black;border-collapse: collapse;}</style>";
+        string page_contents = Dm.text("[]<table style=\"width:100%\">[][]</table>", page_style, header, jointext(assoc_to_keys(all_weights) as DmList, ""));
+        var popup = Dm.@new<datum_browser>(user.mob, "hallucinationdebug", "Hallucination Weights", 600, 400);
+        popup.set_content(page_contents);
+        popup.open();
+        await DmTask.CompletedTask;
+    }
+}
+
 // tg: code/__HELPERS/hallucinations.dm:39
 [DmPath("/mob/living")]
 public partial class mob_living : mob

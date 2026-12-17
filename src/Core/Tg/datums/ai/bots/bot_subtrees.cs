@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the EVLOG lines (the admin event logger, section 104) (gaps package C3).
+// The whole file, the admin event logger's EVLOG lines included.
 
 /**
  * Searches for a valid target in oview and sets a blackboard key when found.
@@ -52,7 +52,11 @@ public partial class datum_bt_node_ai_behavior_bot_search : datum_bt_node_ai_beh
         }
 
         if (!Dm.truthy(length(candidates)))
+        {
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] bot_search ([]): no valid target found in radius []", bot_controller.pawn, type, radius));
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
+        }
 
         candidate_stash = candidates;
         return start_async();
@@ -75,6 +79,8 @@ public partial class datum_bt_node_ai_behavior_bot_search : datum_bt_node_ai_beh
         }
         if (!Dm.truthy(async_still_valid()))
             return null;
+        if (!Dm.truthy(found) && EVLOG_ON(bot_controller))
+            EVLOG_TEXT(bot_controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] bot_search ([]): no reachable target found", bot_controller.pawn, type));
         finish_async(Dm.truthy(found) ? AI_BEHAVIOR_SUCCEEDED : AI_BEHAVIOR_FAILED);
         return null;
     }
@@ -188,7 +194,16 @@ public partial class datum_bt_node_ai_behavior_find_first_beacon_target : datum_
         }
 
         if (final_target == null)
+        {
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] find_first_beacon_target: no beacon found on z=[] (previous=[])", bot_pawn, bot_pawn.z, previous_target));
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
+        }
+        if (EVLOG_ON(controller))
+        {
+            EVLOG_MAPTEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] first beacon target: []", bot_pawn, final_target), get_turf(final_target), "Beacon");
+            EVLOG_LINES(controller, EVLOG_CATEGORY_AI_BEHAVIORS, "Beacon path", get_turf(bot_pawn), get_turf(final_target));
+        }
         controller.set_blackboard_key(target_key, final_target);
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }
@@ -204,7 +219,11 @@ public partial class datum_bt_node_ai_behavior_find_next_beacon_target : datum_b
         mob_living_basic_bot bot_pawn = (mob_living_basic_bot)controller.pawn;
         obj_machinery_navbeacon prev_beacon = controller.blackboard[BB_PREVIOUS_BEACON_TARGET] as obj_machinery_navbeacon;
         if (QDELETED(prev_beacon))
+        {
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] find_next_beacon_target: previous beacon is deleted", bot_pawn));
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
+        }
 
         atom final_target = null;
         foreach (obj_machinery_navbeacon beacon in Dm.each_cast<obj_machinery_navbeacon>(GLOB.navbeacons[Dm.text("[]", bot_pawn.z)]))
@@ -218,6 +237,8 @@ public partial class datum_bt_node_ai_behavior_find_next_beacon_target : datum_b
 
         if (final_target == null)
         {
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] find_next_beacon_target: no beacon with location=[] (prev=[])", bot_pawn, prev_beacon.codes[NAVBEACON_PATROL_NEXT], prev_beacon));
             controller.clear_blackboard_key(BB_PREVIOUS_BEACON_TARGET);
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
         }

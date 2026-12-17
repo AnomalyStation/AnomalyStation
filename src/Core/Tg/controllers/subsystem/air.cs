@@ -268,8 +268,7 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
         }
 
         currentpart = SSAIR_PIPENETS;
-        // SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10)
-        Dm.Deferred("code/controllers/subsystem/air.dm:217", "fire: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10+)");
+        SStgui?.update_uis(this); // the admin atmos control panel refreshes each cycle (a world without the tgui subsystem has no windows)
     }
 
     // tg: code/controllers/subsystem/air.dm:233

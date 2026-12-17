@@ -214,16 +214,3 @@ public partial class datum_fish_source_surgery
         return default;
     }
 }
-
-// tg: code/modules/mapping/reader.dm:73
-public partial class datum_parsed_map
-{
-    // tg: code/modules/mapping/verify.dm:66
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P2
-    [DmGeneratedStub]
-    public virtual object check_for_errors()
-    {
-        Dm.Deferred("code/modules/mapping/verify.dm:66", "check_for_errors: the map verification report of the admin map loader (code/modules/mapping/verify.dm) (M10+)");
-        return default;
-    }
-}
