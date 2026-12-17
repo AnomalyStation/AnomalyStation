@@ -5725,11 +5725,10 @@ public partial class datum_component_virtual_entity
     public float OOB_cooldown = 0; // tg: code/modules/bitrunning/components/virtual_entity.dm:4
 }
 
-// tg: code/modules/capture_the_flag/ctf_player_component.dm:4
-[DmPath("/datum/component/ctf_player"), DmGeneratedOnly, DmInert]
-public partial class datum_component_ctf_player : datum_component
+// tg: code/modules/capture_the_flag/ctf_player_component.dm:4 (the vars the hand-written class does not declare)
+[DmPath("/datum/component/ctf_player")]
+public partial class datum_component_ctf_player
 {
-    public Type team; // tg: code/modules/capture_the_flag/ctf_player_component.dm:4
     public mob_living player_mob; // tg: code/modules/capture_the_flag/ctf_player_component.dm:6
     public float can_respawn = 1; // tg: code/modules/capture_the_flag/ctf_player_component.dm:8
     public datum_ctf_controller ctf_game; // tg: code/modules/capture_the_flag/ctf_player_component.dm:10

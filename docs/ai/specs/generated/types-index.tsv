@@ -427,7 +427,7 @@ proc	/	create_atmos_zone	code/__HELPERS/areas.dm:55	source,range	no	-	global
 proc	/	create_basketball_game	code/modules/basketball/controller.dm:411		no	-	global
 proc	/	create_consistent_human_dna	code/modules/mob/living/carbon/human/dummy.dm:112	target	yes	full	global
 proc	/	create_cosmic_field	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:337	loc,creator,type	no	-	global
-proc	/	create_ctf_game	code/modules/capture_the_flag/ctf_controller.dm:235	game_id	no	-	global
+proc	/	create_ctf_game	code/modules/capture_the_flag/ctf_controller.dm:235	game_id	yes	full	global
 proc	/	create_delusion	code/__HELPERS/hallucinations.dm:247	user	yes	full	global
 proc	/	create_girder_wall_recipes	code/_globalvars/lists/girder_wall_recipes.dm:84	wall_types,falsewall_types,tram_types	yes	full	global
 proc	/	create_glass_styles	code/modules/reagents/reagent_containers/cups/_glass_datum.dm:17		yes	full	global
@@ -701,7 +701,7 @@ proc	/	get_configured_colored_assistant_type	code/modules/jobs/job_types/assista
 proc	/	get_consistent_feature_entry	code/modules/mob/living/carbon/human/dummy.dm:107	accessory_feature_list	yes	full	global
 proc	/	get_corresponding_wound_type	code/__DEFINES/wounds.dm:228	wounding_type,part,severity_min,severity_max,severity_pick_mode,random_roll,duplicates_allowed,care_about_existing_wounds	yes	full	global
 proc	/	get_crewmember_minds	code/_globalvars/lists/mobs.dm:143		yes	full	global
-proc	/	get_ctf_voting_controller	code/modules/capture_the_flag/ctf_voting.dm:37	game_id	no	-	global
+proc	/	get_ctf_voting_controller	code/modules/capture_the_flag/ctf_voting.dm:37	game_id	yes	full	global
 proc	/	get_decoration_color_from_pattern	code/__HELPERS/events.dm:108	thing_to_color,pattern,colors	yes	full	global
 proc	/	get_default_icon_by_slot	code/modules/mob/living/carbon/carbon_update_icons.dm:548	slot_flag	yes	full	global
 proc	/	get_default_layer_by_slot	code/modules/mob/living/carbon/carbon_update_icons.dm:575	slot_flag	yes	full	global
@@ -935,7 +935,7 @@ proc	/	is_banned_from_with_details	code/modules/admin/sql_ban_system.dm:91	playe
 proc	/	is_color_dark	code/__HELPERS/colors.dm:3	color,threshold	yes	full	global
 proc	/	is_color_dark_with_saturation	code/game/objects/structures/signboards/holosign.dm:237	color,threshold	yes	full	global
 proc	/	is_convertable_to_cult	code/modules/antagonists/cult/cult_other.dm:15	target,specific_cult	no	-	global
-proc	/	is_ctf_target	code/modules/capture_the_flag/ctf_game.dm:544	target	no	-	global
+proc	/	is_ctf_target	code/modules/capture_the_flag/ctf_game.dm:544	target	yes	full	global
 proc	/	is_file_type	code/__HELPERS/files.dm:166	file,file_type	yes	full	global
 proc	/	is_file_type_in_list	code/__HELPERS/files.dm:149	file,file_types	yes	full	global
 proc	/	is_guest_key	code/__HELPERS/clients.dm:2	key	yes	full	global
@@ -1518,7 +1518,7 @@ proc	/	to_chat_immediate	code/modules/tgchat/to_chat.dm:10	target,html,type,text
 proc	/	to_list_string	code/modules/admin/verbs/map_export.dm:159	build_from	yes	full	global
 proc	/	toggle_bluespace_artillery	code/modules/security_levels/keycard_authentication.dm:192		yes	full	global
 proc	/	toggle_dooc	code/modules/client/verbs/ooc.dm:141	toggle	yes	full	global
-proc	/	toggle_id_ctf	code/modules/capture_the_flag/ctf_game.dm:481	user,activated_id,automated,unload,ctf_area	no	-	global
+proc	/	toggle_id_ctf	code/modules/capture_the_flag/ctf_game.dm:481	user,activated_id,automated,unload,ctf_area	yes	full	global
 proc	/	toggle_message_secrecy	code/modules/admin/sql_message_system.dm:326	message_id	yes	full	global
 proc	/	toggle_ooc	code/modules/client/verbs/ooc.dm:131	toggle	yes	full	global
 proc	/	togglebuildmode	code/modules/buildmode/buildmode.dm:173		yes	full	global
@@ -1821,7 +1821,7 @@ proc	/datum/controller/global_vars	InitGlobalarm_zones	code/__DEFINES/combat.dm:
 proc	/datum/controller/global_vars	InitGloballeg_zones	code/__DEFINES/combat.dm:303		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalall_precise_body_zones	code/__DEFINES/combat.dm:304		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmaterial_flags_to_string	code/__DEFINES/construction/material.dm:53		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalctf_games	code/__DEFINES/ctf.dm:11		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalctf_games	code/__DEFINES/ctf.dm:11		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcult_narsie	code/__DEFINES/cult.dm:42		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsacrifices_used	code/__DEFINES/cult.dm:45		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsacrificed	code/__DEFINES/cult.dm:48		no	-	proc root
@@ -2666,7 +2666,7 @@ proc	/datum/controller/global_vars	InitGlobalvirtual_areas	code/modules/bitrunni
 proc	/datum/controller/global_vars	InitGlobalmap_writing_running	code/modules/buildmode/submodes/map_export.dm:57		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalctf_spawner	code/modules/capture_the_flag/ctf_map_loading.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalctf_panel	code/modules/capture_the_flag/ctf_panel.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalctf_voting_controllers	code/modules/capture_the_flag/ctf_voting.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalctf_voting_controllers	code/modules/capture_the_flag/ctf_voting.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcard_decks	code/modules/cards/deck/cas.dm:23		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalshared_crew_bounties	code/modules/cargo/bounty.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpodlauncher	code/modules/cargo/centcom_podlauncher.dm:851		no	-	proc root
@@ -21260,16 +21260,16 @@ proc	/datum/component/virtual_entity	Initialize	code/modules/bitrunning/componen
 proc	/datum/component/virtual_entity	jailbreak_mobs	code/modules/bitrunning/components/virtual_entity.dm:17		yes	full	proc root
 proc	/datum/component/virtual_entity	on_emagged	code/modules/bitrunning/components/virtual_entity.dm:25	source	yes	full	proc root
 proc	/datum/component/virtual_entity	on_parent_pre_move	code/modules/bitrunning/components/virtual_entity.dm:33	source,new_location	yes	full	proc root
-type	/datum/component/ctf_player	/datum/component	code/modules/capture_the_flag/ctf_player_component.dm:4	inert	datum_component_ctf_player	0	0
-proc	/datum/component/ctf_player	Initialize	code/modules/capture_the_flag/ctf_player_component.dm:16	team,ctf_game,death_drop	no	-	proc
-proc	/datum/component/ctf_player	PostTransfer	code/modules/capture_the_flag/ctf_player_component.dm:27	new_parent	no	-	proc
-proc	/datum/component/ctf_player	register_mob	code/modules/capture_the_flag/ctf_player_component.dm:35		no	-	proc root
-proc	/datum/component/ctf_player	damage_type_check	code/modules/capture_the_flag/ctf_player_component.dm:41	source,damage,damage_type	no	-	proc root
-proc	/datum/component/ctf_player	ctf_dust	code/modules/capture_the_flag/ctf_player_component.dm:47		no	-	proc root
-proc	/datum/component/ctf_player	allow_respawns	code/modules/capture_the_flag/ctf_player_component.dm:61		no	-	proc root
-proc	/datum/component/ctf_player	send_message	code/modules/capture_the_flag/ctf_player_component.dm:66	message	no	-	proc root
-proc	/datum/component/ctf_player	end_game	code/modules/capture_the_flag/ctf_player_component.dm:70		no	-	proc root
-proc	/datum/component/ctf_player	Destroy	code/modules/capture_the_flag/ctf_player_component.dm:77	force	no	-	proc
+type	/datum/component/ctf_player	/datum/component	code/modules/capture_the_flag/ctf_player_component.dm:4	live	datum_component_ctf_player	1	0
+proc	/datum/component/ctf_player	Initialize	code/modules/capture_the_flag/ctf_player_component.dm:16	team,ctf_game,death_drop	yes	full	proc
+proc	/datum/component/ctf_player	PostTransfer	code/modules/capture_the_flag/ctf_player_component.dm:27	new_parent	yes	full	proc
+proc	/datum/component/ctf_player	register_mob	code/modules/capture_the_flag/ctf_player_component.dm:35		yes	full	proc root
+proc	/datum/component/ctf_player	damage_type_check	code/modules/capture_the_flag/ctf_player_component.dm:41	source,damage,damage_type	yes	full	proc root
+proc	/datum/component/ctf_player	ctf_dust	code/modules/capture_the_flag/ctf_player_component.dm:47		yes	full	proc root
+proc	/datum/component/ctf_player	allow_respawns	code/modules/capture_the_flag/ctf_player_component.dm:61		yes	full	proc root
+proc	/datum/component/ctf_player	send_message	code/modules/capture_the_flag/ctf_player_component.dm:66	message	yes	full	proc root
+proc	/datum/component/ctf_player	end_game	code/modules/capture_the_flag/ctf_player_component.dm:70		yes	full	proc root
+proc	/datum/component/ctf_player	Destroy	code/modules/capture_the_flag/ctf_player_component.dm:77	force	yes	full	proc
 type	/datum/component/lasertag	/datum/component	code/modules/clothing/suits/_lasertag_components.dm:3	live	datum_component_lasertag	1	0
 proc	/datum/component/lasertag	Initialize	code/modules/clothing/suits/_lasertag_components.dm:7	team_color	yes	full	proc
 proc	/datum/component/lasertag	register_lasertag_signals	code/modules/clothing/suits/_lasertag_components.dm:14		yes	full	proc root
@@ -23976,10 +23976,10 @@ type	/datum/element/death_gases	/datum/element	code/datums/elements/death_gases.
 proc	/datum/element/death_gases	Attach	code/datums/elements/death_gases.dm:14	target,gas_type,amount_of_gas	no	-	proc
 proc	/datum/element/death_gases	Detach	code/datums/elements/death_gases.dm:24	target	no	-	proc
 proc	/datum/element/death_gases	on_death	code/datums/elements/death_gases.dm:29	target,gibbed	no	-	proc root
-type	/datum/element/delete_on_drop	/datum/element	code/datums/elements/delete_on_drop.dm:5	inert	datum_element_delete_on_drop	0	0
-proc	/datum/element/delete_on_drop	Attach	code/datums/elements/delete_on_drop.dm:7	target	no	-	proc
-proc	/datum/element/delete_on_drop	Detach	code/datums/elements/delete_on_drop.dm:13	source	no	-	proc
-proc	/datum/element/delete_on_drop	del_on_drop	code/datums/elements/delete_on_drop.dm:17	source	no	-	proc root
+type	/datum/element/delete_on_drop	/datum/element	code/datums/elements/delete_on_drop.dm:5	live	datum_element_delete_on_drop	1	0
+proc	/datum/element/delete_on_drop	Attach	code/datums/elements/delete_on_drop.dm:7	target	yes	full	proc
+proc	/datum/element/delete_on_drop	Detach	code/datums/elements/delete_on_drop.dm:13	source	yes	full	proc
+proc	/datum/element/delete_on_drop	del_on_drop	code/datums/elements/delete_on_drop.dm:17	source	yes	full	proc root
 type	/datum/element/deliver_first	/datum/element	code/datums/elements/deliver_first.dm:12	inert	datum_element_deliver_first	0	0
 proc	/datum/element/deliver_first	Attach	code/datums/elements/deliver_first.dm:21	target,goal_area_type,payment	no	-	proc
 proc	/datum/element/deliver_first	Detach	code/datums/elements/deliver_first.dm:35	target	no	-	proc
@@ -39393,45 +39393,45 @@ proc	/datum/buildmode	close_preview	code/modules/buildmode/buildmode.dm:148		yes
 proc	/datum/buildmode	change_mode	code/modules/buildmode/buildmode.dm:154	newmode	yes	full	proc root
 proc	/datum/buildmode	change_dir	code/modules/buildmode/buildmode.dm:163	newdir	yes	full	proc root
 proc	/datum/buildmode	InterceptClickOn	code/modules/buildmode/buildmode.dm:169	user,params,object	yes	full	proc root
-type	/datum/ctf_controller	/datum	code/modules/capture_the_flag/ctf_controller.dm:7	inert	datum_ctf_controller	0	0
-proc	/datum/ctf_controller	New	code/modules/capture_the_flag/ctf_controller.dm:27	game_id	no	-	proc
-proc	/datum/ctf_controller	Destroy	code/modules/capture_the_flag/ctf_controller.dm:32	force	no	-	proc
-proc	/datum/ctf_controller	toggle_ctf	code/modules/capture_the_flag/ctf_controller.dm:36		no	-	proc root
-proc	/datum/ctf_controller	start_ctf	code/modules/capture_the_flag/ctf_controller.dm:44		no	-	proc root
-proc	/datum/ctf_controller	stop_ctf	code/modules/capture_the_flag/ctf_controller.dm:56		no	-	proc root
-proc	/datum/ctf_controller	unload_ctf	code/modules/capture_the_flag/ctf_controller.dm:64		no	-	proc root
-proc	/datum/ctf_controller	setup_rules	code/modules/capture_the_flag/ctf_controller.dm:71	points_to_win,victory_rejoin_text,auto_restart	no	-	proc root
-proc	/datum/ctf_controller	add_team	code/modules/capture_the_flag/ctf_controller.dm:81	spawner	no	-	proc root
-proc	/datum/ctf_controller	remove_team	code/modules/capture_the_flag/ctf_controller.dm:87	team_color	no	-	proc root
-proc	/datum/ctf_controller	add_player	code/modules/capture_the_flag/ctf_controller.dm:94	team_color,ckey,new_team_member	no	-	proc root
-proc	/datum/ctf_controller	get_player_component	code/modules/capture_the_flag/ctf_controller.dm:98	team_color,ckey	no	-	proc root
-proc	/datum/ctf_controller	get_players	code/modules/capture_the_flag/ctf_controller.dm:102	team_color	no	-	proc root
-proc	/datum/ctf_controller	get_all_players	code/modules/capture_the_flag/ctf_controller.dm:106		no	-	proc root
-proc	/datum/ctf_controller	team_valid_to_join	code/modules/capture_the_flag/ctf_controller.dm:113	team_color,user	no	-	proc root
-proc	/datum/ctf_controller	capture_flag	code/modules/capture_the_flag/ctf_controller.dm:128	team_color,user,team_span,flag	no	-	proc root
-proc	/datum/ctf_controller	control_point_scoring	code/modules/capture_the_flag/ctf_controller.dm:135	team_color,points	no	-	proc root
-proc	/datum/ctf_controller	get_points	code/modules/capture_the_flag/ctf_controller.dm:143	team_color	no	-	proc root
-proc	/datum/ctf_controller	victory	code/modules/capture_the_flag/ctf_controller.dm:147	winning_team	no	-	proc root
-proc	/datum/ctf_controller	clear_control_points	code/modules/capture_the_flag/ctf_controller.dm:161		no	-	proc root
-proc	/datum/ctf_controller	respawn_barricades	code/modules/capture_the_flag/ctf_controller.dm:166		no	-	proc root
-proc	/datum/ctf_controller	message_all_teams	code/modules/capture_the_flag/ctf_controller.dm:172	message	no	-	proc root
-proc	/datum/ctf_controller	toggle_instagib_mode	code/modules/capture_the_flag/ctf_controller.dm:177		no	-	proc root
-type	/datum/ctf_team	/datum	code/modules/capture_the_flag/ctf_controller.dm:193	inert	datum_ctf_team	0	0
-proc	/datum/ctf_team	New	code/modules/capture_the_flag/ctf_controller.dm:203	spawner	no	-	proc
-proc	/datum/ctf_team	Destroy	code/modules/capture_the_flag/ctf_controller.dm:210	force	no	-	proc
-proc	/datum/ctf_team	score_points	code/modules/capture_the_flag/ctf_controller.dm:217	points_scored	no	-	proc root
-proc	/datum/ctf_team	reset_team	code/modules/capture_the_flag/ctf_controller.dm:221		no	-	proc root
-proc	/datum/ctf_team	message_team	code/modules/capture_the_flag/ctf_controller.dm:229	message	no	-	proc root
+type	/datum/ctf_controller	/datum	code/modules/capture_the_flag/ctf_controller.dm:7	live	datum_ctf_controller	1	0
+proc	/datum/ctf_controller	New	code/modules/capture_the_flag/ctf_controller.dm:27	game_id	yes	full	proc
+proc	/datum/ctf_controller	Destroy	code/modules/capture_the_flag/ctf_controller.dm:32	force	yes	full	proc
+proc	/datum/ctf_controller	toggle_ctf	code/modules/capture_the_flag/ctf_controller.dm:36		yes	full	proc root
+proc	/datum/ctf_controller	start_ctf	code/modules/capture_the_flag/ctf_controller.dm:44		yes	full	proc root
+proc	/datum/ctf_controller	stop_ctf	code/modules/capture_the_flag/ctf_controller.dm:56		yes	full	proc root
+proc	/datum/ctf_controller	unload_ctf	code/modules/capture_the_flag/ctf_controller.dm:64		yes	full	proc root
+proc	/datum/ctf_controller	setup_rules	code/modules/capture_the_flag/ctf_controller.dm:71	points_to_win,victory_rejoin_text,auto_restart	yes	full	proc root
+proc	/datum/ctf_controller	add_team	code/modules/capture_the_flag/ctf_controller.dm:81	spawner	yes	full	proc root
+proc	/datum/ctf_controller	remove_team	code/modules/capture_the_flag/ctf_controller.dm:87	team_color	yes	full	proc root
+proc	/datum/ctf_controller	add_player	code/modules/capture_the_flag/ctf_controller.dm:94	team_color,ckey,new_team_member	yes	full	proc root
+proc	/datum/ctf_controller	get_player_component	code/modules/capture_the_flag/ctf_controller.dm:98	team_color,ckey	yes	full	proc root
+proc	/datum/ctf_controller	get_players	code/modules/capture_the_flag/ctf_controller.dm:102	team_color	yes	full	proc root
+proc	/datum/ctf_controller	get_all_players	code/modules/capture_the_flag/ctf_controller.dm:106		yes	full	proc root
+proc	/datum/ctf_controller	team_valid_to_join	code/modules/capture_the_flag/ctf_controller.dm:113	team_color,user	yes	full	proc root
+proc	/datum/ctf_controller	capture_flag	code/modules/capture_the_flag/ctf_controller.dm:128	team_color,user,team_span,flag	yes	full	proc root
+proc	/datum/ctf_controller	control_point_scoring	code/modules/capture_the_flag/ctf_controller.dm:135	team_color,points	yes	full	proc root
+proc	/datum/ctf_controller	get_points	code/modules/capture_the_flag/ctf_controller.dm:143	team_color	yes	full	proc root
+proc	/datum/ctf_controller	victory	code/modules/capture_the_flag/ctf_controller.dm:147	winning_team	yes	full	proc root
+proc	/datum/ctf_controller	clear_control_points	code/modules/capture_the_flag/ctf_controller.dm:161		yes	full	proc root
+proc	/datum/ctf_controller	respawn_barricades	code/modules/capture_the_flag/ctf_controller.dm:166		yes	full	proc root
+proc	/datum/ctf_controller	message_all_teams	code/modules/capture_the_flag/ctf_controller.dm:172	message	yes	full	proc root
+proc	/datum/ctf_controller	toggle_instagib_mode	code/modules/capture_the_flag/ctf_controller.dm:177		yes	full	proc root
+type	/datum/ctf_team	/datum	code/modules/capture_the_flag/ctf_controller.dm:193	live	datum_ctf_team	1	0
+proc	/datum/ctf_team	New	code/modules/capture_the_flag/ctf_controller.dm:203	spawner	yes	full	proc
+proc	/datum/ctf_team	Destroy	code/modules/capture_the_flag/ctf_controller.dm:210	force	yes	full	proc
+proc	/datum/ctf_team	score_points	code/modules/capture_the_flag/ctf_controller.dm:217	points_scored	yes	full	proc root
+proc	/datum/ctf_team	reset_team	code/modules/capture_the_flag/ctf_controller.dm:221		yes	full	proc root
+proc	/datum/ctf_team	message_team	code/modules/capture_the_flag/ctf_controller.dm:229	message	yes	full	proc root
 type	/datum/ctf_panel	/datum	code/modules/capture_the_flag/ctf_panel.dm:5	inert	datum_ctf_panel	0	0
 proc	/datum/ctf_panel	ui_state	code/modules/capture_the_flag/ctf_panel.dm:5	user	no	-	proc
 proc	/datum/ctf_panel	ui_interact	code/modules/capture_the_flag/ctf_panel.dm:8	user,ui	no	-	proc
 proc	/datum/ctf_panel	ui_data	code/modules/capture_the_flag/ctf_panel.dm:14	user	no	-	proc
 proc	/datum/ctf_panel	ui_act	code/modules/capture_the_flag/ctf_panel.dm:46	action,params,ui	no	-	proc
 proc	/datum/ctf_panel	ctf_enabled	code/modules/capture_the_flag/ctf_panel.dm:84		no	-	proc root
-type	/datum/ctf_voting_controller	/datum	code/modules/capture_the_flag/ctf_voting.dm:5	inert	datum_ctf_voting_controller	0	0
-proc	/datum/ctf_voting_controller	New	code/modules/capture_the_flag/ctf_voting.dm:9	game_id	no	-	proc
-proc	/datum/ctf_voting_controller	vote	code/modules/capture_the_flag/ctf_voting.dm:13	user	no	-	proc root
-proc	/datum/ctf_voting_controller	unvote	code/modules/capture_the_flag/ctf_voting.dm:29	user	no	-	proc root
+type	/datum/ctf_voting_controller	/datum	code/modules/capture_the_flag/ctf_voting.dm:5	live	datum_ctf_voting_controller	1	0
+proc	/datum/ctf_voting_controller	New	code/modules/capture_the_flag/ctf_voting.dm:9	game_id	yes	full	proc
+proc	/datum/ctf_voting_controller	vote	code/modules/capture_the_flag/ctf_voting.dm:13	user	yes	full	proc root
+proc	/datum/ctf_voting_controller	unvote	code/modules/capture_the_flag/ctf_voting.dm:29	user	yes	full	proc root
 type	/datum/deck_card	/datum	code/modules/cards/cards.dm:178	live	datum_deck_card	1	0
 proc	/datum/deck_card	New	code/modules/cards/cards.dm:183	name	yes	full	proc
 proc	/datum/deck_card	create_card	code/modules/cards/cards.dm:188	deck	yes	full	proc root
@@ -80810,21 +80810,21 @@ proc	/obj/item/modular_computer/processor	Destroy	code/modules/modular_computers
 proc	/obj/item/modular_computer/processor	use_energy	code/modules/modular_computers/computers/item/processor.dm:47	amount,check_programs	yes	full	proc
 proc	/obj/item/modular_computer/processor	relay_qdel	code/modules/modular_computers/computers/item/processor.dm:54		yes	full	proc
 proc	/obj/item/modular_computer/processor	get_messenger_ending	code/modules/modular_computers/computers/item/processor.dm:57		yes	full	proc
-type	/obj/item/ctf_flag	/obj/item	code/modules/capture_the_flag/ctf_game.dm:185	inert	obj_item_ctf_flag	0	0
-proc	/obj/item/ctf_flag	Initialize	code/modules/capture_the_flag/ctf_game.dm:215	mapload	no	-	proc
-proc	/obj/item/ctf_flag	LateInitialize	code/modules/capture_the_flag/ctf_game.dm:225		no	-	proc
-proc	/obj/item/ctf_flag	Destroy	code/modules/capture_the_flag/ctf_game.dm:228		no	-	proc
-proc	/obj/item/ctf_flag	process	code/modules/capture_the_flag/ctf_game.dm:232		no	-	proc
-proc	/obj/item/ctf_flag	reset_flag	code/modules/capture_the_flag/ctf_game.dm:238	capture	no	-	proc root
-proc	/obj/item/ctf_flag	attack_hand	code/modules/capture_the_flag/ctf_game.dm:249	user,modifiers	no	-	proc
-proc	/obj/item/ctf_flag	item_interaction	code/modules/capture_the_flag/ctf_game.dm:273	user,tool,modifiers	no	-	proc
-proc	/obj/item/ctf_flag	dropped	code/modules/capture_the_flag/ctf_game.dm:285	user	no	-	proc
-type	/obj/item/ctf_flag/red	/obj/item/ctf_flag	code/modules/capture_the_flag/ctf_game.dm:296	inert	obj_item_ctf_flag_red	0	0
-type	/obj/item/ctf_flag/red/medisim	/obj/item/ctf_flag/red	code/modules/capture_the_flag/medieval_sim/medisim_game.dm:54	inert	obj_item_ctf_flag_red_medisim	0	0
-type	/obj/item/ctf_flag/blue	/obj/item/ctf_flag	code/modules/capture_the_flag/ctf_game.dm:303	inert	obj_item_ctf_flag_blue	0	0
-type	/obj/item/ctf_flag/blue/medisim	/obj/item/ctf_flag/blue	code/modules/capture_the_flag/medieval_sim/medisim_game.dm:63	inert	obj_item_ctf_flag_blue_medisim	0	0
-type	/obj/item/ctf_flag/green	/obj/item/ctf_flag	code/modules/capture_the_flag/ctf_game.dm:310	inert	obj_item_ctf_flag_green	0	0
-type	/obj/item/ctf_flag/yellow	/obj/item/ctf_flag	code/modules/capture_the_flag/ctf_game.dm:317	inert	obj_item_ctf_flag_yellow	0	0
+type	/obj/item/ctf_flag	/obj/item	code/modules/capture_the_flag/ctf_game.dm:185	live	obj_item_ctf_flag	1	0
+proc	/obj/item/ctf_flag	Initialize	code/modules/capture_the_flag/ctf_game.dm:215	mapload	yes	full	proc
+proc	/obj/item/ctf_flag	LateInitialize	code/modules/capture_the_flag/ctf_game.dm:225		yes	full	proc
+proc	/obj/item/ctf_flag	Destroy	code/modules/capture_the_flag/ctf_game.dm:228		yes	full	proc
+proc	/obj/item/ctf_flag	process	code/modules/capture_the_flag/ctf_game.dm:232		yes	full	proc
+proc	/obj/item/ctf_flag	reset_flag	code/modules/capture_the_flag/ctf_game.dm:238	capture	yes	full	proc root
+proc	/obj/item/ctf_flag	attack_hand	code/modules/capture_the_flag/ctf_game.dm:249	user,modifiers	yes	full	proc
+proc	/obj/item/ctf_flag	item_interaction	code/modules/capture_the_flag/ctf_game.dm:273	user,tool,modifiers	yes	full	proc
+proc	/obj/item/ctf_flag	dropped	code/modules/capture_the_flag/ctf_game.dm:285	user	yes	full	proc
+type	/obj/item/ctf_flag/red	/obj/item/ctf_flag	code/modules/capture_the_flag/ctf_game.dm:296	live	obj_item_ctf_flag_red	0	0
+type	/obj/item/ctf_flag/red/medisim	/obj/item/ctf_flag/red	code/modules/capture_the_flag/medieval_sim/medisim_game.dm:54	live	obj_item_ctf_flag_red_medisim	0	0
+type	/obj/item/ctf_flag/blue	/obj/item/ctf_flag	code/modules/capture_the_flag/ctf_game.dm:303	live	obj_item_ctf_flag_blue	0	0
+type	/obj/item/ctf_flag/blue/medisim	/obj/item/ctf_flag/blue	code/modules/capture_the_flag/medieval_sim/medisim_game.dm:63	live	obj_item_ctf_flag_blue_medisim	0	0
+type	/obj/item/ctf_flag/green	/obj/item/ctf_flag	code/modules/capture_the_flag/ctf_game.dm:310	live	obj_item_ctf_flag_green	0	0
+type	/obj/item/ctf_flag/yellow	/obj/item/ctf_flag	code/modules/capture_the_flag/ctf_game.dm:317	live	obj_item_ctf_flag_yellow	0	0
 type	/obj/item/coupon	/obj/item	code/modules/cargo/coupon.dm:49	live	obj_item_coupon	1	0
 proc	/obj/item/coupon	Initialize	code/modules/cargo/coupon.dm:59	mapload	yes	full	proc
 proc	/obj/item/coupon	generate	code/modules/cargo/coupon.dm:66	discount,discounted_pack,user	yes	full	proc root
@@ -92118,33 +92118,33 @@ proc	/obj/machinery/quantum_server	spark_at_location	code/modules/bitrunning/ser
 proc	/obj/machinery/quantum_server	start_new_connection	code/modules/bitrunning/server/util.dm:144	neo,netsuit	yes	full	proc root
 proc	/obj/machinery/quantum_server	toggle_broadcast	code/modules/bitrunning/server/util.dm:169		yes	full	proc root
 proc	/obj/machinery/quantum_server	validate_turf	code/modules/bitrunning/server/util.dm:184	chosen_turf	yes	full	proc root
-type	/obj/machinery/ctf	/obj/machinery	code/modules/capture_the_flag/ctf_game.dm:10	inert	obj_machinery_ctf	0	0
-proc	/obj/machinery/ctf	Initialize	code/modules/capture_the_flag/ctf_game.dm:21	mapload	no	-	proc
-type	/obj/machinery/ctf/spawner	/obj/machinery/ctf	code/modules/capture_the_flag/ctf_game.dm:28	inert	obj_machinery_ctf_spawner	0	0
-proc	/obj/machinery/ctf/spawner	Initialize	code/modules/capture_the_flag/ctf_game.dm:41	mapload	no	-	proc
-proc	/obj/machinery/ctf/spawner	Destroy	code/modules/capture_the_flag/ctf_game.dm:47		no	-	proc
-proc	/obj/machinery/ctf/spawner	attack_ghost	code/modules/capture_the_flag/ctf_game.dm:83	user	no	-	proc
-proc	/obj/machinery/ctf/spawner	Topic	code/modules/capture_the_flag/ctf_game.dm:116	href,href_list	no	-	proc
-proc	/obj/machinery/ctf/spawner	spawn_team_member	code/modules/capture_the_flag/ctf_game.dm:122	new_team_member,ctf_player_component	no	-	proc root
-proc	/obj/machinery/ctf/spawner	item_interaction	code/modules/capture_the_flag/ctf_game.dm:171	user,tool,modifiers	no	-	proc
-type	/obj/machinery/ctf/spawner/red	/obj/machinery/ctf/spawner	code/modules/capture_the_flag/ctf_game.dm:52	inert	obj_machinery_ctf_spawner_red	0	0
-type	/obj/machinery/ctf/spawner/blue	/obj/machinery/ctf/spawner	code/modules/capture_the_flag/ctf_game.dm:60	inert	obj_machinery_ctf_spawner_blue	0	0
-type	/obj/machinery/ctf/spawner/green	/obj/machinery/ctf/spawner	code/modules/capture_the_flag/ctf_game.dm:68	inert	obj_machinery_ctf_spawner_green	0	0
-type	/obj/machinery/ctf/spawner/yellow	/obj/machinery/ctf/spawner	code/modules/capture_the_flag/ctf_game.dm:76	inert	obj_machinery_ctf_spawner_yellow	0	0
+type	/obj/machinery/ctf	/obj/machinery	code/modules/capture_the_flag/ctf_game.dm:10	live	obj_machinery_ctf	1	0
+proc	/obj/machinery/ctf	Initialize	code/modules/capture_the_flag/ctf_game.dm:21	mapload	yes	full	proc
+type	/obj/machinery/ctf/spawner	/obj/machinery/ctf	code/modules/capture_the_flag/ctf_game.dm:28	live	obj_machinery_ctf_spawner	1	0
+proc	/obj/machinery/ctf/spawner	Initialize	code/modules/capture_the_flag/ctf_game.dm:41	mapload	yes	full	proc
+proc	/obj/machinery/ctf/spawner	Destroy	code/modules/capture_the_flag/ctf_game.dm:47		yes	full	proc
+proc	/obj/machinery/ctf/spawner	attack_ghost	code/modules/capture_the_flag/ctf_game.dm:83	user	yes	full	proc
+proc	/obj/machinery/ctf/spawner	Topic	code/modules/capture_the_flag/ctf_game.dm:116	href,href_list	yes	full	proc
+proc	/obj/machinery/ctf/spawner	spawn_team_member	code/modules/capture_the_flag/ctf_game.dm:122	new_team_member,ctf_player_component	yes	full	proc root
+proc	/obj/machinery/ctf/spawner	item_interaction	code/modules/capture_the_flag/ctf_game.dm:171	user,tool,modifiers	yes	full	proc
+type	/obj/machinery/ctf/spawner/red	/obj/machinery/ctf/spawner	code/modules/capture_the_flag/ctf_game.dm:52	live	obj_machinery_ctf_spawner_red	0	0
+type	/obj/machinery/ctf/spawner/blue	/obj/machinery/ctf/spawner	code/modules/capture_the_flag/ctf_game.dm:60	live	obj_machinery_ctf_spawner_blue	0	0
+type	/obj/machinery/ctf/spawner/green	/obj/machinery/ctf/spawner	code/modules/capture_the_flag/ctf_game.dm:68	live	obj_machinery_ctf_spawner_green	0	0
+type	/obj/machinery/ctf/spawner/yellow	/obj/machinery/ctf/spawner	code/modules/capture_the_flag/ctf_game.dm:76	live	obj_machinery_ctf_spawner_yellow	0	0
 type	/obj/machinery/ctf/spawner/medisim	/obj/machinery/ctf/spawner	code/modules/capture_the_flag/medieval_sim/medisim_game.dm:8	inert	obj_machinery_ctf_spawner_medisim	0	0
 proc	/obj/machinery/ctf/spawner/medisim	Initialize	code/modules/capture_the_flag/medieval_sim/medisim_game.dm:12	mapload	no	-	proc
 proc	/obj/machinery/ctf/spawner/medisim	post_machine_initialize	code/modules/capture_the_flag/medieval_sim/medisim_game.dm:16		no	-	proc
 proc	/obj/machinery/ctf/spawner/medisim	spawn_team_member	code/modules/capture_the_flag/medieval_sim/medisim_game.dm:20	new_team_member	no	-	proc
 type	/obj/machinery/ctf/spawner/medisim/red	/obj/machinery/ctf/spawner/medisim	code/modules/capture_the_flag/medieval_sim/medisim_game.dm:40	inert	obj_machinery_ctf_spawner_medisim_red	0	0
 type	/obj/machinery/ctf/spawner/medisim/blue	/obj/machinery/ctf/spawner/medisim	code/modules/capture_the_flag/medieval_sim/medisim_game.dm:47	inert	obj_machinery_ctf_spawner_medisim_blue	0	0
-type	/obj/machinery/ctf/control_point	/obj/machinery/ctf	code/modules/capture_the_flag/ctf_game.dm:346	inert	obj_machinery_ctf_control_point	0	0
-proc	/obj/machinery/ctf/control_point	Initialize	code/modules/capture_the_flag/ctf_game.dm:355	mapload	no	-	proc
-proc	/obj/machinery/ctf/control_point	Destroy	code/modules/capture_the_flag/ctf_game.dm:359		no	-	proc
-proc	/obj/machinery/ctf/control_point	process	code/modules/capture_the_flag/ctf_game.dm:363	seconds_per_tick	no	-	proc
-proc	/obj/machinery/ctf/control_point	item_interaction	code/modules/capture_the_flag/ctf_game.dm:375	user,tool,modifiers	no	-	proc
-proc	/obj/machinery/ctf/control_point	attack_hand	code/modules/capture_the_flag/ctf_game.dm:379	user,modifiers	no	-	proc
-proc	/obj/machinery/ctf/control_point	capture	code/modules/capture_the_flag/ctf_game.dm:386	user	no	-	proc root
-proc	/obj/machinery/ctf/control_point	clear_point	code/modules/capture_the_flag/ctf_game.dm:396		no	-	proc root
+type	/obj/machinery/ctf/control_point	/obj/machinery/ctf	code/modules/capture_the_flag/ctf_game.dm:346	live	obj_machinery_ctf_control_point	1	0
+proc	/obj/machinery/ctf/control_point	Initialize	code/modules/capture_the_flag/ctf_game.dm:355	mapload	yes	full	proc
+proc	/obj/machinery/ctf/control_point	Destroy	code/modules/capture_the_flag/ctf_game.dm:359		yes	full	proc
+proc	/obj/machinery/ctf/control_point	process	code/modules/capture_the_flag/ctf_game.dm:363	seconds_per_tick	yes	full	proc
+proc	/obj/machinery/ctf/control_point	item_interaction	code/modules/capture_the_flag/ctf_game.dm:375	user,tool,modifiers	yes	full	proc
+proc	/obj/machinery/ctf/control_point	attack_hand	code/modules/capture_the_flag/ctf_game.dm:379	user,modifiers	yes	full	proc
+proc	/obj/machinery/ctf/control_point	capture	code/modules/capture_the_flag/ctf_game.dm:386	user	yes	full	proc root
+proc	/obj/machinery/ctf/control_point	clear_point	code/modules/capture_the_flag/ctf_game.dm:396		yes	full	proc root
 type	/obj/machinery/materials_market	/obj/machinery	code/modules/cargo/materials_market.dm:7	live	obj_machinery_materials_market	1	0
 proc	/obj/machinery/materials_market	update_icon_state	code/modules/cargo/materials_market.dm:23		yes	full	proc
 proc	/obj/machinery/materials_market	wrench_act	code/modules/cargo/materials_market.dm:33	user,tool	yes	full	proc
@@ -96184,22 +96184,22 @@ proc	/obj/effect/portal/wormhole	Destroy	code/modules/events/wormholes.dm:64		ye
 proc	/obj/effect/portal/wormhole	teleport	code/modules/events/wormholes.dm:68	M,force	yes	full	proc
 type	/obj/effect/portal/jaunt_tunnel	/obj/effect/portal	code/modules/mining/equipment/wormhole_jaunter.dm:109	live	obj_effect_portal_jaunt_tunnel	1	0
 proc	/obj/effect/portal/jaunt_tunnel	teleport	code/modules/mining/equipment/wormhole_jaunter.dm:118	M,force	yes	full	proc
-type	/obj/effect/powerup	/obj/effect	code/game/objects/effects/powerup.dm:2	inert	obj_effect_powerup	0	0
-proc	/obj/effect/powerup	Initialize	code/game/objects/effects/powerup.dm:18	mapload	no	-	proc
-proc	/obj/effect/powerup	on_entered	code/game/objects/effects/powerup.dm:27	source,movable_atom	no	-	proc root
-proc	/obj/effect/powerup	Bump	code/game/objects/effects/powerup.dm:31	bumped_atom	no	-	proc
-proc	/obj/effect/powerup	Bumped	code/game/objects/effects/powerup.dm:34	movable_atom	no	-	proc
-proc	/obj/effect/powerup	trigger	code/game/objects/effects/powerup.dm:38	target	no	-	proc root
-type	/obj/effect/powerup/health	/obj/effect/powerup	code/game/objects/effects/powerup.dm:56	inert	obj_effect_powerup_health	0	0
-proc	/obj/effect/powerup/health	trigger	code/game/objects/effects/powerup.dm:70	target	no	-	proc
-type	/obj/effect/powerup/health/full	/obj/effect/powerup/health	code/game/objects/effects/powerup.dm:80	inert	obj_effect_powerup_health_full	0	0
-type	/obj/effect/powerup/ammo	/obj/effect/powerup	code/game/objects/effects/powerup.dm:86	inert	obj_effect_powerup_ammo	0	0
-proc	/obj/effect/powerup/ammo	trigger	code/game/objects/effects/powerup.dm:94	target	no	-	proc
-type	/obj/effect/powerup/ammo/ctf	/obj/effect/powerup/ammo	code/game/objects/effects/powerup.dm:104	inert	obj_effect_powerup_ammo_ctf	0	0
-type	/obj/effect/powerup/speed	/obj/effect/powerup	code/game/objects/effects/powerup.dm:110	inert	obj_effect_powerup_speed	0	0
-proc	/obj/effect/powerup/speed	trigger	code/game/objects/effects/powerup.dm:115	target	no	-	proc
-type	/obj/effect/powerup/mayhem	/obj/effect/powerup	code/game/objects/effects/powerup.dm:122	inert	obj_effect_powerup_mayhem	0	0
-proc	/obj/effect/powerup/mayhem	trigger	code/game/objects/effects/powerup.dm:126	target	no	-	proc
+type	/obj/effect/powerup	/obj/effect	code/game/objects/effects/powerup.dm:2	live	obj_effect_powerup	1	0
+proc	/obj/effect/powerup	Initialize	code/game/objects/effects/powerup.dm:18	mapload	yes	full	proc
+proc	/obj/effect/powerup	on_entered	code/game/objects/effects/powerup.dm:27	source,movable_atom	yes	full	proc root
+proc	/obj/effect/powerup	Bump	code/game/objects/effects/powerup.dm:31	bumped_atom	yes	full	proc
+proc	/obj/effect/powerup	Bumped	code/game/objects/effects/powerup.dm:34	movable_atom	yes	full	proc
+proc	/obj/effect/powerup	trigger	code/game/objects/effects/powerup.dm:38	target	yes	full	proc root
+type	/obj/effect/powerup/health	/obj/effect/powerup	code/game/objects/effects/powerup.dm:56	live	obj_effect_powerup_health	1	0
+proc	/obj/effect/powerup/health	trigger	code/game/objects/effects/powerup.dm:70	target	yes	full	proc
+type	/obj/effect/powerup/health/full	/obj/effect/powerup/health	code/game/objects/effects/powerup.dm:80	live	obj_effect_powerup_health_full	0	0
+type	/obj/effect/powerup/ammo	/obj/effect/powerup	code/game/objects/effects/powerup.dm:86	live	obj_effect_powerup_ammo	1	0
+proc	/obj/effect/powerup/ammo	trigger	code/game/objects/effects/powerup.dm:94	target	yes	full	proc
+type	/obj/effect/powerup/ammo/ctf	/obj/effect/powerup/ammo	code/game/objects/effects/powerup.dm:104	live	obj_effect_powerup_ammo_ctf	0	0
+type	/obj/effect/powerup/speed	/obj/effect/powerup	code/game/objects/effects/powerup.dm:110	live	obj_effect_powerup_speed	1	0
+proc	/obj/effect/powerup/speed	trigger	code/game/objects/effects/powerup.dm:115	target	yes	full	proc
+type	/obj/effect/powerup/mayhem	/obj/effect/powerup	code/game/objects/effects/powerup.dm:122	live	obj_effect_powerup_mayhem	1	0
+proc	/obj/effect/powerup/mayhem	trigger	code/game/objects/effects/powerup.dm:126	target	yes	full	proc
 type	/obj/effect/shield	/obj/effect	code/game/objects/effects/shield.dm:2	live	obj_effect_shield	1	0
 proc	/obj/effect/shield	Initialize	code/game/objects/effects/shield.dm:11	mapload	yes	full	proc
 proc	/obj/effect/shield	Destroy	code/game/objects/effects/shield.dm:17		yes	full	proc
@@ -98071,12 +98071,12 @@ proc	/obj/effect/baseturf_helper/reinforced_plating	replace_baseturf	code/module
 type	/obj/effect/baseturf_helper/reinforced_plating/ceiling	/obj/effect/baseturf_helper/reinforced_plating	code/modules/mapping/mapping_helpers.dm:100	inert	obj_effect_baseturf_helper_reinforced_plating_ceiling	0	0
 proc	/obj/effect/baseturf_helper/reinforced_plating/ceiling	replace_baseturf	code/modules/mapping/mapping_helpers.dm:102	thing	no	-	proc
 type	/obj/effect/ctf	/obj/effect	code/modules/capture_the_flag/ctf_game.dm:324	live	obj_effect_ctf	0	0
-type	/obj/effect/ctf/flag_reset	/obj/effect/ctf	code/modules/capture_the_flag/ctf_game.dm:331	inert	obj_effect_ctf_flag_reset	0	0
-proc	/obj/effect/ctf/flag_reset	Destroy	code/modules/capture_the_flag/ctf_game.dm:338		no	-	proc
-type	/obj/effect/ctf/dead_barricade	/obj/effect/ctf	code/modules/capture_the_flag/ctf_game.dm:447	inert	obj_effect_ctf_dead_barricade	0	0
-proc	/obj/effect/ctf/dead_barricade	Initialize	code/modules/capture_the_flag/ctf_game.dm:454	mapload	no	-	proc
-proc	/obj/effect/ctf/dead_barricade	Destroy	code/modules/capture_the_flag/ctf_game.dm:459		no	-	proc
-proc	/obj/effect/ctf/dead_barricade	respawn	code/modules/capture_the_flag/ctf_game.dm:463		no	-	proc root
+type	/obj/effect/ctf/flag_reset	/obj/effect/ctf	code/modules/capture_the_flag/ctf_game.dm:331	live	obj_effect_ctf_flag_reset	1	0
+proc	/obj/effect/ctf/flag_reset	Destroy	code/modules/capture_the_flag/ctf_game.dm:338		yes	full	proc
+type	/obj/effect/ctf/dead_barricade	/obj/effect/ctf	code/modules/capture_the_flag/ctf_game.dm:447	live	obj_effect_ctf_dead_barricade	1	0
+proc	/obj/effect/ctf/dead_barricade	Initialize	code/modules/capture_the_flag/ctf_game.dm:454	mapload	yes	full	proc
+proc	/obj/effect/ctf/dead_barricade	Destroy	code/modules/capture_the_flag/ctf_game.dm:459		yes	full	proc
+proc	/obj/effect/ctf/dead_barricade	respawn	code/modules/capture_the_flag/ctf_game.dm:463		yes	full	proc root
 type	/obj/effect/supplypod_smoke	/obj/effect	code/modules/cargo/supplypod.dm:600	live	obj_effect_supplypod_smoke	1	0
 proc	/obj/effect/supplypod_smoke	draw_self	code/modules/cargo/supplypod.dm:623	amount	yes	full	proc root
 type	/obj/effect/engineglow	/obj/effect	code/modules/cargo/supplypod.dm:609	live	obj_effect_engineglow	1	0
@@ -100001,8 +100001,8 @@ proc	/obj/structure/barricade/sandbags	Initialize	code/game/machinery/deployable
 type	/obj/structure/barricade/security	/obj/structure/barricade	code/game/machinery/deployable.dm:133	live	obj_structure_barricade_security	0	0
 type	/obj/structure/barricade/security/murderdome	/obj/structure/barricade/security	code/modules/awaymissions/mission_code/murderdome.dm:24	live	obj_structure_barricade_security_murderdome	1	0
 proc	/obj/structure/barricade/security/murderdome	make_debris	code/modules/awaymissions/mission_code/murderdome.dm:27		yes	full	proc
-type	/obj/structure/barricade/security/ctf	/obj/structure/barricade/security	code/modules/capture_the_flag/ctf_game.dm:440	inert	obj_structure_barricade_security_ctf	0	0
-proc	/obj/structure/barricade/security/ctf	make_debris	code/modules/capture_the_flag/ctf_game.dm:443		no	-	proc
+type	/obj/structure/barricade/security/ctf	/obj/structure/barricade/security	code/modules/capture_the_flag/ctf_game.dm:440	live	obj_structure_barricade_security_ctf	1	0
+proc	/obj/structure/barricade/security/ctf	make_debris	code/modules/capture_the_flag/ctf_game.dm:443		yes	full	proc
 type	/obj/structure/barricade/slime	/obj/structure/barricade	code/modules/research/xenobiology/crossbreeding/_misc.dm:102	live	obj_structure_barricade_slime	0	0
 type	/obj/structure/gulag_beacon	/obj/structure	code/game/machinery/gulag_teleporter.dm:181	live	obj_structure_gulag_beacon	0	0
 type	/obj/structure/emergency_shield	/obj/structure	code/game/machinery/shieldgen.dm:2	live	obj_structure_emergency_shield	1	0
@@ -104496,13 +104496,13 @@ type	/obj/structure/trap/eldritch/tentacle	/obj/structure/trap/eldritch	code/mod
 proc	/obj/structure/trap/eldritch/tentacle	trap_effect	code/modules/antagonists/heretic/structures/carving_knife.dm:222	victim	yes	full	proc
 type	/obj/structure/trap/eldritch/mad	/obj/structure/trap/eldritch	code/modules/antagonists/heretic/structures/carving_knife.dm:232	live	obj_structure_trap_eldritch_mad	1	0
 proc	/obj/structure/trap/eldritch/mad	trap_effect	code/modules/antagonists/heretic/structures/carving_knife.dm:238	victim	yes	full	proc
-type	/obj/structure/trap/ctf	/obj/structure/trap	code/modules/capture_the_flag/ctf_game.dm:402	inert	obj_structure_trap_ctf	0	0
-proc	/obj/structure/trap/ctf	examine	code/modules/capture_the_flag/ctf_game.dm:411	user	no	-	proc
-proc	/obj/structure/trap/ctf	trap_effect	code/modules/capture_the_flag/ctf_game.dm:414	living	no	-	proc
-type	/obj/structure/trap/ctf/red	/obj/structure/trap/ctf	code/modules/capture_the_flag/ctf_game.dm:423	inert	obj_structure_trap_ctf_red	0	0
-type	/obj/structure/trap/ctf/blue	/obj/structure/trap/ctf	code/modules/capture_the_flag/ctf_game.dm:427	inert	obj_structure_trap_ctf_blue	0	0
-type	/obj/structure/trap/ctf/green	/obj/structure/trap/ctf	code/modules/capture_the_flag/ctf_game.dm:431	inert	obj_structure_trap_ctf_green	0	0
-type	/obj/structure/trap/ctf/yellow	/obj/structure/trap/ctf	code/modules/capture_the_flag/ctf_game.dm:435	inert	obj_structure_trap_ctf_yellow	0	0
+type	/obj/structure/trap/ctf	/obj/structure/trap	code/modules/capture_the_flag/ctf_game.dm:402	live	obj_structure_trap_ctf	1	0
+proc	/obj/structure/trap/ctf	examine	code/modules/capture_the_flag/ctf_game.dm:411	user	yes	full	proc
+proc	/obj/structure/trap/ctf	trap_effect	code/modules/capture_the_flag/ctf_game.dm:414	living	yes	full	proc
+type	/obj/structure/trap/ctf/red	/obj/structure/trap/ctf	code/modules/capture_the_flag/ctf_game.dm:423	live	obj_structure_trap_ctf_red	0	0
+type	/obj/structure/trap/ctf/blue	/obj/structure/trap/ctf	code/modules/capture_the_flag/ctf_game.dm:427	live	obj_structure_trap_ctf_blue	0	0
+type	/obj/structure/trap/ctf/green	/obj/structure/trap/ctf	code/modules/capture_the_flag/ctf_game.dm:431	live	obj_structure_trap_ctf_green	0	0
+type	/obj/structure/trap/ctf/yellow	/obj/structure/trap/ctf	code/modules/capture_the_flag/ctf_game.dm:435	live	obj_structure_trap_ctf_yellow	0	0
 type	/obj/structure/tripwire	/obj/structure	code/game/objects/structures/tripwire.dm:2	live	obj_structure_tripwire	1	0
 proc	/obj/structure/tripwire	CanAllowThrough	code/game/objects/structures/tripwire.dm:223	mover,border_dir	yes	full	proc
 proc	/obj/structure/tripwire	on_entered	code/game/objects/structures/tripwire.dm:258	source,entered	yes	full	proc root

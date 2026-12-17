@@ -342,9 +342,9 @@ public partial class obj_structure_barricade_security_murderdome
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:440
-[DmPath("/obj/structure/barricade/security/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_barricade_security_ctf : obj_structure_barricade_security
+// tg: code/modules/capture_the_flag/ctf_game.dm:440 (the var block of a hand-written class)
+[DmPath("/obj/structure/barricade/security/ctf")]
+public partial class obj_structure_barricade_security_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:440
     public obj_structure_barricade_security_ctf()
@@ -11723,9 +11723,9 @@ public partial class obj_structure_trap_eldritch_mad
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:402
-[DmPath("/obj/structure/trap/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_ctf : obj_structure_trap
+// tg: code/modules/capture_the_flag/ctf_game.dm:402 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/ctf")]
+public partial class obj_structure_trap_ctf
 {
     public string team = "White"; // tg: code/modules/capture_the_flag/ctf_game.dm:406
 
@@ -11743,7 +11743,7 @@ public partial class obj_structure_trap_ctf : obj_structure_trap
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:423
-[DmPath("/obj/structure/trap/ctf/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/trap/ctf/red"), DmGeneratedOnly]
 public partial class obj_structure_trap_ctf_red : obj_structure_trap_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:423
@@ -11755,7 +11755,7 @@ public partial class obj_structure_trap_ctf_red : obj_structure_trap_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:427
-[DmPath("/obj/structure/trap/ctf/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/trap/ctf/blue"), DmGeneratedOnly]
 public partial class obj_structure_trap_ctf_blue : obj_structure_trap_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:427
@@ -11767,7 +11767,7 @@ public partial class obj_structure_trap_ctf_blue : obj_structure_trap_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:431
-[DmPath("/obj/structure/trap/ctf/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/trap/ctf/green"), DmGeneratedOnly]
 public partial class obj_structure_trap_ctf_green : obj_structure_trap_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:431
@@ -11779,7 +11779,7 @@ public partial class obj_structure_trap_ctf_green : obj_structure_trap_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:435
-[DmPath("/obj/structure/trap/ctf/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/trap/ctf/yellow"), DmGeneratedOnly]
 public partial class obj_structure_trap_ctf_yellow : obj_structure_trap_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:435

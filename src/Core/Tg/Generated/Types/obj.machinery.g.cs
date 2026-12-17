@@ -11240,9 +11240,9 @@ public partial class obj_machinery_quantum_server
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:10
-[DmPath("/obj/machinery/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_ctf : obj_machinery
+// tg: code/modules/capture_the_flag/ctf_game.dm:10 (the var block of a hand-written class)
+[DmPath("/obj/machinery/ctf")]
+public partial class obj_machinery_ctf
 {
     public string game_id = "centcom"; // tg: code/modules/capture_the_flag/ctf_game.dm:17
     public datum_ctf_controller ctf_game; // tg: code/modules/capture_the_flag/ctf_game.dm:19
@@ -11259,9 +11259,9 @@ public partial class obj_machinery_ctf : obj_machinery
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:28
-[DmPath("/obj/machinery/ctf/spawner"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_ctf_spawner : obj_machinery_ctf
+// tg: code/modules/capture_the_flag/ctf_game.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/machinery/ctf/spawner")]
+public partial class obj_machinery_ctf_spawner
 {
     public string team = "White"; // tg: code/modules/capture_the_flag/ctf_game.dm:28
     public string team_span = ""; // tg: code/modules/capture_the_flag/ctf_game.dm:30
@@ -11283,7 +11283,7 @@ public partial class obj_machinery_ctf_spawner : obj_machinery_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:52
-[DmPath("/obj/machinery/ctf/spawner/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/red"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_red : obj_machinery_ctf_spawner
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:52
@@ -11305,7 +11305,7 @@ public partial class obj_machinery_ctf_spawner_red : obj_machinery_ctf_spawner
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:60
-[DmPath("/obj/machinery/ctf/spawner/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/blue"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_blue : obj_machinery_ctf_spawner
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:60
@@ -11327,7 +11327,7 @@ public partial class obj_machinery_ctf_spawner_blue : obj_machinery_ctf_spawner
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:68
-[DmPath("/obj/machinery/ctf/spawner/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/green"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_green : obj_machinery_ctf_spawner
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:68
@@ -11349,7 +11349,7 @@ public partial class obj_machinery_ctf_spawner_green : obj_machinery_ctf_spawner
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:76
-[DmPath("/obj/machinery/ctf/spawner/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/yellow"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_yellow : obj_machinery_ctf_spawner
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:76
@@ -11431,9 +11431,9 @@ public partial class obj_machinery_ctf_spawner_medisim_blue : obj_machinery_ctf_
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:346
-[DmPath("/obj/machinery/ctf/control_point"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_ctf_control_point : obj_machinery_ctf
+// tg: code/modules/capture_the_flag/ctf_game.dm:346 (the var block of a hand-written class)
+[DmPath("/obj/machinery/ctf/control_point")]
+public partial class obj_machinery_ctf_control_point
 {
     public object controlling_team; // tg: code/modules/capture_the_flag/ctf_game.dm:351
     public float point_rate = 1; // tg: code/modules/capture_the_flag/ctf_game.dm:353

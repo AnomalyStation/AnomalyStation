@@ -236,6 +236,8 @@ public static class Program
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(LazyTemplates);
         // Gaps S4d (D327): the Mafia maps the game board loads on CentCom's game area, at maps/minigame/mafia/<name>.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(MafiaMaps);
+        // The capture the flag arenas (code/modules/capture_the_flag/ctf_map_loading.dm mappaths), at maps/minigame/CTF/<name>.as3dmap
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(CtfMaps);
         // Gaps BR1 (D339): the virtual domains the quantum server loads (lazy templates at maps/virtual_domains/<name>.as3dmap) and the
         // safehouses their modular map roots load (maps/safehouses/<name>.as3dmap)
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(VirtualDomains);
@@ -328,6 +330,10 @@ public static class Program
     internal static readonly string[] MafiaMaps = ["minigame/mafia/mafia_ball.dmm", "minigame/mafia/mafia_ayylmao.dmm",
         "minigame/mafia/mafia_spiderclan.dmm", "minigame/mafia/mafia_gothic.dmm", "minigame/mafia/mafia_syndie.dmm",
         "minigame/mafia/mafia_snow.dmm", "minigame/mafia/mafia_lavaland.dmm"];
+
+    /// <summary>The capture the flag arenas (the map_template_ctf subtypes' mappath values).</summary>
+    internal static readonly string[] CtfMaps = ["minigame/CTF/classic.dmm", "minigame/CTF/fourSide.dmm", "minigame/CTF/downtown.dmm",
+        "minigame/CTF/limbo.dmm", "minigame/CTF/cruiser.dmm", "minigame/CTF/turbine.dmm"];
 
     /// <summary>
     /// Gaps BR1 (D339): every virtual domain of tg's _maps/virtual_domains (the subtypes of /datum/lazy_template/virtual_domain, their

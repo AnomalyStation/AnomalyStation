@@ -33795,9 +33795,9 @@ public partial class obj_item_modular_computer_processor
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:185
-[DmPath("/obj/item/ctf_flag"), DmGeneratedOnly, DmInert]
-public partial class obj_item_ctf_flag : obj_item
+// tg: code/modules/capture_the_flag/ctf_game.dm:185 (the var block of a hand-written class)
+[DmPath("/obj/item/ctf_flag")]
+public partial class obj_item_ctf_flag
 {
     public string team = "White"; // tg: code/modules/capture_the_flag/ctf_game.dm:201
     public float reset_cooldown = 0; // tg: code/modules/capture_the_flag/ctf_game.dm:203
@@ -33829,7 +33829,7 @@ public partial class obj_item_ctf_flag : obj_item
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:296
-[DmPath("/obj/item/ctf_flag/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ctf_flag/red"), DmGeneratedOnly]
 public partial class obj_item_ctf_flag_red : obj_item_ctf_flag
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:296
@@ -33844,7 +33844,7 @@ public partial class obj_item_ctf_flag_red : obj_item_ctf_flag
 }
 
 // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:54
-[DmPath("/obj/item/ctf_flag/red/medisim"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ctf_flag/red/medisim"), DmGeneratedOnly]
 public partial class obj_item_ctf_flag_red_medisim : obj_item_ctf_flag_red
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:54
@@ -33861,7 +33861,7 @@ public partial class obj_item_ctf_flag_red_medisim : obj_item_ctf_flag_red
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:303
-[DmPath("/obj/item/ctf_flag/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ctf_flag/blue"), DmGeneratedOnly]
 public partial class obj_item_ctf_flag_blue : obj_item_ctf_flag
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:303
@@ -33876,7 +33876,7 @@ public partial class obj_item_ctf_flag_blue : obj_item_ctf_flag
 }
 
 // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:63
-[DmPath("/obj/item/ctf_flag/blue/medisim"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ctf_flag/blue/medisim"), DmGeneratedOnly]
 public partial class obj_item_ctf_flag_blue_medisim : obj_item_ctf_flag_blue
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:63
@@ -33896,7 +33896,7 @@ public partial class obj_item_ctf_flag_blue_medisim : obj_item_ctf_flag_blue
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:310
-[DmPath("/obj/item/ctf_flag/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ctf_flag/green"), DmGeneratedOnly]
 public partial class obj_item_ctf_flag_green : obj_item_ctf_flag
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:310
@@ -33911,7 +33911,7 @@ public partial class obj_item_ctf_flag_green : obj_item_ctf_flag
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:317
-[DmPath("/obj/item/ctf_flag/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ctf_flag/yellow"), DmGeneratedOnly]
 public partial class obj_item_ctf_flag_yellow : obj_item_ctf_flag
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:317

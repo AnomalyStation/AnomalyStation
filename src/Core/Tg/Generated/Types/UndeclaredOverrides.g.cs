@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 127 rows over 73 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 121 rows over 70 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -114,9 +114,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_energy_katana), "dropped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:61)
         (typeof(obj_item_energy_katana), "equipped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:56)
         (typeof(obj_item_energy_katana), "ranged_interact_with_atom_secondary"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:48)
-        (typeof(obj_item_ctf_flag), "attack_hand"), // /obj/item/ctf_flag (tg: code/modules/capture_the_flag/ctf_game.dm:249)
-        (typeof(obj_item_ctf_flag), "dropped"), // /obj/item/ctf_flag (tg: code/modules/capture_the_flag/ctf_game.dm:285)
-        (typeof(obj_item_ctf_flag), "item_interaction"), // /obj/item/ctf_flag (tg: code/modules/capture_the_flag/ctf_game.dm:273)
         (typeof(obj_item_hilbertshotel), "attack"), // /obj/item/hilbertshotel (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:37)
         (typeof(obj_item_hilbertshotel), "attack_self"), // /obj/item/hilbertshotel (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:44)
         (typeof(obj_machinery), "on_craft_completion"), // /obj/machinery (tg: code/game/machinery/_machinery.dm:825)
@@ -124,9 +121,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_machinery_abductor_console), "item_interaction"), // /obj/machinery/abductor/console (tg: code/modules/antagonists/abductor/machinery/console.dm:269)
         (typeof(obj_machinery_abductor_gland_dispenser), "item_interaction"), // /obj/machinery/abductor/gland_dispenser (tg: code/modules/antagonists/abductor/machinery/dispenser.dm:64)
         (typeof(obj_machinery_abductor_experiment), "mouse_drop_receive"), // /obj/machinery/abductor/experiment (tg: code/modules/antagonists/abductor/machinery/experiment.dm:26)
-        (typeof(obj_machinery_ctf_spawner), "item_interaction"), // /obj/machinery/ctf/spawner (tg: code/modules/capture_the_flag/ctf_game.dm:171)
-        (typeof(obj_machinery_ctf_control_point), "attack_hand"), // /obj/machinery/ctf/control_point (tg: code/modules/capture_the_flag/ctf_game.dm:379)
-        (typeof(obj_machinery_ctf_control_point), "item_interaction"), // /obj/machinery/ctf/control_point (tg: code/modules/capture_the_flag/ctf_game.dm:375)
         (typeof(obj_effect_bump_teleporter), "singularity_act"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:26)
         (typeof(obj_effect_bump_teleporter), "singularity_pull"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:29)
         (typeof(obj_effect_beam), "singularity_act"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:15)

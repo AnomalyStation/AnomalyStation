@@ -36412,9 +36412,9 @@ public partial class datum_buildmode
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_controller.dm:7
-[DmPath("/datum/ctf_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_ctf_controller : datum
+// tg: code/modules/capture_the_flag/ctf_controller.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/ctf_controller")]
+public partial class datum_ctf_controller
 {
     public string game_id = "centcom"; // tg: code/modules/capture_the_flag/ctf_controller.dm:7
     public float ctf_enabled = 0; // tg: code/modules/capture_the_flag/ctf_controller.dm:9
@@ -36437,9 +36437,9 @@ public partial class datum_ctf_controller : datum
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_controller.dm:193
-[DmPath("/datum/ctf_team"), DmGeneratedOnly, DmInert]
-public partial class datum_ctf_team : datum
+// tg: code/modules/capture_the_flag/ctf_controller.dm:193 (the var block of a hand-written class)
+[DmPath("/datum/ctf_team")]
+public partial class datum_ctf_team
 {
     public obj_machinery_ctf_spawner spawner; // tg: code/modules/capture_the_flag/ctf_controller.dm:193
     public object team_color; // tg: code/modules/capture_the_flag/ctf_controller.dm:195
@@ -36459,9 +36459,9 @@ public partial class datum_ctf_team : datum
 [DmPath("/datum/ctf_panel"), DmGeneratedOnly, DmInert]
 public partial class datum_ctf_panel : datum { }
 
-// tg: code/modules/capture_the_flag/ctf_voting.dm:5
-[DmPath("/datum/ctf_voting_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_ctf_voting_controller : datum
+// tg: code/modules/capture_the_flag/ctf_voting.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/ctf_voting_controller")]
+public partial class datum_ctf_voting_controller
 {
     public DmList volunteers; // tg: code/modules/capture_the_flag/ctf_voting.dm:5
     public object game_id; // tg: code/modules/capture_the_flag/ctf_voting.dm:7

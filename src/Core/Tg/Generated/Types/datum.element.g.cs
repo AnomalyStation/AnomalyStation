@@ -733,9 +733,9 @@ public partial class datum_element_death_gases : datum_element
     }
 }
 
-// tg: code/datums/elements/delete_on_drop.dm:5
-[DmPath("/datum/element/delete_on_drop"), DmGeneratedOnly, DmInert]
-public partial class datum_element_delete_on_drop : datum_element
+// tg: code/datums/elements/delete_on_drop.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/element/delete_on_drop")]
+public partial class datum_element_delete_on_drop
 {
     public DmList myvar; // tg: code/datums/elements/delete_on_drop.dm:5
 
