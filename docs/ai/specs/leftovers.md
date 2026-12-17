@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 20 | 117 | 0 | 0 | 5 | 142 |
+| `Dm.Deferred` sites | 0 | 19 | 117 | 0 | 0 | 5 | 141 |
 | `live-partial.txt` rows | 0 | 54 | 24 | 0 | 0 | 0 | 78 |
-| `not-translated.md` rows | 2 | 141 | 207 | 2 | 88 | 0 | 440 |
+| `not-translated.md` rows | 2 | 141 | 208 | 2 | 88 | 0 | 441 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 220 | 349 | 2 | 88 | 5 | 666 |
+| All | 2 | 219 | 350 | 2 | 88 | 5 | 666 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -572,7 +572,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (34 items)
+### Group 2: the interface and the admin tools (32 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -600,7 +600,7 @@ D359); the achievements (D332's, allowed by D359).
 | interface: the client checks | 2 | the client |
 | interface: one item each | 4 | `code/modules/client/verbs/ooc.dm:77-93`; `code/modules/antagonists/blob/overmind.; `tutorials/_tutorial.dm:117`; `griddle.dm:50` (`IsContainedAtomAccessi |
 | admin: one item each | 4 | admin/verbs/jukebox_moderation.dm; clothing/outfits/ (standard.dm, ert.dm, ; admin/topic.dm:824 species_cookie; `code/modules/admin/verbs/path_debugger. |
-| one item each | 8 | the game preferences window (every speci; the inert types' own `attack_ghost`: the; world_topic.dm:296-312; code/datums/minigames_menu.dm:52 ... |
+| one item each | 6 | the game preferences window (every speci; the inert types' own `attack_ghost`: the; world_topic.dm:296-312; `code/game/objects/items/devices/multito ... |
 
 | admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
 | interface: one item each | 14 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
@@ -642,10 +642,9 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | antags | 2 | dynamic_ruleset_roundstart.dm, dynamic_r; mod_types.dm (the ninja's, the wizard's, |
 | antag: nukies' battlecruiser | 2 | emags.dm:227-252, computer/communication; communications.dm:122-135 |
 | per type | 2 | `code/controllers/subsystem/points_of_in; `code/game/objects/effects/anomalies/ano |
-| the CTF minigame | 2 | `code/modules/admin/verbs/secrets.dm`; `code/modules/admin/verbs/debug.dm:658` |
 | antags: cult | 2 | spawner.dm:253-297 (the cult's eldritch ; shapeshift/shapechange.dm |
 | antag: one item each | 23 | code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls.; `code/_onclick/item_attack.dm:452` ... |
-| one item each | 11 | `code/datums/elements/drag_activation.dm; `code/modules/mob/living/carbon/carbon_d; cannonball.dm:90-170; /obj/vehicle/sealed/car (base, speedwago ... |
+| one item each | 13 | `code/datums/elements/drag_activation.dm; `code/modules/mob/living/carbon/carbon_d; cannonball.dm:90-170; /obj/vehicle/sealed/car (base, speedwago ... |
 
 ## 5. Never or not now (C)
 
