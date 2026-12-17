@@ -166,6 +166,9 @@ public sealed class Session
     /// <summary>Version 113: the minimap window's mouse (<see cref="Limits.MinimapInputRate"/>).</summary>
     internal TokenBucket MinimapInputBucket = new(Limits.MinimapInputRate);
 
+    /// <summary>Version 119: the key layout messages (<see cref="Limits.KeyLayoutRate"/>).</summary>
+    internal TokenBucket KeyLayoutBucket = new(Limits.KeyLayoutRate);
+
     /// <summary>Version 113 (D430): the last MinimapDisplay message this join's client got, null before the first.</summary>
     public byte[] MinimapDisplaySent { get; set; }
 

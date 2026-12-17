@@ -1079,7 +1079,7 @@ status eye (`tgui/layouts/TitleBar.tsx`). Left out:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `tgui-panel/settings` (the highlights' sound: `playSound`, `soundFile`, `soundVolume`; the stat panel's font size and link) | tg's highlight sound and stat panel text settings; the font, size, line height and theme follow DV1327 | the settings | after M9 | `godot/scripts/Hud/ChatWindow.cs` |
-| `tgui-panel/verbs/CommandBar.tsx`, `audio` (Now Playing) | tg's command bar (a verb typed with its arguments, with suggestions) and the music widget (the internet sound's title, its stop and volume); the stat panel's verb tabs run the verbs, and the ping and the connection notices are the stats corner's chip and the connect screen (DV1327) | the panel | after the campaign | `godot/scripts/Hud/ChatWindow.cs` |
+| `tgui-panel/verbs/CommandBar.tsx` (suggestions and argument prompts), `audio` (Now Playing) | tg's command bar completes a typed verb and asks for each argument in place (the chat window's Command channel runs the verb by its name, DV1583) and the music widget (the internet sound's title, its stop and volume); the stat panel's verb tabs run the verbs, and the ping and the connection notices are the stats corner's chip and the connect screen (DV1327) | the panel | after the campaign | `godot/scripts/Hud/ChatWindow.cs` |
 
 ## 73. Radio, telecomms and the announcements (M9 slice D, D260)
 
@@ -1199,7 +1199,7 @@ Not translated, each recorded at its site:
 
 | What | Milestone | Where |
 |---|---|---|
-| the game preferences window (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223; the Quirks half of the Quirks and Personality page with its middleware with group 3's A4, section 313, its Personality half with A6, section 315; the Loadout page, the loadout and the height and PDA preferences with A7, section 316) | interface B5 | `_preference.cs`, `preferences.cs`, `PreferencesMenu.cs` |
+| the game preferences window's Keybindings page (DV1581: the Controls page) and category buttons (DV1582); the Settings page is live (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223; the Quirks half of the Quirks and Personality page with its middleware with group 3's A4, section 313, its Personality half with A6, section 315; the Loadout page, the loadout and the height and PDA preferences with A7, section 316) | interface B5 | `_preference.cs`, `preferences.cs`, `PreferencesMenu.cs` |
 
 ## 80. Shuttles (M10 slice G, D272, D273)
 
@@ -4737,7 +4737,7 @@ revert (`restart_vote.dm:61`), the Status tab's Next Map (`statpanel.dm:35`), th
 (dev commands `changemap`, `revertmap`, `endround`). Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `preferences/preferred_map.dm:3` | the preferred map's control: a game preference, on tg's game preferences page, which the port has not got (section 79); until then every player has the default, so a non-voter's vote goes to maps.txt's default map | the game preferences window | section 79's page | `modules/client/preferences/preferred_map.cs` |
+| `preferences/preferred_map.dm:3` | the preferred map's control: a game preference on the game preferences window's Settings page (live); the dropdown shows once the preference's choices are in the constant data | the game preferences window | none | `modules/client/preferences/preferred_map.cs` |
 | `admin/verbs/maprotation.dm:24` | Change Map's custom map (an uploaded `.dmm` and its json): the port loads only converted maps, so the dev command offers the maps folder's maps | an admin's custom map | never (the map format, D108) | `src/Server/ServerHost.Round.cs` |
 | `game/world.dm:439` | the hub status's Next map: BYOND's hub entry, which the port has not got | never (BYOND's hub) | never | (none) |
 
@@ -4812,7 +4812,6 @@ inventory wheel and the command line; the report reopens from its button, and fr
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/client/client_procs.dm:1151-1161`, `tgui/packages/tgui-panel/verbs/CommandBar.tsx` | tg's command bar in its chat panel (`verbs/init`: every verb with metadata that is not hidden or `src_based`, with its arguments): the verbs without a category (Pull, Examine and Point To without a target, Jump to Mob, Observe and the ghost's other verbs) stay out of the stat panel, as in tg's `init_verbs`, and are reached only there. The server runs them by name (`ClientSeam.RunVerb`, protocol 108); the client's command bar comes with the chat window | the chat window's command bar | B6 (the chat window's leftovers) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:953` | `add_verbs_from_config`'s Export Preferences verb: its body sends the savefile as a download (`json_savefile.dm:90`, ftp) | a player's verbs | with the preferences download | `modules/client/client_procs.cs` |
 
 ## 364. tg's keybinding datums (D430, interface.md B5)
@@ -4884,7 +4883,6 @@ the keys the tutorials name:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `tutorials/_tutorial.dm:117` | `keybinding_message` names the key of tg's `key_bindings` preference (X to swap hands, Q to drop, as the client's defaults); the client's own key layout never reaches that preference, so a key rebound in the client's options is not the one named | a player who rebound the swap hands or drop key | the client's key layout on the server | `modules/tutorials/_tutorial.cs` |
 | `blood_worm/blood_worm_host_handling.dm:256` | the blood worm host's blood level display (the blood worm waits for its antagonist, D333) | a blood worm in a host | the blood worm | (none) |
 
 ## 371. The minimap (interface.md B12, D430)

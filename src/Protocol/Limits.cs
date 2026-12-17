@@ -872,6 +872,18 @@ public static class Limits
 
     /// <summary>Version 119: a <see cref="ServerFileMessage"/>: the id, the kind, the name, the length and the file.</summary>
     public const int MaxServerFileMessageBytes = 1 + 1 + (2 + MaxServerFileNameBytes) + 5 + MaxServerFileBytes;
+
+    /// <summary>Version 119: the most keybindings a <see cref="KeyLayoutMessage"/> lists (tg has about 90 datums with a key).</summary>
+    public const int MaxKeyLayoutEntries = 128;
+
+    /// <summary>Version 119: the most keys one keybinding has (tg's <c>MAX_KEYS_PER_KEYBIND</c>).</summary>
+    public const int MaxKeyLayoutKeys = 3;
+
+    /// <summary>Version 119: the largest <see cref="KeyLayoutMessage"/>.</summary>
+    public const int MaxKeyLayoutMessageBytes = 1 + 5 + MaxKeyLayoutEntries * (1 + MaxKeybindingNameBytes + 1 + MaxKeyLayoutKeys * (1 + MaxKeyComboBytes));
+
+    /// <summary>Version 119: the key layout is sent on joining and when the player rebinds a key.</summary>
+    public static readonly RateLimit KeyLayoutRate = new(1, 4);
 }
 
 /// <summary>A token bucket: <see cref="PerSecond"/> tokens refill per second of game time (20 ticks), at most <see cref="Burst"/> are kept.</summary>

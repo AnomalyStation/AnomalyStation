@@ -180,6 +180,13 @@ public sealed class GameClient : IWorldFeed, IDisposable
             _transport.Send(Channel.State, Codec.Encode(input));
     }
 
+    /// <inheritdoc/>
+    public void SendKeyLayout(KeyLayoutMessage layout)
+    {
+        if (_phase == FeedPhase.Playing)
+            _transport.Send(Channel.Control, Codec.Encode(layout));
+    }
+
     /// <summary>Version 84 (gaps E2a): the weather of the own mob's level (<see cref="MessageId.Weather"/>), null before the first.</summary>
     public WeatherMessage Weather { get; private set; }
 

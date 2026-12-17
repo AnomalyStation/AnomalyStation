@@ -970,6 +970,9 @@ public partial class client : datum
     /// </summary>
     public bool dm_loading_world;
 
+    /// <summary>Protocol version 119: the keys the player has bound to tg's keybinding datums (keybinding name to a list of keys), sent by the game client; null until it did (<see cref="ClientSeam.KeysOf"/>).</summary>
+    public DmList dm_key_layout;
+
     /// <summary>DV1450: a load check came while the world was loading; <see cref="ClientSeam.WorldLoaded"/> starts it again.</summary>
     public bool dm_panel_check_waits;
 

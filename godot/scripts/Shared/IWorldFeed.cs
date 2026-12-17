@@ -163,6 +163,9 @@ public interface IWorldFeed
     /// <summary>Protocol version 113: sends what the minimap window's mouse did (nothing for a feed with no server).</summary>
     void SendMinimapInput(MinimapInputMessage input) { }
 
+    /// <summary>Protocol version 119: sends the keys the player has bound to tg's keybinding datums (nothing for a feed with no server).</summary>
+    void SendKeyLayout(KeyLayoutMessage layout) { }
+
     /// <summary>Protocol version 84 (gaps E2a): the weather of the own mob's level the server last sent, null before the first.</summary>
     WeatherMessage Weather => null;
 

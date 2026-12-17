@@ -72,7 +72,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B24 | The CTF minigame | 2 | 8 | done (the helper's commit) |
 | B25 | The basketball minigame | 2 | 5 | **done**, section 7 |
 | B26 | The deathmatch minigame | 2 | 8 | **done**, section 7 |
-| B39 | The player side's last rows: the award sites, the say window's light mode, stale rows; the vis_contents click catcher, the tgui kit's leftovers, the command bar and the preferences window follow | 14 | 20900 | in progress (parts 1 to 3 of 4 done; the command bar, the preferences window and the tutorial's key name are part 4) |
+| B39 | The player side's last rows: the award sites, the say window's light mode, stale rows; the vis_contents click catcher, the tgui kit's leftovers, the command bar and the preferences window follow | 14 | 20900 | done (4 parts) |
 | B40 | Group 2's last rows: the file sent to a client (the jukebox's uploaded tracks, an uploaded round end sound, the jukebox and map export downloads), the stale rows | 11 | 8 | **done** (3 parts), section 7 |
 
 315 rows in packages (4 of them partly done, narrowed), 29 stale on main (section 5), 2 handed to computer A's wizard
@@ -918,3 +918,13 @@ client's key layout on the wire: a protocol number). Tests: `PreferenceReadersTe
 food on a plate) with their own pictures; the client tests their pixels in the entity's picture topmost first (a model's face point stands for
 the sprite's, DV1580) and a click or hover names the child, which the server takes only as a child of an entity in view; tg's reach decides the
 rest. No new message or action field: the target id is the child's. Tests: `ProtocolV119VisChildrenTests`, `WorldVisChildClickTests`.
+
+**B39 part 4.** The command bar is the chat window's Command channel (Tab cycles to it): the line is a verb's name (dashes for spaces), which the server
+already ran by name (`ClientSeam.RunCommand`: Pull, Examine, Point To, Jump to Mob, Observe, the verbs without a category); no suggestions or
+argument prompts (DV1583). The game preferences window opens its Settings page: every game preference of the character data in a section of its
+category with its tg name and description (a table generated from tgui's `game_preferences/*.tsx`), toggles, colours, numbers and dropdowns, and a
+search box; the Keybindings page points at the Controls page (DV1581) and the category buttons are left out (DV1582). `keybinding_message` and the
+climbing rope name the player's real key: protocol 119's KeyLayout message (id 47, client to server) carries the keys of tg's keybinding datums in tg's
+key form, sent on joining and after a rebind; the server keeps only names of datums that exist, at most 128 datums with 3 keys each, and a datum the
+client lists with no key is unbound (tg's text for no key). Tests: `ProtocolV119KeyLayoutTests`, `KeyLayoutGameplayTests` (seed 20901),
+`PreferencesGameWindowTests`, `ChatLogTests`.

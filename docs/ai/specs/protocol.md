@@ -3963,3 +3963,12 @@ entity target; the server takes it only when the child is such a child of an ent
 and tg's reach (`IsContainedAtomAccessible`) decides the rest. No new message, no new action field.
 
 Tests: `Protocol/ProtocolV119VisChildrenTests`, `Integration/WorldVisChildClickTests`.
+
+KeyLayout (id 47, client to server, Control; also version 119): `[u8 id = 47] [count <= 128] ([string name <= 32 bytes] [count <= 3] ([string key <= 32 bytes])...)...`.
+A name is tg's keybinding name (`KeybindingNames.IsValid`), a key tg's `full_key` form ("Q", "CtrlQ", "Numpad8"; `IsValidKeyCombo`); a datum not listed has no
+key. The client sends it on joining and when the player rebinds a key (`KeyLayouts.Of`); the server's cap for the message is `Limits.MaxKeyLayoutMessageBytes`,
+the rate `Limits.KeyLayoutRate`, a malformed one a strike. The server queues it as world input (`CommandKind.KeyLayout`), keeps the names tg's
+`GLOB.keybindings_by_name` has (`ClientSeam.KeyLayout`, `client.dm_key_layout`), and `ClientSeam.KeysOf` answers from it, else from the `key_bindings`
+preference: tg's `keybinding_message` and the climbing rope name the player's key. Ids 46 and 47 are the other 119 branch's.
+
+Tests: `Protocol/ProtocolV119KeyLayoutTests`, `Integration/KeyLayoutGameplayTests`.

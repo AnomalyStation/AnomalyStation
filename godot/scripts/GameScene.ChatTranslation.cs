@@ -21,6 +21,13 @@ public partial class GameScene
     {
         if (ChatInputModel.HandleChatCommand(_options.ControlPreset, message, OnConsoleSubmitted))
             return;
+        if (message.Channel == ChatInputModel.Command)
+        {
+            // tg's command bar: the verb's name goes to the server as BYOND's command (ClientSeam.RunCommand)
+            if (message.Type == SayTypes.Entry && message.Entry?.Trim() is { Length: > 0 } verb)
+                _session?.RunVerb(verb);
+            return;
+        }
         if (!string.IsNullOrEmpty(message.Entry))
         {
             _sentLines.Add(message.Entry);

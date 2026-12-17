@@ -15,6 +15,9 @@ public sealed class ChatInputModel
     public const string Whisper = "Whisper";
     public const string Shout = "Shout";
 
+    /// <summary>tg's command bar (CommandBar.tsx, "Command" mode): the line is a verb's name (dashes for spaces) the server runs, never speech.</summary>
+    public const string Command = "Command";
+
     /// <summary>tg's say mode key of a whisper (<c>#</c>, say.dm's get_message_mods).</summary>
     public const string WhisperKey = "#";
 
@@ -22,7 +25,7 @@ public sealed class ChatInputModel
     public const string EmoteKey = "*";
 
     /// <summary>The chat window's main channels in cycling order.</summary>
-    public static readonly IReadOnlyList<string> Channels = new[] { SayChannels.Say, Whisper, Shout, SayChannels.Radio, SayChannels.Me, SayChannels.Ooc, SayChannels.Pray };
+    public static readonly IReadOnlyList<string> Channels = new[] { SayChannels.Say, Whisper, Shout, SayChannels.Radio, SayChannels.Me, SayChannels.Ooc, SayChannels.Pray, Command };
 
     /// <summary>
     /// tg's communication keybindings: the channel a speech key opens the say window on, or selects in this input when the chat window is open
@@ -40,7 +43,7 @@ public sealed class ChatInputModel
     };
 
     // tg's ChannelIterator quiet channels: no typing indicator
-    private static bool IsQuiet(string channel) => channel is SayChannels.Ooc or SayChannels.Pray;
+    private static bool IsQuiet(string channel) => channel is SayChannels.Ooc or SayChannels.Pray or Command;
 
     /// <summary>DV871: keep SS14 faithful slash commands out of speech in both chat inputs. Forced speech and draft saves never submit a command.</summary>
     public static bool HandleChatCommand(ControlPreset preset, in SayOut message, Action<string> run)
@@ -120,7 +123,7 @@ public sealed class ChatInputModel
     private bool _lobby;
 
     /// <summary>Whether <paramref name="channel"/> (an action button's) can be picked now.</summary>
-    public bool Allowed(string channel) => !_lobby || channel is SayChannels.Ooc or SayChannels.Pray;
+    public bool Allowed(string channel) => !_lobby || channel is SayChannels.Ooc or SayChannels.Pray; // the command bar needs a mob: not in the lobby
 
     /// <summary>The text typed (without a radio prefix, which <see cref="Prefix"/> holds).</summary>
     public string Value { get; private set; } = "";
@@ -136,7 +139,7 @@ public sealed class ChatInputModel
         : Prefix != null ? SayModel.RadioPrefixes[Prefix] : Channel;
 
     /// <summary>The channel's colour theme (<see cref="SayColours"/>): whisper and shout are said, so Say's.</summary>
-    public string Theme => Prefix == EmoteKey ? SayChannels.Me : Prefix != null ? SayModel.RadioPrefixes[Prefix] : Channel is Whisper or Shout ? SayChannels.Say : Channel;
+    public string Theme => Prefix == EmoteKey ? SayChannels.Me : Prefix != null ? SayModel.RadioPrefixes[Prefix] : Channel is Whisper or Shout ? SayChannels.Say : Channel == Command ? "Cmd" : Channel;
 
     /// <summary>
     /// The channel picker's lines, in the order Tab cycles, with all the worn headset's departments
@@ -148,7 +151,7 @@ public sealed class ChatInputModel
         foreach (string channel in Channels)
         {
             string hint = channel switch { Whisper => WhisperKey, SayChannels.Radio => ";", _ => "" };
-            choices.Add(new ChannelChoice(channel, hint, channel, null, channel is Whisper or Shout ? SayChannels.Say : channel, Allowed(channel), !DepartmentUnavailable && Prefix == null && Channel == channel));
+            choices.Add(new ChannelChoice(channel, hint, channel, null, channel is Whisper or Shout ? SayChannels.Say : channel == Command ? "Cmd" : channel, Allowed(channel), !DepartmentUnavailable && Prefix == null && Channel == channel));
             if (channel != SayChannels.Radio)
                 continue;
             foreach (string prefix in RadioPrefixes)
@@ -182,7 +185,7 @@ public sealed class ChatInputModel
 
     private void OpenOnServer()
     {
-        if (_serverOpen)
+        if (_serverOpen || Channel == Command) // a command is no speech: the server has no window for it
             return;
         _serverOpen = true;
         _send(new SayOut(SayTypes.Open, Channel: Outgoing));
@@ -310,7 +313,10 @@ public sealed class ChatInputModel
         if (!Focused || !_serverOpen)
             return;
         _send(new SayOut(SayTypes.Close));
-        _send(new SayOut(SayTypes.Open, Channel: Outgoing));
+        if (Channel == Command)
+            _serverOpen = false;
+        else
+            _send(new SayOut(SayTypes.Open, Channel: Outgoing));
     }
 
     /// <summary>
@@ -340,7 +346,7 @@ public sealed class ChatInputModel
         }
         string newPrefix = SayModel.GetPrefix(newValue);
         if (newPrefix != null && (newPrefix != Prefix || _pick == Pick.Recalled) && Prefix != EmoteKey
-            && Channel is not (SayChannels.Me or SayChannels.Ooc or SayChannels.Pray))
+            && Channel is not (SayChannels.Me or SayChannels.Ooc or SayChannels.Pray or Command))
         {
             Prefix = newPrefix;
             _pick = RadioPrefixes.Contains(newPrefix) ? Pick.TypedDepartment : Pick.None; // tg also has prefixes outside the headset
@@ -362,7 +368,7 @@ public sealed class ChatInputModel
     // when the key is deleted or the line is sent. A channel chosen for quiet talk (Me, OOC, Pray) reads its text as typed, as with a radio prefix.
     private string TakeModeKey(string text)
     {
-        if (text.Length == 0 || Prefix != null || Channel is SayChannels.Me or SayChannels.Ooc or SayChannels.Pray)
+        if (text.Length == 0 || Prefix != null || Channel is SayChannels.Me or SayChannels.Ooc or SayChannels.Pray or Command)
             return text;
         string to = text[0] switch { ';' => SayChannels.Radio, '#' => Whisper, '*' => SayChannels.Say, _ => null };
         if (to == null || !Allowed(to))

@@ -245,7 +245,7 @@ public sealed partial class ServerHost
         if (!_codec.TryPeekId(message, out MessageId id)) { Strike(s, "an unknown message id"); return; }
         // version 38: a say action carries up to 1024 characters, every other message keeps the 256-byte cap
         // version 53: a bug report carries its screenshot; version 99: a photo's part carries 4 KB of its PNG
-        int cap = id switch { MessageId.Action => Limits.MaxSayActionBytes, MessageId.BugReport => Limits.MaxBugReportPartMessageBytes, MessageId.PhotoPart => Limits.MaxPhotoPartMessageBytes, MessageId.FilePart => Limits.MaxFilePartMessageBytes, MessageId.UiActPart => Limits.MaxUiActPartMessageBytes, _ => Limits.MaxInboundMessageBytes };
+        int cap = id switch { MessageId.Action => Limits.MaxSayActionBytes, MessageId.BugReport => Limits.MaxBugReportPartMessageBytes, MessageId.PhotoPart => Limits.MaxPhotoPartMessageBytes, MessageId.FilePart => Limits.MaxFilePartMessageBytes, MessageId.UiActPart => Limits.MaxUiActPartMessageBytes, MessageId.KeyLayout => Limits.MaxKeyLayoutMessageBytes, _ => Limits.MaxInboundMessageBytes };
         if (message.Length > cap) { Strike(s, "an oversized message"); return; }
         if (_waiting.Contains(s))
             return; // D306: a session waiting between rounds has no world to command (the old round's last inputs may still come)
@@ -268,6 +268,9 @@ public sealed partial class ServerHost
                 return;
             case MessageId.UiActPart when channel == Channel.State:
                 ReceiveUiActPart(s, message);
+                return;
+            case MessageId.KeyLayout when channel == Channel.Control:
+                ReceiveKeyLayout(s, message);
                 return;
             case MessageId.MinimapInput when channel == Channel.State:
                 ReceiveMinimapInput(s, message);

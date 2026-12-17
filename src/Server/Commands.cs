@@ -41,6 +41,12 @@ public enum CommandKind : byte
     /// run as BYOND's mouse procs on tg's minimap display (<c>MinimapSeam.Input</c>). World input, so the replay log keeps it.
     /// </summary>
     MinimapInput,
+
+    /// <summary>
+    /// Version 119: the player's keys for tg's keybinding datums (<see cref="Anomaly.Protocol.KeyLayoutMessage"/>): <see cref="QueuedCommand.Text"/> is one
+    /// line per keybinding, <c>name TAB key SPACE key</c>. World input, so the replay log keeps it.
+    /// </summary>
+    KeyLayout,
 }
 
 /// <summary>

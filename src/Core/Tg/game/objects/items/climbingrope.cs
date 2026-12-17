@@ -20,7 +20,7 @@ public partial class obj_item_climbing_hook : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         // A runtime in tg: a mob with no client (a ghost role's body, a test's) reads user.client.prefs.
-        DmList look_binds = user.client?.prefs?.key_bindings?["look up"] as DmList;
+        DmList look_binds = ClientSeam.KeysOf(user.client, "look up");
         Dm.append(ref dot, span_notice(I18n.T("Firstly, look upwards by holding <b>[]!</b>", english_list(look_binds, nothing_text: "(nothing bound)", and_text: " or ", comma_text: ", or "))));
         Dm.append(ref dot, span_notice(I18n.T("Then, click solid ground (or lattice/catwalk) adjacent to the hole above you.")));
         return dot;

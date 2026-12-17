@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - A click on food on a griddle or a plate takes that food itself, as in tg.
+- The chat window has a Command channel that runs a verb by name, the game preferences window lists the game settings, and tutorials name your real keys.
 - The chat window's light mode is a game preference; a toolbox soul and the grand ritual's finale give their achievements.
 - Admins can ban, role ban, edit and lift bans from the Banning and Unbanning Panels.
 - Admins manage admins and ranks in the Permissions Panel, kept across restarts, and hosts can use a player whitelist (Whitelist CKey).
