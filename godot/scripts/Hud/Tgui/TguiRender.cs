@@ -1161,7 +1161,8 @@ public static class TguiRender
         for (int index = 0; index < rows.Count; index++)
         {
             UiNode row = rows[index];
-            Color stripe = row.Candystripe && index % 2 == 1 ? new Color(0, 0, 0, 0.25f) : new Color(0, 0, 0, 0);
+            // a row's own Background (a #rrggbbaa colour, tg's highlighted row) wins over the stripe
+            Color stripe = row.Background != null ? Color.FromString(row.Background, new Color(0, 0, 0, 0)) : row.Candystripe && index % 2 == 1 ? new Color(0, 0, 0, 0.25f) : new Color(0, 0, 0, 0);
             for (int column = 0; column < grid.Columns; column++)
             {
                 // a column with a cell of a pixel width keeps that width (an HTML table's), the others share the rest

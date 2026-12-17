@@ -13,8 +13,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // Laid out as tg's wrapping Flex lays it out at the window's ideal width (850 px): the main controls; the gases beside the temperatures;
 // the reactor status; the reactor controls; the output control. Not drawn (the kit has no such parts): the window's clamp to half and
 // four fifths of the screen (the host gives an interface no screen size; the player resizes it), the temperature chart's x axis and its tick
-// lines (its bars, its y axis and the axis labels are drawn), the recipe table's column spans (the spanned columns are empty cells) and its highlight of
-// the active row (the active recipe's button is selected).
+// lines (its bars, its y axis and the axis labels are drawn) and the recipe table's column spans (the spanned columns are empty cells).
 
 public static class Hypertorus
 {
@@ -539,13 +538,17 @@ public static class Hypertorus
                 .With(RecipeEffectStructure.Select(e => new UiNode(UiKind.TableCell) { Key = e.Param, Color = "label", TextAlign = "center", Tooltip = e.Label }.With(EffectIcon(e.Icon, "label")))));
 
         // tg: Recipes.tsx:183  the recipes with an id (the "Nothing" entry has none)
+        int row = 0;
         foreach (UiValue recipe in selectable_fuel.Where(r => r.Field("id") is { Kind: UiValueKind.String }))
         {
             string id = recipe.Str("id");
             bool active = id == selected;
             IReadOnlyList<UiValue> requirements = recipe.Arr("requirements");
             IReadOnlyList<UiValue> fusion_byproducts = recipe.Arr("fusion_byproducts");
-            table.With(new UiNode(UiKind.TableRow) { Key = id, Candystripe = true }.With(
+            // tg: Hypertorus.scss .hypertorus-recipes__activerow: the active row's tint (odd and even rows differ; two header rows come first)
+            string tint = active ? (row++ % 2 == 0 ? "#14325160" : "#1d3d6260") : null;
+            if (!active) row++;
+            table.With(new UiNode(UiKind.TableRow) { Key = id, Candystripe = true, Background = tint }.With(
                 new UiNode(UiKind.TableCell).With(
                     new UiNode(UiKind.Button)
                     {
