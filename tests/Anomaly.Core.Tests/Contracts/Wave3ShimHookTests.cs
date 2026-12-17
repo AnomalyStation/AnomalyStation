@@ -92,7 +92,7 @@ public class Wave3ShimHookTests
 
             // A translated InitGlobal proc is listed; one that is not translated yet does not exist.
             Assert.Contains("InitGlobalsortInstance", names);
-            Assert.DoesNotContain("InitGlobalctf_games", names); // __DEFINES/ctf.dm:11, not translated yet (gaps C3 translated ghost_role_flags, the earlier example)
+            Assert.DoesNotContain("InitGlobalturfs_snow", names); // __DEFINES/is_helpers.dm:61, not translated yet (the CTF port translated ctf_games, the earlier example)
             Assert.True(names.Count < ProcOrder.ProcsOf("/datum/controller/global_vars").Length);
 
             // Every listed proc can be called by name, and the list keeps the generated (compile) order.

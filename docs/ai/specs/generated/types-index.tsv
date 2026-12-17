@@ -10831,7 +10831,7 @@ proc	/datum/minigames_menu	ui_interact	code/datums/minigames_menu.dm:16	user,ui	
 proc	/datum/minigames_menu	ui_act	code/datums/minigames_menu.dm:22	action,params,ui	yes	full	proc
 proc	/datum/minigames_menu	mafia	code/datums/minigames_menu.dm:45		yes	full	proc root
 proc	/datum/minigames_menu	ctf	code/datums/minigames_menu.dm:51		yes	full	proc root
-proc	/datum/minigames_menu	basketball	code/datums/minigames_menu.dm:57		yes	deferred	proc root
+proc	/datum/minigames_menu	basketball	code/datums/minigames_menu.dm:57		yes	full	proc root
 proc	/datum/minigames_menu	deathmatch	code/datums/minigames_menu.dm:63		yes	deferred	proc root
 type	/datum/mood	/datum	code/datums/mood.dm:13	base	datum_mood	1	0
 proc	/datum/mood	New	code/datums/mood.dm:43	mob_to_make_moody	yes	full	proc

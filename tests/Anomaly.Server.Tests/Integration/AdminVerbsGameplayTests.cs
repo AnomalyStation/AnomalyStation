@@ -221,13 +221,14 @@ public sealed class AdminVerbsGameplayTests : IDisposable
         w.Run(Second);
         Assert.False(IsAdmin(w, "pleb"));
 
-        // a line added to the file makes a connected player an admin without a restart; one removed takes the rank away
+        // a line added to the file makes a connected player an admin without a restart; tg's sync_admins_with_db saves the file's
+        // admins into the database, so one removed from the file keeps the rank the database holds
         File.WriteAllText(AdminsFile, "Boss = Host\nPleb = Moderator\n");
         ReloadAdmins(w, boss);
         Assert.True(IsAdmin(w, "pleb"));
         File.WriteAllText(AdminsFile, "Boss = Host\n");
         ReloadAdmins(w, boss);
-        Assert.False(IsAdmin(w, "pleb"));
+        Assert.True(IsAdmin(w, "pleb"));
 
         // a file that is gone leaves the admins the world had
         File.Delete(AdminsFile);
@@ -272,11 +273,11 @@ public sealed class AdminVerbsGameplayTests : IDisposable
         Click(w, mod, query);
         Assert.Equal((x, y, z), In(w, () => { turf at = get_turf(w.MobOf(mod)); return ((int)at.x, (int)at.y, (int)at.z); }));
 
-        // the player panel's Ban button (the ban panel is not translated) and a key tg has and the port has not: the admin is told
-        Click(w, boss, "newbankey=Mod");
-        Assert.Contains(bossChat, t => t.Html != null && t.Html.Contains("is not available yet", StringComparison.Ordinal) && t.Html.Contains("ban panel", StringComparison.Ordinal));
+        // the CentCom ban lookup (no outside HTTP) and a key tg has and the port has not: the admin is told
+        Click(w, boss, "centcomlookup=Mod");
+        Assert.Contains(bossChat, t => t.Html != null && t.Html.Contains("centcomlookup is not available yet", StringComparison.Ordinal));
         bossChat.Clear();
-        Click(w, boss, "unbanid=1");
+        Click(w, boss, "makerobot=1");
         Assert.Contains(bossChat, t => t.Html != null && t.Html.Contains("is not available yet", StringComparison.Ordinal));
     }
 

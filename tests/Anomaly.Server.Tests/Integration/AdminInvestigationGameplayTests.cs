@@ -349,7 +349,7 @@ public sealed class AdminInvestigationGameplayTests : IDisposable
     }
 
     [Fact]
-    public void The_player_panels_Make_Human_dresses_a_new_body_and_its_Ban_button_says_it_is_not_available()
+    public void The_player_panels_Make_Human_dresses_a_new_body_and_its_Ban_button_opens_the_banning_panel()
     {
         using var w = new RealHeadlessWorld(config: Config());
         RealHeadlessWorld.Player boss = w.Join("Boss");
@@ -362,10 +362,9 @@ public sealed class AdminInvestigationGameplayTests : IDisposable
         UiWindowState panel = Window(boss, "PlayerPanel");
         Assert.NotNull(panel);
 
-        // the ban panel is not translated: no ban is made and nothing is logged as one
+        // the Ban button opens the banning panel for the player
         Act(w, boss, panel, "newbankey");
-        Assert.True(Heard(chat, "is not available yet"));
-        Assert.DoesNotContain(Opened(boss), v => v.Interface != "PlayerPanel");
+        Assert.Contains(Opened(boss), v => v.Interface == Limits.BrowseUiInterface);
 
         // Make Human: delete the old mob, then the dress shop's outfit
         Act(w, boss, panel, "simplemake", ("kind", Text("human")));

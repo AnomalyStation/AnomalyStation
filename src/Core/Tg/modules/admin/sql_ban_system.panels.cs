@@ -23,8 +23,8 @@ public partial class datum_admins
     private const int MAX_ADMINBANS_PER_HEADMIN = 3;
     private const int MAX_REASON_LENGTH = 600;
 
-    private static readonly string[] BAN_INTERVALS = { "SECOND", "MINUTE", "HOUR", "DAY", "WEEK", "MONTH", "YEAR" };
-    private static readonly string[] BAN_INTERVAL_NAMES = { "Seconds", "Minutes", "Hours", "Days", "Weeks", "Months", "Years" };
+    private static readonly System.Collections.Immutable.ImmutableArray<string> BAN_INTERVALS = System.Collections.Immutable.ImmutableArray.Create("SECOND", "MINUTE", "HOUR", "DAY", "WEEK", "MONTH", "YEAR");
+    private static readonly System.Collections.Immutable.ImmutableArray<string> BAN_INTERVAL_NAMES = System.Collections.Immutable.ImmutableArray.Create("Seconds", "Minutes", "Hours", "Days", "Weeks", "Months", "Years");
 
     /// The banning panel's form as the admin has filled it so far, by tg's form field names; its "roles" are the ticked role boxes.
     public DmList ban_form;
@@ -126,7 +126,7 @@ public partial class datum_admins
             " " + Link("banpanelsubmit=1", "Submit"),
             "<hr><b>Duration type</b><br>" + Radio("radioduration", "permanent", "Permanent") + "<br>" + Radio("radioduration", "temporary", "Temporary")
                 + " " + Text("duration", "(duration)") + " "
-                + Link("banpanelfield=intervaltype", BAN_INTERVAL_NAMES[Math.Max(0, Array.IndexOf(BAN_INTERVALS, Dm.str(form["intervaltype"])))]),
+                + Link("banpanelfield=intervaltype", BAN_INTERVAL_NAMES[Math.Max(0, BAN_INTERVALS.IndexOf(Dm.str(form["intervaltype"])))]),
             "<br><b>Ban type</b><br>" + Radio("radioban", "server", "Server") + "<br>" + Radio("radioban", "role", "Role"),
             "<br><b>Severity</b><br>" + Radio("radioseverity", "none", "None") + " " + Radio("radioseverity", "medium", "Medium") + "<br>"
                 + Radio("radioseverity", "minor", "Minor") + " " + Radio("radioseverity", "high", "High"),
@@ -276,7 +276,7 @@ public partial class datum_admins
             case "intervaltype":
             {
                 entered = await tgui_input_list(user, "Duration unit", "Banning Panel", Dm.list(BAN_INTERVAL_NAMES.Cast<object>().ToArray()));
-                int index = Array.IndexOf(BAN_INTERVAL_NAMES, Dm.str(entered));
+                int index = BAN_INTERVAL_NAMES.IndexOf(Dm.str(entered));
                 if (index < 0)
                     return;
                 entered = BAN_INTERVALS[index];

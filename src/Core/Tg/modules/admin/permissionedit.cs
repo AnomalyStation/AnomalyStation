@@ -39,16 +39,14 @@ public partial class datum_admins : datum
     /// List of all the actions you have ever been able to take in admin logs, keep in parity with the
     /// operation enum in the admin_log table
     // tg: code/modules/admin/permissionedit.dm:7  GLOBAL_LIST_INIT(permission_action_types, ...)
-    public static readonly string[] permission_action_types =
-    {
+    public static readonly System.Collections.Immutable.ImmutableArray<string> permission_action_types = System.Collections.Immutable.ImmutableArray.Create(
         PERMISSIONS_ACTION_ADMIN_ADDED,
         PERMISSIONS_ACTION_ADMIN_REMOVED,
         PERMISSIONS_ACTION_ADMIN_RANK_CHANGED,
         PERMISSIONS_ACTION_RANK_ADDED,
         PERMISSIONS_ACTION_RANK_REMOVED,
         PERMISSIONS_ACTION_RANK_CHANGED,
-        PERMISSIONS_ACTION_NONE,
-    };
+        PERMISSIONS_ACTION_NONE);
 
     // ---- the checks of DV1371 ----
 
