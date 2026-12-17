@@ -233,6 +233,25 @@ public partial class datum_component_leash : datum_component
     }
 }
 
+/// A debug spawner that will create a corgi leashed to a bike horn, plus a beam
+// tg: code/datums/components/leash.dm:189
+public partial class obj_effect_spawner_debug_leash : obj_effect_spawner
+{
+    // tg: code/datums/components/leash.dm:191
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+
+        obj_item_bikehorn bike_horn = Dm.@new<obj_item_bikehorn>(loc);
+        mob_living_basic_pet_dog_corgi corgi = Dm.@new<mob_living_basic_pet_dog_corgi>(loc);
+
+        Waiting.NoSleep(corgi.AddComponent(typeof(datum_component_leash), bike_horn));
+
+        corgi.Beam(bike_horn);
+        return dot;
+    }
+}
+
 public sealed partial class TgState
 {
     // tg: code/datums/components/leash.dm:68  var/static/list/container_connections

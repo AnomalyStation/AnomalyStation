@@ -82,6 +82,24 @@ public partial class datum_admin_verb_drop_everything : datum_admin_verb
 
 public static partial class GlobalProcs
 {
+    // tg: code/modules/admin/verbs/admin.dm:246
+    public static async DmTask immerse_player(mob_living_carbon target = null, float? toggle = null, float? remove = null)
+    {
+        toggle ??= TRUE;
+        remove ??= FALSE;
+        Type[] immersion_components = { typeof(datum_component_manual_breathing), typeof(datum_component_manual_blinking) };
+
+        foreach (Type immersies in immersion_components)
+        {
+            object has_component = target.GetComponent(immersies);
+
+            if (Dm.truthy(has_component) && (Dm.truthy(toggle) || Dm.truthy(remove)))
+                qdel(has_component);
+            else if (Dm.truthy(toggle) || !Dm.truthy(remove))
+                await target.AddComponent(immersies);
+        }
+    }
+
     // tg: code/modules/admin/verbs/admin.dm:168
     public static void cmd_admin_mute(object whom = null, float? mute_type = null, float? automute = null)
     {

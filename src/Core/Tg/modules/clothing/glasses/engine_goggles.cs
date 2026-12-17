@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M7 (D170): the engineering scanner goggles whole but the admin goggles' blueprint view (show_blueprints: blueprints, M10+).
+// M7 (D170): the engineering scanner goggles whole.
 // The shuttle mode shows the wearer's shuttle tiles in green and the rest of its areas in red. The modes show their images to the wearer's client only
 // (client.images, protocol versions 30 and 31): the T-ray pulse of t_scanner.dm, the pipe connection arrows and the thermal air
 // overlay; the meson mode is the meson trait and its sight (_glasses.dm, living.dm update_sight).
@@ -256,7 +256,20 @@ public static partial class GlobalProcs
     {
         range ??= 7;
         duration ??= 10;
-        Dm.NotTranslated("code/modules/clothing/glasses/engine_goggles.dm:189", "show_blueprints: the admin goggles' blueprint view (the areas' blueprint overlays, blueprints M10+)");
+        if (!ismob(viewer) || !Dm.truthy(viewer.client))
+            return;
+        DmList overlays = Dm.list(); // DEVIATION(DV91): this refresh's overlays, shown as one steady set below
+        foreach (turf viewable_turf in Dm.each<turf>(view(range, viewer)))
+        {
+            area selected_area = get_area(viewable_turf) as area;
+            image area_overlay = image(selected_area.icon, viewable_turf, Dm.initial(selected_area, (area p) => p.icon_state), TOPDOWN_ABOVE_WATER_LAYER);
+            SET_PLANE_EXPLICIT(area_overlay, ABOVE_GAME_PLANE, viewable_turf);
+            area_overlay.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA;
+            area_overlay.mouse_opacity = MOUSE_OPACITY_TRANSPARENT;
+            area_overlay.alpha = 255;
+            Dm.append(ref overlays, area_overlay);
+        }
+        steady_flick_overlay(viewer.client, "blueprints", overlays, duration.Value);
     }
 
     // tg: code/modules/clothing/glasses/engine_goggles.dm:201

@@ -574,7 +574,7 @@ which is the belt in a hand, in the belt slot's picture of the HUD, on the floor
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living/basic/drone/drone_tools.dm:86`, `code/modules/uplink/uplink_devices.dm:88`, `code/datums/proximity_monitor/field.dm:168` | the abductor's and the cyborg's multitools are var-only subtypes (live, with the base multitool's code); the drone's, the uplink's and the field debug are inert (their procs are the drones', the traitors' and the debug tool's; the circuit marker is live since gaps CI1) | those tools | after the core version | (generated) |
+| `code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living/basic/drone/drone_tools.dm:86`, `code/modules/uplink/uplink_devices.dm:88` | the abductor's and the cyborg's multitools are var-only subtypes (live, with the base multitool's code); the drone's and the uplink's are inert (their procs are the drones' and the traitors'; the circuit marker is live since gaps CI1) | those tools; the field debug multitool is live (section 381) | after the core version | (generated) |
 
 ## 33. The zaps left for later (the M7 zaps slice, D163)
 
@@ -701,7 +701,6 @@ Measured: `engine_goggles.dm` is 217 lines; the engineer's, the atmospheric tech
 
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
-| `code/modules/clothing/glasses/engine_goggles.dm:189` | `show_blueprints`: the admin goggles' blueprint view, an overlay of each area's icon on the turfs in view (`SET_PLANE_EXPLICIT` on `ABOVE_GAME_PLANE`, `TOPDOWN_ABOVE_WATER_LAYER`; `Dm.NotTranslated`); the client has no layer for an overlay above the game plane | the admin goggles' area-blueprints mode (an admin item) | M10+ (blueprints) | `modules/clothing/glasses/engine_goggles.cs` |
 
 ## 42. The lighting module's presentation and debug (M7 lumcount, DV85)
 
@@ -1273,7 +1272,6 @@ What is left, by topic (about the number of sites):
 | antagonists, objectives, the uplink, the blob, the wizard | 27 | the alpha (ROADMAP section 9) | their sites |
 | persistence, playtime (the achievements came with interface B1; tg has no hub medals left to call) | 16 | M10+ | `supermatter.cs`, `_job.cs` |
 | moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, section 221) | 11 | M10+ | `living.cs`, `death.cs`, `observer.cs` |
-| the admin goggles' blueprint view (the shuttle consoles, navigation and construction came with off-station OS2 and OS5) | 1 | with the blueprints (section 41) | `engine_goggles.cs` |
 | the rest: the TGS hard reboot (never, rules 13), the verbs, the HUD's buttons, the chat icons, the client's login notices (the beacons, safes, planets, alternate appearances, holodeck and shelters have no stub left: rechecked 2026-12-10, section 312) | about 40 | M10+ | the files `grep "M10+"` lists |
 
 ## 85. The supermatter monitor, the modular computer consoles, the incident displays (E2, D287)
@@ -1856,7 +1854,6 @@ and `ghost_direct_control`'s `request_ghost_control` (section 109). `healing_tou
 | `alert.dm:1098` | tg's `update_stacks_overlay` never adds the stacks overlay ("2x"): kept | identical polls at once | tg's bug | `alert.cs` |
 | `ranged_mob_full_auto.dm:118`, `:160` | the click catcher's turf under a press or a drag (`parse_caught_click_modifiers`, `Dm.NotTranslated` as the guns' full auto: the first-person client sends the world thing under the crosshair) | never from the 3D client | the 2D client's click catcher | `ranged_mob_full_auto.cs` |
 | `mob_movement.dm:190-231` | the shadow walk of `Process_Incorpmove` (`Dm.NotTranslated`; tg sets `INCORPOREAL_MOVE_SHADOW` nowhere); the basic kind (the ranged guardian's scout mode) and the jaunt (the revenant's) move | nothing in tg | never | `mob_movement.cs` |
-| `leash.dm:189` | the debug leash spawner (inert) | an admin's spawn | debug tooling | (inert) |
 
 ## The admins' station power (the owner, 2026-11-05)
 
@@ -4477,8 +4474,6 @@ leaves it out of the Smite list (DV1074); those are:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/admin/smites/become_object.dm:30` | `transformation_animation` (`__HELPERS/icons.dm:1091`: an alpha-mask filter wipes the victim's icon into the object's under a scanline; `Dm.Deferred`): the victim stands immobilised for the same 5 s and then becomes the object | the Become Object smites | the client's icon filters | `modules/admin/smites/become_object.cs` |
-| `code/modules/admin/smites/hitsplat.dm` | the Hitsplat and Stackout (Hitsplat) smites: `/datum/component/hitsplat` (`components/hitsplat.dm`) and its vis overlays with maptext damage numbers | the two smites, not in the list | the hitsplat component | `modules/admin/smites/hitsplat.cs` |
-| `code/modules/admin/smites/immerse.dm` | the Fully Immerse smite: `immerse_player` (`verbs/admin.dm:246`) adds `/datum/component/manual_breathing` and `/datum/component/manual_blinking` | the smite, not in the list | the manual breathing component (the manual blinking is live with the fluoride stare quirk) | `modules/admin/smites/immerse.cs` |
 | `code/modules/admin/smites/puzzgrid.dm` | the Puzzgrid smite: `/datum/puzzgrid`, `create_random_puzzgrid`, `/obj/structure/puzzgrid_effect` and the Puzzgrid window | the smite, not in the list | the puzzgrid component | `modules/admin/smites/puzzgrid.cs` |
 
 ## 285. The admin tools left by the spawning verbs (D362 AD5, D370)
@@ -5325,3 +5320,12 @@ blood on clothing, the worn stripes and glows (hazard vest, fire suit, atmos har
 traffic cone, the press helmet and vest, the security jacket, the pumpkin hat, the wreath, the glow shoes, the ghost sheet, the
 ethereal suit and tunic, the kheiral cuffs), the cerulean's skeleton and the drake's and dragonman's statues. What is left:
 | `antagonists/changeling/powers/mutations.dm` | the DV12 line stays: another branch is changing that file | the changeling's powers | after the blood worms | `antagonists/changeling/powers/mutations.cs` |
+
+## 381. The smites and admin items left (interface.md B22, part 1)
+The package translated the Hitsplat and Stackout (Hitsplat) smites with `/datum/component/hitsplat` and its vis overlays (the damage
+numbers are image overlays with maptext, as tg's), the Fully Immerse smite with `immerse_player` and `/datum/component/manual_breathing`,
+the admin goggles' blueprint view (`show_blueprints`: each tile in view tinted with its area's icon, on `ABOVE_GAME_PLANE`; the 3D client
+lays it flat over the floor, `FloorLayers`), the debug leash spawner, the field debug multitool with its coloured proximity field, and the
+post-equip procs of the debug, admin, spec ops, commander, soviet, mobster, assassin, psycho, tunnel clown, chrono agent, bookless wizard
+and tournament janitor outfits and the VR outfits (`vv_outfit.dm` was already live; `ert.dm` came with off-station).
+Left for the next parts: Puzzgrid, the battle royale.

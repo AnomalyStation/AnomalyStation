@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: /datum/proximity_monitor/advanced whole (M4c slice 8: the gravity generator's graviton field). Not here: the
-// admin debug field (`/obj/item/multitool/field_debug` and `/datum/proximity_monitor/advanced/debug`, :167-219, a spawn-only
-// debug multitool that colours turfs; it stays inert until the admin tooling, M10). The var block is generated (D111).
+// The whole file: /datum/proximity_monitor/advanced, the debug multitool that colours turfs (`/obj/item/multitool/field_debug`)
+// and its debug field. The var block is generated.
 
 /**
  * Movable and easily code-modified fields! Allows for custom AOE effects that affect movement
@@ -244,5 +243,84 @@ public partial class datum_proximity_monitor_advanced : datum_proximity_monitor
     {
         if (Dm.truthy(edge_is_a_field)) // If the edge is considered a field, pass uncrossed to that
             field_turf_uncrossed(movable, old_location, new_location);
+    }
+}
+
+//DEBUG FIELD ITEM
+// tg: code/datums/proximity_monitor/field.dm:167
+public partial class obj_item_multitool_field_debug : obj_item_multitool
+{
+    // tg: code/datums/proximity_monitor/field.dm:175
+    public override object Destroy(float? force = null)
+    {
+        qdel(current); // QDEL_NULL
+        current = null;
+        return base.Destroy(force);
+    }
+
+    // tg: code/datums/proximity_monitor/field.dm:179
+    public virtual void setup_debug_field()
+    {
+        current = Dm.@new<datum_proximity_monitor_advanced_debug>(this, range_to_use, FALSE);
+        current.set_fieldturf_color = "#aaffff";
+        current.set_edgeturf_color = "#ffaaff";
+        current.recalculate_field(full_recalc: TRUE);
+    }
+
+    // tg: code/datums/proximity_monitor/field.dm:185
+    public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
+    {
+        operating = Dm.truthy(operating) ? 0 : 1;
+        to_chat(user, span_notice(I18n.T("You turn [] [].", this, Dm.truthy(operating) ? I18n.T("on") : I18n.T("off"))));
+        if (current == null && Dm.truthy(operating))
+            setup_debug_field();
+        else if (!Dm.truthy(operating))
+        {
+            qdel(current); // QDEL_NULL
+            current = null;
+        }
+        await DmTask.CompletedTask;
+        return null;
+    }
+
+    // tg: code/datums/proximity_monitor/field.dm:193
+    public override async DmTask<object> attack_self_secondary(mob user = null, object modifiers = null)
+    {
+        current.edge_is_a_field = Dm.truthy(current.edge_is_a_field) ? 0 : 1;
+        await DmTask.CompletedTask;
+        return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
+    }
+}
+
+//DEBUG FIELDS
+// tg: code/datums/proximity_monitor/field.dm:199
+public partial class datum_proximity_monitor_advanced_debug : datum_proximity_monitor_advanced
+{
+    // tg: code/datums/proximity_monitor/field.dm:203
+    public override void setup_edge_turf(turf target = null)
+    {
+        base.setup_edge_turf(target);
+        target.color = set_edgeturf_color;
+    }
+
+    // tg: code/datums/proximity_monitor/field.dm:207
+    public override void cleanup_edge_turf(turf target = null)
+    {
+        base.cleanup_edge_turf(target);
+        target.color = Dm.initial(target, (turf p) => p.color);
+    }
+
+    // tg: code/datums/proximity_monitor/field.dm:211
+    public override void setup_field_turf(turf target = null)
+    {
+        base.setup_field_turf(target);
+        target.color = set_fieldturf_color;
+    }
+
+    // tg: code/datums/proximity_monitor/field.dm:215
+    public override void cleanup_field_turf(turf target = null)
+    {
+        base.cleanup_field_turf(target);
+        target.color = Dm.initial(target, (turf p) => p.color);
     }
 }

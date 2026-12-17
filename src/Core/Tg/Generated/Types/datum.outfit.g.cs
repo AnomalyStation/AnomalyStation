@@ -5056,9 +5056,9 @@ public partial class datum_outfit_centcom_militia_general : datum_outfit_centcom
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:2
-[DmPath("/datum/outfit/centcom/spec_ops"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_centcom_spec_ops : datum_outfit_centcom
+// tg: code/modules/clothing/outfits/standard.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/outfit/centcom/spec_ops")]
+public partial class datum_outfit_centcom_spec_ops
 {
     // tg: code/modules/clothing/outfits/standard.dm:2
     public datum_outfit_centcom_spec_ops()
@@ -5080,9 +5080,9 @@ public partial class datum_outfit_centcom_spec_ops : datum_outfit_centcom
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:236
-[DmPath("/datum/outfit/centcom/commander"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_centcom_commander : datum_outfit_centcom
+// tg: code/modules/clothing/outfits/standard.dm:236 (the var block of a hand-written class)
+[DmPath("/datum/outfit/centcom/commander")]
+public partial class datum_outfit_centcom_commander
 {
     // tg: code/modules/clothing/outfits/standard.dm:236
     public datum_outfit_centcom_commander()
@@ -5106,7 +5106,7 @@ public partial class datum_outfit_centcom_commander : datum_outfit_centcom
 }
 
 // tg: code/modules/clothing/outfits/standard.dm:264
-[DmPath("/datum/outfit/centcom/commander/mod"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/commander/mod"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_commander_mod : datum_outfit_centcom_commander
 {
     // tg: code/modules/clothing/outfits/standard.dm:264
@@ -5122,9 +5122,9 @@ public partial class datum_outfit_centcom_commander_mod : datum_outfit_centcom_c
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:351
-[DmPath("/datum/outfit/centcom/soviet"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_centcom_soviet : datum_outfit_centcom
+// tg: code/modules/clothing/outfits/standard.dm:351 (the var block of a hand-written class)
+[DmPath("/datum/outfit/centcom/soviet")]
+public partial class datum_outfit_centcom_soviet
 {
     // tg: code/modules/clothing/outfits/standard.dm:351
     public datum_outfit_centcom_soviet()
@@ -5861,9 +5861,9 @@ public partial class datum_outfit_tournament_gangster : datum_outfit_tournament
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:70
-[DmPath("/datum/outfit/tournament/janitor"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_tournament_janitor : datum_outfit_tournament
+// tg: code/modules/clothing/outfits/standard.dm:70 (the var block of a hand-written class)
+[DmPath("/datum/outfit/tournament/janitor")]
+public partial class datum_outfit_tournament_janitor
 {
     // tg: code/modules/clothing/outfits/standard.dm:70
     public datum_outfit_tournament_janitor()
@@ -5978,9 +5978,9 @@ public partial class datum_outfit_rev_cutout : datum_outfit
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:148
-[DmPath("/datum/outfit/tunnel_clown"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_tunnel_clown : datum_outfit
+// tg: code/modules/clothing/outfits/standard.dm:148 (the var block of a hand-written class)
+[DmPath("/datum/outfit/tunnel_clown")]
+public partial class datum_outfit_tunnel_clown
 {
     // tg: code/modules/clothing/outfits/standard.dm:148
     public datum_outfit_tunnel_clown()
@@ -6001,9 +6001,9 @@ public partial class datum_outfit_tunnel_clown : datum_outfit
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:173
-[DmPath("/datum/outfit/psycho"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_psycho : datum_outfit
+// tg: code/modules/clothing/outfits/standard.dm:173 (the var block of a hand-written class)
+[DmPath("/datum/outfit/psycho")]
+public partial class datum_outfit_psycho
 {
     // tg: code/modules/clothing/outfits/standard.dm:173
     public datum_outfit_psycho()
@@ -6023,9 +6023,9 @@ public partial class datum_outfit_psycho : datum_outfit
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:195
-[DmPath("/datum/outfit/assassin"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_assassin : datum_outfit
+// tg: code/modules/clothing/outfits/standard.dm:195 (the var block of a hand-written class)
+[DmPath("/datum/outfit/assassin")]
+public partial class datum_outfit_assassin
 {
     // tg: code/modules/clothing/outfits/standard.dm:195
     public datum_outfit_assassin()
@@ -6102,9 +6102,9 @@ public partial class datum_outfit_wizard
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:315
-[DmPath("/datum/outfit/wizard/bookless"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_wizard_bookless : datum_outfit_wizard
+// tg: code/modules/clothing/outfits/standard.dm:315 (the var block of a hand-written class)
+[DmPath("/datum/outfit/wizard/bookless")]
+public partial class datum_outfit_wizard_bookless
 {
     // tg: code/modules/clothing/outfits/standard.dm:315
     public datum_outfit_wizard_bookless()
@@ -6190,9 +6190,9 @@ public partial class datum_outfit_wizard_academy : datum_outfit_wizard
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:377
-[DmPath("/datum/outfit/mobster"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_mobster : datum_outfit
+// tg: code/modules/clothing/outfits/standard.dm:377 (the var block of a hand-written class)
+[DmPath("/datum/outfit/mobster")]
+public partial class datum_outfit_mobster
 {
     // tg: code/modules/clothing/outfits/standard.dm:377
     public datum_outfit_mobster()
@@ -6211,9 +6211,9 @@ public partial class datum_outfit_mobster : datum_outfit
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:400
-[DmPath("/datum/outfit/chrono_agent"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_chrono_agent : datum_outfit
+// tg: code/modules/clothing/outfits/standard.dm:400 (the var block of a hand-written class)
+[DmPath("/datum/outfit/chrono_agent")]
+public partial class datum_outfit_chrono_agent
 {
     // tg: code/modules/clothing/outfits/standard.dm:400
     public datum_outfit_chrono_agent()
@@ -6226,9 +6226,9 @@ public partial class datum_outfit_chrono_agent : datum_outfit
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:416
-[DmPath("/datum/outfit/debug"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_debug : datum_outfit
+// tg: code/modules/clothing/outfits/standard.dm:416 (the var block of a hand-written class)
+[DmPath("/datum/outfit/debug")]
+public partial class datum_outfit_debug
 {
     // tg: code/modules/clothing/outfits/standard.dm:416
     public datum_outfit_debug()
@@ -6256,9 +6256,9 @@ public partial class datum_outfit_debug : datum_outfit
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:447
-[DmPath("/datum/outfit/admin"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_admin : datum_outfit
+// tg: code/modules/clothing/outfits/standard.dm:447 (the var block of a hand-written class)
+[DmPath("/datum/outfit/admin")]
+public partial class datum_outfit_admin
 {
     // tg: code/modules/clothing/outfits/standard.dm:447
     public datum_outfit_admin()
@@ -6286,9 +6286,9 @@ public partial class datum_outfit_admin : datum_outfit
     }
 }
 
-// tg: code/modules/clothing/outfits/vr.dm:2
-[DmPath("/datum/outfit/vr"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_vr : datum_outfit
+// tg: code/modules/clothing/outfits/vr.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/outfit/vr")]
+public partial class datum_outfit_vr
 {
     // tg: code/modules/clothing/outfits/vr.dm:2
     public datum_outfit_vr()
@@ -6302,9 +6302,9 @@ public partial class datum_outfit_vr : datum_outfit
     }
 }
 
-// tg: code/modules/clothing/outfits/vr.dm:14
-[DmPath("/datum/outfit/vr/syndicate"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_vr_syndicate : datum_outfit_vr
+// tg: code/modules/clothing/outfits/vr.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/outfit/vr/syndicate")]
+public partial class datum_outfit_vr_syndicate
 {
     // tg: code/modules/clothing/outfits/vr.dm:14
     public datum_outfit_vr_syndicate()

@@ -32,7 +32,7 @@ public static class FloorLayers
     public static bool IsEmissive(float plane) => plane != FloatPlane && TruePlane(plane) == EmissivePlane;
 
     /// <summary>tg's <c>ABOVE_NORMAL_TURF_LAYER</c> and <c>NAVIGATION_EYE_LAYER</c>: a navigation computer's landing zone, its tiles and the designated spot (DV382).</summary>
-    public const float AboveNormalTurf = 2.08f, NavigationEye = 4.9f;
+    public const float AboveNormalTurf = 2.08f, NavigationEye = 4.9f, TopdownAboveWater = 10200f; // TopdownAboveWater: TOPDOWN_ABOVE_WATER_LAYER, the admin goggles' area tint
 
     /// <summary>BYOND's <c>FLOAT_PLANE</c>: the plane of an image made with <c>image()</c>, drawn on the plane of the atom it is on.</summary>
     public const int FloatPlane = -32767;
@@ -144,6 +144,9 @@ public static class FloorLayers
             if (layer >= AboveNormalTurf - 0.005f && layer < AboveNormalTurf + 0.005f)
                 return gameBase + 18;
             if (layer >= NavigationEye - 0.005f && layer < NavigationEye + 0.005f)
+                return gameBase + 19;
+            // the admin goggles' blueprint view (engine_goggles.dm:194): each tile in its area's colour, over the floor
+            if (layer >= TopdownAboveWater - 0.5f && layer < TopdownAboveWater + 0.5f)
                 return gameBase + 19;
         }
         // A hatch whose layer says nothing (a type source with no layer): by its type, at the scrubbers' layer.

@@ -20,9 +20,9 @@ public partial class obj_effect_spawner
     }
 }
 
-// tg: code/datums/components/leash.dm:191
-[DmPath("/obj/effect/spawner/debug_leash"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_debug_leash : obj_effect_spawner { }
+// tg: code/datums/components/leash.dm:191 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/debug_leash")]
+public partial class obj_effect_spawner_debug_leash { }
 
 // tg: code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:497 (the var block of a hand-written class)
 [DmPath("/obj/effect/spawner/foam_starter")]

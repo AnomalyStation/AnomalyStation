@@ -19865,9 +19865,9 @@ public partial class datum_proximity_monitor_advanced
     }
 }
 
-// tg: code/datums/proximity_monitor/field.dm:199
-[DmPath("/datum/proximity_monitor/advanced/debug"), DmGeneratedOnly, DmInert]
-public partial class datum_proximity_monitor_advanced_debug : datum_proximity_monitor_advanced
+// tg: code/datums/proximity_monitor/field.dm:199 (the var block of a hand-written class)
+[DmPath("/datum/proximity_monitor/advanced/debug")]
+public partial class datum_proximity_monitor_advanced_debug
 {
     public string set_fieldturf_color = "#aaffff"; // tg: code/datums/proximity_monitor/field.dm:200
     public string set_edgeturf_color = "#ffaaff"; // tg: code/datums/proximity_monitor/field.dm:201
@@ -28580,9 +28580,9 @@ public partial class datum_smite_gib_divine : datum_smite_gib
     }
 }
 
-// tg: code/modules/admin/smites/hitsplat.dm:2
-[DmPath("/datum/smite/hitsplat"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_hitsplat : datum_smite
+// tg: code/modules/admin/smites/hitsplat.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/smite/hitsplat")]
+public partial class datum_smite_hitsplat
 {
     // tg: code/modules/admin/smites/hitsplat.dm:2
     public datum_smite_hitsplat()
@@ -28591,9 +28591,9 @@ public partial class datum_smite_hitsplat : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/hitsplat.dm:11
-[DmPath("/datum/smite/hitsplat/stackout"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_hitsplat_stackout : datum_smite_hitsplat
+// tg: code/modules/admin/smites/hitsplat.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/smite/hitsplat/stackout")]
+public partial class datum_smite_hitsplat_stackout
 {
     // tg: code/modules/admin/smites/hitsplat.dm:11
     public datum_smite_hitsplat_stackout()
@@ -28617,9 +28617,9 @@ public partial class datum_smite_custom_imaginary_friend
     }
 }
 
-// tg: code/modules/admin/smites/immerse.dm:3
-[DmPath("/datum/smite/immerse"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_immerse : datum_smite
+// tg: code/modules/admin/smites/immerse.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/immerse")]
+public partial class datum_smite_immerse
 {
     // tg: code/modules/admin/smites/immerse.dm:3
     public datum_smite_immerse()

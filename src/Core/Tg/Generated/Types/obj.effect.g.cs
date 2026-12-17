@@ -100,9 +100,9 @@ public partial class obj_effect_overlay_vis
     }
 }
 
-// tg: code/datums/components/hitsplat.dm:104
-[DmPath("/obj/effect/overlay/vis/hitsplat"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_overlay_vis_hitsplat : obj_effect_overlay_vis
+// tg: code/datums/components/hitsplat.dm:104 (the var block of a hand-written class)
+[DmPath("/obj/effect/overlay/vis/hitsplat")]
+public partial class obj_effect_overlay_vis_hitsplat
 {
     public float damage_amount = 0; // tg: code/datums/components/hitsplat.dm:112
     public float rounding = 1; // tg: code/datums/components/hitsplat.dm:114
@@ -122,13 +122,13 @@ public partial class obj_effect_overlay_vis_hitsplat : obj_effect_overlay_vis
     }
 }
 
-// tg: code/datums/components/hitsplat.dm:154
-[DmPath("/obj/effect/overlay/vis/hitsplat/lore_accurate"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_overlay_vis_hitsplat_lore_accurate : obj_effect_overlay_vis_hitsplat { }
+// tg: code/datums/components/hitsplat.dm:154 (the var block of a hand-written class)
+[DmPath("/obj/effect/overlay/vis/hitsplat/lore_accurate")]
+public partial class obj_effect_overlay_vis_hitsplat_lore_accurate { }
 
-// tg: code/datums/components/hitsplat.dm:165
-[DmPath("/obj/effect/overlay/vis/hitsplat/debugging"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_overlay_vis_hitsplat_debugging : obj_effect_overlay_vis_hitsplat
+// tg: code/datums/components/hitsplat.dm:165 (the var block of a hand-written class)
+[DmPath("/obj/effect/overlay/vis/hitsplat/debugging")]
+public partial class obj_effect_overlay_vis_hitsplat_debugging
 {
     // tg: code/datums/components/hitsplat.dm:165
     public obj_effect_overlay_vis_hitsplat_debugging()

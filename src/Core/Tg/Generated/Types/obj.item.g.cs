@@ -2837,9 +2837,9 @@ public partial class obj_item_multitool
     }
 }
 
-// tg: code/datums/proximity_monitor/field.dm:168
-[DmPath("/obj/item/multitool/field_debug"), DmGeneratedOnly, DmInert]
-public partial class obj_item_multitool_field_debug : obj_item_multitool
+// tg: code/datums/proximity_monitor/field.dm:168 (the var block of a hand-written class)
+[DmPath("/obj/item/multitool/field_debug")]
+public partial class obj_item_multitool_field_debug
 {
     public float? operating = 0; // tg: code/datums/proximity_monitor/field.dm:171
     public float range_to_use = 5; // tg: code/datums/proximity_monitor/field.dm:172

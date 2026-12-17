@@ -863,7 +863,7 @@ proc	/	icon_metadata	code/__HELPERS/icons.dm:1191	file	no	-	global
 proc	/	icon_states_fast	code/__HELPERS/icons.dm:1223	file	yes	full	global
 proc	/	icon_transformer_from_list	code/modules/asset_cache/spritesheet/batched/universal_icon.dm:354	input	no	-	global
 proc	/	iconstate2appearance	code/controllers/subsystem/overlays.dm:29	icon,iconstate	yes	full	global
-proc	/	immerse_player	code/modules/admin/verbs/admin.dm:246	target,toggle,remove	no	-	global
+proc	/	immerse_player	code/modules/admin/verbs/admin.dm:246	target,toggle,remove	yes	full	global
 proc	/	inLineOfSight	code/__HELPERS/spatial_info.dm:253	X1,Y1,X2,Y2,Z,PX1,PY1,PX2,PY2	yes	full	global
 proc	/	individual_logging_panel_link	code/modules/admin/verbs/individual_logging.dm:72	M,log_type,log_src,label,selected_src,selected_type	yes	full	global
 proc	/	init_Exports	code/_globalvars/lists/cargo.dm:23		yes	full	global
@@ -1405,7 +1405,7 @@ proc	/	sheets_from_value	code/game/atom/atom_materials.dm:663	value,sheet_amount
 proc	/	shell_url_scrub	code/__HELPERS/shell.dm:46	url	no	-	global
 proc	/	should_border_obj_smooth	code/__HELPERS/icon_smoothing.dm:122	border_obj,target,direction	yes	full	global
 proc	/	should_visual_organ_apply_to	code/modules/surgery/organs/external/_visual_organs.dm:52	organpath,target	yes	full	global
-proc	/	show_blueprints	code/modules/clothing/glasses/engine_goggles.dm:189	viewer,range,duration	yes	skeleton	global
+proc	/	show_blueprints	code/modules/clothing/glasses/engine_goggles.dm:189	viewer,range,duration	yes	full	global
 proc	/	show_individual_logging_panel	code/modules/admin/verbs/individual_logging.dm:1	M,source,type	yes	full	global
 proc	/	show_radial_menu	code/_onclick/hud/screen_objects/radial.dm:398	user,anchor,choices,uniqueid,radius,custom_check,require_near,tooltips,no_repeat_close,radial_slice_icon,autopick_single_option,button_animation_flags,click_on_hover,user_space,check_delay,display_close_button,radial_menu_offset	yes	full	global
 proc	/	show_radial_menu_persistent	code/_onclick/hud/screen_objects/radial_persistent.dm:65	user,anchor,choices,select_proc,uniqueid,radius,tooltips,radial_slice_icon,custom_check	yes	full	global
@@ -11236,13 +11236,13 @@ type	/datum/outfit/centcom/death_commando/officer	/datum/outfit/centcom/death_co
 proc	/datum/outfit/centcom/death_commando/officer	post_equip	code/modules/clothing/outfits/ert.dm:480	squaddie,visuals_only	yes	full	proc
 type	/datum/outfit/centcom/militia	/datum/outfit/centcom	code/modules/clothing/outfits/ert.dm:556	live	datum_outfit_centcom_militia	0	0
 type	/datum/outfit/centcom/militia/general	/datum/outfit/centcom/militia	code/modules/clothing/outfits/ert.dm:578	live	datum_outfit_centcom_militia_general	0	0
-type	/datum/outfit/centcom/spec_ops	/datum/outfit/centcom	code/modules/clothing/outfits/standard.dm:2	inert	datum_outfit_centcom_spec_ops	0	0
-proc	/datum/outfit/centcom/spec_ops	post_equip	code/modules/clothing/outfits/standard.dm:18	H,visuals_only	no	-	proc
-type	/datum/outfit/centcom/commander	/datum/outfit/centcom	code/modules/clothing/outfits/standard.dm:236	inert	datum_outfit_centcom_commander	0	0
-proc	/datum/outfit/centcom/commander	post_equip	code/modules/clothing/outfits/standard.dm:253	H,visuals_only	no	-	proc
-type	/datum/outfit/centcom/commander/mod	/datum/outfit/centcom/commander	code/modules/clothing/outfits/standard.dm:264	inert	datum_outfit_centcom_commander_mod	0	0
-type	/datum/outfit/centcom/soviet	/datum/outfit/centcom	code/modules/clothing/outfits/standard.dm:351	inert	datum_outfit_centcom_soviet	0	0
-proc	/datum/outfit/centcom/soviet	post_equip	code/modules/clothing/outfits/standard.dm:365	H,visuals_only	no	-	proc
+type	/datum/outfit/centcom/spec_ops	/datum/outfit/centcom	code/modules/clothing/outfits/standard.dm:2	live	datum_outfit_centcom_spec_ops	1	0
+proc	/datum/outfit/centcom/spec_ops	post_equip	code/modules/clothing/outfits/standard.dm:18	H,visuals_only	yes	full	proc
+type	/datum/outfit/centcom/commander	/datum/outfit/centcom	code/modules/clothing/outfits/standard.dm:236	live	datum_outfit_centcom_commander	1	0
+proc	/datum/outfit/centcom/commander	post_equip	code/modules/clothing/outfits/standard.dm:253	H,visuals_only	yes	full	proc
+type	/datum/outfit/centcom/commander/mod	/datum/outfit/centcom/commander	code/modules/clothing/outfits/standard.dm:264	live	datum_outfit_centcom_commander_mod	0	0
+type	/datum/outfit/centcom/soviet	/datum/outfit/centcom	code/modules/clothing/outfits/standard.dm:351	live	datum_outfit_centcom_soviet	1	0
+proc	/datum/outfit/centcom/soviet	post_equip	code/modules/clothing/outfits/standard.dm:365	H,visuals_only	yes	full	proc
 type	/datum/outfit/santa	/datum/outfit	code/modules/clothing/outfits/event.dm:2	live	datum_outfit_santa	1	0
 proc	/datum/outfit/santa	post_equip	code/modules/clothing/outfits/event.dm:17	user,visuals_only	yes	full	proc
 type	/datum/outfit/plasmaman	/datum/outfit	code/modules/clothing/outfits/plasmaman.dm:2	live	datum_outfit_plasmaman	0	0
@@ -11293,41 +11293,41 @@ type	/datum/outfit/space	/datum/outfit	code/modules/clothing/outfits/standard.dm
 type	/datum/outfit/tournament	/datum/outfit	code/modules/clothing/outfits/standard.dm:43	live	datum_outfit_tournament	0	0
 type	/datum/outfit/tournament/green	/datum/outfit/tournament	code/modules/clothing/outfits/standard.dm:54	live	datum_outfit_tournament_green	0	0
 type	/datum/outfit/tournament/gangster	/datum/outfit/tournament	code/modules/clothing/outfits/standard.dm:59	live	datum_outfit_tournament_gangster	0	0
-type	/datum/outfit/tournament/janitor	/datum/outfit/tournament	code/modules/clothing/outfits/standard.dm:70	inert	datum_outfit_tournament_janitor	0	0
-proc	/datum/outfit/tournament/janitor	post_equip	code/modules/clothing/outfits/standard.dm:84	H,visuals_only	no	-	proc
+type	/datum/outfit/tournament/janitor	/datum/outfit/tournament	code/modules/clothing/outfits/standard.dm:70	live	datum_outfit_tournament_janitor	1	0
+proc	/datum/outfit/tournament/janitor	post_equip	code/modules/clothing/outfits/standard.dm:84	H,visuals_only	yes	full	proc
 type	/datum/outfit/laser_tag	/datum/outfit	code/modules/clothing/outfits/standard.dm:92	live	datum_outfit_laser_tag	0	0
 type	/datum/outfit/laser_tag/blue	/datum/outfit/laser_tag	code/modules/clothing/outfits/standard.dm:138	live	datum_outfit_laser_tag_blue	0	0
 type	/datum/outfit/traitor_cutout	/datum/outfit	code/modules/clothing/outfits/standard.dm:105	live	datum_outfit_traitor_cutout	0	0
 type	/datum/outfit/heretic_hallucination	/datum/outfit	code/modules/clothing/outfits/standard.dm:117	live	datum_outfit_heretic_hallucination	0	0
 type	/datum/outfit/rev_cutout	/datum/outfit	code/modules/clothing/outfits/standard.dm:127	live	datum_outfit_rev_cutout	0	0
-type	/datum/outfit/tunnel_clown	/datum/outfit	code/modules/clothing/outfits/standard.dm:148	inert	datum_outfit_tunnel_clown	0	0
-proc	/datum/outfit/tunnel_clown	post_equip	code/modules/clothing/outfits/standard.dm:163	H,visuals_only	no	-	proc
-type	/datum/outfit/psycho	/datum/outfit	code/modules/clothing/outfits/standard.dm:173	inert	datum_outfit_psycho	0	0
-proc	/datum/outfit/psycho	post_equip	code/modules/clothing/outfits/standard.dm:187	H	no	-	proc
-type	/datum/outfit/assassin	/datum/outfit	code/modules/clothing/outfits/standard.dm:195	inert	datum_outfit_assassin	0	0
-proc	/datum/outfit/assassin	post_equip	code/modules/clothing/outfits/standard.dm:209	H,visuals_only	no	-	proc
+type	/datum/outfit/tunnel_clown	/datum/outfit	code/modules/clothing/outfits/standard.dm:148	live	datum_outfit_tunnel_clown	1	0
+proc	/datum/outfit/tunnel_clown	post_equip	code/modules/clothing/outfits/standard.dm:163	H,visuals_only	yes	full	proc
+type	/datum/outfit/psycho	/datum/outfit	code/modules/clothing/outfits/standard.dm:173	live	datum_outfit_psycho	1	0
+proc	/datum/outfit/psycho	post_equip	code/modules/clothing/outfits/standard.dm:187	H	yes	full	proc
+type	/datum/outfit/assassin	/datum/outfit	code/modules/clothing/outfits/standard.dm:195	live	datum_outfit_assassin	1	0
+proc	/datum/outfit/assassin	post_equip	code/modules/clothing/outfits/standard.dm:209	H,visuals_only	yes	full	proc
 type	/datum/outfit/ghost_cultist	/datum/outfit	code/modules/clothing/outfits/standard.dm:274	live	datum_outfit_ghost_cultist	0	0
 type	/datum/outfit/cult_cutout	/datum/outfit	code/modules/clothing/outfits/standard.dm:282	live	datum_outfit_cult_cutout	0	0
 type	/datum/outfit/wizard	/datum/outfit	code/modules/clothing/outfits/standard.dm:291	live	datum_outfit_wizard	1	0
 proc	/datum/outfit/wizard	post_equip	code/modules/clothing/outfits/standard.dm:306	wizard,visuals_only	yes	full	proc
-type	/datum/outfit/wizard/bookless	/datum/outfit/wizard	code/modules/clothing/outfits/standard.dm:315	inert	datum_outfit_wizard_bookless	0	0
-proc	/datum/outfit/wizard/bookless	post_equip	code/modules/clothing/outfits/standard.dm:318	wizard,visuals_only	no	-	proc
+type	/datum/outfit/wizard/bookless	/datum/outfit/wizard	code/modules/clothing/outfits/standard.dm:315	live	datum_outfit_wizard_bookless	1	0
+proc	/datum/outfit/wizard/bookless	post_equip	code/modules/clothing/outfits/standard.dm:318	wizard,visuals_only	yes	full	proc
 type	/datum/outfit/wizard/apprentice	/datum/outfit/wizard	code/modules/clothing/outfits/standard.dm:322	live	datum_outfit_wizard_apprentice	0	0
 type	/datum/outfit/wizard/red	/datum/outfit/wizard	code/modules/clothing/outfits/standard.dm:330	live	datum_outfit_wizard_red	0	0
 type	/datum/outfit/wizard/weeb	/datum/outfit/wizard	code/modules/clothing/outfits/standard.dm:336	live	datum_outfit_wizard_weeb	0	0
 type	/datum/outfit/wizard/academy	/datum/outfit/wizard	code/modules/clothing/outfits/standard.dm:343	live	datum_outfit_wizard_academy	0	0
-type	/datum/outfit/mobster	/datum/outfit	code/modules/clothing/outfits/standard.dm:377	inert	datum_outfit_mobster	0	0
-proc	/datum/outfit/mobster	post_equip	code/modules/clothing/outfits/standard.dm:390	H,visuals_only	no	-	proc
-type	/datum/outfit/chrono_agent	/datum/outfit	code/modules/clothing/outfits/standard.dm:400	inert	datum_outfit_chrono_agent	0	0
-proc	/datum/outfit/chrono_agent	post_equip	code/modules/clothing/outfits/standard.dm:407	agent,visuals_only	no	-	proc
-type	/datum/outfit/debug	/datum/outfit	code/modules/clothing/outfits/standard.dm:416	inert	datum_outfit_debug	0	0
-proc	/datum/outfit/debug	post_equip	code/modules/clothing/outfits/standard.dm:440	H,visuals_only	no	-	proc
-type	/datum/outfit/admin	/datum/outfit	code/modules/clothing/outfits/standard.dm:447	inert	datum_outfit_admin	0	0
-proc	/datum/outfit/admin	post_equip	code/modules/clothing/outfits/standard.dm:472	H,visuals_only	no	-	proc
-type	/datum/outfit/vr	/datum/outfit	code/modules/clothing/outfits/vr.dm:2	inert	datum_outfit_vr	0	0
-proc	/datum/outfit/vr	pre_equip	code/modules/clothing/outfits/vr.dm:10	H	no	-	proc
-type	/datum/outfit/vr/syndicate	/datum/outfit/vr	code/modules/clothing/outfits/vr.dm:14	inert	datum_outfit_vr_syndicate	0	0
-proc	/datum/outfit/vr/syndicate	post_equip	code/modules/clothing/outfits/vr.dm:27	H	no	-	proc
+type	/datum/outfit/mobster	/datum/outfit	code/modules/clothing/outfits/standard.dm:377	live	datum_outfit_mobster	1	0
+proc	/datum/outfit/mobster	post_equip	code/modules/clothing/outfits/standard.dm:390	H,visuals_only	yes	full	proc
+type	/datum/outfit/chrono_agent	/datum/outfit	code/modules/clothing/outfits/standard.dm:400	live	datum_outfit_chrono_agent	1	0
+proc	/datum/outfit/chrono_agent	post_equip	code/modules/clothing/outfits/standard.dm:407	agent,visuals_only	yes	full	proc
+type	/datum/outfit/debug	/datum/outfit	code/modules/clothing/outfits/standard.dm:416	live	datum_outfit_debug	1	0
+proc	/datum/outfit/debug	post_equip	code/modules/clothing/outfits/standard.dm:440	H,visuals_only	yes	full	proc
+type	/datum/outfit/admin	/datum/outfit	code/modules/clothing/outfits/standard.dm:447	live	datum_outfit_admin	1	0
+proc	/datum/outfit/admin	post_equip	code/modules/clothing/outfits/standard.dm:472	H,visuals_only	yes	full	proc
+type	/datum/outfit/vr	/datum/outfit	code/modules/clothing/outfits/vr.dm:2	live	datum_outfit_vr	1	0
+proc	/datum/outfit/vr	pre_equip	code/modules/clothing/outfits/vr.dm:10	H	yes	full	proc
+type	/datum/outfit/vr/syndicate	/datum/outfit/vr	code/modules/clothing/outfits/vr.dm:14	live	datum_outfit_vr_syndicate	1	0
+proc	/datum/outfit/vr/syndicate	post_equip	code/modules/clothing/outfits/vr.dm:27	H	yes	full	proc
 type	/datum/outfit/varedit	/datum/outfit	code/modules/clothing/outfits/vv_outfit.dm:4	live	datum_outfit_varedit	1	0
 proc	/datum/outfit/varedit	pre_equip	code/modules/clothing/outfits/vv_outfit.dm:9	equipping_mob,visuals_only	yes	full	proc
 proc	/datum/outfit/varedit	set_equipment_by_slot	code/modules/clothing/outfits/vv_outfit.dm:13	slot,item_path	yes	full	proc root
@@ -18871,17 +18871,17 @@ proc	/datum/component/hide_weather_planes	perspective_changed	code/datums/compon
 proc	/datum/component/hide_weather_planes	update_by_z	code/datums/components/hide_weather_planes.dm:95	new_turf	no	-	proc root
 proc	/datum/component/hide_weather_planes	weather_started	code/datums/components/hide_weather_planes.dm:110	source,starting	no	-	proc root
 proc	/datum/component/hide_weather_planes	weather_finished	code/datums/components/hide_weather_planes.dm:126	source,stopping	no	-	proc root
-type	/datum/component/hitsplat	/datum/component	code/datums/components/hitsplat.dm:6	inert	datum_component_hitsplat	0	0
-proc	/datum/component/hitsplat	Initialize	code/datums/components/hitsplat.dm:20	hitsplat_type,only_attacks	no	-	proc
-proc	/datum/component/hitsplat	RegisterWithParent	code/datums/components/hitsplat.dm:27		no	-	proc
-proc	/datum/component/hitsplat	UnregisterFromParent	code/datums/components/hitsplat.dm:35		no	-	proc
-proc	/datum/component/hitsplat	after_attackby	code/datums/components/hitsplat.dm:42	target,weapon	no	-	proc root
-proc	/datum/component/hitsplat	on_attacked	code/datums/components/hitsplat.dm:48	source,damage_amount,damagetype,def_zone,blocked	no	-	proc root
-proc	/datum/component/hitsplat	on_damage_adjusted	code/datums/components/hitsplat.dm:55	source,type,amount	no	-	proc root
-proc	/datum/component/hitsplat	on_limb_damage	code/datums/components/hitsplat.dm:62	our_mob,limb,brute,burn	no	-	proc root
-proc	/datum/component/hitsplat	spawn_hitsplat	code/datums/components/hitsplat.dm:70	amount,type	no	-	proc root
-proc	/datum/component/hitsplat	add_hitsplat	code/datums/components/hitsplat.dm:75	new_hitsplat	no	-	proc root
-proc	/datum/component/hitsplat	on_hitsplat_delete	code/datums/components/hitsplat.dm:95	source	no	-	proc root
+type	/datum/component/hitsplat	/datum/component	code/datums/components/hitsplat.dm:6	live	datum_component_hitsplat	1	0
+proc	/datum/component/hitsplat	Initialize	code/datums/components/hitsplat.dm:20	hitsplat_type,only_attacks	yes	full	proc
+proc	/datum/component/hitsplat	RegisterWithParent	code/datums/components/hitsplat.dm:27		yes	full	proc
+proc	/datum/component/hitsplat	UnregisterFromParent	code/datums/components/hitsplat.dm:35		yes	full	proc
+proc	/datum/component/hitsplat	after_attackby	code/datums/components/hitsplat.dm:42	target,weapon	yes	full	proc root
+proc	/datum/component/hitsplat	on_attacked	code/datums/components/hitsplat.dm:48	source,damage_amount,damagetype,def_zone,blocked	yes	full	proc root
+proc	/datum/component/hitsplat	on_damage_adjusted	code/datums/components/hitsplat.dm:55	source,type,amount	yes	full	proc root
+proc	/datum/component/hitsplat	on_limb_damage	code/datums/components/hitsplat.dm:62	our_mob,limb,brute,burn	yes	full	proc root
+proc	/datum/component/hitsplat	spawn_hitsplat	code/datums/components/hitsplat.dm:70	amount,type	yes	full	proc root
+proc	/datum/component/hitsplat	add_hitsplat	code/datums/components/hitsplat.dm:75	new_hitsplat	yes	full	proc root
+proc	/datum/component/hitsplat	on_hitsplat_delete	code/datums/components/hitsplat.dm:95	source	yes	full	proc root
 type	/datum/component/holderloving	/datum/component	code/datums/components/holderloving.dm:12	live	datum_component_holderloving	1	0
 proc	/datum/component/holderloving	Initialize	code/datums/components/holderloving.dm:14	holder	yes	full	proc
 proc	/datum/component/holderloving	RegisterWithParent	code/datums/components/holderloving.dm:19		yes	full	proc
@@ -19175,17 +19175,17 @@ proc	/datum/component/manual_blinking	check_added_organ	code/datums/components/m
 proc	/datum/component/manual_blinking	check_removed_organ	code/datums/components/manual_blinking.dm:96	who_cares,removed_organ	yes	full	proc root
 proc	/datum/component/manual_blinking	check_emote	code/datums/components/manual_blinking.dm:103	user,emote	yes	full	proc root
 proc	/datum/component/manual_blinking	on_dropper	code/datums/components/manual_blinking.dm:115	source,user,dropper,reagents,fraction	yes	full	proc root
-type	/datum/component/manual_breathing	/datum/component	code/datums/components/manual_breathing.dm:2	inert	datum_component_manual_breathing	0	0
-proc	/datum/component/manual_breathing	Initialize	code/datums/components/manual_breathing.dm:13		no	-	proc
-proc	/datum/component/manual_breathing	Destroy	code/datums/components/manual_breathing.dm:25	force	no	-	proc
-proc	/datum/component/manual_breathing	RegisterWithParent	code/datums/components/manual_breathing.dm:31		no	-	proc
-proc	/datum/component/manual_breathing	UnregisterFromParent	code/datums/components/manual_breathing.dm:38		no	-	proc
-proc	/datum/component/manual_breathing	restart	code/datums/components/manual_breathing.dm:45		no	-	proc root
-proc	/datum/component/manual_breathing	pause	code/datums/components/manual_breathing.dm:50		no	-	proc root
-proc	/datum/component/manual_breathing	process	code/datums/components/manual_breathing.dm:55		no	-	proc
-proc	/datum/component/manual_breathing	check_added_organ	code/datums/components/manual_breathing.dm:71	who_cares,O	no	-	proc root
-proc	/datum/component/manual_breathing	check_removed_organ	code/datums/components/manual_breathing.dm:80	who_cares,O	no	-	proc root
-proc	/datum/component/manual_breathing	check_emote	code/datums/components/manual_breathing.dm:89	user,emote	no	-	proc root
+type	/datum/component/manual_breathing	/datum/component	code/datums/components/manual_breathing.dm:2	live	datum_component_manual_breathing	1	0
+proc	/datum/component/manual_breathing	Initialize	code/datums/components/manual_breathing.dm:13		yes	full	proc
+proc	/datum/component/manual_breathing	Destroy	code/datums/components/manual_breathing.dm:25	force	yes	full	proc
+proc	/datum/component/manual_breathing	RegisterWithParent	code/datums/components/manual_breathing.dm:31		yes	full	proc
+proc	/datum/component/manual_breathing	UnregisterFromParent	code/datums/components/manual_breathing.dm:38		yes	full	proc
+proc	/datum/component/manual_breathing	restart	code/datums/components/manual_breathing.dm:45		yes	full	proc root
+proc	/datum/component/manual_breathing	pause	code/datums/components/manual_breathing.dm:50		yes	full	proc root
+proc	/datum/component/manual_breathing	process	code/datums/components/manual_breathing.dm:55		yes	full	proc
+proc	/datum/component/manual_breathing	check_added_organ	code/datums/components/manual_breathing.dm:71	who_cares,O	yes	full	proc root
+proc	/datum/component/manual_breathing	check_removed_organ	code/datums/components/manual_breathing.dm:80	who_cares,O	yes	full	proc root
+proc	/datum/component/manual_breathing	check_emote	code/datums/components/manual_breathing.dm:89	user,emote	yes	full	proc root
 type	/datum/component/manual_heart	/datum/component	code/datums/components/manual_heart.dm:12	live	datum_component_manual_heart	1	0
 proc	/datum/component/manual_heart	Initialize	code/datums/components/manual_heart.dm:30	pump_delay,blood_loss,heal_brute,heal_burn,heal_oxy	yes	full	proc
 proc	/datum/component/manual_heart	Destroy	code/datums/components/manual_heart.dm:44		yes	full	proc
@@ -28367,11 +28367,11 @@ proc	/datum/proximity_monitor/advanced	field_turf_crossed	code/datums/proximity_
 proc	/datum/proximity_monitor/advanced	field_turf_uncrossed	code/datums/proximity_monitor/field.dm:155	movable,old_location,new_location	yes	full	proc root
 proc	/datum/proximity_monitor/advanced	field_edge_crossed	code/datums/proximity_monitor/field.dm:158	movable,old_location,new_location	yes	full	proc root
 proc	/datum/proximity_monitor/advanced	field_edge_uncrossed	code/datums/proximity_monitor/field.dm:162	movable,old_location,new_location	yes	full	proc root
-type	/datum/proximity_monitor/advanced/debug	/datum/proximity_monitor/advanced	code/datums/proximity_monitor/field.dm:199	inert	datum_proximity_monitor_advanced_debug	0	0
-proc	/datum/proximity_monitor/advanced/debug	setup_edge_turf	code/datums/proximity_monitor/field.dm:203	target	no	-	proc
-proc	/datum/proximity_monitor/advanced/debug	cleanup_edge_turf	code/datums/proximity_monitor/field.dm:207	target	no	-	proc
-proc	/datum/proximity_monitor/advanced/debug	setup_field_turf	code/datums/proximity_monitor/field.dm:211	target	no	-	proc
-proc	/datum/proximity_monitor/advanced/debug	cleanup_field_turf	code/datums/proximity_monitor/field.dm:215	target	no	-	proc
+type	/datum/proximity_monitor/advanced/debug	/datum/proximity_monitor/advanced	code/datums/proximity_monitor/field.dm:199	live	datum_proximity_monitor_advanced_debug	1	0
+proc	/datum/proximity_monitor/advanced/debug	setup_edge_turf	code/datums/proximity_monitor/field.dm:203	target	yes	full	proc
+proc	/datum/proximity_monitor/advanced/debug	cleanup_edge_turf	code/datums/proximity_monitor/field.dm:207	target	yes	full	proc
+proc	/datum/proximity_monitor/advanced/debug	setup_field_turf	code/datums/proximity_monitor/field.dm:211	target	yes	full	proc
+proc	/datum/proximity_monitor/advanced/debug	cleanup_field_turf	code/datums/proximity_monitor/field.dm:215	target	yes	full	proc
 type	/datum/proximity_monitor/advanced/ai_target_tracking	/datum/proximity_monitor/advanced	code/datums/proximity_monitor/fields/ai_target_tracking.dm:3	inert	datum_proximity_monitor_advanced_ai_target_tracking	0	0
 proc	/datum/proximity_monitor/advanced/ai_target_tracking	New	code/datums/proximity_monitor/fields/ai_target_tracking.dm:23	_host,range,_ignore_if_not_on_turf,owning_behavior,controller,target_key,targeting_strategy,hiding_location_key	no	-	proc
 proc	/datum/proximity_monitor/advanced/ai_target_tracking	Destroy	code/datums/proximity_monitor/fields/ai_target_tracking.dm:42		no	-	proc
@@ -33615,17 +33615,17 @@ proc	/datum/smite/ghost_control	ghost_speed	code/modules/admin/smites/ghost_cont
 type	/datum/smite/gib	/datum/smite	code/modules/admin/smites/gib.dm:3	live	datum_smite_gib	1	0
 proc	/datum/smite/gib	effect	code/modules/admin/smites/gib.dm:5	user,target	yes	full	proc
 type	/datum/smite/gib/divine	/datum/smite/gib	code/modules/admin/smites/gib.dm:10	live	datum_smite_gib_divine	0	0
-type	/datum/smite/hitsplat	/datum/smite	code/modules/admin/smites/hitsplat.dm:2	inert	datum_smite_hitsplat	0	0
-proc	/datum/smite/hitsplat	effect	code/modules/admin/smites/hitsplat.dm:4	user,target	no	-	proc
-type	/datum/smite/hitsplat/stackout	/datum/smite/hitsplat	code/modules/admin/smites/hitsplat.dm:11	inert	datum_smite_hitsplat_stackout	0	0
-proc	/datum/smite/hitsplat/stackout	effect	code/modules/admin/smites/hitsplat.dm:13	user,target	no	-	proc
+type	/datum/smite/hitsplat	/datum/smite	code/modules/admin/smites/hitsplat.dm:2	live	datum_smite_hitsplat	1	0
+proc	/datum/smite/hitsplat	effect	code/modules/admin/smites/hitsplat.dm:4	user,target	yes	full	proc
+type	/datum/smite/hitsplat/stackout	/datum/smite/hitsplat	code/modules/admin/smites/hitsplat.dm:11	live	datum_smite_hitsplat_stackout	1	0
+proc	/datum/smite/hitsplat/stackout	effect	code/modules/admin/smites/hitsplat.dm:13	user,target	yes	full	proc
 type	/datum/smite/custom_imaginary_friend	/datum/smite	code/modules/admin/smites/imaginary_friend_special.dm:19	live	datum_smite_custom_imaginary_friend	1	0
 proc	/datum/smite/custom_imaginary_friend	configure	code/modules/admin/smites/imaginary_friend_special.dm:27	user	yes	full	proc
 proc	/datum/smite/custom_imaginary_friend	poll_ghosts	code/modules/admin/smites/imaginary_friend_special.dm:55	user,target	yes	full	proc root
 proc	/datum/smite/custom_imaginary_friend	pick_client	code/modules/admin/smites/imaginary_friend_special.dm:79	user	yes	full	proc root
 proc	/datum/smite/custom_imaginary_friend	effect	code/modules/admin/smites/imaginary_friend_special.dm:104	user,target	yes	full	proc
-type	/datum/smite/immerse	/datum/smite	code/modules/admin/smites/immerse.dm:3	inert	datum_smite_immerse	0	0
-proc	/datum/smite/immerse	effect	code/modules/admin/smites/immerse.dm:5	user,target	no	-	proc
+type	/datum/smite/immerse	/datum/smite	code/modules/admin/smites/immerse.dm:3	live	datum_smite_immerse	1	0
+proc	/datum/smite/immerse	effect	code/modules/admin/smites/immerse.dm:5	user,target	yes	full	proc
 type	/datum/smite/knot_shoes	/datum/smite	code/modules/admin/smites/knot_shoes.dm:3	live	datum_smite_knot_shoes	1	0
 proc	/datum/smite/knot_shoes	effect	code/modules/admin/smites/knot_shoes.dm:5	user,target	yes	full	proc
 type	/datum/smite/lightning	/datum/smite	code/modules/admin/smites/lightning.dm:3	live	datum_smite_lightning	1	0
@@ -66513,11 +66513,11 @@ proc	/obj/item/multitool	scan_apc	code/game/objects/items/devices/multitool.dm:6
 proc	/obj/item/multitool	suicide_act	code/game/objects/items/devices/multitool.dm:121	user	yes	full	proc
 proc	/obj/item/multitool	set_buffer	code/game/objects/items/devices/multitool.dm:131	buffer	yes	full	proc root
 proc	/obj/item/multitool	remove_buffer	code/game/objects/items/devices/multitool.dm:145	source	yes	full	proc root
-type	/obj/item/multitool/field_debug	/obj/item/multitool	code/datums/proximity_monitor/field.dm:168	inert	obj_item_multitool_field_debug	0	0
-proc	/obj/item/multitool/field_debug	Destroy	code/datums/proximity_monitor/field.dm:175		no	-	proc
-proc	/obj/item/multitool/field_debug	setup_debug_field	code/datums/proximity_monitor/field.dm:179		no	-	proc root
-proc	/obj/item/multitool/field_debug	attack_self	code/datums/proximity_monitor/field.dm:185	user	no	-	proc
-proc	/obj/item/multitool/field_debug	attack_self_secondary	code/datums/proximity_monitor/field.dm:193	user,modifiers	no	-	proc
+type	/obj/item/multitool/field_debug	/obj/item/multitool	code/datums/proximity_monitor/field.dm:168	live	obj_item_multitool_field_debug	1	0
+proc	/obj/item/multitool/field_debug	Destroy	code/datums/proximity_monitor/field.dm:175		yes	full	proc
+proc	/obj/item/multitool/field_debug	setup_debug_field	code/datums/proximity_monitor/field.dm:179		yes	full	proc root
+proc	/obj/item/multitool/field_debug	attack_self	code/datums/proximity_monitor/field.dm:185	user	yes	full	proc
+proc	/obj/item/multitool/field_debug	attack_self_secondary	code/datums/proximity_monitor/field.dm:193	user,modifiers	yes	full	proc
 type	/obj/item/multitool/ai_detect	/obj/item/multitool	code/game/objects/items/devices/multitool.dm:153	live	obj_item_multitool_ai_detect	1	0
 proc	/obj/item/multitool/ai_detect	examine	code/game/objects/items/devices/multitool.dm:175	user	yes	full	proc
 proc	/obj/item/multitool/ai_detect	Destroy	code/game/objects/items/devices/multitool.dm:188		yes	full	proc
@@ -94273,13 +94273,13 @@ proc	/obj/effect/overlay/happiness_overlay	Initialize	code/datums/components/hap
 proc	/obj/effect/overlay/happiness_overlay	set_hearts	code/datums/components/happiness.dm:158	happiness_percentage	yes	full	proc root
 proc	/obj/effect/overlay/happiness_overlay	update_overlays	code/datums/components/happiness.dm:162		yes	full	proc
 type	/obj/effect/overlay/vis	/obj/effect/overlay	code/game/objects/effects/overlays.dm:38	base	obj_effect_overlay_vis	1	0
-type	/obj/effect/overlay/vis/hitsplat	/obj/effect/overlay/vis	code/datums/components/hitsplat.dm:104	inert	obj_effect_overlay_vis_hitsplat	0	0
-proc	/obj/effect/overlay/vis/hitsplat	Initialize	code/datums/components/hitsplat.dm:120	mapload	no	-	proc
-proc	/obj/effect/overlay/vis/hitsplat	set_damage_amount	code/datums/components/hitsplat.dm:124	damage_number,damage_type	no	-	proc root
-type	/obj/effect/overlay/vis/hitsplat/lore_accurate	/obj/effect/overlay/vis/hitsplat	code/datums/components/hitsplat.dm:154	inert	obj_effect_overlay_vis_hitsplat_lore_accurate	0	0
-proc	/obj/effect/overlay/vis/hitsplat/lore_accurate	update_overlays	code/datums/components/hitsplat.dm:154		no	-	proc
-type	/obj/effect/overlay/vis/hitsplat/debugging	/obj/effect/overlay/vis/hitsplat	code/datums/components/hitsplat.dm:165	inert	obj_effect_overlay_vis_hitsplat_debugging	0	0
-proc	/obj/effect/overlay/vis/hitsplat/debugging	update_overlays	code/datums/components/hitsplat.dm:170		no	-	proc
+type	/obj/effect/overlay/vis/hitsplat	/obj/effect/overlay/vis	code/datums/components/hitsplat.dm:104	live	obj_effect_overlay_vis_hitsplat	1	0
+proc	/obj/effect/overlay/vis/hitsplat	Initialize	code/datums/components/hitsplat.dm:120	mapload	yes	full	proc
+proc	/obj/effect/overlay/vis/hitsplat	set_damage_amount	code/datums/components/hitsplat.dm:124	damage_number,damage_type	yes	full	proc root
+type	/obj/effect/overlay/vis/hitsplat/lore_accurate	/obj/effect/overlay/vis/hitsplat	code/datums/components/hitsplat.dm:154	live	obj_effect_overlay_vis_hitsplat_lore_accurate	1	0
+proc	/obj/effect/overlay/vis/hitsplat/lore_accurate	update_overlays	code/datums/components/hitsplat.dm:154		yes	full	proc
+type	/obj/effect/overlay/vis/hitsplat/debugging	/obj/effect/overlay/vis/hitsplat	code/datums/components/hitsplat.dm:165	live	obj_effect_overlay_vis_hitsplat_debugging	1	0
+proc	/obj/effect/overlay/vis/hitsplat/debugging	update_overlays	code/datums/components/hitsplat.dm:170		yes	full	proc
 type	/obj/effect/overlay/vis/ride_minigame	/obj/effect/overlay/vis	code/datums/components/riding/riding_minigame.dm:259	live	obj_effect_overlay_vis_ride_minigame	0	0
 type	/obj/effect/overlay/vis/field	/obj/effect/overlay/vis	code/datums/proximity_monitor/fields/bubble.dm:124	live	obj_effect_overlay_vis_field	1	0
 proc	/obj/effect/overlay/vis/field	set_wobbly	code/datums/proximity_monitor/fields/bubble.dm:129	wobble_duration	yes	full	proc root
@@ -95136,8 +95136,8 @@ proc	/obj/effect/spawner	Initialize	code/game/objects/effects/misc.dm:28	mapload
 proc	/obj/effect/spawner	Destroy	code/game/objects/effects/misc.dm:36	force	yes	full	proc
 proc	/obj/effect/spawner	forceMove	code/game/objects/effects/misc.dm:41	destination	yes	full	proc
 proc	/obj/effect/spawner	can_spawn	code/game/objects/effects/misc.dm:47	loot	yes	full	proc root
-type	/obj/effect/spawner/debug_leash	/obj/effect/spawner	code/datums/components/leash.dm:191	inert	obj_effect_spawner_debug_leash	0	0
-proc	/obj/effect/spawner/debug_leash	Initialize	code/datums/components/leash.dm:191	mapload	no	-	proc
+type	/obj/effect/spawner/debug_leash	/obj/effect/spawner	code/datums/components/leash.dm:191	live	obj_effect_spawner_debug_leash	1	0
+proc	/obj/effect/spawner/debug_leash	Initialize	code/datums/components/leash.dm:191	mapload	yes	full	proc
 type	/obj/effect/spawner/foam_starter	/obj/effect/spawner	code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:497	live	obj_effect_spawner_foam_starter	1	0
 proc	/obj/effect/spawner/foam_starter	Initialize	code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:500	mapload	yes	full	proc
 type	/obj/effect/spawner/foam_starter/small	/obj/effect/spawner/foam_starter	code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:506	live	obj_effect_spawner_foam_starter_small	0	0

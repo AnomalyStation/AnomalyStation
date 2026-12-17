@@ -2252,9 +2252,9 @@ public partial class datum_component_hide_weather_planes : datum_component
     }
 }
 
-// tg: code/datums/components/hitsplat.dm:6
-[DmPath("/datum/component/hitsplat"), DmGeneratedOnly, DmInert]
-public partial class datum_component_hitsplat : datum_component
+// tg: code/datums/components/hitsplat.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/component/hitsplat")]
+public partial class datum_component_hitsplat
 {
     public DmList hitsplat_positions; // tg: code/datums/components/hitsplat.dm:6
     public Type hitsplat_type = typeof(obj_effect_overlay_vis_hitsplat_debugging); // tg: code/datums/components/hitsplat.dm:16
@@ -2666,9 +2666,9 @@ public partial class datum_component_manual_blinking
     }
 }
 
-// tg: code/datums/components/manual_breathing.dm:2
-[DmPath("/datum/component/manual_breathing"), DmGeneratedOnly, DmInert]
-public partial class datum_component_manual_breathing : datum_component
+// tg: code/datums/components/manual_breathing.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/manual_breathing")]
+public partial class datum_component_manual_breathing
 {
     public obj_item_organ_lungs L; // tg: code/datums/components/manual_breathing.dm:4
     public float warn_grace = 0; // tg: code/datums/components/manual_breathing.dm:5
