@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- The PDA messenger empties its message box after you send, and each chat's box keeps that chat's own unsent text.
+
 ## [1.28.0-pre-alpha] - 2026-12-16
 
 ### Protocol
