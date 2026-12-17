@@ -79,7 +79,8 @@ public static class InternetSoundSeam
 /// <param name="Volume">0 to 100.</param>
 /// <param name="FilePath">The path of an Ogg Vorbis file in the world's files, for the jukebox moderation's Play: the host reads it when it sends; null otherwise.</param>
 /// <param name="SaveName">Not null for BYOND's <c>ftp()</c>: the file at <paramref name="FilePath"/> is offered to the player to save under this name.</param>
-public sealed record WebSoundCommand(uint SoundId, int Volume, string FilePath = null, string SaveName = null);
+/// <param name="Preload">True for BYOND's <c>##action=load_rsc</c>: the sound file at <paramref name="FilePath"/> goes to the client's memory, nothing plays.</param>
+public sealed record WebSoundCommand(uint SoundId, int Volume, string FilePath = null, string SaveName = null, bool Preload = false);
 
 public partial class client
 {
@@ -118,6 +119,17 @@ public partial class client
         if (dm_web_sounds.Count >= DmWebSoundCap)
             dm_web_sounds.RemoveAt(0);
         dm_web_sounds.Add(new WebSoundCommand(0, 0, path, name ?? System.IO.Path.GetFileName(path)));
+    }
+
+    /// <summary>
+    /// BYOND's <c>client.Export("##action=load_rsc", file)</c>: the host sends the sound at <paramref name="path"/> of the world's files (one of
+    /// the server's sound folders) to this client ahead of the sound that will name it, so it plays at once then.
+    /// </summary>
+    public void load_rsc(string path)
+    {
+        if (dm_web_sounds.Count >= DmWebSoundCap)
+            dm_web_sounds.RemoveAt(0);
+        dm_web_sounds.Add(new WebSoundCommand(0, 0, path, Preload: true));
     }
 
     /// <summary>tg's <c>/datum/tgui_panel/proc/stop_music</c> (modules/tgui_panel/audio.dm:40).</summary>

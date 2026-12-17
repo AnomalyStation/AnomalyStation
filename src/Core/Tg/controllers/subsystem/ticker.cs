@@ -754,12 +754,19 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
 
 
     // tg: code/controllers/subsystem/ticker.dm:786
-    // DEVIATION(DV1400): tg copies the sound into the cache and Exports it to every client's cache (load_rsc); the port's clients read the
-    // game's sound library themselves, so the verb names a game sound and only the choice is kept
+    // the_sound is the path of the uploaded file in the world's files (Set Round End Sound keeps it under data/round_end_sounds/): load_rsc sends it
+    // to each client now, so it plays at once at the round end, before the clients move to the next round
     public virtual void SetRoundEndSound(object the_sound = null)
     {
         round_end_sound_sent = FALSE;
         round_end_sound = fcopy_rsc(the_sound);
+        foreach (object thing in Dm.each(GLOB.clients))
+        {
+            client C = thing as client;
+            if (C == null)
+                continue;
+            C.load_rsc(Dm.str(round_end_sound)); // C.Export("##action=load_rsc", round_end_sound)
+        }
         round_end_sound_sent = TRUE;
     }
 

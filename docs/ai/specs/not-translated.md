@@ -4633,11 +4633,7 @@ AD13d2 made tg's polls (the management panel and the players' voting from the lo
 
 ## 300. Play Internet Sound and the jukebox upload (D362 AD13, D370)
 
-AD13e made Play Internet Sound (the server runs yt-dlp), Request Internet Sound with the Requests Manager's PLAY act, a client file prompt for `input() as file`, the jukebox moderation verbs and the Lua editor's Upload and Run live. What waits:
-
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `code/controllers/subsystem/ticker.dm:786` | the round end sound Set Round End Sound would choose (Shutdown, `:849`, plays `round_end_sound` since B30, but an uploaded file is not on the clients) | the round end | interface.md B21 | `controllers/subsystem/ticker.cs` |
+AD13e made Play Internet Sound (the server runs yt-dlp), Request Internet Sound with the Requests Manager's PLAY act, a client file prompt for `input() as file`, the jukebox moderation verbs and the Lua editor's Upload and Run live. B40 sent the uploaded files to the clients (protocol 119's ServerFile): the jukebox's tracks, the Download and the round end sound an admin uploads. Nothing waits.
 
 ## 311. The wizard's and the blob's items left (leftovers A1, D358)
 
@@ -5077,7 +5073,6 @@ photocopier and notice board; the thirteen live-partial rows are closed. What wa
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/admin/verbs/map_export.dm:26` | `send_exported_map`'s `ftp`: the file stays on the server (`data/NAME.as3dmap`, DV1386); giving it to the admin's computer needs a server-to-client file message (a protocol change) | the Map Export verb, build mode's map export mode | the protocol's next number | `modules/admin/verbs/map_export.cs` |
 | `code/modules/admin/verbs/map_export.dm:200` | the TGM key table (`calculate_tgm_header_index`, `GLOB.save_file_chars`): the `.as3dmap` has no keys (DV1385) | none | none | `modules/admin/verbs/map_export.cs` |
 
 ## 378. The departments' machines (round-departments.md B32)

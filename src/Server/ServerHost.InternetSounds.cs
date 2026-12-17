@@ -5,6 +5,7 @@ using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
 using Anomaly.Server.Admin;
+using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Server;
 
@@ -115,6 +116,11 @@ public sealed partial class ServerHost
                 SendSavedFile(s, command.FilePath, command.SaveName);
                 continue;
             }
+            if (command.Preload)
+            {
+                SendServerSound(s, command.FilePath);
+                continue;
+            }
 
             if (command.SoundId == 0 && command.FilePath == null)
             {
@@ -156,6 +162,8 @@ public sealed partial class ServerHost
         if (refused != null)
         {
             _err.WriteLine("warning: the file " + path + " is not sent to " + s.Ckey + ": " + refused);
+            using (World.Enter())
+                to_chat(s.Client, span_warning(I18n.T("The file [] could not be sent to you ([]); it stays on the server.", path, refused)), confidential: Dm.TRUE);
             return;
         }
         Send(s, Channel.Media, Codec.Encode(new ServerFileMessage(ServerFileKind.Save, name, bytes)));

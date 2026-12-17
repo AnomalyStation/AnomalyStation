@@ -3932,19 +3932,21 @@ Tests: `Client/Render/AppearanceCompositorTests`, `Client/Models/EmissiveModelOv
 
 A new message, `ServerFile` (46, server to client, **Media**): `[u8 kind] [str(1..256) name] [varuint length 1..MaxServerFileBytes (12 MiB)]
 [bytes]` (`MessagesV119.cs`, `Codec.V119.cs`). It is BYOND's resource sending: tg plays an uploaded file as a sound (`sound(file)`: a
-jukebox's track from `config/jukebox_music/sounds/`) and hands a file to a player with `ftp()`. It is a trust boundary, and
+jukebox's track from `config/jukebox_music/sounds/`, the round end sound an admin uploaded, sent ahead with `load_rsc`) and hands a file to a player with `ftp()`. It is a trust boundary, and
 `ServerFileMessage.Check` is the one rule both ends apply (the encoder throws, the decoder refuses as a protocol error):
 
 - kind 0, **Sound**: the name is the sound's resource path, under one of `ServerFileMessage.ServerSoundFolders`
-  (`config/jukebox_music/sounds/`; no `..`, no backslash), and the bytes are an Ogg (`OggS`) or WAV (`RIFF....WAVE`) file. The client keeps it in
+  (`config/jukebox_music/sounds/`, `data/round_end_sounds/`; no `..`, no backslash), and the bytes are an Ogg (`OggS`) or WAV (`RIFF....WAVE`) file. The client keeps it in
   memory (`SoundLibrary.AddServerSound`, 128 MiB, oldest out first) for the sound events that name that path.
 - kind 1, **Save**: the name is a plain file name (no folder, drive, leading dot or control character) ending in `.ogg` or `.wav` with a sound's
   bytes, or in `.as3dmap` with UTF-8 text and no NUL. The client offers its own save dialog with the name suggested and writes the bytes only to the
   path that dialog returns; nothing received is run or opened.
 
 The server sends a Sound the first time a session's sound feed names a server sound path (`ServerHost.SendServerSound`, beside the Sounds message
-that adds the path, read once a tick from the world's files however many sessions hear it), and a Save for `client.ftp(path, name)` (the jukebox
-moderation's Download) after the tick. A file that fails the check is not sent and the server log says why; a replay sends nothing. The Media
+that adds the path, read once a tick from the world's files however many sessions hear it) or the world sends it ahead with `client.load_rsc(path)`
+(Set Round End Sound, to every client), each path once a session; and a Save for `client.ftp(path, name)` (the jukebox moderation's Download, the
+Map Export) after the tick. A file that fails the check is not sent and the server log says why (for a Save the player is told too); a replay sends
+nothing. The Media
 channel is not ordered against the State channel's sounds, so the client holds a start whose server file has not arrived (`SoundPlayer`'s
 parked starts, keyed by voice; a later command on the voice drops it) and plays it when the file comes; after 30 seconds it counts as missing.
 

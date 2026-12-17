@@ -16,7 +16,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - The basketball minigame: ghosts sign up in its lobby from the Minigames menu, play on one of eight stadiums in team uniforms with a referee, and the losers are dusted.
 - The deathmatch minigame: ghosts host and join lobbies from the Minigames menu, pick a map, loadout and modifiers, and fight it out on one of 21 arenas.
-- Jukeboxes play the tracks admins uploaded to every player near them, and the jukebox Browse window's Download saves a track to the admin's computer.
+- Uploaded jukebox tracks and custom round end sounds now reach every player, and admins can save jukebox tracks and exported maps to their computer.
 - Admins' Hitsplat, Stackout and Fully Immerse smites, the admin imaging goggles' area view, the field debug multitool and the debug and VR outfits work.
 
 - Admins' Puzzgrid smite (a four-by-four puzzle window the others must solve to free the target) and its config check verb, and the traitors' rumble royale kit, work.

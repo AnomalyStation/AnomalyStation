@@ -4,7 +4,7 @@ namespace Anomaly.Protocol;
 
 // Protocol version 119 (docs/ai/specs/protocol.md section 123; the codec: Codec.V119.cs).
 // - ServerFile (server to client, Media channel): a file of the server's that BYOND would hand the client as a resource. tg plays an uploaded file
-//   as a sound (a jukebox's track, sound(file)) and gives an admin a file with ftp(). The server sends only files it chose, up to a cap, and only
+//   as a sound (a jukebox's track, sound(file), the round end sound an admin set) and gives an admin a file with ftp(). The server sends only files it chose, up to a cap, and only
 //   of the kinds the client takes: an Ogg Vorbis or WAV sound kept in memory for the sounds that name it, or a file the player is offered to save
 //   (a sound, or a map's text). The client never runs or opens what it gets; a saved file goes only where the player's own save dialog says.
 
@@ -25,8 +25,8 @@ public enum ServerFileKind : byte
 /// </summary>
 public sealed record ServerFileMessage(ServerFileKind Kind, string Name, byte[] Bytes)
 {
-    /// <summary>The folders of the server's files that its sounds may name: the jukebox's uploaded tracks.</summary>
-    public static readonly string[] ServerSoundFolders = { "config/jukebox_music/sounds/" };
+    /// <summary>The folders of the server's files that its sounds may name: the jukebox's uploaded tracks and the uploaded round end sounds.</summary>
+    public static readonly string[] ServerSoundFolders = { "config/jukebox_music/sounds/", "data/round_end_sounds/" };
 
     /// <summary>Whether a sound path names a file of the server's (sent in a <see cref="ServerFileMessage"/>), not one of the client's sound files.</summary>
     public static bool IsServerSound(string path)

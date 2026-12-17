@@ -63,7 +63,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | done |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | **done**, section 7 |
 | B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | **done** (3 parts), section 7 |
-| B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | **done**, section 7 (the client download waits for a protocol message) |
+| B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | **done**, section 7 (the client download came with B40) |
 | B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | **done**, section 7 |
 | B20 | The events' admin setups left | 10 | 4 | done (two parts folded into one) |
 | B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | done (four parts; the verbs left are rows of not-translated 380b) |
@@ -72,7 +72,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B24 | The CTF minigame | 2 | 8 | done (the helper's commit) |
 | B25 | The basketball minigame | 2 | 5 | **done**, section 7 |
 | B26 | The deathmatch minigame | 2 | 8 | **done**, section 7 |
-| B40 | Group 2's last rows: the file sent to a client (the jukebox's uploaded tracks, an uploaded round end sound, the jukebox and map export downloads), the stale rows | 11 | 8 | in progress (parts 1-2 of 3 done) |
+| B40 | Group 2's last rows: the file sent to a client (the jukebox's uploaded tracks, an uploaded round end sound, the jukebox and map export downloads), the stale rows | 11 | 8 | **done** (3 parts), section 7 |
 
 315 rows in packages (4 of them partly done, narrowed), 29 stale on main (section 5), 2 handed to computer A's wizard
 sweep (section 4): 346 in all. About 147 hours. Each row's package id is in the inventory's
@@ -466,7 +466,7 @@ section 359+n; each package's section repeats them.
   WAV for a sound, the map text for a saved map), runs and opens nothing, and writes a saved file only through the user's own save
   dialog.
 - **Parts.** 1: the stale and reclassified rows (done). 2 (done): the message (codec, limits, protocol.md), the client's in-memory server
-  sounds and save dialog, the jukebox tracks and the Browse window's Download. 3: the uploaded round end sound, the map export
+  sounds and save dialog, the jukebox tracks and the Browse window's Download. 3 (done): the uploaded round end sound, the map export
   download, the docs and the wide sweep.
 - **Numbers.** DV1585-DV1589, seeds 20920-20939; no new not-translated section.
 
@@ -798,7 +798,7 @@ All the `get_save_vars` of the base types and the thirteen live-partial rows are
 the server's `data/` folder and its path told to the admin (DV1386): giving it to the admin's own computer needs a new
 server-to-client file message (a protocol change), which waits for the lead. Tests: `MapExportTests` (19340-19342: an exported area
 reloads with the same objects and saved vars, the save flags, the encoding) and the server's `AdminMapExportGameplayTests` (19343).
-Deviations DV1385-DV1388. B18 is done except the download.
+Deviations DV1385-DV1388. B18 is done; the download came with B40 (protocol 119's ServerFile).
 
 **B19, the path debugger's path maps.** `__HELPERS/paths/sssp.dm` whole (`/datum/path_map`: `turfs_in_range`, `generate_path`,
 `get_path_to` and `get_path_from`, `display`, `copy_from`, the comparisons, `expand`, `sanity_check`; `/datum/pathfind/sssp`, the
@@ -876,6 +876,20 @@ on every call, as the simulation keeps no static state (DV1426). Left: the cult'
 not ported) and the forcefield trail's cosmic field (the heretic's cosmic path), a row each in section 385. Tests: core
 `DeathmatchMinigameTests` (19500-19509), the window test `DeathmatchWindowTests`, and the server gameplay test `DeathmatchGameplayTests`
 (19510: two ghosts host and join from the panel, ready up, fight on Ragecage, and the survivor is announced the winner).
+
+**B40, group 2's last rows.** Protocol 119 adds one message, ServerFile (server to client, on the Media channel): BYOND's resource
+sending (`browse_rsc`, `load_rsc`, `ftp`, a `sound()` of a file the client lacks). It is a trust boundary: the server sends only files of
+its own folders it chose, up to 12 MiB, and one check on both ends allows only a sound under the server's sound folders (the jukebox's
+uploaded tracks, the uploaded round end sounds) with Ogg or WAV bytes, or a file to save with a plain name (an `.ogg` or `.wav` sound, or
+an `.as3dmap` map's UTF-8 text); the client keeps a sound in memory, offers a file to save only through the player's own save dialog,
+and runs or opens nothing. Live with it: a jukebox's uploaded track is heard by the players near it (the client holds the sound's start
+until the file arrives), the jukebox Browse window's Download (`client.ftp`), Set Round End Sound with tg's upload (the file goes to every
+client when it is set, tg's `load_rsc`, so the round end plays it at once; the other admin sound verbs stay on the game's sounds, DV1039)
+and the Map Export download (DV1386 narrowed: the file stays in the world's data folder). The stale rows closed: the photo's, notice
+board's and photocopier's `get_save_vars`, the admin and VV outfits, the species cookie, the Pathmap Test, the Atmos Control Panel's
+toggles; the cross-server topics are never (no cross-server link) and the MC tab lines of SSipintel and SSping wait for their
+subsystems. DV490 is retired, DV1073, DV1386 and DV1400 narrowed. Tests: the server's `ProtocolV119Tests`, `ServerFileClientTests`
+(20920: a track sent once, the Download, the round end sound) and `AdminMapExportGameplayTests` (the download). B40 is done.
 
 ## Progress
 

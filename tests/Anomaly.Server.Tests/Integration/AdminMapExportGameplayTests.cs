@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Server.Tests.Integration;
 
-/// <summary>tg's Map Export verb (code/modules/admin/verbs/map_export.dm) as a Debug admin uses it on a real server: the prompts, then the file.</summary>
+/// <summary>tg's Map Export verb (code/modules/admin/verbs/map_export.dm) as a Debug admin uses it on a real server: the prompts, then the file, offered to the admin's client to save.</summary>
 public sealed class AdminMapExportGameplayTests : IDisposable
 {
     private const int Second = 20;
@@ -90,5 +90,11 @@ public sealed class AdminMapExportGameplayTests : IDisposable
         Assert.StartsWith("anomaly-map 1", text);
         Assert.Contains("size 3 3 1", text);
         Assert.Contains("/obj/item/bikehorn", text);
+
+        // tg's ftp: the file goes to the admin's client, which offers it through the player's own save dialog
+        Assert.True(dbg.Client.TryTakeServerFile(out ServerFileMessage file));
+        Assert.Equal((ServerFileKind.Save, "my_room.as3dmap"), (file.Kind, file.Name));
+        Assert.Equal(text, System.Text.Encoding.UTF8.GetString(file.Bytes));
+        Assert.False(mod.Client.TryTakeServerFile(out _));
     }
 }

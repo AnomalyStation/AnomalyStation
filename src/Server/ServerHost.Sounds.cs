@@ -48,11 +48,12 @@ public sealed partial class ServerHost
     // Version 119: this tick's encoded server sounds by path (null: not sendable), read once however many sessions hear them
     private readonly Dictionary<string, byte[]> _serverSounds = new(StringComparer.Ordinal);
 
-    // A sound path the session is told for the first time that names one of the server's files (a jukebox's uploaded track, tg's sound(file)):
+    // A sound path the session is told for the first time, or one sent ahead (load_rsc), that names one of the server's files (a jukebox's uploaded track,
+    // tg's sound(file)), once a session:
     // the file goes on the Media channel, so the State channel's deltas keep flowing; the client holds the sound's start until it arrives.
     private void SendServerSound(Session s, string path)
     {
-        if (_replay || !ServerFileMessage.IsServerSound(path))
+        if (_replay || !ServerFileMessage.IsServerSound(path) || s.ServerSounds.Contains(path))
             return;
         if (!_serverSounds.TryGetValue(path, out byte[] encoded))
         {
@@ -67,6 +68,7 @@ public sealed partial class ServerHost
         if (encoded == null)
             return;
         Send(s, Channel.Media, encoded);
+        s.ServerSounds.Add(path);
         s.ServerFilesSent++;
     }
 

@@ -15,8 +15,8 @@ namespace Anomaly.Core.Tg;
 // (docs/ai/specs/map-format.md: a `.dmm` cannot carry the port's data), as a MapDocument of the area, so tg's key table (`calculate_tgm_header_index`,
 // the header and the tile blocks) is not needed: a tile is one line of members. `on_object_saved` returns members in that format
 // (`path{var = value}` joined by ` | `), and `tgm_encode` also drops line ends and backslashes from a text, which a line of the format cannot hold.
-// DEVIATION(DV1386): BYOND's `ftp` of the file to the admin has no counterpart in the client yet: `send_exported_map` writes it under the server's
-// data folder and tells the admin where. `issaved` is true for every var a `get_save_vars` names (none of them is tmp).
+// DEVIATION(DV1386): `send_exported_map` sends the file to the admin's client with ftp (its save dialog), as tg does, but keeps it in the world's
+// data folder instead of deleting it at once: the host reads it after the tick. `issaved` is true for every var a `get_save_vars` names (none of them is tmp).
 
 // tg: code/modules/admin/verbs/map_export.dm:1  ADMIN_VERB(map_export, R_DEBUG, "Map Export", ...)
 public partial class datum_admin_verb_map_export : datum_admin_verb
@@ -60,14 +60,15 @@ public partial class datum_admin_verb_map_export : datum_admin_verb
 public static partial class GlobalProcs
 {
     // tg: code/modules/admin/verbs/map_export.dm:26
-    /// <summary>Saves the exported map to a file (see DV1386) and tells <paramref name="user"/> where it is.</summary>
+    /// <summary>Saves the exported map to a file and offers it to <paramref name="user"/>'s client to save (see DV1386).</summary>
     public static void send_exported_map(object user, string name, MapDocument map)
     {
         if (name.Length == 0)
             name = "exported_map";
         string file_path = Dm.text("data/[].as3dmap", name);
         rustg_file_write(map.ToText(), file_path);
-        to_chat(user, span_notice(I18n.T("The map was saved on the server as []", file_path)), confidential: TRUE);
+        (user as client ?? (user as mob)?.client)?.ftp(file_path, Dm.text("[].as3dmap", name)); // DIRECT_OUTPUT(user, ftp(file_path, "[name].dmm"))
+        // fdel(file(file_path)) is left out: the host reads the file after the tick (DV1386)
     }
 
     // tg: code/modules/admin/verbs/map_export.dm:34
