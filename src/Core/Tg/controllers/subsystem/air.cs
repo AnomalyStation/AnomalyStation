@@ -847,7 +847,7 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
         foreach (turf active_turf in Dm.each<turf>(GLOB.active_turfs_startlist))
         {
             float turf_z = active_turf.z;
-            var level = SSmapping.z_list[turf_z] as datum_space_level;
+            var level = SSmapping?.z_list?[turf_z] as datum_space_level; // (test rooms boot without SSmapping's levels)
             DmList level_traits = Dm.list();
             foreach (object trait in Dm.each(level?.traits))
             {

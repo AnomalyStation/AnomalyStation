@@ -79,7 +79,7 @@ public partial class datum_controller_subsystem_blackbox : datum_controller_subs
     public virtual void FinalFeedback()
     {
         record_feedback("tally", "ahelp_stats", length(GLOB.ahelp_tickets?.active_tickets), "unresolved");
-        foreach (obj_machinery_telecomms_message_server messages in Dm.each_cast<obj_machinery_telecomms_message_server>(GLOB.telecomm_machines))
+        foreach (obj_machinery_telecomms_message_server messages in Dm.each<obj_machinery_telecomms_message_server>(GLOB.telecomm_machines))
         {
             if (Dm.truthy(length(messages.pda_msgs)))
                 record_feedback("tally", "radio_usage", length(messages.pda_msgs), "PDA");
