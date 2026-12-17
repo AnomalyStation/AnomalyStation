@@ -72,7 +72,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B24 | The CTF minigame | 2 | 8 | done (the helper's commit) |
 | B25 | The basketball minigame | 2 | 5 | **done**, section 7 |
 | B26 | The deathmatch minigame | 2 | 8 | **done**, section 7 |
-| B39 | The player side's last rows: the award sites, the say window's light mode, stale rows; the vis_contents click catcher, the tgui kit's leftovers, the command bar and the preferences window follow | 14 | 20900 | in progress (part 1 of 3 done) |
+| B39 | The player side's last rows: the award sites, the say window's light mode, stale rows; the vis_contents click catcher, the tgui kit's leftovers, the command bar and the preferences window follow | 14 | 20900 | in progress (parts 1 and 2 of 4 done; the click catcher is part 3) |
 | B40 | Group 2's last rows: the file sent to a client (the jukebox's uploaded tracks, an uploaded round end sound, the jukebox and map export downloads), the stale rows | 11 | 8 | **done** (3 parts), section 7 |
 
 315 rows in packages (4 of them partly done, narrowed), 29 stale on main (section 5), 2 handed to computer A's wizard
@@ -911,3 +911,5 @@ lines (live since the stat panel), the field debug multitool, the uplink and dro
 BYOND-only). The cult's shuttle curse and Nar'Sie's summoning, the Rust ascension and the clown car's two awards wait for their inert
 types (group 4). `keybinding_message` reads tg's `key_bindings` preference; a key rebound in the client's options does not reach it (needs the
 client's key layout on the wire: a protocol number). Tests: `PreferenceReadersTests`, `AchievementsInPlayTests`.
+
+**B39 part 2.** The Hypertorus window tints the active recipe's row as tg's stylesheet does (a table row may carry its own background). The window's clamp to the screen, the chart's x axis and tick lines, the recipe header's column spans and the operating computer's fuzzy search (tgui-core's library is not in the tg snapshot, so its scoring cannot be ported as written) stay as they were and their rows are reclassified. The vis_contents click catcher is not done: the server reads no icon pixels, so the pixel test must be the client's, which needs the children's ids and pictures on the wire (protocol 119); it is the next part.
