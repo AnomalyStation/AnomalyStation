@@ -142,15 +142,17 @@ public partial class datum_controller_subsystem_tts : datum_controller_subsystem
                 sound_volume *= pressure_factor;
                 if (sound_volume <= 0)
                     continue; // tg plays it silent
-                if (voiced != null && !voiced.Add(listening_mob))
+                if (voiced != null && voiced.Contains(listening_mob))
                     continue; // DEVIATION(DVnew-1): already voiced from an earlier radio of this broadcast
-                DmWorldState.Current.Sinks.Messages.Tts(listening_mob.client, actual_target, heard, speaker as string, pitch, sound_volume, filter, special_filters, radio_frequency, own);
+                if (DmWorldState.Current.Sinks.Messages.Tts(listening_mob.client, actual_target, heard, speaker as string, pitch, sound_volume, filter, special_filters, radio_frequency, own))
+                    voiced?.Add(listening_mob); // DEVIATION(DVnew-1): only a copy the sink sent takes the listener's turn
             }
             else if (actual_target == null)
             {
-                if (voiced != null && !voiced.Add(listening_mob))
+                if (voiced != null && voiced.Contains(listening_mob))
                     continue; // DEVIATION(DVnew-1): already voiced from an earlier radio of this broadcast
-                DmWorldState.Current.Sinks.Messages.Tts(listening_mob.client, null, heard, speaker as string, pitch, sound_volume, filter, special_filters, radio_frequency, own);
+                if (DmWorldState.Current.Sinks.Messages.Tts(listening_mob.client, null, heard, speaker as string, pitch, sound_volume, filter, special_filters, radio_frequency, own))
+                    voiced?.Add(listening_mob); // DEVIATION(DVnew-1): only a copy the sink sent takes the listener's turn
             }
         }
         // tg: :204-226  the threed_sound datums that move the playing sound with its speaker: the client keeps the voice on the speaker

@@ -1433,12 +1433,14 @@ public sealed partial class ServerHost
         // Version 63 (D307, DV262): a line the listener's client voices itself, from an entity of the replica or, with no atom, to the
         // listener only (the preferences' voice preview). Version 64 (D308): the filter chain, the special filters and the radio as flags; a
         // radio in a pocket or an ear speaks from what holds it (the first holder the replica shows).
-        public void Tts(object listener, object atom, string text, string voice, float pitch, float volume, string filter, string special_filters, float radio_frequency, bool own)
+        // Returns whether the line was queued for the listener's session; false when it is dropped (no session, an empty or oversized line, or a
+        // speaker the replica does not show), so that the caller's per-listener bookkeeping sees the copy as not sent.
+        public bool Tts(object listener, object atom, string text, string voice, float pitch, float volume, string filter, string special_filters, float radio_frequency, bool own)
         {
             Session s = listener is client c ? _host.SessionOfClient(c) : null;
             if (s == null || string.IsNullOrWhiteSpace(text) || string.IsNullOrEmpty(voice) || Encoding.UTF8.GetByteCount(text) > Limits.MaxTtsTextBytes
                 || Encoding.UTF8.GetByteCount(voice) > Limits.MaxTtsVoiceBytes)
-                return;
+                return false;
             long speaker = 0;
             if (atom != null)
             {
@@ -1446,7 +1448,7 @@ public sealed partial class ServerHost
                 for (object at = atom; at is atom_movable && !ReplicatedFields.IsEntity(at, out on, out _); at = ((atom_movable)at).loc)
                     on = null;
                 if (on == null)
-                    return; // shortcut: a turf speaker is not voiced, as its runechat is dropped
+                    return false; // shortcut: a turf speaker is not voiced, as its runechat is dropped
                 speaker = on.dm_id;
             }
             if (string.IsNullOrEmpty(filter) || Encoding.UTF8.GetByteCount(filter) > Limits.MaxTtsFilterBytes)
@@ -1468,6 +1470,7 @@ public sealed partial class ServerHost
             int semitones = (int)Math.Clamp(MathF.Round(pitch), -Limits.MaxTtsPitch, Limits.MaxTtsPitch);
             int loudness = (int)Math.Clamp(MathF.Round(volume), 0, Limits.MaxTtsVolume);
             s.SpeechOutbox.Enqueue(Codec.Encode(new TtsMessage(speaker, text, voice, semitones, loudness, filter, flags)));
+            return true;
         }
 
         // Version 38: tg's window.send_message from the say window's datum to the client's say window.

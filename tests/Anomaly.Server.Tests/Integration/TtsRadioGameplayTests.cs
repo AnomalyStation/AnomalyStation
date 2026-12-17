@@ -97,4 +97,43 @@ public sealed class TtsRadioGameplayTests
         foreach (string name in new[] { "Alice", "Bob", "Carol" })
             Assert.Equal(2, lines[name].Count(m => IsRadioCopy(m, "Over the radio")));
     }
+
+    // A copy the server does not send (its speaker is not a replicated entity, here an abstract mob) must not use up the listener's turn:
+    // the listener still gets the copy from the next radio that reaches them.
+    [Fact]
+    public void A_radio_whose_holder_the_server_does_not_send_leaves_the_listener_their_copy()
+    {
+        using var w = new RealHeadlessWorld(config: Config(19271));
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        RealHeadlessWorld.Player bob = w.Join("Bob");
+        RealHeadlessWorld.Player carol = w.Join("Carol");
+        var lines = new Dictionary<string, List<TtsMessage>> { ["Alice"] = new(), ["Bob"] = new(), ["Carol"] = new() };
+        foreach (RealHeadlessWorld.Player p in new[] { alice, bob, carol })
+        {
+            string name = p.Name;
+            p.Client.TtsReceived += m => lines[name].Add(m);
+        }
+        w.Run(4 * Second);
+
+        var aliceMob = (mob_living_carbon_human)w.MobOf(alice);
+        var bobMob = (mob_living_carbon_human)w.MobOf(bob);
+        var carolMob = (mob_living_carbon_human)w.MobOf(carol);
+        using (w.World.Enter())
+        {
+            turf spot = FirstClearFloor();
+            // Carol's radio is made first, so it leads each listener's list of radios; Carol herself is invisible to the replica
+            foreach (mob_living_carbon_human human in new[] { carolMob, aliceMob, bobMob })
+            {
+                Waiting.NoSleep(human.forceMove(spot));
+                Assert.True(Dm.truthy(Waiting.NoSleep(human.put_in_r_hand(Dm.@new<obj_item_radio>(spot)))));
+            }
+            carolMob.invisibility = INVISIBILITY_ABSTRACT;
+        }
+        w.Run(Second);
+
+        alice.Session.Say(new SayOut(SayTypes.Entry, SayChannels.Say, ":rProbe one", false));
+        w.Run(4 * Second);
+        foreach (string name in new[] { "Alice", "Bob", "Carol" })
+            Assert.Single(lines[name], m => IsRadioCopy(m, "Probe one"));
+    }
 }
