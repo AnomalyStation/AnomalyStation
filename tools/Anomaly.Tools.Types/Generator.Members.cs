@@ -123,6 +123,8 @@ internal sealed partial class Generator
     /// of a type that reads the var as an object (M7x slice E: the stun baton's cell).</summary>
     private static readonly HashSet<string> ObjectHoldingVars = new(StringComparer.Ordinal)
     {
+        // The basketball controller holds the turf reservation of its arena; the name `location` is a typepath elsewhere in tg.
+        "/datum/basketball_controller:location",
         "/obj/item/melee/baton/security:cell",
         "/obj/item/gun/energy:cell",
         // The gun's pin starts as the typepath tg names and becomes the pin object at Initialize: held as object (M7x slice B).

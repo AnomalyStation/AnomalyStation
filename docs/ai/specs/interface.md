@@ -70,7 +70,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | done |
 | B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | done (the helper's commit) |
 | B24 | The CTF minigame | 2 | 8 | done (the helper's commit) |
-| B25 | The basketball minigame | 2 | 5 | |
+| B25 | The basketball minigame | 2 | 5 | **done**, section 7 |
 | B26 | The deathmatch minigame | 2 | 8 | |
 
 315 rows in packages (4 of them partly done, narrowed), 29 stale on main (section 5), 2 handed to computer A's wizard
@@ -836,6 +836,18 @@ procs and the class outfit's `post_equip`, the medieval simulation shuttle's spa
 from the Minigames menu), Unload CTF, and the Secrets and check-antagonists toggles and the Instagib button. Deviations DV1415-DV1417;
 `stationCollision.dm` has no CTF code at this snapshot. Section 383. Tests: core `CaptureTheFlagTests` (19460-19467), the server gameplay test `CaptureTheFlagGameplayTests` (19468: two ghosts join red and blue from the panel, a flag capture ends the round and the win reaches both) and the window test `CtfPanelWindowTests`.
 
+**B25, the basketball minigame.** `modules/basketball` whole: the controller (the signup lobby and its BasketballPanel window, the stadium
+picked at random and loaded as a lazy template, the signed-up ghosts dealt into a home and an away team with the odd one out as the
+referee, their bodies with the no-fire, no-breath and pacifist traits and the team's uniform locked on with `TRAIT_NODROP`, the hoops'
+countdown of the last ten seconds, the winner's line with the losers dusted, and the cleanup), the eight teams' outfits with the tall
+players and the Lusty Xenomorphs' numbered IDs, and the referee's whistle with its Call foul action (a five second timestop on a human
+within seven tiles). The eight stadiums are converted to `maps/minigame/basketball` by the maps tool and mounted by MapSeam at tg's
+paths; the Minigames menu's Basketball button opens the lobby. The hoops and the ball were done earlier. The types tool types the
+controller's `location` as a turf reservation (the name is a typepath elsewhere in tg). Deviations: DV1420 (the cleanup runs before the
+controller's vars are cleared), DV1421 (a disconnected player's mind is read with a null check). Nothing is left of the files. Tests:
+server `BasketballGameplayTests` (19480: two ghosts sign up from the menu, a stadium loads, each gets a team body, they dunk the ball
+into their hoops by clicking them, the hoops count the points, and the end of the game dusts the losing player).
+
 ## Progress
 
-Planned 2026-12-09: B1 to B26. Done: B1 to B23.
+Planned 2026-12-09: B1 to B26. Done: B1 to B25.

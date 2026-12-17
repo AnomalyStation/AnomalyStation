@@ -3378,9 +3378,9 @@ public partial class datum_outfit_mr_corporate : datum_outfit
     }
 }
 
-// tg: code/modules/basketball/basketball_teams.dm:3
-[DmPath("/datum/outfit/basketball"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_basketball : datum_outfit
+// tg: code/modules/basketball/basketball_teams.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/outfit/basketball")]
+public partial class datum_outfit_basketball
 {
     public float has_card = 0; // tg: code/modules/basketball/basketball_teams.dm:8
     public DmList nodrop_slots; // tg: code/modules/basketball/basketball_teams.dm:10
@@ -3404,7 +3404,7 @@ public partial class datum_outfit_basketball : datum_outfit
 }
 
 // tg: code/modules/basketball/basketball_teams.dm:55
-[DmPath("/datum/outfit/basketball/referee"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/basketball/referee"), DmGeneratedOnly]
 public partial class datum_outfit_basketball_referee : datum_outfit_basketball
 {
     // tg: code/modules/basketball/basketball_teams.dm:55
@@ -3421,7 +3421,7 @@ public partial class datum_outfit_basketball_referee : datum_outfit_basketball
 }
 
 // tg: code/modules/basketball/basketball_teams.dm:64
-[DmPath("/datum/outfit/basketball/nanotrasen"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/basketball/nanotrasen"), DmGeneratedOnly]
 public partial class datum_outfit_basketball_nanotrasen : datum_outfit_basketball
 {
     // tg: code/modules/basketball/basketball_teams.dm:64
@@ -3436,7 +3436,7 @@ public partial class datum_outfit_basketball_nanotrasen : datum_outfit_basketbal
 }
 
 // tg: code/modules/basketball/basketball_teams.dm:71
-[DmPath("/datum/outfit/basketball/greytide_worldwide"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/basketball/greytide_worldwide"), DmGeneratedOnly]
 public partial class datum_outfit_basketball_greytide_worldwide : datum_outfit_basketball
 {
     // tg: code/modules/basketball/basketball_teams.dm:71
@@ -3453,7 +3453,7 @@ public partial class datum_outfit_basketball_greytide_worldwide : datum_outfit_b
 }
 
 // tg: code/modules/basketball/basketball_teams.dm:88
-[DmPath("/datum/outfit/basketball/space_surfers"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/basketball/space_surfers"), DmGeneratedOnly]
 public partial class datum_outfit_basketball_space_surfers : datum_outfit_basketball
 {
     // tg: code/modules/basketball/basketball_teams.dm:88
@@ -3468,9 +3468,9 @@ public partial class datum_outfit_basketball_space_surfers : datum_outfit_basket
     }
 }
 
-// tg: code/modules/basketball/basketball_teams.dm:96
-[DmPath("/datum/outfit/basketball/lusty_xenomorphs"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_basketball_lusty_xenomorphs : datum_outfit_basketball
+// tg: code/modules/basketball/basketball_teams.dm:96 (the var block of a hand-written class)
+[DmPath("/datum/outfit/basketball/lusty_xenomorphs")]
+public partial class datum_outfit_basketball_lusty_xenomorphs
 {
     // tg: code/modules/basketball/basketball_teams.dm:96
     public datum_outfit_basketball_lusty_xenomorphs()
@@ -3483,7 +3483,7 @@ public partial class datum_outfit_basketball_lusty_xenomorphs : datum_outfit_bas
 }
 
 // tg: code/modules/basketball/basketball_teams.dm:111
-[DmPath("/datum/outfit/basketball/ass_blast_usa"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/basketball/ass_blast_usa"), DmGeneratedOnly]
 public partial class datum_outfit_basketball_ass_blast_usa : datum_outfit_basketball
 {
     // tg: code/modules/basketball/basketball_teams.dm:111
@@ -3497,7 +3497,7 @@ public partial class datum_outfit_basketball_ass_blast_usa : datum_outfit_basket
 }
 
 // tg: code/modules/basketball/basketball_teams.dm:117
-[DmPath("/datum/outfit/basketball/soviet_bears"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/basketball/soviet_bears"), DmGeneratedOnly]
 public partial class datum_outfit_basketball_soviet_bears : datum_outfit_basketball
 {
     // tg: code/modules/basketball/basketball_teams.dm:117
@@ -3512,7 +3512,7 @@ public partial class datum_outfit_basketball_soviet_bears : datum_outfit_basketb
 }
 
 // tg: code/modules/basketball/basketball_teams.dm:124
-[DmPath("/datum/outfit/basketball/ash_gladiators"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/basketball/ash_gladiators"), DmGeneratedOnly]
 public partial class datum_outfit_basketball_ash_gladiators : datum_outfit_basketball
 {
     // tg: code/modules/basketball/basketball_teams.dm:124
@@ -3527,7 +3527,7 @@ public partial class datum_outfit_basketball_ash_gladiators : datum_outfit_baske
 }
 
 // tg: code/modules/basketball/basketball_teams.dm:131
-[DmPath("/datum/outfit/basketball/beach_bums"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/basketball/beach_bums"), DmGeneratedOnly]
 public partial class datum_outfit_basketball_beach_bums : datum_outfit_basketball
 {
     // tg: code/modules/basketball/basketball_teams.dm:131

@@ -448,7 +448,7 @@ ruins, the CentCom level and the transit and reserved levels. The port runs the 
 - [ ] The tgui windows the client does not draw: 20 of tg's 444; the full index is section 13
 - [ ] The tgui windows the client does not draw: 41 of tg's 444; the full index is section 13
 - [ ] The HUDs of other mobs (`/datum/hud`: pAI (done, silicons SI6), alien and larva (done, gaps X5), blob overmind, revenant (done, A15), guardian and dextrous (done, syndicate X2), soulscythe (done, B11), the player slime (done, B11)); the human and ghost HUDs are live (the robot's: silicons SI2, the AI's: SI4; the ghost's toggle boxes: B11)
-- [ ] Action buttons: item actions (`/datum/action/item_action` 120/125 live); spells (226), innate actions (`/datum/action/innate` 123/162) and vehicle actions (`/datum/action/vehicle` 33/43) come with their owners
+- [ ] Action buttons: item actions (`/datum/action/item_action` 120/125 live); spells (226), innate actions (`/datum/action/innate` 124/162) and vehicle actions (`/datum/action/vehicle` 33/43) come with their owners
 - [ ] The remaining screen alerts (`/atom/movable/screen/alert` 193/201 live)
 - [x] tg's stat panel (the Status tab: round time, the shuttle's ETA, the security level; the MC and admin tabs) (B3: the stat panel window with its Status, verb, MC, Tickets and SDQL2 tabs)
 - [x] tg's Navigate verb: its list of destinations, the path line on the floor, the navigate button on the human's, cyborg's, pAI's and aliens' HUDs, the human's area creator button (B10)
@@ -476,7 +476,7 @@ Already ported (M10 I, D275): kick, local bans and notes in SQLite, the dev comm
 - [ ] Deathmatch (`modules/deathmatch` 1/113; win: DeathmatchLobby, DeathmatchPanel)
 - [x] Capture the flag (`modules/capture_the_flag`; win: CTFPanel) (B24)
 - [x] Mafia (gaps S4d; `modules/mafia`, the ghosts' minigames menu; win: MafiaPanel, NtosMafiaPanel)
-- [ ] Basketball (`modules/basketball` 29/51; win: BasketballPanel) (the hoop and the ball: gaps ST2; the minigame: not-translated.md 204)
+- [x] Basketball (`modules/basketball`; win: BasketballPanel) (the hoop and the ball: gaps ST2; the minigame: B25)
 - [x] The PDA's games and toys: the arcade, the virtual pet, space betting, the emojipedia (the arcade, the pet and the emojipedia done, gaps S4c-S4d; space betting done, LO12; win: NtosArcade, NtosVirtualPet, NtosSpaceBetting, NtosEmojipedia)
 
 ---
@@ -531,7 +531,7 @@ Well-known SS13 mechanics that are not in tg any more; nothing to port. Checked 
 
 ## 13. Index of the tgui windows not drawn yet
 
-396 of tg's 444 windows (the client drew 48 when this index was made); 330 of the 396 are ticked now. One row per
+396 of tg's 444 windows (the client drew 48 when this index was made); 331 of the 396 are ticked now. One row per
 window, grouped by where its mechanic sits above; tick it when the client draws it (a registration in TguiWindows.cs), in the
 package that draws it. Windows of section 12 are listed for completeness.
 
@@ -959,9 +959,9 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] Timer (gaps AS1; the timer assembly's window, not an admin one)
 - [ ] TrophyAdminPanel
 
-### Minigames (11.3): 5 (2 drawn)
+### Minigames (11.3): 5 (3 drawn)
 
-- [ ] BasketballPanel
+- [x] BasketballPanel (B25)
 - [x] CTFPanel (B24)
 - [ ] DeathmatchLobby
 - [ ] DeathmatchPanel

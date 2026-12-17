@@ -424,7 +424,7 @@ proc	/	createRandomZlevel	code/modules/awaymissions/zlevel.dm:5	config_gateway	y
 proc	/	create_announcement_div	code/__HELPERS/announcements.dm:73	message,color	yes	full	global
 proc	/	create_area	code/__HELPERS/areas.dm:108	creator,new_area_type	yes	full	global
 proc	/	create_atmos_zone	code/__HELPERS/areas.dm:55	source,range	no	-	global
-proc	/	create_basketball_game	code/modules/basketball/controller.dm:411		no	-	global
+proc	/	create_basketball_game	code/modules/basketball/controller.dm:411		yes	full	global
 proc	/	create_consistent_human_dna	code/modules/mob/living/carbon/human/dummy.dm:112	target	yes	full	global
 proc	/	create_cosmic_field	code/modules/antagonists/heretic/status_effects/heretic_passive.dm:337	loc,creator,type	no	-	global
 proc	/	create_ctf_game	code/modules/capture_the_flag/ctf_controller.dm:235	game_id	yes	full	global
@@ -2659,9 +2659,9 @@ proc	/datum/controller/global_vars	InitGlobalsc_safecode4	code/modules/awaymissi
 proc	/datum/controller/global_vars	InitGlobalsc_safecode5	code/modules/awaymissions/mission_code/stationCollision.dm:81		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpotentialRandomZlevels	code/modules/awaymissions/zlevel.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpotentialConfigRandomZlevels	code/modules/awaymissions/zlevel.dm:3		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalbasketball_signup	code/modules/basketball/controller.dm:9		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalbasketball_bad_signup	code/modules/basketball/controller.dm:11		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalbasketball_game	code/modules/basketball/controller.dm:13		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalbasketball_signup	code/modules/basketball/controller.dm:9		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalbasketball_bad_signup	code/modules/basketball/controller.dm:11		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalbasketball_game	code/modules/basketball/controller.dm:13		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalvirtual_areas	code/modules/bitrunning/areas.dm:77		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmap_writing_running	code/modules/buildmode/submodes/map_export.dm:57		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalctf_spawner	code/modules/capture_the_flag/ctf_map_loading.dm:1		yes	full	proc root
@@ -5599,9 +5599,9 @@ type	/datum/action/innate/summon_rift	/datum/action/innate	code/modules/antagoni
 proc	/datum/action/innate/summon_rift	Activate	code/modules/antagonists/space_dragon/carp_rift.dm:16		yes	full	proc
 type	/datum/action/innate/locate_rift	/datum/action/innate	code/modules/antagonists/space_dragon/carp_rift.dm:57	live	datum_action_innate_locate_rift	1	0
 proc	/datum/action/innate/locate_rift	Activate	code/modules/antagonists/space_dragon/carp_rift.dm:64		yes	full	proc
-type	/datum/action/innate/timeout	/datum/action/innate	code/modules/basketball/referee.dm:9	inert	datum_action_innate_timeout	0	0
-proc	/datum/action/innate/timeout	InterceptClickOn	code/modules/basketball/referee.dm:18	clicker,params,clicked_on	no	-	proc
-proc	/datum/action/innate/timeout	do_ability	code/modules/basketball/referee.dm:36	clicker,target	no	-	proc
+type	/datum/action/innate/timeout	/datum/action/innate	code/modules/basketball/referee.dm:9	live	datum_action_innate_timeout	1	0
+proc	/datum/action/innate/timeout	InterceptClickOn	code/modules/basketball/referee.dm:18	clicker,params,clicked_on	yes	full	proc
+proc	/datum/action/innate/timeout	do_ability	code/modules/basketball/referee.dm:36	clicker,target	yes	full	proc
 type	/datum/action/innate/mafia_panel	/datum/action/innate	code/modules/mafia/controller.dm:857	live	datum_action_innate_mafia_panel	1	0
 proc	/datum/action/innate/mafia_panel	New	code/modules/mafia/controller.dm:864	Target,controller	yes	full	proc
 proc	/datum/action/innate/mafia_panel	Destroy	code/modules/mafia/controller.dm:868		yes	full	proc
@@ -11136,18 +11136,18 @@ type	/datum/outfit/job/pun_pun	/datum/outfit/job	code/modules/jobs/job_types/sta
 type	/datum/outfit/job/veteran_advisor	/datum/outfit/job	code/modules/jobs/job_types/station_trait/veteran_advisor.dm:62	live	datum_outfit_job_veteran_advisor	0	0
 type	/datum/outfit/academy_knight	/datum/outfit	code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:83	live	datum_outfit_academy_knight	0	0
 type	/datum/outfit/mr_corporate	/datum/outfit	code/modules/awaymissions/mission_code/academy/academy_trader.dm:18	live	datum_outfit_mr_corporate	0	0
-type	/datum/outfit/basketball	/datum/outfit	code/modules/basketball/basketball_teams.dm:3	inert	datum_outfit_basketball	0	0
-proc	/datum/outfit/basketball	post_equip	code/modules/basketball/basketball_teams.dm:19	human_to_equip,visuals_only	no	-	proc
-type	/datum/outfit/basketball/referee	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:55	inert	datum_outfit_basketball_referee	0	0
-type	/datum/outfit/basketball/nanotrasen	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:64	inert	datum_outfit_basketball_nanotrasen	0	0
-type	/datum/outfit/basketball/greytide_worldwide	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:71	inert	datum_outfit_basketball_greytide_worldwide	0	0
-type	/datum/outfit/basketball/space_surfers	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:88	inert	datum_outfit_basketball_space_surfers	0	0
-type	/datum/outfit/basketball/lusty_xenomorphs	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:96	inert	datum_outfit_basketball_lusty_xenomorphs	0	0
-proc	/datum/outfit/basketball/lusty_xenomorphs	post_equip	code/modules/basketball/basketball_teams.dm:101	human_to_equip,visuals_only	no	-	proc
-type	/datum/outfit/basketball/ass_blast_usa	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:111	inert	datum_outfit_basketball_ass_blast_usa	0	0
-type	/datum/outfit/basketball/soviet_bears	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:117	inert	datum_outfit_basketball_soviet_bears	0	0
-type	/datum/outfit/basketball/ash_gladiators	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:124	inert	datum_outfit_basketball_ash_gladiators	0	0
-type	/datum/outfit/basketball/beach_bums	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:131	inert	datum_outfit_basketball_beach_bums	0	0
+type	/datum/outfit/basketball	/datum/outfit	code/modules/basketball/basketball_teams.dm:3	live	datum_outfit_basketball	1	0
+proc	/datum/outfit/basketball	post_equip	code/modules/basketball/basketball_teams.dm:19	human_to_equip,visuals_only	yes	full	proc
+type	/datum/outfit/basketball/referee	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:55	live	datum_outfit_basketball_referee	0	0
+type	/datum/outfit/basketball/nanotrasen	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:64	live	datum_outfit_basketball_nanotrasen	0	0
+type	/datum/outfit/basketball/greytide_worldwide	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:71	live	datum_outfit_basketball_greytide_worldwide	0	0
+type	/datum/outfit/basketball/space_surfers	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:88	live	datum_outfit_basketball_space_surfers	0	0
+type	/datum/outfit/basketball/lusty_xenomorphs	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:96	live	datum_outfit_basketball_lusty_xenomorphs	1	0
+proc	/datum/outfit/basketball/lusty_xenomorphs	post_equip	code/modules/basketball/basketball_teams.dm:101	human_to_equip,visuals_only	yes	full	proc
+type	/datum/outfit/basketball/ass_blast_usa	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:111	live	datum_outfit_basketball_ass_blast_usa	0	0
+type	/datum/outfit/basketball/soviet_bears	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:117	live	datum_outfit_basketball_soviet_bears	0	0
+type	/datum/outfit/basketball/ash_gladiators	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:124	live	datum_outfit_basketball_ash_gladiators	0	0
+type	/datum/outfit/basketball/beach_bums	/datum/outfit/basketball	code/modules/basketball/basketball_teams.dm:131	live	datum_outfit_basketball_beach_bums	0	0
 type	/datum/outfit/echolocator	/datum/outfit	code/modules/bitrunning/outfits.dm:4	live	datum_outfit_echolocator	1	0
 proc	/datum/outfit/echolocator	post_equip	code/modules/bitrunning/outfits.dm:14	user,visuals_only	yes	full	proc
 type	/datum/outfit/bitductor	/datum/outfit	code/modules/bitrunning/outfits.dm:20	live	datum_outfit_bitductor	0	0
@@ -37897,21 +37897,21 @@ type	/datum/trader_data	/datum	code/modules/mob/living/basic/trader/trader_data.
 proc	/datum/trader_data	return_trader_phrase	code/modules/mob/living/basic/trader/trader_data.dm:80	say_text	yes	full	proc root
 type	/datum/trader_data/mr_corporate	/datum/trader_data	code/modules/awaymissions/mission_code/academy/academy_trader_data.dm:2	live	datum_trader_data_mr_corporate	0	0
 type	/datum/trader_data/mr_bones	/datum/trader_data	code/modules/mob/living/basic/trader/trader_data.dm:86	live	datum_trader_data_mr_bones	0	0
-type	/datum/basketball_controller	/datum	code/modules/basketball/controller.dm:21	inert	datum_basketball_controller	0	0
-proc	/datum/basketball_controller	New	code/modules/basketball/controller.dm:50		no	-	proc
-proc	/datum/basketball_controller	Destroy	code/modules/basketball/controller.dm:57	force	no	-	proc
-proc	/datum/basketball_controller	prepare_game	code/modules/basketball/controller.dm:76	ready_players	no	-	proc root
-proc	/datum/basketball_controller	start_game	code/modules/basketball/controller.dm:115	ready_players	no	-	proc root
-proc	/datum/basketball_controller	create_bodies	code/modules/basketball/controller.dm:137	ready_players	no	-	proc root
-proc	/datum/basketball_controller	victory	code/modules/basketball/controller.dm:217		no	-	proc root
-proc	/datum/basketball_controller	end_game	code/modules/basketball/controller.dm:258		no	-	proc root
-proc	/datum/basketball_controller	basic_setup	code/modules/basketball/controller.dm:281		no	-	proc root
-proc	/datum/basketball_controller	check_signups	code/modules/basketball/controller.dm:318		no	-	proc root
-proc	/datum/basketball_controller	try_autostart	code/modules/basketball/controller.dm:339		no	-	proc root
-proc	/datum/basketball_controller	ui_state	code/modules/basketball/controller.dm:345	user	no	-	proc
-proc	/datum/basketball_controller	ui_interact	code/modules/basketball/controller.dm:348	user,ui	no	-	proc
-proc	/datum/basketball_controller	ui_data	code/modules/basketball/controller.dm:356	user	no	-	proc
-proc	/datum/basketball_controller	ui_act	code/modules/basketball/controller.dm:371	action,params,ui,state	no	-	proc
+type	/datum/basketball_controller	/datum	code/modules/basketball/controller.dm:21	live	datum_basketball_controller	1	0
+proc	/datum/basketball_controller	New	code/modules/basketball/controller.dm:50		yes	full	proc
+proc	/datum/basketball_controller	Destroy	code/modules/basketball/controller.dm:57	force	yes	full	proc
+proc	/datum/basketball_controller	prepare_game	code/modules/basketball/controller.dm:76	ready_players	yes	full	proc root
+proc	/datum/basketball_controller	start_game	code/modules/basketball/controller.dm:115	ready_players	yes	full	proc root
+proc	/datum/basketball_controller	create_bodies	code/modules/basketball/controller.dm:137	ready_players	yes	full	proc root
+proc	/datum/basketball_controller	victory	code/modules/basketball/controller.dm:217		yes	full	proc root
+proc	/datum/basketball_controller	end_game	code/modules/basketball/controller.dm:258		yes	full	proc root
+proc	/datum/basketball_controller	basic_setup	code/modules/basketball/controller.dm:281		yes	full	proc root
+proc	/datum/basketball_controller	check_signups	code/modules/basketball/controller.dm:318		yes	full	proc root
+proc	/datum/basketball_controller	try_autostart	code/modules/basketball/controller.dm:339		yes	full	proc root
+proc	/datum/basketball_controller	ui_state	code/modules/basketball/controller.dm:345	user	yes	full	proc
+proc	/datum/basketball_controller	ui_interact	code/modules/basketball/controller.dm:348	user,ui	yes	full	proc
+proc	/datum/basketball_controller	ui_data	code/modules/basketball/controller.dm:356	user	yes	full	proc
+proc	/datum/basketball_controller	ui_act	code/modules/basketball/controller.dm:371	action,params,ui,state	yes	full	proc
 type	/datum/avatar_help_text	/datum	code/modules/bitrunning/abilities.dm:3	live	datum_avatar_help_text	1	0
 proc	/datum/avatar_help_text	New	code/modules/bitrunning/abilities.dm:5	help_text	yes	full	proc
 proc	/datum/avatar_help_text	ui_interact	code/modules/bitrunning/abilities.dm:8	user,ui	yes	full	proc

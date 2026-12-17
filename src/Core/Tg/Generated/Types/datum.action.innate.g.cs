@@ -1393,9 +1393,9 @@ public partial class datum_action_innate_locate_rift
     }
 }
 
-// tg: code/modules/basketball/referee.dm:9
-[DmPath("/datum/action/innate/timeout"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_timeout : datum_action_innate
+// tg: code/modules/basketball/referee.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/timeout")]
+public partial class datum_action_innate_timeout
 {
     public float whistle_cooldown_minigame = 0; // tg: code/modules/basketball/referee.dm:16
 

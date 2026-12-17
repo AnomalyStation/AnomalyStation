@@ -1,0 +1,490 @@
+anomaly-map 1
+source _maps/minigame/basketball/ass_blast_usa.dmm tg 1d99bd7f
+size 23 25 1
+chunk 32
+default /turf/closed/indestructible/riveted | /area/centcom/basketball
+
+[chunk 1 1 1]
+2,24: /turf/open/floor/plating | /area/centcom/basketball
+3,24: /turf/open/floor/plating | /area/centcom/basketball
+4,24: /turf/open/floor/plating | /area/centcom/basketball
+5,24: /turf/open/floor/plating | /area/centcom/basketball
+6,24: /turf/open/floor/plating | /area/centcom/basketball
+7,24: /turf/open/floor/plating | /area/centcom/basketball
+8,24: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+9,24: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+10,24: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+11,24: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+12,24: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+13,24: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+14,24: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+15,24: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+16,24: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+17,24: /turf/open/floor/plating | /area/centcom/basketball
+18,24: /turf/open/floor/plating | /area/centcom/basketball
+19,24: /turf/open/floor/plating | /area/centcom/basketball
+20,24: /turf/open/floor/plating | /area/centcom/basketball
+21,24: /turf/open/floor/plating | /area/centcom/basketball
+22,24: /turf/open/floor/plating | /area/centcom/basketball
+2,23: /turf/open/floor/plating | /area/centcom/basketball
+3,23: /turf/open/floor/plating | /area/centcom/basketball
+4,23: /turf/open/floor/plating | /area/centcom/basketball
+5,23: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+6,23: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+7,23: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+8,23: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+9,23: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/centcom/basketball
+10,23: /obj/structure/closet/secure_closet/freezer/meat | /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+11,23: /obj/machinery/griddle | /obj/item/food/raw_patty{pixel_x = -9} | /obj/item/food/raw_patty{pixel_x = 7} | /obj/item/food/raw_patty{pixel_y = 10; pixel_x = -10} | /obj/item/food/raw_patty{pixel_x = 6; pixel_y = 11} | /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+12,23: /obj/machinery/grill | /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+13,23: /obj/machinery/deepfryer | /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+14,23: /obj/structure/reagent_dispensers/keg/beer | /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+15,23: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/centcom/basketball
+16,23: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+17,23: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+18,23: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+19,23: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+20,23: /turf/open/floor/plating | /area/centcom/basketball
+21,23: /turf/open/floor/plating | /area/centcom/basketball
+22,23: /turf/open/floor/plating | /area/centcom/basketball
+2,22: /turf/open/floor/plating | /area/centcom/basketball
+3,22: /turf/open/floor/plating | /area/centcom/basketball
+4,22: /turf/open/floor/plating | /area/centcom/basketball
+5,22: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+6,22: /obj/structure/chair/sofa/right/maroon | /obj/effect/turf_decal/tile/neutral/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/basketball
+7,22: /obj/structure/chair/sofa/left/maroon | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/basketball
+8,22: /obj/effect/turf_decal/tile/neutral/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/basketball
+9,22: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/centcom/basketball
+10,22: /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+11,22: /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+12,22: /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+13,22: /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+14,22: /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+15,22: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/centcom/basketball
+16,22: /obj/effect/turf_decal/tile/neutral/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/basketball
+17,22: /obj/structure/chair/sofa/right/maroon | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/basketball
+18,22: /obj/structure/chair/sofa/left/maroon | /obj/effect/turf_decal/tile/neutral/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/basketball
+19,22: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+20,22: /turf/open/floor/plating | /area/centcom/basketball
+21,22: /turf/open/floor/plating | /area/centcom/basketball
+22,22: /turf/open/floor/plating | /area/centcom/basketball
+2,21: /turf/open/floor/plating | /area/centcom/basketball
+3,21: /turf/open/floor/plating | /area/centcom/basketball
+4,21: /turf/open/floor/plating | /area/centcom/basketball
+5,21: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+6,21: /obj/structure/table | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 8} | /obj/item/storage/bag/tray | /obj/item/food/cheesyfries{pixel_x = -4; pixel_y = 9} | /obj/item/food/cheesyfries | /obj/item/food/cheesyfries{pixel_x = 10; pixel_y = 5} | /turf/open/floor/iron/dark | /area/centcom/basketball
+7,21: /obj/structure/table | /obj/item/reagent_containers/condiment/peppermill{pixel_x = 3} | /obj/item/reagent_containers/condiment/saltshaker{pixel_x = -3} | /turf/open/floor/iron/dark | /area/centcom/basketball
+8,21: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/basketball
+9,21: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/centcom/basketball
+10,21: /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+11,21: /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+12,21: /obj/structure/table/reinforced | /obj/item/book/manual/wiki/cooking_to_serve_man | /obj/item/reagent_containers/condiment/enzyme | /obj/item/food/bun | /obj/item/food/bun | /obj/item/food/bun | /obj/item/food/bun | /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+13,21: /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+14,21: /turf/open/floor/iron/kitchen_coldroom/freezerfloor | /area/centcom/basketball
+15,21: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/centcom/basketball
+16,21: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/basketball
+17,21: /obj/structure/table | /obj/item/storage/bag/tray | /obj/item/food/burger/bigbite{pixel_x = -8; pixel_y = 3} | /obj/item/food/burger/bigbite{pixel_x = 4} | /turf/open/floor/iron/dark | /area/centcom/basketball
+18,21: /obj/structure/table | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_x = -8} | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_y = 8; pixel_x = -2} | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_y = 2; pixel_x = 3} | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_y = 12; pixel_x = 10} | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/basketball
+19,21: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+20,21: /turf/open/floor/plating | /area/centcom/basketball
+21,21: /turf/open/floor/plating | /area/centcom/basketball
+22,21: /turf/open/floor/plating | /area/centcom/basketball
+2,20: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+3,20: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+4,20: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+5,20: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+6,20: /obj/structure/chair/sofa/left/maroon{dir = 1} | /obj/effect/turf_decal/tile/neutral/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/basketball
+7,20: /obj/structure/chair/sofa/right/maroon{dir = 1} | /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron/dark | /area/centcom/basketball
+8,20: /obj/effect/turf_decal/tile/neutral/anticorner/contrasted | /turf/open/floor/iron/dark | /area/centcom/basketball
+9,20: /obj/effect/spawner/structure/window | /obj/structure/sign/poster/contraband/eat | /turf/open/floor/plating | /area/centcom/basketball
+10,20: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /obj/structure/table/reinforced | /obj/item/storage/cans/sixbeer | /turf/open/floor/iron | /area/centcom/basketball
+11,20: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /obj/structure/table/reinforced | /obj/item/storage/bag/tray | /obj/item/food/bbqribs{pixel_y = 11} | /obj/item/food/bbqribs | /turf/open/floor/iron | /area/centcom/basketball
+12,20: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /obj/structure/table/reinforced | /obj/structure/desk_bell{pixel_x = 7} | /turf/open/floor/iron | /area/centcom/basketball
+13,20: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /obj/structure/table/reinforced | /obj/item/reagent_containers/condiment/bbqsauce{pixel_x = 6; pixel_y = 6} | /obj/item/reagent_containers/condiment/bbqsauce{pixel_x = -3; pixel_y = 6} | /turf/open/floor/iron | /area/centcom/basketball
+14,20: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /obj/structure/table/reinforced | /obj/item/reagent_containers/condiment/saltshaker{pixel_x = -3} | /obj/item/reagent_containers/condiment/peppermill{pixel_x = 3} | /turf/open/floor/iron | /area/centcom/basketball
+15,20: /obj/effect/spawner/structure/window | /obj/structure/sign/poster/contraband/eat | /turf/open/floor/plating | /area/centcom/basketball
+16,20: /obj/effect/turf_decal/tile/neutral/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/basketball
+17,20: /obj/structure/chair/sofa/left/maroon{dir = 1} | /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron/dark | /area/centcom/basketball
+18,20: /obj/structure/chair/sofa/right/maroon{dir = 1} | /obj/effect/turf_decal/tile/neutral/anticorner/contrasted | /turf/open/floor/iron/dark | /area/centcom/basketball
+19,20: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+20,20: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+21,20: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+22,20: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+2,19: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+3,19: /obj/item/kirbyplants/random | /turf/open/floor/iron | /area/centcom/basketball
+4,19: /turf/open/floor/iron | /area/centcom/basketball
+5,19: /obj/structure/railing/corner{dir = 4} | /turf/open/floor/iron | /area/centcom/basketball
+6,19: /obj/structure/railing{dir = 1} | /turf/open/floor/iron | /area/centcom/basketball
+7,19: /obj/structure/railing{dir = 1} | /turf/open/floor/iron | /area/centcom/basketball
+8,19: /obj/structure/railing/corner{dir = 1} | /turf/open/floor/iron | /area/centcom/basketball
+9,19: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+10,19: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+11,19: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+12,19: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+13,19: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+14,19: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+15,19: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+16,19: /obj/structure/railing/corner{dir = 4} | /turf/open/floor/iron | /area/centcom/basketball
+17,19: /obj/structure/railing{dir = 1} | /turf/open/floor/iron | /area/centcom/basketball
+18,19: /obj/structure/railing{dir = 1} | /turf/open/floor/iron | /area/centcom/basketball
+19,19: /obj/structure/railing/corner{dir = 1} | /turf/open/floor/iron | /area/centcom/basketball
+20,19: /turf/open/floor/iron | /area/centcom/basketball
+21,19: /obj/item/kirbyplants/random | /turf/open/floor/iron | /area/centcom/basketball
+22,19: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+2,18: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+3,18: /turf/open/floor/iron | /area/centcom/basketball
+4,18: /turf/open/floor/iron | /area/centcom/basketball
+5,18: /turf/open/floor/iron | /area/centcom/basketball
+6,18: /turf/open/floor/iron | /area/centcom/basketball
+7,18: /turf/open/floor/iron | /area/centcom/basketball
+8,18: /turf/open/floor/iron | /area/centcom/basketball
+9,18: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+10,18: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+11,18: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+12,18: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+13,18: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+14,18: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+15,18: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron | /area/centcom/basketball
+16,18: /turf/open/floor/iron | /area/centcom/basketball
+17,18: /turf/open/floor/iron | /area/centcom/basketball
+18,18: /turf/open/floor/iron | /area/centcom/basketball
+19,18: /turf/open/floor/iron | /area/centcom/basketball
+20,18: /turf/open/floor/iron | /area/centcom/basketball
+21,18: /turf/open/floor/iron | /area/centcom/basketball
+22,18: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+2,17: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+3,17: /turf/open/floor/iron | /area/centcom/basketball
+4,17: /turf/open/floor/iron | /area/centcom/basketball
+5,17: /obj/machinery/status_display | /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+6,17: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+7,17: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+8,17: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+9,17: /obj/structure/sign/poster/contraband/c20r | /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+10,17: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+11,17: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+12,17: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+13,17: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+14,17: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+15,17: /obj/structure/sign/poster/contraband/c20r | /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+16,17: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+17,17: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+18,17: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+19,17: /obj/machinery/status_display | /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+20,17: /turf/open/floor/iron | /area/centcom/basketball
+21,17: /turf/open/floor/iron | /area/centcom/basketball
+22,17: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+2,16: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+3,16: /turf/open/floor/iron | /area/centcom/basketball
+4,16: /turf/open/floor/iron | /area/centcom/basketball
+5,16: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+6,16: /obj/effect/turf_decal/tile/dark_blue/full | /obj/effect/decal/cleanable/crayon{icon_state = "star"} | /turf/open/floor/iron/large | /area/centcom/basketball
+7,16: /obj/effect/turf_decal/tile/dark_blue/full | /turf/open/floor/iron/large | /area/centcom/basketball
+8,16: /obj/effect/turf_decal/tile/dark_blue/full | /obj/effect/decal/cleanable/crayon{icon_state = "star"} | /turf/open/floor/iron/large | /area/centcom/basketball
+9,16: /obj/effect/turf_decal/tile/dark_blue/full | /turf/open/floor/iron/large | /area/centcom/basketball
+10,16: /obj/effect/turf_decal/tile/dark_blue/full | /obj/effect/decal/cleanable/crayon{icon_state = "star"} | /turf/open/floor/iron/large | /area/centcom/basketball
+11,16: /obj/effect/turf_decal/tile/dark_blue/full | /turf/open/floor/iron/large | /area/centcom/basketball
+12,16: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+13,16: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+14,16: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+15,16: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+16,16: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+17,16: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+18,16: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+19,16: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+20,16: /turf/open/floor/iron | /area/centcom/basketball
+21,16: /turf/open/floor/iron | /area/centcom/basketball
+22,16: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+2,15: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+3,15: /turf/open/floor/iron | /area/centcom/basketball
+4,15: /turf/open/floor/iron | /area/centcom/basketball
+5,15: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+6,15: /obj/effect/turf_decal/tile/neutral/full | /obj/effect/turf_decal/tile/dark_blue/full | /turf/open/floor/iron/large | /area/centcom/basketball
+7,15: /obj/effect/turf_decal/tile/dark_blue/full | /obj/effect/landmark/basketball/team_spawn/home | /obj/effect/decal/cleanable/crayon{icon_state = "star"} | /turf/open/floor/iron/large | /area/centcom/basketball
+8,15: /obj/effect/turf_decal/tile/dark_blue/full | /turf/open/floor/iron/large | /area/centcom/basketball
+9,15: /obj/effect/turf_decal/tile/dark_blue/full | /obj/effect/decal/cleanable/crayon{icon_state = "star"} | /turf/open/floor/iron/large | /area/centcom/basketball
+10,15: /obj/effect/turf_decal/tile/dark_blue/full | /turf/open/floor/iron/large | /area/centcom/basketball
+11,15: /obj/effect/turf_decal/tile/dark_blue/full | /obj/effect/decal/cleanable/crayon{icon_state = "star"} | /turf/open/floor/iron/large | /area/centcom/basketball
+12,15: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+13,15: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+14,15: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+15,15: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+16,15: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+17,15: /obj/effect/landmark/basketball/team_spawn/away | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+18,15: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+19,15: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+20,15: /turf/open/floor/iron | /area/centcom/basketball
+21,15: /turf/open/floor/iron | /area/centcom/basketball
+22,15: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+2,14: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+3,14: /turf/open/floor/iron | /area/centcom/basketball
+4,14: /turf/open/floor/iron | /area/centcom/basketball
+5,14: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+6,14: /obj/effect/turf_decal/tile/dark_blue/full | /obj/effect/decal/cleanable/crayon{icon_state = "star"} | /turf/open/floor/iron/large | /area/centcom/basketball
+7,14: /obj/effect/turf_decal/tile/dark_blue/full | /turf/open/floor/iron/large | /area/centcom/basketball
+8,14: /obj/effect/turf_decal/tile/dark_blue/full | /obj/effect/landmark/basketball/team_spawn/home | /obj/effect/decal/cleanable/crayon{icon_state = "star"} | /turf/open/floor/iron/large | /area/centcom/basketball
+9,14: /obj/effect/turf_decal/tile/dark_blue/full | /turf/open/floor/iron/large | /area/centcom/basketball
+10,14: /obj/effect/turf_decal/tile/dark_blue/full | /obj/effect/decal/cleanable/crayon{icon_state = "star"} | /turf/open/floor/iron/large | /area/centcom/basketball
+11,14: /obj/effect/turf_decal/tile/dark_blue/full | /turf/open/floor/iron/large | /area/centcom/basketball
+12,14: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+13,14: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+14,14: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+15,14: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+16,14: /obj/effect/landmark/basketball/team_spawn/away | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+17,14: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+18,14: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+19,14: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+20,14: /turf/open/floor/iron | /area/centcom/basketball
+21,14: /turf/open/floor/iron | /area/centcom/basketball
+22,14: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+2,13: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+3,13: /turf/open/floor/iron | /area/centcom/basketball
+4,13: /turf/open/floor/iron | /area/centcom/basketball
+5,13: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+6,13: /obj/effect/landmark/basketball/team_spawn/home_hoop | /obj/structure/hoop/minigame{dir = 4} | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+7,13: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+8,13: /obj/effect/landmark/basketball/team_spawn/home | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+9,13: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+10,13: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+11,13: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+12,13: /obj/item/toy/basketball | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+13,13: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+14,13: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+15,13: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+16,13: /obj/effect/landmark/basketball/team_spawn/away | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+17,13: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+18,13: /obj/effect/landmark/basketball/team_spawn/away_hoop | /obj/structure/hoop/minigame{dir = 8} | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+19,13: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+20,13: /turf/open/floor/iron | /area/centcom/basketball
+21,13: /turf/open/floor/iron | /area/centcom/basketball
+22,13: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+2,12: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+3,12: /turf/open/floor/iron | /area/centcom/basketball
+4,12: /turf/open/floor/iron | /area/centcom/basketball
+5,12: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+6,12: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+7,12: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+8,12: /obj/effect/landmark/basketball/team_spawn/home | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+9,12: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+10,12: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+11,12: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+12,12: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+13,12: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+14,12: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+15,12: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+16,12: /obj/effect/landmark/basketball/team_spawn/away | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+17,12: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+18,12: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+19,12: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+20,12: /turf/open/floor/iron | /area/centcom/basketball
+21,12: /turf/open/floor/iron | /area/centcom/basketball
+22,12: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+2,11: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+3,11: /turf/open/floor/iron | /area/centcom/basketball
+4,11: /turf/open/floor/iron | /area/centcom/basketball
+5,11: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+6,11: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+7,11: /obj/effect/landmark/basketball/team_spawn/home | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+8,11: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+9,11: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+10,11: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+11,11: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+12,11: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+13,11: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+14,11: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+15,11: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+16,11: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+17,11: /obj/effect/landmark/basketball/team_spawn/away | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+18,11: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+19,11: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+20,11: /turf/open/floor/iron | /area/centcom/basketball
+21,11: /turf/open/floor/iron | /area/centcom/basketball
+22,11: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+2,10: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+3,10: /turf/open/floor/iron | /area/centcom/basketball
+4,10: /turf/open/floor/iron | /area/centcom/basketball
+5,10: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+6,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+7,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+8,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+9,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+10,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+11,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+12,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+13,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+14,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+15,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+16,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+17,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+18,10: /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/white/smooth_half | /area/centcom/basketball
+19,10: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+20,10: /turf/open/floor/iron | /area/centcom/basketball
+21,10: /turf/open/floor/iron | /area/centcom/basketball
+22,10: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+2,9: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+3,9: /turf/open/floor/iron | /area/centcom/basketball
+4,9: /turf/open/floor/iron | /area/centcom/basketball
+5,9: /obj/machinery/status_display | /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+6,9: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+7,9: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+8,9: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+9,9: /obj/structure/sign/poster/contraband/revolver | /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+10,9: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+11,9: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+12,9: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+13,9: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+14,9: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+15,9: /obj/structure/sign/poster/contraband/revolver | /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+16,9: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+17,9: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+18,9: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+19,9: /obj/machinery/status_display | /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+20,9: /turf/open/floor/iron | /area/centcom/basketball
+21,9: /turf/open/floor/iron | /area/centcom/basketball
+22,9: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+2,8: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+3,8: /turf/open/floor/iron | /area/centcom/basketball
+4,8: /turf/open/floor/iron | /area/centcom/basketball
+5,8: /turf/open/floor/iron | /area/centcom/basketball
+6,8: /turf/open/floor/iron | /area/centcom/basketball
+7,8: /turf/open/floor/iron | /area/centcom/basketball
+8,8: /turf/open/floor/iron | /area/centcom/basketball
+9,8: /turf/open/floor/iron | /area/centcom/basketball
+10,8: /turf/open/floor/iron | /area/centcom/basketball
+11,8: /turf/open/floor/iron | /area/centcom/basketball
+12,8: /obj/effect/landmark/basketball/team_spawn/referee | /turf/open/floor/iron | /area/centcom/basketball
+13,8: /turf/open/floor/iron | /area/centcom/basketball
+14,8: /turf/open/floor/iron | /area/centcom/basketball
+15,8: /turf/open/floor/iron | /area/centcom/basketball
+16,8: /turf/open/floor/iron | /area/centcom/basketball
+17,8: /turf/open/floor/iron | /area/centcom/basketball
+18,8: /turf/open/floor/iron | /area/centcom/basketball
+19,8: /turf/open/floor/iron | /area/centcom/basketball
+20,8: /turf/open/floor/iron | /area/centcom/basketball
+21,8: /turf/open/floor/iron | /area/centcom/basketball
+22,8: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+2,7: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+3,7: /obj/item/kirbyplants/random | /turf/open/floor/iron | /area/centcom/basketball
+4,7: /turf/open/floor/iron | /area/centcom/basketball
+5,7: /turf/open/floor/iron | /area/centcom/basketball
+6,7: /turf/open/floor/iron | /area/centcom/basketball
+7,7: /turf/open/floor/iron | /area/centcom/basketball
+8,7: /turf/open/floor/iron | /area/centcom/basketball
+9,7: /turf/open/floor/iron | /area/centcom/basketball
+10,7: /turf/open/floor/iron | /area/centcom/basketball
+11,7: /turf/open/floor/iron | /area/centcom/basketball
+12,7: /turf/open/floor/iron | /area/centcom/basketball
+13,7: /turf/open/floor/iron | /area/centcom/basketball
+14,7: /turf/open/floor/iron | /area/centcom/basketball
+15,7: /turf/open/floor/iron | /area/centcom/basketball
+16,7: /turf/open/floor/iron | /area/centcom/basketball
+17,7: /turf/open/floor/iron | /area/centcom/basketball
+18,7: /turf/open/floor/iron | /area/centcom/basketball
+19,7: /turf/open/floor/iron | /area/centcom/basketball
+20,7: /turf/open/floor/iron | /area/centcom/basketball
+21,7: /obj/item/kirbyplants/random | /turf/open/floor/iron | /area/centcom/basketball
+22,7: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+2,6: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+3,6: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+4,6: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+5,6: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+6,6: /obj/structure/chair/comfy/brown | /turf/open/floor/iron/grimy | /area/centcom/basketball
+7,6: /obj/structure/chair/comfy/brown | /turf/open/floor/iron/grimy | /area/centcom/basketball
+8,6: /obj/structure/sign/poster/contraband/syndicate_pistol | /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+9,6: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+10,6: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+11,6: /obj/machinery/door/poddoor/shutters/window{id = "armory"; name = "Freedom Shutters"} | /turf/open/floor/iron/dark | /area/centcom/basketball
+12,6: /obj/machinery/door/poddoor/shutters/window{id = "armory"; name = "Freedom Shutters"} | /turf/open/floor/iron/dark | /area/centcom/basketball
+13,6: /obj/machinery/door/poddoor/shutters/window{id = "armory"; name = "Freedom Shutters"} | /turf/open/floor/iron/dark | /area/centcom/basketball
+14,6: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+15,6: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+16,6: /obj/structure/sign/poster/official/twelve_gauge | /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+17,6: /obj/machinery/door/window/right/directional/north | /turf/open/floor/carpet | /area/centcom/basketball
+18,6: /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/carpet | /area/centcom/basketball
+19,6: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+20,6: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+21,6: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+22,6: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+2,5: /turf/open/floor/plating | /area/centcom/basketball
+3,5: /turf/open/floor/plating | /area/centcom/basketball
+4,5: /turf/open/floor/plating | /area/centcom/basketball
+5,5: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+6,5: /turf/open/floor/iron/grimy | /area/centcom/basketball
+7,5: /turf/open/floor/iron/grimy | /area/centcom/basketball
+8,5: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+9,5: /obj/structure/rack | /obj/item/gun/ballistic/automatic/pistol/deagle/gold{pixel_x = 5; pixel_y = -5} | /obj/item/gun/ballistic/automatic/pistol/deagle/camo{pixel_x = 10; pixel_y = -10} | /obj/item/gun/ballistic/automatic/pistol/deagle | /turf/open/floor/iron/dark | /area/centcom/basketball
+10,5: /turf/open/floor/iron/dark | /area/centcom/basketball
+11,5: /turf/open/floor/iron/dark | /area/centcom/basketball
+12,5: /turf/open/floor/iron/dark | /area/centcom/basketball
+13,5: /turf/open/floor/iron/dark | /area/centcom/basketball
+14,5: /turf/open/floor/iron/dark | /area/centcom/basketball
+15,5: /obj/structure/rack | /obj/item/storage/box/lethalshot | /turf/open/floor/iron/dark | /area/centcom/basketball
+16,5: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+17,5: /obj/structure/chair/stool/directional/east | /turf/open/floor/carpet | /area/centcom/basketball
+18,5: /obj/structure/table/wood | /obj/item/clothing/glasses/monocle | /turf/open/floor/carpet | /area/centcom/basketball
+19,5: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+20,5: /turf/open/floor/plating | /area/centcom/basketball
+21,5: /turf/open/floor/plating | /area/centcom/basketball
+22,5: /turf/open/floor/plating | /area/centcom/basketball
+2,4: /turf/open/floor/plating | /area/centcom/basketball
+3,4: /turf/open/floor/plating | /area/centcom/basketball
+4,4: /turf/open/floor/plating | /area/centcom/basketball
+5,4: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+6,4: /obj/structure/table/wood | /obj/item/clothing/head/costume/foilhat | /turf/open/floor/iron/grimy | /area/centcom/basketball
+7,4: /obj/structure/showcase/machinery/tv/broken | /obj/structure/table/wood | /turf/open/floor/iron/grimy | /area/centcom/basketball
+8,4: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+9,4: /obj/structure/rack | /obj/item/gun/ballistic/automatic/tommygun{pixel_y = 10} | /obj/item/gun/ballistic/automatic/tommygun{pixel_y = 5} | /obj/item/gun/ballistic/automatic/tommygun | /turf/open/floor/iron/dark | /area/centcom/basketball
+10,4: /turf/open/floor/iron/dark | /area/centcom/basketball
+11,4: /turf/open/floor/iron/dark | /area/centcom/basketball
+12,4: /turf/open/floor/iron/dark | /area/centcom/basketball
+13,4: /turf/open/floor/iron/dark | /area/centcom/basketball
+14,4: /turf/open/floor/iron/dark | /area/centcom/basketball
+15,4: /obj/structure/rack | /obj/item/gun/ballistic/shotgun/doublebarrel{pixel_y = 5} | /obj/item/gun/ballistic/shotgun/doublebarrel{pixel_y = 10} | /obj/item/gun/ballistic/shotgun/doublebarrel | /turf/open/floor/iron/dark | /area/centcom/basketball
+16,4: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+17,4: /obj/structure/table/wood | /obj/item/paper_bin{pixel_x = -3; pixel_y = 7} | /turf/open/floor/carpet | /area/centcom/basketball
+18,4: /obj/structure/table/wood | /obj/item/flashlight/lamp/green | /turf/open/floor/carpet | /area/centcom/basketball
+19,4: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+20,4: /turf/open/floor/plating | /area/centcom/basketball
+21,4: /turf/open/floor/plating | /area/centcom/basketball
+22,4: /turf/open/floor/plating | /area/centcom/basketball
+2,3: /turf/open/floor/plating | /area/centcom/basketball
+3,3: /turf/open/floor/plating | /area/centcom/basketball
+4,3: /turf/open/floor/plating | /area/centcom/basketball
+5,3: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+6,3: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+7,3: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+8,3: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+9,3: /obj/structure/rack | /obj/item/gun/ballistic/rifle/sniper_rifle | /turf/open/floor/iron/dark | /area/centcom/basketball
+10,3: /turf/open/floor/iron/dark | /area/centcom/basketball
+11,3: /obj/structure/rack | /obj/item/reagent_containers/cup/glass/trophy/bronze_cup | /turf/open/floor/iron/dark | /area/centcom/basketball
+12,3: /obj/structure/rack | /obj/item/reagent_containers/cup/glass/trophy/gold_cup{pixel_x = 0} | /turf/open/floor/iron/dark | /area/centcom/basketball
+13,3: /obj/structure/rack | /obj/item/reagent_containers/cup/glass/trophy/silver_cup | /turf/open/floor/iron/dark | /area/centcom/basketball
+14,3: /turf/open/floor/iron/dark | /area/centcom/basketball
+15,3: /obj/structure/rack | /obj/item/gun/ballistic/shotgun/riot | /obj/item/gun/ballistic/shotgun/riot{pixel_y = 6} | /obj/item/gun/ballistic/shotgun/riot{pixel_y = 3} | /turf/open/floor/iron/dark | /area/centcom/basketball
+16,3: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+17,3: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+18,3: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+19,3: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+20,3: /turf/open/floor/plating | /area/centcom/basketball
+21,3: /turf/open/floor/plating | /area/centcom/basketball
+22,3: /turf/open/floor/plating | /area/centcom/basketball
+2,2: /turf/open/floor/plating | /area/centcom/basketball
+3,2: /turf/open/floor/plating | /area/centcom/basketball
+4,2: /turf/open/floor/plating | /area/centcom/basketball
+5,2: /turf/open/floor/plating | /area/centcom/basketball
+6,2: /turf/open/floor/plating | /area/centcom/basketball
+7,2: /turf/open/floor/plating | /area/centcom/basketball
+8,2: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+9,2: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+10,2: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+11,2: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+12,2: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+13,2: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+14,2: /turf/closed/indestructible/riveted/plastinum | /area/centcom/basketball
+15,2: /turf/closed/indestructible/riveted/plastinum{color = "#0000FF"} | /area/centcom/basketball
+16,2: /turf/closed/indestructible/riveted/plastinum{color = "#FF0000"} | /area/centcom/basketball
+17,2: /turf/open/floor/plating | /area/centcom/basketball
+18,2: /turf/open/floor/plating | /area/centcom/basketball
+19,2: /turf/open/floor/plating | /area/centcom/basketball
+20,2: /turf/open/floor/plating | /area/centcom/basketball
+21,2: /turf/open/floor/plating | /area/centcom/basketball
+22,2: /turf/open/floor/plating | /area/centcom/basketball

@@ -69,7 +69,7 @@ public partial class datum_minigames_menu : datum
                 return TRUE;
             case "basketball":
                 ui.close();
-                basketball();
+                await basketball();
                 return TRUE;
             case "deathmatch":
                 ui.close();
@@ -94,10 +94,11 @@ public partial class datum_minigames_menu : datum
     }
 
     // tg: code/datums/minigames_menu.dm:57
-    public virtual void basketball()
+    public virtual async DmTask basketball()
     {
-        // var/datum/basketball_controller/game = GLOB.basketball_game || create_basketball_game(); game.ui_interact(usr): basketball
-        Dm.Deferred("code/datums/minigames_menu.dm:58", "basketball: the basketball minigame's panel (basketball, not ported)");
+        datum_basketball_controller game = GLOB.basketball_game as datum_basketball_controller;
+        game ??= create_basketball_game();
+        await game.ui_interact(usr);
     }
 
     // tg: code/datums/minigames_menu.dm:63

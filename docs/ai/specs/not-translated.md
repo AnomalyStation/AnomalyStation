@@ -1,5 +1,13 @@
 # Not translated: deferred leaves, stubs and seams
 
+## 384. The basketball minigame (interface.md B25)
+The package translated `modules/basketball`'s controller (`controller.dm`: the signup lobby with the BasketballPanel window, the stadium
+picked and loaded as a lazy template, the two teams and the referee dealt out of the signed-up ghosts, their bodies, the countdown said by
+the hoops, the winner's announcement with the losers dusted, and the cleanup), the teams' uniforms (`basketball_teams.dm`), the referee's
+whistle action (`referee.dm`) and the map loading's landmarks and templates (`basketball_map_loading.dm`; the eight stadiums are converted
+to `maps/minigame/basketball`, mounted by MapSeam), and the Minigames menu's Basketball entry. The hoops and the ball were done earlier.
+Nothing is left of the files.
+
 ## 383. The CTF minigame (interface.md B24)
 The package translated `modules/capture_the_flag` whole: the controller, the voting, the game's spawners, flags, control points, barricades
 and powerups, the player component, the map loading with the six arenas converted (`maps/minigame/CTF`), the equipment's procs (the
@@ -2511,7 +2519,7 @@ Translated (S4d, Mafia): `modules/mafia` whole (the controller with its phases, 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `virtual_pet.dm:193-198` | a photo the pet takes saved as the PDA's image file (`on_photo_captured`, a `Dm.Deferred` leaf: NtOS's image files, `icon2base64`) | the Orbie's take-photo command at level 3 | with NtOS's image files | `programs/virtual_pet.cs` |
-| `datums/minigames_menu.dm:51-66` | capture the flag, basketball and deathmatch from the Minigames menu (`Dm.Deferred` leaves: their games are not ported) | the menu's other buttons | with those minigames | `datums/minigames_menu.cs` |
+| `datums/minigames_menu.dm:51-66` | capture the flag and deathmatch from the Minigames menu (`Dm.Deferred` leaves: their games are not ported) | the menu's other buttons | with those minigames | `datums/minigames_menu.cs` |
 
 ## 165. DNA and genetics (gaps P3, D327)
 
@@ -3113,7 +3121,6 @@ Translated whole: `game/objects/structures/curtains.dm` (with `assembly/doorcont
 (section 245, leftovers LO29). A mapped bookcase leaves an inert book (the space law manual, the granters: no book data before their
 Initialize is translated) out of its area's library list (DV27). DV500 (the windows' pictures), DV501 (the vend-a-tray takes an item).
 | `structures/displaycase.dm:45` | the display case's `vv_edit_var` (an admin's edit of `showpiece` or `start_showpiece_type` respawns the showpiece): a live-partial row (`docs/ai/specs/live-partial.txt`) | an admin's View Variables edit | M10+ (admin variable editing) | `Generated/LivePartial/obj.g.cs` |
-| `modules/basketball/controller.dm`, `basketball_map_loading.dm`, `basketball_teams.dm`, `referee.dm` | the basketball minigame: its controller and lobby (the BasketballPanel window), the stadium maps, the teams' outfits and the referee; the minigame hoop's `team_ckeys` are set by the controller only | a ghost's minigames menu | the minigames (PORT-CHECKLIST 11.3) | `modules/basketball/hoop.cs` |
 
 ## 205. The assemblies (gaps AS1, D333)
 Translated whole: `modules/assembly/holder.dm`, `timer.dm` but its suicide, `health.dm`, `infrared.dm`, `mousetrap.dm`, `voice.dm`,

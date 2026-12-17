@@ -238,6 +238,8 @@ public static class Program
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(MafiaMaps);
         // The capture the flag arenas (code/modules/capture_the_flag/ctf_map_loading.dm mappaths), at maps/minigame/CTF/<name>.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(CtfMaps);
+        // The basketball minigame's stadiums (/datum/lazy_template/basketball's map_name values), at maps/minigame/basketball/<name>.as3dmap
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(BasketballMaps);
         // Gaps BR1 (D339): the virtual domains the quantum server loads (lazy templates at maps/virtual_domains/<name>.as3dmap) and the
         // safehouses their modular map roots load (maps/safehouses/<name>.as3dmap)
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(VirtualDomains);
@@ -334,6 +336,10 @@ public static class Program
     /// <summary>The capture the flag arenas (the map_template_ctf subtypes' mappath values).</summary>
     internal static readonly string[] CtfMaps = ["minigame/CTF/classic.dmm", "minigame/CTF/fourSide.dmm", "minigame/CTF/downtown.dmm",
         "minigame/CTF/limbo.dmm", "minigame/CTF/cruiser.dmm", "minigame/CTF/turbine.dmm"];
+    /// <summary>The basketball minigame's stadiums (code/modules/basketball/basketball_map_loading.dm's lazy templates).</summary>
+    internal static readonly string[] BasketballMaps = ["minigame/basketball/stadium.dmm", "minigame/basketball/lusty_xenomorphs.dmm",
+        "minigame/basketball/space_surfers.dmm", "minigame/basketball/greytide_worldwide.dmm", "minigame/basketball/ass_blast_usa.dmm",
+        "minigame/basketball/soviet_bear.dmm", "minigame/basketball/ash_gladiators.dmm", "minigame/basketball/beach_bums.dmm"];
 
     /// <summary>
     /// Gaps BR1 (D339): every virtual domain of tg's _maps/virtual_domains (the subtypes of /datum/lazy_template/virtual_domain, their

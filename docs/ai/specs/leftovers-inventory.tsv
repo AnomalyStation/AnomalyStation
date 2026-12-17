@@ -84,7 +84,6 @@ Dm.Deferred	592	code/controllers/subsystem/minor_mapping.dm:108	B	4: antag: void
 Dm.Deferred	596	code/controllers/subsystem/mapping.dm:113	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Initialize: the plane cube (create_plane_offsets) is BYOND client presentation	src/Core/Tg/controllers/subsystem/mapping.cs:107	
 Dm.Deferred	604	code/controllers/subsystem/processing/station.dm:29	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Initialize: SSparallax.post_station_setup, the parallax layer's global effects (no parallax in the 3D view)	src/Core/Tg/controllers/subsystem/processing/station.cs:48	
 Dm.Deferred	605	code/datums/cogbar.dm:24	C	DV13: the client draws the busy cog		New: the busy cog is drawn by the 3D client from replicated state (DV13)	src/Core/Tg/datums/cogbar.cs:56	
-Dm.Deferred	613	code/datums/minigames_menu.dm:58	B	2: minigames: basketball		basketball: the basketball minigame's panel (basketball, not ported)	src/Core/Tg/datums/minigames_menu.cs:101	B25
 Dm.Deferred	614	code/datums/minigames_menu.dm:64	B	2: minigames: deathmatch		deathmatch: the deathmatch lobby (deathmatch, not ported)	src/Core/Tg/datums/minigames_menu.cs:108	B26
 Dm.Deferred	623	code/datums/materials/_material.dm:265	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		setup_glow: the starlight of a transparent material turf over space (starlight, as space's own, D24 lighting pass)	src/Core/Tg/datums/materials/_material.cs:310	
 Dm.Deferred	627	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the storage type's own tg " + proc + " is not translated (D132, DV27)	src/Core/Tg/datums/storage/storage.cs:1385	
@@ -393,7 +392,6 @@ not-translated s200		communications.dm:122-135	B	4: antag: nukies' battlecruiser
 not-translated s200		modules_ninja.dm:389-406	B	4: antag: ninja				
 not-translated s200		elements/nullrod_core.dm:39, living.dm:1747, zombie/organs.dm:101, blob/overmind	B	4: antag: cult (the null rod erasing a cult rune unlocks Shuttle 667; the wabbajack's, the zombies' and the blob's unlocks are live)				
 not-translated s203		structures/flora.dm:318, :1122 (DV499)	SITE					
-not-translated s204		modules/basketball/controller.dm, basketball_map_loading.dm, basketball_teams.dm	B	2: minigames: basketball				B25
 not-translated s207		crates_lockers/closet_see_inside.dm (the datum whole)	C	presentation: 2D see-inside images; first-person view by design				
 not-translated s208		datums/storage/subtypes/others/ (carpskin_bag.dm, fish_case.dm, misc.dm's Easter	A	storage kinds outside items/storage (carpskin bag and Easter basket live now; recount)	storage kinds		datums/storage/subtypes/others/; storage subtypes	LO19
 not-translated s209		clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm)	B	2: admin tools (admin and VV outfits); 3: offstation: CentCom ERT				B22

@@ -35085,12 +35085,12 @@ public partial class datum_trader_data_mr_bones : datum_trader_data
     }
 }
 
-// tg: code/modules/basketball/controller.dm:21
-[DmPath("/datum/basketball_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_basketball_controller : datum
+// tg: code/modules/basketball/controller.dm:21 (the var block of a hand-written class)
+[DmPath("/datum/basketball_controller")]
+public partial class datum_basketball_controller
 {
     public datum_lazy_template_basketball current_map; // tg: code/modules/basketball/controller.dm:21
-    public Type location; // tg: code/modules/basketball/controller.dm:23
+    public datum_turf_reservation location; // tg: code/modules/basketball/controller.dm:23
     public float game_duration = 1800; // tg: code/modules/basketball/controller.dm:25
     public DmList minigame_players_ckeys; // tg: code/modules/basketball/controller.dm:28
     public DmList minigame_basketball_mobs; // tg: code/modules/basketball/controller.dm:30
