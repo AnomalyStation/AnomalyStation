@@ -110,6 +110,12 @@ public sealed partial class ServerHost
             return;
         foreach (WebSoundCommand command in commands)
         {
+            if (command.SaveName != null)
+            {
+                SendSavedFile(s, command.FilePath, command.SaveName);
+                continue;
+            }
+
             if (command.SoundId == 0 && command.FilePath == null)
             {
                 Send(s, Channel.Media, Codec.Encode(new InternetSoundMessage(InternetSoundKind.Stop, 0, 0, null)));
@@ -137,6 +143,23 @@ public sealed partial class ServerHost
             Send(s, Channel.Media, _lastInternetSound.Message); // a track is up to 12 MB: on its own channel, so the deltas on State keep flowing
             s.InternetSoundsSent++;
         }
+    }
+
+    // Version 119: BYOND's ftp(), a file of the world's files the player is offered to save; only one the ServerFile message allows (a sound, a map's
+    // text, under its cap) leaves the server, on the Media channel
+    private void SendSavedFile(Session s, string path, string name)
+    {
+        byte[] bytes;
+        using (World.Enter())
+            bytes = path == null ? null : DmWorldState.Current.Files.ReadBytes(path);
+        string refused = bytes == null ? "no such file" : ServerFileMessage.Check(ServerFileKind.Save, name, bytes);
+        if (refused != null)
+        {
+            _err.WriteLine("warning: the file " + path + " is not sent to " + s.Ckey + ": " + refused);
+            return;
+        }
+        Send(s, Channel.Media, Codec.Encode(new ServerFileMessage(ServerFileKind.Save, name, bytes)));
+        s.ServerFilesSent++;
     }
 
     // After the tick: the file prompt the world opened on this client, once.

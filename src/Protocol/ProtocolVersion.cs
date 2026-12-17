@@ -274,7 +274,9 @@ public static class ProtocolVersion
     /// chunks, which the server's interest uses as its far radius for that client.
     /// Version 118 (docs/ai/specs/protocol.md section 122; no new bytes): appearances carry tg's emissive overlays (plane 13), which the client reads
     /// as the picture's emission mask; an older client would paint them as shapes.
-    public const ushort Current = 118;
+    /// Version 119 (docs/ai/specs/protocol.md section 123; MessagesV119.cs): the ServerFile message (id 46), a file of the server's on the Media
+    /// channel: an uploaded sound the client's sounds name (a jukebox's track), or a file the player is offered to save through their own dialog.
+    public const ushort Current = 119;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

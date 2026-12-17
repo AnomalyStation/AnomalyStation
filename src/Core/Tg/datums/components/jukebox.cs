@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Gaps H3 (D333, the bar): the whole file: the music player datum that plays its track to the mobs in range (each listener's sound
 // placed relative to the player, muted out of range, when deaf or by the jukebox volume preference), the single-mob player and the
-// tracks. The var blocks are generated (D111). Tracks from the server's config folder play only if the clients have the file (DV490).
+// tracks. The var blocks are generated (D111). A track from the server's config folder reaches each client that hears it as a ServerFile message.
 
 /**
  * ## Jukebox datum

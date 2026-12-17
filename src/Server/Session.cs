@@ -179,6 +179,9 @@ public sealed class Session
     /// <summary>Version 107: the internet sound messages sent to this client (a play or a stop).</summary>
     public int InternetSoundsSent { get; set; }
 
+    /// <summary>Version 119: the server's files sent to this client (an uploaded sound its sounds name, or a file offered to save).</summary>
+    public int ServerFilesSent { get; set; }
+
     /// <summary>Version 101: the long window action being received (its params' JSON so far), or null; <see cref="UiActFirst"/> is its first part.</summary>
     internal System.IO.MemoryStream UiActBody { get; set; }
 

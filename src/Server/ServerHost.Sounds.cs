@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.Json;
+using Anomaly.Core.DmShim;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
@@ -30,13 +31,43 @@ public sealed partial class ServerHost
             List<Sounds> messages = _sounds.Build(s.Sounds, out int dropped);
             if (dropped > 0) Metrics.AddSoundsDropped(dropped);
             foreach (Sounds message in messages)
+            {
+                foreach (string path in message.NewPaths)
+                    SendServerSound(s, path);
                 Send(s, Channel.State, Codec.Encode(message));
+            }
         }
+        _serverSounds.Clear();
         if (_sounds.Errors > 0 && !_soundErrorsReported)
         {
             _soundErrorsReported = true;
             _err.WriteLine("warning: the sound feed failed on a sound (the world went on): " + _sounds.FirstError);
         }
+    }
+
+    // Version 119: this tick's encoded server sounds by path (null: not sendable), read once however many sessions hear them
+    private readonly Dictionary<string, byte[]> _serverSounds = new(StringComparer.Ordinal);
+
+    // A sound path the session is told for the first time that names one of the server's files (a jukebox's uploaded track, tg's sound(file)):
+    // the file goes on the Media channel, so the State channel's deltas keep flowing; the client holds the sound's start until it arrives.
+    private void SendServerSound(Session s, string path)
+    {
+        if (_replay || !ServerFileMessage.IsServerSound(path))
+            return;
+        if (!_serverSounds.TryGetValue(path, out byte[] encoded))
+        {
+            byte[] bytes;
+            using (World.Enter())
+                bytes = DmWorldState.Current.Files.ReadBytes(path);
+            string refused = bytes == null ? "no such file" : ServerFileMessage.Check(ServerFileKind.Sound, path, bytes);
+            if (refused != null)
+                _err.WriteLine("warning: the server sound " + path + " is not sent: " + refused);
+            _serverSounds[path] = encoded = refused == null ? Codec.Encode(new ServerFileMessage(ServerFileKind.Sound, path, bytes)) : null;
+        }
+        if (encoded == null)
+            return;
+        Send(s, Channel.Media, encoded);
+        s.ServerFilesSent++;
     }
 
     // The clients of the sessions, for a sound tg sends to the world.

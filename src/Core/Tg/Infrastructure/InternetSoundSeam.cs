@@ -78,7 +78,8 @@ public static class InternetSoundSeam
 /// <param name="SoundId">The host's number of the track, 0 for the order to stop (or for a track named by <paramref name="FilePath"/>).</param>
 /// <param name="Volume">0 to 100.</param>
 /// <param name="FilePath">The path of an Ogg Vorbis file in the world's files, for the jukebox moderation's Play: the host reads it when it sends; null otherwise.</param>
-public sealed record WebSoundCommand(uint SoundId, int Volume, string FilePath = null);
+/// <param name="SaveName">Not null for BYOND's <c>ftp()</c>: the file at <paramref name="FilePath"/> is offered to the player to save under this name.</param>
+public sealed record WebSoundCommand(uint SoundId, int Volume, string FilePath = null, string SaveName = null);
 
 public partial class client
 {
@@ -106,6 +107,17 @@ public partial class client
         if (dm_web_sounds.Count >= DmWebSoundCap)
             dm_web_sounds.RemoveAt(0);
         dm_web_sounds.Add(new WebSoundCommand(0, Math.Clamp(volume, 0, 100), path));
+    }
+
+    /// <summary>
+    /// BYOND's <c>client &lt;&lt; ftp(file, name)</c>: the host sends the file of the world's files at <paramref name="path"/> to this client, which
+    /// offers its player a save dialog suggesting <paramref name="name"/> (the file's own name when null). Only a sound or a map's text is sent.
+    /// </summary>
+    public void ftp(string path, string name = null)
+    {
+        if (dm_web_sounds.Count >= DmWebSoundCap)
+            dm_web_sounds.RemoveAt(0);
+        dm_web_sounds.Add(new WebSoundCommand(0, 0, path, name ?? System.IO.Path.GetFileName(path)));
     }
 
     /// <summary>tg's <c>/datum/tgui_panel/proc/stop_music</c> (modules/tgui_panel/audio.dm:40).</summary>

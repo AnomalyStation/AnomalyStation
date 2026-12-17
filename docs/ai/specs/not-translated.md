@@ -4637,8 +4637,6 @@ AD13e made Play Internet Sound (the server runs yt-dlp), Request Internet Sound 
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/admin/verbs/jukebox_moderation.dm:57` | Browse's Download, giving the admin a track to save (it tells the admin it is not available) | the Browse window | none | `modules/admin/verbs/jukebox_moderation.cs` |
-| `code/datums/components/jukebox.dm` | the jukebox machines playing an uploaded track to the players near them: the track's file is not sent to clients | a jukebox playing a config track | the jukebox sound pass | `datums/components/jukebox.cs` |
 | `code/controllers/subsystem/ticker.dm:786` | the round end sound Set Round End Sound would choose (Shutdown, `:849`, plays `round_end_sound` since B30, but an uploaded file is not on the clients) | the round end | interface.md B21 | `controllers/subsystem/ticker.cs` |
 
 ## 311. The wizard's and the blob's items left (leftovers A1, D358)

@@ -2,6 +2,7 @@ using System.IO;
 using Godot;
 using Anomaly.Client.Render;
 using Anomaly.Client.Shared.Audio;
+using Anomaly.Protocol;
 
 namespace Anomaly.Client.Audio;
 
@@ -30,6 +31,15 @@ public sealed class SoundLibrary
     private readonly HashSet<string> _missing = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Loaded> _kept = new(StringComparer.Ordinal); // the start's preload (AssetPreload): outside the cache's budget, never evicted
     private readonly SoundIndex _index;
+
+    // Protocol 119: the server's sounds (a jukebox's uploaded track) by resource path, sent once a session; oldest out first past their own budget.
+    // shortcut: an evicted sound is not asked for again (its later plays wait and count as missing); add a request if a round's tracks outgrow the budget
+    private readonly Dictionary<string, (Loaded Sound, long Bytes)> _server = new(StringComparer.Ordinal);
+    private readonly Queue<string> _serverOrder = new();
+    private long _serverBytes;
+
+    /// <summary>The most bytes of the server's sounds kept in memory (about ten jukebox tracks).</summary>
+    public const long ServerBudgetBytes = 128L * 1024 * 1024;
 
     public SoundLibrary(string root = null, long budgetBytes = DefaultBudgetBytes)
     {
@@ -74,7 +84,15 @@ public sealed class SoundLibrary
     {
         if (string.IsNullOrEmpty(path) || _missing.Contains(path))
             return null;
-        if (!_cache.TryGet(path, out Loaded loaded) && !_kept.TryGetValue(path, out loaded))
+        Loaded loaded;
+        if (ServerFileMessage.IsServerSound(path))
+        {
+            // the server's file, not the client's: null until its ServerFile message arrives (the player holds the start meanwhile)
+            if (!_server.TryGetValue(path, out var held))
+                return null;
+            loaded = held.Sound;
+        }
+        else if (!_cache.TryGet(path, out loaded) && !_kept.TryGetValue(path, out loaded))
         {
             loaded = Load(path, out long bytes, out bool preloaded);
             if (loaded == null)
@@ -87,6 +105,43 @@ public sealed class SoundLibrary
         if (!repeat)
             return loaded.OneShot;
         return loaded.Loop ??= LoopingCopy(path, loaded.OneShot);
+    }
+
+    /// <summary>Whether a sound names a file of the server's that has not arrived yet (protocol 119).</summary>
+    public bool Awaits(string path) => ServerFileMessage.IsServerSound(path) && !_server.ContainsKey(path);
+
+    /// <summary>
+    /// Keeps a sound the server sent (protocol 119; the codec took only an Ogg or WAV file under a server sound folder) for the sounds that name
+    /// <paramref name="path"/>; false when Godot cannot read it. Nothing is written to disk.
+    /// </summary>
+    public bool AddServerSound(string path, byte[] bytes)
+    {
+        AudioStream stream;
+        if (bytes.AsSpan().StartsWith("OggS"u8))
+        {
+            VorbisComments.Repair(bytes);
+            stream = AudioStreamOggVorbis.LoadFromBuffer(bytes);
+        }
+        else
+            stream = AudioStreamWav.LoadFromBuffer(bytes);
+        if (stream == null)
+        {
+            Miss(path, "the server's file could not be read");
+            return false;
+        }
+
+        if (_server.TryGetValue(path, out var old))
+            _serverBytes -= old.Bytes;
+        else
+            _serverOrder.Enqueue(path);
+        _server[path] = (new Loaded { OneShot = stream }, bytes.Length);
+        _serverBytes += bytes.Length;
+        while (_serverBytes > ServerBudgetBytes && _serverOrder.Peek() != path)
+        {
+            if (_server.Remove(_serverOrder.Dequeue(), out var oldest))
+                _serverBytes -= oldest.Bytes;
+        }
+        return true;
     }
 
     private Loaded Load(string path, out long bytes, out bool preloaded)

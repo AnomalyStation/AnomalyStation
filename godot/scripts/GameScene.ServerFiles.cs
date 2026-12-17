@@ -8,13 +8,31 @@ namespace Anomaly.Client;
 // Protocol version 107 (DV1072, DV1070): what the server sends a player outside the world's picture. A file prompt (tg's input() as file, the
 // admin's Upload Music and Lua file verbs) opens the player's own file dialog and answers with the file they pick, or with the refusal to pick
 // one; an internet sound (tg's Play Internet Sound) is the track the server fetched, played at the player's music volume until it ends or is stopped.
+// Protocol version 119: a server file is either a sound the server's sounds name (a jukebox's uploaded track), kept in memory by the sound library,
+// or a file tg hands the player with ftp() (the jukebox moderation's Download), offered through the player's own save dialog and written only where
+// that dialog says. The codec already refused any other kind or content; nothing received is ever run or opened.
 public partial class GameScene
 {
     private FileDialog _fileDialog;
     private FilePromptMessage _filePrompt;
+    private FileDialog _saveDialog;
+    private ServerFileMessage _saving;
 
     private void PollServerFiles()
     {
+        while (_feed.TryTakeServerFile(out ServerFileMessage file))
+        {
+            if (file.Kind == ServerFileKind.Sound)
+            {
+                if (_sound?.Library?.AddServerSound(file.Name, file.Bytes) == true)
+                    _sound.ServerSoundArrived(file.Name);
+            }
+            else if (_saving != null)
+                GD.Print($"[anomaly] the server offered {file.Name} while another file's save dialog is open: not saved");
+            else
+                OfferSave(file);
+        }
+
         while (_feed.TryTakeInternetSound(out InternetSoundMessage sound))
         {
             if (sound.Kind == InternetSoundKind.Play)
@@ -30,6 +48,42 @@ public partial class GameScene
                 _feed.SendFile(prompt.Id, null, null, prompt.MaxBytes);
             else
                 OpenFilePrompt(prompt);
+        }
+    }
+
+    private void OfferSave(ServerFileMessage file)
+    {
+        _saving = file;
+        _saveDialog?.QueueFree();
+        _saveDialog = new FileDialog
+        {
+            Title = "Save " + file.Name,
+            FileMode = FileDialog.FileModeEnum.SaveFile,
+            Access = FileDialog.AccessEnum.Filesystem,
+            UseNativeDialog = true,
+            CurrentFile = file.Name,
+        };
+        string extension = Path.GetExtension(file.Name);
+        _saveDialog.AddFilter("*" + extension, extension + " files");
+        _saveDialog.FileSelected += SaveServerFile;
+        _saveDialog.Canceled += () => _saving = null;
+        AddChild(_saveDialog);
+        _saveDialog.PopupCentered(new Vector2I(900, 600));
+    }
+
+    private void SaveServerFile(string path)
+    {
+        ServerFileMessage file = _saving;
+        _saving = null;
+        if (file == null)
+            return;
+        try
+        {
+            File.WriteAllBytes(path, file.Bytes);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            GD.PushWarning("[anomaly] the file could not be saved: " + e.Message);
         }
     }
 

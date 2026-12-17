@@ -157,4 +157,8 @@ public enum MessageId : byte
 
     /// <summary>Version 113: <see cref="Anomaly.Protocol.MinimapInputMessage"/>: client to server, State channel (the minimap window's mouse).</summary>
     MinimapInput = 45,
+
+    /// <summary>Version 119: <see cref="Anomaly.Protocol.ServerFileMessage"/>: server to client, Media channel (a file of the server's: an uploaded sound the
+    /// client's sounds name, or a file the player is offered to save: tg's sound of an uploaded file and its <c>ftp()</c>).</summary>
+    ServerFile = 46,
 }

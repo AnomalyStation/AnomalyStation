@@ -261,6 +261,13 @@ public interface IWorldFeed
         return false;
     }
 
+    /// <summary>Protocol version 119: takes the oldest file the server sent (a sound its sounds name, or a file to offer to save), false when none waits.</summary>
+    bool TryTakeServerFile(out ServerFileMessage file)
+    {
+        file = null;
+        return false;
+    }
+
     /// <summary>Protocol version 101: sends a window action too long for an Action in UiActPart messages on the State channel; a no-op unless playing.</summary>
     void SendUiActParts(int window, string action, UiValue parameters)
     {

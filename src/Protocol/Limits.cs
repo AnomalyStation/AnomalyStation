@@ -863,6 +863,15 @@ public static class Limits
 
     /// <summary>Version 113: the minimap window's mouse messages (a drag sends one a frame while the pointer moves).</summary>
     public static readonly RateLimit MinimapInputRate = new(120, 240);
+
+    /// <summary>Version 119: the most bytes of a <see cref="ServerFileMessage"/>'s file (a jukebox track of about 13 minutes at 128 kbit/s).</summary>
+    public const int MaxServerFileBytes = 12 * 1024 * 1024;
+
+    /// <summary>Version 119: the most UTF-8 bytes of a <see cref="ServerFileMessage"/>'s name (a sound's resource path or a file name).</summary>
+    public const int MaxServerFileNameBytes = 256;
+
+    /// <summary>Version 119: a <see cref="ServerFileMessage"/>: the id, the kind, the name, the length and the file.</summary>
+    public const int MaxServerFileMessageBytes = 1 + 1 + (2 + MaxServerFileNameBytes) + 5 + MaxServerFileBytes;
 }
 
 /// <summary>A token bucket: <see cref="PerSecond"/> tokens refill per second of game time (20 ticks), at most <see cref="Burst"/> are kept.</summary>
