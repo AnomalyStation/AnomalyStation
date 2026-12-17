@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // stories with comments and censorship, a new channel, a story, the wanted issue, the printed newspaper, the bounty board's requests
 // paid between bank accounts), its alerts, screen overlays and light, the paper it is loaded with, its welding repair, wrenching off
 // the wall, damage sounds and breaking, the pAI's newscaster, the wall frame. The photos' pictures go to the window as nothing
-// (`browse_rsc` of a picture's image: the server renders no icons, D104). The admins' approval notice of a cross-sector channel is admin tooling (no linked servers either). The var blocks are
+// (`browse_rsc` of a picture's image: a window gets the image's resource, which the client draws). The admins' approval notice of a cross-sector channel is admin tooling (no linked servers either). The var blocks are
 // generated (D111).
 
 // tg: code/game/machinery/newscaster/newscaster_machine.dm:3
@@ -178,14 +178,13 @@ public partial class obj_machinery_newscaster : obj_machinery
         if (GLOB.news_network.wanted_issue != null)
         {
             bool has_wanted_issue = GLOB.news_network.wanted_issue.img != null;
-            // if(has_wanted_issue) user << browse_rsc(GLOB.news_network.wanted_issue.img, "wanted_photo.png"): no picture has an image
-            // here (D104)
+            // The window draws the image's resource where tg sends the browse_rsc name (the detective board's photos do the same).
             wanted_info = Dm.list(Dm.list(
                 Dm.kv("active", GLOB.news_network.wanted_issue.active),
                 Dm.kv("criminal", GLOB.news_network.wanted_issue.criminal),
                 Dm.kv("crime", GLOB.news_network.wanted_issue.body),
                 Dm.kv("author", GLOB.news_network.wanted_issue.scanned_user),
-                Dm.kv("image", has_wanted_issue ? "wanted_photo.png" : null)));
+                Dm.kv("image", has_wanted_issue ? GLOB.news_network.wanted_issue.img.dm_resource() : null)));
         }
 
         //Code breaking down the channels that have been made on-station thus far. ha
@@ -198,8 +197,7 @@ public partial class obj_machinery_newscaster : obj_machinery
                 DmList comment_list = null;
                 if (feed_message.img != null)
                 {
-                    // user << browse_rsc(feed_message.img, "tmp_photo[feed_message.message_id].png"): no picture has an image here (D104)
-                    photo_id = Dm.text("tmp_photo[].png", feed_message.message_id);
+                    photo_id = feed_message.img.dm_resource();
                 }
                 foreach (datum_feed_comment comment_message in Dm.each_cast<datum_feed_comment>(feed_message.comments))
                 {

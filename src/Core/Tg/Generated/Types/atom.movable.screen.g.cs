@@ -4106,9 +4106,9 @@ public partial class atom_movable_screen_alert_shoes_knotted : atom_movable_scre
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/alert.dm:1185
-[DmPath("/atom/movable/screen/alert/unpossess_object"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_unpossess_object : atom_movable_screen_alert
+// tg: code/_onclick/hud/screen_objects/alert.dm:1185 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/unpossess_object")]
+public partial class atom_movable_screen_alert_unpossess_object
 {
     // tg: code/_onclick/hud/screen_objects/alert.dm:1185
     public atom_movable_screen_alert_unpossess_object()

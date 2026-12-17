@@ -463,3 +463,31 @@ public static partial class GlobalProcs
             GLOB.dooc_allowed = Dm.truthy(GLOB.dooc_allowed) ? FALSE : TRUE;
     }
 }
+
+// tg: code/modules/client/verbs/ooc.dm:150  ADMIN_VERB(set_ooc_color, R_FUN, "Set Player OOC Color", "Modifies the global OOC color.", ADMIN_CATEGORY_SERVER)
+public partial class datum_admin_verb_set_ooc_color : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        object newColor = await tgui_color_picker(user, "Please select the new player OOC color.", "OOC color");
+        if (newColor == null)
+            return;
+        object new_color = sanitize_color(newColor);
+        message_admins(Dm.text("[] has set the players' ooc color to [].", key_name_admin(user), new_color));
+        log_admin(Dm.text("[] has set the player ooc color to [].", key_name_admin(user), new_color));
+        GLOB.OOC_COLOR = new_color;
+    }
+}
+
+// tg: code/modules/client/verbs/ooc.dm:159  ADMIN_VERB(reset_ooc_color, R_FUN, "Reset Player OOC Color", "Returns player OOC color to default.", ADMIN_CATEGORY_SERVER)
+public partial class datum_admin_verb_reset_ooc_color : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (!Dm.eq(await tgui_alert(user, "Are you sure you want to reset the OOC color of all players?", "Reset Player OOC Color", Dm.list("Yes", "No")), "Yes"))
+            return;
+        message_admins(Dm.text("[] has reset the players' ooc color.", key_name_admin(user)));
+        log_admin(Dm.text("[] has reset player ooc color.", key_name_admin(user)));
+        GLOB.OOC_COLOR = null;
+    }
+}

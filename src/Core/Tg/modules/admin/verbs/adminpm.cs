@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M10x slice G6 (D282): tg's admin PMs, both ways. Not translated: the admin verbs Admin PM Mob and Admin PM (the context menu and the
-// client list: the console's "pm KEY" asks for the message), TgsPm and GetTgsStealthKey (TGS's chat commands; no TGS bot) and the
+// M10x slice G6 (D282): tg's admin PMs, both ways, with the Admin PM Mob and Admin PM verbs. Not translated: TgsPm and GetTgsStealthKey (TGS's chat commands; no TGS bot) and the
 // stealth keys (findTrueKey: the port's admins have no stealth mode). BYOND's input() as message is tgui's multiline text prompt
 // (DV217). The EXTERNAL_PM_USER branches stay: nothing reaches them without TGS.
 
@@ -591,5 +590,57 @@ public static partial class GlobalProcs
             return client.EXTERNAL_PM_USER;
 
         return GLOB.directory[searching_ckey];
+    }
+}
+
+// tg: code/modules/admin/verbs/adminpm.dm:29  ADMIN_VERB(cmd_admin_pm_panel, R_NONE, "Admin PM", "Show a list of clients to PM", ADMIN_CATEGORY_MAIN)
+public partial class datum_admin_verb_cmd_admin_pm_panel : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        DmList targets = Dm.list();
+        foreach (client target_client in Dm.each<client>(GLOB.clients))
+        {
+            string nametag = "";
+            mob lad = target_client.mob;
+            object mob_name = lad?.name;
+            object real_mob_name = lad?.real_name;
+            if (lad == null)
+                nametag = "(No Mob)";
+            else if (Dm.truthy(isnewplayer(lad)))
+                nametag = "(New Player)";
+            else if (Dm.truthy(isobserver(lad)))
+                nametag = Dm.text("[](Ghost)", mob_name);
+            else
+                nametag = Dm.text("[](as [])", real_mob_name, mob_name);
+            targets[Dm.text("[] - []", nametag, target_client)] = target_client;
+        }
+
+        object target = await tgui_input_list(user, "To whom shall we send a message?", "Admin PM", sort_list(targets) as DmList);
+        if (target == null)
+            return;
+        await user.cmd_admin_pm(targets[target], null);
+        BLACKBOX_LOG_ADMIN_VERB("Admin PM");
+    }
+}
+
+// tg: code/modules/admin/verbs/adminpm.dm:16  ADMIN_VERB_ONLY_CONTEXT_MENU(cmd_admin_pm_context, R_NONE, "Admin PM Mob", /mob)
+public partial class datum_admin_verb_cmd_admin_pm_context : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_cmd_admin_pm_context), "/datum/admin_verb/cmd_admin_pm_context/proc/__avd_do_verb", "target", VERB_ARG_TYPE_MOB, typeof(mob), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        mob target = structured_args["target"] as mob;
+        if (target == null)
+        {
+            to_chat(user, span_danger("Error: Admin-PM-Context: Target mob is not a mob, somehow."), type: MESSAGE_TYPE_ADMINPM, confidential: TRUE);
+            return;
+        }
+        await user.cmd_admin_pm(target.client, null);
+        BLACKBOX_LOG_ADMIN_VERB("Admin PM Mob");
     }
 }

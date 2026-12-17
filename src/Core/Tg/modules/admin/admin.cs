@@ -270,3 +270,12 @@ public partial class client : datum
         }
     }
 }
+
+// tg: code/modules/admin/admin.dm:111  ADMIN_VERB(create_or_modify_area, R_DEBUG, "Create Or Modify Area", "Create of modify an area. wow.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_create_or_modify_area : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await create_area(user.mob);
+    }
+}

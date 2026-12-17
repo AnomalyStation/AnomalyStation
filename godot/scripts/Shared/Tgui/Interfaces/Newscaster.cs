@@ -6,8 +6,8 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // NtosNewscaster.tsx (silicons SI6b, D326: the newscaster and its app): the Newscaster and Bounty Board tabs, the channel list with the
 // wanted issue and a new channel, the channel's box with its description, story, photo, D-Notice and newspaper buttons, its stories
 // with their comments and censorship, the channel and comment modals, the wanted issue modal with security's editing and the loading
-// screen of a cross-sector channel. The stories' HTML is drawn as tg's processed text (UiKind.Html); the photos' images are not
-// shown (the server renders no icons, D104). Engine-free (compiled into the tests too).
+// screen of a cross-sector channel. The stories' HTML is drawn as tg's processed text (UiKind.Html); the photos' images are drawn
+// from their image resources. Engine-free (compiled into the tests too).
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class Newscaster
@@ -159,9 +159,10 @@ public static class Newscaster
                     new UiNode(UiKind.Button) { Key = "close", Color = "red", Icon = "times", OnClick = () => c.Act("cancelCreation") })));
             if (activeWanted.Truthy("criminal"))
             {
-                // tg: <Image src={activeWanted.image}>: the wanted photo (no picture has an image here, D104)
+                // tg: <Image src={activeWanted.image}>: the wanted photo, drawn from its image resource
                 ((UiNode)issue.Children[0]).With(
                     new UiNode(UiKind.Section) { Key = "criminalSection" }.With(
+                        string.IsNullOrEmpty(activeWanted.Str("image")) ? null : new UiNode(UiKind.Box) { Key = "wantedPhoto", DmIcon = activeWanted.Str("image"), DmIconState = "", Width = "160px", Height = "160px" },
                         new UiNode(UiKind.Box) { Key = "criminal", Bold = true, Text = activeWanted.Str("criminal") },
                         new UiNode(UiKind.Box) { Key = "crime", Color = "label", Text = activeWanted.Str("crime") }),
                     new UiNode(UiKind.Box) { Key = "author", Color = "label", Text = "Posted by " + (activeWanted.Truthy("author") ? activeWanted.Str("author") : "N/A") });
@@ -350,7 +351,9 @@ public static class Newscaster
                 story.With(new UiNode(UiKind.Box) { Key = "censoredBody", Color = "red", Text = "This message was deemed dangerous to the general welfare of the station and therefore marked with a D-Notice." });
             else
                 story.With(new UiNode(UiKind.Html) { Key = "body", TextValue = message.Str("body") ?? "" });
-            // tg: <Image src={message.photo}>: the story's photo (no picture has an image here, D104)
+            // tg: <Image src={message.photo}>: the story's photo, drawn from its image resource
+            if (!string.IsNullOrEmpty(message.Str("photo")))
+                story.With(new UiNode(UiKind.Box) { Key = "photo", DmIcon = message.Str("photo"), DmIconState = "", Width = "160px", Height = "160px" });
             int commentIndex = 0;
             foreach (UiValue comment in message.Get("comments")?.Items ?? Array.Empty<UiValue>())
             {

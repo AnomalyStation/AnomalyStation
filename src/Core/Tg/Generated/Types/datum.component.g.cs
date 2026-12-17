@@ -2859,9 +2859,9 @@ public partial class datum_component_nuclear_bomb_operator
     public datum_callback add_disk_overlays; // tg: code/datums/components/nuclear_bomb_operator.dm:19
 }
 
-// tg: code/datums/components/object_possession.dm:3
-[DmPath("/datum/component/object_possession"), DmGeneratedOnly, DmInert]
-public partial class datum_component_object_possession : datum_component
+// tg: code/datums/components/object_possession.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/object_possession")]
+public partial class datum_component_object_possession
 {
     public obj possessed; // tg: code/datums/components/object_possession.dm:5
     public datum_weakref screen_alert_ref; // tg: code/datums/components/object_possession.dm:7

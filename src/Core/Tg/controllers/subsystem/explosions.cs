@@ -21,11 +21,11 @@ public partial class datum_controller_subsystem_explosions : datum_controller_su
     // tg: code/controllers/subsystem/explosions.dm:1  #define EXPLOSION_THROW_SPEED 4 (file-local, #undef at :784)
     private const float EXPLOSION_THROW_SPEED = 4;
     // tg: code/controllers/subsystem/explosions.dm:2  #define EXPLOSION_BLOCK_LIGHT 2.5 (file-local, #undef at :785)
-    private const float EXPLOSION_BLOCK_LIGHT = 2.5f;
+    internal const float EXPLOSION_BLOCK_LIGHT = 2.5f;
     // tg: code/controllers/subsystem/explosions.dm:3  #define EXPLOSION_BLOCK_HEAVY 1.5 (file-local, #undef at :786)
-    private const float EXPLOSION_BLOCK_HEAVY = 1.5f;
+    internal const float EXPLOSION_BLOCK_HEAVY = 1.5f;
     // tg: code/controllers/subsystem/explosions.dm:4  #define EXPLOSION_BLOCK_DEV 1 (file-local, #undef at :787)
-    private const float EXPLOSION_BLOCK_DEV = 1;
+    internal const float EXPLOSION_BLOCK_DEV = 1;
 
     // Explosion SFX defines...
     /// The probability that a quaking explosion will make the station creak per unit. Maths!
@@ -110,8 +110,7 @@ public partial class datum_controller_subsystem_explosions : datum_controller_su
         Dm.remove(ref held_throwturf, T);
     }
 
-    // tg: code/controllers/subsystem/explosions.dm:89  ADMIN_VERB(check_bomb_impacts, ...) and :149 /proc/wipe_color_and_text:
-    // not translated, the admin verbs (admin tooling, M10).
+    // The check bomb impact verb (:89) and wipe_color_and_text (:149) are at the end of the file.
 
     /**
      * Makes a given atom explode. Now on the explosions subsystem!
@@ -945,5 +944,107 @@ public static partial class GlobalProcs
             }
         }
         return outlist;
+    }
+}
+
+// tg: code/controllers/subsystem/explosions.dm:89  ADMIN_VERB(check_bomb_impacts, R_DEBUG, "Check Bomb Impact", "See what the effect of a bomb would be.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_check_bomb_impacts : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        object newmode = await tgui_alert(user, "Use reactionary explosions?", "Check Bomb Impact", Dm.list("Yes", "No"));
+        turf epicenter = get_turf(user.mob) as turf;
+        if (epicenter == null)
+            return;
+
+        float dev = 0;
+        float heavy = 0;
+        float light = 0;
+        DmList choices = Dm.list("Small Bomb", "Medium Bomb", "Big Bomb", "Custom Bomb");
+        object choice = await tgui_input_list(user, "Pick the bomb size", "Bomb Size?", choices);
+        switch (choice as string)
+        {
+            case null:
+                return;
+            case "Small Bomb":
+                dev = 1;
+                heavy = 2;
+                light = 3;
+                break;
+            case "Medium Bomb":
+                dev = 2;
+                heavy = 3;
+                light = 4;
+                break;
+            case "Big Bomb":
+                dev = 3;
+                heavy = 5;
+                light = 7;
+                break;
+            case "Custom Bomb":
+                // input(user, "...") as num: tgui's number prompt (a cancelled prompt reads 0, as BYOND's)
+                dev = Dm.num(await admin_num_input(user, "Devastation range (Tiles):", "Check Bomb Impact", 0));
+                heavy = Dm.num(await admin_num_input(user, "Heavy impact range (Tiles):", "Check Bomb Impact", 0));
+                light = Dm.num(await admin_num_input(user, "Light impact range (Tiles):", "Check Bomb Impact", 0));
+                break;
+        }
+
+        float max_range = Math.Max(dev, Math.Max(heavy, light));
+        float x0 = epicenter.x;
+        float y0 = epicenter.y;
+        DmList wipe_colours = Dm.list();
+        DmList cached_exp_block = Dm.list();
+        foreach (turf explode in Dm.each_cast<turf>(prepare_explosion_turfs(max_range, epicenter)))
+        {
+            Dm.append(ref wipe_colours, explode);
+            float our_x = explode.x;
+            float our_y = explode.y;
+            float dist = CHEAP_HYPOTENUSE(our_x, our_y, x0, y0);
+            float block = 0;
+
+            if (Dm.eq(newmode, "Yes"))
+            {
+                if (explode != epicenter)
+                {
+                    object our_block = cached_exp_block[get_step_towards(explode, epicenter)];
+                    block += Dm.num(our_block);
+                    cached_exp_block[explode] = Dm.add(our_block, explode.explosive_resistance);
+                }
+                else
+                    cached_exp_block[explode] = explode.explosive_resistance;
+            }
+
+            dist = MathF.Round(dist * 100f) / 100f;
+            if (dist + (block * datum_controller_subsystem_explosions.EXPLOSION_BLOCK_DEV) < dev)
+            {
+                explode.color = "red";
+                explode.maptext = MAPTEXT(dist);
+            }
+            else if (dist + (block * datum_controller_subsystem_explosions.EXPLOSION_BLOCK_HEAVY) < heavy)
+            {
+                explode.color = "yellow";
+                explode.maptext = MAPTEXT(dist + (block * datum_controller_subsystem_explosions.EXPLOSION_BLOCK_HEAVY));
+            }
+            else if (dist + (block * datum_controller_subsystem_explosions.EXPLOSION_BLOCK_LIGHT) < light)
+            {
+                explode.color = "blue";
+                explode.maptext = MAPTEXT(dist + (block * datum_controller_subsystem_explosions.EXPLOSION_BLOCK_LIGHT));
+            }
+        }
+
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.wipe_color_and_text), wipe_colours), 10 * SECONDS, file: "code/controllers/subsystem/explosions.dm", line: 148);
+    }
+}
+
+public static partial class GlobalProcs
+{
+    // tg: code/controllers/subsystem/explosions.dm:149
+    public static void wipe_color_and_text(DmList wiping = null)
+    {
+        foreach (atom A in Dm.each<atom>(wiping))
+        {
+            A.color = null;
+            A.maptext = "";
+        }
     }
 }

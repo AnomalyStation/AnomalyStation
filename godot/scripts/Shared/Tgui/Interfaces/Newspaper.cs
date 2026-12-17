@@ -4,8 +4,8 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
 // Translated from tgstation (snapshot 1d99bd7f): tgui/packages/tgui/interfaces/Newspaper.tsx (silicons SI6b, D326: the printed
 // newspaper): the previous and next page buttons, the title page with its table of contents, a channel's page with its stories, the
-// last page's wanted issue, and a page's scribble. The stories' HTML is drawn as tg's processed text; the photos' images are not
-// shown (the server renders no icons, D104). Engine-free (compiled into the tests too).
+// last page's wanted issue, and a page's scribble. The stories' HTML is drawn as tg's processed text; the photos' images are drawn
+// from their image resources. Engine-free (compiled into the tests too).
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class Newspaper
@@ -57,10 +57,11 @@ public static class Newspaper
                 int index = 0;
                 foreach (UiValue message in channel.Get("channel_messages")?.Items ?? Array.Empty<UiValue>())
                 {
-                    // tg: {!!message.photo && <Image src={message.photo} />}: the story's photo (no picture has an image here, D104)
+                    // tg: {!!message.photo && <Image src={message.photo} />}: the story's photo, drawn from its image resource
                     box.With(
                         new UiNode(UiKind.Box) { Key = "message:" + index }.With(
                             new UiNode(UiKind.Html) { Key = "text", TextValue = message.Str("message") ?? "" },
+                            string.IsNullOrEmpty(message.Str("photo")) ? null : new UiNode(UiKind.Box) { Key = "photo", DmIcon = message.Str("photo"), DmIconState = "", Width = "160px", Height = "160px" },
                             new UiNode(UiKind.Box) { Key = "writer", Text = "Written by: " + message.Str("author") }),
                         new UiNode(UiKind.Divider) { Key = "divider:" + index });
                     index++;
@@ -79,10 +80,11 @@ public static class Newspaper
         string criminal = data.Str("wanted_criminal");
         if (string.IsNullOrEmpty(criminal))
             return new UiNode(UiKind.Section) { Key = "ending" }.With(new UiNode(UiKind.Box) { Key = "ads", Text = "Apart from some uninteresting classified ads, theres nothing in this page..." });
-        // tg: {!!wanted_photo && <Image src={wanted_photo} />}: the wanted photo (no picture has an image here, D104)
+        // tg: {!!wanted_photo && <Image src={wanted_photo} />}: the wanted photo, drawn from its image resource
         return new UiNode(UiKind.Section) { Key = "ending" }.With(
             new UiNode(UiKind.Box) { Key = "wanted", Bold = true, FontSize = "15px", Text = "Wanted Issue" },
             new UiNode(UiKind.Box) { Key = "criminal", FontSize = "12px", Text = "Criminal Name: " + criminal },
-            new UiNode(UiKind.Box) { Key = "body", Text = "Description: " + data.Str("wanted_body") });
+            new UiNode(UiKind.Box) { Key = "body", Text = "Description: " + data.Str("wanted_body") },
+            string.IsNullOrEmpty(data.Str("wanted_photo")) ? null : new UiNode(UiKind.Box) { Key = "photo", DmIcon = data.Str("wanted_photo"), DmIconState = "", Width = "160px", Height = "160px" });
     }
 }

@@ -444,3 +444,16 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/cameranets.dm:7  #define GET_CHUNK_COORD(v) max((FLOOR((v), CHUNK_SIZE)), 1)
     public static float GET_CHUNK_COORD(float v) => max(FLOOR(v, CHUNK_SIZE), 1);
 }
+
+// tg: code/controllers/subsystem/cameras.dm:336  ADMIN_VERB(pause_camera_updates, R_ADMIN, "Toggle Camera Updates", ..., ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_pause_camera_updates : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        SScameras.disable_camera_updates = Dm.truthy(SScameras.disable_camera_updates) ? FALSE : TRUE;
+        string state = Dm.truthy(SScameras.disable_camera_updates) ? "disabled" : "enabled";
+        log_admin(Dm.text("[] [] camera updates.", key_name_admin(user), state));
+        message_admins(Dm.text("Admin [] has [] camera updates.", key_name_admin(user), state));
+        BLACKBOX_LOG_ADMIN_VERB("Toggle Camera Updates");
+    }
+}

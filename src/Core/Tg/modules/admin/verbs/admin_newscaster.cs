@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the photos (no picture here has an image to show or to attach, as the newscaster machine's, D104). DEVIATION(DV1038):
+// The whole file; a story's and the wanted issue's photos go to the window as image resources, and attach_photo says what tg says. DEVIATION(DV1038):
 // the censor-author button sends "authorCensor" where tg's panel waits for "author_censor", so the panel takes both; the channel's name and
 // description and the comment's text from the window are text within the lengths the newscaster machine takes, a comment needs a message
 // chosen, and an act needs the admin's right still.
@@ -81,13 +81,13 @@ public partial class datum_newspanel : datum
         if (GLOB.news_network.wanted_issue != null)
         {
             bool has_wanted_issue = GLOB.news_network.wanted_issue.img != null;
-            // user << browse_rsc(GLOB.news_network.wanted_issue.img, "wanted_photo.png"): no picture has an image here
+            // The window draws the image's resource where tg sends the browse_rsc name.
             wanted_info = Dm.list(Dm.list(
                 Dm.kv("active", GLOB.news_network.wanted_issue.active),
                 Dm.kv("criminal", GLOB.news_network.wanted_issue.criminal),
                 Dm.kv("crime", GLOB.news_network.wanted_issue.body),
                 Dm.kv("author", GLOB.news_network.wanted_issue.scanned_user),
-                Dm.kv("image", has_wanted_issue ? "wanted_photo.png" : null)));
+                Dm.kv("image", has_wanted_issue ? GLOB.news_network.wanted_issue.img.dm_resource() : null)));
         }
 
         //Code breaking down the channels that have been made on-station thus far. ha
@@ -108,7 +108,7 @@ public partial class datum_newspanel : datum
                 object photo_id = null;
                 DmList comment_list = null;
                 if (feed_message.img != null)
-                    photo_id = Dm.text("tmp_photo[].png", feed_message.message_id); // browse_rsc: no picture has an image here
+                    photo_id = feed_message.img.dm_resource(); // the window draws the resource where tg sends the browse_rsc name
                 foreach (datum_feed_comment comment_message in Dm.each_cast<datum_feed_comment>(feed_message.comments))
                 {
                     comment_list ??= Dm.list();

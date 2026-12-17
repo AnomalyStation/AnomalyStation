@@ -296,10 +296,10 @@ public partial class obj_item_newspaper : obj_item
         DmList data = Dm.list();
         data["current_page"] = current_page;
         data["scribble_message"] = Dm.eq(scribble_page, current_page) ? scribble_text : null;
-        // if(saved_wanted_icon) user << browse_rsc(saved_wanted_icon, "wanted_photo.png"): no picture has an image here (D104)
+        // the page draws the icon's resource where tg sends the browse_rsc name
         data["wanted_criminal"] = saved_wanted_criminal;
         data["wanted_body"] = saved_wanted_body;
-        data["wanted_photo"] = saved_wanted_icon != null ? "wanted_photo.png" : null;
+        data["wanted_photo"] = saved_wanted_icon?.dm_resource();
 
         DmList channel_data = Dm.list();
         if (!Dm.truthy(current_page) || current_page == news_content.len + 1)
@@ -327,11 +327,10 @@ public partial class obj_item_newspaper : obj_item
                 if (feed_messages.img != null)
                 {
                     has_image = true;
-                    // user << browse_rsc(feed_messages.img, "tmp_photo[feed_messages.message_id].png"): no picture has an image here (D104)
                 }
                 Dm.append(ref channel_messages, Dm.list(Dm.list(
                     Dm.kv("message", Dm.text("-[]", feed_messages.return_body(censored_check(feed_messages.body_censor_time)))),
-                    Dm.kv("photo", has_image ? Dm.text("tmp_photo[].png", feed_messages.message_id) : null),
+                    Dm.kv("photo", has_image ? feed_messages.img.dm_resource() : null),
                     Dm.kv("author", feed_messages.return_author(censored_check(feed_messages.author_censor_time))))));
             }
         }

@@ -692,3 +692,193 @@ public partial class datum_admin_verb_new_blackmarket_item : datum_admin_verb
         BLACKBOX_LOG_ADMIN_VERB("Create Black Market Item");
     }
 }
+
+// tg: code/modules/admin/admin_verbs.dm:94  ADMIN_VERB(toggle_admin_esp, R_ADMIN, "Toggle Admin ESP", "Toggle to be able to see ghosts and invisimins.", ADMIN_CATEGORY_GAME)
+public partial class datum_admin_verb_toggle_admin_esp : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        // Toggle OFF
+        if (HAS_TRAIT(user.mob, TRAIT_ADMIN_ESP))
+        {
+            if (user.mob is mob_living living_user)
+                living_user.remove_status_effect(typeof(datum_status_effect_admin_esp));
+            else if (Dm.truthy(isobserver(user.mob)))
+                user.mob.set_invis_see(SEE_INVISIBLE_OBSERVER);
+            else
+                user.mob.set_invis_see(SEE_INVISIBLE_LIVING);
+            REMOVE_TRAIT(user.mob, TRAIT_ADMIN_ESP, ADMIN_TRAIT);
+            to_chat(user.mob, span_adminnotice(Dm.text("Admin ESP off. You will no longer see []invisimins.", user.mob is mob_living ? "ghosts or " : "")), confidential: TRUE);
+            return;
+        }
+
+        // Toggle ON
+        if (user.mob is mob_living living_user_on)
+            await living_user_on.apply_status_effect(typeof(datum_status_effect_admin_esp));
+        else if (user.mob != null)
+            user.mob.set_invis_see(SEE_INVISIBLE_ADMIN);
+        else
+        {
+            to_chat(user.mob, span_warning("Admin ESP only works if you are in a mob!"), confidential: TRUE);
+            return;
+        }
+
+        ADD_TRAIT(user.mob, TRAIT_ADMIN_ESP, ADMIN_TRAIT);
+        to_chat(user.mob, span_adminnotice(Dm.text("Admin ESP on. You will now be able to see []invisimins.", user.mob is mob_living ? "ghosts and " : "")), confidential: TRUE);
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:516  ADMIN_VERB(manage_sect, R_ADMIN, "Manage Religious Sect", "Manages the chaplain's religion.", ADMIN_CATEGORY_GAME)
+public partial class datum_admin_verb_manage_sect : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (GLOB.religious_sect != null)
+        {
+            object you_sure = await tgui_alert(user, Dm.text("The Chaplain has already chosen [], override their selection?", GLOB.religious_sect.name), "Replace God?", Dm.list("Yes", "Cancel"));
+            if (!Dm.eq(you_sure, "Yes"))
+                return;
+        }
+
+        DmList choices = Dm.list();
+        choices["nothing"] = null;
+        foreach (Type sect in Dm.each_cast<Type>(subtypesof(typeof(datum_religion_sect))))
+            choices[Dm.initial(sect, (datum_religion_sect p) => p.name)] = sect;
+        object choice = await tgui_input_list(user, "Set new Chaplain sect", "God Picker", choices);
+        if (choice == null)
+            return;
+        if (Dm.eq(choice, "nothing"))
+        {
+            reset_religious_sect();
+            return;
+        }
+        await set_new_religious_sect(choices[choice], reset_existing: TRUE);
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:547  ADMIN_VERB(populate_world, R_DEBUG, "Populate World", "Populate the world with test mobs.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_populate_world : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_populate_world), "/datum/admin_verb/populate_world/proc/__avd_do_verb", "amount", VERB_ARG_TYPE_NUM, null, VERB_ARG_SOURCE_INPUT);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        float amount = Dm.num(structured_args["amount"]);
+        DmList outfits = subtypesof(typeof(datum_outfit));
+        for (float i = 1; i <= amount; i++)
+        {
+            turf tile = get_safe_random_station_turf_equal_weight();
+            var hooman = Dm.@new<mob_living_carbon_human>(tile);
+            await hooman.equipOutfit(pick(outfits));
+            // testing(...): tg's debug-build log line
+        }
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:632  ADMIN_VERB(debug_spell_requirements, R_DEBUG, "Debug Spell Requirements", "View all spells and their requirements.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_debug_spell_requirements : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        string header = "<tr><th>Name</th> <th>Requirements</th>";
+        DmList all_requirements = Dm.list();
+        DmList spells = subtypesof(typeof(datum_action_cooldown_spell));
+        spells.Insert(1, typeof(datum_action_cooldown_spell));
+        foreach (Type spell in Dm.each_cast<Type>(spells))
+        {
+            string spell_name = Dm.initial(spell, (datum_action_cooldown_spell p) => p.name) as string;
+            if (spell_name == "Spell")
+                continue;
+
+            DmList real_reqs = Dm.list();
+            object reqs = Dm.initial(spell, (datum_action_cooldown_spell p) => p.spell_requirements);
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_CASTABLE_AS_BRAIN)))
+                real_reqs.Add("Castable as brain");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_HUMAN)))
+                real_reqs.Add("Must be human");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_MIME_VOW)))
+                real_reqs.Add("Must be miming");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_MIND)))
+                real_reqs.Add("Must have a mind");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_NO_ANTIMAGIC)))
+                real_reqs.Add("Must have no antimagic");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_STATION)))
+                real_reqs.Add("Must be on the station z-level");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_WIZARD_GARB)))
+                real_reqs.Add("Must have wizard clothes");
+
+            all_requirements.Add(Dm.text("<tr><td>[]</td> <td>[]</td></tr>", spell_name, english_list(real_reqs, "No requirements")));
+        }
+
+        string page_style = "<style>table, th, td {border: 1px solid black;border-collapse: collapse;}</style>";
+        string page_contents = Dm.text("[]<table style=\"width:100%\">[][]</table>", page_style, header, jointext(all_requirements, ""));
+        var popup = Dm.@new<datum_browser>(user.mob, "spellreqs", "Spell Requirements", 600, 400);
+        popup.set_content(page_contents);
+        popup.open();
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:320  ADMIN_VERB(reload_cards, R_DEBUG, "Reload Cards", "Reload all TCG cards.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_reload_cards : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (!Dm.truthy(SStrading_card_game.loaded))
+        {
+            message_admins("The card subsystem is not currently loaded");
+            return;
+        }
+        SStrading_card_game.reloadAllCardFiles();
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:326  ADMIN_VERB(validate_cards, R_DEBUG, "Validate Cards", "Validate the card settings.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_validate_cards : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (!Dm.truthy(SStrading_card_game.loaded))
+        {
+            message_admins("The card subsystem is not currently loaded");
+            return;
+        }
+        object message = SStrading_card_game.check_cardpacks(SStrading_card_game.card_packs);
+        message = Dm.add(message, SStrading_card_game.check_card_datums());
+        if (Dm.truthy(message))
+            message_admins(message);
+        else
+            message_admins("No errors found in card rarities or overrides.");
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:337  ADMIN_VERB(test_cardpack_distribution, R_DEBUG, "Test Cardpack Distribution", "Test the distribution of a card pack.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_test_cardpack_distribution : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (!Dm.truthy(SStrading_card_game.loaded))
+        {
+            message_admins("The card subsystem is not currently loaded");
+            return;
+        }
+        object pack = await tgui_input_list(user, "Which pack should we test?", "You fucked it didn't you", sort_list(SStrading_card_game.card_packs as DmList) as DmList);
+        if (!Dm.truthy(pack))
+            return;
+        object batch_count = await tgui_input_number(user, "How many times should we open it?", "Don't worry, I understand");
+        object batch_size = await tgui_input_number(user, "How many cards per batch?", "I hope you remember to check the validation");
+        object guar = await tgui_input_number(user, "Should we use the pack's guaranteed rarity? If so, how many?", "We've all been there. Man you should have seen the old system");
+        SStrading_card_game.check_card_distribution(pack, batch_size, batch_count, guar);
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:349  ADMIN_VERB(print_cards, R_DEBUG, "Print Cards", "Print all cards to chat.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_print_cards : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        SStrading_card_game.printAllCards();
+    }
+}
