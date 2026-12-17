@@ -73,7 +73,7 @@ public partial class mob : atom_movable
                 to_chat(admin_client, fieldset_block("Internet sound requested", jointext(admin_message, ""), "boxed_message"), type: MESSAGE_TYPE_PRAYER, confidential: TRUE);
         }
 
-        // SSblackbox.record_feedback("tally", "music_request", 1, "Music Request"): the blackbox (not translated)
+        SSblackbox.record_feedback("tally", "music_request", 1, "Music Request"); // If you are copy-pasting this, ensure the 4th parameter is unique to the new proc!
     }
 
     // tg: code/modules/admin/verbs/request_internet_sound.dm:1  the verb proc (as pray's): a detached call of the body; a caller without a

@@ -17,7 +17,7 @@ namespace Anomaly.Core.Tg;
 // DEVIATION(DV1043): Display Overlay Log (SSoverlays keeps no statistics), the instance counts (a table in a window instead of
 // a JSON download), Hard-Del-All (BYOND's del() has no counterpart: qdel with force), Del-All of a type that would clear the world
 // (refused). Debug Worn Item Sprites is offered only in a debugging build, as in tg.
-// BLACKBOX_LOG_ADMIN_VERB at the end of each verb below: the blackbox (not translated).
+// The three verbs with no counterpart here (Toggle Medal Disable, Start and Stop Line Profiling) leave out tg's BLACKBOX_LOG_ADMIN_VERB.
 
 /// <summary>The re-check a verb makes after a prompt: the admin may have been deadminned and the picked targets deleted while it was open.</summary>
 public static class AdminVerbGuard
@@ -135,6 +135,7 @@ public partial class datum_admin_verb_cmd_admin_rejuvenate : datum_admin_verb
         string msg = span_danger(Dm.text("Admin [] healed / revived []!", key_name_admin(user), ADMIN_LOOKUPFLW(M)));
         message_admins(msg);
         admin_ticket_log(M, msg);
+        BLACKBOX_LOG_ADMIN_VERB("Rejuvenate");
     }
 }
 
@@ -152,6 +153,7 @@ public partial class datum_admin_verb_cmd_check_contents : datum_admin_verb
         DmList mob_contents = @mob.get_contents() as DmList;
         foreach (object content in Dm.each(mob_contents))
             to_chat(user, Dm.text("[] [] []", content, ADMIN_VV(content), ADMIN_TAG(this, content)), confidential: TRUE);
+        BLACKBOX_LOG_ADMIN_VERB("Check Contents");
         await DmTask.CompletedTask;
     }
 }
@@ -165,6 +167,7 @@ public partial class datum_admin_verb_toggle_game_debug : datum_admin_verb
         string message = Dm.text("toggled debugging []", Dm.truthy(GLOB.debugging_enabled) ? "ON" : "OFF");
         message_admins(Dm.text("[] [].", key_name_admin(user), message));
         log_admin(Dm.text("[] [].", key_name(user), message));
+        BLACKBOX_LOG_ADMIN_VERB("Toggle Debug Two");
         await DmTask.CompletedTask;
     }
 }
@@ -178,6 +181,7 @@ public partial class datum_admin_verb_air_status : datum_admin_verb
         if (user_turf == null)
             return;
         atmos_scan(user.mob, user_turf, silent: TRUE);
+        BLACKBOX_LOG_ADMIN_VERB("Air Status In Location");
         await DmTask.CompletedTask;
     }
 }
@@ -285,6 +289,7 @@ public partial class datum_admin_verb_cmd_del_all : datum_admin_verb
         float counter = user.del_all_of_type(type_to_del, O => qdel(O));
         log_admin(Dm.text("[] has deleted all ([]) instances of [].", key_name(user), counter, type_to_del));
         message_admins(Dm.text("[] has deleted all ([]) instances of [].", key_name_admin(user), counter, type_to_del));
+        BLACKBOX_LOG_ADMIN_VERB("Delete All");
     }
 }
 
@@ -305,6 +310,7 @@ public partial class datum_admin_verb_cmd_del_all_force : datum_admin_verb
         float counter = user.del_all_of_type(type_to_del, O => qdel(O, force: TRUE));
         log_admin(Dm.text("[] has force-deleted all ([]) instances of [].", key_name(user), counter, type_to_del));
         message_admins(Dm.text("[] has force-deleted all ([]) instances of [].", key_name_admin(user), counter, type_to_del));
+        BLACKBOX_LOG_ADMIN_VERB("Force-Delete All");
     }
 }
 
@@ -344,6 +350,7 @@ public partial class datum_admin_verb_cmd_del_all_hard : datum_admin_verb
         });
         log_admin(Dm.text("[] has hard deleted all ([]) instances of [].", key_name(user), counter, type_to_del));
         message_admins(Dm.text("[] has hard deleted all ([]) instances of [].", key_name_admin(user), counter, type_to_del));
+        BLACKBOX_LOG_ADMIN_VERB("Hard Delete All");
     }
 }
 
@@ -355,6 +362,7 @@ public partial class datum_admin_verb_cmd_debug_make_powernets : datum_admin_ver
         SSmachines.makepowernets();
         log_admin(Dm.text("[] has remade the powernet. makepowernets() called.", key_name(user)));
         message_admins(Dm.text("[] has remade the powernets. makepowernets() called.", key_name_admin(user)));
+        BLACKBOX_LOG_ADMIN_VERB("Make Powernets");
         await DmTask.CompletedTask;
     }
 }
@@ -415,6 +423,7 @@ public partial class datum_admin_verb_cmd_admin_grantfullaccess : datum_admin_ve
         }
         else
             await tgui_alert(user, "Invalid mob");
+        BLACKBOX_LOG_ADMIN_VERB("Grant Full Access");
         log_admin(Dm.text("[] has granted [] full access.", key_name(user), M.key));
         message_admins(span_adminnotice(Dm.text("[] has granted [] full access.", key_name_admin(user), M.key)));
     }
@@ -451,6 +460,7 @@ public partial class datum_admin_verb_cmd_assume_direct_control : datum_admin_ve
         user.init_verbs();
         if (adminmob is mob_dead_observer)
             qdel(adminmob);
+        BLACKBOX_LOG_ADMIN_VERB("Assume Direct Control");
     }
 }
 
@@ -489,6 +499,7 @@ public partial class datum_admin_verb_cmd_give_direct_control : datum_admin_verb
             qdel(oldmob);
         message_admins(span_adminnotice(Dm.text("[] gave away direct control of [] to [].", key_name_admin(user), M, newkey)));
         log_admin(Dm.text("[] gave away direct control of [] to [].", key_name(user), M, newkey));
+        BLACKBOX_LOG_ADMIN_VERB("Give Direct Control");
     }
 }
 
@@ -1048,6 +1059,7 @@ public partial class datum_admin_verb_clear_turf_reservations : datum_admin_verb
         if (!Dm.eq(answer, "YES") || !AdminVerbGuard.still_allowed(user, R_DEBUG))
             return;
         message_admins(span_adminnotice(Dm.text("[] cleared dynamic transit space.", key_name_admin(user))));
+        BLACKBOX_LOG_ADMIN_VERB("Clear Dynamic Turf Reservations");
         log_admin(Dm.text("[] cleared dynamic turf reservations.", key_name(user)));
         await SSmapping.wipe_reservations(); //this goes after it's logged, incase something horrible happens.
     }
@@ -1092,6 +1104,7 @@ public partial class datum_admin_verb_pump_random_event : datum_admin_verb
         SSevents.scheduled = world.time;
 
         message_admins(span_adminnotice(Dm.text("[] pumped a random event.", key_name_admin(user))));
+        BLACKBOX_LOG_ADMIN_VERB("Pump Random Event");
         log_admin(Dm.text("[] pumped a random event.", key_name(user)));
         await DmTask.CompletedTask;
     }

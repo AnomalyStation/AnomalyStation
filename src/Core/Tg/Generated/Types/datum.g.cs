@@ -3080,12 +3080,10 @@ public partial class datum_screen_object_holder : datum
     }
 }
 
-// tg: code/controllers/subsystem/blackbox.dm:287
-[DmPath("/datum/feedback_variable"), DmGeneratedOnly, DmInert]
-public partial class datum_feedback_variable : datum
+// tg: code/controllers/subsystem/blackbox.dm:287 (the vars the hand-written class does not declare)
+public partial class datum_feedback_variable
 {
     public object key; // tg: code/controllers/subsystem/blackbox.dm:287
-    public Type key_type; // tg: code/controllers/subsystem/blackbox.dm:288
     public DmList json; // tg: code/controllers/subsystem/blackbox.dm:289
 
     // tg: code/controllers/subsystem/blackbox.dm:289

@@ -42,7 +42,6 @@ public partial class mob
     }
 }
 
-// BLACKBOX_LOG_ADMIN_VERB at the end of each verb below: the blackbox (not translated).
 
 // tg: code/modules/admin/verbs/adminjump.dm:1  ADMIN_VERB(jump_to_area, R_ADMIN, "Jump To Area", ...)
 public partial class datum_admin_verb_jump_to_area : datum_admin_verb
@@ -77,6 +76,7 @@ public partial class datum_admin_verb_jump_to_area : datum_admin_verb
         await user.mob.abstract_move(drop_location);
         log_admin(Dm.text("[] jumped to []", key_name(user), AREACOORD(drop_location)));
         message_admins(Dm.text("[] jumped to []", key_name_admin(user), AREACOORD(drop_location)));
+        BLACKBOX_LOG_ADMIN_VERB("Jump To Area");
     }
 }
 
@@ -94,6 +94,7 @@ public partial class datum_admin_verb_jump_to_turf : datum_admin_verb
         log_admin(Dm.text("[] jumped to []", key_name(user), AREACOORD(locale)));
         message_admins(Dm.text("[] jumped to []", key_name_admin(user), AREACOORD(locale)));
         await user.mob.abstract_move(locale);
+        BLACKBOX_LOG_ADMIN_VERB("Jump To Turf");
     }
 }
 
@@ -111,6 +112,7 @@ public partial class datum_admin_verb_jump_to_mob : datum_admin_verb
         await user.mob.abstract_move(target.loc as atom);
         log_admin(Dm.text("[] jumped to []", key_name(user), key_name(target)));
         message_admins(Dm.text("[] jumped to [] at []", key_name_admin(user), ADMIN_LOOKUPFLW(target), AREACOORD(target)));
+        BLACKBOX_LOG_ADMIN_VERB("Jump To Mob");
     }
 }
 
@@ -138,6 +140,7 @@ public partial class datum_admin_verb_jump_to_coord : datum_admin_verb
 
         await user.mob.abstract_move(where_we_droppin);
         message_admins(Dm.text("[] jumped to coordinates [], [], []", key_name_admin(user), cx, cy, cz));
+        BLACKBOX_LOG_ADMIN_VERB("Jump To Coordiate");
     }
 }
 
@@ -165,6 +168,7 @@ public partial class datum_admin_verb_jump_to_key : datum_admin_verb
         log_admin(Dm.text("[] jumped to []", key_name(user), key_name(M2)));
         message_admins(Dm.text("[] jumped to []", key_name_admin(user), ADMIN_LOOKUPFLW(M2)));
         await user.mob.abstract_move(M2.loc as atom);
+        BLACKBOX_LOG_ADMIN_VERB("Jump To Key");
     }
 }
 
@@ -187,6 +191,7 @@ public partial class datum_admin_verb_jump_to_ghost : datum_admin_verb
         await body.abstract_move(ghost.loc as atom);
         await body.setDir(ghost.dir);
         await SSadmin_verbs.dynamic_invoke_verb(user, typeof(datum_admin_verb_admin_ghost));
+        BLACKBOX_LOG_ADMIN_VERB("Jump To Ghost");
     }
 }
 
@@ -203,6 +208,7 @@ public partial class datum_admin_verb_get_mob : datum_admin_verb
         var target = structured_args["target"] as mob;
         atom loc = get_turf(user.mob);
         await target.admin_teleport(loc);
+        BLACKBOX_LOG_ADMIN_VERB("Get Mob");
     }
 }
 
@@ -226,7 +232,10 @@ public partial class datum_admin_verb_get_key : datum_admin_verb
         message_admins(msg);
         admin_ticket_log(M2, msg);
         if (M2 != null)
+        {
             await M2.forceMove(get_turf(user.mob)); // tg passes the client; get_turf of a client finds nothing here, so its mob stands in
+            BLACKBOX_LOG_ADMIN_VERB("Get Key");
+        }
     }
 }
 
@@ -262,5 +271,6 @@ public partial class datum_admin_verb_send_mob : datum_admin_verb
         }
         else
             to_chat(user, "Failed to move mob to a valid location.", confidential: TRUE);
+        BLACKBOX_LOG_ADMIN_VERB("Send Mob");
     }
 }

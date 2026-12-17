@@ -186,7 +186,7 @@ public partial class obj_structure_ai_core : obj_structure
         if (the_brainmob.mind == null || suicide_check())
             return null;
         await the_brainmob.mind.remove_antags_for_borging();
-        // SSblackbox.record_feedback("amount", "ais_created", 1): the round statistics (SSblackbox is an inert skeleton, M10)
+        SSblackbox.record_feedback("amount", "ais_created", 1);
 
         mob_living_silicon_ai ai_mob = Dm.@new<mob_living_silicon_ai>(loc, the_brainmob, core_mmi.laws, default_link_ref?.resolve());
 

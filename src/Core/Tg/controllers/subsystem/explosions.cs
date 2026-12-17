@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M5x slice 1 (explosions, D149): the whole file but the admin verb check_bomb_impacts (:89, admin tooling, M10) and its timer
-// target wipe_color_and_text (:149), and the MC stat panel line stat_entry (:47, stat panels, rules 13). The admin logs, the
-// blackbox record and the debug line of propagate_blastwave are deferred leaves (admin tooling, M10). The var block is
+// target wipe_color_and_text (:149), and the MC stat panel line stat_entry (:47, stat panels, rules 13). The var block is
 // generated (D111). Determinism: every list is processed in insertion order (the spiral of prepare_explosion_turfs, each turf's
 // contents), and all randomness is tg's prob/rand on the world's RNG; REALTIMEOFDAY and the cost_* averages only feed logs and
 // the stat panel (the virtual tick usage, DV3).
@@ -300,8 +299,10 @@ public partial class datum_controller_subsystem_explosions : datum_controller_su
         float y0 = epicenter.y;
         float z0 = epicenter.z;
         area areatype = get_area(epicenter) as area;
-        // tg: :375  SSblackbox.record_feedback("associative", "explosion", 1, list(...)): the round's statistics (M10)
-        Dm.Deferred("code/controllers/subsystem/explosions.dm:375", "propagate_blastwave: SSblackbox.record_feedback of the explosion (round statistics, M10+)");
+        SSblackbox.record_feedback("associative", "explosion", 1, Dm.list(Dm.kv("dev", devastation_range), Dm.kv("heavy", heavy_impact_range), Dm.kv("light", light_impact_range),
+            Dm.kv("flame", flame_range), Dm.kv("flash", flash_range), Dm.kv("orig_dev", orig_dev_range), Dm.kv("orig_heavy", orig_heavy_range), Dm.kv("orig_light", orig_light_range),
+            Dm.kv("x", x0), Dm.kv("y", y0), Dm.kv("z", z0), Dm.kv("area", areatype?.type), Dm.kv("time", server_timestamp("YYYY-MM-DD hh:mm:ss", 1)),
+            Dm.kv("possible_cause", explosion_cause), Dm.kv("possible_suspect", who_did_it_game_log)));
 
         // Play sounds; we want sounds to be different depending on distance so we will manually do it ourselves.
         // Stereo users will also hear the direction of the explosion!

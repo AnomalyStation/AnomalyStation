@@ -10,7 +10,6 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // BYOND's input(...) as num|null prompts are tgui's number prompt (DV217), with wide bounds so that it accepts what input() accepts.
-// BLACKBOX_LOG_ADMIN_VERB at the end of each verb below: the blackbox (not translated).
 
 public static partial class GlobalProcs
 {
@@ -133,6 +132,7 @@ public partial class datum_admin_verb_admin_explosion : datum_admin_verb
             await explosion(orignator, devastation, heavy, light, flames, flash, explosion_cause: user.mob);
             log_admin(Dm.text("[] created an explosion ([],[],[],[]) at []", key_name(user), devastation, heavy, light, flames, AREACOORD(orignator)));
             message_admins(Dm.text("[] created an explosion ([],[],[],[]) at []", key_name_admin(user), devastation, heavy, light, flames, AREACOORD(orignator)));
+            BLACKBOX_LOG_ADMIN_VERB("Explosion");
         }
     }
 }
@@ -160,6 +160,7 @@ public partial class datum_admin_verb_admin_emp : datum_admin_verb
             await empulse(orignator, heavy, light);
             log_admin(Dm.text("[] created an EM Pulse ([],[]) at []", key_name(user), heavy, light, AREACOORD(orignator)));
             message_admins(Dm.text("[] created an EM Pulse ([],[]) at []", key_name_admin(user), heavy, light, AREACOORD(orignator)));
+            BLACKBOX_LOG_ADMIN_VERB("EM Pulse");
         }
     }
 }
@@ -202,6 +203,7 @@ public partial class datum_admin_verb_gib_them : datum_admin_verb
             else
                 await living_victim.gib(DROP_ORGANS | DROP_BODYPARTS);
         }
+        BLACKBOX_LOG_ADMIN_VERB("Gib");
     }
 }
 
@@ -215,6 +217,7 @@ public partial class datum_admin_verb_gib_self : datum_admin_verb
             return;
         log_admin(Dm.text("[] used gibself.", key_name(user)));
         message_admins(span_adminnotice(Dm.text("[] used gibself.", key_name_admin(user))));
+        BLACKBOX_LOG_ADMIN_VERB("Gib Self");
 
         mob_living ourself = user.mob as mob_living;
         if (ourself != null)
@@ -232,6 +235,7 @@ public partial class datum_admin_verb_dust_self : datum_admin_verb
             return;
         log_admin(Dm.text("[] used dustself.", key_name(user)));
         message_admins(span_adminnotice(Dm.text("[] used dustself.", key_name_admin(user))));
+        BLACKBOX_LOG_ADMIN_VERB("Dust Self");
 
         mob_living ourself = user.mob as mob_living;
         if (ourself != null)
@@ -274,6 +278,7 @@ public partial class datum_admin_verb_everyone_random : datum_admin_verb
         to_chat(user, "<i>Remember: you can always disable the randomness by using the verb again, assuming the round hasn't started yet</i>.", confidential: TRUE);
 
         await config.Set(typeof(datum_config_entry_flag_force_random_names), TRUE);
+        BLACKBOX_LOG_ADMIN_VERB("Make Everyone Random");
     }
 }
 
@@ -291,6 +296,7 @@ public partial class datum_admin_verb_mass_zombie_infection : datum_admin_verb
 
         message_admins(Dm.text("[] added a latent zombie infection to all humans.", key_name_admin(user)));
         log_admin(Dm.text("[] added a latent zombie infection to all humans.", key_name(user)));
+        BLACKBOX_LOG_ADMIN_VERB("Mass Zombie Infection");
     }
 }
 
@@ -309,6 +315,7 @@ public partial class datum_admin_verb_mass_zombie_cure : datum_admin_verb
 
         message_admins(Dm.text("[] cured all zombies.", key_name_admin(user)));
         log_admin(Dm.text("[] cured all zombies.", key_name(user)));
+        BLACKBOX_LOG_ADMIN_VERB("Mass Zombie Cure");
     }
 }
 
@@ -326,6 +333,7 @@ public partial class datum_admin_verb_polymorph_all : datum_admin_verb
 
         message_admins(Dm.text("[] started polymorphed all living mobs.", key_name_admin(user)));
         log_admin(Dm.text("[] polymorphed all living mobs.", key_name(user)));
+        BLACKBOX_LOG_ADMIN_VERB("Polymorph All");
 
         foreach (mob_living M in Dm.each<mob_living>(mobs))
         {

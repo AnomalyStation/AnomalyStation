@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file. DEVIATION: the custom sound upload (input(...) as sound|null, a file the admin's computer sends) takes tg's cancelled
 // branch: the standard sound is kept and the admin is told. What the window sends is checked: the sound must be one the window lists,
-// and the name, the subheader and the report have a length limit (tg takes any text). BLACKBOX_LOG_ADMIN_VERB: the blackbox (not translated).
+// and the name, the subheader and the report have a length limit (tg takes any text).
 
 public partial class datum_command_report_menu : datum
 {
@@ -250,6 +250,7 @@ public partial class datum_admin_verb_create_command_report : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
+        BLACKBOX_LOG_ADMIN_VERB("Create Command Report");
         var tgui = await Dm.new_async<datum_command_report_menu>(user.mob);
         await tgui.ui_interact(user.mob);
     }

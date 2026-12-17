@@ -12,7 +12,6 @@ namespace Anomaly.Core.Tg;
 // The whole file.
 // BYOND's input(...) as text|null / as num|null prompts are tgui's text and number prompts (DV217, DV340); a text prompt keeps the raw
 // text (encode = FALSE) as BYOND's input() does, so an admin may type markup.
-// BLACKBOX_LOG_ADMIN_VERB at the end of each verb below: the blackbox (not translated).
 
 // tg: code/modules/admin/verbs/adminevents.dm:3  ADMIN_VERB_ONLY_CONTEXT_MENU(cmd_admin_subtle_message, R_ADMIN, "Subtle Message", /mob)
 public partial class datum_admin_verb_cmd_admin_subtle_message : datum_admin_verb
@@ -43,6 +42,7 @@ public partial class datum_admin_verb_cmd_admin_subtle_message : datum_admin_ver
         msg = span_adminnotice(Dm.text("<b> SubtleMessage: [] -> [] :</b> []", key_name_admin(user), key_name_admin(target), msg));
         message_admins(msg);
         admin_ticket_log(target, msg);
+        BLACKBOX_LOG_ADMIN_VERB("Subtle Message");
     }
 }
 
@@ -57,6 +57,7 @@ public partial class datum_admin_verb_cmd_admin_headset_message : datum_admin_ve
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await user.admin_headset_message(structured_args["target"] as mob);
+        BLACKBOX_LOG_ADMIN_VERB("Headset Message");
     }
 }
 
@@ -147,6 +148,7 @@ public partial class datum_admin_verb_cmd_admin_world_narrate : datum_admin_verb
         to_chat(world, Dm.text("[]", msg), confidential: TRUE);
         log_admin(Dm.text("GlobalNarrate: [] : []", key_name(user), msg));
         message_admins(span_adminnotice(Dm.text("[] Sent a global narrate", key_name_admin(user))));
+        BLACKBOX_LOG_ADMIN_VERB("Global Narrate");
     }
 }
 
@@ -173,6 +175,7 @@ public partial class datum_admin_verb_cmd_admin_local_narrate : datum_admin_verb
 
         log_admin(Dm.text("LocalNarrate: [] at []: []", key_name(user), AREACOORD(locale), msg));
         message_admins(span_adminnotice(Dm.text("<b> LocalNarrate: [] at []:</b> []<BR>", key_name_admin(user), ADMIN_VERBOSEJMP(locale), msg)));
+        BLACKBOX_LOG_ADMIN_VERB("Local Narrate");
     }
 }
 
@@ -199,6 +202,7 @@ public partial class datum_admin_verb_cmd_admin_direct_narrate : datum_admin_ver
         msg = span_adminnotice(Dm.text("<b> DirectNarrate: [] to ([]):</b> []<BR>", key_name_admin(user), key_name_admin(target), msg));
         message_admins(msg);
         admin_ticket_log(target, msg);
+        BLACKBOX_LOG_ADMIN_VERB("Direct Narrate");
     }
 }
 
@@ -225,6 +229,7 @@ public partial class datum_admin_verb_cmd_admin_add_freeform_ai_law : datum_admi
         ion.removeDontImproveChance = 0;
         ion.shuffleLawsChance = 0;
         ion.botEmagChance = 0;
+        BLACKBOX_LOG_ADMIN_VERB("Add Custom AI Law");
     }
 }
 
@@ -251,7 +256,7 @@ public partial class datum_admin_verb_toggle_nuke : datum_admin_verb
 
         log_admin(Dm.text("[] [] a nuke at [].", key_name(user), Dm.truthy(nuke.timing) ? "activated" : "deactivated", AREACOORD(nuke)));
         message_admins(Dm.text("[] [] a nuke at [].", ADMIN_LOOKUPFLW(user), Dm.truthy(nuke.timing) ? "activated" : "deactivated", ADMIN_VERBOSEJMP(nuke)));
-        // SSblackbox.record_feedback("nested tally", "admin_toggle", ...): the blackbox (not translated)
+        SSblackbox.record_feedback("nested tally", "admin_toggle", 1, Dm.list("Toggle Nuke", Dm.text("[]", nuke.timing))); // If you are copy-pasting this, ensure the 4th parameter is unique to the new proc!
     }
 }
 
@@ -269,6 +274,7 @@ public partial class datum_admin_verb_change_sec_level : datum_admin_verb
 
         log_admin(Dm.text("[] changed the security level to []", key_name(user), level));
         message_admins(Dm.text("[] changed the security level to []", key_name_admin(user), level));
+        BLACKBOX_LOG_ADMIN_VERB(Dm.text("Set Security Level []", capitalize(level)));
     }
 }
 

@@ -1342,7 +1342,7 @@ public partial class datum_admins : datum
 
             log_admin(Dm.text("[] got their [], spawned by [].", key_name(H), new_item, key_name(owner)));
             message_admins(Dm.text("[] got their [], spawned by [].", key_name(H), new_item, key_name(owner)));
-            // SSblackbox.record_feedback("amount", "admin_cookies_spawned", 1): the blackbox (not translated)
+            SSblackbox.record_feedback("amount", "admin_cookies_spawned", 1);
             to_chat(H, span_adminnotice(Dm.text("Your prayers have been answered!! You received the <b>best []!</b>", new_item.name)), confidential: TRUE);
             Dm.output_to(H, sound(Dm.resource("sound/effects/pray_chaplain.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
         }

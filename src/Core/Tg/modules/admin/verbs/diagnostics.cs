@@ -21,7 +21,7 @@ public partial class datum_admin_verb_reload_admins : datum_admin_verb
             return;
 
         load_admins();
-        // BLACKBOX_LOG_ADMIN_VERB("Reload All Admins"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Reload All Admins");
         message_admins(Dm.text("[] manually reloaded admins", key_name_admin(user)));
     }
 }

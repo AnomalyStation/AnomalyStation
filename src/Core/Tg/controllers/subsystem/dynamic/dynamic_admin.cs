@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Syndicate package A3 (D316): the whole file. The verb's body is dynamic_panel, which the admin console's dynamic-panel and the
 // Check Antagonists page's link run (D275). ruleset_to_data takes a typepath or an instance (Appendix A). Deferred: the VV button
-// (the variable editor is not ported, D275) and the verb's blackbox count. DV346: the panel lists every tg ruleset, but an inert one
+// (the variable editor is not ported, D275). DV346: the panel lists every tg ruleset, but an inert one
 // (its antagonist not ported) is neither queued nor executed.
 
 public static partial class GlobalProcs
@@ -29,7 +29,7 @@ public static partial class GlobalProcs
         log_admin(Dm.text("[] opened the Dynamic Panel.", key_name(user)));
         if (!isobserver(user))
             message_admins(Dm.text("[] opened the Dynamic Panel.", key_name_admin(user)));
-        // BLACKBOX_LOG_ADMIN_VERB("Dynamic Panel"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Dynamic Panel");
     }
 }
 

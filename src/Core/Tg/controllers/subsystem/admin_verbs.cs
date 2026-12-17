@@ -239,7 +239,7 @@ public partial class datum_controller_subsystem_admin_verbs : datum_controller_s
         usr = admin_client.mob;
         await verb_singleton.__avd_do_verb(admin_client, structured_args);
         usr = old_usr;
-        // SSblackbox.record_feedback("tally", "dynamic_admin_verb_invocation", ...): the blackbox (not translated)
+        SSblackbox.record_feedback("tally", "dynamic_admin_verb_invocation", 1, Dm.text("[]", verb_type));
     }
 
     /**

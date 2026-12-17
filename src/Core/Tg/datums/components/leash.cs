@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The syndicate campaign X2 (D316): the whole file but the debug spawner (a debug corgi on a bike horn, admin tooling) and the
-// blackbox tally of the forced teleports (statistics). The var block is generated.
+// The syndicate campaign X2 (D316): the whole file but the debug spawner (a debug corgi on a bike horn, admin
+// tooling). The var block is generated.
 
 /// Keeps the parent within the distance of its owner as naturally as possible,
 /// but teleporting if necessary.
@@ -222,8 +222,7 @@ public partial class datum_component_leash : datum_component
 
         if (ismob(movable_parent))
         {
-            // SSblackbox.record_feedback("tally", "leash_force_teleport_back", 1, reason) (:182): the round's statistics
-            Dm.Deferred("code/datums/components/leash.dm:182", "force_teleport_back: the blackbox tally (statistics)");
+            SSblackbox.record_feedback("tally", "leash_force_teleport_back", 1, reason);
             if (!Dm.truthy(silent))
                 movable_parent.balloon_alert(movable_parent as mob, "moved out of range!");
         }

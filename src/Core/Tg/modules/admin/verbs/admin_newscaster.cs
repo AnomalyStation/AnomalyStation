@@ -371,7 +371,7 @@ public partial class datum_newspanel : datum
         if (Dm.eq(choice, "Confirm"))
         {
             GLOB.news_network.create_feed_channel(channel_name, "Centcom Official", channel_desc, locked: channel_locked);
-            // SSblackbox.record_feedback("text", "newscaster_channels", 1, ...): the blackbox (not translated)
+            SSblackbox.record_feedback("text", "newscaster_channels", 1, Dm.text("[]", channel_name));
         }
         creating_channel = FALSE;
         return null;
@@ -429,7 +429,7 @@ public partial class datum_newspanel : datum
         if (Dm.truthy(temp_message))
             feed_channel_message = temp_message;
         GLOB.news_network.submit_article(Dm.text("<font face=\"[]\">[]</font>", PEN_FONT, parsemarkdown(feed_channel_message, user)), "Centcom Official", current_channel.channel_name, send_photo_data(), adminMessage: TRUE, allow_comments: TRUE);
-        // SSblackbox.record_feedback("amount", "newscaster_stories", 1): the blackbox (not translated)
+        SSblackbox.record_feedback("amount", "newscaster_stories", 1);
         feed_channel_message = "";
         current_image = null;
         return null;

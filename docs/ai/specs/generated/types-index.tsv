@@ -3121,7 +3121,7 @@ proc	/datum/controller/subsystem/air	add_to_active	code/controllers/subsystem/ai
 proc	/datum/controller/subsystem/air	StartLoadingMap	code/controllers/subsystem/air.dm:522		yes	full	proc
 proc	/datum/controller/subsystem/air	StopLoadingMap	code/controllers/subsystem/air.dm:526		yes	full	proc
 proc	/datum/controller/subsystem/air	setup_allturfs	code/controllers/subsystem/air.dm:532		yes	full	proc root
-proc	/datum/controller/subsystem/air	log_active_turfs	code/controllers/subsystem/air.dm:619		yes	deferred	proc root
+proc	/datum/controller/subsystem/air	log_active_turfs	code/controllers/subsystem/air.dm:619		yes	full	proc root
 proc	/datum/controller/subsystem/air	setup_atmos_machinery	code/controllers/subsystem/air.dm:710		yes	full	proc root
 proc	/datum/controller/subsystem/air	setup_pipenets	code/controllers/subsystem/air.dm:718		yes	full	proc root
 proc	/datum/controller/subsystem/air	setup_turf_visuals	code/controllers/subsystem/air.dm:728		yes	full	proc root
@@ -3187,20 +3187,20 @@ proc	/datum/controller/subsystem/blackbox	Initialize	code/controllers/subsystem/
 proc	/datum/controller/subsystem/blackbox	fire	code/controllers/subsystem/blackbox.dm:31		yes	full	proc
 proc	/datum/controller/subsystem/blackbox	CheckPlayerCount	code/controllers/subsystem/blackbox.dm:40		yes	full	proc root
 proc	/datum/controller/subsystem/blackbox	Recover	code/controllers/subsystem/blackbox.dm:60		no	-	proc
-proc	/datum/controller/subsystem/blackbox	vv_get_var	code/controllers/subsystem/blackbox.dm:65	var_name	no	-	proc
+proc	/datum/controller/subsystem/blackbox	vv_get_var	code/controllers/subsystem/blackbox.dm:65	var_name	yes	full	proc
 proc	/datum/controller/subsystem/blackbox	vv_edit_var	code/controllers/subsystem/blackbox.dm:70	var_name,var_value	yes	full	proc
-proc	/datum/controller/subsystem/blackbox	FinalFeedback	code/controllers/subsystem/blackbox.dm:81		no	-	proc root
-proc	/datum/controller/subsystem/blackbox	Shutdown	code/controllers/subsystem/blackbox.dm:92		no	-	proc
-proc	/datum/controller/subsystem/blackbox	Seal	code/controllers/subsystem/blackbox.dm:119		no	-	proc root
-proc	/datum/controller/subsystem/blackbox	LogBroadcast	code/controllers/subsystem/blackbox.dm:128	freq	no	-	proc root
-proc	/datum/controller/subsystem/blackbox	find_feedback_datum	code/controllers/subsystem/blackbox.dm:167	key,key_type	no	-	proc root
-proc	/datum/controller/subsystem/blackbox	record_feedback	code/controllers/subsystem/blackbox.dm:231	key_type,key,increment,data,overwrite	yes	deferred	proc root
-proc	/datum/controller/subsystem/blackbox	record_feedback_recurse_list	code/controllers/subsystem/blackbox.dm:272	L,key_list,increment,depth	no	-	proc root
+proc	/datum/controller/subsystem/blackbox	FinalFeedback	code/controllers/subsystem/blackbox.dm:81		yes	full	proc root
+proc	/datum/controller/subsystem/blackbox	Shutdown	code/controllers/subsystem/blackbox.dm:92		yes	full	proc
+proc	/datum/controller/subsystem/blackbox	Seal	code/controllers/subsystem/blackbox.dm:119		yes	full	proc root
+proc	/datum/controller/subsystem/blackbox	LogBroadcast	code/controllers/subsystem/blackbox.dm:128	freq	yes	full	proc root
+proc	/datum/controller/subsystem/blackbox	find_feedback_datum	code/controllers/subsystem/blackbox.dm:167	key,key_type	yes	full	proc root
+proc	/datum/controller/subsystem/blackbox	record_feedback	code/controllers/subsystem/blackbox.dm:231	key_type,key,increment,data,overwrite	yes	full	proc root
+proc	/datum/controller/subsystem/blackbox	record_feedback_recurse_list	code/controllers/subsystem/blackbox.dm:272	L,key_list,increment,depth	yes	full	proc root
 proc	/datum/controller/subsystem/blackbox	LogAhelp	code/controllers/subsystem/blackbox.dm:295	ticket,action,message,recipient,sender,urgent	yes	full	proc root
-proc	/datum/controller/subsystem/blackbox	ReportDeath	code/controllers/subsystem/blackbox.dm:317	L	no	-	proc root
-proc	/datum/controller/subsystem/blackbox	ReportCitation	code/controllers/subsystem/blackbox.dm:368	citation,sender,sender_ic,recipient,message,description,fine,paid	no	-	proc root
-proc	/datum/controller/subsystem/blackbox	ReportRoundstartManifest	code/controllers/subsystem/blackbox.dm:420	characters	no	-	proc root
-proc	/datum/controller/subsystem/blackbox	ReportManifest	code/controllers/subsystem/blackbox.dm:437	ckey,character,job,special,latejoin	no	-	proc root
+proc	/datum/controller/subsystem/blackbox	ReportDeath	code/controllers/subsystem/blackbox.dm:317	L	yes	full	proc root
+proc	/datum/controller/subsystem/blackbox	ReportCitation	code/controllers/subsystem/blackbox.dm:368	citation,sender,sender_ic,recipient,message,description,fine,paid	yes	full	proc root
+proc	/datum/controller/subsystem/blackbox	ReportRoundstartManifest	code/controllers/subsystem/blackbox.dm:420	characters	yes	full	proc root
+proc	/datum/controller/subsystem/blackbox	ReportManifest	code/controllers/subsystem/blackbox.dm:437	ckey,character,job,special,latejoin	yes	full	proc root
 proc	/datum/controller/subsystem/blackbox	update_exp	code/modules/jobs/job_exp.dm:67	mins	yes	full	proc root
 proc	/datum/controller/subsystem/blackbox	update_exp_db	code/modules/jobs/job_exp.dm:75		yes	full	proc root
 type	/datum/controller/subsystem/processing	/datum/controller/subsystem	code/controllers/subsystem/processing/processing.dm:4	base	datum_controller_subsystem_processing	1	0
@@ -9434,8 +9434,8 @@ type	/datum/config_entry/keyed_list/positive_station_traits	/datum/config_entry/
 type	/datum/config_entry/keyed_list/negative_station_traits	/datum/config_entry/keyed_list	code/controllers/configuration/entries/game_options.dm:465	live	datum_config_entry_keyed_list_negative_station_traits	0	0
 type	/datum/config_entry/keyed_list/neutral_station_traits	/datum/config_entry/keyed_list	code/controllers/configuration/entries/game_options.dm:470	live	datum_config_entry_keyed_list_neutral_station_traits	0	0
 type	/datum/config_entry/keyed_list/external_rsc_urls	/datum/config_entry/keyed_list	code/controllers/configuration/entries/resources.dm:2	live	datum_config_entry_keyed_list_external_rsc_urls	0	0
-type	/datum/feedback_variable	/datum	code/controllers/subsystem/blackbox.dm:287	inert	datum_feedback_variable	0	0
-proc	/datum/feedback_variable	New	code/controllers/subsystem/blackbox.dm:291	new_key,new_key_type	no	-	proc
+type	/datum/feedback_variable	/datum	code/controllers/subsystem/blackbox.dm:287	live	datum_feedback_variable	1	0
+proc	/datum/feedback_variable	New	code/controllers/subsystem/blackbox.dm:291	new_key,new_key_type	yes	full	proc
 type	/datum/db_query	/datum	code/controllers/subsystem/dbcore.dm:551	inert	datum_db_query	0	0
 proc	/datum/db_query	New	code/controllers/subsystem/dbcore.dm:575	connection,sql,arguments	no	-	proc
 proc	/datum/db_query	Destroy	code/controllers/subsystem/dbcore.dm:585		no	-	proc

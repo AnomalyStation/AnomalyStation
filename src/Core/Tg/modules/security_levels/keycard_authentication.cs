@@ -291,8 +291,7 @@ public static partial class GlobalProcs
 
         minor_announce(I18n.T("Access restrictions on maintenance and external airlocks have been lifted."), I18n.T("Attention! Station-wide emergency declared!"), 1);
         GLOB.emergency_access = TRUE;
-        // SSblackbox.record_feedback("nested tally", "keycard_auths", 1, list("emergency maintenance access", "enabled"))
-        Dm.Deferred("code/modules/security_levels/keycard_authentication.dm:178", "make_maint_all_access: the blackbox tally (statistics, M10+)");
+        SSblackbox.record_feedback("nested tally", "keycard_auths", 1, Dm.list("emergency maintenance access", "enabled"));
     }
     // tg: code/modules/security_levels/keycard_authentication.dm:180
     public static async DmTask revoke_maint_all_access()
@@ -314,8 +313,7 @@ public static partial class GlobalProcs
 
         minor_announce(I18n.T("Access restrictions in maintenance areas have been restored."), I18n.T("Attention! Station-wide emergency rescinded:"));
         GLOB.emergency_access = FALSE;
-        // SSblackbox.record_feedback("nested tally", "keycard_auths", 1, list("emergency maintenance access", "disabled"))
-        Dm.Deferred("code/modules/security_levels/keycard_authentication.dm:190", "revoke_maint_all_access: the blackbox tally (statistics, M10+)");
+        SSblackbox.record_feedback("nested tally", "keycard_auths", 1, Dm.list("emergency maintenance access", "disabled"));
     }
 
     // tg: code/modules/security_levels/keycard_authentication.dm:192
@@ -323,6 +321,6 @@ public static partial class GlobalProcs
     {
         GLOB.bsa_unlock = Dm.truthy(GLOB.bsa_unlock) ? FALSE : TRUE;
         minor_announce(I18n.T("Bluespace Artillery firing protocols have been []", Dm.truthy(GLOB.bsa_unlock) ? I18n.T("unlocked") : I18n.T("locked")), I18n.T("Weapons Systems Update:"));
-        // SSblackbox.record_feedback: statistics (M10+)
+        SSblackbox.record_feedback("nested tally", "keycard_auths", 1, Dm.list("bluespace artillery", Dm.truthy(GLOB.bsa_unlock) ? "unlocked" : "locked"));
     }
 }

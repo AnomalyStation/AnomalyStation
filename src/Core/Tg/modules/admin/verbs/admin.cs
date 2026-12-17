@@ -12,7 +12,6 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: only show_tip, announce, drop_everything, cmd_admin_mute, modify_traits (View Variables' Modify Traits) and the playtime verbs (Player Playtime, cmd_show_exp_panel,
 // toggle_exempt_status); the rest of the file (UnPrison, the immersion helpers and the other admin verbs) comes with its own verbs.
 // BYOND's input(...) as message|null is tgui's multiline text prompt (DV217), raw as BYOND's input() returns it (encode = FALSE).
-// BLACKBOX_LOG_ADMIN_VERB at the end of each verb below: the blackbox (not translated).
 
 // tg: code/modules/admin/verbs/admin.dm:1  ADMIN_VERB(show_tip, R_ADMIN, "Show Tip", "Sends a tip to all players.", ADMIN_CATEGORY_MAIN)
 public partial class datum_admin_verb_show_tip : datum_admin_verb
@@ -34,6 +33,7 @@ public partial class datum_admin_verb_show_tip : datum_admin_verb
 
         message_admins(Dm.text("[] sent a tip of the round.", key_name_admin(user)));
         log_admin(Dm.text("[] sent \"[]\" as the Tip of the Round.", key_name(user), input));
+        BLACKBOX_LOG_ADMIN_VERB("Show Tip");
     }
 }
 
@@ -50,6 +50,7 @@ public partial class datum_admin_verb_announce : datum_admin_verb
             message = adminscrub(message, 500);
         send_ooc_announcement(message, Dm.text("From []", Dm.truthy(user.holder.fakekey) ? "Administrator" : user.key));
         log_admin(Dm.text("Announce: [] : []", key_name(user), message));
+        BLACKBOX_LOG_ADMIN_VERB("Announce");
     }
 }
 
@@ -75,6 +76,7 @@ public partial class datum_admin_verb_drop_everything : datum_admin_verb
         string msg = Dm.text("[] made [] drop everything!", key_name_admin(user), ADMIN_LOOKUPFLW(dropee));
         message_admins(msg);
         admin_ticket_log(dropee, msg);
+        BLACKBOX_LOG_ADMIN_VERB("Drop Everything");
     }
 }
 

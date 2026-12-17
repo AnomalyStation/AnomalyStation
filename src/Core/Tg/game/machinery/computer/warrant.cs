@@ -163,7 +163,7 @@ public partial class obj_machinery_computer_warrant : obj_machinery_computer
 
         datum_bank_account sec_account = SSeconomy.get_dep_account(ACCOUNT_SEC);
         sec_account.adjust_money(amount);
-        // SSblackbox.ReportCitation(REF(warrant), paid = warrant.paid): the database's citation table (rules 13, not-translated.md 198)
+        SSblackbox.ReportCitation(REF(warrant), paid: warrant.paid);
 
         if (!Dm.eq(warrant.fine, 0) || Dm.eq(target.name, user))
             return TRUE;

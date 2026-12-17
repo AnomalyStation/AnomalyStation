@@ -77,7 +77,7 @@ public partial class datum_admin_verb_sdql2_query : datum_admin_verb
             for (float I = 1; I <= 3; I++)
                 to_chat(user, span_admin(Dm.str(results[I])), confidential: TRUE);
         }
-        // SSblackbox.record_feedback("nested tally", "SDQL query", 1, list(user.ckey, query_text)): the blackbox is not translated
+        SSblackbox.record_feedback("nested tally", "SDQL query", 1, Dm.list(user.ckey, query_text));
     }
 }
 

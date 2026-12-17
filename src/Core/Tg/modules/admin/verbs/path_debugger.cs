@@ -408,7 +408,7 @@ public partial class datum_admin_verb_test_pathfinding : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
-        // BLACKBOX_LOG_ADMIN_VERB("Toggle Pathfind Testing"): the blackbox is not translated
+        BLACKBOX_LOG_ADMIN_VERB("Toggle Pathfind Testing");
         log_admin(Dm.text("[] [] their pathfinding debug tools", key_name(user), user.holder.path_debug != null ? "disabled" : "enabled"));
         if (user.holder.path_debug == null)
             user.holder.path_debug = Dm.@new<datum_pathfind_debug>(user.holder);

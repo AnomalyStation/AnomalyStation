@@ -139,7 +139,10 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         ((DmList)file_data["additional data"])["station integrity"] = station_integrity;
         Dm.output_to(json_file, Dm.json_encode(file_data)); // WRITE_FILE
         // tg: :97-100  SSblackbox.record_feedback(...) of the counts: the statistics (the statistics database, not ported)
-
+        SSblackbox.record_feedback("nested tally", "round_end_stats", num_survivors, Dm.list("survivors", "total"));
+        SSblackbox.record_feedback("nested tally", "round_end_stats", num_escapees, Dm.list("escapees", "total"));
+        SSblackbox.record_feedback("nested tally", "round_end_stats", length(GLOB.joined_player_list), Dm.list("players", "total"));
+        SSblackbox.record_feedback("nested tally", "round_end_stats", length(GLOB.joined_player_list) - num_survivors, Dm.list("players", "dead"));
         DmList dot = Dm.list();
         dot[POPCOUNT_SURVIVORS] = num_survivors;
         dot[POPCOUNT_ESCAPEES] = num_escapees;
@@ -348,7 +351,9 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         //Collects persistence features
         await SSpersistence.collect_data();
         SSpersistent_paintings.save_paintings();
-        // tg: :292-296  SSblackbox.Seal and the TGS round-end event (not ported)
+        //stop collecting feedback during grifftime
+        SSblackbox.Seal();
+        // tg: :295  TriggerRoundEndTgsEvent: the TGS round-end event (not ported)
 
         await sleep(5 * SECONDS);
         ready_for_reboot = TRUE;
@@ -639,7 +644,15 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
                 Dm.append(ref parts, Dm.text("[](on emergency shuttle): <B>[] ([]%)</B>", FOURSPACES, popcount[POPCOUNT_SHUTTLE_ESCAPEES], PERCENT(Dm.num(popcount[POPCOUNT_SHUTTLE_ESCAPEES]) / total_players)));
             }
             Dm.append(ref parts, Dm.text("[]Survival Rate: <B>[] ([]%)</B>", FOURSPACES, popcount[POPCOUNT_SURVIVORS], PERCENT(Dm.num(popcount[POPCOUNT_SURVIVORS]) / total_players)));
-            // tg: :358-365  the first death (SSblackbox.first_death: the statistics, M10+)
+            if (SSblackbox.first_death != null)
+            {
+                DmList ded = SSblackbox.first_death;
+                if (ded.len > 0)
+                    Dm.append(ref parts, Dm.text("[]First Death: <b>[], [], at []. Damage taken: [].[]</b>", FOURSPACES, ded["name"], ded["role"], ded["area"], ded["damage"],
+                        Dm.truthy(ded["last_words"]) ? Dm.text(" Their last words were: \"[]\"", ded["last_words"]) : ""));
+                else
+                    Dm.append(ref parts, Dm.text("[]<i>Nobody died this shift!</i>", FOURSPACES));
+            }
         }
 
         // tg: :367-369 (syndicate A3)

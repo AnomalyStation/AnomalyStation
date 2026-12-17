@@ -137,8 +137,8 @@ public partial class obj_effect_anomaly : obj_effect
     public virtual async DmTask anomalyNeutralize()
     {
         Dm.@new<obj_effect_particle_effect_fluid_smoke_bad>(loc);
-        // SSblackbox.record_feedback("nested tally", "anomaly_defused", ...)
-        Dm.Deferred("code/game/objects/effects/anomalies/_anomalies.dm:102", "anomalyNeutralize: the blackbox tally (statistics, M10+)");
+        SSblackbox.record_feedback("nested tally", "anomaly_defused", 1, Dm.list(Dm.text("[]", type),
+            Dm.truthy(immortal) ? "immortal" : Dm.text("[]ds time left", Dm.round((Dm.num(death_time) - world.time) / 10))));
 
         if (anomaly_core_value != null)
         {

@@ -52,7 +52,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         await drop_all_held_items(); // particularly to ensure sight modes are cleared
         await update_icons();
         unbuckle_all_mobs(TRUE);
-        // SSblackbox.ReportDeath(src): the round statistics (SSblackbox is an inert skeleton, M10; as the human's death.dm:33)
+        SSblackbox.ReportDeath(this);
         return dot;
     }
 

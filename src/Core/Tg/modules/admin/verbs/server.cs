@@ -61,7 +61,7 @@ public partial class datum_admin_verb_restart : datum_admin_verb
         if (result == null)
             return;
 
-        // BLACKBOX_LOG_ADMIN_VERB("Reboot World"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Reboot World");
         string init_by = Dm.text("Initiated by [].", Dm.truthy(user.holder.fakekey) ? "Admin" : user.key);
         switch (Dm.str(result))
         {
@@ -118,7 +118,7 @@ public partial class datum_admin_verb_end_round : datum_admin_verb
         if (!Dm.eq(confirm, "Yes"))
             return;
         SSticker.force_ending = FORCE_END_ROUND;
-        // BLACKBOX_LOG_ADMIN_VERB("End Round"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("End Round");
     }
 }
 
@@ -191,7 +191,7 @@ public partial class datum_admin_verb_start_now : datum_admin_verb
         message_admins(Dm.text("[] has started the game.", key_name_admin(user)));
         if (Dm.eq(SSticker.current_state, GAME_STATE_STARTUP))
             message_admins("The server is still setting up, but the round will be started as soon as possible.");
-        // BLACKBOX_LOG_ADMIN_VERB("Start Now"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Start Now");
     }
 }
 
@@ -335,7 +335,7 @@ public partial class datum_admin_verb_delay : datum_admin_verb
             Dm.output_to(Dm.world, Dm.sound(Dm.resource("sound/announcer/default/attention.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
             log_admin(Dm.text("[] set the pre-game delay to [].", key_name(user), DisplayTimeText(new_time)));
         }
-        // BLACKBOX_LOG_ADMIN_VERB("Delay Game Start"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Delay Game Start");
     }
 }
 
@@ -367,7 +367,7 @@ public partial class datum_admin_verb_set_admin_notice : datum_admin_verb
             log_admin(Dm.text("[] set the admin notice:\n[]", key_name(user), new_admin_notice));
             to_chat(world, span_adminnotice(Dm.text("<b>Admin Notice:</b>\n \t []", new_admin_notice)), confidential: TRUE);
         }
-        // BLACKBOX_LOG_ADMIN_VERB("Set Admin Notice"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Set Admin Notice");
         GLOB.admin_notice = new_admin_notice;
     }
 }

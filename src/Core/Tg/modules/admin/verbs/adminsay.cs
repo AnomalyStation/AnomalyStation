@@ -61,6 +61,6 @@ public partial class datum_admin_verb_cmd_admin_say : datum_admin_verb
                 confidential: TRUE);
         }
 
-        // BLACKBOX_LOG_ADMIN_VERB("Asay"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Asay");
     }
 }

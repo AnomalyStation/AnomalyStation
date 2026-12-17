@@ -15,7 +15,7 @@ public class Wave3SkeletonTests
     public static TheoryData<Type, string, string, float, Type[]> Stubs() => new()
     {
         // SSticker left the stubs in M10 slice F (tg's pregame, setup and round start).
-        // SSblackbox fires as tg's does since the playtime tally and the ticket log came (its round statistics are still not translated).
+        // SSblackbox fires as tg's does since the playtime tally and the ticket log came; the round statistics came with it later.
         { typeof(datum_controller_subsystem_dbcore), "/datum/controller/subsystem/dbcore", "Database", INITSTAGE_FIRST, Array.Empty<Type>() },
         { typeof(datum_controller_subsystem_mapping), "/datum/controller/subsystem/mapping", "Mapping", INITSTAGE_MAIN,
             new[] { typeof(datum_controller_subsystem_job), typeof(datum_controller_subsystem_processing_station), typeof(datum_controller_subsystem_processing_reagents) } },
@@ -134,8 +134,8 @@ public class Wave3SkeletonTests
         }
         Assert.Equal(0, w.RuntimeErrorCount);
         // M3 P4: SSicon_smooth's free_deferred is translated, no longer a deferred leaf; M10 slice I: InitializeRound is translated (no
-        // round database in this world: tg's early return)
-        Assert.Equal(1, DmWorldState.Of(w).DeferredCount);
+        // round database in this world: tg's early return); the blackbox's record_feedback is translated (it keeps the tally in memory)
+        Assert.Equal(0, DmWorldState.Of(w).DeferredCount);
     }
 
     [Fact]

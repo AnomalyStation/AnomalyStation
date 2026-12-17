@@ -321,7 +321,7 @@ public partial class obj_machinery_barsign : obj_machinery
         if (picked_name == null)
             return;
         set_sign_by_name(picked_name);
-        // tg: barsigns.dm:220  SSblackbox.record_feedback("tally", "barsign_picked", 1, chosen_sign.type): the statistics (the statistics database, not ported)
+        SSblackbox.record_feedback("tally", "barsign_picked", 1, chosen_sign?.GetType()); // tg: barsigns.dm:220
     }
 }
 

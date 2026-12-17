@@ -279,6 +279,79 @@ public sealed partial class ServerDatabase : IRoundDatabase, IDisposable
             tutorial_key TEXT NOT NULL,
             UNIQUE (ckey, tutorial_key));
         """,
+        // 7: the blackbox's tables (SQL/tgstation_schema.sql): the round's statistics (feedback), the population count, the deaths, the
+        // citations and the crew manifest
+        """
+        CREATE TABLE feedback (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            datetime TEXT NOT NULL,
+            round_id INTEGER NULL,
+            key_name TEXT NOT NULL,
+            key_type TEXT NOT NULL CHECK (key_type IN ('text', 'amount', 'tally', 'nested tally', 'associative')),
+            version INTEGER NOT NULL,
+            json TEXT NOT NULL);
+        CREATE TABLE legacy_population (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            playercount INTEGER NULL,
+            admincount INTEGER NULL,
+            time TEXT NOT NULL,
+            server_ip INTEGER NOT NULL DEFAULT 0,
+            server_port INTEGER NOT NULL,
+            round_id INTEGER NULL);
+        CREATE TABLE death (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            pod TEXT NOT NULL,
+            x_coord INTEGER NOT NULL,
+            y_coord INTEGER NOT NULL,
+            z_coord INTEGER NOT NULL,
+            mapname TEXT NOT NULL,
+            server_ip INTEGER NOT NULL DEFAULT 0,
+            server_port INTEGER NOT NULL,
+            round_id INTEGER NULL,
+            tod TEXT NOT NULL,
+            job TEXT NOT NULL,
+            special TEXT NULL,
+            name TEXT NOT NULL,
+            byondkey TEXT NOT NULL,
+            laname TEXT NULL,
+            lakey TEXT NULL,
+            bruteloss INTEGER NOT NULL,
+            brainloss INTEGER NOT NULL,
+            fireloss INTEGER NOT NULL,
+            oxyloss INTEGER NOT NULL,
+            toxloss INTEGER NOT NULL,
+            cloneloss INTEGER NULL DEFAULT 0,
+            staminaloss INTEGER NOT NULL,
+            last_words TEXT NULL,
+            suicide INTEGER NOT NULL DEFAULT 0);
+        CREATE TABLE citation (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            round_id INTEGER NULL,
+            server_ip INTEGER NOT NULL DEFAULT 0,
+            server_port INTEGER NOT NULL,
+            citation TEXT NOT NULL,
+            action TEXT NOT NULL DEFAULT '',
+            sender TEXT NOT NULL DEFAULT '',
+            sender_ic TEXT NOT NULL DEFAULT '',
+            recipient TEXT NOT NULL DEFAULT '',
+            crime TEXT NOT NULL,
+            crime_desc TEXT NULL DEFAULT NULL,
+            fine INTEGER NULL DEFAULT NULL,
+            paid INTEGER NULL DEFAULT 0,
+            timestamp TEXT NOT NULL,
+            UNIQUE (round_id, server_ip, server_port, citation));
+        CREATE TABLE manifest (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            server_ip INTEGER NOT NULL DEFAULT 0,
+            server_port INTEGER NOT NULL,
+            round_id INTEGER NOT NULL,
+            ckey TEXT NOT NULL,
+            character_name TEXT NOT NULL,
+            job TEXT NOT NULL,
+            special TEXT NULL DEFAULT NULL,
+            latejoin INTEGER NOT NULL DEFAULT 0,
+            timestamp TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')));
+        """,
     };
 
     /// <summary>Opens (and migrates) the database at <paramref name="path"/>; null: a database in memory, gone with the host.</summary>

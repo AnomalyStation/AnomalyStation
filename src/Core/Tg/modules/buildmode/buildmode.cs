@@ -312,7 +312,7 @@ public partial class datum_admin_verb_build_mode_self : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         togglebuildmode(user.mob); // why is this a global proc???
-        // BLACKBOX_LOG_ADMIN_VERB("Toggle Build Mode"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Toggle Build Mode");
         await DmTask.CompletedTask;
     }
 }

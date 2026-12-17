@@ -581,7 +581,7 @@ public partial class client
             message_admins(msg); //Proccall announce removed.
             result = await run_admin_proc(GLOBAL_PROC, procname, lst); // Pass the lst as an argument list to the proc
         }
-        // BLACKBOX_LOG_ADMIN_VERB("Advanced ProcCall"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Advanced ProcCall");
         if (!result.Ok)
             return null;
         object returnval = result.Value;
@@ -713,7 +713,7 @@ public partial class datum_admin_verb_call_proc_datum : datum_admin_verb
         log_admin(msg);
         message_admins(msg);
         admin_ticket_log(thing, msg);
-        // BLACKBOX_LOG_ADMIN_VERB("Atom ProcCall"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Atom ProcCall");
 
         AdminProcResult result = await user.run_admin_proc(thing, procname, lst); // Pass the lst as an argument list to the proc
         if (!result.Ok)

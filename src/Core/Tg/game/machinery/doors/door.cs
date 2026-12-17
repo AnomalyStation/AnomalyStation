@@ -415,8 +415,7 @@ public partial class obj_machinery_door : obj_machinery
         RegisterSignal(opener, COMSIG_ATOM_PRE_PRESSURE_PUSH, nameof(stop_pressure_during_unres_open), @override: TRUE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(deregister_pressure_push_signal), opener), do_after_time + 0.5f * SECONDS, Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), file: "code/game/machinery/doors/door.dm", line: 380); // extra half-second to be safe, else this is just a guarantee we remove the signal.
 
-        // GAP(lead): SSblackbox is not declared (round statistics, M10).
-        Dm.Deferred("code/game/machinery/doors/door.dm:382", "attempt_delayed_unres_open: SSblackbox.record_feedback(\"tally\", \"unrestricted_airlock_usage\", ...), round statistics (M10+)"); // statcollecting on how often people try to use this.
+        SSblackbox.record_feedback("tally", "unrestricted_airlock_usage", 1, Dm.text("open attempt ([])", type)); // statcollecting on how often people try to use this.
         balloon_alert(opener, I18n.T("activating unrestricted latch..."));
 
         if (get_area(this) is area_station_maintenance)
@@ -426,7 +425,7 @@ public partial class obj_machinery_door : obj_machinery
 
         if (Dm.truthy(await do_after(opener, do_after_time, target: this)))
         {
-            Dm.Deferred("code/game/machinery/doors/door.dm:391", "attempt_delayed_unres_open: SSblackbox.record_feedback of the success, round statistics (M10+)"); // no need to tally failures as we can assume it as long as we have this + the total
+            SSblackbox.record_feedback("tally", "unrestricted_airlock_usage", 1, Dm.text("open success ([])", type)); // no need to tally failures as we can assume it as long as we have this + the total
             return TRUE;
         }
 

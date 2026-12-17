@@ -91,7 +91,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         if (Dm.truthy(explodes_on_death))
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.explosion), loc, 3, 6, 12, null, 15), 1 * SECONDS, file: "code/modules/mob/living/silicon/ai/death.dm", line: 66);
 
-        // SSblackbox.ReportDeath(src): the round statistics (SSblackbox is an inert skeleton, M10; as the human's death.dm:33)
+        SSblackbox.ReportDeath(this);
         return dot;
     }
 

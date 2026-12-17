@@ -1012,6 +1012,7 @@ public sealed class AdminSqlPanelsGameplayTests : IDisposable
                 DROP TABLE stickyban; DROP TABLE stickyban_matched_ckey; DROP TABLE stickyban_matched_ip; DROP TABLE stickyban_matched_cid;
                 DROP TABLE ipintel; DROP TABLE ipintel_whitelist; DROP TABLE achievements; DROP TABLE achievement_metadata;
                 DROP TABLE fish_progress; DROP TABLE pda_themes_progress; DROP TABLE tutorial_completions;
+                DROP TABLE feedback; DROP TABLE legacy_population; DROP TABLE death; DROP TABLE citation; DROP TABLE manifest;
                 DROP TRIGGER role_timeTlogupdate; DROP TRIGGER role_timeTloginsert; DROP TRIGGER role_timeTlogdelete;
                 DROP TABLE role_time_log; DROP TABLE role_time; DROP TABLE ticket; DROP TABLE known_alts;
                 DROP INDEX idx_msg_ckey_time;

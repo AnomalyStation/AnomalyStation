@@ -204,3 +204,12 @@ admins) and `data/` (the database, the character saves, the bug reports); a conf
 ## Backups
 
 `/opt/anomaly/data/` is nearly all the server keeps: copy it off now and then (`scp -r root@IP:/opt/anomaly/data backup/`). The jukebox tracks admins upload are the exception: they are in `/opt/anomaly/config/jukebox_music/`.
+
+## Round statistics
+
+The server writes tg's blackbox into `data/anomaly.sqlite`, in tg's tables and columns, for the host to read with any SQLite tool
+(`sqlite3 data/anomaly.sqlite`); nothing in the game shows them. `feedback` holds each round's statistics, one row per key with its
+JSON (`round_id`, `key_name`, `key_type`, `version`, `json`: the admin verbs used, the explosions, the deaths by cause and the rest);
+`legacy_population` the player and admin counts every ten minutes; `death` each death of a player's character with its place, its damage and the last
+words; `citation` the security citations and crimes written, edited and paid; `manifest` the crew manifest's rows, at round start and
+for each latejoin. Without `DATABASE` the database is in memory and the statistics go with the server.

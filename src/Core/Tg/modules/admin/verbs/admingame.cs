@@ -117,7 +117,7 @@ public partial class datum_admin_verb_show_traitor_panel : datum_admin_verb
         }
         // if(!istype(target_mob) && !istype(target_mind)): both are typed here
         await target_mind.traitor_panel();
-        // BLACKBOX_LOG_ADMIN_VERB("Traitor Panel"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Traitor Panel");
     }
 }
 
@@ -141,7 +141,7 @@ Works kind of like entering the game with a new character. Character receives a 
 Traitors and the like can also be revived with the previous role mostly intact.
 /N */
 // tg: code/modules/admin/verbs/admingame.dm:249  ADMIN_VERB(respawn_character, R_ADMIN, "Respawn Character", ...)
-// The key's text prompt is tgui's (DV217). BLACKBOX_LOG_ADMIN_VERB("Respawn Character"): the blackbox (not translated).
+// The key's text prompt is tgui's (DV217).
 public partial class datum_admin_verb_respawn_character : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
@@ -271,6 +271,7 @@ public partial class datum_admin_verb_respawn_character : datum_admin_verb
 
         to_chat(new_character, "You have been fully respawned. Enjoy the game.", confidential: TRUE);
 
+        BLACKBOX_LOG_ADMIN_VERB("Respawn Character");
         return new_character;
     }
 }
@@ -303,7 +304,7 @@ public partial class datum_admin_verb_show_player_panel : datum_admin_verb
             panels[key] = panel = Dm.@new<datum_player_panel>(user, player);
         panel.owner = user; // the holder outlives a reconnect; the window belongs to the client that opened it
         await panel.ui_interact(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Player Panel"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Player Panel");
     }
 }
 
@@ -401,7 +402,7 @@ public partial class datum_admin_verb_spawn_panel : datum_admin_verb
             user.holder.spawn_panel = panel;
         }
         await panel.ui_interact(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Spawn Panel"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Spawn Panel");
     }
 }
 
@@ -411,7 +412,7 @@ public partial class datum_admin_verb_manage_job_slots : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await user.holder.manage_free_slots(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Manage Job Slots"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Manage Job Slots");
     }
 }
 

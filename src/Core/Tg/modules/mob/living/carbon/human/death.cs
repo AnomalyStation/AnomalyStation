@@ -73,10 +73,20 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (client != null && !HAS_TRAIT(this, TRAIT_SUICIDED) && !Dm.@in(client, GLOB.dead_players_during_shift))
             Dm.append(ref GLOB.dead_players_during_shift, client);
 
-        // :33-41  if(SSticker.HasRoundStarted()) { SSblackbox.ReportDeath(src); log_message(...); if(key) investigate_log(...) }
-        // GAP(lead): SSticker's HasRoundStarted, SSblackbox, /atom/proc/log_message and investigate_log are not declared; the
-        // death's blackbox entry and logs are admin tooling (M10).
-        Dm.Deferred("code/modules/mob/living/carbon/human/death.dm:33", "death: the blackbox entry and the death logs (admins, M10+)");
+        if (Dm.truthy(SSticker?.HasRoundStarted())) // tg: code/modules/mob/living/carbon/human/death.dm:32
+        {
+            SSblackbox.ReportDeath(this);
+            log_message(Dm.text("has died (BRUTE: [], BURN: [], TOX: [], OXY: []", get_brute_loss(), get_fire_loss(), get_tox_loss(), get_oxy_loss()), LOG_ATTACK);
+            if (Dm.truthy(key)) // Prevents log spamming of keyless mob deaths (like xenobio monkeys)
+            {
+                float blood_volume = Dm.num(get_blood_volume(apply_modifiers: TRUE));
+                object brain_loss = get_organ_loss(ORGAN_SLOT_BRAIN);
+                investigate_log(Dm.text("has died at [].<br>BRUTE: [] BURN: [] TOX: [] OXY: [] STAM: []<br><b>Brain damage</b>: []<br><b>[] volume</b>: []cl ([]%)<br><b>Reagents</b>:<br>[]",
+                    loc_name(this), get_brute_loss(), get_fire_loss(), get_tox_loss(), get_oxy_loss(), get_stamina_loss(), Dm.truthy(brain_loss) ? brain_loss : "0",
+                    (get_bloodtype() as datum_blood_type)?.get_blood_name() is var blood_name && Dm.truthy(blood_name) ? blood_name : "Blood", blood_volume,
+                    Dm.round(blood_volume / BLOOD_VOLUME_NORMAL * 100, 0.1f), reagents_readout()), INVESTIGATE_DEATHS);
+            }
+        }
         to_chat(this, span_warning(I18n.T("You have died. Barring complete bodyloss, you can in most cases be revived by other players. If you do not wish to be brought back, use the \"Do Not Resuscitate\" button at the bottom of your screen.")));
         if (lag_switch_measure(DISABLE_DEAD_KEYLOOP) && client?.holder == null)
             to_chat(this, span_warning(I18n.T("Ghost movement is currently disabled by admins. To leave your body use the Ghost verb.")));

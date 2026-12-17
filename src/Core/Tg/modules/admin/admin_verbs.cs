@@ -38,7 +38,7 @@ public partial class datum_admin_verb_deadmin : datum_admin_verb
         to_chat(user, span_interface("You are now a normal player."));
         log_admin(Dm.text("[] deadminned themselves.", key_name(user)));
         message_admins(Dm.text("[] deadminned themselves.", key_name_admin(user)));
-        // BLACKBOX_LOG_ADMIN_VERB("Deadmin"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Deadmin");
         await DmTask.CompletedTask;
     }
 }
@@ -64,7 +64,7 @@ public partial class datum_admin_verb_admin_ghost : datum_admin_verb
             }
             ghost.can_reenter_corpse = 1; //force re-entering even when otherwise not possible
             ghost.reenter_corpse();
-            // BLACKBOX_LOG_ADMIN_VERB("Admin Reenter"): the blackbox (not translated)
+            BLACKBOX_LOG_ADMIN_VERB("Admin Reenter");
         }
         else if (isnewplayer(user.mob))
         {
@@ -103,7 +103,7 @@ public partial class datum_admin_verb_admin_ghost : datum_admin_verb
                 qdel(ghost.orbiters); // QDEL_NULL(ghost.orbiters)
                 ghost.orbiters = null;
             }
-            // BLACKBOX_LOG_ADMIN_VERB("Admin Ghost"): the blackbox (not translated)
+            BLACKBOX_LOG_ADMIN_VERB("Admin Ghost");
         }
         await DmTask.CompletedTask;
     }
@@ -118,7 +118,7 @@ public partial class datum_admin_verb_check_antagonists : datum_admin_verb
         log_admin(Dm.text("[] checked antagonists.", key_name(user)));
         if (!isobserver(user.mob) && Dm.truthy(SSticker.HasRoundStarted()))
             message_admins(Dm.text("[] checked antagonists.", key_name_admin(user)));
-        // BLACKBOX_LOG_ADMIN_VERB("Check Antagonists"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Check Antagonists");
     }
 }
 
@@ -139,7 +139,7 @@ public partial class datum_admin_verb_object_say : datum_admin_verb
         await speaker.say(message, sanitize: FALSE);
         log_admin(Dm.text("[] made [] at [] say \"[]\"", key_name(user), speaker, AREACOORD(speaker), message));
         message_admins(span_adminnotice(Dm.text("[] made [] at []. say \"[]\"", key_name_admin(user), speaker, AREACOORD(speaker), message)));
-        // BLACKBOX_LOG_ADMIN_VERB("Object Say"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Object Say");
     }
 }
 
@@ -193,7 +193,7 @@ public partial class datum_admin_verb_drop_bomb : datum_admin_verb
         }
         message_admins(Dm.text("[] creating an admin explosion at [].", ADMIN_LOOKUPFLW(user.mob), epicenter.loc));
         log_admin(Dm.text("[] created an admin explosion at [].", key_name(user), epicenter.loc));
-        // BLACKBOX_LOG_ADMIN_VERB("Drop Bomb"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Drop Bomb");
     }
 }
 
@@ -209,7 +209,7 @@ public partial class datum_admin_verb_drop_bomb_dynex : datum_admin_verb
         await dyn_explosion(epicenter, ex_power);
         message_admins(Dm.text("[] creating an admin explosion at [].", ADMIN_LOOKUPFLW(user.mob), epicenter.loc));
         log_admin(Dm.text("[] created an admin explosion at [].", key_name(user), epicenter.loc));
-        // BLACKBOX_LOG_ADMIN_VERB("Drop Dynamic Bomb"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Drop Dynamic Bomb");
     }
 }
 

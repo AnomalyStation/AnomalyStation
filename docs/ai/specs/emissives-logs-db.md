@@ -1,5 +1,18 @@
 # Emissives, the game logs and statistics, the database: the plan (D446)
 
+**L2 (the blackbox).** `blackbox.dm` whole but Recover (rules 13): the feedback datums and `record_feedback`'s tallies, nested
+tallies, associative records and text with tg's JSON, the versions at Initialize, `CheckPlayerCount`, `FinalFeedback`, `Seal`,
+`LogBroadcast`, `ReportDeath`, `ReportCitation`, `ReportManifest` and `ReportRoundstartManifest`. Storage: migration 7 adds tg's
+`feedback`, `legacy_population`, `death`, `citation` and `manifest` tables to the host's SQLite file, written through
+`BlackboxDatabaseSeam` (`ServerDatabase.Blackbox.cs`); a replay writes nothing, and without a database the feedback stays in
+memory as in tg. DV1626: `server_ip` is 0 with the database's own port, the BYOND version feedback carries the engine's version,
+and the citation key covers the whole citation. The callers are tg's calls again: the security records and warrants (citations), the
+manifest, the human's, AI's and cyborg's deaths, the broadcasts, the round end's first death and counts (the round end report names
+the first death), the ticket tallies, about 115 `BLACKBOX_LOG_ADMIN_VERB` lines in the admin verbs, the Secrets panel's buttons, the
+doors, the keycard device, the anomalies, the explosions, the leash, the bar signs, the malf picker, the shades and
+`log_active_turfs`. Left (section 457): Recover, and the counts of the verbs and buttons that do nothing here (Toggle Medal Disable,
+the line profiling verbs, the deferred Secrets buttons). Tests: `BlackboxTests` (core, seeds 21140-21142), `BlackboxGameplayTests`
+(server, seed 21150: a round's end writes its `feedback` rows and a death writes a `death` row).
 **E5 (floors, decals and effects).** Core: tg's lines back at the emissive test floor, the neon carpet's emissive decal, the
 edge rock's blocker, the lava's mask (not its light overlays), the neon and test tiles, the volcanic pore, the ants, glowing blood
 (decal, footprints, the stain on an item), the flux anomaly, the telegraph, the holosign, the gravity field's tile, `make_fire_emissive`
@@ -208,8 +221,8 @@ its commit and the escape shuttle's name (`controllers/subsystem/ticker.dm:309-3
 | E4 | Bodies, organs and worn things | 18 | 1.5 d | E1 | planned |
 | E5 | Floors, decals and effects | 17 | 1 d | E1 | planned |
 | E6 | Creatures, items, furniture; the DV12 sweep | 31 | 1.5 d | E1-E5 | planned |
+| L2 | The blackbox: the round's statistics in the database | 18 | 1.5 d | L1 | done (branch l2) |
 | L1 | The round logs on: every category, the log windows, the small log sites | 21 | 1 d | answers Q1, Q2 | done |
-| L2 | The blackbox: the round's statistics in the database | 18 | 1.5 d | L1 | planned |
 | L3 | Profiling: the time track, the profilers' files, the overlay stats | 5 | 1 d | L1 | planned |
 | DB1 | The launcher account as the key; first seen and the player's age; the connection log | 1 | 1.5 d | L2 (migration order), answers Q3, Q4 | planned |
 | DB2 | The round's row, the admins' tables, the last tables; the restart test | 5 | 1 d | DB1 | planned |

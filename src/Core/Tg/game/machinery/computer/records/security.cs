@@ -14,8 +14,7 @@ namespace Anomaly.Core.Tg;
 // armory access), the wanted status that the security HUDs show, the security note, deleting a record, a new record from a photo,
 // and the printouts: the rapsheet paper and the missing and wanted posters with the record's front photo. An EMP scrambles the
 // records. The console's USB port takes the records data and set status circuit components; the space ninja's drain
-// (modules_ninja.dm) is a live-partial row (not-translated.md 198). The
-// blackbox's citation records (SSblackbox.ReportCitation) are the database's. The var blocks are generated (D111).
+// (modules_ninja.dm) is a live-partial row (not-translated.md 198). The var blocks are generated (D111).
 
 // tg: code/game/machinery/computer/records/security.dm:8
 public partial class obj_machinery_computer_records_security : obj_machinery_computer_records
@@ -271,8 +270,7 @@ public partial class obj_machinery_computer_records_security : obj_machinery_com
             datum_crime new_crime = Dm.@new<datum_crime>(Dm.named("name", input_name), Dm.named("details", input_details), Dm.named("author", usr));
             Dm.append(ref target.crimes, new_crime);
             investigate_log(Dm.text("New Crime: <strong>[]</strong> | Added to [] by []. Their previous status was []", input_name, target.name, key_name(user), target.wanted_status), INVESTIGATE_RECORDS);
-            // SSblackbox.ReportCitation(REF(new_crime), user.ckey, user.real_name, target.name, input_name, input_details): the database's
-            // citation table (rules 13, not-translated.md 198)
+            SSblackbox.ReportCitation(REF(new_crime), user.ckey, user.real_name, target.name, input_name, input_details);
             target.wanted_status = WANTED_ARREST;
 
             update_matching_security_huds(target.name);
@@ -285,8 +283,7 @@ public partial class obj_machinery_computer_records_security : obj_machinery_com
         Dm.append(ref target.citations, new_citation);
         new_citation.alert_owner(user, this, target.name, I18n.T("You have been issued a [][] citation for []. Fines are payable at Security.", @params["fine"], MONEY_SYMBOL, input_name));
         investigate_log(Dm.text("New Citation: <strong>[]</strong> Fine: [] | Added to [] by []", input_name, @params["fine"], target.name, key_name(user)), INVESTIGATE_RECORDS);
-        // SSblackbox.ReportCitation(REF(new_citation), user.ckey, user.real_name, target.name, input_name, input_details, params["fine"]): the
-        // database's citation table (rules 13, not-translated.md 198)
+        SSblackbox.ReportCitation(REF(new_citation), user.ckey, user.real_name, target.name, input_name, input_details, @params["fine"]);
 
         return TRUE;
     }
@@ -310,7 +307,7 @@ public partial class obj_machinery_computer_records_security : obj_machinery_com
             object new_name = strip_html_full(@params["name"], MAX_CRIME_NAME_LEN);
             investigate_log(Dm.text("[] edited crime: \"[]\" for target: \"[]\", changing the name to: \"[]\".", user, editing_crime.name, target.name, new_name), INVESTIGATE_RECORDS);
             editing_crime.name = new_name;
-            // SSblackbox.ReportCitation(REF(editing_crime), message = new_name): the database's citation table (not-translated.md 198)
+            SSblackbox.ReportCitation(REF(editing_crime), message: new_name);
             return TRUE;
         }
 
@@ -319,7 +316,7 @@ public partial class obj_machinery_computer_records_security : obj_machinery_com
             object new_details = strip_html_full(@params["description"], MAX_MESSAGE_LEN);
             investigate_log(Dm.text("[] edited crime \"[]\" for target: \"[]\", changing the details to: \"[]\" from: \"[]\".", user, editing_crime.name, target.name, new_details, editing_crime.details), INVESTIGATE_RECORDS);
             editing_crime.details = new_details;
-            // SSblackbox.ReportCitation(REF(editing_crime), description = new_details): the database's citation table (not-translated.md 198)
+            SSblackbox.ReportCitation(REF(editing_crime), description: new_details);
             return TRUE;
         }
 

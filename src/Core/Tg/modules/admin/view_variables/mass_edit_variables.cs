@@ -26,7 +26,7 @@ public partial class client
             strict_type = await vv_subtype_prompt(target.type);
 
         await massmodify_variables(target, var_name, strict_type);
-        // BLACKBOX_LOG_ADMIN_VERB("Mass Edit Variables"): the blackbox is not translated
+        BLACKBOX_LOG_ADMIN_VERB("Mass Edit Variables");
     }
 
     // tg: code/modules/admin/view_variables/mass_edit_variables.dm:16

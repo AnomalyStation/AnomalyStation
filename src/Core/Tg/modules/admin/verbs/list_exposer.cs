@@ -18,7 +18,7 @@ public partial class datum_admin_verb_list_bombers : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await user.holder.list_bombers(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("List Bombers"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("List Bombers");
     }
 }
 
@@ -28,7 +28,7 @@ public partial class datum_admin_verb_list_signalers : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await user.holder.list_signalers(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("List Signalers"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("List Signalers");
     }
 }
 
@@ -38,7 +38,7 @@ public partial class datum_admin_verb_list_dna : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         user.holder.list_dna(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("List DNA"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("List DNA");
         await DmTask.CompletedTask;
     }
 }
@@ -49,7 +49,7 @@ public partial class datum_admin_verb_list_fingerprints : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         user.holder.list_fingerprints(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("List Fingerprints"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("List Fingerprints");
         await DmTask.CompletedTask;
     }
 }
@@ -60,7 +60,7 @@ public partial class datum_admin_verb_show_manifest : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await user.holder.show_manifest(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Show Manifest"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Show Manifest");
     }
 }
 
@@ -70,7 +70,7 @@ public partial class datum_admin_verb_list_law_changes : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await user.holder.list_law_changes(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("List Law Changes"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("List Law Changes");
     }
 }
 

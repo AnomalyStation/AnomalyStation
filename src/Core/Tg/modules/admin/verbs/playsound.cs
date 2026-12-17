@@ -33,7 +33,7 @@ public partial class datum_admin_verb_stop_sounds : datum_admin_verb
         }
 
         GLOB.web_sound_cooldown = 0; // CLIENT_COOLDOWN_RESET(GLOB, web_sound_cooldown)
-        // BLACKBOX_LOG_ADMIN_VERB("Stop All Playing Sounds"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Stop All Playing Sounds");
         await DmTask.CompletedTask;
     }
 }
@@ -155,7 +155,7 @@ public partial class datum_admin_verb_play_sound : datum_admin_verb
             }
         }
 
-        // BLACKBOX_LOG_ADMIN_VERB("Play Global Sound"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Play Global Sound");
     }
 }
 
@@ -176,7 +176,7 @@ public partial class datum_admin_verb_play_local_sound : datum_admin_verb
         message_admins(Dm.text("[] played a local sound []", key_name_admin(user), sound_file));
         object volume = await tgui_input_number(user, "What volume would you like the sound to play at?", max_value: 100);
         playsound(get_turf(user.mob), Dm.resource(Dm.str(sound_file)), Dm.truthy(volume) ? volume : 50, FALSE);
-        // BLACKBOX_LOG_ADMIN_VERB("Play Local Sound"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Play Local Sound");
     }
 }
 
@@ -206,7 +206,7 @@ public partial class datum_admin_verb_play_direct_mob_sound : datum_admin_verb
         if (Dm.truthy(volume))
             admin_sound.volume = Dm.num(volume);
         Dm.output_to(target, admin_sound); // SEND_SOUND (DIRECT_OUTPUT, rules 12); tg sends the file and not the sound with the volume
-        // BLACKBOX_LOG_ADMIN_VERB("Play Direct Mob Sound"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Play Direct Mob Sound");
     }
 }
 
@@ -377,7 +377,7 @@ public static partial class GlobalProcs
                 recipients.Add(user.client);
             to_chat(recipients, fieldset_block(Dm.text("Now Playing: [] by []", span_bold(html_encode(music_extra_data["title"])), span_bold(html_encode(music_extra_data["artist"]))), jointext(to_chat_message, ""), "boxed_message"));
 
-            // SSblackbox.record_feedback("nested tally", "played_url", 1, list("[user.ckey]", "[input]")): the blackbox (not translated)
+            SSblackbox.record_feedback("nested tally", "played_url", 1, Dm.list(Dm.text("[]", user.ckey), Dm.text("[]", input)));
             log_admin(Dm.text("[] played web sound: []", key_name(user), html_encode(input)));
             message_admins(Dm.text("[] played web sound: []", key_name(user), html_encode(input)));
         }
@@ -413,7 +413,7 @@ public static partial class GlobalProcs
 
         GLOB.web_sound_cooldown = REALTIMEOFDAY() + duration; // CLIENT_COOLDOWN_START(GLOB, web_sound_cooldown, duration)
 
-        // BLACKBOX_LOG_ADMIN_VERB("Play Internet Sound"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Play Internet Sound");
     }
 }
 

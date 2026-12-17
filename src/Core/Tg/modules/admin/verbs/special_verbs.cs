@@ -39,6 +39,6 @@ public partial class client
         to_chat(this, span_interface("You are now an admin."), confidential: TRUE);
         message_admins(Dm.text("[] re-adminned themselves.", this));
         log_admin(Dm.text("[] re-adminned themselves.", this));
-        // BLACKBOX_LOG_ADMIN_VERB("Readmin"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Readmin");
     }
 }

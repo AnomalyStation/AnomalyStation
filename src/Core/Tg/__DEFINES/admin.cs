@@ -16,6 +16,9 @@ namespace Anomaly.Core.Tg;
 
 public static partial class GlobalProcs
 {
+    // tg: code/__DEFINES/admin.dm:196  #define BLACKBOX_LOG_ADMIN_VERB(the_verb) SSblackbox.record_feedback("tally", "admin_verb", 1, the_verb)
+    public static void BLACKBOX_LOG_ADMIN_VERB(object the_verb) => SSblackbox?.record_feedback("tally", "admin_verb", 1, the_verb);
+
     // tg: code/__DEFINES/admin.dm:66  #define COORD(src) "[src ? src.Admin_Coordinates_Readable() : "nonexistent location"]"
     public static string COORD(atom src) => Dm.text("[]", src != null ? src.Admin_Coordinates_Readable() : "nonexistent location");
 

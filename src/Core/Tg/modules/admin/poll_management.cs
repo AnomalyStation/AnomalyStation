@@ -1082,7 +1082,7 @@ public partial class datum_admin_verb_poll_panel : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         user.holder.poll_list_panel();
-        // BLACKBOX_LOG_ADMIN_VERB("Server Poll Management")
+        BLACKBOX_LOG_ADMIN_VERB("Server Poll Management");
         SSblackbox.record_feedback("tally", "admin_verb", 1, "Server Poll Management");
         await DmTask.CompletedTask;
     }

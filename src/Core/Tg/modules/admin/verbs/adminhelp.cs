@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M10x slice G6 (D282): tg's admin help, the tickets, their panels (browse() pages, DV216), the stat panel's Tickets tab with its
-// statclick lines and the player's Adminhelp window. Not translated: the blackbox (SSblackbox.LogAhelp and record_feedback: the feedback database), TGS (send2adminchat,
+// statclick lines and the player's Adminhelp window. Not translated: TGS (send2adminchat,
 // send2otherserver and the cross-server comms, tgsadminwho: no TGS bot; the Discord webhook is translated), window_flash (BYOND's
 // taskbar flash) and check_asay_links (the admin say's links); get_mob_by_name came with gaps R5 (the commendations). BYOND's input() for the ticket's title is
 // tgui_input_text (DV217).
@@ -566,7 +566,10 @@ public partial class datum_admin_help : datum
         Dm.append(ref GLOB.ahelp_tickets.active_tickets, this);
         Dm.remove(ref GLOB.ahelp_tickets.closed_tickets, this);
         Dm.remove(ref GLOB.ahelp_tickets.resolved_tickets, this);
-        // the closed and resolved tallies' SSblackbox.record_feedback: the blackbox (not translated)
+        if (Dm.eq(state, AHELP_CLOSED))
+            SSblackbox.record_feedback("tally", "ahelp_stats", -1, "closed");
+        else if (Dm.eq(state, AHELP_RESOLVED))
+            SSblackbox.record_feedback("tally", "ahelp_stats", -1, "resolved");
         state = AHELP_ACTIVE;
         closed_at = null;
         if (initiator != null)
@@ -577,7 +580,7 @@ public partial class datum_admin_help : datum
         message_admins(msg);
         log_admin_private(msg);
         SSblackbox.LogAhelp(id, "Reopened", Dm.text("Reopened by []", usr.key), usr.ckey);
-        // SSblackbox.record_feedback("tally", "ahelp_stats", 1, "reopened"): the round statistics (not translated)
+        SSblackbox.record_feedback("tally", "ahelp_stats", 1, "reopened");
         TicketPanel(); //can only be done from here, so refresh it
     }
 
@@ -610,7 +613,7 @@ public partial class datum_admin_help : datum
         AddInteraction(Dm.text("<font color='red'>Closed by [].</font>", key_name), player_message: "<font color='red'>Ticket closed!</font>");
         if (!Dm.truthy(silent))
         {
-            // SSblackbox.record_feedback: the blackbox (not translated)
+            SSblackbox.record_feedback("tally", "ahelp_stats", 1, "closed");
             string msg = Dm.text("Ticket [] closed by [].", TicketHref(Dm.text("#[]", id)), key_name);
             message_admins(msg);
             SSblackbox.LogAhelp(id, "Closed", Dm.text("Closed by []", usr.key), null, usr.ckey);
@@ -636,7 +639,7 @@ public partial class datum_admin_help : datum
         to_chat(initiator, span_adminhelp(I18n.T("Your ticket has been resolved by an admin. The Adminhelp verb will be returned to you shortly.")), confidential: TRUE);
         if (!Dm.truthy(silent))
         {
-            // SSblackbox.record_feedback: the blackbox (not translated)
+            SSblackbox.record_feedback("tally", "ahelp_stats", 1, "resolved");
             string msg = Dm.text("Ticket [] resolved by []", TicketHref(Dm.text("#[]", id)), key_name);
             message_admins(msg);
             SSblackbox.LogAhelp(id, "Resolved", Dm.text("Resolved by []", usr.key), null, usr.ckey);
@@ -663,7 +666,7 @@ public partial class datum_admin_help : datum
             to_chat(initiator, I18n.T("Please try to be calm, clear, and descriptive in admin helps, do not assume the admin has seen any related events, and clearly state the names of anybody you are reporting."), confidential: TRUE);
         }
 
-        // SSblackbox.record_feedback: the blackbox (not translated)
+        SSblackbox.record_feedback("tally", "ahelp_stats", 1, "rejected");
         string msg = Dm.text("Ticket [] rejected by []", TicketHref(Dm.text("#[]", id)), key_name);
         message_admins(msg);
         log_admin_private(msg);
@@ -686,7 +689,7 @@ public partial class datum_admin_help : datum
         if (initiator != null)
             to_chat(initiator, msg, confidential: TRUE);
 
-        // SSblackbox.record_feedback: the blackbox (not translated)
+        SSblackbox.record_feedback("tally", "ahelp_stats", 1, "IC");
         msg = Dm.text("Ticket [] marked as IC by []", TicketHref(Dm.text("#[]", id)), key_name);
         message_admins(msg);
         log_admin_private(msg);
@@ -1073,7 +1076,7 @@ public partial class datum_admin_help_ui_handler : datum
         if (Dm.truthy(user_client.handle_spam_prevention(message, MUTE_ADMINHELP)))
             return;
 
-        // BLACKBOX_LOG_ADMIN_VERB("Adminhelp"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Adminhelp");
 
         if (Dm.truthy(urgent))
         {

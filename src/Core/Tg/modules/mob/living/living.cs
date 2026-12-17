@@ -3400,7 +3400,7 @@ public partial class mob_living : mob
             qdel(old_mob);
         message_admins(span_adminnotice(Dm.text("[] gave a guardian spirit controlled by [] to [].", key_name_admin(admin), (object)guardian_client ?? "AI", this)));
         log_admin(Dm.text("[] gave a guardian spirit controlled by [] to [].", key_name(admin), guardian_client, this));
-        // BLACKBOX_LOG_ADMIN_VERB("Give Guardian Spirit"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Give Guardian Spirit");
     }
 
     // tg: code/modules/mob/living/living.dm:3044

@@ -117,7 +117,7 @@ public partial class datum_admin_verb_browse_jukebox_music : datum_admin_verb
                 string msg = Dm.text("[] deleted [] from the jukebox!", key_name_admin(user), choice);
                 message_admins(msg);
                 log_admin(msg);
-                // SSblackbox.record_feedback("associative", "jukebox_deletion", ...): the blackbox (not translated)
+                SSblackbox.record_feedback("associative", "jukebox_deletion", 1, Dm.list(Dm.kv("round_id", Dm.text("[]", GLOB.round_id)), Dm.kv("deletor", Dm.text("[]", key_name_admin(user))), Dm.kv("deleted", Dm.text("[]", choice))));
                 refresh_jukebox_songs();
                 break;
             }

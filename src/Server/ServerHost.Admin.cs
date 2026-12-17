@@ -52,6 +52,7 @@ public sealed partial class ServerHost
         RoundDatabaseSeam.Install(world, new RoundRows(this));
         LibraryArchiveSeam.Install(world, new LibraryRows(this));
         AdminSqlSeam.Install(world, new AdminSqlRows(this));
+        BlackboxDatabaseSeam.Install(world, new BlackboxRows(this));
     }
 
     // tg's load_admins reads the two admin files from disk on every call (the boot, Reload Admins), so an edit is seen without a restart. Once the
@@ -180,6 +181,20 @@ public sealed partial class ServerHost
         public void SetRoundStart(string roundId) => host._db?.SetRoundStart(roundId);
 
         public void SetRoundEnd(string roundId, string modeResult, string stationName) => host._db?.SetRoundEnd(roundId, modeResult, stationName);
+    }
+
+    // The blackbox's tables: writes the world never reads back, so nothing is recorded; a replay, which has no database, writes nothing.
+    private sealed class BlackboxRows(ServerHost host) : IBlackboxDatabase
+    {
+        public void SaveFeedback(string roundId, IReadOnlyList<FeedbackRow> rows) => host._db?.SaveFeedback(roundId, rows);
+
+        public void RecordPopulation(long playerCount, long adminCount, string roundId) => host._db?.RecordPopulation(playerCount, adminCount, roundId);
+
+        public void ReportDeath(DeathRow death) => host._db?.ReportDeath(death);
+
+        public void ReportCitation(CitationRow citation) => host._db?.ReportCitation(citation);
+
+        public void ReportManifest(IReadOnlyList<ManifestRow> rows) => host._db?.ReportManifest(rows);
     }
 
     // The admin panels' tables (D76). What they answer decides what the world does (a page's windows and datums, the playtime that gates a

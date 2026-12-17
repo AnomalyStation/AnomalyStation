@@ -113,7 +113,7 @@ public partial class datum_admins : datum
 
         message_admins(span_adminnotice(Dm.text("[] has put [] in control of [].", key_name_admin(usr), frommob.key, tomob.name)));
         log_admin(Dm.text("[] stuffed [] into [].", key_name(usr), frommob.key, tomob.name));
-        // BLACKBOX_LOG_ADMIN_VERB("Ghost Drag Control"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Ghost Drag Control");
 
         tomob.PossessByPlayer(frommob.key);
         tomob.client?.init_verbs();
@@ -129,7 +129,7 @@ public partial class datum_admin_verb_game_panel : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         user.holder.Game(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Game Panel"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Game Panel");
         await DmTask.CompletedTask;
     }
 }
@@ -168,7 +168,7 @@ public partial class datum_admin_verb_spawn_atom : datum_admin_verb
             }
             menu.init_value = @object;
             await menu.ui_interact(user.mob);
-            // BLACKBOX_LOG_ADMIN_VERB("Spawn Atom"): the blackbox (not translated)
+            BLACKBOX_LOG_ADMIN_VERB("Spawn Atom");
             return;
         }
 

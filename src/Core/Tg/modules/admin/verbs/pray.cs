@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the BLACKBOX_LOG_ADMIN_VERB line: the pray verb, called by the say window's Pray channel (tgui_say's delegate_speech) as
+// The whole file: the pray verb, called by the say window's Pray channel (tgui_say's delegate_speech) as
 // the speech verbs are (mob_say.cs), and the communications console's message_centcom, message_syndicate and nuke_request.
 
 public partial class mob : atom_movable
@@ -72,7 +72,7 @@ public partial class mob : atom_movable
         }
         to_chat(this, span_info(I18n.T("You pray to the gods: \"[]\"", msg_tmp)), confidential: TRUE);
 
-        // tg: :49  BLACKBOX_LOG_ADMIN_VERB("Prayer"): the blackbox (M10)
+        BLACKBOX_LOG_ADMIN_VERB("Prayer");
     }
 
     // tg: code/modules/admin/verbs/pray.dm:2  the verb proc (as say_verb's): a detached call of the body; a caller without a client

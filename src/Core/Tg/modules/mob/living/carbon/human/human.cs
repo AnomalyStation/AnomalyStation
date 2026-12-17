@@ -460,8 +460,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
                         Dm.append(ref target_record.citations, new_citation);
                         new_citation.alert_owner(usr as mob, this, target_record.name, I18n.T("You have been fined [] [] for '[]'. Fines may be paid at security.", fine, MONEY_NAME, citation_name));
                         investigate_log(Dm.text("New Citation: <strong>[]</strong> Fine: [] | Added to [] by []", citation_name, fine, target_record.name, key_name(human_user)), INVESTIGATE_RECORDS);
-                        // SSblackbox.ReportCitation(REF(new_citation), human_user.ckey, human_user.real_name, target_record.name, citation_name, null, fine):
-                        // the database's citation table (rules 13, not-translated.md 198)
+                        SSblackbox.ReportCitation(REF(new_citation), human_user.ckey, human_user.real_name, target_record.name, citation_name, null, fine);
 
                         return null;
                     }
@@ -476,8 +475,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
                         Dm.append(ref target_record.crimes, new_crime);
                         investigate_log(Dm.text("New Crime: <strong>[]</strong> | Added to [] by []", crime_name, target_record.name, key_name(human_user)), INVESTIGATE_RECORDS);
-                        // SSblackbox.ReportCitation(REF(new_crime), human_user.ckey, human_user.real_name, target_record.name, crime_name, null): the
-                        // database's citation table (rules 13, not-translated.md 198)
+                        SSblackbox.ReportCitation(REF(new_crime), human_user.ckey, human_user.real_name, target_record.name, crime_name, null);
                         to_chat(human_user, span_notice(I18n.T("Successfully added a crime.")));
 
                         return null;
