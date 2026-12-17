@@ -611,9 +611,9 @@ public partial class obj_item_storage_box_syndie_kit_cowboy
     }
 }
 
-// tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:63
-[DmPath("/obj/item/storage/box/syndie_kit/battle_royale"), DmGeneratedOnly, DmInert]
-public partial class obj_item_storage_box_syndie_kit_battle_royale : obj_item_storage_box_syndie_kit
+// tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:63 (the var block of a hand-written class)
+[DmPath("/obj/item/storage/box/syndie_kit/battle_royale")]
+public partial class obj_item_storage_box_syndie_kit_battle_royale
 {
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:63
     public obj_item_storage_box_syndie_kit_battle_royale()

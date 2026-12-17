@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 134 rows over 76 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 131 rows over 74 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -91,9 +91,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_claymore_highlander), "attack_self"), // /obj/item/claymore/highlander (tg: code/game/objects/items/weaponry/melee/claymore.dm:173)
         (typeof(obj_item_claymore_highlander), "dropped"), // /obj/item/claymore/highlander (tg: code/game/objects/items/weaponry/melee/claymore.dm:153)
         (typeof(obj_item_claymore_highlander), "pickup"), // /obj/item/claymore/highlander (tg: code/game/objects/items/weaponry/melee/claymore.dm:142)
-        (typeof(obj_item_royale_implanter), "interact_with_atom"), // /obj/item/royale_implanter (tg: code/game/objects/items/devices/battle_royale.dm:38)
-        (typeof(obj_item_royale_remote), "attack_self"), // /obj/item/royale_remote (tg: code/game/objects/items/devices/battle_royale.dm:97)
-        (typeof(obj_item_royale_remote), "interact_with_atom"), // /obj/item/royale_remote (tg: code/game/objects/items/devices/battle_royale.dm:91)
         (typeof(obj_item_flashlight_lantern_heretic), "dropped"), // /obj/item/flashlight/lantern/heretic (tg: code/modules/antagonists/heretic/items/heretic_lantern.dm:63)
         (typeof(obj_item_flashlight_lantern_heretic), "equipped"), // /obj/item/flashlight/lantern/heretic (tg: code/modules/antagonists/heretic/items/heretic_lantern.dm:56)
         (typeof(obj_item_analyzer_hilbertsanalyzer), "interact_with_atom"), // /obj/item/analyzer/hilbertsanalyzer (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579)

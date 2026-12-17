@@ -2031,9 +2031,9 @@ public partial class obj_item_implant_explosive
     }
 }
 
-// tg: code/game/objects/items/implants/implant_battle_royale.dm:4
-[DmPath("/obj/item/implant/explosive/battle_royale"), DmGeneratedOnly, DmInert]
-public partial class obj_item_implant_explosive_battle_royale : obj_item_implant_explosive
+// tg: code/game/objects/items/implants/implant_battle_royale.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/item/implant/explosive/battle_royale")]
+public partial class obj_item_implant_explosive_battle_royale
 {
     public string target_area_name = ""; // tg: code/game/objects/items/implants/implant_battle_royale.dm:12
     public float battle_started = 0; // tg: code/game/objects/items/implants/implant_battle_royale.dm:14
@@ -18392,9 +18392,9 @@ public partial class obj_item_anomaly_releaser
     }
 }
 
-// tg: code/game/objects/items/devices/battle_royale.dm:28
-[DmPath("/obj/item/royale_implanter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_royale_implanter : obj_item
+// tg: code/game/objects/items/devices/battle_royale.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/item/royale_implanter")]
+public partial class obj_item_royale_implanter
 {
     public float? linked = 0; // tg: code/game/objects/items/devices/battle_royale.dm:36
 
@@ -18409,9 +18409,9 @@ public partial class obj_item_royale_implanter : obj_item
     }
 }
 
-// tg: code/game/objects/items/devices/battle_royale.dm:74
-[DmPath("/obj/item/royale_remote"), DmGeneratedOnly, DmInert]
-public partial class obj_item_royale_remote : obj_item
+// tg: code/game/objects/items/devices/battle_royale.dm:74 (the var block of a hand-written class)
+[DmPath("/obj/item/royale_remote")]
+public partial class obj_item_royale_remote
 {
     public float required_contestants = 6; // tg: code/game/objects/items/devices/battle_royale.dm:80
     public DmList linked_implanters; // tg: code/game/objects/items/devices/battle_royale.dm:82

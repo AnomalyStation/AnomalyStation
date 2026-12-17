@@ -10507,9 +10507,9 @@ public partial class datum_motion_group
     }
 }
 
-// tg: code/datums/components/puzzgrid.dm:243
-[DmPath("/datum/puzzgrid"), DmGeneratedOnly, DmInert]
-public partial class datum_puzzgrid : datum
+// tg: code/datums/components/puzzgrid.dm:243 (the var block of a hand-written class)
+[DmPath("/datum/puzzgrid")]
+public partial class datum_puzzgrid
 {
     public DmList answers; // tg: code/datums/components/puzzgrid.dm:243
     public DmList groups; // tg: code/datums/components/puzzgrid.dm:244
@@ -27378,16 +27378,16 @@ public partial class datum_cardboard_cutout_abductor : datum_cardboard_cutout
     }
 }
 
-// tg: code/game/objects/items/devices/battle_royale.dm:149
-[DmPath("/datum/battle_royale_master"), DmGeneratedOnly, DmInert]
-public partial class datum_battle_royale_master : datum
+// tg: code/game/objects/items/devices/battle_royale.dm:149 (the var block of a hand-written class)
+[DmPath("/datum/battle_royale_master")]
+public partial class datum_battle_royale_master
 {
     public DmList active_battles; // tg: code/game/objects/items/devices/battle_royale.dm:149
 }
 
-// tg: code/game/objects/items/devices/battle_royale.dm:172
-[DmPath("/datum/battle_royale_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_battle_royale_controller : datum
+// tg: code/game/objects/items/devices/battle_royale.dm:172 (the var block of a hand-written class)
+[DmPath("/datum/battle_royale_controller")]
+public partial class datum_battle_royale_controller
 {
     public object chosen_area; // tg: code/game/objects/items/devices/battle_royale.dm:172
     public float battle_running = 1; // tg: code/game/objects/items/devices/battle_royale.dm:174
@@ -28707,9 +28707,9 @@ public partial class datum_smite_ocky_icky
     }
 }
 
-// tg: code/modules/admin/smites/puzzgrid.dm:3
-[DmPath("/datum/smite/puzzgrid"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_puzzgrid : datum_smite
+// tg: code/modules/admin/smites/puzzgrid.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/puzzgrid")]
+public partial class datum_smite_puzzgrid
 {
     public object timer; // tg: code/modules/admin/smites/puzzgrid.dm:5
     public object gib_on_loss; // tg: code/modules/admin/smites/puzzgrid.dm:6

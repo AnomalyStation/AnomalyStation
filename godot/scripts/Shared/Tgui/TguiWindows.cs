@@ -410,6 +410,7 @@ public static class TguiInterfaces
         ["Trophycase"] = Trophycase.Render, // gaps ST2
         ["Vendatray"] = Vendatray.Render, // gaps ST2
         ["AbandonedCrate"] = AbandonedCrate.Render, // gaps ST3
+        ["Puzzgrid"] = Puzzgrid.Render,
         ["TrainingMachine"] = TrainingMachine.Render, // gaps ST4
         ["OreContainer"] = OreContainer.Render, // gaps ST5
         ["QuantumConsole"] = QuantumConsole.Render, // gaps BR1

@@ -1986,8 +1986,8 @@ public partial class datum_antagonist_survivalist_magic : datum_antagonist_survi
     }
 }
 
-// tg: code/modules/antagonists/survivalist/survivalist.dm:63
-[DmPath("/datum/antagonist/survivalist/battle_royale"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/survivalist/survivalist.dm:63 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/survivalist/battle_royale")]
 public partial class datum_antagonist_survivalist_battle_royale : datum_antagonist_survivalist
 {
     // tg: code/modules/antagonists/survivalist/survivalist.dm:63

@@ -14285,9 +14285,9 @@ public partial class obj_structure_water_source_puddle
     }
 }
 
-// tg: code/modules/admin/smites/puzzgrid.dm:35
-[DmPath("/obj/structure/puzzgrid_effect"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_puzzgrid_effect : obj_structure
+// tg: code/modules/admin/smites/puzzgrid.dm:35 (the var block of a hand-written class)
+[DmPath("/obj/structure/puzzgrid_effect")]
+public partial class obj_structure_puzzgrid_effect
 {
     public mob_living victim; // tg: code/modules/admin/smites/puzzgrid.dm:41
     public object timer; // tg: code/modules/admin/smites/puzzgrid.dm:42

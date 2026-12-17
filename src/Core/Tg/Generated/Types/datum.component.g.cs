@@ -3165,9 +3165,9 @@ public partial class datum_component_item_as_prosthetic_limb
     }
 }
 
-// tg: code/datums/components/puzzgrid.dm:10
-[DmPath("/datum/component/puzzgrid"), DmGeneratedOnly, DmInert]
-public partial class datum_component_puzzgrid : datum_component
+// tg: code/datums/components/puzzgrid.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/component/puzzgrid")]
+public partial class datum_component_puzzgrid
 {
     public datum_puzzgrid puzzgrid; // tg: code/datums/components/puzzgrid.dm:10
     public datum_callback on_victory_callback; // tg: code/datums/components/puzzgrid.dm:13

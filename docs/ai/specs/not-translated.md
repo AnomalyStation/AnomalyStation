@@ -3162,7 +3162,6 @@ curiosity (the dueling case came with gaps GU1, section 215); `toolboxes/fishing
 `others/misc.dm`'s test tube rack, organ box and can ring; `/obj/proc/freeze` (`objs.dm:265`, the organ box freezes what it holds) and
 the sabre sheath's steal target (`gamemodes/objective_items.dm:983`). The cafeteria trays, the monkey cube boxes, the candle and crayon
 boxes, the secure briefcases and the dice bags were live before. Left:
-| `boxes/clothes_boxes.dm:62-69` | the rumble royale broadcast kit (`/obj/item/storage/box/syndie_kit/battle_royale`): its remote links its implanter (`/obj/item/royale_remote/link_implanter`, `devices/battle_royale.dm` untranslated). The type stays inert. | an admin's or an uplink's spawn | with the battle royale devices (the syndicate's uplink items) | `game/objects/items/storage/boxes/clothes_boxes.cs` |
 ## 209. The clothing leftovers (gaps CL1, D333)
 Translated whole: `clothing/head/` `animalears.dm`, `cakehat.dm`, `cone.dm`, `garlands.dm`, `tinfoilhat.dm`, `tophat.dm`,
 `whoopee.dm`, `wig.dm`, `masks/gondola.dm`, `gloves/bone.dm`, `gloves/combat.dm`, `shoes/costume.dm`, `galoshes.dm`, `gunboots.dm`,
@@ -3320,7 +3319,6 @@ the jammer's screentip. Leaves:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `implants/implant_abductor.dm` | the abductors' recall implant (the crab-17 phone with its checkout machine is live: `crab17.cs`; the syndicate intelliCard and its AI upgrade disk: `aicard_evil.cs`) | the abductors | the antagonists after the xenomorphs (D333) | (generated, inert) |
-| `devices/battle_royale.dm`, `implants/implant_battle_royale.dm` | the battle royale: its controller, the royale implanter and remote, the implant that kills its holder outside the zone | an admin event | the admin tooling (M10+) | (generated, inert) |
 | `pressureplates.dm:41` | the pressure plate's "pp_overlay" picture on the floor tile that hides it (DV529: an `/image` has no `ref()` in the port, and the undertile element is keyed by its arguments' refs) | a plate under a floor tile | an image ref in the shim (object-model.md section 3) | `game/objects/items/devices/pressureplates.cs` |
 
 ## 217. The items' odds (gaps OD1, D333)
@@ -3633,7 +3631,7 @@ the binary's), the ethereal heart's examine with no line between 300 and 600 sec
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | the abductor glands (`abductor/equipment/glands/`) | the antagonists' organs, the only organs still inert (16 abductor glands; the slaughter demon's heart is live since section 396, the heretic's 7 corrupted organs since section 399); the species' organs (`brain_item.dm:528`, `:581`, cerulean, dullahan, mushpeople, vampire, the nightmare's) and the Lavaland monster cores are all live | their antagonists | the antagonists (D333) | (generated) |
-| `implants/implant_abductor.dm`, `implant_battle_royale.dm` | the abductors' recall implant, the battle royale's | the abductors, an admin event | section 216's rows | (generated) |
+| `implants/implant_abductor.dm` | the abductors' recall implant | the abductors, an admin event | section 216's rows | (generated) |
 | `surgery/organs/internal/eyes/_eyes.dm:130`, `:146` | the native field of view (`add_fov_trait`, `Dm.Deferred` when the config's `native_fov` is on) | eyes with a native FOV | the 2D field of view (not in first person) | `eyes/_eyes.cs` |
 ## 230. Bitrunning (gaps BR1-2, D333, D339, D341)
 Gaps BR1 translated bitrunning's machinery whole: `modules/bitrunning/server/` (the quantum server: the domain lazily loaded into a
@@ -4474,7 +4472,6 @@ leaves it out of the Smite list (DV1074); those are:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/admin/smites/become_object.dm:30` | `transformation_animation` (`__HELPERS/icons.dm:1091`: an alpha-mask filter wipes the victim's icon into the object's under a scanline; `Dm.Deferred`): the victim stands immobilised for the same 5 s and then becomes the object | the Become Object smites | the client's icon filters | `modules/admin/smites/become_object.cs` |
-| `code/modules/admin/smites/puzzgrid.dm` | the Puzzgrid smite: `/datum/puzzgrid`, `create_random_puzzgrid`, `/obj/structure/puzzgrid_effect` and the Puzzgrid window | the smite, not in the list | the puzzgrid component | `modules/admin/smites/puzzgrid.cs` |
 
 ## 285. The admin tools left by the spawning verbs (D362 AD5, D370)
 
@@ -5328,4 +5325,8 @@ the admin goggles' blueprint view (`show_blueprints`: each tile in view tinted w
 lays it flat over the floor, `FloorLayers`), the debug leash spawner, the field debug multitool with its coloured proximity field, and the
 post-equip procs of the debug, admin, spec ops, commander, soviet, mobster, assassin, psycho, tunnel clown, chrono agent, bookless wizard
 and tournament janitor outfits and the VR outfits (`vv_outfit.dm` was already live; `ert.dm` came with off-station).
-Left for the next parts: Puzzgrid, the battle royale.
+Part 2: the Puzzgrid smite (`/datum/puzzgrid` and its config reader `create_random_puzzgrid` over `config/puzzgrids.txt`, which ships with the
+server build, `/datum/component/puzzgrid`, `/obj/structure/puzzgrid_effect`, the tgui window `Puzzgrid`, the Validate Puzzgrid Config verb)
+and the rumble royale (the implanter, the remote, `/datum/battle_royale_master` and the controller, the royale implant with its body camera,
+GPS and out-of-zone timer, the contestant antagonist, the kit box). The Puzzgrid window draws the lives and the countdown in a strip above
+the board (tg lays them absolutely over its corners). Nothing of the package is left.

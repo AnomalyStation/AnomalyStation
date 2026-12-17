@@ -232,9 +232,9 @@ public partial class datum_admin_verb_achievements_cleanup
     }
 }
 
-// tg: code/datums/components/puzzgrid.dm:283
-[DmPath("/datum/admin_verb/validate_puzzgrids"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_validate_puzzgrids : datum_admin_verb
+// tg: code/datums/components/puzzgrid.dm:283 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/validate_puzzgrids")]
+public partial class datum_admin_verb_validate_puzzgrids
 {
     // tg: code/datums/components/puzzgrid.dm:283
     public datum_admin_verb_validate_puzzgrids()

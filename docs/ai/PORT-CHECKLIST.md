@@ -977,7 +977,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] ElevatorPanel (D325: multi-z elevators)
 - [ ] EngravedMessage
 - [ ] ExperimentalCloner
-- [ ] Puzzgrid
+- [x] Puzzgrid (smite, component, window, Validate Puzzgrid Config)
 - [x] Sleeper (LO27)
 - [ ] Terminal
 - [x] TramControl (the tram port)

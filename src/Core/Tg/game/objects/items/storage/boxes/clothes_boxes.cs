@@ -182,7 +182,7 @@ public partial class obj_item_storage_box_rxglasses_spyglasskit : obj_item_stora
 }
 
 // Gaps SR1 (D333): the file's other boxes (the costume, chaplain, crusader and wizard cosplay kits, the floor camo and the collar
-// bomb box). Left: the rumble royale kit (its implanter and remote wait on the battle royale, not-translated.md section 208).
+// bomb box) and the rumble royale kit.
 
 // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:46
 public partial class obj_item_storage_box_tape_wizard : obj_item_storage_box
@@ -411,5 +411,18 @@ public partial class obj_item_storage_box_collar_bomb : obj_item_storage_box
     {
         obj_item_collar_bomb_button button = Dm.@new<obj_item_collar_bomb_button>(this);
         Dm.@new<obj_item_clothing_neck_collar_bomb>(this, button);
+    }
+}
+
+// tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:66
+public partial class obj_item_storage_box_syndie_kit_battle_royale : obj_item_storage_box_syndie_kit
+{
+    // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:66
+    public override async DmTask PopulateContents()
+    {
+        obj_item_royale_implanter implanter = Dm.@new<obj_item_royale_implanter>(this);
+        obj_item_royale_remote remote = Dm.@new<obj_item_royale_remote>(this);
+        remote.link_implanter(implanter);
+        await DmTask.CompletedTask;
     }
 }

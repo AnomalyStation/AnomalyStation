@@ -10,6 +10,8 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Admins' Hitsplat, Stackout and Fully Immerse smites, the admin imaging goggles' area view, the field debug multitool and the debug and VR outfits work.
+
+- Admins' Puzzgrid smite (a four-by-four puzzle window the others must solve to free the target) and its config check verb, and the traitors' rumble royale kit, work.
 - Servers keep tg's round logs by default (attacks, admin actions, PDA and uplink use, round end data); admins can read them in game.
 - Admins' Map Export verb and build mode's map export mode write an area as an `.as3dmap` map file on the server.
 - Admin path debugger: the Pathmap Test draws every tile a start tile reaches, and the path to a clicked target.

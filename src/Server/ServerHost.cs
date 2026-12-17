@@ -472,7 +472,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     private const string ServerLastRoundendReportFile = "data/server_last_roundend_report.html"; // roundend.dm:397
 
     /// <summary>tg's config files a host edits that the server copies from its config folder into the world's (tools/build-server.sh ships them).</summary>
-    public static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt", "maps.txt", "awaymissionconfig.txt", "motd.txt", "word_filter.toml", "jobconfig.toml" };
+    public static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt", "maps.txt", "awaymissionconfig.txt", "motd.txt", "word_filter.toml", "jobconfig.toml", "puzzgrids.txt" };
 
     // M10x slice H (DV200): the port's changelog, CHANGELOG.md (found as the model catalog is), for tg's changelog window and its
     // unread notice (world/SetupLogs' changelog_hash)

@@ -437,7 +437,7 @@ proc	/	create_ooc_announcement_div	code/__HELPERS/announcements.dm:83	message	ye
 proc	/	create_portal_pair	code/game/objects/effects/portals.dm:1	source,destination,_lifespan,accuracy,newtype	yes	full	global
 proc	/	create_random_books	code/modules/library/random_books.dm:60	amount,location,fail_loud,category,existing_book	yes	full	global
 proc	/	create_random_mob	code/__HELPERS/mobs.dm:327	spawn_location,mob_class	yes	full	global
-proc	/	create_random_puzzgrid	code/datums/components/puzzgrid.dm:206		no	-	global
+proc	/	create_random_puzzgrid	code/datums/components/puzzgrid.dm:206		yes	full	global
 proc	/	create_separatist_nation	code/modules/antagonists/separatist/nation_creation.dm:15	department,announcement,dangerous,message_admins	yes	full	global
 proc	/	create_sequence	code/datums/dna/dna.dm:233	mutation,active,difficulty	yes	full	global
 proc	/	create_shuttle	code/__HELPERS/shuttle.dm:372	user,origin,turfs,areas,shuttle_dir,port_dir,area_type,docking_port_type,dock_at,name,id,replace,custom,force	yes	full	global
@@ -2472,8 +2472,8 @@ proc	/datum/controller/global_vars	InitGlobalmob_spawner_biome_lavaland	code/gam
 proc	/datum/controller/global_vars	InitGlobalmob_spawner_biome_beach	code/game/objects/effects/spawners/random/biome_mobs.dm:224		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalmob_spawner_biome_maint	code/game/objects/effects/spawners/random/biome_mobs.dm:229		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalmob_spawner_biome_hostile	code/game/objects/effects/spawners/random/biome_mobs.dm:234		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalbattle_royale_regions	code/game/objects/items/devices/battle_royale.dm:2		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalbattle_royale_master	code/game/objects/items/devices/battle_royale.dm:144		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalbattle_royale_regions	code/game/objects/items/devices/battle_royale.dm:2		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalbattle_royale_master	code/game/objects/items/devices/battle_royale.dm:144		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalchannel_tokens	code/game/objects/items/devices/radio/headset.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsniffable_sheets	code/game/objects/items/pinpointer.dm:235		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalrdd_designs	code/game/objects/items/rcd/RDD.dm:7		yes	full	proc root
@@ -4500,8 +4500,8 @@ type	/datum/admin_verb/dynamic_tester	/datum/admin_verb	code/controllers/subsyst
 proc	/datum/admin_verb/dynamic_tester	__avd_do_verb	code/controllers/subsystem/dynamic/dynamic_testing.dm:3	user,structured_args	yes	full	proc
 type	/datum/admin_verb/achievements_cleanup	/datum/admin_verb	code/datums/achievements/admin_panel.dm:70	live	datum_admin_verb_achievements_cleanup	1	0
 proc	/datum/admin_verb/achievements_cleanup	__avd_do_verb	code/datums/achievements/admin_panel.dm:70	user,structured_args	yes	full	proc
-type	/datum/admin_verb/validate_puzzgrids	/datum/admin_verb	code/datums/components/puzzgrid.dm:283	inert	datum_admin_verb_validate_puzzgrids	0	0
-proc	/datum/admin_verb/validate_puzzgrids	__avd_do_verb	code/datums/components/puzzgrid.dm:283	user,structured_args	no	-	proc
+type	/datum/admin_verb/validate_puzzgrids	/datum/admin_verb	code/datums/components/puzzgrid.dm:283	live	datum_admin_verb_validate_puzzgrids	1	0
+proc	/datum/admin_verb/validate_puzzgrids	__avd_do_verb	code/datums/components/puzzgrid.dm:283	user,structured_args	yes	full	proc
 type	/datum/admin_verb/station_traits_panel	/datum/admin_verb	code/datums/station_traits/admin_panel.dm:1	live	datum_admin_verb_station_traits_panel	1	0
 proc	/datum/admin_verb/station_traits_panel	__avd_do_verb	code/datums/station_traits/admin_panel.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/spawn_atom	/datum/admin_verb	code/modules/admin/admin.dm:38	live	datum_admin_verb_spawn_atom	1	0
@@ -19549,23 +19549,23 @@ proc	/datum/component/item_as_prosthetic_limb	qdel_limb	code/datums/components/p
 proc	/datum/component/item_as_prosthetic_limb	limb_moved	code/datums/components/prosthetic_item.dm:95	source	yes	full	proc root
 proc	/datum/component/item_as_prosthetic_limb	clear_comp	code/datums/components/prosthetic_item.dm:106	source,owner	yes	full	proc root
 proc	/datum/component/item_as_prosthetic_limb	pop_limb	code/datums/components/prosthetic_item.dm:117	source	yes	full	proc root
-type	/datum/component/puzzgrid	/datum/component	code/datums/components/puzzgrid.dm:10	inert	datum_component_puzzgrid	0	0
-proc	/datum/component/puzzgrid	Initialize	code/datums/components/puzzgrid.dm:35	puzzgrid,timer,on_victory_callback,on_fail_callback	no	-	proc
-proc	/datum/component/puzzgrid	Destroy	code/datums/components/puzzgrid.dm:58	force	no	-	proc
-proc	/datum/component/puzzgrid	RegisterWithParent	code/datums/components/puzzgrid.dm:64		no	-	proc
-proc	/datum/component/puzzgrid	UnregisterFromParent	code/datums/components/puzzgrid.dm:67		no	-	proc
-proc	/datum/component/puzzgrid	on_attack_hand	code/datums/components/puzzgrid.dm:70	source,user	no	-	proc root
-proc	/datum/component/puzzgrid	ui_interact	code/datums/components/puzzgrid.dm:75	user,ui	no	-	proc
-proc	/datum/component/puzzgrid	ui_act	code/datums/components/puzzgrid.dm:82	action,params,ui,state	no	-	proc
-proc	/datum/component/puzzgrid	try_select	code/datums/components/puzzgrid.dm:95	answer	no	-	proc root
-proc	/datum/component/puzzgrid	try_unselect	code/datums/components/puzzgrid.dm:136	answer	no	-	proc root
-proc	/datum/component/puzzgrid	on_victory	code/datums/components/puzzgrid.dm:140		no	-	proc root
-proc	/datum/component/puzzgrid	out_of_lives	code/datums/components/puzzgrid.dm:145		no	-	proc root
-proc	/datum/component/puzzgrid	out_of_time	code/datums/components/puzzgrid.dm:152		no	-	proc root
-proc	/datum/component/puzzgrid	fail	code/datums/components/puzzgrid.dm:159		no	-	proc root
-proc	/datum/component/puzzgrid	report_answers	code/datums/components/puzzgrid.dm:164		no	-	proc root
-proc	/datum/component/puzzgrid	ui_data	code/datums/components/puzzgrid.dm:178	user	no	-	proc
-proc	/datum/component/puzzgrid	ui_static_data	code/datums/components/puzzgrid.dm:186	user	no	-	proc
+type	/datum/component/puzzgrid	/datum/component	code/datums/components/puzzgrid.dm:10	live	datum_component_puzzgrid	1	0
+proc	/datum/component/puzzgrid	Initialize	code/datums/components/puzzgrid.dm:35	puzzgrid,timer,on_victory_callback,on_fail_callback	yes	full	proc
+proc	/datum/component/puzzgrid	Destroy	code/datums/components/puzzgrid.dm:58	force	yes	full	proc
+proc	/datum/component/puzzgrid	RegisterWithParent	code/datums/components/puzzgrid.dm:64		yes	full	proc
+proc	/datum/component/puzzgrid	UnregisterFromParent	code/datums/components/puzzgrid.dm:67		yes	full	proc
+proc	/datum/component/puzzgrid	on_attack_hand	code/datums/components/puzzgrid.dm:70	source,user	yes	full	proc root
+proc	/datum/component/puzzgrid	ui_interact	code/datums/components/puzzgrid.dm:75	user,ui	yes	full	proc
+proc	/datum/component/puzzgrid	ui_act	code/datums/components/puzzgrid.dm:82	action,params,ui,state	yes	full	proc
+proc	/datum/component/puzzgrid	try_select	code/datums/components/puzzgrid.dm:95	answer	yes	full	proc root
+proc	/datum/component/puzzgrid	try_unselect	code/datums/components/puzzgrid.dm:136	answer	yes	full	proc root
+proc	/datum/component/puzzgrid	on_victory	code/datums/components/puzzgrid.dm:140		yes	full	proc root
+proc	/datum/component/puzzgrid	out_of_lives	code/datums/components/puzzgrid.dm:145		yes	full	proc root
+proc	/datum/component/puzzgrid	out_of_time	code/datums/components/puzzgrid.dm:152		yes	full	proc root
+proc	/datum/component/puzzgrid	fail	code/datums/components/puzzgrid.dm:159		yes	full	proc root
+proc	/datum/component/puzzgrid	report_answers	code/datums/components/puzzgrid.dm:164		yes	full	proc root
+proc	/datum/component/puzzgrid	ui_data	code/datums/components/puzzgrid.dm:178	user	yes	full	proc
+proc	/datum/component/puzzgrid	ui_static_data	code/datums/components/puzzgrid.dm:186	user	yes	full	proc
 type	/datum/component/radiation_countdown	/datum/component	code/datums/components/radiation_countdown.dm:9	live	datum_component_radiation_countdown	1	0
 proc	/datum/component/radiation_countdown	Initialize	code/datums/components/radiation_countdown.dm:15	minimum_exposure_time	yes	full	proc
 proc	/datum/component/radiation_countdown	start_deletion_timer	code/datums/components/radiation_countdown.dm:27		yes	full	proc root
@@ -21513,8 +21513,8 @@ proc	/datum/motion_group	track_camera	code/datums/components/monitored_area.dm:4
 proc	/datum/motion_group	untrack_camera	code/datums/components/monitored_area.dm:50	lost_camera	yes	full	proc root
 proc	/datum/motion_group	track_mob	code/datums/components/monitored_area.dm:60	gain_mob	yes	full	proc root
 proc	/datum/motion_group	untrack_mob	code/datums/components/monitored_area.dm:68	lost_mob	yes	full	proc root
-type	/datum/puzzgrid	/datum	code/datums/components/puzzgrid.dm:243	inert	datum_puzzgrid	0	0
-proc	/datum/puzzgrid	populate	code/datums/components/puzzgrid.dm:248	from_json	no	-	proc root
+type	/datum/puzzgrid	/datum	code/datums/components/puzzgrid.dm:243	live	datum_puzzgrid	1	0
+proc	/datum/puzzgrid	populate	code/datums/components/puzzgrid.dm:248	from_json	yes	full	proc root
 type	/datum/puzzgrid_group	/datum	code/datums/components/puzzgrid.dm:280	live	datum_puzzgrid_group	0	0
 type	/datum/atom_skin	/datum	code/datums/components/reskinnable_atom.dm:7	live	datum_atom_skin	1	0
 proc	/datum/atom_skin	New	code/datums/components/reskinnable_atom.dm:46		yes	full	proc
@@ -29168,12 +29168,12 @@ proc	/datum/antagonist/survivalist/magic	greet	code/modules/antagonists/survival
 proc	/datum/antagonist/survivalist/magic	forge_objectives	code/modules/antagonists/survivalist/survivalist.dm:45		yes	full	proc
 proc	/datum/antagonist/survivalist/magic	on_gain	code/modules/antagonists/survivalist/survivalist.dm:51		yes	full	proc
 proc	/datum/antagonist/survivalist/magic	on_removal	code/modules/antagonists/survivalist/survivalist.dm:57		yes	full	proc
-type	/datum/antagonist/survivalist/battle_royale	/datum/antagonist/survivalist	code/modules/antagonists/survivalist/survivalist.dm:63	inert	datum_antagonist_survivalist_battle_royale	0	0
-proc	/datum/antagonist/survivalist/battle_royale	on_gain	code/modules/antagonists/survivalist/survivalist.dm:67		no	-	proc
-proc	/datum/antagonist/survivalist/battle_royale	greet	code/modules/antagonists/survivalist/survivalist.dm:73		no	-	proc
-proc	/datum/antagonist/survivalist/battle_royale	on_removal	code/modules/antagonists/survivalist/survivalist.dm:83		no	-	proc
-proc	/datum/antagonist/survivalist/battle_royale	set_target_area	code/modules/antagonists/survivalist/survivalist.dm:94	target_area_name	no	-	proc root
-proc	/datum/antagonist/survivalist/battle_royale	on_died	code/modules/antagonists/survivalist/survivalist.dm:102		no	-	proc root
+type	/datum/antagonist/survivalist/battle_royale	/datum/antagonist/survivalist	code/modules/antagonists/survivalist/survivalist.dm:63	live	datum_antagonist_survivalist_battle_royale	1	0
+proc	/datum/antagonist/survivalist/battle_royale	on_gain	code/modules/antagonists/survivalist/survivalist.dm:67		yes	full	proc
+proc	/datum/antagonist/survivalist/battle_royale	greet	code/modules/antagonists/survivalist/survivalist.dm:73		yes	full	proc
+proc	/datum/antagonist/survivalist/battle_royale	on_removal	code/modules/antagonists/survivalist/survivalist.dm:83		yes	full	proc
+proc	/datum/antagonist/survivalist/battle_royale	set_target_area	code/modules/antagonists/survivalist/survivalist.dm:94	target_area_name	yes	full	proc root
+proc	/datum/antagonist/survivalist/battle_royale	on_died	code/modules/antagonists/survivalist/survivalist.dm:102		yes	full	proc root
 type	/datum/antagonist/syndicate_monkey	/datum/antagonist	code/modules/antagonists/syndicate_monkey/syndicate_monkey.dm:2	live	datum_antagonist_syndicate_monkey	1	0
 proc	/datum/antagonist/syndicate_monkey	on_gain	code/modules/antagonists/syndicate_monkey/syndicate_monkey.dm:12		yes	full	proc
 proc	/datum/antagonist/syndicate_monkey	Destroy	code/modules/antagonists/syndicate_monkey/syndicate_monkey.dm:18		yes	full	proc
@@ -32710,16 +32710,16 @@ type	/datum/cardboard_cutout/changeling	/datum/cardboard_cutout	code/game/object
 type	/datum/cardboard_cutout/pirate	/datum/cardboard_cutout	code/game/objects/items/cardboard_cutouts.dm:378	live	datum_cardboard_cutout_pirate	0	0
 type	/datum/cardboard_cutout/ninja	/datum/cardboard_cutout	code/game/objects/items/cardboard_cutouts.dm:384	live	datum_cardboard_cutout_ninja	0	0
 type	/datum/cardboard_cutout/abductor	/datum/cardboard_cutout	code/game/objects/items/cardboard_cutouts.dm:390	live	datum_cardboard_cutout_abductor	0	0
-type	/datum/battle_royale_master	/datum	code/game/objects/items/devices/battle_royale.dm:149	inert	datum_battle_royale_master	0	0
-proc	/datum/battle_royale_master	start_battle	code/game/objects/items/devices/battle_royale.dm:152	competitors	no	-	proc root
-proc	/datum/battle_royale_master	battle_ended	code/game/objects/items/devices/battle_royale.dm:163	source	no	-	proc root
-type	/datum/battle_royale_controller	/datum	code/game/objects/items/devices/battle_royale.dm:172	inert	datum_battle_royale_controller	0	0
-proc	/datum/battle_royale_controller	Destroy	code/game/objects/items/devices/battle_royale.dm:217	force	no	-	proc
-proc	/datum/battle_royale_controller	start	code/game/objects/items/devices/battle_royale.dm:222	implants,battle_time	no	-	proc root
-proc	/datum/battle_royale_controller	implant_destroyed	code/game/objects/items/devices/battle_royale.dm:254	implant	no	-	proc root
-proc	/datum/battle_royale_controller	announce_winner	code/game/objects/items/devices/battle_royale.dm:278	losing_implant	no	-	proc root
-proc	/datum/battle_royale_controller	limit_area	code/game/objects/items/devices/battle_royale.dm:316		no	-	proc root
-proc	/datum/battle_royale_controller	finish	code/game/objects/items/devices/battle_royale.dm:330		no	-	proc root
+type	/datum/battle_royale_master	/datum	code/game/objects/items/devices/battle_royale.dm:149	live	datum_battle_royale_master	1	0
+proc	/datum/battle_royale_master	start_battle	code/game/objects/items/devices/battle_royale.dm:152	competitors	yes	full	proc root
+proc	/datum/battle_royale_master	battle_ended	code/game/objects/items/devices/battle_royale.dm:163	source	yes	full	proc root
+type	/datum/battle_royale_controller	/datum	code/game/objects/items/devices/battle_royale.dm:172	live	datum_battle_royale_controller	1	0
+proc	/datum/battle_royale_controller	Destroy	code/game/objects/items/devices/battle_royale.dm:217	force	yes	full	proc
+proc	/datum/battle_royale_controller	start	code/game/objects/items/devices/battle_royale.dm:222	implants,battle_time	yes	full	proc root
+proc	/datum/battle_royale_controller	implant_destroyed	code/game/objects/items/devices/battle_royale.dm:254	implant	yes	full	proc root
+proc	/datum/battle_royale_controller	announce_winner	code/game/objects/items/devices/battle_royale.dm:278	losing_implant	yes	full	proc root
+proc	/datum/battle_royale_controller	limit_area	code/game/objects/items/devices/battle_royale.dm:316		yes	full	proc root
+proc	/datum/battle_royale_controller	finish	code/game/objects/items/devices/battle_royale.dm:330		yes	full	proc root
 type	/datum/deathrattle_group	/datum	code/game/objects/items/implants/implant_deathrattle.dm:10	live	datum_deathrattle_group	1	0
 proc	/datum/deathrattle_group	New	code/game/objects/items/implants/implant_deathrattle.dm:20	name	yes	full	proc
 proc	/datum/deathrattle_group	register	code/game/objects/items/implants/implant_deathrattle.dm:48	implant	yes	full	proc root
@@ -33638,9 +33638,9 @@ proc	/datum/smite/petrify	effect	code/modules/admin/smites/petrify.dm:5	user,tar
 type	/datum/smite/petrify/divine	/datum/smite/petrify	code/modules/admin/smites/petrify.dm:15	live	datum_smite_petrify_divine	0	0
 type	/datum/smite/ocky_icky	/datum/smite	code/modules/admin/smites/phobia_ocky_icky.dm:3	live	datum_smite_ocky_icky	1	0
 proc	/datum/smite/ocky_icky	effect	code/modules/admin/smites/phobia_ocky_icky.dm:5	user,target	yes	full	proc
-type	/datum/smite/puzzgrid	/datum/smite	code/modules/admin/smites/puzzgrid.dm:3	inert	datum_smite_puzzgrid	0	0
-proc	/datum/smite/puzzgrid	configure	code/modules/admin/smites/puzzgrid.dm:8	user	no	-	proc
-proc	/datum/smite/puzzgrid	effect	code/modules/admin/smites/puzzgrid.dm:20	user,target	no	-	proc
+type	/datum/smite/puzzgrid	/datum/smite	code/modules/admin/smites/puzzgrid.dm:3	live	datum_smite_puzzgrid	1	0
+proc	/datum/smite/puzzgrid	configure	code/modules/admin/smites/puzzgrid.dm:8	user	yes	full	proc
+proc	/datum/smite/puzzgrid	effect	code/modules/admin/smites/puzzgrid.dm:20	user,target	yes	full	proc
 type	/datum/smite/puzzle	/datum/smite	code/modules/admin/smites/puzzle.dm:3	live	datum_smite_puzzle	1	0
 proc	/datum/smite/puzzle	effect	code/modules/admin/smites/puzzle.dm:5	user,target	yes	full	proc
 type	/datum/smite/retcon	/datum/smite	code/modules/admin/smites/retcon.dm:2	live	datum_smite_retcon	1	0
@@ -64742,8 +64742,8 @@ type	/obj/item/storage/box/syndie_kit/poster_box	/obj/item/storage/box/syndie_ki
 proc	/obj/item/storage/box/syndie_kit/poster_box	PopulateContents	code/game/objects/items/storage/uplink_kits.dm:883		yes	full	proc
 type	/obj/item/storage/box/syndie_kit/cowboy	/obj/item/storage/box/syndie_kit	code/game/objects/items/storage/uplink_kits.dm:888	live	obj_item_storage_box_syndie_kit_cowboy	1	0
 proc	/obj/item/storage/box/syndie_kit/cowboy	PopulateContents	code/game/objects/items/storage/uplink_kits.dm:891		yes	full	proc
-type	/obj/item/storage/box/syndie_kit/battle_royale	/obj/item/storage/box/syndie_kit	code/game/objects/items/storage/boxes/clothes_boxes.dm:63	inert	obj_item_storage_box_syndie_kit_battle_royale	0	0
-proc	/obj/item/storage/box/syndie_kit/battle_royale	PopulateContents	code/game/objects/items/storage/boxes/clothes_boxes.dm:66		no	-	proc
+type	/obj/item/storage/box/syndie_kit/battle_royale	/obj/item/storage/box/syndie_kit	code/game/objects/items/storage/boxes/clothes_boxes.dm:63	live	obj_item_storage_box_syndie_kit_battle_royale	1	0
+proc	/obj/item/storage/box/syndie_kit/battle_royale	PopulateContents	code/game/objects/items/storage/boxes/clothes_boxes.dm:66		yes	full	proc
 type	/obj/item/storage/box/syndie_kit/syndicate_teleporter	/obj/item/storage/box/syndie_kit	code/game/objects/items/storage/boxes/misc.dm:2	live	obj_item_storage_box_syndie_kit_syndicate_teleporter	1	0
 proc	/obj/item/storage/box/syndie_kit/syndicate_teleporter	PopulateContents	code/game/objects/items/storage/boxes/misc.dm:4		yes	full	proc
 type	/obj/item/storage/box/hug	/obj/item/storage/box	code/game/objects/items/storage/boxes/job_boxes.dm:165	live	obj_item_storage_box_hug	1	1
@@ -65961,18 +65961,18 @@ proc	/obj/item/implant/explosive	removed	code/game/objects/items/implants/implan
 proc	/obj/item/implant/explosive	merge_implants	code/game/objects/items/implants/implant_explosive.dm:114	kept_implant,stat_implant	yes	full	proc root
 proc	/obj/item/implant/explosive	timed_explosion	code/game/objects/items/implants/implant_explosive.dm:125		yes	full	proc root
 proc	/obj/item/implant/explosive	explode	code/game/objects/items/implants/implant_explosive.dm:165	override_explode_target	yes	full	proc root
-type	/obj/item/implant/explosive/battle_royale	/obj/item/implant/explosive	code/game/objects/items/implants/implant_battle_royale.dm:4	inert	obj_item_implant_explosive_battle_royale	0	0
-proc	/obj/item/implant/explosive/battle_royale	on_death	code/game/objects/items/implants/implant_battle_royale.dm:34	source,gibbed	no	-	proc
-proc	/obj/item/implant/explosive/battle_royale	implant	code/game/objects/items/implants/implant_battle_royale.dm:39	target,user,silent,force	no	-	proc
-proc	/obj/item/implant/explosive/battle_royale	removed	code/game/objects/items/implants/implant_battle_royale.dm:58	target,silent,special	no	-	proc
-proc	/obj/item/implant/explosive/battle_royale	emp_act	code/game/objects/items/implants/implant_battle_royale.dm:70	severity	no	-	proc
-proc	/obj/item/implant/explosive/battle_royale	explode	code/game/objects/items/implants/implant_battle_royale.dm:74	override_explode_target	no	-	proc
-proc	/obj/item/implant/explosive/battle_royale	on_life	code/game/objects/items/implants/implant_battle_royale.dm:79	source	no	-	proc root
-proc	/obj/item/implant/explosive/battle_royale	start_battle	code/game/objects/items/implants/implant_battle_royale.dm:88	target_area_name,limited_areas	no	-	proc root
-proc	/obj/item/implant/explosive/battle_royale	limit_areas	code/game/objects/items/implants/implant_battle_royale.dm:107		no	-	proc root
-proc	/obj/item/implant/explosive/battle_royale	check_area	code/game/objects/items/implants/implant_battle_royale.dm:116	source	no	-	proc root
-proc	/obj/item/implant/explosive/battle_royale	check_area_deadly	code/game/objects/items/implants/implant_battle_royale.dm:127		no	-	proc root
-proc	/obj/item/implant/explosive/battle_royale	announce	code/game/objects/items/implants/implant_battle_royale.dm:137		no	-	proc root
+type	/obj/item/implant/explosive/battle_royale	/obj/item/implant/explosive	code/game/objects/items/implants/implant_battle_royale.dm:4	live	obj_item_implant_explosive_battle_royale	1	0
+proc	/obj/item/implant/explosive/battle_royale	on_death	code/game/objects/items/implants/implant_battle_royale.dm:34	source,gibbed	yes	full	proc
+proc	/obj/item/implant/explosive/battle_royale	implant	code/game/objects/items/implants/implant_battle_royale.dm:39	target,user,silent,force	yes	full	proc
+proc	/obj/item/implant/explosive/battle_royale	removed	code/game/objects/items/implants/implant_battle_royale.dm:58	target,silent,special	yes	full	proc
+proc	/obj/item/implant/explosive/battle_royale	emp_act	code/game/objects/items/implants/implant_battle_royale.dm:70	severity	yes	full	proc
+proc	/obj/item/implant/explosive/battle_royale	explode	code/game/objects/items/implants/implant_battle_royale.dm:74	override_explode_target	yes	full	proc
+proc	/obj/item/implant/explosive/battle_royale	on_life	code/game/objects/items/implants/implant_battle_royale.dm:79	source	yes	full	proc root
+proc	/obj/item/implant/explosive/battle_royale	start_battle	code/game/objects/items/implants/implant_battle_royale.dm:88	target_area_name,limited_areas	yes	full	proc root
+proc	/obj/item/implant/explosive/battle_royale	limit_areas	code/game/objects/items/implants/implant_battle_royale.dm:107		yes	full	proc root
+proc	/obj/item/implant/explosive/battle_royale	check_area	code/game/objects/items/implants/implant_battle_royale.dm:116	source	yes	full	proc root
+proc	/obj/item/implant/explosive/battle_royale	check_area_deadly	code/game/objects/items/implants/implant_battle_royale.dm:127		yes	full	proc root
+proc	/obj/item/implant/explosive/battle_royale	announce	code/game/objects/items/implants/implant_battle_royale.dm:137		yes	full	proc root
 type	/obj/item/implant/explosive/macro	/obj/item/implant/explosive	code/game/objects/items/implants/implant_explosive.dm:178	live	obj_item_implant_explosive_macro	0	0
 type	/obj/item/implant/explosive/macro/fake	/obj/item/implant/explosive/macro	code/game/objects/items/implants/implant_explosive.dm:194	live	obj_item_implant_explosive_macro_fake	1	0
 proc	/obj/item/implant/explosive/macro/fake	explode	code/game/objects/items/implants/implant_explosive.dm:198	override_explode_target	yes	full	proc
@@ -76655,16 +76655,16 @@ proc	/obj/item/anomaly_neutralizer	on_anomaly_neutralized	code/game/objects/item
 proc	/obj/item/anomaly_neutralizer	on_use	code/game/objects/items/devices/anomaly_neutralizer.dm:42	target,user	yes	full	proc root
 type	/obj/item/anomaly_releaser	/obj/item	code/game/objects/items/devices/anomaly_releaser.dm:3	live	obj_item_anomaly_releaser	1	0
 proc	/obj/item/anomaly_releaser	interact_with_atom	code/game/objects/items/devices/anomaly_releaser.dm:22	target,user,modifiers	yes	full	proc
-type	/obj/item/royale_implanter	/obj/item	code/game/objects/items/devices/battle_royale.dm:28	inert	obj_item_royale_implanter	0	0
-proc	/obj/item/royale_implanter	interact_with_atom	code/game/objects/items/devices/battle_royale.dm:38	interacting_with,user,modifiers	no	-	proc
-type	/obj/item/royale_remote	/obj/item	code/game/objects/items/devices/battle_royale.dm:74	inert	obj_item_royale_remote	0	0
-proc	/obj/item/royale_remote	Destroy	code/game/objects/items/devices/battle_royale.dm:86	force	no	-	proc
-proc	/obj/item/royale_remote	interact_with_atom	code/game/objects/items/devices/battle_royale.dm:91	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/royale_remote	attack_self	code/game/objects/items/devices/battle_royale.dm:97	user,modifiers	no	-	proc
-proc	/obj/item/royale_remote	link_implanter	code/game/objects/items/devices/battle_royale.dm:115	implanter,user	no	-	proc root
-proc	/obj/item/royale_remote	record_contestant	code/game/objects/items/devices/battle_royale.dm:130	implanter,implant	no	-	proc root
-proc	/obj/item/royale_remote	implanter_destroyed	code/game/objects/items/devices/battle_royale.dm:136	implanter	no	-	proc root
-proc	/obj/item/royale_remote	implant_destroyed	code/game/objects/items/devices/battle_royale.dm:140	implant	no	-	proc root
+type	/obj/item/royale_implanter	/obj/item	code/game/objects/items/devices/battle_royale.dm:28	live	obj_item_royale_implanter	1	0
+proc	/obj/item/royale_implanter	interact_with_atom	code/game/objects/items/devices/battle_royale.dm:38	interacting_with,user,modifiers	yes	full	proc
+type	/obj/item/royale_remote	/obj/item	code/game/objects/items/devices/battle_royale.dm:74	live	obj_item_royale_remote	1	0
+proc	/obj/item/royale_remote	Destroy	code/game/objects/items/devices/battle_royale.dm:86	force	yes	full	proc
+proc	/obj/item/royale_remote	interact_with_atom	code/game/objects/items/devices/battle_royale.dm:91	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/royale_remote	attack_self	code/game/objects/items/devices/battle_royale.dm:97	user,modifiers	yes	full	proc
+proc	/obj/item/royale_remote	link_implanter	code/game/objects/items/devices/battle_royale.dm:115	implanter,user	yes	full	proc root
+proc	/obj/item/royale_remote	record_contestant	code/game/objects/items/devices/battle_royale.dm:130	implanter,implant	yes	full	proc root
+proc	/obj/item/royale_remote	implanter_destroyed	code/game/objects/items/devices/battle_royale.dm:136	implanter	yes	full	proc root
+proc	/obj/item/royale_remote	implant_destroyed	code/game/objects/items/devices/battle_royale.dm:140	implant	yes	full	proc root
 type	/obj/item/beacon	/obj/item	code/game/objects/items/devices/beacon.dm:2	live	obj_item_beacon	1	1
 proc	/obj/item/beacon	Initialize	code/game/objects/items/devices/beacon.dm:14	mapload	yes	full	proc
 proc	/obj/item/beacon	Destroy	code/game/objects/items/devices/beacon.dm:22		yes	full	proc
@@ -105228,13 +105228,13 @@ proc	/obj/structure/water_source/puddle	add_context	code/game/objects/structures
 proc	/obj/structure/water_source/puddle	attack_hand	code/game/objects/structures/water_structures/water_source.dm:132	user,modifiers	yes	full	proc
 proc	/obj/structure/water_source/puddle	item_interaction	code/game/objects/structures/water_structures/water_source.dm:137	user,tool,modifiers	yes	full	proc
 proc	/obj/structure/water_source/puddle	attack_hand_secondary	code/game/objects/structures/water_structures/water_source.dm:142	user,modifiers	yes	full	proc
-type	/obj/structure/puzzgrid_effect	/obj/structure	code/modules/admin/smites/puzzgrid.dm:35	inert	obj_structure_puzzgrid_effect	0	0
-proc	/obj/structure/puzzgrid_effect	Initialize	code/modules/admin/smites/puzzgrid.dm:45	mapload,victim,puzzgrid,timer,gib_on_loss	no	-	proc
-proc	/obj/structure/puzzgrid_effect	Destroy	code/modules/admin/smites/puzzgrid.dm:61		no	-	proc
-proc	/obj/structure/puzzgrid_effect	add_puzzgrid_component	code/modules/admin/smites/puzzgrid.dm:65	puzzgrid	no	-	proc root
-proc	/obj/structure/puzzgrid_effect	on_victory	code/modules/admin/smites/puzzgrid.dm:74		no	-	proc root
-proc	/obj/structure/puzzgrid_effect	loss_gib	code/modules/admin/smites/puzzgrid.dm:88		no	-	proc root
-proc	/obj/structure/puzzgrid_effect	loss_restart	code/modules/admin/smites/puzzgrid.dm:99		no	-	proc root
+type	/obj/structure/puzzgrid_effect	/obj/structure	code/modules/admin/smites/puzzgrid.dm:35	live	obj_structure_puzzgrid_effect	1	0
+proc	/obj/structure/puzzgrid_effect	Initialize	code/modules/admin/smites/puzzgrid.dm:45	mapload,victim,puzzgrid,timer,gib_on_loss	yes	full	proc
+proc	/obj/structure/puzzgrid_effect	Destroy	code/modules/admin/smites/puzzgrid.dm:61		yes	full	proc
+proc	/obj/structure/puzzgrid_effect	add_puzzgrid_component	code/modules/admin/smites/puzzgrid.dm:65	puzzgrid	yes	full	proc root
+proc	/obj/structure/puzzgrid_effect	on_victory	code/modules/admin/smites/puzzgrid.dm:74		yes	full	proc root
+proc	/obj/structure/puzzgrid_effect	loss_gib	code/modules/admin/smites/puzzgrid.dm:88		yes	full	proc root
+proc	/obj/structure/puzzgrid_effect	loss_restart	code/modules/admin/smites/puzzgrid.dm:99		yes	full	proc root
 type	/obj/structure/blob	/obj/structure	code/modules/antagonists/blob/structures/_blob.dm:3	live	obj_structure_blob	1	0
 proc	/obj/structure/blob	Initialize	code/modules/antagonists/blob/structures/_blob.dm:40	mapload,owner_overmind	yes	full	proc
 proc	/obj/structure/blob	add_context	code/modules/antagonists/blob/structures/_blob.dm:56	source,context,held_item,user	yes	full	proc
