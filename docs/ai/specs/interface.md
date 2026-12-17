@@ -834,7 +834,7 @@ first or last name. Found done: the hallucination pickers, the nature map genera
 barricades and powerups, the player component, the map loading with tg's six arenas converted to `maps/minigame/CTF`, the equipment's
 procs and the class outfit's `post_equip`, the medieval simulation shuttle's spawner, the ghost's panel (the `CTFPanel` window, opened
 from the Minigames menu), Unload CTF, and the Secrets and check-antagonists toggles and the Instagib button. Deviations DV1415-DV1417;
-`stationCollision.dm` has no CTF code at this snapshot. Section 383. Tests: core `CaptureTheFlagTests` (19460-19467).
+`stationCollision.dm` has no CTF code at this snapshot. Section 383. Tests: core `CaptureTheFlagTests` (19460-19467), the server gameplay test `CaptureTheFlagGameplayTests` (19468: two ghosts join red and blue from the panel, a flag capture ends the round and the win reaches both) and the window test `CtfPanelWindowTests`.
 
 ## Progress
 
