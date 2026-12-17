@@ -215,6 +215,9 @@ public static class NtosMessenger
                 return;
             c.Act("PDA_sendMessage", ("ref", chatRef ?? recipient.Str("ref")), ("message", text));
             c.SetState(messageKey, "");
+            // the server keeps a chat's draft until it is saved, so a sent draft would come back when the messenger is reopened (tg saves the box's text on unmount)
+            if (chatRef != null && chat?.Str("message_draft") is { Length: > 0 })
+                c.Act("PDA_saveMessageDraft", ("ref", chatRef), ("message", ""));
         }
 
         var log = new List<UiNode>();

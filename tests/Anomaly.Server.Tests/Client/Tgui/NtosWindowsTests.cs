@@ -106,7 +106,7 @@ public class NtosWindowsTests
         // the field redraws from its typed copy ("input:" + its key, TguiRender): each chat's box shows that chat's own draft, and a send clears it
         string Chat(string reference, string name, string draft) => "\"" + reference + "\":{\"ref\":\"" + reference + "\",\"recipient\":{\"name\":\"" + name + "\",\"job\":\"Cook\",\"ref\":\"[0x2]\"},"
             + "\"messages\":[],\"message_draft\":\"" + draft + "\",\"visible\":1,\"can_reply\":1,\"unread_messages\":0}";
-        string Window(string open) => "{" + Header + "," + Messenger + ",\"saved_chats\":{" + Chat("[0x9]", "Bob Roe", "") + "," + Chat("[0x7]", "Dan Poe", "xyz")
+        string Window(string open, string danDraft = "xyz") => "{" + Header + "," + Messenger + ",\"saved_chats\":{" + Chat("[0x9]", "Bob Roe", "") + "," + Chat("[0x7]", "Dan Poe", danDraft)
             + "},\"open_chat\":\"" + open + "\"}";
         var local = new TguiLocalState();
         void Type(TguiContext c, string text)
@@ -128,14 +128,29 @@ public class NtosWindowsTests
         Assert.Equal("xyz", local.Get<string>("input:chatInput", null));
         NtosMessenger.Render(dan).Walk().Single(n => n.Key == "back").OnClick(); // left untouched: the draft is saved as it was
         Assert.Equal(("PDA_saveMessageDraft", "{\"ref\":\"[0x7]\",\"message\":\"xyz\"}"), danActs[0]);
+        int sent = danActs.Count;
         NtosMessenger.Render(dan).Walk().Single(n => n.Key == "send").OnClick();
-        Assert.Equal(("PDA_sendMessage", "{\"ref\":\"[0x7]\",\"message\":\"xyz\"}"), danActs.Last());
+        Assert.Equal(new[]
+        {
+            ("PDA_sendMessage", "{\"ref\":\"[0x7]\",\"message\":\"xyz\"}"),
+            ("PDA_saveMessageDraft", "{\"ref\":\"[0x7]\",\"message\":\"\"}"), // the server's draft is cleared, so the sent text does not come back
+        }, danActs.Skip(sent));
         NtosMessenger.Render(dan);
         Assert.Equal("", local.Get("input:chatInput", "not cleared"));
 
+        // the messenger reopened: the server now holds an empty draft for the chat, so the box shows nothing
+        var (reopened, _) = Context("NtosMessenger", Window("[0x7]", ""), new TguiLocalState());
+        NtosMessenger.Render(reopened);
+        Assert.Equal("", reopened.Local.Get("input:chatInput", "not shown"));
+
         Type(dan, "running late");
+        int entered = danActs.Count;
         NtosMessenger.Render(dan).Walk().Single(n => n.Key == "chatInput").OnEnter();
-        Assert.Equal(("PDA_sendMessage", "{\"ref\":\"[0x7]\",\"message\":\"running late\"}"), danActs.Last());
+        Assert.Equal(new[]
+        {
+            ("PDA_sendMessage", "{\"ref\":\"[0x7]\",\"message\":\"running late\"}"),
+            ("PDA_saveMessageDraft", "{\"ref\":\"[0x7]\",\"message\":\"\"}"),
+        }, danActs.Skip(entered));
         NtosMessenger.Render(dan);
         Assert.Equal("", local.Get("input:chatInput", "not cleared"));
 
