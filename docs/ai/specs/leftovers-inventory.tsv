@@ -37,7 +37,6 @@ Dm.Deferred	230	code/inert guard: " + path + " " + proc	X	the inert guard's dyna
 Dm.Deferred	231	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg code is not translated, so its Initialize, which " + proc + " needs, did not run (D112, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:192	
 Dm.Deferred	232	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg " + proc + " is a live-partial stub (D132, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:283	
 Dm.Deferred	235	code/modules/antagonists/changeling/powers/expel_worm.dm:28	B	4: antag: blood worms		Trigger: invader.leave_host(), the blood worm leaving its host (the blood worms are not ported)	src/Core/Tg/modules/antagonists/changeling/powers/expel_worm.cs:43	
-Dm.Deferred	244	code/modules/antagonists/wizard/equipment/soulstone.dm:265	B	2: interface: achievements (SSachievements and its window; allowed by D359)		occupant.client?.give_award(/datum/award/achievement/misc/toolbox_soul, occupant): the achievements (D332)	src/Core/Tg/modules/antagonists/wizard/equipment/soulstone.cs:340	
 Dm.Deferred	258	code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160	C	a guard: live where CentCom loads (D299); the Deferred fires only in a world without the CentCom level		consume: the rift's arrival at CentCom's evacuation area (the CentCom level is not loaded, D108, DV190; M10+)	src/Core/Tg/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs:199	
 Dm.Deferred	260	code/modules/power/singularity/narsie.dm:153	B	4: antag: cult constructs		attack_ghost: make_new_construct, a harvester's shell (the cult's constructs)	src/Core/Tg/modules/power/singularity/narsie.cs:188	
 Dm.Deferred	261	code/modules/mapping/reader.dm:526	C	unreachable: the reader gets TGM from the converter		_dmm_load: unreachable, the engine reader gives the TGM shape (DMM syntax is the converter's)	src/Core/Tg/modules/mapping/reader.cs:618	
@@ -244,7 +243,6 @@ not-translated s24		(shim)	C	DmShim note: BYOND /icon procs added with their cal
 not-translated s25		`code/_onclick/item_attack.dm:452`	B	4: antag: revolution (deconversion by head trauma)				
 not-translated s25		(client)	C	DV15 client prediction of a confused step, none planned				
 not-translated s28		the panels of plasma glass, titanium glass and plastitanium glass (`solar.dm:310	C	models: required-models.md (alloy glass solar panels)				
-not-translated s32		`code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living	B	2: debug tools (field debug multitool inert); drone and uplink multitools are live				B22
 not-translated s33		`code/datums/beam.dm:470-527`, `:529-598`	B	4: antag: heretic beams; /datum/beam/held and ebeam/reacting live				
 not-translated s33		`code/datums/beam.dm:345`	C	DV12: beam segments' emissive overlay (no emissive plane)				
 not-translated s34		`code/modules/projectiles/projectile.dm:809`	SITE	projectile.dm:809 site (FOV effect)				
@@ -273,7 +271,6 @@ not-translated s55		the tests	B	4: antagonists' and event outfits in outfit_sani
 not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client composition limit (one held visual per holder); no ported holder keeps two				
 not-translated s67		`code/datums/elements/strippable.dm:344`	C	DV44, DV150: tgui asset datum (client draws its own pictures)				
 not-translated s68		(port) `ShotGeometry`	C	DV157: climber's aimed shot leaves from the floor-standing eye				
-not-translated s70		`code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (D	B	2: interface: the chat window's leftovers (was LO21; D359)			ooc.dm:77-93, preferences.dm:477; modules/client/preferences.cs	B6
 not-translated s70		`code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78`	C	rules 13: BYOND skin of the say modal; client's own window (D250)				
 not-translated s73		`controllers/subsystem/processing/station.dm:29`	SITE	station.dm:29 site (parallax)				
 not-translated s74		`pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, 	B	4: antag: detomatix virus disks, rigged PDA; silicon camera picture				
@@ -451,7 +448,6 @@ not-translated s242		minebots/minebot_upgrades.dm:40	B	LV1-5 (D353): the minebot
 not-translated s242		cell_lines/common.dm blob spore, blobbernaut	B	4: blob plan B7 (the independent spore), B5 (the blobbernaut)				
 not-translated s242		the 3D models	C	models: required-models.md (xenobiology)				
 not-translated s244		psyker.dm:403	SITE					
-not-translated s244		soulstone.dm:265	SITE					
 not-translated s244		the chapel's 3D models	C	models: required-models.md (chapel)				
 not-translated s238		elites/elite.dm:34	C	seethrough_mob: a 2D large-sprite trick (DV499)				
 not-translated s238		structures/spawner.dm:253-297	B	4: antag: cult (eldritch gateway)				
@@ -491,7 +487,6 @@ PORT-CHECKLIST/types		/obj/vehicle/sealed/car (base, speedwagon)	B	4: the cars c
 PORT-CHECKLIST/types		/obj/item/reagent_containers/cup/beaker/unholywater	B	4: antag: cult				
 PORT-CHECKLIST/types		/obj/item/reagent_containers/cup/phylactery (eldritch flask)	B	4: antag: heretic				
 PORT-CHECKLIST/types		/obj/item/food/grown/flower/poppy/blessed	B	4: antag: heretic				
-Dm.Deferred		code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:360	B	2: interface: achievements		new since the plan: client.give_award(grand_ritual_finale), shared achievements (D332)	src/Core/Tg/modules/antagonists/wizard/grand_ritual/grand_rune.cs:340	
 Dm.Deferred		code/modules/antagonists/blob/structures/factory.dm:50	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: Be_Pulsed: the factory's spore (the blob's minions, B5)	src/Core/Tg/modules/antagonists/blob/structures/factory.cs:58	
 Dm.Deferred		code/modules/cargo/centcom_podlauncher.dm:358	C	a seam or BYOND-only (rules 13): pod sounds: the sound file an admin uploads for the pod's falling, landing, opening and le		new since the plan: pod sounds: the sound file an admin uploads for the pod's falling, landing, opening and leaving sounds	src/Core/Tg/modules/cargo/centcom_podlauncher.cs:646	
 Dm.Deferred		code/modules/buildmode/submodes/mapgen.dm:16	C	a seam or BYOND-only (rules 13): mapgen: the map generators of mapGenerators/ are not translated (left out of the list)		new since the plan: mapgen: the map generators of mapGenerators/ are not translated (left out of the list)	src/Core/Tg/modules/buildmode/submodes/mapgen.cs:35	
@@ -536,7 +531,6 @@ not-translated s280		`code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`,
 not-translated s280		`code/modules/mob/living/carbon/life.dm:145`, `:401`	C	a seam, BYOND-only or never: C: never		new since the plan: the carbon `check_breath` and its `handle_suffocation`: dead code in tg (every carbon is a human or an alien, and both o	`modules/mob/living/carbon/life.cs`	
 not-translated s282		`code/modules/antagonists/blob/structures/factory.dm:50`	SITE	the register row of a current Dm.Deferred site		new since the plan: `Be_Pulsed`'s spore: a pulsed factory makes no spore (`Dm.Deferred`; the spores, their AI and the `blob_minion` componen	`modules/antagonists/blob/structures/factory.cs`	
 not-translated s282		`code/modules/antagonists/blob/blob_antag.dm:83`	B	4: blob plan B7 (blob infection and the rest)		new since the plan: `apply_innate_effects`' Pop action of an infected host (`Dm.NotTranslated`; the overmind's own branch is translated)	`modules/antagonists/blob/blob_antag.cs`	
-not-translated s282		`code/modules/antagonists/blob/overmind.dm:369`	B	2: interface: tg's stat panel (left out by the blob's port, blob.md Q7)		new since the plan: the overmind's stat panel: `get_status_tab_items` is translated (critical mass progress, the placement timers, the rerol	`modules/antagonists/blob/overmind.cs`	
 not-translated s282		`code/modules/antagonists/blob/overmind.dm:260`	B	4: blob: an area appearance on the wire (left out by the blob's port as a gap row, blob.md Q8)		new since the plan: the victory's area recolour: `victory_sequence` gives each station area the blob's colour, icon and layer on the server,	`modules/antagonists/blob/overmind.cs`	
 not-translated s283		`code/modules/admin/topic.dm:1142`	C	a seam, BYOND-only or never: never (outside services, D61)		new since the plan: `centcomlookup`: the CentCom ban database over outside HTTP	`modules/admin/topic.cs`	
 Dm.Deferred		code/modules/interview/interview.dm:156	C	a seam, BYOND-only or never: never (outside services, D61)		new since the plan: ui_data: check_centcom_permabans, the CentCom ban database request (no outside HTTP)	src/Core/Tg/modules/interview/interview.cs:228	
@@ -586,9 +580,9 @@ not-translated s299		`code/modules/admin/IsBanned.dm` (sticky branch)	C	a seam, 
 not-translated s299		`code/controllers/subsystem/ipintel.dm` (`OnConfigLoad`)	C	a seam, BYOND-only or never: none		new since the plan: the admin message when ipintel fails to start; tg's "rate limited" state (the host's limit answers a query error)	`controllers/subsystem/ipintel.cs`	
 not-translated s299		`code/modules/mob/dead/new_player/login.dm` (VPN refusal)	C	a seam, BYOND-only or never: none		new since the plan: the refusal's chat line (the player sees only that the world ended the connection)	`modules/client/client_procs.cs`	
 not-translated s362		`stat_entry` of SSaugury, SSipintel, SSping	B	blocked on those subsystems, not group 2: SSaugury's line is live (controllers/subsystem/augury.cs); SSipintel is not a live subsystem (DV1066: it never fires) and SSping (the chat panel's soft ping) is not ported: each line comes with its subsystem		new since the plan: their MC tab lines: the subsystems are generated only, not in `Master.subsystems`	(generated)	B23
-not-translated s361		`antagonists/cult/cult_items.dm:668`, `cult/runes.dm:684`	B	2: interface: achievements		new since the plan: the cultists' shuttle curse and Nar'Sie's summoning achievements	none	
-not-translated s361		`antagonists/heretic/heretic_knowledge.dm:847`, `heretic/knowledge/rust_lore.dm:	B	2: interface: achievements		new since the plan: the heretics' ascension achievements	none	
-not-translated s361		`vehicles/cars/clowncar.dm:86`, `:316`	B	2: interface: achievements		new since the plan: the clown car's Round and Full and The Best Driver achievements	none	
+not-translated s361		`antagonists/cult/cult_items.dm:668`, `cult/runes.dm:684`	B	2: interface: achievements		new since the plan: the cultists' shuttle curse and Nar'Sie's summoning achievements; blocked by group 4: the cult (the shuttle curse and the Nar'Sie rune are inert)	none	
+not-translated s361		`antagonists/heretic/heretic_knowledge.dm:847`, `heretic/knowledge/rust_lore.dm:	B	2: interface: achievements		the heretics' ascension achievements: heretic_knowledge.dm:847 is live; only rust_lore.dm:250 (the Rust path's final knowledge, inert) waits for group 4's heretic	none	
+not-translated s361		`vehicles/cars/clowncar.dm:86`, `:316`	B	2: interface: achievements		new since the plan: the clown car's Round and Full and The Best Driver achievements; blocked by group 4: the clown car is inert	none	
 not-translated s361		`datums/components/style/style.dm:177`, `:183`	B	3: offstation: lavaland (the style meter's high score, with the style meter)		new since the plan: the style meter's high score	none	
 not-translated s312		`mapfluff/ruins/spaceruin_code/hilbertshotel.dm:306-410`	B	3: offstation: space ruins		new since the plan: Hilbert's hotel door (`/turf/closed/indestructible/hoteldoor`: the peek, the exit prompt, the ghost's and telekinesis' c	(generated)	
 not-translated s313		`CharacterPreferences/QuirksPage.tsx` QuirkPopper, `preferences/features/dropdow	B	3: quirks		new since the plan: the customization popup opens under the quirk's card, not floated (the kit's Floating opens on hover); the chipped and l	`PreferencesMenu.cs`	

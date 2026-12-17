@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- The chat window's light mode is a game preference; a toolbox soul and the grand ritual's finale give their achievements.
 - Admins can ban, role ban, edit and lift bans from the Banning and Unbanning Panels.
 - Admins manage admins and ranks in the Permissions Panel, kept across restarts, and hosts can use a player whitelist (Whitelist CKey).
 - Admins get the shuttle chat links (CentCom recall, Move and Lock/Unlock Shuttle); by default the panel cannot change admins.txt admins and ranks.

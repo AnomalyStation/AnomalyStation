@@ -336,8 +336,7 @@ public partial class obj_effect_grand_rune_finale : obj_effect_grand_rune
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:359
     public override async DmTask summon_round_event(mob_living user)
     {
-        if (user.client != null)
-            Dm.Deferred("code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:360", "client.give_award(grand_ritual_finale), shared achievements (D332)");
+        user.client?.give_award(typeof(datum_award_achievement_misc_grand_ritual_finale), user);
         if (finale_effect == null)
             await base.summon_round_event(user);
         else

@@ -593,7 +593,6 @@ which is the belt in a hand, in the belt slot's picture of the HUD, on the floor
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living/basic/drone/drone_tools.dm:86`, `code/modules/uplink/uplink_devices.dm:88` | the abductor's and the cyborg's multitools are var-only subtypes (live, with the base multitool's code); the drone's and the uplink's are inert (their procs are the drones' and the traitors'; the circuit marker is live since gaps CI1) | those tools; the field debug multitool is live (section 381) | after the core version | (generated) |
 
 ## 33. The zaps left for later (the M7 zaps slice, D163)
 
@@ -1054,7 +1053,6 @@ and forced speech the earlier milestones had left as leaves (their rows in the s
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `modules/client/preferences.dm:477` (DV161) | the say window's light mode (`tgui_say_light_mode`, an inert preference type: it reads its default); the speech preferences themselves (the heart, the ignore list and the Ignore and Unignore verbs, the runechat and chat toggles, the max chat length, the typing indicator) are read from the player's preferences | the say window | with the client preferences | `modules/client/preferences.cs` |
 | `code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78` | the tgui window of the say modal (its skin element, scripts, winset placement and the ui scale): the client's own window (D250, `Hud/SayWindow.cs`) | the say keys | never (rules 13) | `modules/tgui_input/say_modal/modal.cs` |
 
 ## 71. Emotes and the emote wheel (M9 slice B, D256, D258, DV163)
@@ -3952,7 +3950,6 @@ meltdown make psykers, and SSsounds' list of every sound file walks the host's s
 of a random sound. Left:
 | `soulstone.dm:120`, `:318`, `:380-406`, `:425`, `:453`, `:482-585` | corrupting a soulstone, a cultist's capture of the cult's sacrifice target, a shade put into a construct shell and the construct-making procs, a cultist's shade and master: the cult's and the wizard's uses of the stone (live-partial rows and `Dm.NotTranslated`) | a cultist or a wizard with a soulstone | the cult and the wizard (D333) | `modules/antagonists/wizard/equipment/soulstone.cs` |
 | `psyker.dm:403` | the psychic wall's field-of-view effect (`play_fov_effect`) | the psychic wall | presentation (FOV) | `modules/religion/burdened/psyker.cs` |
-| `soulstone.dm:265` | the soulful toolbox's achievement | a shade forced into a toolbox | the achievements (D332) | `modules/antagonists/wizard/equipment/soulstone.cs` |
 | the chapel's 3D models | the altar of the gods in its sects' colours, the ritual totem, the ceremonial blade, the scrolls, the chaplain's revolver, the festival violin, the psyker head and brain, the soulstones, the shade (required-models.md) | always | the models | `godot/assets/models/models.json` |
 
 ## 238. The tendrils, the necropolis and the elites (gaps LV5, D339, D353)
@@ -4455,7 +4452,6 @@ ruleset (it left the inert rulesets' row). The blob's minions are rows of `docs/
 |---|---|---|---|---|
 | `code/modules/antagonists/blob/structures/factory.dm:50` | `Be_Pulsed`'s spore: a pulsed factory makes no spore (`Dm.Deferred`; the spores, their AI and the `blob_minion` component) | a factory in a core's or node's pulse range | the blob B5 | `modules/antagonists/blob/structures/factory.cs` |
 | `code/modules/antagonists/blob/blob_antag.dm:83` | `apply_innate_effects`' Pop action of an infected host (`Dm.NotTranslated`; the overmind's own branch is translated) | the "Blob Infection" ruleset, inert (DV346) | the blob B7 | `modules/antagonists/blob/blob_antag.cs` |
-| `code/modules/antagonists/blob/overmind.dm:369` | the overmind's stat panel: `get_status_tab_items` is translated (critical mass progress, the placement timers, the rerolls), but no client shows a stat panel yet (blob.md Q7, a gap row as D142 allows) | the overmind's player | group 2's stat panel | `modules/antagonists/blob/overmind.cs` |
 | `code/modules/antagonists/blob/overmind.dm:260` | the victory's area recolour: `victory_sequence` gives each station area the blob's colour, icon and layer on the server, but areas have no appearance on the wire, so the client does not draw it (blob.md Q8, a gap row as D142 allows) | a blob's victory | an area appearance on the wire (a protocol change) | `modules/antagonists/blob/overmind.cs` |
 
 ## 283. The admin tools left by the player panel and the people verbs (D362 AD3, D370)
@@ -4784,7 +4780,7 @@ tg's `give_award` and `get_award_status` calls are live at every ported site (in
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `antagonists/cult/cult_items.dm:668`, `cult/runes.dm:684` | the cultists' shuttle curse and Nar'Sie's summoning achievements | the blood cult | group 4: the cult | none |
-| `antagonists/heretic/heretic_knowledge.dm:847`, `heretic/knowledge/rust_lore.dm:250` | the heretics' ascension achievements | the heretic | group 4: the heretic | none |
+| `heretic/knowledge/rust_lore.dm:250` | the Rust path's ascension achievement (`heretic_knowledge.dm:847`, the other ascensions', is live) | the heretic's Rust final knowledge, inert | group 4: the heretic | none |
 | `vehicles/cars/clowncar.dm:86`, `:316` | the clown car's Round and Full and The Best Driver achievements | the clown car (the clown's uplink) | group 4: the traitor's clown items | none |
 | `datums/components/style/style.dm:177`, `:183` | the style meter's high score | the style meter (section 115's row) | with the style meter | none |
 

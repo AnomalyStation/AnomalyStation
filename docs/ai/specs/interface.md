@@ -72,6 +72,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B24 | The CTF minigame | 2 | 8 | done (the helper's commit) |
 | B25 | The basketball minigame | 2 | 5 | **done**, section 7 |
 | B26 | The deathmatch minigame | 2 | 8 | **done**, section 7 |
+| B39 | The player side's last rows: the award sites, the say window's light mode, stale rows; the vis_contents click catcher, the tgui kit's leftovers, the command bar and the preferences window follow | 14 | 20900 | in progress (part 1 of 3 done) |
 | B40 | Group 2's last rows: the file sent to a client (the jukebox's uploaded tracks, an uploaded round end sound, the jukebox and map export downloads), the stale rows | 11 | 8 | **done** (3 parts), section 7 |
 
 315 rows in packages (4 of them partly done, narrowed), 29 stale on main (section 5), 2 handed to computer A's wizard
@@ -444,6 +445,15 @@ section 359+n; each package's section repeats them.
   loading and its maps; the minigames menu's entry (`minigames_menu.dm:58`).
 - **Tests.** Gameplay: two players score through a hoop and the controller counts it.
 - **Numbers.** DV1420-DV1424, seeds 19480-19499, not-translated section 384.
+
+### B39. The player side's last rows
+
+- **Parts.** 1: the award sites (the soulstone's toolbox soul and the grand ritual's finale), the say window's light mode
+  preference, the rows found stale (the overmind's stat panel lines, the field debug and the uplink and drone multitools, the
+  OOC key's heart). 2: the vis_contents click catcher (needs a protocol number: ask the lead) and the tgui kit's
+  leftovers (Hypertorus window size, chart axis and recipe table, the operating computer's search). 3: the command bar and
+  the game preferences window. Handoff: `$C/logs/b39/handoff.md`.
+- **Numbers.** DV1580-DV1584, seeds 20900-20919.
 
 ### B26. The deathmatch minigame
 
@@ -894,3 +904,10 @@ subsystems. DV490 is retired, DV1073, DV1386 and DV1400 narrowed. Tests: the ser
 ## Progress
 
 Planned 2026-12-09: B1 to B26. Done: B1 to B26.
+
+**B39 part 1.** The soulstone's toolbox soul and the grand ritual's finale give their achievements as tg does. The say window's light mode
+(`tgui_say_light_mode`) is a live preference: writing it reloads the window, which reads it. Found stale and closed: the overmind's stat panel
+lines (live since the stat panel), the field debug multitool, the uplink and drone multitools, the OOC key's heart (the BYOND member badge is
+BYOND-only). The cult's shuttle curse and Nar'Sie's summoning, the Rust ascension and the clown car's two awards wait for their inert
+types (group 4). `keybinding_message` reads tg's `key_bindings` preference; a key rebound in the client's options does not reach it (needs the
+client's key layout on the wire: a protocol number). Tests: `PreferenceReadersTests`, `AchievementsInPlayTests`.

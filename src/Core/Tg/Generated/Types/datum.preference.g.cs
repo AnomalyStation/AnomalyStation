@@ -2301,9 +2301,9 @@ public partial class datum_preference_toggle_tgui_unlimited_windows : datum_pref
     }
 }
 
-// tg: code/modules/client/preferences/tgui.dm:75
-[DmPath("/datum/preference/toggle/tgui_say_light_mode"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_toggle_tgui_say_light_mode : datum_preference_toggle
+// tg: code/modules/client/preferences/tgui.dm:75 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/tgui_say_light_mode")]
+public partial class datum_preference_toggle_tgui_say_light_mode
 {
     // tg: code/modules/client/preferences/tgui.dm:75
     public datum_preference_toggle_tgui_say_light_mode()
