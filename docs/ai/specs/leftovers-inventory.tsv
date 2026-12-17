@@ -257,7 +257,6 @@ not-translated s37		`code/_onclick/hud/rendering/render_plate.dm:337`	C	plane ma
 not-translated s37		`code/modules/mob/living/living.dm:2060`	C	D24: 3D client draws no see-invisible layers beyond the observer layer				
 not-translated s38		`code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508`	B	4: per type (remaining inert theme floors, walls and airlocks: abductor, bronze...)				
 not-translated s38		`code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631`	B	4: the last inert organ types are the antagonists': the abductors' glands (DV89; the slaughter demon's heart is live since A14, the heretic's corrupt organs since A17 b); every bodypart type is live since the peg limbs (A3, 2026-12-10)				
-not-translated s41		`code/modules/clothing/glasses/engine_goggles.dm:189`	B	2: admin item (admin goggles' blueprint view)				B22
 not-translated s42		`code/modules/lighting/lighting_source.dm:297`, `:322`	C	debug only: light sheet dump (never)				
 not-translated s42		`code/modules/lighting/lighting_object.dm:1-123`, `code/controllers/subsystem/li	C	DV85, D24: the client draws the light; lighting object replaced by the turf's mark				
 not-translated s43		`code/game/gamemodes/objective_items.dm:703`	B	4: antag: traitor stealing objectives (stub's caller)				
@@ -344,7 +343,6 @@ not-translated s132		antags.dm:146	C	DV44: lazy spritesheet, a deliberate shortc
 not-translated s139		polling.dm:98	SITE					
 not-translated s139		alert.dm:1098	C	tg's own behaviour (bug) kept				
 not-translated s139		ranged_mob_full_auto.dm:118, :160	C	2D click catcher; the first-person client sends the thing under the crosshair				
-not-translated s139		leash.dm:189	B	2: debug tooling (debug spawner)				B22
 not-translated spower-leftovers		code/modules/antagonists/cult/	B	4: antag: cult				
 not-translated s136		modules/cards/deck/cas.dm (Cards Against Spess, its card texts strings/cas_black	C	D343: Cards Against Spess taken out (license)				
 not-translated s120		cat2_medicines.dm, medicine.dm, others.dm (the impure and overheated messages)	D	stale: done on main (recipes/cat2_medicines.cs, medicine.cs, others.cs: icon2html of the container)				B7
@@ -413,7 +411,6 @@ not-translated s214		stacks/sheets/runed_metal.dm	B	4: antag: cult (runed metal)
 not-translated s215		projectile/beams.dm:430	B	4: antag: abductors				
 not-translated s215		capture_the_flag/ctf_equipment.dm, awaymissions/cold_stuff.dm:28-33, cult/cult_i	B	2: minigames: CTF; 4: cult, abductor guns; the away missions' guns live (A11)				B24
 not-translated s216		implants/implant_abductor.dm	B	4: antag: abductors (the abductors' recall implant; CRAB-17 is live: crab17.cs)	abductor implant		implants/implant_abductor.dm; (generated, inert)	
-not-translated s216		devices/battle_royale.dm, implants/implant_battle_royale.dm	B	2: admin tooling (battle royale)				B22
 not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the shim				
 not-translated s217		puzzle_pieces.dm:186	C	DV529: an /image has no ref() in the shim				
 not-translated s219		mod_types.dm:23-25, mod_control.dm:109, :619 (TEMPORARY SEAM, D132; narrowed by 	B	4: antag: ninja (MOD modules)				
@@ -558,9 +555,6 @@ not-translated s283		`code/modules/admin/topic.dm:1142`	C	a seam, BYOND-only or 
 Dm.Deferred		code/modules/interview/interview.dm:156	C	a seam, BYOND-only or never: never (outside services, D61)		new since the plan: ui_data: check_centcom_permabans, the CentCom ban database request (no outside HTTP)	src/Core/Tg/modules/interview/interview.cs:228	
 not-translated s283		`code/modules/admin/topic.dm:1218`	B	2: admin: the admin campaign's leftovers		new since the plan: `newbankey`: the Ban Panel verb (the panel's Ban button tells the admin it is not available yet and logs nothing; the co	`modules/admin/topic.cs`	B15
 not-translated s284		`code/modules/admin/smites/become_object.dm:30`	SITE	the register row of a current Dm.Deferred site		new since the plan: `transformation_animation` (`__HELPERS/icons.dm:1091`: an alpha-mask filter wipes the victim's icon into the object's un	`modules/admin/smites/become_object.cs`	
-not-translated s284		`code/modules/admin/smites/hitsplat.dm`	B	2: admin: the admin campaign's leftovers		new since the plan: the Hitsplat and Stackout (Hitsplat) smites: `/datum/component/hitsplat` (`components/hitsplat.dm`) and its vis overlays	`modules/admin/smites/hitsplat.cs`	B22
-not-translated s284		`code/modules/admin/smites/immerse.dm`	B	2: admin: the admin campaign's leftovers		new since the plan: the Fully Immerse smite: `immerse_player` (`verbs/admin.dm:246`) adds `/datum/component/manual_breathing` and `/datum/co	`modules/admin/smites/immerse.cs`	B22
-not-translated s284		`code/modules/admin/smites/puzzgrid.dm`	B	2: admin: the admin campaign's leftovers		new since the plan: the Puzzgrid smite: `/datum/puzzgrid`, `create_random_puzzgrid`, `/obj/structure/puzzgrid_effect` and the Puzzgrid windo	`modules/admin/smites/puzzgrid.cs`	B22
 not-translated s285		`code/datums/browser.dm:448`	C	a seam, BYOND-only or never: none (the prompts stand in)		new since the plan: `present_pref_like_picker`, the one settings window Spawn Object-Mob uses: replaced by one tgui prompt per setting (DV10	`modules/admin/verbs/spawnobjasmob.cs`	
 not-translated s285		`code/datums/ai/basic_mobs/admin_ai_templates.dm:140`	SITE	the register row of a current Dm.Deferred site		new since the plan: the Hostile Ranged template's firing sound is picked from an uploaded file (`input() as null	AD13 (the jukebox upload's file dialog)	
 not-translated s286		`code/datums/outfit.dm:466`	SITE	the register row of a current Dm.Deferred site		new since the plan: `save_to_file` sends the outfit's JSON to the admin with `ftp()`: there is no file transfer to the client, so the admin 	`datums/outfit.cs`	
@@ -661,13 +655,13 @@ not-translated s458		`controllers/master.dm:899`, `:912`	C	a seam, BYOND-only or
 not-translated s458		`__HELPERS/stat_tracking.dm:17-50`	C	a seam, BYOND-only or never: never		new since the plan: `stat_tracking_export_to_json_later`, `stat_tracking_export_to_csv_later`: the set_cost defines' exports, no caller in t	`__HELPERS/stat_tracking.cs`	
 not-translated s380		`tgui_input/checkboxes.dm:30`	C	a seam, BYOND-only or never: none		new since the plan: `input(user, message, title)` when the `tgui_input` preference is off: the port has no input box, the tgui window opens 	`modules/tgui_input/checkboxes.cs`	
 not-translated s380		`tgui/interfaces/CheckboxInput.tsx`	C	a seam, BYOND-only or never: none		new since the plan: the candy-stripe rows of the checkbox table	`godot/scripts/Shared/Tgui/Interfaces/InputModals.cs`	
-Dm.Deferred		code/modules/client/client_procs.dm:714	B	?: to classify (new since the last recount)		new since the plan: set_client_age_from_db: the panic bunker's redirect to PANIC_SERVER_ADDRESS (a BYOND link; the client cannot follow it)	src/Core/Tg/modules/client/client_procs.cs:727	
-Dm.Deferred		code/modules/client/client_procs.dm:790	B	?: to classify (new since the last recount)		new since the plan: set_client_age_from_db: SSserver_maint's hub status (the BYOND hub, not ported)	src/Core/Tg/modules/client/client_procs.cs:787	
+Dm.Deferred		code/modules/client/client_procs.dm:714	C	the BYOND skin and hub (rules 13)		new since the plan: set_client_age_from_db: the panic bunker's redirect to PANIC_SERVER_ADDRESS (a BYOND link; the client cannot follow it)	src/Core/Tg/modules/client/client_procs.cs:727	
+Dm.Deferred		code/modules/client/client_procs.dm:790	C	the BYOND skin and hub (rules 13)		new since the plan: set_client_age_from_db: SSserver_maint's hub status (the BYOND hub, not ported)	src/Core/Tg/modules/client/client_procs.cs:787	
 not-translated s459		`code/modules/client/client_procs.dm:714`	SITE	the register row of a current Dm.Deferred site		new since the plan: the panic bunker's redirect of a refused player to `PANIC_SERVER_ADDRESS` (`winset`, `src << link`)	`modules/client/client_procs.cs`	
 not-translated s459		`code/modules/client/client_procs.dm:790`	SITE	the register row of a current Dm.Deferred site		new since the plan: `SSserver_maint.UpdateHubStatus()` after a login	`modules/client/client_procs.cs`	
 not-translated s459		`controllers/subsystem/dbcore.dm:189-205`, `:220`	C	a seam, BYOND-only or never: never		new since the plan: Shutdown's wait for rust-g's queued queries and `stop_db_daemon`: the host's database answers every query at once and ru	`controllers/subsystem/dbcore.cs`	
 not-translated s459		`datums/helper_datums/getrev.dm:44-60`	C	a seam, BYOND-only or never: never (TGS's test merges, rules 13)		new since the plan: `GetDatabaseCommitSha`'s GitHub lookup of a test-merged commit: the round row takes the build's own commit (DV1639)	`controllers/subsystem/ticker.cs`	
-not-translated s459		the hub (AnomalyLauncher's `GameToken`)	B	?: to classify (new since the last recount)		new since the plan: the token's `created` claim, the day the account was made: until the hub sends it the first seen here stands in (DV1634)	`src/Server/LoginToken.cs`	
+not-translated s459		the hub (AnomalyLauncher's `GameToken`)	C	the launcher's hub, another repository		new since the plan: the token's `created` claim, the day the account was made: until the hub sends it the first seen here stands in (DV1634)	`src/Server/LoginToken.cs`	
 not-translated s380		`ban_panel`, `unban_panel`, `edit_admin_permissions`	C	a seam, BYOND-only or never: none		new since the plan: the ban, unban and permission panels: the port has no ban database panel (the permission editor says so) (`admin_verbs.d	(inert)	
 not-translated s380		`whitelist_player`	C	a seam, BYOND-only or never: none		new since the plan: the whitelist: no `load_whitelist` or whitelist file (`admin_verbs.dm`)	(inert)	
 not-translated s380		`library_control`	B	blocked by the library's database (no library_manager)		new since the plan: the library manager window: the port has no `library_manager` (`admin_verbs.dm`)	(inert)	
@@ -684,3 +678,4 @@ not-translated s380		`reta_manual_trigger`	B	blocked by the RETA module (not por
 not-translated s380		`stealth`	C	a seam, BYOND-only or never: none		new since the plan: Stealth Mode needs `enable_stealth_mode` and the fake key of the player lists, not translated (the dev command `invisimi	(inert)	
 not-translated s380		`toggle_hub`	C	a seam, BYOND-only or never: none		new since the plan: BYOND Hub visibility: the port has no hub of that kind (`verbs/server.dm:9`)	(inert)	
 not-translated s380		`load_circuit`	B	blocked by the circuit duplicator's import (not ported)		new since the plan: loading a circuit from a file or text: the circuit duplicator's import is not translated (`wiremod/core/duplicator.dm:22	(inert)	
+not-translated s293		`code/controllers/subsystem/air.dm` (ui)	B	2: admin: the admin campaign's leftovers		new since the plan: the Atmos Control Panel's Personal View and Display overlays (`display_turfs` is deferred), max share	`controllers/subsystem/air.cs`	
