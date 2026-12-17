@@ -95,8 +95,13 @@ public class NtosWindowsTests
         Assert.Contains(tree.Walk(), n => n.Key == "incoming");
         Assert.Contains(tree.Walk(), n => n.Key == "unread"); // tg's Unread Messages divider over the last one
         tree.Walk().Single(n => n.Key == "chatInput").OnInput("on my way");
+        int sent = acts.Count;
         NtosMessenger.Render(c).Walk().Single(n => n.Key == "send").OnClick();
-        Assert.Equal(("PDA_sendMessage", "{\"ref\":\"[0x9]\",\"message\":\"on my way\"}"), acts.Last());
+        Assert.Equal(new[]
+        {
+            ("PDA_sendMessage", "{\"ref\":\"[0x9]\",\"message\":\"on my way\"}"),
+            ("PDA_saveMessageDraft", "{\"ref\":\"[0x9]\",\"message\":\"\"}"), // every send clears the chat's saved draft, even one the box did not show
+        }, acts.Skip(sent));
         Assert.Single(acts, a => a.Action == "PDA_clearUnreads"); // read once
     }
 
@@ -121,6 +126,14 @@ public class NtosWindowsTests
         Type(bob, "hi");
         bobBack.OnClick();
         Assert.Equal(("PDA_saveMessageDraft", "{\"ref\":\"[0x9]\",\"message\":\"hi\"}"), bobActs[0]);
+        // the chat reopened and sent before the server's new data arrived: it still shows the old draft "", yet the send clears the saved "hi"
+        int bobSent = bobActs.Count;
+        NtosMessenger.Render(bob).Walk().Single(n => n.Key == "send").OnClick();
+        Assert.Equal(new[]
+        {
+            ("PDA_sendMessage", "{\"ref\":\"[0x9]\",\"message\":\"hi\"}"),
+            ("PDA_saveMessageDraft", "{\"ref\":\"[0x9]\",\"message\":\"\"}"),
+        }, bobActs.Skip(bobSent));
 
         // Dan's chat: its own draft is shown, not the text typed in Bob's, and it is what Send sends
         var (dan, danActs) = Context("NtosMessenger", Window("[0x7]"), local);
