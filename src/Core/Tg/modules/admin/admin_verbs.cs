@@ -882,3 +882,92 @@ public partial class datum_admin_verb_print_cards : datum_admin_verb
         SStrading_card_game.printAllCards();
     }
 }
+
+// tg: code/modules/admin/admin_verbs.dm:571  ADMIN_VERB(spawn_debug_full_crew, R_DEBUG, "Spawn Debug Full Crew", "Creates a full crew for the station, flling datacore and assigning minds and jobs.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_spawn_debug_full_crew : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (!Dm.eq(SSticker.current_state, GAME_STATE_PLAYING))
+        {
+            to_chat(user, "You should only be using this after a round has setup and started.");
+            return;
+        }
+
+        // Two input checks here to make sure people are certain when they're using this.
+        if (!Dm.eq(await tgui_alert(user, "This command will create a bunch of dummy crewmembers with minds, job, and datacore entries, which will take a while and fill the manifest.", "Spawn Crew", Dm.list("Yes", "Cancel")), "Yes"))
+            return;
+
+        if (!Dm.truthy(user.is_localhost()) && !Dm.eq(await tgui_alert(user, "You are not on localhost! Are you sure?", "Spawn Crew (Be certain)", Dm.list("Yes", "Cancel")), "Yes"))
+            return;
+
+        // Find the observer spawn, so we have a place to dump the dummies.
+        var observer_point = Dm.locate<obj_effect_landmark_observer_start>(GLOB.landmarks_list);
+        turf destination = get_turf(observer_point);
+        if (destination == null)
+        {
+            to_chat(user, "Failed to find the observer spawn to send the dummies.");
+            return;
+        }
+
+        // Every crew job gets a dummy human with a mind, the job's gear and a manifest entry.
+        float number_made = 0;
+        foreach (object rank in Dm.each(SSjob.name_occupations))
+        {
+            datum_job job = SSjob.get_job(rank) as datum_job;
+            if (!Dm.truthy(Dm.bitand(job.job_flags, JOB_CREW_MEMBER)))
+                continue;
+
+            var new_guy = Dm.@new<mob_dead_new_player>();
+            await new_guy.mind_initialize();
+            new_guy.mind.name = Dm.text("[] Dummy", rank);
+
+            if (!Dm.truthy(SSjob.assign_role(new_guy, job, do_eligibility_checks: FALSE)))
+            {
+                qdel(new_guy);
+                to_chat(user, Dm.text("[] wasn't able to be spawned.", rank));
+                continue;
+            }
+
+            var character = Dm.@new<mob_living_carbon_human>(destination);
+            character.name = Dm.str(new_guy.mind.name);
+            await new_guy.mind.transfer_to(character);
+            qdel(new_guy);
+
+            await SSjob.equip_rank(character, job);
+            await job.after_latejoin_spawn(character);
+
+            Dm.append(ref SSticker.minds, character.mind);
+            GLOB.manifest.inject(character);
+
+            number_made++;
+            CHECK_TICK();
+        }
+
+        to_chat(user, Dm.text("[] crewmembers have been created.", number_made));
+    }
+}
+
+// tg: code/modules/admin/verbs/admin.dm:30  ADMIN_VERB(unprison, R_ADMIN, "UnPrison", ADMIN_VERB_NO_DESCRIPTION, ADMIN_CATEGORY_HIDDEN)
+public partial class datum_admin_verb_unprison : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_unprison), "/datum/admin_verb/unprison/proc/__avd_do_verb", "prisoner", VERB_ARG_TYPE_MOB, typeof(mob), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var prisoner = structured_args["prisoner"] as mob;
+        if (!Dm.truthy(is_centcom_level(prisoner.z)))
+        {
+            await tgui_alert(user, Dm.text("[] is not prisoned.", prisoner.name));
+            return;
+        }
+
+        SSjob.send_to_late_join(prisoner);
+        message_admins(Dm.text("[] has unprisoned []", key_name_admin(user), key_name_admin(prisoner)));
+        log_admin(Dm.text("[] has unprisoned []", key_name(user), key_name(prisoner)));
+        BLACKBOX_LOG_ADMIN_VERB("Unprison");
+    }
+}

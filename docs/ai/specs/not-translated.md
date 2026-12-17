@@ -2606,7 +2606,7 @@ Newspaper, BountyBoard and NtosBountyBoard windows.
 | `newscaster_data.dm:193-199`, `:229-235`, `newscaster_machine.dm:687-707`, `:717-735` | the cross-sector channels' other servers (`send2otherserver`) and the admins' notices and REJECT link: the port runs one server and links none, so a cross-sector channel is made locked after its approval time, as in tg without linked servers or an admin | a cross-sector channel | admin tooling, linked servers (never) | `newscaster_data.cs`, `newscaster_machine.cs` |
 | `newspaper.dm:105`, `:154`, `:165` | the read newspaper's field of view cone (`add_fov_trait`, the 2D client's; the 3D view is the client's, as the panic attack's) | reading a newspaper | never as such (presentation) | `newspaper.cs` |
 | `newspaper.dm:73` | the newspaper's suicide (`live-partial.txt` SI6b; its screentips are translated, leftovers LO3) | the suicide verb | M10+ | `Generated/LivePartial/obj.g.cs` |
-| `betting.dm:182-193`, `admin_newscaster.dm`, `world_topic.dm:296-312` | the other writers of the news (the request console's announcement translated, gaps SC1; the library's book club feed, gaps LB1): the SpaceBet app, the admins' newscaster and the cross-server topics | their machines and apps | with them | (inert) |
+| `world_topic.dm:296-312` | the other writer of the news (the request console's announcement translated, gaps SC1; the library's book club feed, gaps LB1; the SpaceBet app and the admins' newscaster, interface B21): the cross-server topics | their machines and apps | with them | (inert) |
 
 ## 172. Leaning, the table slam and the table flip (gaps L1, D327)
 
@@ -4509,7 +4509,6 @@ AD7 made the Law Panel, List Law Changes and Check AI Laws, the Borg Panel, the 
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/admin/verbs/admin_newscaster.dm:72`, `:96` | `browse_rsc` of the wanted issue's and the stories' photos: the window gets the names and no picture, as the newscaster machine's | the admin newscaster | the newscaster's photo pass | `modules/admin/verbs/admin_newscaster.cs` |
 
 ## 290. The server and round admin tools (D362 AD8, D370)
 
@@ -4520,7 +4519,6 @@ AD8 made the Game Panel, the `server.dm` verbs, Manage Job Slots, the lag switch
 | `code/modules/admin/verbs/server.dm:11` | Toggle Hub: `world.update_hub_visibility` | the verb | none (no BYOND hub) | `modules/admin/verbs/server.cs` |
 | `code/modules/admin/verbs/server.dm:23` | Reboot World's TGS options and `TriggerRoundEndTgsEvent` | Reboot World | none (no TGS) | `modules/admin/verbs/server.cs` |
 | `code/modules/admin/verbs/admingame.dm:395` | Change View Range | the verb | none (the client view is a 3D camera) | `modules/admin/verbs/admingame.cs` |
-| `code/modules/admin/verbs/playsound.dm` (`set_round_end_sound`) | Set Round End Sound: the round end plays no sound yet | the verb | the round end sound pass | `modules/admin/verbs/playsound.cs` |
 | `code/modules/admin/IsBanned.dm:35` | the panic bunker's connection check in IsBanned with its interviews off (the refusal of `set_client_age_from_db`, `client_procs.dm:700`, is translated, section 459); with the interviews on, the new players under the living minutes are interviewed (section 373) | a connecting player | none | `src/Server/ServerHost.Admin.cs` |
 | `code/controllers/subsystem/lag_switch.dm:117` | the parallax measure toggles and announces, but nothing changes | the lag switch panel | none (the 3D client has no parallax) | `controllers/subsystem/lag_switch.cs` |
 
@@ -5094,6 +5092,27 @@ dead slime's colour). tg kept: the exile's king or queen reads the spawner's gen
 its own gender, and the patron who closes the alert goes back into cryosleep too. `/datum/outfit/syndicate_empty` turned the
 battlecruiser's three outfits live (their spawners stay inert, group 4).
 Closed: nothing is left.
+## 380b. The admin verbs left (interface.md B21)
+The package ported Reset Tram, Make pAI, Create Black Market Item, the AI triumvirate toggle, Set Round End Sound (the sound is a game sound, DV1400), There Can Be Only One with the highlander's claymore and the kiltborg, the gondola pod's mob, the proc call circuit component with its window, the newscaster photos (the machine, the newspaper and the admin newscaster send the picture), Possess and Release, Check Bomb Impact, Manage Religious Sect, Populate World, Create or Modify Area, the OOC colour verbs, the private message verbs, the card verbs (reload, validate, print, the pack test), Pause Camera Updates, Toggle Admin ESP, Debug Spell Requirements, UnPrison and Spawn Debug Full Crew. The SpaceBet app was already live. B22 (Validate Puzzgrids) and B23 (the hallucination list per type) own their verbs. What is left:
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `ban_panel`, `unban_panel`, `edit_admin_permissions` | the ban, unban and permission panels: the port has no ban database panel (the permission editor says so) (`admin_verbs.dm`, `permissionedit.dm`) | the admin panels | none | (inert) |
+| `whitelist_player` | the whitelist: no `load_whitelist` or whitelist file (`admin_verbs.dm`) | the verb | none | (inert) |
+| `library_control` | the library manager window: the port has no `library_manager` (`admin_verbs.dm`) | the verb | with the library's database | (inert) |
+| `reestablish_db_connection` | `SSdbcore.Connect` is not translated: the port has no tg database (`admin_verbs.dm`) | the verb | none | (inert) |
+| `generate_job_config` | writes the job configuration file of the jobs: the port's config is read from files made by hand (`verbs/config_helpers.dm:3`) | the verb | none | (inert) |
+| `admin_change_map`, `admin_revert_map` | changing the next map: the port's server runs one map for a run (`admin_verbs.dm`) | the verbs | none | (inert) |
+| `hide_verbs` | hides the BYOND verb tab: the port has no verb tab (the admin verbs are the verb window) (`admin_verbs.dm`) | the verb | none | (inert) |
+| `display_sendmaps`, `clear_legacy_asset_cache`, `clear_smart_asset_cache` | BYOND's send maps profiler and the asset caches of its clients: neither exists in the port (`admin_verbs.dm`) | the verbs | none | (inert) |
+| `generate_pipe_spritesheet`, `generate_wikichem_list`, `sprite_auditor` | file generators and an icon auditor for tg's wiki and the 2D icons: the port's sprites are not built that way (`admin_verbs.dm`) | the verbs | none | (inert) |
+| `test_movable_UI`, `test_snap_ui`, `toggle_fov` | the 2D HUD's movable screen tests and the 2D field of view cone: the first person view has neither (`admin_verbs.dm`) | the verbs | none | (inert) |
+| `toggle_lobby_transparency`, `toggle_view_range` | the lobby menu's skin and the view size (no view size in the port, DV390) (`admin_verbs.dm`) | the verbs | none | (inert) |
+| `see_dirty_varedits` | the mapping debug's visibility of dirty variable edits (`admin_verbs.dm`) | the verb | none | (inert) |
+| `reta_manual_trigger` | the RETA module is not ported (`admin_verbs.dm`) | the verb | with the RETA module | (inert) |
+| `stealth` | Stealth Mode needs `enable_stealth_mode` and the fake key of the player lists, not translated (the dev command `invisimin` stands for Invisimin, DV576) (`admin_verbs.dm:201`) | the verb | none | (inert) |
+| `toggle_hub` | BYOND Hub visibility: the port has no hub of that kind (`verbs/server.dm:9`) | the verb | none | (inert) |
+| `load_circuit` | loading a circuit from a file or text: the circuit duplicator's import is not translated (`wiremod/core/duplicator.dm:223`) | the verb | with the circuit duplicator | (inert) |
+
 ## 379b. The events' admin setups (interface.md B20)
 The package translated every `/datum/event_admin_setup` that was still generated-only: the stray and dark matter meteors, the sandstorm, the immovable rod, the stray cargo and syndicate pod, the shuttle catastrophe and loan, the heart attack, the mass hallucination, the wisdom cow, the space vines, the disease outbreaks, the bitrunning glitch, the supermatter surge, the department revolt, the scrubber overflow, the madness text and the object rain, with `tgui_input_checkboxes` (`tgui_input/checkboxes.dm` whole) and the client's CheckboxInput window. What is left:
 | tg site | What is left | Reached by | Milestone | Mirror file |

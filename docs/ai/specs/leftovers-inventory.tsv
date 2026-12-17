@@ -293,7 +293,6 @@ not-translated s80		the hulks' and rust's effect on titanium walls	B	4: antag: h
 not-translated s81		the HoP's traitor objective and mail goodies, the rust heretic on the spare ID s	B	4: antag: HoP traitor objective, rust heretic on the spare ID safe; safe frame emag				
 not-translated s82		the hard reboot through TGS	C	TGS hard reboot (rules 13)				
 not-translated s83		the admin verbs and panels (the player panel, the ban and unban panels, the perm	B	2: admin verbs and panels (console commands stand in, D275)				B15
-not-translated s83		the database's admin tables' sync and backup, the 2FA of admin connections (the tables themselves: migration 9)	C	SQL: database admin tables, 2FA (DV193)				
 not-translated s83		the TGS relays	C	TGS relays				
 not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink (the blob and the wizard are live)				
 not-translated s85		`controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355`	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
@@ -371,30 +370,26 @@ not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballist
 not-translated s150		effects.dm:123, :133, :140, :146	SITE					
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
 not-translated s157		sprite_editing/workspace.dm:271	C	D104: the server renders no icons (workspace to_icon)				
-not-translated s158		pai/debug.dm:1	B	2: admin verbs (Make pAI)				B21
 not-translated s163		code/modules/transport/tram/tram_controller.dm:765	C	3D sound placed by the client (threed_sound not needed)				
-not-translated s163		code/modules/transport/admin.dm	B	2: admin verbs (tram reset)				B21
 not-translated s165		hulk.dm:97-251	C	D80: Goon-derived (hulk swing)				
 not-translated s165		asset_cache/assets/genetics.dm	C	DV44: the client draws the GIFs itself				
 not-translated s167		account.dm:120-139	A	traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared	CRAB-17		crab17.dm:62-260, account.dm:120-139; modules/economy/account.cs	LO23
 not-translated s170		market_item.dm:61, market_telepad.dm:230	C	D104: the server renders no icons (market item pictures)				
-not-translated s170		events/market_crash.dm, admin_verbs new_blackmarket_item	B	2: admin verbs (new black market item); /datum/round_event/market_crash is live				B21
 not-translated s171		newscaster_data.dm:193-199, :229-235, newscaster_machine.dm:687-707, :717-735	C	one server: no linked servers (send2otherserver) and admin links never				
 not-translated s171		newspaper.dm:105, :154, :165	C	FOV cone (2D presentation)				
-not-translated s171		betting.dm:182-193, admin_newscaster.dm, world_topic.dm:296-312	B	2: admin newscaster; the SpaceBet app (betting.dm, not declared) is A-able, cross-server topics never				B21
+not-translated s171		world_topic.dm:296-312	B	2: the SpaceBet app and the admin newscaster are live; only the cross-server topics (world_topic.dm:296-312) are left, never				B21
 not-translated s172		leanable.dm:110, :135	C	FOV cone (2D presentation)				
 not-translated s172		tables_racks.dm:175	C	models: required-models.md (flipped table)				
 not-translated s176		mob/living/login.dm:21	SITE					
 not-translated s176		weather.dm overlay_cache	C	D32: the client draws the weather				
 not-translated s178		events/portal_storm.dm:24-31 /datum/round_event/portal_storm/portal_storm_narsie	B	4: antag: cult (constructs)				
 not-translated s184		negative_traits.dm:477, station.dm:29	SITE					
-not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
 not-translated s185		the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the ex	B	4: heretic, wizard, abductors (their trauma calls)				
 not-translated s187		powers/expel_worm.dm:28	SITE					
 not-translated s189		alien/adult/queen.dm:25	SITE					
 not-translated s190		modules_ninja.dm:608	B	4: antag: ninja				
 not-translated s191		components/ingredients_holder.dm:143	SITE					
-not-translated s192		admin/verbs/jukebox_moderation.dm	B	2: admin verbs (jukebox moderation)				B21
+not-translated s192		admin/verbs/jukebox_moderation.dm	B	2: admin verbs (jukebox moderation: only the Browse window's Download, a file sent to the admin's client, is left)				B21
 not-translated s194		_production.dm:238-256, autolathe.dm:142-184	C	DV44: the client's own design sheet				
 not-translated s196		mod/modules/modules_ninja.dm:346-382	B	4: antag: ninja				
 not-translated s196		rdconsole.dm:202, programs/techweb.dm:40	C	DV44: the client's own spritesheets				
@@ -576,11 +571,9 @@ not-translated s287		`code/modules/admin/verbs/secrets.dm`	B	4: the CTF minigame
 not-translated s287		`code/modules/admin/verbs/commandreport.dm`	C	a seam, BYOND-only or never: none (no file upload)		new since the plan: the custom announcement sound uploaded as a file: the standard sound is kept and the admin told	`modules/admin/verbs/commandreport.cs`	
 not-translated s288		`code/modules/cargo/centcom_podlauncher.dm` (the sound buttons)	C	a seam, BYOND-only or never: none (no file upload)		new since the plan: uploading a custom fall, land, open or leave sound: the button clears a set sound and tells the admin	`modules/cargo/centcom_podlauncher.cs`	
 not-translated s288		`code/modules/admin/verbs/ert.dm:20-64`	C	a seam, BYOND-only or never: none (one prompt per setting)		new since the plan: the preview picture of the response team's outfit in the settings	`modules/admin/verbs/ert.cs`	
-not-translated s289		`code/modules/admin/verbs/admin_newscaster.dm:72`, `:96`	B	2: admin: the admin campaign's leftovers		new since the plan: `browse_rsc` of the wanted issue's and the stories' photos: the window gets the names and no picture, as the newscaster 	`modules/admin/verbs/admin_newscaster.cs`	B21
 not-translated s290		`code/modules/admin/verbs/server.dm:11`	C	a seam, BYOND-only or never: none (no BYOND hub)		new since the plan: Toggle Hub: `world.update_hub_visibility`	`modules/admin/verbs/server.cs`	
 not-translated s290		`code/modules/admin/verbs/server.dm:23`	C	a seam, BYOND-only or never: none (no TGS)		new since the plan: Reboot World's TGS options and `TriggerRoundEndTgsEvent`	`modules/admin/verbs/server.cs`	
 not-translated s290		`code/modules/admin/verbs/admingame.dm:395`	C	a seam, BYOND-only or never: none (the client view is a 3D camera)		new since the plan: Change View Range	`modules/admin/verbs/admingame.cs`	
-not-translated s290		`code/modules/admin/verbs/playsound.dm` (`set_round_end_sound`)	B	2: admin: the admin campaign's leftovers		new since the plan: Set Round End Sound: the round end plays no sound yet	`modules/admin/verbs/playsound.cs`	B21
 not-translated s290		`code/modules/admin/IsBanned.dm:35`, `code/modules/client/client_procs.dm:700`	C	a seam, BYOND-only or never: none		new since the plan: the panic bunker's connection checks: the bunker's switches change but no connecting player is held	`src/Server/ServerHost.Admin.cs`	
 not-translated s290		`code/controllers/subsystem/lag_switch.dm:117`	SITE	the register row of a current Dm.Deferred site		new since the plan: the parallax measure toggles and announces, but nothing changes	`controllers/subsystem/lag_switch.cs`	
 not-translated s292		`code/modules/buildmode/submodes/mapgen.dm:16`	SITE	the register row of a current Dm.Deferred site		new since the plan: the map generators other than the cave generator (not translated), and the station map reload check	`modules/buildmode/submodes/mapgen.cs`	
@@ -616,7 +609,7 @@ not-translated s299		`code/controllers/subsystem/ipintel.dm` (`OnConfigLoad`)	C	
 not-translated s299		`code/modules/mob/dead/new_player/login.dm` (VPN refusal)	C	a seam, BYOND-only or never: none		new since the plan: the refusal's chat line (the player sees only that the world ended the connection)	`modules/client/client_procs.cs`	
 not-translated s300		`code/modules/admin/verbs/jukebox_moderation.dm:57`	SITE	the register row of a current Dm.Deferred site		new since the plan: Browse's Download, giving the admin a track to save (it tells the admin it is not available)	`modules/admin/verbs/jukebox_moderation.cs`	
 not-translated s300		`code/datums/components/jukebox.dm`	B	2: admin: the admin campaign's leftovers		new since the plan: the jukebox machines playing an uploaded track to the players near them: the track's file is not sent to clients	`datums/components/jukebox.cs`	B21
-not-translated s300		`code/controllers/subsystem/ticker.dm:786`, `:849`	B	2: admin: the admin campaign's leftovers		new since the plan: the round end sound Set Round End Sound would choose	`controllers/subsystem/ticker.cs`	B21
+not-translated s300		`code/controllers/subsystem/ticker.dm:786`, `:849`	B	2: admin: the admin campaign's leftovers		new since the plan: an uploaded round end sound file is not sent to clients: Set Round End Sound itself is live and names a game sound	`controllers/subsystem/ticker.cs`	B21
 not-translated s362		`stat_entry` of SSaugury, SSipintel, SSping	B	2: debug: the MC tab lines of the subsystems that are generated only (live when those subsystems are)		new since the plan: their MC tab lines: the subsystems are generated only, not in `Master.subsystems`	(generated)	B23
 not-translated s361		`antagonists/cult/cult_items.dm:668`, `cult/runes.dm:684`	B	2: interface: achievements		new since the plan: the cultists' shuttle curse and Nar'Sie's summoning achievements	none	
 not-translated s361		`antagonists/heretic/heretic_knowledge.dm:847`, `heretic/knowledge/rust_lore.dm:	B	2: interface: achievements		new since the plan: the heretics' ascension achievements	none	
@@ -668,3 +661,26 @@ not-translated s458		`controllers/master.dm:899`, `:912`	C	a seam, BYOND-only or
 not-translated s458		`__HELPERS/stat_tracking.dm:17-50`	C	a seam, BYOND-only or never: never		new since the plan: `stat_tracking_export_to_json_later`, `stat_tracking_export_to_csv_later`: the set_cost defines' exports, no caller in t	`__HELPERS/stat_tracking.cs`	
 not-translated s380		`tgui_input/checkboxes.dm:30`	C	a seam, BYOND-only or never: none		new since the plan: `input(user, message, title)` when the `tgui_input` preference is off: the port has no input box, the tgui window opens 	`modules/tgui_input/checkboxes.cs`	
 not-translated s380		`tgui/interfaces/CheckboxInput.tsx`	C	a seam, BYOND-only or never: none		new since the plan: the candy-stripe rows of the checkbox table	`godot/scripts/Shared/Tgui/Interfaces/InputModals.cs`	
+Dm.Deferred		code/modules/client/client_procs.dm:714	B	?: to classify (new since the last recount)		new since the plan: set_client_age_from_db: the panic bunker's redirect to PANIC_SERVER_ADDRESS (a BYOND link; the client cannot follow it)	src/Core/Tg/modules/client/client_procs.cs:727	
+Dm.Deferred		code/modules/client/client_procs.dm:790	B	?: to classify (new since the last recount)		new since the plan: set_client_age_from_db: SSserver_maint's hub status (the BYOND hub, not ported)	src/Core/Tg/modules/client/client_procs.cs:787	
+not-translated s459		`code/modules/client/client_procs.dm:714`	SITE	the register row of a current Dm.Deferred site		new since the plan: the panic bunker's redirect of a refused player to `PANIC_SERVER_ADDRESS` (`winset`, `src << link`)	`modules/client/client_procs.cs`	
+not-translated s459		`code/modules/client/client_procs.dm:790`	SITE	the register row of a current Dm.Deferred site		new since the plan: `SSserver_maint.UpdateHubStatus()` after a login	`modules/client/client_procs.cs`	
+not-translated s459		`controllers/subsystem/dbcore.dm:189-205`, `:220`	C	a seam, BYOND-only or never: never		new since the plan: Shutdown's wait for rust-g's queued queries and `stop_db_daemon`: the host's database answers every query at once and ru	`controllers/subsystem/dbcore.cs`	
+not-translated s459		`datums/helper_datums/getrev.dm:44-60`	C	a seam, BYOND-only or never: never (TGS's test merges, rules 13)		new since the plan: `GetDatabaseCommitSha`'s GitHub lookup of a test-merged commit: the round row takes the build's own commit (DV1639)	`controllers/subsystem/ticker.cs`	
+not-translated s459		the hub (AnomalyLauncher's `GameToken`)	B	?: to classify (new since the last recount)		new since the plan: the token's `created` claim, the day the account was made: until the hub sends it the first seen here stands in (DV1634)	`src/Server/LoginToken.cs`	
+not-translated s380		`ban_panel`, `unban_panel`, `edit_admin_permissions`	C	a seam, BYOND-only or never: none		new since the plan: the ban, unban and permission panels: the port has no ban database panel (the permission editor says so) (`admin_verbs.d	(inert)	
+not-translated s380		`whitelist_player`	C	a seam, BYOND-only or never: none		new since the plan: the whitelist: no `load_whitelist` or whitelist file (`admin_verbs.dm`)	(inert)	
+not-translated s380		`library_control`	B	blocked by the library's database (no library_manager)		new since the plan: the library manager window: the port has no `library_manager` (`admin_verbs.dm`)	(inert)	
+not-translated s380		`reestablish_db_connection`	C	a seam, BYOND-only or never: none		new since the plan: `SSdbcore.Connect` is not translated: the port has no tg database (`admin_verbs.dm`)	(inert)	
+not-translated s380		`generate_job_config`	C	a seam, BYOND-only or never: none		new since the plan: writes the job configuration file of the jobs: the port's config is read from files made by hand (`verbs/config_helpers.	(inert)	
+not-translated s380		`admin_change_map`, `admin_revert_map`	C	a seam, BYOND-only or never: none		new since the plan: changing the next map: the port's server runs one map for a run (`admin_verbs.dm`)	(inert)	
+not-translated s380		`hide_verbs`	C	a seam, BYOND-only or never: none		new since the plan: hides the BYOND verb tab: the port has no verb tab (the admin verbs are the verb window) (`admin_verbs.dm`)	(inert)	
+not-translated s380		`display_sendmaps`, `clear_legacy_asset_cache`, `clear_smart_asset_cache`	C	a seam, BYOND-only or never: none		new since the plan: BYOND's send maps profiler and the asset caches of its clients: neither exists in the port (`admin_verbs.dm`)	(inert)	
+not-translated s380		`generate_pipe_spritesheet`, `generate_wikichem_list`, `sprite_auditor`	C	a seam, BYOND-only or never: none		new since the plan: file generators and an icon auditor for tg's wiki and the 2D icons: the port's sprites are not built that way (`admin_ve	(inert)	
+not-translated s380		`test_movable_UI`, `test_snap_ui`, `toggle_fov`	C	a seam, BYOND-only or never: none		new since the plan: the 2D HUD's movable screen tests and the 2D field of view cone: the first person view has neither (`admin_verbs.dm`)	(inert)	
+not-translated s380		`toggle_lobby_transparency`, `toggle_view_range`	C	a seam, BYOND-only or never: none		new since the plan: the lobby menu's skin and the view size (no view size in the port, DV390) (`admin_verbs.dm`)	(inert)	
+not-translated s380		`see_dirty_varedits`	C	a seam, BYOND-only or never: none		new since the plan: the mapping debug's visibility of dirty variable edits (`admin_verbs.dm`)	(inert)	
+not-translated s380		`reta_manual_trigger`	B	blocked by the RETA module (not ported)		new since the plan: the RETA module is not ported (`admin_verbs.dm`)	(inert)	
+not-translated s380		`stealth`	C	a seam, BYOND-only or never: none		new since the plan: Stealth Mode needs `enable_stealth_mode` and the fake key of the player lists, not translated (the dev command `invisimi	(inert)	
+not-translated s380		`toggle_hub`	C	a seam, BYOND-only or never: none		new since the plan: BYOND Hub visibility: the port has no hub of that kind (`verbs/server.dm:9`)	(inert)	
+not-translated s380		`load_circuit`	B	blocked by the circuit duplicator's import (not ported)		new since the plan: loading a circuit from a file or text: the circuit duplicator's import is not translated (`wiremod/core/duplicator.dm:22	(inert)	

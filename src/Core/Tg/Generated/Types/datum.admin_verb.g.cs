@@ -982,9 +982,9 @@ public partial class datum_admin_verb_display_sendmaps : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:571
-[DmPath("/datum/admin_verb/spawn_debug_full_crew"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_spawn_debug_full_crew : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:571 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/spawn_debug_full_crew")]
+public partial class datum_admin_verb_spawn_debug_full_crew
 {
     // tg: code/modules/admin/admin_verbs.dm:571
     public datum_admin_verb_spawn_debug_full_crew()
@@ -1342,9 +1342,9 @@ public partial class datum_admin_verb_announce
     }
 }
 
-// tg: code/modules/admin/verbs/admin.dm:30
-[DmPath("/datum/admin_verb/unprison"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_unprison : datum_admin_verb
+// tg: code/modules/admin/verbs/admin.dm:30 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/unprison")]
+public partial class datum_admin_verb_unprison
 {
     // tg: code/modules/admin/verbs/admin.dm:30
     public datum_admin_verb_unprison()

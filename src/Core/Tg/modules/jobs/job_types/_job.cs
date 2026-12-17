@@ -684,7 +684,8 @@ public partial class datum_job : datum
         // SEND_GLOBAL_SIGNAL(COMSIG_GLOB_JOB_AFTER_LATEJOIN_SPAWN, src, spawning) (rules 11.1 (e), a statement)
         if (Dm.truthy(SSdcs._listen_lookup?[COMSIG_GLOB_JOB_AFTER_LATEJOIN_SPAWN]))
             SSdcs._SendSignal(COMSIG_GLOB_JOB_AFTER_LATEJOIN_SPAWN, Dm.list(SSdcs, this, spawning));
-        spawning.client.show_spawn_text_overlay();
+        // DEVIATION(DV1401): tg runtimes here for a mob with no client (the Spawn Debug Full Crew verb's dummies end its loop at the first one)
+        spawning.client?.show_spawn_text_overlay();
     }
 
     /// Called when a mob that has this job is admin respawned

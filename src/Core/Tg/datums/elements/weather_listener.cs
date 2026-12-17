@@ -42,8 +42,8 @@ public partial class datum_element_weather_listener : datum_element
         }
         RegisterSignal(target, COMSIG_MOVABLE_Z_CHANGED, nameof(handle_z_level_change), @override: TRUE);
         RegisterSignal(target, COMSIG_MOB_LOGOUT, nameof(handle_logout), @override: TRUE);
-        var target_mob = (mob)target;
-        handle_z_level_change(target_mob, null, target_mob.loc as turf);
+        var target_mob = target as atom_movable; // tg types it mob but the possessed object, not a mob, is attached too (object_possession.dm:72)
+        handle_z_level_change(target_mob, null, target_mob?.loc as turf);
         return dot;
     }
 
