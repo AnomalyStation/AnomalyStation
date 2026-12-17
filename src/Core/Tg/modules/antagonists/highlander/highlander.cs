@@ -14,13 +14,7 @@ public partial class datum_antagonist_highlander
 {
     /// Traits we apply/remove to our target on-demand.
     // tg: code/modules/antagonists/highlander/highlander.dm:13
-    public static DmList applicable_traits = Dm.list(
-        TRAIT_NOBREATH,
-        TRAIT_NODISMEMBER,
-        TRAIT_NOFIRE,
-        TRAIT_NOGUNS,
-        TRAIT_SHOCKIMMUNE,
-        TRAIT_TOSS_GUN_HARD);
+    public static DmList applicable_traits => TgState.Current.datum_antagonist_highlander__applicable_traits;
 
     // tg: code/modules/antagonists/highlander/highlander.dm:21
     public override async DmTask<object> apply_innate_effects(mob_living mob_override = null)
@@ -135,4 +129,16 @@ public partial class datum_antagonist_highlander_robot
         await robotlander.model.transform_to(typeof(obj_item_robot_model_syndicate_kiltborg));
         sword = Dm.locate<obj_item_claymore_highlander_robot>(robotlander.model.basic_modules);
     }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/modules/antagonists/highlander/highlander.dm:13  var/static/list/applicable_traits (rules 10.6)
+    internal DmList datum_antagonist_highlander__applicable_traits = Dm.list(
+        Defines.TRAIT_NOBREATH,
+        Defines.TRAIT_NODISMEMBER,
+        Defines.TRAIT_NOFIRE,
+        Defines.TRAIT_NOGUNS,
+        Defines.TRAIT_SHOCKIMMUNE,
+        Defines.TRAIT_TOSS_GUN_HARD);
 }

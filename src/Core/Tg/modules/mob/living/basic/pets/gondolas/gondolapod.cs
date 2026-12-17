@@ -14,9 +14,7 @@ public partial class mob_living_basic_pet_gondola_gondolapod : mob_living_basic_
 {
     ///Static list of actions the gondola is given on creation, and taken away when it successfully delivers.
     // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:22
-    public static DmList gondola_delivering_actions = Dm.list(
-        typeof(datum_action_innate_deliver_gondola_package),
-        typeof(datum_action_innate_check_gondola_contents));
+    public static DmList gondola_delivering_actions => TgState.Current.mob_living_basic_pet_gondola_gondolapod__gondola_delivering_actions;
 
     // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:28
     public override object Initialize(object mapload = null, params object[] __extra)
@@ -121,4 +119,12 @@ public partial class datum_action_innate_check_gondola_contents : datum_action_i
             to_chat(gondola_owner, span_notice(I18n.T("A closer look inside yourself reveals... nothing.")));
         return TRUE;
     }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:22  var/static/list/gondola_delivering_actions (rules 10.6)
+    internal DmList mob_living_basic_pet_gondola_gondolapod__gondola_delivering_actions = Dm.list(
+        typeof(datum_action_innate_deliver_gondola_package),
+        typeof(datum_action_innate_check_gondola_contents));
 }

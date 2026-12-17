@@ -33726,8 +33726,8 @@ proc	/datum/admin_help_ui_handler	ui_static_data	code/modules/admin/verbs/adminh
 proc	/datum/admin_help_ui_handler	ui_interact	code/modules/admin/verbs/adminhelp.dm:738	user,ui	yes	full	proc
 proc	/datum/admin_help_ui_handler	ui_act	code/modules/admin/verbs/adminhelp.dm:745	action,params,ui,state	yes	full	proc
 proc	/datum/admin_help_ui_handler	perform_adminhelp	code/modules/admin/verbs/adminhelp.dm:762	user_client,message,urgent	yes	full	proc root
-type	/datum/triple_ai_controller	/datum	code/modules/admin/verbs/ai_triumvirate.dm:12	inert	datum_triple_ai_controller	1	0
-proc	/datum/triple_ai_controller	New	code/modules/admin/verbs/ai_triumvirate.dm:12		no	-	proc
+type	/datum/triple_ai_controller	/datum	code/modules/admin/verbs/ai_triumvirate.dm:12	live	datum_triple_ai_controller	1	0
+proc	/datum/triple_ai_controller	New	code/modules/admin/verbs/ai_triumvirate.dm:12		yes	full	proc
 proc	/datum/triple_ai_controller	on_occupations_divided	code/modules/admin/verbs/ai_triumvirate.dm:16	source,pure,allow_all	yes	full	proc root
 proc	/datum/triple_ai_controller	Destroy	code/modules/admin/verbs/ai_triumvirate.dm:26	force	yes	full	proc
 type	/datum/anonymous_theme	/datum	code/modules/admin/verbs/anonymousnames.dm:42	live	datum_anonymous_theme	1	0

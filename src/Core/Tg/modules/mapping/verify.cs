@@ -29,7 +29,7 @@ public partial class datum_controller_global_vars
 public partial class datum_map_report : datum
 {
     // tg: code/modules/mapping/verify.dm:13  var/static/tag_number
-    public static float tag_number;
+    public static ref float tag_number => ref TgState.Current.datum_map_report__tag_number;
 
     // tg: code/modules/mapping/verify.dm:15
     [DmParams("map")]
@@ -173,4 +173,10 @@ public partial class datum_parsed_map
             report.bad_keys[key] = messages = Dm.list();
         messages.Add(message);
     }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/modules/mapping/verify.dm:13  /datum/map_report var/static/tag_number (rules 10.6)
+    internal float datum_map_report__tag_number;
 }

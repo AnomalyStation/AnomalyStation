@@ -177,7 +177,7 @@ public class SyndicateSleepytimeTests
         string disguise = r.In(() => cutout.name);
         Assert.Contains(disguise, r.In(() => Dm.each<string>(GLOB.clown_names).ToList()));
         Assert.Equal("A cardboard cutout of a clown. You get the feeling that it should be in a corner.", r.In(() => cutout.desc));
-        Assert.True(obj_item_cardboard_cutout.cutout_waits(typeof(datum_cardboard_cutout_wizard)));
+        Assert.False(obj_item_cardboard_cutout.cutout_waits(typeof(datum_cardboard_cutout_wizard))); // live since the bookless wizard outfit was ported
         Assert.False(obj_item_cardboard_cutout.cutout_waits(typeof(datum_cardboard_cutout_nuclear_operative))); // live since syndicate N1b
         Assert.False(obj_item_cardboard_cutout.cutout_waits(typeof(datum_cardboard_cutout_clown)));
 

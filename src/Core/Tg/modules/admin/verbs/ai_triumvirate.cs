@@ -33,8 +33,9 @@ public partial class datum_controller_global_vars : datum_controller
 public partial class datum_triple_ai_controller : datum
 {
     // tg: code/modules/admin/verbs/ai_triumvirate.dm:12
-    public datum_triple_ai_controller()
+    public override async DmTask New(params object[] __extra)
     {
+        await base.New(__extra);
         RegisterSignal(SSjob, COMSIG_OCCUPATIONS_DIVIDED, nameof(on_occupations_divided));
     }
 
