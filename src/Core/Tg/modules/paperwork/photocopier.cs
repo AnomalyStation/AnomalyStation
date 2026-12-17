@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps S3, D298; the toner cartridges came with engineering E14, their examine with X1). Left: the map export's
-// get_save_vars (a live-partial row); the AI's photo printing came with silicons SI4 (D326). Copies after the first are paid
+// The whole file (gaps S3, D298; the toner cartridges came with engineering E14, their examine with X1); its
+// get_save_vars is in modules/admin/verbs/map_export.cs with the map export; the AI's photo printing came with silicons SI4 (D326). Copies after the first are paid
 // (the payment component, gaps P4a). A copied photo has no image (the camera's picture, gaps J3).
 // The var blocks are generated.
 

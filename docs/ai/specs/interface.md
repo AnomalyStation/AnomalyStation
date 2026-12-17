@@ -72,6 +72,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B24 | The CTF minigame | 2 | 8 | done (the helper's commit) |
 | B25 | The basketball minigame | 2 | 5 | **done**, section 7 |
 | B26 | The deathmatch minigame | 2 | 8 | **done**, section 7 |
+| B40 | Group 2's last rows: the file sent to a client (the jukebox's uploaded tracks, an uploaded round end sound, the jukebox and map export downloads), the stale rows | 11 | 8 | in progress (part 1 of 3 done) |
 
 315 rows in packages (4 of them partly done, narrowed), 29 stale on main (section 5), 2 handed to computer A's wizard
 sweep (section 4): 346 in all. About 147 hours. Each row's package id is in the inventory's
@@ -452,6 +453,22 @@ section 359+n; each package's section repeats them.
 - **Beside the port's arena** (DV583-585): question 6.
 - **Tests.** Gameplay: two ghosts join a lobby, pick a map and loadout, fight, and the winner is announced.
 - **Numbers.** DV1425-DV1429, seeds 19500-19519, not-translated section 385.
+
+### B40. Group 2's last rows
+
+- **Pieces.** One new server-to-client message (protocol 118 to 119), the file BYOND sends a client with `browse_rsc`, `load_rsc`,
+  `ftp` or a `sound()` of a file the client lacks: the jukebox's uploaded tracks played near a jukebox (`components/jukebox.dm`),
+  an uploaded round end sound (`ticker.dm:786`, `:849`), the jukebox Browse window's Download (`jukebox_moderation.dm:57`) and B18's
+  map export download. The stale rows: the photo's, notice board's and photocopier's `get_save_vars` (B18), the admin and VV
+  outfits, the species cookie, the Pathmap Test (B19), the Atmos Control Panel's toggles; reclassified: the cross-server topics
+  (never), the MC tab lines of SSipintel and SSping (with their subsystems).
+- **The message is a trust boundary.** Only files the server picks, a size cap, the client takes only the kinds it expects (Ogg or
+  WAV for a sound, the map text for a saved map), runs and opens nothing, and writes a saved file only through the user's own save
+  dialog.
+- **Parts.** 1: the stale and reclassified rows (done). 2: the message (codec, limits, protocol.md), the client's in-memory server
+  sounds and save dialog, the jukebox tracks and the Browse window's Download. 3: the uploaded round end sound, the map export
+  download, the docs and the wide sweep.
+- **Numbers.** DV1585-DV1589, seeds 20920-20939; no new not-translated section.
 
 ## 4. Handed to computer A
 

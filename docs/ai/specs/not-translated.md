@@ -1593,7 +1593,6 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 |---|---|---|---|---|
 | `code/game/objects/items/crayons.dm:867`, `:925`, `:1022` | the sprayed face's overlay (`face_decal`), restyling a robotic limb (a radial menu) | a spray can on a face or a robotic limb | M10+; the limb with J5 and P1 | `game/objects/items/crayons.cs` |
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:243` | the torn outline of a broken bottle (an icon `Blend` and `SwapColor`, both in the shim since syndicate G4c): the broken bottle draws the whole bottle | a smashed bottle | M10+ (icon operations) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
-| live-partial rows of section "Gaps J3" | (the photo's `get_save_vars` is translated, section 377b) (the key's `manual_suicide`, the balloon's `vv_edit_var`, the picture's `Copy`, its log and (de)serialization (section 317) and the screentips are translated) | admin tooling | M10+ | (generated stubs) |
 
 ## 108. Meta's pets (C2, D298)
 
@@ -1767,7 +1766,6 @@ NoticeBoard, Photocopier, Fax, NtosFaxBond. The deferred leaves and what stays i
 |---|---|---|---|---|
 | `paperwork.dm:65` | the chameleon stamp's `update_look` (`Dm.Deferred`): the chameleon actions are inert | a chameleon stamp on paperwork | antagonists | `paperwork/paperwork.cs` |
 | `fax.dm:366` | `send_special`'s request manager entry and the admins' fax message (`Dm.Deferred`; the forced fax in a supply pod came with gaps P4d) | a fax to CentCom or the Syndicate | admin tooling | `paperwork/fax.cs` |
-| live-partial rows of section "Gaps S3" | (the notice board's and photocopier's map export are translated, section 377b) (the screentips, the label's `vv_edit_var`, the cabinets' telekinesis and the stealing objectives are translated) | an admin's map export | M10+ | (generated stubs) |
 | `mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:318`, `hilbertshotel.dm:653`, `pamphlet.dm:58-77`, `vday.dm:132`, `special.dm:235-311` | the papers whose own procs are their systems' (the red pill junk mail, the away mission's pamphlet, the forgotten ship's code, the abductors' guide, Hilbert's note, the valentine, the secret recipes; the scrambled password came with gaps OD1, the honorbound writ with gaps CH1, the human AI's lawset note with gaps JB1, Station Collision's safe hints with the away missions, section 320): 8 types stay inert (an inert Initialize stub would skip the paper's own) | their maps, events and systems | with those systems (P4, antagonists, ruins, away missions) | (inert) |
 | `paper.dm:516`, `stamps.dm:22` | the stamps' and logos' tgui assets: the client draws the stamps from tg's icons (DV44, DV300 proposed) | the PaperSheet window | DV300 | `paperwork/paper.cs` |
 
@@ -2628,7 +2626,7 @@ Newspaper, BountyBoard and NtosBountyBoard windows.
 | `newscaster_data.dm:193-199`, `:229-235`, `newscaster_machine.dm:687-707`, `:717-735` | the cross-sector channels' other servers (`send2otherserver`) and the admins' notices and REJECT link: the port runs one server and links none, so a cross-sector channel is made locked after its approval time, as in tg without linked servers or an admin | a cross-sector channel | admin tooling, linked servers (never) | `newscaster_data.cs`, `newscaster_machine.cs` |
 | `newspaper.dm:105`, `:154`, `:165` | the read newspaper's field of view cone (`add_fov_trait`, the 2D client's; the 3D view is the client's, as the panic attack's) | reading a newspaper | never as such (presentation) | `newspaper.cs` |
 | `newspaper.dm:73` | the newspaper's suicide (`live-partial.txt` SI6b; its screentips are translated, leftovers LO3) | the suicide verb | M10+ | `Generated/LivePartial/obj.g.cs` |
-| `world_topic.dm:296-312` | the other writer of the news (the request console's announcement translated, gaps SC1; the library's book club feed, gaps LB1; the SpaceBet app and the admins' newscaster, interface B21): the cross-server topics | their machines and apps | with them | (inert) |
+| `world_topic.dm:296-312` | the other writer of the news (the request console's announcement translated, gaps SC1; the library's book club feed, gaps LB1; the SpaceBet app and the admins' newscaster, interface B21): the cross-server topics | their machines and apps | never: the port has no link to other servers | (inert) |
 
 ## 172. Leaning, the table slam and the table flip (gaps L1, D327)
 
@@ -3203,7 +3201,6 @@ The emissive overlays of the press vest, the security jacket, the glow shoes, th
 and the helmets are DV12. The moods the clothes give (the garland, the propeller hat, the fresh laundry, the clown's and mime's
 pins, the salesman's glasses) are live since gaps MS1 (section 227).
 | `clothing/chameleon/` (`chameleon.dm`, `chameleon_drone.dm`, `generic_chameleon_clothing.dm`) and every `*/chameleon` subtype | the chameleon kit: the disguise action that copies a chosen item's look, the EMP's random look, the drone's chameleon projector; traitor gear | the syndicate uplink's chameleon kit | with the traitors (D333: the antagonists are the xenomorphs alone) | (none yet) |
-| `clothing/outfits/` (`standard.dm`, `ert.dm`, `vr.dm`) | the admin outfits, the ERT outfits and the virtual reality outfits: no live job needs one | an admin's select-equipment, the ERT | with the admin tools and the ERT | (none yet) |
 | `clothing.dm:545` | `generate_female_clothing` (`GLOB.female_clothing_icons`, the female cut of a jumpsuit, `wear_female_version` deferred, DV-F1a) | a woman's jumpsuit drawn | the 3D pass of the bodies (C2) | `modules/clothing/clothing.cs` |
 
 ## 210. Buildable structures and the gym (gaps ST4, D333)
@@ -3498,7 +3495,6 @@ lizard's and felinid's features (`PreferencesMenu.cs`). The lizard and the felin
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `admin/topic.dm:824` `species_cookie` | the admin's species cookie (the species' `family_heirlooms` came with the family heirloom quirk) | the admin's cookie | the admin's topics | (generated) |
 | `experimental_cloner/experimental_cloner_fuckup.dm:23` | the experimental cloner's felinisation (the deathmatch's lizard and felinid loadouts are live and tested since A23) | the cloner | the cloner with its machine | (generated) |
 | `_species.dm:1975` | `dump_harddel_info` (SSgarbage's hard deletes are not ported, DV7) | a hard delete | (none) | `_species.cs` |
 
@@ -4570,7 +4566,6 @@ AD11a made tg's debug verbs live (`debug.dm`, `diagnostics.dm`, `atmosdebug.dm`,
 | `code/modules/admin/verbs/diagnostics.dm:75` | Toggle CDN | the verb answers it cannot run | none | `modules/admin/verbs/diagnostics.cs` |
 | `code/modules/admin/verbs/fps.dm:2` | Set Server FPS (the port's tick rate is fixed) | the verb answers it cannot run | none | `modules/admin/verbs/fps.cs` |
 | `code/controllers/admin.dm:47` | Restart Controller "Master" (`Master.Recover` not translated) | the verb refuses | none | `controllers/admin.cs` |
-| `code/controllers/subsystem/air.dm` (ui) | the Atmos Control Panel's Personal View and Display overlays (`display_turfs` is deferred), max share | the panel's toggles | AD12 | `controllers/subsystem/air.cs` |
 
 ## 294. The mapping admin tools (D362 AD11, D370)
 
@@ -4592,7 +4587,6 @@ AD12 made the light debugger's windows and buttons, Colorblind Testing, the Even
 | `code/modules/admin/verbs/light_debug.dm:53-58`, `:76-80` | the glow overlay of a debugged light and its render target | Toggle Light Debug | none (the 3D client lights the world itself) | `modules/admin/verbs/light_debug.cs` |
 | `code/modules/admin/verbs/color_blind_test.dm:56-61` | the colourblind plane master and the parallax blend reset | Colorblind Testing | none | `modules/admin/verbs/color_blind_test.cs` |
 | `code/modules/admin/view_variables/filterrific.dm:92` | the icon file picker and the matrix resize | Filterrific | none | `modules/admin/view_variables/filterrific.cs` |
-| `code/modules/admin/verbs/path_debugger.dm:182-251` | the Pathmap Test (`get_sssp`, path maps) | Toggle Pathfind Testing | the pathfinding maps | `modules/admin/verbs/path_debugger.cs` |
 | `code/modules/admin/verbs/appearance_debugger/`, `plane_debugger.dm` | the appearance and plane master debuggers (BYOND's renderer) | the verbs answer they cannot run | none | `modules/admin/verbs/debug.cs` |
 
 ## 296. SDQL2 (D362 AD13, D370)
@@ -4807,7 +4801,7 @@ verb tabs and the client's stat panel window (DV1310-DV1312). What waits:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `stat_entry` of SSaugury, SSipintel, SSping | their MC tab lines: the subsystems are generated only, not in `Master.subsystems` | an admin on the MC tab | each subsystem's port | (generated) |
+| `stat_entry` of SSipintel, SSping | their MC tab lines: SSipintel is not a live subsystem (DV1066) and SSping (the chat panel's soft ping) is not ported; SSaugury's line is live | an admin on the MC tab | each subsystem's port | (generated) |
 
 ## 363. Verbs (B4, D430)
 
