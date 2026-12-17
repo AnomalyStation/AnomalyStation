@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 19 | 117 | 0 | 0 | 5 | 141 |
+| `Dm.Deferred` sites | 0 | 18 | 117 | 0 | 0 | 5 | 140 |
 | `live-partial.txt` rows | 0 | 54 | 24 | 0 | 0 | 0 | 78 |
-| `not-translated.md` rows | 2 | 141 | 208 | 2 | 88 | 0 | 441 |
+| `not-translated.md` rows | 2 | 140 | 208 | 2 | 88 | 0 | 440 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 219 | 350 | 2 | 88 | 5 | 666 |
+| All | 2 | 217 | 350 | 2 | 88 | 5 | 664 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -572,7 +572,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (32 items)
+### Group 2: the interface and the admin tools (30 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -595,7 +595,6 @@ D359); the achievements (D332's, allowed by D359).
 | admin: the admin campaign's leftovers | 3 | `code/datums/components/jukebox.dm`; `code/controllers/subsystem/ticker.dm:78; `code/controllers/subsystem/air.dm` (ui) |
 | admin: map export | 2 | live-partial rows of section "Gaps J3"; live-partial rows of section "Gaps S3" |
 | interface: the tgui kit and the client's presentation | 2 | `tgui/packages/tgui/interfaces/Hypertoru; `OperatingComputer.tsx` (the operations' |
-| minigames: basketball | 2 | code/datums/minigames_menu.dm:58; modules/basketball/controller.dm, basket |
 | minigames: deathmatch | 2 | code/datums/minigames_menu.dm:64; deathmatch_modifier.dm:600 |
 | interface: the client checks | 2 | the client |
 | interface: one item each | 4 | `code/modules/client/verbs/ooc.dm:77-93`; `code/modules/antagonists/blob/overmind.; `tutorials/_tutorial.dm:117`; `griddle.dm:50` (`IsContainedAtomAccessi |
