@@ -140,8 +140,8 @@ public partial class datum_controller_subsystem_tts : datum_controller_subsystem
                 if (Dm.num(get_dist_euclidean(turf_loc, turf_source)) <= 1)
                     pressure_factor = max(pressure_factor, 0.15f); //touching the source of the sound
                 sound_volume *= pressure_factor;
-                if (sound_volume <= 0)
-                    continue; // tg plays it silent
+                if (MathF.Round(sound_volume) <= 0)
+                    continue; // tg plays it silent; the sink sends the volume rounded to a whole number, so one that rounds to 0 is silent too
                 if (voiced != null && voiced.Contains(listening_mob))
                     continue; // DEVIATION(DVnew-1): already voiced from an earlier radio of this broadcast
                 if (DmWorldState.Current.Sinks.Messages.Tts(listening_mob.client, actual_target, heard, speaker as string, pitch, sound_volume, filter, special_filters, radio_frequency, own))

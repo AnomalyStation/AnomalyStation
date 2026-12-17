@@ -136,4 +136,50 @@ public sealed class TtsRadioGameplayTests
         foreach (string name in new[] { "Alice", "Bob", "Carol" })
             Assert.Single(lines[name], m => IsRadioCopy(m, "Probe one"));
     }
+
+    // A copy too quiet to hear does not use up the listener's turn: Carol's radio is made first and her speaker stands in thin air (about
+    // 10 kPa, so Carol's copy to Bob rounds to loudness 0). Bob, who holds no radio, still gets the audible copy from Alice's radio.
+    [Fact]
+    public void A_radio_copy_too_quiet_to_hear_leaves_the_listener_the_audible_copy()
+    {
+        using var w = new RealHeadlessWorld(config: Config(19272));
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        RealHeadlessWorld.Player bob = w.Join("Bob");
+        RealHeadlessWorld.Player carol = w.Join("Carol");
+        var lines = new Dictionary<string, List<TtsMessage>> { ["Alice"] = new(), ["Bob"] = new(), ["Carol"] = new() };
+        foreach (RealHeadlessWorld.Player p in new[] { alice, bob, carol })
+        {
+            string name = p.Name;
+            p.Client.TtsReceived += m => lines[name].Add(m);
+        }
+        w.Run(4 * Second);
+
+        var aliceMob = (mob_living_carbon_human)w.MobOf(alice);
+        var bobMob = (mob_living_carbon_human)w.MobOf(bob);
+        var carolMob = (mob_living_carbon_human)w.MobOf(carol);
+        turf thin, near;
+        using (w.World.Enter())
+        {
+            thin = (turf)locate(5, 5, 1);
+            near = (turf)locate(7, 5, 1);
+            Waiting.NoSleep(carolMob.forceMove(thin));
+            Assert.True(Dm.truthy(Waiting.NoSleep(carolMob.put_in_r_hand(Dm.@new<obj_item_radio>(thin)))));
+            Waiting.NoSleep(aliceMob.forceMove(near));
+            Assert.True(Dm.truthy(Waiting.NoSleep(aliceMob.put_in_r_hand(Dm.@new<obj_item_radio>(near)))));
+            Waiting.NoSleep(bobMob.forceMove(near)); // Bob holds no radio
+        }
+        w.Run(Second);
+
+        // The tile holds only 10.5 mol of oxygen (about 10.2 kPa), so a copy from Carol's radio rounds to loudness 0. The moles list is
+        // replaced whole: set_gas alone left the room's other gases in it.
+        using (w.World.Enter())
+        {
+            var air = (datum_gas_mixture)Waiting.NoSleep(thin.return_air());
+            air.moles = Dm.list(Dm.kv(GAS_O2, 10.5f));
+        }
+        alice.Session.Say(new SayOut(SayTypes.Entry, SayChannels.Say, ":rProbe one", false));
+        w.Run(4 * Second);
+        TtsMessage heard = Assert.Single(lines["Bob"], m => IsRadioCopy(m, "Probe one"));
+        Assert.True(heard.Volume > 0, $"Bob's radio copy is silent (loudness {heard.Volume})");
+    }
 }
