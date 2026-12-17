@@ -83,11 +83,13 @@ public static class PieceParts
 
     /// <summary>
     /// D288: a door that shut is opaque in tg (door.dm's opacity), so it casts every lamp's shadow as a wall does: an airlock or a blast door, not a
-    /// glass one (glass = TRUE: tg's glass airlocks and window shutters), a firelock or a windoor, which tg's light passes.
+    /// glass one (glass = TRUE: tg's glass airlocks, window shutters and elevator doors; a material door's transparent kinds), a firelock or a windoor, which tg's
+    /// light passes.
     /// </summary>
     public static bool BlocksLight(RenderKind shape, string typePath)
         => shape is RenderKind.Airlock or RenderKind.PodDoor && typePath != null
-            && !typePath.Contains("glass", StringComparison.Ordinal) && !typePath.Contains("/shutters/window", StringComparison.Ordinal);
+            && !typePath.Contains("glass", StringComparison.Ordinal) && !typePath.Contains("/shutters/window", StringComparison.Ordinal)
+            && !typePath.Contains("/poddoor/lift", StringComparison.Ordinal) && !typePath.Contains("/mineral_door/transparent", StringComparison.Ordinal);
 
     /// <summary>True when the shape's picture is a flat colour swatch rather than the entity's picture (bars, a light's glow).</summary>
     public static bool UsesSwatch(RenderKind shape) => shape is RenderKind.Grille or RenderKind.LightFixture;

@@ -32,6 +32,7 @@ Other ways to run it:
 | `dotnet run -c Release --project src/Server -- --realtime --map metastation --client-console` | players may also type the server console's commands (spawn of any type, teleport, list, kick, status, quit) in their dev console |
 | `dotnet run -c Release --project src/Server -- --realtime --map metastation --bind 0.0.0.0` | LAN play. Players' dev commands are then **off** unless `--dev-commands` is given (the server console always has them) |
 | `godot-mono --path godot -- --connect=127.0.0.1:7777 --sim-latency 100 --sim-loss 2` | a bad network, for the prediction |
+| `godot-mono --path godot --resolution 1280x720 -- --windowed --connect=127.0.0.1:7777` | the client in a window of that size: the game starts fullscreen otherwise (the fullscreen key switches it at any time) |
 | `dotnet tools/Anomaly.Tools.Bots/bin/Release/net10.0/Anomaly.Tools.Bots.dll --bots 10 --minutes 5 --behaviour mixed` | bots that join and walk around |
 
 Every server option (port, seed, record and replay, metrics) is in `config/server.txt`.
@@ -44,7 +45,9 @@ Unzip it anywhere and keep its folders together.
   port 7777, which the firewall must let in); arguments go to it: `run-server.cmd --map metastation`,
   `./run-server.sh --map metastation --dev-commands`. A server on a VPS: [hosting.md](hosting.md).
 - The Windows client: `AnomalyStation.exe`, then the server's address
-  on the connect screen, or `AnomalyStation.exe -- --connect=SERVER_IP:7777 --name=YourName`.
+  on the connect screen, or `AnomalyStation.exe -- --connect=SERVER_IP:7777 --name=YourName`. It starts fullscreen;
+  `AnomalyStation.exe --resolution 1280x720 -- --windowed` starts it in a window of that size (1920x1080 without
+  `--resolution`), and the fullscreen key switches between the two at any time.
 - The macOS client: `Anomaly Station.app`. A copy that came over the internet or a chat is quarantined (macOS calls it
   damaged); clear that once with `xattr -dr com.apple.quarantine "Anomaly Station.app"`. From Terminal:
   `"Anomaly Station.app/Contents/MacOS/Anomaly Station" -- --connect=SERVER_IP:7777`.
@@ -157,6 +160,7 @@ turf WHO faces, or on the turf at those map coordinates.
 | `breach WHO \| X Y [Z]` | that turf becomes space; the windows and doors on it are removed |
 | `patch WHO \| X Y [Z]` | a space turf becomes plating |
 | `valve WHO \| X Y [Z]` | opens or closes the valve of the canister there |
+| `door WHO \| X Y [Z]` | opens the door there, or shuts it when it is open, past its access and power as a forced opening does (still animated); a bolted or welded door stays |
 | `areapower X Y [Z] equip\|light\|environ\|all on\|off` | a power channel of the room at those coordinates, as its power controller sets it: with `light off` the fixtures of the room fall back on their emergency cells (a dim red light, dark after about ten minutes) and `light on` brings them back |
 | `emp X Y [Z] HEAVY LIGHT` | an electromagnetic pulse at those coordinates, as the admin EM Pulse does: machines, cells, suits, jetpacks and lockers within HEAVY tiles are hit hard and out to LIGHT tiles lightly (power cells drain, doors and alarms trip, a worn suit or jetpack is disabled) |
 | `irradiate X Y [Z] INTENSITY [THRESHOLD]` | a radiation pulse at those coordinates, as tg's `radiation_pulse` sends it: it reaches INTENSITY tiles and stops where the walls, doors and windows on its way bring its insulation down to THRESHOLD (0.7 by default: one wall); people and items it reaches may be irradiated (a green glow, toxin damage and burns over time), except a person in a full radiation suit and hood. With four numbers a last one under 1 is the THRESHOLD |

@@ -2128,6 +2128,28 @@ public static class DevCommands
     }
 
     /// <summary>
+    /// <c>door</c>: opens the shut door on <paramref name="target"/> or shuts an open one, as tg's forced opening does (FORCING_DOOR_CHECKS: past its access
+    /// and power, still animated; a bolted or welded door stays); a material door switches through its own SwitchState.
+    /// </summary>
+    public static string Door(turf target)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        string where = Inv($"({Dm.str(target.x)},{Dm.str(target.y)},{Dm.str(target.z)})");
+        obj_machinery_door door = Dm.locate<obj_machinery_door>(target);
+        if (door != null)
+        {
+            bool shut = Dm.truthy(door.density);
+            Waiting.Detach(shut ? door.open(FORCING_DOOR_CHECKS) : door.close(FORCING_DOOR_CHECKS));
+            return Inv($"door: {Dm.str(door.name)} at {where} {(shut ? "opening" : "closing")}");
+        }
+        obj_structure_mineral_door mineral = Dm.locate<obj_structure_mineral_door>(target);
+        if (mineral == null)
+            return "door: no door at " + where;
+        Waiting.Detach(mineral.SwitchState());
+        return Inv($"door: {Dm.str(mineral.name)} at {where} {(Dm.truthy(mineral.door_opened) ? "closing" : "opening")}");
+    }
+
+    /// <summary>
     /// M4b slice 2 (the air alarms' tgui window is M9): <c>airmode</c> selects a mode on the air alarm of
     /// <paramref name="who"/>'s area through tg's <c>select_mode</c>, as the window's mode list does: the mode's
     /// <c>apply</c> sets the area's air vents and scrubbers (siphon: the vents off, the scrubbers siphoning; filtering: tg's

@@ -20,7 +20,7 @@ as [SECURITY.md](SECURITY.md) explains, not in a public issue.
 ## Ways to help
 
 - **Report bugs.** The easiest way to help: play the game and report what goes wrong in
-  [GitHub Issues](https://github.com/Noardewyn/AnomalyStation/issues) (the bug report form asks for what we need).
+  [GitHub Issues](https://github.com/AnomalyStation/AnomalyStation/issues) (the bug report form asks for what we need).
 - **3D modelling and art.** We need 3D modellers and artists: many machines, items and creatures still need models.
   If you want to make 3D models, two guides explain how:
   - [Modeling station props](docs/guides/station-modeling-guide.md) is for artists and needs no programming: how to find

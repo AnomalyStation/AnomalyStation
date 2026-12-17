@@ -16,12 +16,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins manage admins and ranks in the Permissions Panel, kept across restarts, and hosts can use a player whitelist (Whitelist CKey).
 - Admins get the shuttle chat links (CentCom recall, Move and Lock/Unlock Shuttle); by default the panel cannot change admins.txt admins and ranks.
 - Ghosts can play capture the flag: vote from the Minigames menu, join a team, take the enemy flag home; admins load, unload and instagib the arenas.
-
 - The basketball minigame: ghosts sign up in its lobby from the Minigames menu, play on one of eight stadiums in team uniforms with a referee, and the losers are dusted.
 - The deathmatch minigame: ghosts host and join lobbies from the Minigames menu, pick a map, loadout and modifiers, and fight it out on one of 21 arenas.
 - Uploaded jukebox tracks and custom round end sounds now reach every player, and admins can save jukebox tracks and exported maps to their computer.
 - Admins' Hitsplat, Stackout and Fully Immerse smites, the admin imaging goggles' area view, the field debug multitool and the debug and VR outfits work.
-
 - Admins' Puzzgrid smite (a four-by-four puzzle window the others must solve to free the target) and its config check verb, and the traitors' rumble royale kit, work.
 - Admins get the rest of tg's admin verbs: There Can Be Only One, Possess and Release, Reset Tram, Make pAI, Spawn Debug Full Crew, and more.
 - The proc call circuit component, gondola pods and newscaster photos work.
@@ -66,6 +64,37 @@ client's top-right corner, in its window title and in the first line of the serv
 - The dish drive, the Sheet-meister 2000 and the bluespace scrubber and receiver work; cargo's flora turtle grows a tree that tends plants.
 - Admins can spawn tg's unused ghost roles (exile, escaped prisoner, hotel staff, bar patron, skeletal guardians) and cerulean and slime corpses.
 - Hosts can set each job's slots, playtime, account and character age and human authority in tg's jobconfig.toml.
+- Admins' View Variables can delete a space vine cluster, start Nar'Sie's roundender and take Deadchat Plays off a thing again.
+
+### Fixed
+
+- Using an item on a rune, decal or other effect no longer says "not ported yet": a Codex Morbus cast without a catalyst now says "no catalyst!".
+- A ghost or free camera inside a wall sees the mobs and items beyond it again; they vanished while the camera was in the wall.
+- A slow-loading client is no longer told "Statpanel failed to load"; an opened stat panel stands over the chat instead of under its lines.
+- Beams run from where their ends are drawn: the revenant's overload bolt leaves the floor light itself and strikes the victim's body.
+- Chat and windows colour text written with any CSS colour name, such as the demon window's light blue Blood Jaunt.
+- A spell that can't be cast says why only when clicked, not every time its button updates (the nightmare's "It isn't dark enough here!").
+- The separatist's info window wraps its text over its nation's colour, and its questions header is tg's big bold one with its icon.
+- The arrivals shuttle, cargo, the brig cells, the requests consoles, the turbine and other machines now make their station announcements.
+
+## [1.28.0-pre-alpha] - 2026-12-16
+
+### Protocol
+
+- Network protocol 117: clients and servers older than 1.28.0-pre-alpha cannot connect to this version.
+
+### Added
+
+
+
+- The desk bell has a new 3D model whose plunger goes down when it is rung.
+- Sprites in the world are one pixel thick instead of flat, and loose items stand upright instead of turning to the camera.
+- Hedges join into one bush as sandbags do, a bonfire shows its grill and stake in 3D, and the circuit money bot has a 3D model.
+- 3D models for plumbing, portable generators, floodlights, the modular shield, holo barriers, platforms, barricades, building frames and chairs.
+- Sandbags are waist-high 3D bag walls that join their neighbours, corners and runs, instead of flat pictures.
+- 3D models for 36 department machines (manufactorio, quantum pad, law racks, circuit shells, mail sorter, bonfire, safes and more), with their states.
+- Security cameras are 3D on their walls, their body sweeping and lights blinking as tg's do; EMPed ones spark.
+- 3D doors: abductor, cult, bronze, pod, syndicate, material and lift airlocks, syndicate shutters, puzzle, mineral and paper doors, edge firelocks.
 - Ghosts get Auto Follow Debris while a meteor or rod flies; admin ghosts can toggle AI interaction with machines and drag ghosts into bodies.
 - Admins open asay with the admin say key (F3 in Classic TG) and use dead chat with :d; a station charter's custom name reaches them with a REJECT link.
 - Role bans in the server's database now hold, as in tg: OOC, custom emotes, jobs, antagonists and ghost roles; an admin who passes a ban is told on joining.
@@ -96,19 +125,39 @@ client's top-right corner, in its window title and in the first line of the serv
 - Loadout: the Character Setup's Loadout page picks hats, glasses, pocket items and more to wear over your job's clothes; also height and PDA prefs.
 - Personalities: pick up to your limit on the Character Setup's Personality page; they change how your character's mood reacts in the round.
 - Away missions: the gateway reaches the eight away missions (the museum, the beach, the academy and more), loaded by an admin or at round start.
-- Admins' View Variables can delete a space vine cluster, start Nar'Sie's roundender and take Deadchat Plays off a thing again.
+
+### Changed
+
+- The game starts fullscreen; the fullscreen key still switches it to a window.
+- The game opens straight into fullscreen on its title picture, without Godot's blank gray window and black screen.
+- The fullscreen key works on the connect screen too, and leaving fullscreen gives a normal-sized window in the middle of the screen.
+- tg's radial menus (coffee maker, toolbox, suit storage and others) are drawn twice as large.
+- Cursor mode frames the screen in a thin white line; its hint and the Stat Panel button use the pixel font.
+- Settings → Accessibility → Fonts picks a font for each kind of text, with Default (pixel labels, titles and alerts) and Plain (all Verdana) presets.
+- The version line always shows, larger and in the pixel font; its Settings switch is gone.
+- Key caps on HUD buttons and slots are a quarter smaller, so they cover less of the icon.
+- The chat's settings gear sits at the header's left, and its panel uses the tabs' small text with tighter rows.
+- The connect, loading and between-rounds screens show the game's logo over its picture, with tg's pixel fonts and a thicker loading bar.
+- The loading, lobby, connect and between-rounds screens show a new, darker picture of a station corridor.
 
 ### Fixed
 
-- Using an item on a rune, decal or other effect no longer says "not ported yet": a Codex Morbus cast without a catalyst now says "no catalyst!".
-- A ghost or free camera inside a wall sees the mobs and items beyond it again; they vanished while the camera was in the wall.
-- A slow-loading client is no longer told "Statpanel failed to load"; an opened stat panel stands over the chat instead of under its lines.
-- Beams run from where their ends are drawn: the revenant's overload bolt leaves the floor light itself and strikes the victim's body.
-- Chat and windows colour text written with any CSS colour name, such as the demon window's light blue Blood Jaunt.
-- A spell that can't be cast says why only when clicked, not every time its button updates (the nightmare's "It isn't dark enough here!").
-- The separatist's info window wraps its text over its nation's colour, and its questions header is tg's big bold one with its icon.
-- The arrivals shuttle, cargo, the brig cells, the requests consoles, the turbine and other machines now make their station announcements.
+- Security cameras hang on directional windows and false walls too, and no camera floats in the air as a flat picture any more.
+- Portable flashers stand on the floor, and the captain's spare ID safe and the table keycard reader on their tables, instead of hanging on walls.
+- A restarted round loads MetaStation Tall again: the map rotation now holds only MetaStation Tall.
+- Pixel text is sharp in the HUD and scaled windows (Settings, Esc menu, tgui), at even pixel sizes with a clean bold; tgui section titles lose their white specks; job names clear their row's edge.
+- Buttons with their own rows of text, such as the latejoin menu's jobs, keep the text inside the frame.
+- Settings is drawn at the screen's scale again: on a 4K screen it is no longer half-size, as the Esc menu and machine windows are.
+- Personality cards keep their text inside the card frame instead of running over the border.
+- The loadout preview fills its panel and the item category tabs span the full width; antagonist icons stay round next to long names.
+- Object names no longer show a box glyph before them in tooltips (tg's \proper and \improper markers).
+- Long tooltips in the settings and other windows wrap into a few lines instead of running off the screen.
+- The look-at hint by the crosshair shows only the name (no type path), and the Cursor mode hint grows on large screens.
+- On 4K and other large screens, menus, tooltips, the Guidebook, Stat Panel and minimap windows, and the crosshair prompt are larger.
+- On 4K, dropdowns in Settings are no longer doubled in size, and Settings keeps the size you gave it when the resolution changes.
+- Two-tile doors (wide glass airlocks, tram doors) draw both halves and slide open as a whole.
 - The State Laws window of the AI, cyborgs and pAIs shows its list of laws to pick again; it was drawn empty.
+- Smoke and other particles of a wall-mounted thing rise from the thing on the wall, not from the middle of its tile.
 - The tutorials' "Remind me later" button is dark with one line of text; the hint picture starts under the crosshair and fades out.
 - A body or thing on your own tile, like the body a ghost leaves, no longer fills the view; it shows when you look down, as your own body does.
 - The roulette table's window stacks its bet buttons as in tg and fits without a horizontal scrollbar.

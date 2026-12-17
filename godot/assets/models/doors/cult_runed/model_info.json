@@ -1,0 +1,46 @@
+{
+  "source": "assets/tg/icons/obj/doors/airlocks/cult/runed/cult.png",
+  "state": "closed",
+  "rect": [
+    64,
+    0,
+    32,
+    32
+  ],
+  "source_sha256": "0152b34145dd9b83e326b5262723205c83b81edce908f21d7a94ea33e8aac1bf",
+  "parts": {
+    "cult_runed_Door_Left": {
+      "triangles": 184,
+      "open_offset_godot": [
+        -1.125,
+        0,
+        0
+      ],
+      "layers": [
+        "closed",
+        "fill_closed"
+      ]
+    },
+    "cult_runed_Door_Right": {
+      "triangles": 232,
+      "open_offset_godot": [
+        1.0,
+        0,
+        0
+      ],
+      "layers": [
+        "closed",
+        "fill_closed"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "animation": "Open (reverse to close)",
+  "triangles": 416,
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.185
+  ]
+}

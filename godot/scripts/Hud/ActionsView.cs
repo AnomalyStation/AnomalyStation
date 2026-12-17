@@ -248,7 +248,7 @@ public partial class ActionsView : Control
     {
         if (_slots == null)
             return;
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.ActionBar);
         bool dragging = Mouse.Dragging;
         int labelPercent = _options?.Sizes.HudLabels ?? 100;
         // the row: over tg's pictures each slot's states and key cap; while dragging the empty slots too (DV795: or always, with the option)
@@ -373,7 +373,7 @@ public partial class ActionsView : Control
         {
             int size = FontPx(UiTokens.SwapCapFont, _unit);
             float inset = MathF.Round(UiTokens.SwapCapInset * _unit);
-            DrawStringOutline(font, new Vector2(cell.Left + inset, cell.Bottom - inset), count, HorizontalAlignment.Left, -1, size, Math.Max(1, (int)Math.Round(3 * _unit)), Colors.Black);
+            MenuStyle.DrawOutline(this, font, new Vector2(cell.Left + inset, cell.Bottom - inset), count, HorizontalAlignment.Left, -1, size, Math.Max(1, (int)Math.Round(3 * _unit)), Colors.Black);
             DrawString(font, new Vector2(cell.Left + inset, cell.Bottom - inset), count, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(UiTokens.LocalText));
         }
         if (picture && _options?.Hud.ShowKeyLabels == true && _replica != null && _replica.Screen.TryGetValue(button, out ScreenEntry keyed)
@@ -384,7 +384,7 @@ public partial class ActionsView : Control
             float inset = MathF.Round(UiTokens.SwapCapInset * _unit);
             var at = new Vector2(cell.Left + inset, cell.Top + inset + size);
             float width = cell.Width - 2 * inset;
-            DrawStringOutline(font, at, boundKey, HorizontalAlignment.Right, width, size, Math.Max(1, (int)Math.Round(3 * _unit)), Colors.Black);
+            MenuStyle.DrawOutline(this, font, at, boundKey, HorizontalAlignment.Right, width, size, Math.Max(1, (int)Math.Round(3 * _unit)), Colors.Black);
             DrawString(font, at, boundKey, HorizontalAlignment.Right, width, size, ChatLines.Rgba(UiTokens.LocalText));
         }
     }
@@ -461,7 +461,7 @@ public partial class ActionsView : Control
             DrawTextureRect(CombatPicture, R(at), false, new Color(1f, 1f, 1f, alpha));
             return;
         }
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.ActionBar);
         int labelPercent = rowSlot == 0 ? 100 : _options?.Sizes.HudLabels ?? 100;
         float unit = cell.Width / UiTokens.HotbarSlot;
         int size = UiTokens.HudLabelFont(UiTokens.SwapCapFont * unit, labelPercent);

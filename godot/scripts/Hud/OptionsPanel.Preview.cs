@@ -385,7 +385,7 @@ public partial class OptionsPanel
                 pixels.Text = $"{n} px";
                 pixels.AddThemeColorOverride("font_color", MenuStyle.ColorsOf(_options.Theme).Accent);
                 Vector2 size = cell != null ? Vector2.One * n :
-                    MenuStyle.BodyFont.GetStringSize("Medical · Supplies are ready.", HorizontalAlignment.Left, -1, n) + new Vector2(5, 4);
+                    MenuStyle.FontOf(FontRole.ChatLog).GetStringSize("Medical · Supplies are ready.", HorizontalAlignment.Left, -1, n) + new Vector2(5, 4);
                 image.CustomMinimumSize = (size / SampleScale()).Ceil();
                 column = Math.Max(column, image.CustomMinimumSize.X + 8);
                 image.QueueRedraw();

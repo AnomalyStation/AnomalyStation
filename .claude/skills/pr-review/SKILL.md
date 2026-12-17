@@ -47,7 +47,7 @@ A malicious or clearly unsafe change is a blocker; then skip step 4 and say why.
 
 ## 4. Build and test
 
-The PR is untrusted code. If its author is not the repository owner (`Noardewyn`) or `isCrossRepository` is true, ask the user before building or running it.
+The PR is untrusted code. If its author is not the project maintainer (`Noardewyn`) or `isCrossRepository` is true, ask the user before building or running it.
 
 Check out the PR head into a temporary worktree, never into the user's tree:
 

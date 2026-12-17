@@ -26,6 +26,32 @@ public class WallFinTests(ITestOutputHelper output)
         Assert.Equal((PlacedKind.WallDecal, true), (placed.Kind, placed.Fin));
     }
 
+    // tg's supports (atom_mounted.dm get_mountable_objects): a camera at 10,10 facing south hangs on a directional window standing on the north edge of 10,9,
+    // or on a false wall there; with a diagonal dir on the side of it that has a wall; with no support where it points, on a wall beside it, never in the air.
+    [Fact]
+    public void A_camera_hangs_on_what_tg_hangs_it_on_and_never_in_the_air()
+    {
+        const string camera = "/obj/machinery/camera/directional/south";
+        Func<int, int, int, bool> noWalls = (x, y, z) => false;
+        Assert.True(WallMounts.TryPlace(camera, 10, 10, 1, ByondDirConst.South, 0, 0, noWalls, out byte face, out _, out _,
+            (x, y, z, side) => (x, y, side) == (10, 9, ByondDirConst.North)));
+        Assert.Equal(ByondDirConst.South, face);
+        Assert.False(WallMounts.TryPlace(camera, 10, 10, 1, ByondDirConst.South, 0, 0, noWalls, out _, out _, out _,
+            (x, y, z, side) => (x, y, side) == (10, 9, ByondDirConst.South))); // a pane on the far edge of that tile is no support here
+        var index = new PlanIndex();
+        index.Add(new PlanEntity(2, "/obj/structure/falsewall", 10, 9, 1, ByondDirConst.South, TableRef.Public(1), 0, 0, LightState.None, "wall"));
+        Assert.True(WallMounts.TryPlace(camera, 10, 10, 1, ByondDirConst.South, 0, 0, noWalls, out face, out _, out _, index.MountsOn));
+        Assert.Equal(ByondDirConst.South, face);
+        // a south-west camera beside a west wall
+        Assert.True(WallMounts.TryPlace("/obj/machinery/camera", 10, 10, 1, 10 /* south-west */, 0, 0, (x, y, z) => (x, y) == (9, 10), out face, out _, out _));
+        Assert.Equal(ByondDirConst.West, face);
+        // pointing at open floor, with a wall to its east
+        Assert.True(WallMounts.TryPlace(camera, 10, 10, 1, ByondDirConst.South, 0, 0, (x, y, z) => (x, y) == (11, 10), out face, out _, out _));
+        Assert.Equal(ByondDirConst.East, face);
+        // other wall furniture keeps tg's rule: beside open floor it is no mount
+        Assert.False(WallMounts.TryPlace("/obj/machinery/light_switch/directional/south", 10, 10, 1, ByondDirConst.South, 0, 0, (x, y, z) => (x, y) == (11, 10), out _, out _, out _));
+    }
+
     [Theory]
     [InlineData(ByondDirConst.North)]
     [InlineData(ByondDirConst.South)]

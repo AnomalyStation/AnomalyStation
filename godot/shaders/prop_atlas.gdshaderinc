@@ -26,8 +26,16 @@ uniform float wall_height = 2.0; // WorldScale.WallHeight (D119); the pod door r
 uniform float item_scale = 0.5; // WorldScale.ItemScale (D121)
 uniform float floor_lift = 0.0; // the least a floor decal floats above the floor (metres): the planner's height (FloorLayers.BaseLift and up) is all of it
 uniform float frame_half = 1.0; // half the icon square (metres): its centre's height in a billboard's frame (BYOND turns a transform about it)
+// A picture turned to the eye (modes 0, 3, 5) and a flat item (mode 4) are drawn anomaly_sprite_thickness of their own pixels thick (sprite_trace.gdshaderinc).
+#define SPRITE_TEXEL_ALPHA(base, cell) texelFetch(atlas, ivec3(base.xy + cell, base.z), 0).a
+#include "res://shaders/sprite_trace.gdshaderinc"
+// the map editor: every standing picture faces the eye fully, so the view from straight above shows it (Billboard.FaceEyeEverywhere)
+global uniform bool anomaly_face_eye;
 
 varying vec2 v_tex;
+// a thick picture: xyz the ray from the eye in texel space (x right, y down the picture, z 0 at the front face to 1 at the back), w the fragment's z
+// (one slot: see the varying budget below)
+varying vec4 v_vol;
 varying vec4 v_rect;
 varying vec3 v_world;
 // The scalars are packed into vectors: Godot spends a whole varying slot on each varying, and Intel's UHD (JSL) on Linux allows 29 with
@@ -50,8 +58,12 @@ varying vec3 v_smooth;
 #define v_door_y v_smooth.y
 // the world height above which a fragment is not drawn (a rising pod door is hidden by the ceiling); far above everything else
 #define v_clip v_flat_b.z
-// the picture's atlas id: its emission mask's rectangle is the id's third metric
-#define v_atlas_id v_flat_b.w
+// the picture's atlas id (its emission mask's rectangle is the id's third metric) in the whole part, and 0.5 added for a thick picture,
+// traced (v_vol): one slot for both (the varying budget above); set them with SET_ATLAS_ID and SET_THICK
+#define v_atlas_id floor(v_flat_b.w)
+#define v_thick step(0.25, fract(v_flat_b.w))
+#define SET_ATLAS_ID(id) v_flat_b.w = float(id) + fract(v_flat_b.w)
+#define SET_THICK() v_flat_b.w = floor(v_flat_b.w) + 0.5
 varying flat vec4 v_modulate; // M4v: an animation's colour and alpha factors (a billboard's), else 1
 // A flat-colour model piece (instance custom w = 2: its material is Flat, no shading painted into it, a canister's): the world has no directional light, so
 // it is shaded by its face's normal, toward the eye and up lighter, its silhouette's faces darker (the owner, 2026-10-20: the canisters looked flat); else 1.
@@ -75,6 +87,8 @@ void vertex() {
 	v_shadow_pass = distance(INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz) > 0.001 ? 1.0 : 0.0;
 	v_pane = 0.0;
 	v_clip = 100000.0;
+	v_flat_b.w = 0.0; // atlas id 0, flat
+	v_vol = vec4(0.0);
 	v_door_x = 0.0;
 	v_door_y = 0.0;
 	v_modulate = vec4(1.0);
@@ -83,7 +97,7 @@ void vertex() {
 		// A 3D model part: the mesh is the part's own; it slides open by its UV2.x.
 		vec4 rect = metric(id, 0);
 		v_rect = rect;
-		v_atlas_id = float(id);
+		SET_ATLAS_ID(id);
 		v_tex = UV;
 		bool glass = UV2.y < -8.0;
 		float steps = glass ? floor((-UV2.y + 8.0) / 16.0) : 0.0;
@@ -108,18 +122,22 @@ void vertex() {
 		VERTEX.xy += COLOR.a * slide;
 		if (abs(slide.x) + abs(slide.y) > 0.0001) {
 			// A sliding part is cut at the jamb as the box panels are, and at the floor and the ceiling (an external airlock's leaves, a hatch's sections).
-			v_door_x = VERTEX.x;
+			// a two-tile door's model (custom w 4 and up: tg's multi_tile airlocks) has its jamb at the far edge of its second tile
+			v_door_x = VERTEX.x / (INSTANCE_CUSTOM.w > 3.5 ? 2.0 : 1.0);
 			v_door_y = VERTEX.y * 2.0 / wall_height - 1.0;
 		}
 		v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec3 n = mat3(MODEL_MATRIX) * NORMAL;
-		if (INSTANCE_CUSTOM.w > 1.5 && length(n) > 0.00001) {
+		if (mod(INSTANCE_CUSTOM.w, 4.0) > 1.5 && length(n) > 0.00001) {
 			n = normalize(n);
 			vec3 to_eye = normalize(INV_VIEW_MATRIX[3].xyz - v_world);
 			v_shade = 0.55 + 0.3 * abs(dot(n, to_eye)) + 0.15 * max(n.y, 0.0);
 		}
 	} else if (mode < 1.5 || mode > 2.5 && mode < 5.5) {
-		// A picture quad: the mesh is a unit quad, x from -0.5 to 0.5 and y from 0 to 1, uv.y 0 at the bottom.
+		// A picture quad: the mesh is a unit quad, x from -0.5 to 0.5 and y from 0 to 1, uv.y 0 at the bottom, with a unit-deep box behind it
+		// (z to -1, UV2.x 1 on the box's other faces) that only a thick picture keeps.
+		float box_z = -VERTEX.z;
+		bool box_face = UV2.x > 0.5;
 		bool item = mode > 2.5 && mode < 3.5;
 		bool resting = mode > 4.5;
 		bool billboard = mode < 0.5 || item || resting;
@@ -137,7 +155,7 @@ void vertex() {
 		vec4 rect = metric(id, 0);
 		vec4 quad = metric(id, 1);
 		v_rect = rect;
-		v_atlas_id = float(id);
+		SET_ATLAS_ID(id);
 		v_tex = vec2(UV.x, UV.y);
 		if (billboard) {
 			// An item is drawn at item_scale about the bottom centre of its picture, which rests on the origin; a billboard keeps the picture's own place in its frame.
@@ -150,10 +168,11 @@ void vertex() {
 			mat2 turn = mat2(MODEL_MATRIX[0].xy, MODEL_MATRIX[1].xy);
 			VERTEX.xy = turn * (VERTEX.xy - pivot) + pivot + vec2(MODEL_MATRIX[1].z, 0.0);
 			v_modulate = vec4(1.0 - MODEL_MATRIX[2].x, 1.0 - MODEL_MATRIX[2].y, MODEL_MATRIX[2].z, 1.0 - MODEL_MATRIX[0].z);
-			// A billboard turned about the vertical axis only: its right is the camera's right on the ground plane. An item faces the eye fully:
-			// its up is the camera's up, tilted back about its feet (the owner, 2026-11-19; picture_billboard.gdshader's face_eye)
+			// A billboard turned about the vertical axis only: its right is the camera's right on the ground plane. An item stands on its
+			// surface the same way (thick pictures: it shows its sides seen from above instead of tilting back to the eye). In the map editor
+			// every one faces the eye fully: its up is the camera's up, tilted back about its feet
 			vec3 right = normalize(vec3(INV_VIEW_MATRIX[0].x, 0.0, INV_VIEW_MATRIX[0].z));
-			vec3 up = item ? cross(INV_VIEW_MATRIX[2].xyz, right) : vec3(0.0, 1.0, 0.0);
+			vec3 up = anomaly_face_eye ? cross(INV_VIEW_MATRIX[2].xyz, right) : vec3(0.0, 1.0, 0.0);
 			up = normalize(vec3(up.x, max(up.y, 0.0), up.z)); // T5a: past straight down the camera's up points into the floor; there it lies flat
 			vec3 back = cross(right, up);
 			MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(right, 0.0), vec4(up, 0.0), vec4(back, 0.0), MODEL_MATRIX[3]);
@@ -163,6 +182,20 @@ void vertex() {
 			MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
 			NORMAL = vec3(0.0, 0.0, 1.0);
 			v_world = here + vec3(0.0, 0.3, 0.0);
+			// A thick picture: its box goes thickness pixels behind the front face (a pixel is quad.y / rect.w metres at scale s). The ray from the
+			// eye to this vertex, taken into texel space, interpolates to the exact ray of each fragment (the map is affine).
+			float depth = s * anomaly_sprite_thickness * quad.y / max(rect.w, 1.0);
+			mat2 turn_s = turn * mat2(vec2(s * quad.x, 0.0), vec2(0.0, s * quad.y));
+			mat3 unit_to_model = mat3(vec3(turn_s[0], 0.0), vec3(turn_s[1], 0.0), vec3(0.0, 0.0, -depth));
+			mat3 unit_to_view = mat3(MODELVIEW_MATRIX) * unit_to_model;
+			if (depth > 0.0 && rect.z > 0.5 && abs(determinant(unit_to_view)) > 1e-12) {
+				VERTEX.z = -depth * box_z;
+				vec3 at_view = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+				vec3 ray = PROJECTION_MATRIX[3][3] != 0.0 ? vec3(0.0, 0.0, -1.0) : at_view;
+				vec3 unit_ray = inverse(unit_to_view) * ray;
+				v_vol = vec4(unit_ray.x * rect.z, -unit_ray.y * rect.w, unit_ray.z, box_z);
+				SET_THICK();
+			}
 		} else if (floor_decal) {
 			// A hatch lying on the floor, seen from above the way BYOND draws the map: the picture's right is east (+x) and its up is north (-z); the icon square's
 			// centre is the tile's centre, so the picture's height above the square's bottom edge (quad.w + y, 2 m up to the square's top) runs from z = +1 to z = -1.
@@ -171,9 +204,21 @@ void vertex() {
 			VERTEX = vec3(quad.z + VERTEX.x * quad.x, floor_lift + COLOR.g / 16.0, 1.0 - (quad.w + VERTEX.y * quad.y));
 			// M4v slice 4: animate()'s look from the instance basis (identity: none), as a billboard's: the transform's linear part turns the picture in
 			// the floor's plane about the icon's centre (the tile's centre; the picture's up is north, -z); the moves are the instance's origin.
-			vec2 laid = mat2(MODEL_MATRIX[0].xy, MODEL_MATRIX[1].xy) * vec2(VERTEX.x, -VERTEX.z);
+			mat2 lay = mat2(MODEL_MATRIX[0].xy, MODEL_MATRIX[1].xy);
+			vec2 laid = lay * vec2(VERTEX.x, -VERTEX.z);
 			VERTEX.x = laid.x;
 			VERTEX.z = -laid.y;
+			// A flat item (the instance custom's z, MapRenderer) is thick as a standing one: its box rises from where it lies to the picture's face,
+			// and the ray is taken into its texels the same way (the picture's right is +x, its up -z, its depth down).
+			float depth = anomaly_sprite_thickness * length(lay[1]) * quad.y / max(rect.w, 1.0);
+			mat3 unit_to_view = mat3(VIEW_MATRIX) * mat3(vec3(lay[0].x, 0.0, -lay[0].y) * quad.x, vec3(lay[1].x, 0.0, -lay[1].y) * quad.y, vec3(0.0, -depth, 0.0));
+			if (INSTANCE_CUSTOM.z > 0.5 && depth > 0.0 && rect.z > 0.5 && abs(determinant(unit_to_view)) > 1e-12) {
+				VERTEX.y += depth * (1.0 - box_z);
+				vec3 at_view = (VIEW_MATRIX * vec4(MODEL_MATRIX[3].xyz + VERTEX, 1.0)).xyz;
+				vec3 unit_ray = inverse(unit_to_view) * (PROJECTION_MATRIX[3][3] != 0.0 ? vec3(0.0, 0.0, -1.0) : at_view);
+				v_vol = vec4(unit_ray.x * rect.z, -unit_ray.y * rect.w, unit_ray.z, box_z);
+				SET_THICK();
+			}
 			v_modulate = vec4(1.0 - MODEL_MATRIX[2].x, 1.0 - MODEL_MATRIX[2].y, MODEL_MATRIX[2].z, 1.0 - MODEL_MATRIX[0].z);
 			MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(1.0, 0.0, 0.0, 0.0), vec4(0.0, 1.0, 0.0, 0.0), vec4(0.0, 0.0, 1.0, 0.0), MODEL_MATRIX[3]);
 			MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
@@ -194,12 +239,15 @@ void vertex() {
 			NORMAL = vec3(0.0, 0.0, 1.0);
 			v_world = (placed * vec4(VERTEX, 1.0)).xyz;
 		}
+		if (box_face && v_thick < 0.5) {
+			VERTEX = vec3(0.0); // a flat picture keeps only the front face
+		}
 	} else {
 		// A shaped piece: the mesh holds every part; this instance draws one and the rest are moved out of the view.
 		float part = floor(UV2.x + 0.5);
 		vec4 rect = metric(id, 0);
 		v_rect = rect;
-		v_atlas_id = float(id);
+		SET_ATLAS_ID(id);
 		v_tex = UV;
 		if (part != want) {
 			VERTEX = vec3(0.0);
@@ -258,9 +306,30 @@ void fragment() {
 		local += vec2(0.001);
 	}
 	local = clamp(local, vec2(0.01), max(v_rect.zw - vec2(0.01), vec2(0.01)));
-	float page = floor(v_rect.y / atlas_size.y);
+	float page = floor((v_rect.y + 0.5) / atlas_size.y); // half a texel: an interpolated whole number may arrive a hair under it
 	vec2 at = v_rect.xy + local - vec2(0.0, page * atlas_size.y);
 	vec4 c = texture(atlas, vec3(at / atlas_size, page)) * v_modulate;
+	float vol_shade = 1.0;
+	vec2 mask_at = local; // where the emission mask is read: the traced texel for a thick picture
+	if (v_thick > 0.5) {
+		// A thick picture: the eye enters the box by the faces turned to it; the ray is walked through the picture's pixels (sprite_trace).
+		mat3 to_view = sprite_trace_normals(VERTEX, v_vol.xyz, PROJECTION_MATRIX[3][3] != 0.0);
+		if (!FRONT_FACING) {
+			discard;
+		}
+		// v_rect is interpolated, so its whole numbers arrive a hair off: rounded, or a truncation reads the next texel row in scattered screen rows
+		vec2 size = round(v_rect.zw);
+		vec3 p = vec3(v_tex.x * size.x, (1.0 - v_tex.y) * size.y, clamp(v_vol.w, 0.0, 1.0));
+		ivec3 base = ivec3(ivec2(round(v_rect.xy - vec2(0.0, page * atlas_size.y))), int(page));
+		ivec2 cell;
+		vec3 side;
+		if (!sprite_trace(p, v_vol.xyz, ivec2(size), base, scissor, cell, vol_shade, side)) {
+			discard;
+		}
+		NORMAL = sprite_trace_view_normal(to_view, side, NORMAL);
+		c = texelFetch(atlas, ivec3(base.xy + cell, base.z), 0) * v_modulate;
+		mask_at = vec2(cell) + vec2(0.5);
+	}
 	if (v_rect.z < 0.5 || v_world.y > v_clip) {
 		discard;
 	}
@@ -335,13 +404,13 @@ void fragment() {
 	c.rgb = anomaly_previewed(c.rgb, previewed_at, 0.0);
 	ALBEDO = c.rgb;
 	ROUGHNESS = 1.0;
-	vec3 light = anomaly_grid_light(v_world) * v_shade;
+	vec3 light = anomaly_grid_light(v_world) * v_shade * vol_shade;
 	// tg's emissives: the picture's emission mask, stored in the atlas cut as the picture is (sRGB-stored, so its value is decoded back)
 	vec4 mask_rect = metric(int(v_atlas_id + 0.5), 2);
 	bool masked = mask_rect.z > 0.5;
 	if (masked) {
 		float mask_page = floor(mask_rect.y / atlas_size.y);
-		vec3 mask = texture(atlas, vec3((mask_rect.xy + local - vec2(0.0, mask_page * atlas_size.y)) / atlas_size, mask_page)).rgb;
+		vec3 mask = texture(atlas, vec3((mask_rect.xy + mask_at - vec2(0.0, mask_page * atlas_size.y)) / atlas_size, mask_page)).rgb;
 		light = anomaly_emissive_light(light, pow(mask, vec3(1.0 / 2.2)));
 	}
 	vec3 lit = ALBEDO * light;
@@ -362,7 +431,7 @@ void fragment() {
 		NORMAL = -NORMAL;
 	}
 	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
-	EMISSION += ALBEDO * anomaly_sky_light(v_world, wn) * v_shade;
+	EMISSION += ALBEDO * anomaly_sky_light(v_world, wn) * v_shade * vol_shade;
 #ifdef GLASS_PASS
 	// a pane draws no shadow (shadows_disabled), so the ceilings cannot keep the sun off it: only the open sky lets it in
 	anomaly_sun_share = anomaly_open_sky(v_world, wn);

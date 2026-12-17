@@ -45,11 +45,14 @@ public static class AssetPreload
     /// <summary>How far the whole preload is, 0 to 1.</summary>
     public static double Progress => Math.Min(1.0, (double)Volatile.Read(ref _done) / Volatile.Read(ref _total));
 
-    /// <summary>Starts the preload once (the paths are read here, on the main thread).</summary>
+    private static bool _started;
+
+    /// <summary>Starts the preload once (the paths are read here, on the main thread); later calls do nothing.</summary>
     public static void Start()
     {
-        if (_files != null)
+        if (_started)
             return;
+        _started = true;
         IconLibrary.ProbeLoaded += (resource, ms) =>
         {
             if (resource.StartsWith("gags:", StringComparison.Ordinal) || resource.StartsWith(IconOps.Prefix, StringComparison.Ordinal))

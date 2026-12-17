@@ -1402,7 +1402,7 @@ void fragment() {
     private float FitHintLabels(LiveHudView.HandsScene scene, in HudMetrics metrics, in LiveHudLayout column, string name)
     {
         float unit = scene.HintUnit * scene.HintShare;
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.Hotbar);
         var fonts = UiTokens.HudHintFonts(unit, _view.LabelPercent);
         while (fonts.Verb > 1 && font.GetHeight(fonts.Verb) > scene.Hint.Height)
             fonts = (Math.Max(1, fonts.Key - 1), fonts.Verb - 1);
@@ -1420,7 +1420,7 @@ void fragment() {
 
     private float MeasureHint(float unit, (int Key, int Verb) fonts, string name, out float named)
     {
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.Hotbar);
         float k = unit * UiTokens.HintShare;
         (int capSize, int verbSize) = fonts;
         _hintWidths.Clear();

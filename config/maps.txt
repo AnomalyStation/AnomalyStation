@@ -14,22 +14,10 @@ Format:
 	webmap_url (link to the a webmap to see the map in the user's browser)
 endmap
 
-# tgstation's map rotation (config/maps.txt) of the stations that are converted; tg's other stations join as they are converted.
-# The North Star has the settings tg last gave it before removing it.
+# The rotation holds only MetaStation Tall (two levels), with no player minimum (D382).
+# tg's other converted maps (metastation, tramstation, northstar, deathmatch_arena) stay loadable through Change Map.
 
-map metastation
-	# no player minimum (tg gives it 25): one station open at any player count, as tg keeps KiloStation, so a small
-	# server still gets its map vote (D382)
-	#voteweight 0.5
-	votable
-endmap
-
-map tramstation
-	minplayers 35
-	votable
-endmap
-
-map northstar
-	minplayers 50
+map metastation_tall
+	default
 	votable
 endmap

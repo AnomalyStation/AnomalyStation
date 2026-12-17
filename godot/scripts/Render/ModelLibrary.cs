@@ -509,14 +509,14 @@ public sealed class ModelLibrary
     }
 
     // The frame of the entry's own tg sheet a material shows (its image is the sheet byte for byte, its uv in one frame of it), or of the sheet the entry names
-    // as its picture (ModelEntry.FrameSheet); null for any other.
+    // as its picture (ModelEntry.FrameSheet); null for any other. A frame of no state of its own (that other sheet's, ModelEntry.LiveAnyState) shows every state.
     // pending: a hash it needs is still being worked out on the thread pool (in play); it is asked again when that is done.
     private ModelFrame FrameOf(ModelEntry entry, GlbFile file, ModelPart part, int index, GlbMaterial material, ref bool pending)
     {
         if (material == null || material.Image < 0 || material.Image >= file.Images.Count || file.Images[material.Image] == null)
             return null;
         byte[] png = file.Images[material.Image];
-        foreach ((string icon, bool own) in entry.Icons.Select(i => (i, true)).Append((entry.FrameSheet, false)))
+        foreach ((string icon, bool own) in entry.Icons.Select(i => (i, !entry.LiveAnyState)).Append((entry.FrameSheet, false)))
         {
             if (icon == null || !TrySheet(icon, out (byte[] Png, IconSheet Sheet) sheet))
                 continue;

@@ -65,7 +65,7 @@ public readonly record struct ScriptedInput(double AtSeconds, ScriptAction Actio
 /// </summary>
 public static class InputScript
 {
-    private static readonly HashSet<string> Keys = new(StringComparer.Ordinal) { "W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT", "U", "F", "C", "QUOTELEFT", "F9", "F10", "F3", "F4", "L", "F8", "BACKSLASH", "F12", "ESCAPE", "Z", "Q", "E", "X", "R", "TAB", "ENTER", "BACKSPACE", "F5", "F6", "SHIFT", "B", "T", "Y", "M", "O", "P", "J", "H", "SPACE", "CTRL", "META", "S", "DELETE", "V", "ALT",
+    private static readonly HashSet<string> Keys = new(StringComparer.Ordinal) { "W", "A", "S", "D", "N", "UP", "DOWN", "LEFT", "RIGHT", "U", "F", "C", "QUOTELEFT", "F9", "F10", "F3", "F4", "L", "F8", "BACKSLASH", "F12", "ESCAPE", "Z", "Q", "E", "X", "R", "TAB", "ENTER", "BACKSPACE", "F5", "F6", "SHIFT", "B", "T", "Y", "M", "O", "P", "J", "H", "SPACE", "CTRL", "META", "S", "DELETE", "V", "ALT",
         "SEMICOLON", "BRACKETLEFT", "APOSTROPHE", "F11", // ui-overhaul.md section 5: the radio, OOC and me keys and fullscreen
         // the map editor's own keys (docs/ai/specs/map-editor.md 5.16), by the engine's names of them
         "KEY1", "KEY2", "KEY3", "KEY4", "EQUAL", "MINUS", "PERIOD", "COMMA", "PAGEUP", "PAGEDOWN", "HOME", "KPADD", "KPSUBTRACT", "G",

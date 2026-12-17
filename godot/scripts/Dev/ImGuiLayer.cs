@@ -92,7 +92,7 @@ public partial class ImGuiLayer : CanvasLayer
 
     public override void _Ready()
     {
-        Layer = 100;
+        Layer = 131; // over the version tag (App, 130)
         Name = "ImGui";
         _context = ImGui.CreateContext();
         ImGui.SetCurrentContext(_context);

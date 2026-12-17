@@ -1,3 +1,4 @@
+using Anomaly.Client.Shared;
 using System.Globalization;
 using Godot;
 using Anomaly.Client.Shared.Guidebook;
@@ -32,7 +33,7 @@ public partial class GuidebookWindow
         column.AddThemeConstantOverride("separation", 6);
         _wikiPanel.AddChild(column);
         _wikiTitle = new Label { Text = "/tg/station wiki" };
-        _wikiTitle.AddThemeFontOverride("font", MenuStyle.TitleFont);
+        _wikiTitle.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.GuidebookHeadings));
         _wikiTitle.AddThemeFontSizeOverride("font_size", 17);
         column.AddChild(_wikiTitle);
         _wikiText = WikiLabel();
@@ -43,7 +44,7 @@ public partial class GuidebookWindow
         _wikiNote.Visible = false;
         column.AddChild(_wikiNote);
         _wikiButton = new Button { FocusMode = FocusModeEnum.None };
-        _wikiButton.AddThemeFontOverride("font", MenuStyle.BodyFont);
+        _wikiButton.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.Guidebook));
         _wikiButton.AddThemeFontSizeOverride("font_size", 13);
         _wikiButton.Pressed += () =>
         {
@@ -55,7 +56,7 @@ public partial class GuidebookWindow
         };
         column.AddChild(_wikiButton);
         _wikiDelete = new Button { FocusMode = FocusModeEnum.None, Flat = true, Visible = false };
-        _wikiDelete.AddThemeFontOverride("font", MenuStyle.BodyFont);
+        _wikiDelete.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.Guidebook));
         _wikiDelete.AddThemeFontSizeOverride("font_size", 12);
         _wikiDelete.Pressed += () =>
         {
@@ -87,7 +88,7 @@ public partial class GuidebookWindow
         _pageNote.Visible = false;
         column.AddChild(_pageNote);
         _pageButton = new Button { FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
-        _pageButton.AddThemeFontOverride("font", MenuStyle.BodyFont);
+        _pageButton.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.Guidebook));
         _pageButton.AddThemeFontSizeOverride("font_size", 15);
         _pageButton.Pressed += () =>
         {
@@ -106,7 +107,7 @@ public partial class GuidebookWindow
     private static Label WikiLabel(float width = SideWidth - 24)
     {
         var label = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(width, 0) };
-        label.AddThemeFontOverride("font", MenuStyle.BodyFont);
+        label.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.Guidebook));
         label.AddThemeFontSizeOverride("font_size", 12);
         return label;
     }

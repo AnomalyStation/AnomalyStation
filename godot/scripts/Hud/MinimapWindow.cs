@@ -49,7 +49,7 @@ public partial class MinimapWindow : PanelContainer
         layer.AddChild(_dimmer);
         layer.MoveChild(_dimmer, 0); // under the HUD: tg's dimmer is below the HUD planes, so only the world darkens
         AddThemeStyleboxOverride("panel", Tgui.TguiRender.Flat(Tgui.TguiTheme.WindowBg, 1));
-        var chrome = new WindowChrome(this, "tg_minimap", options, saved) { MinSize = new Vector2(240, 200) };
+        var chrome = new WindowChrome(this, "tg_minimap", options, saved) { MinSize = new Vector2(240, 200), ScalesWithScreen = true };
         var column = new VBoxContainer();
         AddChild(column);
         column.AddChild(chrome.TitleBar("Minimap", () => Send(MinimapInputKind.Close, 0, 0, false)));
@@ -172,14 +172,14 @@ public partial class MinimapWindow : PanelContainer
             _canvas.DrawTextureRect(_level.Texture, picture, false);
         if (_drawing != null)
             _canvas.DrawTextureRect(_drawing, picture, false);
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.FontOf(FontRole.Minimap);
         foreach (MinimapDisplayLabel label in _shown.Labels)
         {
             if (Sprite(MinimapWindowLayout.LabelIcon, "label") is ImageTexture sprite)
                 DrawElement(sprite, label.PixelW, label.PixelZ, scale, origin);
             // the label's maptext sits 5 pixels right of and above its sprite's corner (maptext_x, maptext_y)
             Vector2 at = origin + new Vector2(label.PixelW + 5, _shown.Height - label.PixelZ - 5) * scale;
-            _canvas.DrawStringOutline(font, at, label.Text, HorizontalAlignment.Left, -1, LabelFontSize, 3, Colors.Black);
+            MenuStyle.DrawOutline(_canvas, font, at, label.Text, HorizontalAlignment.Left, -1, LabelFontSize, 3, Colors.Black);
             _canvas.DrawString(font, at, label.Text, HorizontalAlignment.Left, -1, LabelFontSize, Colors.White);
         }
         foreach (MinimapDisplayBlip blip in _shown.Blips)
@@ -314,14 +314,14 @@ public partial class MinimapWindow : PanelContainer
         string text = MinimapWindowLayout.FloorText(_shown);
         if (text.Length == 0)
             return;
-        Font font = ThemeDB.FallbackFont;
+        Font font = MenuStyle.FontOf(FontRole.Minimap);
         string[] lines = text.Split('\n');
         float lineHeight = font.GetHeight(10);
         float top = cell.GetCenter().Y - lineHeight * lines.Length / 2f;
         for (int i = 0; i < lines.Length; i++)
         {
             var at = new Vector2(cell.Position.X, top + i * lineHeight + font.GetAscent(10));
-            _floorBox.DrawStringOutline(font, at, lines[i], HorizontalAlignment.Center, cell.Size.X, 10, 2, Colors.Black);
+            MenuStyle.DrawOutline(_floorBox, font, at, lines[i], HorizontalAlignment.Center, cell.Size.X, 10, 2, Colors.Black);
             _floorBox.DrawString(font, at, lines[i], HorizontalAlignment.Center, cell.Size.X, 10, Colors.White);
         }
     }

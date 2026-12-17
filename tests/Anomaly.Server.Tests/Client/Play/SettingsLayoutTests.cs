@@ -89,7 +89,7 @@ public class SettingsLayoutTests
     {
         var options = new PlayOptions { WindowScreen = (1280, 720) };
         options.WindowPositions["settings"] = (-200, 90);
-        options.WindowSizes["settings"] = (950, 620);
+        options.WindowSizes["settings"] = (1900, 1100); // (the size seen on the screen, larger than it)
         var frame = SettingsLayout.Window(options, 1280, 720, 1.5f);
         Assert.Equal(0f, frame.X, 2);
         Assert.Equal(0f, frame.Y, 2);
@@ -99,7 +99,19 @@ public class SettingsLayoutTests
         Assert.Equal(0.8f, tiny.Scale, 2);
         Assert.True(tiny.Width * tiny.Scale + tiny.X <= 320);
         Assert.True(tiny.Height * tiny.Scale + tiny.Y <= 240);
-        Assert.Equal((950, 620), options.WindowSizes["settings"]);
+        Assert.Equal((1900, 1100), options.WindowSizes["settings"]);
+    }
+
+    [Fact]
+    public void TheSavedSizeIsTheOneSeenOnTheScreenAtEveryScale()
+    {
+        var options = new PlayOptions { WindowScreen = (1920, 1080) };
+        options.WindowSizes["settings"] = (1133, 851);
+        var small = SettingsLayout.Window(options, 1920, 1080, 0.9f);
+        var large = SettingsLayout.Window(options, 3840, 2160, 1.8f);
+        Assert.Equal(1133f, small.Width * small.Scale, 1);
+        Assert.Equal(2266f, large.Width * large.Scale, 1);
+        Assert.Equal(1702f, large.Height * large.Scale, 1);
     }
 
     [Theory]

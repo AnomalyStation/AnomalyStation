@@ -74,7 +74,7 @@ if [ "$STILL" = true ]; then
     KEYS="5:yaw=-90,5:pitch=0"
 fi
 # shellcheck disable=SC2086 # GODOT_ARGS is a list of words
-ANOMALY_TRACY="$TRACY_ENV" "$GODOT" ${GODOT_ARGS:-} --path godot --resolution 1600x900 -- --connect=127.0.0.1:"$PORT" --name="Fly$(date +%s)x$$" \
+ANOMALY_TRACY="$TRACY_ENV" "$GODOT" ${GODOT_ARGS:-} --path godot --resolution 1600x900 -- --windowed --connect=127.0.0.1:"$PORT" --name="Fly$(date +%s)x$$" \
     --token-store="$OUT/token.txt" "$@" "--dev-after=2,god me" "--dev-after=3,$START" "--keys=$KEYS" --quit-after=$((END + 25)) > "$OUT/client.log" 2>&1
 
 if [ -n "$CAPTURE" ]; then

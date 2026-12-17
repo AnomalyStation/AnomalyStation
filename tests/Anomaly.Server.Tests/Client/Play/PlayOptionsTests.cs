@@ -33,22 +33,27 @@ public class PlayOptionsTests
         Assert.Empty(errors);
     }
 
-    [Theory]
-    [InlineData("sans", UiTypeface.Sans)]
-    [InlineData("pixel", UiTypeface.Pixel)]
-    [InlineData("original", UiTypeface.Original)]
-    public void InterfaceFontAndCustomRightClickScaleSurviveSizeResets(string id, UiTypeface face)
+    [Fact]
+    public void FontChoicesAndCustomRightClickScaleSurviveSizeResets()
     {
-        var options = PlayOptions.Parse("radial_scale=155\n", null);
-        Assert.Equal(UiTypeface.Sans, options.Typeface);
-        Assert.True(options.TrySet("ui_font", id, out _));
-        Assert.False(options.TrySet("ui_font", "unknown", out _));
+        var options = PlayOptions.Parse("radial_scale=155\nui_font=pixel\n", null);
+        Assert.All(FontRoles.All, role => Assert.Equal(FontRoles.Default, options.FontOf(role)));
+        Assert.Equal(FontRoles.Pixellari, FontRoles.Resolve(FontRole.Hotbar, options.FontOf(FontRole.Hotbar)));
+        Assert.Equal(FontRoles.Verdana, FontRoles.Resolve(FontRole.ChatLog, options.FontOf(FontRole.ChatLog)));
+        Assert.Equal(FontRoles.Grand9K, FontRoles.Resolve(FontRole.LobbyTitles, options.FontOf(FontRole.LobbyTitles)));
+        Assert.Equal(FontRoles.Pixellari, FontRoles.Resolve(FontRole.EscHeadings, options.FontOf(FontRole.EscHeadings)));
+        Assert.True(options.TrySet("font.radial", "Grand9K", out _));
+        Assert.False(options.TrySet("font.radial", "Wingdings", out _));
+        Assert.True(options.TrySet("chat_font", "Comic Sans MS", out _)); // the former chat font: the chat's lines and the guidebook's text
         options.Sizes.Overall = 120;
         Assert.Equal(1.86f, options.ListScale, 4);
         Assert.Equal(1.55f, options.RadialScale);
         options.Sizes.Reset();
         var restored = PlayOptions.Parse(options.ToText(), null);
-        Assert.Equal(face, restored.Typeface);
+        Assert.Equal("Grand9K", restored.FontOf(FontRole.Radial));
+        Assert.Equal("Comic Sans MS", restored.FontOf(FontRole.ChatLog));
+        Assert.Equal("Comic Sans MS", restored.FontOf(FontRole.Guidebook));
+        Assert.Equal(FontRoles.Default, restored.FontOf(FontRole.Hotbar));
         Assert.Equal(155, restored.RadialScalePercent);
         Assert.Equal(1.55f, restored.ListScale);
     }
@@ -85,29 +90,14 @@ public class PlayOptionsTests
     }
 
     [Fact]
-    public void DefaultsKeepTgsKeysAndTheOffSwitchesAreOn()
+    public void TheDefaultSwitchesAreOnAndTheHighlightsOff()
     {
         var options = new PlayOptions();
         Assert.True(options.HeadBob);
         Assert.True(options.CameraShake);
         Assert.Equal(ColorblindMode.Off, options.Colorblind);
         Assert.Equal(100, options.FullscreenStrengthPercent);
-        KeyBindings keys = options.Bindings;
-        // ui-overhaul.md section 3: SS14's keys where SS14 has the function (the whole table: TheDefaultKeysAreTheTableOfTheUiOverhaul)
-        Assert.Equal(new[] { "C" }, keys.KeysOf(PlayAction.Rest));
-        Assert.Equal(new[] { "F" }, keys.KeysOf(PlayAction.ToggleCombatMode));
-        Assert.Equal(new[] { "Shift" }, keys.KeysOf(PlayAction.ToggleMoveIntent));
-        Assert.Equal(new[] { "W", "Up" }, keys.KeysOf(PlayAction.MoveForward));
-        Assert.Equal(new[] { "MouseRight" }, keys.KeysOf(PlayAction.SecondaryClick));
-        Assert.Equal(new[] { "MouseLeft" }, keys.KeysOf(PlayAction.PrimaryClick));
-        Assert.Equal(new[] { "Backslash" }, keys.KeysOf(PlayAction.DevMenu)); // D137: the | key (F8 before)
-        Assert.Equal(new[] { "F12" }, keys.KeysOf(PlayAction.Fullscreen));
-        Assert.Equal(new[] { "H", "Delete" }, keys.KeysOf(PlayAction.StopPulling)); // tg's stop_pulling hotkeys (keybinding/mob.dm)
-        Assert.Equal(new[] { "Ctrl_MouseLeft" }, keys.KeysOf(PlayAction.Pull));
-        Assert.Equal(new[] { "Space" }, keys.KeysOf(PlayAction.MoveUpLevel)); // DV422: the owner's level keys
-        Assert.Equal(new[] { "Ctrl" }, keys.KeysOf(PlayAction.MoveDownLevel));
-        Assert.Equal(new[] { "Capslock" }, keys.KeysOf(PlayAction.Scoreboard)); // DV585: held, the deathmatch scoreboard; section 15: Caps Lock (K is the actions menu)
-        Assert.Equal(new[] { "K" }, keys.KeysOf(PlayAction.ActionsMenu)); // section 15: Space Station 14's OpenAbilitiesMenu
+        // the default keys are checked row by row in TheDefaultKeysAreTheTableOfTheUiOverhaul and as a whole in ANewPlayerHasTheDefaultKeysAndNoPresetLines
         Assert.Equal("stop_pulling", KeyBindings.IdOf(PlayAction.StopPulling));
         // the owner (2026-10-09, 2026-10-13): neither a tile nor a thing under the crosshair is outlined by default
         Assert.False(options.HighlightTile);
@@ -354,14 +344,11 @@ public class PlayOptionsTests
     }
 
     [Fact]
-    public void TheVersionLineIsOnByDefaultAndSaved()
+    public void TheRetiredVersionLineOptionIsReadAndDropped()
     {
         var options = new PlayOptions();
-        Assert.True(options.ShowVersionLine);
-        Assert.Contains("show_version_line=true", options.ToText());
-        options.ShowVersionLine = false;
-        Assert.Contains("show_version_line=false", options.ToText());
-        Assert.False(PlayOptions.Parse(options.ToText(), null).ShowVersionLine);
+        Assert.True(options.TrySet("show_version_line", "false", out _));
+        Assert.DoesNotContain("show_version_line", options.ToText());
     }
 
     [Fact]

@@ -1,0 +1,44 @@
+{
+  "source": "assets/tg/icons/obj/doors/liftdoor.png",
+  "state": "closed",
+  "rect": [
+    0,
+    0,
+    32,
+    32
+  ],
+  "source_sha256": "71fbcf7ad0fe8b64b8c0c5c3a146c466d7e746241dcee932142b03aaa45761de",
+  "parts": {
+    "lift_Door_Left": {
+      "triangles": 172,
+      "open_offset_godot": [
+        -1.125,
+        0,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "lift_Door_Right": {
+      "triangles": 172,
+      "open_offset_godot": [
+        1.0,
+        0,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "animation": "Open (reverse to close)",
+  "triangles": 344,
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.18
+  ]
+}

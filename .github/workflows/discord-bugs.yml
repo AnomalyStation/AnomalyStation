@@ -23,7 +23,8 @@ concurrency:
 
 jobs:
   sync:
-    if: github.repository == 'Noardewyn/AnomalyStation'
+    # Runs only where the bot is set up: forks have no such variable, and the check holds at any repository address.
+    if: vars.DISCORD_BUG_CHANNEL_ID != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

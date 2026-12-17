@@ -8,7 +8,7 @@
 set -euo pipefail
 
 GITHUB_TOKEN=''                  # fine-grained: this repository only, Contents read-only (any process on the server can read the user data back)
-REPO='Noardewyn/AnomalyStation'
+REPO='AnomalyStation/AnomalyStation'
 TAG=''                           # a release such as v1.1.13-pre-alpha; empty: the newest one
 ADMINS=''                        # lines for config/admins.txt, one admin a line: 'YourName = Host'
 BUG_REPORT_WEBHOOK_URL=''        # the Discord webhook for the Esc menu's bug reports (docs/hosting.md: Settings); empty: none

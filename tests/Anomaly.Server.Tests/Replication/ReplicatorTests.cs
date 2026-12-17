@@ -185,6 +185,8 @@ public class ReplicatorTests
         Assert.Null(ReplicatedFields.WireName(null));
         string shortName = "Urist McTest";
         Assert.Same(shortName, ReplicatedFields.WireName(shortName));
+        Assert.Equal("Getmore Chocolate Corp", ReplicatedFields.WireName(Dm.text("\\improper Getmore Chocolate Corp")));
+        Assert.Equal("Ian", ReplicatedFields.WireName(Dm.text("\\proper Ian")));
         string longName = new string('a', 600);
         Assert.Equal(Limits.MaxEntityNameBytes, ReplicatedFields.WireName(longName).Length);
         string emoji = string.Concat(Enumerable.Repeat("\U0001F600", 200)); // 4 bytes each: 800 bytes

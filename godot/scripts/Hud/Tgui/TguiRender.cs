@@ -36,6 +36,9 @@ public sealed class TguiRenderEnv
 
     /// <summary>M10 slice D: the control of a ByondUi map (the host keeps it across rebuilds), or null for an empty box.</summary>
     public Func<UiNode, Control> MapView;
+
+    /// <summary>The font role of the window's section titles (the character and job windows pick theirs apart).</summary>
+    public FontRole Titles = FontRole.TguiTitles;
 }
 
 public static class TguiRender
@@ -482,8 +485,17 @@ public static class TguiRender
         }
         // a coloured item (tgui's style background: the preferences' job rows in their department's colour)
         Container item = node.Background != null ? new PanelContainer() : new MarginContainer();
+        (double top, double right, double bottom, double left) = node.Padding ?? default; // tgui's pl/pt on the item
         if (node.Background != null)
-            item.AddThemeStyleboxOverride("panel", Flat(TguiTheme.Named(node.Background) ?? TguiTheme.Hex(node.Background), 0));
+        {
+            StyleBoxFlat panel = Flat(TguiTheme.Named(node.Background) ?? TguiTheme.Hex(node.Background), 0);
+            if (node.Padding != null)
+                (panel.ContentMarginTop, panel.ContentMarginRight, panel.ContentMarginBottom, panel.ContentMarginLeft) = ((float)top, (float)right, (float)bottom, (float)left);
+            item.AddThemeStyleboxOverride("panel", panel);
+        }
+        else if (node.Padding != null)
+            foreach ((string side, double pixels) in new[] { ("margin_top", top), ("margin_right", right), ("margin_bottom", bottom), ("margin_left", left) })
+                item.AddThemeConstantOverride(side, (int)Math.Round(pixels));
         item.AddChild(inner);
         if (node.Grow > 0)
         {
@@ -495,7 +507,7 @@ public static class TguiRender
         }
         else if (!horizontal)
             item.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
-        if (node.Align == "center")
+        if (node.Align == "center" && horizontal) // align-self works on the cross axis: in a column it must not undo the item's grow
             item.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
         return item;
     }
@@ -538,8 +550,12 @@ public static class TguiRender
             else
             {
                 Label text = Text(node.Title ?? "", null, true, 14, null);
-                if (node.Color != null)
-                    text.AddThemeColorOverride("font_color", TguiTheme.Named(node.Color) ?? TguiTheme.Hex(node.Color)); // a named colour (the orbit menu's "label") or a hex
+                text.AddThemeFontOverride("font", MenuStyle.FontOf(env.Titles)); // a section's title: the window's titles' font
+                if (MenuStyle.IsPixel(env.Titles))
+                    text.AddThemeConstantOverride("outline_size", 0); // tgui's bold drawn as an outline in the same ink smears a pixel face
+                if (node.Color != null) // a named colour (the orbit menu's "label") or a hex; the bold outline in the same ink, or the default shows round it
+                    foreach (string ink in new[] { "font_color", "font_outline_color" })
+                        text.AddThemeColorOverride(ink, TguiTheme.Named(node.Color) ?? TguiTheme.Hex(node.Color));
                 title = text;
             }
             title.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
@@ -679,7 +695,17 @@ public static class TguiRender
         BoxContainer box = node.Vertical ? new VBoxContainer() : new HBoxContainer();
         box.AddThemeConstantOverride("separation", 1);
         foreach (UiNode tab in node.Children)
-            box.AddChild(Build(tab, env, !node.Vertical));
+        {
+            Control c = Build(tab, env, !node.Vertical);
+            if (node.Fluid && !node.Vertical && c is Godot.Button b) // tgui's fluid tabs share the row's width, their labels centred
+            {
+                b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+                b.Alignment = HorizontalAlignment.Center;
+            }
+            box.AddChild(c);
+        }
+        if (node.Fluid)
+            box.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         return box;
     }
 
@@ -852,6 +878,20 @@ public static class TguiRender
         {
             button.Text = "";
             Control content = OverlayContent(node, env, FullRect: true);
+            if (node.Padding is var (top, right, bottom, left))
+            {
+                float outline = node.StrokeColor != null ? 2 : 0;
+                content.OffsetTop = (float)top + outline;
+                content.OffsetRight = -(float)right - outline;
+                content.OffsetBottom = -(float)bottom - outline;
+                content.OffsetLeft = (float)left + outline;
+                content.ClipContents = true; // tgui's Button hides what overflows its box
+            }
+            else if (node.Height == null) // a row of text (JobSelection's job): the button's own side padding, as a plain button's label has
+            {
+                (content.OffsetLeft, content.OffsetRight) = (6, -6);
+                content.ClipContents = true;
+            }
             button.AddChild(content);
             normal.ContentMarginLeft = normal.ContentMarginRight = normal.ContentMarginTop = normal.ContentMarginBottom = 0;
             // a Godot button's size takes no account of its children: an unsized one (FeatureColorInput's square and "Change") takes its
@@ -862,7 +902,7 @@ public static class TguiRender
                     Vector2 size = button.CustomMinimumSize;
                     foreach (Node child in content.GetChildren())
                         if (child is Control c)
-                            size = size.Max(c.GetCombinedMinimumSize() + new Vector2(8, 2));
+                            size = size.Max(c.GetCombinedMinimumSize() + new Vector2(Math.Max(8f, content.OffsetLeft - content.OffsetRight), 2));
                     button.CustomMinimumSize = size;
                 };
         }
@@ -872,6 +912,8 @@ public static class TguiRender
         button.AddThemeFontSizeOverride("font_size", px);
         if (node.Bold) button.AddThemeColorOverride("font_outline_color", text);
         if (node.Fluid) button.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        else if (node.Circular) // a round button keeps its size: a column widened by a long label beside it must not stretch it into an oval
+            button.SizeFlagsHorizontal = button.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
         if (node.OnClick != null && !node.Disabled)
             button.Pressed += node.OnClick;
         WireClickWith(button, node);

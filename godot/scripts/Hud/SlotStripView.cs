@@ -21,6 +21,7 @@ public partial class SlotStripView : Control
 
     public SlotStripView()
     {
+        TextureFilter = TextureFilterEnum.Nearest; // HUD text is drawn 1:1 (MenuStyle): its pixel faces' whole-step scaling stays sharp
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsPreset(LayoutPreset.FullRect);
     }
@@ -48,7 +49,7 @@ public partial class SlotStripView : Control
     {
         if (!_shown)
             return;
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.Hotbar);
         foreach (LiveHudView.CellScene cell in _cells)
             LiveHudView.DrawCellOn(this, font, cell, _unit, _frame, _labelPercent);
         if (string.IsNullOrEmpty(_label))
@@ -62,7 +63,7 @@ public partial class SlotStripView : Control
             return;
         float width = Measure(label);
         var at = new Vector2(_labelAt.X - width / 2f, _labelAt.Y + font.GetAscent(size));
-        DrawStringOutline(font, at, label, HorizontalAlignment.Left, -1, size, outline, new Color(0f, 0f, 0f, 0.8f));
+        MenuStyle.DrawOutline(this, font, at, label, HorizontalAlignment.Left, -1, size, outline, new Color(0f, 0f, 0f, 0.8f));
         DrawString(font, at, label, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(UiTokens.LocalText));
     }
 }

@@ -466,7 +466,8 @@ public static partial class PreferencesMenu
         };
         var nameColumn = new UiNode(UiKind.Stack) { Vertical = true }.With(new UiNode(UiKind.StackItem)
         {
-            Key = "jobName", Background = hovered ? JobSelection.Lighten(background, 15) : null,
+            // tg's pl 0.3em, pt 0.2em, widened so the name clears the row's edge in the pixel font
+            Key = "jobName", Background = hovered ? JobSelection.Lighten(background, 15) : null, Padding = (2.4, 0, 0, 6),
         }.With(nameNode));
 
         // the assigned character: "↳ name" and its times button
@@ -789,7 +790,7 @@ public static partial class PreferencesMenu
             {
                 Key = "map:" + mapRef, MapRef = mapRef, MapPicture = true, Width = "100%", Height = "100%",
             }),
-            new UiNode(UiKind.StackItem) { Key = "arrows", Align = "center" }.With(new UiNode(UiKind.Stack).With(
+            new UiNode(UiKind.StackItem) { Key = "arrows", Align = "center" }.With(new UiNode(UiKind.Stack) { Justify = "center" }.With(
                 new UiNode(UiKind.StackItem) { Key = "left" }.With(new UiNode(UiKind.Button)
                 {
                     Icon = "chevron-left", OnClick = () => c.Act("rotate_dummy", ("dir", "left")),
@@ -995,7 +996,7 @@ public static partial class PreferencesMenu
         string selectedTab = c.UseState("loadoutTab", tabs.Count > 0 ? tabs[0].Str("name") : "");
         string modifyPath = c.UseState<string>("loadoutModify", null);
 
-        var tabRow = new UiNode(UiKind.Tabs) { Key = "loadoutTabs", Wrap = true };
+        var tabRow = new UiNode(UiKind.Tabs) { Key = "loadoutTabs", Fluid = true };
         foreach (UiValue tab in tabs)
         {
             string name = tab.Str("name");
@@ -1115,7 +1116,7 @@ public static partial class PreferencesMenu
                 Key = "map:" + mapRef, MapRef = mapRef, MapPicture = true, Width = "100%", Height = "100%",
             }),
             new UiNode(UiKind.Divider) { Key = "divider" },
-            new UiNode(UiKind.StackItem) { Key = "arrows", Align = "center" }.With(new UiNode(UiKind.Stack).With(
+            new UiNode(UiKind.StackItem) { Key = "arrows", Align = "center" }.With(new UiNode(UiKind.Stack) { Justify = "center" }.With(
                 new UiNode(UiKind.StackItem) { Key = "left" }.With(new UiNode(UiKind.Button) { Icon = "chevron-left", OnClick = () => c.Act("rotate_dummy", ("dir", "left")) }),
                 new UiNode(UiKind.StackItem) { Key = "right" }.With(new UiNode(UiKind.Button) { Icon = "chevron-right", OnClick = () => c.Act("rotate_dummy", ("dir", "right")) })))));
     }
@@ -1412,7 +1413,7 @@ public static partial class PreferencesMenu
 
         return new UiNode(UiKind.Button)
         {
-            Key = "card", Fluid = true, Height = "180px", Background = background, StrokeColor = border, Tooltip = tooltip,
+            Key = "card", Fluid = true, Height = "180px", Background = background, StrokeColor = border, Tooltip = tooltip, Padding = (2.4, 12, 12, 12), // p={1} pt={0.2}
             OnClick = isDisabled ? null : onClick,
         }.With(content);
     }

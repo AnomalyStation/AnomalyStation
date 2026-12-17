@@ -1,0 +1,44 @@
+{
+  "source": "assets/tg/icons/obj/doors/airlocks/syndicate/highsec.png",
+  "state": "closed",
+  "rect": [
+    32,
+    0,
+    32,
+    32
+  ],
+  "source_sha256": "8bb6a78614cd4aa50b6af23694c8e2e5b0afad0e570773d15bbbdd804b127406",
+  "parts": {
+    "syndicate_highsec_Door_Left": {
+      "triangles": 94,
+      "open_offset_godot": [
+        -1.0625,
+        0,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "syndicate_highsec_Door_Right": {
+      "triangles": 60,
+      "open_offset_godot": [
+        1.0625,
+        0,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "animation": "Open (reverse to close)",
+  "triangles": 154,
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.22
+  ]
+}

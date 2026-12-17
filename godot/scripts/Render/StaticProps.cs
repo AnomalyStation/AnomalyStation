@@ -84,6 +84,12 @@ internal sealed class StaticRecord
     public bool IsDoor;
     public DoorAnimState Door;
 
+    /// <summary>The opening or closing state a door flicked (a material door's <c>metalopening</c>) until its own state follows; null when none.</summary>
+    public string DoorFlick;
+
+    /// <summary>The tick <see cref="DoorFlick"/> started in.</summary>
+    public long DoorFlickTick;
+
     /// <summary>
     /// The icon states of tg's short-lived visuals on it (flick_overlay_view: a button's success or error light) that its model draws as overlays
     /// (MapRenderer.TryAbsorbVisual), by the visual's id; empty when none.
@@ -145,6 +151,21 @@ internal sealed class StaticRecord
     /// <summary>A model's blinking parts (ModelPart.BlinkOn: a canister's low-pressure light): their instances, where they stand lit, and their part.</summary>
     public readonly List<(PropInstance Instance, Transform3D At, Anomaly.Client.Shared.Models.ModelPart Part, Color LitColor, Color LitCustom, int OffPicture)> Blinking = new();
     public string SeenState;
+
+    /// <summary>
+    /// A model's parts drawn on one frame of its picture's animation (ModelPart.AnimFrame): their instances, where they stand, their frame, their part, and
+    /// the state whose frames they follow (null until it is looked up) and whether they are shown now.
+    /// </summary>
+    public readonly List<FramePart> FrameParts = new();
+
+    public sealed class FramePart
+    {
+        public PropInstance Instance;
+        public Transform3D At;
+        public Anomaly.Client.Shared.Models.ModelPart Part;
+        public Anomaly.Client.Shared.Icons.IIconState State;
+        public bool? Shown;
+    }
 }
 
 /// <summary>

@@ -1,0 +1,109 @@
+{
+  "source": "assets/tg/icons/obj/doors/edge_Doorfire.png",
+  "state": "frame2",
+  "rect": [
+    352,
+    160,
+    32,
+    32
+  ],
+  "source_sha256": "a5ff477a1204a35b66707a7670292cf22c1e1a09b3f98bc96204e9f3d2c3e164",
+  "parts": {
+    "firelock_border_wired_Track_Left-1": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "frame2"
+      ]
+    },
+    "firelock_border_wired_Track_Left1": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "frame2"
+      ]
+    },
+    "firelock_border_wired_Track_Right-1": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "frame2"
+      ]
+    },
+    "firelock_border_wired_Track_Right1": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "frame2"
+      ]
+    },
+    "firelock_border_wired_Header": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "frame2"
+      ]
+    },
+    "firelock_border_wired_Sill": {
+      "triangles": 12,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "frame2"
+      ]
+    },
+    "firelock_border_wired_Wing_L": {
+      "triangles": 172,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "frame2"
+      ]
+    },
+    "firelock_border_wired_Wing_R": {
+      "triangles": 172,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "frame2"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "triangles": 416,
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.26
+  ]
+}

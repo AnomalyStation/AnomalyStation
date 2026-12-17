@@ -556,7 +556,7 @@ public class PuddleToolPassThroughGameplayTests
         w.Run(Second);
         var floorHint = Assert.Single(hints, h => KeyChips.AnswerFor(h, exposed) != null);
         string mapName = KeyChips.TurfName(session.Replica.TurfTypeAt(exposed.X, exposed.Y, exposed.Z), KeyChips.ServerName(floorHint));
-        Assert.Equal("floor (floor/iron)", KeyChips.PromptName(floorHint, realServer: true, mapName));
+        Assert.Equal("floor", KeyChips.PromptName(floorHint, realServer: true, mapName));
         Assert.True(session.Click(exposed, ClickButton.Left, ClickModifiers.None));
         w.Run(Second);
         using (w.World.Enter())

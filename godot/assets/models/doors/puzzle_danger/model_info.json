@@ -1,0 +1,66 @@
+{
+  "source": "assets/tg/icons/obj/doors/puzzledoor/danger.png",
+  "state": "door_closed",
+  "rect": [
+    0,
+    0,
+    32,
+    32
+  ],
+  "source_sha256": "2d90241aa0e766f5b40dbf20df537a55263f68de2b5968834660eac1b6810b4e",
+  "parts": {
+    "puzzle_danger_Guide_Front": {
+      "triangles": 112,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "door_open"
+      ]
+    },
+    "puzzle_danger_Guide_Rear": {
+      "triangles": 112,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "door_open"
+      ]
+    },
+    "puzzle_danger_Panel_L": {
+      "triangles": 60,
+      "open_offset_godot": [
+        -1.07,
+        0,
+        0
+      ],
+      "layers": [
+        "door_closed"
+      ]
+    },
+    "puzzle_danger_Panel_R": {
+      "triangles": 60,
+      "open_offset_godot": [
+        1.07,
+        0,
+        0
+      ],
+      "layers": [
+        "door_closed"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "animation": "Open (reverse to close)",
+  "triangles": 344,
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.268
+  ]
+}

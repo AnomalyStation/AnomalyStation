@@ -1,0 +1,46 @@
+{
+  "source": "assets/tg/icons/obj/doors/airlocks/cult/unruned/cult.png",
+  "state": "closed",
+  "rect": [
+    64,
+    0,
+    32,
+    32
+  ],
+  "source_sha256": "b4cf0096a983693f7df5e0d58909671c0496094f90eb5faf03abef024646145e",
+  "parts": {
+    "cult_unruned_Door_Left": {
+      "triangles": 184,
+      "open_offset_godot": [
+        -1.125,
+        0,
+        0
+      ],
+      "layers": [
+        "closed",
+        "fill_closed"
+      ]
+    },
+    "cult_unruned_Door_Right": {
+      "triangles": 232,
+      "open_offset_godot": [
+        1.0,
+        0,
+        0
+      ],
+      "layers": [
+        "closed",
+        "fill_closed"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "animation": "Open (reverse to close)",
+  "triangles": 416,
+  "dimensions_m": [
+    2.0,
+    2.0,
+    0.185
+  ]
+}

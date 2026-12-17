@@ -10,6 +10,10 @@
     "scale": 0.9,
     "y": -0.342
   },
+  "/obj/effect/decal/cleanable/garbage": {
+    "mode": "billboard",
+    "y": -0.496
+  },
   "/obj/item/ammo_box/magazine/napad": {
     "scale": 0.72
   },

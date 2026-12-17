@@ -272,7 +272,8 @@ public partial class GameScene : Node3D
     private EscMenu _escMenu; // D282
     private GuidebookWindow _guidebook; // docs/ai/specs/guidebook.md: opened from the Esc menu
     private int _escapeSerial = -1;
-    private Label _cursorHint; // D282: cursor mode is told on the screen
+    private HudTextLabel _cursorHint; // D282: cursor mode is told on the screen
+    private Panel _cursorFrame; // and framed: a white line at the screen's edges
     private Crosshair _crosshair;
     private int _gunSightHits; // DV96: the feed's hit count the crosshair last marked
     private LightLayer _light;
@@ -332,7 +333,7 @@ public partial class GameScene : Node3D
 
         ClientArgs args = app.Args;
         _options = LoadOptions(args);
-        MenuStyle.SetTypeface(_options.Typeface);
+        MenuStyle.SetFonts(_options);
         // D119 (revised by the owner, 2026-11-20): the one wall and ceiling height, the server's (protocol 91), before anything is built from it
         // (the meshes, the mounts, the lamps), so the server's shots meet the ceiling this client draws
         float wallHeight = (_feed.Map?.WallHeightMillimetres ?? MapGrid.MinWallHeightMillimetres) / 1000f;
@@ -631,12 +632,16 @@ public partial class GameScene : Node3D
         _escMenu.WindowScale = () => _options.WindowScaleFor(GetViewport().GetVisibleRect().Size.Y);
         _escMenu.SendBugReport = report => _session?.BugReport(report) == true;
         _escMenu.ClientInfo = BugReportClientInfo;
-        _cursorHint = new Label { MouseFilter = Control.MouseFilterEnum.Ignore, Visible = false, HorizontalAlignment = HorizontalAlignment.Center };
+        _cursorFrame = new Panel { MouseFilter = Control.MouseFilterEnum.Ignore, Visible = false };
+        var frameLine = new StyleBoxFlat { DrawCenter = false, BorderColor = new Color(1, 1, 1, 0.8f) };
+        frameLine.SetBorderWidthAll(1);
+        _cursorFrame.AddThemeStyleboxOverride("panel", frameLine);
+        _cursorFrame.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        layer.AddChild(_cursorFrame);
+        _cursorHint = new HudTextLabel { Visible = false };
         _cursorHint.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.CenterTop);
         _cursorHint.GrowHorizontal = Control.GrowDirection.Both; // centred on the screen as its text grows
         _cursorHint.OffsetTop = 8;
-        _cursorHint.AddThemeColorOverride("font_outline_color", Colors.Black);
-        _cursorHint.AddThemeConstantOverride("outline_size", 4);
         layer.AddChild(_cursorHint);
         _lobbyCorner = _escMenu.LobbyCorner();
         _lobbyCorner.Visible = false;
@@ -713,7 +718,6 @@ public partial class GameScene : Node3D
             _themedTextures.Library.SheetAlias = null; // the app's shared textures read every sheet as named outside a round
         App.Instance.VersionTagWidth = 0f;
         App.Instance.VersionTagInset = Vector2.Zero;
-        App.Instance.VersionTagOptionOn = true; // the other screens always name the build
         App.Instance.HudTextScale = null; // the version tag goes back to the screen's own size
         App.Instance.ScreenshotWhere = null;
         _playJoining?.Dispose(); // a round the map editor was starting
@@ -1165,6 +1169,7 @@ public partial class GameScene : Node3D
             CursorModeChanged();
         SyncMouse();
         _cursorHint.Visible = _mouse.CursorMode && !PointerPanelsOpen && !InLobby;
+        _cursorFrame.Visible = _mouse.CursorMode && !InLobby;
         _lobbyCorner.Visible = InLobby && !PointerPanelsOpen;
         // The owner (2026-11-02): the corner's buttons and margin keep their share of the screen, scaled about the screen's corner.
         _lobbyCorner.PivotOffset = _lobbyCorner.Size + new Vector2(16, 16);
@@ -1172,11 +1177,15 @@ public partial class GameScene : Node3D
         if (_cursorHint.Visible)
         {
             _cursorHint.Text = "Cursor mode: " + KeyLabel(PlayAction.CursorMode) + " returns to the view";
-            // under the build's version tag in the top-right corner, which a centred hint reaches on a narrow window
-            float top = Math.Max(8f, (App.Instance?.VersionTagBottom ?? 0f) + 4f);
+            _cursorHint.FontSize = Mathf.RoundToInt(20.8f * windowScale); // as the windows: larger on a tall screen
+            // at the screen's top edge, or under the build's version tag in the top-right corner where a centred hint reaches it (a narrow window)
+            Vector2 hintSize = _cursorHint.GetCombinedMinimumSize();
+            float left = HudLayer.ViewCentre(GetViewport()).X - hintSize.X / 2f;
+            Rect2 tag = App.Instance?.VersionTagRect ?? default;
+            float top = tag.HasArea() && left + hintSize.X > tag.Position.X ? tag.End.Y + 4f : 2f;
             _cursorHint.OffsetTop = top;
-            _cursorHint.OffsetBottom = top + _cursorHint.GetCombinedMinimumSize().Y;
-            _cursorHint.Position = _cursorHint.Position with { X = HudLayer.ViewCentre(GetViewport()).X - _cursorHint.Size.X / 2f }; // DV786: over the view's middle
+            _cursorHint.OffsetBottom = top + hintSize.Y;
+            _cursorHint.Position = _cursorHint.Position with { X = left }; // DV786: over the view's middle
         }
         long interactionStart = System.Diagnostics.Stopwatch.GetTimestamp();
         // DV1108: keep the coverage gate installed even while blind. The gate then rejects every world hit.
@@ -1588,7 +1597,7 @@ public partial class GameScene : Node3D
 
     private void OnOptionsChanged()
     {
-        MenuStyle.SetTypeface(_options.Typeface);
+        MenuStyle.SetFonts(_options);
         ApplyKeyHints(); // the texts that name a key follow the bindings
         InterfaceThemes.Current = _options.Theme; // DV740: the surfaces that follow it retint at once
         ApplyQuality(_options.Graphics);
@@ -1612,7 +1621,7 @@ public partial class GameScene : Node3D
     // D137: the fullscreen key (F12) switches the window between fullscreen and windowed.
     private void ToggleFullscreen()
     {
-        DisplayServer.WindowSetMode(IsFullscreen() ? DisplayServer.WindowMode.Windowed : DisplayServer.WindowMode.Fullscreen);
+        App.ToggleFullscreen();
         ApplyFullscreenResolution();
     }
 
@@ -1873,7 +1882,6 @@ public partial class GameScene : Node3D
         Vector2 view = GetViewport().GetVisibleRect().Size;
         var metrics = _options.HudMetricsAt(view.X, view.Y);
         App.Instance.HudTextScale = metrics.TextScale;
-        App.Instance.VersionTagOptionOn = _options.ShowVersionLine;
         // DV782, DV790: in the docked layout the version tag and the numbers stay in the Status pane's Info band, or the view's top right while Status floats
         HudRect info = _hudLayer?.Dock is DockedLayout dock ? HudFrame.VersionRoom(dock) : default;
         App.Instance.VersionTagWidth = Math.Max(0f, info.Width - 2 * MathF.Round(HudFrame.SectionPad * UiTokens.Unit(metrics))); // inside the section's frame

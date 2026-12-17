@@ -239,6 +239,9 @@ public sealed class PlanIndex
     /// <summary>Cells with a girder (D152 (block windows): a girder block hides its face against another).</summary>
     public HashSet<(int X, int Y, int Z)> Girders { get; } = new();
 
+    /// <summary>Cells with a false wall (a wall mount hangs on it as on a wall: tg's get_mountable_objects).</summary>
+    public HashSet<(int X, int Y, int Z)> FalseWalls { get; } = new();
+
     /// <summary>
     /// The directional windows by tile and the edge they stand on (D152 (block windows): a pane's frame follows the panes beside it,
     /// <see cref="BlockFaces.BorderWindowJunction"/>; a windoor is a door of its own, so the panes beside it keep their frame toward it, the owner 2026-10-16).
@@ -276,7 +279,10 @@ public sealed class PlanIndex
     public void Forget((int X, int Y, int Z) cell, bool windowLeft, bool grilleLeft, bool frameDoorLeft = true, bool doorLeft = true, bool girderLeft = true)
     {
         if (!girderLeft)
+        {
             Girders.Remove(cell);
+            FalseWalls.Remove(cell);
+        }
         if (!windowLeft)
             Windows.Remove(cell);
         if (!grilleLeft)
@@ -291,6 +297,9 @@ public sealed class PlanIndex
             DoorFaces.Remove(cell);
         }
     }
+
+    /// <summary>What a wall mount hangs on besides a wall (<see cref="PlanProbe.MountsOn"/>): a false wall, or a directional window on the cell's side <paramref name="face"/>.</summary>
+    public bool MountsOn(int x, int y, int z, byte face) => FalseWalls.Contains((x, y, z)) || BorderWindows.Contains((x, y, z, face));
 
     /// <summary>Records an entity by what it is drawn as.</summary>
     public void Add(PlanEntity e)
@@ -310,8 +319,11 @@ public sealed class PlanIndex
                 Grilles.Add(cell);
                 break;
             case RenderKind.Girder:
+                Girders.Add(cell);
+                break;
             case RenderKind.FalseWall:
                 Girders.Add(cell); // a false wall hides its face against a girder or another false wall, as against a wall
+                FalseWalls.Add(cell);
                 break;
             case RenderKind.Airlock:
             case RenderKind.PodDoor:
@@ -340,6 +352,12 @@ public sealed class PlanProbe
 {
     /// <summary>A closed turf or a full-tile window: what a mount can sit on, and what a sign in a wall cell stands in.</summary>
     public Func<int, int, int, bool> IsWall { get; init; }
+
+    /// <summary>
+    /// What a wall mount hangs on besides a wall (tg's get_mountable_objects, atom_mounted.dm): a false wall in the cell, or a directional window on the
+    /// cell's side toward the mount (the face given); null: walls only.
+    /// </summary>
+    public Func<int, int, int, byte, bool> MountsOn { get; init; }
 
     /// <summary>A table in the cell (what lifts an item and the small machines); null: none.</summary>
     public Func<int, int, int, bool> IsTable { get; init; }
@@ -516,6 +534,7 @@ public static class ChunkPlanner
             OverOpenSpace = OverOpenSpace,
             Corners = index.Corners,
             IsFullWindow = (x, y, z) => index.Windows.Contains((x, y, z)),
+            MountsOn = index.MountsOn,
         };
         foreach (PlanEntity e in entityList)
         {
@@ -603,7 +622,7 @@ public static class ChunkPlanner
                 placed = new Placed(e.Id, PlacedKind.WallDecal, RenderKind.Billboard, e.X, e.Y, e.Z, e.Dir, inFace, inHeight, 0f, 0f, e.Appearance, e.Light, e.IconState, InWall: true);
                 return true;
             }
-            if (WallMounts.TryPlace(e.TypePath, e.X, e.Y, e.Z, e.Dir, e.PixelX, e.PixelY, probe.IsWall, out byte face, out float height, out float along))
+            if (WallMounts.TryPlace(e.TypePath, e.X, e.Y, e.Z, e.Dir, e.PixelX, e.PixelY, probe.IsWall, out byte face, out float height, out float along, probe.MountsOn))
             {
                 placed = new Placed(e.Id, PlacedKind.WallDecal, RenderKind.Billboard, e.X, e.Y, e.Z, e.Dir, face, height, along, 0f, e.Appearance, e.Light, e.IconState,
                     Fin: PropKinds.IsWallFin(e.TypePath));
@@ -633,7 +652,7 @@ public static class ChunkPlanner
         {
             case RenderKind.LightFixture:
                 // A fixture sits on the wall its pixel offset or its dir points at; without a wall there it keeps the dir's face.
-                if (WallMounts.TryPlace(e.TypePath, e.X, e.Y, e.Z, e.Dir, e.PixelX, e.PixelY, probe.IsWall, out pieceFace, out pieceHeight, out float alongLight))
+                if (WallMounts.TryPlace(e.TypePath, e.X, e.Y, e.Z, e.Dir, e.PixelX, e.PixelY, probe.IsWall, out pieceFace, out pieceHeight, out float alongLight, probe.MountsOn))
                     offsetX = alongLight;
                 else
                 {
@@ -705,6 +724,9 @@ public static class WallMounts
         => DoorAxis.Choose(x, y, z, (cx, cy, cz) => isWallLike(cx, cy, cz) ? CellClass.Blocking : CellClass.Open);
 
     /// <summary>The (dx, dy) of a cardinal BYOND direction (north is +y).</summary>
+    /// <summary>The cardinal direction opposite <paramref name="face"/>.</summary>
+    public static byte Opposite(byte face) => face is ByondDirConst.North or ByondDirConst.South ? (byte)(face ^ 3) : (byte)(face ^ 12);
+
     public static (int Dx, int Dy) Step(byte face) => face switch
     {
         ByondDirConst.North => (0, 1),
@@ -729,10 +751,13 @@ public static class WallMounts
     /// is 32 pixels north for a sign, 26 for a fire alarm, 29 for an extinguisher cabinet; the offsets come from tg's own classes); a wall
     /// furniture type without such an offset (a light or a camera, which tg draws by its dir: <see cref="PropKinds.IsWallMountType"/>) uses its dir.
     /// A seat, a sink, a shower and the like (<see cref="PropKinds.IsNeverDecal"/>) is never a mount. The
-    /// neighbour must be a wall (<paramref name="isWall"/>): a mount beside open floor is just a picture. <paramref name="along"/> is
-    /// the offset in metres along the wall (east for a north or south face, north for an east or west one).
+    /// neighbour must be a wall (<paramref name="isWall"/>) or another support tg hangs mounts on (<paramref name="mountsOn"/>: a false wall, a directional window on the
+    /// shared edge): a mount beside open floor is just a picture. A diagonal dir (tg mounts on the diagonal turf, get_step) hangs on whichever of its two sides has
+    /// a support. A camera with no support where tg points it hangs on any wall beside it rather than in the air. <paramref name="along"/> is the offset in
+    /// metres along the wall (east for a north or south face, north for an east or west one).
     /// </summary>
-    public static bool TryPlace(string typePath, int x, int y, int z, byte dir, int pixelX, int pixelY, Func<int, int, int, bool> isWall, out byte face, out float height, out float along)
+    public static bool TryPlace(string typePath, int x, int y, int z, byte dir, int pixelX, int pixelY, Func<int, int, int, bool> isWall, out byte face, out float height, out float along,
+        Func<int, int, int, byte, bool> mountsOn = null)
     {
         face = 0;
         height = 0f;
@@ -746,15 +771,22 @@ public static class WallMounts
         byte byOffset = 0, byDir = 0;
         if (Math.Max(ax, ay) >= MinOffsetPixels)
             byOffset = ax >= ay ? (pixelX > 0 ? ByondDirConst.East : ByondDirConst.West) : (pixelY > 0 ? ByondDirConst.North : ByondDirConst.South);
-        if (IsCardinal(dir) && PropKinds.IsWallMountType(typePath))
+        bool mountType = PropKinds.IsWallMountType(typePath);
+        if (IsCardinal(dir) && mountType)
             byDir = dir;
+        // a diagonal dir's two sides, its north or south first
+        byte diagonalA = mountType && !IsCardinal(dir) ? (byte)(dir & (ByondDirConst.North | ByondDirConst.South)) : (byte)0;
+        byte diagonalB = mountType && !IsCardinal(dir) ? (byte)(dir & (ByondDirConst.East | ByondDirConst.West)) : (byte)0;
+        // DEVIATION(DV35): a camera tg could not hang (a mapping slip) is not left in the air: it hangs on a wall beside it
+        bool anyWall = PropKinds.IsWallFin(typePath);
         byte candidate = 0;
-        foreach (byte c in new[] { byOffset, byDir })
+        foreach (byte c in anyWall ? new[] { byOffset, byDir, diagonalA, diagonalB, ByondDirConst.North, ByondDirConst.South, ByondDirConst.East, ByondDirConst.West }
+                     : new[] { byOffset, byDir, diagonalA, diagonalB })
         {
             if (c == 0)
                 continue;
             (int dx, int dy) = Step(c);
-            if (isWall(x + dx, y + dy, z))
+            if (isWall(x + dx, y + dy, z) || mountsOn != null && mountsOn(x + dx, y + dy, z, Opposite(c)))
             {
                 candidate = c;
                 break;

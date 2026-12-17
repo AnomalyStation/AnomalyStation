@@ -50,8 +50,8 @@ esac
 
 echo "== the server's data"
 mkdir -p "$out/config" "$out/godot/assets/models" "$out/godot/assets/tg/sound" "$out/tgstation"
-sed -e 's/^BIND_ADDRESS .*/BIND_ADDRESS 0.0.0.0/' -e 's/^#REALTIME$/REALTIME/' -e 's/^#MAP metastation$/MAP metastation/' "$repo/config/server.txt" > "$out/config/server.txt"
-grep -q '^REALTIME$' "$out/config/server.txt" && grep -q '^BIND_ADDRESS 0.0.0.0$' "$out/config/server.txt" && grep -q '^MAP metastation$' "$out/config/server.txt" \
+sed -e 's/^BIND_ADDRESS .*/BIND_ADDRESS 0.0.0.0/' -e 's/^#REALTIME$/REALTIME/' -e 's/^#MAP metastation$/MAP metastation_tall/' "$repo/config/server.txt" > "$out/config/server.txt"
+grep -q '^REALTIME$' "$out/config/server.txt" && grep -q '^BIND_ADDRESS 0.0.0.0$' "$out/config/server.txt" && grep -q '^MAP metastation_tall$' "$out/config/server.txt" \
     || { echo "build-server: config/server.txt has no REALTIME, BIND_ADDRESS or #MAP metastation line to set" >&2; exit 1; }
 cp "$repo/config/admins.txt" "$repo/config/admin_ranks.txt" "$repo/config/dynamic.toml" "$repo/config/maps.txt" "$repo/config/awaymissionconfig.txt" "$repo/config/motd.txt" "$repo/config/word_filter.toml" "$repo/config/logging.txt" "$repo/config/puzzgrids.txt" "$out/config/"
 cp -R "$repo/maps" "$out/maps"

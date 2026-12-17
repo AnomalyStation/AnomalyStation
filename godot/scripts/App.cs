@@ -170,6 +170,8 @@ public partial class App : Node
 
     /// <summary>The bottom edge of the version tag in viewport pixels, 0 before it is laid out: the HUD's top-right text
     /// (<see cref="Hud.StatsCorner"/>) starts below it.</summary>
+    public Rect2 VersionTagRect => _versionTag != null && _versionTag.IsInsideTree() ? _versionTag.GetGlobalRect() : default;
+
     public float VersionTagBottom => _versionTag != null && _versionTag.IsInsideTree() ? _versionTag.GetGlobalRect().End.Y : 0;
 
     /// <summary>
@@ -180,15 +182,16 @@ public partial class App : Node
     /// </summary>
     private void AddVersionTag()
     {
-        var layer = new CanvasLayer { Name = "VersionTag", Layer = 99 };
+        var layer = new CanvasLayer { Name = "VersionTag", Layer = 130 }; // over the loading cover (GameScene, 129) and the held splash (128)
         _versionTag = new Label
         {
             Name = "Version",
             Text = "Anomaly Station, Development Build, v" + Anomaly.Protocol.BuildInfo.Display, // the phase is in the version (1.0.0-pre-alpha, D280)
             HorizontalAlignment = HorizontalAlignment.Right,
             MouseFilter = Control.MouseFilterEnum.Ignore,
-            Modulate = new Color(1, 1, 1, Hud.StatsCorner.TextAlpha),
+            Modulate = new Color(1, 1, 1, 0.6f), // fixed: the HUD text opacity option leaves the build's name alone
         };
+        _versionTag.AddThemeFontOverride("font", Hud.Maptext.MaptextRenderer.Shared.Fonts.Get(Shared.Maptext.MaptextFont.Grand9K, false, false)); // tg's pixel UI font
         _versionTag.AddThemeColorOverride("font_color", Colors.White);
         _versionTag.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, 0.85f));
         _versionTag.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopRight, Control.LayoutPresetMode.Minsize);
@@ -198,26 +201,11 @@ public partial class App : Node
         UpdateVersionTag();
     }
 
-    private bool _versionTagShown = true, _versionTagOptionOn = true;
 
     /// <summary>Whether the version tag is shown: the map editor, whose bars are in that corner, names the build in its status bar instead.</summary>
     public bool VersionTagShown
     {
-        set
-        {
-            _versionTagShown = value;
-            _versionTag.Visible = _versionTagShown && _versionTagOptionOn;
-        }
-    }
-
-    /// <summary>The player's Settings choice for the version line while a round runs (<see cref="PlayOptions.ShowVersionLine"/>); the game scene sets it every frame and puts it back on leaving, so every other screen shows the line.</summary>
-    public bool VersionTagOptionOn
-    {
-        set
-        {
-            _versionTagOptionOn = value;
-            _versionTag.Visible = _versionTagShown && _versionTagOptionOn;
-        }
+        set => _versionTag.Visible = value;
     }
 
     /// <summary>DV782: the width the version tag fits in (the docked Status pane's Info band), screen pixels, its font made smaller to fit; 0: its own size.</summary>
@@ -234,15 +222,15 @@ public partial class App : Node
     {
         if (_versionTag == null)
             return;
-        _versionTag.Modulate = new Color(1, 1, 1, Hud.StatsCorner.TextAlpha);
-        // one size on every screen and at every HUD scale: the HUD's text size at 125 % on a 1080-line screen
-        const float scale = 2f * 1.25f;
+        // 14 px at 125 % on a 1920-wide window, following the window's width so a narrow window keeps its corner, and no smaller
+        // than a readable 11 px pixel line
+        float scale = Math.Max(0.8f, 1.25f * GetViewport().GetVisibleRect().Size.X / 1920f);
         if (Math.Abs(scale - _versionTagScale) < 0.001f && VersionTagWidth == _versionTagWidth && VersionTagInset == _versionTagInset)
             return;
         (_versionTagScale, _versionTagWidth, _versionTagInset) = (scale, VersionTagWidth, VersionTagInset);
         int Px(float px) => Math.Max(1, (int)Math.Round(px * scale));
         // DV785: one line, drawn smaller where the docked Status pane's Info band is narrower than it
-        int size = Px(11);
+        int size = Px(14.3f);
         if (VersionTagWidth > 0f)
             size = HudFrame.FitFont(size, _versionTag.GetThemeFont("font").GetStringSize(_versionTag.Text, HorizontalAlignment.Left, -1, size).X, VersionTagWidth);
         _versionTag.AddThemeFontSizeOverride("font_size", size);
@@ -282,7 +270,7 @@ public partial class App : Node
         TakeFirstWindow(splash: StartsAsEditor && Args.Errors.Count == 0);
         AddVersionTag();
         Speech.SpeechStore.DeleteObsoleteModels();
-        Render.AssetPreload.Start(); // the sounds, the models and the sheets' bytes, on worker threads while the connect screen is up
+        AfterFirstFrame();
         Dev.TracyPhases.Install(this);
         // a game's setting: the runtime collects the old generation in the background and does not stop the threads for a full blocking
         // collection unless memory runs short (the managed heap holds about 1.6 GB of preloaded sheets once the round is joined)
@@ -342,7 +330,7 @@ public partial class App : Node
         {
             string file = ProjectSettings.GlobalizePath(FirstWindowNote);
             if (splash)
-                System.IO.File.WriteAllText(file, string.Create(CultureInfo.InvariantCulture, $"[display]\n\nwindow/size/borderless=true\nwindow/size/window_width_override={size.X}\nwindow/size/window_height_override={size.Y}\n"));
+                System.IO.File.WriteAllText(file, string.Create(CultureInfo.InvariantCulture, $"[display]\n\nwindow/size/mode=0\nwindow/size/borderless=true\nwindow/size/window_width_override={size.X}\nwindow/size/window_height_override={size.Y}\n"));
             else
                 System.IO.File.Delete(file);
         }
@@ -359,6 +347,17 @@ public partial class App : Node
         bool made = noted && now.Mode == DisplayServer.WindowMode.Windowed && Math.Abs(now.Size.X - note.X) <= 16 && Math.Abs(now.Size.Y - note.Y) <= 16;
         if (noted)
             _windowBeforeSplash = made ? ProjectWindow(screen) : now;
+        if (!splash && Args.Windowed && now.Mode != DisplayServer.WindowMode.Windowed)
+        {
+            // an exported game's window is made fullscreen by the engine (the project's window mode, so the boot picture fills the screen);
+            // --windowed asks for a window
+            DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
+            if (WindowPlacement.ResolutionGiven(System.Environment.GetCommandLineArgs()) is var (width, height)) // (left fullscreen, the window keeps the size with its frame)
+                DisplayServer.WindowSetSize(new Vector2I(width, height));
+            else
+                DisplayServer.WindowSetSize(ProjectWindow(screen).Size);
+            now = (DisplayServer.WindowGetMode(), DisplayServer.WindowGetSize(), DisplayServer.WindowGetPosition());
+        }
         if (!splash)
         {
             // The engine's --position is not in OS.GetCmdlineArgs(), which leaves the engine's arguments out; the process's own command line has it.
@@ -366,6 +365,10 @@ public partial class App : Node
             if (!noted && now.Mode == DisplayServer.WindowMode.Windowed && !WindowPlacement.PositionGiven(System.Environment.GetCommandLineArgs()))
                 PlaceStartWindow(screen, now.Size); // (the game's own start: the engine's window is put inside the usable area, unless --position placed it)
             EndSplashWindow(); // (the game after the map editor: the note's window becomes the project's)
+            // run from source (window/size/mode.editor) the engine makes a window, so test runs with --windowed never flash fullscreen; the
+            // game itself is fullscreen
+            if (!Args.Windowed && DisplayServer.WindowGetMode() == DisplayServer.WindowMode.Windowed)
+                DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
             return;
         }
         _windowBeforeSplash ??= now;
@@ -501,6 +504,51 @@ public partial class App : Node
 
     public void GoToGame() => GetTree().ChangeSceneToFile(GameScene);
 
+    private PlayOptions _keysOptions; // the player's options, for the fullscreen key outside the game's scene
+    private Node _keysScene; // the scene they were read for: a new one (back from a round) reads them again
+
+    // The fullscreen key outside the game's scene (the connect screen, the round's end): the game's scene takes it itself, with the options it
+    // has open.
+    public override void _Input(InputEvent @event)
+    {
+        if (@event is not InputEventKey { Pressed: true, Echo: false } key || DisplayServer.GetName() == "headless")
+            return;
+        Node scene = GetTree().CurrentScene;
+        if (scene is global::Anomaly.Client.GameScene)
+            return;
+        if (_keysOptions == null || _keysScene != scene)
+        {
+            _keysOptions = global::Anomaly.Client.GameScene.LoadOptions(Args);
+            _keysScene = scene;
+        }
+        if (_keysOptions.Bindings.ActionOfPress(key.PhysicalKeycode.ToString(), key.ShiftPressed, key.CtrlPressed) != PlayAction.Fullscreen)
+            return;
+        ToggleFullscreen();
+        GetViewport().SetInputAsHandled();
+    }
+
+    /// <summary>
+    /// The fullscreen key: fullscreen, or a window. A game started fullscreen has no window size of its own (the window it leaves fullscreen to
+    /// covers the screen), so it gets the project's, in the middle of the screen.
+    /// </summary>
+    public static void ToggleFullscreen()
+    {
+        if (DisplayServer.WindowGetMode() is not (DisplayServer.WindowMode.Fullscreen or DisplayServer.WindowMode.ExclusiveFullscreen))
+        {
+            DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
+            return;
+        }
+        DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
+        int screen = DisplayServer.WindowGetCurrentScreen();
+        Vector2I size = DisplayServer.WindowGetSize(), room = DisplayServer.ScreenGetUsableRect(screen).Size;
+        if (size.X < room.X && size.Y < room.Y)
+            return; // (the window it had before)
+        var placed = ProjectWindow(screen);
+        DisplayServer.WindowSetSize(placed.Size);
+        DisplayServer.WindowSetPosition(placed.Position);
+        DisplayServer.WindowSetMode(placed.Mode);
+    }
+
     /// <summary>D306: the round ended; <see cref="Feed"/> waits on the host's lobby for the next world (<see cref="BetweenRoundsScreen"/>).</summary>
     public void GoToBetweenRounds() => GetTree().ChangeSceneToNode(new BetweenRoundsScreen());
 
@@ -558,6 +606,26 @@ public partial class App : Node
         _pending.RemoveAt(0);
         _capturePath = ResolvePath(next.Path);
         _captureWait = CaptureSettleFrames;
+    }
+
+    // The preload (the sounds, the models and the sheets' bytes, on worker threads while the connect screen is up) starts once the first frame
+    // is drawn, so on a cold disk its reads do not compete with the ones the connect screen needs to show (the end of the boot picture).
+    // The log line is the time the boot picture was on screen.
+    private static void AfterFirstFrame()
+    {
+        if (DisplayServer.GetName() == "headless")
+        {
+            Render.AssetPreload.Start();
+            return;
+        }
+        Action first = null;
+        first = () =>
+        {
+            RenderingServer.FramePostDraw -= first;
+            GD.Print(string.Create(CultureInfo.InvariantCulture, $"[anomaly] first frame drawn {Time.GetTicksMsec() / 1000.0:0.00} s after the engine's start"));
+            Render.AssetPreload.Start();
+        };
+        RenderingServer.FramePostDraw += first;
     }
 
     private void OnFramePostDraw()

@@ -73,6 +73,12 @@ public readonly record struct HudMetrics(float Width, float Height, float Scale)
     /// </summary>
     public float TextScale => 2f * Scale * Math.Min(1f, Height / TextReferenceHeight);
 
+    /// <summary>
+    /// The growth of the HUD's own words above 1080 lines, on top of <see cref="TextScale"/>: half the screen's (1.5 at 2160), as text that did
+    /// not grow at all was too small on 4K while text grown fully took the whole screen. 1 at 1080 lines and below.
+    /// </summary>
+    public float TextGrowth => Height <= TextReferenceHeight ? 1f : 1f + (Height / TextReferenceHeight - 1f) / 2f;
+
     /// <summary>The bottom bar's (the hands, the hotbar, the hint strip) own factor on top of <see cref="Scale"/> (the options' HUD element scales).</summary>
     public float BarScale { get; init; } = 1f;
 

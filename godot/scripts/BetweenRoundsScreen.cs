@@ -17,6 +17,7 @@ public partial class BetweenRoundsScreen : Control
 
     private GameClient _feed;
     private Label _status;
+    private TextureRect _logo;
     private AudioStreamPlayer _music;
     private string _musicPath;
     private bool _handedOn;
@@ -44,21 +45,35 @@ public partial class BetweenRoundsScreen : Control
         title.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         AddChild(title);
 
+        AddChild(_logo = Hud.LoadingCover.Logo());
+        // the server's status line in tg's pixel font, its middle three quarters of the way down
         _status = new Label
         {
             Text = _feed.BetweenRoundsStatus,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            AnchorLeft = 0.05f, AnchorRight = 0.95f, AnchorTop = 0.5f, AnchorBottom = 1f,
         };
-        _status.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
-        _status.AddThemeFontSizeOverride("font_size", 32);
-        _status.AddThemeConstantOverride("outline_size", 8);
+        _status.AddThemeFontOverride("font", Hud.LoadingCover.PixelFont);
         _status.AddThemeColorOverride("font_outline_color", Colors.Black);
         AddChild(_status);
+        Resized += Layout;
+        Layout();
 
         _music = new AudioStreamPlayer();
         AddChild(_music);
         Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
+    // sized by the window's height: 80 pixels of text at 1080 lines
+    private void Layout()
+    {
+        Vector2 screen = GetViewportRect().Size;
+        Hud.LoadingCover.PlaceLogo(_logo, screen);
+        int size = Math.Max(16, (int)(screen.Y * 80f / 1080f));
+        _status.AddThemeFontSizeOverride("font_size", size);
+        _status.AddThemeConstantOverride("outline_size", Math.Max(2, size / 8));
     }
 
     public override void _Process(double delta)

@@ -63,7 +63,7 @@ public static class ChatText
             return (FamilyFont(style.Font, style.Bold, style.Italic), (int)MathF.Round(fontSize * style.Scale));
         Font face = style.Mono
             ? style.Bold && style.Italic ? _monoBoldItalic : style.Bold ? _monoBold : style.Italic ? _monoItalic : _mono
-            : style.Bold || style.Italic ? MenuStyle.Styled(style.Bold, style.Italic) : null;
+            : style.Bold || style.Italic ? MenuStyle.FontOf(FontRole.ChatLog, style.Bold, style.Italic) : null;
         return (face, (int)MathF.Round(fontSize * style.Scale));
     }
 
@@ -89,7 +89,7 @@ public static class ChatText
         void Walk(string text, ChatStyle style)
         {
             (Font face, int size) = FontFor(style, fontSize);
-            face ??= MenuStyle.BodyFont;
+            face ??= MenuStyle.FontOf(FontRole.ChatLog);
             foreach (string piece in SplitKeep(text))
             {
                 if (piece == "\n")
@@ -231,7 +231,7 @@ public static class ChatText
     /// <summary>The label's look: the font sizes, tg's line height and its base colour.</summary>
     public static void Style(RichTextLabel text, int fontSize)
     {
-        text.AddThemeFontOverride("normal_font", MenuStyle.BodyFont);
+        text.AddThemeFontOverride("normal_font", MenuStyle.FontOf(FontRole.ChatLog));
         foreach (string name in new[] { "normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size" })
             text.AddThemeFontSizeOverride(name, fontSize);
         text.AddThemeConstantOverride("line_separation", 3); // tg's line height 1.2

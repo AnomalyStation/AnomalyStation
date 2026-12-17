@@ -8,7 +8,8 @@ public partial class OptionsPanel
 {
     private Control _titleBar;
     private int _menuText;
-    private UiTypeface _typeface;
+    private int _fonts;
+    private float _raster;
 
     // DV740: the interface theme, under Theme; Classic is the game's own look
     partial void AddThemeRows(VBoxContainer ui, PlayOptions options)
@@ -32,7 +33,8 @@ public partial class OptionsPanel
         MenuStyle.Restyle(_titleBar, InterfaceThemes.Current);
         HudSizes sizes = _options.Sizes;
         _menuText = sizes.MenuText;
-        _typeface = _options.Typeface;
+        _fonts = MenuStyle.FontsVersion;
+        _raster = MenuStyle.RasterScale;
         Theme = (Theme)MenuStyle.ThemeFor(InterfaceThemes.Current, sizes).Duplicate(false);
         MenuStyle.ApplyText(_titleBar, sizes);
         MenuStyle.ApplyText(_categoryStrip, sizes);
@@ -40,9 +42,9 @@ public partial class OptionsPanel
         StyleNavigation();
     }
 
-    private void RefreshMenuText()
+    internal void RefreshMenuText()
     {
-        if (_menuText == _options.Sizes.MenuText && _typeface == _options.Typeface)
+        if (_menuText == _options.Sizes.MenuText && _fonts == MenuStyle.FontsVersion && Mathf.IsEqualApprox(_raster, MenuStyle.RasterScale))
             return;
         ApplyInterfaceTheme();
         FitSettingRows();

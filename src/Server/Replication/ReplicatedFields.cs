@@ -566,10 +566,12 @@ public static class ReplicatedFields
 
     /// <summary>
     /// <c>name</c> within <see cref="Limits.MaxEntityNameBytes"/> UTF-8 bytes: cut at a character boundary (never between
-    /// the halves of a surrogate pair). The same string when it fits.
+    /// the halves of a surrogate pair), without DM's <c>\proper</c> and <c>\improper</c> markers (private-use characters no font
+    /// draws). The same string when it fits and has no marker.
     /// </summary>
     public static string WireName(string name)
     {
+        name = name?.Replace("", "", StringComparison.Ordinal).Replace("", "", StringComparison.Ordinal);
         if (name == null || name.Length * 3 <= Limits.MaxEntityNameBytes) return name;
         if (Encoding.UTF8.GetByteCount(name) <= Limits.MaxEntityNameBytes) return name;
         int bytes = 0;

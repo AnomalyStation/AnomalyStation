@@ -16,6 +16,7 @@ render_mode cull_disabled, diffuse_burley, specular_disabled;
 
 uniform sampler2D picture : source_color, filter_nearest, repeat_disable;
 uniform float scissor = 0.5;
+#include "res://shaders/picture_thick.gdshaderinc"
 // DV67: a picture tg draws above the lighting (the singularity's ABOVE_LIGHTING_PLANE) glows in its own colours whatever the light, this many
 // times as bright (0: lit as any picture; Billboard.Fullbright)
 instance uniform float fullbright = 0.0;
@@ -32,12 +33,16 @@ instance uniform float sway = 0.0;
 // T5a: the own body for its own eye (Billboard.FacesBack): the eye is ahead of it, so the card shows the face a viewer ahead sees, its picture's
 // right on the view's left
 instance uniform bool face_back = false;
+// DV1442: the share of the picture drawn near the camera (EntityLayer: its NearFade with no animation playing), as a screen-door dither like
+// picture_billboard_animate.gdshader's alpha, so a faded picture keeps its thickness
+instance uniform float fade = 1.0;
 
 varying vec3 v_world;
 
 #include "res://shaders/ai_coverage.gdshaderinc"
 
 void vertex() {
+	float box_z = thick_box(VERTEX, UV2, lie_flat);
 	VERTEX.xy = mat2(vec2(cos(sway), sin(sway)), vec2(-sin(sway), cos(sway))) * VERTEX.xy;
 	// Turned about the vertical axis only: the picture's right is the camera's right on the ground plane (as the props' billboards).
 	// D288: turned to the main camera in the shadow passes too, so its shadow is the picture the eye sees and it never shades itself
@@ -59,6 +64,7 @@ void vertex() {
 	NORMAL = vec3(0.0, 0.0, 1.0);
 	// The grid is a floor grid (the light of the tile under the feet, blended over its corners); a picture reads it where it stands.
 	v_world = MODEL_MATRIX[3].xyz + vec3(0.0, 0.3, 0.0);
+	THICK_RAY(mat2(vec2(cos(sway), sin(sway)), vec2(-sin(sway), cos(sway))), box_z);
 	if (ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
 		VERTEX = vec3(0.0);
 	}
@@ -66,13 +72,21 @@ void vertex() {
 
 void fragment() {
 	vec4 c = texture(picture, UV);
+	float vol_shade;
+	if (!thick_pixel(UV, FRONT_FACING, scissor, VERTEX, PROJECTION_MATRIX, c, vol_shade, NORMAL)) {
+		discard;
+	}
+	if (fade < 1.0 && fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715)))) >= fade) {
+		discard;
+	}
 	if (anomaly_ghosted(v_world - vec3(0.0, 0.3, 0.0), FRAGCOORD.xy)) { discard; } // a shuttle the editor shows at its dock
 	c.rgb = anomaly_previewed(c.rgb, v_world - vec3(0.0, 0.3, 0.0), 0.0); // the editor's preview, asked where the picture stands
-	ALBEDO = fullbright > 0.0 ? vec3(0.0) : c.rgb;
+	ALBEDO = fullbright > 0.0 ? vec3(0.0) : c.rgb * vol_shade;
 	ALPHA = c.a;
 	ALPHA_SCISSOR_THRESHOLD = scissor;
 	ROUGHNESS = 1.0;
-	EMISSION = c.rgb * (fullbright > 0.0 ? vec3(fullbright) : anomaly_emissive_light(anomaly_grid_light(v_world), texture(emission_mask, UV).rgb));
+	// shortcut: the emission mask is read at the front face's UV, not at the texel a thick picture's trace found; a side face's glow may be a texel off
+	EMISSION = c.rgb * vol_shade * (fullbright > 0.0 ? vec3(fullbright) : anomaly_emissive_light(anomaly_grid_light(v_world), texture(emission_mask, UV).rgb));
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}

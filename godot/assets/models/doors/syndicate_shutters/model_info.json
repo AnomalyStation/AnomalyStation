@@ -1,0 +1,88 @@
+{
+  "source": "assets/tg/icons/obj/doors/syndicateshutters.png",
+  "state": "closed",
+  "rect": [
+    320,
+    448,
+    32,
+    32
+  ],
+  "source_sha256": "2d49302da8b592c5256e36f4752ccfddbc417455598a770a9faaf7caefe0450f",
+  "parts": {
+    "syndicate_shutters_Guide_Front": {
+      "triangles": 76,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "syndicate_shutters_Guide_Rear": {
+      "triangles": 76,
+      "open_offset_godot": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "syndicate_shutters_Slat_1": {
+      "triangles": 60,
+      "open_offset_godot": [
+        0,
+        1.625,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "syndicate_shutters_Slat_2": {
+      "triangles": 60,
+      "open_offset_godot": [
+        0,
+        1.625,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "syndicate_shutters_Slat_3": {
+      "triangles": 60,
+      "open_offset_godot": [
+        0,
+        1.625,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    },
+    "syndicate_shutters_Slat_4": {
+      "triangles": 92,
+      "open_offset_godot": [
+        0,
+        1.625,
+        0
+      ],
+      "layers": [
+        "closed"
+      ]
+    }
+  },
+  "nearest": true,
+  "original_png_embedded": true,
+  "animation": "Open (reverse to close)",
+  "triangles": 424,
+  "dimensions_m": [
+    2.0,
+    1.99938,
+    0.196
+  ]
+}

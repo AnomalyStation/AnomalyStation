@@ -1,915 +1,198 @@
 {
   "security_camera_on": {
-    "base_state": "camera",
+    "source": "assets/tg/icons/obj/machines/camera.png",
+    "state": "camera",
+    "rect": [
+      64,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "d42c53b4cefee6722f0e74aab101f43dc3f2deeacbef13c78cecd3e5bbc4331c",
+    "nearest": true,
+    "direction": "east",
+    "thickness_m": 0.0625,
     "overlays": [
       "camera_on"
     ],
-    "parts": [
-      {
-        "name": "Wall_Plate_and_Stepped_Arm",
-        "triangles": 76,
-        "shared_mesh": "Wall_Plate_and_Stepped_Arm.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Stepped_Camera_Head",
-        "triangles": 64,
-        "shared_mesh": "Stepped_Camera_Head.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Recessed_Lens_Glass",
-        "triangles": 12,
-        "shared_mesh": "Recessed_Lens_Glass.040",
-        "materials": [
-          "Camera_Lens_Glass_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel",
-        "triangles": 12,
-        "shared_mesh": "Service_Panel.040",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.04218750074505806,
-          -0.08437500149011612,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Status_Emission_Overlay",
-        "triangles": 2,
-        "shared_mesh": "Status_Emission_Overlay.024",
-        "materials": [
-          "Camera_State_Overlay_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": "camera_on"
-      }
-    ],
-    "triangles": 166
+    "mount": "Y=0 wall, extends along -Y",
+    "triangles": 728,
+    "animation": "Scan"
   },
   "security_camera_in_use": {
-    "base_state": "camera",
+    "source": "assets/tg/icons/obj/machines/camera.png",
+    "state": "camera",
+    "rect": [
+      64,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "d42c53b4cefee6722f0e74aab101f43dc3f2deeacbef13c78cecd3e5bbc4331c",
+    "nearest": true,
+    "direction": "east",
+    "thickness_m": 0.0625,
     "overlays": [
       "camera_in_use"
     ],
-    "parts": [
-      {
-        "name": "Wall_Plate_and_Stepped_Arm",
-        "triangles": 76,
-        "shared_mesh": "Wall_Plate_and_Stepped_Arm.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Stepped_Camera_Head",
-        "triangles": 64,
-        "shared_mesh": "Stepped_Camera_Head.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Recessed_Lens_Glass",
-        "triangles": 12,
-        "shared_mesh": "Recessed_Lens_Glass.040",
-        "materials": [
-          "Camera_Lens_Glass_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel",
-        "triangles": 12,
-        "shared_mesh": "Service_Panel.040",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.04218750074505806,
-          -0.08437500149011612,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Status_Emission_Overlay",
-        "triangles": 8,
-        "shared_mesh": "Status_Emission_Overlay.025",
-        "materials": [
-          "Camera_State_Overlay_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": "camera_in_use"
-      }
-    ],
-    "triangles": 172
+    "mount": "Y=0 wall, extends along -Y",
+    "triangles": 728,
+    "animation": "Scan"
   },
   "security_camera_off": {
-    "base_state": "camera_off",
-    "overlays": [],
-    "parts": [
-      {
-        "name": "Wall_Plate_and_Stepped_Arm",
-        "triangles": 76,
-        "shared_mesh": "Wall_Plate_and_Stepped_Arm.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Stepped_Camera_Head",
-        "triangles": 64,
-        "shared_mesh": "Stepped_Camera_Head.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Recessed_Lens_Glass",
-        "triangles": 12,
-        "shared_mesh": "Recessed_Lens_Glass.040",
-        "materials": [
-          "Camera_Lens_Glass_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel",
-        "triangles": 12,
-        "shared_mesh": "Service_Panel.040",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.04218750074505806,
-          -0.08437500149011612,
-          0.0
-        ],
-        "source_state": null
-      }
+    "source": "assets/tg/icons/obj/machines/camera.png",
+    "state": "camera_off",
+    "rect": [
+      640,
+      192,
+      32,
+      32
     ],
-    "triangles": 164
+    "source_sha256": "d42c53b4cefee6722f0e74aab101f43dc3f2deeacbef13c78cecd3e5bbc4331c",
+    "nearest": true,
+    "direction": "east",
+    "thickness_m": 0.0625,
+    "overlays": [],
+    "mount": "Y=0 wall, extends along -Y",
+    "triangles": 100
   },
   "security_camera_emp": {
-    "base_state": "camera_off",
+    "source": "assets/tg/icons/obj/machines/camera.png",
+    "state": "camera",
+    "rect": [
+      64,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "d42c53b4cefee6722f0e74aab101f43dc3f2deeacbef13c78cecd3e5bbc4331c",
+    "nearest": true,
+    "direction": "east",
+    "thickness_m": 0.0625,
     "overlays": [
       "camera_emp"
     ],
-    "parts": [
-      {
-        "name": "Wall_Plate_and_Stepped_Arm",
-        "triangles": 76,
-        "shared_mesh": "Wall_Plate_and_Stepped_Arm.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Stepped_Camera_Head",
-        "triangles": 64,
-        "shared_mesh": "Stepped_Camera_Head.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Recessed_Lens_Glass",
-        "triangles": 12,
-        "shared_mesh": "Recessed_Lens_Glass.040",
-        "materials": [
-          "Camera_Lens_Glass_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel",
-        "triangles": 12,
-        "shared_mesh": "Service_Panel.040",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.04218750074505806,
-          -0.08437500149011612,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "EMP_Discharge_Overlay",
-        "triangles": 46,
-        "shared_mesh": "EMP_Discharge_Overlay.008",
-        "materials": [
-          "Camera_State_Overlay_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": "camera_emp"
-      }
-    ],
-    "triangles": 210
+    "mount": "Y=0 wall, extends along -Y",
+    "triangles": 716,
+    "animation": "Scan"
   },
   "security_camera_panel_open": {
-    "base_state": "camera",
+    "source": "assets/tg/icons/obj/machines/camera.png",
+    "state": "camera",
+    "rect": [
+      64,
+      0,
+      32,
+      32
+    ],
+    "source_sha256": "d42c53b4cefee6722f0e74aab101f43dc3f2deeacbef13c78cecd3e5bbc4331c",
+    "nearest": true,
+    "direction": "east",
+    "thickness_m": 0.0625,
     "overlays": [
       "camera_panel",
       "camera_on"
     ],
-    "parts": [
-      {
-        "name": "Wall_Plate_and_Stepped_Arm",
-        "triangles": 76,
-        "shared_mesh": "Wall_Plate_and_Stepped_Arm.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Stepped_Camera_Head",
-        "triangles": 64,
-        "shared_mesh": "Stepped_Camera_Head.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Recessed_Lens_Glass",
-        "triangles": 12,
-        "shared_mesh": "Recessed_Lens_Glass.040",
-        "materials": [
-          "Camera_Lens_Glass_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel",
-        "triangles": 12,
-        "shared_mesh": "Service_Panel.040",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.04218750074505806,
-          -0.08437500149011612,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel_State_Overlay",
-        "triangles": 2,
-        "shared_mesh": "Service_Panel_State_Overlay.008",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Service_Panel",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": "camera_panel"
-      },
-      {
-        "name": "Status_Emission_Overlay",
-        "triangles": 2,
-        "shared_mesh": "Status_Emission_Overlay.024",
-        "materials": [
-          "Camera_State_Overlay_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": "camera_on"
-      }
-    ],
-    "triangles": 168
+    "mount": "Y=0 wall, extends along -Y",
+    "triangles": 732,
+    "animation": "Scan"
   },
   "security_camera_xray_on": {
-    "base_state": "xraycamera",
+    "source": "assets/tg/icons/obj/machines/camera.png",
+    "state": "xraycamera",
+    "rect": [
+      256,
+      320,
+      32,
+      32
+    ],
+    "source_sha256": "d42c53b4cefee6722f0e74aab101f43dc3f2deeacbef13c78cecd3e5bbc4331c",
+    "nearest": true,
+    "direction": "east",
+    "thickness_m": 0.0625,
     "overlays": [
       "xraycamera_on"
     ],
-    "parts": [
-      {
-        "name": "Wall_Plate_and_Stepped_Arm",
-        "triangles": 76,
-        "shared_mesh": "Wall_Plate_and_Stepped_Arm.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Stepped_Camera_Head",
-        "triangles": 64,
-        "shared_mesh": "Stepped_Camera_Head.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Xray_Module_Dock",
-        "triangles": 12,
-        "shared_mesh": "Xray_Module_Dock",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Recessed_Lens_Glass",
-        "triangles": 12,
-        "shared_mesh": "Recessed_Lens_Glass.040",
-        "materials": [
-          "Camera_Lens_Glass_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel",
-        "triangles": 12,
-        "shared_mesh": "Service_Panel.040",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.04218750074505806,
-          -0.08437500149011612,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Status_Emission_Overlay",
-        "triangles": 4,
-        "shared_mesh": "Status_Emission_Overlay.027",
-        "materials": [
-          "Camera_State_Overlay_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": "xraycamera_on"
-      }
-    ],
-    "triangles": 180
+    "mount": "Y=0 wall, extends along -Y",
+    "triangles": 800,
+    "animation": "Scan"
   },
   "security_camera_xray_in_use": {
-    "base_state": "xraycamera",
+    "source": "assets/tg/icons/obj/machines/camera.png",
+    "state": "xraycamera",
+    "rect": [
+      256,
+      320,
+      32,
+      32
+    ],
+    "source_sha256": "d42c53b4cefee6722f0e74aab101f43dc3f2deeacbef13c78cecd3e5bbc4331c",
+    "nearest": true,
+    "direction": "east",
+    "thickness_m": 0.0625,
     "overlays": [
       "xraycamera_in_use"
     ],
-    "parts": [
-      {
-        "name": "Wall_Plate_and_Stepped_Arm",
-        "triangles": 76,
-        "shared_mesh": "Wall_Plate_and_Stepped_Arm.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Stepped_Camera_Head",
-        "triangles": 64,
-        "shared_mesh": "Stepped_Camera_Head.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Xray_Module_Dock",
-        "triangles": 12,
-        "shared_mesh": "Xray_Module_Dock",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Recessed_Lens_Glass",
-        "triangles": 12,
-        "shared_mesh": "Recessed_Lens_Glass.040",
-        "materials": [
-          "Camera_Lens_Glass_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel",
-        "triangles": 12,
-        "shared_mesh": "Service_Panel.040",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.04218750074505806,
-          -0.08437500149011612,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Status_Emission_Overlay",
-        "triangles": 10,
-        "shared_mesh": "Status_Emission_Overlay.028",
-        "materials": [
-          "Camera_State_Overlay_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": "xraycamera_in_use"
-      }
-    ],
-    "triangles": 186
+    "mount": "Y=0 wall, extends along -Y",
+    "triangles": 800,
+    "animation": "Scan"
   },
   "security_camera_xray_off": {
-    "base_state": "xraycamera_off",
-    "overlays": [],
-    "parts": [
-      {
-        "name": "Wall_Plate_and_Stepped_Arm",
-        "triangles": 76,
-        "shared_mesh": "Wall_Plate_and_Stepped_Arm.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Stepped_Camera_Head",
-        "triangles": 64,
-        "shared_mesh": "Stepped_Camera_Head.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Xray_Module_Dock",
-        "triangles": 12,
-        "shared_mesh": "Xray_Module_Dock",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Recessed_Lens_Glass",
-        "triangles": 12,
-        "shared_mesh": "Recessed_Lens_Glass.040",
-        "materials": [
-          "Camera_Lens_Glass_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel",
-        "triangles": 12,
-        "shared_mesh": "Service_Panel.040",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.04218750074505806,
-          -0.08437500149011612,
-          0.0
-        ],
-        "source_state": null
-      }
+    "source": "assets/tg/icons/obj/machines/camera.png",
+    "state": "xraycamera_off",
+    "rect": [
+      160,
+      544,
+      32,
+      32
     ],
-    "triangles": 176
+    "source_sha256": "d42c53b4cefee6722f0e74aab101f43dc3f2deeacbef13c78cecd3e5bbc4331c",
+    "nearest": true,
+    "direction": "east",
+    "thickness_m": 0.0625,
+    "overlays": [],
+    "mount": "Y=0 wall, extends along -Y",
+    "triangles": 132
   },
   "security_camera_xray_emp": {
-    "base_state": "xraycamera_off",
+    "source": "assets/tg/icons/obj/machines/camera.png",
+    "state": "xraycamera",
+    "rect": [
+      256,
+      320,
+      32,
+      32
+    ],
+    "source_sha256": "d42c53b4cefee6722f0e74aab101f43dc3f2deeacbef13c78cecd3e5bbc4331c",
+    "nearest": true,
+    "direction": "east",
+    "thickness_m": 0.0625,
     "overlays": [
       "xraycamera_emp"
     ],
-    "parts": [
-      {
-        "name": "Wall_Plate_and_Stepped_Arm",
-        "triangles": 76,
-        "shared_mesh": "Wall_Plate_and_Stepped_Arm.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Stepped_Camera_Head",
-        "triangles": 64,
-        "shared_mesh": "Stepped_Camera_Head.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Xray_Module_Dock",
-        "triangles": 12,
-        "shared_mesh": "Xray_Module_Dock",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Recessed_Lens_Glass",
-        "triangles": 12,
-        "shared_mesh": "Recessed_Lens_Glass.040",
-        "materials": [
-          "Camera_Lens_Glass_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel",
-        "triangles": 12,
-        "shared_mesh": "Service_Panel.040",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.04218750074505806,
-          -0.08437500149011612,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "EMP_Discharge_Overlay",
-        "triangles": 48,
-        "shared_mesh": "EMP_Discharge_Overlay.009",
-        "materials": [
-          "Camera_State_Overlay_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": "xraycamera_emp"
-      }
-    ],
-    "triangles": 224
+    "mount": "Y=0 wall, extends along -Y",
+    "triangles": 788,
+    "animation": "Scan"
   },
   "security_camera_xray_panel_open": {
-    "base_state": "xraycamera",
+    "source": "assets/tg/icons/obj/machines/camera.png",
+    "state": "xraycamera",
+    "rect": [
+      256,
+      320,
+      32,
+      32
+    ],
+    "source_sha256": "d42c53b4cefee6722f0e74aab101f43dc3f2deeacbef13c78cecd3e5bbc4331c",
+    "nearest": true,
+    "direction": "east",
+    "thickness_m": 0.0625,
     "overlays": [
       "camera_panel",
       "xraycamera_on"
     ],
-    "parts": [
-      {
-        "name": "Wall_Plate_and_Stepped_Arm",
-        "triangles": 76,
-        "shared_mesh": "Wall_Plate_and_Stepped_Arm.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Stepped_Camera_Head",
-        "triangles": 64,
-        "shared_mesh": "Stepped_Camera_Head.041",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Xray_Module_Dock",
-        "triangles": 12,
-        "shared_mesh": "Xray_Module_Dock",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Recessed_Lens_Glass",
-        "triangles": 12,
-        "shared_mesh": "Recessed_Lens_Glass.040",
-        "materials": [
-          "Camera_Lens_Glass_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel",
-        "triangles": 12,
-        "shared_mesh": "Service_Panel.040",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": null,
-        "pivot_blender_m": [
-          0.04218750074505806,
-          -0.08437500149011612,
-          0.0
-        ],
-        "source_state": null
-      },
-      {
-        "name": "Service_Panel_State_Overlay",
-        "triangles": 2,
-        "shared_mesh": "Service_Panel_State_Overlay.008",
-        "materials": [
-          "Camera_Housing_Original.005"
-        ],
-        "parent": "Service_Panel",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": "camera_panel"
-      },
-      {
-        "name": "Status_Emission_Overlay",
-        "triangles": 4,
-        "shared_mesh": "Status_Emission_Overlay.027",
-        "materials": [
-          "Camera_State_Overlay_Original.005"
-        ],
-        "parent": "Head_Pan_Pivot",
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "source_state": "xraycamera_on"
-      }
-    ],
-    "triangles": 182
+    "mount": "Y=0 wall, extends along -Y",
+    "triangles": 804,
+    "animation": "Scan"
   }
 }

@@ -1,0 +1,153 @@
+{
+  "plastic_chair": {
+    "source": "assets/tg/icons/obj/chairs.png",
+    "state": "plastic_chair",
+    "rect": [
+      96,
+      288,
+      32,
+      32
+    ],
+    "source_sha256": "2e96412e8b8da11d0e958a6a91922b9f5f1324199139cd86b26204d5390d0c05",
+    "nearest": true,
+    "triangles": 104
+  },
+  "brass_chair": {
+    "source": "assets/tg/icons/obj/chairs.png",
+    "state": "brass_chair",
+    "rect": [
+      128,
+      256,
+      32,
+      32
+    ],
+    "source_sha256": "2e96412e8b8da11d0e958a6a91922b9f5f1324199139cd86b26204d5390d0c05",
+    "nearest": true,
+    "triangles": 396
+  },
+  "carp_chair": {
+    "source": "assets/tg/icons/obj/chairs.png",
+    "state": "carp_chair",
+    "rect": [
+      96,
+      160,
+      32,
+      32
+    ],
+    "source_sha256": "2e96412e8b8da11d0e958a6a91922b9f5f1324199139cd86b26204d5390d0c05",
+    "nearest": true,
+    "triangles": 280
+  },
+  "bamboo_stool": {
+    "source": "assets/tg/icons/obj/chairs.png",
+    "state": "bamboo_stool",
+    "rect": [
+      352,
+      288,
+      32,
+      32
+    ],
+    "source_sha256": "2e96412e8b8da11d0e958a6a91922b9f5f1324199139cd86b26204d5390d0c05",
+    "nearest": true,
+    "triangles": 140
+  },
+  "echair0": {
+    "source": "assets/tg/icons/obj/chairs.png",
+    "state": "echair0",
+    "rect": [
+      224,
+      32,
+      32,
+      32
+    ],
+    "source_sha256": "2e96412e8b8da11d0e958a6a91922b9f5f1324199139cd86b26204d5390d0c05",
+    "nearest": true,
+    "overlays": [
+      "echair_over",
+      "echair_shock"
+    ],
+    "triangles": 280
+  },
+  "echair1": {
+    "source": "assets/tg/icons/obj/chairs.png",
+    "state": "echair1",
+    "rect": [
+      352,
+      32,
+      32,
+      32
+    ],
+    "source_sha256": "2e96412e8b8da11d0e958a6a91922b9f5f1324199139cd86b26204d5390d0c05",
+    "nearest": true,
+    "overlays": [
+      "echair_over",
+      "echair_shock"
+    ],
+    "triangles": 280
+  },
+  "bamboo_bench_middle": {
+    "source": "assets/tg/icons/obj/chairs_wide.png",
+    "state": "bamboo_sofamiddle",
+    "rect": [
+      320,
+      320,
+      32,
+      32
+    ],
+    "source_sha256": "982036050342b6eebac5f0d2a9245b95ff0226a85020ee2053b9012e7f6b908c",
+    "nearest": true,
+    "triangles": 80
+  },
+  "bamboo_bench_end_left": {
+    "source": "assets/tg/icons/obj/chairs_wide.png",
+    "state": "bamboo_sofaend_left",
+    "rect": [
+      32,
+      352,
+      32,
+      32
+    ],
+    "source_sha256": "982036050342b6eebac5f0d2a9245b95ff0226a85020ee2053b9012e7f6b908c",
+    "nearest": true,
+    "triangles": 148
+  },
+  "bamboo_bench_end_right": {
+    "source": "assets/tg/icons/obj/chairs_wide.png",
+    "state": "bamboo_sofaend_right",
+    "rect": [
+      192,
+      320,
+      32,
+      32
+    ],
+    "source_sha256": "982036050342b6eebac5f0d2a9245b95ff0226a85020ee2053b9012e7f6b908c",
+    "nearest": true,
+    "triangles": 148
+  },
+  "double_bed": {
+    "source": "assets/tg/icons/obj/bed.png",
+    "state": "bed_double",
+    "rect": [
+      128,
+      64,
+      32,
+      32
+    ],
+    "source_sha256": "de4bea42f897c5870a295cdbdd9acc340df564a81765cec338945345d6026357",
+    "nearest": true,
+    "triangles": 224
+  },
+  "alien_bed": {
+    "source": "assets/tg/icons/obj/antags/abductor.png",
+    "state": "bed",
+    "rect": [
+      384,
+      160,
+      32,
+      32
+    ],
+    "source_sha256": "fee2ae61519cb53634aace1bba2d464f6fc9e57db0e147cb721735d0d2ab4664",
+    "nearest": true,
+    "triangles": 168
+  }
+}

@@ -18,6 +18,9 @@ public partial class MapRenderer
     /// <summary>A turf's particles spawn this far over its floor (metres): a holder on a floor bubbles up from it.</summary>
     private const float TurfParticleLift = 0.5f;
 
+    /// <summary>A wall mount's particles spawn this far out of the wall face (metres): about a wall model's depth, so they do not start inside the wall.</summary>
+    private const float WallMountParticleOut = 0.1f;
+
     private readonly ParticleSources _particleSources = new();
     private readonly Dictionary<long, ParticleGroup> _propParticles = new();
     private readonly Dictionary<(int X, int Y, int Z), ParticleGroup> _turfParticles = new();
@@ -139,10 +142,21 @@ public partial class MapRenderer
     private Vector3 PropMiddle(StaticRecord record)
     {
         Placed p = record.Placed;
+        if (p.Kind == PlacedKind.WallDecal)
+        {
+            // where the mount is drawn on the wall face (its picture's or its model's centre), a little out into the room: not the tile's middle
+            float pictureHeight = _atlas != null && record.PictureId >= 0 ? _atlas.QuadHeightOf(record.PictureId) : 0f;
+            if (p.Fin)
+            {
+                System.Numerics.Vector3 fin = WallMounts.FinPlacement(p, pictureHeight).Origin;
+                return new Vector3(fin.X, fin.Y, fin.Z);
+            }
+            (System.Numerics.Vector3 at, float yaw) = WallMounts.DecalPlacement(DecalPlaced(record), pictureHeight);
+            return new Vector3(at.X, at.Y, at.Z) + new Vector3(Mathf.Sin(yaw), 0f, Mathf.Cos(yaw)) * WallMountParticleOut;
+        }
         float lift = TryLieOn(p.X, p.Y, p.Z, out float top) && p.Kind is PlacedKind.Item or PlacedKind.Resting ? top : p.Height;
         float middle = p.Kind switch
         {
-            PlacedKind.WallDecal => 0f,
             PlacedKind.FloorDecal => 0.1f,
             PlacedKind.Item => (float)(16 * ParticleSet.PixelMetres * WorldScale.ItemScale),
             _ => (float)(16 * ParticleSet.PixelMetres),

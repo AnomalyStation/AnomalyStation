@@ -37,7 +37,7 @@ server_stop() { # shot name
 # One client in the background: name, client args... Every client ends after its last --screenshot-after.
 client() {
   local name=$1; shift
-  godot-mono --path godot --resolution 1280x720 -- --connect=127.0.0.1:7777 --name=$TAG$name$RUN "$@" > $V/client-$name.log 2>&1 &
+  godot-mono --path godot --resolution 1280x720 -- --windowed --connect=127.0.0.1:7777 --name=$TAG$name$RUN "$@" > $V/client-$name.log 2>&1 &
   CP="$CP $!"
 }
 report() { wait $CP; CP=; for n in "$@"; do echo "$n: $(grep -c . $V/client-$n.log) log lines"; done; ls -la $SH | awk '{print $5, $9}' | grep png; }

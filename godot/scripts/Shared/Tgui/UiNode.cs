@@ -403,6 +403,9 @@ public sealed class UiNode
     /// </summary>
     public string StrokeColor { get; set; }
 
+    /// <summary>A button's or a stack item's padding round its child content in pixels (tgui's p/pt props: 1 em = 12 px); a button's outline is added to it.</summary>
+    public (double Top, double Right, double Bottom, double Left)? Padding { get; set; }
+
     public string FillColor { get; set; }
 
     public int MaxLength { get; set; }

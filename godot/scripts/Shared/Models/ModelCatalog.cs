@@ -106,6 +106,12 @@ public enum ModelTexture : byte
 /// </summary>
 public sealed record ModelFlick(string[] States, float[] Frames, float Seconds, System.Numerics.Vector3 Move, float Degrees, System.Numerics.Vector3 Scale)
 {
+    /// <summary>
+    /// The catalog's <c>"flickShown"</c>: true, the part is drawn only while the flick holds it past halfway; false, only otherwise; null: always. Two parts
+    /// swap so (a desk bell's dome and the same dome with its plunger pressed, <see cref="ModelPart.Shape"/>).
+    /// </summary>
+    public bool? Shown { get; init; }
+
     /// <summary>The pose the part goes toward on frame <paramref name="frame"/> of the flick (0: at rest, 1: its farthest).</summary>
     public float TargetAt(int frame) => Frames.Length == 0 ? 1f : frame >= 0 && frame < Frames.Length ? Frames[frame] : 0f;
 }
@@ -187,6 +193,9 @@ public sealed record ModelPart(string File, string Node, System.Numerics.Vector2
     /// <summary>A pivoted part's steady turn about its <see cref="Axis"/>, degrees per second of the renderer's clock (a gravity generator's field ring); 0: none.</summary>
     public float Spin { get; init; }
 
+    /// <summary>A shape key of the part's mesh applied at full weight (the catalog's <c>"shape"</c>: a desk bell's dome with its plunger pressed); null: none.</summary>
+    public string Shape { get; init; }
+
     /// <summary>False for authored surfaces that must retain their own pixels, including hinged cabinet glass.</summary>
     public bool Live { get; init; } = true;
 
@@ -216,6 +225,16 @@ public sealed record ModelPart(string File, string Node, System.Numerics.Vector2
     public float BlinkOn { get; init; }
 
     public float BlinkOff { get; init; }
+
+    /// <summary>
+    /// The frame (from 0) of the live picture's animation on which this part is drawn (the catalog's <c>"animFrame"</c>), or -1: always. A model made as one mesh
+    /// per frame of tg's animation (a security camera's sweep, each frame its own silhouette) shows the mesh of the frame its picture shows, back and forth with it.
+    /// </summary>
+    public int AnimFrame { get; init; } = -1;
+
+    /// <summary>The state of the thing's icon whose frames <see cref="AnimFrame"/> counts (the catalog's <c>"animState"</c>: an overlay's, an EMPed camera's
+    /// flashing light); null: the live picture's own state.</summary>
+    public string AnimState { get; init; }
 
     /// <summary>Seconds into the cycle its <c>on</c> starts (the catalog's third <c>"blink"</c> value): meshes that play as a state's frames blink in turn.</summary>
     public float BlinkAt { get; init; }
@@ -340,6 +359,12 @@ public sealed class ModelEntry
     /// plant in a hydroponics tray (seeds.dm get_tray_overlay, <c>icons/obj/service/hydroponics/growing</c>), at the model's <c>overlay</c> point, else on its top.
     /// </summary>
     public string[] StandingOverlays = Array.Empty<string>();
+
+    /// <summary>
+    /// Overlay states of the entry's icons (the catalog's <c>modelOverlays</c>) that a part of the model draws as a model of its own, so the live picture
+    /// leaves them out (a bonfire's grill: its bars are not painted on the logs under the grill's model as well).
+    /// </summary>
+    public string[] ModelOverlays = Array.Empty<string>();
 
     /// <summary>
     /// The pieces whose material name starts with this glow on <see cref="FlashFrames"/> of the picture's animation (the catalog's
@@ -470,6 +495,12 @@ public sealed class ModelEntry
     /// <c>icons/map_icons/objects.dmi</c>, for its GAGS picture): a material showing one frame of it is a live frame (<see cref="ModelFrame"/>) of any state.
     /// </summary>
     public string FrameSheet;
+
+    /// <summary>
+    /// A material showing a frame of the entry's own sheet is a live frame of any state the entry draws, not only of its frame's state and the variants named
+    /// after it: one model for states of the same shape whose names differ (a plumbing beacon's flash, a shield generator part's power states).
+    /// </summary>
+    public bool LiveAnyState;
 
     /// <summary>A crate: icon states that show it open besides <c>[base]open</c> (a mail crate's filled <c>mail</c>), and overlays that do (a cardboard box's lid).</summary>
     public string[] OpenStates = Array.Empty<string>(), OpenOverlays = Array.Empty<string>();
@@ -618,6 +649,7 @@ public sealed class ModelCatalog
                 AttachPoints = ReadAttachPoints(e),
                 Output = Anomaly.Core.Motion.MachineOutput.Read(e),
                 StandingOverlays = Strings(e, "standingOverlays"),
+                ModelOverlays = Strings(e, "modelOverlays"),
                 Rule = Enum.Parse<ModelRule>(e.GetProperty("rule").GetString() ?? string.Empty, ignoreCase: true),
                 Texture = Enum.Parse<ModelTexture>(e.GetProperty("texture").GetString() ?? string.Empty, ignoreCase: true),
             };
@@ -681,6 +713,8 @@ public sealed class ModelCatalog
                 entry.Image = image.GetString();
             if (e.TryGetProperty("frameSheet", out JsonElement frameSheet))
                 entry.FrameSheet = frameSheet.GetString();
+            if (e.TryGetProperty("liveAnyState", out JsonElement liveAnyState))
+                entry.LiveAnyState = liveAnyState.GetBoolean();
             if (e.TryGetProperty("flickFrame", out JsonElement flickFrame))
                 entry.FlickFrame = flickFrame.GetInt32();
             if (e.TryGetProperty("flash", out JsonElement flash))
@@ -719,6 +753,7 @@ public sealed class ModelCatalog
                         OpenScale = v.TryGetProperty("openScale", out JsonElement openScale) ? new System.Numerics.Vector3(openScale[0].GetSingle(), openScale[1].GetSingle(), openScale[2].GetSingle()) : System.Numerics.Vector3.One,
                         Spin = v.TryGetProperty("spin", out JsonElement spin) ? spin.GetSingle() : 0f,
                         Flick = v.TryGetProperty("flick", out JsonElement flick) ? FlickOf(flick) : null,
+                        Shape = v.TryGetProperty("shape", out JsonElement shape) ? shape.GetString() : null,
                         NodeScale = v.TryGetProperty("nodeScale", out JsonElement nodeScale) ? new System.Numerics.Vector3(nodeScale[0].GetSingle(), nodeScale[1].GetSingle(), nodeScale[2].GetSingle()) : null,
                         Opaque = v.TryGetProperty("opaque", out JsonElement opaque) && opaque.GetBoolean(),
                         Fill = v.TryGetProperty("fill", out JsonElement fill) && fill.GetBoolean(),
@@ -733,6 +768,8 @@ public sealed class ModelCatalog
                         OffColor = v.TryGetProperty("offColor", out JsonElement offColor) ? Hex(offColor.GetString()) : null,
                         BlinkOn = v.TryGetProperty("blink", out JsonElement blink) ? blink[0].GetSingle() : 0f,
                         BlinkOff = v.TryGetProperty("blink", out JsonElement blinkOff) ? blinkOff[1].GetSingle() : 0f,
+                        AnimFrame = v.TryGetProperty("animFrame", out JsonElement animFrame) ? animFrame.GetInt32() : -1,
+                        AnimState = v.TryGetProperty("animState", out JsonElement animState) ? animState.GetString() : null,
                         BlinkAt = v.TryGetProperty("blink", out JsonElement blinkAt) && blinkAt.GetArrayLength() > 2 ? blinkAt[2].GetSingle() : 0f,
                         TintIcon = v.TryGetProperty("tintIcon", out JsonElement tintIcon) ? tintIcon.GetString() : null,
                         TintVisuals = v.TryGetProperty("tintVisuals", out JsonElement tintVisuals) ? tintVisuals.GetString() : null,
@@ -768,7 +805,10 @@ public sealed class ModelCatalog
             => f.TryGetProperty(name, out JsonElement v) ? new System.Numerics.Vector3(v[0].GetSingle(), v[1].GetSingle(), v[2].GetSingle()) : new System.Numerics.Vector3(or);
         return new ModelFlick(Strings(f, "states"),
             f.TryGetProperty("frames", out JsonElement frames) ? frames.EnumerateArray().Select(x => x.GetSingle()).ToArray() : Array.Empty<float>(),
-            f.GetProperty("seconds").GetSingle(), V("flickMove", 0f), f.TryGetProperty("flickDegrees", out JsonElement deg) ? deg.GetSingle() : 0f, V("flickScale", 1f));
+            f.GetProperty("seconds").GetSingle(), V("flickMove", 0f), f.TryGetProperty("flickDegrees", out JsonElement deg) ? deg.GetSingle() : 0f, V("flickScale", 1f))
+        {
+            Shown = f.TryGetProperty("flickShown", out JsonElement shown) ? shown.GetBoolean() : null,
+        };
     }
 
     private static string ShaderName(string name)

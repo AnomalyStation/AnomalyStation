@@ -83,12 +83,12 @@ if [ "$TOUR" = true ]; then
     done
 fi
 if [ "$WALK" -gt 0 ]; then
-    ANOMALY_FRAMEPROBE=1 ANOMALY_FRAMEPROBE_MS=${ANOMALY_FRAMEPROBE_MS:-50} "$GODOT" ${GODOT_ARGS:-} --path godot --resolution 1600x900 -- --connect=127.0.0.1:"$PORT" --name="Walk$TAG" \
+    ANOMALY_FRAMEPROBE=1 ANOMALY_FRAMEPROBE_MS=${ANOMALY_FRAMEPROBE_MS:-50} "$GODOT" ${GODOT_ARGS:-} --path godot --resolution 1600x900 -- --windowed --connect=127.0.0.1:"$PORT" --name="Walk$TAG" \
         --token-store="$OUT/walk-token.txt" "$@" "--dev-after=3,god me" "${MOVE[@]}" \
         --quit-after=$((WALK + 5)) > "$OUT/walk.log" 2>&1
 fi
 if [ "$BENCH" -gt 0 ]; then
-    "$GODOT" ${GODOT_ARGS:-} --path godot --resolution 1600x900 -- --connect=127.0.0.1:"$PORT" --name="Bench$TAG" --token-store="$OUT/bench-token.txt" "$@" \
+    "$GODOT" ${GODOT_ARGS:-} --path godot --resolution 1600x900 -- --windowed --connect=127.0.0.1:"$PORT" --name="Bench$TAG" --token-store="$OUT/bench-token.txt" "$@" \
         "--dev-after=1,tp me ${AT%,*} ${AT#*,}" --bench="$BENCH" --bench-presets="$PRESETS" --bench-at="$AT" --bench-out="$OUT/bench.txt" > "$OUT/bench.log" 2>&1
 fi
 

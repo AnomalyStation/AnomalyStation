@@ -178,7 +178,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _tables = replica == null ? null : textures?.TablesOf(replica);
         // The overlays drawn as models on what they are stuck to (a C-4 charge) and those that stand in a model (a tray's plant) are left out of the pictures of
         // things drawn in 3D (Look).
-        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o) || IsPlumbingStub(o));
+        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o) || IsPlumbingStub(o) || IsModelOverlay(o));
         _tables = _stripper ?? _tables;
         bool pictures = _tables != null && IconPaths.Exists;
         _pictures = pictures;
@@ -201,7 +201,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         BuildPhase = "Laying the floors and walls";
         yield return 0.1f;
 
-        _quadMesh = WorldMeshes.PictureQuad();
+        _quadMesh = WorldMeshes.PictureBox();
+        // shortcut: the sprites' thickness (pixels, 0 flat) is tuned by an environment variable; a setting when players should tune it
+        if (float.TryParse(System.Environment.GetEnvironmentVariable("ANOMALY_SPRITE_THICKNESS"), System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out float thickness))
+            RenderingServer.GlobalShaderParameterSet("anomaly_sprite_thickness", thickness);
         _pieceMesh = WorldMeshes.Pieces();
         ArrayMesh tileMesh = _tileMesh = WorldMeshes.TileKit();
         _tileKit = new TileKit(pictures ? textures : null, pictures ? _tables : null) { Stripper = _stripper };
@@ -1198,7 +1202,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _dirty.Add(batch);
         if (JoinsNeighbours(entity.TypePath))
             Rejoin(p.X, p.Y, p.Z); // M5 slice 5: a window or grille built beside others joins them, and they it
-        if (placed.Kind == PlacedKind.Piece && placed.Shape == RenderKind.FullWindow)
+        if (placed.Kind == PlacedKind.Piece && placed.Shape is RenderKind.FullWindow or RenderKind.DirectionalWindow or RenderKind.FalseWall)
             HangAgainAround(p.X, p.Y, p.Z);
         if (placed.Kind == PlacedKind.Piece && placed.Shape == RenderKind.DirectionalWindow)
             RedrawBorderWindowsAround(p.X, p.Y, p.Z, except: entity.Id);
@@ -1496,6 +1500,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         OverOpenSpace = (x, y, z) => z > 1 && InMap(x, y, z) && _replica.IsLinkedBelow(z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Void,
         Corners = _plan.Index.Corners,
         IsFullWindow = (x, y, z) => _plan.Index.Windows.Contains((x, y, z)),
+        MountsOn = (x, y, z, face) => _plan.Index.MountsOn(x, y, z, face),
     };
 
     private bool InMap(int x, int y, int z) => x >= 1 && y >= 1 && z >= 1 && x <= _width && y <= _height && z <= _levels;
@@ -1634,6 +1639,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.Hinged.Clear();
         record.Spinning.Clear();
         record.Blinking.Clear();
+        record.FrameParts.Clear();
         record.SunHeads.Clear();
         record.Batch.Dirty = true;
     }
@@ -1756,7 +1762,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             {
                 Transform = new Transform3D(TunedBasis(p.Scale, 0f), center + new Vector3(p.OffsetX, 0f, -p.OffsetY)), // (a tuned size about the tile's centre)
                 Color = new Color(PieceParts.ModeFloorDecal / 8f, p.Height * PieceParts.LiftScale, 0, 0),
-                Custom = new Color(id % 2048, id / 2048, 0, 1),
+                Custom = new Color(id % 2048, id / 2048, PropKinds.IsItem(record.Entity.TypePath) ? 1 : 0, 1), // z: a flat item is drawn thick, floor things stay flat
             };
         }
         else if (p.Fin)
@@ -2258,8 +2264,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     : lying != 0f ? LyingTransform(origin, yaw, parts[0].Mesh, lying) : new Transform3D(new Basis(Vector3.Up, yaw), origin),
                 Color = new Color(PieceParts.ModeModel / 8f, glow > 0f ? PieceParts.Light / 32f : 0f, glow > 0f ? glow + lampMark : 0f,
                     record.IsDoor ? record.Door.Open : byState || hinged ? record.ClosetOpen : 0f),
-                // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader)
-                Custom = new Color(picture % 2048, picture / 2048, 0, shaded ? 2 : 1),
+                // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader); plus 4: a two-tile door, its sliding parts cut at the
+                // second tile's far edge, not the first's
+                Custom = new Color(picture % 2048, picture / 2048, 0, (shaded ? 2 : 1) + (model.MultiTile ? 4 : 0)),
                 Mesh = mesh,
                 Wall = PieceParts.BlocksLight(record.Placed.Shape, record.Entity.TypePath),
             };
@@ -2302,6 +2309,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             }
             if (live)
                 record.LiveFrames.Add(instance);
+            if (spec != null && spec.AnimFrame >= 0)
+            {
+                record.FrameParts.Add(new StaticRecord.FramePart { Instance = instance, At = instance.Transform, Part = spec });
+                _framers.Add(record);
+            }
             if (spec != null && spec.BlinkOn > 0f && spec.BlinkOff > 0f)
             {
                 int offPicture = spec.OffColor == null ? -1 : _atlas.Swatch(ModelColors.Swatch(null, System.Numerics.Vector4.One, null, color: spec.OffColor));
@@ -2330,6 +2342,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             record.ShownId = livePicture;
             Track(record);
         }
+        foreach (StaticRecord.FramePart framed in record.FrameParts)
+            framed.State = FrameStateOf(entry, framed.Part.AnimState ?? liveFrame?.State ?? record.SeenState);
         record.Model = model;
         record.ModelOrigin = origin;
         record.ModelYaw = parts[0].Yaw;
@@ -2412,7 +2426,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             return false;
         if ((pick is DoorPicture.OwnFirst or DoorPicture.OwnLast) && _atlas.TryStill(_tables, Look(record), last: pick == DoorPicture.OwnLast, out id))
             return true;
-        if (_replica.TryGetAppearance(record.Entity.State.Appearance, out AppearanceEntry entry) && _atlas.TryLibraryPicture(_replica.ResolveResource(entry.Icon), "closed", trim: false, out id))
+        if (!_replica.TryGetAppearance(record.Entity.State.Appearance, out AppearanceEntry entry))
+            return false;
+        string icon = _replica.ResolveResource(entry.Icon);
+        // a door whose shut state is its base, not "closed" (a material door's "metal", open "metalopen")
+        string state = record.SeenState;
+        if (_atlas.TryLibraryPicture(icon, "closed", trim: false, out id)
+            || state != null && state.EndsWith("open", StringComparison.Ordinal) && state.Length > 4 && _atlas.TryLibraryPicture(icon, state[..^4], trim: false, out id))
         {
             record.PictureIsFallback = true;
             return true;
@@ -2603,13 +2623,14 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 door.Door.Moving = true;
             else if (!door.Door.Moving)
                 continue;
-            DoorAnimation.Step(ref door.Door, guessed ?? door.SeenState, guessed != null ? DoorSolid(door) : door.SeenSolid, dt);
+            DoorAnimation.Step(ref door.Door, guessed ?? FlickedDoorState(door) ?? door.SeenState, guessed != null ? DoorSolid(door) : door.SeenSolid, dt);
             PushDoor(door);
         }
         StepClosets(dt);
         StepPartFlicks(dt);
         StepSunHeads(dt);
         StepBlinks();
+        StepFrameParts();
         StepSpins();
         StepModelLights();
         StepModelOverlayFrames();
@@ -2643,6 +2664,15 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private void StartFlick(StaticRecord record)
     {
         EntityState s = record.Entity.State;
+        // tg's material door flicks its opening and closing and takes its new state a second later (mineral_doors.dm Open, Close): its panels slide with
+        // the flick, as an airlock's do with its opening state; the flick's frames, which draw that slide, are not played on them.
+        if (record.IsDoor && !s.FlickAppearance.IsNone && DoorAnimation.PhaseOf(StateOf(s.FlickAppearance)) is DoorPhase.Opening or DoorPhase.Closing)
+        {
+            record.DoorFlick = StateOf(s.FlickAppearance);
+            record.DoorFlickTick = s.FlickTick;
+            record.Door.Moving = true;
+            return;
+        }
         // A firelock's model shows its parts' own states and slides by its state (ReadSlideState): a flick's frames (its deny) are not drawn on its leaves.
         if (SlidesByState(record))
             return;
@@ -2663,6 +2693,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.FlickStart = _clock - age;
         Track(record);
     }
+
+    // A door's flicked opening or closing (StartFlick) while its own state has not followed it yet: tg's material door takes it a second later; past two
+    // seconds the flick is stale (the door did not move after all) and its own state rules again.
+    private string FlickedDoorState(StaticRecord door)
+        => door.DoorFlick != null && Math.Max(0, _replica.Tick - door.DoorFlickTick) / (double)MotionMath.TicksPerSecond < 2.0 ? door.DoorFlick : null;
 
     // A flick on a thing a model draws whose frames have models of their own (ModelEntry.FlickFrame: a mounted flash's burst): those models stand in for it,
     // frame by frame at the flick's timing (StepFlickModel), and its own model comes back when the flick ends.
@@ -2882,12 +2917,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             _scanBusy = new bool[count * 2];
         }
         _records.Values.CopyTo(_scanRecords, 0);
-        System.Threading.Tasks.Parallel.ForEach(System.Collections.Concurrent.Partitioner.Create(0, count, Math.Max(1024, count / (4 * System.Environment.ProcessorCount) + 1)),
-            range =>
-            {
-                for (int i = range.Item1; i < range.Item2; i++)
-                    _scanBusy[i] = !Quiet(_scanRecords[i]);
-            });
+        if (count > 0) // Partitioner.Create throws on an empty range (no static things yet, as while a map loads)
+            System.Threading.Tasks.Parallel.ForEach(System.Collections.Concurrent.Partitioner.Create(0, count, Math.Max(1024, count / (4 * System.Environment.ProcessorCount) + 1)),
+                range =>
+                {
+                    for (int i = range.Item1; i < range.Item2; i++)
+                        _scanBusy[i] = !Quiet(_scanRecords[i]);
+                });
         for (int index = 0; index < count; index++)
         {
             if (!_scanBusy[index])
@@ -3030,6 +3066,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 record.AnimationStart = _clock;
                 if (record.IsDoor)
                 {
+                    record.DoorFlick = null; // its own state has followed the flick
                     // DoorPictures: closed or denying, the appearance's own picture again with its overlays (the panel, welded, the bolt,
                     // emergency and deny lights, sparks) and their frames; opening or closing, the closed position of its states; a door
                     // that came to rest open keeps its panels' picture.
@@ -3163,8 +3200,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 continue;
             foreach (StaticRecord record in here.ToList())
             {
-                // (a model and a shaped piece stand by themselves; what lies on the floor's layers, the cables and the pipes, hangs on no wall)
-                if (record.Model != null || record.Placed.Kind is PlacedKind.Piece or PlacedKind.FloorDecal)
+                // (a model and a shaped piece stand by themselves, but a wall model hung on a wall follows its support: a camera that came before its
+                // window hung on another wall meanwhile; what lies on the floor's layers, the cables and the pipes, hangs on no wall)
+                if (record.Model != null && record.Placed.Kind != PlacedKind.WallDecal || record.Placed.Kind is PlacedKind.Piece or PlacedKind.FloorDecal)
                     continue;
                 EntityState s = record.Entity.State;
                 if (StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z))
@@ -3602,7 +3640,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                                 rect = rect with { Left = rect.Left + across, Right = rect.Right + across };
                             PickShape standing = PickShape.StandingPicture(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, cx + (across == 0f ? p.OffsetX : look.X), cy + p.OffsetY,
                                 (p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z) : p.Height) + look.Y, rect, image, raster.OriginX, raster.OriginY);
-                            standing.FacesEye = p.Kind == PlacedKind.Item; // (prop_atlas.gdshaderinc: an item faces the eye)
+                            standing.FacesEye = Billboard.FaceEyeEverywhere; // (prop_atlas.gdshaderinc: upright in the game, facing the eye in the editor)
                             into.Add(standing);
                         }
                     }

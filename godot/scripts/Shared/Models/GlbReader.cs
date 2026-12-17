@@ -15,6 +15,9 @@ namespace Anomaly.Client.Shared.Models;
 public sealed class GlbPrimitive
 {
     public Vector3[] Positions = Array.Empty<Vector3>();
+
+    /// <summary>The primitive's shape keys (glTF morph targets, named by the mesh's <c>extras.targetNames</c>): each vertex's offset at full weight.</summary>
+    public readonly Dictionary<string, Vector3[]> Shapes = new();
     public Vector3[] Normals = Array.Empty<Vector3>();
     public Vector2[] Uvs = Array.Empty<Vector2>();
     public int[] Indices = Array.Empty<int>();
@@ -194,9 +197,13 @@ public sealed class GlbFile
             if (node.TryGetProperty("mesh", out JsonElement mesh))
             {
                 var meshNode = new GlbMeshNode { Name = node.TryGetProperty("name", out JsonElement n) ? n.GetString() ?? string.Empty : string.Empty, World = world, Scale = NodeScale(node) };
-                foreach (JsonElement primitive in _root.GetProperty("meshes")[mesh.GetInt32()].GetProperty("primitives").EnumerateArray())
+                JsonElement meshJson = _root.GetProperty("meshes")[mesh.GetInt32()];
+                string[] shapeNames = meshJson.TryGetProperty("extras", out JsonElement meshExtras) && meshExtras.ValueKind == JsonValueKind.Object
+                    && meshExtras.TryGetProperty("targetNames", out JsonElement targetNames) && targetNames.ValueKind == JsonValueKind.Array
+                    ? targetNames.EnumerateArray().Select(t => t.GetString() ?? string.Empty).ToArray() : Array.Empty<string>();
+                foreach (JsonElement primitive in meshJson.GetProperty("primitives").EnumerateArray())
                 {
-                    GlbPrimitive p = ReadPrimitive(primitive);
+                    GlbPrimitive p = ReadPrimitive(primitive, shapeNames);
                     if (p != null)
                         meshNode.Primitives.Add(p);
                 }
@@ -234,7 +241,7 @@ public sealed class GlbFile
 
         private static Vector3 V3(JsonElement e) => new(e[0].GetSingle(), e[1].GetSingle(), e[2].GetSingle());
 
-        private GlbPrimitive ReadPrimitive(JsonElement primitive)
+        private GlbPrimitive ReadPrimitive(JsonElement primitive, string[] shapeNames)
         {
             int mode = primitive.TryGetProperty("mode", out JsonElement m) ? m.GetInt32() : 4;
             if (mode != 4)
@@ -256,6 +263,16 @@ public sealed class GlbFile
             p.Indices = primitive.TryGetProperty("indices", out JsonElement indices)
                 ? Ints(indices.GetInt32())
                 : Enumerable.Range(0, p.Positions.Length).ToArray();
+            if (primitive.TryGetProperty("targets", out JsonElement targets))
+            {
+                int t = 0;
+                foreach (JsonElement target in targets.EnumerateArray())
+                {
+                    if (t < shapeNames.Length && target.TryGetProperty("POSITION", out JsonElement offsets))
+                        p.Shapes[shapeNames[t]] = SparseVectors(offsets.GetInt32());
+                    t++;
+                }
+            }
             if (!attributes.TryGetProperty("NORMAL", out _))
             {
                 // glTF specifies flat face normals when NORMAL is absent. Split shared corners at each triangle.
@@ -270,6 +287,8 @@ public sealed class GlbFile
                 }
                 p.Positions = positions;
                 p.Uvs = uvs;
+                foreach (string shape in p.Shapes.Keys.ToArray())
+                    p.Shapes[shape] = p.Indices.Select(i => p.Shapes[shape][i]).ToArray();
                 p.Indices = Enumerable.Range(0, positions.Length).ToArray();
             }
             return p;
@@ -292,6 +311,33 @@ public sealed class GlbFile
             if (count > 0 && start + stride * (count - 1) + size * components > _bin.Length)
                 throw new InvalidDataException("an accessor runs past the binary chunk");
             return (start, stride, count, component);
+        }
+
+        // A float vec3 accessor that may be sparse (a shape key's offsets: Blender writes only the vertices it moves) or have no buffer (all zero).
+        private Vector3[] SparseVectors(int accessorIndex)
+        {
+            JsonElement accessor = _root.GetProperty("accessors")[accessorIndex];
+            Vector3[] result = accessor.TryGetProperty("bufferView", out _)
+                ? Floats(accessorIndex, 3).Select(f => new Vector3(f[0], f[1], f[2])).ToArray()
+                : new Vector3[accessor.GetProperty("count").GetInt32()];
+            if (!accessor.TryGetProperty("sparse", out JsonElement sparse))
+                return result;
+            int count = sparse.GetProperty("count").GetInt32();
+            JsonElement idx = sparse.GetProperty("indices"), values = sparse.GetProperty("values");
+            int Start(JsonElement part) => (_root.GetProperty("bufferViews")[part.GetProperty("bufferView").GetInt32()].TryGetProperty("byteOffset", out JsonElement o) ? o.GetInt32() : 0)
+                + (part.TryGetProperty("byteOffset", out JsonElement po) ? po.GetInt32() : 0);
+            int component = idx.GetProperty("componentType").GetInt32(), size = component == 5125 ? 4 : component == 5123 ? 2 : 1;
+            int iStart = Start(idx), vStart = Start(values);
+            if (iStart + size * count > _bin.Length || vStart + 12 * count > _bin.Length)
+                throw new InvalidDataException("a sparse accessor runs past the binary chunk");
+            ReadOnlySpan<byte> bytes = _bin.Span;
+            for (int k = 0; k < count; k++)
+            {
+                int i = size == 4 ? (int)BitConverter.ToUInt32(bytes.Slice(iStart + k * 4, 4)) : size == 2 ? BitConverter.ToUInt16(bytes.Slice(iStart + k * 2, 2)) : bytes[iStart + k];
+                if (i < result.Length)
+                    result[i] = new Vector3(BitConverter.ToSingle(bytes.Slice(vStart + k * 12, 4)), BitConverter.ToSingle(bytes.Slice(vStart + k * 12 + 4, 4)), BitConverter.ToSingle(bytes.Slice(vStart + k * 12 + 8, 4)));
+            }
+            return result;
         }
 
         private float[][] Floats(int accessorIndex, int components)

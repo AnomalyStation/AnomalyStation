@@ -93,6 +93,9 @@ public static class PropKinds
         // The airlock and every other door of tg's door family (the morgue door, the shuttle and puzzle doors): a pair of sliding panels. No door is a billboard.
         if (Is(typePath, "/obj/machinery/door"))
             return RenderKind.Airlock;
+        // tg's material doors (mineral_doors.dm) are structures, yet they close a passage as an airlock does: two panels across it that part
+        if (Is(typePath, "/obj/structure/mineral_door"))
+            return RenderKind.Airlock;
         if (Is(typePath, "/obj/structure/window"))
             return IsFullTileWindow(typePath) ? RenderKind.FullWindow : RenderKind.DirectionalWindow;
         if (Is(typePath, "/obj/structure/grille"))
@@ -300,6 +303,11 @@ public static class PropKinds
     /// </summary>
     public static bool IsWallMountType(string path)
     {
+        foreach (string prefix in FloorFurniture)
+        {
+            if (Is(path, prefix))
+                return false;
+        }
         foreach (string prefix in WallFurniture)
         {
             if (Is(path, prefix))
@@ -307,6 +315,10 @@ public static class PropKinds
         }
         return false;
     }
+
+    // The floor- and table-standing kinds of wall furniture families: tg's portable flasher (flasher.dm) stands on the floor, the captain's spare ID safe
+    // (secure_safe.dm) on a table.
+    private static readonly string[] FloorFurniture = { "/obj/machinery/flasher/portable", "/obj/structure/secure_safe/caps_spare" };
 
     /// <summary>
     /// A type that stands on the floor, never flat on a wall, however big its pixel offset or however it faces: seats, beds, sinks, showers,
@@ -353,7 +365,7 @@ public static class PropKinds
         "/obj/structure/noticeboard", "/obj/machinery/defibrillator_mount", "/obj/structure/light_construct",
         "/obj/machinery/flasher", "/obj/structure/mirror", "/obj/structure/urinal", "/obj/structure/secure_safe", "/obj/structure/fireaxecabinet",
         "/obj/machinery/door_buttons", "/obj/machinery/airlock_controller", "/obj/machinery/airlock_sensor",
-        "/obj/machinery/keycard_auth", "/obj/machinery/turretid", "/obj/machinery/igniter", "/obj/machinery/barsign",
+        "/obj/machinery/keycard_auth/wall_mounted", "/obj/machinery/turretid", "/obj/machinery/igniter", "/obj/machinery/barsign",
         "/obj/machinery/computer/security/telescreen", "/obj/machinery/entertainment", "/obj/machinery/ticket_machine",
         "/obj/machinery/digital_clock", "/obj/machinery/wall_healer",
         "/obj/machinery/transport/destination_sign", "/obj/machinery/transport/tram_controller",

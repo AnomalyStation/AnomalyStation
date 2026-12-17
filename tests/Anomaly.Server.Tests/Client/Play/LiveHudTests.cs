@@ -686,7 +686,7 @@ public class LiveHudTests
             foreach (HudRect slot in new[] { resized.Slots[0], resized.Slots[1], LiveHud.BarCell(hands, 5), LiveHud.BarCell(hands, 1) })
             {
                 float unit = slot.Width / UiTokens.HotbarSlot;
-                int requested = UiTokens.HudLabelFont(UiTokens.SwapCapFont * unit, percent);
+                int requested = UiTokens.HudLabelFont(UiTokens.KeyCapFont * unit, percent);
                 foreach (string label in labels)
                 {
                     static float Measure(string value, int size) => value.Length * size * 0.6f;

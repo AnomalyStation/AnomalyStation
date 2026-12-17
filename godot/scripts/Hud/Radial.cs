@@ -30,7 +30,7 @@ public partial class Radial : Control
     private float[] _lift = System.Array.Empty<float>(); // each sector's lift, 0 to 1 (RadialWheel.Ease)
     private ulong _drawnAt;
     private readonly StyleBoxFlat _box = new();
-    private static Font Bold => MenuStyle.Styled(true, false);
+    private static Font Bold => MenuStyle.FontOf(FontRole.Radial, bold: true);
     private static readonly Dictionary<UiTheme, Palette> Palettes = new();
 
     /// <summary>The player's bindings, so a click entry shows the key that does it (<see cref="RadialWheel.ChordOf(in RadialEntry, KeyBindings)"/>); null: tg's words.</summary>
@@ -108,7 +108,7 @@ public partial class Radial : Control
     private Vector2? _openedAt;
 
     // The layout follows the entries, screen and size option, and the pointer or docked view it opened on.
-    private (IReadOnlyList<RadialEntry> Entries, Vector2 Screen, float Size, Vector2? OpenedAt, Vector2? ViewMiddle, UiTypeface Typeface) _fitFor;
+    private (IReadOnlyList<RadialEntry> Entries, Vector2 Screen, float Size, Vector2? OpenedAt, Vector2? ViewMiddle, int Fonts) _fitFor;
     private WheelFit _fit;
 
     // ui-overhaul.md 18: the wheel at the largest size not above the option's at which every label box fits (RadialWheel.Fit), made again only
@@ -118,7 +118,7 @@ public partial class Radial : Control
         Vector2 screen = GetViewportRect().Size;
         IReadOnlyList<RadialEntry> entries = _model?.Entries ?? (IReadOnlyList<RadialEntry>)System.Array.Empty<RadialEntry>();
         Vector2? viewMiddle = _openedAt == null ? HudLayer.ViewMiddle : null;
-        var key = (entries, screen, WheelSize, _openedAt, viewMiddle, MenuStyle.Typeface);
+        var key = (entries, screen, WheelSize, _openedAt, viewMiddle, MenuStyle.FontsVersion);
         if (_fit.Labels != null && _fitFor == key)
             return _fit;
         _fitFor = key;
@@ -130,7 +130,7 @@ public partial class Radial : Control
     // Each entry's label box width (its label, its chord and the padding) and its label's own width, at the sizes `s`.
     private (float[] Boxes, float[] Labels) BoxWidths(WheelSizes s)
     {
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.Radial);
         int labelSize = Mathf.RoundToInt(s.LabelFont), chordSize = Mathf.RoundToInt(s.ChordFont);
         IReadOnlyList<RadialEntry> entries = _model?.Entries ?? (IReadOnlyList<RadialEntry>)System.Array.Empty<RadialEntry>();
         var boxes = new float[entries.Count];
@@ -204,7 +204,7 @@ public partial class Radial : Control
         Vector2 c = new(fit.X, fit.Y);
         WheelSizes s = fit.Sizes;
         Palette t = PaletteOf(InterfaceThemes.Current);
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.Radial);
         IReadOnlyList<RadialEntry> entries = _model.Entries;
         int n = entries.Count;
         int hi = _model.Highlight;
@@ -354,7 +354,7 @@ public partial class Radial : Control
         float row = _drawnList.RowHeight, scale = row / 28f, pad = 9f * scale;
         int labelSize = Mathf.Max(1, Mathf.RoundToInt(14f * scale)), keySize = Mathf.Max(1, Mathf.RoundToInt(11f * scale));
         Palette t = PaletteOf(InterfaceThemes.Current);
-        Font font = MenuStyle.BodyFont;
+        Font font = MenuStyle.FontOf(FontRole.Radial);
         var bindings = BindingsOf?.Invoke();
         double seconds = Time.GetTicksMsec() / 1000.0;
         _box.SetBorderWidthAll(1);
@@ -444,19 +444,20 @@ public partial class Radial : Control
     private void Centred(Font font, string text, Vector2 at, int size, Color colour)
     {
         float width = font.GetStringSize(text, HorizontalAlignment.Left, -1, size).X;
-        DrawString(font, new Vector2(at.X - width / 2f, at.Y + (font.GetAscent(size) - font.GetDescent(size)) / 2f), text, HorizontalAlignment.Left, -1, size, colour);
+        MenuStyle.DrawText(this, font, new Vector2(at.X - width / 2f, at.Y + (font.GetAscent(size) - font.GetDescent(size)) / 2f), text, HorizontalAlignment.Left, -1, size, colour);
     }
 
     // Text from a point at its left, centred on the point's height.
     private void Baseline(Font font, string text, Vector2 at, int size, Color colour)
-        => DrawString(font, new Vector2(at.X, at.Y + (font.GetAscent(size) - font.GetDescent(size)) / 2f), text, HorizontalAlignment.Left, -1, size, colour);
+        => MenuStyle.DrawText(this, font, new Vector2(at.X, at.Y + (font.GetAscent(size) - font.GetDescent(size)) / 2f), text, HorizontalAlignment.Left, -1, size, colour);
 
-    // Version 15: tg's radial, its own pictures at twice tg's pixels (times the HUD scale) on a ring around the crosshair.
+    // Version 15: tg's radial, its own pictures at four times tg's pixels (times the HUD scale) on a ring around the crosshair.
     private void DrawServer()
     {
         Vector2 centre = HudLayer.ViewCentre(GetViewport()); // DV786
-        Font font = MenuStyle.BodyFont;
-        float scale = 2f * Mathf.Max(0.5f, UiScale);
+        Font font = MenuStyle.FontOf(FontRole.Radial);
+        float scale = 4f * Mathf.Max(0.5f, UiScale);
+        int numberSize = Mathf.RoundToInt(6.5f * scale), labelSize = Mathf.RoundToInt(9f * scale);
         IReadOnlyList<RadialEntry> entries = _model.Entries;
         // tg's ring: radius 32 pixels for 8 slices of 32; a page of more slices keeps them apart.
         float radius = Mathf.Max(32f, 4.5f * entries.Count) * scale;
@@ -476,16 +477,16 @@ public partial class Radial : Control
                 DrawCircle(at, 14f * scale, lit ? new Color(0.95f, 0.85f, 0.3f, 0.8f * Opacity) : new Color(0.1f, 0.15f, 0.25f, 0.8f * Opacity));
             DrawPicture(entry.Icon, at, scale, seconds);
             if (i < 9)
-                DrawString(font, at + new Vector2(10f * scale, 15f * scale), (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), HorizontalAlignment.Left, -1, 13, new Color(1f, 1f, 1f, 0.8f));
+                DrawString(font, at + new Vector2(10f * scale, 15f * scale), (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), HorizontalAlignment.Left, -1, numberSize, new Color(1f, 1f, 1f, 0.8f));
         }
         string label = _model.Highlight >= 0 && _model.Highlight < entries.Count ? entries[_model.Highlight].Label : (_model.ServerCloseButton ? "Close Menu" : string.Empty);
         if (_model.ServerPage.Length > 0)
             label = (label.Length > 0 ? label + "   " : string.Empty) + "(" + _model.ServerPage + ")";
         if (label.Length > 0)
         {
-            var at = centre + new Vector2(-200f, radius + 24f * scale);
-            DrawString(font, at + new Vector2(1f, 1f), label, HorizontalAlignment.Center, 400, 18, new Color(0f, 0f, 0f, 0.8f));
-            DrawString(font, at, label, HorizontalAlignment.Center, 400, 18, new Color(1f, 0.95f, 0.7f));
+            var at = centre + new Vector2(-100f * scale, radius + 24f * scale);
+            DrawString(font, at + new Vector2(1f, 1f), label, HorizontalAlignment.Center, 200f * scale, labelSize, new Color(0f, 0f, 0f, 0.8f));
+            DrawString(font, at, label, HorizontalAlignment.Center, 200f * scale, labelSize, new Color(1f, 0.95f, 0.7f));
         }
     }
 
