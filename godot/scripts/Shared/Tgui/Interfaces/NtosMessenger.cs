@@ -319,7 +319,7 @@ public static class NtosMessenger
                 OnClick = () =>
                 {
                     if (chatRef != null)
-                        c.Act("PDA_saveMessageDraft", ("ref", chatRef), ("message", message));
+                        c.Act("PDA_saveMessageDraft", ("ref", chatRef), ("message", c.UseState(messageKey, message)));
                     c.Act("PDA_viewMessages", ("ref", null));
                 },
             },

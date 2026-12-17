@@ -115,10 +115,11 @@ public class NtosWindowsTests
             local.SetQuiet("input:chatInput", text); // the field's TextChanged keeps what is typed
         }
 
-        // Bob's chat: type, then leave it, which saves the draft
+        // Bob's chat: the Back button is taken before typing and clicked after, as a click in the same frame would be: it saves what was typed
         var (bob, bobActs) = Context("NtosMessenger", Window("[0x9]"), local);
+        UiNode bobBack = NtosMessenger.Render(bob).Walk().Single(n => n.Key == "back");
         Type(bob, "hi");
-        NtosMessenger.Render(bob).Walk().Single(n => n.Key == "back").OnClick();
+        bobBack.OnClick();
         Assert.Equal(("PDA_saveMessageDraft", "{\"ref\":\"[0x9]\",\"message\":\"hi\"}"), bobActs[0]);
 
         // Dan's chat: its own draft is shown, not the text typed in Bob's, and it is what Send sends
