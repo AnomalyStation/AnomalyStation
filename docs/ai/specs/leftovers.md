@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 17 | 117 | 0 | 0 | 5 | 139 |
+| `Dm.Deferred` sites | 0 | 15 | 116 | 0 | 0 | 5 | 136 |
 | `live-partial.txt` rows | 0 | 54 | 24 | 0 | 0 | 0 | 78 |
-| `not-translated.md` rows | 2 | 141 | 208 | 2 | 88 | 0 | 441 |
+| `not-translated.md` rows | 2 | 122 | 212 | 4 | 86 | 0 | 426 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 217 | 350 | 2 | 88 | 5 | 664 |
+| All | 2 | 196 | 353 | 4 | 86 | 5 | 646 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -572,7 +572,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (28 items)
+### Group 2: the interface and the admin tools (5 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -591,21 +591,15 @@ D359); the achievements (D332's, allowed by D359).
 
 | System | Items | Examples |
 |---|---|---|
-| interface: achievements | 5 | code/modules/antagonists/wizard/equipmen; code/modules/antagonists/wizard/grand_ri; `antagonists/cult/cult_items.dm:668`, `c; `antagonists/heretic/heretic_knowledge.d ... |
-| admin: the admin campaign's leftovers | 3 | `code/datums/components/jukebox.dm`; `code/controllers/subsystem/ticker.dm:78; `code/controllers/subsystem/air.dm` (ui) |
-| admin: map export | 2 | live-partial rows of section "Gaps J3"; live-partial rows of section "Gaps S3" |
-| interface: the tgui kit and the client's presentation | 2 | `tgui/packages/tgui/interfaces/Hypertoru; `OperatingComputer.tsx` (the operations' |
 | interface: the client checks | 2 | the client |
-| interface: one item each | 4 | `code/modules/client/verbs/ooc.dm:77-93`; `code/modules/antagonists/blob/overmind.; `tutorials/_tutorial.dm:117`; `griddle.dm:50` (`IsContainedAtomAccessi |
-| admin: one item each | 4 | admin/verbs/jukebox_moderation.dm; clothing/outfits/ (standard.dm, ert.dm, ; admin/topic.dm:824 species_cookie; `code/modules/admin/verbs/path_debugger. |
-| one item each | 6 | the game preferences window (every speci; the inert types' own `attack_ghost`: the; world_topic.dm:296-312; `code/game/objects/items/devices/multito ... |
+| one item each | 3 | the inert types' own `attack_ghost`: the; `code/modules/client/verbs/ooc.dm` (`sel; `heretic/knowledge/rust_lore.dm:250` |
 
 | admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
 | interface: one item each | 14 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; chem_recipe_debug.dm (/obj/machinery/che; procedural_mapping/mapGenerator.dm:139-2 |
 | one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
 
-### Group 3: jobs and the character, the creatures, the round, off-station (8 items; planned in `character-round.md`)
+### Group 3: jobs and the character, the creatures, the round, off-station (7 items; planned in `character-round.md`)
 
 ### Group 3: jobs and the character, the creatures, the round, off-station (70 items; planned in `character-round.md`)
 
@@ -620,11 +614,11 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | System | Items | Examples |
 |---|---|---|
 | offstation: one item each | 4 | `mail.dm:365`, `forgottenship.dm:62`, `a; datums/mapgen/Cavegens/IcemoonCaves.dm, ; `datums/components/style/style.dm:177`, ; `mapfluff/ruins/spaceruin_code/hilbertsh |
-| one item each | 4 | `controllers/subsystem/persistence/*.dm`; `CharacterPreferences/QuirksPage.tsx` Qu; code/modules/client/client_procs.dm:953; `preferences/preferred_map.dm:3` |
+| one item each | 3 | `controllers/subsystem/persistence/*.dm`; `CharacterPreferences/QuirksPage.tsx` Qu; code/modules/client/client_procs.dm:953 |
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 
-### Group 4: everything else, the antagonists last (170 items; planned in `antagonists.md`)
+### Group 4: everything else, the antagonists last (173 items; planned in `antagonists.md`)
 
 | System | Items | Examples |
 |---|---|---|
@@ -634,6 +628,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | antag: abductors | 8 | camera_advanced.dm:150; construction_con; projectile/beams.dm:430; implants/implant_abductor.dm; abductor/equipment/glands/heal.dm, viral ... |
 | blob plan B5 | 7 | code/modules/antagonists/blob/structures; /mob/eye/blob create_spore; /mob/eye/blob create_blobbernaut; /mob/eye/blob pick_blobbernaut_candidate ... |
 | antag: traitor stealing objectives | 6 | `code/game/gamemodes/objective_items.dm:; `code/game/objects/items/weaponry/melee/ |
+| antagonists | 5 | antagonists, objectives, the uplink, the; brain_item.dm:528, :581, species_types/ ; `antagonists/cult/cult_items.dm:668`, `c; `antagonists/heretic/heretic_knowledge.d ... |
 | antag: cult constructs | 3 | code/modules/power/singularity/narsie.dm; code/modules/mob/living/basic/cult/const |
 | blob plan B7 | 3 | `code/modules/mob/living/brain/brain.dm:; cell_lines/common.dm blob spore, blobber; `code/modules/antagonists/blob/blob_anta |
 | antag: blood worms | 3 | code/modules/antagonists/changeling/powe; antagonists/blood_worm/blood_worm_mob.dm; `blood_worm/blood_worm_host_handling.dm: |
@@ -641,7 +636,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | antag: nukies' battlecruiser | 2 | emags.dm:227-252, computer/communication; communications.dm:122-135 |
 | per type | 2 | `code/controllers/subsystem/points_of_in; `code/game/objects/effects/anomalies/ano |
 | antags: cult | 2 | spawner.dm:253-297 (the cult's eldritch ; shapeshift/shapechange.dm |
-| antag: one item each | 23 | code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls.; `code/_onclick/item_attack.dm:452` ... |
+| antag: one item each | 21 | code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls.; `code/_onclick/item_attack.dm:452` ... |
 | one item each | 13 | `code/datums/elements/drag_activation.dm; `code/modules/mob/living/carbon/carbon_d; cannonball.dm:90-170; /obj/vehicle/sealed/car (base, speedwago ... |
 
 ## 5. Never or not now (C)
