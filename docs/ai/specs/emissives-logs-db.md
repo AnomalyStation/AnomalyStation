@@ -179,9 +179,9 @@ its commit and the escape shuttle's name (`controllers/subsystem/ticker.dm:309-3
 | E1 | The emissive foundation: helper, client mask, models, pilot sites | 14 | 1.5 d | - | done (branch e1; the turf shaders moved to E5) |
 | E3 | Engineering, atmospherics, power, transport | 15 | 1 d | E1 | done (branch e3) |
 | E2 | Station machines, displays and service machines | 11 | 1 d | E1 | done (branch e2; the tram's s163 row left to E3) |
-| E4 | Bodies, organs and worn things | 18 | 1.5 d | E1 | planned |
-| E5 | Floors, decals and effects | 17 | 1 d | E1 | planned |
-| E6 | Creatures, items, furniture; the DV12 sweep | 31 | 1.5 d | E1-E5 | planned |
+| E4 | Bodies, organs and worn things | 18 | 1.5 d | E1 | done |
+| E5 | Floors, decals and effects | 17 | 1 d | E1 | done |
+| E6 | Creatures, items, furniture; the DV12 sweep | 31 | 1.5 d | E1-E5 | done |
 | L2 | The blackbox: the round's statistics in the database | 18 | 1.5 d | L1 | done |
 | L3 | Profiling: the time track, the profilers' files, the overlay stats | 5 | 1 d | L1 | done |
 | L1 | The round logs on: every category, the log windows, the small log sites | 21 | 1 d | answers Q1, Q2 | done |

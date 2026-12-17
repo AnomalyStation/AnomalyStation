@@ -67,7 +67,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | **done**, section 7 |
 | B20 | The events' admin setups left | 10 | 4 | done (two parts folded into one) |
 | B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | done (four parts; the verbs left are rows of not-translated 380b) |
-| B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | resumed (D446, after the emissives, logs and database) |
+| B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | done |
 | B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | done (the helper's commit) |
 | B24 | The CTF minigame | 2 | 8 | |
 | B25 | The basketball minigame | 2 | 5 | |
@@ -832,4 +832,4 @@ first or last name. Found done: the hallucination pickers, the nature map genera
 
 ## Progress
 
-Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, B11, B12.
+Planned 2026-12-09: B1 to B26. Done: B1 to B23.
