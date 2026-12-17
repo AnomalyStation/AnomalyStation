@@ -773,20 +773,6 @@ The plan of D358's group 2 after the admin campaign (`admin.md`, D362, AD1 to AD
 (`docs/ai/campaign/parallel.md`). Its items are the 346 group 2 rows of `leftovers-inventory.tsv` (section 4 of
 `leftovers.md`, recount of 2026-12-09). Each package adds its result paragraph to section 7 when it lands.
 
-**B19, the path debugger's path maps.** `__HELPERS/paths/sssp.dm` whole (`/datum/path_map`: `turfs_in_range`, `generate_path`,
-`get_path_to` and `get_path_from`, `display`, `copy_from`, the comparisons, `expand`, `sanity_check`; `/datum/pathfind/sssp`, the
-breadth first search with tg's diagonal handling), SSpathfinder's path maps (`swarmed_pathfind`, `path_map_cache`, `path_map_fill`,
-`build_map`, `can_pass_build_map`, `get_valid_map`, `get_valid_maps`, `path_map_passalong`), `can_pass_info.compare_against`,
-`get_swarm_path_to` and `get_sssp`. The Pathmap Test action is granted with the JPS Test: a left click draws an arrow on every turf
-the map reaches, a right click turns the view into the path to the target, drawn on the admin's client with the same arrow images
-as the JPS Test. Deviations DV1390, DV1391, DV1393, DV1394. Left: the turf blacklist prompt (as in the JPS Test, section 378b of
-not-translated). Tests: core `PathMapTests` (distances against the jump point search's path, the cache); server
-`AdminDebugWindowsGameplayTests` (the Pathmap Test draws its map and the path). B19 is done.
-
-## Progress
-
-Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, B11, B12.
-
 **B18: Map export.** tg's `write_map` is ported as a writer of the port's own `.as3dmap` (a `MapDocument` of the area, the same
 file the map editor saves and the loader reads): the objects, mobs, turf and area of each tile with the vars their
 `get_save_vars` name, and `on_object_saved` (the silo's sheets, a welded door's helper, the notice board's papers). The Map Export
@@ -797,6 +783,20 @@ server-to-client file message (a protocol change), which waits for the lead. Tes
 reloads with the same objects and saved vars, the save flags, the encoding) and the server's `AdminMapExportGameplayTests` (19343).
 Deviations DV1385-DV1388. B18 is done except the download.
 
+**B19, the path debugger's path maps.** `__HELPERS/paths/sssp.dm` whole (`/datum/path_map`: `turfs_in_range`, `generate_path`,
+`get_path_to` and `get_path_from`, `display`, `copy_from`, the comparisons, `expand`, `sanity_check`; `/datum/pathfind/sssp`, the
+breadth first search with tg's diagonal handling), SSpathfinder's path maps (`swarmed_pathfind`, `path_map_cache`, `path_map_fill`,
+`build_map`, `can_pass_build_map`, `get_valid_map`, `get_valid_maps`, `path_map_passalong`), `can_pass_info.compare_against`,
+`get_swarm_path_to` and `get_sssp`. The Pathmap Test action is granted with the JPS Test: a left click draws an arrow on every turf
+the map reaches, a right click turns the view into the path to the target, drawn on the admin's client with the same arrow images
+as the JPS Test. Deviations DV1390, DV1391, DV1393, DV1394. Left: the turf blacklist prompt (as in the JPS Test, section 378b of
+not-translated). Tests: core `PathMapTests` (distances against the jump point search's path, the cache); server
+`AdminDebugWindowsGameplayTests` (the Pathmap Test draws its map and the path). B19 is done.
+
+**B21, the admin verbs left.** Reset Tram, Make pAI, Create Black Market Item, the AI triumvirate toggle and Set Round End Sound (a game sound, DV1400); There Can Be Only One with the highlander antagonist, its claymore and the robot kind, wired to the Secrets panel's tripleAI and onlyone rows; the gondola pod's mob; the proc call circuit component with its client window; Possess and Release with the object possession component, Check Bomb Impact, Manage Religious Sect, Populate World, the OOC colour verbs, the card verbs, Admin ESP, Pause Camera Updates, the admin PM panel and context verbs, Create or Modify Area, Spawn Debug Full Crew (DV1401: the spawn text overlay waits for a client) and UnPrison; the newscaster's, the newspaper's and the admin newscaster's photos reach their windows. The verbs with nothing to work on here (BYOND's caches and hub, the 2D HUD tests, file generators, the RETA module) have rows in not-translated section 380b; the ban, unban and permissions panels are B15's. Tests: `AdminEventVerbsGameplayTests` (19400), `AdminVerbsLeftGameplayTests` (19401-19406), `CircuitComponentWindowsTests`. B21 is done.
+
+**B22, the smites and admin items left.** The Hitsplat and Stackout smites (`components/hitsplat.dm`), Fully Immerse with manual breathing, the Puzzgrid smite with its client window and Validate Puzzgrids (`config/puzzgrids.txt` shipped), the battle royale (implanter, remote, implant, controller, contestant role, kit box), the admin goggles' area view (lying flat over the floor, DV1405), the field debug multitool, the debug leash spawner, and the debug, admin, special and VR outfits. Deviations DV1405-DV1408. Tests: `AdminSmitesLeftGameplayTests` and `PuzzgridAndRoyaleGameplayTests` (19420-19421). B22 is done.
+
 **B23, debug and serialization.** The Event Logger's lines of the bot search, the beacon finders, the cleanbot, honkbot and medbot
 behaviours and the two target pickers; `qdel` of a non-datum clears its Lua references; SSair refreshes the Atmos Control Panel every
 cycle; `parsed_map.check_for_errors` makes the map report (bad paths, tiles without a turf or an area, stacked turfs; `load_new_z_level`
@@ -804,3 +804,7 @@ and the map template's loader now stop on a broken map as tg's do); the Show Hal
 first or last name. Found done: the hallucination pickers, the nature map generator's verb, the martial art's and the memory's
 `serialize_list`, the moods, memories and the lag switch (its parallax measure is section 290's row). No deviation. Tests: core
 `DebugSerializationTests` (19440-19442: the report on a broken and on a sound map, the JSON round trip of a martial art and a memory).
+
+## Progress
+
+Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, B11, B12.
