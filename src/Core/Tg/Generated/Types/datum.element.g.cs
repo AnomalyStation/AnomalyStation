@@ -1304,9 +1304,9 @@ public partial class datum_element_immerse
     }
 }
 
-// tg: code/datums/elements/inverted_movement.dm:3
-[DmPath("/datum/element/inverted_movement"), DmGeneratedOnly, DmInert]
-public partial class datum_element_inverted_movement : datum_element { }
+// tg: code/datums/elements/inverted_movement.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/inverted_movement")]
+public partial class datum_element_inverted_movement { }
 
 // tg: code/datums/elements/item_fov.dm:3
 [DmPath("/datum/element/item_fov"), DmGeneratedOnly, DmInert]

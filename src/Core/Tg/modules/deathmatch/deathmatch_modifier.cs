@@ -651,8 +651,6 @@ public partial class datum_deathmatch_modifier_minefield
 // tg: code/modules/deathmatch/deathmatch_modifier.dm:497
 public partial class datum_deathmatch_modifier_random
 {
-    private static DmList static_pool; // tg: the proc's `var/static/list/static_pool`
-
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:502
     public override void on_select(datum_deathmatch_lobby lobby = null)
     {
@@ -672,14 +670,12 @@ public partial class datum_deathmatch_modifier_random
     {
         Dm.remove(lobby.modifiers, GetType()); //remove it before attempting to select other modifiers, or they'll fail.
 
-        if (static_pool == null)
+        // tg caches the exempted-free pool in a `var/static`; it is rebuilt here, as the simulation keeps no static state
+        var static_pool = (DmList)subtypesof(typeof(datum_deathmatch_modifier));
+        foreach (object modpath in Dm.each(static_pool.Copy()))
         {
-            static_pool = subtypesof(typeof(datum_deathmatch_modifier)) as DmList;
-            foreach (object modpath in Dm.each(static_pool))
-            {
-                if (Dm.truthy(Dm.initial(modpath, (datum_deathmatch_modifier p) => p.random_exempted)))
-                    Dm.remove(static_pool, modpath);
-            }
+            if (Dm.truthy(Dm.initial(modpath, (datum_deathmatch_modifier p) => p.random_exempted)))
+                Dm.remove(static_pool, modpath);
         }
         var modifiers_pool = static_pool.Copy();
         foreach (object modpath in Dm.each(modifiers_pool))

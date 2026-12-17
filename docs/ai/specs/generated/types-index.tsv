@@ -1985,7 +1985,7 @@ proc	/datum/controller/global_vars	InitGlobalcommon_report	code/_globalvars/game
 proc	/datum/controller/global_vars	InitGlobalsurvivor_report	code/_globalvars/game_modes.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalstart_state	code/_globalvars/game_modes.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalreality_smash_track	code/_globalvars/game_modes.dm:7		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobaldeathmatch_game	code/_globalvars/game_modes.dm:9		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobaldeathmatch_game	code/_globalvars/game_modes.dm:9		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalall_mutations	code/_globalvars/genetics.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalfull_sequences	code/_globalvars/genetics.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalbad_mutations	code/_globalvars/genetics.dm:4		yes	full	proc root
@@ -10832,7 +10832,7 @@ proc	/datum/minigames_menu	ui_act	code/datums/minigames_menu.dm:22	action,params
 proc	/datum/minigames_menu	mafia	code/datums/minigames_menu.dm:45		yes	full	proc root
 proc	/datum/minigames_menu	ctf	code/datums/minigames_menu.dm:51		yes	full	proc root
 proc	/datum/minigames_menu	basketball	code/datums/minigames_menu.dm:57		yes	full	proc root
-proc	/datum/minigames_menu	deathmatch	code/datums/minigames_menu.dm:63		yes	deferred	proc root
+proc	/datum/minigames_menu	deathmatch	code/datums/minigames_menu.dm:63		yes	full	proc root
 type	/datum/mood	/datum	code/datums/mood.dm:13	base	datum_mood	1	0
 proc	/datum/mood	New	code/datums/mood.dm:43	mob_to_make_moody	yes	full	proc
 proc	/datum/mood	clear_parent_ref	code/datums/mood.dm:70		yes	full	proc root
@@ -11389,28 +11389,28 @@ type	/datum/outfit/deathmatch_loadout/mothman	/datum/outfit/deathmatch_loadout	c
 type	/datum/outfit/deathmatch_loadout/ethereal	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:830	live	datum_outfit_deathmatch_loadout_ethereal	0	0
 type	/datum/outfit/deathmatch_loadout/plasmamen	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:854	live	datum_outfit_deathmatch_loadout_plasmamen	0	0
 type	/datum/outfit/deathmatch_loadout/felinid	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:885	live	datum_outfit_deathmatch_loadout_felinid	0	0
-type	/datum/outfit/deathmatch_loadout/lattice_battles	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:905	inert	datum_outfit_deathmatch_loadout_lattice_battles	0	0
-proc	/datum/outfit/deathmatch_loadout/lattice_battles	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:917	user,visuals_only	no	-	proc
-type	/datum/outfit/deathmatch_loadout/cultish	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:923	inert	datum_outfit_deathmatch_loadout_cultish	0	0
-proc	/datum/outfit/deathmatch_loadout/cultish	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:923	user,visuals_only	no	-	proc
-type	/datum/outfit/deathmatch_loadout/cultish/invoker	/datum/outfit/deathmatch_loadout/cultish	code/modules/deathmatch/deathmatch_loadouts.dm:932	inert	datum_outfit_deathmatch_loadout_cultish_invoker	0	0
-type	/datum/outfit/deathmatch_loadout/cultish/artificer	/datum/outfit/deathmatch_loadout/cultish	code/modules/deathmatch/deathmatch_loadouts.dm:960	inert	datum_outfit_deathmatch_loadout_cultish_artificer	0	0
-proc	/datum/outfit/deathmatch_loadout/cultish/artificer	post_equip	code/modules/deathmatch/deathmatch_loadouts.dm:993	user,visuals_only	no	-	proc
-type	/datum/outfit/deathmatch_loadout/heresy	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:1000	inert	datum_outfit_deathmatch_loadout_heresy	0	0
-proc	/datum/outfit/deathmatch_loadout/heresy	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1002	user,visuals_only	no	-	proc
-type	/datum/outfit/deathmatch_loadout/heresy/warrior	/datum/outfit/deathmatch_loadout/heresy	code/modules/deathmatch/deathmatch_loadouts.dm:1015	inert	datum_outfit_deathmatch_loadout_heresy_warrior	0	0
-type	/datum/outfit/deathmatch_loadout/heresy/scribe	/datum/outfit/deathmatch_loadout/heresy	code/modules/deathmatch/deathmatch_loadouts.dm:1059	inert	datum_outfit_deathmatch_loadout_heresy_scribe	0	0
+type	/datum/outfit/deathmatch_loadout/lattice_battles	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:905	live	datum_outfit_deathmatch_loadout_lattice_battles	1	0
+proc	/datum/outfit/deathmatch_loadout/lattice_battles	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:917	user,visuals_only	yes	full	proc
+type	/datum/outfit/deathmatch_loadout/cultish	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:923	live	datum_outfit_deathmatch_loadout_cultish	1	0
+proc	/datum/outfit/deathmatch_loadout/cultish	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:923	user,visuals_only	yes	full	proc
+type	/datum/outfit/deathmatch_loadout/cultish/invoker	/datum/outfit/deathmatch_loadout/cultish	code/modules/deathmatch/deathmatch_loadouts.dm:932	live	datum_outfit_deathmatch_loadout_cultish_invoker	0	0
+type	/datum/outfit/deathmatch_loadout/cultish/artificer	/datum/outfit/deathmatch_loadout/cultish	code/modules/deathmatch/deathmatch_loadouts.dm:960	live	datum_outfit_deathmatch_loadout_cultish_artificer	1	0
+proc	/datum/outfit/deathmatch_loadout/cultish/artificer	post_equip	code/modules/deathmatch/deathmatch_loadouts.dm:993	user,visuals_only	yes	full	proc
+type	/datum/outfit/deathmatch_loadout/heresy	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:1000	live	datum_outfit_deathmatch_loadout_heresy	1	0
+proc	/datum/outfit/deathmatch_loadout/heresy	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1002	user,visuals_only	yes	full	proc
+type	/datum/outfit/deathmatch_loadout/heresy/warrior	/datum/outfit/deathmatch_loadout/heresy	code/modules/deathmatch/deathmatch_loadouts.dm:1015	live	datum_outfit_deathmatch_loadout_heresy_warrior	0	0
+type	/datum/outfit/deathmatch_loadout/heresy/scribe	/datum/outfit/deathmatch_loadout/heresy	code/modules/deathmatch/deathmatch_loadouts.dm:1059	live	datum_outfit_deathmatch_loadout_heresy_scribe	0	0
 type	/datum/outfit/deathmatch_loadout/holy_crusader	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:1100	live	datum_outfit_deathmatch_loadout_holy_crusader	0	0
 type	/datum/outfit/deathmatch_loadout/clock_cult	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:1131	live	datum_outfit_deathmatch_loadout_clock_cult	0	0
-type	/datum/outfit/deathmatch_loadout/syndicate_spaceman	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:1149	inert	datum_outfit_deathmatch_loadout_syndicate_spaceman	0	0
-proc	/datum/outfit/deathmatch_loadout/syndicate_spaceman	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1163	user,visualsOnly	no	-	proc
-proc	/datum/outfit/deathmatch_loadout/syndicate_spaceman	post_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1170	syndicate_spaceman,visuals_only	no	-	proc
-type	/datum/outfit/deathmatch_loadout/cargo_spaceman	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:1185	inert	datum_outfit_deathmatch_loadout_cargo_spaceman	0	0
-proc	/datum/outfit/deathmatch_loadout/cargo_spaceman	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1201	cargo_spaceman,visualsOnly	no	-	proc
-proc	/datum/outfit/deathmatch_loadout/cargo_spaceman	post_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1205	cargo_spaceman,visuals_only	no	-	proc
-type	/datum/outfit/deathmatch_loadout/spacetider	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:1217	inert	datum_outfit_deathmatch_loadout_spacetider	0	0
-proc	/datum/outfit/deathmatch_loadout/spacetider	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1235	spacetider,visualsOnly	no	-	proc
-proc	/datum/outfit/deathmatch_loadout/spacetider	post_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1239	spacetider,visuals_only	no	-	proc
+type	/datum/outfit/deathmatch_loadout/syndicate_spaceman	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:1149	live	datum_outfit_deathmatch_loadout_syndicate_spaceman	1	0
+proc	/datum/outfit/deathmatch_loadout/syndicate_spaceman	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1163	user,visualsOnly	yes	full	proc
+proc	/datum/outfit/deathmatch_loadout/syndicate_spaceman	post_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1170	syndicate_spaceman,visuals_only	yes	full	proc
+type	/datum/outfit/deathmatch_loadout/cargo_spaceman	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:1185	live	datum_outfit_deathmatch_loadout_cargo_spaceman	1	0
+proc	/datum/outfit/deathmatch_loadout/cargo_spaceman	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1201	cargo_spaceman,visualsOnly	yes	full	proc
+proc	/datum/outfit/deathmatch_loadout/cargo_spaceman	post_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1205	cargo_spaceman,visuals_only	yes	full	proc
+type	/datum/outfit/deathmatch_loadout/spacetider	/datum/outfit/deathmatch_loadout	code/modules/deathmatch/deathmatch_loadouts.dm:1217	live	datum_outfit_deathmatch_loadout_spacetider	1	0
+proc	/datum/outfit/deathmatch_loadout/spacetider	pre_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1235	spacetider,visualsOnly	yes	full	proc
+proc	/datum/outfit/deathmatch_loadout/spacetider	post_equip	code/modules/deathmatch/deathmatch_loadouts.dm:1239	spacetider,visuals_only	yes	full	proc
 type	/datum/outfit/yourmother	/datum/outfit	code/modules/hallucination/mother.dm:65	live	datum_outfit_yourmother	1	0
 proc	/datum/outfit/yourmother	post_equip	code/modules/hallucination/mother.dm:71	user,visuals_only	yes	full	proc
 type	/datum/outfit/mafia	/datum/outfit	code/modules/mafia/outfits.dm:5	live	datum_outfit_mafia	0	0
@@ -24261,10 +24261,10 @@ proc	/datum/element/immerse	remove_immerse_overlay	code/datums/elements/immerse.
 proc	/datum/element/immerse	on_update_transform	code/datums/elements/immerse.dm:286	source,resize,new_lying_angle,is_opposite_angle	yes	full	proc root
 proc	/datum/element/immerse	on_spin_animation	code/datums/elements/immerse.dm:299	source,speed,loops,segments,segment	yes	full	proc root
 proc	/datum/element/immerse	on_update_offsets	code/datums/elements/immerse.dm:305	source,new_x,new_y,new_w,new_z,animate	yes	full	proc root
-type	/datum/element/inverted_movement	/datum/element	code/datums/elements/inverted_movement.dm:3	inert	datum_element_inverted_movement	0	0
-proc	/datum/element/inverted_movement	Attach	code/datums/elements/inverted_movement.dm:3	target	no	-	proc
-proc	/datum/element/inverted_movement	Detach	code/datums/elements/inverted_movement.dm:9	source	no	-	proc
-proc	/datum/element/inverted_movement	invert_movement	code/datums/elements/inverted_movement.dm:13	source,move_args	no	-	proc root
+type	/datum/element/inverted_movement	/datum/element	code/datums/elements/inverted_movement.dm:3	live	datum_element_inverted_movement	1	0
+proc	/datum/element/inverted_movement	Attach	code/datums/elements/inverted_movement.dm:3	target	yes	full	proc
+proc	/datum/element/inverted_movement	Detach	code/datums/elements/inverted_movement.dm:9	source	yes	full	proc
+proc	/datum/element/inverted_movement	invert_movement	code/datums/elements/inverted_movement.dm:13	source,move_args	yes	full	proc root
 type	/datum/element/item_fov	/datum/element	code/datums/elements/item_fov.dm:3	inert	datum_element_item_fov	0	0
 proc	/datum/element/item_fov	Attach	code/datums/elements/item_fov.dm:8	target,fov_angle	no	-	proc
 proc	/datum/element/item_fov	Detach	code/datums/elements/item_fov.dm:17	target	no	-	proc
@@ -40163,52 +40163,52 @@ type	/datum/armour_dimensional_theme/dangerous/plasma	/datum/armour_dimensional_
 type	/datum/armour_dimensional_theme/dangerous/ice	/datum/armour_dimensional_theme/dangerous	code/modules/clothing/suits/reactive_armour_dimensional_themes.dm:177	live	datum_armour_dimensional_theme_dangerous_ice	0	0
 type	/datum/armour_dimensional_theme/dangerous/lavaland	/datum/armour_dimensional_theme/dangerous	code/modules/clothing/suits/reactive_armour_dimensional_themes.dm:183	live	datum_armour_dimensional_theme_dangerous_lavaland	1	0
 proc	/datum/armour_dimensional_theme/dangerous/lavaland	place_barrier	code/modules/clothing/suits/reactive_armour_dimensional_themes.dm:187	source,materials	yes	full	proc
-type	/datum/deathmatch_controller	/datum	code/modules/deathmatch/deathmatch_controller.dm:3	inert	datum_deathmatch_controller	0	0
-proc	/datum/deathmatch_controller	New	code/modules/deathmatch/deathmatch_controller.dm:11		no	-	proc
-proc	/datum/deathmatch_controller	create_new_lobby	code/modules/deathmatch/deathmatch_controller.dm:25	host	no	-	proc root
-proc	/datum/deathmatch_controller	remove_lobby	code/modules/deathmatch/deathmatch_controller.dm:29	ckey	no	-	proc root
-proc	/datum/deathmatch_controller	passoff_lobby	code/modules/deathmatch/deathmatch_controller.dm:35	host,new_host	no	-	proc root
-proc	/datum/deathmatch_controller	ui_state	code/modules/deathmatch/deathmatch_controller.dm:40	user	no	-	proc
-proc	/datum/deathmatch_controller	ui_interact	code/modules/deathmatch/deathmatch_controller.dm:43	user,ui	no	-	proc
-proc	/datum/deathmatch_controller	ui_data	code/modules/deathmatch/deathmatch_controller.dm:49	user	no	-	proc
-proc	/datum/deathmatch_controller	find_lobby_by_user	code/modules/deathmatch/deathmatch_controller.dm:68	ckey	no	-	proc root
-proc	/datum/deathmatch_controller	ui_act	code/modules/deathmatch/deathmatch_controller.dm:74	action,params,ui,state	no	-	proc
-type	/datum/deathmatch_lobby	/datum	code/modules/deathmatch/deathmatch_lobby.dm:3	inert	datum_deathmatch_lobby	0	0
-proc	/datum/deathmatch_lobby	New	code/modules/deathmatch/deathmatch_lobby.dm:27	player	no	-	proc
-proc	/datum/deathmatch_lobby	Destroy	code/modules/deathmatch/deathmatch_lobby.dm:43	force	no	-	proc
-proc	/datum/deathmatch_lobby	start_game	code/modules/deathmatch/deathmatch_lobby.dm:59		no	-	proc root
-proc	/datum/deathmatch_lobby	find_spawns_and_start_delay	code/modules/deathmatch/deathmatch_lobby.dm:77	source,atoms	no	-	proc root
-proc	/datum/deathmatch_lobby	start_game_after_delay	code/modules/deathmatch/deathmatch_lobby.dm:86		no	-	proc root
-proc	/datum/deathmatch_lobby	spawn_observer_as_player	code/modules/deathmatch/deathmatch_lobby.dm:126	ckey,loc	no	-	proc root
-proc	/datum/deathmatch_lobby	register_player_signals	code/modules/deathmatch/deathmatch_lobby.dm:158	new_player	no	-	proc root
-proc	/datum/deathmatch_lobby	unregister_player_signals	code/modules/deathmatch/deathmatch_lobby.dm:162	new_player	no	-	proc root
-proc	/datum/deathmatch_lobby	game_took_too_long	code/modules/deathmatch/deathmatch_lobby.dm:165		no	-	proc root
-proc	/datum/deathmatch_lobby	lobby_afk_probably	code/modules/deathmatch/deathmatch_lobby.dm:171		no	-	proc root
-proc	/datum/deathmatch_lobby	end_game	code/modules/deathmatch/deathmatch_lobby.dm:177		no	-	proc root
-proc	/datum/deathmatch_lobby	player_wabbajacked	code/modules/deathmatch/deathmatch_lobby.dm:202	player,new_mob	no	-	proc root
-proc	/datum/deathmatch_lobby	player_died	code/modules/deathmatch/deathmatch_lobby.dm:208	player,gibbed	no	-	proc root
-proc	/datum/deathmatch_lobby	add_observer	code/modules/deathmatch/deathmatch_lobby.dm:239	mob,host	no	-	proc root
-proc	/datum/deathmatch_lobby	add_player	code/modules/deathmatch/deathmatch_lobby.dm:244	mob,loadout,host	no	-	proc root
-proc	/datum/deathmatch_lobby	remove_ckey_from_play	code/modules/deathmatch/deathmatch_lobby.dm:249	ckey	no	-	proc root
-proc	/datum/deathmatch_lobby	announce	code/modules/deathmatch/deathmatch_lobby.dm:257	message	no	-	proc root
-proc	/datum/deathmatch_lobby	leave	code/modules/deathmatch/deathmatch_lobby.dm:265	ckey	no	-	proc root
-proc	/datum/deathmatch_lobby	join	code/modules/deathmatch/deathmatch_lobby.dm:290	player	no	-	proc root
-proc	/datum/deathmatch_lobby	spectate	code/modules/deathmatch/deathmatch_lobby.dm:300	player	no	-	proc root
-proc	/datum/deathmatch_lobby	change_map	code/modules/deathmatch/deathmatch_lobby.dm:307	new_map	no	-	proc root
-proc	/datum/deathmatch_lobby	clear_reservation	code/modules/deathmatch/deathmatch_lobby.dm:328		no	-	proc root
-proc	/datum/deathmatch_lobby	Topic	code/modules/deathmatch/deathmatch_lobby.dm:336	href,href_list	no	-	proc
-proc	/datum/deathmatch_lobby	ui_state	code/modules/deathmatch/deathmatch_lobby.dm:343	user	no	-	proc
-proc	/datum/deathmatch_lobby	fakefill	code/modules/deathmatch/deathmatch_lobby.dm:347	count	no	-	proc root
-proc	/datum/deathmatch_lobby	ui_interact	code/modules/deathmatch/deathmatch_lobby.dm:351	user,ui	no	-	proc
-proc	/datum/deathmatch_lobby	ui_static_data	code/modules/deathmatch/deathmatch_lobby.dm:357	user	no	-	proc
-proc	/datum/deathmatch_lobby	ui_data	code/modules/deathmatch/deathmatch_lobby.dm:363	user	no	-	proc
-proc	/datum/deathmatch_lobby	ui_act	code/modules/deathmatch/deathmatch_lobby.dm:407	action,params,ui,state	no	-	proc
-proc	/datum/deathmatch_lobby	select_modifier	code/modules/deathmatch/deathmatch_lobby.dm:534	modifier	no	-	proc root
-proc	/datum/deathmatch_lobby	unselect_modifier	code/modules/deathmatch/deathmatch_lobby.dm:539	modifier	no	-	proc root
-proc	/datum/deathmatch_lobby	ui_close	code/modules/deathmatch/deathmatch_lobby.dm:543	user	no	-	proc
-proc	/datum/deathmatch_lobby	get_modifier_list	code/modules/deathmatch/deathmatch_lobby.dm:549	is_host,mod_menu_open	no	-	proc root
-proc	/datum/deathmatch_lobby	get_observer_list	code/modules/deathmatch/deathmatch_lobby.dm:570		no	-	proc root
-proc	/datum/deathmatch_lobby	get_player_list	code/modules/deathmatch/deathmatch_lobby.dm:590		no	-	proc root
+type	/datum/deathmatch_controller	/datum	code/modules/deathmatch/deathmatch_controller.dm:3	live	datum_deathmatch_controller	1	0
+proc	/datum/deathmatch_controller	New	code/modules/deathmatch/deathmatch_controller.dm:11		yes	full	proc
+proc	/datum/deathmatch_controller	create_new_lobby	code/modules/deathmatch/deathmatch_controller.dm:25	host	yes	full	proc root
+proc	/datum/deathmatch_controller	remove_lobby	code/modules/deathmatch/deathmatch_controller.dm:29	ckey	yes	full	proc root
+proc	/datum/deathmatch_controller	passoff_lobby	code/modules/deathmatch/deathmatch_controller.dm:35	host,new_host	yes	full	proc root
+proc	/datum/deathmatch_controller	ui_state	code/modules/deathmatch/deathmatch_controller.dm:40	user	yes	full	proc
+proc	/datum/deathmatch_controller	ui_interact	code/modules/deathmatch/deathmatch_controller.dm:43	user,ui	yes	full	proc
+proc	/datum/deathmatch_controller	ui_data	code/modules/deathmatch/deathmatch_controller.dm:49	user	yes	full	proc
+proc	/datum/deathmatch_controller	find_lobby_by_user	code/modules/deathmatch/deathmatch_controller.dm:68	ckey	yes	full	proc root
+proc	/datum/deathmatch_controller	ui_act	code/modules/deathmatch/deathmatch_controller.dm:74	action,params,ui,state	yes	full	proc
+type	/datum/deathmatch_lobby	/datum	code/modules/deathmatch/deathmatch_lobby.dm:3	live	datum_deathmatch_lobby	1	0
+proc	/datum/deathmatch_lobby	New	code/modules/deathmatch/deathmatch_lobby.dm:27	player	yes	full	proc
+proc	/datum/deathmatch_lobby	Destroy	code/modules/deathmatch/deathmatch_lobby.dm:43	force	yes	full	proc
+proc	/datum/deathmatch_lobby	start_game	code/modules/deathmatch/deathmatch_lobby.dm:59		yes	full	proc root
+proc	/datum/deathmatch_lobby	find_spawns_and_start_delay	code/modules/deathmatch/deathmatch_lobby.dm:77	source,atoms	yes	full	proc root
+proc	/datum/deathmatch_lobby	start_game_after_delay	code/modules/deathmatch/deathmatch_lobby.dm:86		yes	full	proc root
+proc	/datum/deathmatch_lobby	spawn_observer_as_player	code/modules/deathmatch/deathmatch_lobby.dm:126	ckey,loc	yes	full	proc root
+proc	/datum/deathmatch_lobby	register_player_signals	code/modules/deathmatch/deathmatch_lobby.dm:158	new_player	yes	full	proc root
+proc	/datum/deathmatch_lobby	unregister_player_signals	code/modules/deathmatch/deathmatch_lobby.dm:162	new_player	yes	full	proc root
+proc	/datum/deathmatch_lobby	game_took_too_long	code/modules/deathmatch/deathmatch_lobby.dm:165		yes	full	proc root
+proc	/datum/deathmatch_lobby	lobby_afk_probably	code/modules/deathmatch/deathmatch_lobby.dm:171		yes	full	proc root
+proc	/datum/deathmatch_lobby	end_game	code/modules/deathmatch/deathmatch_lobby.dm:177		yes	full	proc root
+proc	/datum/deathmatch_lobby	player_wabbajacked	code/modules/deathmatch/deathmatch_lobby.dm:202	player,new_mob	yes	full	proc root
+proc	/datum/deathmatch_lobby	player_died	code/modules/deathmatch/deathmatch_lobby.dm:208	player,gibbed	yes	full	proc root
+proc	/datum/deathmatch_lobby	add_observer	code/modules/deathmatch/deathmatch_lobby.dm:239	mob,host	yes	full	proc root
+proc	/datum/deathmatch_lobby	add_player	code/modules/deathmatch/deathmatch_lobby.dm:244	mob,loadout,host	yes	full	proc root
+proc	/datum/deathmatch_lobby	remove_ckey_from_play	code/modules/deathmatch/deathmatch_lobby.dm:249	ckey	yes	full	proc root
+proc	/datum/deathmatch_lobby	announce	code/modules/deathmatch/deathmatch_lobby.dm:257	message	yes	full	proc root
+proc	/datum/deathmatch_lobby	leave	code/modules/deathmatch/deathmatch_lobby.dm:265	ckey	yes	full	proc root
+proc	/datum/deathmatch_lobby	join	code/modules/deathmatch/deathmatch_lobby.dm:290	player	yes	full	proc root
+proc	/datum/deathmatch_lobby	spectate	code/modules/deathmatch/deathmatch_lobby.dm:300	player	yes	full	proc root
+proc	/datum/deathmatch_lobby	change_map	code/modules/deathmatch/deathmatch_lobby.dm:307	new_map	yes	full	proc root
+proc	/datum/deathmatch_lobby	clear_reservation	code/modules/deathmatch/deathmatch_lobby.dm:328		yes	full	proc root
+proc	/datum/deathmatch_lobby	Topic	code/modules/deathmatch/deathmatch_lobby.dm:336	href,href_list	yes	full	proc
+proc	/datum/deathmatch_lobby	ui_state	code/modules/deathmatch/deathmatch_lobby.dm:343	user	yes	full	proc
+proc	/datum/deathmatch_lobby	fakefill	code/modules/deathmatch/deathmatch_lobby.dm:347	count	yes	full	proc root
+proc	/datum/deathmatch_lobby	ui_interact	code/modules/deathmatch/deathmatch_lobby.dm:351	user,ui	yes	full	proc
+proc	/datum/deathmatch_lobby	ui_static_data	code/modules/deathmatch/deathmatch_lobby.dm:357	user	yes	full	proc
+proc	/datum/deathmatch_lobby	ui_data	code/modules/deathmatch/deathmatch_lobby.dm:363	user	yes	full	proc
+proc	/datum/deathmatch_lobby	ui_act	code/modules/deathmatch/deathmatch_lobby.dm:407	action,params,ui,state	yes	full	proc
+proc	/datum/deathmatch_lobby	select_modifier	code/modules/deathmatch/deathmatch_lobby.dm:534	modifier	yes	full	proc root
+proc	/datum/deathmatch_lobby	unselect_modifier	code/modules/deathmatch/deathmatch_lobby.dm:539	modifier	yes	full	proc root
+proc	/datum/deathmatch_lobby	ui_close	code/modules/deathmatch/deathmatch_lobby.dm:543	user	yes	full	proc
+proc	/datum/deathmatch_lobby	get_modifier_list	code/modules/deathmatch/deathmatch_lobby.dm:549	is_host,mod_menu_open	yes	full	proc root
+proc	/datum/deathmatch_lobby	get_observer_list	code/modules/deathmatch/deathmatch_lobby.dm:570		yes	full	proc root
+proc	/datum/deathmatch_lobby	get_player_list	code/modules/deathmatch/deathmatch_lobby.dm:590		yes	full	proc root
 type	/datum/turf_reservation	/datum	code/modules/mapping/space_management/space_reservation.dm:5	base	datum_turf_reservation	1	0
 proc	/datum/turf_reservation	Release	code/modules/mapping/space_management/space_reservation.dm:41		yes	full	proc root
 proc	/datum/turf_reservation	calculate_cordon_turfs	code/modules/mapping/space_management/space_reservation.dm:66	bottom_left,top_right	yes	full	proc root
@@ -40231,99 +40231,99 @@ proc	/datum/turf_reservation/transit	space_dump	code/modules/mapping/space_manag
 proc	/datum/turf_reservation/transit	space_dump_soft	code/modules/mapping/space_management/space_reservation.dm:142	source,enterer	yes	full	proc root
 type	/datum/turf_reservation/turf_not_baseturf	/datum/turf_reservation	code/modules/mapping/space_management/space_reservation.dm:149	live	datum_turf_reservation_turf_not_baseturf	0	0
 type	/datum/deathmatch_modifier	/datum	code/modules/deathmatch/deathmatch_modifier.dm:4	base	datum_deathmatch_modifier	1	0
-proc	/datum/deathmatch_modifier	selectable	code/modules/deathmatch/deathmatch_modifier.dm:17	lobby	no	-	proc root
-proc	/datum/deathmatch_modifier	map_incompatible	code/modules/deathmatch/deathmatch_modifier.dm:31	map	no	-	proc root
-proc	/datum/deathmatch_modifier	on_select	code/modules/deathmatch/deathmatch_modifier.dm:38	lobby	no	-	proc root
-proc	/datum/deathmatch_modifier	unselect	code/modules/deathmatch/deathmatch_modifier.dm:42	lobby	no	-	proc root
-proc	/datum/deathmatch_modifier	on_map_changed	code/modules/deathmatch/deathmatch_modifier.dm:46	lobby	no	-	proc root
-proc	/datum/deathmatch_modifier	on_start_game	code/modules/deathmatch/deathmatch_modifier.dm:53	lobby	no	-	proc root
-proc	/datum/deathmatch_modifier	on_end_game	code/modules/deathmatch/deathmatch_modifier.dm:57	lobby	no	-	proc root
-proc	/datum/deathmatch_modifier	apply	code/modules/deathmatch/deathmatch_modifier.dm:61	player,lobby	no	-	proc root
-type	/datum/deathmatch_modifier/health	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:65	inert	datum_deathmatch_modifier_health	0	0
-proc	/datum/deathmatch_modifier/health	apply	code/modules/deathmatch/deathmatch_modifier.dm:70	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/health/half	/datum/deathmatch_modifier/health	code/modules/deathmatch/deathmatch_modifier.dm:75	inert	datum_deathmatch_modifier_health_half	0	0
-type	/datum/deathmatch_modifier/health/triple	/datum/deathmatch_modifier/health	code/modules/deathmatch/deathmatch_modifier.dm:81	inert	datum_deathmatch_modifier_health_triple	0	0
-type	/datum/deathmatch_modifier/tenacity	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:88	inert	datum_deathmatch_modifier_tenacity	0	0
-proc	/datum/deathmatch_modifier/tenacity	apply	code/modules/deathmatch/deathmatch_modifier.dm:91	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/no_wounds	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:95	inert	datum_deathmatch_modifier_no_wounds	0	0
-proc	/datum/deathmatch_modifier/no_wounds	apply	code/modules/deathmatch/deathmatch_modifier.dm:98	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/no_knockdown	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:102	inert	datum_deathmatch_modifier_no_knockdown	0	0
-proc	/datum/deathmatch_modifier/no_knockdown	apply	code/modules/deathmatch/deathmatch_modifier.dm:105	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/no_slowdown	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:109	inert	datum_deathmatch_modifier_no_slowdown	0	0
-proc	/datum/deathmatch_modifier/no_slowdown	apply	code/modules/deathmatch/deathmatch_modifier.dm:112	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/teleport	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:116	inert	datum_deathmatch_modifier_teleport	0	0
-proc	/datum/deathmatch_modifier/teleport	on_select	code/modules/deathmatch/deathmatch_modifier.dm:123	lobby	no	-	proc
-proc	/datum/deathmatch_modifier/teleport	unselect	code/modules/deathmatch/deathmatch_modifier.dm:129	lobby	no	-	proc
-proc	/datum/deathmatch_modifier/teleport	remove_lobby	code/modules/deathmatch/deathmatch_modifier.dm:132	lobby	no	-	proc root
-proc	/datum/deathmatch_modifier/teleport	process	code/modules/deathmatch/deathmatch_modifier.dm:139	seconds_per_tick	no	-	proc
-type	/datum/deathmatch_modifier/snail_crawl	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:168	inert	datum_deathmatch_modifier_snail_crawl	0	0
-proc	/datum/deathmatch_modifier/snail_crawl	apply	code/modules/deathmatch/deathmatch_modifier.dm:172	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/blinking_and_breathing	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:176	inert	datum_deathmatch_modifier_blinking_and_breathing	0	0
-proc	/datum/deathmatch_modifier/blinking_and_breathing	apply	code/modules/deathmatch/deathmatch_modifier.dm:179	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/forcefield_trail	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:184	inert	datum_deathmatch_modifier_forcefield_trail	0	0
-proc	/datum/deathmatch_modifier/forcefield_trail	apply	code/modules/deathmatch/deathmatch_modifier.dm:187	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/xray	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:191	inert	datum_deathmatch_modifier_xray	0	0
-proc	/datum/deathmatch_modifier/xray	apply	code/modules/deathmatch/deathmatch_modifier.dm:195	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/thermal	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:199	inert	datum_deathmatch_modifier_thermal	0	0
-proc	/datum/deathmatch_modifier/thermal	apply	code/modules/deathmatch/deathmatch_modifier.dm:203	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/regen	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:207	inert	datum_deathmatch_modifier_regen	0	0
-proc	/datum/deathmatch_modifier/regen	apply	code/modules/deathmatch/deathmatch_modifier.dm:210	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/nearsightness	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:214	inert	datum_deathmatch_modifier_nearsightness	0	0
-proc	/datum/deathmatch_modifier/nearsightness	apply	code/modules/deathmatch/deathmatch_modifier.dm:217	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/ocelot	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:221	inert	datum_deathmatch_modifier_ocelot	0	0
-proc	/datum/deathmatch_modifier/ocelot	apply	code/modules/deathmatch/deathmatch_modifier.dm:225	player,lobby	no	-	proc
-proc	/datum/deathmatch_modifier/ocelot	reduce_spread	code/modules/deathmatch/deathmatch_modifier.dm:230	user,gun_fired,target,params,zone_override,bonus_spread_values	no	-	proc root
-proc	/datum/deathmatch_modifier/ocelot	apply_ricochet	code/modules/deathmatch/deathmatch_modifier.dm:235	user,projectile,fired_from,clicked_atom	no	-	proc root
-type	/datum/deathmatch_modifier/stormtrooper	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:243	inert	datum_deathmatch_modifier_stormtrooper	0	0
-proc	/datum/deathmatch_modifier/stormtrooper	apply	code/modules/deathmatch/deathmatch_modifier.dm:247	player,lobby	no	-	proc
-proc	/datum/deathmatch_modifier/stormtrooper	increase_spread	code/modules/deathmatch/deathmatch_modifier.dm:250	user,gun_fired,target,params,zone_override,bonus_spread_values	no	-	proc root
-type	/datum/deathmatch_modifier/four_hands	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:256	inert	datum_deathmatch_modifier_four_hands	0	0
-proc	/datum/deathmatch_modifier/four_hands	apply	code/modules/deathmatch/deathmatch_modifier.dm:259	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/paraplegic	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:263	inert	datum_deathmatch_modifier_paraplegic	0	0
-proc	/datum/deathmatch_modifier/paraplegic	apply	code/modules/deathmatch/deathmatch_modifier.dm:266	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/mounts	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:276	inert	datum_deathmatch_modifier_mounts	0	0
-proc	/datum/deathmatch_modifier/mounts	apply	code/modules/deathmatch/deathmatch_modifier.dm:279	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/no_gravity	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:301	inert	datum_deathmatch_modifier_no_gravity	0	0
-proc	/datum/deathmatch_modifier/no_gravity	on_start_game	code/modules/deathmatch/deathmatch_modifier.dm:305	lobby	no	-	proc
-proc	/datum/deathmatch_modifier/no_gravity	on_end_game	code/modules/deathmatch/deathmatch_modifier.dm:311	lobby	no	-	proc
-type	/datum/deathmatch_modifier/drop_pod	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:316	inert	datum_deathmatch_modifier_drop_pod	0	0
-proc	/datum/deathmatch_modifier/drop_pod	New	code/modules/deathmatch/deathmatch_modifier.dm:331		no	-	proc
-proc	/datum/deathmatch_modifier/drop_pod	on_select	code/modules/deathmatch/deathmatch_modifier.dm:335	lobby	no	-	proc
-proc	/datum/deathmatch_modifier/drop_pod	unselect	code/modules/deathmatch/deathmatch_modifier.dm:341	lobby	no	-	proc
-proc	/datum/deathmatch_modifier/drop_pod	remove_lobby	code/modules/deathmatch/deathmatch_modifier.dm:344	lobby	no	-	proc root
-proc	/datum/deathmatch_modifier/drop_pod	process	code/modules/deathmatch/deathmatch_modifier.dm:351	seconds_per_tick	no	-	proc
-proc	/datum/deathmatch_modifier/drop_pod	populate_contents	code/modules/deathmatch/deathmatch_modifier.dm:383		no	-	proc root
-type	/datum/deathmatch_modifier/drop_pod/monsters	/datum/deathmatch_modifier/drop_pod	code/modules/deathmatch/deathmatch_modifier.dm:389	inert	datum_deathmatch_modifier_drop_pod_monsters	0	0
-proc	/datum/deathmatch_modifier/drop_pod/monsters	populate_contents	code/modules/deathmatch/deathmatch_modifier.dm:392		no	-	proc
-type	/datum/deathmatch_modifier/drop_pod/missiles	/datum/deathmatch_modifier/drop_pod	code/modules/deathmatch/deathmatch_modifier.dm:417	inert	datum_deathmatch_modifier_drop_pod_missiles	0	0
-proc	/datum/deathmatch_modifier/drop_pod/missiles	populate_contents	code/modules/deathmatch/deathmatch_modifier.dm:423		no	-	proc
-type	/datum/deathmatch_modifier/explode_on_death	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:427	inert	datum_deathmatch_modifier_explode_on_death	0	0
-proc	/datum/deathmatch_modifier/explode_on_death	on_start_game	code/modules/deathmatch/deathmatch_modifier.dm:430	lobby	no	-	proc
-proc	/datum/deathmatch_modifier/explode_on_death	apply	code/modules/deathmatch/deathmatch_modifier.dm:433	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/helgrasp	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:438	inert	datum_deathmatch_modifier_helgrasp	0	0
-proc	/datum/deathmatch_modifier/helgrasp	apply	code/modules/deathmatch/deathmatch_modifier.dm:441	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/wasted	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:446	inert	datum_deathmatch_modifier_wasted	0	0
-proc	/datum/deathmatch_modifier/wasted	apply	code/modules/deathmatch/deathmatch_modifier.dm:449	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/monkeys	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:455	inert	datum_deathmatch_modifier_monkeys	0	0
-proc	/datum/deathmatch_modifier/monkeys	apply	code/modules/deathmatch/deathmatch_modifier.dm:458	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/inverted_movement	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:463	inert	datum_deathmatch_modifier_inverted_movement	0	0
-proc	/datum/deathmatch_modifier/inverted_movement	apply	code/modules/deathmatch/deathmatch_modifier.dm:466	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/minefield	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:470	inert	datum_deathmatch_modifier_minefield	0	0
-proc	/datum/deathmatch_modifier/minefield	on_start_game	code/modules/deathmatch/deathmatch_modifier.dm:473	lobby	no	-	proc
-type	/datum/deathmatch_modifier/random	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:498	inert	datum_deathmatch_modifier_random	0	0
-proc	/datum/deathmatch_modifier/random	on_select	code/modules/deathmatch/deathmatch_modifier.dm:502	lobby	no	-	proc
-proc	/datum/deathmatch_modifier/random	on_start_game	code/modules/deathmatch/deathmatch_modifier.dm:511	lobby	no	-	proc
-type	/datum/deathmatch_modifier/any_loadout	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:536	inert	datum_deathmatch_modifier_any_loadout	0	0
-proc	/datum/deathmatch_modifier/any_loadout	selectable	code/modules/deathmatch/deathmatch_modifier.dm:540	lobby	no	-	proc
-proc	/datum/deathmatch_modifier/any_loadout	on_select	code/modules/deathmatch/deathmatch_modifier.dm:546	lobby	no	-	proc
-proc	/datum/deathmatch_modifier/any_loadout	unselect	code/modules/deathmatch/deathmatch_modifier.dm:549	lobby	no	-	proc
-proc	/datum/deathmatch_modifier/any_loadout	on_map_changed	code/modules/deathmatch/deathmatch_modifier.dm:552	lobby	no	-	proc
-type	/datum/deathmatch_modifier/hear_global_chat	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:559	inert	datum_deathmatch_modifier_hear_global_chat	0	0
-proc	/datum/deathmatch_modifier/hear_global_chat	apply	code/modules/deathmatch/deathmatch_modifier.dm:563	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/apply_quirks	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:567	inert	datum_deathmatch_modifier_apply_quirks	0	0
-proc	/datum/deathmatch_modifier/apply_quirks	apply	code/modules/deathmatch/deathmatch_modifier.dm:570	player,lobby	no	-	proc
-type	/datum/deathmatch_modifier/martial_artistry	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:577	inert	datum_deathmatch_modifier_martial_artistry	0	0
-proc	/datum/deathmatch_modifier/martial_artistry	apply	code/modules/deathmatch/deathmatch_modifier.dm:593	player,lobby	no	-	proc
+proc	/datum/deathmatch_modifier	selectable	code/modules/deathmatch/deathmatch_modifier.dm:17	lobby	yes	full	proc root
+proc	/datum/deathmatch_modifier	map_incompatible	code/modules/deathmatch/deathmatch_modifier.dm:31	map	yes	full	proc root
+proc	/datum/deathmatch_modifier	on_select	code/modules/deathmatch/deathmatch_modifier.dm:38	lobby	yes	full	proc root
+proc	/datum/deathmatch_modifier	unselect	code/modules/deathmatch/deathmatch_modifier.dm:42	lobby	yes	full	proc root
+proc	/datum/deathmatch_modifier	on_map_changed	code/modules/deathmatch/deathmatch_modifier.dm:46	lobby	yes	full	proc root
+proc	/datum/deathmatch_modifier	on_start_game	code/modules/deathmatch/deathmatch_modifier.dm:53	lobby	yes	full	proc root
+proc	/datum/deathmatch_modifier	on_end_game	code/modules/deathmatch/deathmatch_modifier.dm:57	lobby	yes	full	proc root
+proc	/datum/deathmatch_modifier	apply	code/modules/deathmatch/deathmatch_modifier.dm:61	player,lobby	yes	full	proc root
+type	/datum/deathmatch_modifier/health	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:65	live	datum_deathmatch_modifier_health	1	0
+proc	/datum/deathmatch_modifier/health	apply	code/modules/deathmatch/deathmatch_modifier.dm:70	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/health/half	/datum/deathmatch_modifier/health	code/modules/deathmatch/deathmatch_modifier.dm:75	live	datum_deathmatch_modifier_health_half	0	0
+type	/datum/deathmatch_modifier/health/triple	/datum/deathmatch_modifier/health	code/modules/deathmatch/deathmatch_modifier.dm:81	live	datum_deathmatch_modifier_health_triple	0	0
+type	/datum/deathmatch_modifier/tenacity	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:88	live	datum_deathmatch_modifier_tenacity	1	0
+proc	/datum/deathmatch_modifier/tenacity	apply	code/modules/deathmatch/deathmatch_modifier.dm:91	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/no_wounds	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:95	live	datum_deathmatch_modifier_no_wounds	1	0
+proc	/datum/deathmatch_modifier/no_wounds	apply	code/modules/deathmatch/deathmatch_modifier.dm:98	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/no_knockdown	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:102	live	datum_deathmatch_modifier_no_knockdown	1	0
+proc	/datum/deathmatch_modifier/no_knockdown	apply	code/modules/deathmatch/deathmatch_modifier.dm:105	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/no_slowdown	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:109	live	datum_deathmatch_modifier_no_slowdown	1	0
+proc	/datum/deathmatch_modifier/no_slowdown	apply	code/modules/deathmatch/deathmatch_modifier.dm:112	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/teleport	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:116	live	datum_deathmatch_modifier_teleport	1	0
+proc	/datum/deathmatch_modifier/teleport	on_select	code/modules/deathmatch/deathmatch_modifier.dm:123	lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/teleport	unselect	code/modules/deathmatch/deathmatch_modifier.dm:129	lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/teleport	remove_lobby	code/modules/deathmatch/deathmatch_modifier.dm:132	lobby	yes	full	proc root
+proc	/datum/deathmatch_modifier/teleport	process	code/modules/deathmatch/deathmatch_modifier.dm:139	seconds_per_tick	yes	full	proc
+type	/datum/deathmatch_modifier/snail_crawl	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:168	live	datum_deathmatch_modifier_snail_crawl	1	0
+proc	/datum/deathmatch_modifier/snail_crawl	apply	code/modules/deathmatch/deathmatch_modifier.dm:172	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/blinking_and_breathing	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:176	live	datum_deathmatch_modifier_blinking_and_breathing	1	0
+proc	/datum/deathmatch_modifier/blinking_and_breathing	apply	code/modules/deathmatch/deathmatch_modifier.dm:179	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/forcefield_trail	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:184	live	datum_deathmatch_modifier_forcefield_trail	1	0
+proc	/datum/deathmatch_modifier/forcefield_trail	apply	code/modules/deathmatch/deathmatch_modifier.dm:187	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/xray	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:191	live	datum_deathmatch_modifier_xray	1	0
+proc	/datum/deathmatch_modifier/xray	apply	code/modules/deathmatch/deathmatch_modifier.dm:195	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/thermal	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:199	live	datum_deathmatch_modifier_thermal	1	0
+proc	/datum/deathmatch_modifier/thermal	apply	code/modules/deathmatch/deathmatch_modifier.dm:203	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/regen	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:207	live	datum_deathmatch_modifier_regen	1	0
+proc	/datum/deathmatch_modifier/regen	apply	code/modules/deathmatch/deathmatch_modifier.dm:210	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/nearsightness	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:214	live	datum_deathmatch_modifier_nearsightness	1	0
+proc	/datum/deathmatch_modifier/nearsightness	apply	code/modules/deathmatch/deathmatch_modifier.dm:217	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/ocelot	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:221	live	datum_deathmatch_modifier_ocelot	1	0
+proc	/datum/deathmatch_modifier/ocelot	apply	code/modules/deathmatch/deathmatch_modifier.dm:225	player,lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/ocelot	reduce_spread	code/modules/deathmatch/deathmatch_modifier.dm:230	user,gun_fired,target,params,zone_override,bonus_spread_values	yes	full	proc root
+proc	/datum/deathmatch_modifier/ocelot	apply_ricochet	code/modules/deathmatch/deathmatch_modifier.dm:235	user,projectile,fired_from,clicked_atom	yes	full	proc root
+type	/datum/deathmatch_modifier/stormtrooper	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:243	live	datum_deathmatch_modifier_stormtrooper	1	0
+proc	/datum/deathmatch_modifier/stormtrooper	apply	code/modules/deathmatch/deathmatch_modifier.dm:247	player,lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/stormtrooper	increase_spread	code/modules/deathmatch/deathmatch_modifier.dm:250	user,gun_fired,target,params,zone_override,bonus_spread_values	yes	full	proc root
+type	/datum/deathmatch_modifier/four_hands	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:256	live	datum_deathmatch_modifier_four_hands	1	0
+proc	/datum/deathmatch_modifier/four_hands	apply	code/modules/deathmatch/deathmatch_modifier.dm:259	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/paraplegic	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:263	live	datum_deathmatch_modifier_paraplegic	1	0
+proc	/datum/deathmatch_modifier/paraplegic	apply	code/modules/deathmatch/deathmatch_modifier.dm:266	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/mounts	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:276	live	datum_deathmatch_modifier_mounts	1	0
+proc	/datum/deathmatch_modifier/mounts	apply	code/modules/deathmatch/deathmatch_modifier.dm:279	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/no_gravity	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:301	live	datum_deathmatch_modifier_no_gravity	1	0
+proc	/datum/deathmatch_modifier/no_gravity	on_start_game	code/modules/deathmatch/deathmatch_modifier.dm:305	lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/no_gravity	on_end_game	code/modules/deathmatch/deathmatch_modifier.dm:311	lobby	yes	full	proc
+type	/datum/deathmatch_modifier/drop_pod	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:316	live	datum_deathmatch_modifier_drop_pod	1	0
+proc	/datum/deathmatch_modifier/drop_pod	New	code/modules/deathmatch/deathmatch_modifier.dm:331		yes	full	proc
+proc	/datum/deathmatch_modifier/drop_pod	on_select	code/modules/deathmatch/deathmatch_modifier.dm:335	lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/drop_pod	unselect	code/modules/deathmatch/deathmatch_modifier.dm:341	lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/drop_pod	remove_lobby	code/modules/deathmatch/deathmatch_modifier.dm:344	lobby	yes	full	proc root
+proc	/datum/deathmatch_modifier/drop_pod	process	code/modules/deathmatch/deathmatch_modifier.dm:351	seconds_per_tick	yes	full	proc
+proc	/datum/deathmatch_modifier/drop_pod	populate_contents	code/modules/deathmatch/deathmatch_modifier.dm:383		yes	full	proc root
+type	/datum/deathmatch_modifier/drop_pod/monsters	/datum/deathmatch_modifier/drop_pod	code/modules/deathmatch/deathmatch_modifier.dm:389	live	datum_deathmatch_modifier_drop_pod_monsters	1	0
+proc	/datum/deathmatch_modifier/drop_pod/monsters	populate_contents	code/modules/deathmatch/deathmatch_modifier.dm:392		yes	full	proc
+type	/datum/deathmatch_modifier/drop_pod/missiles	/datum/deathmatch_modifier/drop_pod	code/modules/deathmatch/deathmatch_modifier.dm:417	live	datum_deathmatch_modifier_drop_pod_missiles	1	0
+proc	/datum/deathmatch_modifier/drop_pod/missiles	populate_contents	code/modules/deathmatch/deathmatch_modifier.dm:423		yes	full	proc
+type	/datum/deathmatch_modifier/explode_on_death	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:427	live	datum_deathmatch_modifier_explode_on_death	1	0
+proc	/datum/deathmatch_modifier/explode_on_death	on_start_game	code/modules/deathmatch/deathmatch_modifier.dm:430	lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/explode_on_death	apply	code/modules/deathmatch/deathmatch_modifier.dm:433	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/helgrasp	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:438	live	datum_deathmatch_modifier_helgrasp	1	0
+proc	/datum/deathmatch_modifier/helgrasp	apply	code/modules/deathmatch/deathmatch_modifier.dm:441	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/wasted	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:446	live	datum_deathmatch_modifier_wasted	1	0
+proc	/datum/deathmatch_modifier/wasted	apply	code/modules/deathmatch/deathmatch_modifier.dm:449	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/monkeys	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:455	live	datum_deathmatch_modifier_monkeys	1	0
+proc	/datum/deathmatch_modifier/monkeys	apply	code/modules/deathmatch/deathmatch_modifier.dm:458	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/inverted_movement	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:463	live	datum_deathmatch_modifier_inverted_movement	1	0
+proc	/datum/deathmatch_modifier/inverted_movement	apply	code/modules/deathmatch/deathmatch_modifier.dm:466	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/minefield	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:470	live	datum_deathmatch_modifier_minefield	1	0
+proc	/datum/deathmatch_modifier/minefield	on_start_game	code/modules/deathmatch/deathmatch_modifier.dm:473	lobby	yes	full	proc
+type	/datum/deathmatch_modifier/random	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:498	live	datum_deathmatch_modifier_random	1	0
+proc	/datum/deathmatch_modifier/random	on_select	code/modules/deathmatch/deathmatch_modifier.dm:502	lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/random	on_start_game	code/modules/deathmatch/deathmatch_modifier.dm:511	lobby	yes	full	proc
+type	/datum/deathmatch_modifier/any_loadout	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:536	live	datum_deathmatch_modifier_any_loadout	1	0
+proc	/datum/deathmatch_modifier/any_loadout	selectable	code/modules/deathmatch/deathmatch_modifier.dm:540	lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/any_loadout	on_select	code/modules/deathmatch/deathmatch_modifier.dm:546	lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/any_loadout	unselect	code/modules/deathmatch/deathmatch_modifier.dm:549	lobby	yes	full	proc
+proc	/datum/deathmatch_modifier/any_loadout	on_map_changed	code/modules/deathmatch/deathmatch_modifier.dm:552	lobby	yes	full	proc
+type	/datum/deathmatch_modifier/hear_global_chat	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:559	live	datum_deathmatch_modifier_hear_global_chat	1	0
+proc	/datum/deathmatch_modifier/hear_global_chat	apply	code/modules/deathmatch/deathmatch_modifier.dm:563	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/apply_quirks	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:567	live	datum_deathmatch_modifier_apply_quirks	1	0
+proc	/datum/deathmatch_modifier/apply_quirks	apply	code/modules/deathmatch/deathmatch_modifier.dm:570	player,lobby	yes	full	proc
+type	/datum/deathmatch_modifier/martial_artistry	/datum/deathmatch_modifier	code/modules/deathmatch/deathmatch_modifier.dm:577	live	datum_deathmatch_modifier_martial_artistry	1	0
+proc	/datum/deathmatch_modifier/martial_artistry	apply	code/modules/deathmatch/deathmatch_modifier.dm:593	player,lobby	yes	full	proc
 type	/datum/debugger	/datum	code/modules/debugging/debugger.dm:9	inert	datum_debugger	0	0
 proc	/datum/debugger	New	code/modules/debugging/debugger.dm:16	dll_path	no	-	proc
 proc	/datum/debugger	Destroy	code/modules/debugging/debugger.dm:25		no	-	proc

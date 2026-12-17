@@ -38628,8 +38628,8 @@ public partial class datum_armour_dimensional_theme_dangerous_lavaland
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_controller.dm:3
-[DmPath("/datum/deathmatch_controller"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_controller.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_controller")]
 public partial class datum_deathmatch_controller : datum
 {
     public DmList lobbies; // tg: code/modules/deathmatch/deathmatch_controller.dm:3
@@ -38646,15 +38646,15 @@ public partial class datum_deathmatch_controller : datum
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_lobby.dm:3
-[DmPath("/datum/deathmatch_lobby"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_lobby.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_lobby")]
 public partial class datum_deathmatch_lobby : datum
 {
     public object host; // tg: code/modules/deathmatch/deathmatch_lobby.dm:3
     public DmList players; // tg: code/modules/deathmatch/deathmatch_lobby.dm:5
     public DmList observers; // tg: code/modules/deathmatch/deathmatch_lobby.dm:7
     public datum_lazy_template_deathmatch map; // tg: code/modules/deathmatch/deathmatch_lobby.dm:9
-    public object location; // tg: code/modules/deathmatch/deathmatch_lobby.dm:11
+    public datum_turf_reservation location; // tg: code/modules/deathmatch/deathmatch_lobby.dm:11
     public float playing = 0; // tg: code/modules/deathmatch/deathmatch_lobby.dm:13
     public object ready_count; // tg: code/modules/deathmatch/deathmatch_lobby.dm:15
     public DmList loadouts; // tg: code/modules/deathmatch/deathmatch_lobby.dm:17
@@ -38745,8 +38745,8 @@ public partial class datum_deathmatch_modifier
     public float random_exempted = 0; // tg: code/modules/deathmatch/deathmatch_modifier.dm:14
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:65
-[DmPath("/datum/deathmatch_modifier/health"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:65 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/health")]
 public partial class datum_deathmatch_modifier_health : datum_deathmatch_modifier
 {
     public float multiplier = 2; // tg: code/modules/deathmatch/deathmatch_modifier.dm:68
@@ -38767,7 +38767,7 @@ public partial class datum_deathmatch_modifier_health : datum_deathmatch_modifie
 }
 
 // tg: code/modules/deathmatch/deathmatch_modifier.dm:75
-[DmPath("/datum/deathmatch_modifier/health/half"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/deathmatch_modifier/health/half"), DmGeneratedOnly]
 public partial class datum_deathmatch_modifier_health_half : datum_deathmatch_modifier_health
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:75
@@ -38787,7 +38787,7 @@ public partial class datum_deathmatch_modifier_health_half : datum_deathmatch_mo
 }
 
 // tg: code/modules/deathmatch/deathmatch_modifier.dm:81
-[DmPath("/datum/deathmatch_modifier/health/triple"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/deathmatch_modifier/health/triple"), DmGeneratedOnly]
 public partial class datum_deathmatch_modifier_health_triple : datum_deathmatch_modifier_health
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:81
@@ -38806,8 +38806,8 @@ public partial class datum_deathmatch_modifier_health_triple : datum_deathmatch_
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:88
-[DmPath("/datum/deathmatch_modifier/tenacity"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:88 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/tenacity")]
 public partial class datum_deathmatch_modifier_tenacity : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:88
@@ -38818,8 +38818,8 @@ public partial class datum_deathmatch_modifier_tenacity : datum_deathmatch_modif
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:95
-[DmPath("/datum/deathmatch_modifier/no_wounds"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:95 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/no_wounds")]
 public partial class datum_deathmatch_modifier_no_wounds : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:95
@@ -38830,8 +38830,8 @@ public partial class datum_deathmatch_modifier_no_wounds : datum_deathmatch_modi
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:102
-[DmPath("/datum/deathmatch_modifier/no_knockdown"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:102 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/no_knockdown")]
 public partial class datum_deathmatch_modifier_no_knockdown : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:102
@@ -38842,8 +38842,8 @@ public partial class datum_deathmatch_modifier_no_knockdown : datum_deathmatch_m
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:109
-[DmPath("/datum/deathmatch_modifier/no_slowdown"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:109 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/no_slowdown")]
 public partial class datum_deathmatch_modifier_no_slowdown : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:109
@@ -38854,8 +38854,8 @@ public partial class datum_deathmatch_modifier_no_slowdown : datum_deathmatch_mo
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:116
-[DmPath("/datum/deathmatch_modifier/teleport"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:116 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/teleport")]
 public partial class datum_deathmatch_modifier_teleport : datum_deathmatch_modifier
 {
     public DmList signed_lobbies; // tg: code/modules/deathmatch/deathmatch_modifier.dm:119
@@ -38869,8 +38869,8 @@ public partial class datum_deathmatch_modifier_teleport : datum_deathmatch_modif
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:168
-[DmPath("/datum/deathmatch_modifier/snail_crawl"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:168 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/snail_crawl")]
 public partial class datum_deathmatch_modifier_snail_crawl : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:168
@@ -38888,8 +38888,8 @@ public partial class datum_deathmatch_modifier_snail_crawl : datum_deathmatch_mo
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:176
-[DmPath("/datum/deathmatch_modifier/blinking_and_breathing"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:176 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/blinking_and_breathing")]
 public partial class datum_deathmatch_modifier_blinking_and_breathing : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:176
@@ -38900,8 +38900,8 @@ public partial class datum_deathmatch_modifier_blinking_and_breathing : datum_de
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:184
-[DmPath("/datum/deathmatch_modifier/forcefield_trail"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:184 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/forcefield_trail")]
 public partial class datum_deathmatch_modifier_forcefield_trail : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:184
@@ -38912,8 +38912,8 @@ public partial class datum_deathmatch_modifier_forcefield_trail : datum_deathmat
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:191
-[DmPath("/datum/deathmatch_modifier/xray"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:191 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/xray")]
 public partial class datum_deathmatch_modifier_xray : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:191
@@ -38931,8 +38931,8 @@ public partial class datum_deathmatch_modifier_xray : datum_deathmatch_modifier
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:199
-[DmPath("/datum/deathmatch_modifier/thermal"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:199 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/thermal")]
 public partial class datum_deathmatch_modifier_thermal : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:199
@@ -38950,8 +38950,8 @@ public partial class datum_deathmatch_modifier_thermal : datum_deathmatch_modifi
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:207
-[DmPath("/datum/deathmatch_modifier/regen"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:207 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/regen")]
 public partial class datum_deathmatch_modifier_regen : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:207
@@ -38962,8 +38962,8 @@ public partial class datum_deathmatch_modifier_regen : datum_deathmatch_modifier
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:214
-[DmPath("/datum/deathmatch_modifier/nearsightness"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:214 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/nearsightness")]
 public partial class datum_deathmatch_modifier_nearsightness : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:214
@@ -38974,8 +38974,8 @@ public partial class datum_deathmatch_modifier_nearsightness : datum_deathmatch_
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:221
-[DmPath("/datum/deathmatch_modifier/ocelot"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:221 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/ocelot")]
 public partial class datum_deathmatch_modifier_ocelot : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:221
@@ -38993,8 +38993,8 @@ public partial class datum_deathmatch_modifier_ocelot : datum_deathmatch_modifie
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:243
-[DmPath("/datum/deathmatch_modifier/stormtrooper"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:243 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/stormtrooper")]
 public partial class datum_deathmatch_modifier_stormtrooper : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:243
@@ -39012,8 +39012,8 @@ public partial class datum_deathmatch_modifier_stormtrooper : datum_deathmatch_m
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:256
-[DmPath("/datum/deathmatch_modifier/four_hands"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:256 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/four_hands")]
 public partial class datum_deathmatch_modifier_four_hands : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:256
@@ -39024,8 +39024,8 @@ public partial class datum_deathmatch_modifier_four_hands : datum_deathmatch_mod
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:263
-[DmPath("/datum/deathmatch_modifier/paraplegic"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:263 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/paraplegic")]
 public partial class datum_deathmatch_modifier_paraplegic : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:263
@@ -39036,8 +39036,8 @@ public partial class datum_deathmatch_modifier_paraplegic : datum_deathmatch_mod
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:276
-[DmPath("/datum/deathmatch_modifier/mounts"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:276 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/mounts")]
 public partial class datum_deathmatch_modifier_mounts : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:276
@@ -39048,8 +39048,8 @@ public partial class datum_deathmatch_modifier_mounts : datum_deathmatch_modifie
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:301
-[DmPath("/datum/deathmatch_modifier/no_gravity"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:301 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/no_gravity")]
 public partial class datum_deathmatch_modifier_no_gravity : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:301
@@ -39067,8 +39067,8 @@ public partial class datum_deathmatch_modifier_no_gravity : datum_deathmatch_mod
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:316
-[DmPath("/datum/deathmatch_modifier/drop_pod"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:316 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/drop_pod")]
 public partial class datum_deathmatch_modifier_drop_pod : datum_deathmatch_modifier
 {
     public DmList signed_lobbies; // tg: code/modules/deathmatch/deathmatch_modifier.dm:319
@@ -39094,8 +39094,8 @@ public partial class datum_deathmatch_modifier_drop_pod : datum_deathmatch_modif
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:389
-[DmPath("/datum/deathmatch_modifier/drop_pod/monsters"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:389 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/drop_pod/monsters")]
 public partial class datum_deathmatch_modifier_drop_pod_monsters : datum_deathmatch_modifier_drop_pod
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:389
@@ -39106,8 +39106,8 @@ public partial class datum_deathmatch_modifier_drop_pod_monsters : datum_deathma
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:417
-[DmPath("/datum/deathmatch_modifier/drop_pod/missiles"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:417 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/drop_pod/missiles")]
 public partial class datum_deathmatch_modifier_drop_pod_missiles : datum_deathmatch_modifier_drop_pod
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:417
@@ -39127,8 +39127,8 @@ public partial class datum_deathmatch_modifier_drop_pod_missiles : datum_deathma
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:427
-[DmPath("/datum/deathmatch_modifier/explode_on_death"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:427 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/explode_on_death")]
 public partial class datum_deathmatch_modifier_explode_on_death : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:427
@@ -39139,8 +39139,8 @@ public partial class datum_deathmatch_modifier_explode_on_death : datum_deathmat
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:438
-[DmPath("/datum/deathmatch_modifier/helgrasp"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:438 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/helgrasp")]
 public partial class datum_deathmatch_modifier_helgrasp : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:438
@@ -39151,8 +39151,8 @@ public partial class datum_deathmatch_modifier_helgrasp : datum_deathmatch_modif
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:446
-[DmPath("/datum/deathmatch_modifier/wasted"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:446 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/wasted")]
 public partial class datum_deathmatch_modifier_wasted : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:446
@@ -39163,8 +39163,8 @@ public partial class datum_deathmatch_modifier_wasted : datum_deathmatch_modifie
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:455
-[DmPath("/datum/deathmatch_modifier/monkeys"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:455 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/monkeys")]
 public partial class datum_deathmatch_modifier_monkeys : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:455
@@ -39175,8 +39175,8 @@ public partial class datum_deathmatch_modifier_monkeys : datum_deathmatch_modifi
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:463
-[DmPath("/datum/deathmatch_modifier/inverted_movement"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:463 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/inverted_movement")]
 public partial class datum_deathmatch_modifier_inverted_movement : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:463
@@ -39187,8 +39187,8 @@ public partial class datum_deathmatch_modifier_inverted_movement : datum_deathma
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:470
-[DmPath("/datum/deathmatch_modifier/minefield"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:470 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/minefield")]
 public partial class datum_deathmatch_modifier_minefield : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:470
@@ -39199,8 +39199,8 @@ public partial class datum_deathmatch_modifier_minefield : datum_deathmatch_modi
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:498
-[DmPath("/datum/deathmatch_modifier/random"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:498 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/random")]
 public partial class datum_deathmatch_modifier_random : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:498
@@ -39212,8 +39212,8 @@ public partial class datum_deathmatch_modifier_random : datum_deathmatch_modifie
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:536
-[DmPath("/datum/deathmatch_modifier/any_loadout"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:536 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/any_loadout")]
 public partial class datum_deathmatch_modifier_any_loadout : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:536
@@ -39225,8 +39225,8 @@ public partial class datum_deathmatch_modifier_any_loadout : datum_deathmatch_mo
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:559
-[DmPath("/datum/deathmatch_modifier/hear_global_chat"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:559 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/hear_global_chat")]
 public partial class datum_deathmatch_modifier_hear_global_chat : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:559
@@ -39238,8 +39238,8 @@ public partial class datum_deathmatch_modifier_hear_global_chat : datum_deathmat
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:567
-[DmPath("/datum/deathmatch_modifier/apply_quirks"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:567 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/apply_quirks")]
 public partial class datum_deathmatch_modifier_apply_quirks : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:567
@@ -39250,8 +39250,8 @@ public partial class datum_deathmatch_modifier_apply_quirks : datum_deathmatch_m
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:577
-[DmPath("/datum/deathmatch_modifier/martial_artistry"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:577 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/martial_artistry")]
 public partial class datum_deathmatch_modifier_martial_artistry : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:577
