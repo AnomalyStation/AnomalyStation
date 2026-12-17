@@ -1641,9 +1641,9 @@ public partial class mob_living_basic_pet_gondola_virtual_domain : mob_living_ba
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:2
-[DmPath("/mob/living/basic/pet/gondola/gondolapod"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_pet_gondola_gondolapod : mob_living_basic_pet_gondola
+// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/pet/gondola/gondolapod")]
+public partial class mob_living_basic_pet_gondola_gondolapod
 {
     public float opened = 0; // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:18
     public obj_structure_closet_supplypod_centcompod linked_pod; // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:20

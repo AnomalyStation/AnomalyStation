@@ -159,7 +159,6 @@ live-partial	323	/obj/vehicle/sealed/mecha ninjadrain_charge	B	4: antag: ninja		
 live-partial	331	/obj/machinery/elevator_control_panel ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	335	/mob/living/silicon/robot ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
 live-partial	336	/mob/living/silicon/robot ninjadrain_charge	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
-live-partial	337	/mob/living/silicon/robot make_scottish	B	2: admin: the highlander event		the admins' highlander event (its claymore comes with the syndicate cyborgs' items, silicons SI9)	src/Core/Tg/Generated/LivePartial	B21
 live-partial	353	/obj/machinery/computer/tram_controls ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	361	/obj/machinery/recycler ninjadrain_act	B	4: antag: ninja		the space ninja's draining gloves (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	362	/obj/machinery/rnd/server ninjadrain_act	B	4: antag: ninja		the space ninja's draining gloves (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
@@ -362,7 +361,6 @@ not-translated s143		code/datums/elements/turf_transparency.dm:1-174	C	presentat
 not-translated s145		code/modules/mod/modules/modules_ninja.dm:623	B	4: antag: ninja				
 not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syndicate MMI MISSING				
 not-translated s137		transfer_valve.dm:276	SITE					
-not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)				B21
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
 not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props: no animate chain on 3D models (DV377)				
@@ -371,11 +369,9 @@ not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion
 not-translated s148		camera_advanced.dm:150; construction_console.dm	B	4: antag: abductors (abductor console); the base construction consoles are live				
 not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballista, ballista_spear inert)				
 not-translated s150		effects.dm:123, :133, :140, :146	SITE					
-not-translated s154		admin/verbs/highlander_datum.dm:99	B	2: admin highlander (the syndicate models' blip and action: B12, done)				B21
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
 not-translated s157		sprite_editing/workspace.dm:271	C	D104: the server renders no icons (workspace to_icon)				
 not-translated s158		pai/debug.dm:1	B	2: admin verbs (Make pAI)				B21
-not-translated s161		robot/robot.dm make_scottish, claymore.dm (the highlander robot claymore)	B	2: admin verbs (highlander)				B21
 not-translated s163		code/modules/transport/tram/tram_controller.dm:765	C	3D sound placed by the client (threed_sound not needed)				
 not-translated s163		code/modules/transport/admin.dm	B	2: admin verbs (tram reset)				B21
 not-translated s165		hulk.dm:97-251	C	D80: Goon-derived (hulk swing)				
@@ -452,7 +448,6 @@ not-translated s230		heretic_hunt.dm map, heretic_summon/raw_prophet	B	4: antag:
 not-translated s230		abductor_ship.dm map	B	4: antag: abductors				
 not-translated s230		pirates.dm map	B	4: antag: pirates				
 not-translated s230		the domains' maps	B	left after LO20's recount: the beach bar's Cards Against Spess decks (s240's recreation row, LO18); the clown planet's staff of the honk is live with the wizard sweep (A1), the hoverboard and the wheelchair with the vehicles; every other prop is live	domain props		bitrunning maps; (generated)	
-not-translated s232		wiremod/components/admin/proccall.dm	B	2: admin proc call				B21
 not-translated s232		wiremod/components/admin/sdql.dm	C	SDQL2 not ported (admin query language)				
 not-translated s232		the shells' 3D models	C	models: required-models.md (circuit shells)				
 not-translated s233		the BCI's and the circuit implant's 3D model	C	models: required-models.md (BCI chip)				

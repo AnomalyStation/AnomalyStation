@@ -2096,7 +2096,6 @@ criminal check counts a missing record as wanted), and the mode button of the ma
 | `uplink_items/job.dm:88`, `:280` | the syndicate MMI (the silicons) and the clown car (the vehicles): out of this campaign (the owner), their entries stay hidden (the springlock module's is sold since gaps MO2) | those jobs' uplinks | their campaigns | (generated) |
 | live-partial rows of section "Syndicate G4b" | the magic gun's `vv_edit_var` (the variable editor, D275; the magic guns' fantasy bonuses are translated, leftovers LO25); the transfer valve's screentips are translated (leftovers LO3) | an admin's var edit or event item | M10+ | the generated stubs |
 | `transfer_valve.dm:276` | a heretic's cosmic field that keeps the valve shut (`GLOB.active_cosmic_fields` not declared; `Dm.Deferred`, as the grenade's) | opening the valve near one | the heretics (antagonists) | `transfer_valve.cs` |
-| `supplypod.dm:385` | the gondola style's pod mob (`/mob/living/basic/pet/gondola/gondolapod` is inert; only the admins' pod launcher picks the style; `Dm.NotTranslated`) | an admin's gondola pod | the admin pod launcher (M10+) | `supplypod.cs` |
 
 ## 134. The stealth gear and the emag (syndicate G1, D316)
 
@@ -2363,7 +2362,6 @@ of stacks, the reagents the cyborgs synthesize; `notify_ghosts`, `on_saboteur`'s
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `admin/verbs/highlander_datum.dm:99` | the admins' highlander (`live-partial.txt`) | admins | SI9 | (generated stubs) |
 | `modules_ninja.dm:494`, `:502` | the space ninja draining a cyborg (`live-partial.txt`) | the ninja | M10+ | (generated stubs) |
 | `_onclick/hud/robot.dm:9` | the HUD's navigate button (the floor changer: B11) (as the human's HUD; the language button: gaps L2) | the HUD | M10+ | `_onclick/hud/robot.cs` |
 | `robot.dm` (`GLOB.current_anonymous_theme`), `game.dm:204` (`winset` flash) | the admins' anonymous names, the taskbar flash | admins, the chat | presentation, M10+ | the robot's files |
@@ -2450,7 +2448,6 @@ action), the cyborg beacons' `spawn_antag`, the chameleon projector, the cyborg 
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `robot/robot.dm` `make_scottish`, `claymore.dm` (the highlander robot claymore) | the admins' highlander event (`live-partial.txt`) | an admin's secret | M10+ (admin tooling) | (generated stub) |
 
 ## 162. The malfunctioning AI (silicons SI8, D326)
 
@@ -3130,7 +3127,6 @@ with them `obj/item/is_contraband` (`items.dm`), the dice bag storage (`storage/
 (`stacks/sheets/mineral.dm`) and inaprovaline's `on_mob_life` (`medicine_reagents.dm`). The binoculars, the pinpointers but the vent
 pointer, the laser pointer, the desk bell, the vehicle keys, the universal scanner, the bike horn and the rubber ducky were live before.
 DV522 (the target's pixel test). At the snapshot `inspector.dm` holds only the N-spect scanner: no inspection report, no clown's scanner.
-| `weaponry/melee/claymore.dm:107-260` | the highlander's claymore with its robot kind (the notches, the pinpointer to the nearest highlander, the bloodthirst; an admin event's): the types stay inert (the cutlass is live). | the Highlander admin event | with the admin events | `game/objects/items/weaponry/melee/claymore.cs` |
 
 ## 207. Closets, crates and dispensers left (gaps ST3, D333)
 
@@ -3732,7 +3728,6 @@ under it runtimes (the connection attaches connect_loc to itself); the speech re
 equipment action's design has no category. The sound emitter's backwards playback is DV603. Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `wiremod/components/admin/proccall.dm` | the proc call component and its ProcCallMenu window: an admin's circuit calls any proc (`WrapAdminProcCall` and `HandleUserlessProcCall` are ported; the component itself is not) | an admin circuit | the admin tools (D275) | (inert) |
 | `wiremod/components/admin/sdql.dm` | the SDQL component: an admin's circuit runs an SDQL2 query (SDQL2 is ported, wiremod is not) | an admin circuit | the admin tools (D275) | (inert) |
 | the shells' 3D models | the bot, money bot, drone, server, dispenser, scanner, keyboard, gun, undertile and wallmount shells keep tg's sprites; the circuit scanner gate is drawn by the scanner gate's model (required-models.md) | the shells | the models | `godot/assets/models/models.json` |
 

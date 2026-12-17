@@ -1511,9 +1511,9 @@ public partial class datum_action_innate_raptor_wings
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:67
-[DmPath("/datum/action/innate/deliver_gondola_package"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_deliver_gondola_package : datum_action_innate
+// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:67 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/deliver_gondola_package")]
+public partial class datum_action_innate_deliver_gondola_package
 {
     // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:67
     public datum_action_innate_deliver_gondola_package()
@@ -1526,9 +1526,9 @@ public partial class datum_action_innate_deliver_gondola_package : datum_action_
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:87
-[DmPath("/datum/action/innate/check_gondola_contents"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_check_gondola_contents : datum_action_innate
+// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:87 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/check_gondola_contents")]
+public partial class datum_action_innate_check_gondola_contents
 {
     // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:87
     public datum_action_innate_check_gondola_contents()

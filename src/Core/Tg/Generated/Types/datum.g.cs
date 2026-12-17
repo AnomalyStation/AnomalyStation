@@ -29037,9 +29037,9 @@ public partial class datum_ghost_pool_menu
     public float new_role_flags = 16777215; // tg: code/modules/admin/verbs/ghost_pool_protection.dm:11
 }
 
-// tg: code/modules/admin/verbs/highlander_datum.dm:10
-[DmPath("/datum/highlander_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_highlander_controller : datum { }
+// tg: code/modules/admin/verbs/highlander_datum.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/highlander_controller")]
+public partial class datum_highlander_controller { }
 
 // tg: code/modules/admin/verbs/lawpanel.dm:10 (the var block of a hand-written class)
 [DmPath("/datum/law_panel")]

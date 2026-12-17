@@ -91,6 +91,7 @@ public static class TguiInterfaces
         ["CircuitAdminPanel"] = CircuitAdminPanel.Render, // gaps CI1
         ["CircuitAccessChecker"] = CircuitAccessChecker.Render,
         ["CircuitSignalHandler"] = CircuitSignalHandler.Render,
+        ["ProcCallMenu"] = ProcCallMenu.Render,
         ["ScannerGate"] = ScannerGate.Render, // gaps SG1
         ["HypnoChair"] = HypnoChair.Render, // gaps SG1
         ["VotePanel"] = VotePanel.Render, // the owner, 2026-11-08: votes

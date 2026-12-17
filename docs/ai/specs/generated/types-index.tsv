@@ -2595,7 +2595,7 @@ proc	/datum/controller/global_vars	InitGlobalahelp_tickets	code/modules/admin/ve
 proc	/datum/controller/global_vars	InitGlobaladmin_help_ui_handler	code/modules/admin/verbs/adminhelp.dm:717		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaltriple_ai_controller	code/modules/admin/verbs/ai_triumvirate.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcurrent_anonymous_theme	code/modules/admin/verbs/anonymousnames.dm:3		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalhighlander_controller	code/modules/admin/verbs/highlander_datum.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalhighlander_controller	code/modules/admin/verbs/highlander_datum.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGloballight_debugged_atoms	code/modules/admin/verbs/light_debug.dm:44		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsave_file_chars	code/modules/admin/verbs/map_export.dm:145		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsay_disabled	code/modules/admin/verbs/mapping.dm:187		yes	full	proc root
@@ -5618,10 +5618,10 @@ type	/datum/action/innate/seek_prey	/datum/action/innate	code/modules/mob/living
 proc	/datum/action/innate/seek_prey	Activate	code/modules/mob/living/basic/cult/constructs/harvester.dm:110		no	-	proc
 type	/datum/action/innate/raptor_wings	/datum/action/innate	code/modules/mob/living/basic/lavaland/raptor/raptor_color.dm:330	live	datum_action_innate_raptor_wings	1	0
 proc	/datum/action/innate/raptor_wings	Activate	code/modules/mob/living/basic/lavaland/raptor/raptor_color.dm:337		yes	full	proc
-type	/datum/action/innate/deliver_gondola_package	/datum/action/innate	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:67	inert	datum_action_innate_deliver_gondola_package	0	0
-proc	/datum/action/innate/deliver_gondola_package	Trigger	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:73	clicker,trigger_flags	no	-	proc
-type	/datum/action/innate/check_gondola_contents	/datum/action/innate	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:87	inert	datum_action_innate_check_gondola_contents	0	0
-proc	/datum/action/innate/check_gondola_contents	Trigger	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:93	clicker,trigger_flags	no	-	proc
+type	/datum/action/innate/deliver_gondola_package	/datum/action/innate	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:67	live	datum_action_innate_deliver_gondola_package	1	0
+proc	/datum/action/innate/deliver_gondola_package	Trigger	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:73	clicker,trigger_flags	yes	full	proc
+type	/datum/action/innate/check_gondola_contents	/datum/action/innate	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:87	live	datum_action_innate_check_gondola_contents	1	0
+proc	/datum/action/innate/check_gondola_contents	Trigger	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:93	clicker,trigger_flags	yes	full	proc
 type	/datum/action/innate/mimic_lock	/datum/action/innate	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:239	live	datum_action_innate_mimic_lock__2	0	0
 type	/datum/action/innate/mimic	/datum/action/innate	(implied by a subtype's path)	live	datum_action_innate_mimic	0	0
 type	/datum/action/innate/mimic/lock	/datum/action/innate/mimic	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:246	live	datum_action_innate_mimic_lock	1	0
@@ -28960,16 +28960,16 @@ proc	/datum/antagonist/lunatic/master	apply_innate_effects	code/modules/antagoni
 proc	/datum/antagonist/lunatic/master	remove_innate_effects	code/modules/antagonists/heretic/moon_lunatic.dm:104	mob_override	no	-	proc
 type	/datum/antagonist/soultrapped_heretic	/datum/antagonist	code/modules/antagonists/heretic/soultrapped_heretic.dm:3	inert	datum_antagonist_soultrapped_heretic	0	0
 proc	/datum/antagonist/soultrapped_heretic	on_gain	code/modules/antagonists/heretic/soultrapped_heretic.dm:20		no	-	proc
-type	/datum/antagonist/highlander	/datum/antagonist	code/modules/antagonists/highlander/highlander.dm:2	inert	datum_antagonist_highlander	0	0
-proc	/datum/antagonist/highlander	apply_innate_effects	code/modules/antagonists/highlander/highlander.dm:20	mob_override	no	-	proc
-proc	/datum/antagonist/highlander	remove_innate_effects	code/modules/antagonists/highlander/highlander.dm:25	mob_override	no	-	proc
-proc	/datum/antagonist/highlander	forge_objectives	code/modules/antagonists/highlander/highlander.dm:31		no	-	proc
-proc	/datum/antagonist/highlander	on_gain	code/modules/antagonists/highlander/highlander.dm:40		no	-	proc
-proc	/datum/antagonist/highlander	greet	code/modules/antagonists/highlander/highlander.dm:45		no	-	proc
-proc	/datum/antagonist/highlander	give_equipment	code/modules/antagonists/highlander/highlander.dm:51		no	-	proc root
-type	/datum/antagonist/highlander/robot	/datum/antagonist/highlander	code/modules/antagonists/highlander/highlander.dm:88	inert	datum_antagonist_highlander_robot	0	0
-proc	/datum/antagonist/highlander/robot	greet	code/modules/antagonists/highlander/highlander.dm:90		no	-	proc
-proc	/datum/antagonist/highlander/robot	give_equipment	code/modules/antagonists/highlander/highlander.dm:94		no	-	proc
+type	/datum/antagonist/highlander	/datum/antagonist	code/modules/antagonists/highlander/highlander.dm:2	live	datum_antagonist_highlander	1	0
+proc	/datum/antagonist/highlander	apply_innate_effects	code/modules/antagonists/highlander/highlander.dm:20	mob_override	yes	full	proc
+proc	/datum/antagonist/highlander	remove_innate_effects	code/modules/antagonists/highlander/highlander.dm:25	mob_override	yes	full	proc
+proc	/datum/antagonist/highlander	forge_objectives	code/modules/antagonists/highlander/highlander.dm:31		yes	full	proc
+proc	/datum/antagonist/highlander	on_gain	code/modules/antagonists/highlander/highlander.dm:40		yes	full	proc
+proc	/datum/antagonist/highlander	greet	code/modules/antagonists/highlander/highlander.dm:45		yes	full	proc
+proc	/datum/antagonist/highlander	give_equipment	code/modules/antagonists/highlander/highlander.dm:51		yes	full	proc root
+type	/datum/antagonist/highlander/robot	/datum/antagonist/highlander	code/modules/antagonists/highlander/highlander.dm:88	live	datum_antagonist_highlander_robot	1	0
+proc	/datum/antagonist/highlander/robot	greet	code/modules/antagonists/highlander/highlander.dm:90		yes	full	proc
+proc	/datum/antagonist/highlander/robot	give_equipment	code/modules/antagonists/highlander/highlander.dm:94		yes	full	proc
 type	/datum/antagonist/hypnotized	/datum/antagonist	code/modules/antagonists/hypnotized/hypnotized.dm:3	live	datum_antagonist_hypnotized	1	0
 proc	/datum/antagonist/hypnotized	Destroy	code/modules/antagonists/hypnotized/hypnotized.dm:17		yes	full	proc
 type	/datum/antagonist/magic_servant	/datum/antagonist	code/modules/antagonists/magic_servant/servant.dm:2	live	datum_antagonist_magic_servant	1	0
@@ -33801,10 +33801,10 @@ proc	/datum/ghost_pool_menu	ui_close	code/modules/admin/verbs/ghost_pool_protect
 proc	/datum/ghost_pool_menu	ui_interact	code/modules/admin/verbs/ghost_pool_protection.dm:38	user,ui	yes	full	proc
 proc	/datum/ghost_pool_menu	ui_data	code/modules/admin/verbs/ghost_pool_protection.dm:44	user	yes	full	proc
 proc	/datum/ghost_pool_menu	ui_act	code/modules/admin/verbs/ghost_pool_protection.dm:53	action,params,ui,state	yes	full	proc
-type	/datum/highlander_controller	/datum	code/modules/admin/verbs/highlander_datum.dm:10	inert	datum_highlander_controller	0	0
-proc	/datum/highlander_controller	New	code/modules/admin/verbs/highlander_datum.dm:10		no	-	proc
-proc	/datum/highlander_controller	Destroy	code/modules/admin/verbs/highlander_datum.dm:41	force	no	-	proc
-proc	/datum/highlander_controller	new_highlander	code/modules/admin/verbs/highlander_datum.dm:59	source,new_crewmember,rank	no	-	proc root
+type	/datum/highlander_controller	/datum	code/modules/admin/verbs/highlander_datum.dm:10	live	datum_highlander_controller	1	0
+proc	/datum/highlander_controller	New	code/modules/admin/verbs/highlander_datum.dm:10		yes	full	proc
+proc	/datum/highlander_controller	Destroy	code/modules/admin/verbs/highlander_datum.dm:41	force	yes	full	proc
+proc	/datum/highlander_controller	new_highlander	code/modules/admin/verbs/highlander_datum.dm:59	source,new_crewmember,rank	yes	full	proc root
 type	/datum/law_panel	/datum	code/modules/admin/verbs/lawpanel.dm:10	live	datum_law_panel	1	0
 proc	/datum/law_panel	ui_interact	code/modules/admin/verbs/lawpanel.dm:10	user,ui	yes	full	proc
 proc	/datum/law_panel	ui_state	code/modules/admin/verbs/lawpanel.dm:16	user	yes	full	proc
@@ -51551,7 +51551,7 @@ proc	/mob/living	med_hud_set_status	code/game/data_huds.dm:179		yes	full	proc ro
 proc	/mob/living	sec_hud_set_implants	code/game/data_huds.dm:277		yes	full	proc root
 proc	/mob/living	blood_hud_set_status	code/game/data_huds.dm:483		yes	full	proc root
 proc	/mob/living	can_infuse	code/game/machinery/dna_infuser/dna_infusion.dm:8	feedback_target	yes	full	proc
-proc	/mob/living	make_scottish	code/modules/admin/verbs/highlander_datum.dm:93		no	-	proc root
+proc	/mob/living	make_scottish	code/modules/admin/verbs/highlander_datum.dm:93		yes	full	proc root
 proc	/mob/living	can_blob_attack	code/modules/antagonists/blob/blob_antag.dm:179		yes	full	proc
 proc	/mob/living	suicide	code/modules/client/verbs/suicide.dm:4		yes	full	verb root
 proc	/mob/living	__gvb_suicide	code/modules/client/verbs/suicide.dm:4	structured_args	yes	full	proc root
@@ -52531,7 +52531,7 @@ proc	/mob/living/carbon/human	infuse_organ	code/game/machinery/dna_infuser/dna_i
 proc	/mob/living/carbon/human	pick_infusion_organ	code/game/machinery/dna_infuser/dna_infusion.dm:59	entry,infused_from	yes	full	proc root
 proc	/mob/living/carbon/human	machine_wash	code/game/machinery/washing_machine.dm:307	washer,user	yes	full	proc
 proc	/mob/living/carbon/human	petrify	code/game/objects/structures/petrified_statue.dm:113	statue_timer,save_brain,colorlist	yes	full	proc
-proc	/mob/living/carbon/human	make_scottish	code/modules/admin/verbs/highlander_datum.dm:96		no	-	proc
+proc	/mob/living/carbon/human	make_scottish	code/modules/admin/verbs/highlander_datum.dm:96		yes	full	proc
 proc	/mob/living/carbon/human	set_service_style	code/modules/bitrunning/util/service_style.dm:2		yes	full	proc root
 proc	/mob/living/carbon/human	copy_outfit	code/modules/clothing/outfits/vv_outfit.dm:80		yes	full	proc root
 proc	/mob/living/carbon/human	add_blood_DNA	code/modules/forensics/forensics_helpers.dm:182	blood_DNA_to_add,diseases	yes	full	proc
@@ -53255,7 +53255,7 @@ proc	/mob/living/silicon/robot	UnarmedAttack	code/_onclick/cyborg.dm:193	A,proxi
 proc	/mob/living/silicon/robot	mind_initialize	code/datums/mind/initialization.dm:30		yes	full	proc
 proc	/mob/living/silicon/robot	diag_hud_set_borgcell	code/game/data_huds.dm:389		yes	full	proc root
 proc	/mob/living/silicon/robot	diag_hud_set_aishell	code/game/data_huds.dm:397		yes	full	proc root
-proc	/mob/living/silicon/robot	make_scottish	code/modules/admin/verbs/highlander_datum.dm:99		stub	deferred	proc
+proc	/mob/living/silicon/robot	make_scottish	code/modules/admin/verbs/highlander_datum.dm:99		yes	full	proc
 proc	/mob/living/silicon/robot	apply_prefs_job	code/modules/jobs/job_types/_job.dm:609	player_client,job	yes	full	proc
 proc	/mob/living/silicon/robot	gib_animation	code/modules/mob/living/silicon/robot/death.dm:2		yes	full	proc
 proc	/mob/living/silicon/robot	dust	code/modules/mob/living/silicon/robot/death.dm:5	just_ash,drop_items,give_moodlet,force	yes	full	proc
@@ -54041,14 +54041,14 @@ type	/mob/living/basic/pet/gondola	/mob/living/basic/pet	code/modules/mob/living
 proc	/mob/living/basic/pet/gondola	Initialize	code/modules/mob/living/basic/pets/gondolas/gondola.dm:39	mapload	yes	full	proc
 proc	/mob/living/basic/pet/gondola	create_gondola	code/modules/mob/living/basic/pets/gondolas/gondola.dm:48		yes	full	proc root
 type	/mob/living/basic/pet/gondola/virtual_domain	/mob/living/basic/pet/gondola	code/modules/bitrunning/virtual_domain/domains/gondola_asteroid.dm:16	live	mob_living_basic_pet_gondola_virtual_domain	0	0
-type	/mob/living/basic/pet/gondola/gondolapod	/mob/living/basic/pet/gondola	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:2	inert	mob_living_basic_pet_gondola_gondolapod	0	0
-proc	/mob/living/basic/pet/gondola/gondolapod	Initialize	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:27	mapload,pod	no	-	proc
-proc	/mob/living/basic/pet/gondola/gondolapod	death	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:35		no	-	proc
-proc	/mob/living/basic/pet/gondola/gondolapod	create_gondola	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:39		no	-	proc
-proc	/mob/living/basic/pet/gondola/gondolapod	update_overlays	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:42		no	-	proc
-proc	/mob/living/basic/pet/gondola/gondolapod	examine	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:47	user	no	-	proc
-proc	/mob/living/basic/pet/gondola/gondolapod	set_opened	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:54		no	-	proc
-proc	/mob/living/basic/pet/gondola/gondolapod	set_closed	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:60		no	-	proc
+type	/mob/living/basic/pet/gondola/gondolapod	/mob/living/basic/pet/gondola	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:2	live	mob_living_basic_pet_gondola_gondolapod	1	0
+proc	/mob/living/basic/pet/gondola/gondolapod	Initialize	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:27	mapload,pod	yes	full	proc
+proc	/mob/living/basic/pet/gondola/gondolapod	death	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:35		yes	full	proc
+proc	/mob/living/basic/pet/gondola/gondolapod	create_gondola	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:39		yes	full	proc
+proc	/mob/living/basic/pet/gondola/gondolapod	update_overlays	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:42		yes	full	proc
+proc	/mob/living/basic/pet/gondola/gondolapod	examine	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:47	user	yes	full	proc
+proc	/mob/living/basic/pet/gondola/gondolapod	set_opened	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:54		yes	full	proc
+proc	/mob/living/basic/pet/gondola/gondolapod	set_closed	code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:60		yes	full	proc
 type	/mob/living/basic/pet/fox	/mob/living/basic/pet	code/modules/mob/living/basic/pets/fox.dm:7	live	mob_living_basic_pet_fox	1	1
 proc	/mob/living/basic/pet/fox	Initialize	code/modules/mob/living/basic/pets/fox.dm:51	mapload	yes	full	proc
 type	/mob/living/basic/pet/fox/renault	/mob/living/basic/pet/fox	code/modules/mob/living/basic/pets/fox.dm:80	live	mob_living_basic_pet_fox_renault	0	1
@@ -71212,20 +71212,20 @@ proc	/obj/item/circuit_component/input_request	input_received	code/modules/wirem
 proc	/obj/item/circuit_component/input_request	request_input_from_player	code/modules/wiremod/components/admin/input_request.dm:58	player	yes	full	proc root
 proc	/obj/item/circuit_component/input_request	pre_input_received	code/modules/wiremod/components/admin/input_request.dm:81	port	yes	full	proc
 proc	/obj/item/circuit_component/input_request	update_options	code/modules/wiremod/components/admin/input_request.dm:85	port	yes	full	proc root
-type	/obj/item/circuit_component/proccall	/obj/item/circuit_component	code/modules/wiremod/components/admin/proccall.dm:11	inert	obj_item_circuit_component_proccall	0	0
-proc	/obj/item/circuit_component/proccall	ui_perform_action	code/modules/wiremod/components/admin/proccall.dm:37	user,action	no	-	proc
-proc	/obj/item/circuit_component/proccall	ui_interact	code/modules/wiremod/components/admin/proccall.dm:41	user,ui	no	-	proc
-proc	/obj/item/circuit_component/proccall	populate_options	code/modules/wiremod/components/admin/proccall.dm:48		no	-	proc
-proc	/obj/item/circuit_component/proccall	populate_ports	code/modules/wiremod/components/admin/proccall.dm:56		no	-	proc
-proc	/obj/item/circuit_component/proccall	pre_input_received	code/modules/wiremod/components/admin/proccall.dm:62	port	no	-	proc
-proc	/obj/item/circuit_component/proccall	ui_data	code/modules/wiremod/components/admin/proccall.dm:71	user	no	-	proc
-proc	/obj/item/circuit_component/proccall	ui_static_data	code/modules/wiremod/components/admin/proccall.dm:87	user	no	-	proc
-proc	/obj/item/circuit_component/proccall	ui_status	code/modules/wiremod/components/admin/proccall.dm:91	user,state	no	-	proc
-proc	/obj/item/circuit_component/proccall	save_data_to_list	code/modules/wiremod/components/admin/proccall.dm:96	component_data	no	-	proc
-proc	/obj/item/circuit_component/proccall	load_data_from_list	code/modules/wiremod/components/admin/proccall.dm:108	component_data	no	-	proc
-proc	/obj/item/circuit_component/proccall	ui_act	code/modules/wiremod/components/admin/proccall.dm:117	action,params,ui,state	no	-	proc
-proc	/obj/item/circuit_component/proccall	input_received	code/modules/wiremod/components/admin/proccall.dm:158	port	no	-	proc
-proc	/obj/item/circuit_component/proccall	do_proccall	code/modules/wiremod/components/admin/proccall.dm:185	called_on,to_invoke,params	no	-	proc root
+type	/obj/item/circuit_component/proccall	/obj/item/circuit_component	code/modules/wiremod/components/admin/proccall.dm:11	live	obj_item_circuit_component_proccall	1	0
+proc	/obj/item/circuit_component/proccall	ui_perform_action	code/modules/wiremod/components/admin/proccall.dm:37	user,action	yes	full	proc
+proc	/obj/item/circuit_component/proccall	ui_interact	code/modules/wiremod/components/admin/proccall.dm:41	user,ui	yes	full	proc
+proc	/obj/item/circuit_component/proccall	populate_options	code/modules/wiremod/components/admin/proccall.dm:48		yes	full	proc
+proc	/obj/item/circuit_component/proccall	populate_ports	code/modules/wiremod/components/admin/proccall.dm:56		yes	full	proc
+proc	/obj/item/circuit_component/proccall	pre_input_received	code/modules/wiremod/components/admin/proccall.dm:62	port	yes	full	proc
+proc	/obj/item/circuit_component/proccall	ui_data	code/modules/wiremod/components/admin/proccall.dm:71	user	yes	full	proc
+proc	/obj/item/circuit_component/proccall	ui_static_data	code/modules/wiremod/components/admin/proccall.dm:87	user	yes	full	proc
+proc	/obj/item/circuit_component/proccall	ui_status	code/modules/wiremod/components/admin/proccall.dm:91	user,state	yes	full	proc
+proc	/obj/item/circuit_component/proccall	save_data_to_list	code/modules/wiremod/components/admin/proccall.dm:96	component_data	yes	full	proc
+proc	/obj/item/circuit_component/proccall	load_data_from_list	code/modules/wiremod/components/admin/proccall.dm:108	component_data	yes	full	proc
+proc	/obj/item/circuit_component/proccall	ui_act	code/modules/wiremod/components/admin/proccall.dm:117	action,params,ui,state	yes	full	proc
+proc	/obj/item/circuit_component/proccall	input_received	code/modules/wiremod/components/admin/proccall.dm:158	port	yes	full	proc
+proc	/obj/item/circuit_component/proccall	do_proccall	code/modules/wiremod/components/admin/proccall.dm:185	called_on,to_invoke,params	yes	full	proc root
 type	/obj/item/circuit_component/save_shell	/obj/item/circuit_component	code/modules/wiremod/components/admin/save_shell.dm:7	live	obj_item_circuit_component_save_shell	1	0
 proc	/obj/item/circuit_component/save_shell	populate_ports	code/modules/wiremod/components/admin/save_shell.dm:17		yes	full	proc
 proc	/obj/item/circuit_component/save_shell	add_to	code/modules/wiremod/components/admin/save_shell.dm:20	added_to	yes	full	proc
@@ -76160,20 +76160,20 @@ proc	/obj/item/claymore/cutlass	Initialize	code/game/objects/items/weaponry/mele
 type	/obj/item/claymore/cutlass/old	/obj/item/claymore/cutlass	code/game/objects/items/weaponry/melee/claymore.dm:73	live	obj_item_claymore_cutlass_old	0	0
 type	/obj/item/claymore/carrot	/obj/item/claymore	code/game/objects/items/weaponry/melee/claymore.dm:81	live	obj_item_claymore_carrot	0	0
 type	/obj/item/claymore/shortsword	/obj/item/claymore	code/game/objects/items/weaponry/melee/claymore.dm:97	live	obj_item_claymore_shortsword	0	0
-type	/obj/item/claymore/highlander	/obj/item/claymore	code/game/objects/items/weaponry/melee/claymore.dm:108	inert	obj_item_claymore_highlander	0	0
-proc	/obj/item/claymore/highlander	Initialize	code/game/objects/items/weaponry/melee/claymore.dm:119	mapload	no	-	proc
-proc	/obj/item/claymore/highlander	Destroy	code/game/objects/items/weaponry/melee/claymore.dm:124		no	-	proc
-proc	/obj/item/claymore/highlander	process	code/game/objects/items/weaponry/melee/claymore.dm:132		no	-	proc
-proc	/obj/item/claymore/highlander	pickup	code/game/objects/items/weaponry/melee/claymore.dm:142	user	no	-	proc
-proc	/obj/item/claymore/highlander	dropped	code/game/objects/items/weaponry/melee/claymore.dm:153	user	no	-	proc
-proc	/obj/item/claymore/highlander	examine	code/game/objects/items/weaponry/melee/claymore.dm:158	user	no	-	proc
-proc	/obj/item/claymore/highlander	attack	code/game/objects/items/weaponry/melee/claymore.dm:164	target,user	no	-	proc
-proc	/obj/item/claymore/highlander	attack_self	code/game/objects/items/weaponry/melee/claymore.dm:173	user	no	-	proc
-proc	/obj/item/claymore/highlander	IsReflect	code/game/objects/items/weaponry/melee/claymore.dm:188		no	-	proc
-proc	/obj/item/claymore/highlander	add_notch	code/game/objects/items/weaponry/melee/claymore.dm:191	user	no	-	proc root
-type	/obj/item/claymore/highlander/robot	/obj/item/claymore/highlander	code/game/objects/items/weaponry/melee/claymore.dm:247	inert	obj_item_claymore_highlander_robot	0	0
-proc	/obj/item/claymore/highlander/robot	Initialize	code/game/objects/items/weaponry/melee/claymore.dm:250	mapload	no	-	proc
-proc	/obj/item/claymore/highlander/robot	process	code/game/objects/items/weaponry/melee/claymore.dm:255		no	-	proc
+type	/obj/item/claymore/highlander	/obj/item/claymore	code/game/objects/items/weaponry/melee/claymore.dm:108	live	obj_item_claymore_highlander	1	0
+proc	/obj/item/claymore/highlander	Initialize	code/game/objects/items/weaponry/melee/claymore.dm:119	mapload	yes	full	proc
+proc	/obj/item/claymore/highlander	Destroy	code/game/objects/items/weaponry/melee/claymore.dm:124		yes	full	proc
+proc	/obj/item/claymore/highlander	process	code/game/objects/items/weaponry/melee/claymore.dm:132		yes	full	proc
+proc	/obj/item/claymore/highlander	pickup	code/game/objects/items/weaponry/melee/claymore.dm:142	user	yes	full	proc
+proc	/obj/item/claymore/highlander	dropped	code/game/objects/items/weaponry/melee/claymore.dm:153	user	yes	full	proc
+proc	/obj/item/claymore/highlander	examine	code/game/objects/items/weaponry/melee/claymore.dm:158	user	yes	full	proc
+proc	/obj/item/claymore/highlander	attack	code/game/objects/items/weaponry/melee/claymore.dm:164	target,user	yes	full	proc
+proc	/obj/item/claymore/highlander	attack_self	code/game/objects/items/weaponry/melee/claymore.dm:173	user	yes	full	proc
+proc	/obj/item/claymore/highlander	IsReflect	code/game/objects/items/weaponry/melee/claymore.dm:188		yes	full	proc
+proc	/obj/item/claymore/highlander	add_notch	code/game/objects/items/weaponry/melee/claymore.dm:191	user	yes	full	proc root
+type	/obj/item/claymore/highlander/robot	/obj/item/claymore/highlander	code/game/objects/items/weaponry/melee/claymore.dm:247	live	obj_item_claymore_highlander_robot	1	0
+proc	/obj/item/claymore/highlander/robot	Initialize	code/game/objects/items/weaponry/melee/claymore.dm:250	mapload	yes	full	proc
+proc	/obj/item/claymore/highlander/robot	process	code/game/objects/items/weaponry/melee/claymore.dm:255		yes	full	proc
 type	/obj/item/claymore/gladius	/obj/item/claymore	code/game/objects/items/weaponry/melee/claymore.dm:259	live	obj_item_claymore_gladius	0	0
 type	/obj/item/rolling_table_dock	/obj/item	code/game/objects/items/rollertable_dock.dm:2	live	obj_item_rolling_table_dock	1	0
 proc	/obj/item/rolling_table_dock	Initialize	code/game/objects/items/rollertable_dock.dm:8	mapload	yes	full	proc
@@ -99235,7 +99235,7 @@ proc	/obj/structure/closet/supplypod	toggle	code/modules/cargo/supplypod.dm:267	
 proc	/obj/structure/closet/supplypod	open	code/modules/cargo/supplypod.dm:270	user,force,special_effects	yes	full	proc
 proc	/obj/structure/closet/supplypod	return_from_capture	code/modules/cargo/supplypod.dm:274	victim,destination	yes	full	proc root
 proc	/obj/structure/closet/supplypod	handleReturnAfterDeparting	code/modules/cargo/supplypod.dm:294	holder	yes	full	proc root
-proc	/obj/structure/closet/supplypod	pre_open	code/modules/cargo/supplypod.dm:319		yes	partial	proc root
+proc	/obj/structure/closet/supplypod	pre_open	code/modules/cargo/supplypod.dm:319		yes	full	proc root
 proc	/obj/structure/closet/supplypod	open_pod	code/modules/cargo/supplypod.dm:383	holder,broken,forced	yes	full	proc root
 proc	/obj/structure/closet/supplypod	start_exit_sequence	code/modules/cargo/supplypod.dm:413	holder	yes	full	proc root
 proc	/obj/structure/closet/supplypod	close	code/modules/cargo/supplypod.dm:426	holder	yes	full	proc
@@ -111277,8 +111277,8 @@ proc	/client	__avd_ghost_pool_protection	code/modules/admin/verbs/ghost_pool_pro
 proc	/client	grant_dna_infusion	code/modules/admin/verbs/grant_dna_infusion.dm:6		yes	full	proc root
 proc	/client	__gvb_grant_dna_infusion	code/modules/admin/verbs/grant_dna_infusion.dm:6	structured_args	yes	full	proc root
 proc	/client	cmd_show_hiddenprints	code/modules/admin/verbs/hiddenprints.dm:1	victim	yes	full	proc root
-proc	/client	only_one	code/modules/admin/verbs/highlander_datum.dm:73	was_delayed	no	-	proc root
-proc	/client	only_one_delayed	code/modules/admin/verbs/highlander_datum.dm:87		no	-	proc root
+proc	/client	only_one	code/modules/admin/verbs/highlander_datum.dm:73	was_delayed	yes	full	proc root
+proc	/client	only_one_delayed	code/modules/admin/verbs/highlander_datum.dm:87		yes	full	proc root
 proc	/client	__avd_upload_jukebox_music	code/modules/admin/verbs/jukebox_moderation.dm:1		no	-	proc root
 proc	/client	__avd_browse_jukebox_music	code/modules/admin/verbs/jukebox_moderation.dm:30		no	-	proc root
 proc	/client	__avd_law_panel	code/modules/admin/verbs/lawpanel.dm:1		no	-	proc root

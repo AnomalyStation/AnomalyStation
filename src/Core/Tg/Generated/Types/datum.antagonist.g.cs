@@ -1412,8 +1412,8 @@ public partial class datum_antagonist_soultrapped_heretic : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/highlander/highlander.dm:2
-[DmPath("/datum/antagonist/highlander"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/highlander/highlander.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/highlander")]
 public partial class datum_antagonist_highlander : datum_antagonist
 {
     public obj_item_claymore_highlander sword; // tg: code/modules/antagonists/highlander/highlander.dm:3
@@ -1431,8 +1431,8 @@ public partial class datum_antagonist_highlander : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/highlander/highlander.dm:88
-[DmPath("/datum/antagonist/highlander/robot"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/highlander/highlander.dm:88 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/highlander/robot")]
 public partial class datum_antagonist_highlander_robot : datum_antagonist_highlander
 {
     // tg: code/modules/antagonists/highlander/highlander.dm:88

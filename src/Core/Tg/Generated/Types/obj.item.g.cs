@@ -14776,9 +14776,9 @@ public partial class obj_item_claymore_shortsword : obj_item_claymore
     }
 }
 
-// tg: code/game/objects/items/weaponry/melee/claymore.dm:108
-[DmPath("/obj/item/claymore/highlander"), DmGeneratedOnly, DmInert]
-public partial class obj_item_claymore_highlander : obj_item_claymore
+// tg: code/game/objects/items/weaponry/melee/claymore.dm:108 (the var block of a hand-written class)
+[DmPath("/obj/item/claymore/highlander")]
+public partial class obj_item_claymore_highlander
 {
     public float notches = 0; // tg: code/game/objects/items/weaponry/melee/claymore.dm:116
     public obj_item_disk_nuclear nuke_disk; // tg: code/game/objects/items/weaponry/melee/claymore.dm:117
@@ -14803,9 +14803,9 @@ public partial class obj_item_claymore_highlander : obj_item_claymore
     }
 }
 
-// tg: code/game/objects/items/weaponry/melee/claymore.dm:247
-[DmPath("/obj/item/claymore/highlander/robot"), DmGeneratedOnly, DmInert]
-public partial class obj_item_claymore_highlander_robot : obj_item_claymore_highlander
+// tg: code/game/objects/items/weaponry/melee/claymore.dm:247 (the var block of a hand-written class)
+[DmPath("/obj/item/claymore/highlander/robot")]
+public partial class obj_item_claymore_highlander_robot
 {
     // tg: code/game/objects/items/weaponry/melee/claymore.dm:247
     public obj_item_claymore_highlander_robot()

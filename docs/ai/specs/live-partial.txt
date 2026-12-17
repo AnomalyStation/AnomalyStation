@@ -340,7 +340,6 @@
 ## Silicons SI2 (D326): cyborgs.
 /mob/living/silicon/robot	ninjadrain_act	M10+	deferred	the space ninja's drain (antagonists, after the core version)
 /mob/living/silicon/robot	ninjadrain_charge	M10+	deferred	the space ninja's drain (antagonists, after the core version)
-/mob/living/silicon/robot	make_scottish	SI9	deferred	the admins' highlander event (its claymore comes with the syndicate cyborgs' items, silicons SI9)
 
 
 ## Silicons SI4 (D326): the AI, the camera net, holopads and the verb registry.

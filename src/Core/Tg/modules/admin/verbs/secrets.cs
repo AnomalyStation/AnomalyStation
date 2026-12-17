@@ -30,6 +30,9 @@ public static partial class GlobalProcs
 // tg: code/modules/admin/verbs/secrets.dm:8
 public partial class datum_secrets_menu : datum
 {
+    // tg: code/modules/admin/verbs/secrets.dm:43  #define HIGHLANDER_DELAY_TEXT
+    private const string HIGHLANDER_DELAY_TEXT = "40 seconds (crush the hope of a normal shift)";
+
     // tg: code/modules/admin/verbs/secrets.dm:13
     public override async DmTask New(params object[] __extra)
     {
@@ -328,12 +331,20 @@ public partial class datum_secrets_menu : datum
             case "tripleAI":
                 if (!funmin)
                     return dot;
-                deferred(user, "Triple AI mode", "the triple AI station trait's admin button");
+                holder.triple_ai();
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Triple AI"));
                 break;
             case "onlyone":
                 if (!funmin)
                     return dot;
-                deferred(user, "There Can Be Only One", "the highlander");
+                object response = await tgui_alert(usr, "Delay by 40 seconds?", "There can, in fact, only be one", Dm.list("Instant!", HIGHLANDER_DELAY_TEXT));
+                if (Dm.eq(response, "Instant!"))
+                    await holder.only_one();
+                else if (Dm.eq(response, HIGHLANDER_DELAY_TEXT))
+                    holder.only_one_delayed();
+                else
+                    return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("There Can Be Only One"));
                 break;
             case "guns":
                 if (!funmin)

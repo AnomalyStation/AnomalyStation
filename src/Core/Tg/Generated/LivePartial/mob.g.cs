@@ -31,15 +31,6 @@ public partial class mob_living_silicon_robot
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:502", "ninjadrain_charge: the space ninja's drain (antagonists, after the core version) (M10+)");
         return DmTask.CompletedTask;
     }
-
-    // tg: code/modules/admin/verbs/highlander_datum.dm:99
-    // STUB(SI9): docs/ai/specs/live-partial.txt, section Silicons
-    [DmGeneratedStub]
-    public virtual DmTask make_scottish()
-    {
-        Dm.Deferred("code/modules/admin/verbs/highlander_datum.dm:99", "make_scottish: the admins' highlander event (its claymore comes with the syndicate cyborgs' items, silicons SI9) (SI9)");
-        return DmTask.CompletedTask;
-    }
 }
 
 // tg: code/modules/mob/living/basic/bots/_bots.dm:12
