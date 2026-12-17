@@ -13,9 +13,9 @@ namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
 /// D308 (tg's play_queued_radio) through the real server in a small generated room: Alice, Bob and Carol stand on one tile, each holding
-/// a handheld radio on Common. Alice's ";" line is one broadcast that every radio in the room receives, so Bob is near three radios
-/// (Alice's, Carol's and his own), but his client is sent the line once, as tg's chat shows it once. The line is voiced to each listener
-/// once from one radio, the second broadcast of the same text is voiced too, and a line said without a radio reaches Bob once, unmarked.
+/// a handheld radio on Common. Alice's ":r" line is one broadcast that every radio in the room receives, so each listener is near three
+/// radios, but each client is sent the line once, as tg's chat shows it once. The line is voiced to each listener once from one radio,
+/// the second broadcast of the same text is voiced too, and a line said without a radio reaches Bob once, unmarked.
 /// </summary>
 public sealed class TtsRadioGameplayTests
 {
@@ -81,16 +81,20 @@ public sealed class TtsRadioGameplayTests
         TtsMessage direct = Assert.Single(lines["Bob"], m => m.Text.Contains("Direct words", StringComparison.Ordinal));
         Assert.Equal(0, (int)(direct.Flags & TtsFlags.Radio));
 
-        // one broadcast, three radios around Bob: his client gets one radio copy (":r" talks into the radio in the right hand). The line
-        // is also said quietly to those near Alice, a direct line that is not a radio copy (tg's REDUCE_RANGE), and is not counted here.
+        // one broadcast, three radios around each listener: each client gets one radio copy (":r" talks into the radio in the right hand).
+        // The line is also said quietly to those near Alice, a direct line that is not a radio copy (tg's REDUCE_RANGE), and is not counted here.
         alice.Session.Say(new SayOut(SayTypes.Entry, SayChannels.Say, ":rOver the radio", false));
         w.Run(4 * Second);
-        TtsMessage radio = Assert.Single(lines["Bob"], m => IsRadioCopy(m, "Over the radio"));
-        Assert.Equal(TtsFlags.Radio, radio.Flags & TtsFlags.Radio);
+        foreach (string name in new[] { "Alice", "Bob", "Carol" })
+            Assert.Single(lines[name], m => IsRadioCopy(m, "Over the radio"));
+        // the speaker hears her own radio line too, marked as her own (the client hides it while her own-radio preference is off)
+        TtsMessage aliceOwn = Assert.Single(lines["Alice"], m => IsRadioCopy(m, "Over the radio"));
+        Assert.NotEqual(0, (int)(aliceOwn.Flags & TtsFlags.Own));
 
-        // a second broadcast of the same text is a different message: its radio copy is voiced too
+        // a second broadcast of the same text is a different message: each listener's radio copy is voiced too
         alice.Session.Say(new SayOut(SayTypes.Entry, SayChannels.Say, ":rOver the radio", false));
         w.Run(4 * Second);
-        Assert.Equal(2, lines["Bob"].Count(m => IsRadioCopy(m, "Over the radio")));
+        foreach (string name in new[] { "Alice", "Bob", "Carol" })
+            Assert.Equal(2, lines[name].Count(m => IsRadioCopy(m, "Over the radio")));
     }
 }
