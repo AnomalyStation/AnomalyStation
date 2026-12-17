@@ -1429,6 +1429,9 @@ public sealed class AdminSqlPanels2GameplayTests : IDisposable
         long id = db.SavePoll(new PollSave(null, "OPTION", null, "7", "DAY", "Replayed?", null, false, null, "boss", "10.0.0.1", false, true)).Value;
         db.SavePollOption(new PollOptionSave(null, id, "yes", true, false, null, null, null, null, null));
         var log = new CommandLog();
+        log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(new List<AdminRankRow>())); // the ranks, the admins and their sync at the boot's load_admins
+        log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(new List<AdminRow>()));
+        log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(true));
         log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(db.LoadPolls()));
         log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(db.LoadPollOptions(new[] { id })));
         log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(Intel("0.97")));

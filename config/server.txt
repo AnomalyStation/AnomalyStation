@@ -210,6 +210,10 @@ USE_EXP_TRACKING
 #PANIC_BUNKER_LIVING 60
 #PANIC_BUNKER_INTERVIEW
 
+## tg's player whitelist: only the keys listed in config/whitelist.txt (one a line, "#" starts a comment) may join; admins always may.
+## Admins with the ban right add a key with the Whitelist CKey verb. Off by default, as in tg.
+#USEWHITELIST
+
 ## tg's VPN check (ipintel): each connecting address is looked up at the service named by IPINTEL_BASE (the contact address in
 ## IPINTEL_EMAIL goes with the request, so use a real one; tg's example address is refused) and the answer is cached in the server's
 ## database. Off until IPINTEL_EMAIL is set. IPINTEL_RATING_BAD is the probability (0 to 1) from which an address counts as bad; the

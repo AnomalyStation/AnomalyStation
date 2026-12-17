@@ -1207,9 +1207,9 @@ public partial class datum_admin_verb_painting_manager
     }
 }
 
-// tg: code/modules/admin/permissionedit.dm:2
-[DmPath("/datum/admin_verb/edit_admin_permissions"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_edit_admin_permissions : datum_admin_verb
+// tg: code/modules/admin/permissionedit.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/edit_admin_permissions")]
+public partial class datum_admin_verb_edit_admin_permissions
 {
     // tg: code/modules/admin/permissionedit.dm:2
     public datum_admin_verb_edit_admin_permissions()
@@ -1267,9 +1267,9 @@ public partial class datum_admin_verb_trophy_manager
     }
 }
 
-// tg: code/modules/admin/whitelist.dm:22
-[DmPath("/datum/admin_verb/whitelist_player"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_whitelist_player : datum_admin_verb
+// tg: code/modules/admin/whitelist.dm:22 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/whitelist_player")]
+public partial class datum_admin_verb_whitelist_player
 {
     // tg: code/modules/admin/whitelist.dm:22
     public datum_admin_verb_whitelist_player()

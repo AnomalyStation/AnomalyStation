@@ -440,7 +440,63 @@ public interface IAdminSql
 
     /// <summary>The connection log's INSERT (:784).</summary>
     bool LogConnection(string ckey, string address, string roundId);
+
+    // ---- the permissions panel (permissionedit.dm) and the admins' database load (admin_ranks.dm) ----
+
+    /// <summary>The admin table, by rank; null when the query fails.</summary>
+    List<AdminRow> Admins();
+
+    /// <summary>The admin_ranks table; null when the query fails.</summary>
+    List<AdminRankRow> AdminRanks();
+
+    /// <summary>add_admin's INSERT (:502): the ckey with the rank 'NEW ADMIN'; false when it fails.</summary>
+    bool AddAdmin(string ckey);
+
+    /// <summary>remove_admin's DELETE (:534); false when it fails.</summary>
+    bool RemoveAdmin(string ckey);
+
+    /// <summary>change_admin_rank's UPDATE (:719); false when it fails.</summary>
+    bool SetAdminRank(string ckey, string rank);
+
+    /// <summary>add_rank's and change_admin_rank's INSERT of a rank; false when it fails.</summary>
+    bool AddAdminRank(AdminRankRow rank);
+
+    /// <summary>remove_rank's DELETE (:986); false when it fails.</summary>
+    bool RemoveAdminRank(string rank);
+
+    /// <summary>change_rank's UPDATE (:1162) of one column: <c>flags</c>, <c>exclude_flags</c> or <c>can_edit_flags</c>; false when it fails.</summary>
+    bool SetAdminRankFlags(string rank, string column, long flags);
+
+    /// <summary>An admin_log INSERT: NOW(), the round, the acting admin and address, the operation, the target and the line; false when it fails.</summary>
+    bool LogAdminChange(string roundId, string adminCkey, string adminIp, string operation, string target, string log);
+
+    /// <summary>The logging page's count (:231); null when it fails.</summary>
+    long? CountAdminLogs(AdminLogSearch search);
+
+    /// <summary>The logging page's search (:256), newest first, a page of <paramref name="take"/> after <paramref name="skip"/>; null when it fails.</summary>
+    List<AdminLogRow> SearchAdminLogs(AdminLogSearch search, int skip, int take);
+
+    /// <summary>
+    /// sync_admins_with_db (admin_ranks.dm:384): the ranks and the admins upserted (sync_ranks_with_db's and its own MassInsert with
+    /// duplicate_key), then every player row that is an admin's given its rank as lastadminrank; false when it fails.
+    /// </summary>
+    bool SyncAdmins(IReadOnlyList<AdminRankRow> ranks, IReadOnlyList<(string Ckey, string Rank)> admins);
+
+    /// <summary>sync_lastadminrank's UPDATE (:1196) of the player row; false when it fails.</summary>
+    bool SetLastAdminRank(string ckey, string rank);
 }
+
+/// <summary>An admin table row (permissionedit.dm, admin_ranks.dm's load_admins): the ckey, its key (the player row's, else the ckey), the rank and the feedback link.</summary>
+public sealed record AdminRow(string Ckey, string Key, string Rank, string Feedback);
+
+/// <summary>An admin_ranks table row: the rank's name, its rights, its excluded rights and the rights it may edit.</summary>
+public sealed record AdminRankRow(string Rank, long Flags, long ExcludeFlags, long CanEditFlags);
+
+/// <summary>The permissions panel's logging search (permissionedit.dm:231): parts of the target and the acting admin, and an operation or null.</summary>
+public sealed record AdminLogSearch(string Target, string AdminCkey, string Operation);
+
+/// <summary>An admin_log row as the permissions panel's logging page reads it, with the keys of the admin and the target.</summary>
+public sealed record AdminLogRow(string Datetime, string RoundId, string AdminKey, string Operation, string Target, string Log);
 
 /// <summary>set_client_age_from_db's age query (client_procs.dm:747); a day count is null where its date is.</summary>
 public sealed record ClientAgeRow(string FirstSeen, long? PlayerAge, string AccountJoinDate, long? AccountAge);

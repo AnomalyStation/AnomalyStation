@@ -22,7 +22,7 @@ namespace Anomaly.Server;
 public sealed partial class ServerHost
 {
     private ServerDatabase _db;
-    private string _adminsText, _adminRanksText;
+    private string _adminsText, _adminRanksText, _whitelistText;
 
     /// <summary>The server's database (null in a replay).</summary>
     public ServerDatabase Database => _db;
@@ -32,6 +32,7 @@ public sealed partial class ServerHost
         // tg's admin files are world input (the admins' datums roll the world's RNG); this first read is the text a later read falls back to
         _adminsText = ReadConfigText("admins.txt");
         _adminRanksText = ReadConfigText("admin_ranks.txt");
+        _whitelistText = ReadConfigText("whitelist.txt");
         if (!_replay)
             _db = new ServerDatabase(_config.DatabasePath, _config.Port);
     }
@@ -72,6 +73,8 @@ public sealed partial class ServerHost
             state.Files.WriteText("config/admins.txt", _adminsText);
         if (_adminRanksText != null)
             state.Files.WriteText("config/admin_ranks.txt", _adminRanksText);
+        if (_whitelistText != null)
+            state.Files.WriteText("config/whitelist.txt", _whitelistText);
         state.Files = new AdminTextFiles(this, world, state.Files);
         RoundDatabaseSeam.Install(world, new RoundRows(this));
         LibraryArchiveSeam.Install(world, new LibraryRows(this));
@@ -110,7 +113,24 @@ public sealed partial class ServerHost
 
         public void WriteText(string path, string text) => inner.WriteText(path, text);
 
-        public void AppendText(string path, string text) => inner.AppendText(path, text);
+        // The Whitelist CKey verb's line goes into the host's config/whitelist.txt too, so the next round and the next start have it (a replay
+        // writes nothing outside its world).
+        public void AppendText(string path, string text)
+        {
+            if (path.Replace('\\', '/') == "config/whitelist.txt" && !host._replay)
+            {
+                host._whitelistText = (host._whitelistText ?? "") + text;
+                try
+                {
+                    File.AppendAllText(Path.Combine(host._config.ConfigFolder, "whitelist.txt"), text);
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+                {
+                    host._err.WriteLine("could not write the whitelist: " + e.Message);
+                }
+            }
+            inner.AppendText(path, text);
+        }
 
         public bool Delete(string path) => inner.Delete(path);
 
@@ -420,6 +440,33 @@ public sealed partial class ServerHost
         public long? DaysSince(string date) => A(db => db.DaysSince(date));
 
         public bool LogConnection(string ckey, string address, string roundId) => A(db => db.LogConnection(ckey, address, roundId));
+
+        public List<AdminRow> Admins() => A(db => db.Admins());
+
+        public List<AdminRankRow> AdminRanks() => A(db => db.AdminRanks());
+
+        public bool AddAdmin(string ckey) => A(db => db.AddAdmin(ckey));
+
+        public bool RemoveAdmin(string ckey) => A(db => db.RemoveAdmin(ckey));
+
+        public bool SetAdminRank(string ckey, string rank) => A(db => db.SetAdminRank(ckey, rank));
+
+        public bool AddAdminRank(AdminRankRow rank) => A(db => db.AddAdminRank(rank));
+
+        public bool RemoveAdminRank(string rank) => A(db => db.RemoveAdminRank(rank));
+
+        public bool SetAdminRankFlags(string rank, string column, long flags) => A(db => db.SetAdminRankFlags(rank, column, flags));
+
+        public bool LogAdminChange(string roundId, string adminCkey, string adminIp, string operation, string target, string log)
+            => A(db => db.LogAdminChange(roundId, adminCkey, adminIp, operation, target, log));
+
+        public long? CountAdminLogs(AdminLogSearch search) => A(db => db.CountAdminLogs(search));
+
+        public List<AdminLogRow> SearchAdminLogs(AdminLogSearch search, int skip, int take) => A(db => db.SearchAdminLogs(search, skip, take));
+
+        public bool SyncAdmins(IReadOnlyList<AdminRankRow> ranks, IReadOnlyList<(string Ckey, string Rank)> admins) => A(db => db.SyncAdmins(ranks, admins));
+
+        public bool SetLastAdminRank(string ckey, string rank) => A(db => db.SetLastAdminRank(ckey, rank));
     }
 
     /// <summary>The IP address of a transport end point (<c>ADDRESS:PORT</c>), or null for one that names none (a loopback test client).</summary>
@@ -446,11 +493,26 @@ public sealed partial class ServerHost
     // admins (tg logs it and tells the admins).
     private string BanRefusal(string ckey, string address)
     {
-        if (_db == null)
-            return null;
         using (World.Enter())
         {
             bool admin = GLOB.admin_datums[ckey] != null || Dm.truthy(GLOB.deadmins[ckey]);
+            // tg: IsBanned.dm:56  the whitelist, for a key that is not connected now
+            if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_usewhitelist))) && GLOB.directory[ckey] == null && !check_whitelist(ckey))
+            {
+                if (admin)
+                {
+                    log_admin(Dm.text("The admin [] has been allowed to bypass the whitelist", ckey));
+                    message_admins(span_adminnotice(Dm.text("The admin [] has been allowed to bypass the whitelist", ckey)));
+                    addclientmessage(ckey, span_adminnotice("You have been allowed to bypass the whitelist"));
+                }
+                else
+                {
+                    log_access(Dm.text("Failed Login: [] - Not on whitelist", ckey));
+                    return "\nReason: You are not on the white list for this server";
+                }
+            }
+            if (_db == null)
+                return null;
             foreach (ServerDatabase.BanRow i in _db.ActiveBans(ckey, address, "Server"))
             {
                 if (admin)

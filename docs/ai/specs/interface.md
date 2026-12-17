@@ -60,7 +60,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | **done**, section 7 |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | **done**, section 7 |
-| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | in progress (part 1 of 3: the ban and unban panels) |
+| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | in progress (parts 1-2 of 3: the ban and unban panels, the permissions panel and the whitelist) |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | **done**, section 7 |
 | B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | **done** (3 parts), section 7 |
 | B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | **done**, section 7 (the client download waits for a protocol message) |
@@ -801,6 +801,15 @@ not-translated). Tests: core `PathMapTests` (distances against the jump point se
 the Banning Panel and Unbanning Panel verbs and the known alts' offer of the panel. The panels are browse pages of links (DV1370: the
 form is a draft, its Submit runs tg's `ban_parse_href`); a server ban disconnects with the Banned reason (`IClientHost.ClientBanned`).
 Departments' `get_jobban_jobs` and `get_label_class` are live. Gameplay test: an admin bans a key from the panel and lifts it.
+
+**B15 part 2 of 3: the permissions panel and the whitelist.** `permissionedit.dm` is live whole (its four pages, the admins' add, remove,
+rank and rights, the forced deadmin and readmin, the ranks' create, edit and delete, `sync_lastadminrank`) with topic.dm:51-76 and the
+Permissions Panel verb, on the host's `admin`, `admin_ranks` and `admin_log` tables (`ServerDatabase.Permissions.cs`); `admin_ranks.dm`
+loads the database's ranks and admins after the text files' and syncs the files' into the tables (DV193 rewritten; no backup json);
+`pretty_print_source` is live. DV1371: an admin gives or edits only the rights it may edit and holds, never raises its own, and every
+prompt and link is checked again; the bitfield picker is a toggle list. `whitelist.dm` is live (the load, the check at connection with the
+admin bypass, the Whitelist CKey verb, which also writes the host's file; `USEWHITELIST` passes through). Gameplay tests: a rank made and
+given survives a restart; a lesser admin cannot raise its rights or touch a greater admin; a whitelisted key joins, another is refused.
 
 **B22, the smites and admin items left.** The Hitsplat and Stackout smites (`components/hitsplat.dm`), Fully Immerse with manual breathing, the Puzzgrid smite with its client window and Validate Puzzgrids (`config/puzzgrids.txt` shipped), the battle royale (implanter, remote, implant, controller, contestant role, kit box), the admin goggles' area view (lying flat over the floor, DV1405), the field debug multitool, the debug leash spawner, and the debug, admin, special and VR outfits. Deviations DV1405-DV1408. Tests: `AdminSmitesLeftGameplayTests` and `PuzzgridAndRoyaleGameplayTests` (19420-19421). B22 is done.
 

@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: CheckAdminHref and the holder's Topic with most of topic.dm's keys: the player panel's, the message system's, the tickets', the job
 // slots', the antagonist tools', the SDQL2 query links, the sticky ban panel's, the banning and unbanning panels', the polls', the Round Status
-// page's and the chat lines' links. Not translated (a click on one tells the admin it is not available): the permissions panel's
-// (editrightsbrowser*), the shuttle keys trigger_centcom_recall, move_shuttle and unlock_shuttle, makerobot, adminchecklaws,
+// page's, the permissions panel's and the chat lines' links. Not translated (a click on one tells the admin it is not available): the shuttle keys trigger_centcom_recall, move_shuttle and unlock_shuttle, makerobot, adminchecklaws,
 // player_ticket_history, slowquery, ctf_toggle, tag_datum and debug_z_levels.
 
 // tg: code/modules/admin/holder2.dm:12
@@ -563,9 +562,43 @@ public partial class datum_admins : datum
             cmd_show_exp_panel(M.client);
         }
 
+        // tg: code/modules/admin/topic.dm:51
+        else if (Dm.truthy(href_list["editrightsbrowser"]))
+            await edit_admin_permissions(PERMISSIONS_PAGE_PERMISSIONS);
+
+        // tg: code/modules/admin/topic.dm:54
+        else if (Dm.truthy(href_list["editrightsbrowserranks"]))
+        {
+            if (Dm.truthy(href_list["editrightsaddrank"]))
+                await add_rank();
+            else if (Dm.truthy(href_list["editrightsremoverank"]))
+                await remove_rank(href_list["editrightsremoverank"]);
+            else if (Dm.truthy(href_list["editrightseditrank"]))
+                await change_rank(href_list["editrightseditrank"]);
+            await edit_admin_permissions(PERMISSIONS_PAGE_RANKS);
+        }
+
+        // the logging page's search fields (its form, DV1371)
+        else if (Dm.truthy(href_list["editrightslogfield"]))
+            await edit_rights_log_field(href_list);
+
+        // tg: code/modules/admin/topic.dm:63
+        else if (Dm.truthy(href_list["editrightsbrowserlogging"]))
+            await edit_admin_permissions(PERMISSIONS_PAGE_LOGGING, href_list["editrightslogtarget"], href_list["editrightslogactor"], href_list["editrightslogoperation"], href_list["editrightslogpage"]);
+
+        // tg: code/modules/admin/topic.dm:66
+        else if (Dm.truthy(href_list["editrightsbrowserhousekeep"]))
+        {
+            if (Dm.truthy(href_list["editrightschange"]) || Dm.truthy(href_list["editrightsremove"]))
+                await edit_rights_housekeep(href_list);
+            else if (Dm.truthy(href_list["editrightsremoverank"]))
+                await remove_rank(href_list["editrightsremoverank"]);
+            await edit_admin_permissions(PERMISSIONS_PAGE_HOUSEKEEPING);
+        }
+
         // tg: code/modules/admin/topic.dm:75
         else if (Dm.truthy(href_list["editrights"]))
-            admin_deferred("code/modules/admin/topic.dm:76", "editrights: edit_rights_topic, the permissions panel (permissionedit.dm:386; the rank and admin file editing)");
+            await edit_rights_topic(href_list);
 
         // tg: code/modules/admin/topic.dm:178
         else if (Dm.truthy(href_list["simplemake"]))

@@ -111,19 +111,6 @@ public partial class datum_paintable_decal_category_warning
     }
 }
 
-// tg: code/modules/admin/admin_ranks.dm:9
-public partial class datum_admin_rank
-{
-    // tg: code/modules/admin/admin_ranks.dm:124
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual object pretty_print_source()
-    {
-        Dm.Deferred("code/modules/admin/admin_ranks.dm:124", "pretty_print_source: the permissions panel's rank source (admin tools, not ported) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/modules/antagonists/cult/datums/cult_team.dm:2
 public partial class datum_team_cult
 {

@@ -44,8 +44,13 @@ public sealed class AdminSqlPanelsGameplayTests : IDisposable
             Include = EVERYTHING
             Exclude =
             Edit = EVERYTHING
+
+            Name = Keeper
+            Include = PERMISSIONS BAN
+            Exclude =
+            Edit = EVERYTHING
             """.Replace("\r\n", "\n"));
-        File.WriteAllText(Path.Combine(_folder, "admins.txt"), "Boss = Host\nMod = Moderator\nDbg = Debugger\n");
+        File.WriteAllText(Path.Combine(_folder, "admins.txt"), "Boss = Host\nMod = Moderator\nDbg = Debugger\nKeep = Keeper\n");
     }
 
     public void Dispose()
@@ -57,10 +62,10 @@ public sealed class AdminSqlPanelsGameplayTests : IDisposable
 
     private string DatabasePath => Path.Combine(_folder, "data", "anomaly.sqlite");
 
-    private ServerConfig Config(bool lobby = false, bool dev = false) => new()
+    private ServerConfig Config(bool lobby = false, bool dev = false, string[] tg = null) => new()
     {
         Seed = 7, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f,
-        DevCommands = dev, ConfigFile = Path.Combine(_folder, "server.txt"), DatabasePath = DatabasePath, Lobby = lobby,
+        DevCommands = dev, ConfigFile = Path.Combine(_folder, "server.txt"), DatabasePath = DatabasePath, Lobby = lobby, TgConfig = tg ?? [],
     };
 
     private static T In<T>(RealHeadlessWorld w, Func<T> f)
@@ -1144,6 +1149,9 @@ public sealed class AdminSqlPanelsGameplayTests : IDisposable
         long id = db.CreateMessage(new AdminMessageNew("note", "pleb", "boss", "a <b>remark</b> \"quoted\"\nover two lines", null, "Server", "3", true, "2999-01-01 00:00:00", "high")).Value;
         db.AddRoleTimes(new List<(string, string, long)> { ("pleb", "Living", 5) });
         var log = new CommandLog();
+        log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(new List<AdminRankRow>())); // the ranks, the admins and their sync at the boot's load_admins
+        log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(new List<AdminRow>()));
+        log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(true));
         log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(new List<PollQuestionRow>())); // the polls the world loads at its start
         log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize<long?>(id));
         log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(new List<LibraryBookRow>()));
@@ -1168,5 +1176,153 @@ public sealed class AdminSqlPanelsGameplayTests : IDisposable
             Assert.Equal("pleb", sql.MessageKeys(MessageKeySearch.All, "")[0].Ckey);
             Assert.Null(sql.MessagesOfKey("pleb")); // the log is used up
         }
+    }
+
+    // ---- the permissions panel ----
+
+    private static string[] ListItems(RealHeadlessWorld.Player p) => Window(p, "ListInputWindow")?.Merged.Get("items").Items.Select(i => i.Text).ToArray() ?? [];
+
+    [Fact]
+    public void A_rank_made_and_given_in_the_permissions_panel_survives_a_restart()
+    {
+        var (w, boss, _, pleb) = Start();
+        using (w)
+        {
+            Verb(w, boss, "edit_admin_permissions");
+            string html = Page(Browse(boss, "Permissions Panel"));
+            Assert.Contains("Boss", html, StringComparison.Ordinal);
+            Assert.Contains("+PERMISSIONS", html, StringComparison.Ordinal);
+
+            // the Ranks page's Create Rank: the name, its rights toggled one at a time, no excluded or editing rights, kept in the database
+            Click(w, boss, "editrightsbrowserranks=1");
+            Click(w, boss, "editrightsaddrank=1");
+            Submit(w, boss, "TextInputModal", UiValue.Of("Janitor"));
+            Submit(w, boss, "ListInputWindow", UiValue.Of("[ ] BAN"));
+            Assert.Contains("[x] BAN", ListItems(boss));
+            Submit(w, boss, "ListInputWindow", UiValue.Of("Save"));
+            Submit(w, boss, "ListInputWindow", UiValue.Of("Save"));
+            Submit(w, boss, "ListInputWindow", UiValue.Of("Save"));
+            Choose(w, boss, "Permanent");
+            AdminRankRow janitor = Assert.Single(Db(w).AdminRanks(), r => r.Rank == "Janitor");
+            Assert.Equal(R_BAN, janitor.Flags);
+
+            // the Permissions page's [+]: a new admin with that rank, kept in the database
+            Click(w, boss, "editrightsbrowser=1");
+            Click(w, boss, "editrights=add");
+            Choose(w, boss, "Permanent");
+            Submit(w, boss, "TextInputModal", UiValue.Of("Pleb"));
+            Submit(w, boss, "ListInputWindow", UiValue.Of("Janitor"));
+            Submit(w, boss, "ListInputWindow", UiValue.Of(":) I'm Done"));
+            Assert.False(Prompted(boss), Open(boss));
+            Assert.Equal("Janitor", Assert.Single(Db(w).Admins(), a => a.Ckey == "pleb").Rank);
+            Assert.True(In(w, () => Dm.truthy(check_rights_for((client)GLOB.directory["pleb"], R_BAN))));
+
+            // the rank's rights edited: SPAWN added, the holder's rights follow at once and the database's row too
+            Click(w, boss, "editrightsbrowserranks=1");
+            Click(w, boss, "editrightseditrank=Janitor");
+            Submit(w, boss, "ListInputWindow", UiValue.Of("Rights"));
+            Submit(w, boss, "ListInputWindow", UiValue.Of("[ ] SPAWN"));
+            Submit(w, boss, "ListInputWindow", UiValue.Of("Save"));
+            Submit(w, boss, "ListInputWindow", UiValue.Of("Finished"));
+            Assert.Equal(R_BAN | R_SPAWN, Assert.Single(Db(w).AdminRanks(), r => r.Rank == "Janitor").Flags);
+            Assert.True(In(w, () => Dm.truthy(check_rights_for((client)GLOB.directory["pleb"], R_SPAWN))));
+
+            // the Logging page lists the permanent changes
+            Click(w, boss, "editrightsbrowserlogging=1");
+            string log = Page(Browse(boss, "Permissions Panel"));
+            Assert.Contains("New rank added: Janitor", log, StringComparison.Ordinal);
+            Assert.Contains("Rank of pleb changed from NEW ADMIN to Janitor", log, StringComparison.Ordinal);
+            Assert.Contains("Rank changed: Janitor", log, StringComparison.Ordinal);
+            Assert.Equal(0, Runtimes(w));
+        }
+
+        // a new server on the same file loads the rank and the admin from the database
+        using var second = new RealHeadlessWorld(config: Config(), strict: false);
+        second.Run(2 * Second);
+        Assert.Equal((RANK_SOURCE_DB, (float)(R_BAN | R_SPAWN)), In(second, () =>
+        {
+            var holder = (datum_admins)(GLOB.admin_datums["pleb"] ?? GLOB.deadmins["pleb"]);
+            var rank = (datum_admin_rank)holder.ranks[1];
+            return (Dm.str(rank.source), rank.rights);
+        }));
+        Assert.Equal("Janitor", In(second, () => Dm.str(((datum_admins)(GLOB.admin_datums["pleb"] ?? GLOB.deadmins["pleb"])).rank_names())));
+    }
+
+    [Fact]
+    public void The_permissions_panel_never_lets_an_admin_give_rights_it_does_not_hold_or_edit_a_greater_admin()
+    {
+        var (w, boss, dbg, pleb) = Start();
+        using (w)
+        {
+            RealHeadlessWorld.Player keep = w.Join("Keep");
+            w.Run(2 * Second);
+
+            // without the permissions right: no panel, and its links do nothing
+            ForgeHolder(w, "dbg", "editrightsbrowser=1");
+            Assert.Null(Browse(dbg, "Permissions Panel"));
+            ForgeHolder(w, "dbg", "editrights=add");
+            Assert.False(Prompted(dbg), Open(dbg));
+
+            // the keeper (PERMISSIONS and BAN, may edit everything) edits its own rights: only the two it holds are offered
+            Verb(w, keep, "edit_admin_permissions");
+            Click(w, keep, "editrights=permissions;key=Keep");
+            string[] offered = ListItems(keep);
+            Assert.Contains("[x] BAN", offered);
+            Assert.DoesNotContain(offered, i => i.Contains("DEBUG", StringComparison.Ordinal) || i.Contains("SPAWN", StringComparison.Ordinal));
+            Submit(w, keep, "ListInputWindow", UiValue.Of("Save"));
+
+            // its own rank: only ranks within its rights are offered
+            Click(w, keep, "editrights=rank;key=Keep");
+            offered = ListItems(keep);
+            Assert.DoesNotContain("Host", offered);
+            Assert.DoesNotContain("Moderator", offered);
+            Assert.DoesNotContain("Debugger", offered);
+            Act(w, keep, Window(keep, "ListInputWindow"), "cancel");
+
+            // a greater admin's rank and rights, and the host's rank, cannot be touched by forged links
+            ForgeHolder(w, "keep", "editrights=deactivate;key=Boss");
+            ForgeHolder(w, "keep", "editrights=rank;key=Boss");
+            Assert.False(Prompted(keep), Open(keep));
+            ForgeHolder(w, "keep", "editrightsbrowserranks=1;editrightseditrank=Host");
+            Assert.False(Prompted(keep), Open(keep));
+            Assert.True(In(w, () => Dm.truthy(check_rights_for((client)GLOB.directory["boss"], R_EVERYTHING))));
+
+            // a forged add with a key names no one: the new admin's key is always typed
+            ForgeHolder(w, "keep", "editrights=add;key=Boss");
+            Submit(w, keep, "TextInputModal", UiValue.Of("Boss"));
+            Assert.False(Prompted(keep), Open(keep));
+
+            // the keeper makes the pleb an admin with a new rank: the rank holds only the rights the keeper may give
+            ForgeHolder(w, "keep", "editrights=add");
+            Submit(w, keep, "TextInputModal", UiValue.Of("Pleb"));
+            Submit(w, keep, "ListInputWindow", UiValue.Of("*New Rank*"));
+            Submit(w, keep, "TextInputModal", UiValue.Of("Helper"));
+            Submit(w, keep, "ListInputWindow", UiValue.Of(":) I'm Done"));
+            Assert.Equal(R_AUTOADMIN, In(w, () => (int)Dm.num(((datum_admins)GLOB.admin_datums["pleb"]).rank_flags())));
+
+            // the logging page's values are checked and shown escaped
+            ForgeHolder(w, "keep", "editrightsbrowserlogging=1;editrightslogtarget=%3Cb%3Ex;editrightslogoperation=drop;editrightslogpage=-5");
+            string html = Page(Browse(keep, "Permissions Panel"));
+            Assert.Contains("&lt;b&gt;x", html, StringComparison.Ordinal);
+            Assert.DoesNotContain("<b>x", html, StringComparison.Ordinal);
+            Assert.Equal(0, Runtimes(w));
+        }
+    }
+
+    [Fact]
+    public void A_key_added_with_whitelist_ckey_may_join_and_another_is_refused()
+    {
+        File.WriteAllText(Path.Combine(_folder, "whitelist.txt"), "# the keys that may join\nPleb\n");
+        using var w = new RealHeadlessWorld(config: Config(tg: ["USEWHITELIST"]), strict: false);
+        RealHeadlessWorld.Player boss = w.Join("Boss"); // an admin passes the whitelist
+        RealHeadlessWorld.Player pleb = w.Join("Pleb");
+        w.Run(2 * Second);
+        Assert.NotEqual(FeedPhase.Playing, w.Connect(NewClient(w, "Stranger")));
+
+        Verb(w, boss, "whitelist_player");
+        Submit(w, boss, "TextInputModal", UiValue.Of("Stranger"));
+        Assert.Contains("stranger", File.ReadAllText(Path.Combine(_folder, "whitelist.txt")), StringComparison.Ordinal);
+        Assert.Equal(FeedPhase.Playing, w.Connect(NewClient(w, "Stranger")));
+        Assert.Equal(0, Runtimes(w));
     }
 }

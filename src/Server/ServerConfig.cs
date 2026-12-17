@@ -378,7 +378,7 @@ public sealed class ServerConfig
 
     /// <summary>
     /// The settings of tg's own config that the host passes through to the world, as tg's <c>KEY value</c> lines (<see cref="TgPassThrough"/>):
-    /// the playtime tracking, the VPN check, the round start's away mission, the panic bunker, the reopened suicide roles and the profiling. World input, so a
+    /// the playtime tracking, the VPN check, the round start's away mission, the panic bunker, the reopened suicide roles, the profiling and the player whitelist (its keys in the config folder's whitelist.txt). World input, so a
     /// replay's log keeps them.
     /// </summary>
     public IReadOnlyList<string> TgConfig { get; init; } = [];
@@ -395,6 +395,7 @@ public sealed class ServerConfig
         ("reopen_roundstart_suicide_roles", true), ("reopen_roundstart_suicide_roles_command_positions", true),
         ("reopen_roundstart_suicide_roles_delay", false), ("reopen_roundstart_suicide_roles_command_report", true),
         ("auto_profile", true), ("profiler_interval", false),
+        ("usewhitelist", true),
     ];
 
     /// <summary>Where yt-dlp finds ffmpeg, which converts the sound to Ogg Vorbis (<c>--ffmpeg PATH</c>, <c>FFMPEG</c>): ffmpeg's folder or its program; null: it is on the server's path.</summary>

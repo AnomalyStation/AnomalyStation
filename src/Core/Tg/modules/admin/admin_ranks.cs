@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/admin/admin_ranks.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System.Collections.Generic;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -9,10 +10,11 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M10 slice I (D275): the admin ranks of tg's text files (config/admin_ranks.txt, config/admins.txt, which the host writes into the
-// world's file seam). DEVIATION(DV193): the port's admins are tg's legacy system: the database's admin and rank tables
-// (sync_ranks_with_db, sync_admins_with_db, the backup json) are not ported, SQL is rules 13; the admin proc call guards
-// (IsAdminAdvancedProcCall) stay (the proc call verbs are in callproc.cs).
+// The admin ranks and admins of tg's text files (config/admin_ranks.txt, config/admins.txt, which the host writes into the world's file
+// seam) and of the database's admin and admin_ranks tables (the host's database, AdminSqlSeam; SQL is rules 13), loaded as tg's SQL system
+// does when ADMIN_LEGACY_SYSTEM is off. DEVIATION(DV193): the admins backup json (save_admin_backup, the load from it when the database
+// fails) is not ported: the host's database is a local file. The admin proc call guards (IsAdminAdvancedProcCall) stay (the proc call
+// verbs are in callproc.cs).
 
 public partial class datum_controller_global_vars
 {
@@ -186,6 +188,28 @@ public partial class datum_admin_rank : datum
     }
 }
 
+public partial class datum_admin_rank
+{
+    // tg: code/modules/admin/admin_ranks.dm:124
+    public virtual object pretty_print_source()
+    {
+        switch (source)
+        {
+            case RANK_SOURCE_LOCAL:
+                return "Localhost";
+            case RANK_SOURCE_TXT:
+                return "admin_ranks.txt";
+            case RANK_SOURCE_DB:
+                return "Database";
+            case RANK_SOURCE_BACKUP:
+                return "Backup JSON";
+            case RANK_SOURCE_TEMPORARY:
+                return "Temporary";
+        }
+        return null;
+    }
+}
+
 public static partial class GlobalProcs
 {
     /// Loads admin ranks.
@@ -220,8 +244,51 @@ public static partial class GlobalProcs
             Dm.append(ref GLOB.protected_ranks, txt_rank);
             previous_rank = txt_rank;
         }
-        // tg: :161-188  the ranks of the database's admin_ranks table (!admin_legacy_system): DV193, the port's admins are the
-        // text files'; :189-206  the backup json when the database failed: the same
+        if (sql_admin_system() && !Dm.truthy(dbfail))
+        {
+            if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_load_legacy_ranks_only))))
+            {
+                if (!Dm.truthy(no_update))
+                    sync_ranks_with_db();
+            }
+            else
+            {
+                List<AdminRankRow> query_load_admin_ranks = admin_sql()?.AdminRanks();
+                if (query_load_admin_ranks == null)
+                {
+                    message_admins("Error loading admin ranks from database. Loading from backup.");
+                    log_sql("Error loading admin ranks from database. Loading from backup.");
+                    dbfail = TRUE;
+                }
+                else
+                {
+                    foreach (AdminRankRow row in query_load_admin_ranks)
+                    {
+                        bool skip = false;
+                        foreach (datum_admin_rank R in Dm.each_cast<datum_admin_rank>(GLOB.admin_ranks))
+                        {
+                            if (Dm.eq(R.name, row.Rank)) //this rank was already loaded from txt override
+                            {
+                                skip = true;
+                                break;
+                            }
+                        }
+                        if (skip)
+                            continue;
+                        var db_rank = Dm.@new<datum_admin_rank>(row.Rank, RANK_SOURCE_DB, (float)row.Flags, (float)row.ExcludeFlags, (float)row.CanEditFlags);
+                        if (QDELETED(db_rank))
+                            continue;
+                        Dm.append(ref GLOB.admin_ranks, db_rank);
+                    }
+                }
+            }
+        }
+        // tg: :189-206  the ranks of the admins backup json when the database failed (DV193: no backup)
+        if (Dm.truthy(dbfail))
+        {
+            log_world("Unable to locate admins backup file.");
+            return FALSE;
+        }
         return null;
     }
 
@@ -275,7 +342,9 @@ public static partial class GlobalProcs
         }
 
         object dbfail = null;
-        // tg: :253-256  if(!CONFIG_GET(flag/admin_legacy_system) && !SSdbcore.Connect()) the database's failure: DV193, the legacy system
+        // tg: :253-256  the database's failure to connect: the host's database is a local file, open whenever there is one; a world without
+        // one (a replay's has the logged answers) loads as tg's legacy system does
+        bool sql_admins = sql_admin_system();
         //clear the datums references
         GLOB.admin_datums.Cut();
         foreach (client C in Dm.each_cast<client>(GLOB.admins))
@@ -287,7 +356,7 @@ public static partial class GlobalProcs
         GLOB.protected_admins.Cut();
         GLOB.deadmins.Cut();
         object backup_file_json = load_admin_ranks(dbfail, no_update);
-        // tg: :265  dbfail = backup_file_json != null: always null here (DV193)
+        dbfail = backup_file_json != null; // FALSE when the ranks' load failed: there is no backup json (DV193)
         //Clear profile access
         // tg: :267-268  world.SetConfig("APP/admin", A, null): BYOND's profiler access (not ported)
         DmList rank_names = Dm.list();
@@ -304,8 +373,93 @@ public static partial class GlobalProcs
             Dm.@new<datum_admins>(ranks_from_rank_name(admin_rank), ckey(admin_key), FALSE, TRUE);
         }
 
-        // tg: :282-306  the database's admin table and the admins backup (DV193)
+        if (sql_admins && !Dm.truthy(dbfail))
+        {
+            List<AdminRow> query_load_admins = admin_sql().Admins();
+            if (query_load_admins == null)
+            {
+                message_admins("Error loading admins from database. Loading from backup.");
+                log_sql("Error loading admins from database. Loading from backup.");
+                dbfail = 1;
+            }
+            else
+            {
+                foreach (AdminRow row in query_load_admins)
+                {
+                    string admin_ckey = ckey(row.Ckey);
+                    object admin_rank = row.Rank;
+                    object admin_feedback = row.Feedback;
+                    bool skip = false;
+
+                    DmList admin_ranks = ranks_from_rank_name(admin_rank);
+
+                    if (admin_ranks.len == 0)
+                    {
+                        message_admins(Dm.text("[] loaded with invalid admin rank [].", admin_ckey, admin_rank));
+                        skip = true;
+                    }
+                    if (Dm.truthy(GLOB.admin_datums[admin_ckey]) || Dm.truthy(GLOB.deadmins[admin_ckey]))
+                        skip = true;
+                    if (!skip)
+                    {
+                        var admin_holder = Dm.@new<datum_admins>(admin_ranks, admin_ckey);
+                        admin_holder.cached_feedback_link = Dm.truthy(admin_feedback) ? admin_feedback : NO_FEEDBACK_LINK;
+                    }
+                }
+            }
+            if (!Dm.truthy(no_update))
+            {
+                // tg: :308  save_admin_backup(): the admins backup json (DV193)
+                sync_admins_with_db();
+            }
+        }
+        // tg: :311-329  the admins of the backup json when the database failed (DV193: no backup)
         return dbfail;
+    }
+
+    // tg's SQL admin system: ADMIN_LEGACY_SYSTEM off, and a database to keep the admins in
+    public static bool sql_admin_system() => !Dm.truthy(config.Get(typeof(datum_config_entry_flag_admin_legacy_system))) && admin_sql() != null;
+
+    // tg: code/modules/admin/admin_ranks.dm:337
+    // The MassInsert of the text ranks happens in sync_admins_with_db's one transaction (SyncAdmins); this call alone mirrors them too.
+    // update_everything_flag_in_db (:351) is not needed: the host's columns hold R_EVERYTHING as it is (tg's works around MySQL's).
+    public static void sync_ranks_with_db()
+    {
+        if (Dm.truthy(IsAdminAdvancedProcCall()))
+        {
+            to_chat(usr, span_adminprefix("Admin rank DB Sync blocked: Advanced ProcCall detected."), confidential: TRUE);
+            return;
+        }
+        admin_sql()?.SyncAdmins(protected_rank_rows(), []);
+    }
+
+    private static List<AdminRankRow> protected_rank_rows()
+    {
+        var sql_ranks = new List<AdminRankRow>();
+        foreach (datum_admin_rank R in Dm.each_cast<datum_admin_rank>(GLOB.protected_ranks))
+            sql_ranks.Add(new AdminRankRow(Dm.str(R.name), (long)R.include_rights, (long)R.exclude_rights, (long)R.can_edit_rights));
+        return sql_ranks;
+    }
+
+    // tg: code/modules/admin/admin_ranks.dm:384
+    public static void sync_admins_with_db()
+    {
+        if (Dm.truthy(IsAdminAdvancedProcCall()))
+        {
+            to_chat(usr, span_adminprefix("Admin rank DB Sync blocked: Advanced ProcCall detected."));
+            return;
+        }
+
+        if (!sql_admin_system()) //we're already using legacy system so there's nothing to save
+            return;
+        var sql_admins = new List<(string, string)>();
+        foreach (object holder_ckey in Dm.each(GLOB.protected_admins))
+        {
+            var holder = GLOB.protected_admins[holder_ckey] as datum_admins;
+            if (holder != null)
+                sql_admins.Add((Dm.str(holder.target), Dm.str(holder.rank_names())));
+        }
+        admin_sql().SyncAdmins(protected_rank_rows(), sql_admins);
     }
 }
 

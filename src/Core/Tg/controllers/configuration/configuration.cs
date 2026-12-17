@@ -189,7 +189,7 @@ public partial class datum_controller_configuration : datum_controller
         }
 
         if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_usewhitelist))))
-            Dm.NotTranslated("code/controllers/configuration/configuration.dm:119", "Load: load_whitelist (the player whitelist, admin tooling, M10+)");
+            load_whitelist();
 
         loaded = TRUE;
 

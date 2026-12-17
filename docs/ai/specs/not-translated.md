@@ -4449,7 +4449,6 @@ callees belong to later slices log once and return (`Dm.Deferred`):
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/admin/topic.dm:75` | `editrights`: `edit_rights_topic` (the permissions panel) | the panel's rank link | AD8 | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:1142` | `centcomlookup`: the CentCom ban database over outside HTTP | the panel's Search link | never (outside services, D61) | `modules/admin/topic.cs` |
 
 ## 284. The admin tools left by the smites and the fun verbs (D362 AD4, D370)
@@ -5005,7 +5004,6 @@ the lobby (BYOND's `.reconnect`, DV1366), and the server ships tg's questionnair
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/admin/IsBanned.dm:62` | the whitelist bypass's message for the admin (`addclientmessage`) | an admin not on the whitelist connecting | the whitelist (DV194) | `src/Server/ServerHost.Admin.cs` |
 | `code/modules/client/client_procs.dm:1294` | `send2adminchat`, the "no admins online" line sent to the admins' external chat through TGS (the line is picked as tg does) | the last admin logging out during the round | none (the server has no TGS) | `modules/client/client_procs.cs` |
 | `code/modules/interview/interview.dm:141` | Check Centcom: `open_centcom_bans`, the CentCom ban database over outside HTTP (the button shows with `CENTCOM_BAN_DB` set and says it is not available) | an admin's Check Centcom in an interview | never (outside services, D61) | `modules/interview/interview.cs` |
 | `code/modules/interview/interview.dm:156` | `check_centcom_permabans`: the button's permaban colour and tip (always none) | an interview's window with `CENTCOM_BAN_DB` set | never (outside services, D61) | `modules/interview/interview.cs` |

@@ -286,7 +286,7 @@ proc	/	check_target_facings	code/__HELPERS/mobs.dm:590	initiator,target	yes	full
 proc	/	check_teleport_valid	code/datums/helper_datums/teleport.dm:249	teleported_atom,destination,channel,original_destination	yes	full	global
 proc	/	check_topdown_validity	code/__HELPERS/_planes.dm:98	thing_to_check	no	-	global
 proc	/	check_wall_item	code/__HELPERS/atoms.dm:106	floor_loc,dir_toward_wall,check_external	yes	full	global
-proc	/	check_whitelist	code/modules/admin/whitelist.dm:17	ckey	no	-	global
+proc	/	check_whitelist	code/modules/admin/whitelist.dm:17	ckey	yes	full	global
 proc	/	check_zone	code/modules/mob/mob_helpers.dm:11	zone	yes	full	global
 proc	/	chem_recipes_do_conflict	code/__HELPERS/reagents.dm:5	r1,r2	yes	full	global
 proc	/	chem_splash	code/modules/reagents/chem_splash.dm:22	epicenter,holder,affected_range,reactants,extra_heat,threatscale,adminlog	yes	full	global
@@ -1000,7 +1000,7 @@ proc	/	load_photo_from_disk	code/modules/photography/_pictures.dm:114	id,locatio
 proc	/	load_picture_from_disk	code/modules/photography/_pictures.dm:120	id	yes	full	global
 proc	/	load_poll_data	code/modules/admin/poll_management.dm:694		yes	full	global
 proc	/	load_strings_file	code/__HELPERS/_string_lists.dm:36	filepath,directory	yes	full	global
-proc	/	load_whitelist	code/modules/admin/whitelist.dm:5		no	-	global
+proc	/	load_whitelist	code/modules/admin/whitelist.dm:5		yes	full	global
 proc	/	loadout_list_to_datums	code/modules/loadout/loadout_helpers.dm:66	loadout_list	yes	full	global
 proc	/	loc_name	code/__HELPERS/logging/_logging.dm:253	A	yes	full	global
 proc	/	log_access	code/__HELPERS/logging/game.dm:26	text,data	yes	full	global
@@ -1486,8 +1486,8 @@ proc	/	summon_guns	code/modules/spells/spell_types/right_and_wrong.dm:238	user,s
 proc	/	summon_magic	code/modules/spells/spell_types/right_and_wrong.dm:218	user,survivor_probability	yes	full	global
 proc	/	supermatter_anomaly_gen	code/modules/power/supermatter/supermatter_extra_effects.dm:162	anomalycenter,type,anomalyrange,has_changed_lifespan	yes	full	global
 proc	/	swap_range	code/__HELPERS/_lists.dm:840	inserted_list,from_index,to_index,len	yes	full	global
-proc	/	sync_admins_with_db	code/modules/admin/admin_ranks.dm:385		no	-	global
-proc	/	sync_ranks_with_db	code/modules/admin/admin_ranks.dm:339		no	-	global
+proc	/	sync_admins_with_db	code/modules/admin/admin_ranks.dm:385		yes	full	global
+proc	/	sync_ranks_with_db	code/modules/admin/admin_ranks.dm:339		yes	full	global
 proc	/	syndicate_name	code/__HELPERS/names.dm:169		yes	full	global
 proc	/	t_ray_scan	code/game/objects/items/devices/scanners/t_scanner.dm:50	viewer,flick_time,distance	yes	full	global
 proc	/	techweb_point_display_generic	code/controllers/subsystem/networks/research.dm:200	point_list	yes	full	global
@@ -2613,7 +2613,7 @@ proc	/datum/controller/global_vars	InitGlobalVVckey_edit	code/modules/admin/view
 proc	/datum/controller/global_vars	InitGlobalVVckey_edit	code/modules/admin/view_variables/modify_variables.dm:6		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalVVpixelmovement	code/modules/admin/view_variables/modify_variables.dm:7		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalVVpixelmovement	code/modules/admin/view_variables/modify_variables.dm:8		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalwhitelist	code/modules/admin/whitelist.dm:3		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalwhitelist	code/modules/admin/whitelist.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalantagonists	code/modules/antagonists/_common/antag_datum.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhas_antagonist_huds	code/modules/antagonists/_common/antag_hud.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalantagonist_teams	code/modules/antagonists/_common/antag_team.dm:1		yes	full	proc root
@@ -4343,7 +4343,7 @@ proc	/datum/controller/master	AttemptProfileDump	code/controllers/master.dm:1045
 type	/datum/controller/configuration	/datum/controller	code/controllers/configuration/configuration.dm:2	base	datum_controller_configuration	1	0
 proc	/datum/controller/configuration	admin_reload	code/controllers/configuration/configuration.dm:69		yes	full	proc root
 proc	/datum/controller/configuration	PreConfigReload	code/controllers/configuration/configuration.dm:78		yes	full	proc root
-proc	/datum/controller/configuration	Load	code/controllers/configuration/configuration.dm:88	_directory	yes	partial	proc root
+proc	/datum/controller/configuration	Load	code/controllers/configuration/configuration.dm:88	_directory	yes	full	proc root
 proc	/datum/controller/configuration	full_wipe	code/controllers/configuration/configuration.dm:127		yes	full	proc root
 proc	/datum/controller/configuration	Destroy	code/controllers/configuration/configuration.dm:138		yes	full	proc
 proc	/datum/controller/configuration	log_config_error	code/controllers/configuration/configuration.dm:144	error_message	yes	full	proc root
@@ -4630,17 +4630,17 @@ type	/datum/admin_verb/outfit_manager	/datum/admin_verb	code/modules/admin/outfi
 proc	/datum/admin_verb/outfit_manager	__avd_do_verb	code/modules/admin/outfit_manager.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/painting_manager	/datum/admin_verb	code/modules/admin/painting_manager.dm:1	live	datum_admin_verb_painting_manager	1	0
 proc	/datum/admin_verb/painting_manager	__avd_do_verb	code/modules/admin/painting_manager.dm:1	user,structured_args	yes	full	proc
-type	/datum/admin_verb/edit_admin_permissions	/datum/admin_verb	code/modules/admin/permissionedit.dm:2	inert	datum_admin_verb_edit_admin_permissions	0	0
-proc	/datum/admin_verb/edit_admin_permissions	__avd_do_verb	code/modules/admin/permissionedit.dm:2	user,structured_args	no	-	proc
+type	/datum/admin_verb/edit_admin_permissions	/datum/admin_verb	code/modules/admin/permissionedit.dm:2	live	datum_admin_verb_edit_admin_permissions	1	0
+proc	/datum/admin_verb/edit_admin_permissions	__avd_do_verb	code/modules/admin/permissionedit.dm:2	user,structured_args	yes	full	proc
 type	/datum/admin_verb/panel_sticky_ban	/datum/admin_verb	code/modules/admin/stickyban.dm:484	live	datum_admin_verb_panel_sticky_ban	1	0
 proc	/datum/admin_verb/panel_sticky_ban	__avd_do_verb	code/modules/admin/stickyban.dm:484	user,structured_args	yes	full	proc
 type	/datum/admin_verb/display_tags	/datum/admin_verb	code/modules/admin/tag.dm:55	live	datum_admin_verb_display_tags	1	0
 proc	/datum/admin_verb/display_tags	__avd_do_verb	code/modules/admin/tag.dm:55	user,structured_args	yes	full	proc
 type	/datum/admin_verb/trophy_manager	/datum/admin_verb	code/modules/admin/trophy_manager.dm:1	live	datum_admin_verb_trophy_manager	1	0
 proc	/datum/admin_verb/trophy_manager	__avd_do_verb	code/modules/admin/trophy_manager.dm:1	user,structured_args	yes	full	proc
-type	/datum/admin_verb/whitelist_player	/datum/admin_verb	code/modules/admin/whitelist.dm:22	inert	datum_admin_verb_whitelist_player	0	0
-proc	/datum/admin_verb/whitelist_player	__avd_do_verb	code/modules/admin/whitelist.dm:22	user,structured_args	no	-	proc
-proc	/datum/admin_verb/whitelist_player	__avd_check_should_exist	code/modules/admin/whitelist.dm:38		no	-	proc
+type	/datum/admin_verb/whitelist_player	/datum/admin_verb	code/modules/admin/whitelist.dm:22	live	datum_admin_verb_whitelist_player	1	0
+proc	/datum/admin_verb/whitelist_player	__avd_do_verb	code/modules/admin/whitelist.dm:22	user,structured_args	yes	full	proc
+proc	/datum/admin_verb/whitelist_player	__avd_check_should_exist	code/modules/admin/whitelist.dm:38		yes	full	proc
 type	/datum/admin_verb/advanced_proc_call	/datum/admin_verb	code/modules/admin/callproc/callproc.dm:95	live	datum_admin_verb_advanced_proc_call	1	0
 proc	/datum/admin_verb/advanced_proc_call	__avd_do_verb	code/modules/admin/callproc/callproc.dm:95	user,structured_args	yes	full	proc
 type	/datum/admin_verb/call_proc_datum	/datum/admin_verb	code/modules/admin/callproc/callproc.dm:233	live	datum_admin_verb_call_proc_datum	1	0
@@ -33256,19 +33256,19 @@ proc	/datum/admins	vv_edit_var	code/modules/admin/holder2.dm:458	var_name,var_va
 proc	/datum/admins	save_outfit	code/modules/admin/outfits.dm:4	admin,O	yes	full	proc root
 proc	/datum/admins	delete_outfit	code/modules/admin/outfits.dm:8	admin,O	yes	full	proc root
 proc	/datum/admins	load_outfit	code/modules/admin/outfits.dm:14	admin	yes	full	proc root
-proc	/datum/admins	edit_admin_permissions	code/modules/admin/permissionedit.dm:18	action,log_target,log_actor,log_operation,log_page	no	-	proc root
-proc	/datum/admins	edit_rights_topic	code/modules/admin/permissionedit.dm:386	href_list	no	-	proc root
-proc	/datum/admins	add_admin	code/modules/admin/permissionedit.dm:472	admin_ckey,admin_key,use_db	no	-	proc root
-proc	/datum/admins	remove_admin	code/modules/admin/permissionedit.dm:520	admin_ckey,admin_key,use_db,target_holder	no	-	proc root
-proc	/datum/admins	force_readmin	code/modules/admin/permissionedit.dm:559	admin_key,target_holder	no	-	proc root
-proc	/datum/admins	force_deadmin	code/modules/admin/permissionedit.dm:566	admin_key,target_holder	no	-	proc root
+proc	/datum/admins	edit_admin_permissions	code/modules/admin/permissionedit.dm:18	action,log_target,log_actor,log_operation,log_page	yes	full	proc root
+proc	/datum/admins	edit_rights_topic	code/modules/admin/permissionedit.dm:386	href_list	yes	full	proc root
+proc	/datum/admins	add_admin	code/modules/admin/permissionedit.dm:472	admin_ckey,admin_key,use_db	yes	full	proc root
+proc	/datum/admins	remove_admin	code/modules/admin/permissionedit.dm:520	admin_ckey,admin_key,use_db,target_holder	yes	full	proc root
+proc	/datum/admins	force_readmin	code/modules/admin/permissionedit.dm:559	admin_key,target_holder	yes	full	proc root
+proc	/datum/admins	force_deadmin	code/modules/admin/permissionedit.dm:566	admin_key,target_holder	yes	full	proc root
 proc	/datum/admins	auto_deadmin	code/modules/admin/permissionedit.dm:573		yes	full	proc root
-proc	/datum/admins	change_admin_rank	code/modules/admin/permissionedit.dm:588	admin_ckey,admin_key,use_db,target_holder,legacy_only	no	-	proc root
-proc	/datum/admins	change_admin_flags	code/modules/admin/permissionedit.dm:757	admin_ckey,admin_key,admin_holder	no	-	proc root
-proc	/datum/admins	add_rank	code/modules/admin/permissionedit.dm:806		no	-	proc root
-proc	/datum/admins	remove_rank	code/modules/admin/permissionedit.dm:922	admin_rank	no	-	proc root
-proc	/datum/admins	change_rank	code/modules/admin/permissionedit.dm:1015	admin_rank	no	-	proc root
-proc	/datum/admins	sync_lastadminrank	code/modules/admin/permissionedit.dm:1201	admin_ckey,admin_key,target_holder	no	-	proc root
+proc	/datum/admins	change_admin_rank	code/modules/admin/permissionedit.dm:588	admin_ckey,admin_key,use_db,target_holder,legacy_only	yes	full	proc root
+proc	/datum/admins	change_admin_flags	code/modules/admin/permissionedit.dm:757	admin_ckey,admin_key,admin_holder	yes	full	proc root
+proc	/datum/admins	add_rank	code/modules/admin/permissionedit.dm:806		yes	full	proc root
+proc	/datum/admins	remove_rank	code/modules/admin/permissionedit.dm:922	admin_rank	yes	full	proc root
+proc	/datum/admins	change_rank	code/modules/admin/permissionedit.dm:1015	admin_rank	yes	full	proc root
+proc	/datum/admins	sync_lastadminrank	code/modules/admin/permissionedit.dm:1201	admin_ckey,admin_key,target_holder	yes	full	proc root
 proc	/datum/admins	player_panel_new	code/modules/admin/player_panel.dm:1		yes	full	proc root
 proc	/datum/admins	poll_list_panel	code/modules/admin/poll_management.dm:73		yes	full	proc root
 proc	/datum/admins	poll_management_panel	code/modules/admin/poll_management.dm:97	poll	yes	full	proc root
@@ -33333,7 +33333,7 @@ proc	/datum/admin_rank	vv_edit_var	code/modules/admin/admin_ranks.dm:51	var_name
 proc	/datum/admin_rank	allow_mark_datum	code/modules/admin/admin_ranks.dm:54		yes	full	proc
 proc	/datum/admin_rank	can_vv_mark	code/modules/admin/admin_ranks.dm:58		yes	full	proc
 proc	/datum/admin_rank	process_keyword	code/modules/admin/admin_ranks.dm:63	group,group_count,previous_rank	yes	full	proc root
-proc	/datum/admin_rank	pretty_print_source	code/modules/admin/admin_ranks.dm:124		stub	deferred	proc root
+proc	/datum/admin_rank	pretty_print_source	code/modules/admin/admin_ranks.dm:124		yes	full	proc root
 type	/datum/admin_verb_panel	/datum	code/modules/admin/admin_verb_panel.dm:13	base	datum_admin_verb_panel	1	0
 proc	/datum/admin_verb_panel	New	code/modules/admin/admin_verb_panel.dm:16	user	yes	full	proc
 proc	/datum/admin_verb_panel	ui_interact	code/modules/admin/admin_verb_panel.dm:19	user,ui	yes	full	proc
