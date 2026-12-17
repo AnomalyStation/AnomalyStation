@@ -16,7 +16,7 @@ namespace Anomaly.Core.Tg;
 // per-speaker queues timed by the audio's length) and plays the files; the port's clients synthesize the lines themselves (D16), so a
 // line goes to its listeners' clients as text, voice, pitch and filters at once and each client keeps a speaker's lines in order. A
 // radio broadcast waits, as in tg, until its line is "completed" (here: queued), then plays to each listener once, from the first radio that
-// receives it (DEVIATION(DVnew-1), where tg plays it from every radio). The blips
+// receives it (DEVIATION(DV1443), where tg plays it from every radio). The blips
 // are not translated: a listener who does not know the language hears the line scrambled as their chat shows it.
 
 // tg: code/controllers/subsystem/tts.dm:4 SUBSYSTEM_DEF(tts)
@@ -81,7 +81,7 @@ public partial class datum_controller_subsystem_tts : datum_controller_subsystem
     // ignore_observers, source_speaker, audio_length, audio_length_blips, volume_preference, volume_signal): the audio is the line's text,
     // voice and pitch (DV262); the volume preference is the client's own (Settings, Speech).
     // The filter, the special filters and the radio's frequency travel with the line for the client (D308).
-    // voiced (DEVIATION(DVnew-1)): the listeners an earlier radio of the same broadcast already sent it to; a listener in it is skipped, and
+    // voiced (DEVIATION(DV1443)): the listeners an earlier radio of the same broadcast already sent it to; a listener in it is skipped, and
     // one who is sent it is added. Null for a line with one source.
     public virtual void play_tts(object target = null, DmList listeners = null, string message = null, object language = null, float range = 7, float volume_offset = 0, float ignore_observers = 0, object source_speaker = null, object speaker = null, float pitch = 0, string filter = null, string special_filters = null, float radio_frequency = 0, HashSet<object> voiced = null)
     {
@@ -143,16 +143,16 @@ public partial class datum_controller_subsystem_tts : datum_controller_subsystem
                 if (MathF.Round(sound_volume) <= 0)
                     continue; // tg plays it silent; the sink sends the volume rounded to a whole number, so one that rounds to 0 is silent too
                 if (voiced != null && voiced.Contains(listening_mob))
-                    continue; // DEVIATION(DVnew-1): already voiced from an earlier radio of this broadcast
+                    continue; // DEVIATION(DV1443): already voiced from an earlier radio of this broadcast
                 if (DmWorldState.Current.Sinks.Messages.Tts(listening_mob.client, actual_target, heard, speaker as string, pitch, sound_volume, filter, special_filters, radio_frequency, own))
-                    voiced?.Add(listening_mob); // DEVIATION(DVnew-1): only a copy the sink sent takes the listener's turn
+                    voiced?.Add(listening_mob); // DEVIATION(DV1443): only a copy the sink sent takes the listener's turn
             }
             else if (actual_target == null)
             {
                 if (voiced != null && voiced.Contains(listening_mob))
-                    continue; // DEVIATION(DVnew-1): already voiced from an earlier radio of this broadcast
+                    continue; // DEVIATION(DV1443): already voiced from an earlier radio of this broadcast
                 if (DmWorldState.Current.Sinks.Messages.Tts(listening_mob.client, null, heard, speaker as string, pitch, sound_volume, filter, special_filters, radio_frequency, own))
-                    voiced?.Add(listening_mob); // DEVIATION(DVnew-1): only a copy the sink sent takes the listener's turn
+                    voiced?.Add(listening_mob); // DEVIATION(DV1443): only a copy the sink sent takes the listener's turn
             }
         }
         // tg: :204-226  the threed_sound datums that move the playing sound with its speaker: the client keeps the voice on the speaker
@@ -197,7 +197,7 @@ public partial class datum_controller_subsystem_tts : datum_controller_subsystem
     }
 
     // tg: code/controllers/subsystem/tts.dm:396-437  the radio's half of fire: each queued broadcast whose line is completed plays to its hearers
-    // from the radios that received it, garbled past the compression threshold; the completed lines expire after 30 s. DEVIATION(DVnew-1): each
+    // from the radios that received it, garbled past the compression threshold; the completed lines expire after 30 s. DEVIATION(DV1443): each
     // hearer gets the broadcast once, from the first radio that reaches them (tg plays it from every radio, so a listener near several hears
     // it several times); the set is local to the broadcast, so nothing is kept between broadcasts. DEVIATION(DV262):
     // called when a line is completed or a broadcast is queued, not every tick (the subsystem has no requests to wait on).
@@ -210,7 +210,7 @@ public partial class datum_controller_subsystem_tts : datum_controller_subsystem
                 continue;
 
             DmList tts_request = (completed_tts_messages[identifier] as DmList)[TTS_REQUEST_REF] as DmList;
-            var voiced = new HashSet<object>(ReferenceEqualityComparer.Instance); // DEVIATION(DVnew-1): this broadcast's listeners so far
+            var voiced = new HashSet<object>(ReferenceEqualityComparer.Instance); // DEVIATION(DV1443): this broadcast's listeners so far
             foreach (object radio in Dm.each(radio_list?.Copy()))
             {
                 DmList hearer_list = radio_list[radio] as DmList;
