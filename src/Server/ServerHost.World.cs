@@ -1346,6 +1346,16 @@ public sealed partial class ServerHost
             s.CloseAfterTick = true; // the reason is set already for a kick; ClientDeleted otherwise
     }
 
+    void IClientHost.ClientBanned(client player, string text)
+    {
+        Session s = SessionOfClient(player);
+        if (s != null && s.CloseReason == DisconnectReason.None)
+        {
+            s.CloseReason = DisconnectReason.Banned;
+            s.CloseText = text;
+        }
+    }
+
     void IClientHost.ClientReconnect(client player)
     {
         Session s = SessionOfClient(player);

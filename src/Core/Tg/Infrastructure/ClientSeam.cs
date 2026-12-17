@@ -38,6 +38,12 @@ public interface IClientHost
     /// host does it after the tick; a host without connections does nothing.
     /// </summary>
     void ClientReconnect(client player) { }
+
+    /// <summary>
+    /// A server ban is about to delete <paramref name="player"/> (tg's notify_all_banned_players): the host gives the disconnection the ban's
+    /// reason and <paramref name="text"/> instead of a plain deleted client. A host without connections does nothing.
+    /// </summary>
+    void ClientBanned(client player, string text) { }
 }
 
 /// <summary>
@@ -124,6 +130,13 @@ public static partial class ClientSeam
     {
         World world = World.CurrentOrNull;
         if (world != null && player != null) Slot.Of(world).Host?.ClientReconnect(player);
+    }
+
+    /// <summary>Tells the ambient world's host that <paramref name="player"/> is disconnected by a ban (<see cref="IClientHost.ClientBanned"/>).</summary>
+    public static void NotifyClientBanned(client player, string text)
+    {
+        World world = World.CurrentOrNull;
+        if (world != null && player != null) Slot.Of(world).Host?.ClientBanned(player, text);
     }
 
     // ---- host to engine (M1 P1) ----

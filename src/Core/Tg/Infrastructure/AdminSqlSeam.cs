@@ -24,6 +24,30 @@ public sealed record AdminMessageNew(string Type, string TargetCkey, string Admi
 /// <summary>A row of tg's <c>known_alts</c> table.</summary>
 public sealed record KnownAltRow(long Id, string Ckey1, string Ckey2, string AdminCkey);
 
+/// <summary>
+/// create_ban's and edit_ban's lookup of the player (sql_ban_system.dm:557, :888): whether the player table knows the ckey, the player's key
+/// and last address, and the bantime of the edited ban.
+/// </summary>
+public sealed record BanPlayerRow(bool Known, string Key, string Ip, string BanTime);
+
+/// <summary>The values of create_ban's MassInsert (sql_ban_system.dm:620), one row per role: the expiry is now plus <c>Duration</c> <c>Interval</c>s, none when null.</summary>
+public sealed record BanNew(string RoundId, double? Duration, string Interval, bool AppliesToAdmins, string Reason, string Ckey, string Ip, string AdminCkey,
+    string AdminIp, string Who, string AdminWho);
+
+/// <summary>The unban panel's search (sql_ban_system.dm:672): a null field matches every ban.</summary>
+public sealed record BanSearch(string Ckey, string AdminCkey, string Ip);
+
+/// <summary>A ban as the unban panel lists it (sql_ban_system.dm:697): the keys are the player table's keys where it knows them, the duration in minutes.</summary>
+public sealed record BanPanelRow(long Id, string BanTime, string RoundId, string Role, string ExpirationTime, long? Duration, bool Expired, bool AppliesToAdmins,
+    string Reason, string Key, string Ip, string AdminKey, bool Edited, string UnbannedTime, string UnbannedKey, string UnbannedRoundId);
+
+/// <summary>
+/// edit_ban's UPDATE (sql_ban_system.dm:945): the ban <c>Id</c>, or with <c>Mirror</c> every ban made at <c>MirrorBanTime</c> with the old key and
+/// address; the new expiry is each ban's bantime plus <c>Duration</c> <c>Interval</c>s, none when null.
+/// </summary>
+public sealed record BanEdit(long Id, bool Mirror, double? Duration, string Interval, bool AppliesToAdmins, string Reason, string Ckey, string Ip, string ChangeMessage,
+    string MirrorBanTime, string OldCkey, string OldIp);
+
 /// <summary>A row of tg's <c>ticket</c> table as the ticket history reads it.</summary>
 public sealed record TicketLogRow(string Action, string Message, string Timestamp, string Recipient, string Sender);
 
@@ -195,6 +219,35 @@ public interface IAdminSql
     /// roles; with <paramref name="mustApplyToAdmins"/> only a ban that applies to admins counts. Null when it fails.
     /// </summary>
     bool? IsBannedFrom(string ckey, IReadOnlyList<string> roles, bool mustApplyToAdmins);
+
+    // ---- sql_ban_system.dm's ban and unban panels ----
+
+    /// <summary>create_ban's and edit_ban's player lookup; null when the query fails.</summary>
+    BanPlayerRow BanPlayer(string ckey, long? banId);
+
+    /// <summary>create_ban's MassInsert of a ban per role; false when it fails.</summary>
+    bool CreateBans(BanNew ban, IReadOnlyList<string> roles);
+
+    /// <summary>unban_panel's count of the bans the search matches; null when it fails.</summary>
+    long? CountBans(BanSearch search);
+
+    /// <summary>unban_panel's search, newest first, a page of <paramref name="take"/> after <paramref name="skip"/>; null when it fails.</summary>
+    List<BanPanelRow> SearchBans(BanSearch search, int skip, int take);
+
+    /// <summary>unban's UPDATE (:810); false when it fails.</summary>
+    bool LiftBan(long id, string adminCkey, string adminIp, string roundId, string changeMessage);
+
+    /// <summary>reban's UPDATE (:856); false when it fails.</summary>
+    bool Reban(long id, string changeMessage);
+
+    /// <summary>edit_ban's UPDATE; false when it fails.</summary>
+    bool EditBans(BanEdit edit);
+
+    /// <summary>ban_log's query (:999): the ban's edit log; null when it fails or the ban has none.</summary>
+    string BanEdits(long id);
+
+    /// <summary>can_place_additional_admin_ban's count (:1038) of the admin's active admin bans (made at distinct times); null when it fails.</summary>
+    long? AdminBanCount(string adminCkey);
 
     // ---- the ticket log (blackbox.dm:295) and its history (player_ticket_history.dm) ----
 

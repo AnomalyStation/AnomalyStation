@@ -4542,10 +4542,10 @@ type	/datum/admin_verb/list_dna	/datum/admin_verb	code/modules/admin/admin_verbs
 proc	/datum/admin_verb/list_dna	__avd_do_verb	code/modules/admin/admin_verbs.dm:144	user,structured_args	yes	full	proc
 type	/datum/admin_verb/list_fingerprints	/datum/admin_verb	code/modules/admin/admin_verbs.dm:148	live	datum_admin_verb_list_fingerprints	1	0
 proc	/datum/admin_verb/list_fingerprints	__avd_do_verb	code/modules/admin/admin_verbs.dm:148	user,structured_args	yes	full	proc
-type	/datum/admin_verb/ban_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:152	inert	datum_admin_verb_ban_panel	0	0
-proc	/datum/admin_verb/ban_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:152	user,structured_args	no	-	proc
-type	/datum/admin_verb/unban_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:156	inert	datum_admin_verb_unban_panel	0	0
-proc	/datum/admin_verb/unban_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:156	user,structured_args	no	-	proc
+type	/datum/admin_verb/ban_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:152	live	datum_admin_verb_ban_panel	1	0
+proc	/datum/admin_verb/ban_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:152	user,structured_args	yes	full	proc
+type	/datum/admin_verb/unban_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:156	live	datum_admin_verb_unban_panel	1	0
+proc	/datum/admin_verb/unban_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:156	user,structured_args	yes	full	proc
 type	/datum/admin_verb/game_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:160	live	datum_admin_verb_game_panel	1	0
 proc	/datum/admin_verb/game_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:160	user,structured_args	yes	full	proc
 type	/datum/admin_verb/poll_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:164	live	datum_admin_verb_poll_panel	1	0
@@ -33275,17 +33275,17 @@ proc	/datum/admins	poll_management_panel	code/modules/admin/poll_management.dm:9
 proc	/datum/admins	poll_parse_href	code/modules/admin/poll_management.dm:243	href_list,poll	yes	full	proc root
 proc	/datum/admins	poll_option_panel	code/modules/admin/poll_management.dm:482	poll,option	yes	full	proc root
 proc	/datum/admins	poll_option_parse_href	code/modules/admin/poll_management.dm:540	href_list,poll,option	yes	full	proc root
-proc	/datum/admins	ban_panel	code/modules/admin/sql_ban_system.dm:187	player_key,player_ip,player_cid,role,duration,applies_to_admins,reason,edit_id,page,admin_key	no	-	proc root
-proc	/datum/admins	ban_parse_href	code/modules/admin/sql_ban_system.dm:427	href_list	no	-	proc root
-proc	/datum/admins	create_ban	code/modules/admin/sql_ban_system.dm:549	player_key,ip_check,player_ip,cid_check,player_cid,use_last_connection,applies_to_admins,duration,interval,severity,reason,roles_to_ban	no	-	proc root
-proc	/datum/admins	unban_panel	code/modules/admin/sql_ban_system.dm:650	player_key,admin_key,player_ip,player_cid,page	no	-	proc root
-proc	/datum/admins	unban	code/modules/admin/sql_ban_system.dm:798	ban_id,player_key,player_ip,player_cid,role,page,admin_key	no	-	proc root
-proc	/datum/admins	reban	code/modules/admin/sql_ban_system.dm:838	ban_id,applies_to_admins,player_key,player_ip,player_cid,role,page,admin_key	no	-	proc root
-proc	/datum/admins	edit_ban	code/modules/admin/sql_ban_system.dm:880	ban_id,player_key,ip_check,player_ip,cid_check,player_cid,use_last_connection,applies_to_admins,duration,interval,reason,mirror_edit,old_key,old_ip,old_cid,old_applies,admin_key,page,changes,is_server_ban	no	-	proc root
-proc	/datum/admins	ban_log	code/modules/admin/sql_ban_system.dm:993	ban_id	no	-	proc root
-proc	/datum/admins	ban_target_string	code/modules/admin/sql_ban_system.dm:1012	player_key,player_ip,player_cid	no	-	proc root
-proc	/datum/admins	can_place_additional_admin_ban	code/modules/admin/sql_ban_system.dm:1037	admin_ckey	no	-	proc root
-proc	/datum/admins	notify_all_banned_players	code/modules/admin/sql_ban_system.dm:1079	banned_player_ckey,banned_player_ip,banned_player_cid,banned_player_message,banned_other_message,kick_banned_players,applies_to_admins	no	-	proc root
+proc	/datum/admins	ban_panel	code/modules/admin/sql_ban_system.dm:187	player_key,player_ip,player_cid,role,duration,applies_to_admins,reason,edit_id,page,admin_key	yes	full	proc root
+proc	/datum/admins	ban_parse_href	code/modules/admin/sql_ban_system.dm:427	href_list	yes	full	proc root
+proc	/datum/admins	create_ban	code/modules/admin/sql_ban_system.dm:549	player_key,ip_check,player_ip,cid_check,player_cid,use_last_connection,applies_to_admins,duration,interval,severity,reason,roles_to_ban	yes	full	proc root
+proc	/datum/admins	unban_panel	code/modules/admin/sql_ban_system.dm:650	player_key,admin_key,player_ip,player_cid,page	yes	full	proc root
+proc	/datum/admins	unban	code/modules/admin/sql_ban_system.dm:798	ban_id,player_key,player_ip,player_cid,role,page,admin_key	yes	full	proc root
+proc	/datum/admins	reban	code/modules/admin/sql_ban_system.dm:838	ban_id,applies_to_admins,player_key,player_ip,player_cid,role,page,admin_key	yes	full	proc root
+proc	/datum/admins	edit_ban	code/modules/admin/sql_ban_system.dm:880	ban_id,player_key,ip_check,player_ip,cid_check,player_cid,use_last_connection,applies_to_admins,duration,interval,reason,mirror_edit,old_key,old_ip,old_cid,old_applies,admin_key,page,changes,is_server_ban	yes	full	proc root
+proc	/datum/admins	ban_log	code/modules/admin/sql_ban_system.dm:993	ban_id	yes	full	proc root
+proc	/datum/admins	ban_target_string	code/modules/admin/sql_ban_system.dm:1012	player_key,player_ip,player_cid	yes	full	proc root
+proc	/datum/admins	can_place_additional_admin_ban	code/modules/admin/sql_ban_system.dm:1037	admin_ckey	yes	full	proc root
+proc	/datum/admins	notify_all_banned_players	code/modules/admin/sql_ban_system.dm:1079	banned_player_ckey,banned_player_ip,banned_player_cid,banned_player_message,banned_other_message,kick_banned_players,applies_to_admins	yes	full	proc root
 proc	/datum/admins	stickyban	code/modules/admin/stickyban.dm:1	action,data	yes	full	proc root
 proc	/datum/admins	stickyban_gethtml	code/modules/admin/stickyban.dm:345	ckey	yes	full	proc root
 proc	/datum/admins	stickyban_show	code/modules/admin/stickyban.dm:378		yes	full	proc root
@@ -43574,15 +43574,15 @@ proc	/datum/job_report_menu	ui_act	code/modules/jobs/job_report.dm:58	action,par
 type	/datum/job_department	/datum	code/modules/jobs/departments/departments.dm:3	base	datum_job_department	1	0
 proc	/datum/job_department	add_job	code/modules/jobs/departments/departments.dm:33	job	yes	full	proc root
 proc	/datum/job_department	remove_job	code/modules/jobs/departments/departments.dm:38	job_type	yes	full	proc root
-proc	/datum/job_department	get_jobban_jobs	code/modules/jobs/departments/departments.dm:48		no	-	proc root
+proc	/datum/job_department	get_jobban_jobs	code/modules/jobs/departments/departments.dm:48		yes	full	proc root
 proc	/datum/job_department	generate_nation_name	code/modules/jobs/departments/departments.dm:52		yes	full	proc root
-proc	/datum/job_department	get_label_class	code/modules/jobs/departments/departments.dm:57		no	-	proc root
+proc	/datum/job_department	get_label_class	code/modules/jobs/departments/departments.dm:57		yes	full	proc root
 type	/datum/job_department/assistant	/datum/job_department	code/modules/jobs/departments/departments.dm:62	live	datum_job_department_assistant	1	0
 proc	/datum/job_department/assistant	generate_nation_name	code/modules/jobs/departments/departments.dm:68		yes	full	proc
 type	/datum/job_department/captain	/datum/job_department	code/modules/jobs/departments/departments.dm:74	live	datum_job_department_captain	0	0
 type	/datum/job_department/command	/datum/job_department	code/modules/jobs/departments/departments.dm:81	live	datum_job_department_command	0	0
-type	/datum/job_department/security	/datum/job_department	code/modules/jobs/departments/departments.dm:91	inert	datum_job_department_security	0	0
-proc	/datum/job_department/security	get_jobban_jobs	code/modules/jobs/departments/departments.dm:108		no	-	proc
+type	/datum/job_department/security	/datum/job_department	code/modules/jobs/departments/departments.dm:91	live	datum_job_department_security	1	0
+proc	/datum/job_department/security	get_jobban_jobs	code/modules/jobs/departments/departments.dm:108		yes	full	proc
 type	/datum/job_department/engineering	/datum/job_department	code/modules/jobs/departments/departments.dm:113	live	datum_job_department_engineering	0	0
 type	/datum/job_department/medical	/datum/job_department	code/modules/jobs/departments/departments.dm:130	live	datum_job_department_medical	0	0
 type	/datum/job_department/science	/datum/job_department	code/modules/jobs/departments/departments.dm:149	live	datum_job_department_science	0	0

@@ -288,6 +288,24 @@ public sealed partial class ServerHost
 
         public bool? IsBannedFrom(string ckey, IReadOnlyList<string> roles, bool mustApplyToAdmins) => A(db => db.IsBannedFrom(ckey, roles, mustApplyToAdmins));
 
+        public BanPlayerRow BanPlayer(string ckey, long? banId) => A(db => db.BanPlayer(ckey, banId));
+
+        public bool CreateBans(BanNew ban, IReadOnlyList<string> roles) => A(db => db.CreateBans(ban, roles));
+
+        public long? CountBans(BanSearch search) => A(db => db.CountBans(search));
+
+        public List<BanPanelRow> SearchBans(BanSearch search, int skip, int take) => A(db => db.SearchBans(search, skip, take));
+
+        public bool LiftBan(long id, string adminCkey, string adminIp, string roundId, string changeMessage) => A(db => db.LiftBan(id, adminCkey, adminIp, roundId, changeMessage));
+
+        public bool Reban(long id, string changeMessage) => A(db => db.Reban(id, changeMessage));
+
+        public bool EditBans(BanEdit edit) => A(db => db.EditBans(edit));
+
+        public string BanEdits(long id) => A(db => db.BanEdits(id));
+
+        public long? AdminBanCount(string adminCkey) => A(db => db.AdminBanCount(adminCkey));
+
         public bool LogTicket(long ticket, string action, string message, string recipient, string sender, string roundId, bool urgent)
             => A(db => db.LogTicket(ticket, action, message, recipient, sender, roundId, urgent));
 

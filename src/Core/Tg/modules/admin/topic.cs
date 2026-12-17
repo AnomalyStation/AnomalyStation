@@ -10,11 +10,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: CheckAdminHref and the holder's Topic with most of topic.dm's keys: the player panel's, the message system's, the tickets', the job
-// slots', the antagonist tools', the SDQL2 query links, the sticky ban panel's, the polls', the Round Status page's and the chat lines' links. Not
-// translated (a click on one tells the admin it is not available): the permissions panel's (editrightsbrowser*), the shuttle keys
-// trigger_centcom_recall, move_shuttle and unlock_shuttle, the ban panel's other keys (intervaltype, searchunban*, unbanpagecount, editbanid,
-// unbanid, rebanid, unbanlog; newbankey), makerobot, adminchecklaws, player_ticket_history, slowquery, ctf_toggle, tag_datum
-// and debug_z_levels.
+// slots', the antagonist tools', the SDQL2 query links, the sticky ban panel's, the banning and unbanning panels', the polls', the Round Status
+// page's and the chat lines' links. Not translated (a click on one tells the admin it is not available): the permissions panel's
+// (editrightsbrowser*), the shuttle keys trigger_centcom_recall, move_shuttle and unlock_shuttle, makerobot, adminchecklaws,
+// player_ticket_history, slowquery, ctf_toggle, tag_datum and debug_z_levels.
 
 // tg: code/modules/admin/holder2.dm:12
 public partial class datum_admins : datum
@@ -1665,8 +1664,49 @@ public partial class datum_admins : datum
 
         // tg: code/modules/admin/topic.dm:1218
         else if (Dm.truthy(href_list["newbankey"]))
-            // ban_panel(player_key, player_ip, player_cid): the ban panel (sql_ban_system.dm; only is_banned_from is ported, and the bans database)
-            admin_deferred("code/modules/admin/topic.dm:1222", "The ban panel: ban_panel of newbankey (sql_ban_system.dm; the bans database), the console's ban command bans a key");
+        {
+            object player_key = href_list["newbankey"];
+            object player_ip = href_list["newbanip"];
+            object player_cid = href_list["newbancid"];
+            ban_panel(player_key, player_ip, player_cid);
+        }
+
+        // tg: :1224  the panel's form (intervaltype) is the banning panel's links here (DV1370)
+        else if (Dm.truthy(href_list["banpanelfield"]) || Dm.truthy(href_list["banpanelrole"]) || Dm.truthy(href_list["banpanelgroup"]) || Dm.truthy(href_list["banpanelsubmit"]))
+            await ban_panel_topic(href_list);
+
+        else if (Dm.truthy(href_list["unbanpanelfield"]))
+            await unban_panel_field(href_list);
+
+        // tg: code/modules/admin/topic.dm:1230
+        else if (Dm.truthy(href_list["searchunbankey"]) || Dm.truthy(href_list["searchunbanadminkey"]) || Dm.truthy(href_list["searchunbanip"]) || Dm.truthy(href_list["searchunbancid"]))
+            unban_panel(href_list["searchunbankey"], href_list["searchunbanadminkey"], href_list["searchunbanip"], href_list["searchunbancid"]);
+
+        // tg: code/modules/admin/topic.dm:1237
+        else if (Dm.truthy(href_list["unbanpagecount"]))
+            unban_panel(href_list["unbankey"], href_list["unbanadminkey"], href_list["unbanip"], href_list["unbancid"], href_list["unbanpagecount"]);
+
+        // tg: code/modules/admin/topic.dm:1245
+        else if (Dm.truthy(href_list["editbanid"]))
+        {
+            object duration = href_list["editbanduration"];
+            object applies_to_admins = text2num(href_list["editbanadmins"]);
+            object reason = href_list["editbanreason"]; // tg url_decodes it once more; the link encodes it once and Topic decodes it
+            ban_panel(href_list["editbankey"], href_list["editbanip"], href_list["editbancid"], href_list["editbanrole"], Dm.truthy(duration) ? duration : BAN_PANEL_PERMANENT,
+                applies_to_admins, reason, href_list["editbanid"], href_list["editbanpage"], href_list["editbanadminkey"]);
+        }
+
+        // tg: code/modules/admin/topic.dm:1258
+        else if (Dm.truthy(href_list["unbanid"]))
+            await unban(href_list["unbanid"], href_list["unbankey"], href_list["unbanip"], href_list["unbancid"], href_list["unbanrole"], href_list["unbanpage"], href_list["unbanadminkey"]);
+
+        // tg: code/modules/admin/topic.dm:1268
+        else if (Dm.truthy(href_list["rebanid"]))
+            await reban(href_list["rebanid"], href_list["applies_to_admins"], href_list["rebankey"], href_list["rebanip"], href_list["rebancid"], href_list["rebanrole"], href_list["rebanpage"], href_list["rebanadminkey"]);
+
+        // tg: code/modules/admin/topic.dm:1279
+        else if (Dm.truthy(href_list["unbanlog"]))
+            ban_log(href_list["unbanlog"]);
 
         // tg: code/modules/admin/topic.dm:1332
         else if (Dm.truthy(href_list["admincommend"]))

@@ -45402,8 +45402,8 @@ public partial class datum_job_department_command : datum_job_department
     }
 }
 
-// tg: code/modules/jobs/departments/departments.dm:91
-[DmPath("/datum/job_department/security"), DmGeneratedOnly, DmInert]
+// tg: code/modules/jobs/departments/departments.dm:91 (the var block of a hand-written class)
+[DmPath("/datum/job_department/security")]
 public partial class datum_job_department_security : datum_job_department
 {
     // tg: code/modules/jobs/departments/departments.dm:91

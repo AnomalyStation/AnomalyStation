@@ -60,7 +60,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | **done**, section 7 |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | **done**, section 7 |
-| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | resumed (D446, after the emissives, logs and database) |
+| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | in progress (part 1 of 3: the ban and unban panels) |
 | B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | **done**, section 7 |
 | B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | **done** (3 parts), section 7 |
 | B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | **done**, section 7 (the client download waits for a protocol message) |
@@ -794,6 +794,13 @@ not-translated). Tests: core `PathMapTests` (distances against the jump point se
 `AdminDebugWindowsGameplayTests` (the Pathmap Test draws its map and the path). B19 is done.
 
 **B21, the admin verbs left.** Reset Tram, Make pAI, Create Black Market Item, the AI triumvirate toggle and Set Round End Sound (a game sound, DV1400); There Can Be Only One with the highlander antagonist, its claymore and the robot kind, wired to the Secrets panel's tripleAI and onlyone rows; the gondola pod's mob; the proc call circuit component with its client window; Possess and Release with the object possession component, Check Bomb Impact, Manage Religious Sect, Populate World, the OOC colour verbs, the card verbs, Admin ESP, Pause Camera Updates, the admin PM panel and context verbs, Create or Modify Area, Spawn Debug Full Crew (DV1401: the spawn text overlay waits for a client) and UnPrison; the newscaster's, the newspaper's and the admin newscaster's photos reach their windows. The verbs with nothing to work on here (BYOND's caches and hub, the 2D HUD tests, file generators, the RETA module) have rows in not-translated section 380b; the ban, unban and permissions panels are B15's. Tests: `AdminEventVerbsGameplayTests` (19400), `AdminVerbsLeftGameplayTests` (19401-19406), `CircuitComponentWindowsTests`. B21 is done.
+
+**B15 part 1 of 3: the banning and unbanning panels.** `sql_ban_system.dm`'s `ban_panel`, `ban_parse_href`, `create_ban`, `unban_panel`,
+`unban`, `reban`, `edit_ban`, `ban_log`, `ban_target_string`, `can_place_additional_admin_ban` and `notify_all_banned_players` are live
+(`sql_ban_system.panels.cs`) on the host's `ban` table (nine `IAdminSql` queries, `ServerDatabase.BanPanels.cs`), with topic.dm's ban keys,
+the Banning Panel and Unbanning Panel verbs and the known alts' offer of the panel. The panels are browse pages of links (DV1370: the
+form is a draft, its Submit runs tg's `ban_parse_href`); a server ban disconnects with the Banned reason (`IClientHost.ClientBanned`).
+Departments' `get_jobban_jobs` and `get_label_class` are live. Gameplay test: an admin bans a key from the panel and lifts it.
 
 **B22, the smites and admin items left.** The Hitsplat and Stackout smites (`components/hitsplat.dm`), Fully Immerse with manual breathing, the Puzzgrid smite with its client window and Validate Puzzgrids (`config/puzzgrids.txt` shipped), the battle royale (implanter, remote, implant, controller, contestant role, kit box), the admin goggles' area view (lying flat over the floor, DV1405), the field debug multitool, the debug leash spawner, and the debug, admin, special and VR outfits. Deviations DV1405-DV1408. Tests: `AdminSmitesLeftGameplayTests` and `PuzzgridAndRoyaleGameplayTests` (19420-19421). B22 is done.
 

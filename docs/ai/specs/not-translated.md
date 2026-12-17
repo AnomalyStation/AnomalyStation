@@ -4451,7 +4451,6 @@ callees belong to later slices log once and return (`Dm.Deferred`):
 |---|---|---|---|---|
 | `code/modules/admin/topic.dm:75` | `editrights`: `edit_rights_topic` (the permissions panel) | the panel's rank link | AD8 | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:1142` | `centcomlookup`: the CentCom ban database over outside HTTP | the panel's Search link | never (outside services, D61) | `modules/admin/topic.cs` |
-| `code/modules/admin/topic.dm:1218` | `newbankey`: the Ban Panel verb (the panel's Ban button tells the admin it is not available yet and logs nothing; the console's `ban` bans) | the panel's Ban link | AD9 (bans) | `modules/admin/topic.cs` |
 
 ## 284. The admin tools left by the smites and the fun verbs (D362 AD4, D370)
 
@@ -4605,7 +4604,6 @@ AD13d1 made tg's notes, memos, watchlist and messages, the known alts panel, the
 | `code/modules/client/client_procs.dm:587` | `convert_notes_sql`, the import of BYOND's old notes savefile | a key's first connection | none (the port never had that savefile) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:401`, `:907` | `add_system_note` for a spoofed client version and the aimbot check | a login, a suspicious click rate | none | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:566` | `validate_key_in_db` | a login | none | `modules/client/client_procs.cs` |
-| `code/modules/admin/known_alts.dm` (after an add) | the ban panel offered for the new alt (DV1063) | adding a known alt | the ban panel | `modules/admin/known_alts.cs` |
 | `code/modules/client/verbs/ooc.dm` (`self_notes`, `self_playtime`) | a player's menu entry for their own notes and playtime (the verbs work; the stat panel lists mob verbs only and the escape menu has no button) | a player | the client's verb menu | `modules/client/verbs/ooc.cs` |
 
 ## 299. Polls, sticky bans, the VPN whitelist and the achievements panel (D362 AD13, D370)

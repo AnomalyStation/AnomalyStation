@@ -214,6 +214,53 @@ public sealed class AdminSqlPanelsGameplayTests : IDisposable
     // ---- notes, memos, watchlist, messages ----
 
     [Fact]
+    public void An_admin_bans_a_key_from_the_banning_panel_and_lifts_it_from_the_unbanning_panel()
+    {
+        var (w, boss, dbg, pleb) = Start();
+        using (w)
+        {
+            // an admin without the ban right gets no panel, and its links do nothing
+            ForgeHolder(w, "dbg", "newbankey=Pleb");
+            Assert.Null(Browse(dbg, "Banning Panel"));
+
+            Verb(w, boss, "ban_panel");
+            Assert.True(Browse(boss, "Banning Panel") != null, Open(boss) + "\n" + w.Err);
+            Click(w, boss, "banpanelfield=keycheck");
+            Click(w, boss, "banpanelfield=keytext");
+            Submit(w, boss, "TextInputModal", UiValue.Of("Pleb"));
+            Click(w, boss, "banpanelvalue=permanent");
+            Click(w, boss, "banpanelvalue=server");
+            Click(w, boss, "banpanelvalue=high");
+            Click(w, boss, "banpanelfield=reason");
+            Submit(w, boss, "TextInputModal", UiValue.Of("griefing the <b>bar</b>"));
+            Click(w, boss, "banpanelsubmit=1");
+            w.Run(Second);
+
+            // tg's create_ban: the ban row with the key's last address, the note, and the banned player disconnected
+            Assert.Equal(DisconnectReason.Banned, pleb.Client.CloseCode);
+            ServerDatabase.BanRow ban = Assert.Single(Db(w).ActiveBans("pleb", null, "Server"));
+            Assert.Null(ban.ExpirationTime);
+            Assert.Contains("griefing", ban.Reason, StringComparison.Ordinal);
+            Assert.DoesNotContain("<b>", ban.Reason, StringComparison.Ordinal);
+            AdminMessageRow note = Assert.Single(Db(w).MessagesOfKey("pleb"));
+            Assert.Equal("high", note.Severity);
+            Assert.Contains("Banned from the server permanently", note.Text, StringComparison.Ordinal);
+
+            // the unbanning panel finds it by key; Unban asks and lifts it
+            Verb(w, boss, "unban_panel");
+            Click(w, boss, "unbanpanelfield=key");
+            Submit(w, boss, "TextInputModal", UiValue.Of("Pleb"));
+            string html = Page(Browse(boss, "Unbanning Panel"));
+            Assert.Contains("Permanent ban", html, StringComparison.Ordinal);
+            Click(w, boss, "unbanid=" + ban.Id.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            Choose(w, boss, "Yes");
+            Assert.Empty(Db(w).ActiveBans("pleb", null, "Server"));
+            Assert.Contains("Unbanned by", Page(Browse(boss, "Unbanning Panel")), StringComparison.Ordinal);
+            Assert.Equal(0, Runtimes(w));
+        }
+    }
+
+    [Fact]
     public void A_note_made_through_the_notes_page_is_listed_with_its_text_escaped_and_survives_a_restart()
     {
         const string text = "broke the <b>air</b> alarm'; DROP TABLE messages;-- [x]";

@@ -123,6 +123,28 @@ public partial class datum_admins : datum
     }
 }
 
+// tg: code/modules/admin/admin_verbs.dm:152  ADMIN_VERB(ban_panel, R_BAN, "Banning Panel", "Ban players here.", ADMIN_CATEGORY_MAIN)
+public partial class datum_admin_verb_ban_panel : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        user.holder.ban_panel();
+        BLACKBOX_LOG_ADMIN_VERB("Banning Panel");
+        await DmTask.CompletedTask;
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:156  ADMIN_VERB(unban_panel, R_BAN, "Unbanning Panel", "Unban players here.", ADMIN_CATEGORY_MAIN)
+public partial class datum_admin_verb_unban_panel : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        user.holder.unban_panel();
+        BLACKBOX_LOG_ADMIN_VERB("Unbanning Panel");
+        await DmTask.CompletedTask;
+    }
+}
+
 // tg: code/modules/admin/admin_verbs.dm:160  ADMIN_VERB(game_panel, R_ADMIN, "Game Panel", "Look at the state of the game.", ADMIN_CATEGORY_GAME)
 public partial class datum_admin_verb_game_panel : datum_admin_verb
 {

@@ -45,3 +45,23 @@ public partial class datum_job_department : datum
         }
     }
 }
+
+public partial class datum_job_department
+{
+    // tg: code/modules/jobs/departments/departments.dm:48
+    public virtual DmList get_jobban_jobs() => department_jobs.Copy();
+
+    /// Returns a simplifed spaceless string for use in stuff like CSS.
+    // tg: code/modules/jobs/departments/departments.dm:57
+    public virtual string get_label_class() => Dm.str(LOWER_TEXT(replacetext(department_name, " ", "_")));
+}
+
+public partial class datum_job_department_security
+{
+    // tg: code/modules/jobs/departments/departments.dm:108
+    public override DmList get_jobban_jobs()
+    {
+        // Captains often fulfill security duties so they are considered part of the security department for jobbans
+        return (DmList)Dm.bitor(base.get_jobban_jobs(), SSjob.get_job_type(typeof(datum_job_captain)));
+    }
+}

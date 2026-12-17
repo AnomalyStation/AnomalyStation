@@ -547,9 +547,9 @@ public partial class datum_admin_verb_list_fingerprints
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:152
-[DmPath("/datum/admin_verb/ban_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_ban_panel : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:152 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/ban_panel")]
+public partial class datum_admin_verb_ban_panel
 {
     // tg: code/modules/admin/admin_verbs.dm:152
     public datum_admin_verb_ban_panel()
@@ -562,9 +562,9 @@ public partial class datum_admin_verb_ban_panel : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:156
-[DmPath("/datum/admin_verb/unban_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_unban_panel : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:156 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/unban_panel")]
+public partial class datum_admin_verb_unban_panel
 {
     // tg: code/modules/admin/admin_verbs.dm:156
     public datum_admin_verb_unban_panel()
