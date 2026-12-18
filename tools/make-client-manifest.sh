@@ -38,6 +38,8 @@ entry() {
     entries="$entries
     \"$1\": { \"url\": \"${base%/}/$2\", \"sha256\": \"$sha\", \"size\": $size, \"executable\": \"$3\"${signature:+, \"signature\": \"$signature\"} }"
 }
+# The launcher takes a signed build as official only when it starts the program named here (BuildSignature.OfficialExecutable in the
+# launcher's repository): a rename goes there too, or players are asked about every build as unofficial.
 entry win-x64 AnomalyStation-client-win-x64.zip win-x64/AnomalyStation.exe
 entry linux-x64 AnomalyStation-client-linux-x64.zip linux-x64/AnomalyStation.x86_64
 entry osx AnomalyStation-client-macos-universal.zip "macos/Anomaly Station.app/Contents/MacOS/Anomaly Station"

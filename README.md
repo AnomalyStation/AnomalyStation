@@ -30,6 +30,9 @@ tg's station working: atmospherics and power, medicine and surgery, chemistry, b
 Some jobs, Lavaland and most antagonists are still being ported, many objects still wait for their 3D models, and you
 will find bugs. See the [roadmap](docs/ROADMAP.md) and the [changelog](CHANGELOG.md).
 
+**Want to play?** Get the [launcher](https://github.com/AnomalyStation/AnomalyLauncher#download): it lists the servers,
+downloads the game and keeps it up to date, and plays any released version without an account.
+
 ## Mission
 
 - **Keep the soul, add a dimension.** Bring the game so many people love into a full 3D world you can move through

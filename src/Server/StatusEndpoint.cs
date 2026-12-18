@@ -11,7 +11,7 @@ namespace Anomaly.Server;
 
 /// <summary>
 /// D335: the server's answer to the launcher and its hub, <c>GET /status</c> over TCP on the game's port number: the name, the
-/// description, the mode, the map, the players, the round's time and the client build (the launcher's README has the JSON). The smallest HTTP there is:
+/// description, the mode, the map, the players, the round's time and the client build (the launcher repository's docs/hosting.md has the JSON). The smallest HTTP there is:
 /// one request per connection, read with a deadline and a size cap, answered and closed. The answer is a string the host's loop
 /// refreshes; this class reads nothing of the world.
 /// </summary>

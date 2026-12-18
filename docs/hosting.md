@@ -137,7 +137,7 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
 - `RECORD_PATH data/commands.log`: the run's commands, to replay a bug (`--replay`). Keep it in `data/`: an update replaces every other
   folder.
 
-For the launcher (the launcher's own repository, AnomalyLauncher, describes its side):
+For the launcher (the launcher's own repository, [AnomalyLauncher](https://github.com/AnomalyStation/AnomalyLauncher), describes its side):
 
 - `SERVER_NAME`, `SERVER_DESCRIPTION` and `SERVER_MODE` (free text, shown when set): what the launcher's server list shows, with
   the map the server has loaded.

@@ -35,6 +35,7 @@ for rid in $rids; do
         signature=$(printf 'anomaly-server-v1\n%s\n%s\n%s' "$version" "$rid" "$sha" | openssl dgst -sha256 -sign "$ANOMALY_SIGNING_KEY" | base64 | tr -d '\r\n')
         [ -n "$signature" ] || { echo "publish-server: signing failed" >&2; exit 1; }
     fi
+    # the launcher's BuildSignature.OfficialExecutable names these programs too: a rename goes there as well
     case $rid in win-*) run=run-server.cmd ;; *) run=run-server.sh ;; esac
     [ -z "$entries" ] || entries="$entries,"
     entries="$entries
