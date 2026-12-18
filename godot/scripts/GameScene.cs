@@ -350,6 +350,7 @@ public partial class GameScene : Node3D
         WorldLooks.Active = WorldLooks.Parse(FileAccess.FileExists(WorldLooksPath) ? FileAccess.GetFileAsString(WorldLooksPath) : null); // (before the map is planned)
         LoadZoneMaps(); // package 6b: the authored zones of the xenomorph frames, before any mob is drawn
         _map = GetNode<MapRenderer>("Map");
+        _map.GlowSwitched = LampGlowSwitched;
         _entities = GetNode<EntityLayer>("Entities");
         _rig = GetNode<CameraRig>("Rig");
         _photoCamera = new Anomaly.Client.Render.PhotoCamera { Name = "PhotoCamera" }; // DV685: the pictures tg's camera takes
@@ -412,6 +413,7 @@ public partial class GameScene : Node3D
         _light.Poses = _session.Poses;
         _light.ProneLightOrigin = _entities.ProneLightOrigin;
         _light.LightLayerBox = id => _map != null && _map.TryLightLayerBox(id, out Aabb tube) ? tube : null;
+        _light.BlinkingGlows = glows => { if (_map != null) _map.BlinkingGlows(glows); else glows.Clear(); };
         _light.Dynamic = System.Environment.GetEnvironmentVariable("ANOMALY_LIGHT_GRID") != "1"; // ANOMALY_LIGHT_GRID=1: start on the old grid, for side-by-side shots
         // D288's energies, tuned on MetaStation's pictures; ANOMALY_LAMP, ANOMALY_SUN and ANOMALY_SKY override them for tuning
         _light.LampStrength = EnvFloat("ANOMALY_LAMP", _light.LampStrength);

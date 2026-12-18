@@ -223,9 +223,10 @@ public sealed partial class ServerHost
             case DevVerb.Valve:
             case DevVerb.Door:
             case DevVerb.Ignite:
+            case DevVerb.Flicker:
             {
                 string name = dev.Verb == DevVerb.Breach ? "breach" : dev.Verb == DevVerb.Patch ? "patch" : dev.Verb == DevVerb.Valve ? "valve"
-                    : dev.Verb == DevVerb.Door ? "door" : "ignite";
+                    : dev.Verb == DevVerb.Door ? "door" : dev.Verb == DevVerb.Flicker ? "flicker" : "ignite";
                 turf spot;
                 mob_living who = null;
                 if (dev.X.HasValue && dev.Y.HasValue)
@@ -243,6 +244,7 @@ public sealed partial class ServerHost
                 return dev.Verb == DevVerb.Breach ? DevCommands.Breach(spot)
                     : dev.Verb == DevVerb.Patch ? DevCommands.Patch(spot)
                     : dev.Verb == DevVerb.Ignite ? DevCommands.Ignite(spot)
+                    : dev.Verb == DevVerb.Flicker ? DevCommands.Flicker(spot)
                     : dev.Verb == DevVerb.Door ? DevCommands.Door(spot)
                     : DevCommands.Valve(spot, who ?? requester);
             }

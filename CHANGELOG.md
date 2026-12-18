@@ -11,7 +11,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Vertical sync (off, on, adaptive) and a frame rate cap in the graphics settings.
 - An optional FSR 2.2 upscaler in the graphics settings (Upscaler): sharper than FSR 1.0 at a lower render scale; no preset turns it on.
-- A folding stepladder: carry it in both hands, unfold it under an opening and climb to the deck above; print it, buy it or find it in engineering.
+- A folding stepladder: carry it in both hands, unfold it under an opening and climb to the deck above; print it, buy it or find one around the station.
+- New wall tube, wall bulb and floor lamp models; a flickering lamp now blinks its glow as in tg.
+- A flickering lamp keeps its light, which blinks with its glow and fades in and out instead of switching; lamp tubes and bulbs glow 20% less.
+- A flickering lamp ticks as it blinks: the tube catches with a short buzz and clicks off, in step with its glow.
 - A click on food on a griddle or a plate takes that food itself, as in tg.
 - The chat window has a Command channel that runs a verb by name, the game preferences window lists the game settings, and tutorials name your real keys.
 - The chat window's light mode is a game preference; a toolbox soul and the grand ritual's finale give their achievements.

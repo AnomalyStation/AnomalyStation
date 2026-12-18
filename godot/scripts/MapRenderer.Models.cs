@@ -495,7 +495,10 @@ public partial class MapRenderer
     private Transform3D ClipTransform(StaticRecord record, ModelEntry model, string node, Vector3 pivot)
     {
         (float sx, float sy) = ModelMesh.Scale(model, TileSpace.TileSize, WorldScale.WallHeight, WorldScale.TableTop);
-        System.Numerics.Matrix4x4 m = record.Clip.FittedDelta(node, (float)(_clock - record.AnimationStart), sx, sy, model.FitWidth == "row" ? sy : sx);
+        float time = (float)(_clock - record.AnimationStart);
+        if (record.ClipLoops && record.Clip.Length > 0f)
+            time %= record.Clip.Length;
+        System.Numerics.Matrix4x4 m = record.Clip.FittedDelta(node, time, sx, sy, model.FitWidth == "row" ? sy : sx);
         var moved = new Transform3D(new Basis(new Vector3(m.M11, m.M12, m.M13), new Vector3(m.M21, m.M22, m.M23), new Vector3(m.M31, m.M32, m.M33)),
             new Vector3(m.M41, m.M42, m.M43));
         return new Transform3D(new Basis(Vector3.Up, record.ModelYaw), record.ModelOrigin + record.CarryOffset) * moved * new Transform3D(Basis.Identity, pivot);
@@ -517,7 +520,7 @@ public partial class MapRenderer
             }
             foreach ((PropInstance instance, string node, Vector3 pivot) in record.ClipParts)
                 record.Batch.SetModelTransform(instance, ClipTransform(record, record.Model, node, pivot));
-            record.ClipDone = _clock - record.AnimationStart >= record.Clip.Length;
+            record.ClipDone = !record.ClipLoops && _clock - record.AnimationStart >= record.Clip.Length;
         }
         _clipPlaying.RemoveWhere(static r => r.ClipDone);
     }

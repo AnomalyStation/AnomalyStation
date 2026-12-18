@@ -38,6 +38,22 @@ public partial class GameScene
         _sound.AchievementSound = _options.AchievementSound;
     }
 
+    // DEVIATION(DV1706): a flickering lamp ticks as its glow comes on (a strike, its buzz dying away when the glow goes out) and goes out
+    // (a drop); tg's flicker is silent. godot/assets/sounds/lamp_flicker (CC0).
+    private const float LampTickVolume = 40f, LampTickFade = 0.03f;
+    private const ushort LampTickChannels = 1025; // above tg's channels: the client's own, one per lamp (a shared one only fades a strike early)
+
+    private void LampGlowSwitched(long lamp, (int X, int Y, int Z) cell, bool on)
+    {
+        if (_sound == null)
+            return;
+        ushort channel = (ushort)(LampTickChannels + (int)((ulong)lamp % 4096));
+        if (!on)
+            _sound.FadeOwn(channel, LampTickFade);
+        string file = "res://assets/sounds/lamp_flicker/" + (on ? "strike" : "drop") + Random.Shared.Next(1, 9) + ".ogg";
+        _sound.PlayAt(file, LampTickVolume, cell.X, cell.Y, cell.Z, channel, pitch: 0.94f + 0.12f * Random.Shared.NextSingle());
+    }
+
     // tg's sound_achievement apply_to_client_updated: the picked sound once
     private void TestAchievementSound(string choice)
     {

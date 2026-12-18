@@ -5199,8 +5199,11 @@
       "source": { "width": 0.9, "height": 0.9 },
       "fit": { "width": "uniform", "height": 1.2 },
       "offset": [ 0, -0.145, -1.0 ],
+      "clips": {"tube_flickering": "flicker"},
       "parts": {
-        "model": "machines/lighting/light_tube_on.glb"
+        "model": {"file": "machines/lighting/light_tube_on.glb", "node": "Housing_and_Sockets"},
+        "Removable_Tube": {"file": "machines/lighting/light_tube_on.glb", "node": "Removable_Tube"},
+        "Emission_Overlay": {"file": "machines/lighting/light_tube_on.glb", "node": "Emission_Overlay"}
       }
     },
     {
@@ -5346,8 +5349,11 @@
       "source": { "width": 0.9, "height": 0.9 },
       "fit": { "width": "uniform", "height": 1.0 },
       "offset": [ 0, -0.45, -1.0 ],
+      "clips": {"bulb_flickering": "flicker"},
       "parts": {
-        "model": "machines/lighting/light_bulb_on.glb"
+        "model": {"file": "machines/lighting/light_bulb_on.glb", "node": "Housing_and_Socket"},
+        "Removable_Bulb": {"file": "machines/lighting/light_bulb_on.glb", "node": "Removable_Bulb"},
+        "Emission_Overlay": {"file": "machines/lighting/light_bulb_on.glb", "node": "Emission_Overlay"}
       }
     },
     {
@@ -5440,8 +5446,13 @@
       "source": { "width": 0.9, "height": 0.9 },
       "fit": { "width": "uniform", "height": 2.0 },
       "offset": [ 0, 0.035, 0 ],
+      "clips": {"floor_flickering": "flicker"},
       "parts": {
-        "model": "machines/lighting/light_floor_on.glb"
+        "model": {"file": "machines/lighting/light_floor_on.glb", "node": "Recessed_Housing"},
+        "Internal_Bulb_Socket": {"file": "machines/lighting/light_floor_on.glb", "node": "Internal_Bulb_Socket"},
+        "Removable_Bulb": {"file": "machines/lighting/light_floor_on.glb", "node": "Removable_Bulb"},
+        "Removable_Protective_Lens": {"file": "machines/lighting/light_floor_on.glb", "node": "Removable_Protective_Lens"},
+        "Emission_Overlay": {"file": "machines/lighting/light_floor_on.glb", "node": "Emission_Overlay"}
       }
     },
     {

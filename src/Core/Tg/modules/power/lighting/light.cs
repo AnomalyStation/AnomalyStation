@@ -288,13 +288,9 @@ public partial class obj_machinery_light : obj_machinery
                 }
             }
             area local_area = get_room_area() as area;
-            if (Dm.truthy(flickering))
-            {
-                brightness_set = brightness * bulb_low_power_brightness_mul;
-                power_set = bulb_low_power_pow_mul;
-                color_set = nightshift_light_color;
-            }
-            else if (Dm.truthy(local_area?.fire))
+            // DEVIATION(DV1704): a flickering lamp keeps its own light, which the client blinks in step with its flickering glow; tg dims it to
+            // a quarter of its range in the night shift's colour for the whole flicker, which in 3D reads as the lamp switched off
+            if (Dm.truthy(local_area?.fire))
             {
                 color_set = fire_colour;
                 power_set = fire_power;

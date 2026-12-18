@@ -1613,6 +1613,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _closets.Remove(record);
         _partFlicks.Remove(record);
         _clipPlaying.Remove(record);
+        _glowing.Remove(record);
         _sunTurning.Remove(record);
         _carried.Remove(record);
         _rideCarried.Remove(record);
@@ -1643,7 +1644,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.FrameParts.Clear();
         record.SunHeads.Clear();
         record.ClipParts.Clear();
+        record.GlowParts.Clear();
         record.Clip = null;
+        record.ClipLoops = false;
         record.Batch.Dirty = true;
     }
 
@@ -2265,9 +2268,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 _closets.Add(record);
         }
         // the clip of its state (ModelEntry.Clips: a stepladder unfolding) moves the parts whose nodes it keys, from when the state was first seen (StepClips)
-        // (keyed in the file of its first part)
-        if (model.Clips.TryGetValue(record.SeenState ?? string.Empty, out string clipName))
+        // (keyed in the file of its first part); else the clip of an overlay it shows, which loops while it shows, as the overlay's icon animation does (a lamp's flickering glow)
+        bool overlayClip = false;
+        if (!model.Clips.TryGetValue(record.SeenState ?? string.Empty, out string clipName) && model.Clips.Count > 0)
         {
+            clipName = (overlays ??= ModelOverlayStates(record, entry).ToHashSet()).Select(o => o == null ? null : model.Clips.GetValueOrDefault(o)).FirstOrDefault(c => c != null);
+            overlayClip = clipName != null;
+        }
+        if (clipName != null)
+        {
+            record.ClipLoops = overlayClip;
             record.Clip = _models.ClipOf(model.Parts[placements[0].Part].File, clipName);
             record.ModelOrigin = origin;
             record.ModelYaw = parts[0].Yaw;
@@ -2310,6 +2320,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 instance.Transform = HingeTransform(record, pivot, axis, spec.Degrees, move, spec.Flick, flickMove, openScale);
                 record.Hinged.Add((instance, pivot, axis, spec.Degrees, move, spec.Flick, flickMove, openScale));
             }
+            else if (record.Clip != null && record.Clip.Keys(spec?.Node) && record.ClipLoops && IsGlowPart(instance))
+            {
+                // DV1704: a flickering lamp's glow fades with its light (StepGlows) instead of the clip stepping its scale
+                instance.Transform = GlowRest(record, pivot);
+                record.GlowParts.Add((instance, instance.Color, spec.Node, pivot));
+            }
             else if (record.Clip != null && record.Clip.Keys(spec?.Node))
             {
                 instance.Transform = ClipTransform(record, model, spec.Node, pivot);
@@ -2325,6 +2341,19 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 instance.Transform = SpinTransform(record, pivot, axis, spec.Spin);
                 record.Spinning.Add((instance, pivot, axis, spec.Spin));
                 _spinners.Add(record);
+            }
+            if (IsGlowPart(instance) && !record.ClipLoops && record.GlowBlink != null)
+                record.GlowParts.Add((instance, instance.Color, null, default)); // the flicker over, its glow comes back up
+            if (IsGlowPart(instance) && (record.ClipLoops || record.GlowBlink != null))
+            {
+                if (record.GlowBlink == null)
+                {
+                    record.GlowBlink = new Anomaly.Client.Shared.Light.LampBlink(unchecked((int)record.Entity.Id ^ (int)(record.Entity.Id >> 32) ^ (int)Time.GetTicksMsec()));
+                    record.GlowLevel = 0f; // the flicker starts dark (tg's cut overlays)
+                    record.GlowOn = false;
+                }
+                instance.Color = GlowColor(instance.Color, record.GlowLevel);
+                _glowing.Add(record);
             }
             record.Instances.Add(instance);
             record.Batch.AddModel(instance);
@@ -2655,6 +2684,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         StepClosets(dt);
         StepPartFlicks(dt);
         StepClips();
+        StepGlows(dt);
         StepSunHeads(dt);
         StepBlinks();
         StepFrameParts();

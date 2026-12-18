@@ -214,6 +214,12 @@ public partial class LightLayer : Node3D
     /// <summary>The world box of a fixture's glowing light layer as the map draws it (MapRenderer.TryLightLayerBox); null: not drawn.</summary>
     internal Func<long, Aabb?> LightLayerBox { get; set; }
 
+    /// <summary>DV1704: fills in the lamps whose glow is fading now and its level, 0 dark to 1 lit (MapRenderer.BlinkingGlows).</summary>
+    internal Action<Dictionary<long, float>> BlinkingGlows { get; set; }
+    private readonly Dictionary<long, float> _glows = new();
+    private readonly HashSet<long> _blinks = new();
+    private readonly List<long> _blinksDone = new();
+
     /// <summary>The gases' optics of a cell (DV62, <c>GasFog.At</c>): a beam through gas is tinted and shortened; null: no gas.</summary>
     public Func<int, int, int, CellOptics> GasAt { get; set; }
 
@@ -580,6 +586,7 @@ public partial class LightLayer : Node3D
         {
             FadeLamps((float)delta);
             FlickerLamps();
+            BlinkLamps();
             PlaceCarriedLamps();
         }
         else
@@ -1382,6 +1389,33 @@ public partial class LightLayer : Node3D
         }
     }
 
+    // DV1704: a flickering lamp's light follows its fading glow (the same level); once the glow is lit again the light is its own again.
+    private void BlinkLamps()
+    {
+        if (BlinkingGlows == null)
+            return;
+        BlinkingGlows(_glows);
+        if (_glows.Count == 0 && _blinks.Count == 0)
+            return;
+        foreach ((long id, float level) in _glows)
+        {
+            if (!_lamps.TryGetValue(id, out Lamp lamp))
+                continue;
+            _blinks.Add(id);
+            lamp.Light.LightEnergy = lamp.Fade * lamp.Energy * level;
+        }
+        _blinksDone.Clear();
+        foreach (long id in _blinks)
+            if (!_glows.ContainsKey(id))
+                _blinksDone.Add(id);
+        foreach (long id in _blinksDone)
+        {
+            _blinks.Remove(id);
+            if (_lamps.TryGetValue(id, out Lamp lamp))
+                lamp.Light.LightEnergy = lamp.Fade * lamp.Energy;
+        }
+    }
+
     // Fades the lamps toward their targets (in and out over FadeSeconds, their shadows too) and frees the ones faded out.
     private void FadeLamps(float delta)
     {
@@ -1507,6 +1541,11 @@ public partial class LightLayer : Node3D
         if (LightLayerBox?.Invoke(id) is not Aabb tube || !_lit.TryGetValue(id, out var at))
             return false;
         Vector3 middle = tube.GetCenter();
+        // a lamp moved with its tile (a shuttle docking) is told before its model is planned at the new place: a tube still drawn at the old one is
+        // not drawn yet, and the lamp waits for it (PlaceCarriedLamps)
+        if (Math.Abs(middle.X - TileSpace.WorldX(at.X)) > TileSpace.TileSize || Math.Abs(middle.Z - TileSpace.WorldZ(at.Y)) > TileSpace.TileSize
+            || Math.Abs(middle.Y - TileSpace.WorldY(at.Z)) > TileSpace.LevelHeight)
+            return false;
         float outX = TileSpace.WorldX(at.X) - middle.X, outZ = TileSpace.WorldZ(at.Y) - middle.Z;
         lamp.Light.Position = Math.Abs(outX) > Math.Abs(outZ)
             ? middle + new Vector3(Math.Sign(outX) * (tube.Size.X / 2f + TubeLightGap), 0f, 0f)

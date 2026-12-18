@@ -6,7 +6,7 @@
 // the emission masks lie in the atlas itself (an id's third metric), not in a sampler of their own
 #define ANOMALY_NO_MASK_SAMPLER
 #include "res://shaders/emission_mask.gdshaderinc"
-global uniform float anomaly_lamp_glow; // how much a lamp model's light layer adds over its lit picture (12); its flag is its glow plus 2 (MapRenderer)
+global uniform float anomaly_lamp_glow; // how much a lamp model's light layer adds over its lit picture (9.6); its flag is its glow plus 2 (MapRenderer)
 
 // The atlas's pages are the layers (AtlasBuilder.PageHeight rows each); a picture lies in one page. atlas_size: one page's size.
 uniform sampler2DArray atlas : source_color, filter_nearest, repeat_disable;

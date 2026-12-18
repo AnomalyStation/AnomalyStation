@@ -373,6 +373,54 @@ public partial class SoundPlayer : Node
         Run(Mixer.Apply(new[] { play }, App.NowSeconds, Listener()));
     }
 
+    // tg's playsound: SOUND_RANGE, SOUND_FALLOFF_EXPONENT and its min_volume
+    private const float SoundRange = 15f, FalloffExponent = 2.5f, MinVolume = 3f;
+
+    /// <summary>
+    /// A sound of the client's own from a tile (a flickering lamp's tick, kept in step with the lamp's drawn glow): tg's playsound falloff
+    /// for the listener (<paramref name="volume"/> 0 to 100 at the source, none past SOUND_RANGE or on another level), on
+    /// <paramref name="channel"/> (above tg's 1024, so it never takes a sound of the server's), through the mixer as the server's sounds go.
+    /// </summary>
+    // shortcut: no occlusion or pressure muffle (the server works those out); fine for a quiet tick near its lamp, add them if one carries far
+    public void PlayAt(string file, float volume, int x, int y, int z, ushort channel, float pitch = 0f)
+    {
+        if (Mixer == null || Listener() is not ListenerTile listener || listener.Z != z)
+            return;
+        float dx = x - listener.X, dy = y - listener.Y, distance = MathF.Sqrt(dx * dx + dy * dy);
+        if (distance > SoundRange)
+            return;
+        float heard = volume - MathF.Pow(distance / SoundRange, 1f / FalloffExponent) * (volume - MinVolume);
+        var play = new SoundEvent
+        {
+            Kind = SoundKind.Play, Channel = channel, File = file, Volume = (byte)Math.Clamp(heard * 2f, 0f, 200f),
+            Positional = true, X = (byte)Math.Clamp(x, 0, 255), Y = (byte)Math.Clamp(y, 0, 255), Z = z, Frequency = pitch,
+        };
+        Run(Mixer.Apply(new[] { play }, App.NowSeconds, listener));
+    }
+
+    /// <summary>The client's own sound on <paramref name="channel"/> (<see cref="PlayAt"/>) dies away over <paramref name="seconds"/> instead of stopping dead.</summary>
+    public void FadeOwn(ushort channel, float seconds)
+    {
+        if (Mixer == null || !Mixer.TryGetChannel(channel, out VoiceRef v))
+            return;
+        if (v.Pool == VoicePool.Positional && _positional[v.Index] is { Playing: true, Stream: not null } from && from.VolumeDb > SoundMixer.SilentDb)
+        {
+            var fading = new AudioStreamPlayer3D
+            {
+                Name = "FadingOwn", Stream = from.Stream, Bus = from.Bus, VolumeDb = from.VolumeDb, PitchScale = from.PitchScale,
+                AttenuationModel = from.AttenuationModel, MaxDistance = from.MaxDistance, AttenuationFilterDb = from.AttenuationFilterDb,
+                DopplerTracking = from.DopplerTracking, EmissionAngleEnabled = false, PanningStrength = from.PanningStrength,
+            };
+            AddChild(fading);
+            fading.GlobalPosition = from.GlobalPosition;
+            fading.Play(from.GetPlaybackPosition());
+            Tween tween = CreateTween();
+            tween.TweenMethod(Callable.From<float>(g => fading.VolumeDb = SoundMixer.LinearToDb(g)), Mathf.DbToLinear(from.VolumeDb), 0f, seconds);
+            tween.TweenCallback(Callable.From(fading.QueueFree));
+        }
+        Run(Mixer.Apply(new[] { new SoundEvent { Kind = SoundKind.Stop, Channel = channel } }, App.NowSeconds, Listener()));
+    }
+
     public override void _Process(double delta)
     {
         using var frameProbe = Anomaly.Client.Dev.FrameProbe.Scope("SoundPlayer._Process");

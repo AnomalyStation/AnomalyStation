@@ -511,7 +511,7 @@ public partial class GameScene
         }
     }
 
-    private float _lampGlow = 12f, _bloomGain = 2f; // project.godot's anomaly_lamp_glow and anomaly_bloom_gain
+    private float _lampGlow = 9.6f, _bloomGain = 2f; // project.godot's anomaly_lamp_glow and anomaly_bloom_gain
 
     private void DrawViewTab()
     {

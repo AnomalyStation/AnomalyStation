@@ -5,44 +5,44 @@
     "insert_blender_m": [
       0,
       -0.0703125,
-      0.0421875
+      0.055
     ],
     "insert_godot_m": [
       0,
-      0.0421875,
+      0.055,
       0.0703125
     ],
     "parts": [
       {
         "name": "Housing_and_Sockets",
-        "mesh": "Housing_and_Sockets.042",
-        "triangles": 84,
+        "mesh": "light_tube_off_Housing_and_Sockets.002",
+        "triangles": 156,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "tube-empty"
       },
       {
         "name": "Removable_Tube",
-        "mesh": "Removable_Tube.036",
-        "triangles": 44,
+        "mesh": "light_tube_off_Removable_Tube.002",
+        "triangles": 84,
         "pivot_blender_m": [
           0.0,
           -0.0703125,
-          0.04218750074505806
+          0.054999999701976776
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_glass.002"
         ],
         "source_state": "tube"
       }
     ],
-    "triangles": 128
+    "triangles": 240
   },
   "light_tube_on": {
     "family": "tube",
@@ -50,58 +50,58 @@
     "insert_blender_m": [
       0,
       -0.0703125,
-      0.0421875
+      0.055
     ],
     "insert_godot_m": [
       0,
-      0.0421875,
+      0.055,
       0.0703125
     ],
     "parts": [
       {
+        "name": "Emission_Overlay",
+        "mesh": "light_tube_on_Emission_Overlay.004",
+        "triangles": 16,
+        "pivot_blender_m": [
+          0.0,
+          -0.0703125,
+          0.054999999701976776
+        ],
+        "materials": [
+          "Lighting_overlay.002"
+        ],
+        "source_state": "tube"
+      },
+      {
         "name": "Housing_and_Sockets",
-        "mesh": "Housing_and_Sockets.042",
-        "triangles": 84,
+        "mesh": "light_tube_on_Housing_and_Sockets.004",
+        "triangles": 156,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "tube-empty"
       },
       {
         "name": "Removable_Tube",
-        "mesh": "Removable_Tube.036",
-        "triangles": 44,
+        "mesh": "light_tube_on_Removable_Tube.004",
+        "triangles": 84,
         "pivot_blender_m": [
           0.0,
           -0.0703125,
-          0.04218750074505806
+          0.054999999701976776
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
-        ],
-        "source_state": "tube"
-      },
-      {
-        "name": "Emission_Overlay",
-        "mesh": "Emission_Overlay.048",
-        "triangles": 6,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "materials": [
-          "Light_Overlay_Original.006"
+          "Lighting_glass.002"
         ],
         "source_state": "tube"
       }
     ],
-    "triangles": 134
+    "triangles": 256
   },
   "light_tube_empty": {
     "family": "tube",
@@ -109,30 +109,30 @@
     "insert_blender_m": [
       0,
       -0.0703125,
-      0.0421875
+      0.055
     ],
     "insert_godot_m": [
       0,
-      0.0421875,
+      0.055,
       0.0703125
     ],
     "parts": [
       {
         "name": "Housing_and_Sockets",
-        "mesh": "Housing_and_Sockets.042",
-        "triangles": 84,
+        "mesh": "light_tube_empty_Housing_and_Sockets.002",
+        "triangles": 156,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "tube-empty"
       }
     ],
-    "triangles": 84
+    "triangles": 156
   },
   "light_tube_burned": {
     "family": "tube",
@@ -140,44 +140,44 @@
     "insert_blender_m": [
       0,
       -0.0703125,
-      0.0421875
+      0.055
     ],
     "insert_godot_m": [
       0,
-      0.0421875,
+      0.055,
       0.0703125
     ],
     "parts": [
       {
         "name": "Housing_and_Sockets",
-        "mesh": "Housing_and_Sockets.042",
-        "triangles": 84,
+        "mesh": "light_tube_burned_Housing_and_Sockets.002",
+        "triangles": 156,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "tube-empty"
       },
       {
         "name": "Removable_Tube",
-        "mesh": "Removable_Tube.038",
-        "triangles": 44,
+        "mesh": "light_tube_burned_Removable_Tube.002",
+        "triangles": 84,
         "pivot_blender_m": [
           0.0,
           -0.0703125,
-          0.04218750074505806
+          0.054999999701976776
         ],
         "materials": [
-          "Light_Damaged_Glass_Original.006"
+          "Lighting_glass.002"
         ],
         "source_state": "tube-burned"
       }
     ],
-    "triangles": 128
+    "triangles": 240
   },
   "light_tube_broken": {
     "family": "tube",
@@ -185,44 +185,44 @@
     "insert_blender_m": [
       0,
       -0.0703125,
-      0.0421875
+      0.055
     ],
     "insert_godot_m": [
       0,
-      0.0421875,
+      0.055,
       0.0703125
     ],
     "parts": [
       {
         "name": "Housing_and_Sockets",
-        "mesh": "Housing_and_Sockets.042",
-        "triangles": 84,
+        "mesh": "light_tube_broken_Housing_and_Sockets.002",
+        "triangles": 156,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "tube-empty"
       },
       {
         "name": "Removable_Tube",
-        "mesh": "Removable_Tube.039",
-        "triangles": 104,
+        "mesh": "light_tube_broken_Removable_Tube.002",
+        "triangles": 176,
         "pivot_blender_m": [
           0.0,
           -0.0703125,
-          0.04218750074505806
+          0.054999999701976776
         ],
         "materials": [
-          "Light_Damaged_Glass_Original.006"
+          "Lighting_glass.002"
         ],
         "source_state": "tube-broken"
       }
     ],
-    "triangles": 188
+    "triangles": 332
   },
   "light_tube_nightshift": {
     "family": "tube",
@@ -230,58 +230,58 @@
     "insert_blender_m": [
       0,
       -0.0703125,
-      0.0421875
+      0.055
     ],
     "insert_godot_m": [
       0,
-      0.0421875,
+      0.055,
       0.0703125
     ],
     "parts": [
       {
+        "name": "Emission_Overlay",
+        "mesh": "light_tube_nightshift_Emission_Overlay.002",
+        "triangles": 16,
+        "pivot_blender_m": [
+          0.0,
+          -0.0703125,
+          0.054999999701976776
+        ],
+        "materials": [
+          "Lighting_nightshift"
+        ],
+        "source_state": "tube_nightshift"
+      },
+      {
         "name": "Housing_and_Sockets",
-        "mesh": "Housing_and_Sockets.042",
-        "triangles": 84,
+        "mesh": "light_tube_nightshift_Housing_and_Sockets.002",
+        "triangles": 156,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "tube-empty"
       },
       {
         "name": "Removable_Tube",
-        "mesh": "Removable_Tube.036",
-        "triangles": 44,
+        "mesh": "light_tube_nightshift_Removable_Tube.002",
+        "triangles": 84,
         "pivot_blender_m": [
           0.0,
           -0.0703125,
-          0.04218750074505806
+          0.054999999701976776
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_glass.002"
         ],
         "source_state": "tube"
-      },
-      {
-        "name": "Emission_Overlay",
-        "mesh": "Emission_Overlay.049",
-        "triangles": 6,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "materials": [
-          "Light_Overlay_Original.006"
-        ],
-        "source_state": "tube_nightshift"
       }
     ],
-    "triangles": 134
+    "triangles": 256
   },
   "light_tube_emergency": {
     "family": "tube",
@@ -289,58 +289,58 @@
     "insert_blender_m": [
       0,
       -0.0703125,
-      0.0421875
+      0.055
     ],
     "insert_godot_m": [
       0,
-      0.0421875,
+      0.055,
       0.0703125
     ],
     "parts": [
       {
+        "name": "Emission_Overlay",
+        "mesh": "light_tube_emergency_Emission_Overlay.002",
+        "triangles": 16,
+        "pivot_blender_m": [
+          0.0,
+          -0.0703125,
+          0.054999999701976776
+        ],
+        "materials": [
+          "Lighting_emergency"
+        ],
+        "source_state": "tube_emergency"
+      },
+      {
         "name": "Housing_and_Sockets",
-        "mesh": "Housing_and_Sockets.042",
-        "triangles": 84,
+        "mesh": "light_tube_emergency_Housing_and_Sockets.002",
+        "triangles": 156,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "tube-empty"
       },
       {
         "name": "Removable_Tube",
-        "mesh": "Removable_Tube.041",
-        "triangles": 44,
+        "mesh": "light_tube_emergency_Removable_Tube.002",
+        "triangles": 84,
         "pivot_blender_m": [
           0.0,
           -0.0703125,
-          0.04218750074505806
+          0.054999999701976776
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_glass.002"
         ],
-        "source_state": "tube_emergency"
-      },
-      {
-        "name": "Emission_Overlay",
-        "mesh": "Emission_Overlay.050",
-        "triangles": 6,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "materials": [
-          "Light_Overlay_Original.006"
-        ],
-        "source_state": "tube_emergency"
+        "source_state": "tube"
       }
     ],
-    "triangles": 134
+    "triangles": 256
   },
   "light_bulb_off": {
     "family": "bulb",
@@ -358,34 +358,34 @@
     "parts": [
       {
         "name": "Housing_and_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_bulb_off_Housing_and_Socket.003",
+        "triangles": 116,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.003"
         ],
         "source_state": "bulb-empty"
       },
       {
         "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.060",
-        "triangles": 78,
+        "mesh": "light_bulb_off_Removable_Bulb.003",
+        "triangles": 136,
         "pivot_blender_m": [
           0.0,
           -0.08437500149011612,
           0.05624999850988388
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_glass.003"
         ],
         "source_state": "bulb"
       }
     ],
-    "triangles": 112
+    "triangles": 252
   },
   "light_bulb_on": {
     "family": "bulb",
@@ -402,49 +402,49 @@
     ],
     "parts": [
       {
+        "name": "Emission_Overlay",
+        "mesh": "light_bulb_on_Emission_Overlay.005",
+        "triangles": 92,
+        "pivot_blender_m": [
+          0.0,
+          -0.08437500149011612,
+          0.16200000047683716
+        ],
+        "materials": [
+          "Lighting_overlay.003"
+        ],
+        "source_state": "bulb"
+      },
+      {
         "name": "Housing_and_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_bulb_on_Housing_and_Socket.005",
+        "triangles": 116,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.003"
         ],
         "source_state": "bulb-empty"
       },
       {
         "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.060",
-        "triangles": 78,
+        "mesh": "light_bulb_on_Removable_Bulb.005",
+        "triangles": 136,
         "pivot_blender_m": [
           0.0,
           -0.08437500149011612,
           0.05624999850988388
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
-        ],
-        "source_state": "bulb"
-      },
-      {
-        "name": "Emission_Overlay",
-        "mesh": "Emission_Overlay.051",
-        "triangles": 12,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "materials": [
-          "Light_Overlay_Original.006"
+          "Lighting_glass.003"
         ],
         "source_state": "bulb"
       }
     ],
-    "triangles": 124
+    "triangles": 344
   },
   "light_bulb_empty": {
     "family": "bulb",
@@ -462,20 +462,20 @@
     "parts": [
       {
         "name": "Housing_and_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_bulb_empty_Housing_and_Socket.003",
+        "triangles": 116,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.003"
         ],
         "source_state": "bulb-empty"
       }
     ],
-    "triangles": 34
+    "triangles": 116
   },
   "light_bulb_burned": {
     "family": "bulb",
@@ -493,34 +493,34 @@
     "parts": [
       {
         "name": "Housing_and_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_bulb_burned_Housing_and_Socket.003",
+        "triangles": 116,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.003"
         ],
         "source_state": "bulb-empty"
       },
       {
         "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.062",
-        "triangles": 78,
+        "mesh": "light_bulb_burned_Removable_Bulb.003",
+        "triangles": 136,
         "pivot_blender_m": [
           0.0,
           -0.08437500149011612,
           0.05624999850988388
         ],
         "materials": [
-          "Light_Damaged_Glass_Original.006"
+          "Lighting_glass.003"
         ],
         "source_state": "bulb-burned"
       }
     ],
-    "triangles": 112
+    "triangles": 252
   },
   "light_bulb_broken": {
     "family": "bulb",
@@ -538,34 +538,34 @@
     "parts": [
       {
         "name": "Housing_and_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_bulb_broken_Housing_and_Socket.003",
+        "triangles": 116,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.003"
         ],
         "source_state": "bulb-empty"
       },
       {
         "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.063",
-        "triangles": 54,
+        "mesh": "light_bulb_broken_Removable_Bulb.003",
+        "triangles": 136,
         "pivot_blender_m": [
           0.0,
           -0.08437500149011612,
           0.05624999850988388
         ],
         "materials": [
-          "Light_Damaged_Glass_Original.006"
+          "Lighting_glass.003"
         ],
         "source_state": "bulb-broken"
       }
     ],
-    "triangles": 88
+    "triangles": 252
   },
   "light_bulb_nightshift": {
     "family": "bulb",
@@ -582,49 +582,49 @@
     ],
     "parts": [
       {
+        "name": "Emission_Overlay",
+        "mesh": "light_bulb_nightshift_Emission_Overlay.003",
+        "triangles": 92,
+        "pivot_blender_m": [
+          0.0,
+          -0.08437500149011612,
+          0.16200000047683716
+        ],
+        "materials": [
+          "Lighting_nightshift.001"
+        ],
+        "source_state": "bulb_nightshift"
+      },
+      {
         "name": "Housing_and_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_bulb_nightshift_Housing_and_Socket.003",
+        "triangles": 116,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.003"
         ],
         "source_state": "bulb-empty"
       },
       {
         "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.060",
-        "triangles": 78,
+        "mesh": "light_bulb_nightshift_Removable_Bulb.003",
+        "triangles": 136,
         "pivot_blender_m": [
           0.0,
           -0.08437500149011612,
           0.05624999850988388
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_glass.003"
         ],
         "source_state": "bulb"
-      },
-      {
-        "name": "Emission_Overlay",
-        "mesh": "Emission_Overlay.052",
-        "triangles": 12,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "materials": [
-          "Light_Overlay_Original.006"
-        ],
-        "source_state": "bulb_nightshift"
       }
     ],
-    "triangles": 124
+    "triangles": 344
   },
   "light_bulb_emergency": {
     "family": "bulb",
@@ -641,49 +641,49 @@
     ],
     "parts": [
       {
+        "name": "Emission_Overlay",
+        "mesh": "light_bulb_emergency_Emission_Overlay.003",
+        "triangles": 92,
+        "pivot_blender_m": [
+          0.0,
+          -0.08437500149011612,
+          0.16200000047683716
+        ],
+        "materials": [
+          "Lighting_emergency.001"
+        ],
+        "source_state": "bulb_emergency"
+      },
+      {
         "name": "Housing_and_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_bulb_emergency_Housing_and_Socket.003",
+        "triangles": 116,
         "pivot_blender_m": [
           0.0,
           0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.003"
         ],
         "source_state": "bulb-empty"
       },
       {
         "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.065",
-        "triangles": 78,
+        "mesh": "light_bulb_emergency_Removable_Bulb.003",
+        "triangles": 136,
         "pivot_blender_m": [
           0.0,
           -0.08437500149011612,
           0.05624999850988388
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_glass.003"
         ],
-        "source_state": "bulb_emergency"
-      },
-      {
-        "name": "Emission_Overlay",
-        "mesh": "Emission_Overlay.053",
-        "triangles": 12,
-        "pivot_blender_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "materials": [
-          "Light_Overlay_Original.006"
-        ],
-        "source_state": "bulb_emergency"
+        "source_state": "bulb"
       }
     ],
-    "triangles": 124
+    "triangles": 344
   },
   "light_floor_off": {
     "family": "floor",
@@ -700,63 +700,63 @@
     ],
     "parts": [
       {
-        "name": "Recessed_Housing",
-        "mesh": "Recessed_Housing.030",
-        "triangles": 130,
-        "pivot_blender_m": [
-          0.0,
-          0.44999998807907104,
-          0.0
-        ],
-        "materials": [
-          "Light_Housing_Original.006"
-        ],
-        "source_state": "floor-empty"
-      },
-      {
         "name": "Internal_Bulb_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_floor_off_Internal_Bulb_Socket.002",
+        "triangles": 44,
         "pivot_blender_m": [
           0.0,
-          0.08437500894069672,
-          -0.25312501192092896
+          0.0,
+          -0.14499999582767487
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "bulb-empty"
       },
       {
-        "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.066",
-        "triangles": 78,
+        "name": "Recessed_Housing",
+        "mesh": "light_floor_off_Recessed_Housing.002",
+        "triangles": 124,
         "pivot_blender_m": [
           0.0,
-          1.1920929132713809e-08,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Lighting_housing.002"
+        ],
+        "source_state": "floor-empty"
+      },
+      {
+        "name": "Removable_Bulb",
+        "mesh": "light_floor_off_Removable_Bulb.002",
+        "triangles": 60,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
           -0.19687500596046448
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_glass.002"
         ],
         "source_state": "bulb"
       },
       {
         "name": "Removable_Protective_Lens",
-        "mesh": "Removable_Protective_Lens.024",
-        "triangles": 12,
+        "mesh": "light_floor_off_Removable_Protective_Lens.002",
+        "triangles": 28,
         "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
-          0.0
+          0.0,
+          -0.010999999940395355
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_lens.002"
         ],
         "source_state": "floor"
       }
     ],
-    "triangles": 254
+    "triangles": 256
   },
   "light_floor_on": {
     "family": "floor",
@@ -773,77 +773,77 @@
     ],
     "parts": [
       {
-        "name": "Recessed_Housing",
-        "mesh": "Recessed_Housing.030",
-        "triangles": 130,
+        "name": "Emission_Overlay",
+        "mesh": "light_floor_on_Emission_Overlay.004",
+        "triangles": 6,
         "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
-          0.0
+          0.0,
+          -0.004999999888241291
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_overlay.002"
         ],
-        "source_state": "floor-empty"
+        "source_state": "floor"
       },
       {
         "name": "Internal_Bulb_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_floor_on_Internal_Bulb_Socket.004",
+        "triangles": 44,
         "pivot_blender_m": [
           0.0,
-          0.08437500894069672,
-          -0.25312501192092896
+          0.0,
+          -0.14499999582767487
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "bulb-empty"
       },
       {
-        "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.066",
-        "triangles": 78,
+        "name": "Recessed_Housing",
+        "mesh": "light_floor_on_Recessed_Housing.004",
+        "triangles": 124,
         "pivot_blender_m": [
           0.0,
-          1.1920929132713809e-08,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Lighting_housing.002"
+        ],
+        "source_state": "floor-empty"
+      },
+      {
+        "name": "Removable_Bulb",
+        "mesh": "light_floor_on_Removable_Bulb.004",
+        "triangles": 60,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
           -0.19687500596046448
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_glass.002"
         ],
         "source_state": "bulb"
       },
       {
         "name": "Removable_Protective_Lens",
-        "mesh": "Removable_Protective_Lens.024",
-        "triangles": 12,
+        "mesh": "light_floor_on_Removable_Protective_Lens.004",
+        "triangles": 28,
         "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
-          0.0
-        ],
-        "materials": [
-          "Light_Frosted_Glass_Original.006"
-        ],
-        "source_state": "floor"
-      },
-      {
-        "name": "Emission_Overlay",
-        "mesh": "Emission_Overlay.054",
-        "triangles": 18,
-        "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
-          0.0
+          -0.010999999940395355
         ],
         "materials": [
-          "Light_Overlay_Original.006"
+          "Lighting_lens.002"
         ],
         "source_state": "floor"
       }
     ],
-    "triangles": 272
+    "triangles": 262
   },
   "light_floor_empty": {
     "family": "floor",
@@ -860,35 +860,35 @@
     ],
     "parts": [
       {
-        "name": "Recessed_Housing",
-        "mesh": "Recessed_Housing.030",
-        "triangles": 130,
+        "name": "Internal_Bulb_Socket",
+        "mesh": "light_floor_empty_Internal_Bulb_Socket.002",
+        "triangles": 44,
         "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
+          0.0,
+          -0.14499999582767487
+        ],
+        "materials": [
+          "Lighting_housing.002"
+        ],
+        "source_state": "bulb-empty"
+      },
+      {
+        "name": "Recessed_Housing",
+        "mesh": "light_floor_empty_Recessed_Housing.002",
+        "triangles": 124,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
           0.0
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "floor-empty"
-      },
-      {
-        "name": "Internal_Bulb_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
-        "pivot_blender_m": [
-          0.0,
-          0.08437500894069672,
-          -0.25312501192092896
-        ],
-        "materials": [
-          "Light_Housing_Original.006"
-        ],
-        "source_state": "bulb-empty"
       }
     ],
-    "triangles": 164
+    "triangles": 168
   },
   "light_floor_burned": {
     "family": "floor",
@@ -905,63 +905,63 @@
     ],
     "parts": [
       {
-        "name": "Recessed_Housing",
-        "mesh": "Recessed_Housing.030",
-        "triangles": 130,
-        "pivot_blender_m": [
-          0.0,
-          0.44999998807907104,
-          0.0
-        ],
-        "materials": [
-          "Light_Housing_Original.006"
-        ],
-        "source_state": "floor-empty"
-      },
-      {
         "name": "Internal_Bulb_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_floor_burned_Internal_Bulb_Socket.002",
+        "triangles": 44,
         "pivot_blender_m": [
           0.0,
-          0.08437500894069672,
-          -0.25312501192092896
+          0.0,
+          -0.14499999582767487
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "bulb-empty"
       },
       {
-        "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.068",
-        "triangles": 78,
+        "name": "Recessed_Housing",
+        "mesh": "light_floor_burned_Recessed_Housing.002",
+        "triangles": 124,
         "pivot_blender_m": [
           0.0,
-          1.1920929132713809e-08,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Lighting_housing.002"
+        ],
+        "source_state": "floor-empty"
+      },
+      {
+        "name": "Removable_Bulb",
+        "mesh": "light_floor_burned_Removable_Bulb.002",
+        "triangles": 60,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
           -0.19687500596046448
         ],
         "materials": [
-          "Light_Damaged_Glass_Original.006"
+          "Lighting_glass.002"
         ],
         "source_state": "bulb-burned"
       },
       {
         "name": "Removable_Protective_Lens",
-        "mesh": "Removable_Protective_Lens.026",
-        "triangles": 12,
+        "mesh": "light_floor_burned_Removable_Protective_Lens.002",
+        "triangles": 28,
         "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
-          0.0
+          0.0,
+          -0.010999999940395355
         ],
         "materials": [
-          "Light_Damaged_Glass_Original.006"
+          "Lighting_lens.002"
         ],
         "source_state": "floor-burned"
       }
     ],
-    "triangles": 254
+    "triangles": 256
   },
   "light_floor_broken": {
     "family": "floor",
@@ -978,63 +978,63 @@
     ],
     "parts": [
       {
-        "name": "Recessed_Housing",
-        "mesh": "Recessed_Housing.030",
-        "triangles": 130,
-        "pivot_blender_m": [
-          0.0,
-          0.44999998807907104,
-          0.0
-        ],
-        "materials": [
-          "Light_Housing_Original.006"
-        ],
-        "source_state": "floor-empty"
-      },
-      {
         "name": "Internal_Bulb_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_floor_broken_Internal_Bulb_Socket.002",
+        "triangles": 44,
         "pivot_blender_m": [
           0.0,
-          0.08437500894069672,
-          -0.25312501192092896
+          0.0,
+          -0.14499999582767487
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "bulb-empty"
       },
       {
-        "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.069",
-        "triangles": 54,
+        "name": "Recessed_Housing",
+        "mesh": "light_floor_broken_Recessed_Housing.002",
+        "triangles": 124,
         "pivot_blender_m": [
           0.0,
-          1.1920929132713809e-08,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Lighting_housing.002"
+        ],
+        "source_state": "floor-empty"
+      },
+      {
+        "name": "Removable_Bulb",
+        "mesh": "light_floor_broken_Removable_Bulb.002",
+        "triangles": 60,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
           -0.19687500596046448
         ],
         "materials": [
-          "Light_Damaged_Glass_Original.006"
+          "Lighting_glass.002"
         ],
         "source_state": "bulb-broken"
       },
       {
         "name": "Removable_Protective_Lens",
-        "mesh": "Removable_Protective_Lens.027",
+        "mesh": "light_floor_broken_Removable_Protective_Lens.002",
         "triangles": 28,
         "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
-          0.0
+          0.0,
+          -0.010999999940395355
         ],
         "materials": [
-          "Light_Damaged_Glass_Original.006"
+          "Lighting_lens.002"
         ],
         "source_state": "floor-broken"
       }
     ],
-    "triangles": 246
+    "triangles": 256
   },
   "light_floor_nightshift": {
     "family": "floor",
@@ -1051,77 +1051,77 @@
     ],
     "parts": [
       {
-        "name": "Recessed_Housing",
-        "mesh": "Recessed_Housing.030",
-        "triangles": 130,
+        "name": "Emission_Overlay",
+        "mesh": "light_floor_nightshift_Emission_Overlay.002",
+        "triangles": 6,
         "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
-          0.0
+          0.0,
+          -0.004999999888241291
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_nightshift"
         ],
-        "source_state": "floor-empty"
+        "source_state": "floor_nightshift"
       },
       {
         "name": "Internal_Bulb_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_floor_nightshift_Internal_Bulb_Socket.002",
+        "triangles": 44,
         "pivot_blender_m": [
           0.0,
-          0.08437500894069672,
-          -0.25312501192092896
+          0.0,
+          -0.14499999582767487
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "bulb-empty"
       },
       {
-        "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.066",
-        "triangles": 78,
+        "name": "Recessed_Housing",
+        "mesh": "light_floor_nightshift_Recessed_Housing.002",
+        "triangles": 124,
         "pivot_blender_m": [
           0.0,
-          1.1920929132713809e-08,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Lighting_housing.002"
+        ],
+        "source_state": "floor-empty"
+      },
+      {
+        "name": "Removable_Bulb",
+        "mesh": "light_floor_nightshift_Removable_Bulb.002",
+        "triangles": 60,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
           -0.19687500596046448
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_glass.002"
         ],
         "source_state": "bulb"
       },
       {
         "name": "Removable_Protective_Lens",
-        "mesh": "Removable_Protective_Lens.024",
-        "triangles": 12,
+        "mesh": "light_floor_nightshift_Removable_Protective_Lens.002",
+        "triangles": 28,
         "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
-          0.0
+          0.0,
+          -0.010999999940395355
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_lens.002"
         ],
         "source_state": "floor"
-      },
-      {
-        "name": "Emission_Overlay",
-        "mesh": "Emission_Overlay.055",
-        "triangles": 18,
-        "pivot_blender_m": [
-          0.0,
-          0.44999998807907104,
-          0.0
-        ],
-        "materials": [
-          "Light_Overlay_Original.006"
-        ],
-        "source_state": "floor_nightshift"
       }
     ],
-    "triangles": 272
+    "triangles": 262
   },
   "light_floor_emergency": {
     "family": "floor",
@@ -1138,76 +1138,76 @@
     ],
     "parts": [
       {
-        "name": "Recessed_Housing",
-        "mesh": "Recessed_Housing.030",
-        "triangles": 130,
+        "name": "Emission_Overlay",
+        "mesh": "light_floor_emergency_Emission_Overlay.002",
+        "triangles": 6,
         "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
-          0.0
+          0.0,
+          -0.004999999888241291
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_emergency"
         ],
-        "source_state": "floor-empty"
+        "source_state": "floor_emergency"
       },
       {
         "name": "Internal_Bulb_Socket",
-        "mesh": "Housing_and_Socket.042",
-        "triangles": 34,
+        "mesh": "light_floor_emergency_Internal_Bulb_Socket.002",
+        "triangles": 44,
         "pivot_blender_m": [
           0.0,
-          0.08437500894069672,
-          -0.25312501192092896
+          0.0,
+          -0.14499999582767487
         ],
         "materials": [
-          "Light_Housing_Original.006"
+          "Lighting_housing.002"
         ],
         "source_state": "bulb-empty"
       },
       {
-        "name": "Removable_Bulb",
-        "mesh": "Removable_Bulb.066",
-        "triangles": 78,
+        "name": "Recessed_Housing",
+        "mesh": "light_floor_emergency_Recessed_Housing.002",
+        "triangles": 124,
         "pivot_blender_m": [
           0.0,
-          1.1920929132713809e-08,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Lighting_housing.002"
+        ],
+        "source_state": "floor-empty"
+      },
+      {
+        "name": "Removable_Bulb",
+        "mesh": "light_floor_emergency_Removable_Bulb.002",
+        "triangles": 60,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
           -0.19687500596046448
         ],
         "materials": [
-          "Light_Frosted_Glass_Original.006"
+          "Lighting_glass.002"
         ],
         "source_state": "bulb"
       },
       {
         "name": "Removable_Protective_Lens",
-        "mesh": "Removable_Protective_Lens.029",
-        "triangles": 12,
+        "mesh": "light_floor_emergency_Removable_Protective_Lens.002",
+        "triangles": 28,
         "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
-          0.0
-        ],
-        "materials": [
-          "Light_Frosted_Glass_Original.006"
-        ],
-        "source_state": "floor_emergency"
-      },
-      {
-        "name": "Emission_Overlay",
-        "mesh": "Emission_Overlay.056",
-        "triangles": 18,
-        "pivot_blender_m": [
           0.0,
-          0.44999998807907104,
-          0.0
+          -0.010999999940395355
         ],
         "materials": [
-          "Light_Overlay_Original.006"
+          "Lighting_lens.002"
         ],
-        "source_state": "floor_emergency"
+        "source_state": "floor"
       }
     ],
-    "triangles": 272
+    "triangles": 262
   }
 }

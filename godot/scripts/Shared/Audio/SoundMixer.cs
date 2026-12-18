@@ -534,7 +534,7 @@ public sealed class SoundMixer
     }
 
     /// <summary>tg's reserved channels (above CHANNEL_HIGHEST_AVAILABLE 1011: the lobby music, the ambience and buzz, the heartbeat...).</summary>
-    public static bool IsReserved(ushort channel) => channel > 1011;
+    public static bool IsReserved(ushort channel) => channel is > 1011 and <= Limits.MaxSoundChannel; // above: the client's own sounds
 
     // A free voice of the pool, else the quietest (the oldest of equals) is stolen; a voice of one of tg's reserved channels
     // only when every voice is one (D296: the quiet ambience and buzz were the first stolen by the own steps).

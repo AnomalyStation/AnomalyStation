@@ -113,6 +113,9 @@ public enum DevVerb : byte
     /// <c>hotspot_expose(1000, 100)</c> of <c>/obj/effect/particle_effect/sparks</c>: a fire starts where there is fuel and oxygen.</summary>
     Ignite,
 
+    /// <summary><c>flicker WHO|X Y [Z]</c> makes the lamps on the turf WHO faces (or at X Y Z) flicker once, tg's <c>/obj/machinery/light/proc/flicker</c>.</summary>
+    Flicker,
+
     /// <summary>M5x slice 1 (D149): <c>explode X Y [Z] DEV HEAVY LIGHT [FLASH FLAME]</c> is tg's admin "Drop Bomb" with a custom
     /// bomb (admin_verbs.dm:263-279): <c>explosion()</c> at the turf with those ranges, the cap ignored; FLASH and FLAME default
     /// to tg's (the devastation range and the light range).</summary>
@@ -783,6 +786,7 @@ public static class DevCommandLine
             case DevVerb.Valve:
             case DevVerb.Door:
             case DevVerb.Ignite:
+            case DevVerb.Flicker:
             {
                 usage = $"usage: {w[0].ToLowerInvariant()} WHO | {w[0].ToLowerInvariant()} X Y [Z]";
                 if (w.Length == 2)
@@ -1506,6 +1510,7 @@ public static class DevCommandLine
             case "airmode": verb = DevVerb.AirMode; return true;
             case "areapower": verb = DevVerb.AreaPower; return true;
             case "ignite": verb = DevVerb.Ignite; return true;
+            case "flicker": verb = DevVerb.Flicker; return true;
             case "explode": verb = DevVerb.Explode; return true;
             case "emp": verb = DevVerb.Emp; return true;
             case "recharge": verb = DevVerb.Recharge; return true;

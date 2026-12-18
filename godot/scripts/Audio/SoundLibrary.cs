@@ -150,6 +150,17 @@ public sealed class SoundLibrary
         preloaded = false;
         string format = "ogg";
         string relative = path;
+        if (path.StartsWith("res://", StringComparison.Ordinal))
+        {
+            // a sound of the port's own, imported with the project (godot/assets/sounds) and packed with the export
+            if (ResourceLoader.Load(path) is not AudioStream own)
+            {
+                Miss(path, "not an imported sound");
+                return null;
+            }
+            LoadedFiles++;
+            return new Loaded { OneShot = own };
+        }
         if (_index != null && _index.TryGet(path, out SoundIndexEntry entry))
         {
             relative = entry.File;

@@ -135,6 +135,7 @@ public static class ConsoleCatalog
         new("airmode", ConsoleRoute.Dev, "airmode WHO MODE", "set the mode of the air alarm in WHO's area"),
         new("areapower", ConsoleRoute.Dev, "areapower X Y [Z] equip|light|environ|all on|off", "a power channel of the area at X Y Z, as its APC sets it: lights fall back on their emergency cells"),
         new("ignite", ConsoleRoute.Dev, "ignite WHO|X Y [Z]", "a spark on the turf in front (or at X Y Z): burns plasma, tritium or hydrogen"),
+        new("flicker", ConsoleRoute.Dev, "flicker WHO|X Y [Z]", "the lamps on the turf in front (or at X Y Z) flicker once"),
         new("explode", ConsoleRoute.Dev, "explode X Y [Z] DEV HEAVY LIGHT [FLASH FLAME]", "tg's admin Drop Bomb: an explosion at X Y Z with those ranges (no cap)"),
         new("emp", ConsoleRoute.Dev, "emp X Y [Z] HEAVY LIGHT", "tg's admin EM Pulse: an electromagnetic pulse at X Y Z, heavy within HEAVY tiles and light out to LIGHT (drains cells, trips doors, alarms and machines)"),
         new("recharge", ConsoleRoute.Dev, "recharge all|X Y [Z]", "fills the charge of the power storage unit (SMES) at X Y Z, or of every one: the station's stored power for long playtests"),

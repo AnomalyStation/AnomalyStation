@@ -148,6 +148,17 @@ internal sealed class StaticRecord
     public readonly List<(PropInstance Instance, string Node, Vector3 Pivot)> ClipParts = new();
     public Anomaly.Client.Shared.Models.ModelClip Clip;
     public bool ClipDone;
+    /// <summary>The clip is an overlay's (a lamp flickering): it loops while the overlay shows instead of holding its last frame.</summary>
+    public bool ClipLoops;
+    /// <summary>
+    /// DV1704: a flickering lamp's glow, faded with its light (LampBlink) instead of stepping on and off: its glowing parts with their lit colour
+    /// and, while the flicker clip blinks them, the clip's node and pivot (null node: only the colour fades, back to lit after the flicker);
+    /// the blink and its level now (1: lit).
+    /// </summary>
+    public readonly List<(PropInstance Instance, Color Lit, string Node, Vector3 Pivot)> GlowParts = new();
+    public Anomaly.Client.Shared.Light.LampBlink GlowBlink;
+    public float GlowLevel = 1f;
+    public bool GlowOn; // the flicker clip's glow as last shown: a change is the lamp's tick (GlowSwitched)
 
     /// <summary>A solar panel's or tracker's head instances (ModelRule.Sun): their tilt pivot and the catalog's turn of their part; the aim they show.</summary>
     public readonly List<(PropInstance Instance, Vector3 Pivot, float YawOffset)> SunHeads = new();

@@ -252,7 +252,8 @@ public sealed class FixtureModelTests
         foreach (ModelEntry entry in Catalog.Entries.Where(e => e.Id.StartsWith("light_floor_", StringComparison.Ordinal)))
         {
             Vector3[] points = Build(entry, entry.Parts["model"]).Positions;
-            Assert.InRange(points.Min(p => p.Y) + entry.Offset.Y, -.53f, -.52f);
+            // the housing is 0.16 m deep in the art (0.9 m a tile), fitted to 2.0 for 0.9: 0.355 below the rim, which sits 0.035 above the floor
+            Assert.InRange(points.Min(p => p.Y) + entry.Offset.Y, -.325f, -.315f);
             Assert.InRange(points.Max(p => p.Y) + entry.Offset.Y, .035f, .038f);
         }
     }

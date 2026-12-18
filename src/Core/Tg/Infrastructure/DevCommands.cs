@@ -1770,6 +1770,17 @@ public static class DevCommands
             : Inv($"ignite: a spark at {where}, but nothing caught fire (it needs oxygen and plasma, tritium or hydrogen)");
     }
 
+    /// <summary><c>flicker</c>: the working lamps on <paramref name="target"/> flicker once (tg's <c>flicker()</c>, as a power surge makes them, powernet.dm:126).</summary>
+    public static string Flicker(turf target)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        int count = 0;
+        foreach (obj_machinery_light light in Dm.each<obj_machinery_light>(target))
+            if (Dm.truthy(light.flicker()))
+                count++;
+        return Inv($"flicker: {count} lamp(s) at ({Dm.str(target.x)},{Dm.str(target.y)},{Dm.str(target.z)}) flicker");
+    }
+
     /// <summary>
     /// M5x slice 1 (D149): <c>explode</c> is tg's admin "Drop Bomb" with a custom bomb (modules/admin/admin_verbs.dm:263-279):
     /// <c>explosion(epicenter, devastation_range, heavy_impact_range, light_impact_range, flash_range, adminlog = TRUE,
