@@ -72,10 +72,7 @@ public partial class client : datum
         if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_use_exp_tracking))))
             SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_self_playtime)); // ASSIGN_GAME_VERB(src, /client, self_playtime)
         if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_forbid_preferences_export))))
-        {
-            // tg: :953  ASSIGN_GAME_VERB(src, /client, export_preferences): the verb's body sends the savefile as a download (json_savefile.dm:90, ftp)
-            Dm.Deferred("code/modules/client/client_procs.dm:953", "add_verbs_from_config: the Export Preferences verb (the preferences file download, ftp)");
-        }
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_export_preferences)); // ASSIGN_GAME_VERB(src, /client, export_preferences)
     }
 
     //checks if a client is afk

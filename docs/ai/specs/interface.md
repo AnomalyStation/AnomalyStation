@@ -590,7 +590,7 @@ without a target with SSverbs asking for the argument (`VERB_ARG` metadata), Jum
 transfer, `add_verbs_from_config`, Toggle hotkey buttons. The round end: the report in tg's "roundend" browser window, kept in the
 player's and the server's files (over a reboot, in the host's memory), the "Show roundend report" action button (`round_end` of
 `actions.dmi`) and its chat link, and the Your Last Round and Server's Last Round verbs. The verbs without a category stay out of the
-stat panel as in tg's `init_verbs`: tg's command bar is B6's. Left: Export Preferences (the preferences download); section 107's
+stat panel as in tg's `init_verbs`: tg's command bar is B6's. Export Preferences sends the preferences file to the player's save dialog (a ServerFile `.json`); section 107's
 J3 umbrella row held no verb and went to B18 (the photo's `get_save_vars`). Tests: core `ObjectVerbsTests`, `MobVerbsTests`,
 `RoundEndReportTests` (seeds 19060-19077); server `VerbsGameplayTests` (19078-19079: a cap flipped and a photo renamed from the
 inventory wheel and the command line, the report reopened from its button and from Your Last Round in the next round), and

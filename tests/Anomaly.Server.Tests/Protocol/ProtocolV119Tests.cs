@@ -24,6 +24,7 @@ public class ProtocolV119Tests
             new ServerFileMessage(ServerFileKind.Save, "song.ogg", ogg),
             new ServerFileMessage(ServerFileKind.Save, "Beep.WAV", Wav),
             new ServerFileMessage(ServerFileKind.Save, "box station.as3dmap", MapText),
+            new ServerFileMessage(ServerFileKind.Save, "alice_preferences_Dec_18_2026_10-00-00.json", MapText),
         })
         {
             byte[] bytes = Codec.Encode(message);
@@ -65,6 +66,8 @@ public class ProtocolV119Tests
         Assert.NotNull(ServerFileMessage.Check(ServerFileKind.Save, "a.ogg", MapText));
         Assert.NotNull(ServerFileMessage.Check(ServerFileKind.Save, "a.as3dmap", [.. MapText, 0])); // a NUL: not text
         Assert.NotNull(ServerFileMessage.Check(ServerFileKind.Save, "a.as3dmap", [0xC3, 0x28])); // not UTF-8
+        Assert.NotNull(ServerFileMessage.Check(ServerFileKind.Save, "a.json", [.. MapText, 0]));
+        Assert.NotNull(ServerFileMessage.Check(ServerFileKind.Save, "a.json", [0xC3, 0x28]));
         Assert.NotNull(ServerFileMessage.Check(ServerFileKind.Save, "a.ogg", ReadOnlySpan<byte>.Empty));
         Assert.NotNull(ServerFileMessage.Check(ServerFileKind.Save, "a.ogg", new byte[Limits.MaxServerFileBytes + 1]));
 

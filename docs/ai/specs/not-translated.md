@@ -1304,7 +1304,6 @@ inquisitive ghost preference; the client's `Supermatter` and `NtosSupermatter` w
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355` | the tram counters (`tram_hits_this_round` and `tram_hits_last_round` stay 0: no trams) | a round's start and end, a multitool's switch to tram mode | M10+ (round persistence) | `controllers/subsystem/persistence/_persistence.cs` |
 | the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner (minigames), the lock tear (antagonists), Hilbert's hotel door (section 312); the portals, ladders, gateway, the carp rift (section 403) and the spider egg cluster (section 404) are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
 
 ## 86. The station alert and atmospheric alert consoles, Canary, the power flow control console (E6, D287)
@@ -4808,11 +4807,8 @@ report" action button and its chat link open it again once the round is over (`r
 with those files gets the Your Last Round and Server's Last Round verbs (`client_procs.dm:303`, `ooc.dm:308-314`). Section 77's
 umbrella row is closed with the Toggle Magboots verb (`magboots.dm:57`) and Toggle hotkey buttons (`human.dm:74`). Tests: core
 `ObjectVerbsTests`, `MobVerbsTests`, `RoundEndReportTests`; server `VerbsGameplayTests` (a player flips a cap and renames a photo from the
-inventory wheel and the command line; the report reopens from its button, and from Your Last Round in the next round). What waits:
-
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `code/modules/client/client_procs.dm:953` | `add_verbs_from_config`'s Export Preferences verb: its body sends the savefile as a download (`json_savefile.dm:90`, ftp) | a player's verbs | with the preferences download | `modules/client/client_procs.cs` |
+inventory wheel and the command line; the report reopens from its button, and from Your Last Round in the next round). Export Preferences (`client_procs.dm:953`) sends the
+preferences file to the player's save dialog (`json_savefile.dm:90`; a ServerFile `.json`, `ExportPreferencesGameplayTests`). Nothing waits.
 
 ## 364. tg's keybinding datums (D430, interface.md B5)
 

@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- The Export Preferences verb saves your preferences as a JSON file through your own save dialog.
 - A click on food on a griddle or a plate takes that food itself, as in tg.
 - The chat window has a Command channel that runs a verb by name, the game preferences window lists the game settings, and tutorials name your real keys.
 - The chat window's light mode is a game preference; a toolbox soul and the grand ritual's finale give their achievements.

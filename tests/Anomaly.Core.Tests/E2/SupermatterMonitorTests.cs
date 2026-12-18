@@ -232,4 +232,27 @@ public class SupermatterMonitorTests
         });
         r.AssertNoRuntimes();
     }
+
+    [Fact]
+    public void The_tram_hit_counter_is_saved_at_round_end_and_read_back_as_last_rounds_count()
+    {
+        AudioRoom r = Room(20951);
+        r.In(() =>
+        {
+            IDmFileSystem files = DmWorldState.Current.Files;
+            const string Count = "data/persistence/tram_hits_last_round.txt";
+
+            // no saved file: last round's count stays 0 (counter_tram_hits.dm:55)
+            SSpersistence.load_tram_counter();
+            Assert.Equal(0f, SSpersistence.tram_hits_last_round);
+
+            // this round's hits are written (counter_tram_hits.dm:60) and the next round reads them as last round's
+            SSpersistence.tram_hits_this_round = 7;
+            SSpersistence.save_tram_counter();
+            Assert.Equal("7", files.ReadText(Count));
+            SSpersistence.load_tram_counter();
+            Assert.Equal(7f, SSpersistence.tram_hits_last_round);
+        });
+        r.AssertNoRuntimes();
+    }
 }
