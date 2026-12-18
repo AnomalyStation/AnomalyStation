@@ -6,8 +6,7 @@
 // the emission masks lie in the atlas itself (an id's third metric), not in a sampler of their own
 #define ANOMALY_NO_MASK_SAMPLER
 #include "res://shaders/emission_mask.gdshaderinc"
-global uniform float anomaly_lamp_glow; // the same for a lamp model's light layer: 4 (the owner, 2026-10-24); its flag is its glow plus 2 (MapRenderer)
-global uniform float anomaly_model_glow; // how much a model's light layer adds over its lit picture: 0.5 (the owner, 2026-10-24; 2.5 overlit a vending machine's whole front); the dev menu tunes it
+global uniform float anomaly_lamp_glow; // how much a lamp model's light layer adds over its lit picture (12); its flag is its glow plus 2 (MapRenderer)
 
 // The atlas's pages are the layers (AtlasBuilder.PageHeight rows each); a picture lies in one page. atlas_size: one page's size.
 uniform sampler2DArray atlas : source_color, filter_nearest, repeat_disable;
@@ -287,6 +286,11 @@ void vertex() {
 			|| ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
 		VERTEX = vec3(0.0);
 	}
+	// A lamp model's light layer and its bulb or tube (MapRenderer marks both with the lamp's 2 in blue) are where the lamp's light comes from:
+	// they cast no shadow, or the bulb shades the wall behind it.
+	if (IN_SHADOW_PASS && mode > 5.5 && COLOR.b > 1.5) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 void fragment() {
@@ -413,17 +417,21 @@ void fragment() {
 		vec3 mask = texture(atlas, vec3((mask_rect.xy + mask_at - vec2(0.0, mask_page * atlas_size.y)) / atlas_size, mask_page)).rgb;
 		light = anomaly_emissive_light(light, pow(mask, vec3(1.0 / 2.2)));
 	}
-	vec3 lit = ALBEDO * light;
 	bool piece = v_mode > 1.5 && v_mode < 2.5 || v_mode > 5.5;
+	// A model's light layer other than a lamp's (an alarm's light, a console's screen, a camera's LED: tg's emissive_appearance) is an emission
+	// mask of its own pixels at its strength, of tg's default bloom kind: in the dark it shows its colour and gets the bloom, as a masked sprite.
+	// A picture with its emission mask (a lit lamp box, a model's live frame) glows by the mask alone: the light layer on top would glow it twice.
+	if (piece && v_part == 6.0 && !masked && v_mode > 5.5 && v_flag <= 1.5) {
+		light = anomaly_emissive_light(light, vec3(v_flag, 0.0, 0.0));
+	}
+	vec3 lit = ALBEDO * light;
 	if (piece && v_part == 6.0) {
-		// A lamp box without the replicated emissive (a colour swatch for an icon the client lacks) glows whole. A model's light layer (its
-		// Emission_Overlay: only tg's lighting_overlay pixels) glows over its lit picture (anomaly_model_glow). A picture with its emission mask
-		// (a lit lamp box, a model's live frame: a console's screen) glows by the mask alone: the light layer on top would glow it twice.
-		if (!masked) {
-			float lamp = v_mode > 5.5 && v_flag > 1.5 ? 1.0 : 0.0;
-			lit += ALBEDO * (v_mode > 5.5 ? mix(anomaly_model_glow, anomaly_lamp_glow, lamp) : 1.6) * (v_flag - 2.0 * lamp);
+		// A lamp box without the replicated emissive (a colour swatch for an icon the client lacks) glows whole; a lamp model's light layer (tg's
+		// lighting_overlay pixels) by anomaly_lamp_glow.
+		if (!masked && (v_mode < 5.5 || v_flag > 1.5)) {
+			lit += ALBEDO * (v_mode > 5.5 ? anomaly_lamp_glow * (v_flag - 2.0) : 1.6 * v_flag);
 		}
-	} else if (piece && v_flag > 0.5) {
+	} else if (piece && v_mode < 5.5 && v_flag > 0.5) {
 		lit += vec3(0.7, 0.05, 0.05);
 	}
 	EMISSION = lit;

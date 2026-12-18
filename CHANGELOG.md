@@ -76,7 +76,18 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A docked shuttle's wall lamps light the shuttle again instead of leaving their light behind in transit.
+- The cursor mode hint stands in the middle of the screen again instead of drifting right onto the version tag.
 - The map editor's menus and dropdowns are their normal size again on large screens, not twice as big.
+- A security camera's green light now glows whole in the dark, not just its outline.
+- The lights of 3D machines (alarms, screens, a camera's LED) shine in the dark at tg's emissive strength and get the bloom halo, as sprites do.
+- A wall lamp's light now comes from its tube, so the lamp no longer throws a shadow up the wall and its top is lit.
+- A glowing thing in your own hand (an omega cannabis leaf, a glowstick) is lit by its own light, not dark against the floor it lights.
+- A wall lamp's light sits right at the middle of its tube, so its shadow on the wall is even above and below it.
+- A lamp's own bulb or tube no longer casts a dark shadow on the wall right behind it.
+- Lamp tubes and bulbs glow three times as strongly, with a clearer bloom around them.
+- A flashlight's beam (and a light held in hand) now starts at the holder's belt, not at the head.
+- Many light sources in one place (a heap of glowing plants) no longer add up to a blinding glare: the summed light is capped as in tg.
 - The lobby music starts at once on joining, not only with the second track a few minutes later.
 - The Pet Day pet designer now lists its species, pets and carriers, and its arrows no longer throw errors.
 - In the third person with line of sight on, people and gas seen down through an opening or from a catwalk no longer vanish.

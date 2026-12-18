@@ -5,6 +5,8 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_disabled, shadows_disabled;
 
+// a lamp lights it from every side, as the grid does, by its fixed key: its own light, at the body behind it, lit only its back before
+#define ANOMALY_WRAP_VARYING
 #include "res://shaders/light_grid.gdshaderinc"
 #include "res://shaders/emission_mask.gdshaderinc"
 #include "res://shaders/world_light.gdshaderinc"
@@ -32,6 +34,7 @@ void fragment() {
 	ROUGHNESS = 0.95;
 	vec3 key = normalize(vec3(-0.45, 0.8, 0.35));
 	float facet = 1.0 - facet_contrast + facet_contrast * clamp(dot(normalize(v_normal), key) * 0.5 + 0.5, 0.0, 1.0);
+	anomaly_wrap = facet;
 	EMISSION = texel.rgb * anomaly_emissive_light(anomaly_grid_light(v_world) * facet, texture(emission_mask, UV).rgb);
 	EMISSION += texel.rgb * anomaly_sky_light(v_world, normalize(v_normal));
 	float bright = smoothstep(0.5, 0.85, dot(texel.rgb, vec3(0.299, 0.587, 0.114)));

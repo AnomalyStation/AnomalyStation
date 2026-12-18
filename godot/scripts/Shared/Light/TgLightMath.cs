@@ -97,11 +97,21 @@ public static class TgLightMath
     /// </summary>
     public static void Normalize(float r, float g, float b, out float cr, out float cg, out float cb)
     {
-        float largest = MathF.Max(r, MathF.Max(g, b));
-        float factor = largest > 1f ? 1f / largest : 1f;
+        float factor = CapFactor(r, g, b, 1f);
         cr = Round(r * factor);
         cg = Round(g * factor);
         cb = Round(b * factor);
+    }
+
+    /// <summary>
+    /// The factor <c>update_objects</c> (<c>lighting_corner.dm:113-116</c>) scales a corner's sums by: <paramref name="cap"/> over the
+    /// largest channel when that is above it, else 1, so the hue is kept. <c>world_light.gdshaderinc</c> applies it to the Godot lights'
+    /// running sum as each light is added, with the cap at <c>anomaly_light_cap</c> units of tg's light.
+    /// </summary>
+    public static float CapFactor(float r, float g, float b, float cap)
+    {
+        float largest = MathF.Max(r, MathF.Max(g, b));
+        return largest > cap ? cap / largest : 1f;
     }
 
     /// <summary>The sheet's side for a source: tg's <c>bound_range = ceil(range) + visual_offset</c> (<c>lighting_source.dm:247</c>) with <c>range = max(1, light_range)</c> (<c>:228</c>).</summary>

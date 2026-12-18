@@ -85,8 +85,9 @@ public partial class LightLayer : Node3D
     private const float BeamBlockFace = 0.01f;
     // D288: the lamps as Godot lights
     private const float LampEnergy = 3f;         // energy per unit of tg's light_power at its peak (the owner, 2026-10-29: 3, was 3.6 tuned on MetaStation's medbay)
-    // a fixture's light sits under the fixture (D119's 0.925 of the wall), so the ceiling over it is lit as the grid lit it
+    // a light that is not a wall lamp sits at this share of the wall (a wall lamp at its tube, WorldScale.LampHeight)
     private const float LampLightShare = 0.7f;
+    private const float TubeLightGap = 0.04f;    // metres a wall lamp's light stands in front of its tube's glow, clear of the glass round it
     private const float MaxLampOffset = 0.375f;  // tiles: how far tg's visual offset moves a lamp from its tile's centre (a quarter metre short of the wall)
     // Godot's omni falloff (1 - (d/r)^4)^2 * d^-0.25 over tg's range follows tg's linear one (falloff_at_coord) within a few per cent
     private const float LampAttenuation = 0.25f;
@@ -115,6 +116,7 @@ public partial class LightLayer : Node3D
         public OmniLight3D Light;
         public float Fade, Target, Shadow, ShadowTarget, Energy;
         public bool Carried; // held by a mob: placed at its drawn pose every frame
+        public bool WaitsForTube; // a wall lamp whose fixture the map does not draw yet: placed at its tube when it does (PlaceAtTube)
         public FlameFlicker Flicker; // DV688: a flame's light (tg's fire_flicker_middleman), its energy flickering
         public byte FadeTicks;       // DV688: a spark's light fading out over these deciseconds (0: none), since FadeStart
         public double FadeStart;
@@ -208,6 +210,9 @@ public partial class LightLayer : Node3D
     public IPoseSource Poses { get; set; }
 
     internal Func<ReplicaEntity, int, FlashlightBeam.Source?> ProneLightOrigin { get; set; }
+
+    /// <summary>The world box of a fixture's glowing light layer as the map draws it (MapRenderer.TryLightLayerBox); null: not drawn.</summary>
+    internal Func<long, Aabb?> LightLayerBox { get; set; }
 
     /// <summary>The gases' optics of a cell (DV62, <c>GasFog.At</c>): a beam through gas is tinted and shortened; null: no gas.</summary>
     public Func<int, int, int, CellOptics> GasAt { get; set; }
@@ -1485,9 +1490,28 @@ public partial class LightLayer : Node3D
         // tg's offset is added to the corner's offset from the source (generate_sheet), so the source sits at the tile minus it; a wall
         // lamp's half tile would put it on the wall's face, so it stays MaxLampOffset off (a quarter metre): the wall shades it cleanly
         float ox = Math.Clamp(l.OffsetX, -MaxLampOffset, MaxLampOffset), oy = Math.Clamp(l.OffsetY, -MaxLampOffset, MaxLampOffset);
+        // a wall lamp's light is at its tube, in front of it: from under the fixture the tube and sockets threw their shadow up the wall and the
+        // fixture's top was dark
+        bool wallFixture = e != null && PropKinds.Is(e.TypePath, "/obj/machinery/light") && !PropKinds.Is(e.TypePath, "/obj/machinery/light/floor");
         float height = IsTurfKey(id) ? ((id & CeilingKeyBit) != 0 ? WorldScale.WallHeight - CeilingLightDrop : FloorLightHeight)
+            : wallFixture ? WorldScale.LampHeight
             : l.Height < 0.5f ? FloorLightHeight : WorldScale.WallHeight * LampLightShare;
         lamp.Light.Position = new Vector3(TileSpace.WorldX(at.X - ox), TileSpace.WorldY(at.Z) + height, TileSpace.WorldZ(at.Y - oy));
+        lamp.WaitsForTube = wallFixture && !PlaceAtTube(lamp, id);
+    }
+
+    // A wall lamp's light is at the middle of its glowing tube or bulb as drawn, just in front of it (out of the wall, toward its tile's middle), so
+    // the fixture's shadow on the wall is even above and below it.
+    private bool PlaceAtTube(Lamp lamp, long id)
+    {
+        if (LightLayerBox?.Invoke(id) is not Aabb tube || !_lit.TryGetValue(id, out var at))
+            return false;
+        Vector3 middle = tube.GetCenter();
+        float outX = TileSpace.WorldX(at.X) - middle.X, outZ = TileSpace.WorldZ(at.Y) - middle.Z;
+        lamp.Light.Position = Math.Abs(outX) > Math.Abs(outZ)
+            ? middle + new Vector3(Math.Sign(outX) * (tube.Size.X / 2f + TubeLightGap), 0f, 0f)
+            : middle + new Vector3(0f, 0f, Math.Sign(outZ) * (tube.Size.Z / 2f + TubeLightGap));
+        return true;
     }
 
     // A light a mob carries (a glowstick, a flare in a hand) is at its hand, with its drawn body.
@@ -1498,6 +1522,8 @@ public partial class LightLayer : Node3D
         foreach ((long id, Lamp lamp) in _lamps)
             if (lamp.Carried && _replica.TryGet(id, out ReplicaEntity e))
                 PlaceCarried(lamp, e);
+            else if (lamp.WaitsForTube)
+                lamp.WaitsForTube = !PlaceAtTube(lamp, id);
     }
 
     private void PlaceCarried(Lamp lamp, ReplicaEntity e)

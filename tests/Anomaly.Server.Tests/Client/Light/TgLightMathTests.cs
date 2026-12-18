@@ -93,6 +93,31 @@ public class TgLightMathTests
     }
 
     [Fact]
+    public void StackedLampsAreHeldAtTheCapWithTheirHueWhileOneLampIsLeftAsItWas()
+    {
+        // world_light.gdshaderinc's light(): each Godot light is added to the running sum, which CapFactor then holds at the cap
+        const float cap = 1.3f * 3f; // anomaly_light_cap over ANOMALY_LAMP_LUM
+        static (float R, float G, float B) Add((float R, float G, float B) sum, float r, float g, float b)
+        {
+            sum = (sum.R + r, sum.G + g, sum.B + b);
+            float f = TgLightMath.CapFactor(sum.R, sum.G, sum.B, cap);
+            return (sum.R * f, sum.G * f, sum.B * f);
+        }
+
+        // a tube (light_power 1, energy 2.6) a quarter metre from the wall behind it: 2.6 * 0.25^-0.25 stays as it was
+        float tube = 3f * (1f - 1f / 8f) * MathF.Pow(0.25f, -0.25f);
+        Assert.Equal((tube, tube, tube), Add((0f, 0f, 0f), tube, tube, tube));
+
+        // ten omega cannabis leaves (glow power 4, greenish) on one tile: held at the cap, the hue of one leaf kept
+        var sum = (0f, 0f, 0f);
+        for (int i = 0; i < 10; i++)
+            sum = Add(sum, 4f * 0.4f, 4f * 0.9f, 4f * 0.6f);
+        Assert.Equal(cap, sum.Item2, 4);
+        Assert.Equal(4f / 9f, sum.Item1 / sum.Item2, 4);
+        Assert.Equal(6f / 9f, sum.Item3 / sum.Item2, 4);
+    }
+
+    [Fact]
     public void LargestChannelAboveOneScalesAllThreeAndEverythingRoundsToASixtyFourth()
     {
         // lighting_corner.dm update_objects: (2, 1, 0.5) -> factor 0.5 -> (1, 0.5, 0.25)

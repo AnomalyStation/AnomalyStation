@@ -2132,7 +2132,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         float sunAzimuth = model.Rule == ModelRule.Sun ? SunAzimuth(entry, model) : 0f;
         ModelPlacement[] placements = ModelRules.Choose(model, record.SeenState, record.Entity.State.Dir, face, sunAzimuth);
         SunHeadMotion sun = model.Rule == ModelRule.Sun ? AimSunHead(record, model, sunAzimuth) : null;
-        var parts = new List<(int Mesh, int Picture, float Yaw, bool Live, float Glow, ModelPart Spec, bool Shaded, Vector3 Pivot, AtlasAnimation Animation)>(placements.Length);
+        var parts = new List<(int Mesh, int Picture, float Yaw, bool Live, float Glow, ModelPart Spec, bool Shaded, Vector3 Pivot, AtlasAnimation Animation, bool Bulb)>(placements.Length);
         ModelFrame liveFrame = null;
         int livePicture = -1;
         HashSet<string> overlays = null, emissives = null;
@@ -2183,6 +2183,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     // A light layer (ModelLightLayers: a lamp's glow, tg's lighting_overlay; an alarm's light, its emissive_appearance) is bright in the dark,
                     // as a lit lamp's picture. Its strength is the material's (a button's light mask is a soft halo, tg's mask alpha).
                     float glow = ModelLightLayers.Is(piece.Material) || piece.Emissive ? piece.Glow : 0f;
+                    // A see-through light layer has no light of its own (GlbReader), but one that shows a state tg draws as an emissive (a camera's
+                    // camera_on LED) glows: else it sat dark in front of the body's lit pixel, of which only the edges showed.
+                    if (glow <= 0f && ModelLightLayers.Is(piece.Material) && piece.Frame?.State is string shownState
+                        && (emissives ??= ModelOverlays.EmissiveStates(_tables, entry).ToHashSet()).Contains(shownState))
+                        glow = 1f;
                     glow = partSpec.Glow ?? glow;
                     // the overlays that switch the light layer on: a visible overlay's state or an emissive's (ModelOverlays.EmissiveStates)
                     if (partSpec.GlowOverlays.Length > 0 && !partSpec.GlowOverlays.Any((overlays ??= ModelOverlayStates(record, entry).ToHashSet()).Contains)
@@ -2194,7 +2199,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                         && (overlays ??= ModelOverlayStates(record, entry).ToHashSet()).Contains(piece.Frame.State)
                         && TryModelOverlayPicture(entry, piece.Frame, out int overlayPicture, out animation))
                         piecePicture = overlayPicture;
-                    parts.Add((piece.Mesh, piecePicture, placements[i].Yaw, live, glow, partSpec, piece.Shaded && glow <= 0f, piece.Pivot, animation));
+                    // a lamp's bulb or tube (its glass) is where its light comes from: it is marked as the lamp, and the shader casts no shadow from it
+                    parts.Add((piece.Mesh, piecePicture, placements[i].Yaw, live, glow, partSpec, piece.Shaded && glow <= 0f, piece.Pivot, animation,
+                        record.Placed.Shape == RenderKind.LightFixture && glow <= 0f && piece.Material?.Contains("glass", StringComparison.OrdinalIgnoreCase) == true));
                 }
                 continue;
             }
@@ -2208,7 +2215,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 if (own != "closed" && _atlas.TryLibraryPicture(_replica.ResolveResource(entry.Icon), own, trim: false, out int ownPicture))
                     picture = ownPicture;
             }
-            parts.Add((mesh, picture, placements[i].Yaw, false, 0f, partSpec, false, Vector3.Zero, null));
+            parts.Add((mesh, picture, placements[i].Yaw, false, 0f, partSpec, false, Vector3.Zero, null, false));
         }
         if (parts.Count == 0)
             return false;
@@ -2268,13 +2275,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         // a lamp's light layer carries its glow plus 2, so the shader gives lamps their own strength (anomaly_lamp_glow)
         float lampMark = record.Placed.Shape == RenderKind.LightFixture ? 2f : 0f;
         float lying = QuarterTurn(entry);
-        foreach ((int mesh, int picture, float yaw, bool live, float glow, ModelPart spec, bool shaded, Vector3 pivot, AtlasAnimation animation) in parts)
+        foreach ((int mesh, int picture, float yaw, bool live, float glow, ModelPart spec, bool shaded, Vector3 pivot, AtlasAnimation animation, bool bulb) in parts)
         {
             var instance = new PropInstance
             {
                 Transform = onDesk ? DeskTransform(origin, yaw, parts[0].Mesh)
                     : lying != 0f ? LyingTransform(origin, yaw, parts[0].Mesh, lying) : new Transform3D(new Basis(Vector3.Up, yaw), origin),
-                Color = new Color(PieceParts.ModeModel / 8f, glow > 0f ? PieceParts.Light / 32f : 0f, glow > 0f ? glow + lampMark : 0f,
+                Color = new Color(PieceParts.ModeModel / 8f, glow > 0f ? PieceParts.Light / 32f : 0f, glow > 0f ? glow + lampMark : bulb ? lampMark : 0f,
                     record.IsDoor ? record.Door.Open : byState || hinged ? record.ClosetOpen : 0f),
                 // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader); plus 4: a two-tile door, its sliding parts cut at the
                 // second tile's far edge, not the first's

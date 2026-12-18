@@ -411,6 +411,7 @@ public partial class GameScene : Node3D
         _light = new LightLayer { Name = "Light", Strength = EnvFloat("ANOMALY_LIGHT_STRENGTH", MetaLightStrength), Ambient = Vector3.One * EnvFloat("ANOMALY_LIGHT_AMBIENT", MetaLightAmbient) };
         _light.Poses = _session.Poses;
         _light.ProneLightOrigin = _entities.ProneLightOrigin;
+        _light.LightLayerBox = id => _map != null && _map.TryLightLayerBox(id, out Aabb tube) ? tube : null;
         _light.Dynamic = System.Environment.GetEnvironmentVariable("ANOMALY_LIGHT_GRID") != "1"; // ANOMALY_LIGHT_GRID=1: start on the old grid, for side-by-side shots
         // D288's energies, tuned on MetaStation's pictures; ANOMALY_LAMP, ANOMALY_SUN and ANOMALY_SKY override them for tuning
         _light.LampStrength = EnvFloat("ANOMALY_LAMP", _light.LampStrength);

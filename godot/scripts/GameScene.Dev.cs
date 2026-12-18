@@ -511,7 +511,7 @@ public partial class GameScene
         }
     }
 
-    private float _modelGlow = 0.5f, _lampGlow = 4f; // project.godot's anomaly_model_glow and anomaly_lamp_glow
+    private float _lampGlow = 12f, _bloomGain = 2f; // project.godot's anomaly_lamp_glow and anomaly_bloom_gain
 
     private void DrawViewTab()
     {
@@ -554,9 +554,9 @@ public partial class GameScene
                 _light.Strength = strength;
             if (ImGui.SliderFloat("Light cap (0: off)", ref cap, 0f, 3f, "%.2f"))
                 _light.Cap = cap;
-            if (ImGui.SliderFloat("Model light layer glow", ref _modelGlow, 0f, 4f, "%.2f"))
-                RenderingServer.GlobalShaderParameterSet("anomaly_model_glow", _modelGlow);
-            if (ImGui.SliderFloat("Lamp glow", ref _lampGlow, 0f, 4f, "%.2f"))
+            if (ImGui.SliderFloat("Emissive bloom gain (tg's emissives, model lights)", ref _bloomGain, 1f, 5f, "%.2f"))
+                RenderingServer.GlobalShaderParameterSet("anomaly_bloom_gain", _bloomGain);
+            if (ImGui.SliderFloat("Lamp glow", ref _lampGlow, 0f, 16f, "%.2f"))
                 RenderingServer.GlobalShaderParameterSet("anomaly_lamp_glow", _lampGlow);
             float ambient = _light.Ambient.X;
             if (ImGui.SliderFloat("Light in darkness (ambient)", ref ambient, 0f, 0.3f, "%.3f", ImGuiSliderFlags.Logarithmic))

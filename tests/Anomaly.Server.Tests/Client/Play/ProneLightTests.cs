@@ -70,8 +70,8 @@ public class ProneLightTests
         var standing = FlashlightBeam.DrawnOrigin(10, 20, 2, 0.125f, 64, true, false, previous);
         Assert.Equal(10.15f, standing.TileX, 5);
         Assert.Equal(20f, standing.TileY, 5);
-        Assert.Equal(floor + 1.15f, standing.WorldHeight, 5);
-        Assert.Equal(new FlashlightBeam.Source(10, 20, floor + 1.15f),
+        Assert.Equal(floor + FlashlightBeam.HandHeight, standing.WorldHeight, 5);
+        Assert.Equal(new FlashlightBeam.Source(10, 20, floor + FlashlightBeam.HandHeight),
             FlashlightBeam.DrawnOrigin(10, 20, 2, 0.125f, null, true, false, previous));
         Assert.Equal(new FlashlightBeam.Source(10, 20, floor + 0.12f),
             FlashlightBeam.DrawnOrigin(10, 20, 2, 0.125f, 64, false, true, previous));

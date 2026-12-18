@@ -17,8 +17,11 @@ public static class FlashlightBeam
     /// <summary>The spot's cone half-angle in degrees.</summary>
     public const float Angle = 32f;
 
-    /// <summary>The height (metres above the floor) of a flashlight in a standing holder's hand.</summary>
-    public const float HandHeight = 1.15f;
+    /// <summary>
+    /// The height (metres above the floor) of a light in a standing holder's hand: at the belt, as the hand hangs. tg's belt (belt.dmi) is rows
+    /// 10 to 13 of the human's 32, 0.6 m at <see cref="WorldScale.MobScale"/>; at 1.15 m the beam came from the drawn body's head.
+    /// </summary>
+    public const float HandHeight = 0.6f;
 
     /// <summary>Fallback height for a lying holder without a horizontal human picture.</summary>
     public const float LyingHeight = 0.35f;
