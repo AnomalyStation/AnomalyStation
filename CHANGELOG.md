@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Radio messages are spoken once to each listener, however many radios near them received them.
+
 ## [1.28.0-pre-alpha] - 2026-12-16
 
 ### Protocol
