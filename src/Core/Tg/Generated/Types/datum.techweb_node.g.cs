@@ -1151,9 +1151,9 @@ public partial class datum_techweb_node_telecomms : datum_techweb_node
     }
 }
 
-// tg: code/modules/research/techweb/nodes/engi_nodes.dm:110
-[DmPath("/datum/techweb_node/construction"), DmGeneratedOnly]
-public partial class datum_techweb_node_construction : datum_techweb_node
+// tg: code/modules/research/techweb/nodes/engi_nodes.dm:110 (the var block of a hand-written class)
+[DmPath("/datum/techweb_node/construction")]
+public partial class datum_techweb_node_construction
 {
     // tg: code/modules/research/techweb/nodes/engi_nodes.dm:110
     public datum_techweb_node_construction()
