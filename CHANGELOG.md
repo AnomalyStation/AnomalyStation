@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Changed
+
+- Same F keys in every control preset: F1 admin ticket, F2 hides the HUD, F12 fullscreen; the ceiling, names and dev flashlight keys are gone.
+
 ### Fixed
 
 - The lobby music starts at once on joining, not only with the second track a few minutes later.

@@ -655,9 +655,8 @@ public class PlayOptionsTests
         [PlayAction.ActionButton9] = new[] { "Shift_Key9" }, // section 10: Shift and the digit
         [PlayAction.Console] = new[] { "Quoteleft" },
         [PlayAction.DebugHud] = new[] { "F3" },
-        [PlayAction.HideInterface] = new[] { "Shift_F4" },
+        [PlayAction.HideInterface] = new[] { "F2" },
         [PlayAction.Fullscreen] = new[] { "F12" },
-        [PlayAction.Names] = new[] { "F4" },
         [PlayAction.ViewPetCommands] = new[] { "J" },
         [PlayAction.CursorMode] = new[] { "Tab" },
         [PlayAction.QuickEquip] = new[] { "R" }, // section 12, slice 4E: E is world interact
@@ -682,20 +681,18 @@ public class PlayOptionsTests
         [PlayAction.LanguageMenu] = new[] { "L" },
         [PlayAction.Navigate] = new[] { "M" },
         [PlayAction.PushToTalk] = new[] { "N" },
-        [PlayAction.Flashlight] = new[] { "U" },
         [PlayAction.Scoreboard] = new[] { "Capslock" }, // section 15: K is the actions menu
         [PlayAction.ActionsMenu] = new[] { "K" },
         [PlayAction.Point] = new string[0], // DV722: unbound; Shift with the middle click points
         [PlayAction.PreviousAbilityPage] = new string[0], // DV792: the ability slots' pages turn with the pager; the keys are the player's to bind
         [PlayAction.NextAbilityPage] = new string[0],
-        [PlayAction.AdminHelp] = new string[0], // DV871: unbound in the default keys
+        [PlayAction.AdminHelp] = new[] { "F1" },
         [PlayAction.CharacterMenu] = new string[0],
         [PlayAction.EscapeMenu] = new string[0],
         [PlayAction.ChatCommand] = new string[0], // DV871: Slash only in SS14 faithful
         [PlayAction.MoveUpLevel] = new[] { "Space" },
         [PlayAction.MoveDownLevel] = new[] { "Ctrl" },
-        [PlayAction.CameraMode] = new[] { "F1" },
-        [PlayAction.Ceiling] = new[] { "F2" },
+        [PlayAction.CameraMode] = new[] { "Shift_F1" }, // the free camera: admins only
         [PlayAction.ThirdPersonView] = new[] { "F5" },
         [PlayAction.Options] = new[] { "F10" },
         [PlayAction.DevMenu] = new[] { "Backslash" },
@@ -793,8 +790,8 @@ public class PlayOptionsTests
         Assert.Equal(PlayAction.MovePulled, keys.ActionOfPress("MouseRight", shift: true, ctrl: true)); // slice 4E: Ctrl+right click moves the pulled thing
         Assert.Equal(PlayAction.SecondaryClick, keys.ActionOfPress("MouseRight", shift: true));
         // the Shift pairs of the table
-        Assert.Equal(PlayAction.HideInterface, keys.ActionOfPress("F4", shift: true));
-        Assert.Equal(PlayAction.Names, keys.ActionOfPress("F4", shift: false));
+        Assert.Equal(PlayAction.CameraMode, keys.ActionOfPress("F1", shift: true));
+        Assert.Equal(PlayAction.AdminHelp, keys.ActionOfPress("F1", shift: false));
         Assert.Equal(PlayAction.Me, keys.ActionOfPress("Apostrophe", shift: true));
         Assert.Null(keys.ActionOfPress("Apostrophe", shift: false));
     }
@@ -881,9 +878,9 @@ public class PlayOptionsTests
                 continue;
             lines++;
             string[] pair = line.Substring(5).Split('=');
-            if (pair[0] is "give_item" or "analyzer")
+            if (pair[0] is "give_item" or "analyzer" or "ceiling" or "names" or "flashlight")
             {
-                // slice E: the give key is gone, and the readout panel's key with the panel (D184); each line is read without an error and names no action
+                // retired actions (the give key, the readout panel's key, the dev ceiling, names and flashlight keys): each line is read without an error and names no action
                 Assert.Null(KeyBindings.ActionOfId(pair[0]));
                 continue;
             }
@@ -901,19 +898,26 @@ public class PlayOptionsTests
                 Assert.Equal(new[] { "K" }, options.Bindings.KeysOf(PlayAction.ActionsMenu));
                 continue;
             }
+            if (action == PlayAction.CameraMode)
+            {
+                // options version 14: the camera mode left on F1 moves to Shift+F1, and F1 opens an admin ticket
+                Assert.Equal(new[] { "Shift_F1" }, options.Bindings.KeysOf(action));
+                Assert.Equal(new[] { "F1" }, options.Bindings.KeysOf(PlayAction.AdminHelp));
+                continue;
+            }
             Assert.True(string.Join(",", options.Bindings.KeysOf(action)) == pair[1], $"{pair[0]}: {string.Join(",", options.Bindings.KeysOf(action))}, saved {pair[1]}");
         }
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
         // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key, DV722's point key and DV918's ten blob keys, and the
-        // give and analyzer keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 2 - 2 - 3 - 1 - 3, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus
+        // give, analyzer, ceiling, names and flashlight keys
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 5 - 2 - 3 - 1 - 3, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus
         // slice 4E: quick equip stays on E there, as R is that file's throw key; the world interact key then has none
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.WorldInteract));
-        // slice E's menu keys keep their defaults where the old file left the key free (G: the give key's line is ignored), and lose it where the old
-        // file gave it to another action (L the flashlight's, M the me key's), as a key serves one action
+        // slice E's menu keys keep their defaults where the old file left the key free (G and L: the give and flashlight keys' lines are ignored), and
+        // lose it where the old file gave it to another action (M the me key's), as a key serves one action
         Assert.Equal(new[] { "G" }, options.Bindings.KeysOf(PlayAction.CraftingMenu));
-        Assert.Empty(options.Bindings.KeysOf(PlayAction.LanguageMenu));
+        Assert.Equal(new[] { "L" }, options.Bindings.KeysOf(PlayAction.LanguageMenu));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.Navigate));
         // and the old keys do what they did: R throws, Ctrl+Q drops (no Ctrl pair there), Shift+left click is the plain left click, V examines
         Assert.Equal(PlayAction.ThrowMode, options.Bindings.ActionOfPress("R", shift: false));

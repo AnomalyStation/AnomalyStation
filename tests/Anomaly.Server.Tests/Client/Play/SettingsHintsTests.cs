@@ -41,7 +41,7 @@ public class SettingsHintsTests
         string text = SettingsHints.Presets();
         Assert.Contains("Num 1 to Num 6 select equipment slots", text);
         Assert.DoesNotContain("belt hotbar", text);
-        Assert.Contains("U rests, C switches walk and run, R throws, E quick equips, Ctrl+1 and Ctrl+2 the pockets, Page Up and Page Down change level, F11 is fullscreen, F12 hides the HUD", text);
+        Assert.Contains("U rests, C switches walk and run, R throws, E quick equips, Ctrl+1 and Ctrl+2 the pockets, Page Up and Page Down change level; the F keys are the same in every set", text);
     }
 
     [Fact]

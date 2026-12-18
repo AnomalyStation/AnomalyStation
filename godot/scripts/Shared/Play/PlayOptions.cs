@@ -59,23 +59,14 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     /// <summary>M4b slice 3 (the owner, 2026-10-13): opens and closes the ImGui dev menu (the gas overlay, view switches) [\, the | key; F8 before D137].</summary>
     DevMenu,
 
-    /// <summary>F1: first person, free fly, orbit.</summary>
+    /// <summary>Shift+F1, admins only: first person, free fly, orbit.</summary>
     CameraMode,
 
     /// <summary>F5: the first person and the third person's free look (the mob walks apart from the camera).</summary>
     ThirdPersonView,
 
-    /// <summary>F2: the ceiling.</summary>
-    Ceiling,
-
-    /// <summary>F3: the names overlay.</summary>
-    Names,
-
-    /// <summary>F4: the FPS and the connection's numbers at the top right (D138; the debug HUD's numbers are the dev menu's Stats tab, D137).</summary>
+    /// <summary>F3: the FPS and the connection's numbers at the top right (D138; the debug HUD's numbers are the dev menu's Stats tab, D137).</summary>
     DebugHud,
-
-    /// <summary>M3: the camera flashlight, a client-side dev toggle until the flashlight item (M4a).</summary>
-    Flashlight,
 
     /// <summary>M4a (D124): tg's middle click, <c>MiddleClickOn</c>: swap hands.</summary>
     MiddleClick,
@@ -460,13 +451,13 @@ public sealed class KeyBindings
         b.Set(PlayAction.Console, "Quoteleft");
         b.Set(PlayAction.Options, "F10");
         b.Set(PlayAction.DevMenu, "Backslash");
-        b.Set(PlayAction.CameraMode, "F1");
+        // The F row is the same in every preset: F1 admin ticket, F2 the HUD, F3 the debug HUD, F5 third person, F7 the stat panel, F10 the options,
+        // F12 fullscreen. The camera mode (the free camera) works only with dev access.
+        b.Set(PlayAction.AdminHelp, "F1");
+        b.Set(PlayAction.CameraMode, "Shift_F1");
         b.Set(PlayAction.ThirdPersonView, "F5");
-        b.Set(PlayAction.Ceiling, "F2");
-        b.Set(PlayAction.Names, "F4");
         b.Set(PlayAction.DebugHud, "F3");
-        b.Set(PlayAction.HideInterface, "Shift_F4");
-        b.Set(PlayAction.Flashlight, "U"); // slice E: L is the language menu
+        b.Set(PlayAction.HideInterface, "F2");
         b.Set(PlayAction.AnatomicalFocus, "V"); // section 20: held; the SS14 faithful preset claims V for the backpack
         b.Set(PlayAction.Scoreboard, "Capslock"); // section 15: K is the actions menu
         b.Set(PlayAction.ActionsMenu, "K");
@@ -499,10 +490,10 @@ public sealed class KeyBindings
     /// <summary>
     /// DEVIATION(DV871): the SS14 faithful preset: the keys of Space Station 14's (Wizden's) default keybindings, audited against its
     /// source, for every action the game has. WASD only for moving, H stops pulling, Shift+F, Shift+G and Shift+H the first pocket, the second pocket and suit
-    /// storage, V and Shift+V open the backpack and the belt, F11 is fullscreen, T and . open Say, / starts a chat command (a line typed after it runs in the console), the dev menu is on Ctrl+\, and the number row 1 to 9 (not the
+    /// storage, V and Shift+V open the backpack and the belt, T and . open Say, / starts a chat command (a line typed after it runs in the console), the dev menu is on Ctrl+\, and the number row 1 to 9 (not the
     /// keypad, nor 0) uses the ability on that position of the row showing (DEVIATION(DV792): the row is a page of nine). The pager and rebindable page keys
     /// turn the row. There are no direct keys for ability positions 10 to 20, so the numbers stay the same as the pages
-    /// change. F1, U and F10 reach the escape menu's admin ticket, Character entry and the menu itself. SS14's actions with no counterpart in the game (reverse hand swap, screenshots, orbit) are not here.
+    /// change. U opens the escape menu's Character entry; the F row is the default layout's. SS14's actions with no counterpart in the game (reverse hand swap, screenshots, orbit) are not here.
     /// </summary>
     public static KeyBindings Ss14()
     {
@@ -519,10 +510,7 @@ public sealed class KeyBindings
         b.Claim(PlayAction.QuickEquipSuitStorage, "Shift_H");
         b.Claim(PlayAction.StopPulling, "H");
         b.Claim(PlayAction.Point, "Shift_MouseMiddle"); // SS14's Point; the plain middle click stays tg's
-        b.Claim(PlayAction.Fullscreen, "F11");
-        b.Claim(PlayAction.AdminHelp, "F1"); // SS14's OpenAHelp; the dev camera mode loses F1
-        b.Claim(PlayAction.CharacterMenu, "U"); // SS14's OpenCharacterMenu; the dev flashlight loses U
-        b.Claim(PlayAction.EscapeMenu, "F10"); // SS14's ShowEscapeMenu; Settings loses F10 (SS14 has no separate options key), Esc still works
+        b.Claim(PlayAction.CharacterMenu, "U"); // SS14's OpenCharacterMenu
         b.Claim(PlayAction.Say, "T", "Period");
         b.Set(PlayAction.Console, "Quoteleft");
         b.Claim(PlayAction.ChatCommand, "Slash"); // SS14's FocusConsoleChatWindow; the console keeps the backquote
@@ -541,8 +529,7 @@ public sealed class KeyBindings
     /// <summary>
     /// DEVIATION(DV720): the Classic TG preset: tg's own default keys (<c>code/datums/keybinding</c>) for every action tg has a key for: U rests, C switches walk
     /// and run, R throws, E quick equips (with Shift for the belt, the bag and suit storage on Shift+Q, Ctrl+1 and Ctrl+2 the pockets), Y the radio, M, O and P
-    /// as tg has them, Shift pets, PageUp and PageDown change level with Space held for throw mode, Home closes the windows, F11 is the fullscreen and F12 the minimal
-    /// HUD; Shift and Ctrl with the left click examine and pull, and H and Delete stop pulling, as the default layout has them (they are tg's too). The port's
+    /// as tg has them, Shift pets, PageUp and PageDown change level with Space held for throw mode, Home closes the windows (the F row is the default layout's); Shift and Ctrl with the left click examine and pull, and H and Delete stop pulling, as the default layout has them (they are tg's too). The port's
     /// own actions take the keys tg has free: the actions that sat on keys tg uses (the world interact key, the language, navigate and actions menus) are left for the player to bind.
     /// </summary>
     public static KeyBindings ClassicTg()
@@ -564,13 +551,7 @@ public sealed class KeyBindings
         b.Claim(PlayAction.MoveDownLevel, "Pagedown");
         b.Claim(PlayAction.HoldThrow, "Space");
         b.Claim(PlayAction.CloseWindows, "Home");
-        b.Claim(PlayAction.Fullscreen, "F11");
-        b.Claim(PlayAction.HideInterface, "F12");
-        b.Claim(PlayAction.Names, "F3");
-        b.Claim(PlayAction.DebugHud, "F4");
-        b.Claim(PlayAction.Flashlight, "L");
         b.Claim(PlayAction.Scoreboard, "K");
-        b.Claim(PlayAction.AdminHelp, "F1"); // tg's admin_help; the dev camera mode loses F1 here
         // D430, DEVIATION(DV1321): tg's datums the client has no action of its own for take tg's keys over the port's own (the target keys take the keypad
         // from the belt bar, look up L from the flashlight, block movement Alt from push to talk; the admin keys go on Shift and tg's F key), but the number row, Q and `
         foreach (TgKeybinding kb in TgKeybindings.All)
@@ -881,7 +862,7 @@ public sealed class KeyBindings
     };
 
     /// <summary>The ids of actions the client no longer has, which an old options file may still name: read and ignored (slice E: the give key; the readout panel's key, gone with the panel, D184).</summary>
-    public static readonly IReadOnlySet<string> RetiredIds = new HashSet<string>(StringComparer.Ordinal) { "give_item", "analyzer" };
+    public static readonly IReadOnlySet<string> RetiredIds = new HashSet<string>(StringComparer.Ordinal) { "give_item", "analyzer", "ceiling", "names", "flashlight" };
 
     /// <summary>The action of an id (<see cref="IdOf"/>, or a <see cref="LegacyIds"/> one), or null.</summary>
     public static PlayAction? ActionOfId(string id)
@@ -954,13 +935,10 @@ public sealed class KeyBindings
         PlayAction.AnatomicalFocus => "Anatomical focus (hold)",
         PlayAction.CameraMode => "Camera mode",
         PlayAction.ThirdPersonView => "View: first person, third person",
-        PlayAction.Ceiling => "Ceiling",
-        PlayAction.Names => "Names overlay",
         PlayAction.DevMenu => "Dev menu",
         PlayAction.DebugHud => "FPS and server stats (top right)",
         PlayAction.HideInterface => "Hide the interface",
         PlayAction.Fullscreen => "Fullscreen",
-        PlayAction.Flashlight => "Dev flashlight",
         PlayAction.PushToTalk => "Push to talk (speech to text)",
         PlayAction.PushToTalkTyping => "Push to talk while typing in the chat",
         PlayAction.MoveUpLevel => "Up a level (otherwise hold throw except in SS14 faithful)",
@@ -1686,13 +1664,13 @@ public sealed class PlayOptions
     public const float MaxFov = 110f;
 
     /// <summary>
-    /// The options file's version (<c>options_version</c>): 13 for HUD size migration (DV1098), 12 since the anatomical focus took V (<see cref="UpgradeTo12"/>), 11 since Classic TG's admin keys moved, 10 since D430's tg keybinding datums, 9 since DV918's blob keys, 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
+    /// The options file's version (<c>options_version</c>): 14 since the F keys are the same in every preset (<see cref="UpgradeTo14"/>), 13 for HUD size migration (DV1098), 12 since the anatomical focus took V (<see cref="UpgradeTo12"/>), 11 since Classic TG's admin keys moved, 10 since D430's tg keybinding datums, 9 since DV918's blob keys, 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
     /// minimap size, 3 since D157, 2 since D137). A file without it (or older) that still has a default that was changed since gets the new one: the
     /// eye height of D120 (1.2 m) or D137 (1.5 m) becomes D157's 1.3 m, the dev menu on F8 moves to the | key, the minimap's first size (100 per cent)
     /// becomes 200, quick equip on E moves to R and the action buttons on the plain digits to Shift and the digits (<see cref="UpgradeTo6"/>), the
     /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>), and the blob keys get their defaults where nothing they clash with holds them (<see cref="UpgradeTo9"/>), and Classic TG's admin keys move from tg's plain F keys to Shift (<see cref="UpgradeTo11"/>), and the anatomical focus gets V only where no other action of the file holds it (<see cref="UpgradeTo12"/>).
     /// </summary>
-    public const int FileVersion = 13;
+    public const int FileVersion = 14;
 
     /// <summary>The version the file was read with (<see cref="FileVersion"/> when new).</summary>
     public int ReadVersion { get; private set; } = FileVersion;
@@ -1765,7 +1743,49 @@ public sealed class PlayOptions
             UpgradeTo12();
         if (ReadVersion < 13)
             Sizes.UpgradeTo13();
+        if (ReadVersion < 14)
+            UpgradeTo14();
         ReadVersion = FileVersion;
+    }
+
+    // Each preset's F keys before they were made the same: an action still on its old stock keys gets today's, where no other action holds them.
+    private static readonly Dictionary<ControlPreset, Dictionary<PlayAction, string[]>> OldFKeys = new()
+    {
+        [ControlPreset.Default] = new()
+        {
+            [PlayAction.AdminHelp] = new string[0], [PlayAction.CameraMode] = new[] { "F1" }, [PlayAction.HideInterface] = new[] { "Shift_F4" },
+            [PlayAction.Fullscreen] = new[] { "F12" }, [PlayAction.DebugHud] = new[] { "F3" }, [PlayAction.Options] = new[] { "F10" }, [PlayAction.EscapeMenu] = new string[0],
+        },
+        [ControlPreset.ClassicTg] = new()
+        {
+            [PlayAction.AdminHelp] = new[] { "F1" }, [PlayAction.CameraMode] = new string[0], [PlayAction.HideInterface] = new[] { "F12" },
+            [PlayAction.Fullscreen] = new[] { "F11" }, [PlayAction.DebugHud] = new[] { "F4" }, [PlayAction.Options] = new[] { "F10" }, [PlayAction.EscapeMenu] = new string[0],
+        },
+        [ControlPreset.Ss14] = new()
+        {
+            [PlayAction.AdminHelp] = new[] { "F1" }, [PlayAction.CameraMode] = new string[0], [PlayAction.HideInterface] = new[] { "Shift_F4" },
+            [PlayAction.Fullscreen] = new[] { "F11" }, [PlayAction.DebugHud] = new[] { "F3" }, [PlayAction.Options] = new string[0], [PlayAction.EscapeMenu] = new[] { "F10" },
+        },
+    };
+
+    private void UpgradeTo14()
+    {
+        UpgradeFKeys(_defaultKeys, ControlPreset.Default);
+        if (_classicKeys != null)
+            UpgradeFKeys(_classicKeys, ControlPreset.ClassicTg);
+        if (_ss14Keys != null)
+            UpgradeFKeys(_ss14Keys, ControlPreset.Ss14);
+    }
+
+    /// <summary>Moves the F-key actions of <paramref name="bindings"/> that still have <paramref name="preset"/>'s old stock keys to today's.</summary>
+    public static void UpgradeFKeys(KeyBindings bindings, ControlPreset preset)
+    {
+        KeyBindings stock = KeyBindings.Preset(preset);
+        PlayAction[] stale = OldFKeys[preset].Where(old => bindings.KeysOf(old.Key).SequenceEqual(old.Value)).Select(old => old.Key).ToArray();
+        foreach (PlayAction action in stale)
+            bindings.Unbind(action);
+        foreach (PlayAction action in stale)
+            bindings.Set(action, stock.KeysOf(action).Where(key => bindings.ActionOf(key) == null).ToArray());
     }
 
     // ui-overhaul.md section 20: the anatomical focus takes V, and a file from before it has no line for it, so it would get V beside a key the file gives

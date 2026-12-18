@@ -160,8 +160,8 @@ For the launcher (the launcher's own repository, [AnomalyLauncher](https://githu
 
 Leave `DEV_COMMANDS` and `CLIENT_CONSOLE` off: either gives every player the dev or console commands. An admin types them in the game's dev
 console with the rights of tg's matching verbs (`spawn` SPAWN; `kick`, `teleport`, `shuttle` ADMIN; `ban` BAN; the dev commands, the
-gases among them (`air`, `gas`, `ignite`, the dev menu's gas tool and its overlay), and `startnow` DEBUG; `quit` and `reboot` SERVER). The dev menu (the `\` key) opens only for admins, or for everyone with `DEV_COMMANDS` on, and an admin stays one in any job. The free camera (F1) and
-F2's ceiling are not locked for players yet; ask the testers not to use them.
+gases among them (`air`, `gas`, `ignite`, the dev menu's gas tool and its overlay), and `startnow` DEBUG; `quit` and `reboot` SERVER). The dev menu (the `\` key) opens only for admins, or for everyone with `DEV_COMMANDS` on, and an admin stays one in any job. The free camera (Shift+F1)
+works only for the same players; everyone else always sees the ceiling.
 
 The AI upload's custom law board takes tg's default laws (Asimov's); a `config/silicon_laws.txt` of your own (tg's format: one law a line,
 `#` comments) replaces them after a restart.

@@ -319,13 +319,13 @@ public class HotbarClientTests
         Assert.Equal(new[] { "Key3", "Kp3" }, read.Bindings.KeysOf(PlayAction.SlotBelt));
         Assert.Equal(new[] { "Key3", "Kp3" }, read.Bindings.KeysOf(PlayAction.Hotbar3));
         // a rebound cell keeps the player's key, and its slot takes it too; a key another action has stays that action's
-        PlayOptions own = PlayOptions.Parse("options_version=7\nbind.hotbar3=F7\nbind.hotbar4=Key4,Kp4\nbind.flashlight=Kp4\n", errors);
+        PlayOptions own = PlayOptions.Parse("options_version=7\nbind.hotbar3=F7\nbind.hotbar4=Key4,Kp4\nbind.scoreboard=Kp4\n", errors);
         Assert.Empty(errors);
         Assert.Equal(new[] { "F7" }, own.Bindings.KeysOf(PlayAction.SlotBelt));
         Assert.Equal(new[] { "F7" }, own.Bindings.KeysOf(PlayAction.Hotbar3));
         Assert.Null(own.Bindings.ActionOf("Key3"));
         Assert.Equal(new[] { "Key4" }, own.Bindings.KeysOf(PlayAction.SlotBack));
-        Assert.Equal(new[] { "Kp4" }, own.Bindings.KeysOf(PlayAction.Flashlight));
+        Assert.Equal(new[] { "Kp4" }, own.Bindings.KeysOf(PlayAction.Scoreboard));
         // a file of today is read as it is: the slot key and the hotbar cell each keep their own line
         PlayOptions now = PlayOptions.Parse("options_version=8\nbind.slot_belt=G\nbind.hotbar3=Key3\n", errors);
         Assert.Empty(errors);
@@ -356,8 +356,8 @@ public class HotbarClientTests
         for (int n = 1; n <= 6; n++)
             Assert.Equal(new[] { "Key" + n }, options.Bindings.KeysOf(PlayAction.BlobBlobbernaut + (byte)(n - 1)));
         // a digit the player gave to an action live for the overmind stays theirs: the blob key does not take it back
-        PlayOptions own = PlayOptions.Parse("options_version=5\nbind.flashlight=Key2\n", errors);
-        Assert.Equal(new[] { "Key2" }, own.Bindings.KeysOf(PlayAction.Flashlight));
+        PlayOptions own = PlayOptions.Parse("options_version=5\nbind.scoreboard=Key2\n", errors);
+        Assert.Equal(new[] { "Key2" }, own.Bindings.KeysOf(PlayAction.Scoreboard));
         Assert.Empty(own.Bindings.KeysOf(PlayAction.BlobResource));
         // a saved file round trips with the new keys
         PlayOptions back = PlayOptions.Parse(new PlayOptions().ToText(), errors);

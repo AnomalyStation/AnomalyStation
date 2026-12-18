@@ -46,8 +46,8 @@ public static class SettingsHints
         string K(PlayAction action) => Key(classic, action);
         return "Switches between key sets, each keeping your own changes: SS14-style is the game's default keys, Classic TG is tg's own default keys "
             + $"({K(PlayAction.Rest)} rests, {K(PlayAction.ToggleMoveIntent)} switches walk and run, {K(PlayAction.ThrowMode)} throws, {K(PlayAction.QuickEquip)} quick equips, "
-            + $"{K(PlayAction.QuickEquipLeftPocket)} and {K(PlayAction.QuickEquipRightPocket)} the pockets, {K(PlayAction.MoveUpLevel)} and {K(PlayAction.MoveDownLevel)} change level, "
-            + $"{K(PlayAction.Fullscreen)} is fullscreen, {K(PlayAction.HideInterface)} hides the HUD). "
+            + $"{K(PlayAction.QuickEquipLeftPocket)} and {K(PlayAction.QuickEquipRightPocket)} the pockets, {K(PlayAction.MoveUpLevel)} and {K(PlayAction.MoveDownLevel)} change level; "
+            + "the F keys are the same in every set). "
             + "SS14 faithful uses WASD only for movement, Shift+F, Shift+G and Shift+H for the pockets and suit storage, and 1 to 9 for the visible abilities. "
             + "Num 1 to Num 6 select equipment slots. Use the arrows to change ability pages. "
             + "'Default keys' puts back the stock keys of the set in use only. The switches below follow the set unless you change them yourself.";

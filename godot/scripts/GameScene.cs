@@ -884,7 +884,7 @@ public partial class GameScene : Node3D
         // a camera that stays inside the room (OrbitBlocked) sees the ceilings as the first person does, also over a tall room's upper level
         bool orbitUnder = _rig.Mode == CameraMode.Orbit && !ghostView && (OrbitInRoom || _rig.GlobalPosition.Y < TileSpace.WorldY(_ownZ) + WorldScale.WallHeight - 0.02f);
         // (the map editor's camera, flown under the walls into a room, sees the room as a player does: with its ceiling)
-        bool ceilingShown = _ceiling && (_rig.Mode == CameraMode.FirstPerson || orbitUnder || EditorOn && EditorUnder || App.Instance.Args.ShowCeiling);
+        bool ceilingShown = (_ceiling || !DevAccessAllowed) && (_rig.Mode == CameraMode.FirstPerson || orbitUnder || EditorOn && EditorUnder || App.Instance.Args.ShowCeiling);
         _map.SetCeilingVisible(ceilingShown);
         // the roof and the underside: with the ceilings in the game (the third person's view from above sees into the rooms), by the Hull switch in the editor
         _map.SetHullVisible(EditorOn ? _editorHullOn : ceilingShown);
@@ -1450,6 +1450,8 @@ public partial class GameScene : Node3D
                 _optionsPanel.Visible = true;
                 break;
             case PlayAction.CameraMode:
+                if (!DevAccessAllowed)
+                    break; // the free camera sees past walls: admins only
                 _rig.CycleMode();
                 AnnounceCamera();
                 break;
@@ -1469,25 +1471,12 @@ public partial class GameScene : Node3D
                 }
                 AnnounceCamera();
                 break;
-            case PlayAction.Ceiling:
-                _ceiling = !_ceiling;
-                SyncDevOptions(); // saved with the dev menu's settings (DevMenuOptions)
-                SaveDevOptionsIfDone(false);
-                break;
-            case PlayAction.Names:
-                _names = !_names;
-                SyncDevOptions();
-                SaveDevOptionsIfDone(false);
-                break;
             case PlayAction.DebugHud:
                 _options.ShowStats = !_options.ShowStats;
                 SaveOptions();
                 break;
             case PlayAction.HideInterface:
                 InterfaceCommand("toggle");
-                break;
-            case PlayAction.Flashlight:
-                _light.ToggleFlashlight();
                 break;
             default:
                 if (!OnSpeechKey(action) && !OnEmoteWheelKey(action) && !OnChatWindowKey(action) && !OnChatChannelKey(action))

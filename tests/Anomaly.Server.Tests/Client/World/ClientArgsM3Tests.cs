@@ -86,14 +86,4 @@ public sealed class ClientArgsM3Tests
         Assert.DoesNotContain("wall_height", options.ToText());
         Assert.Empty(ClientArgs.Parse(new[] { "--option=wall_height=3" }).Errors);
     }
-
-    [Fact]
-    public void TheFlashlightIsAnActionOnU()
-    {
-        // on L until ui-overhaul.md section 6, slice E, which gave L to the language menu
-        KeyBindings keys = KeyBindings.Defaults();
-        Assert.Equal(PlayAction.Flashlight, keys.ActionOf("U"));
-        Assert.Equal(PlayAction.LanguageMenu, keys.ActionOf("L"));
-        Assert.Equal("flashlight", KeyBindings.IdOf(PlayAction.Flashlight));
-    }
 }

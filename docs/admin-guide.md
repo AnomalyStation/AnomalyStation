@@ -190,8 +190,8 @@ The chat has admin-only tabs: **Admin Chat** (ASay), **Mod Chat**, **Prayers**, 
 
 ### Answer a ticket
 
-Players open a ticket from the Esc menu (**Create Admin Ticket**). Under the SS14 and Classic TG control presets, F1
-also opens it. The default preset uses F1 for the camera.
+Players open a ticket from the Esc menu (**Create Admin Ticket**) or with F1 in every control preset. The free
+camera is on Shift+F1.
 
 1. The ticket arrives in chat with the player's links (`? PP VV SM FLW TP LOGS SMITE`) and the ticket actions.
 2. Click the player's name to reply. The player answers through the link in your message.

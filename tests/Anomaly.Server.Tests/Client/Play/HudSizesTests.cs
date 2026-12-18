@@ -192,7 +192,7 @@ public class HudSizesTests
     public void ResetRestoresFreshSizesAndPreservesThePlayersOtherChoices()
     {
         PlayOptions old = Read(Custom + "hud.key_buttons=off\nhud.key_buttons.hide=floor,drop\nhud.worn_tab=on\n"
-            + "hud.dock_worn_tab=off\nhud.layout=docked\nhud.panel_width=540\nwindow_scale=130\nbind.flashlight=\n");
+            + "hud.dock_worn_tab=off\nhud.layout=docked\nhud.panel_width=540\nwindow_scale=130\nbind.scoreboard=\n");
         Assert.True(old.Hud.ShowChat && old.Hud.ShowKeyLabels && old.Hud.ShowStatusShortcuts);
         old.Hud.ShowChat = old.Hud.ShowKeyLabels = old.Hud.ShowStatusShortcuts = false;
         old.Sizes.Overall = old.Sizes.Actions = old.Sizes.Inventory = old.Sizes.Chat = old.Sizes.Minimap = 80;
@@ -208,7 +208,7 @@ public class HudSizesTests
         PlayOptions saved = Read(back.ToText());
         Fresh(saved);
         Assert.Equal((400, 140, 130), (saved.MinimapZoomPercent, saved.MinimapTextPercent, saved.WindowScalePercent));
-        Assert.Empty(saved.Bindings.KeysOf(PlayAction.Flashlight));
+        Assert.Empty(saved.Bindings.KeysOf(PlayAction.Scoreboard));
         HudOptions hud = saved.Hud;
         Assert.False(hud.ShowChat || hud.ShowKeyLabels || hud.ShowStatusShortcuts || hud.KeyButtons);
         Assert.Contains(TgKeyButton.FloorChanger, hud.KeyButtonsHidden);

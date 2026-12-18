@@ -23,10 +23,8 @@ public class TgKeybindingKeysTests
         Assert.Equal(Of("target_right_leg"), classic.ActionOfPress("Kp1", shift: false));
         Assert.Equal(Of("drop_item_specific"), classic.ActionOfPress("X", shift: false, ctrl: true));
         // The number row keeps equipment shortcuts. Q and ` stay on drop and the console.
-        Assert.Empty(classic.KeysOf(PlayAction.Flashlight));
         // the admin keys take Shift: the plain F keys stay the port's own
-        Assert.Equal(new[] { "F3" }, classic.KeysOf(PlayAction.Names));
-        Assert.Equal(new[] { "F4" }, classic.KeysOf(PlayAction.DebugHud));
+        Assert.Equal(new[] { "F3" }, classic.KeysOf(PlayAction.DebugHud));
         Assert.Equal(new[] { "F5" }, classic.KeysOf(PlayAction.ThirdPersonView));
         Assert.Equal(new[] { "F7" }, classic.KeysOf(PlayAction.StatPanel));
         Assert.Equal(new[] { "F10" }, classic.KeysOf(PlayAction.Options));
@@ -66,9 +64,9 @@ public class TgKeybindingKeysTests
     public void AnOlderClassicTgLayoutGivesTheDatumsTheTgKeysNoActionHoldsThere()
     {
         var errors = new List<string>();
-        PlayOptions options = PlayOptions.Parse("options_version=9\ncontrol_preset=classic_tg\nclassic_tg_bind.names=F3\nclassic_tg_bind.hotbar8=Kp8\n", errors);
+        PlayOptions options = PlayOptions.Parse("options_version=9\ncontrol_preset=classic_tg\nclassic_tg_bind.debug_hud=F3\nclassic_tg_bind.hotbar8=Kp8\n", errors);
         Assert.Empty(errors);
-        Assert.Equal(PlayAction.Names, options.Bindings.ActionOf("F3"));
+        Assert.Equal(PlayAction.DebugHud, options.Bindings.ActionOf("F3"));
         Assert.Equal(new[] { "Shift_F3" }, options.Bindings.KeysOf(Of("Admin")));
         Assert.Equal(new[] { "Kp8" }, options.Bindings.KeysOf(Of("target_head_cycle")));
         Assert.Equal(Of("target_head_cycle"), options.Bindings.LiveActionOf("Kp8"));
@@ -87,13 +85,13 @@ public class TgKeybindingKeysTests
     public void AVersion10ClassicTgLayoutMovesTheAdminKeysToShiftAndGivesTheFKeysBack()
     {
         var errors = new List<string>();
-        PlayOptions options = PlayOptions.Parse("options_version=10\ncontrol_preset=classic_tg\nclassic_tg_bind.names=\nclassic_tg_bind.third_person_view=\n"
+        PlayOptions options = PlayOptions.Parse("options_version=10\ncontrol_preset=classic_tg\nclassic_tg_bind.debug_hud=\nclassic_tg_bind.third_person_view=\n"
             + "classic_tg_bind.tg_Admin=F3\nclassic_tg_bind.tg_stealth_mode=Ctrl_F8\nclassic_tg_bind.tg_admin_ghost=F6\n", errors);
         Assert.Empty(errors);
         Assert.Equal(new[] { "Shift_F3" }, options.Bindings.KeysOf(Of("Admin")));
         Assert.Equal(new[] { "Ctrl_Shift_F8" }, options.Bindings.KeysOf(Of("stealth_mode")));
         Assert.Equal(new[] { "F6" }, options.Bindings.KeysOf(Of("admin_ghost"))); // the player's own key stays
-        Assert.Equal(new[] { "F3" }, options.Bindings.KeysOf(PlayAction.Names));
+        Assert.Equal(new[] { "F3" }, options.Bindings.KeysOf(PlayAction.DebugHud));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.ThirdPersonView)); // F5 was never the admin's here: the player's unbinding stays
         Assert.Equal(PlayOptions.FileVersion, options.ReadVersion);
         string saved = options.ToText();

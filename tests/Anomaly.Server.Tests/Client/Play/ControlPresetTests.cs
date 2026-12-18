@@ -55,7 +55,7 @@ public class ControlPresetTests
         (PlayAction.QuickEquipRightPocket, new[] { "Ctrl_Key2" }),
         (PlayAction.Say, new[] { "T" }), (PlayAction.Radio, new[] { "Y" }), (PlayAction.Ooc, new[] { "O" }), (PlayAction.Me, new[] { "M" }),
         (PlayAction.Pray, new[] { "P" }),
-        (PlayAction.Fullscreen, new[] { "F11" }), (PlayAction.HideInterface, new[] { "F12" }), (PlayAction.CloseWindows, new[] { "Home" }),
+        (PlayAction.Fullscreen, new[] { "F12" }), (PlayAction.HideInterface, new[] { "F2" }), (PlayAction.CloseWindows, new[] { "Home" }),
         // tg's clicks with a modifier: examine on Shift, pull on Ctrl (click.dm lines 87 to 112)
         (PlayAction.Examine, new[] { "Shift_MouseLeft" }), (PlayAction.Pull, new[] { "Ctrl_MouseLeft" }),
     };
@@ -500,26 +500,44 @@ public class ControlPresetTests
         }
     }
 
-    // DV871: the keys for the escape menu's entries, and the walk key's hold
+    // The F row is the same in every preset; SS14 faithful adds U for the escape menu's Character entry
     [Fact]
-    public void AdminHelpCharacterAndEscapeMenuKeysFollowThePresets()
+    public void EveryPresetHasTheSameFKeys()
     {
-        foreach (PlayAction action in new[] { PlayAction.AdminHelp, PlayAction.CharacterMenu, PlayAction.EscapeMenu })
-            Assert.Empty(KeyBindings.Defaults().KeysOf(action)); // the default keys do not change
-        KeyBindings classic = KeyBindings.ClassicTg(), ss14 = KeyBindings.Ss14();
-        Assert.Equal(new[] { "F1" }, classic.KeysOf(PlayAction.AdminHelp)); // tg's admin_help
-        Assert.Empty(classic.KeysOf(PlayAction.CameraMode)); // which took F1 from the dev camera mode
-        Assert.Empty(classic.KeysOf(PlayAction.CharacterMenu));
-        Assert.Empty(classic.KeysOf(PlayAction.EscapeMenu));
-        Assert.Equal(new[] { "F1" }, ss14.KeysOf(PlayAction.AdminHelp));
-        Assert.Equal(new[] { "U" }, ss14.KeysOf(PlayAction.CharacterMenu));
-        Assert.Equal(new[] { "F10" }, ss14.KeysOf(PlayAction.EscapeMenu));
-        Assert.Empty(ss14.KeysOf(PlayAction.Options)); // SS14 has no separate options key
-        Assert.Empty(ss14.KeysOf(PlayAction.Flashlight));
-        Assert.Equal(new[] { "C" }, ss14.KeysOf(PlayAction.Rest)); // SS14's ToggleKnockdown stays
+        KeyBindings stock = KeyBindings.Defaults(), classic = KeyBindings.ClassicTg(), ss14 = KeyBindings.Ss14();
+        Assert.Equal(new[] { "F1" }, stock.KeysOf(PlayAction.AdminHelp));
+        Assert.Equal(new[] { "F2" }, stock.KeysOf(PlayAction.HideInterface));
+        Assert.Equal(new[] { "F12" }, stock.KeysOf(PlayAction.Fullscreen));
         foreach (KeyBindings layout in new[] { classic, ss14 })
-            foreach (string key in new[] { "F1", "U", "F10" })
-                Assert.True(Enum.GetValues<PlayAction>().Count(a => layout.KeysOf(a).Contains(key)) <= 1);
+            foreach (string key in new[] { "F1", "F2", "F3", "F4", "F5", "F7", "F10", "F11", "F12", "Shift_F1" })
+                Assert.Equal(stock.ActionOf(key), layout.ActionOf(key));
+        Assert.Empty(stock.KeysOf(PlayAction.EscapeMenu)); // Esc opens it
+        Assert.Equal(new[] { "U" }, ss14.KeysOf(PlayAction.CharacterMenu));
+        Assert.Equal(new[] { "C" }, ss14.KeysOf(PlayAction.Rest)); // SS14's ToggleKnockdown stays
+    }
+
+    [Fact]
+    public void AnOlderFileWithTheOldFKeysGetsTodaysAndKeepsThePlayersOwn()
+    {
+        var errors = new List<string>();
+        // a full listing such as the shipped starting file before version 14
+        PlayOptions old = PlayOptions.Parse("options_version=7\nbind.camera_mode=F1\nbind.ceiling=F2\nbind.names=F4\nbind.hide_interface=Shift_F4\nbind.fullscreen=F12\nbind.flashlight=U\n", errors);
+        Assert.Empty(errors);
+        Assert.Equal(new[] { "F1" }, old.Bindings.KeysOf(PlayAction.AdminHelp));
+        Assert.Equal(new[] { "Shift_F1" }, old.Bindings.KeysOf(PlayAction.CameraMode));
+        Assert.Equal(new[] { "F2" }, old.Bindings.KeysOf(PlayAction.HideInterface));
+        Assert.Equal(new[] { "F12" }, old.Bindings.KeysOf(PlayAction.Fullscreen));
+        // Classic TG's old F row moves over too
+        PlayOptions classic = PlayOptions.Parse("options_version=13\ncontrol_preset=classic_tg\nclassic_tg_bind.fullscreen=F11\nclassic_tg_bind.hide_interface=F12\nclassic_tg_bind.debug_hud=F4\n", errors);
+        Assert.Empty(errors);
+        Assert.Equal(new[] { "F12" }, classic.Bindings.KeysOf(PlayAction.Fullscreen));
+        Assert.Equal(new[] { "F2" }, classic.Bindings.KeysOf(PlayAction.HideInterface));
+        Assert.Equal(new[] { "F3" }, classic.Bindings.KeysOf(PlayAction.DebugHud));
+        // a key the player chose stays theirs
+        PlayOptions own = PlayOptions.Parse("options_version=13\nbind.inventory=F2\n", errors);
+        Assert.Empty(errors);
+        Assert.Equal(new[] { "F2" }, own.Bindings.KeysOf(PlayAction.Inventory));
+        Assert.Empty(own.Bindings.KeysOf(PlayAction.HideInterface));
     }
 
     [Fact]

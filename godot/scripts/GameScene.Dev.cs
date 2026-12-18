@@ -515,7 +515,7 @@ public partial class GameScene
 
     private void DrawViewTab()
     {
-        ImGui.Checkbox("Ceiling (" + KeyLabel(PlayAction.Ceiling) + ")", ref _ceiling);
+        ImGui.Checkbox("Ceiling", ref _ceiling);
         ImGui.Checkbox("Fullbright (every surface lit)", ref _fullbright);
         bool mobs = _minimapMobs;
         if (ImGui.Checkbox("Minimap: living mobs (players green, the rest red)", ref mobs))
@@ -523,7 +523,7 @@ public partial class GameScene
         bool markers = _playerMarkersOn;
         if (ImGui.Checkbox("Markers over every player of the level (through walls)", ref markers))
             SetPlayerMarkers(markers);
-        ImGui.Checkbox("Names overlay (" + KeyLabel(PlayAction.Names) + ")", ref _names);
+        ImGui.Checkbox("Names overlay", ref _names);
         ImGui.Checkbox("Names over other mobs' heads", ref _namesOverHeads);
         if (_light != null)
         {
