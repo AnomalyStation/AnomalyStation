@@ -1,8 +1,10 @@
+using System.IO;
 using System.Reflection;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.World;
 using Anomaly.Core.DmShim;
 using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared.Models;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 using Anomaly.Server.Tests.Client.Render;
@@ -235,13 +237,29 @@ public sealed class WalkFixTypeSourceTests : WalkFixBase
         // A class that only declares what it changed (a camera's, under a hand-written skeleton) has the base's icon and no state: the entity would be
         // a placeholder box in the corridor. Every (icon, state) a Meta entity replicates must be in the converted icons.
         IconLibrary library = RealIcons.NewLibrary();
+        // a state that a model draws with its own texture needs no picture (the open stepladder has no sprite)
+        var modelOnly = ModelOnlyStates();
         var missing = new SortedSet<string>(StringComparer.Ordinal);
         foreach (FakeMapEntity e in world.Map.Entities)
         {
+            if (modelOnly.Contains((e.Icon, e.IconState)))
+                continue;
             bool ok = e.Icon != null && library.TryGetIcon(e.Icon, out IIcon icon) && icon.TryGetState(e.IconState ?? string.Empty, out _);
             if (!ok)
                 missing.Add($"{e.Icon}:{e.IconState} ({e.TypePath})");
         }
         Assert.True(missing.Count == 0, string.Join("\n", missing.Take(10)));
+    }
+
+    private static HashSet<(string, string)> ModelOnlyStates()
+    {
+        for (DirectoryInfo dir = new(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
+        {
+            string path = Path.Combine(dir.FullName, "godot", "assets", "models", ModelCatalog.FileName);
+            if (File.Exists(path))
+                return ModelCatalog.Parse(File.ReadAllText(path)).Entries.Where(m => m.Texture == ModelTexture.Model)
+                    .SelectMany(m => m.Icons.SelectMany(i => m.States.Select(st => (i, st)))).ToHashSet();
+        }
+        throw new InvalidOperationException("godot/assets/models/models.json not found above the test's folder");
     }
 }
