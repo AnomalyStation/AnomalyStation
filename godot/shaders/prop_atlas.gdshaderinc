@@ -63,7 +63,7 @@ varying vec3 v_smooth;
 #define v_atlas_id floor(v_flat_b.w)
 #define v_thick step(0.25, fract(v_flat_b.w))
 #define SET_ATLAS_ID(id) v_flat_b.w = float(id) + fract(v_flat_b.w)
-#define SET_THICK() v_flat_b.w = floor(v_flat_b.w) + 0.5
+#define SET_THICK v_flat_b.w = floor(v_flat_b.w) + 0.5
 varying flat vec4 v_modulate; // M4v: an animation's colour and alpha factors (a billboard's), else 1
 // A flat-colour model piece (instance custom w = 2: its material is Flat, no shading painted into it, a canister's): the world has no directional light, so
 // it is shaded by its face's normal, toward the eye and up lighter, its silhouette's faces darker (the owner, 2026-10-20: the canisters looked flat); else 1.
@@ -194,7 +194,7 @@ void vertex() {
 				vec3 ray = PROJECTION_MATRIX[3][3] != 0.0 ? vec3(0.0, 0.0, -1.0) : at_view;
 				vec3 unit_ray = inverse(unit_to_view) * ray;
 				v_vol = vec4(unit_ray.x * rect.z, -unit_ray.y * rect.w, unit_ray.z, box_z);
-				SET_THICK();
+				SET_THICK;
 			}
 		} else if (floor_decal) {
 			// A hatch lying on the floor, seen from above the way BYOND draws the map: the picture's right is east (+x) and its up is north (-z); the icon square's
@@ -217,7 +217,7 @@ void vertex() {
 				vec3 at_view = (VIEW_MATRIX * vec4(MODEL_MATRIX[3].xyz + VERTEX, 1.0)).xyz;
 				vec3 unit_ray = inverse(unit_to_view) * (PROJECTION_MATRIX[3][3] != 0.0 ? vec3(0.0, 0.0, -1.0) : at_view);
 				v_vol = vec4(unit_ray.x * rect.z, -unit_ray.y * rect.w, unit_ray.z, box_z);
-				SET_THICK();
+				SET_THICK;
 			}
 			v_modulate = vec4(1.0 - MODEL_MATRIX[2].x, 1.0 - MODEL_MATRIX[2].y, MODEL_MATRIX[2].z, 1.0 - MODEL_MATRIX[0].z);
 			MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(1.0, 0.0, 0.0, 0.0), vec4(0.0, 1.0, 0.0, 0.0), vec4(0.0, 0.0, 1.0, 0.0), MODEL_MATRIX[3]);
