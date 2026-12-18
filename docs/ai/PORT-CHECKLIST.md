@@ -1,6 +1,6 @@
 # What is not ported yet: the tg port checklist
 
-Status: recounted 2026-12-17 (1.27.0-pre-alpha). A list of everything in tg's MetaStation round that
+Status: recounted 2026-12-18 (1.28.0-pre-alpha). A list of everything in tg's MetaStation round that
 Status: recounted 2026-12-10 (1.24.0-pre-alpha). A list of everything in tg's MetaStation round that
 Status: recounted 2026-12-09 (1.24.0-pre-alpha). A list of everything in tg's MetaStation round that
 the port does not have yet, to tick off as it is ported. Things that are not on MetaStation, cut or obsolete are listed apart
@@ -8,8 +8,8 @@ in section 12; they will most likely not be ported.
 
 Sources:
 - tg's snapshot `1d99bd7f` (2026-10-04) in `../tgstation/`;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-17): 46,051 tg types, of them 44,802
-  live and 1,239 inert; 65,645 tg procs, of them 61,126 translated (93%) and 80 stubbed;
+- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-18): 46,051 tg types, of them 44,802
+  live and 1,239 inert; 65,645 tg procs, of them 61,130 translated (93%) and 80 stubbed;
 - the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-15): 46,051 tg types, of them 43,924
   live and 2,117 inert; 65,645 tg procs, of them 59,042 translated (89%) and 113 stubbed;
 - the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-11): 46,051 tg types, of them 43,765
@@ -61,14 +61,14 @@ How to read a row:
 
 ## 0. Overview by tg area
 
-Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-17 by
-`tools/checklist/refresh-port-checklist.py`. All of `code/`: 61,206/65,645 (93%). An area at 100% can still have leaves in
+Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-18 by
+`tools/checklist/refresh-port-checklist.py`. All of `code/`: 61,210/65,645 (93%). An area at 100% can still have leaves in
 `not-translated.md`; the rows below say what of it runs.
 
 | State | Areas (procs declared / tg procs) |
 |---|---|
 | Done (100%) | AI modules 71/71, art 98/98, basketball 51/51, bitrunning 277/277, brain traumas 216/216, CTF 101/101, deathmatch 113/113, detective work 36/36, devices 724/724, diseases 308/308, dna 104/104, dna infuser 174/174, economy 45/45, experisci 127/127, food and drinks 969/969, forensics 37/37, grenades 141/141, hallucination 236/236, holiday 110/110, holodeck 65/65, hydroponics 529/529, instruments 97/97, keybindings 71/71, language 65/65, library 228/228, lost crew 38/38, mafia 124/124, materials 197/197, memory 188/188, meteors 78/78, minimap 127/127, mining 947/947, movespeed and actionspeed 28/28, mutations 235/235, newscaster 71/71, paperwork 407/407, plumbing 148/148, porta turrets 105/105, power 994/994, quirks 287/287, rcd 182/182, recycling (disposal pipes) 232/232, religion 283/283, research 993/993, robot items 198/198, security levels 20/20, silicons 528/528, simple animals 448/448, skills 13/13, species (`carbon/human/species_types`) 273/273, station goals 94/94, TCG 67/67, telecomms 123/123, transit tubes 74/74, tutorials 48/48, uplink 58/58, vending 148/148, water structures 60/60, weaponry 426/426, weather 66/66, wounds 182/182 |
-| Mostly ported (70-99%) | clothing 1,172/1,173, fishing 786/787, reagents 2,038/2,041, computers 524/525, items 1,277/1,280, modular computers 749/751, transport 367/368, storage 216/217, explorer drones 206/207, structures 1,376/1,383, events 561/564, AI controllers 848/853, wiremod 1,056/1,063, surgery dir (bodyparts, organs) 1,605/1,616, station traits 137/138, awaymissions 135/136, cargo 395/398, machinery 1,702/1,715, tools 257/259, projectiles 1,144/1,153, jobs 249/251, pai 122/123, atmospherics 1,167/1,178, photography 105/106, buildmode 101/102, stacks 393/398, doors 367/372, achievements 71/72, shuttles 395/401, mob spawners 114/116, implants 157/160, manufactorio 95/97, `mob/living` base 616/631, wires 190/195, carbon 1,144/1,182, cards 59/61, basic mobs 2,661/2,756, tgui 137/144, turfs 724/761, actions 234/246, status effects 718/755, vehicles and mechs 831/876, MODsuits 832/882, spells 398/426, components 3,331/3,579, effects 815/876, mapping 361/393, elements 1,097/1,200, subsystems 1,405/1,578, martial arts 143/164, lobby menu 27/31, `__HELPERS` 923/1,108, mapfluff 220/268, `_onclick` 724/935, client 557/737, admin 1,216/1,643, admin verbs 696/975 |
+| Mostly ported (70-99%) | clothing 1,172/1,173, fishing 786/787, reagents 2,038/2,041, computers 524/525, items 1,277/1,280, modular computers 749/751, transport 367/368, storage 216/217, explorer drones 206/207, structures 1,376/1,383, events 561/564, AI controllers 848/853, wiremod 1,056/1,063, surgery dir (bodyparts, organs) 1,605/1,616, station traits 137/138, awaymissions 135/136, cargo 395/398, machinery 1,702/1,715, tools 257/259, projectiles 1,144/1,153, jobs 249/251, pai 122/123, atmospherics 1,167/1,178, photography 105/106, buildmode 101/102, stacks 393/398, doors 367/372, achievements 71/72, shuttles 395/401, mob spawners 114/116, implants 157/160, manufactorio 95/97, `mob/living` base 616/631, wires 190/195, carbon 1,144/1,182, cards 59/61, basic mobs 2,661/2,756, tgui 137/144, turfs 724/761, actions 234/246, status effects 718/755, vehicles and mechs 831/876, MODsuits 832/882, spells 398/426, components 3,331/3,579, effects 815/876, mapping 361/393, elements 1,097/1,200, subsystems 1,405/1,578, martial arts 143/164, lobby menu 27/31, `__HELPERS` 923/1,108, mapfluff 220/268, `_onclick` 724/935, client 559/737, admin 1,216/1,643, admin verbs 696/975 |
 | Partly (2-69%) | antagonists 2,341/3,715 |
 
 ---

@@ -10728,8 +10728,8 @@ proc	/datum/json_savefile	load	code/datums/json_savefile.dm:48		yes	full	proc ro
 proc	/datum/json_savefile	save	code/datums/json_savefile.dm:58		yes	full	proc root
 proc	/datum/json_savefile	serialize_list	code/datums/json_savefile.dm:62	options,semvers	yes	full	proc
 proc	/datum/json_savefile	import_byond_savefile	code/datums/json_savefile.dm:68	savefile	no	-	proc root
-proc	/datum/json_savefile	export_json_to_client	code/datums/json_savefile.dm:90	requester,account_name	no	-	proc root
-proc	/datum/json_savefile	json_export_checks	code/datums/json_savefile.dm:112	requester	no	-	proc root
+proc	/datum/json_savefile	export_json_to_client	code/datums/json_savefile.dm:90	requester,account_name	yes	full	proc root
+proc	/datum/json_savefile	json_export_checks	code/datums/json_savefile.dm:112	requester	yes	full	proc root
 proc	/datum/json_savefile	copy_to_savefile	code/datums/json_savefile.dm:123	other_savefile	no	-	proc root
 type	/datum/lazy_template	/datum	code/datums/lazy_template.dm:8	live	datum_lazy_template	1	0
 proc	/datum/lazy_template	New	code/datums/lazy_template.dm:21		yes	full	proc
@@ -111466,8 +111466,8 @@ proc	/client	policy	code/modules/client/verbs/ooc.dm:395		no	-	verb root
 proc	/client	__gvb_policy	code/modules/client/verbs/ooc.dm:395	structured_args	no	-	proc root
 proc	/client	fix_stat_panel	code/modules/client/verbs/ooc.dm:414		yes	full	verb root
 proc	/client	__gvb_fix_stat_panel	code/modules/client/verbs/ooc.dm:414	structured_args	yes	full	proc root
-proc	/client	export_preferences	code/modules/client/verbs/ooc.dm:417		no	-	proc root
-proc	/client	__gvb_export_preferences	code/modules/client/verbs/ooc.dm:417	structured_args	no	-	proc root
+proc	/client	export_preferences	code/modules/client/verbs/ooc.dm:417		yes	full	proc root
+proc	/client	__gvb_export_preferences	code/modules/client/verbs/ooc.dm:417	structured_args	yes	full	proc root
 proc	/client	map_vote_tally_count	code/modules/client/verbs/ooc.dm:423		yes	full	verb root
 proc	/client	__gvb_map_vote_tally_count	code/modules/client/verbs/ooc.dm:423	structured_args	yes	full	proc root
 proc	/client	__gvb_linkforumaccount	code/modules/client/verbs/ooc.dm:427	structured_args	no	-	proc root

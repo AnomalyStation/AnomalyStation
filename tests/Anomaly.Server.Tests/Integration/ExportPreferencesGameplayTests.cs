@@ -44,12 +44,12 @@ public sealed class ExportPreferencesGameplayTests : IDisposable
         w.Run(4 * Second);
 
         // Cancel: nothing is sent
-        alice.Session.RunVerb("export_preferences");
+        alice.Session.RunVerb("export-preferences");
         w.Run(Second);
         Choose(w, alice, "Cancel");
         Assert.False(alice.Client.TryTakeServerFile(out _));
 
-        alice.Session.RunVerb("export_preferences");
+        alice.Session.RunVerb("export-preferences");
         w.Run(Second);
         Choose(w, alice, "Yes");
         w.Run(Second);
@@ -61,7 +61,7 @@ public sealed class ExportPreferencesGameplayTests : IDisposable
         Assert.StartsWith("{", text.TrimStart());
 
         // the cooldown (10 seconds by default) answers with an alert and no second file
-        alice.Session.RunVerb("export_preferences");
+        alice.Session.RunVerb("export-preferences");
         w.Run(Second);
         Assert.Contains(alice.Session.Replica.UiWindows.Values, v => v.Interface == "AlertModal");
         Assert.False(alice.Client.TryTakeServerFile(out _));
