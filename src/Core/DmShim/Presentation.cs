@@ -41,9 +41,10 @@ public interface IMessageSink
     /// <paramref name="text"/> as this listener understands it, in <paramref name="voice"/> at <paramref name="pitch"/> semitones and at
     /// tg's <paramref name="volume"/>, from <paramref name="atom"/> (null: played to the listener only, as tg's local preview). D308: tg's
     /// ffmpeg <paramref name="filter"/> chain and <paramref name="special_filters"/> ("radio", "silicon", joined by "|"), the frequency of a
-    /// radio broadcast (0: spoken), and whether the listener is the speaker (<paramref name="own"/>).
+    /// radio broadcast (0: spoken), and whether the listener is the speaker (<paramref name="own"/>). Returns whether the line was sent: false
+    /// when it is not (the replica does not show its speaker, or the line is empty), so the caller can still voice the listener from another radio.
     /// </summary>
-    void Tts(object listener, object atom, string text, string voice, float pitch, float volume, string filter = null, string special_filters = null, float radio_frequency = 0, bool own = false) { }
+    bool Tts(object listener, object atom, string text, string voice, float pitch, float volume, string filter = null, string special_filters = null, float radio_frequency = 0, bool own = false) => false;
 }
 
 /// <summary>Sounds (presentation-seam.md section 4).</summary>

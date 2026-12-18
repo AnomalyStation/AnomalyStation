@@ -116,6 +116,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - A spell that can't be cast says why only when clicked, not every time its button updates (the nightmare's "It isn't dark enough here!").
 - The separatist's info window wraps its text over its nation's colour, and its questions header is tg's big bold one with its icon.
 - The arrivals shuttle, cargo, the brig cells, the requests consoles, the turbine and other machines now make their station announcements.
+- The PDA messenger empties its message box after you send, and each chat's box keeps that chat's own unsent text.
+- Radio messages are spoken once to each listener, however many radios near them received them.
 
 ## [1.28.0-pre-alpha] - 2026-12-16
 
