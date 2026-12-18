@@ -123,7 +123,7 @@ public partial class datum_json_savefile : datum
 
         download_cooldown = Dm.world.time + Dm.num(config.Get(typeof(datum_config_entry_number_seconds_cooldown_for_preferences_export))) * SECONDS; // COOLDOWN_START
         string file_name = Dm.text("[]preferences_[].json", Dm.truthy(account_name) ? Dm.text("[]_", account_name) : "", time2text(Dm.world.timeofday, "MMM_DD_YYYY_hh-mm-ss", TIMEZONE_UTC));
-        // DEVIATION: the working file is one per ckey and stays until the next export: the host reads a file offered with ftp() after the tick (see send_exported_map)
+        // DEVIATION(DV1595): the working file is one per ckey and stays until the next export: the host reads a file offered with ftp() after the tick (see send_exported_map)
         string temporary_file_storage = Dm.text("data/preferences_export_working_directory/[].json", requester.ckey);
 
         if (!Dm.truthy(text2file(json_encode(tree, JSON_PRETTY_PRINT), temporary_file_storage)))
