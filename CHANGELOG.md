@@ -16,6 +16,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - The lobby music starts at once on joining, not only with the second track a few minutes later.
+- The Pet Day pet designer now lists its species, pets and carriers, and its arrows no longer throw errors.
 
 ## [1.28.0-pre-alpha] - 2026-12-16
 

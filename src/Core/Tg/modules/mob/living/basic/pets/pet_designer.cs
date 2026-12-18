@@ -20,11 +20,11 @@ public partial class datum_controller_global_vars : datum_controller
     public virtual void InitGlobalpet_options()
     {
         pet_options = Dm.list(
-            ("Dog", Dm.list(typeof(mob_living_basic_pet_dog_corgi), typeof(mob_living_basic_pet_dog_pug), typeof(mob_living_basic_pet_dog_bullterrier), typeof(mob_living_basic_pet_dog_corgi_puppy), typeof(mob_living_basic_pet_dog_corgi_exoticcorgi))),
-            ("Cat", Dm.list(typeof(mob_living_basic_pet_cat_tabby), typeof(mob_living_basic_pet_cat), typeof(mob_living_basic_pet_cat_kitten))),
-            ("Fox", Dm.list(typeof(mob_living_basic_pet_fox))),
-            ("Vermin", Dm.list(typeof(mob_living_basic_mothroach), typeof(mob_living_basic_spider_maintenance), typeof(mob_living_basic_mouse))),
-            ("Bird", Dm.list(typeof(mob_living_basic_parrot))));
+            Dm.kv("Dog", Dm.list(typeof(mob_living_basic_pet_dog_corgi), typeof(mob_living_basic_pet_dog_pug), typeof(mob_living_basic_pet_dog_bullterrier), typeof(mob_living_basic_pet_dog_corgi_puppy), typeof(mob_living_basic_pet_dog_corgi_exoticcorgi))),
+            Dm.kv("Cat", Dm.list(typeof(mob_living_basic_pet_cat_tabby), typeof(mob_living_basic_pet_cat), typeof(mob_living_basic_pet_cat_kitten))),
+            Dm.kv("Fox", Dm.list(typeof(mob_living_basic_pet_fox))),
+            Dm.kv("Vermin", Dm.list(typeof(mob_living_basic_mothroach), typeof(mob_living_basic_spider_maintenance), typeof(mob_living_basic_mouse))),
+            Dm.kv("Bird", Dm.list(typeof(mob_living_basic_parrot))));
     }
 
     // tg: code/_globalvars/lists/mobs.dm  GLOBAL_LIST_EMPTY(customized_pets): the players' pet customizations by their client's ref
@@ -73,7 +73,7 @@ public partial class datum_pet_customization : datum
             await demo_carrier.set_greyscale(possible_colors[color]);
             // DEVIATION(DV1336): tg's icon2base64(getFlatIcon(demo_carrier, no_anim = TRUE)) is the carrier's GAGS icon and its state,
             // which the client draws (D104: the server renders no pictures), as DV150's strip window does
-            list_to_return[color] = Dm.list(("icon", demo_carrier.icon is DmResource resource ? resource.Path : demo_carrier.icon), ("icon_state", demo_carrier.icon_state));
+            list_to_return[color] = Dm.list(Dm.kv("icon", demo_carrier.icon is DmResource resource ? resource.Path : demo_carrier.icon), Dm.kv("icon_state", demo_carrier.icon_state));
         }
         qdel(demo_carrier);
         return list_to_return;
@@ -115,9 +115,9 @@ public partial class datum_pet_customization : datum
         {
             DmList picture = custom_pet_carriers[carrier_option] as DmList;
             Dm.append(data["carrier_options"] as DmList, Dm.list(Dm.list(
-                ("carrier_color", carrier_option),
-                ("carrier_icon", picture["icon"]),
-                ("carrier_icon_state", picture["icon_state"]))));
+                Dm.kv("carrier_color", carrier_option),
+                Dm.kv("carrier_icon", picture["icon"]),
+                Dm.kv("carrier_icon_state", picture["icon_state"]))));
         }
 
         data["pet_possible_emotes"] = Dm.list();
@@ -140,11 +140,11 @@ public partial class datum_pet_customization : datum
         foreach (Type pet_type in Dm.each<Type>(input_list))
         {
             Dm.append(pet_options, Dm.list(Dm.list(
-                ("pet_specie", pet_specie),
-                ("pet_name", Dm.initial(pet_type, (mob_living m) => m.name)),
-                ("pet_icon", Dm.initial(pet_type, (mob_living m) => m.icon) is DmResource resource ? resource.Path : Dm.initial(pet_type, (mob_living m) => m.icon)),
-                ("pet_path", pet_type),
-                ("pet_icon_state", Dm.initial(pet_type, (mob_living m) => m.icon_state)))));
+                Dm.kv("pet_specie", pet_specie),
+                Dm.kv("pet_name", Dm.initial(pet_type, (mob_living m) => m.name)),
+                Dm.kv("pet_icon", Dm.initial(pet_type, (mob_living m) => m.icon) is DmResource resource ? resource.Path : Dm.initial(pet_type, (mob_living m) => m.icon)),
+                Dm.kv("pet_path", pet_type),
+                Dm.kv("pet_icon_state", Dm.initial(pet_type, (mob_living m) => m.icon_state)))));
         }
         return pet_options;
     }

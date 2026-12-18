@@ -31,6 +31,8 @@ public static class PetBuilder
         // tg: :104  ScrollPetSpecies: the next or previous species, its first pet
         void ScrollSpecies(int dir)
         {
+            if (petTypes.Count == 0)
+                return;
             int at = petTypes.IndexOf(specie);
             string next = petTypes[(at + dir + petTypes.Count) % petTypes.Count];
             c.SetState("selectedSpecie", next);

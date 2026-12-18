@@ -34,4 +34,20 @@ public class PetDesignerTests
             Assert.Null(GLOB.customized_pets[REF(bob.client)]); // used up
         });
     }
+
+    [Fact]
+    public void The_window_data_lists_the_species_their_pets_and_the_carriers()
+    {
+        var r = new AudioRoom(9, 9, seed: 19140);
+        r.Step(20);
+        var bob = r.Join(4, 4, "Bob");
+        r.In(() =>
+        {
+            var customization = Dm.@new<datum_pet_customization>(bob.client);
+            string json = Dm.json_encode(Waiting.NoSleep(customization.ui_data(bob)));
+            Assert.Contains("\"pet_types\":[\"Dog\",\"Cat\",\"Fox\",\"Vermin\",\"Bird\"]", json);
+            Assert.Contains("{\"pet_specie\":\"Dog\",\"pet_name\":\"corgi\"", json);
+            Assert.Contains("{\"carrier_color\":\"Blue\"", json);
+        });
+    }
 }
