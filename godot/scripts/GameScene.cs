@@ -1193,6 +1193,7 @@ public partial class GameScene : Node3D
             float top = tag.HasArea() && left + hintSize.X > tag.Position.X ? tag.End.Y + 4f : 2f;
             _cursorHint.OffsetTop = top;
             _cursorHint.OffsetBottom = top + hintSize.Y;
+            _cursorHint.Size = hintSize; // a Control never shrinks by itself: a size left from a larger font would shift the centred text right
             _cursorHint.Position = _cursorHint.Position with { X = left }; // DV786: over the view's middle
         }
         long interactionStart = System.Diagnostics.Stopwatch.GetTimestamp();
