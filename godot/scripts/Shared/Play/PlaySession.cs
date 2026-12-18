@@ -539,12 +539,12 @@ public sealed class PlaySession
     {
         if (_feed.Phase != FeedPhase.Playing || Environment.TickCount64 / 1000.0 - _keyLayoutAt < 1.5)
             return;
+        _keyLayoutAt = Environment.TickCount64 / 1000.0; // looked at once in a while: building the layout's text every frame is garbage
         KeyLayoutMessage layout = KeyLayouts.Of(Options.Bindings);
         string text = string.Join('\n', layout.Entries.Select(e => e.Name + " " + string.Join(' ', e.Keys)));
         if (text == _keyLayoutSent)
             return;
         _keyLayoutSent = text;
-        _keyLayoutAt = Environment.TickCount64 / 1000.0;
         _feed.SendKeyLayout(layout);
     }
 

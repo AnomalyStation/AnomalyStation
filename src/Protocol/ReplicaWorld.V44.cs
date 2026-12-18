@@ -71,11 +71,26 @@ public sealed partial class ReplicaWorld
     private bool IsOpenSpace(int x, int y, int z)
         => TurfTypeAt(x, y, z) is string type && (type == "/turf/open/openspace" || type.StartsWith("/turf/open/openspace/", StringComparison.Ordinal));
 
+    // The stairs as of this tick: the own prediction asks at every step it takes, and a pass over every entity each time was a large part of a frame.
+    private readonly List<(int X, int Y, int Z, byte Dir)> _stairs = new();
+    private long _stairsScanned = long.MinValue;
+
     private bool StairsAt(int x, int y, int z, byte dir)
     {
-        foreach (ReplicaEntity e in Entities)
-            if (e.State.X == x && e.State.Y == y && e.State.Z == z && e.State.Dir == dir
-                && (e.TypePath == "/obj/structure/stairs" || e.TypePath?.StartsWith("/obj/structure/stairs/", StringComparison.Ordinal) == true))
+        if (_stairsScanned != Tick)
+        {
+            _stairsScanned = Tick;
+            _stairs.Clear();
+            foreach (ReplicaEntity e in Entities)
+            {
+                if (e.TypePath != "/obj/structure/stairs" && e.TypePath?.StartsWith("/obj/structure/stairs/", StringComparison.Ordinal) != true)
+                    continue;
+                EntityState s = e.State;
+                _stairs.Add((s.X, s.Y, s.Z, s.Dir));
+            }
+        }
+        foreach ((int X, int Y, int Z, byte Dir) s in _stairs)
+            if (s.X == x && s.Y == y && s.Z == z && s.Dir == dir)
                 return true;
         return false;
     }
@@ -125,8 +140,14 @@ public sealed partial class ReplicaWorld
     public bool DoorAt(int x, int y, int z)
     {
         foreach (ReplicaEntity e in Entities)
-            if (e.State.X == x && e.State.Y == y && e.State.Z == z && (IsOrUnder(e.TypePath, "/obj/machinery/door/airlock") || IsOrUnder(e.TypePath, "/obj/machinery/door/window")))
+        {
+            // the type first: the own prediction asks at every step, and a state is a large value to copy for every entity
+            if (!(IsOrUnder(e.TypePath, "/obj/machinery/door/airlock") || IsOrUnder(e.TypePath, "/obj/machinery/door/window")))
+                continue;
+            EntityState s = e.State;
+            if (s.X == x && s.Y == y && s.Z == z)
                 return true;
+        }
         return false;
     }
 

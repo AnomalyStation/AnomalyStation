@@ -21,8 +21,12 @@ public sealed partial class ReplicaWorld
                 _tramsScanned = Tick;
                 _trams.Clear();
                 foreach (ReplicaEntity e in Entities)
-                    if (!e.State.Tram.IsNone)
-                        _trams.Add((e.State.Z, e.State.Tram));
+                {
+                    if (!e.HasTram)
+                        continue; // few things are trams: the rest are passed before their whole state is copied
+                    EntityState s = e.State;
+                    _trams.Add((s.Z, s.Tram));
+                }
             }
             return _trams;
         }

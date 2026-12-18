@@ -5,7 +5,7 @@
 #
 #   tools/perf/walk.sh                          the walk (120 s) and the bench (20 s a preset: medium, low, medium, high, max)
 #   tools/perf/walk.sh --out DIR --walk 60 --bench 0 -- --option=shadowed_lights=16     a shorter walk, no bench, extra client args
-#   tools/perf/walk.sh --optimize               the client's C# compiled optimized (as a player's export), not the editor's Debug
+#   tools/perf/walk.sh --optimize               (the client compiles optimized in every build now; the flag is kept for old command lines)
 #   tools/perf/walk.sh --at 45,133              start the walk and fly the bench at another tile (default the centre, 131,127)
 #   GODOT=/path/to/godot-mono tools/perf/walk.sh     the engine binary (default godot-mono on the PATH)
 #   tools/perf/walk.sh --map metastation_tall --tour    no random walk: a fixed teleport every 4 s through 14 tiles, levels 2 and 3 in turn
@@ -16,7 +16,7 @@
 #
 # Output: DIR (default tools/perf/results/<UTC stamp>/), summary.txt is the file to read: the join's build time, the walk's
 # frames (the frame probe's summary line: p50/p95/p99/max frame time, frames over 33/50/100 ms, draw calls, memory at the end) and one bench line
-# per preset (the first preset overlaps the join's streaming: read the second). The client is the editor's Debug build.
+# per preset (the first preset overlaps the join's streaming: read the second).
 #
 # bash 3.2 (macOS's /bin/bash) compatible.
 

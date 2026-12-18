@@ -264,7 +264,7 @@ public partial class EntityLayer : Node3D
     private void PublishSelfReflection(Entry own)
     {
         Billboard board = own?.Billboard;
-        GodotObject picture = board != null && own.Node.Visible ? board.PictureTexture.AsGodotObject() : null;
+        GodotObject picture = board != null && own.NodeVisible ? board.PictureTexture.AsGodotObject() : null;
         if (picture == null || _selfSides[0] == null)
         {
             if (_selfPublished)
@@ -466,12 +466,12 @@ public partial class EntityLayer : Node3D
                 pictures++;
             if (e.Billboard != null)
             {
-                bool swaying = steps && e.Walk != null && shownAsPicture && e.Billboard.Visible;
+                bool swaying = steps && e.Walk != null && shownAsPicture && e.Billboard.Shown;
                 e.Billboard.Sway = (swaying ? (float)e.Walk.Roll : 0f) + ClimbShake.Sway(nowSeconds, pose.Climb); // DV1700: a ladder's climber rocks with each rung
                 if (swaying)
-                    e.Billboard.Position += Vector3.Up * (float)e.Walk.Lift;
+                    e.Billboard.At += Vector3.Up * (float)e.Walk.Lift;
             }
-            e.Node.Position = position;
+            e.NodePosition = position;
             if (e.Placeholder != null)
             {
                 e.Placeholder.Visible = !shownAsPicture;
@@ -487,21 +487,21 @@ public partial class EntityLayer : Node3D
             }
             bool ownShadow = own && hideOwn && shownAsPicture; // its shadow, and its reflection in a mirror (Billboard.ShadowOnly)
             // DV374: a mob the own SEE_MOBS shows is drawn whatever the third-person sight hides
-            e.Node.Visible = own ? !hideOwn || ownShadow : throughWalls || InSight == null || InSight(pose.X, pose.Y, (int)MathF.Round(pose.Z));
-            if (shownAsPicture && e.Billboard is { LiesFlat: true, Visible: true, Raster: not null }
+            e.NodeVisible = own ? !hideOwn || ownShadow : throughWalls || InSight == null || InSight(pose.X, pose.Y, (int)MathF.Round(pose.Z));
+            if (shownAsPicture && e.Billboard is { LiesFlat: true, Shown: true, Raster: not null }
                 && !e.Entity.IsMob() && !e.IsVisual && !e.OnSlot && !e.InModel)
             {
                 _flatPictures.Add(e);
                 hasLoosePictures |= e.Billboard.SpriteDepth > 0f && !e.Ground.OnFloor;
             }
             // D383: a thing the own sight hides on another level a map view's eye sees is drawn on the map views' layer alone
-            bool viewOnly = !e.Node.Visible && InMapView != null && InMapView(pose.X, pose.Y, (int)MathF.Round(pose.Z));
+            bool viewOnly = !e.NodeVisible && InMapView != null && InMapView(pose.X, pose.Y, (int)MathF.Round(pose.Z));
             if (viewOnly || e.ViewOnly)
             {
                 e.ViewOnly = viewOnly;
                 MapViewSight.Apply(e.Node, viewOnly); // every frame while drawn so: its picture's own code may add or restyle a part
                 if (viewOnly)
-                    e.Node.Visible = true;
+                    e.NodeVisible = true;
             }
             if (e.Label != null)
             {
@@ -527,6 +527,7 @@ public partial class EntityLayer : Node3D
         UpdateVisuals(nowSeconds, camera);
         if (hasLoosePictures)
             SettlePictures();
+        Billboard.SendMoved();
         UpdateImageTexts();
         PublishSelfReflection(hasOwn && hideOwn ? ownEntry : null);
         PictureCount = pictures;
@@ -548,7 +549,7 @@ public partial class EntityLayer : Node3D
         var byType = new Dictionary<string, int>();
         foreach (Entry e in _list)
         {
-            if (e.Placeholder != null && e.Placeholder.Visible && e.Node.Visible)
+            if (e.Placeholder != null && e.Placeholder.Visible && e.NodeVisible)
                 byType[e.Entity.TypePath ?? "?"] = byType.GetValueOrDefault(e.Entity.TypePath ?? "?") + 1;
         }
         int total = byType.Values.Sum();
@@ -615,7 +616,7 @@ public partial class EntityLayer : Node3D
 
     private bool IsOwnAttack(long target, Vector3 start, double now)
         => target != 0 && _aimedMelee.TryGetValue(target, out var clicked) && now - clicked.At <= AimedHitSeconds
-            && _entries.TryGetValue(_ownId, out Entry own) && new Vector2(own.Node.Position.X - start.X, own.Node.Position.Z - start.Z).Length() < TileSpace.TileSize;
+            && _entries.TryGetValue(_ownId, out Entry own) && new Vector2(own.NodePosition.X - start.X, own.NodePosition.Z - start.Z).Length() < TileSpace.TileSize;
 
     /// <summary>
     /// The player clicked entity <paramref name="id"/> where the crosshair met its picture, at <paramref name="world"/> (world
@@ -643,10 +644,10 @@ public partial class EntityLayer : Node3D
         if (!_entries.TryGetValue(id, out Entry e) || e.Node == null || !e.Node.IsInsideTree())
             return shown = MapHost?.TryChatPoint(id, out world) == true;
         float up = e.Entity.IsMob() ? TileSpace.EyeHeight + 0.45f : 0.85f;
-        if (e.Billboard != null && e.Billboard.Visible && e.Billboard.Raster != null)
-            up = e.Billboard.Position.Y + (float)e.Billboard.Rect.Top + 0.1f;
+        if (e.Billboard != null && e.Billboard.Shown && e.Billboard.Raster != null)
+            up = e.Billboard.At.Y + (float)e.Billboard.Rect.Top + 0.1f;
         world = e.Node.GlobalPosition + new Vector3(0, up, 0);
-        shown = e.Node.Visible && e.Billboard?.ShadowOnly != true;
+        shown = e.NodeVisible && e.Billboard?.ShadowOnly != true;
         return true;
     }
 
@@ -664,7 +665,7 @@ public partial class EntityLayer : Node3D
             e.TopRaster = e.Billboard.Raster;
             AtlasBuilder.TrimBounds(e.TopRaster.Image, out _, out e.TopTransparent, out _, out _);
         }
-        top = e.Billboard.Position.Y + (float)(e.Billboard.Rect.Top - e.TopTransparent * e.Billboard.Rect.PixelSize);
+        top = e.Billboard.At.Y + (float)(e.Billboard.Rect.Top - e.TopTransparent * e.Billboard.Rect.PixelSize);
         return true;
     }
 
@@ -673,7 +674,7 @@ public partial class EntityLayer : Node3D
     internal FlashlightBeam.Source? ProneLightOrigin(ReplicaEntity holder, int level)
     {
         if (!_entries.TryGetValue(holder.Id, out Entry e) || e.Entity != holder || !e.DrawnProne || e.Pose.Z != level
-            || e.Billboard is not { LiesFlat: true, Visible: true, Raster: not null } board)
+            || e.Billboard is not { LiesFlat: true, Shown: true, Raster: not null } board)
             return null;
         Vector3 at = board.GlobalPosition;
         return FlashlightBeam.ProneSurface(at.X, at.Y, at.Z, e.BodyCentre, board.FlatYaw, board.SpriteDepth);
@@ -709,12 +710,12 @@ public partial class EntityLayer : Node3D
         bool found = false;
         foreach (Entry e in _list)
         {
-            if (e.Entity.Id == ignoreId || !e.Node.Visible || !e.HasPose || (mobsOnly && !e.Entity.IsMob()))
+            if (e.Entity.Id == ignoreId || !e.NodeVisible || !e.HasPose || (mobsOnly && !e.Entity.IsMob()))
                 continue;
             float distance;
             Vector3 point;
             bool hit;
-            if (e.Billboard != null && e.Billboard.Visible && e.Billboard.Raster != null)
+            if (e.Billboard != null && e.Billboard.Shown && e.Billboard.Raster != null)
             {
                 if (e.Billboard.LiesFlat && !e.Entity.IsMob() && !DrawnFlatLayer(e, out _))
                     continue;
@@ -884,7 +885,7 @@ public partial class EntityLayer : Node3D
         TableRef own = e.Entity.State.Appearance;
         if (own.IsNone)
         {
-            e.Billboard.Visible = false;
+            e.Billboard.Shown = false;
             return false;
         }
         // a bedsheet at rest on a bed lies on its mattress, sized to it (MapRenderer.TrySheetOnBed); anywhere else it is an item's picture
@@ -892,7 +893,7 @@ public partial class EntityLayer : Node3D
         {
             if (AtRest(pose, out int sx, out int sy) && beds.TrySheetOnBed(e.Entity.Id, sx, sy, (int)MathF.Round(pose.Z), own))
             {
-                e.Billboard.Visible = false;
+                e.Billboard.Shown = false;
                 return true;
             }
             beds.TakeSheet(e.Entity.Id);
@@ -988,9 +989,9 @@ public partial class EntityLayer : Node3D
         {
             // a new look whose icon sheet still loads in the background (IconLibrary.Background) keeps the picture drawn before until it is in,
             // rather than nothing for those frames (a chameleon item scrambled by an EMP every second blinked out at each new look)
-            if (e.Billboard.Visible && Textures.Library.PendingMisses != loadingBefore)
+            if (e.Billboard.Shown && Textures.Library.PendingMisses != loadingBefore)
                 return true;
-            e.Billboard.Visible = false;
+            e.Billboard.Shown = false;
             // BYOND draws nothing for an icon state its icon lacks (with no default state): tg's trail particles blank themselves so after their
             // flick (effects_trail.dm:72). Such an entity has no placeholder either; only a missing icon file keeps it.
             return Textures.Compositor.IsBlank(tables, appearance, dir, rootOpaque: e.IsVisual);
@@ -1014,7 +1015,7 @@ public partial class EntityLayer : Node3D
         e.EyeFade *= e.NearFade;
         if (e.EyeFade <= 0f)
         {
-            e.Billboard.Visible = false;
+            e.Billboard.Shown = false;
             return true;
         }
         // D121: even a tile-sized plant rests on its bottom pixels, like the static items of the map renderer.
@@ -1084,7 +1085,7 @@ public partial class EntityLayer : Node3D
         // A loose item stands upright on its surface, turned about the vertical as a standing billboard is (thick pictures show its sides from above)
         e.Billboard.FacesEye = Billboard.FaceEyeEverywhere || lying && !prone && e.Entity.IsMob() && !e.IsVisual && e.Mount == null; // DV890: a carried body stands in its carrier's plane
         e.DrawnDir = dir;
-        e.Billboard.Visible = true;
+        e.Billboard.Shown = true;
         SyncTexts(e, raster, !lying && !e.IsVisual && !e.Entity.IsMob() && !e.Billboard.OnTop);
         // The root appearance's own pixel_x and pixel_y are not in the picture (M3 R2): they are the ground offset of the node's picture, east = +x,
         // north = -z, 32 pixels a tile (the same reading as the planner's for a static prop), so a held or dropped thing with a small offset sits
@@ -1175,11 +1176,11 @@ public partial class EntityLayer : Node3D
             if (e.PointSpot == null)
                 e.Node.Scale = Vector3.One * PointArrowScale; // the owner (2026-10-31): a third of the item scale
         }
-        e.Billboard.Position = e.OnSlot ? Vector3.Zero : ground;
+        e.Billboard.At = e.OnSlot ? Vector3.Zero : ground;
         if (e.MeleeVisual)
-            e.Billboard.Position = new Vector3(0, -(float)(e.Billboard.Rect.Bottom + e.Billboard.Rect.Top) / 2f, 0);
+            e.Billboard.At = new Vector3(0, -(float)(e.Billboard.Rect.Bottom + e.Billboard.Rect.Top) / 2f, 0);
         if (e.Entity.IsMob() && now - e.HitStart < 0.3)
-            e.Billboard.Position += Vector3.Right * (float)(Math.Sin((now - e.HitStart) * 65) * 0.1 * Math.Exp(-(now - e.HitStart) * 12));
+            e.Billboard.At += Vector3.Right * (float)(Math.Sin((now - e.HitStart) * 65) * 0.1 * Math.Exp(-(now - e.HitStart) * 12));
         if (e.Entity.TypePath != null && e.Entity.TypePath.StartsWith(SingularityType, StringComparison.Ordinal))
         {
             // DV50: the singularity's lensing disc, behind its picture's middle
@@ -1262,7 +1263,7 @@ public partial class EntityLayer : Node3D
     // The lunge and the throw own the material while they play.
     private void ApplyAnimation(Entry e, GodotPicture picture, bool lying, bool item, float scale, AppearanceEntry root)
     {
-        MeshInstance3D quad = e.Billboard.GetChildCount() > 0 ? e.Billboard.GetChild(0) as MeshInstance3D : null;
+        MeshInstance3D quad = e.Billboard.Quad;
         EntityAnimation animation = e.Entity.Animation;
         AnimatedLook look = AnimatedLook.None;
         // A short-lived visual's picture is composed opaque (its chain ends at alpha 0: tg's pickup and attack images), so its alpha is
@@ -1302,7 +1303,7 @@ public partial class EntityLayer : Node3D
         }
         float metresPerPixel = TileSpace.TileSize / 32f * scale;
         if (!e.MeleeVisual && e.Entity.TypePath?.StartsWith(PointArrowType, StringComparison.Ordinal) != true)
-            e.Billboard.Position += e.VisualFlat
+            e.Billboard.At += e.VisualFlat
                 ? new Vector3((float)look.PixelX * metresPerPixel, (float)(look.PixelY + look.PixelZ) * metresPerPixel, 0f)
                 : new Vector3((float)look.PixelX * metresPerPixel, (float)look.PixelZ * metresPerPixel, -(float)look.PixelY * metresPerPixel);
         if (e.Spinning || e.Lunging || quad == null)
@@ -1403,7 +1404,7 @@ public partial class EntityLayer : Node3D
         if (e.InTank && (!_insets.TryGetValue(e.Entity.VisHost, out List<Entry> tank) || tank.Min(i => i.Entity.Id) != e.Entity.Id))
             return false;
         EntityState state = e.Entity.State;
-        e.Node.Position = feet;
+        e.NodePosition = feet;
         e.Node.Rotation = Vector3.Zero;
         e.VisualFlat = false;
         e.VisualScale = scale;
@@ -1413,14 +1414,14 @@ public partial class EntityLayer : Node3D
             return false;
         if (e.InTank)
         {
-            e.Billboard.Position = Vector3.Zero;
+            e.Billboard.At = Vector3.Zero;
             return true;
         }
         double bob = 0;
         if (e.Entity.Animation != null && _tables.TryGetAppearance(state.Appearance, out AppearanceEntry root)
             && AnimationPlayback.TryEvaluate(e.Entity.Animation, _renderTick, Anomaly.Core.Motion.MotionMath.TicksPerSecond, AnimatedBase.Of(root), out AnimatedLook moved, 255))
             bob = moved.PixelY;
-        e.Billboard.Position = new Vector3(0f, (float)bob * TileSpace.TileSize / 32f * WorldScale.MobScale, 0f);
+        e.Billboard.At = new Vector3(0f, (float)bob * TileSpace.TileSize / 32f * WorldScale.MobScale, 0f);
         return true;
     }
 
@@ -1485,7 +1486,7 @@ public partial class EntityLayer : Node3D
         foreach (Entry o in _visuals.Values)
         {
             if (o.Entity.IsOverride && o.Entity.VisHost != 0 && _entries.TryGetValue(o.Entity.VisHost, out Entry replaced))
-                replaced.Node.Visible = false;
+                replaced.NodeVisible = false;
         }
         MapRenderer map = _host as MapRenderer ?? (_map ??= GetParent()?.GetNodeOrNull<MapRenderer>("Map"));
         foreach (Entry e in _visuals.Values)
@@ -1497,7 +1498,7 @@ public partial class EntityLayer : Node3D
             {
                 // drawn into its host's picture (FindInsets); a host drawn as a model has no picture: the cryo cell's patient stands at its model's point,
                 // an aquarium's fish and props are drawn together in its tank (UpdateOccupant)
-                e.Node.Visible = host != 0 && map != null && !_entries.ContainsKey(host) && map.TryOccupantPoint(host, out Vector3 feet, out float scale)
+                e.NodeVisible = host != 0 && map != null && !_entries.ContainsKey(host) && map.TryOccupantPoint(host, out Vector3 feet, out float scale)
                     && UpdateOccupant(e, feet, scale, eye, now);
                 continue;
             }
@@ -1505,7 +1506,7 @@ public partial class EntityLayer : Node3D
             // the echoes of their tiles instead: Render/EcholocationPass.cs)
             if (v.Id < 0 && HideImages)
             {
-                e.Node.Visible = false;
+                e.NodeVisible = false;
                 continue;
             }
             // Version 30 (DV75): a T-ray image (the replica numbers it below zero) of something that lies on the floor lies on its tile.
@@ -1515,7 +1516,7 @@ public partial class EntityLayer : Node3D
             if (v.Id < 0 && VisualAnchor.OnMapDrawnHost(v.Id, host, v.IsOverride, _entries.ContainsKey(host)) && map != null && map.TryVisualAnchor(host, eye, out VisualPlacement onProp)
                 && _replica != null && _replica.TryGet(host, out ReplicaEntity prop))
             {
-                e.Node.Visible = PlaceVisual(e, onProp, now, prop.State.X, prop.State.Y, prop.State.Z); // the image has no tile of its own: in sight where its thing is
+                e.NodeVisible = PlaceVisual(e, onProp, now, prop.State.X, prop.State.Y, prop.State.Z); // the image has no tile of its own: in sight where its thing is
                 continue;
             }
             // M8 slice F (D185): a data HUD image on a mob (the replica numbers it below zero and names the mob as its host) is drawn over that
@@ -1525,19 +1526,19 @@ public partial class EntityLayer : Node3D
             {
                 if (host == _ownId && _hideOwn || !_entries.TryGetValue(host, out Entry hostEntry) || !hostEntry.HasPose)
                 {
-                    e.Node.Visible = false;
+                    e.NodeVisible = false;
                     continue;
                 }
                 EntityState at = hostEntry.Entity.State;
-                Vector3 feet = hostEntry.Node.Position;
+                Vector3 feet = hostEntry.NodePosition;
                 float scale = hostEntry.Entity.IsMob() ? hostEntry.Entity.MobDrawScale() : PropKinds.IsItem(hostEntry.Entity.TypePath) ? PropKinds.ItemPictureScale(hostEntry.Entity.TypePath) : 1f;
                 VisualPlacement spot = VisualAnchor.OnBillboard(new System.Numerics.Vector3(feet.X, feet.Y, feet.Z), scale, viewer);
                 e.VisualScale = spot.Scale;
                 e.VisualFlat = false;
                 e.HostTrim = hostEntry.Billboard?.BottomTrim ?? 0; // tg draws it in the mob's cell: its rows over the head stay there
-                e.Node.Position = new Vector3(spot.Origin.X, spot.Origin.Y, spot.Origin.Z);
+                e.NodePosition = new Vector3(spot.Origin.X, spot.Origin.Y, spot.Origin.Z);
                 e.Node.Rotation = Vector3.Zero;
-                bool pic = UpdateVisual(e, new RenderPose(at.X, at.Y, at.Z, at.Dir, 0, 0), e.Node.Position, now, false, 0, 0);
+                bool pic = UpdateVisual(e, new RenderPose(at.X, at.Y, at.Z, at.Dir, 0, 0), e.NodePosition, now, false, 0, 0);
                 bool drawn = pic && (InSight == null || InSight(at.X, at.Y, at.Z));
                 if (drawn && e.Billboard?.Raster != null && _tables.TryGetAppearance(v.State.Appearance, out AppearanceEntry look))
                 {
@@ -1547,20 +1548,20 @@ public partial class EntityLayer : Node3D
                     // the image's own pixel_w and pixel_z are already in its picture (AppearanceCompositor gives the root its post offsets)
                     e.Billboard.ShiftAcross(right * m);
                     // (it drops its host's clear rows, its sitter's lift among them: it is raised with the host)
-                    e.Billboard.Position += new Vector3(0f, up * m + hostEntry.SeatLift, 0f);
+                    e.Billboard.At += new Vector3(0f, up * m + hostEntry.SeatLift, 0f);
                     // DEVIATION(DV659): an image tg lifts a whole tile over its mob (a robot customer's thought bubble, _venue.dm:93) would stand in
                     // the ceiling in 3D: it is lowered to stay under the level's ceiling, never below its own place in the mob's cell
                     float over = e.Billboard.ToGlobal(new Vector3(0f, (float)e.Billboard.Rect.Top, 0f)).Y - (TileSpace.WorldY(at.Z) + WorldScale.WallHeight - CeilingClearance);
                     if (over > 0f && look.PixelZ > 0)
-                        e.Billboard.Position -= new Vector3(0f, Math.Min(over, look.PixelZ * m), 0f);
+                        e.Billboard.At -= new Vector3(0f, Math.Min(over, look.PixelZ * m), 0f);
                 }
-                e.Node.Visible = drawn;
+                e.NodeVisible = drawn;
                 continue;
             }
             // DV1437: the mark of a mob throwing up is no picture: a stream pours from the mob's mouth once
             if (v.TypePath == VomitType)
             {
-                e.Node.Visible = false;
+                e.NodeVisible = false;
                 if (!e.Poured)
                 {
                     e.Poured = true;
@@ -1579,7 +1580,7 @@ public partial class EntityLayer : Node3D
                 // first person: the own attack's image is not drawn, the view model's clip shows the hit (others and the third person see it)
                 if (_hideOwn && IsOwnAttack(host, start, now))
                 {
-                    e.Node.Visible = false;
+                    e.NodeVisible = false;
                     continue;
                 }
                 if (host != 0 && _aimedMelee.TryGetValue(host, out var aimed) && now - aimed.At <= AimedHitSeconds)
@@ -1587,24 +1588,24 @@ public partial class EntityLayer : Node3D
                 else if (host != 0 && map != null && map.TryVisualAnchor(host, eye, out VisualPlacement anchor))
                     end = new Vector3(anchor.Origin.X, end.Y, anchor.Origin.Z);
                 float progress = Mathf.Clamp((float)((now - e.MeleeStart) / 0.18), 0f, 1f);
-                e.Node.Position = start.Lerp(end, progress);
+                e.NodePosition = start.Lerp(end, progress);
                 e.Node.Rotation = Vector3.Zero;
                 e.VisualFlat = false;
                 e.VisualScale = WorldScale.ItemScale;
-                e.Node.Visible = UpdateVisual(e, new RenderPose(state.X, state.Y, state.Z, state.Dir, 0, 0), e.Node.Position, now, false, 0, 0)
+                e.NodeVisible = UpdateVisual(e, new RenderPose(state.X, state.Y, state.Z, state.Dir, 0, 0), e.NodePosition, now, false, 0, 0)
                     && (InSight == null || InSight(state.X, state.Y, state.Z));
                 continue;
             }
             if (host != 0 && map != null && !_entries.ContainsKey(host) && map.TryAbsorbVisual(host, v.Id, state.Appearance))
             {
                 e.AbsorbedBy = host;
-                e.Node.Visible = false;
+                e.NodeVisible = false;
                 continue;
             }
             VisualPlacement place;
             if (host != 0 && _entries.TryGetValue(host, out Entry h) && h.HasPose)
             {
-                Vector3 feet = h.Node.Position;
+                Vector3 feet = h.NodePosition;
                 float hostScale = h.Entity.IsMob() ? h.Entity.MobDrawScale() : PropKinds.IsItem(h.Entity.TypePath) ? PropKinds.ItemPictureScale(h.Entity.TypePath) : 1f;
                 place = VisualAnchor.OnBillboard(new System.Numerics.Vector3(feet.X, feet.Y, feet.Z), hostScale, viewer);
                 // DV96: the smart SMG's lock reticle stands well in front of the mob its bullets home on, so the body never hides it
@@ -1615,7 +1616,7 @@ public partial class EntityLayer : Node3D
             {
                 place = VisualAnchor.OnTurf(state.X, state.Y, state.Z, WorldScale.ItemScale, viewer);
             }
-            e.Node.Visible = PlaceVisual(e, place, now, state.X, state.Y, state.Z);
+            e.NodeVisible = PlaceVisual(e, place, now, state.X, state.Y, state.Z);
         }
     }
 
@@ -1624,10 +1625,10 @@ public partial class EntityLayer : Node3D
     {
         e.VisualScale = place.Scale;
         e.VisualFlat = place.Surface == VisualSurface.WallFace;
-        e.Node.Position = new Vector3(place.Origin.X, place.Origin.Y, place.Origin.Z);
+        e.NodePosition = new Vector3(place.Origin.X, place.Origin.Y, place.Origin.Z);
         e.Node.Rotation = e.VisualFlat ? new Vector3(0f, place.Yaw, 0f) : Vector3.Zero;
         var pose = new RenderPose(x, y, z, e.Entity.State.Dir, 0, 0);
-        return UpdateVisual(e, pose, e.Node.Position, now, false, 0, 0) && (InSight == null || InSight(x, y, z));
+        return UpdateVisual(e, pose, e.NodePosition, now, false, 0, 0) && (InSight == null || InSight(x, y, z));
     }
 
     // Version 30 (DV75): tg's T-ray pulse (t_scanner.dm:50) shows a copy of each hidden cable, pipe and disposal pipe at alpha 128 at its tile (and the engineering goggles'
@@ -1642,7 +1643,7 @@ public partial class EntityLayer : Node3D
         byte dir = s.Dir == 0 ? ByondDir.South : s.Dir;
         if (!Textures.TryGet(_tables, s.Appearance, dir, now, out ComposedRaster raster, out GodotPicture picture, rootOpaque: true))
         {
-            e.Node.Visible = false;
+            e.NodeVisible = false;
             return true;
         }
         bool tRay = root.Alpha == TRayPulse.ImageAlpha;
@@ -1680,10 +1681,10 @@ public partial class EntityLayer : Node3D
             ShineNavigationLine(e.Entity.Id, lineMaterial, now);
         // The copy's own pixel offsets move it on its tile (east = +x, north = -z): the engineering goggles' pipe connection arrows sit on their pipe's layer (PIPING_LAYER_DOUBLE_SHIFT).
         float offset = TileSpace.TileSize / 32f;
-        e.Node.Position = new Vector3(TileSpace.WorldX(s.X) + root.PixelX * offset, TileSpace.WorldY(s.Z) + lift + 0.03f, TileSpace.WorldZ(s.Y) - root.PixelY * offset);
+        e.NodePosition = new Vector3(TileSpace.WorldX(s.X) + root.PixelX * offset, TileSpace.WorldY(s.Z) + lift + 0.03f, TileSpace.WorldZ(s.Y) - root.PixelY * offset);
         e.Node.Rotation = Vector3.Zero;
         // D289: a T-ray copy is seen through the walls, so the third-person sight does not hide it (the tiles under and behind the walls are out of sight)
-        e.Node.Visible = tRay || InSight == null || InSight(s.X, s.Y, s.Z);
+        e.NodeVisible = tRay || InSight == null || InSight(s.X, s.Y, s.Z);
         return true;
     }
 
@@ -1707,7 +1708,7 @@ public partial class EntityLayer : Node3D
         if (Textures == null)
             return false;
         if (e.Billboard != null)
-            e.Billboard.Visible = false;
+            e.Billboard.Shown = false;
         TableRef own = e.Entity.State.Appearance;
         if (own.IsNone || !_tables.TryGetAppearance(own, out AppearanceEntry root))
             return false;
@@ -1771,7 +1772,7 @@ public partial class EntityLayer : Node3D
         if (Textures == null)
             return false;
         if (e.Billboard != null)
-            e.Billboard.Visible = false;
+            e.Billboard.Shown = false;
         TableRef own = e.Entity.State.Appearance;
         if (own.IsNone || !_tables.TryGetAppearance(own, out AppearanceEntry root))
             return false;
@@ -1787,7 +1788,7 @@ public partial class EntityLayer : Node3D
             if (kind is not (ShotKind.Muzzle or ShotKind.Impact or ShotKind.Firing) && e.Entity.Shot is ShotState fired)
                 ShotColoured(LineStart(e, fired), e.ShotColour);
         }
-        e.Node.Position = position; // the shot's line is read from the node (ShotPlacement); a new node is still at the origin
+        e.NodePosition = position; // the shot's line is read from the node (ShotPlacement); a new node is still at the origin
         float m = TileSpace.TileSize / 32f;
         bool projectile = ShotLook.IsProjectile(kind);
         var middle = projectile ? new Vector3(0f, 16 * m, 0f) : new Vector3(root.PixelX * m, 16 * m, -root.PixelY * m);
@@ -2342,7 +2343,7 @@ public partial class EntityLayer : Node3D
             e.LungeTurn = LungeVisual.TurnSign(dir, GD.Randi() % 2 == 0);
         }
         e.LungeSeen = dir != 0;
-        MeshInstance3D quad = e.Billboard.GetChildCount() > 0 ? e.Billboard.GetChild(0) as MeshInstance3D : null;
+        MeshInstance3D quad = e.Billboard.Quad;
         double age = e.LungeStart < 0 ? LungeVisual.Seconds : now - e.LungeStart;
         if (e.Lunging && (age >= LungeVisual.Seconds || lying && e.Billboard.SpriteDepth > 0f))
         {
@@ -2357,7 +2358,7 @@ public partial class EntityLayer : Node3D
         }
         (double east, double north) = LungeVisual.Offset(e.LungeDir, age);
         float metresPerPixel = TileSpace.TileSize / 32f * scale;
-        e.Billboard.Position += new Vector3((float)east * metresPerPixel, 0f, -(float)north * metresPerPixel);
+        e.Billboard.At += new Vector3((float)east * metresPerPixel, 0f, -(float)north * metresPerPixel);
         if (lying || e.Spinning || quad == null)
             return;
         _spinShader ??= GD.Load<Shader>("res://shaders/picture_billboard_spin.gdshader");
@@ -2384,7 +2385,7 @@ public partial class EntityLayer : Node3D
     {
         bool thrown = e.Entity.IsThrown && !e.Entity.IsMob();
         double age = _throws.Age(e.Entity.Id, thrown, now);
-        MeshInstance3D quad = e.Billboard.GetChildCount() > 0 ? e.Billboard.GetChild(0) as MeshInstance3D : null;
+        MeshInstance3D quad = e.Billboard.Quad;
         if (!thrown)
         {
             if (e.Spinning && quad != null)
@@ -2393,7 +2394,7 @@ public partial class EntityLayer : Node3D
             return;
         }
         if (e.Entity.State.Flight.IsNone) // DV416: a free motion's arc is the server's own (in the pose); D127's drawn arc only without one
-            e.Billboard.Position += new Vector3(0, (float)ThrowVisual.Height(age), 0);
+            e.Billboard.At += new Vector3(0, (float)ThrowVisual.Height(age), 0);
         if (lying || quad == null || !ThrowVisual.Spins(e.Entity.TypePath))
             return;
         _spinShader ??= GD.Load<Shader>("res://shaders/picture_billboard_spin.gdshader");
@@ -2422,7 +2423,7 @@ public partial class EntityLayer : Node3D
         {
             if (e.Entity.Id != id)
                 continue;
-            if (!e.Entity.IsMob() || e.Billboard == null || !e.Billboard.Visible)
+            if (!e.Entity.IsMob() || e.Billboard == null || !e.Billboard.Shown)
                 return AimZone.None;
             // the pick's unclamped pixel when it has one: a giant's or a lying body's parts reach past the icon square the click's pixel is clamped to;
             // package T, slice T4a: a lookup in the frame's cached zone map (ZoneMapOf)
@@ -2445,7 +2446,7 @@ public partial class EntityLayer : Node3D
     {
         foreach (Entry e in _list)
         {
-            if (e.Entity.Id == exclude || !e.Node.Visible || !e.HasPose)
+            if (e.Entity.Id == exclude || !e.NodeVisible || !e.HasPose)
                 continue;
             // tg's particle effects are mouse-transparent (effect_system.dm:13, effects_water.dm:7: MOUSE_OPACITY_TRANSPARENT): a click goes
             // through a water puff or a trail to what is behind it.
@@ -2464,12 +2465,12 @@ public partial class EntityLayer : Node3D
             // DV247: a foamed metal wall drawn as a block is clicked anywhere on its tile's block (tg's 32-pixel opaque tile)
             if (e.Foam != null && e.Foam.Visible && FoamVolume.IsBlock(e.Entity.TypePath))
             {
-                Vector3 centre = e.Node.Position;
+                Vector3 centre = e.NodePosition;
                 double halfTile = TileSpace.TileSize / 2.0;
                 into.Add(PickShape.BoxOf(e.Entity.Id, surface, tx, ty, z, centre.X - halfTile, -centre.Z - halfTile, centre.Y - floor, centre.X + halfTile, -centre.Z + halfTile, centre.Y - floor + TileSpace.LevelHeight, WorldScale.WallHeight));
                 continue;
             }
-            if (e.Billboard != null && e.Billboard.Visible && e.Billboard.Raster != null)
+            if (e.Billboard != null && e.Billboard.Shown && e.Billboard.Raster != null)
             {
                 if (e.Billboard.LiesFlat && !e.Entity.IsMob() && !DrawnFlatLayer(e, out _))
                     continue;
@@ -2480,7 +2481,7 @@ public partial class EntityLayer : Node3D
                     : PickShape.StandingPicture(e.Entity.Id, surface, tx, ty, z, at.X, -at.Z, at.Y - floor, e.Billboard.Rect, raster.Image, raster.OriginX, raster.OriginY);
                 e.Billboard.SetPickGeometry(picture);
                 // A table must not yield to a vine or a live floor decal underneath it.
-                picture.OnFloor = e.Billboard.LiesFlat && (e.Ground.OnFloor || e.Billboard.SpriteDepth == 0f && e.Node.Position.Y == floor);
+                picture.OnFloor = e.Billboard.LiesFlat && (e.Ground.OnFloor || e.Billboard.SpriteDepth == 0f && e.NodePosition.Y == floor);
                 picture.OnTop = e.OnSlot; // a thing put on a rack's shelf is clicked over the rack (PickShape.OnTop)
                 picture.FacesEye = e.Billboard.FacesEye;
                 picture.FacesBack = e.Billboard.FacesBack;
@@ -2491,7 +2492,7 @@ public partial class EntityLayer : Node3D
             if (e.Placeholder != null && !e.Placeholder.Visible)
                 continue; // drawn as nothing (a blank picture)
             // A placeholder: the box around the feet.
-            Vector3 feet = e.Node.Position;
+            Vector3 feet = e.NodePosition;
             bool mob = e.Entity.IsMob();
             double half = mob ? TileSpace.CapsuleRadius : 0.3, height = mob ? TileSpace.CapsuleHeight : 0.5;
             into.Add(PickShape.BoxOf(e.Entity.Id, surface, tx, ty, z, feet.X - half, -feet.Z - half, feet.Y - floor, feet.X + half, -feet.Z + half, feet.Y - floor + height, WorldScale.WallHeight));
@@ -2501,7 +2502,7 @@ public partial class EntityLayer : Node3D
         foreach (Entry o in _visuals.Values)
         {
             long host = o.Entity.VisHost;
-            if (!o.Entity.IsOverride || host == 0 || host == exclude || !o.Node.Visible || o.Billboard == null || !o.Billboard.Visible || o.Billboard.Raster == null
+            if (!o.Entity.IsOverride || host == 0 || host == exclude || !o.NodeVisible || o.Billboard == null || !o.Billboard.Shown || o.Billboard.Raster == null
                 || !_entries.TryGetValue(host, out Entry hidden) || !hidden.HasPose)
                 continue;
             int z = hidden.Pose.Z;
@@ -2528,7 +2529,7 @@ public partial class EntityLayer : Node3D
     /// </summary>
     public FocusPicture FocusOf(long id)
     {
-        if (Textures == null || _tables == null || !_entries.TryGetValue(id, out Entry e) || e.Billboard == null || !e.Billboard.Visible)
+        if (Textures == null || _tables == null || !_entries.TryGetValue(id, out Entry e) || e.Billboard == null || !e.Billboard.Shown)
             return null;
         ComposedRaster raster = e.Billboard.Raster;
         if (raster == null)
@@ -2587,7 +2588,7 @@ public partial class EntityLayer : Node3D
         bool pointArrowType = e.Entity.TypePath != null && e.Entity.TypePath.StartsWith(PointArrowType, StringComparison.Ordinal);
         e.Billboard = new Billboard
         {
-            Name = "Picture", Visible = false, CastsShadow = MobShadows && e.Entity.IsMob(),
+            Name = "Picture", Shown = false, CastsShadow = MobShadows && e.Entity.IsMob(),
             Reflects = e.Entity.IsMob() || (PropKinds.IsItem(e.Entity.TypePath) && !pointArrowType),
         };
         e.Node.AddChild(e.Billboard);
@@ -2836,15 +2837,15 @@ public partial class EntityLayer : Node3D
             e.Node.AddChild(e.NameTag);
         }
         float up = TileSpace.EyeHeight + 0.45f;
-        if (e.Billboard != null && e.Billboard.Visible && e.Billboard.Raster != null)
+        if (e.Billboard != null && e.Billboard.Shown && e.Billboard.Raster != null)
         {
             if (!ReferenceEquals(e.NameRaster, e.Billboard.Raster))
             {
                 e.NameRaster = e.Billboard.Raster;
                 AtlasBuilder.TrimBounds(e.NameRaster.Image, out _, out e.NameTransparentTop, out _, out _);
             }
-            float spriteTop = e.Billboard.Position.Y + (float)(e.Billboard.Rect.Top - e.NameTransparentTop * e.Billboard.Rect.PixelSize);
-            float ceiling = TileSpace.WorldY(e.Entity.State.Z) + WorldScale.WallHeight - e.Node.Position.Y;
+            float spriteTop = e.Billboard.At.Y + (float)(e.Billboard.Rect.Top - e.NameTransparentTop * e.Billboard.Rect.PixelSize);
+            float ceiling = TileSpace.WorldY(e.Entity.State.Z) + WorldScale.WallHeight - e.NodePosition.Y;
             up = NameTagPlacement.Height(spriteTop, ceiling);
         }
         e.NameTag.Position = new Vector3(0, up, 0);
@@ -2872,24 +2873,24 @@ public partial class EntityLayer : Node3D
         _settling.Clear();
         foreach (Entry e in _flatPictures)
         {
-            if (!e.Node.Visible || !DrawnFlatLayer(e, out AppearanceEntry look))
+            if (!e.NodeVisible || !DrawnFlatLayer(e, out AppearanceEntry look))
                 continue;
             int x = (int)Math.Round(e.Pose.X), y = (int)Math.Round(e.Pose.Y), z = e.Pose.Z;
-            float support = e.Node.Position.Y - TileSpace.WorldY(z);
+            float support = e.NodePosition.Y - TileSpace.WorldY(z);
             Billboard board = e.Billboard;
             if (board.SpriteDepth == 0f || e.Ground.OnFloor)
             {
                 if (support == 0f)
-                    _settling.NoteFloor((x, y, z), board.Position.Y + board.SpriteDepth, board.Raster.Image);
+                    _settling.NoteFloor((x, y, z), board.At.Y + board.SpriteDepth, board.Raster.Image);
                 continue;
             }
-            Vector3 at = e.Node.Position + board.Position;
+            Vector3 at = e.NodePosition + board.At;
             _settling.Add(e.Entity.Id, (x, y, z), support, at.X - TileSpace.WorldX(x), TileSpace.WorldZ(y) - at.Z,
                 board.Rect, board.Raster.Image, board.SpriteDepth, look.Layer);
         }
         _decalHeight ??= cell => MapHost?.GroundDecalHeight(cell) ?? 0f;
         foreach (var offset in _settling.Resolve(_decalHeight))
-            _entries[offset.Id].Billboard.Position += new Vector3(offset.East, offset.Lift, -offset.North);
+            _entries[offset.Id].Billboard.At += new Vector3(offset.East, offset.Lift, -offset.North);
     }
 
     // The map renderer: the host, or the scene's map beside this layer.
@@ -2927,6 +2928,47 @@ public partial class EntityLayer : Node3D
 
         public ReplicaEntity Entity;
         public Node3D Node;
+
+        // The node's visibility and place as last set here: every entity sets both every frame, and asking the engine or telling it
+        // what it already has is a call into it each time.
+        private Node3D _nodeSeen;
+        private bool _nodeVisible;
+        private Vector3 _nodePosition;
+
+        private void SeeNode()
+        {
+            if (ReferenceEquals(_nodeSeen, Node))
+                return;
+            _nodeSeen = Node;
+            _nodeVisible = Node.Visible;
+            _nodePosition = Node.Position;
+        }
+
+        public bool NodeVisible
+        {
+            get { SeeNode(); return _nodeVisible; }
+            set
+            {
+                SeeNode();
+                if (_nodeVisible == value)
+                    return;
+                _nodeVisible = value;
+                Node.Visible = value;
+            }
+        }
+
+        public Vector3 NodePosition
+        {
+            get { SeeNode(); return _nodePosition; }
+            set
+            {
+                SeeNode();
+                if (_nodePosition == value)
+                    return;
+                _nodePosition = value;
+                Node.Position = value;
+            }
+        }
         public bool ViewOnly; // D383: drawn now for the map views alone (InMapView)
         public Node3D Placeholder;
         public Billboard Billboard;

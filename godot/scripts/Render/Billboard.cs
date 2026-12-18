@@ -402,6 +402,62 @@ public partial class Billboard : Node3D
         }
     }
 
+    /// <summary>The quad that draws the picture; null before the node is ready.</summary>
+    public MeshInstance3D Quad => _instance;
+
+    // The node's visibility and place as last set through Shown and At (EntityLayer sets both every frame for every picture: telling the
+    // engine what it already has is a call into it each time). Nothing else sets them.
+    private bool _shown = true;
+    private Vector3 _at;
+
+    /// <summary>The node's Visible, kept here.</summary>
+    public bool Shown
+    {
+        get => _shown;
+        set
+        {
+            if (_shown == value)
+                return;
+            _shown = value;
+            Visible = value;
+        }
+    }
+
+    /// <summary>
+    /// The picture's place on its node, kept here and sent to the engine once a frame by <see cref="SendMoved"/>: a frame sets it in steps
+    /// (the ground, the picture's pixel offsets, a settled item's lift), and each step sent was a call into the engine though the sum rarely changes.
+    /// </summary>
+    public Vector3 At
+    {
+        get => _at;
+        set
+        {
+            _at = value;
+            if (_queued || value == _sentAt)
+                return;
+            _queued = true;
+            Moved.Add(this);
+        }
+    }
+
+    private Vector3 _sentAt;
+    private bool _queued;
+    private static readonly List<Billboard> Moved = new();
+
+    /// <summary>Sends the engine the place of every picture whose <see cref="At"/> changed this frame.</summary>
+    public static void SendMoved()
+    {
+        foreach (Billboard b in Moved)
+        {
+            b._queued = false;
+            if (b._at == b._sentAt || !IsInstanceValid(b))
+                continue;
+            b._sentAt = b._at;
+            b.Position = b._at;
+        }
+        Moved.Clear();
+    }
+
     public override void _Ready()
     {
         _box = new ArrayMesh();
@@ -583,7 +639,7 @@ public partial class Billboard : Node3D
         Vector3 cameraRight = camera.X;
         distance = 0;
         point = default;
-        if (_raster == null || !Visible)
+        if (_raster == null || !_shown)
             return false;
         Vector3 here = GlobalPosition;
         var from = new Vec3(origin.X, origin.Y, origin.Z);

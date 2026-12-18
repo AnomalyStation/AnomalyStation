@@ -434,8 +434,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             WatchAdds(_viewOnlyRoots.Count > 0);
         }
         bool visible = show || viewOnly;
-        if (batch.Root.Visible != visible)
-            batch.Root.Visible = visible;
+        batch.Shown = visible;
     }
 
     private bool SeenByOtherEye((int X, int Y, int Z) key)

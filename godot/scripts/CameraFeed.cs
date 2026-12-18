@@ -210,7 +210,7 @@ public partial class EntityLayer
             // Require both server and interpolated positions inside the feed. Never copy outlines,
             // mirror-only instances, through-wall overlays or the parent's player-specific visibility.
             if (replaced.Contains(entry.Entity.Id) || !_replica.TryGet(entry.Entity.Id, out _)
-                || entry.Billboard is not { Visible: true, OnTop: false, Raster: not null } picture
+                || entry.Billboard is not { Shown: true, OnTop: false, Raster: not null } picture
                 || picture.GetChildCount() == 0 || picture.GetChild(0) is not MeshInstance3D source || source.Mesh == null)
                 continue;
             if (used == copies.Count)

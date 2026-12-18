@@ -766,8 +766,20 @@ public sealed class ModelLibrary
         arrays[(int)Mesh.ArrayType.Index] = data.Indices;
         var mesh = new ArrayMesh();
         mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
+        // how far the prop shader slides the part's vertices at most (StaticProps: the box its instances are culled by takes the slide in)
+        float slideX = 0f, slideY = 0f;
+        foreach (var uv2 in data.Uv2)
+        {
+            var slide = ModelMeshData.SlideOf(uv2);
+            slideX = Math.Max(slideX, Math.Abs(slide.X));
+            slideY = Math.Max(slideY, Math.Abs(slide.Y));
+        }
+        mesh.SetMeta(SlideMeta, new Vector2(slideX, slideY));
         return mesh;
     }
+
+    /// <summary>A part mesh's metadata: the most its vertices slide across and up (a Vector2, metres).</summary>
+    public static readonly StringName SlideMeta = "slide";
 }
 
 /// <summary>

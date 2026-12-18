@@ -536,11 +536,18 @@ public sealed class ModelEntry
     /// <summary>True when this entry draws <paramref name="icon"/> in <paramref name="state"/>.</summary>
     public bool Draws(string icon, string state)
     {
-        if (string.IsNullOrEmpty(icon) || ExceptIcons.Contains(icon, StringComparer.Ordinal))
+        // plain loops: the catalog asks every entry for every thing that comes into view, and a closure and a cut string each time was most of a walk's garbage
+        if (string.IsNullOrEmpty(icon) || Array.IndexOf(ExceptIcons, icon) >= 0)
             return false;
-        bool iconMatches = Icons.Any(i => i.EndsWith('/') ? icon.StartsWith(i, StringComparison.Ordinal)
-            : i.EndsWith('*') ? icon.StartsWith(i[..^1], StringComparison.Ordinal) : icon == i);
-        return iconMatches && (States.Length == 0 || States.Contains(state ?? string.Empty, StringComparer.Ordinal));
+        bool iconMatches = false;
+        foreach (string i in Icons)
+        {
+            iconMatches = i.EndsWith('/') ? icon.StartsWith(i, StringComparison.Ordinal)
+                : i.EndsWith('*') ? icon.AsSpan().StartsWith(i.AsSpan(0, i.Length - 1), StringComparison.Ordinal) : icon == i;
+            if (iconMatches)
+                break;
+        }
+        return iconMatches && (States.Length == 0 || Array.IndexOf(States, state ?? string.Empty) >= 0);
     }
 }
 

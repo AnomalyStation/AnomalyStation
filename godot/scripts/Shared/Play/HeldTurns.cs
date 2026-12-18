@@ -206,6 +206,16 @@ public sealed class HeldTurns
     {
         if (icon == null || string.IsNullOrEmpty(state))
             return default; // an empty state starts every state: it would take any thing's tuning
+        if (_found.TryGetValue((icon, state), out HeldTurn turn))
+            return turn;
+        return _found[(icon, state)] = Search(icon, state);
+    }
+
+    // What Find found for each picture asked about, until a turn is set: the held things ask several times a frame, and the search builds strings.
+    private readonly Dictionary<(string Icon, string State), HeldTurn> _found = new();
+
+    private HeldTurn Search(string icon, string state)
+    {
         if (_turns.TryGetValue(Key(icon, state), out HeldTurn turn))
             return turn;
         // the nearest look: any other thing whose state merely starts the same must not lend it its tuning
@@ -226,6 +236,7 @@ public sealed class HeldTurns
     /// <summary>Sets a picture's turn (none: removed).</summary>
     public void Set(string icon, string state, HeldTurn turn)
     {
+        _found.Clear();
         if (turn.IsNone)
             _turns.Remove(Key(icon, state));
         else

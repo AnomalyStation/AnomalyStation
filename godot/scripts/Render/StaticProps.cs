@@ -229,6 +229,21 @@ internal sealed class ChunkBatch
 
     public Node3D Root { get; }
 
+    /// <summary>Whether the chunk is drawn (its root's Visible, kept here: the sight asks every chunk every frame).</summary>
+    public bool Shown
+    {
+        get => _shown;
+        set
+        {
+            if (_shown == value)
+                return;
+            _shown = value;
+            Root.Visible = value;
+        }
+    }
+
+    private bool _shown = true;
+
     public Aabb Bounds { get; private set; }
 
     /// <summary>
@@ -240,14 +255,48 @@ internal sealed class ChunkBatch
         if (Bounds.Encloses(more))
             return;
         Bounds = Bounds.Merge(more);
+        _reached = true;
         foreach (MultiMeshInstance3D node in new[] { _quads, _pieces, _wallPieces }.Concat(_models.Values.SelectMany(g => new[] { g.Node, g.WallNode })))
         {
             if (node == null)
                 continue;
             node.CustomAabb = Bounds; // the node's box is the one the frustum culls by
             if (node.Multimesh != null)
+            {
                 node.Multimesh.CustomAabb = Bounds;
+                _boxes[node.Multimesh] = Bounds;
+            }
         }
+    }
+
+    // A model part's instances are culled by their own box, not the chunk's: a lamp's shadow and the camera draw a part only where it is
+    // (a chunk is 16 tiles wide and has hundreds of parts; by the chunk's box each lamp in it drew every one of them on all six sides).
+    // A batch whose things are carried out of the chunk (Reach) keeps the chunk's wide box, and so does a part with a shader of its own.
+    private bool _reached;
+    private readonly Dictionary<MultiMesh, Aabb> _boxes = new();
+    private readonly Dictionary<Mesh, Aabb> _meshBoxes = new();
+    private const float BoxMargin = 0.1f, BoxGrowth = 0.25f;
+
+    // The part's own box and the way the prop shader slides its vertices (prop_atlas: by UV2, a shutter's sheet by the wall's height).
+    private Aabb MeshBox(Mesh mesh)
+    {
+        if (_meshBoxes.TryGetValue(mesh, out Aabb box))
+            return box;
+        box = mesh.GetAabb();
+        Vector2 slide = mesh.HasMeta(ModelLibrary.SlideMeta) ? mesh.GetMeta(ModelLibrary.SlideMeta).AsVector2() : Vector2.Zero;
+        float slideX = slide.X, slideY = slide.Y;
+        if (slideY > 0f)
+            slideY = Math.Max(slideY, WorldScale.WallHeight); // a shutter's sheet rises by the whole wall
+        box = new Aabb(box.Position - new Vector3(slideX + BoxMargin, slideY + BoxMargin, BoxMargin), box.Size + 2f * new Vector3(slideX + BoxMargin, slideY + BoxMargin, BoxMargin));
+        return _meshBoxes[mesh] = box;
+    }
+
+    private Aabb BoxOf(Mesh mesh, List<PropInstance> list)
+    {
+        Aabb part = MeshBox(mesh), box = list[0].Transform * part;
+        for (int i = 1; i < list.Count; i++)
+            box = box.Merge(list[i].Transform * part);
+        return box;
     }
 
     public readonly List<PropInstance> Quads = new();
@@ -322,8 +371,12 @@ internal sealed class ChunkBatch
             Root.AddChild(node);
         }
         node.Visible = true;
-        if (SmallPartRange > 0f && mesh != _quadMesh && mesh != _pieceMesh)
-            node.VisibilityRangeEnd = SeenFrom(mesh, list);
+        bool model = mesh != _quadMesh && mesh != _pieceMesh;
+        Aabb box = model && material == null && !_reached ? BoxOf(mesh, list) : Bounds;
+        if (node.CustomAabb != box)
+            node.CustomAabb = box;
+        if (SmallPartRange > 0f && model)
+            node.VisibilityRangeEnd = SeenFrom(mesh, list, box);
         MultiMesh multi = node.Multimesh;
         if (multi == null)
         {
@@ -337,7 +390,7 @@ internal sealed class ChunkBatch
                 Mesh = mesh,
                 // its own box (the node's is not enough): without one each buffer upload measures the instances again and tells the lamps
                 // around that they changed, so an animation frame anywhere in the chunk redrew their shadows every frame (D288's light)
-                CustomAabb = Bounds,
+                CustomAabb = box,
             };
             node.Multimesh = multi;
         }
@@ -357,15 +410,17 @@ internal sealed class ChunkBatch
             MultiMeshBuffer.Write(buffer, i, v);
         }
         multi.Buffer = buffer;
-        multi.CustomAabb = Bounds; // things came or went: the lamps around draw their shadows again
+        multi.CustomAabb = box; // things came or went: the lamps around draw their shadows again
+        _boxes[multi] = box;
+        _multis[node] = multi;
         _cpu[multi] = buffer;
         _stale.Remove(multi);
         _moved.Remove(multi);
     }
 
     // How far a model part's instances of this chunk are drawn from (SmallPartRange): by the radius of the largest of them. The engine measures from the
-    // middle of the node's box, which is the chunk's, so the chunk's own reach is added: a part is always drawn while the camera is that near to it.
-    private float SeenFrom(Mesh mesh, List<PropInstance> list)
+    // middle of the node's box, so the box's own reach is added: a part is always drawn while the camera is that near to it.
+    private float SeenFrom(Mesh mesh, List<PropInstance> list, Aabb box)
     {
         float scale = 0f;
         foreach (PropInstance p in list)
@@ -373,7 +428,7 @@ internal sealed class ChunkBatch
             Basis b = p.Transform.Basis;
             scale = Math.Max(scale, Math.Max(b.X.LengthSquared(), Math.Max(b.Y.LengthSquared(), b.Z.LengthSquared())));
         }
-        return SmallPartRange * mesh.GetAabb().Size.Length() * 0.5f * MathF.Sqrt(scale) + Bounds.Size.Length() * 0.5f;
+        return SmallPartRange * mesh.GetAabb().Size.Length() * 0.5f * MathF.Sqrt(scale) + box.Size.Length() * 0.5f;
     }
 
     /// <summary>Updates the custom data of one picture quad in place (D142: the next picture of an animation).</summary>
@@ -417,7 +472,18 @@ internal sealed class ChunkBatch
         if (instance.Transform == transform)
             return;
         instance.Transform = transform;
-        WriteTransform(NodeOf(instance), instance, transform);
+        MultiMeshInstance3D node = NodeOf(instance);
+        WriteTransform(node, instance, transform);
+        // a part moved out of its batch's box (a door swung, a carried thing rode on) takes the box with it
+        if (!Dirty && !_reached && node != null && _multis.TryGetValue(node, out MultiMesh multi) && _boxes.TryGetValue(multi, out Aabb box) && box != Bounds)
+        {
+            Aabb now = transform * MeshBox(_modelMesh(instance.Mesh));
+            if (!box.Encloses(now))
+            {
+                _boxes[multi] = box = box.Merge(now.Grow(BoxGrowth));
+                node.CustomAabb = box;
+            }
+        }
     }
 
     /// <summary>Updates the colour of one piece or model instance in place (a door's open fraction).</summary>
@@ -433,6 +499,8 @@ internal sealed class ChunkBatch
     // MultiMesh whose buffer was just set reads the whole buffer back from the GPU first, a 30+ ms stall each time a chunk refilled.
     private static readonly HashSet<ChunkBatch> Pending = new();
     private readonly Dictionary<MultiMesh, float[]> _cpu = new();
+    // each node's MultiMesh, kept here: asking the node is a call into the engine, and an animation asks for every instance it steps
+    private readonly Dictionary<MultiMeshInstance3D, MultiMesh> _multis = new();
     private readonly HashSet<MultiMesh> _stale = new();
     // the stale ones whose instances moved or changed shape (a transform, or the colour a door's open fraction rides in): their shadows are
     // drawn again; a new picture of an animation (the custom data) leaves the lamps' shadows as they were
@@ -440,12 +508,12 @@ internal sealed class ChunkBatch
 
     private float[] BufferOf(MultiMeshInstance3D node, PropInstance instance, bool moves)
     {
-        if (Dirty || node?.Multimesh == null || instance.Index >= node.Multimesh.InstanceCount
-            || !_cpu.TryGetValue(node.Multimesh, out float[] buffer))
+        if (Dirty || node == null || !_multis.TryGetValue(node, out MultiMesh multi) || !_cpu.TryGetValue(multi, out float[] buffer)
+            || instance.Index * MultiMeshBuffer.Stride >= buffer.Length)
             return null;
-        _stale.Add(node.Multimesh);
+        _stale.Add(multi);
         if (moves)
-            _moved.Add(node.Multimesh);
+            _moved.Add(multi);
         Pending.Add(this);
         return buffer;
     }
@@ -483,7 +551,7 @@ internal sealed class ChunkBatch
                     continue;
                 multi.Buffer = buffer;
                 if (batch._moved.Contains(multi))
-                    multi.CustomAabb = batch.Bounds; // tells the lamps around (the box itself is the chunk's, as before)
+                    multi.CustomAabb = batch._boxes.GetValueOrDefault(multi, batch.Bounds); // tells the lamps around
             }
             batch._stale.Clear();
             batch._moved.Clear();

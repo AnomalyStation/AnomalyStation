@@ -25,7 +25,7 @@ public partial class MapRenderer
         top = 0f;
         if (record.Placed.Kind != PlacedKind.FloorDecal || record.Model != null || record.ModelOverride != null
             || !DrawProps || !_pictures || !Visible || _replica == null
-            || record.Instances.Count == 0 || record.Instances[0].Mesh >= 0 || !record.Batch.Root.Visible)
+            || record.Instances.Count == 0 || record.Instances[0].Mesh >= 0 || !record.Batch.Shown)
             return false;
         _replica.TryGetAppearance(record.Entity?.State.Appearance ?? record.Placed.Appearance, out look);
         top = GroundSettling.StaticDecalTop(record.Placed, look?.Alpha ?? 255, record.Instances[0].Transform.Basis.X.Z);

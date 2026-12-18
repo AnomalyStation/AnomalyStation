@@ -7,6 +7,10 @@
     <RootNamespace>Anomaly.Client</RootNamespace>
     <!-- The dev menu's ImGui backend reads ImGui's draw lists through pointers (scripts/Dev/ImGuiLayer.cs). -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The client compiles optimized in every configuration: its per-frame code runs about twice as fast as unoptimized, and the
+         Debug build is the one played from the editor and from a plain dotnet build. Stepping through it in a debugger is less
+         exact for it (inlined methods, locals optimized away); build with -p:Optimize=false for a debugging session. -->
+    <Optimize>true</Optimize>
   </PropertyGroup>
   <ItemGroup>
     <!-- The GC compacts a fragmented old generation sooner instead of letting the heap grow far past its live data: about

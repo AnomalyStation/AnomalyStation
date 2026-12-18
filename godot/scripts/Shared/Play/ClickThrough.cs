@@ -16,7 +16,7 @@ public static class ClickThrough
         if (string.IsNullOrEmpty(typePath))
             return false;
         foreach (string type in Types)
-            if (typePath == type || typePath.StartsWith(type + "/", StringComparison.Ordinal))
+            if (typePath.StartsWith(type, StringComparison.Ordinal) && (typePath.Length == type.Length || typePath[type.Length] == '/'))
                 return true;
         return false;
     }

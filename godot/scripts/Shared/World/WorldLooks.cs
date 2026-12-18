@@ -60,13 +60,18 @@ public sealed class WorldLooks
     /// <summary>The type whose look <paramref name="type"/> takes: itself or its nearest tuned ancestor; null when none is tuned.</summary>
     public string Source(string type)
     {
-        if (_looks.Count == 0)
+        if (_looks.Count == 0 || type == null)
             return null;
+        if (_sources.TryGetValue(type, out string found))
+            return found;
         for (string t = type; !string.IsNullOrEmpty(t); t = t[..Math.Max(0, t.LastIndexOf('/'))])
             if (_looks.ContainsKey(t))
-                return t;
-        return null;
+                return _sources[type] = t;
+        return _sources[type] = null;
     }
+
+    // Each type's answer, until a look is set: every drawn thing asks every frame, and the walk up its path cuts a string at each step.
+    private readonly Dictionary<string, string> _sources = new(StringComparer.Ordinal);
 
     /// <summary>The look of a type: its own, else its nearest tuned ancestor's, else none.</summary>
     public WorldLook Find(string type) => Source(type) is string s ? _looks[s] : default;
@@ -74,6 +79,7 @@ public sealed class WorldLooks
     /// <summary>Sets a type's own look (none: removed, so it takes its ancestor's again).</summary>
     public void Set(string type, WorldLook look)
     {
+        _sources.Clear();
         if (look.IsNone)
             _looks.Remove(type);
         else

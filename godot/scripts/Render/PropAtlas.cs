@@ -562,6 +562,8 @@ public sealed class PropAtlas
         }
     }
 
+    private byte[] _metricsBytes;
+
     private void FlushMetrics()
     {
         using var table = Anomaly.Client.Dev.FrameProbe.Scope("atlas/metrics");
@@ -573,10 +575,12 @@ public sealed class PropAtlas
         int rows = Math.Max(_uploadedMetricsRows, MetricsRows);
         while (rows * 2048 < texels)
             rows *= 2;
-        var padded = new float[rows * 2048 * 4];
-        Array.Copy(metrics, padded, metrics.Length);
-        var bytes = new byte[padded.Length * sizeof(float)];
-        Buffer.BlockCopy(padded, 0, bytes, 0, bytes.Length);
+        // one buffer kept between flushes (the pictures only grow: what is past them stays zero), not two new ones of the whole table each time
+        int size = rows * 2048 * 4 * sizeof(float);
+        if (_metricsBytes == null || _metricsBytes.Length != size)
+            _metricsBytes = new byte[size];
+        byte[] bytes = _metricsBytes;
+        Buffer.BlockCopy(metrics, 0, bytes, 0, metrics.Length * sizeof(float));
         Image metricsImage = Image.CreateFromData(2048, rows, false, Image.Format.Rgbaf, bytes);
         if (_metricsTexture == null || _uploadedMetricsRows != rows)
         {

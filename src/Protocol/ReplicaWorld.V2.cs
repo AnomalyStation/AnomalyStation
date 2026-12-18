@@ -596,6 +596,9 @@ public sealed partial class ReplicaWorld
         {
             foreach (ReplicaEntity e in _world.Entities)
             {
+                // few things are capsules: the rest are passed before their whole state is copied (the own prediction asks at every step of every frame)
+                if (!e.HasPos)
+                    continue;
                 EntityState s = e.State;
                 // DV892: a mob riding a mob (its mount, version 103) moves with its mount, whose capsule stands for both
                 if (!s.HasPos || s.Id == exclude || s.Z != z || PostureBits.IsLying(s.Posture)
@@ -623,4 +626,7 @@ public sealed partial class ReplicaEntity
 {
     /// <summary>True when the entity is a capsule mob (it has sent <see cref="NetField.Pos"/>); its continuous position is then <see cref="EntityState.PosX"/>, <see cref="EntityState.PosY"/>.</summary>
     public bool HasPos => _state.HasPos;
+
+    /// <summary>True when the entity announces a tram's trip (<see cref="EntityState.Tram"/>).</summary>
+    public bool HasTram => !_state.Tram.IsNone;
 }
