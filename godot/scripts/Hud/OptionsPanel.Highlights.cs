@@ -92,11 +92,11 @@ public partial class OptionsPanel
         void RefreshChat()
         {
             placement.Visible = hud.Layout == HudLayoutKind.Docked;
-            string key = SettingsHints.Key(options.Bindings, PlayAction.ChatWindow);
+            string key = SettingsHints.Key(options.Bindings, PlayAction.Say);
             hint.Text = !hud.ShowChat ? I18n.T("Show chat is off. Enable it on the HUD page to show your chosen placement.")
-                : !placement.Visible ? I18n.T("Chat floats in Upstream. Choose Docked on the HUD page to put chat in the side bar. Chat window key · []", key)
+                : !placement.Visible ? I18n.T("Chat floats in Upstream. Choose Docked on the HUD page to put chat in the side bar. Type in chat · []", key)
                 : !hud.FloatChat ? I18n.T("Chat stays in the side bar. Choose Floating to move and resize it.")
-                : I18n.T("Drag the title bar to move chat or an edge to resize it. Chat window key · []", key);
+                : I18n.T("Drag the title bar to move chat or an edge to resize it. Type in chat · []", key);
         }
         _refreshHandSettings += RefreshChat;
     }

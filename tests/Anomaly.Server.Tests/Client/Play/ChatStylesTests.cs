@@ -90,17 +90,6 @@ public class ChatStylesTests
     }
 
     [Fact]
-    public void TheFeedKeepsALinesRuns()
-    {
-        var feed = new ChatFeed();
-        (string text, List<ChatSpan> spans) = Read("<span class='notice'>You wave.</span>");
-        feed.Add(text, 0, null, spans);
-        ChatLine line = Assert.Single(feed.Visible(1));
-        Assert.Equal(ChatStyles.Apply(ChatStyles.Base, "notice"), line.StyleAt(3));
-        Assert.Equal(ChatStyles.Base, new ChatLine("x", 1).StyleAt(0));
-    }
-
-    [Fact]
     public void AnAnnouncementIsTgsStripedBox()
     {
         // priority_announce's markup (__HELPERS/priority_announce.dm): the box, the header (title and subheader) and the text

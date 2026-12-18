@@ -73,22 +73,18 @@ public class SettingsPreviewTests
     }
 
     [Fact]
-    public void RestingChatFadesTheHeaderAndOnlyScalesItsBackgroundWithOpacity()
+    public void RestingChatShowsOnlyItsTextAtAnyOpacity()
     {
         var options = new PlayOptions { ChatOpacityPercent = 0 };
         var scene = new SettingsPreviewLayout(options, new SettingsPreview());
         Assert.True(scene.WindowChat);
-        Assert.Equal(0.35f, scene.ChatChromeAlpha);
-        Assert.Equal(0f, scene.ChatBackingAlpha);
-        Assert.Equal(0f, scene.SelectedChatTabAlpha);
-
-        options.ChatOpacityPercent = 50;
-        Assert.Equal(0.175f, scene.ChatBackingAlpha, 5);
-        Assert.Equal(0.021f, scene.SelectedChatTabAlpha, 5);
-        options.ChatOpacityPercent = 100;
-        Assert.Equal(0.35f, scene.ChatChromeAlpha);
-        Assert.Equal(0.35f, scene.ChatBackingAlpha);
-        Assert.Equal(0.042f, scene.SelectedChatTabAlpha, 5);
+        foreach (int opacity in new[] { 0, 50, 100 })
+        {
+            options.ChatOpacityPercent = opacity;
+            Assert.Equal(0f, scene.ChatChromeAlpha);
+            Assert.Equal(0f, scene.ChatBackingAlpha);
+            Assert.Equal(0f, scene.SelectedChatTabAlpha);
+        }
     }
 
     [Fact]

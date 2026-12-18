@@ -805,7 +805,7 @@ public partial class GameScene : Node3D
         _modifierTap.Frame((long)Input.GetMouseButtonMask(), _modifierTap.Waiting is string waiting && Enum.TryParse(waiting, out Key held) && Input.IsPhysicalKeyPressed(held));
         _session?.ReleaseLetGo(HeldKeyDown); // a held keybinding whose release went to a panel, the free camera or another window: released now
         // the keys are polled, so a field of the dev menu being typed in (ImGui's) is a UI that holds them too
-        bool uiOpen = PanelsOpen || _imgui?.WantsText == true || _tguiHost?.Typing == true || SayOpen || ChatTyping;
+        bool uiOpen = PanelsOpen || _imgui?.WantsText == true || _tguiHost?.Typing == true || ChatTyping;
         MoveKeys keys = _rig.Mode == CameraMode.Free || uiOpen ? MoveKeys.None : (_walker != null ? WalkerKeys(now) : ReadMoveKeys());
         keys = LensMovement(keys, uiOpen, now);
         bool controlling = _rig.Mode != CameraMode.Free && !uiOpen;
@@ -1102,7 +1102,7 @@ public partial class GameScene : Node3D
             (float bobUp, float bobRight) = ClimbShake.Eye(now, pose.Climb);
             feet += new Vector3(MathF.Cos(_rig.Yaw) * bobRight, bobUp, -MathF.Sin(_rig.Yaw) * bobRight);
         }
-        bool typing = _imgui?.WantsText == true || _tguiHost?.Typing == true || SayOpen;
+        bool typing = _imgui?.WantsText == true || _tguiHost?.Typing == true;
         // DV127: follow the same support as the drawn patient, including the offset of an extended tray.
         var proneAnchor = _rig.Mode == CameraMode.Orbit && onTurf && !ghost && !observing && !EditorOn ? _entities.ProneOrbitAnchor : null;
         bool steadyOrbit = aiView && !throughLens && _rig.Mode == CameraMode.Orbit;
@@ -1307,13 +1307,6 @@ public partial class GameScene : Node3D
 
     private void OnKey(InputEventKey key)
     {
-        if (SayOpen)
-        {
-            // the say window's field lost the focus (a click elsewhere): the keys are not the game's while it is open
-            if (key.PhysicalKeycode == Key.Escape)
-                _sayModel.Close();
-            return;
-        }
         if (_tguiWindows?.TakesKeys == true && !_console.IsOpen && !KeyboardTaken)
         {
             // tg's KeyComboModal waits for a key: the next one pressed (Esc too) is the window's, a modifier alone waits on
@@ -1393,14 +1386,9 @@ public partial class GameScene : Node3D
         {
             if (kb.Name == SayChannels.Admin)
             {
-                // tg's admin say key (client_procs.dm:1052) is a macro set for admins only that opens the say window on the Admin
-                // channel; for anyone else it does nothing. DEVIATION(DV1365): the client opens it when the server lets it open
-                // the dev menu (an admin, D322).
-                if (DevAccessAllowed && _feed is GameClient && _sayWindow != null)
-                {
-                    _sayWindow.Open(SayChannels.Admin);
-                    GetViewport().SetInputAsHandled();
-                }
+                // tg's admin say key (client_procs.dm:1052) opens tg's say window on the Admin channel, for admins only. The client has no say
+                // window (the chat window is the only chat) and its input has no Admin channel: admins send admin say from the console
+                // (cmd_admin_say TEXT), and the key does nothing.
                 return;
             }
             // D430: a tg keybinding datum bound on the Controls page: the server runs it (version 109), with the tile under the crosshair
@@ -1445,16 +1433,11 @@ public partial class GameScene : Node3D
             case PlayAction.ChatCommand:
                 if (_options.ControlPreset != ControlPreset.Ss14 || KeyboardTaken || ChatTyping)
                     break; // a key typed into a text field is text, not a command
-                if (ChatWindowOpen)
-                {
-                    // Leave a saved draft and its channel intact. Never put a command into lobby OOC.
-                    if (_chatInput.Value.Length != 0 || !_chatInput.Allowed(SayChannels.Say))
-                        break;
-                    _chatWindow.FocusInput(SayChannels.Say);
-                    _chatWindow.AppendInput("/");
-                }
-                else
-                    _sayWindow?.Open(SayChannels.Say, "/");
+                // Leave a saved draft and its channel intact. Never put a command into lobby OOC.
+                if (_chatInput.Value.Length != 0 || !_chatInput.Allowed(SayChannels.Say))
+                    break;
+                _chatWindow.FocusInput(SayChannels.Say);
+                _chatWindow.AppendInput("/");
                 GetViewport().SetInputAsHandled();
                 break;
             case PlayAction.CloseWindows:
@@ -1493,7 +1476,7 @@ public partial class GameScene : Node3D
                 InterfaceCommand("toggle");
                 break;
             default:
-                if (!OnSpeechKey(action) && !OnEmoteWheelKey(action) && !OnChatWindowKey(action) && !OnChatChannelKey(action))
+                if (!OnSpeechKey(action) && !OnEmoteWheelKey(action) && !OnChatChannelKey(action))
                     OnInteractionKey(action);
                 break;
         }
@@ -1590,7 +1573,6 @@ public partial class GameScene : Node3D
     private void ApplyKeyHints()
     {
         _chatWindow?.SetLayout(_options.CompactChat, _options.ChatChannelButton);
-        _miniChat?.SetCompactLayout(_options.CompactChat);
         _chatWindow?.SetKeyHints(_options.Bindings);
         if (_thingsView != null)
             (_thingsView.PrimaryKey, _thingsView.SecondaryKey) = (KeyChips.MouseButtonOf(_options.Bindings, PlayAction.PrimaryClick), KeyChips.MouseButtonOf(_options.Bindings, PlayAction.SecondaryClick));
@@ -2020,18 +2002,11 @@ public partial class GameScene : Node3D
             return;
         }
         ChatEntry entry = _chatLog.Add(text.Type, text.Html, App.NowSeconds); // M9 slice C: the chat window's log holds every line, as tg's chat does
-        TextDestination where = _consoleModel.OnServerText(text, App.NowSeconds, out string plain);
-        // version 24 (D154): tg's links (the self-check's embedded objects) stay clickable in the chat; M9: in tg's chat colours
-        var links = new List<ChatLink>();
-        var spans = new List<ChatSpan>();
-        string styled = HtmlText.ToPlain(text.Html, links, spans);
-        // D184: tg's boxed message (a scan) whole in its box, as is the dev command analyze's reply
-        ChatBox? box = where == TextDestination.Analyzer ? ChatBox.Plain : ChatBox.Of(text.Html, text.Type);
-        ChatHighlight highlight = HighlightNew(styled, text.Html, quiet: entry == null); // chat.md 7.3
+        _consoleModel.OnServerText(text, App.NowSeconds, out string plain);
+        ChatHighlight highlight = HighlightNew(HtmlText.ToPlain(text.Html), text.Html, quiet: entry == null); // chat.md 7.3
         if (entry != null)
             entry.Highlight = highlight;
-        ChatFeed.Line feedLine = _chat.Add(styled, App.NowSeconds, links, spans, box, highlight);
-        TranslateChat(entry, feedLine); // D319
+        TranslateChat(entry); // D319
         PingOoc(entry);
         _lastServerText = ServerTextLog.OneLine(plain);
         GD.Print(ServerTextLog.LineOf(plain)); // the whole text: a long chat line or note is in the log as it came

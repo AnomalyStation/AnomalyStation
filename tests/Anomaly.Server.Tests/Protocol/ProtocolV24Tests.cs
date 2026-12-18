@@ -103,12 +103,6 @@ public class ProtocolV24Tests
         Assert.Equal("byond://?src=[0x5];gauze_limb=[0x6]", spans[1].Href);
         Assert.Equal(plain, HtmlText.ToPlain("<span class='boldwarning'>\t<a href='" + Href + "'>There is  a throwing star embedded in your right leg!</a></span><br>"
             + "<a href='https://example.com'>web</a> and <a href='byond://?src=[0x5];gauze_limb=[0x6]'>a gauze</a>"));
-
-        var feed = new ChatFeed();
-        feed.Add(new string('x', 300) + "link", 0, new List<ChatLink> { new(300, 4, Href) });
-        ChatLine line = feed.Visible(0).Single();
-        Assert.Equal(304, line.Text.Length); // a line keeps its text up to its last link
-        Assert.Equal(Href, line.Links.Single().Href);
     }
 
     // Alice at (4, 4).

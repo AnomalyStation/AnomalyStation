@@ -488,14 +488,12 @@ public class ControlPresetTests
     }
 
     [Fact]
-    public void CtrlTCyclesTheChatChannelInEveryPresetAndShiftTStaysTheChatWindow()
+    public void CtrlTCyclesTheChatChannelInEveryPresetAndTSays()
     {
         foreach (KeyBindings layout in new[] { KeyBindings.Defaults(), KeyBindings.ClassicTg(), KeyBindings.Ss14() })
         {
             Assert.Equal(new[] { "Ctrl_T" }, layout.KeysOf(PlayAction.CycleChannel));
-            Assert.Equal(new[] { "Shift_T" }, layout.KeysOf(PlayAction.ChatWindow));
             Assert.Equal(PlayAction.CycleChannel, layout.ActionOfPress("T", shift: false, ctrl: true));
-            Assert.Equal(PlayAction.ChatWindow, layout.ActionOfPress("T", shift: true));
             Assert.Equal(PlayAction.Say, layout.ActionOfPress("T", shift: false));
         }
     }

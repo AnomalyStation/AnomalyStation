@@ -37,7 +37,7 @@ public partial class GameScene
             GetViewport().SetInputAsHandled();
             return true;
         }
-        bool chat = SayOpen || ChatTyping && TextFieldTyping;
+        bool chat = ChatTyping && TextFieldTyping;
         if (!key.Pressed || key.Echo || (chat ? !typing : !game || TextFieldTyping) || _console.IsOpen || _optionsPanel.IsOpen || _escMenu.IsOpen || GuidebookOpen)
             return false;
         GetViewport().SetInputAsHandled();
@@ -141,13 +141,10 @@ public partial class GameScene
         }
         if (!IsInsideTree() || string.IsNullOrWhiteSpace(text))
             return;
-        // the input being typed in: the say window over the chat window
-        if (SayOpen)
-            _sayWindow.AppendText(text);
-        else if (_micToInput && ChatWindowOpen)
+        if (_micToInput && ChatWindowOpen)
             _chatWindow.AppendInput(text);
         else // not typing: said at once, so the keys stay on moving and the hands
-            Say(new SayOut(SayTypes.Entry, Channel: SayChannels.Say, Entry: text.Length < _sayModel.MaxLength ? text : text[..(_sayModel.MaxLength - 1)]));
+            Say(new SayOut(SayTypes.Entry, Channel: SayChannels.Say, Entry: text.Length < _chatInput.MaxLength ? text : text[..(_chatInput.MaxLength - 1)]));
     }
 
     private void TeardownSpeechToText()

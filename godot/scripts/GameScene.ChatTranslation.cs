@@ -74,7 +74,7 @@ public partial class GameScene
         return string.IsNullOrWhiteSpace(translated) || ChatTranslation.Same(translated, words) || !IsInstanceValid(this) ? null : translated;
     }
 
-    private async void TranslateChat(ChatEntry entry, ChatFeed.Line feedLine)
+    private async void TranslateChat(ChatEntry entry)
     {
         if (entry == null || !ChatTranslation.TryWords(entry.Type, entry.Plain, out int start, out int length))
             return;
@@ -84,7 +84,6 @@ public partial class GameScene
         var (plain, spans, links) = ChatTranslation.Compose(entry.Plain, entry.Spans, entry.Links, start, length, translated);
         entry.Highlight = Highlighter.Match(plain, entry.Html, quiet: true); // chat.md 7.3: the new text's highlights (its sound played with the original)
         _chatLog.Retext(entry, plain, spans, links);
-        _chat.Retext(feedLine, plain, links, spans, entry.Highlight);
     }
 
     // the text over another speaker's head waits for its translation (a fraction of a second) and shows it alone

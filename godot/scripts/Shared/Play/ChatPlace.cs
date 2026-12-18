@@ -1,8 +1,8 @@
 namespace Anomaly.Client.Shared;
 
 // ui-overhaul.md section 13: the chat in first person. Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
-// The round's chat window and the chat lines keep clear of the bottom row (the hands' row and the hint strip over it, LiveHud.Hands); the
-// window is see-through while the player is not typing and shows its buttons and input only while the player types.
+// The round's chat window keeps clear of the bottom row (the hands' row and the hint strip over it, LiveHud.Hands); the window is
+// see-through to its text while the player is not typing nor pointing at it, and shows its buttons and input only while the player types.
 
 /// <summary>DV1101: the same window can use its saved place, a bar pane or the temporary inventory column.</summary>
 public readonly record struct ChatPlacement(bool Floating, bool InBar, HudRect? Column)
@@ -20,9 +20,6 @@ public readonly record struct ChatPlacement(bool Floating, bool InBar, HudRect? 
             column = null;
         return new ChatPlacement(floating, bar && column != null, column);
     }
-
-    // An open say box keeps its draft and defers the transition until it closes.
-    public bool Deferred(bool sayOpen) => Floating && sayOpen;
 
     // Open once at round entry or on switching to a window. A manual close survives frames and inventory changes.
     public bool OpensAfter(ChatPlacement previous) => Floating && !previous.Floating;
@@ -56,15 +53,11 @@ public readonly record struct ChatScrollAnchor(int Paragraph, double Fraction)
     }
 }
 
-/// <summary>Where the round's chat window and the chat lines stand against the bottom row, and how see-through the window is.</summary>
+/// <summary>Where the round's chat window stands against the bottom row, and how see-through it is.</summary>
 public static class ChatPlace
 {
     /// <summary>The chat window's least size, at its scale 1.</summary>
     public const float MinWidth = 360f, MinHeight = 240f;
-
-    /// <summary>One passive log at a time. Lobby chat keeps its own visibility when the gameplay feed is off.</summary>
-    public static bool Recent(bool showChat, bool lobby, bool windowOpen, bool docked)
-        => !windowOpen && (lobby || showChat && !docked);
 
     /// <summary>The round's chat window's default place and size as shares of the screen: at the bottom left (its top's share applies where no part of the bottom row stands under it).</summary>
     public const float RoundLeft = 0.006f, RoundTop = 0.631f, RoundWidth = 0.39f, RoundHeight = 0.319f;
@@ -145,67 +138,6 @@ public static class ChatPlace
     /// </summary>
     public static bool TextOutlined(float opacity, float backing) => backing < 1f || opacity <= 0f;
 
-    /// <summary>
-    /// chat.md 7.2: where the chat's recent lines stand while the say bar is open: the round's chat window's place and size, screen pixels, as
-    /// <see cref="Placed"/> puts the window (the player's saved top left, <paramref name="share"/>, and size at scale 1, <paramref name="size"/>, at
-    /// least the window's least size, else <see cref="RoundDefault"/>'s), never the lobby's, and never docked.
-    /// </summary>
-    public static HudRect Mini(in HudMetrics metrics, float scale, (float X, float Y)? share, (float Width, float Height)? size)
-        => Placed(RoundDefault(metrics, scale), metrics.Width, metrics.Height, scale, share,
-            size is (float w, float h) ? (Math.Max(MinWidth, w), Math.Max(MinHeight, h)) : null);
-
-    /// <summary>
-    /// chat.md 7.2: the oldest of the drawn messages from which the rest, to the newest, fit whole in <paramref name="height"/>: the messages' tops in
-    /// the text (<paramref name="tops"/>, oldest first) and the text's whole height (<paramref name="contentHeight"/>); the newest alone when even it
-    /// does not fit (it is cut at the top). 0 with none.
-    /// </summary>
-    public static int FirstFitting(IReadOnlyList<float> tops, float contentHeight, float height)
-    {
-        for (int i = 0; i < tops.Count; i++)
-        {
-            if (contentHeight - tops[i] <= height)
-                return i;
-        }
-        return Math.Max(0, tops.Count - 1);
-    }
-
-    /// <summary>
-    /// chat.md 7.2: whether the say bar's chat lines already show the page's newest messages, <paramref name="visible"/> from <paramref name="from"/>:
-    /// never when nothing was drawn since they were last shown (<paramref name="drawnSinceShown"/>: the page may have changed or emptied while they were
-    /// hidden), else when the same messages are drawn with the same text, count and highlights.
-    /// </summary>
-    public static bool MiniUpToDate(bool drawnSinceShown, IReadOnlyList<(ChatEntry Entry, string Plain, int Times, ChatHighlight Highlight)> drawn, IReadOnlyList<ChatEntry> visible, int from)
-    {
-        if (!drawnSinceShown || drawn.Count != visible.Count - from)
-            return false;
-        for (int i = 0; i < drawn.Count; i++)
-        {
-            ChatEntry entry = visible[from + i];
-            if (drawn[i].Entry != entry || !ReferenceEquals(drawn[i].Plain, entry.Plain) || drawn[i].Times != entry.Times || drawn[i].Highlight != entry.Highlight)
-                return false;
-        }
-        return true;
-    }
-
-    /// <summary>The chat lines' left edge, screen pixels, at their scale <paramref name="scale"/> (the HUD's text scale times their own share).</summary>
-    public static float LinesLeft(float scale) => 16f * scale;
-
-    /// <summary>The chat lines' width: at most a third of the screen; their text and boxes wrap there.</summary>
-    public static float LinesWidth(float screenWidth, float scale) => Math.Max(200f, screenWidth / 3f - 16f * scale);
-
-    /// <summary>
-    /// Where the chat lines' newest block ends, screen pixels: 20 of their units under 0.8 of the screen's height, and with
-    /// <paramref name="bottomRow"/> (in the round) no lower than <see cref="BottomClear"/> where their block's width reaches over the bottom row.
-    /// </summary>
-    public static float LinesBottom(in HudMetrics metrics, float scale, bool bottomRow)
-    {
-        float bottom = metrics.Height - MathF.Round(metrics.Height * 0.2f) + 20f * scale;
-        float left = LinesLeft(scale);
-        return bottomRow && BottomClear(metrics, left, left + LinesWidth(metrics.Width, scale)) is float clear ? Math.Min(bottom, clear) : bottom;
-    }
-
-    /// <summary>The chat lines go no higher than this, screen pixels: a quarter of the screen down, clear of the status icons at the top left; an older message that would reach above it is not drawn.</summary>
-    public static float LinesTop(float screenHeight) => screenHeight / 4f;
 }
 
 /// <summary>
@@ -329,8 +261,8 @@ public static class ChatChrome
     /// <summary>Below this width (the window's, at scale 1) the input row has no Send button: Enter sends.</summary>
     public const float CompactWidth = 300f;
 
-    /// <summary>The options the header holds: the emote panel, the PDA's messenger, and, in a window of its own, its close button.</summary>
-    public enum HeaderOption { Emotes, Message, Close }
+    /// <summary>The options the header holds: the emote panel and the PDA's messenger.</summary>
+    public enum HeaderOption { Emotes, Message }
 
     public const string Emotes = "Emotes", Message = "Message";
 
@@ -338,12 +270,8 @@ public static class ChatChrome
     {
         HeaderOption.Emotes => input.Allowed(Emotes),
         HeaderOption.Message => input.Allowed(Message),
-        HeaderOption.Close => true,
         _ => false,
     };
-
-    public static IReadOnlyList<HeaderOption> HeaderOptions(bool inBar)
-        => inBar ? new[] { HeaderOption.Emotes, HeaderOption.Message } : new[] { HeaderOption.Emotes, HeaderOption.Message, HeaderOption.Close };
 
     public static bool Compact(float width) => width < CompactWidth;
 

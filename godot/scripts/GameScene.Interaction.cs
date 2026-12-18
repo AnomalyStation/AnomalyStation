@@ -11,7 +11,7 @@ namespace Anomaly.Client;
 
 // M4a P7 (D124-D128, D131; docs/ai/specs/interaction.md): the game scene's interaction half: the pick under the crosshair and its highlight, the mouse and keys, hover and
 // the radial, cursor mode and the native windows, the feedback, and the scripted shot scenarios. The engine-free parts are in Shared/Play (WorldPicker, HudPicker, RadialModel,
-// ContainerLayout, ChatFeed, ThrowVisual); this file only reads the engine's input and draws.
+// ContainerLayout, ThrowVisual); this file only reads the engine's input and draws.
 public partial class GameScene
 {
     private WorldPickAdapter _pickWorld;
@@ -47,7 +47,6 @@ public partial class GameScene
     private bool TguiOpen => _tguiWindows?.AnyShown == true; // slice 4D-1: a withheld strip window holds no pointer, as a withheld storage window does not
     private readonly InventoryExpander _inventoryExpander = new(); // slice 4A: keeps tg's inventory expanded on the human HUD
     private readonly RadialModel _radialModel = new();
-    private readonly ChatFeed _chat = new();
     private readonly BalloonModel _balloon = new();
     private PickHit _hit;
 
@@ -798,9 +797,6 @@ public partial class GameScene
         // beside the crosshair they end before the vitals and their chips, their text cut (the free pointer's block keeps its own room)
         _chatLines.PromptRightEdge = pointerAim || _hudLayer == null ? float.PositiveInfinity : _hudLayer.PanelLeftEdge;
         _chatLines.TextScale = metrics.TextScale; // scales with the HUD
-        _chatLines.ChatScale = _options.ChatTextPixels(view.Y, docked: false) / Math.Max(1f, 15f * metrics.TextScale);
-        _chatLines.BottomRow = !InLobby; // ui-overhaul.md section 13: in the round the lines keep clear of the hands' row and the hint strip
-        _chatLines.Lines = ShowRecentChat && !SayOpen ? _chat.Visible(now) : new List<ChatLine>();
         _chatLines.Balloon = _balloon.Current(now, out float alpha);
         _chatLines.BalloonAlpha = alpha;
         string name = null;
@@ -1138,11 +1134,6 @@ public partial class GameScene
         }
         switch (action)
         {
-            case PlayAction.PrimaryClick when _mouse.CursorMode && button.ButtonIndex == MouseButton.Left && _chatLines.LinkAt(button.Position) is string href:
-                // Version 24 (D154): a link of tg's chat (the self-check's embedded object): BYOND's Topic of that link
-                OpenChatLink(href);
-                GetViewport().SetInputAsHandled();
-                break;
             case PlayAction.PrimaryClick when _mouse.CursorMode && button.ButtonIndex == MouseButton.Left:
                 // Version 17: in cursor mode the left press may start a drag (of a HUD entry, an item in a slot or a world thing under the
                 // pointer); its release is the click (on the HUD entry, as before) or the drop.
@@ -2155,7 +2146,7 @@ public partial class GameScene
                 ReleaseHeldCursor();
         }
         // a lone Ctrl or Shift let go with nothing else pressed: its press's action now (ModifierTap), unless a panel took the keys meanwhile
-        if (_modifierTap.Release(name, KeyboardTaken || _rig.Mode == CameraMode.Free) is PlayAction tapped && !_console.IsOpen && !_optionsPanel.IsOpen && !SayOpen && !_escMenu.IsOpen && !GuidebookOpen)
+        if (_modifierTap.Release(name, KeyboardTaken || _rig.Mode == CameraMode.Free) is PlayAction tapped && !_console.IsOpen && !_optionsPanel.IsOpen && !_escMenu.IsOpen && !GuidebookOpen)
         {
             (_pressExtraShift, _pressExtraCtrl) = (false, false); // the lone modifier is the binding itself
             RunKeyAction(tapped, name);
@@ -2210,7 +2201,7 @@ public partial class GameScene
 
     // ui-overhaul.md section 5: a text field has the keyboard (the say window, the chat input, a tgui window's field, any LineEdit or TextEdit, the
     // dev menu's ImGui field): a lone Shift or Ctrl does nothing in the game (ModifierTap)
-    private bool KeyboardTaken => SayOpen || _imgui?.WantsText == true || GetViewport().GuiGetFocusOwner() is LineEdit or TextEdit;
+    private bool KeyboardTaken => _imgui?.WantsText == true || GetViewport().GuiGetFocusOwner() is LineEdit or TextEdit;
 
     // D292: the text field lets the keyboard go and the view takes the mouse; the windows stay open
     private void BackToGame()

@@ -369,24 +369,6 @@ public class ModelTests
     // ---- the feedback ----
 
     [Fact]
-    public void ChatKeepsTheLastSixLinesAndFadesThem()
-    {
-        var chat = new ChatFeed();
-        for (int i = 1; i <= 8; i++)
-            chat.Add("line " + i, i);
-        Assert.Equal(ChatFeed.Capacity, chat.Count);
-        List<ChatLine> shown = chat.Visible(8);
-        Assert.Equal("line 3", shown[0].Text);
-        Assert.Equal("line 8", shown[^1].Text);
-        Assert.All(shown, l => Assert.Equal(1f, l.Alpha));
-        List<ChatLine> fading = chat.Visible(8 + ChatFeed.StaySeconds + 1.0);
-        Assert.Contains(fading, l => l.Alpha is > 0f and < 1f);
-        Assert.Empty(chat.Visible(8 + ChatFeed.StaySeconds + ChatFeed.FadeSeconds + 1));
-        chat.Add("   ", 20);
-        Assert.Equal(ChatFeed.Capacity, chat.Count);
-    }
-
-    [Fact]
     public void ABalloonShowsForAWhileAndTheNewestReplacesTheOld()
     {
         var balloon = new BalloonModel();

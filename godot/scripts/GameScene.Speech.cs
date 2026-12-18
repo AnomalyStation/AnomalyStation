@@ -7,19 +7,12 @@ using Anomaly.Protocol;
 
 namespace Anomaly.Client;
 
-// M9 slice A (protocol version 38): speech. tg's say window (D250, Hud/SayWindow over Shared/Play/SayModel) opens on tg's keys
-// (T say, Y radio, M me, O OOC, P pray) and talks to the server's /datum/tgui_say through Say actions; the runechat lines the server sends
-// are drawn over the speakers (Hud/RunechatView, DV160).
+// M9 slice A (protocol version 38): speech. tg's say keys (T say, ; radio, Shift+' me, [ OOC, P pray) put the caret in the chat window's
+// input on their channel, which talks to the server's /datum/tgui_say through Say actions; the runechat lines the server sends are drawn
+// over the speakers (Hud/RunechatView, DV160).
 public partial class GameScene
 {
-    private const string SayWindowName = "tgui_say";
-
-    private SayModel _sayModel;
-    private SayWindow _sayWindow;
     private RunechatView _runechat;
-
-    /// <summary>The say window is open: its text field holds the keys.</summary>
-    private bool SayOpen => _sayWindow?.IsOpen == true;
 
     private void BuildSpeechUi(CanvasLayer ui, IconLibrary library)
     {
@@ -27,18 +20,6 @@ public partial class GameScene
         ui.AddChild(_runechat);
         _runechat.Bind(MaptextRenderer.Shared, library);
         ui.MoveChild(_runechat, 0); // under the HUD's windows and panels
-
-        _sayModel = new SayModel(Say); // D319: see GameScene.ChatTranslation
-        _sayModel.PickedChannelSent += channel => _chatInput?.RememberMainChannel(channel);
-        _sayWindow = new SayWindow();
-        ui.AddChild(_sayWindow);
-        _sayWindow.Bind(_sayModel, SavedShare(SayWindowName));
-        _sayWindow.Now = () => App.NowSeconds;
-        _sayWindow.Moved += share =>
-        {
-            SaveShare(SayWindowName, share);
-            SaveOptions();
-        };
 
         _feed.SayModalReceived += OnSayModal;
         _feed.RunechatReceived += OnRunechat;
@@ -57,17 +38,12 @@ public partial class GameScene
     // Protocol 40 (M9 slice E): the worn headset's channels, the chat window's Radio list
     private void OnRadioChannels(IReadOnlyList<string> prefixes) => _chatWindow?.SetRadioPrefixes(prefixes);
 
-    private void OnSayModal(SayModalMessage message)
-    {
-        _sayModel?.OnServer(message, App.NowSeconds);
-        _chatInput?.OnServer(message); // M9 slice C: the chat window's input talks to the same /datum/tgui_say
-    }
+    private void OnSayModal(SayModalMessage message) => _chatInput?.OnServer(message);
 
     // OnRunechat: GameScene.ChatTranslation (D319: the text over the head shows the translation)
 
     private void UpdateSpeech(double now, float windowScale, float hudScale)
     {
-        _sayWindow?.Update(windowScale);
         if (_runechat != null)
         {
             _runechat.HudScale = hudScale;
@@ -75,24 +51,13 @@ public partial class GameScene
         }
     }
 
-    /// <summary>tg's communication keybindings: the say window opens on the key's channel.</summary>
+    /// <summary>tg's communication keybindings: the chat window's input takes the keyboard on the key's channel (DV1106: it owns the draft, its department checks and the last destination).</summary>
     private bool OnSpeechKey(PlayAction? action)
     {
         string channel = ChatInputModel.ChannelOfKey(action);
-        if (channel == null || _sayWindow == null || _chatInput == null)
+        if (channel == null || _chatWindow == null)
             return false;
-        string small = _chatInput.SayBoxChannel(channel);
-        if (ChatWindowOpen || small == null)
-        {
-            // DV1106: the same input owns the draft, its department access checks and the last manual destination.
-            _chatWindow.FocusSpeech(channel, _options.ControlPreset);
-            GetViewport().SetInputAsHandled();
-            return true;
-        }
-        if (small == ChatInputModel.Whisper)
-            _sayWindow.Open(SayChannels.Say, ChatInputModel.WhisperKey); // slice 4E: tg's say window has no whisper channel; tg's # mode key does it
-        else
-            _sayWindow.Open(small, recalled: small != channel, preset: _options.ControlPreset);
+        _chatWindow.FocusSpeech(channel, _options.ControlPreset);
         GetViewport().SetInputAsHandled();
         return true;
     }

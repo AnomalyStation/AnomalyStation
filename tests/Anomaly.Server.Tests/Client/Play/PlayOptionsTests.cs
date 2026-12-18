@@ -163,15 +163,17 @@ public class PlayOptionsTests
     [Fact]
     public void ShiftWithAKeyIsItsOwnBindingAndFallsBackToTheKey()
     {
-        // M9 slice C (D247): Shift+T opens the chat window; a key with Shift held (to run) still does its own action
+        // Shift+Ctrl_T and the like are their own bindings; a key with Shift held (to run) still does its own action
         KeyBindings keys = KeyBindings.Defaults();
-        Assert.Equal(new[] { "Shift_T" }, keys.KeysOf(PlayAction.ChatWindow));
-        Assert.Equal(PlayAction.ChatWindow, keys.ActionOfPress("T", shift: true));
+        Assert.Equal(new[] { "Shift_Apostrophe" }, keys.KeysOf(PlayAction.Me));
+        Assert.Equal(PlayAction.Me, keys.ActionOfPress("Apostrophe", shift: true));
+        Assert.Equal(PlayAction.Say, keys.ActionOfPress("T", shift: true)); // the retired chat window key falls back to Say
         Assert.Equal(PlayAction.Say, keys.ActionOfPress("T", shift: false));
         Assert.Equal(PlayAction.MoveForward, keys.ActionOfPress("W", shift: true));
         Assert.Equal("Shift", KeyBindings.NameOf("Shift", true));
         Assert.Equal("Shift_J", KeyBindings.NameOf("J", true));
-        Assert.Equal("chat_window", KeyBindings.IdOf(PlayAction.ChatWindow));
+        Assert.Null(KeyBindings.ActionOfId("chat_window"));
+        Assert.Contains("chat_window", KeyBindings.RetiredIds);
     }
 
     [Fact]
@@ -697,7 +699,6 @@ public class PlayOptionsTests
         [PlayAction.Options] = new[] { "F10" },
         [PlayAction.DevMenu] = new[] { "Backslash" },
         // not in the table, so unchanged
-        [PlayAction.ChatWindow] = new[] { "Shift_T" },
         [PlayAction.CycleChannel] = new[] { "Ctrl_T" },
         [PlayAction.PushToTalkTyping] = new[] { "Alt" },
         [PlayAction.HoldThrow] = Array.Empty<string>(), // DV422: Space is it for a mob that cannot change level
@@ -747,7 +748,6 @@ public class PlayOptionsTests
         string text = string.Join('\n', old.Split('\n').Where(l => !l.StartsWith("bind.cycle_channel=") && !l.StartsWith("chat_channel_button=")));
         PlayOptions read = PlayOptions.Parse(text);
         Assert.Equal(new[] { "Ctrl_T" }, read.Bindings.KeysOf(PlayAction.CycleChannel));
-        Assert.Equal(new[] { "Shift_T" }, read.Bindings.KeysOf(PlayAction.ChatWindow));
         Assert.True(read.ChatChannelButton);
         PlayOptions own = PlayOptions.Parse(text + "\nbind.cycle_channel=Ctrl_F11\n");
         Assert.Equal(new[] { "Ctrl_F11" }, own.Bindings.KeysOf(PlayAction.CycleChannel));
@@ -878,9 +878,9 @@ public class PlayOptionsTests
                 continue;
             lines++;
             string[] pair = line.Substring(5).Split('=');
-            if (pair[0] is "give_item" or "analyzer" or "ceiling" or "names" or "flashlight")
+            if (KeyBindings.RetiredIds.Contains(pair[0]))
             {
-                // retired actions (the give key, the readout panel's key, the dev ceiling, names and flashlight keys): each line is read without an error and names no action
+                // retired actions (the give key, the readout panel's key, the dev ceiling, names and flashlight keys, the chat window key): each line is read without an error and names no action
                 Assert.Null(KeyBindings.ActionOfId(pair[0]));
                 continue;
             }
@@ -909,8 +909,8 @@ public class PlayOptionsTests
         }
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
         // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key, DV722's point key and DV918's ten blob keys, and the
-        // give, analyzer, ceiling, names and flashlight keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 5 - 2 - 3 - 1 - 3, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus
+        // give, analyzer, ceiling, names, flashlight and chat window keys
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 6 - 2 - 3 - 1 - 3, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus
         // slice 4E: quick equip stays on E there, as R is that file's throw key; the world interact key then has none
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.WorldInteract));

@@ -273,7 +273,6 @@ public class ChatChannelKeyTests
         PlayOptions saved = PlayOptions.Parse(options.ToText());
         Assert.Equal(compact, saved.CompactChat);
         Assert.Equal(35, saved.ChatOpacityPercent);
-        Assert.Equal(options.Bindings.KeysOf(PlayAction.ChatWindow), saved.Bindings.KeysOf(PlayAction.ChatWindow));
         Assert.Equal(new[] { "Ctrl_T" }, saved.Bindings.KeysOf(PlayAction.CycleChannel));
         Assert.False(saved.TrySet("compact_chat", "broken", out _));
         Assert.Equal(compact, saved.CompactChat);
@@ -726,15 +725,13 @@ public class ChatChannelKeyTests
             Assert.Equal(!lobby, input.Allowed(ChatChrome.Message));
             Assert.Equal(!lobby, ChatChrome.HeaderEnabled(ChatChrome.HeaderOption.Emotes, input));
             Assert.Equal(!lobby, ChatChrome.HeaderEnabled(ChatChrome.HeaderOption.Message, input));
-            Assert.True(ChatChrome.HeaderEnabled(ChatChrome.HeaderOption.Close, input));
         }
     }
 
     [Fact]
-    public void TheHeaderHoldsOnlyTheOptionsAndTheBarsChatHasNoClose()
+    public void TheHeaderHoldsOnlyTheOptionsAndNoClose()
     {
-        Assert.Equal(new[] { ChatChrome.HeaderOption.Emotes, ChatChrome.HeaderOption.Message, ChatChrome.HeaderOption.Close }, ChatChrome.HeaderOptions(inBar: false));
-        Assert.Equal(new[] { ChatChrome.HeaderOption.Emotes, ChatChrome.HeaderOption.Message }, ChatChrome.HeaderOptions(inBar: true));
+        Assert.Equal(new[] { ChatChrome.HeaderOption.Emotes, ChatChrome.HeaderOption.Message }, Enum.GetValues<ChatChrome.HeaderOption>());
         Assert.True(ChatChrome.HeaderHeight < TguiWindows.TitleBarHeight, "the header is smaller than tgui's title bar");
     }
 

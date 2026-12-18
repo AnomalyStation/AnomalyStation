@@ -59,6 +59,7 @@ public sealed partial class ChatWindow : Control
     public bool CursorMode { get; set; }
 
     private bool _actionListOpen;
+    private bool _hovered; // the round's window has the free pointer over it this frame
 
     // DV1096: opening a list can interrupt a press already in the log. Its release
     // must not focus the input or activate a link, even after the list closes.
@@ -128,9 +129,6 @@ public sealed partial class ChatWindow : Control
     /// <summary>A tg link in the log was clicked: its href.</summary>
     public event Action<string> LinkClicked;
 
-    /// <summary>The window was closed by its close button.</summary>
-    public event Action CloseRequested;
-
     /// <summary>D309: the microphone button went down (true) or up (false): push to talk.</summary>
     public event Action<bool> MicHeld;
 
@@ -143,7 +141,6 @@ public sealed partial class ChatWindow : Control
     // DV740: the chat's chrome, retinted when the interface theme changes; message colours keep their meaning
     private StyleBoxFlat _frameBg, _logBg, _headerRule, _field, _fieldFocus, _chipBg, _chipHover, _pickerBg;
     private readonly Dictionary<ChatChrome.HeaderOption, Button> _headerButtons = new();
-    private Button _close;
     private PopupPanel _picker;
     private VBoxContainer _pickerList;
     private string _chipKey;
@@ -157,9 +154,7 @@ public sealed partial class ChatWindow : Control
         _title.Text = compact ? "" : "  Chat";
         _header.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.HeaderHeight : (float)TguiWindows.TitleBarHeight);
         foreach (Button button in _headerButtons.Values)
-            if (button != _close)
-                button.Visible = compact;
-        _close.CustomMinimumSize = new Vector2(compact ? 24 : 32, 0);
+            button.Visible = compact;
         _tabsRow.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.TabsHeight : 0);
         _logBox.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.MinLogHeight : 0);
         FitLog(_text.Scale.X);
@@ -239,20 +234,14 @@ public sealed partial class ChatWindow : Control
         };
         options.AddChild(gear);
         options.AddChild(_title);
-        foreach (ChatChrome.HeaderOption option in ChatChrome.HeaderOptions(inBar: false))
+        foreach (ChatChrome.HeaderOption option in Enum.GetValues<ChatChrome.HeaderOption>())
         {
-            Button button = option switch
-            {
-                ChatChrome.HeaderOption.Emotes => OptionButton(EmotesButton, "Emote panel", () => OnAction(EmotesButton)),
-                ChatChrome.HeaderOption.Message => OptionButton(MessageButton, "PDA messenger", () => OnAction(MessageButton)),
-                _ => _close = OptionButton("✕", "Close", () => CloseRequested?.Invoke()),
-            };
+            Button button = option == ChatChrome.HeaderOption.Emotes
+                ? OptionButton(EmotesButton, "Emote panel", () => OnAction(EmotesButton))
+                : OptionButton(MessageButton, "PDA messenger", () => OnAction(MessageButton));
             _headerButtons.Add(option, button);
             options.AddChild(button);
         }
-        TguiRender.BareCloseButton(_close);
-        _close.Flat = true;
-        _close.AddThemeColorOverride("font_hover_color", TguiTheme.Hex("#ff6060"));
         header.AddChild(options);
         column.AddChild(header);
 
@@ -467,15 +456,17 @@ public sealed partial class ChatWindow : Control
     private ScrollContainer _tabsRow;
     private bool _openedForBar;
 
-    /// <summary>DV782: the window is the docked bar's Chat section: always open, its close button not shown.</summary>
+    private bool _inBar;
+
+    /// <summary>DV782: the window is the docked bar's Chat section: always open.</summary>
     public bool InBar
     {
-        get => !_close.Visible;
+        get => _inBar;
         set
         {
-            if (InBar == value)
+            if (_inBar == value)
                 return;
-            _close.Visible = ChatChrome.HeaderOptions(value).Contains(ChatChrome.HeaderOption.Close);
+            _inBar = value;
             _tabsRow.HorizontalScrollMode = value ? ScrollContainer.ScrollMode.ShowNever : ScrollContainer.ScrollMode.Disabled;
             if (value)
             {
@@ -613,8 +604,9 @@ public sealed partial class ChatWindow : Control
     {
         if (_inputRow != null)
         {
-            _actionRow.Visible = !_compact && _rows.Shown;
-            _inputRow.Visible = _rows.Shown;
+            // the round's rows also show while the free pointer is over the window, so the input is there to click
+            _actionRow.Visible = !_compact && (_rows.Shown || _hovered);
+            _inputRow.Visible = _rows.Shown || _hovered;
         }
     }
 
@@ -749,7 +741,11 @@ public sealed partial class ChatWindow : Control
         Vector2 screen = GetViewportRect().Size;
         (_scale, float logScale) = ChatChrome.Fit(scale, _compact, Docked, screen.X, screen.Y);
         // section 13: the round's backing (the panel, the header, the tabs) at its rest share unless typed in or hovered under Tab; the log's text whole
-        float backing = Round && Docked == null ? ChatPlace.BackingAlpha(_edit.HasFocus(), CursorMode, CursorMode && _frame.GetGlobalRect().HasPoint(GetViewport().GetMousePosition())) : 1f;
+        bool pointerOver = CursorMode && _frame.GetGlobalRect().HasPoint(GetViewport().GetMousePosition());
+        _hovered = Round && Docked == null && pointerOver;
+        float backing = Round && Docked == null ? ChatPlace.BackingAlpha(_edit.HasFocus(), CursorMode, pointerOver) : 1f;
+        // the scroll bar and "Scroll to bottom" fade with the backing: at rest only the text shows
+        _text.GetVScrollBar().Modulate = _scrollButton.Modulate = new Color(1, 1, 1, backing);
         _frame.SelfModulate = _logBox.SelfModulate = new Color(1, 1, 1, Opacity * backing);
         _header.SelfModulate = new Color(1, 1, 1, Opacity);
         _header.Modulate = _tabs.Modulate = new Color(1, 1, 1, backing);

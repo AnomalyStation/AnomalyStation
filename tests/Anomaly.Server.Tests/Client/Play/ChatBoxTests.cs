@@ -52,18 +52,4 @@ public class ChatBoxTests
         Assert.All(spans, s => Assert.True(s.Style.Bold && s.Style.Scale == ChatStyles.OocScale));
         Assert.Equal(1f, ChatStyles.Apply(ChatStyles.Base, "notice").Scale);
     }
-
-    [Fact]
-    public void TheFeedKeepsABoxedMessageWhole()
-    {
-        string plain = HtmlText.ToPlain(Scan) + "\n" + new string('x', ChatFeed.MaxChars * 2);
-        var feed = new ChatFeed();
-        feed.Add(plain, 0, box: ChatBox.Blue);
-        feed.Add(plain, 0);
-        List<ChatLine> lines = feed.Visible(0);
-        Assert.Equal(plain, lines[0].Text);
-        Assert.Equal(ChatBox.Blue, lines[0].Box);
-        Assert.Equal(ChatFeed.MaxChars, lines[1].Text.Length);
-        Assert.Null(lines[1].Box);
-    }
 }

@@ -25,7 +25,6 @@ public class ChatPlacementTests
         Assert.True(saved.Hud.FloatChat);
         Assert.False(saved.Hud.ShowChat);
         Assert.Equal(compact, saved.CompactChat);
-        Assert.Equal(options.Bindings.KeysOf(PlayAction.ChatWindow), saved.Bindings.KeysOf(PlayAction.ChatWindow));
         Assert.Equal(options.Bindings.KeysOf(PlayAction.CycleChannel), saved.Bindings.KeysOf(PlayAction.CycleChannel));
         SettingsLayout.ResetHud(saved);
         Assert.True(saved.Hud.ShowChat && saved.Hud.FloatChat);
@@ -62,20 +61,16 @@ public class ChatPlacementTests
     }
 
     [Fact]
-    public void LobbyAndUpstreamKeepTheirOwnRulesAndOnlyOneLogIsVisible()
+    public void LobbyAndUpstreamKeepTheirOwnRules()
     {
         var hud = new HudOptions { Layout = HudLayoutKind.Docked, FloatChat = true };
         var lobby = ChatPlacement.For(hud, false, true, Pane);
         Assert.Equal(default, lobby);
         var round = ChatPlacement.For(hud, true, true, Pane);
         Assert.True(round.OpensAfter(lobby));
-        Assert.False(ChatPlace.Recent(hud.ShowChat, false, true, round.InBar));
-        Assert.True(ChatPlace.Recent(hud.ShowChat, false, false, round.InBar));
         hud.ShowChat = false;
         var hidden = ChatPlacement.For(hud, true, false, Inventory);
         Assert.Equal(default, hidden);
-        Assert.False(ChatPlace.Recent(hud.ShowChat, false, false, hidden.InBar));
-        Assert.True(ChatPlace.Recent(hud.ShowChat, true, false, lobby.InBar));
         hud.ShowChat = true;
         Assert.True(ChatPlacement.For(hud, true, true, Pane).OpensAfter(hidden));
         hud.Layout = HudLayoutKind.Upstream;
@@ -86,7 +81,7 @@ public class ChatPlacementTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void UpstreamOpensOnceAndRespectsCloseUntilTheNextRound(bool savedFloat)
+    public void UpstreamOpensOnceARound(bool savedFloat)
     {
         var hud = new HudOptions { FloatChat = savedFloat };
         var lobby = ChatPlacement.For(hud, false, false, null);
@@ -96,19 +91,13 @@ public class ChatPlacementTests
         Assert.False(play.InBar);
         Assert.Null(play.Column);
         Assert.Equal(play, ChatPlacement.For(hud, true, true, Pane)); // a stale bar cannot claim the window
-        Assert.True(play.Deferred(sayOpen: true));
-        Assert.False(play.Deferred(sayOpen: false));
-        Assert.False(ChatPlace.Recent(hud.ShowChat, false, true, play.InBar));
-
-        // A manual close reveals the feed. Opening and closing inventory keeps the choice.
-        Assert.True(ChatPlace.Recent(hud.ShowChat, false, false, play.InBar));
+        // Opening and closing the inventory does not open it again.
         var tab = ChatPlacement.For(hud, true, false, Inventory);
         Assert.Equal(Inventory, tab.Column);
         Assert.False(play.OpensAfter(play) || tab.OpensAfter(play) || play.OpensAfter(tab));
         Assert.True(play.OpensAfter(ChatPlacement.For(hud, false, false, null)));
         hud.ShowChat = false;
         Assert.False(ChatPlacement.For(hud, true, false, null).OpensAfter(lobby));
-        Assert.False(ChatPlace.Recent(hud.ShowChat, false, false, false));
         Assert.Equal(savedFloat, hud.FloatChat);
     }
 

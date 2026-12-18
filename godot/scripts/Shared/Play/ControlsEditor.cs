@@ -47,7 +47,7 @@ public sealed class ControlsEditor
             or PlayAction.QuickEquipLeftPocket or PlayAction.QuickEquipRightPocket or PlayAction.QuickEquipSuitStorage
             or PlayAction.OpenBackpack or PlayAction.OpenBelt);
         Add("chat", "Chat and speech", a => a is PlayAction.Say or PlayAction.Radio or PlayAction.Me or PlayAction.Ooc
-            or PlayAction.Pray or PlayAction.EmoteWheel or PlayAction.ChatWindow or PlayAction.LanguageMenu or PlayAction.PushToTalk
+            or PlayAction.Pray or PlayAction.EmoteWheel or PlayAction.LanguageMenu or PlayAction.PushToTalk
             or PlayAction.PushToTalkTyping or PlayAction.Whisper or PlayAction.ChatCommand or PlayAction.CycleChannel);
         Add("view", "View and windows", a => !KeyBindings.IsBlob(a) && TgKeybindings.Of(a) == null);
         Add("blob", "Blob", KeyBindings.IsBlob);

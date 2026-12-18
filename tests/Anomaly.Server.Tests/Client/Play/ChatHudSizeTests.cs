@@ -144,15 +144,4 @@ public class ChatHudSizeTests
         Assert.Equal(432f, dock.Chat.Height);
         Assert.True(dock.Status.Bottom < dock.Chat.Top);
     }
-
-    [Fact]
-    public void RecentLinesRespectGameplayVisibilityAndNeverDuplicateAnOpenLog()
-    {
-        Assert.True(ChatPlace.Recent(true, false, false, false));
-        Assert.False(ChatPlace.Recent(false, false, false, false));
-        Assert.False(ChatPlace.Recent(true, false, false, true));
-        Assert.True(ChatPlace.Recent(false, true, false, false));
-        Assert.False(ChatPlace.Recent(true, true, true, false));
-        Assert.False(ChatPlace.Recent(true, false, true, false));
-    }
 }

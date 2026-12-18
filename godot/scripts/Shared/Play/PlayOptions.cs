@@ -129,9 +129,6 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     /// <summary>M9 slice B (protocol version 39, D256): the emote wheel [Y, SS14's OpenEmotesMenu; J before] (tg has no emote key).</summary>
     EmoteWheel,
 
-    /// <summary>M9 slice C (D247): the big chat window [Shift+T].</summary>
-    ChatWindow,
-
     /// <summary>
     /// ui-overhaul.md section 6, slice E: tg's crafting menu [G, SS14's OpenCraftingMenu]: the click of tg's crafting button, which the human HUD no
     /// longer draws (<see cref="LiveHud.ButtonEntry"/>). It took the place of M9 slice F's give key (<c>give_item</c>, read and ignored in an old file);
@@ -264,7 +261,7 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     /// <summary>Slice 4E (SS14's OpenBelt) [unbound; Shift+V before section 15]: the inventory with the belt's panel in view; closes it when open.</summary>
     OpenBelt,
 
-    /// <summary>Slice 4E (SS14's FocusWhisperChatWindow) [Comma]: the chat input on Whisper, or the say window with tg's <c>#</c> typed.</summary>
+    /// <summary>Slice 4E (SS14's FocusWhisperChatWindow) [Comma]: the chat input on Whisper.</summary>
     Whisper,
 
     /// <summary>
@@ -299,7 +296,7 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     /// <summary>tg's skin button "Toggle Stat Panel" (its toggle_stat_panel verb, which docks the stat panel or takes it out) [F7].</summary>
     StatPanel,
 
-    /// <summary>DV871 (SS14's FocusConsoleChatWindow) [/ in SS14 faithful; unbound elsewhere]: opens the say bar with a / typed, a line that runs as a console command when sent, as in SS14's console channel.</summary>
+    /// <summary>DV871 (SS14's FocusConsoleChatWindow) [/ in SS14 faithful; unbound elsewhere]: puts a / in the chat input, a line that runs as a console command when sent, as in SS14's console channel.</summary>
     ChatCommand,
 
     /// <summary>[Ctrl+T] Advance the chat window's channel in any preset.</summary>
@@ -430,7 +427,6 @@ public sealed class KeyBindings
         b.Set(PlayAction.Ooc, "Bracketleft");
         b.Set(PlayAction.Pray, "P");
         b.Set(PlayAction.EmoteWheel, "Y");
-        b.Set(PlayAction.ChatWindow, "Shift_T");
         b.Set(PlayAction.CycleChannel, "Ctrl_T");
         b.Set(PlayAction.CraftingMenu, "G");
         b.Set(PlayAction.LanguageMenu, "L");
@@ -861,8 +857,8 @@ public sealed class KeyBindings
         ["shove"] = PlayAction.SecondaryClick,
     };
 
-    /// <summary>The ids of actions the client no longer has, which an old options file may still name: read and ignored (slice E: the give key; the readout panel's key, gone with the panel, D184).</summary>
-    public static readonly IReadOnlySet<string> RetiredIds = new HashSet<string>(StringComparer.Ordinal) { "give_item", "analyzer", "ceiling", "names", "flashlight" };
+    /// <summary>The ids of actions the client no longer has, which an old options file may still name: read and ignored (slice E: the give key; the readout panel's key, gone with the panel, D184; the chat window's own key, as the window is always there and T types in it).</summary>
+    public static readonly IReadOnlySet<string> RetiredIds = new HashSet<string>(StringComparer.Ordinal) { "give_item", "analyzer", "ceiling", "names", "flashlight", "chat_window" };
 
     /// <summary>The action of an id (<see cref="IdOf"/>, or a <see cref="LegacyIds"/> one), or null.</summary>
     public static PlayAction? ActionOfId(string id)
@@ -923,7 +919,6 @@ public sealed class KeyBindings
         PlayAction.SlotLeftPocket => "Slot: left pocket",
         PlayAction.SlotRightPocket => "Slot: right pocket",
         >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9 => "Action button " + (action - PlayAction.ActionButton1 + 1),
-        PlayAction.ChatWindow => "Chat window",
         PlayAction.CycleChannel => "Cycle chat channel",
         PlayAction.Console => "Dev console",
         PlayAction.ChatCommand => "Chat command",

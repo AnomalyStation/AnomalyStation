@@ -6,9 +6,9 @@ using Anomaly.Protocol;
 
 namespace Anomaly.Client;
 
-// M9 slice C (D247, D252, D259): the big chat window (Hud/ChatWindow over Shared/Play/ChatLog and ChatInputModel). Shift+T opens and
-// closes it. The open log replaces the fading feed. In a round it starts open when shown, leaving the game its keys and pointer
-// until the player starts typing. The lobby and round keep separate saved positions and sizes.
+// M9 slice C (D247, D252, D259): the chat window (Hud/ChatWindow over Shared/Play/ChatLog and ChatInputModel), the only chat. In a round
+// it stays open while the chat is shown, see-through to its text and leaving the game its keys and pointer until the player types (T or
+// another say key) or points at it. The lobby and round keep separate saved positions and sizes.
 public partial class GameScene
 {
     private const string ChatRoundName = "chat_round", ChatLobbyName = "chat_lobby";
@@ -95,16 +95,8 @@ public partial class GameScene
         _chatWindow.EmotesRequested += () => _session?.Keybinding(KeybindingCode.VerbEmotePanel); // tg's emote panel (slice B)
         _chatWindow.MessengerRequested += () => _session?.Keybinding(KeybindingCode.OpenMessenger); // the PDA's messenger (slice E, D251)
         _chatWindow.LinkClicked += OpenChatLink;
-        _chatWindow.CloseRequested += () => _chatWindow.Close();
         _chatWindow.MicHeld += MicButton; // D309
-        _miniChat = new MiniChat();
-        ui.AddChild(_miniChat);
-        if (_sayWindow != null)
-            ui.MoveChild(_miniChat, _sayWindow.GetIndex()); // under the say bar, should the player have moved one over the other
     }
-
-    // chat.md 7.2: while the say bar is open (the chat window is closed then), the chat's recent lines stand in the round's chat window's place and size
-    private MiniChat _miniChat;
 
     private bool _chatHudShown = true;
     private ChatPlacement _appliedPlacement;
@@ -123,42 +115,17 @@ public partial class GameScene
         ChatPlacement next = ChatPlacement.For(_options.Hud, _chatPlace == ChatRoundName && !InLobby,
             _hudLayer?.Dock != null, _hudLayer?.ChatDock);
         // Open without focusing the editor. Set the open state before detaching from the bar.
-        if (!next.Deferred(SayOpen))
-        {
-            if (next.OpensAfter(_appliedPlacement))
-                _chatWindow.SetPlaceOpen(true);
-            _appliedPlacement = next;
-        }
+        if (next.OpensAfter(_appliedPlacement))
+            _chatWindow.SetPlaceOpen(true);
+        _appliedPlacement = next;
         _chatWindow.Docked = next.Column;
         _chatWindow.InBar = next.InBar;
-        // UpdateInteraction prepares the feed before this frame's HUD rectangles are available.
-        if (ChatWindowOpen && _chatLines?.Lines.Count > 0)
-            _chatLines.Lines = new();
         float scale = _options.ChatTextPixels(GetViewport().GetVisibleRect().Size.Y, _chatWindow.InBar, window: true) / ChatWindow.LogFontSize;
         // Oversample text at its drawn size so the scaled controls stay sharp.
         float oversampling = Math.Max(1f, Math.Max(windowScale, scale));
         if (!Mathf.IsEqualApprox(GetViewport().OversamplingOverride, oversampling))
             GetViewport().OversamplingOverride = oversampling;
         _chatWindow.Update(scale);
-        UpdateMiniChat(scale);
-    }
-
-    private bool ShowRecentChat => ChatPlace.Recent(_options.Hud.ShowChat, InLobby, ChatWindowOpen, _chatWindow?.InBar == true);
-
-    private void UpdateMiniChat(float scale)
-    {
-        if (_miniChat == null)
-            return;
-        if (!SayOpen || !ShowRecentChat)
-        {
-            if (_miniChat.Visible)
-                _miniChat.Close();
-            return;
-        }
-        Vector2 screen = GetViewport().GetVisibleRect().Size;
-        (float, float)? share = SavedShare(ChatRoundName) is Vector2 at ? (at.X, at.Y) : null;
-        (float, float)? size = _options.WindowSizes.TryGetValue(ChatRoundName, out (int Width, int Height) s) ? (s.Width, s.Height) : null;
-        _miniChat.Show(_chatLog, ChatPlace.Mini(_options.HudMetricsAt(screen.X, screen.Y), Math.Max(0.5f, scale), share, size), scale, _options.ChatOpacity);
     }
 
     // M10x slice A (D281): in tg's lobby the chat is on screen as in the round (tg's chat panel): the chat lines, the say window and the
@@ -174,8 +141,6 @@ public partial class GameScene
         if (_departmentMenu?.Visible == true && !DepartmentMenuCurrent)
             _departmentMenu.Hide();
         PlaceChat(lobby ? ChatLobbyName : _feed?.OwnEntity > 0 ? ChatRoundName : _chatPlace);
-        if (_sayModel != null)
-            _sayModel.Lobby = lobby;
         if (_chatInput != null)
             _chatInput.Lobby = lobby;
         if (_tguiHost == null || lobby == _chatOverLobby.Count > 0)
@@ -185,7 +150,7 @@ public partial class GameScene
         bool typing = ChatTyping;
         if (lobby)
         {
-            foreach (Control node in new Control[] { _chatLines, _miniChat, _sayWindow, _chatWindow })
+            foreach (Control node in new Control[] { _chatLines, _chatWindow })
             {
                 if (node != null)
                     _chatOverLobby[node] = node.GetIndex(); // all before any moves: Release puts them back in this order
@@ -250,42 +215,15 @@ public partial class GameScene
         }
     }
 
-    /// <summary>Shift+T: the chat window opens (closing the say window) or closes.</summary>
-    private bool OnChatWindowKey(PlayAction? action)
-    {
-        if (action != PlayAction.ChatWindow || _chatWindow == null)
-            return false;
-        if (ChatWindowOpen && !_chatWindow.InBar) // DV782: the bar's Chat stays
-            _chatWindow.Close();
-        else
-        {
-            _sayModel?.Close();
-            _chatWindow.Open();
-            _chatWindow.FocusInput();
-        }
-        GetViewport().SetInputAsHandled();
-        return true;
-    }
-
-    /// <summary>Ctrl+T: the chat window opens (closing the say window) on the next channel in its list, with the input ready; the pick shows in the chip, or in the input when the chip is off.</summary>
+    /// <summary>Ctrl+T: the chat window opens on the next channel in its list, with the input ready; the pick shows in the chip, or in the input when the chip is off.</summary>
     private bool OnChatChannelKey(PlayAction? action)
     {
         if (action != PlayAction.CycleChannel || _chatWindow == null)
             return false;
-        _sayModel?.Close();
         if (!ChatWindowOpen)
             _chatWindow.Open();
         _chatWindow.CycleChannel();
         GetViewport().SetInputAsHandled();
-        return true;
-    }
-
-    /// <summary>Esc with the window open and its input not focused: the window closes.</summary>
-    private bool CloseChatWindow()
-    {
-        if (!ChatWindowOpen || _chatWindow.InBar) // DV782: the bar's Chat stays
-            return false;
-        _chatWindow.Close();
         return true;
     }
 

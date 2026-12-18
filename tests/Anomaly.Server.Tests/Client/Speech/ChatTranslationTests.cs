@@ -127,9 +127,5 @@ public class ChatTranslationTests
         log.Retext(entry, "Bob says, \"Hello\"\nBob says, \"Привет\"", null, null);
         Assert.Equal(0, log.TakeChanges());
         Assert.Null(log.Add(ChatLog.TypeLocalChat, "<span class='say'>Bob says, \"Привет\"</span>", 1)); // a repeat counts on the line
-        var feed = new ChatFeed();
-        ChatFeed.Line line = feed.Add("Bob says, \"Привет\"", 0);
-        feed.Retext(line, "Bob says, \"Hello\"", null, null);
-        Assert.Equal("Bob says, \"Hello\"", feed.Visible(1).Single().Text);
     }
 }

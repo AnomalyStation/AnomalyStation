@@ -78,8 +78,8 @@ public class ModifierTapTests
     {
         var tap = new ModifierTap();
         Assert.Null(Press(tap, "Shift", shift: true));
-        Assert.Equal(PlayAction.ChatWindow, Press(tap, "T", shift: true)); // Shift+T: the pair's action only
-        Assert.Null(tap.Release("T", false));
+        Assert.Equal(PlayAction.Me, Press(tap, "Apostrophe", shift: true)); // Shift+': the pair's action only
+        Assert.Null(tap.Release("Apostrophe", false));
         Assert.Null(tap.Release("Shift", false));
     }
 
