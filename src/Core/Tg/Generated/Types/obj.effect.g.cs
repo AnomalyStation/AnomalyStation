@@ -4483,9 +4483,9 @@ public partial class obj_effect_station_crash_devastating : obj_effect_station_c
     }
 }
 
-// tg: code/modules/admin/sound_emitter.dm:10
-[DmPath("/obj/effect/sound_emitter"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_sound_emitter : obj_effect
+// tg: code/modules/admin/sound_emitter.dm:10 (the var block of a hand-written class)
+[DmPath("/obj/effect/sound_emitter")]
+public partial class obj_effect_sound_emitter
 {
     public object sound_file; // tg: code/modules/admin/sound_emitter.dm:19
     public float sound_volume = 50; // tg: code/modules/admin/sound_emitter.dm:20

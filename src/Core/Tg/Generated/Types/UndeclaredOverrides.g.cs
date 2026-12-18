@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 121 rows over 70 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 114 rows over 67 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -114,8 +114,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_energy_katana), "dropped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:61)
         (typeof(obj_item_energy_katana), "equipped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:56)
         (typeof(obj_item_energy_katana), "ranged_interact_with_atom_secondary"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:48)
-        (typeof(obj_item_hilbertshotel), "attack"), // /obj/item/hilbertshotel (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:37)
-        (typeof(obj_item_hilbertshotel), "attack_self"), // /obj/item/hilbertshotel (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:44)
         (typeof(obj_machinery), "on_craft_completion"), // /obj/machinery (tg: code/game/machinery/_machinery.dm:825)
         (typeof(obj_machinery_abductor_console), "attack_hand"), // /obj/machinery/abductor/console (tg: code/modules/antagonists/abductor/machinery/console.dm:65)
         (typeof(obj_machinery_abductor_console), "item_interaction"), // /obj/machinery/abductor/console (tg: code/modules/antagonists/abductor/machinery/console.dm:269)
@@ -125,9 +123,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_effect_bump_teleporter), "singularity_pull"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:29)
         (typeof(obj_effect_beam), "singularity_act"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:15)
         (typeof(obj_effect_beam), "singularity_pull"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:18)
-        (typeof(obj_effect_sound_emitter), "click_alt"), // /obj/effect/sound_emitter (tg: code/modules/admin/sound_emitter.dm:54)
-        (typeof(obj_effect_sound_emitter), "singularity_act"), // /obj/effect/sound_emitter (tg: code/modules/admin/sound_emitter.dm:30)
-        (typeof(obj_effect_sound_emitter), "singularity_pull"), // /obj/effect/sound_emitter (tg: code/modules/admin/sound_emitter.dm:33)
         (typeof(obj_effect_gateway), "singularity_act"), // /obj/effect/gateway (tg: code/modules/antagonists/cult/cult_structures.dm:219)
         (typeof(obj_effect_gateway), "singularity_pull"), // /obj/effect/gateway (tg: code/modules/antagonists/cult/cult_structures.dm:222)
         (typeof(obj_effect_cult_turf), "singularity_act"), // /obj/effect/cult_turf (tg: code/modules/antagonists/cult/cult_turf_overlay.dm:16)
@@ -146,7 +141,5 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_vehicle_sealed_car_clowncar), "atom_destruction"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:191)
         (typeof(obj_vehicle_sealed_car_clowncar), "item_interaction"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:102)
         (typeof(obj_vehicle_sealed_car_clowncar), "take_damage"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:96)
-        (typeof(turf_closed_indestructible_hoteldoor), "attack_hand"), // /turf/closed/indestructible/hoteldoor (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:366)
-        (typeof(turf_closed_indestructible_hoteldoor), "click_alt"), // /turf/closed/indestructible/hoteldoor (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:385)
     };
 }

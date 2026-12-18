@@ -1304,8 +1304,7 @@ inquisitive ghost preference; the client's `Supermatter` and `NtosSupermatter` w
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355` | the tram counters (`tram_hits_this_round` and `tram_hits_last_round` stay 0: no trams) | a round's start and end, a multitool's switch to tram mode | M10+ (round persistence) | `controllers/subsystem/persistence/_persistence.cs` |
-| the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner (minigames), the lock tear (antagonists), Hilbert's hotel door (section 312); the portals, ladders, gateway, the carp rift (section 403) and the spider egg cluster (section 404) are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
+| the inert types' own `attack_ghost`: the CTF spawner (minigames), the lock tear (antagonists); the sound emitter (admin), Hilbert's hotel door, the portals, ladders, gateway, the carp rift (section 403) and the spider egg cluster (section 404) are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
 
 ## 86. The station alert and atmospheric alert consoles, Canary, the power flow control console (E6, D287)
 
@@ -1764,7 +1763,7 @@ NoticeBoard, Photocopier, Fax, NtosFaxBond. The deferred leaves and what stays i
 |---|---|---|---|---|
 | `paperwork.dm:65` | the chameleon stamp's `update_look` (`Dm.Deferred`): the chameleon actions are inert | a chameleon stamp on paperwork | antagonists | `paperwork/paperwork.cs` |
 | `fax.dm:366` | `send_special`'s request manager entry and the admins' fax message (`Dm.Deferred`; the forced fax in a supply pod came with gaps P4d) | a fax to CentCom or the Syndicate | admin tooling | `paperwork/fax.cs` |
-| `mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:318`, `hilbertshotel.dm:653`, `pamphlet.dm:58-77`, `vday.dm:132`, `special.dm:235-311` | the papers whose own procs are their systems' (the red pill junk mail, the away mission's pamphlet, the forgotten ship's code, the abductors' guide, Hilbert's note, the valentine, the secret recipes; the scrambled password came with gaps OD1, the honorbound writ with gaps CH1, the human AI's lawset note with gaps JB1, Station Collision's safe hints with the away missions, section 320): 8 types stay inert (an inert Initialize stub would skip the paper's own) | their maps, events and systems | with those systems (P4, antagonists, ruins, away missions) | (inert) |
+| `abductor_items.dm:318` | the abductors' guide (`/obj/item/paper/guides/antag/abductor`: its `click_alt` that stops the paperplane fold): the type stays inert, an inert Initialize stub would skip the paper's own (the red pill junk mail, the forgotten ship's code, Hilbert's note, the away mission's pamphlet, the valentine and the secret recipes are live) | its antagonist | with the abductors (antagonists) | (inert) |
 | `paper.dm:516`, `stamps.dm:22` | the stamps' and logos' tgui assets: the client draws the stamps from tg's icons (DV44, DV300 proposed) | the PaperSheet window | DV300 | `paperwork/paper.cs` |
 
 ## 130. The antagonist core (syndicate A1, D316)
@@ -4006,7 +4005,7 @@ glasses' lens action). Left:
 |---|---|---|---|---|
 | `heretic/magic/ascended_shapeshift.dm`, `flesh_ascension.dm` | the shapeshift subtypes with procs of their own (the heretics' ascended and flesh forms) stay inert with their owners (the polymorph belt's came with gaps OR2) | their spells | the heretic (antagonists, D333) | (generated) |
 | `shapeshift/shapechange.dm` | one of the wizard's Wild Shapeshift forms, the mystic juggernaut, is inert: shifted into it, the caster is an inert mob (the wizard viper spider is live) | the wizard's spell | the constructs (antagonists, D333) | (generated) |
-| the client | the rainbow protection's colour filter, the spooky cookie's skeleton seen by the others, the industrial extract's bubbling, the blood gun's shot and the crossbreeds' sprites and colours: checked in the code (B9 part 4: the HSL colour filter and its looping chain, the override image, the animated states and the projectile are drawn by the client) and shot by the B9 script (`ONLY=xbreed`, `rainbow`, `cookie`, `bloodgun`), not yet looked at; the prism glasses' tint (a colour chosen in its action's picker) and the slime form's change (a slimeperson) by hand | always | the lead's look at the shots, a real client | (client) |
+| the client | the rainbow protection's colour filter, the spooky cookie's skeleton seen by the others, the industrial extract's bubbling, the blood gun's shot: checked in the code (B9 part 4: the HSL colour filter and its looping chain, the override image, the animated states and the projectile are drawn by the client) and shot by the B9 script (`ONLY=rainbow`, `cookie`, `bloodgun`), not yet looked at (the crossbreeds' own sprites on the floor were seen in a real client, 2026-12-18); the prism glasses' tint (a colour chosen in its action's picker) and the slime form's change (a slimeperson) by hand | always | the lead's look at the shots, a real client | (client) |
 | the 3D models | the crossbreeds, the cookies, the barrier cube and its walls, the light prism and glasses, the capture device and the crossbreed gear keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 245. The library's machines and the theatre's leftovers (gaps LB1, D339)
 Live: `modules/library/lib_machines.dm` whole (the visitor console with its archive search and the LibraryVisitor window; the book
@@ -4107,7 +4106,7 @@ second argument to `give_payout`, which takes one; `datum_card`'s numbers are te
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `tcgsetup.dm:154-185` | `check_card_datums`, the admins' check of every card's vars against their defaults (`vars`, rules 10.7; `Dm.NotTranslated`) | an admin's card check | never (rules 10.7) | `controllers/subsystem/tcgsetup.cs` |
-| the client | the arcade windows' pictures and mood faces, the slot machine's and the roulette's pictures, lights and windows: checked in the code (B9 part 4: their tgui windows and flicks are the client's) and shot by the B9 script (`ONLY=arcade`, `orion`, `slots`, `roulette`), not yet looked at; the slot reels rolling (credits on an ID), the holodeck's program swap and the summons' holograms (MetaStation's holodeck, no such room on the showroom) by hand | always | the lead's look at the shots, a real client on MetaStation | (client) |
+| the client | the arcade's mood faces and the slot machine's and the roulette's lights and flicks: checked in the code (B9 part 4: their flicks are the client's) and shot by the B9 script, not yet looked at (the Battle Arcade's, the Orion Trail's, the slot machine's and the roulette's windows, opened by a click, and their models were seen in a real client, 2026-12-18); the slot reels rolling (credits on an ID), the holodeck's program swap and the summons' holograms (MetaStation's holodeck, no such room on the showroom) by hand | always | the lead's look at the shots, a real client on MetaStation | (client) |
 | the 3D models | the roulette table, the card holders and summons, the mana and life buttons, the display panel, the cards, packs, decks and binder, the model Orion ship and the ready button keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 
 ## 248. Ordnance and the small machines (gaps OR1, D339)
@@ -4614,7 +4613,6 @@ AD13d1 made tg's notes, memos, watchlist and messages, the known alts panel, the
 | `code/modules/client/client_procs.dm:587` | `convert_notes_sql`, the import of BYOND's old notes savefile | a key's first connection | none (the port never had that savefile) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:401`, `:907` | `add_system_note` for a spoofed client version and the aimbot check | a login, a suspicious click rate | none | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:566` | `validate_key_in_db` | a login | none | `modules/client/client_procs.cs` |
-| `code/modules/client/verbs/ooc.dm` (`self_notes`, `self_playtime`) | a player's menu entry for their own notes and playtime (the verbs work; the stat panel lists mob verbs only and the escape menu has no button) | a player | the client's verb menu | `modules/client/verbs/ooc.cs` |
 
 ## 299. Polls, sticky bans, the VPN whitelist and the achievements panel (D362 AD13, D370)
 
@@ -4657,7 +4655,6 @@ to what is left. Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `mapfluff/ruins/spaceruin_code/hilbertshotel.dm:306-410` | Hilbert's hotel door (`/turf/closed/indestructible/hoteldoor`: the peek, the exit prompt, the ghost's and telekinesis' clicks) is inert, though the rest of the hotel is translated | a room of Hilbert's hotel | the space ruins' leftovers | (generated) |
 
 ## 313. The quirks, first part (group 3's A4, D381)
 
@@ -4675,7 +4672,6 @@ types out), so each joins them when its package ports it. Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `CharacterPreferences/QuirksPage.tsx` QuirkPopper, `preferences/features/dropdowns.tsx` FeatureIconnedDropdownInput | the customization popup opens under the quirk's card, not floated (the kit's Floating opens on hover); the chipped and language dropdowns have no icons by their choices | the Quirks page | the tgui kit's floating panels | `PreferencesMenu.cs` |
 
 ## 314. The quirks, second part: the negative quirks (group 3's A5, D381)
 
@@ -4808,11 +4804,8 @@ report" action button and its chat link open it again once the round is over (`r
 with those files gets the Your Last Round and Server's Last Round verbs (`client_procs.dm:303`, `ooc.dm:308-314`). Section 77's
 umbrella row is closed with the Toggle Magboots verb (`magboots.dm:57`) and Toggle hotkey buttons (`human.dm:74`). Tests: core
 `ObjectVerbsTests`, `MobVerbsTests`, `RoundEndReportTests`; server `VerbsGameplayTests` (a player flips a cap and renames a photo from the
-inventory wheel and the command line; the report reopens from its button, and from Your Last Round in the next round). What waits:
-
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `code/modules/client/client_procs.dm:953` | `add_verbs_from_config`'s Export Preferences verb: its body sends the savefile as a download (`json_savefile.dm:90`, ftp) | a player's verbs | with the preferences download | `modules/client/client_procs.cs` |
+inventory wheel and the command line; the report reopens from its button, and from Your Last Round in the next round). Export Preferences (`client_procs.dm:953`) sends the
+preferences file to the player's save dialog (`json_savefile.dm:90`; a ServerFile `.json`, `ExportPreferencesGameplayTests`). Nothing waits.
 
 ## 364. tg's keybinding datums (D430, interface.md B5)
 

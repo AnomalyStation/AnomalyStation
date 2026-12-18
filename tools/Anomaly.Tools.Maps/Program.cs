@@ -259,6 +259,9 @@ public static class Program
         // The space ruins (tg's /datum/map_template/ruin/space), at maps/RandomRuins/SpaceRuins/<name>.as3dmap, which seedRuins places
         // over the space ruin levels
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(SpaceRuins);
+        // Hilbert's hotel's rooms and its storage (code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm's /datum/map_template/hilbertshotel
+        // mappaths), at maps/templates/<name>.as3dmap
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(HotelRooms);
         // The holodeck's programs (tg's /datum/map_template/holodeck mappaths) the holodeck console loads into its area, at
         // maps/templates/<name>.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(HolodeckPrograms);
@@ -464,6 +467,9 @@ public static class Program
     internal static readonly string[] RandomZLevels = ["RandomZLevels/Academy.dmm", "RandomZLevels/TheBeach.dmm",
         "RandomZLevels/moonoutpost19.dmm", "RandomZLevels/undergroundoutpost45.dmm", "RandomZLevels/research.dmm",
         "RandomZLevels/SnowCabin.dmm", "RandomZLevels/heretic.dmm", "RandomZLevels/museum.dmm"];
+
+    internal static readonly string[] HotelRooms = ["templates/hilbertshotel.dmm", "templates/hilbertshotelempty.dmm",
+        "templates/hilbertshotellore.dmm", "templates/hilbertshotelstorage.dmm"];
 
     internal static readonly string[] HolodeckPrograms = ["templates/holodeck_animeschool.dmm", "templates/holodeck_anthophillia.dmm",
         "templates/holodeck_baseball.dmm", "templates/holodeck_basketball.dmm", "templates/holodeck_beach.dmm",

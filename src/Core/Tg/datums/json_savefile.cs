@@ -110,6 +110,48 @@ public partial class datum_json_savefile
 
 public partial class datum_json_savefile : datum
 {
+    /// Proc that handles generating a JSON file (prettified if 515 and over!) of a user's preferences and showing it to them.
+    /// Requester is passed in to the ftp() and tgui_alert() procs, and account_name is just used to generate the filename.
+    // tg: code/datums/json_savefile.dm:90
+    public virtual async DmTask export_json_to_client(mob requester = null, object account_name = null)
+    {
+        if (requester == null || !Dm.truthy(path))
+            return;
+
+        if (!Dm.truthy(await json_export_checks(requester)))
+            return;
+
+        download_cooldown = Dm.world.time + Dm.num(config.Get(typeof(datum_config_entry_number_seconds_cooldown_for_preferences_export))) * SECONDS; // COOLDOWN_START
+        string file_name = Dm.text("[]preferences_[].json", Dm.truthy(account_name) ? Dm.text("[]_", account_name) : "", time2text(Dm.world.timeofday, "MMM_DD_YYYY_hh-mm-ss", TIMEZONE_UTC));
+        // DEVIATION(DV1595): the working file is one per ckey and stays until the next export: the host reads a file offered with ftp() after the tick (see send_exported_map)
+        string temporary_file_storage = Dm.text("data/preferences_export_working_directory/[].json", requester.ckey);
+
+        if (!Dm.truthy(text2file(json_encode(tree, JSON_PRETTY_PRINT), temporary_file_storage)))
+        {
+            await tgui_alert(requester, "Failed to export preferences to JSON! You might need to try again later.", "Export Preferences JSON");
+            return;
+        }
+
+        requester.client.ftp(temporary_file_storage, file_name); // DIRECT_OUTPUT(requester, ftp(exportable_json, file_name))
+    }
+
+    /// Proc that just handles all of the checks for exporting a preferences file, returns TRUE if all checks are passed, FALSE otherwise.
+    /// Just done like this to make the code in the export_json_to_client() proc a bit cleaner.
+    // tg: code/datums/json_savefile.dm:111
+    public virtual async DmTask<object> json_export_checks(mob requester = null)
+    {
+        if (download_cooldown >= Dm.world.time) // !COOLDOWN_FINISHED
+        {
+            await tgui_alert(requester, Dm.text("You must wait [] before exporting your preferences again!", DisplayTimeText(download_cooldown - Dm.world.time)), "Export Preferences JSON");
+            return FALSE;
+        }
+
+        if (Dm.eq(await tgui_alert(requester, "Are you sure you want to export your preferences as a JSON file? This will save to a file on your computer.", "Export Preferences JSON", Dm.list("Cancel", "Yes")), "Yes"))
+            return TRUE;
+
+        return FALSE;
+    }
+
     // tg: code/datums/json_savefile.dm:62
     public override object serialize_list(DmList options = null, DmList semvers = null)
     {

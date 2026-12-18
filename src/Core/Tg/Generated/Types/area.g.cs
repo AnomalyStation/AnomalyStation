@@ -933,9 +933,9 @@ public partial class area_misc_anomaly_research : area_misc
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:432
-[DmPath("/area/misc/hilbertshotel"), DmGeneratedOnly, DmInert]
-public partial class area_misc_hilbertshotel : area_misc
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:432 (the var block of a hand-written class)
+[DmPath("/area/misc/hilbertshotel")]
+public partial class area_misc_hilbertshotel
 {
     public float roomnumber = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:441
     public obj_item_hilbertshotel parentSphere; // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:442

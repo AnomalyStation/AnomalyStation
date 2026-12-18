@@ -16,6 +16,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - New wall tube, wall bulb and floor lamp models; a flickering lamp now blinks its glow as in tg.
 - A flickering lamp keeps its light, which blinks with its glow and fades in and out instead of switching; lamp tubes and bulbs glow 20% less.
 - A flickering lamp ticks as it blinks: the tube catches with a short buzz and clicks off, in step with its glow.
+- Hilbert's Hotel sphere works: pick a room number to enter your own room, leave through its door, and the room and its contents are kept for the next visit.
+- The Export Preferences verb saves your preferences as a JSON file through your own save dialog.
+- Admins with the sound right can place a sound emitter and, as a ghost, click it to pick its sound, volume, mode and range, or Alt-click it to play it.
+- The Quirks page's Customize cog floats its options under it on a click, and the chipped, glasses and language choices show their icons.
 - A click on food on a griddle or a plate takes that food itself, as in tg.
 - The chat window has a Command channel that runs a verb by name, the game preferences window lists the game settings, and tutorials name your real keys.
 - The chat window's light mode is a game preference; a toolbox soul and the grand ritual's finale give their achievements.

@@ -3939,13 +3939,13 @@ jukebox's track from `config/jukebox_music/sounds/`, the round end sound an admi
   (`config/jukebox_music/sounds/`, `data/round_end_sounds/`; no `..`, no backslash), and the bytes are an Ogg (`OggS`) or WAV (`RIFF....WAVE`) file. The client keeps it in
   memory (`SoundLibrary.AddServerSound`, 128 MiB, oldest out first) for the sound events that name that path.
 - kind 1, **Save**: the name is a plain file name (no folder, drive, leading dot or control character) ending in `.ogg` or `.wav` with a sound's
-  bytes, or in `.as3dmap` with UTF-8 text and no NUL. The client offers its own save dialog with the name suggested and writes the bytes only to the
+  bytes, or in `.as3dmap` (a map) or `.json` (the Export Preferences verb's file) with UTF-8 text and no NUL. The client offers its own save dialog with the name suggested and writes the bytes only to the
   path that dialog returns; nothing received is run or opened.
 
 The server sends a Sound the first time a session's sound feed names a server sound path (`ServerHost.SendServerSound`, beside the Sounds message
 that adds the path, read once a tick from the world's files however many sessions hear it) or the world sends it ahead with `client.load_rsc(path)`
 (Set Round End Sound, to every client), each path once a session; and a Save for `client.ftp(path, name)` (the jukebox moderation's Download, the
-Map Export) after the tick. A file that fails the check is not sent and the server log says why (for a Save the player is told too); a replay sends
+Map Export, the Export Preferences verb) after the tick. A file that fails the check is not sent and the server log says why (for a Save the player is told too); a replay sends
 nothing. The Media
 channel is not ordered against the State channel's sounds, so the client holds a start whose server file has not arrived (`SoundPlayer`'s
 parked starts, keyed by voice; a later command on the voice drops it) and plays it when the file comes; after 30 seconds it counts as missing.

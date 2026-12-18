@@ -6,7 +6,7 @@ namespace Anomaly.Protocol;
 // - ServerFile (server to client, Media channel): a file of the server's that BYOND would hand the client as a resource. tg plays an uploaded file
 //   as a sound (a jukebox's track, sound(file), the round end sound an admin set) and gives an admin a file with ftp(). The server sends only files it chose, up to a cap, and only
 //   of the kinds the client takes: an Ogg Vorbis or WAV sound kept in memory for the sounds that name it, or a file the player is offered to save
-//   (a sound, or a map's text). The client never runs or opens what it gets; a saved file goes only where the player's own save dialog says.
+//   (a sound, a map's text or a preferences file's text). The client never runs or opens what it gets; a saved file goes only where the player's own save dialog says.
 
 /// <summary>What a <see cref="ServerFileMessage"/> asks of the client.</summary>
 public enum ServerFileKind : byte
@@ -21,7 +21,7 @@ public enum ServerFileKind : byte
 /// <summary>
 /// Version 119: a file of the server's. For <see cref="ServerFileKind.Sound"/>, <see cref="Name"/> is the sound's resource path (one under
 /// <see cref="ServerSoundFolders"/>) and <see cref="Bytes"/> an Ogg Vorbis or WAV file; for <see cref="ServerFileKind.Save"/>, the base name the save
-/// dialog suggests (a <c>.ogg</c> or <c>.wav</c> sound, or a <c>.as3dmap</c> map's UTF-8 text). <see cref="Check"/> says what is allowed.
+/// dialog suggests (a <c>.ogg</c> or <c>.wav</c> sound, or UTF-8 text: a <c>.as3dmap</c> map or a <c>.json</c> preferences file). <see cref="Check"/> says what is allowed.
 /// </summary>
 public sealed record ServerFileMessage(ServerFileKind Kind, string Name, byte[] Bytes)
 {
@@ -51,7 +51,7 @@ public sealed record ServerFileMessage(ServerFileKind Kind, string Name, byte[] 
     /// <summary>
     /// Null when a file may go to a client as this kind under this name, else why not: the size is 1 to <see cref="Limits.MaxServerFileBytes"/>; a
     /// sound's name is a server sound's path and its bytes a sound; a saved file's name is a plain file name (no folder, drive or leading dot) ending in
-    /// <c>.ogg</c> or <c>.wav</c> with a sound's bytes, or in <c>.as3dmap</c> with UTF-8 text and no NUL.
+    /// <c>.ogg</c> or <c>.wav</c> with a sound's bytes, or in <c>.as3dmap</c> or <c>.json</c> with UTF-8 text and no NUL.
     /// </summary>
     public static string Check(ServerFileKind kind, string name, ReadOnlySpan<byte> bytes)
     {
@@ -75,17 +75,17 @@ public sealed record ServerFileMessage(ServerFileKind Kind, string Name, byte[] 
         string extension = System.IO.Path.GetExtension(name).ToLowerInvariant();
         if (extension is ".ogg" or ".wav")
             return IsSound(bytes) ? null : "a saved sound that is neither Ogg nor WAV";
-        if (extension != ".as3dmap")
-            return "a saved file that is neither a sound nor a map";
+        if (extension is not (".as3dmap" or ".json"))
+            return "a saved file that is neither a sound, a map nor a preferences file";
         if (bytes.Contains((byte)0))
-            return "a saved map with a NUL";
+            return "a saved text file with a NUL";
         try
         {
             StrictUtf8.GetCharCount(bytes);
         }
         catch (DecoderFallbackException)
         {
-            return "a saved map that is not UTF-8 text";
+            return "a saved text file that is not UTF-8 text";
         }
         return null;
     }

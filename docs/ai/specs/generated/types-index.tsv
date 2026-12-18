@@ -2757,7 +2757,7 @@ proc	/datum/controller/global_vars	InitGlobalmafia_roles_by_name	code/modules/ma
 proc	/datum/controller/global_vars	InitGlobalmafia_role_by_alignment	code/modules/mafia/controller.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalnecropolis_gate	code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:147		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalfscpassword	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:2		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalhhStorageTurf	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalhhStorageTurf	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhhMysteryRoomNumber	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaluse_preloader	code/modules/mapping/preloader.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobal_preloader_attributes	code/modules/mapping/preloader.dm:3		yes	full	proc root
@@ -8078,9 +8078,9 @@ proc	/datum/action/change_pointer_color	Destroy	code/modules/library/skill_learn
 proc	/datum/action/change_pointer_color	Trigger	code/modules/library/skill_learning/generic_skillchips/point.dm:56	clicker,trigger_flags	yes	full	proc
 proc	/datum/action/change_pointer_color	pick_color	code/modules/library/skill_learning/generic_skillchips/point.dm:74	user	yes	full	proc root
 proc	/datum/action/change_pointer_color	apply_button_icon	code/modules/library/skill_learning/generic_skillchips/point.dm:82	current_button,force	yes	full	proc
-type	/datum/action/peephole_cancel	/datum/action	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:409	inert	datum_action_peephole_cancel	0	0
-proc	/datum/action/peephole_cancel	Trigger	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:415	clicker,trigger_flags	no	-	proc
-proc	/datum/action/peephole_cancel	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:426	force	no	-	proc
+type	/datum/action/peephole_cancel	/datum/action	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:409	live	datum_action_peephole_cancel	1	0
+proc	/datum/action/peephole_cancel	Trigger	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:415	clicker,trigger_flags	yes	full	proc
+proc	/datum/action/peephole_cancel	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:426	force	yes	full	proc
 type	/datum/action/minimap	/datum/action	code/modules/minimap/minimap_action.dm:3	live	datum_action_minimap	1	0
 proc	/datum/action/minimap	Trigger	code/modules/minimap/minimap_action.dm:25	clicker,trigger_flags	yes	full	proc
 proc	/datum/action/minimap	Grant	code/modules/minimap/minimap_action.dm:51	grant_to	yes	full	proc
@@ -10728,8 +10728,8 @@ proc	/datum/json_savefile	load	code/datums/json_savefile.dm:48		yes	full	proc ro
 proc	/datum/json_savefile	save	code/datums/json_savefile.dm:58		yes	full	proc root
 proc	/datum/json_savefile	serialize_list	code/datums/json_savefile.dm:62	options,semvers	yes	full	proc
 proc	/datum/json_savefile	import_byond_savefile	code/datums/json_savefile.dm:68	savefile	no	-	proc root
-proc	/datum/json_savefile	export_json_to_client	code/datums/json_savefile.dm:90	requester,account_name	no	-	proc root
-proc	/datum/json_savefile	json_export_checks	code/datums/json_savefile.dm:112	requester	no	-	proc root
+proc	/datum/json_savefile	export_json_to_client	code/datums/json_savefile.dm:90	requester,account_name	yes	full	proc root
+proc	/datum/json_savefile	json_export_checks	code/datums/json_savefile.dm:112	requester	yes	full	proc root
 proc	/datum/json_savefile	copy_to_savefile	code/datums/json_savefile.dm:123	other_savefile	no	-	proc root
 type	/datum/lazy_template	/datum	code/datums/lazy_template.dm:8	live	datum_lazy_template	1	0
 proc	/datum/lazy_template	New	code/datums/lazy_template.dm:21		yes	full	proc
@@ -81859,23 +81859,23 @@ proc	/obj/item/eyesnatcher	update_icon_state	code/modules/mapfluff/ruins/spaceru
 proc	/obj/item/eyesnatcher	attack	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:21	target,user,modifiers,attack_modifiers	yes	full	proc
 proc	/obj/item/eyesnatcher	examine	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:85	user	yes	full	proc
 proc	/obj/item/eyesnatcher	eyeballs_exist	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:90	eyeballies,head,target	yes	full	proc root
-type	/obj/item/hilbertshotel	/obj/item	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:5	inert	obj_item_hilbertshotel	0	0
-proc	/obj/item/hilbertshotel	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:20	mapload	no	-	proc
-proc	/obj/item/hilbertshotel	prepare_rooms	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:25		no	-	proc root
-proc	/obj/item/hilbertshotel	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:33		no	-	proc
-proc	/obj/item/hilbertshotel	attack	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:37	M,user	no	-	proc
-proc	/obj/item/hilbertshotel	attack_self	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:44	user	no	-	proc
-proc	/obj/item/hilbertshotel	attack_tk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:48	user	no	-	proc
-proc	/obj/item/hilbertshotel	promptAndCheckIn	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:52	user,target	no	-	proc root
-proc	/obj/item/hilbertshotel	tryActiveRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:112	roomNumber,user	no	-	proc root
-proc	/obj/item/hilbertshotel	tryStoredRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:125	roomNumber,user	no	-	proc root
-proc	/obj/item/hilbertshotel	sendToNewRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:163	roomNumber,user	no	-	proc root
-proc	/obj/item/hilbertshotel	linkTurfs	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:181	currentReservation,currentRoomnumber	no	-	proc root
-proc	/obj/item/hilbertshotel	ejectRooms	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:200		no	-	proc root
-type	/obj/item/abstracthotelstorage	/obj/item	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:535	inert	obj_item_abstracthotelstorage	0	0
-proc	/obj/item/abstracthotelstorage	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:544	arrived,old_loc,old_locs	no	-	proc
-proc	/obj/item/abstracthotelstorage	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:553	force	no	-	proc
-proc	/obj/item/abstracthotelstorage	Exited	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:557	gone,direction	no	-	proc
+type	/obj/item/hilbertshotel	/obj/item	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:5	live	obj_item_hilbertshotel	1	0
+proc	/obj/item/hilbertshotel	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:20	mapload	yes	full	proc
+proc	/obj/item/hilbertshotel	prepare_rooms	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:25		yes	full	proc root
+proc	/obj/item/hilbertshotel	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:33		yes	full	proc
+proc	/obj/item/hilbertshotel	attack	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:37	M,user	yes	full	proc
+proc	/obj/item/hilbertshotel	attack_self	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:44	user	yes	full	proc
+proc	/obj/item/hilbertshotel	attack_tk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:48	user	yes	full	proc
+proc	/obj/item/hilbertshotel	promptAndCheckIn	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:52	user,target	yes	full	proc root
+proc	/obj/item/hilbertshotel	tryActiveRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:112	roomNumber,user	yes	full	proc root
+proc	/obj/item/hilbertshotel	tryStoredRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:125	roomNumber,user	yes	full	proc root
+proc	/obj/item/hilbertshotel	sendToNewRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:163	roomNumber,user	yes	full	proc root
+proc	/obj/item/hilbertshotel	linkTurfs	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:181	currentReservation,currentRoomnumber	yes	full	proc root
+proc	/obj/item/hilbertshotel	ejectRooms	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:200		yes	full	proc root
+type	/obj/item/abstracthotelstorage	/obj/item	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:535	live	obj_item_abstracthotelstorage	1	0
+proc	/obj/item/abstracthotelstorage	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:544	arrived,old_loc,old_locs	yes	full	proc
+proc	/obj/item/abstracthotelstorage	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:553	force	yes	full	proc
+proc	/obj/item/abstracthotelstorage	Exited	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:557	gone,direction	yes	full	proc
 type	/obj/item/petri_dish	/obj/item	code/modules/research/xenobiology/vatgrowing/petri_dish.dm:3	live	obj_item_petri_dish	1	0
 proc	/obj/item/petri_dish	Destroy	code/modules/research/xenobiology/vatgrowing/petri_dish.dm:12		yes	full	proc
 proc	/obj/item/petri_dish	vv_edit_var	code/modules/research/xenobiology/vatgrowing/petri_dish.dm:16	vname,vval	yes	full	proc
@@ -97511,16 +97511,16 @@ type	/obj/effect/station_crash	/obj/effect	code/modules/admin/fun_balloon.dm:147
 proc	/obj/effect/station_crash	Initialize	code/modules/admin/fun_balloon.dm:155	mapload	yes	full	proc
 proc	/obj/effect/station_crash	shuttle_crash	code/modules/admin/fun_balloon.dm:160		yes	full	proc root
 type	/obj/effect/station_crash/devastating	/obj/effect/station_crash	code/modules/admin/fun_balloon.dm:170	live	obj_effect_station_crash_devastating	0	0
-type	/obj/effect/sound_emitter	/obj/effect	code/modules/admin/sound_emitter.dm:10	inert	obj_effect_sound_emitter	0	0
-proc	/obj/effect/sound_emitter	Destroy	code/modules/admin/sound_emitter.dm:25	force	no	-	proc
-proc	/obj/effect/sound_emitter	singularity_act	code/modules/admin/sound_emitter.dm:30		no	-	proc
-proc	/obj/effect/sound_emitter	singularity_pull	code/modules/admin/sound_emitter.dm:33	singularity,current_size	no	-	proc
-proc	/obj/effect/sound_emitter	examine	code/modules/admin/sound_emitter.dm:36	user	no	-	proc
-proc	/obj/effect/sound_emitter	attack_ghost	code/modules/admin/sound_emitter.dm:48	user	no	-	proc
-proc	/obj/effect/sound_emitter	click_alt	code/modules/admin/sound_emitter.dm:54	user	no	-	proc
-proc	/obj/effect/sound_emitter	edit_emitter	code/modules/admin/sound_emitter.dm:62	user	no	-	proc root
-proc	/obj/effect/sound_emitter	Topic	code/modules/admin/sound_emitter.dm:78	href,href_list	no	-	proc
-proc	/obj/effect/sound_emitter	activate	code/modules/admin/sound_emitter.dm:127	user	no	-	proc root
+type	/obj/effect/sound_emitter	/obj/effect	code/modules/admin/sound_emitter.dm:10	live	obj_effect_sound_emitter	1	0
+proc	/obj/effect/sound_emitter	Destroy	code/modules/admin/sound_emitter.dm:25	force	yes	full	proc
+proc	/obj/effect/sound_emitter	singularity_act	code/modules/admin/sound_emitter.dm:30		yes	full	proc
+proc	/obj/effect/sound_emitter	singularity_pull	code/modules/admin/sound_emitter.dm:33	singularity,current_size	yes	full	proc
+proc	/obj/effect/sound_emitter	examine	code/modules/admin/sound_emitter.dm:36	user	yes	full	proc
+proc	/obj/effect/sound_emitter	attack_ghost	code/modules/admin/sound_emitter.dm:48	user	yes	full	proc
+proc	/obj/effect/sound_emitter	click_alt	code/modules/admin/sound_emitter.dm:54	user	yes	full	proc
+proc	/obj/effect/sound_emitter	edit_emitter	code/modules/admin/sound_emitter.dm:62	user	yes	full	proc root
+proc	/obj/effect/sound_emitter	Topic	code/modules/admin/sound_emitter.dm:78	href,href_list	yes	full	proc
+proc	/obj/effect/sound_emitter	activate	code/modules/admin/sound_emitter.dm:127	user	yes	full	proc root
 type	/obj/effect/gateway	/obj/effect	code/modules/antagonists/cult/cult_structures.dm:212	inert	obj_effect_gateway	0	0
 proc	/obj/effect/gateway	singularity_act	code/modules/antagonists/cult/cult_structures.dm:219		no	-	proc
 proc	/obj/effect/gateway	singularity_pull	code/modules/antagonists/cult/cult_structures.dm:222	singularity,current_size	no	-	proc
@@ -108437,24 +108437,24 @@ proc	/turf/closed/indestructible/grille	Initialize	code/game/turfs/closed/indest
 type	/turf/closed/indestructible/meat	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:402	live	turf_closed_indestructible_meat	0	0
 type	/turf/closed/indestructible/binary	/turf/closed/indestructible	code/modules/bitrunning/turfs.dm:7	live	turf_closed_indestructible_binary	0	0
 type	/turf/closed/indestructible/hotelwall	/turf/closed/indestructible	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:265	live	turf_closed_indestructible_hotelwall	0	0
-type	/turf/closed/indestructible/hoteldoor	/turf/closed/indestructible	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:307	inert	turf_closed_indestructible_hoteldoor	0	0
-proc	/turf/closed/indestructible/hoteldoor	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:314	mapload	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:318	force	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	add_context	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:322	source,context,held_item,user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	ChangeTurf	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:328	path,new_baseturfs,flags	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	on_peeker_qdeleted	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:334	source,force	no	-	proc root
-proc	/turf/closed/indestructible/hoteldoor	cancel_peek	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:339	user	no	-	proc root
-proc	/turf/closed/indestructible/hoteldoor	promptExit	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:343	user	no	-	proc root
-proc	/turf/closed/indestructible/hoteldoor	attack_ghost	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:357	user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_tk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:363	user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_hand	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:366	user,modifiers	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_animal	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:369	user,modifiers	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_paw	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:372	user,modifiers	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_hulk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:375	user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_larva	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:378	user,modifiers	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_robot	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:381	user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	click_alt	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:385	user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	check_eye	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:401	user,oldloc,direction	no	-	proc root
+type	/turf/closed/indestructible/hoteldoor	/turf/closed/indestructible	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:307	live	turf_closed_indestructible_hoteldoor	1	0
+proc	/turf/closed/indestructible/hoteldoor	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:314	mapload	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:318	force	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	add_context	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:322	source,context,held_item,user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	ChangeTurf	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:328	path,new_baseturfs,flags	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	on_peeker_qdeleted	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:334	source,force	yes	full	proc root
+proc	/turf/closed/indestructible/hoteldoor	cancel_peek	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:339	user	yes	full	proc root
+proc	/turf/closed/indestructible/hoteldoor	promptExit	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:343	user	yes	full	proc root
+proc	/turf/closed/indestructible/hoteldoor	attack_ghost	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:357	user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_tk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:363	user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_hand	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:366	user,modifiers	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_animal	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:369	user,modifiers	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_paw	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:372	user,modifiers	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_hulk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:375	user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_larva	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:378	user,modifiers	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_robot	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:381	user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	click_alt	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:385	user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	check_eye	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:401	user,oldloc,direction	yes	full	proc root
 type	/turf/closed/mineral	/turf/closed	code/game/turfs/closed/minerals.dm:7	live	turf_closed_mineral	1	1
 proc	/turf/closed/mineral	Initialize	code/game/turfs/closed/minerals.dm:53	mapload	yes	full	proc
 proc	/turf/closed/mineral	Bumped	code/game/turfs/closed/minerals.dm:58	bumped_atom	yes	full	proc
@@ -109450,10 +109450,10 @@ type	/turf/open/space/transit/north	/turf/open/space/transit	code/game/turfs/ope
 type	/turf/open/space/transit/horizontal	/turf/open/space/transit	code/game/turfs/open/space/transit.dm:93	live	turf_open_space_transit_horizontal	0	0
 type	/turf/open/space/transit/west	/turf/open/space/transit	code/game/turfs/open/space/transit.dm:96	live	turf_open_space_transit_west	0	0
 type	/turf/open/space/transit/east	/turf/open/space/transit	code/game/turfs/open/space/transit.dm:99	live	turf_open_space_transit_east	0	0
-type	/turf/open/space/bluespace	/turf/open/space	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:285	inert	turf_open_space_bluespace	0	0
-proc	/turf/open/space/bluespace	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:293	mapload	no	-	proc
-proc	/turf/open/space/bluespace	update_icon_state	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:297		no	-	proc
-proc	/turf/open/space/bluespace	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:301	arrived,old_loc,old_locs	no	-	proc
+type	/turf/open/space/bluespace	/turf/open/space	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:285	live	turf_open_space_bluespace	1	0
+proc	/turf/open/space/bluespace	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:293	mapload	yes	full	proc
+proc	/turf/open/space/bluespace	update_icon_state	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:297		yes	full	proc
+proc	/turf/open/space/bluespace	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:301	arrived,old_loc,old_locs	yes	full	proc
 type	/turf/open/genturf	/turf/open	code/datums/mapgen/JungleGenerator.dm:91	live	turf_open_genturf	0	0
 type	/turf/open/genturf/blue	/turf/open/genturf	code/datums/mapgen/JungleGenerator.dm:98	live	turf_open_genturf_blue	0	0
 type	/turf/open/genturf/orange	/turf/open/genturf	code/datums/mapgen/JungleGenerator.dm:102	live	turf_open_genturf_orange	0	0
@@ -110596,11 +110596,11 @@ type	/area/misc/testroom/gateway_room	/area/misc/testroom	code/game/area/areas/m
 type	/area/misc/cordon	/area/misc	code/modules/awaymissions/cordon.dm:57	live	area_misc_cordon	1	0
 proc	/area/misc/cordon	Entered	code/modules/awaymissions/cordon.dm:64	arrived,old_area	yes	full	proc
 type	/area/misc/anomaly_research	/area/misc	code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:74	live	area_misc_anomaly_research	0	0
-type	/area/misc/hilbertshotel	/area/misc	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:432	inert	area_misc_hilbertshotel	0	0
-proc	/area/misc/hilbertshotel	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:446	arrived,old_loc,old_locs	no	-	proc
-proc	/area/misc/hilbertshotel	relocate	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:455	hotel_item	no	-	proc root
-proc	/area/misc/hilbertshotel	Exited	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:482	gone,direction	no	-	proc
-proc	/area/misc/hilbertshotel	storeRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:496		no	-	proc root
+type	/area/misc/hilbertshotel	/area/misc	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:432	live	area_misc_hilbertshotel	1	0
+proc	/area/misc/hilbertshotel	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:446	arrived,old_loc,old_locs	yes	full	proc
+proc	/area/misc/hilbertshotel	relocate	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:455	hotel_item	yes	full	proc root
+proc	/area/misc/hilbertshotel	Exited	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:482	gone,direction	yes	full	proc
+proc	/area/misc/hilbertshotel	storeRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:496		yes	full	proc root
 type	/area/misc/hilbertshotelstorage	/area/misc	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:526	live	area_misc_hilbertshotelstorage	0	0
 type	/area/misc/survivalpod	/area/misc	code/modules/mining/equipment/survival_pod.dm:3	live	area_misc_survivalpod	0	0
 type	/area/shuttle	/area	code/game/area/areas/shuttles.dm:6	base	area_shuttle	1	0
@@ -111466,8 +111466,8 @@ proc	/client	policy	code/modules/client/verbs/ooc.dm:395		no	-	verb root
 proc	/client	__gvb_policy	code/modules/client/verbs/ooc.dm:395	structured_args	no	-	proc root
 proc	/client	fix_stat_panel	code/modules/client/verbs/ooc.dm:414		yes	full	verb root
 proc	/client	__gvb_fix_stat_panel	code/modules/client/verbs/ooc.dm:414	structured_args	yes	full	proc root
-proc	/client	export_preferences	code/modules/client/verbs/ooc.dm:417		no	-	proc root
-proc	/client	__gvb_export_preferences	code/modules/client/verbs/ooc.dm:417	structured_args	no	-	proc root
+proc	/client	export_preferences	code/modules/client/verbs/ooc.dm:417		yes	full	proc root
+proc	/client	__gvb_export_preferences	code/modules/client/verbs/ooc.dm:417	structured_args	yes	full	proc root
 proc	/client	map_vote_tally_count	code/modules/client/verbs/ooc.dm:423		yes	full	verb root
 proc	/client	__gvb_map_vote_tally_count	code/modules/client/verbs/ooc.dm:423	structured_args	yes	full	proc root
 proc	/client	__gvb_linkforumaccount	code/modules/client/verbs/ooc.dm:427	structured_args	no	-	proc root

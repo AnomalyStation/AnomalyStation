@@ -104,10 +104,10 @@ public class QuirksGameplayTests(ITestOutputHelper output)
         Assert.Null(Card(prefs, "available", "Phobia"));
 
         // the phobia's Customize cog opens its preference, which takes a fear
-        UiNode cog = Card(prefs, "current", "Phobia").Walk().Single(n => n.Kind == UiKind.Button && n.Tooltip == "Customize");
-        cog.OnClick();
+        Card(prefs, "current", "Phobia").Walk().Single(n => n.Kind == UiKind.Floating && n.Key == "quirkPopper:Phobia").OnOpenChange(true);
         prefs = Window(windows, alice.Session.Replica, "PreferencesMenu");
-        Assert.Contains(prefs.Content.Walk(), n => n.Kind == UiKind.LabeledItem && n.Label == "Phobia");
+        UiNode popup = Card(prefs, "current", "Phobia").Walk().Single(n => n.Kind == UiKind.Floating && n.Key == "quirkPopper:Phobia").Content();
+        Assert.Contains(popup.Walk(), n => n.Kind == UiKind.LabeledItem && n.Label == "Phobia");
         prefs.Context.Act("set_preference", ("preference", "phobia"), ("value", "spiders"));
         w.Run(Second / 2);
         prefs = Window(windows, alice.Session.Replica, "PreferencesMenu");

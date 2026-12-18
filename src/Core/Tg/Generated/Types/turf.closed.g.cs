@@ -1767,9 +1767,9 @@ public partial class turf_closed_indestructible_hotelwall : turf_closed_indestru
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:307
-[DmPath("/turf/closed/indestructible/hoteldoor"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_indestructible_hoteldoor : turf_closed_indestructible
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:307 (the var block of a hand-written class)
+[DmPath("/turf/closed/indestructible/hoteldoor")]
+public partial class turf_closed_indestructible_hoteldoor
 {
     public obj_item_hilbertshotel parentSphere; // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:310
     public DmList peeking_users; // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:312

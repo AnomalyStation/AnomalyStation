@@ -94,9 +94,9 @@ public partial class turf_open_space_transit_east : turf_open_space_transit
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:285
-[DmPath("/turf/open/space/bluespace"), DmGeneratedOnly, DmInert]
-public partial class turf_open_space_bluespace : turf_open_space
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:285 (the var block of a hand-written class)
+[DmPath("/turf/open/space/bluespace")]
+public partial class turf_open_space_bluespace
 {
     public obj_item_hilbertshotel parentSphere; // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:291
 

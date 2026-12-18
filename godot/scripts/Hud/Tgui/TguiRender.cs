@@ -90,7 +90,7 @@ public static class TguiRender
             UiKind.ByondUi => env.MapView?.Invoke(node) ?? new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsVertical = Control.SizeFlags.ExpandFill }, // M10 slice D
             UiKind.Input => Input(node, env),
             UiKind.TextArea => TextArea(node, env),
-            UiKind.Dropdown => Dropdown(node),
+            UiKind.Dropdown => Dropdown(node, env),
             UiKind.Html => Html(node, env),
             UiKind.ColorPicker => ColorPickerControl(node),
             UiKind.NumberInput => NumberInput(node, env),
@@ -374,26 +374,72 @@ public static class TguiRender
         Control anchor = Container(node.Children, env, false);
         anchor.MouseFilter = Control.MouseFilterEnum.Stop;
         // a child that stops the mouse (a coloured box, a button) would end Godot's mouse_entered chain before the anchor: pass it on
-        foreach (Node child in anchor.FindChildren("*", "Control", true, false))
-            if (child is Control { MouseFilter: Control.MouseFilterEnum.Stop } stops)
-                stops.MouseFilter = Control.MouseFilterEnum.Pass;
-        var popup = new PopupPanel { Exclusive = false, Unfocusable = true };
+        if (!node.ClickOpen)
+            foreach (Node child in anchor.FindChildren("*", "Control", true, false))
+                if (child is Control { MouseFilter: Control.MouseFilterEnum.Stop } stops)
+                    stops.MouseFilter = Control.MouseFilterEnum.Pass;
+        // a popup that takes the keyboard when it opens on a click (its content has inputs); the hover one never does
+        var popup = new PopupPanel { Exclusive = false, Unfocusable = !node.ClickOpen };
         StyleBoxFlat style = Flat(new Color(0.15f, 0.15f, 0.15f, 0.97f), 4);
         style.ContentMarginLeft = style.ContentMarginRight = style.ContentMarginTop = style.ContentMarginBottom = 6;
         popup.AddThemeStyleboxOverride("panel", style);
         anchor.AddChild(popup);
-        anchor.MouseEntered += () =>
+        void Show()
         {
-            // built on the first hover (UiNode.Content): an ingredient's recipe floats its own ingredients' recipes in turn
+            if (!GodotObject.IsInstanceValid(anchor) || !anchor.IsInsideTree())
+                return;
+            // built on the first show (UiNode.Content): an ingredient's recipe floats its own ingredients' recipes in turn
             if (popup.GetChildCount() == 0 && node.Content?.Invoke() is UiNode shown)
             {
                 Control content = Build(shown, env);
-                content.CustomMinimumSize = new Vector2(320, 0);
+                content.CustomMinimumSize = new Vector2(node.ClickOpen ? 300 : 320, 0);
                 popup.AddChild(content);
             }
             Vector2 at = anchor.GetScreenPosition() + new Vector2(0, anchor.Size.Y);
             popup.Popup(new Rect2I((Vector2I)at, Vector2I.Zero));
-        };
+            if (node.ClickOpen) // placement="bottom-end": the popup's right edge on the anchor's
+                popup.Position = new Vector2I((int)(anchor.GetScreenPosition().X + anchor.Size.X) - popup.Size.X, (int)at.Y);
+        }
+        if (node.ClickOpen)
+        {
+            // a click on the anchor toggles the popup; a click elsewhere hides it (PopupPanel's own), and that same click on the anchor
+            // must not open it again: the hide is a moment before the anchor's press
+            ulong hiddenAt = 0;
+            bool leaving = false;
+            anchor.TreeExiting += () => leaving = true; // a redraw frees the popup without the player closing it
+            popup.PopupHide += () =>
+            {
+                hiddenAt = Time.GetTicksMsec();
+                if (!leaving)
+                    node.OnOpenChange?.Invoke(false);
+            };
+            void Open()
+            {
+                if (Time.GetTicksMsec() - hiddenAt < 150)
+                    return;
+                node.OnOpenChange?.Invoke(true);
+                Show();
+            }
+            // the anchor is usually a button (the quirk's cog), which takes the press itself: it opens the popup on the press
+            if (anchor.FindChildren("*", "BaseButton", true, false).FirstOrDefault() is BaseButton button)
+            {
+                button.ActionMode = BaseButton.ActionModeEnum.Press;
+                button.Pressed += Open;
+            }
+            else
+                anchor.GuiInput += e =>
+                {
+                    if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true })
+                    {
+                        anchor.AcceptEvent();
+                        Open();
+                    }
+                };
+            if (node.Open) // the state it was left in across a redraw
+                Callable.From(Show).CallDeferred();
+            return anchor;
+        }
+        anchor.MouseEntered += Show;
         // closes once the mouse is over neither the anchor nor the popup; checked a frame later, so moving from one onto the other
         // keeps it open. Both rects are in the coordinates the popup was placed in (GetScreenPosition).
         void CloseIfLeft()
@@ -1486,7 +1532,7 @@ public static class TguiRender
     }
 
     // M9 slice E: tgui-core's Dropdown: Godot's option button over the options
-    private static Control Dropdown(UiNode node)
+    private static Control Dropdown(UiNode node, TguiRenderEnv env)
     {
         if (!string.IsNullOrEmpty(node.Icon))
             return IconDropdown(node);
@@ -1494,8 +1540,21 @@ public static class TguiRender
         IReadOnlyList<string> options = node.Options ?? Array.Empty<string>();
         if (string.IsNullOrEmpty(node.TextValue) || !options.Contains(node.TextValue))
             button.AddItem(node.Tooltip ?? "");
-        foreach (string option in options)
-            button.AddItem(option);
+        // an iconned dropdown (tgui's FeatureIconnedDropdownInput): each option's picture before its text, at 0.8 of 32 px
+        bool pictures = node.OptionIcons != null && node.OptionIcons.Count == options.Count;
+        for (int i = 0; i < options.Count; i++)
+        {
+            Texture2D picture = pictures && node.OptionIcons[i] is var (file, state) ? env.Icon?.Invoke(file, state) : null;
+            if (picture != null)
+                button.AddIconItem(picture, options[i]);
+            else
+                button.AddItem(options[i]);
+        }
+        if (pictures)
+        {
+            button.AddThemeConstantOverride("icon_max_width", 26);
+            button.GetPopup().AddThemeConstantOverride("icon_max_width", 26);
+        }
         button.Selected = string.IsNullOrEmpty(node.TextValue) || !options.Contains(node.TextValue) ? 0 : options.ToList().IndexOf(node.TextValue);
         int offset = button.ItemCount - options.Count;
         DropdownLook(button, node, 6);

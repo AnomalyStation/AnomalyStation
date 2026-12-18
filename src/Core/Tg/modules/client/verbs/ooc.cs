@@ -404,6 +404,22 @@ public partial class client : datum
         Waiting.Detach(__gvb_show_servers_last_roundend_report(Dm.list()));
     }
 
+    // tg: code/modules/client/verbs/ooc.dm:417  GAME_VERB_PROC_DESC(/client, export_preferences, "Export Preferences", ...): the body
+    public virtual async DmTask __gvb_export_preferences(DmList structured_args = null)
+    {
+        // ASSERT(prefs, "User attempted to export preferences while preferences were null!") (rules 9.5)
+        if (prefs == null)
+            throw Dm.CRASH("assertion failed: prefs: User attempted to export preferences while preferences were null!", "code/modules/client/verbs/ooc.dm", 420);
+
+        await prefs.savefile.export_json_to_client(usr, ckey);
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:417  the verb proc
+    public virtual void export_preferences(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_export_preferences(Dm.list()));
+    }
+
     // tg: code/modules/client/verbs/ooc.dm:423  GAME_VERB_DESC(/client, map_vote_tally_count, "Show Map Vote Tallies", ...): the body
     public virtual async DmTask __gvb_map_vote_tally_count(DmList structured_args = null)
     {
