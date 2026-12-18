@@ -1,0 +1,8 @@
+anomaly-map 1
+source _maps/templates/hilbertshotelstorage.dmm tg 1d99bd7f
+size 3 3 1
+chunk 32
+default /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotelstorage
+
+[chunk 1 1 1]
+2,2: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotelstorage

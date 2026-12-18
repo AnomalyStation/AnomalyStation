@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Hilbert's Hotel sphere works: pick a room number to enter your own room, leave through its door, and the room and its contents are kept for the next visit.
 - The Export Preferences verb saves your preferences as a JSON file through your own save dialog.
 - Admins with the sound right can place a sound emitter and, as a ghost, click it to pick its sound, volume, mode and range, or Alt-click it to play it.
 - The Quirks page's Customize cog floats its options under it on a click, and the chipped, glasses and language choices show their icons.

@@ -1,0 +1,189 @@
+anomaly-map 1
+source _maps/templates/hilbertshotellore.dmm tg 1d99bd7f
+size 16 15 1
+chunk 32
+default /turf/open/space/bluespace | /area/misc/hilbertshotel
+
+[chunk 1 1 1]
+2,14: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+3,14: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+4,14: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+5,14: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+6,14: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+7,14: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+8,14: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+9,14: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+10,14: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+11,14: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+12,14: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+13,14: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+14,14: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+15,14: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+2,13: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+3,13: /obj/effect/decal/cleanable/cobweb | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,13: /obj/structure/table/wood | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,13: /obj/structure/table/wood | /obj/machinery/light/small/directional/north | /obj/structure/showcase/machinery/tv/broken | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,13: /obj/structure/table/wood | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,13: /obj/machinery/jukebox{req_access = null} | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,13: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+9,13: /obj/structure/dresser | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+10,13: /obj/structure/table/wood/fancy | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+11,13: /obj/structure/table/wood/fancy | /obj/structure/mirror/broken/directional/north | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+12,13: /obj/structure/table/wood/fancy | /obj/machinery/light/small/directional/north | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+13,13: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+14,13: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+15,13: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+2,12: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+3,12: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,12: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+7,12: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,12: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+9,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+10,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+11,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+12,12: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+13,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+14,12: /obj/structure/table/wood/fancy | /obj/item/flashlight/lamp/green | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+15,12: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+2,11: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+3,11: /obj/structure/chair/comfy/brown{dir = 4} | /obj/machinery/light/small/directional/west | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,11: /obj/structure/table/wood/poker | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,11: /obj/structure/table/wood/poker | /obj/item/toy/cards/deck | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,11: /obj/structure/table/wood/poker | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,11: /obj/structure/chair/comfy/brown{dir = 8} | /obj/machinery/light/small/directional/east | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,11: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+9,11: /obj/machinery/light/small/directional/west | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+10,11: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+11,11: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+12,11: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+13,11: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+14,11: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+15,11: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+2,10: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+3,10: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,10: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,10: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,10: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,10: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,10: /obj/structure/mineral_door/wood | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,10: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+10,10: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+11,10: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+12,10: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+13,10: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+14,10: /obj/structure/bed | /obj/effect/spawner/random/bedsheet/any | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+15,10: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+2,9: /turf/closed/indestructible/hoteldoor | /area/misc/hilbertshotel
+3,9: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,9: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,9: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,9: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,9: /obj/effect/decal/cleanable/dirt | /obj/machinery/light_switch/directional/east | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,9: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+9,9: /obj/machinery/light_switch/directional/west | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+10,9: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+11,9: /obj/machinery/light/small/directional/south | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+12,9: /obj/structure/closet/cabinet{anchored = 1} | /obj/item/mod/module/eradication_lock | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+13,9: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+14,9: /obj/structure/table/wood/fancy | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+15,9: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+2,8: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+3,8: /obj/machinery/light/small/directional/west | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,8: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,8: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,8: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,8: /obj/structure/closet/crate/bin | /obj/machinery/light/small/directional/east | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,8: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+9,8: /obj/structure/mineral_door/paperframe | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+10,8: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+11,8: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+12,8: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+13,8: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+14,8: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+15,8: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+2,7: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+3,7: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+4,7: /obj/structure/chair/stool/bar/directional/south | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,7: /obj/structure/chair/stool/bar/directional/south | /obj/effect/decal/cleanable/vomit | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,7: /obj/structure/chair/stool/bar/directional/south | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,7: /obj/structure/extinguisher_cabinet/directional/east | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,7: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+9,7: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+10,7: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+11,7: /obj/machinery/light/small/directional/north | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+12,7: /obj/structure/curtain | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+13,7: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+14,7: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+15,7: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+2,6: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+3,6: /obj/machinery/door/window/left/directional/north | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,6: /obj/structure/table/reinforced | /obj/item/pen | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,6: /obj/structure/table/reinforced | /obj/item/paper/crumpled/ruins/hotel_note | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,6: /obj/structure/table/reinforced | /obj/item/analyzer/hilbertsanalyzer | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,6: /obj/structure/table/reinforced | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,6: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+9,6: /obj/structure/mirror/directional/west | /obj/structure/sink/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+10,6: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+11,6: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+12,6: /obj/structure/window/reinforced/tinted/spawner/directional/west | /obj/structure/window/reinforced/tinted/spawner/directional/north | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+13,6: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+14,6: /obj/machinery/shower/directional/west | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+15,6: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+2,5: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+3,5: /obj/machinery/light/small/directional/west | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,5: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,5: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,5: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,5: /obj/structure/table/reinforced | /obj/machinery/light/small/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,5: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+9,5: /obj/structure/table/reinforced | /obj/machinery/light/small/directional/west | /obj/item/soap/homemade{name = "used soap"} | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+10,5: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+11,5: /obj/structure/toilet{dir = 8} | /obj/structure/window/reinforced/tinted/spawner/directional/north | /obj/structure/window/reinforced/tinted/spawner/directional/west | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+12,5: /obj/structure/window/reinforced/tinted/spawner/directional/west | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+13,5: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+14,5: /obj/item/bikehorn/rubberducky | /obj/machinery/light/small/directional/east | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+15,5: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+2,4: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+3,4: /obj/structure/table/reinforced | /obj/machinery/microwave | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,4: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,4: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,4: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,4: /obj/machinery/smartfridge/food | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,4: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+9,4: /obj/structure/mirror/directional/west | /obj/structure/sink/directional/east | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+10,4: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+11,4: /obj/effect/decal/cleanable/vomit | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+12,4: /obj/structure/window/reinforced/tinted/spawner/directional/west | /obj/structure/window/reinforced/tinted/spawner/directional/south | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+13,4: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+14,4: /obj/machinery/shower/directional/west | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+15,4: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+2,3: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+3,3: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+4,3: /obj/structure/table/reinforced | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,3: /obj/structure/table/reinforced | /obj/structure/sink/kitchen/directional/north | /obj/machinery/light/small/directional/south | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,3: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+7,3: /obj/structure/table/reinforced | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,3: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+9,3: /obj/structure/table/reinforced | /obj/item/soap/homemade{name = "used soap"} | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+10,3: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+11,3: /obj/machinery/light/small/directional/south | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+12,3: /obj/structure/curtain | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+13,3: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+14,3: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+15,3: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+2,2: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+3,2: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+4,2: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+5,2: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+6,2: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+7,2: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+8,2: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+9,2: /turf/open/space/bluespace{density = 1; can_atmos_pass = 0} | /area/misc/hilbertshotel
+10,2: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+11,2: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+12,2: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+13,2: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+14,2: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+15,2: /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel

@@ -4655,7 +4655,6 @@ to what is left. Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `mapfluff/ruins/spaceruin_code/hilbertshotel.dm:1-300`, `:431-565` | Hilbert's hotel itself is inert (`/obj/item/hilbertshotel` with its prompts, rooms and the reservations, `/area/misc/hilbertshotel` and its storage, the bluespace turf, `/obj/item/abstracthotelstorage`) and its four room maps (`_maps/templates/hilbertshotel*.dmm`) are not converted; the hotel door (`:306-426`: the peek, the exit prompt, the ghost's click, the peephole action) is live and tested with a stand-in item as its sphere | the hotel item, a room of the hotel | the space ruins' leftovers | `mapfluff/ruins/spaceruin_code/hilbertshotel.cs` |
 
 ## 313. The quirks, first part (group 3's A4, D381)
 

@@ -2757,7 +2757,7 @@ proc	/datum/controller/global_vars	InitGlobalmafia_roles_by_name	code/modules/ma
 proc	/datum/controller/global_vars	InitGlobalmafia_role_by_alignment	code/modules/mafia/controller.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalnecropolis_gate	code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:147		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalfscpassword	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:2		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalhhStorageTurf	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalhhStorageTurf	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhhMysteryRoomNumber	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaluse_preloader	code/modules/mapping/preloader.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobal_preloader_attributes	code/modules/mapping/preloader.dm:3		yes	full	proc root
@@ -81859,23 +81859,23 @@ proc	/obj/item/eyesnatcher	update_icon_state	code/modules/mapfluff/ruins/spaceru
 proc	/obj/item/eyesnatcher	attack	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:21	target,user,modifiers,attack_modifiers	yes	full	proc
 proc	/obj/item/eyesnatcher	examine	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:85	user	yes	full	proc
 proc	/obj/item/eyesnatcher	eyeballs_exist	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:90	eyeballies,head,target	yes	full	proc root
-type	/obj/item/hilbertshotel	/obj/item	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:5	inert	obj_item_hilbertshotel	0	0
-proc	/obj/item/hilbertshotel	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:20	mapload	no	-	proc
-proc	/obj/item/hilbertshotel	prepare_rooms	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:25		no	-	proc root
-proc	/obj/item/hilbertshotel	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:33		no	-	proc
-proc	/obj/item/hilbertshotel	attack	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:37	M,user	no	-	proc
-proc	/obj/item/hilbertshotel	attack_self	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:44	user	no	-	proc
-proc	/obj/item/hilbertshotel	attack_tk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:48	user	no	-	proc
-proc	/obj/item/hilbertshotel	promptAndCheckIn	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:52	user,target	no	-	proc root
-proc	/obj/item/hilbertshotel	tryActiveRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:112	roomNumber,user	no	-	proc root
-proc	/obj/item/hilbertshotel	tryStoredRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:125	roomNumber,user	no	-	proc root
-proc	/obj/item/hilbertshotel	sendToNewRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:163	roomNumber,user	no	-	proc root
-proc	/obj/item/hilbertshotel	linkTurfs	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:181	currentReservation,currentRoomnumber	no	-	proc root
-proc	/obj/item/hilbertshotel	ejectRooms	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:200		no	-	proc root
-type	/obj/item/abstracthotelstorage	/obj/item	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:535	inert	obj_item_abstracthotelstorage	0	0
-proc	/obj/item/abstracthotelstorage	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:544	arrived,old_loc,old_locs	no	-	proc
-proc	/obj/item/abstracthotelstorage	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:553	force	no	-	proc
-proc	/obj/item/abstracthotelstorage	Exited	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:557	gone,direction	no	-	proc
+type	/obj/item/hilbertshotel	/obj/item	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:5	live	obj_item_hilbertshotel	1	0
+proc	/obj/item/hilbertshotel	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:20	mapload	yes	full	proc
+proc	/obj/item/hilbertshotel	prepare_rooms	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:25		yes	full	proc root
+proc	/obj/item/hilbertshotel	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:33		yes	full	proc
+proc	/obj/item/hilbertshotel	attack	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:37	M,user	yes	full	proc
+proc	/obj/item/hilbertshotel	attack_self	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:44	user	yes	full	proc
+proc	/obj/item/hilbertshotel	attack_tk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:48	user	yes	full	proc
+proc	/obj/item/hilbertshotel	promptAndCheckIn	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:52	user,target	yes	full	proc root
+proc	/obj/item/hilbertshotel	tryActiveRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:112	roomNumber,user	yes	full	proc root
+proc	/obj/item/hilbertshotel	tryStoredRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:125	roomNumber,user	yes	full	proc root
+proc	/obj/item/hilbertshotel	sendToNewRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:163	roomNumber,user	yes	full	proc root
+proc	/obj/item/hilbertshotel	linkTurfs	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:181	currentReservation,currentRoomnumber	yes	full	proc root
+proc	/obj/item/hilbertshotel	ejectRooms	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:200		yes	full	proc root
+type	/obj/item/abstracthotelstorage	/obj/item	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:535	live	obj_item_abstracthotelstorage	1	0
+proc	/obj/item/abstracthotelstorage	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:544	arrived,old_loc,old_locs	yes	full	proc
+proc	/obj/item/abstracthotelstorage	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:553	force	yes	full	proc
+proc	/obj/item/abstracthotelstorage	Exited	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:557	gone,direction	yes	full	proc
 type	/obj/item/petri_dish	/obj/item	code/modules/research/xenobiology/vatgrowing/petri_dish.dm:3	live	obj_item_petri_dish	1	0
 proc	/obj/item/petri_dish	Destroy	code/modules/research/xenobiology/vatgrowing/petri_dish.dm:12		yes	full	proc
 proc	/obj/item/petri_dish	vv_edit_var	code/modules/research/xenobiology/vatgrowing/petri_dish.dm:16	vname,vval	yes	full	proc
@@ -109450,10 +109450,10 @@ type	/turf/open/space/transit/north	/turf/open/space/transit	code/game/turfs/ope
 type	/turf/open/space/transit/horizontal	/turf/open/space/transit	code/game/turfs/open/space/transit.dm:93	live	turf_open_space_transit_horizontal	0	0
 type	/turf/open/space/transit/west	/turf/open/space/transit	code/game/turfs/open/space/transit.dm:96	live	turf_open_space_transit_west	0	0
 type	/turf/open/space/transit/east	/turf/open/space/transit	code/game/turfs/open/space/transit.dm:99	live	turf_open_space_transit_east	0	0
-type	/turf/open/space/bluespace	/turf/open/space	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:285	inert	turf_open_space_bluespace	0	0
-proc	/turf/open/space/bluespace	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:293	mapload	no	-	proc
-proc	/turf/open/space/bluespace	update_icon_state	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:297		no	-	proc
-proc	/turf/open/space/bluespace	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:301	arrived,old_loc,old_locs	no	-	proc
+type	/turf/open/space/bluespace	/turf/open/space	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:285	live	turf_open_space_bluespace	1	0
+proc	/turf/open/space/bluespace	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:293	mapload	yes	full	proc
+proc	/turf/open/space/bluespace	update_icon_state	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:297		yes	full	proc
+proc	/turf/open/space/bluespace	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:301	arrived,old_loc,old_locs	yes	full	proc
 type	/turf/open/genturf	/turf/open	code/datums/mapgen/JungleGenerator.dm:91	live	turf_open_genturf	0	0
 type	/turf/open/genturf/blue	/turf/open/genturf	code/datums/mapgen/JungleGenerator.dm:98	live	turf_open_genturf_blue	0	0
 type	/turf/open/genturf/orange	/turf/open/genturf	code/datums/mapgen/JungleGenerator.dm:102	live	turf_open_genturf_orange	0	0
@@ -110596,11 +110596,11 @@ type	/area/misc/testroom/gateway_room	/area/misc/testroom	code/game/area/areas/m
 type	/area/misc/cordon	/area/misc	code/modules/awaymissions/cordon.dm:57	live	area_misc_cordon	1	0
 proc	/area/misc/cordon	Entered	code/modules/awaymissions/cordon.dm:64	arrived,old_area	yes	full	proc
 type	/area/misc/anomaly_research	/area/misc	code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:74	live	area_misc_anomaly_research	0	0
-type	/area/misc/hilbertshotel	/area/misc	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:432	inert	area_misc_hilbertshotel	0	0
-proc	/area/misc/hilbertshotel	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:446	arrived,old_loc,old_locs	no	-	proc
-proc	/area/misc/hilbertshotel	relocate	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:455	hotel_item	no	-	proc root
-proc	/area/misc/hilbertshotel	Exited	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:482	gone,direction	no	-	proc
-proc	/area/misc/hilbertshotel	storeRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:496		no	-	proc root
+type	/area/misc/hilbertshotel	/area/misc	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:432	live	area_misc_hilbertshotel	1	0
+proc	/area/misc/hilbertshotel	Entered	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:446	arrived,old_loc,old_locs	yes	full	proc
+proc	/area/misc/hilbertshotel	relocate	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:455	hotel_item	yes	full	proc root
+proc	/area/misc/hilbertshotel	Exited	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:482	gone,direction	yes	full	proc
+proc	/area/misc/hilbertshotel	storeRoom	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:496		yes	full	proc root
 type	/area/misc/hilbertshotelstorage	/area/misc	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:526	live	area_misc_hilbertshotelstorage	0	0
 type	/area/misc/survivalpod	/area/misc	code/modules/mining/equipment/survival_pod.dm:3	live	area_misc_survivalpod	0	0
 type	/area/shuttle	/area	code/game/area/areas/shuttles.dm:6	base	area_shuttle	1	0

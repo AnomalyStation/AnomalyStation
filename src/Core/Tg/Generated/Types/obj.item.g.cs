@@ -38598,9 +38598,9 @@ public partial class obj_item_eyesnatcher
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:5
-[DmPath("/obj/item/hilbertshotel"), DmGeneratedOnly, DmInert]
-public partial class obj_item_hilbertshotel : obj_item
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/hilbertshotel")]
+public partial class obj_item_hilbertshotel
 {
     public datum_map_template_hilbertshotel hotelRoomTemp; // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:11
     public datum_map_template_hilbertshotel_empty hotelRoomTempEmpty; // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:12
@@ -38630,9 +38630,9 @@ public partial class obj_item_hilbertshotel : obj_item
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:535
-[DmPath("/obj/item/abstracthotelstorage"), DmGeneratedOnly, DmInert]
-public partial class obj_item_abstracthotelstorage : obj_item
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:535 (the var block of a hand-written class)
+[DmPath("/obj/item/abstracthotelstorage")]
+public partial class obj_item_abstracthotelstorage
 {
     public object roomNumber; // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:539
     public obj_item_hilbertshotel parentSphere; // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:540

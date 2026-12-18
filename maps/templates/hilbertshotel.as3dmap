@@ -1,0 +1,183 @@
+anomaly-map 1
+source _maps/templates/hilbertshotel.dmm tg 1d99bd7f
+size 16 15 1
+chunk 32
+default /turf/closed/indestructible/hotelwall | /area/misc/hilbertshotel
+
+[chunk 1 1 1]
+1,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+2,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+4,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+5,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+6,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+7,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+8,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+9,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+10,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+11,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+12,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+13,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+14,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+15,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+16,15: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,14: /turf/open/space/bluespace | /area/misc/hilbertshotel
+16,14: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,13: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,13: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,13: /obj/structure/table/wood | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,13: /obj/structure/table/wood | /obj/structure/showcase/machinery/tv | /obj/machinery/light/small/directional/north | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,13: /obj/structure/table/wood | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,13: /obj/machinery/jukebox{req_access = null} | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,13: /obj/structure/dresser | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+10,13: /obj/structure/table/wood/fancy | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+11,13: /obj/structure/table/wood/fancy | /obj/structure/mirror/directional/north | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+12,13: /obj/structure/table/wood/fancy | /obj/machinery/light/small/directional/north | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+13,13: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+14,13: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+16,13: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,12: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+10,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+11,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+12,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+13,12: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+14,12: /obj/structure/table/wood/fancy | /obj/item/flashlight/lamp/green | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+16,12: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,11: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,11: /obj/structure/chair/comfy/brown{dir = 4} | /obj/machinery/light/small/directional/west | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,11: /obj/structure/table/wood/poker | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,11: /obj/structure/table/wood/poker | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,11: /obj/structure/table/wood/poker | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,11: /obj/structure/chair/comfy/brown{dir = 8} | /obj/machinery/light/small/directional/east | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,11: /obj/machinery/light/small/directional/west | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+10,11: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+11,11: /obj/effect/spawner/xmastree | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+12,11: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+13,11: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+14,11: /obj/structure/bed | /obj/effect/spawner/random/bedsheet/any | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+16,11: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,10: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,10: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,10: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,10: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,10: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,10: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+8,10: /obj/structure/mineral_door/wood | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,10: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+10,10: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+11,10: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+12,10: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+13,10: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+14,10: /obj/structure/bed | /obj/effect/spawner/random/bedsheet/any | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+16,10: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,9: /turf/open/space/bluespace | /area/misc/hilbertshotel
+2,9: /turf/closed/indestructible/hoteldoor | /area/misc/hilbertshotel
+3,9: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,9: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,9: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,9: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,9: /obj/machinery/light_switch/directional/east | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,9: /obj/machinery/light_switch/directional/west | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+10,9: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+11,9: /obj/machinery/light/small/directional/south | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+12,9: /obj/structure/closet/cabinet{anchored = 1} | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+13,9: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+14,9: /obj/structure/table/wood/fancy | /obj/item/food/grown/flower/poppy | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+16,9: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,8: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,8: /obj/machinery/light/small/directional/west | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,8: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,8: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,8: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,8: /obj/structure/closet/crate/bin | /obj/machinery/light/small/directional/east | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,8: /obj/structure/mineral_door/paperframe | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+16,8: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,7: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,7: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,7: /obj/structure/chair/stool/bar/directional/south | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,7: /obj/structure/chair/stool/bar/directional/south | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,7: /obj/structure/chair/stool/bar/directional/south | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,7: /obj/structure/extinguisher_cabinet/directional/east | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,7: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+10,7: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+11,7: /obj/machinery/light/small/directional/north | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+12,7: /obj/structure/curtain | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+13,7: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+14,7: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+16,7: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,6: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,6: /obj/machinery/door/window/left/directional/north | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,6: /obj/structure/table/reinforced | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,6: /obj/structure/table/reinforced | /obj/effect/spawner/random/food_or_drink/three_course_meal | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,6: /obj/structure/table/reinforced | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,6: /obj/structure/table/reinforced | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,6: /obj/structure/mirror/directional/west | /obj/structure/sink/directional/east | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+10,6: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+11,6: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+12,6: /obj/structure/window/reinforced/tinted/spawner/directional/west | /obj/structure/window/reinforced/tinted/spawner/directional/north | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+13,6: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+14,6: /obj/machinery/shower/directional/west | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+16,6: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,5: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,5: /obj/machinery/light/small/directional/west | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,5: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,5: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,5: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,5: /obj/structure/table/reinforced | /obj/machinery/light/small/directional/east | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,5: /obj/structure/table/reinforced | /obj/item/soap/deluxe | /obj/machinery/light/small/directional/west | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+10,5: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+11,5: /obj/structure/toilet{dir = 8} | /obj/structure/window/reinforced/tinted/spawner/directional/north | /obj/structure/window/reinforced/tinted/spawner/directional/west | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+12,5: /obj/structure/window/reinforced/tinted/spawner/directional/west | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+13,5: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+14,5: /obj/item/bikehorn/rubberducky | /obj/machinery/light/small/directional/east | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+16,5: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,4: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,4: /obj/structure/table/reinforced | /obj/machinery/microwave | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,4: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,4: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,4: /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,4: /obj/machinery/smartfridge/food | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,4: /obj/structure/mirror/directional/west | /obj/structure/sink/directional/east | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+10,4: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+11,4: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+12,4: /obj/structure/window/reinforced/tinted/spawner/directional/west | /obj/structure/window/reinforced/tinted/spawner/directional/south | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+13,4: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+14,4: /obj/machinery/shower/directional/west | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+16,4: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,3: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,3: /obj/structure/table/reinforced | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+4,3: /obj/structure/table/reinforced | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+5,3: /obj/structure/table/reinforced | /obj/structure/sink/kitchen/directional/north | /obj/machinery/light/small/directional/south | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+6,3: /obj/structure/table/reinforced | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+7,3: /obj/structure/table/reinforced | /turf/open/indestructible/hotelwood | /area/misc/hilbertshotel
+9,3: /obj/structure/table/reinforced | /obj/item/soap/deluxe | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+10,3: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+11,3: /obj/machinery/light/small/directional/south | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+12,3: /obj/structure/curtain | /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+13,3: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+14,3: /turf/open/indestructible/hoteltile | /area/misc/hilbertshotel
+16,3: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,2: /turf/open/space/bluespace | /area/misc/hilbertshotel
+16,2: /turf/open/space/bluespace | /area/misc/hilbertshotel
+1,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+2,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+3,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+4,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+5,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+6,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+7,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+8,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+9,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+10,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+11,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+12,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+13,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+14,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+15,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
+16,1: /turf/open/space/bluespace | /area/misc/hilbertshotel
