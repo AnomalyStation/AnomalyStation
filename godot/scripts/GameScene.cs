@@ -1091,6 +1091,12 @@ public partial class GameScene : Node3D
             _rig.Pitch = 0f;
         }
         Vector3 feet = hasOwn ? new Vector3(TileSpace.WorldX(pose.X), TileSpace.WorldY(pose.Z) + standHeight + pose.Rise, TileSpace.WorldZ(pose.Y)) : Vector3.Zero; // DV371: a level change's rise
+        if (hasOwn && pose.Climb > 0f)
+        {
+            // DV1443: on a ladder the eye bobs and sways with each rung
+            (float bobUp, float bobRight) = ClimbShake.Eye(now, pose.Climb);
+            feet += new Vector3(MathF.Cos(_rig.Yaw) * bobRight, bobUp, -MathF.Sin(_rig.Yaw) * bobRight);
+        }
         bool typing = _imgui?.WantsText == true || _tguiHost?.Typing == true || SayOpen;
         // DV127: follow the same support as the drawn patient, including the offset of an extended tray.
         var proneAnchor = _rig.Mode == CameraMode.Orbit && onTurf && !ghost && !observing && !EditorOn ? _entities.ProneOrbitAnchor : null;

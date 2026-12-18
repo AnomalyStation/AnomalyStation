@@ -490,6 +490,38 @@ public partial class MapRenderer
         }
     }
 
+    // A part its state's clip moves (ModelEntry.Clips), as far into the clip as the state has been seen: the clip's move of its node from the rest pose its mesh
+    // was built in, made in the file's frame (the fit undone and done again), the part turned and placed with the model.
+    private Transform3D ClipTransform(StaticRecord record, ModelEntry model, string node, Vector3 pivot)
+    {
+        (float sx, float sy) = ModelMesh.Scale(model, TileSpace.TileSize, WorldScale.WallHeight, WorldScale.TableTop);
+        System.Numerics.Matrix4x4 m = record.Clip.FittedDelta(node, (float)(_clock - record.AnimationStart), sx, sy, model.FitWidth == "row" ? sy : sx);
+        var moved = new Transform3D(new Basis(new Vector3(m.M11, m.M12, m.M13), new Vector3(m.M21, m.M22, m.M23), new Vector3(m.M31, m.M32, m.M33)),
+            new Vector3(m.M41, m.M42, m.M43));
+        return new Transform3D(new Basis(Vector3.Up, record.ModelYaw), record.ModelOrigin + record.CarryOffset) * moved * new Transform3D(Basis.Identity, pivot);
+    }
+
+    private readonly HashSet<StaticRecord> _clipPlaying = new();
+
+    // Once per frame: the parts a clip moves follow it, and hold its last frame once it has played.
+    private void StepClips()
+    {
+        if (_clipPlaying.Count == 0)
+            return;
+        foreach (StaticRecord record in _clipPlaying)
+        {
+            if (record.Clip == null || record.Model == null)
+            {
+                record.ClipDone = true;
+                continue;
+            }
+            foreach ((PropInstance instance, string node, Vector3 pivot) in record.ClipParts)
+                record.Batch.SetModelTransform(instance, ClipTransform(record, record.Model, node, pivot));
+            record.ClipDone = _clock - record.AnimationStart >= record.Clip.Length;
+        }
+        _clipPlaying.RemoveWhere(static r => r.ClipDone);
+    }
+
     // A spinning part (ModelPart.Spin) at the renderer's clock.
     private Transform3D SpinTransform(StaticRecord record, Vector3 pivot, Vector3 axis, float speed)
         => new Transform3D(new Basis(Vector3.Up, record.ModelYaw), record.ModelOrigin + record.CarryOffset)

@@ -352,6 +352,25 @@ public sealed class ModelLibrary
         }
     }
 
+    private readonly Dictionary<(string File, string Clip), ModelClip> _clips = new();
+
+    /// <summary>The clip <paramref name="clip"/> of the model file <paramref name="file"/> (ModelEntry.Clips), read once; null when it cannot be read (reported once: the parts stand at rest).</summary>
+    public ModelClip ClipOf(string file, string clip)
+    {
+        if (_clips.TryGetValue((file, clip), out ModelClip read))
+            return read;
+        try
+        {
+            read = ModelClip.Of(ReadFile(file), clip);
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or System.Text.Json.JsonException or KeyNotFoundException or IndexOutOfRangeException or ArgumentException)
+        {
+            GD.PushWarning($"ModelLibrary: {file}, clip {clip}: {e.Message}; its parts stand at rest.");
+        }
+        _clips[(file, clip)] = read;
+        return read;
+    }
+
     /// <summary>
     /// A <see cref="ModelTexture.Model"/> part as the pieces it is drawn with, one per material it uses: its mesh and its picture in the prop atlas (the material's
     /// image with its tile transform, the entry's own image for a kit's variant, or a swatch of a plain material's colour: glass, water). A material whose name has

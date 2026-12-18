@@ -53,6 +53,9 @@ public sealed class GlbMeshNode
     public string Name = string.Empty;
     public Matrix4x4 World = Matrix4x4.Identity;
 
+    /// <summary>Its parent's <see cref="World"/> (identity for a root): with it a clip's keys, which are the node's own, give its world pose (<see cref="ModelClip"/>).</summary>
+    public Matrix4x4 Parent = Matrix4x4.Identity;
+
     /// <summary>The node's own scale (its rest pose's; a zero one read as 1, <see cref="GlbReader"/>).</summary>
     public Vector3 Scale = Vector3.One;
 
@@ -196,7 +199,7 @@ public sealed class GlbFile
                 _overlayMount = mount.GetString();
             if (node.TryGetProperty("mesh", out JsonElement mesh))
             {
-                var meshNode = new GlbMeshNode { Name = node.TryGetProperty("name", out JsonElement n) ? n.GetString() ?? string.Empty : string.Empty, World = world, Scale = NodeScale(node) };
+                var meshNode = new GlbMeshNode { Name = node.TryGetProperty("name", out JsonElement n) ? n.GetString() ?? string.Empty : string.Empty, World = world, Parent = parent, Scale = NodeScale(node) };
                 JsonElement meshJson = _root.GetProperty("meshes")[mesh.GetInt32()];
                 string[] shapeNames = meshJson.TryGetProperty("extras", out JsonElement meshExtras) && meshExtras.ValueKind == JsonValueKind.Object
                     && meshExtras.TryGetProperty("targetNames", out JsonElement targetNames) && targetNames.ValueKind == JsonValueKind.Array

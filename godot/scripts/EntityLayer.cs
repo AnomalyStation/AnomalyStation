@@ -467,7 +467,7 @@ public partial class EntityLayer : Node3D
             if (e.Billboard != null)
             {
                 bool swaying = steps && e.Walk != null && shownAsPicture && e.Billboard.Visible;
-                e.Billboard.Sway = swaying ? (float)e.Walk.Roll : 0f;
+                e.Billboard.Sway = (swaying ? (float)e.Walk.Roll : 0f) + ClimbShake.Sway(nowSeconds, pose.Climb); // DV1443: a ladder's climber rocks with each rung
                 if (swaying)
                     e.Billboard.Position += Vector3.Up * (float)e.Walk.Lift;
             }

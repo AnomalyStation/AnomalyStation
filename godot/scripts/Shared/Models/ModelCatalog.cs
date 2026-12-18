@@ -401,6 +401,13 @@ public sealed class ModelEntry
     public string FitHeight = "wall";
 
     /// <summary>
+    /// The catalog's <c>"clips"</c>: an icon state and the glTF clip of the parts' files played when the thing takes that state (a stepladder's
+    /// <c>stepladder_unfolding</c>: <c>unfold</c>). It plays once from when the client first sees the state and holds its last frame; each part whose node the clip
+    /// keys moves with it (<see cref="ModelClip"/>). In a state with no clip the parts stand in the rest pose their meshes were built in.
+    /// </summary>
+    public Dictionary<string, string> Clips = new(StringComparer.Ordinal);
+
+    /// <summary>
     /// Source metres: a connected piece of the model that stays at or below this height (a table's leg) keeps its proportions when the width is stretched, scaled as the
     /// height is about its own centre, which moves with the stretch. 0: none.
     /// </summary>
@@ -717,6 +724,9 @@ public sealed class ModelCatalog
                 entry.LiveAnyState = liveAnyState.GetBoolean();
             if (e.TryGetProperty("flickFrame", out JsonElement flickFrame))
                 entry.FlickFrame = flickFrame.GetInt32();
+            if (e.TryGetProperty("clips", out JsonElement clips))
+                foreach (JsonProperty clip in clips.EnumerateObject())
+                    entry.Clips[clip.Name] = clip.Value.GetString() ?? throw new InvalidDataException($"model {entry.Id}: the clip of {clip.Name} is a name");
             if (e.TryGetProperty("flash", out JsonElement flash))
             {
                 entry.FlashMaterial = flash.GetProperty("material").GetString();

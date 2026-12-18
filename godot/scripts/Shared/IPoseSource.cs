@@ -17,7 +17,7 @@ namespace Anomaly.Client.Shared;
 /// <param name="Yaw">Where a capsule mob looks, 0 to 255 per turn clockwise from north (NetField.Yaw), interpolated; the billboard picks its frame from the viewer's angle to it (D104).</param>
 /// <param name="Posture">tg's body position and lying angle (Anomaly.Protocol.PostureBits): lying mobs are drawn on a floor-aligned quad (D104).</param>
 /// <param name="Rise">DV371: metres above (below, negative) the level's floor while the entity changes level (<see cref="LevelRise"/>).</param>
-public readonly record struct RenderPose(float X, float Y, int Z, byte Dir, byte Yaw, byte Posture, float Rise = 0f);
+public readonly record struct RenderPose(float X, float Y, int Z, byte Dir, byte Yaw, byte Posture, float Rise = 0f, float Climb = 0f);
 
 /// <summary>
 /// The poses the renderer draws (M2 scope 2d, 1.6): every other entity from its samples at the render time (the newest

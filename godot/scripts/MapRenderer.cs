@@ -1591,6 +1591,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             _doors.Remove(record);
         _closets.Remove(record);
         _partFlicks.Remove(record);
+        _clipPlaying.Remove(record);
         _sunTurning.Remove(record);
         _carried.Remove(record);
         _rideCarried.Remove(record);
@@ -1620,6 +1621,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.Blinking.Clear();
         record.FrameParts.Clear();
         record.SunHeads.Clear();
+        record.ClipParts.Clear();
+        record.Clip = null;
         record.Batch.Dirty = true;
     }
 
@@ -1638,7 +1641,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         {
             record.CarryBase = record.Instances.Select(i => i.Transform).ToList();
             foreach (PropInstance instance in record.Instances)
-                if (!record.Hinged.Any(h => ReferenceEquals(h.Instance, instance)) && !record.Spinning.Any(h => ReferenceEquals(h.Instance, instance)))
+                if (!record.Hinged.Any(h => ReferenceEquals(h.Instance, instance)) && !record.Spinning.Any(h => ReferenceEquals(h.Instance, instance))
+                    && !record.ClipParts.Any(h => ReferenceEquals(h.Instance, instance)))
                     record.Batch.SetModelTransform(instance, instance.Transform with { Origin = instance.Transform.Origin + record.CarryOffset });
         }
         AttachToRecord(record);
@@ -2230,6 +2234,14 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             if (!_closets.Contains(record))
                 _closets.Add(record);
         }
+        // the clip of its state (ModelEntry.Clips: a stepladder unfolding) moves the parts whose nodes it keys, from when the state was first seen (StepClips)
+        // (keyed in the file of its first part)
+        if (model.Clips.TryGetValue(record.SeenState ?? string.Empty, out string clipName))
+        {
+            record.Clip = _models.ClipOf(model.Parts[placements[0].Part].File, clipName);
+            record.ModelOrigin = origin;
+            record.ModelYaw = parts[0].Yaw;
+        }
         // a lamp's light layer carries its glow plus 2, so the shader gives lamps their own strength (anomaly_lamp_glow)
         float lampMark = record.Placed.Shape == RenderKind.LightFixture ? 2f : 0f;
         float lying = QuarterTurn(entry);
@@ -2267,6 +2279,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 var openScale = new Vector3(spec.OpenScale.X, spec.OpenScale.Y, spec.OpenScale.Z);
                 instance.Transform = HingeTransform(record, pivot, axis, spec.Degrees, move, spec.Flick, flickMove, openScale);
                 record.Hinged.Add((instance, pivot, axis, spec.Degrees, move, spec.Flick, flickMove, openScale));
+            }
+            else if (record.Clip != null && record.Clip.Keys(spec?.Node))
+            {
+                instance.Transform = ClipTransform(record, model, spec.Node, pivot);
+                record.ClipParts.Add((instance, spec.Node, pivot));
+                record.ClipDone = false;
+                _clipPlaying.Add(record);
             }
             else if (spec?.Pivot == true && spec.Spin != 0f)
             {
@@ -2610,6 +2629,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         StepClosets(dt);
         StepPartFlicks(dt);
+        StepClips();
         StepSunHeads(dt);
         StepBlinks();
         StepFrameParts();
@@ -3307,8 +3327,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             MoveStanding(record, record.CarryOffset - before); // a tray's plant, a bed's sheet: nodes of their own, placed where the model was
             for (int i = 0; i < record.Instances.Count && i < record.CarryBase.Count; i++)
             {
-                if (record.Hinged.Any(h => ReferenceEquals(h.Instance, record.Instances[i])) || record.Spinning.Any(h => ReferenceEquals(h.Instance, record.Instances[i])))
-                    continue; // a door on its hinge: HingeTransform adds the offset
+                if (record.Hinged.Any(h => ReferenceEquals(h.Instance, record.Instances[i])) || record.Spinning.Any(h => ReferenceEquals(h.Instance, record.Instances[i]))
+                    || record.ClipParts.Any(h => ReferenceEquals(h.Instance, record.Instances[i])))
+                    continue; // a door on its hinge: HingeTransform adds the offset (as SpinTransform and ClipTransform do)
                 Transform3D at = record.CarryBase[i];
                 if (record.Model != null || record.Placed.Kind == PlacedKind.Piece) // a piece's instance is in its batch's piece mesh (DV403: a tram's walls)
                     record.Batch.SetModelTransform(record.Instances[i], at with { Origin = at.Origin + record.CarryOffset });
@@ -3319,6 +3340,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 record.Batch.SetModelTransform(instance, HingeTransform(record, pivot, axis, degrees, move, flick, flickMove, openScale));
             foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float speed) in record.Spinning)
                 record.Batch.SetModelTransform(instance, SpinTransform(record, pivot, axis, speed));
+            foreach ((PropInstance instance, string node, Vector3 pivot) in record.ClipParts)
+                record.Batch.SetModelTransform(instance, ClipTransform(record, record.Model, node, pivot));
             if (x == s.X && y == s.Y && z == s.Z && rise == 0f && s.Ride.IsNone && s.Flight.IsNone && s.Mount == 0 // (a pulled one moves again with its puller's next step,
                 && !(pushed is { } now && now == record.Cell)) // a pressed one with the own body's)
                 (rested ??= new List<StaticRecord>()).Add(record);

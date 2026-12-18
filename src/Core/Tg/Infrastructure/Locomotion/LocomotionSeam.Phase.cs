@@ -630,7 +630,19 @@ public static partial class LocomotionSeam
         // onto a ladder's tile is a climb (a ladder holds what stands above it: no fall ends there)
         if (z != tz && World.CurrentOrNull is World world && LadderAt(world, x, y, z))
             (c.State.X, c.State.Y) = LadderBody.Front(x, y, MotionMath.Quantize(MotionMath.DefaultRadius));
+        // DEVIATION(DV1443): a stepladder's climber arrives on the middle of its platform going up (from its edge the capsule slid off into
+        // the open space beside it and fell), and against its step side going down, where the client drew the climb (LadderPull)
+        else if (z == tz + 1 && World.CurrentOrNull is World up && StepladderAt(up, x, y, tz))
+            (c.State.X, c.State.Y) = (x * MotionMath.SubunitsPerTile, y * MotionMath.SubunitsPerTile);
+        else if (z == tz - 1 && Math.Abs(x - tx) + Math.Abs(y - ty) == 1 && World.CurrentOrNull is World down && StepladderAt(down, tx, ty, z))
+        {
+            int edge = MotionMath.SubunitsPerTile / 2 - MotionMath.Quantize(MotionMath.DefaultRadius);
+            (c.State.X, c.State.Y) = (x * MotionMath.SubunitsPerTile + (tx - x) * edge, y * MotionMath.SubunitsPerTile + (ty - y) * edge);
+        }
     }
+
+    private static bool StepladderAt(World world, int x, int y, int z)
+        => MapView.TurfAt(world, x, y, z) is turf cell && Dm.locate<obj_structure_stepladder>(cell) != null;
 
     // tg's glide time of one tile in ticks: ICON_SIZE_ALL pixels at glide_size pixels per tick (8 by default: 4 ticks).
     internal static ushort GlideTicks(float glide_size)

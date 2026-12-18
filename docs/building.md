@@ -61,7 +61,7 @@ Wherever the docs write `godot-mono`, use your own Godot command.
 ## Build
 
 ```bash
-tools/convert-tg.sh                              # tg's icons and sounds into godot/assets/tg, the maps when maps/ is empty, the Godot import
+tools/convert-tg.sh                              # tg's icons and sounds into godot/assets/tg, with the port's own sprite sheets of godot/assets/sprites copied in, the maps when maps/ is empty, the Godot import
 dotnet build AnomalyStation.sln -c Release       # the core, the server, the tools and the tests (0 warnings expected)
 dotnet build godot/Anomaly.Client.csproj            # the client
 ```

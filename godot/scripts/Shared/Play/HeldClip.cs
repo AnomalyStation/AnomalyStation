@@ -68,22 +68,11 @@ public sealed class HeldClip
         if (age <= 0 || age >= Length)
             return (default, Quaternion.Identity);
         float t = (float)age;
-        Vector3 move = Lerp(_moveTimes, _moves, t, Vector3.Lerp);
-        Quaternion turn = Lerp(_turnTimes, _turns, t, Quaternion.Slerp);
+        Vector3 move = ModelClip.Sample(_moveTimes, _moves, t, Vector3.Lerp);
+        Quaternion turn = ModelClip.Sample(_turnTimes, _turns, t, Quaternion.Slerp);
         // the mirror image across the view's middle: x turned over, and so a turn's y and z
         return left
             ? (new HeldOffset(-move.X, move.Y, move.Z), new Quaternion(turn.X, -turn.Y, -turn.Z, turn.W))
             : (new HeldOffset(move.X, move.Y, move.Z), turn);
-    }
-
-    private static T Lerp<T>(float[] times, T[] values, float t, Func<T, T, float, T> blend)
-    {
-        int next = Array.FindIndex(times, k => k > t);
-        if (next < 0)
-            return values[^1];
-        if (next == 0)
-            return values[0];
-        float span = times[next] - times[next - 1];
-        return blend(values[next - 1], values[next], span > 0f ? (t - times[next - 1]) / span : 1f);
     }
 }

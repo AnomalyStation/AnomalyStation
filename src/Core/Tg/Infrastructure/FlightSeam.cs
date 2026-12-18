@@ -857,6 +857,22 @@ public sealed class FlightSeam
         (body.ImpactLevels, body.ImpactFrom) = (levels, from);
     }
 
+    /// <summary>
+    /// DEVIATION(DV1443): <paramref name="thing"/>, just made on its tile, falls to the floor from <paramref name="liftPixels"/> over it under
+    /// gravity (a folded stepladder's item, let go at the folded ladder's height). Nothing happens without gravity or while it already moves.
+    /// </summary>
+    public static void LetFall(atom_movable thing, float liftPixels)
+    {
+        World world = World.Current;
+        FlightSeam seam = Of(world);
+        if (thing?.loc is not turf here || seam._bodies.ContainsKey(thing.dm_id) || !Dm.truthy(thing.has_gravity(here)))
+            return;
+        (double x, double y, _) = seam.PointNow(thing, world.Tick);
+        var body = new Body { Thing = thing, Clock = world.Tick, Kind = Kind.Fall, Centring = false };
+        seam._bodies[thing.dm_id] = body;
+        seam.Restart(body, x, y, (int)Dm.num(here.z), liftPixels, 0, 0, 0, Gravity(world));
+    }
+
     // ---- the air's push ----
 
     /// <summary>

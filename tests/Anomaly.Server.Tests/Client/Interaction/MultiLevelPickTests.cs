@@ -80,4 +80,19 @@ public sealed class MultiLevelPickTests
         Assert.Equal((PickSurface.Wall, 4, 5, 2), (hit.Surface, hit.X, hit.Y, hit.Z));
         Assert.Equal(2.0, hit.HitUp, 6); // its top
     }
+    [Fact]
+    public void LookingDownFromTheTopOfAStepladderPicksItThroughTheOpenSpace()
+    {
+        // DV1443: a mob stands on the open space over a stepladder whose platform (its model box, grown a hand's thickness) reaches the upper floor's
+        // plane; looking almost straight down (pitch -85, facing south) it aims at the ladder under its feet to climb down
+        var world = new PickFixture { Levels = 2 };
+        world.Open.Add((5, 5, 2));
+        PickShape ladder = PickShape.BoxOf(9, PickSurface.StaticProp, 5, 5, 1, 8.04 - 0.04, 8.4 - 0.04, -0.04, 9.96 + 0.04, 9.6 + 0.04, 2.0 + 0.04, 2.0);
+        ladder.Yields = true;
+        world.AddStatic(ladder);
+        double p = -85 * Math.PI / 180;
+        var ray = new PickRay(PickFixture.CentreOf(5), PickFixture.CentreOf(5), 1.7, 2, 0, -Math.Cos(p), Math.Sin(p), WorldPicker.DefaultRange);
+        PickHit hit = new WorldPicker(world).Pick(ray, exclude: 0);
+        Assert.Equal((TargetKind.Entity, 9L, 1), (hit.Kind, hit.Id, hit.Z));
+    }
 }

@@ -215,6 +215,12 @@ public static class IconConverter
         }
         written += WriteIfChanged(Path.Combine(options.OutputDirectory, "gags", "index.json"), Encoding.UTF8.GetBytes(GagsReader.WriteIndex(wroteTypes))) ? 1 : 0;
 
+        // The port's own sprite sheets (godot/assets/sprites/<name>, next to godot/assets/tg) go to icons/obj/custom/ as if tg had them.
+        string ownSprites = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(options.OutputDirectory)), "sprites");
+        if (Directory.Exists(ownSprites))
+            foreach (string file in Directory.EnumerateFiles(ownSprites, "*", SearchOption.AllDirectories).Where(f => f.EndsWith(".png") || f.EndsWith(".json")))
+                written += WriteIfChanged(Path.Combine(options.OutputDirectory, "icons", "obj", "custom", Path.GetFileName(file)), File.ReadAllBytes(file)) ? 1 : 0;
+
         output.WriteLine($"Anomaly.Tools.Icons: {converted} icons ({states} states) and {gags} GAGS configs converted into {options.OutputDirectory} ({written} files written, {failed} failed)");
         return failed == 0 ? 0 : 1;
     }

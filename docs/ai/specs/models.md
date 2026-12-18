@@ -43,6 +43,8 @@ as long as one of the rules below fits. A thing whose icon no model names keeps 
   "dir": { "awayFromWall": true, "keepOnPush": true },     // read by the SERVER (DV56): the way the things it draws face, see "The way a thing faces"
   "flickFrame": 0,                                         // optional: this entry draws that frame (from 0) of a flick of its state (a mounted flash's mflash_flash):
                                                            //   while tg flicks it on a thing a model draws, each frame's entry stands in, then its own model comes back
+  "clips": { "stepladder_unfolding": "unfold" },           // optional: an icon state and the glTF clip (of its first part's file) played when the thing takes it:
+                                                           //   once, from when the client first sees the state, then held at its last frame; see "Clips"
   "parts": { "single": "furniture/.../table_single_4legs.glb", ... }
 }
 ```
@@ -114,6 +116,13 @@ are in `station_props/bathroom/water_effects.glb` (`tools/models/make_water_effe
   bonfire's grill): the live picture leaves them out, so they are not painted on the faces under that model as well. A part's `shape` applies one of
   its mesh's shape keys (glTF morph targets) at full weight, and a flick's `flickShown` (true or false) draws the part only while the flick holds it
   past halfway, or only otherwise: a desk bell swaps its dome for the same dome with the `Press` key applied while tg flicks `desk_bell_ring`.
+  An entry's `clips` (**Clips**) bind icon states to glTF clips of its file (keyframed node translation, rotation and scale, linear or step keys,
+  not cubic): while the thing shows such a state, every part whose `node` the clip keys moves as the clip moves that node, from when the client
+  first saw the state (a thing first seen part way through simply starts it then), and holds the clip's last frame once it has played; in a state
+  without a clip the parts stand in the rest pose their meshes were built in. The parts are MultiMesh instances, so a clip moves whole parts:
+  each part's transform is the clip's node pose composed with the inverse of its rest pose, in the file's frame (the fit's stretch undone and done
+  again, so a model fitted to the wall height keeps its folded shape). Clip parts take no `pivot`-driven hinge (ModelClip, MapRenderer.StepClips).
+  The deployed stepladder plays `unfold` in `stepladder_unfolding` and `fold` in `stepladder_folding`.
 - `sprite`: the entity's composed picture, with tg's overlays: every face takes the pixel of the front view of the source frame it
   stands on, half a pixel inside the face, so side faces continue the sprite's edge colours. The station airlocks use it, so the
   fill or the glass, the bolt and emergency lights, the panel and the weld are tg's overlays drawn on the model.

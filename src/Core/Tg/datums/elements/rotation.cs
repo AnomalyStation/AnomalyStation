@@ -120,6 +120,14 @@ public partial class datum_element_simple_rotation : datum_element
         if (!Dm.truthy(await object_to_rotate.Adjacent(user)))
             silent = TRUE;
 
+        // DEVIATION(DV1443): a stepladder does not turn under someone on it
+        if (object_to_rotate is obj_structure_stepladder stepladder && stepladder.occupied())
+        {
+            if (!Dm.truthy(silent))
+                object_to_rotate.balloon_alert(user, I18n.T("someone is on it!"));
+            return FALSE;
+        }
+
         if (Dm.truthy(Dm.bitand(rotation_flags, ROTATION_REQUIRE_WRENCH)))
         {
             if (!isliving(user))

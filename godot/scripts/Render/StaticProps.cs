@@ -144,6 +144,11 @@ internal sealed class StaticRecord
     /// <summary>A model's turning parts (ModelPart.Spin: a gravity generator's field ring): their pivot, axis and degrees per second.</summary>
     public readonly List<(PropInstance Instance, Vector3 Pivot, Vector3 Axis, float Speed)> Spinning = new();
 
+    /// <summary>A model's parts its state's clip moves (ModelEntry.Clips: a stepladder unfolding): their instances, nodes and pivots; the clip, played from AnimationStart.</summary>
+    public readonly List<(PropInstance Instance, string Node, Vector3 Pivot)> ClipParts = new();
+    public Anomaly.Client.Shared.Models.ModelClip Clip;
+    public bool ClipDone;
+
     /// <summary>A solar panel's or tracker's head instances (ModelRule.Sun): their tilt pivot and the catalog's turn of their part; the aim they show.</summary>
     public readonly List<(PropInstance Instance, Vector3 Pivot, float YawOffset)> SunHeads = new();
     public Anomaly.Client.Shared.Models.SunHeadMotion SunMotion;

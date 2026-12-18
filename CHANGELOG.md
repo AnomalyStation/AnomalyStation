@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- A folding stepladder: carry it in both hands, unfold it under an opening and climb to the deck above; print it, buy it or find one around the station.
+
 ### Changed
 
 - Same F keys in every control preset: F1 admin ticket, F2 hides the HUD, F12 fullscreen; the ceiling, names and dev flashlight keys are gone.

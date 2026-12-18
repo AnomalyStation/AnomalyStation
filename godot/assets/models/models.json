@@ -1896,6 +1896,27 @@
       }
     },
     {
+      // the deployed stepladder (stepladder.dm): its top platform meets the next level's floor, so it is fitted to the level's height; steps on both sides along
+      // its dir (the model's ±z). Its legs and steps fold and unfold with the clips while it shows the unfolding and folding states.
+      "id": "stepladder",
+      "icons": ["icons/obj/custom/stepladder.dmi"],
+      "states": ["stepladder", "stepladder_unfolding", "stepladder_folding"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": "wall"},
+      "clips": {"stepladder_unfolding": "unfold", "stepladder_folding": "fold"},
+      "parts": {
+        "model": {"file": "structures/multilevel/stepladder.glb", "node": "Top_Platform"},
+        "Steps_Front": {"file": "structures/multilevel/stepladder.glb", "node": "Steps_Front"},
+        "Steps_Rear": {"file": "structures/multilevel/stepladder.glb", "node": "Steps_Rear"},
+        "Spreaders_Front": {"file": "structures/multilevel/stepladder.glb", "node": "Spreaders_Front"},
+        "Spreaders_Rear": {"file": "structures/multilevel/stepladder.glb", "node": "Spreaders_Rear"},
+        "Sleeves_Front": {"file": "structures/multilevel/stepladder.glb", "node": "Sleeves_Front"},
+        "Sleeves_Rear": {"file": "structures/multilevel/stepladder.glb", "node": "Sleeves_Rear"}
+      }
+    },
+    {
       // tg's multi-deck disposal trunks (disposal/multiz.dm; the owner's hub model, 2026-11-11): the up trunk's riser from the floor to the ceiling, the down trunk's floor collar
       // on the deck above it; each with the flat stub toward its port (its dir) that meets the floor's 2D pipe at the tile edge (the pipe sprite's 16 columns, at the disposal
       // pipes' lift); the model's stub looks north (turn).

@@ -25,6 +25,7 @@ public sealed class PoseSource : IPoseSource
     private double _dt;
     private double _clock; // the real time of the frames so far (seconds)
     private readonly Func<int, int, int, bool> _ladderAt;
+    private readonly Func<int, int, int, byte> _stepladderDir;
 
     public PoseSource(ReplicaWorld replica, OwnPrediction own)
     {
@@ -32,6 +33,7 @@ public sealed class PoseSource : IPoseSource
         _own = own;
         _buffer = new PoseSample[replica.History];
         _ladderAt = replica.LadderAt;
+        _stepladderDir = replica.StepladderDir;
     }
 
     // DEVIATION(DV1082): the pictures a dead basic mob's posture is decided by (DrawnPosture): the compositor and the tables of the replica,
@@ -213,9 +215,9 @@ public sealed class PoseSource : IPoseSource
             RenderPose p = track.Pose;
             float ramp = RampOn != null && RampOn(p.X, p.Y, p.Z, out float h) ? h : 0f;
             // DV397: a ladder's climber is drawn on the ladder
-            (float px, float py) = track.Pull.Pull(p.X, p.Y, p.Z, entity.State.Ride, _renderTick, _replica.Tick, _dt, _ladderAt);
+            (float px, float py) = track.Pull.Pull(p.X, p.Y, p.Z, entity.State.Ride, _renderTick, _replica.Tick, _dt, _ladderAt, _stepladderDir, entity.State.Dir, _replica.IsSolid);
             // DV416: a free motion's height above its level's floor counts as the drawn height, so its fall to the level below is no jump to ease
-            track.Pose = p with { X = px, Y = py, Rise = track.Rise.Rise(p.X, p.Y, p.Z, ramp + track.Lift, entity.State.Ride, _renderTick, _replica.Tick, _clock) + track.Lift };
+            track.Pose = p with { X = px, Y = py, Climb = (float)track.Pull.Share, Rise = track.Rise.Rise(p.X, p.Y, p.Z, ramp + track.Lift, entity.State.Ride, _renderTick, _replica.Tick, _clock) + track.Lift };
         }
         pose = track.Pose;
         return track.Has;
