@@ -74,6 +74,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B26 | The deathmatch minigame | 2 | 8 | **done**, section 7 |
 | B39 | The player side's last rows: the award sites, the say window's light mode, stale rows; the vis_contents click catcher, the tgui kit's leftovers, the command bar and the preferences window follow | 14 | 20900 | done (4 parts) |
 | B40 | Group 2's last rows: the file sent to a client (the jukebox's uploaded tracks, an uploaded round end sound, the jukebox and map export downloads), the stale rows | 11 | 8 | **done** (3 parts), section 7 |
+| B41 | Group 2's last code rows: the sound emitter's admin side, the own notes and playtime verbs (stale), the duplicate achievement row | 3 | 1 | **done**, section 7 |
 
 315 rows in packages (4 of them partly done, narrowed), 29 stale on main (section 5), 2 handed to computer A's wizard
 sweep (section 4): 346 in all. About 147 hours. Each row's package id is in the inventory's
@@ -928,3 +929,5 @@ climbing rope name the player's real key: protocol 119's KeyLayout message (id 4
 key form, sent on joining and after a rebind; the server keeps only names of datums that exist, at most 128 datums with 3 keys each, and a datum the
 client lists with no key is unbound (tg's text for no key). Tests: `ProtocolV119KeyLayoutTests`, `KeyLayoutGameplayTests` (seed 20901),
 `PreferencesGameWindowTests`, `ChatLogTests`.
+
+**B41.** The admin's sound emitter (`admin/sound_emitter.dm`) is a live type: a ghost's click opens its edit window for an admin with the sound right (anyone else only examines it), the window's links set the label, sound file (one of the game's own sounds, as the sound verbs, DV1039), volume, mode, range and radius, Alt-click or Play Sound activates it (local, or direct to the players in the radius, on the level or everywhere, through the sound preference, with the shield flick), and it refuses an unforced delete and the singularity. Left as rows: the lock tear and Hilbert's hotel door, whose `attack_ghost` waits with their types. The own notes and playtime verbs were already listed in the stat panel's OOC tab (assigned from the config's flags and listed by init_verbs), so that row is stale; the Rust path's achievement row was a duplicate of group 4's heretic row. Tests: `SoundEmitterTests` (seeds 20940, 20941), `OwnNotesAndPlaytimeVerbsTests` (20942, 20943).

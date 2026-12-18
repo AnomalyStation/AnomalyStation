@@ -97511,16 +97511,16 @@ type	/obj/effect/station_crash	/obj/effect	code/modules/admin/fun_balloon.dm:147
 proc	/obj/effect/station_crash	Initialize	code/modules/admin/fun_balloon.dm:155	mapload	yes	full	proc
 proc	/obj/effect/station_crash	shuttle_crash	code/modules/admin/fun_balloon.dm:160		yes	full	proc root
 type	/obj/effect/station_crash/devastating	/obj/effect/station_crash	code/modules/admin/fun_balloon.dm:170	live	obj_effect_station_crash_devastating	0	0
-type	/obj/effect/sound_emitter	/obj/effect	code/modules/admin/sound_emitter.dm:10	inert	obj_effect_sound_emitter	0	0
-proc	/obj/effect/sound_emitter	Destroy	code/modules/admin/sound_emitter.dm:25	force	no	-	proc
-proc	/obj/effect/sound_emitter	singularity_act	code/modules/admin/sound_emitter.dm:30		no	-	proc
-proc	/obj/effect/sound_emitter	singularity_pull	code/modules/admin/sound_emitter.dm:33	singularity,current_size	no	-	proc
-proc	/obj/effect/sound_emitter	examine	code/modules/admin/sound_emitter.dm:36	user	no	-	proc
-proc	/obj/effect/sound_emitter	attack_ghost	code/modules/admin/sound_emitter.dm:48	user	no	-	proc
-proc	/obj/effect/sound_emitter	click_alt	code/modules/admin/sound_emitter.dm:54	user	no	-	proc
-proc	/obj/effect/sound_emitter	edit_emitter	code/modules/admin/sound_emitter.dm:62	user	no	-	proc root
-proc	/obj/effect/sound_emitter	Topic	code/modules/admin/sound_emitter.dm:78	href,href_list	no	-	proc
-proc	/obj/effect/sound_emitter	activate	code/modules/admin/sound_emitter.dm:127	user	no	-	proc root
+type	/obj/effect/sound_emitter	/obj/effect	code/modules/admin/sound_emitter.dm:10	live	obj_effect_sound_emitter	1	0
+proc	/obj/effect/sound_emitter	Destroy	code/modules/admin/sound_emitter.dm:25	force	yes	full	proc
+proc	/obj/effect/sound_emitter	singularity_act	code/modules/admin/sound_emitter.dm:30		yes	full	proc
+proc	/obj/effect/sound_emitter	singularity_pull	code/modules/admin/sound_emitter.dm:33	singularity,current_size	yes	full	proc
+proc	/obj/effect/sound_emitter	examine	code/modules/admin/sound_emitter.dm:36	user	yes	full	proc
+proc	/obj/effect/sound_emitter	attack_ghost	code/modules/admin/sound_emitter.dm:48	user	yes	full	proc
+proc	/obj/effect/sound_emitter	click_alt	code/modules/admin/sound_emitter.dm:54	user	yes	full	proc
+proc	/obj/effect/sound_emitter	edit_emitter	code/modules/admin/sound_emitter.dm:62	user	yes	full	proc root
+proc	/obj/effect/sound_emitter	Topic	code/modules/admin/sound_emitter.dm:78	href,href_list	yes	full	proc
+proc	/obj/effect/sound_emitter	activate	code/modules/admin/sound_emitter.dm:127	user	yes	full	proc root
 type	/obj/effect/gateway	/obj/effect	code/modules/antagonists/cult/cult_structures.dm:212	inert	obj_effect_gateway	0	0
 proc	/obj/effect/gateway	singularity_act	code/modules/antagonists/cult/cult_structures.dm:219		no	-	proc
 proc	/obj/effect/gateway	singularity_pull	code/modules/antagonists/cult/cult_structures.dm:222	singularity,current_size	no	-	proc

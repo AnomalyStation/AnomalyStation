@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 121 rows over 70 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 118 rows over 69 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -125,9 +125,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_effect_bump_teleporter), "singularity_pull"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:29)
         (typeof(obj_effect_beam), "singularity_act"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:15)
         (typeof(obj_effect_beam), "singularity_pull"), // /obj/effect/beam (tg: code/game/objects/effects/misc.dm:18)
-        (typeof(obj_effect_sound_emitter), "click_alt"), // /obj/effect/sound_emitter (tg: code/modules/admin/sound_emitter.dm:54)
-        (typeof(obj_effect_sound_emitter), "singularity_act"), // /obj/effect/sound_emitter (tg: code/modules/admin/sound_emitter.dm:30)
-        (typeof(obj_effect_sound_emitter), "singularity_pull"), // /obj/effect/sound_emitter (tg: code/modules/admin/sound_emitter.dm:33)
         (typeof(obj_effect_gateway), "singularity_act"), // /obj/effect/gateway (tg: code/modules/antagonists/cult/cult_structures.dm:219)
         (typeof(obj_effect_gateway), "singularity_pull"), // /obj/effect/gateway (tg: code/modules/antagonists/cult/cult_structures.dm:222)
         (typeof(obj_effect_cult_turf), "singularity_act"), // /obj/effect/cult_turf (tg: code/modules/antagonists/cult/cult_turf_overlay.dm:16)

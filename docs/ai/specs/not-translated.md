@@ -1304,7 +1304,7 @@ inquisitive ghost preference; the client's `Supermatter` and `NtosSupermatter` w
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner (minigames), the lock tear (antagonists), Hilbert's hotel door (section 312); the portals, ladders, gateway, the carp rift (section 403) and the spider egg cluster (section 404) are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
+| the inert types' own `attack_ghost`: the CTF spawner (minigames), the lock tear (antagonists), Hilbert's hotel door (section 312); the sound emitter (admin), the portals, ladders, gateway, the carp rift (section 403) and the spider egg cluster (section 404) are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
 
 ## 86. The station alert and atmospheric alert consoles, Canary, the power flow control console (E6, D287)
 
@@ -4613,7 +4613,6 @@ AD13d1 made tg's notes, memos, watchlist and messages, the known alts panel, the
 | `code/modules/client/client_procs.dm:587` | `convert_notes_sql`, the import of BYOND's old notes savefile | a key's first connection | none (the port never had that savefile) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:401`, `:907` | `add_system_note` for a spoofed client version and the aimbot check | a login, a suspicious click rate | none | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:566` | `validate_key_in_db` | a login | none | `modules/client/client_procs.cs` |
-| `code/modules/client/verbs/ooc.dm` (`self_notes`, `self_playtime`) | a player's menu entry for their own notes and playtime (the verbs work; the stat panel lists mob verbs only and the escape menu has no button) | a player | the client's verb menu | `modules/client/verbs/ooc.cs` |
 
 ## 299. Polls, sticky bans, the VPN whitelist and the achievements panel (D362 AD13, D370)
 

@@ -41,9 +41,9 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 |---|---|---|---|---|---|---|---|
 | `Dm.Deferred` sites | 0 | 15 | 116 | 0 | 0 | 5 | 136 |
 | `live-partial.txt` rows | 0 | 54 | 24 | 0 | 0 | 0 | 78 |
-| `not-translated.md` rows | 2 | 122 | 212 | 4 | 86 | 0 | 426 |
+| `not-translated.md` rows | 2 | 120 | 212 | 4 | 86 | 0 | 424 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 196 | 353 | 4 | 86 | 5 | 646 |
+| All | 2 | 194 | 353 | 4 | 86 | 5 | 644 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -572,7 +572,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (5 items)
+### Group 2: the interface and the admin tools (2 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -592,7 +592,6 @@ D359); the achievements (D332's, allowed by D359).
 | System | Items | Examples |
 |---|---|---|
 | interface: the client checks | 2 | the client |
-| one item each | 3 | the inert types' own `attack_ghost`: the; `code/modules/client/verbs/ooc.dm` (`sel; `heretic/knowledge/rust_lore.dm:250` |
 
 | admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
 | interface: one item each | 14 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
@@ -628,7 +627,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | antag: abductors | 8 | camera_advanced.dm:150; construction_con; projectile/beams.dm:430; implants/implant_abductor.dm; abductor/equipment/glands/heal.dm, viral ... |
 | blob plan B5 | 7 | code/modules/antagonists/blob/structures; /mob/eye/blob create_spore; /mob/eye/blob create_blobbernaut; /mob/eye/blob pick_blobbernaut_candidate ... |
 | antag: traitor stealing objectives | 6 | `code/game/gamemodes/objective_items.dm:; `code/game/objects/items/weaponry/melee/ |
-| antagonists | 5 | antagonists, objectives, the uplink, the; brain_item.dm:528, :581, species_types/ ; `antagonists/cult/cult_items.dm:668`, `c; `antagonists/heretic/heretic_knowledge.d ... |
+| antagonists | 5 | antagonists, objectives, the uplink, the; brain_item.dm:528, :581, species_types/ ; `antagonists/cult/cult_items.dm:668`, `c; `heretic/knowledge/rust_lore.dm:250`, `a ... |
 | antag: cult constructs | 3 | code/modules/power/singularity/narsie.dm; code/modules/mob/living/basic/cult/const |
 | blob plan B7 | 3 | `code/modules/mob/living/brain/brain.dm:; cell_lines/common.dm blob spore, blobber; `code/modules/antagonists/blob/blob_anta |
 | antag: blood worms | 3 | code/modules/antagonists/changeling/powe; antagonists/blood_worm/blood_worm_mob.dm; `blood_worm/blood_worm_host_handling.dm: |
