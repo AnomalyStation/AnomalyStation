@@ -219,7 +219,7 @@ public partial class GasLayer : Node3D
         float tile = TileSpace.TileSize, height = TileSpace.LevelHeight;
         foreach (Cell cell in _cells.Values)
         {
-            if (!LevelShown(cell.Z) || (Sight != null && !Sight.CellVisible(cell.X, cell.Y, cell.Z)))
+            if (!LevelShown(cell.Z) || (Sight != null && !Sight.CellVisible(cell.X, cell.Y, Sight.Z))) // the own level's sight over the stack's levels
                 continue;
             float cx = TileSpace.WorldX(cell.X), cy = TileSpace.WorldY(cell.Z) + height / 2f, cz = TileSpace.WorldZ(cell.Y);
             int o = i * 16;
