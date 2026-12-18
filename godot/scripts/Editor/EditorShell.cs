@@ -537,6 +537,7 @@ public sealed partial class EditorShell : CanvasLayer
             foreach (string icon in new[] { "grabber", "h_grabber", "v_grabber" })
                 theme.SetIcon(icon, split, none);
         }
+        theme.SetMeta(Anomaly.Client.Hud.PopupScale.SizedForScreen, true); // its sizes already carry the scale: PopupScale leaves its menus alone
         return theme;
     }
 }

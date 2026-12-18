@@ -22,7 +22,21 @@ public partial class PopupScale : Node
 
     private static readonly PlayOptions Defaults = new();
 
+    /// <summary>The meta a theme carries when its sizes are already in screen pixels (the map editor's): menus under it are not scaled again.</summary>
+    public const string SizedForScreen = "sized_for_screen";
+
     private static float Current(Node node) => For(node.GetTree().Root.GetVisibleRect().Size.Y);
+
+    private static bool UnderSizedTheme(Node node)
+    {
+        for (; node != null; node = node.GetParent())
+        {
+            Theme theme = node switch { Control c => c.Theme, Window w => w.Theme, _ => null };
+            if (theme != null && theme.HasMeta(SizedForScreen))
+                return true;
+        }
+        return false;
+    }
 
     private static void OnNodeAdded(Node node)
     {
@@ -40,6 +54,8 @@ public partial class PopupScale : Node
             int baseSize = 0; // the theme's own size, read at the first opening (a menu's theme may come after it is made)
             menu.AboutToPopup += () =>
             {
+                if (UnderSizedTheme(menu))
+                    return;
                 if (baseSize == 0)
                     baseSize = menu.GetThemeFontSize("font_size");
                 // Godot scales a popup by the scale of the control it opens from (Settings' and the tgui windows' own, after this signal):
