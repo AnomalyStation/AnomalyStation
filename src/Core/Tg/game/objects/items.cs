@@ -687,6 +687,21 @@ public partial class obj_item : obj
         if (!Dm.truthy(Dm.bitand(user.mobility_flags, MOBILITY_PICKUP)))
             return dot;
 
+        // DEVIATION(DV1705): an item that needs two hands is refused before it moves, with two_handed's wield() alert; tg picks it
+        // up first and wield() then drops it at the user's feet, dragging it off its spot.
+        if (HAS_TRAIT(this, TRAIT_NEEDS_TWO_HANDS))
+        {
+            string refusal = HAS_TRAIT(user, TRAIT_NO_TWOHANDING) ? I18n.T("can't wield!")
+                : Dm.truthy(user.get_inactive_held_item()) ? I18n.T("can't carry in one hand!")
+                : Dm.lt(user.usable_hands, 2) ? I18n.T("not enough hands!")
+                : null;
+            if (refusal != null)
+            {
+                balloon_alert(user, refusal);
+                return dot;
+            }
+        }
+
         if (!Dm.truthy(skip_grav))
         {
             //Heavy gravity makes picking up things very slow.

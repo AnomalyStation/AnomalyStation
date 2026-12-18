@@ -86,6 +86,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A two-handed item (a potted plant) you cannot carry now stays where it stood instead of jumping into your hand and dropping at your feet.
 - A docked shuttle's wall lamps light the shuttle again instead of leaving their light behind in transit.
 - The cursor mode hint stands in the middle of the screen again instead of drifting right onto the version tag.
 - The map editor's menus and dropdowns are their normal size again on large screens, not twice as big.

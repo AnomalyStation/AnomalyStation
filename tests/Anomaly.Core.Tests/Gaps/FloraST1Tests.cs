@@ -323,6 +323,28 @@ public class FloraST1Tests
     }
 
     [Fact]
+    public void A_potted_plant_stays_put_when_the_other_hand_is_full()
+    {
+        var (r, feed, bob) = Room(7309);
+        var plant = Place<obj_item_kirbyplants_organic_plant3>(r, 5, 4);
+        var knife = Hold<obj_item_knife_kitchen>(r, bob);
+        r.In(() => bob.swap_hand()); // the knife is now in the inactive hand
+        r.In(() => Assert.Null(bob.get_active_held_item()));
+        var spot = r.In(() => plant.loc);
+
+        // DV1705: refused before it moves, not picked up and dropped at Bob's feet
+        Use(r, bob, plant);
+        r.Step(2);
+        r.In(() =>
+        {
+            Assert.Same(spot, plant.loc);
+            Assert.Null(bob.get_active_held_item());
+            Assert.Same(knife, bob.get_inactive_held_item());
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void A_bonsai_trim_turns_a_plant_into_the_next_look()
     {
         var (r, feed, bob) = Room(7308);
