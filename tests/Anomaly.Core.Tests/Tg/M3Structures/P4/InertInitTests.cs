@@ -146,18 +146,15 @@ public class InertInitTests
     }
 
     [Fact]
-    public void AnInertClosedTurfAndAnInertSpaceTurfInitialize()
+    public void AnInertClosedTurfInitializes()
     {
+        // every subtype of /turf/open/space is live now, so only the closed turf has an inert subtype left to check
         var room = TgToyRoom.Create();
         using (room.World.Enter())
         {
             var wall = Dm.@new(FirstInertGenerated(typeof(turf_closed)), locate(3, 3, 1)) as turf;
             Assert.True(Dm.truthy(Dm.bitand(wall.flags_1, INITIALIZED_1)));
             Assert.NotNull(wall.baseturfs);
-
-            var space = Dm.@new(FirstInertGenerated(typeof(turf_open_space)), locate(4, 4, 1)) as turf_open_space;
-            Assert.True(Dm.truthy(Dm.bitand(space.flags_1, INITIALIZED_1)));
-            Assert.Same(turf_open_space.space_gas, space.air); // space_EXPENSIVE.dm:14
             Assert.Empty(room.RuntimeText);
         }
     }
