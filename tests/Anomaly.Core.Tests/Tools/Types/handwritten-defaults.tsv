@@ -251,6 +251,20 @@
 /datum/controller/subsystem/spatial_grid	can_fire	override	code/controllers/subsystem/spatial_gridmap.dm:87	{"K":"num","N":0}
 /datum/controller/subsystem/spatial_grid	dependencies	init	code/controllers/subsystem/spatial_gridmap.dm:88	{"K":"list","N":0,"L":[{"Value":{"K":"type","N":0,"S":"/datum/controller/subsystem/mapping"}}]}
 /datum/controller/subsystem/spatial_grid	name	override	code/controllers/subsystem/spatial_gridmap.dm:91	{"K":"str","N":0,"S":"Spatial Grid"}
+/datum/controller/subsystem/statpanels	global_data	decl	code/controllers/subsystem/statpanel.dm:8	{"K":"null","N":0}
+/datum/controller/subsystem/statpanels	name	override	code/controllers/subsystem/statpanel.dm:2	{"K":"str","N":0,"S":"Stat Panels"}
+/datum/controller/subsystem/statpanels	wait	override	code/controllers/subsystem/statpanel.dm:3	{"K":"num","N":4}
+/datum/controller/subsystem/statpanels	priority	override	code/controllers/subsystem/statpanel.dm:4	{"K":"num","N":390}
+/datum/controller/subsystem/statpanels	runlevels	override	code/controllers/subsystem/statpanel.dm:5	{"K":"num","N":15}
+/datum/controller/subsystem/statpanels	ss_flags	override	code/controllers/subsystem/statpanel.dm:6	{"K":"num","N":1}
+/datum/controller/subsystem/time_track	time_dilation_current	decl	code/controllers/subsystem/time_track.dm:6	{"K":"num","N":0}
+/datum/controller/subsystem/time_track	time_dilation_avg_fast	decl	code/controllers/subsystem/time_track.dm:8	{"K":"num","N":0}
+/datum/controller/subsystem/time_track	time_dilation_avg	decl	code/controllers/subsystem/time_track.dm:9	{"K":"num","N":0}
+/datum/controller/subsystem/time_track	time_dilation_avg_slow	decl	code/controllers/subsystem/time_track.dm:10	{"K":"num","N":0}
+/datum/controller/subsystem/time_track	last_tick_realtime	decl	code/controllers/subsystem/time_track.dm:14	{"K":"num","N":0}
+/datum/controller/subsystem/time_track	name	override	code/controllers/subsystem/time_track.dm:2	{"K":"str","N":0,"S":"Time Tracking"}
+/datum/controller/subsystem/time_track	wait	override	code/controllers/subsystem/time_track.dm:3	{"K":"num","N":100}
+/datum/controller/subsystem/time_track	runlevels	override	code/controllers/subsystem/time_track.dm:4	{"K":"num","N":15}
 /datum/controller/subsystem/vis_overlays	vis_overlay_cache	init	code/controllers/subsystem/vis_overlays.dm:7	{"K":"list","N":0,"L":[]}
 /datum/controller/subsystem/vis_overlays	currentrun	decl	code/controllers/subsystem/vis_overlays.dm:8	{"K":"null","N":0}
 /datum/controller/subsystem/vis_overlays	name	override	code/controllers/subsystem/vis_overlays.dm:2	{"K":"str","N":0,"S":"Vis contents overlays"}
@@ -352,7 +366,9 @@
 /datum/action/cooldown/spell/shapeshift	school	override	code/modules/spells/spell_types/shapeshift/_shapeshift.dm:11	{"K":"str","N":0,"S":"transmutation"}
 /datum/action/cooldown/spell/shapeshift	cooldown_time	override	code/modules/spells/spell_types/shapeshift/_shapeshift.dm:12	{"K":"num","N":100}
 /datum/pathfind	start	decl	code/__HELPERS/paths/path.dm:85	{"K":"null","N":0}
+/datum/pathfind/sssp	working_index	decl	code/__HELPERS/paths/sssp.dm:202	{"K":"null","N":0}
 /datum/can_pass_info	pass_flags	decl	code/__HELPERS/paths/path.dm:276	{"K":"num","N":0}
+/datum/path_map	start	decl	code/__HELPERS/paths/sssp.dm:10	{"K":"null","N":0}
 /datum/sort_instance	L	decl	code/__HELPERS/sorts/sort_instance.dm:15	{"K":"null","N":0}
 /datum/sort_instance	cmp	decl	code/__HELPERS/sorts/sort_instance.dm:18	{"K":"proc","N":0,"S":"/proc/cmp_numeric_asc"}
 /datum/sort_instance	associative	decl	code/__HELPERS/sorts/sort_instance.dm:21	{"K":"num","N":0}
@@ -623,6 +639,8 @@
 /datum/config_entry/keyed_list	default	init	code/controllers/configuration/config_entry.dm:176	{"K":"list","N":0,"L":[]}
 /datum/config_entry/keyed_list	dupes_allowed	override	code/controllers/configuration/config_entry.dm:177	{"K":"num","N":1}
 /datum/config_entry/keyed_list	vv_VAS	override	code/controllers/configuration/config_entry.dm:178	{"K":"num","N":0}
+/datum/feedback_variable	key_type	decl	code/controllers/subsystem/blackbox.dm:288	{"K":"null","N":0}
+/datum/feedback_variable	json	init	code/controllers/subsystem/blackbox.dm:289	{"K":"list","N":0,"L":[]}
 /datum/qdel_item	name	decl	code/controllers/subsystem/garbage.dm:326	{"K":"str","N":0,"S":""}
 /datum/qdel_item	qdels	decl	code/controllers/subsystem/garbage.dm:327	{"K":"num","N":0}
 /datum/qdel_item	destroy_time	decl	code/controllers/subsystem/garbage.dm:328	{"K":"num","N":0}
@@ -880,6 +898,12 @@
 /datum/status_effect/temporary_blindness	tick_interval	override	code/datums/status_effects/debuffs/vision/blindness.dm:94	{"K":"num","N":20}
 /datum/status_effect/temporary_blindness	alert_type	override	code/datums/status_effects/debuffs/vision/blindness.dm:95	{"K":"null","N":0}
 /datum/status_effect/temporary_blindness	remove_on_fullheal	override	code/datums/status_effects/debuffs/vision/blindness.dm:96	{"K":"num","N":1}
+/datum/status_effect/crucible_soul	location	decl	code/modules/antagonists/heretic/status_effects/buffs.dm:11	{"K":"null","N":0}
+/datum/status_effect/crucible_soul	id	override	code/modules/antagonists/heretic/status_effects/buffs.dm:5	{"K":"str","N":0,"S":"Blessing of Crucible Soul"}
+/datum/status_effect/crucible_soul	status_type	override	code/modules/antagonists/heretic/status_effects/buffs.dm:6	{"K":"num","N":3}
+/datum/status_effect/crucible_soul	duration	override	code/modules/antagonists/heretic/status_effects/buffs.dm:7	{"K":"num","N":400}
+/datum/status_effect/crucible_soul	alert_type	override	code/modules/antagonists/heretic/status_effects/buffs.dm:8	{"K":"type","N":0,"S":"/atom/movable/screen/alert/status_effect/crucible_soul"}
+/datum/status_effect/crucible_soul	show_duration	override	code/modules/antagonists/heretic/status_effects/buffs.dm:9	{"K":"num","N":1}
 /datum/status_effect/slimerecall	bluespace	decl	code/modules/research/xenobiology/crossbreeding/_status_effects.dm:63	{"K":"null","N":0}
 /datum/status_effect/slimerecall	id	override	code/modules/research/xenobiology/crossbreeding/_status_effects.dm:57	{"K":"str","N":0,"S":"slime_recall"}
 /datum/status_effect/slimerecall	duration	override	code/modules/research/xenobiology/crossbreeding/_status_effects.dm:58	{"K":"num","N":-1}
@@ -984,6 +1008,8 @@
 /datum/component/radioactive_exposure	dupe_mode	override	code/datums/components/radioactive_exposure.dm:3	{"K":"num","N":1}
 /datum/component/plumbing	reagents	decl	code/datums/components/plumbing/_plumbing.dm:6	{"K":"null","N":0}
 /datum/component/plumbing	dupe_mode	override	code/datums/components/plumbing/_plumbing.dm:2	{"K":"num","N":1}
+/datum/component/living_heart	action	decl	code/modules/antagonists/heretic/heretic_living_heart.dm:12	{"K":"null","N":0}
+/datum/component/ctf_player	team	decl	code/modules/capture_the_flag/ctf_player_component.dm:4	{"K":"null","N":0}
 /datum/looping_sound/spectre_meter	mid_sounds	override	code/modules/modular_computers/file_system/programs/maintenance/spectre_meter.dm:115	{"K":"null","N":0}
 /datum/looping_sound/spectre_meter	mid_length	override	code/modules/modular_computers/file_system/programs/maintenance/spectre_meter.dm:116	{"K":"num","N":2}
 /datum/looping_sound/spectre_meter	volume	override	code/modules/modular_computers/file_system/programs/maintenance/spectre_meter.dm:117	{"K":"num","N":12}
@@ -1619,6 +1645,8 @@
 /datum/round_event/scrubber_overflow	forced_reagent_type	decl	code/modules/events/scrubber_overflow.dm:21	{"K":"null","N":0}
 /datum/round_event/scrubber_overflow	announce_when	override	code/modules/events/scrubber_overflow.dm:12	{"K":"num","N":1}
 /datum/round_event/scrubber_overflow	start_when	override	code/modules/events/scrubber_overflow.dm:13	{"K":"num","N":5}
+/datum/round_event/wisdomcow	forced_reagent_type	decl	code/modules/events/wisdomcow.dm:23	{"K":"null","N":0}
+/datum/round_event/wizard/deprevolt	picked_department	decl	code/modules/events/wizard/departmentrevolt.dm:19	{"K":"null","N":0}
 /datum/buildmode_mode/outfit	dressuptime	decl	code/modules/buildmode/submodes/outfit.dm:3	{"K":"null","N":0}
 /datum/buildmode_mode/outfit	key	override	code/modules/buildmode/submodes/outfit.dm:2	{"K":"str","N":0,"S":"outfit"}
 /datum/bounty/reagent	required_volume	decl	code/modules/cargo/bounties/reagent.dm:2	{"K":"num","N":10}
@@ -2783,6 +2811,37 @@
 /mob/living/basic/bot/mulebot	hackables	override	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:37	{"K":"str","N":0,"S":"obstacle detection circuits"}
 /mob/living/basic/bot/mulebot	possessed_message	override	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:38	{"K":"str","N":0,"S":"You are a MULEbot! Do your best to make sure that packages get to their destination!"}
 /mob/living/basic/bot/mulebot	ai_controller	override	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:39	{"K":"type","N":0,"S":"/datum/ai_controller/basic_controller/bot/mulebot"}
+/mob/living/basic/voidwalker	telepathy	decl	code/modules/antagonists/voidwalker/voidwalker_mob.dm:59	{"K":"type","N":0,"S":"/datum/action/cooldown/spell/list_target/telepathy/voidwalker"}
+/mob/living/basic/voidwalker	charge	decl	code/modules/antagonists/voidwalker/voidwalker_mob.dm:61	{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/charge/voidwalker"}
+/mob/living/basic/voidwalker	name	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:6	{"K":"str","N":0,"S":"voidwalker"}
+/mob/living/basic/voidwalker	desc	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:7	{"K":"str","N":0,"S":"A glass-like entity from the void between stars. You probably shouldn\u0027t stare."}
+/mob/living/basic/voidwalker	icon	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:8	{"K":"res","N":0,"S":"icons/mob/simple/voidwalker.dmi"}
+/mob/living/basic/voidwalker	icon_state	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:9	{"K":"str","N":0,"S":"voidwalker"}
+/mob/living/basic/voidwalker	mob_biotypes	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:11	{"K":"num","N":128}
+/mob/living/basic/voidwalker	maxHealth	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:12	{"K":"num","N":150}
+/mob/living/basic/voidwalker	health	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:13	{"K":"num","N":150}
+/mob/living/basic/voidwalker	physiology	init	code/modules/antagonists/voidwalker/voidwalker_mob.dm:14	{"K":"list","N":0,"L":[{"Key":{"K":"str","N":0,"S":"burn"},"Value":{"K":"num","N":0.66}},{"Key":{"K":"str","N":0,"S":"oxygen"},"Value":{"K":"num","N":0}}]}
+/mob/living/basic/voidwalker	pressure_resistance	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:16	{"K":"num","N":200}
+/mob/living/basic/voidwalker	combat_mode	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:17	{"K":"num","N":1}
+/mob/living/basic/voidwalker	obj_damage	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:19	{"K":"num","N":15}
+/mob/living/basic/voidwalker	melee_damage_lower	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:21	{"K":"num","N":12}
+/mob/living/basic/voidwalker	melee_damage_upper	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:22	{"K":"num","N":15}
+/mob/living/basic/voidwalker	melee_attack_cooldown	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:23	{"K":"num","N":8}
+/mob/living/basic/voidwalker	melee_damage_type	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:25	{"K":"str","N":0,"S":"oxygen"}
+/mob/living/basic/voidwalker	attack_sound	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:27	{"K":"res","N":0,"S":"sound/items/weapons/shrink_hit.ogg"}
+/mob/living/basic/voidwalker	attack_vis_effect	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:28	{"K":"str","N":0,"S":"void"}
+/mob/living/basic/voidwalker	faction	init	code/modules/antagonists/voidwalker/voidwalker_mob.dm:30	{"K":"list","N":0,"L":[{"Value":{"K":"str","N":0,"S":"carp"}}]}
+/mob/living/basic/voidwalker	habitable_atmos	init	code/modules/antagonists/voidwalker/voidwalker_mob.dm:32	{"K":"null","N":0}
+/mob/living/basic/voidwalker	minimum_survivable_temperature	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:33	{"K":"num","N":0}
+/mob/living/basic/voidwalker	maximum_survivable_temperature	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:34	{"K":"num","N":1500}
+/mob/living/basic/voidwalker	basic_mob_flags	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:36	{"K":"num","N":1}
+/mob/living/basic/voidwalker	speed	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:37	{"K":"num","N":0}
+/mob/living/basic/voidwalker	hud_type	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:39	{"K":"type","N":0,"S":"/datum/hud/dextrous/voidwalker"}
+/mob/living/basic/voidwalker	hud_possible	init	code/modules/antagonists/voidwalker/voidwalker_mob.dm:40	{"K":"list","N":0,"L":[{"Value":{"K":"str","N":0,"S":"19"}}]}
+/mob/living/basic/voidwalker	sight	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:41	{"K":"num","N":20}
+/mob/living/basic/voidwalker	lighting_cutoff_red	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:44	{"K":"num","N":30}
+/mob/living/basic/voidwalker	lighting_cutoff_green	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:45	{"K":"num","N":15}
+/mob/living/basic/voidwalker	lighting_cutoff_blue	override	code/modules/antagonists/voidwalker/voidwalker_mob.dm:46	{"K":"num","N":30}
 /mob/living/basic/meteor_heart/opens_puzzle_door	id	decl	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:51	{"K":"null","N":0}
 /mob/living/basic/meteor_heart/opens_puzzle_door	queue_size	decl	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:53	{"K":"num","N":2}
 /mob/living/basic/guardian	overlay	decl	code/modules/mob/living/basic/guardian/guardian.dm:53	{"K":"null","N":0}
@@ -2854,6 +2913,27 @@
 /mob/living/basic/parrot	mob_size	override	code/modules/mob/living/basic/pets/parrot/_parrot.dm:38	{"K":"num","N":1}
 /mob/living/basic/parrot	gold_core_spawnable	override	code/modules/mob/living/basic/pets/parrot/_parrot.dm:39	{"K":"num","N":2}
 /mob/living/basic/parrot	ai_controller	override	code/modules/mob/living/basic/pets/parrot/_parrot.dm:41	{"K":"type","N":0,"S":"/datum/ai_controller/basic_controller/parrot"}
+/mob/living/basic/spider/giant/tarantula	charge	decl	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:366	{"K":"null","N":0}
+/mob/living/basic/spider/giant/tarantula	name	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:341	{"K":"str","N":0,"S":"tarantula"}
+/mob/living/basic/spider/giant/tarantula	desc	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:342	{"K":"str","N":0,"S":"Furry and black, it makes you shudder to look at it. This one has abyssal red eyes."}
+/mob/living/basic/spider/giant/tarantula	icon	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:343	{"K":"res","N":0,"S":"icons/mob/simple/arachnoid.dmi"}
+/mob/living/basic/spider/giant/tarantula	icon_state	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:344	{"K":"str","N":0,"S":"tarantula"}
+/mob/living/basic/spider/giant/tarantula	icon_living	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:345	{"K":"str","N":0,"S":"tarantula"}
+/mob/living/basic/spider/giant/tarantula	icon_dead	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:346	{"K":"str","N":0,"S":"tarantula_dead"}
+/mob/living/basic/spider/giant/tarantula	maxHealth	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:347	{"K":"num","N":400}
+/mob/living/basic/spider/giant/tarantula	health	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:348	{"K":"num","N":400}
+/mob/living/basic/spider/giant/tarantula	melee_damage_lower	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:349	{"K":"num","N":35}
+/mob/living/basic/spider/giant/tarantula	melee_damage_upper	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:350	{"K":"num","N":40}
+/mob/living/basic/spider/giant/tarantula	obj_damage	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:351	{"K":"num","N":100}
+/mob/living/basic/spider/giant/tarantula	physiology	init	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:352	{"K":"list","N":0,"L":[{"Key":{"K":"str","N":0,"S":"burn"},"Value":{"K":"num","N":1.25}},{"Key":{"K":"str","N":0,"S":"stamina"},"Value":{"K":"num","N":0}}]}
+/mob/living/basic/spider/giant/tarantula	speed	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:353	{"K":"num","N":6}
+/mob/living/basic/spider/giant/tarantula	player_speed_modifier	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:354	{"K":"num","N":-5.5}
+/mob/living/basic/spider/giant/tarantula	mob_size	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:355	{"K":"num","N":3}
+/mob/living/basic/spider/giant/tarantula	gold_core_spawnable	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:356	{"K":"num","N":0}
+/mob/living/basic/spider/giant/tarantula	web_speed	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:357	{"K":"num","N":0.7}
+/mob/living/basic/spider/giant/tarantula	web_type	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:358	{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/lay_web/sealer"}
+/mob/living/basic/spider/giant/tarantula	menu_description	override	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:359	{"K":"str","N":0,"S":"Tank spider variant with an enormous amount of health and damage, but is very slow when not on webbing. It also has a charge ability to close distance with a target after a small windup."}
+/mob/living/basic/spider/giant/tarantula	innate_actions	init	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:360	{"K":"list","N":0,"L":[{"Value":{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/charge/basic_charge"}},{"Value":{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/lay_web/solid_web"}},{"Value":{"K":"type","N":0,"S":"/datum/action/cooldown/mob_cooldown/lay_web/web_passage"}}]}
 /mob/eye/camera/remote/xenobio	allowed_area	decl	code/modules/research/xenobiology/xenobio_camera.dm:4	{"K":"null","N":0}
 /mob/eye/camera/remote/xenobio	visible_to_user	override	code/modules/research/xenobiology/xenobio_camera.dm:3	{"K":"num","N":1}
 /obj	obj_flags	decl	code/game/objects/objs.dm:6	{"K":"num","N":2}
@@ -4146,6 +4226,13 @@
 /obj/item/robot_suit	icon	override	code/game/objects/items/robot/robot_parts.dm:6	{"K":"res","N":0,"S":"icons/mob/augmentation/augments.dmi"}
 /obj/item/robot_suit	icon_state	override	code/game/objects/items/robot/robot_parts.dm:7	{"K":"str","N":0,"S":"robo_suit"}
 /obj/item/robot_suit	custom_materials	init	code/game/objects/items/robot/robot_parts.dm:8	{"K":"list","N":0,"L":[{"Key":{"K":"type","N":0,"S":"/datum/material/iron"},"Value":{"K":"num","N":750}}]}
+/obj/item/bountytrap	stored_trap	decl	code/game/objects/structures/traps.dm:145	{"K":"null","N":0}
+/obj/item/bountytrap	radio	decl	code/game/objects/structures/traps.dm:146	{"K":"null","N":0}
+/obj/item/bountytrap	spark_system	decl	code/game/objects/structures/traps.dm:147	{"K":"null","N":0}
+/obj/item/bountytrap	name	override	code/game/objects/structures/traps.dm:141	{"K":"str","N":0,"S":"bounty trap"}
+/obj/item/bountytrap	desc	override	code/game/objects/structures/traps.dm:142	{"K":"str","N":0,"S":"A trap that only goes off when a fugitive steps on it, announcing the location and stunning the target. It\u0027s currently inactive."}
+/obj/item/bountytrap	icon	override	code/game/objects/structures/traps.dm:143	{"K":"res","N":0,"S":"icons/obj/weapons/restraints.dmi"}
+/obj/item/bountytrap	icon_state	override	code/game/objects/structures/traps.dm:144	{"K":"str","N":0,"S":"bounty_trap_off"}
 /obj/item/seeds/replicapod	blood_type	decl	code/modules/hydroponics/grown/replicapod.dm:53	{"K":"null","N":0}
 /obj/item/seeds/replicapod	name	override	code/modules/hydroponics/grown/replicapod.dm:34	{"K":"str","N":0,"S":"replica pod seed pack"}
 /obj/item/seeds/replicapod	desc	override	code/modules/hydroponics/grown/replicapod.dm:35	{"K":"str","N":0,"S":"These seeds grow into replica pods. They say these are used to harvest humans."}

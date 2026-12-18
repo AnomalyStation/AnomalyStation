@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (the /atom root of transfer_ai with the APC; the AI core, the networked latejoin core and the AI core board silicons
-// SI4, D326). The screen's emissive glow is DV12's. The var blocks are generated (D111).
+// SI4, D326). The var blocks are generated (D111).
 
 // tg: code/game/machinery/ai_core/_core.dm:3
 public partial class obj_structure_ai_core : obj_structure
@@ -66,7 +66,7 @@ public partial class obj_structure_ai_core : obj_structure
 
             add_overlay(screen);
 
-            // DEVIATION(DV12): add_overlay(emissive_appearance(icon, "ai-empty", src, alpha = 255))
+            add_overlay(emissive_appearance(icon, "ai-empty", this, alpha: 255));
 
             await set_light(0.2f, 0.2f, LIGHT_COLOR_FAINT_CYAN);
         }
@@ -186,7 +186,7 @@ public partial class obj_structure_ai_core : obj_structure
         if (the_brainmob.mind == null || suicide_check())
             return null;
         await the_brainmob.mind.remove_antags_for_borging();
-        // SSblackbox.record_feedback("amount", "ais_created", 1): the round statistics (SSblackbox is an inert skeleton, M10)
+        SSblackbox.record_feedback("amount", "ais_created", 1);
 
         mob_living_silicon_ai ai_mob = Dm.@new<mob_living_silicon_ai>(loc, the_brainmob, core_mmi.laws, default_link_ref?.resolve());
 

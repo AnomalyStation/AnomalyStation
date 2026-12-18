@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // uses them, M2 P1) and UPDATE_TRANSFORM_ANIMATION_TIME (living_update_icons.dm, M2 P3) translated (M2 integration: rules
 // 11.1 and 11.4, a function-like macro and a global #define outside code/__DEFINES live in the mirror of their file), and
 // SpinAnimation with do_spin_animation (the orbiter component's orbit, M7 D169), spasm_animation (the monkey plushie, syndicate G3c), makeHologram
-// (the holopads' holograms, silicons SI4; its emissive glow is DV12's). The other procs of this file (the spasm, shake
+// (the holopads' holograms, silicons SI4). The other procs of this file (the spasm, shake
 // and jitter animations, the hologram, ...) come with their users.
 
 public static partial class GlobalProcs
@@ -194,8 +194,8 @@ public partial class atom
             render_target = Dm.text("HOLOGRAM []", TgState.Current.atom__makeHologram_uid); // var/static/uid
             TgState.Current.atom__makeHologram_uid++;
         }
-        // DEVIATION(DV12): the render step that copies the atom to the emissive plane (var/static/atom/movable/render_step/emissive/glow),
-        // its overlay and update_overlays_on_z: the emissive glow
+        // The render step that copies the atom to the emissive plane (var/static/atom/movable/render_step/emissive/glow), its overlay
+        // and update_overlays_on_z are not made (DEVIATION(DV1618)): a render_target relay has no picture for the client's emission mask.
         return null;
     }
 }

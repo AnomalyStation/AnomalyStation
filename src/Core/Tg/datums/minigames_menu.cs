@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps S4d, D327): the ghost's Minigames menu, with the HUD button and the verb that open it
-// (_onclick/hud/screen_objects/ghost.dm:65-72, mob/dead/observer/observer.dm:973). Mafia opens its panel; capture the flag,
-// basketball and deathmatch are recorded leaves (their games are not ported, not-translated section 164). The var blocks are
+// (_onclick/hud/screen_objects/ghost.dm:65-72, mob/dead/observer/observer.dm:973). Mafia, capture the flag and deathmatch open their
+// panels; basketball opens its lobby. The var blocks are
 // generated (D111).
 
 // tg: code/datums/minigames_menu.dm:1
@@ -65,15 +65,15 @@ public partial class datum_minigames_menu : datum
                 return TRUE;
             case "ctf":
                 ui.close();
-                ctf();
+                await ctf();
                 return TRUE;
             case "basketball":
                 ui.close();
-                basketball();
+                await basketball();
                 return TRUE;
             case "deathmatch":
                 ui.close();
-                deathmatch();
+                await deathmatch();
                 return TRUE;
         }
         return dot;
@@ -88,24 +88,25 @@ public partial class datum_minigames_menu : datum
     }
 
     // tg: code/datums/minigames_menu.dm:51
-    public virtual void ctf()
+    public virtual async DmTask ctf()
     {
-        // var/datum/ctf_panel/ctf_panel = new(src); ctf_panel.ui_interact(usr): capture the flag's panel (the CTF game is not ported)
-        Dm.Deferred("code/datums/minigames_menu.dm:52", "ctf: the capture the flag panel (CTF, not ported)");
+        await GLOB.ctf_panel.ui_interact(usr);
     }
 
     // tg: code/datums/minigames_menu.dm:57
-    public virtual void basketball()
+    public virtual async DmTask basketball()
     {
-        // var/datum/basketball_controller/game = GLOB.basketball_game || create_basketball_game(); game.ui_interact(usr): basketball
-        Dm.Deferred("code/datums/minigames_menu.dm:58", "basketball: the basketball minigame's panel (basketball, not ported)");
+        datum_basketball_controller game = GLOB.basketball_game as datum_basketball_controller;
+        game ??= create_basketball_game();
+        await game.ui_interact(usr);
     }
 
     // tg: code/datums/minigames_menu.dm:63
-    public virtual void deathmatch()
+    public virtual async DmTask deathmatch()
     {
-        // GLOB.deathmatch_game ||= new; GLOB.deathmatch_game.ui_interact(usr): the deathmatch lobby
-        Dm.Deferred("code/datums/minigames_menu.dm:64", "deathmatch: the deathmatch lobby (deathmatch, not ported)");
+        if (GLOB.deathmatch_game == null)
+            GLOB.deathmatch_game = Dm.@new<datum_deathmatch_controller>();
+        await GLOB.deathmatch_game.ui_interact(usr);
     }
 }
 

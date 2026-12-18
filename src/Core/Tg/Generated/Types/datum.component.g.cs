@@ -343,9 +343,9 @@ public partial class datum_component_bane
     }
 }
 
-// tg: code/datums/components/banned_from_space.dm:4
-[DmPath("/datum/component/banned_from_space"), DmGeneratedOnly, DmInert]
-public partial class datum_component_banned_from_space : datum_component
+// tg: code/datums/components/banned_from_space.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/banned_from_space")]
+public partial class datum_component_banned_from_space
 {
     public DmList tiles; // tg: code/datums/components/banned_from_space.dm:4
     public float max_tile_list_size = 4; // tg: code/datums/components/banned_from_space.dm:6
@@ -1456,9 +1456,9 @@ public partial class datum_component_death_linked : datum_component
     public datum_weakref linked_mob; // tg: code/datums/components/death_linked.dm:8
 }
 
-// tg: code/datums/components/debris_bleeder.dm:5
-[DmPath("/datum/component/debris_bleeder"), DmGeneratedOnly, DmInert]
-public partial class datum_component_debris_bleeder : datum_component
+// tg: code/datums/components/debris_bleeder.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/component/debris_bleeder")]
+public partial class datum_component_debris_bleeder
 {
     public DmList debris_to_damage; // tg: code/datums/components/debris_bleeder.dm:5
     public object damage_type; // tg: code/datums/components/debris_bleeder.dm:7
@@ -2006,9 +2006,9 @@ public partial class datum_component_ghostrole_on_revive
     public object important_text; // tg: code/datums/components/ghostrole_on_revive.dm:16
 }
 
-// tg: code/datums/components/glass_passer.dm:4
-[DmPath("/datum/component/glass_passer"), DmGeneratedOnly, DmInert]
-public partial class datum_component_glass_passer : datum_component
+// tg: code/datums/components/glass_passer.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/glass_passer")]
+public partial class datum_component_glass_passer
 {
     public float pass_time = 0; // tg: code/datums/components/glass_passer.dm:4
     public float deform_glass = 0; // tg: code/datums/components/glass_passer.dm:6
@@ -2252,9 +2252,9 @@ public partial class datum_component_hide_weather_planes : datum_component
     }
 }
 
-// tg: code/datums/components/hitsplat.dm:6
-[DmPath("/datum/component/hitsplat"), DmGeneratedOnly, DmInert]
-public partial class datum_component_hitsplat : datum_component
+// tg: code/datums/components/hitsplat.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/component/hitsplat")]
+public partial class datum_component_hitsplat
 {
     public DmList hitsplat_positions; // tg: code/datums/components/hitsplat.dm:6
     public Type hitsplat_type = typeof(obj_effect_overlay_vis_hitsplat_debugging); // tg: code/datums/components/hitsplat.dm:16
@@ -2666,9 +2666,9 @@ public partial class datum_component_manual_blinking
     }
 }
 
-// tg: code/datums/components/manual_breathing.dm:2
-[DmPath("/datum/component/manual_breathing"), DmGeneratedOnly, DmInert]
-public partial class datum_component_manual_breathing : datum_component
+// tg: code/datums/components/manual_breathing.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/manual_breathing")]
+public partial class datum_component_manual_breathing
 {
     public obj_item_organ_lungs L; // tg: code/datums/components/manual_breathing.dm:4
     public float warn_grace = 0; // tg: code/datums/components/manual_breathing.dm:5
@@ -2859,9 +2859,9 @@ public partial class datum_component_nuclear_bomb_operator
     public datum_callback add_disk_overlays; // tg: code/datums/components/nuclear_bomb_operator.dm:19
 }
 
-// tg: code/datums/components/object_possession.dm:3
-[DmPath("/datum/component/object_possession"), DmGeneratedOnly, DmInert]
-public partial class datum_component_object_possession : datum_component
+// tg: code/datums/components/object_possession.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/object_possession")]
+public partial class datum_component_object_possession
 {
     public obj possessed; // tg: code/datums/components/object_possession.dm:5
     public datum_weakref screen_alert_ref; // tg: code/datums/components/object_possession.dm:7
@@ -3138,9 +3138,9 @@ public partial class datum_component_profound_fisher
     public float delete_rod_when_deleted = 1; // tg: code/datums/components/profound_fisher.dm:6
 }
 
-// tg: code/datums/components/projectile_instance_drop.dm:3
-[DmPath("/datum/component/projectile_instance_drop"), DmGeneratedOnly, DmInert]
-public partial class datum_component_projectile_instance_drop : datum_component
+// tg: code/datums/components/projectile_instance_drop.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/projectile_instance_drop")]
+public partial class datum_component_projectile_instance_drop
 {
     public atom_movable dropped_atom; // tg: code/datums/components/projectile_instance_drop.dm:4
 
@@ -3165,9 +3165,9 @@ public partial class datum_component_item_as_prosthetic_limb
     }
 }
 
-// tg: code/datums/components/puzzgrid.dm:10
-[DmPath("/datum/component/puzzgrid"), DmGeneratedOnly, DmInert]
-public partial class datum_component_puzzgrid : datum_component
+// tg: code/datums/components/puzzgrid.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/component/puzzgrid")]
+public partial class datum_component_puzzgrid
 {
     public datum_puzzgrid puzzgrid; // tg: code/datums/components/puzzgrid.dm:10
     public datum_callback on_victory_callback; // tg: code/datums/components/puzzgrid.dm:13
@@ -3381,9 +3381,9 @@ public partial class datum_component_reskinable_item
     }
 }
 
-// tg: code/datums/components/revenant_prison.dm:3
-[DmPath("/datum/component/revenant_prison"), DmGeneratedOnly, DmInert]
-public partial class datum_component_revenant_prison : datum_component
+// tg: code/datums/components/revenant_prison.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/revenant_prison")]
+public partial class datum_component_revenant_prison
 {
     public float create_on_release = 0; // tg: code/datums/components/revenant_prison.dm:3
     public mob_living_basic_revenant revenant; // tg: code/datums/components/revenant_prison.dm:5
@@ -3822,16 +3822,16 @@ public partial class datum_component_sound_player
     public object uses; // tg: code/datums/components/sound_player.dm:12
 }
 
-// tg: code/datums/components/space_allergy.dm:4
-[DmPath("/datum/component/planet_allergy"), DmGeneratedOnly, DmInert]
-public partial class datum_component_planet_allergy : datum_component
+// tg: code/datums/components/space_allergy.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/planet_allergy")]
+public partial class datum_component_planet_allergy
 {
     public datum_status_effect_planet_allergy allergy; // tg: code/datums/components/space_allergy.dm:4
 }
 
-// tg: code/datums/components/space_camo.dm:4
-[DmPath("/datum/component/space_camo"), DmGeneratedOnly, DmInert]
-public partial class datum_component_space_camo : datum_component
+// tg: code/datums/components/space_camo.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/space_camo")]
+public partial class datum_component_space_camo
 {
     public object space_alpha; // tg: code/datums/components/space_camo.dm:4
     public object non_space_alpha; // tg: code/datums/components/space_camo.dm:6
@@ -3844,9 +3844,9 @@ public partial class datum_component_space_camo : datum_component
     public Type camo_tile = typeof(turf_open_space); // tg: code/datums/components/space_camo.dm:20
 }
 
-// tg: code/datums/components/space_dive.dm:4
-[DmPath("/datum/component/space_dive"), DmGeneratedOnly, DmInert]
-public partial class datum_component_space_dive : datum_component
+// tg: code/datums/components/space_dive.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/space_dive")]
+public partial class datum_component_space_dive
 {
     public Type jaunt_type = typeof(obj_effect_dummy_phased_mob_space_dive); // tg: code/datums/components/space_dive.dm:4
     public float dive_time = 30; // tg: code/datums/components/space_dive.dm:6
@@ -4245,9 +4245,9 @@ public partial class datum_component_temporary_description
     public DmList removal_signals; // tg: code/datums/components/temporary_description.dm:11
 }
 
-// tg: code/datums/components/temporary_glass_shatter.dm:2
-[DmPath("/datum/component/temporary_glass_shatterer"), DmGeneratedOnly, DmInert]
-public partial class datum_component_temporary_glass_shatterer : datum_component { }
+// tg: code/datums/components/temporary_glass_shatter.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/temporary_glass_shatterer")]
+public partial class datum_component_temporary_glass_shatterer { }
 
 // tg: code/datums/components/tether.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/component/tether")]
@@ -5646,12 +5646,9 @@ public partial class datum_component_chained_together
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:12
-[DmPath("/datum/component/living_heart"), DmGeneratedOnly, DmInert]
-public partial class datum_component_living_heart : datum_component
-{
-    public Type action; // tg: code/modules/antagonists/heretic/heretic_living_heart.dm:12
-}
+// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:12 (the vars the hand-written class does not declare)
+[DmPath("/datum/component/living_heart")]
+public partial class datum_component_living_heart { }
 
 // tg: code/modules/antagonists/revenant/haunted_item.dm:5 (the var block of a hand-written class)
 [DmPath("/datum/component/haunted_item")]
@@ -5663,9 +5660,9 @@ public partial class datum_component_haunted_item
     public DmList traits_which_dispell_us; // tg: code/modules/antagonists/revenant/haunted_item.dm:11
 }
 
-// tg: code/modules/antagonists/revenant/revenant_skill.dm:4
-[DmPath("/datum/component/revenant_ability"), DmGeneratedOnly, DmInert]
-public partial class datum_component_revenant_ability : datum_component
+// tg: code/modules/antagonists/revenant/revenant_skill.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/revenant_ability")]
+public partial class datum_component_revenant_ability
 {
     public float locked = 1; // tg: code/modules/antagonists/revenant/revenant_skill.dm:4
     public float unlock_amount = 100; // tg: code/modules/antagonists/revenant/revenant_skill.dm:6
@@ -5675,9 +5672,9 @@ public partial class datum_component_revenant_ability : datum_component
     public image locked_overlay; // tg: code/modules/antagonists/revenant/revenant_skill.dm:15
 }
 
-// tg: code/modules/antagonists/spy/spy_uplink.dm:10
-[DmPath("/datum/component/spy_uplink"), DmGeneratedOnly, DmInert]
-public partial class datum_component_spy_uplink : datum_component
+// tg: code/modules/antagonists/spy/spy_uplink.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/component/spy_uplink")]
+public partial class datum_component_spy_uplink
 {
     public datum_weakref spy_ref; // tg: code/modules/antagonists/spy/spy_uplink.dm:10
 }
@@ -5728,11 +5725,10 @@ public partial class datum_component_virtual_entity
     public float OOB_cooldown = 0; // tg: code/modules/bitrunning/components/virtual_entity.dm:4
 }
 
-// tg: code/modules/capture_the_flag/ctf_player_component.dm:4
-[DmPath("/datum/component/ctf_player"), DmGeneratedOnly, DmInert]
-public partial class datum_component_ctf_player : datum_component
+// tg: code/modules/capture_the_flag/ctf_player_component.dm:4 (the vars the hand-written class does not declare)
+[DmPath("/datum/component/ctf_player")]
+public partial class datum_component_ctf_player
 {
-    public Type team; // tg: code/modules/capture_the_flag/ctf_player_component.dm:4
     public mob_living player_mob; // tg: code/modules/capture_the_flag/ctf_player_component.dm:6
     public float can_respawn = 1; // tg: code/modules/capture_the_flag/ctf_player_component.dm:8
     public datum_ctf_controller ctf_game; // tg: code/modules/capture_the_flag/ctf_player_component.dm:10

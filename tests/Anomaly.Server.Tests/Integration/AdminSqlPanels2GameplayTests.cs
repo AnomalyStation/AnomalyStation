@@ -1242,6 +1242,12 @@ public sealed class AdminSqlPanels2GameplayTests : IDisposable
                 DROP TABLE stickyban; DROP TABLE stickyban_matched_ckey; DROP TABLE stickyban_matched_ip; DROP TABLE stickyban_matched_cid;
                 DROP TABLE ipintel; DROP TABLE ipintel_whitelist; DROP TABLE achievements; DROP TABLE achievement_metadata;
                 DROP TABLE fish_progress; DROP TABLE pda_themes_progress; DROP TABLE tutorial_completions;
+                DROP TABLE feedback; DROP TABLE legacy_population; DROP TABLE death; DROP TABLE citation; DROP TABLE manifest;
+                DROP TABLE connection_log; DROP INDEX idx_player_account; ALTER TABLE player DROP COLUMN account_id; ALTER TABLE player DROP COLUMN computerid;
+                ALTER TABLE player DROP COLUMN lastadminrank; ALTER TABLE player DROP COLUMN accountjoindate;
+                DROP TABLE admin; DROP TABLE admin_ranks; DROP TABLE admin_log; DROP TABLE schema_revision;
+                ALTER TABLE round DROP COLUMN shutdown_datetime; ALTER TABLE round DROP COLUMN commit_hash; ALTER TABLE round DROP COLUMN end_state;
+                ALTER TABLE round DROP COLUMN shuttle_name; ALTER TABLE round DROP COLUMN map_name;
                 PRAGMA user_version = 3;
                 """;
             downgrade.ExecuteNonQuery();
@@ -1423,6 +1429,9 @@ public sealed class AdminSqlPanels2GameplayTests : IDisposable
         long id = db.SavePoll(new PollSave(null, "OPTION", null, "7", "DAY", "Replayed?", null, false, null, "boss", "10.0.0.1", false, true)).Value;
         db.SavePollOption(new PollOptionSave(null, id, "yes", true, false, null, null, null, null, null));
         var log = new CommandLog();
+        log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(new List<AdminRankRow>())); // the ranks, the admins and their sync at the boot's load_admins
+        log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(new List<AdminRow>()));
+        log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(true));
         log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(db.LoadPolls()));
         log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(db.LoadPollOptions(new[] { id })));
         log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(Intel("0.97")));

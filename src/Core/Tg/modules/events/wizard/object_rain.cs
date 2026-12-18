@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/events/wizard/object_rain.dm:53
 public partial class datum_round_event_wizard_object_rain : datum_round_event_wizard
 {
-    private static DmList Regions() => Dm.list(
+    internal static DmList Regions() => Dm.list(
         Dm.kv("Cargo Bay", typeof(area_station_cargo)),
         Dm.kv("Engineering Division", typeof(area_station_engineering)),
         Dm.kv("Medbay", typeof(area_station_medical)),
@@ -128,5 +128,24 @@ public partial class datum_round_event_wizard_object_rain_fish : datum_round_eve
     public override object get_item()
     {
         return Dm.@new((Type)pick(subtypesof(typeof(obj_item_fish))));
+    }
+}
+
+/// Admin configuration
+// tg: code/modules/events/wizard/object_rain.dm:151
+public partial class datum_event_admin_setup_listed_options_object_rain : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/wizard/object_rain.dm:155
+    public override object get_list()
+    {
+        return datum_round_event_wizard_object_rain.Regions(); // Have to keep making a new copy as this list gets mutated
+    }
+
+    // tg: code/modules/events/wizard/object_rain.dm:158
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        if (!Dm.eq(chosen, "Random"))
+            ((datum_round_event_wizard_object_rain)@event).target_region = chosen;
+        return null;
     }
 }

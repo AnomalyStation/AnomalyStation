@@ -218,3 +218,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
         return await base.RefreshParts();
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/modules/bitrunning/server/_parent.dm:198
+public partial class datum_aas_config_entry_bitrunning_QS_ready_announcement : datum_aas_config_entry { }

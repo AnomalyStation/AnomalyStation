@@ -342,9 +342,9 @@ public partial class obj_structure_barricade_security_murderdome
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:440
-[DmPath("/obj/structure/barricade/security/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_barricade_security_ctf : obj_structure_barricade_security
+// tg: code/modules/capture_the_flag/ctf_game.dm:440 (the var block of a hand-written class)
+[DmPath("/obj/structure/barricade/security/ctf")]
+public partial class obj_structure_barricade_security_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:440
     public obj_structure_barricade_security_ctf()
@@ -885,9 +885,9 @@ public partial class obj_structure_spider_effigy
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:2
-[DmPath("/obj/structure/spider/eggcluster"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_spider_eggcluster : obj_structure_spider
+// tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/spider/eggcluster")]
+public partial class obj_structure_spider_eggcluster
 {
     public obj_effect_mob_spawn_ghost_role_spider spawner; // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:7
 
@@ -902,7 +902,7 @@ public partial class obj_structure_spider_eggcluster : obj_structure_spider
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:41
-[DmPath("/obj/structure/spider/eggcluster/abnormal"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/spider/eggcluster/abnormal"), DmGeneratedOnly]
 public partial class obj_structure_spider_eggcluster_abnormal : obj_structure_spider_eggcluster
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:41
@@ -914,7 +914,7 @@ public partial class obj_structure_spider_eggcluster_abnormal : obj_structure_sp
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:45
-[DmPath("/obj/structure/spider/eggcluster/enriched"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/spider/eggcluster/enriched"), DmGeneratedOnly]
 public partial class obj_structure_spider_eggcluster_enriched : obj_structure_spider_eggcluster
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:45
@@ -926,7 +926,7 @@ public partial class obj_structure_spider_eggcluster_enriched : obj_structure_sp
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:49
-[DmPath("/obj/structure/spider/eggcluster/bloody"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/spider/eggcluster/bloody"), DmGeneratedOnly]
 public partial class obj_structure_spider_eggcluster_bloody : obj_structure_spider_eggcluster
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:49
@@ -939,7 +939,7 @@ public partial class obj_structure_spider_eggcluster_bloody : obj_structure_spid
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:54
-[DmPath("/obj/structure/spider/eggcluster/midwife"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/spider/eggcluster/midwife"), DmGeneratedOnly]
 public partial class obj_structure_spider_eggcluster_midwife : obj_structure_spider_eggcluster
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:54
@@ -3136,9 +3136,9 @@ public partial class obj_structure_destructible_cult_pylon
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:3
-[DmPath("/obj/structure/destructible/eldritch_crucible"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_destructible_eldritch_crucible : obj_structure_destructible
+// tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/structure/destructible/eldritch_crucible")]
+public partial class obj_structure_destructible_eldritch_crucible
 {
     public float current_mass = 3; // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:14
     public float max_mass = 3; // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:16
@@ -11573,9 +11573,9 @@ public partial class obj_structure_trap_stun
     }
 }
 
-// tg: code/game/objects/structures/traps.dm:100
-[DmPath("/obj/structure/trap/stun/hunter"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_stun_hunter : obj_structure_trap_stun
+// tg: code/game/objects/structures/traps.dm:100 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/stun/hunter")]
+public partial class obj_structure_trap_stun_hunter
 {
     public obj_item_bountytrap stored_item; // tg: code/game/objects/structures/traps.dm:107
     public float caught = 0; // tg: code/game/objects/structures/traps.dm:108
@@ -11660,9 +11660,9 @@ public partial class obj_structure_trap_cult
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:168
-[DmPath("/obj/structure/trap/eldritch"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_eldritch : obj_structure_trap
+// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:168 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/eldritch")]
+public partial class obj_structure_trap_eldritch
 {
     public object carver_tip; // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:173
     public datum_weakref owner; // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:175
@@ -11677,9 +11677,9 @@ public partial class obj_structure_trap_eldritch : obj_structure_trap
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:202
-[DmPath("/obj/structure/trap/eldritch/alert"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_eldritch_alert : obj_structure_trap_eldritch
+// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:202 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/eldritch/alert")]
+public partial class obj_structure_trap_eldritch_alert
 {
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:202
     public obj_structure_trap_eldritch_alert()
@@ -11693,9 +11693,9 @@ public partial class obj_structure_trap_eldritch_alert : obj_structure_trap_eldr
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:216
-[DmPath("/obj/structure/trap/eldritch/tentacle"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_eldritch_tentacle : obj_structure_trap_eldritch
+// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:216 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/eldritch/tentacle")]
+public partial class obj_structure_trap_eldritch_tentacle
 {
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:216
     public obj_structure_trap_eldritch_tentacle()
@@ -11708,9 +11708,9 @@ public partial class obj_structure_trap_eldritch_tentacle : obj_structure_trap_e
     }
 }
 
-// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:232
-[DmPath("/obj/structure/trap/eldritch/mad"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_eldritch_mad : obj_structure_trap_eldritch
+// tg: code/modules/antagonists/heretic/structures/carving_knife.dm:232 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/eldritch/mad")]
+public partial class obj_structure_trap_eldritch_mad
 {
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:232
     public obj_structure_trap_eldritch_mad()
@@ -11723,9 +11723,9 @@ public partial class obj_structure_trap_eldritch_mad : obj_structure_trap_eldrit
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:402
-[DmPath("/obj/structure/trap/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_trap_ctf : obj_structure_trap
+// tg: code/modules/capture_the_flag/ctf_game.dm:402 (the var block of a hand-written class)
+[DmPath("/obj/structure/trap/ctf")]
+public partial class obj_structure_trap_ctf
 {
     public string team = "White"; // tg: code/modules/capture_the_flag/ctf_game.dm:406
 
@@ -11743,7 +11743,7 @@ public partial class obj_structure_trap_ctf : obj_structure_trap
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:423
-[DmPath("/obj/structure/trap/ctf/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/trap/ctf/red"), DmGeneratedOnly]
 public partial class obj_structure_trap_ctf_red : obj_structure_trap_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:423
@@ -11755,7 +11755,7 @@ public partial class obj_structure_trap_ctf_red : obj_structure_trap_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:427
-[DmPath("/obj/structure/trap/ctf/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/trap/ctf/blue"), DmGeneratedOnly]
 public partial class obj_structure_trap_ctf_blue : obj_structure_trap_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:427
@@ -11767,7 +11767,7 @@ public partial class obj_structure_trap_ctf_blue : obj_structure_trap_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:431
-[DmPath("/obj/structure/trap/ctf/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/trap/ctf/green"), DmGeneratedOnly]
 public partial class obj_structure_trap_ctf_green : obj_structure_trap_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:431
@@ -11779,7 +11779,7 @@ public partial class obj_structure_trap_ctf_green : obj_structure_trap_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:435
-[DmPath("/obj/structure/trap/ctf/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/trap/ctf/yellow"), DmGeneratedOnly]
 public partial class obj_structure_trap_ctf_yellow : obj_structure_trap_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:435
@@ -12281,9 +12281,9 @@ public partial class obj_structure_handrail
     }
 }
 
-// tg: code/game/objects/structures/cannons/cannon.dm:7
-[DmPath("/obj/structure/cannon"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_cannon : obj_structure
+// tg: code/game/objects/structures/cannons/cannon.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/structure/cannon")]
+public partial class obj_structure_cannon
 {
     public float anchorable_cannon = 1; // tg: code/game/objects/structures/cannons/cannon.dm:15
     public obj_item_stack_cannonball loaded_cannonball; // tg: code/game/objects/structures/cannons/cannon.dm:16
@@ -12305,9 +12305,9 @@ public partial class obj_structure_cannon : obj_structure
     }
 }
 
-// tg: code/game/objects/structures/cannons/cannon.dm:123
-[DmPath("/obj/structure/cannon/trash"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_cannon_trash : obj_structure_cannon
+// tg: code/game/objects/structures/cannons/cannon.dm:123 (the var block of a hand-written class)
+[DmPath("/obj/structure/cannon/trash")]
+public partial class obj_structure_cannon_trash
 {
     public float fires_before_deconstruction = 5; // tg: code/game/objects/structures/cannons/cannon.dm:129
 
@@ -12329,9 +12329,9 @@ public partial class obj_structure_cannon_trash : obj_structure_cannon
     }
 }
 
-// tg: code/game/objects/structures/cannons/cannon.dm:155
-[DmPath("/obj/structure/cannon/mystery_box"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_cannon_mystery_box : obj_structure_cannon
+// tg: code/game/objects/structures/cannons/cannon.dm:155 (the var block of a hand-written class)
+[DmPath("/obj/structure/cannon/mystery_box")]
+public partial class obj_structure_cannon_mystery_box
 {
     // tg: code/game/objects/structures/cannons/cannon.dm:155
     public obj_structure_cannon_mystery_box()
@@ -12342,9 +12342,9 @@ public partial class obj_structure_cannon_mystery_box : obj_structure_cannon
     }
 }
 
-// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:5
-[DmPath("/obj/structure/mounted_gun"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_mounted_gun : obj_structure
+// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/structure/mounted_gun")]
+public partial class obj_structure_mounted_gun
 {
     public string fire_suffix = "_fire"; // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:14
     public float anchorable_gun = 1; // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:16
@@ -12386,9 +12386,9 @@ public partial class obj_structure_mounted_gun : obj_structure
     }
 }
 
-// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:185
-[DmPath("/obj/structure/mounted_gun/organ_gun"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_mounted_gun_organ_gun : obj_structure_mounted_gun
+// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:185 (the var block of a hand-written class)
+[DmPath("/obj/structure/mounted_gun/organ_gun")]
+public partial class obj_structure_mounted_gun_organ_gun
 {
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:185
     public obj_structure_mounted_gun_organ_gun()
@@ -12418,7 +12418,7 @@ public partial class obj_structure_mounted_gun_organ_gun : obj_structure_mounted
 }
 
 // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:237
-[DmPath("/obj/structure/mounted_gun/canister_gatling"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/mounted_gun/canister_gatling"), DmGeneratedOnly]
 public partial class obj_structure_mounted_gun_canister_gatling : obj_structure_mounted_gun
 {
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:237
@@ -12447,9 +12447,9 @@ public partial class obj_structure_mounted_gun_canister_gatling : obj_structure_
     }
 }
 
-// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:268
-[DmPath("/obj/structure/mounted_gun/ratvarian_repeater"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_mounted_gun_ratvarian_repeater : obj_structure_mounted_gun
+// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:268 (the var block of a hand-written class)
+[DmPath("/obj/structure/mounted_gun/ratvarian_repeater")]
+public partial class obj_structure_mounted_gun_ratvarian_repeater
 {
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:268
     public obj_structure_mounted_gun_ratvarian_repeater()
@@ -12482,9 +12482,9 @@ public partial class obj_structure_mounted_gun_ratvarian_repeater : obj_structur
     }
 }
 
-// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:326
-[DmPath("/obj/structure/mounted_gun/ballista"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_mounted_gun_ballista : obj_structure_mounted_gun
+// tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:326 (the var block of a hand-written class)
+[DmPath("/obj/structure/mounted_gun/ballista")]
+public partial class obj_structure_mounted_gun_ballista
 {
     public obj_item loaded_spear; // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:358
 
@@ -14285,9 +14285,9 @@ public partial class obj_structure_water_source_puddle
     }
 }
 
-// tg: code/modules/admin/smites/puzzgrid.dm:35
-[DmPath("/obj/structure/puzzgrid_effect"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_puzzgrid_effect : obj_structure
+// tg: code/modules/admin/smites/puzzgrid.dm:35 (the var block of a hand-written class)
+[DmPath("/obj/structure/puzzgrid_effect")]
+public partial class obj_structure_puzzgrid_effect
 {
     public mob_living victim; // tg: code/modules/admin/smites/puzzgrid.dm:41
     public object timer; // tg: code/modules/admin/smites/puzzgrid.dm:42
@@ -14669,9 +14669,9 @@ public partial class obj_structure_void_conduit : obj_structure
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/carp_rift.dm:111
-[DmPath("/obj/structure/carp_rift"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_carp_rift : obj_structure
+// tg: code/modules/antagonists/space_dragon/carp_rift.dm:111 (the var block of a hand-written class)
+[DmPath("/obj/structure/carp_rift")]
+public partial class obj_structure_carp_rift
 {
     public float time_charged = 0; // tg: code/modules/antagonists/space_dragon/carp_rift.dm:123
     public float max_charge = 300; // tg: code/modules/antagonists/space_dragon/carp_rift.dm:125

@@ -1190,9 +1190,9 @@ public partial class datum_controller_subsystem_icon_smooth
     // GAP(types): deferred_by_source = list() (code/controllers/subsystem/icon_smooth.dm:14): to be initialized in the hand-written dm_init_vars of datum_controller_subsystem_icon_smooth
 }
 
-// tg: code/controllers/subsystem/init_profiler.dm:6
-[DmPath("/datum/controller/subsystem/init_profiler"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_init_profiler : datum_controller_subsystem
+// tg: code/controllers/subsystem/init_profiler.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/init_profiler")]
+public partial class datum_controller_subsystem_init_profiler
 {
     // tg: code/controllers/subsystem/init_profiler.dm:6
     public datum_controller_subsystem_init_profiler()
@@ -1601,9 +1601,9 @@ public partial class datum_controller_subsystem_ore_generation
     }
 }
 
-// tg: code/controllers/subsystem/overlays.dm:2
-[DmPath("/datum/controller/subsystem/overlays"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_overlays : datum_controller_subsystem
+// tg: code/controllers/subsystem/overlays.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/overlays")]
+public partial class datum_controller_subsystem_overlays
 {
     public DmList stats; // tg: code/controllers/subsystem/overlays.dm:4
 
@@ -1793,9 +1793,9 @@ public partial class datum_controller_subsystem_polling
     }
 }
 
-// tg: code/controllers/subsystem/profiler.dm:2
-[DmPath("/datum/controller/subsystem/profiler"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_profiler : datum_controller_subsystem
+// tg: code/controllers/subsystem/profiler.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/profiler")]
+public partial class datum_controller_subsystem_profiler
 {
     public float fetch_cost = 0; // tg: code/controllers/subsystem/profiler.dm:6
     public float write_cost = 0; // tg: code/controllers/subsystem/profiler.dm:7
@@ -2173,27 +2173,16 @@ public partial class datum_controller_subsystem_accessories
     }
 }
 
-// tg: code/controllers/subsystem/statpanel.dm:2 (the var block of a hand-written class)
+// tg: code/controllers/subsystem/statpanel.dm:2 (the vars the hand-written class does not declare)
 [DmPath("/datum/controller/subsystem/statpanels")]
 public partial class datum_controller_subsystem_statpanels
 {
     public DmList currentrun; // tg: code/controllers/subsystem/statpanel.dm:7
-    public DmList global_data; // tg: code/controllers/subsystem/statpanel.dm:8
     public DmList mc_data; // tg: code/controllers/subsystem/statpanel.dm:9
     public float default_wait = 10; // tg: code/controllers/subsystem/statpanel.dm:12
     public float status_wait = 2; // tg: code/controllers/subsystem/statpanel.dm:14
     public float mc_wait = 5; // tg: code/controllers/subsystem/statpanel.dm:16
     public float num_fires = 0; // tg: code/controllers/subsystem/statpanel.dm:18
-
-    // tg: code/controllers/subsystem/statpanel.dm:2
-    public datum_controller_subsystem_statpanels()
-    {
-        name = "Stat Panels";
-        wait = 4;
-        priority = 390;
-        runlevels = 15;
-        ss_flags = 1;
-    }
 
     // tg: code/controllers/subsystem/statpanel.dm:7
     protected internal override void dm_init_vars()
@@ -2363,27 +2352,14 @@ public partial class datum_controller_subsystem_throwing
     }
 }
 
-// tg: code/controllers/subsystem/time_track.dm:2
-[DmPath("/datum/controller/subsystem/time_track"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_time_track : datum_controller_subsystem
+// tg: code/controllers/subsystem/time_track.dm:2 (the vars the hand-written class does not declare)
+[DmPath("/datum/controller/subsystem/time_track")]
+public partial class datum_controller_subsystem_time_track
 {
-    public float time_dilation_current = 0; // tg: code/controllers/subsystem/time_track.dm:6
-    public float time_dilation_avg_fast = 0; // tg: code/controllers/subsystem/time_track.dm:8
-    public float time_dilation_avg = 0; // tg: code/controllers/subsystem/time_track.dm:9
-    public float time_dilation_avg_slow = 0; // tg: code/controllers/subsystem/time_track.dm:10
     public float first_run = 1; // tg: code/controllers/subsystem/time_track.dm:12
-    public float last_tick_realtime = 0; // tg: code/controllers/subsystem/time_track.dm:14
     public float last_tick_byond_time = 0; // tg: code/controllers/subsystem/time_track.dm:15
     public float last_tick_tickcount = 0; // tg: code/controllers/subsystem/time_track.dm:16
     public DmList sendmaps_names_map; // tg: code/controllers/subsystem/time_track.dm:17
-
-    // tg: code/controllers/subsystem/time_track.dm:2
-    public datum_controller_subsystem_time_track()
-    {
-        name = "Time Tracking";
-        wait = 100;
-        runlevels = 15;
-    }
 
     // tg: code/controllers/subsystem/time_track.dm:17
     protected internal override void dm_init_vars()

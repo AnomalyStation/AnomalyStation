@@ -82,3 +82,35 @@ public partial class datum_round_event_sandstorm_classic : datum_round_event
         spawn_meteors(10, GLOB.meteors_dust);
     }
 }
+
+// tg: code/modules/events/sandstorm.dm:86
+public partial class datum_event_admin_setup_listed_options_sandstorm : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/sandstorm.dm:90
+    public override object get_list()
+    {
+        return Dm.list("Up", "Down", "Right", "Left");
+    }
+
+    // tg: code/modules/events/sandstorm.dm:93
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var storm = (datum_round_event_sandstorm)@event;
+        switch (Dm.str(chosen))
+        {
+            case "Up":
+                storm.start_side = NORTH;
+                break;
+            case "Down":
+                storm.start_side = SOUTH;
+                break;
+            case "Right":
+                storm.start_side = EAST;
+                break;
+            case "Left":
+                storm.start_side = WEST;
+                break;
+        }
+        return null;
+    }
+}

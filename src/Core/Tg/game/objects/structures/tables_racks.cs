@@ -1490,7 +1490,8 @@ public partial class obj_structure_table_optable : obj_structure_table
         if (!Dm.truthy(patient) || !HAS_TRAIT(patient, TRAIT_READY_TO_OPERATE))
             return dot;
         Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_[]linked", icon_state, Dm.truthy(computer) ? "" : "un")));
-        // DEVIATION(DV12): if (computer) . += emissive_appearance(icon, "[icon_state]_linked", src, alpha = 175), the glow on the emissive plane, is not created
+        if (Dm.truthy(computer))
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_linked", icon_state), this, alpha: 175));
         return dot;
     }
 }

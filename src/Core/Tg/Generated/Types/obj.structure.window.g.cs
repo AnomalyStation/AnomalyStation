@@ -1311,9 +1311,9 @@ public partial class obj_structure_window_fulltile_unanchored : obj_structure_wi
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:2
-[DmPath("/obj/structure/window/fulltile/voidwalker"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_window_fulltile_voidwalker : obj_structure_window_fulltile
+// tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/window/fulltile/voidwalker")]
+public partial class obj_structure_window_fulltile_voidwalker
 {
     public obj_effect_abstract_particle_holder spooky_particles; // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:6
 

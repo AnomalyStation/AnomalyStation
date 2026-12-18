@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps package G4 (D291): the whole file but serialize_list (the datum serialization has no consumer: docs/ai/specs/live-partial.txt,
-// section G4). The var block is generated. The names, starts and moods are player-visible (the memory panel, the stories of the
+// Gaps package G4 (D291): the whole file. The var block is generated. The names, starts and moods are player-visible (the memory panel, the stories of the
 // engravings and tattoos); the story files' lines (strings/memories.json) are data and come as they are.
 
 /**
@@ -464,5 +463,26 @@ public partial class datum_memory_copy : datum_memory
     {
         // We just copy the original memory's name anyways
         return;
+    }
+}
+
+public partial class datum_memory : datum
+{
+    // tg: code/datums/memory/_memory.dm:78
+    public override object serialize_list(DmList options = null, DmList semvers = null)
+    {
+        var dot = (DmList)base.serialize_list(options, semvers);
+        dot["name"] = name;
+        dot["memorizer"] = memorizer;
+        dot["story_value"] = story_value;
+        dot["memory_flags"] = memory_flags;
+        dot["mood_verb"] = mood_verb;
+        dot["protagonist_name"] = protagonist_name;
+        dot["deuteragonist_name"] = deuteragonist_name;
+        dot["antagonist_name"] = antagonist_name;
+        dot["where"] = where;
+        if (semvers != null)
+            semvers[type] = "1.0.0"; // SET_SERIALIZATION_SEMVER
+        return dot;
     }
 }

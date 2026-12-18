@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M10 slice G4 (D272): the whole file but the database's shuttle name (ShuttleDBStuff, M10+). Syndicate N1b (D316): the hijacked shuttle's dock at the syndicate base.
+// M10 slice G4 (D272): the whole file. Syndicate N1b (D316): the hijacked shuttle's dock at the syndicate base.
 
 // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:1
 [DmPath("/obj/docking_port/mobile/emergency")]
@@ -189,6 +189,15 @@ public partial class obj_docking_port_mobile_emergency : obj_docking_port_mobile
         return Dm.eq(hijack_status, HIJACK_COMPLETED) ? TRUE : FALSE;
     }
 
+    // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:136
+    // set waitfor = FALSE: the host's database answers at once, so nothing waits
+    public virtual void ShuttleDBStuff()
+    {
+        if (RoundDatabaseSeam.Current is not IRoundDatabase database || GLOB.round_id == null) // !SSdbcore.Connect(): the host's database (DV1638)
+            return;
+        database.SetRoundValue(Dm.text("[]", GLOB.round_id), "shuttle_name", Dm.text("[]", name));
+    }
+
     // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:146
     public override async DmTask check()
     {
@@ -235,7 +244,8 @@ public partial class obj_docking_port_mobile_emergency : obj_docking_port_mobile
                     sound: ANNOUNCER_SHUTTLEDOCK,
                     sender_override: "Emergency Shuttle Uplink Alert",
                     color_override: "orange");
-                // tg: ShuttleDBStuff(), the round's shuttle name in the database (M10+); addtimer(announce_shuttle_events, 20 SECONDS): notify_ghosts is not ported
+                ShuttleDBStuff();
+                _addtimer(Dm.@new<datum_callback>(this, nameof(announce_shuttle_events)), 20 * SECONDS);
             }
         }
         else if (Dm.eq(mode, SHUTTLE_DOCKED))
@@ -393,21 +403,6 @@ public partial class obj_docking_port_mobile_emergency : obj_docking_port_mobile
             color_override: "orange");
     }
 
-    // DEVIATION(DV238): an event that polls ghosts, or spawns what is still inert, would leave dead objects in hyperspace
-    private static bool event_can_run(Type @event)
-    {
-        if (typeof(datum_shuttle_event_simple_spawner_player_controlled).IsAssignableFrom(@event))
-            return false;
-        if (Dm.@new(@event) is not datum_shuttle_event_simple_spawner spawner)
-            return true;
-        foreach (Type spawned in Dm.each<Type>(spawner.spawning_list))
-        {
-            if (spawned.IsDefined(typeof(DmInertAttribute), false))
-                return false;
-        }
-        return true;
-    }
-
     ///Generate a list of events to run during the departure
     // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:312
     public virtual void setup_shuttle_events()
@@ -416,8 +411,6 @@ public partial class obj_docking_port_mobile_emergency : obj_docking_port_mobile
         foreach (Type @event in Dm.each<Type>(subtypesof(typeof(datum_shuttle_event))))
         {
             if (!prob(Dm.num(Dm.initial(@event, "event_probability"))))
-                continue;
-            if (!event_can_run(@event)) // DEVIATION(DV238)
                 continue;
             add_shuttle_event(@event);
             Dm.append(ref names, Dm.initial(@event, "name"));

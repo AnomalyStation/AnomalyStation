@@ -71,13 +71,14 @@ public sealed partial class ServerHost
     }
 
     /// <summary>The account a Hello's login token names, or null: no token, not the hub's, for another server, expired, or used before.</summary>
-    private string LoginName(string token, out long expires)
+    private string LoginName(string token, out long expires, out string account, out string joined)
     {
         expires = 0;
+        account = joined = null;
         if (_hubKey == null || token == null) return null;
         long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         if (_usedLogins.TryGetValue(token, out long usedUntil) && usedUntil > now) return null;
-        return LoginToken.TryVerify(_hubKey, token, _config.PublicAddresses, now, out string name, out expires) ? name : null;
+        return LoginToken.TryVerify(_hubKey, token, _config.PublicAddresses, now, out string name, out expires, out account, out joined) ? name : null;
     }
 
     private void MarkLoginUsed(string token, long expires)

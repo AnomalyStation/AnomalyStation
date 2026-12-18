@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps SP3b (D349): the whole file: the nightmare heart's armblade, which snuffs lights out. Only a nightmare antagonist's blade gets the
-// critical strike after a jaunt (tg checks the antagonist datum; the datum itself is not translated, D333). The var block is generated (D111).
+// The whole file: the nightmare heart's armblade, which snuffs lights out. Only a nightmare antagonist's blade gets the critical strike
+// after a jaunt. The var block is generated (D111).
 
 /**
  * An armblade that instantly snuffs out lights

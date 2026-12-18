@@ -50,6 +50,21 @@ public class ChatStylesTests
     }
 
     [Fact]
+    public void InlineColoursResolveEveryCssColourName()
+    {
+        // AntagInfoDemon.tsx's 'lightblue' and the other CSS names a browser knows, with CSS's values (not X11's gray, green, maroon)
+        (string text, List<ChatSpan> spans) = Read("<span style='color:lightblue'>Blood Jaunt:</span> <font color='Maroon'>M</font> <span style='color: rebeccapurple'>R</span>");
+        Assert.Equal(0xADD8E6FFu, At(spans, 0).Rgba);
+        Assert.Equal(0x800000FFu, At(spans, text.IndexOf('M')).Rgba);
+        Assert.Equal(0x663399FFu, At(spans, text.IndexOf('R')).Rgba);
+        Assert.True(CssColors.TryName("lightsteelblue", out uint steel));
+        Assert.Equal(0xB0C4DEFFu, steel);
+        Assert.True(CssColors.TryName("gray", out uint gray));
+        Assert.Equal(0x808080FFu, gray);
+        Assert.False(CssColors.TryName("blood", out _));
+    }
+
+    [Fact]
     public void WarningsNoticesFontsAndInlineColoursEachKeepTheirRun()
     {
         (string text, List<ChatSpan> spans) = Read("<span class='warning'>You can't!</span> <span class='notice'>Ok.</span> <font color='#ff0000'>Red</font> <span style='color: #00FF00; font-weight: bold'>Green</span> <em>Em</em> plain");

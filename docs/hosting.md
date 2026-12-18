@@ -107,8 +107,9 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
   to one: firewall the service user's outbound traffic to internal ranges (for example 127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16,
   169.254.0.0/16 with the cloud metadata address, fc00::/7 and fe80::/10). The service user needs a writable temporary folder. The players' requests are tg's, limited to the sites of
   `REQUEST_INTERNET_ALLOWED` (YouTube, SoundCloud and Bandcamp); an admin plays one from the PLAY link in the chat or from the Requests Manager.
-- `USE_EXP_TRACKING`: tg's playtime tracking, off by default. The server keeps each key's living and job minutes in its database; they show in
-  the player panel, the Check Players Playtime verb and the ID card's playtime report.
+- `USE_EXP_TRACKING`: tg's playtime tracking, on in the shipped config (tg ships it off). The server keeps each key's living and job minutes
+  in its database; they show in the player panel, the Check Players Playtime verb and the ID card's playtime report. The jobs' playtime
+  requirements (`USE_EXP_RESTRICTIONS_*`) stay off unless you turn them on.
 - `IPINTEL_EMAIL`: tg's VPN check, off until a real contact address is set (tg's `ch@nge.me` example is refused). Each joining address is looked
   up at `IPINTEL_BASE` (default `check.getipintel.net`; the address and the contact email go to that service) and the answer is cached in the
   database. A bad address only warns the admins unless `IPINTEL_REJECT_BAD` is set; `IPINTEL_REJECT_UNKNOWN` and `IPINTEL_REJECT_RATE_LIMITED`
@@ -118,22 +119,38 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
 - `PANIC_BUNKER`, `PANIC_BUNKER_LIVING` and `PANIC_BUNKER_INTERVIEW`: tg's panic bunker, off by default. With the interviews on, a new
   player with fewer living minutes than `PANIC_BUNKER_LIVING` (counted with `USE_EXP_TRACKING`) answers tg's questionnaire and waits for an
   admin to approve it. Admins also switch the bunker during the round ([admin-guide.md](admin-guide.md)).
+- `USEWHITELIST`: tg's player whitelist, off by default. Only the keys in `config/whitelist.txt` (one a line) may join; admins always may.
+  An admin with the ban right adds a key with the Whitelist CKey verb, which also writes it into the file.
+- `PROTECT_LEGACY_ADMINS` and `PROTECT_LEGACY_RANKS`: on in the shipped config (tg ships them off). The admins you list in `config/admins.txt`
+  and the ranks in `config/admin_ranks.txt` are then safe from the in-game Permissions Panel: no admin can change the rank of an admin from
+  `admins.txt` (`PROTECT_LEGACY_ADMINS`) or edit the rights of an admin holding a rank from `admin_ranks.txt` (`PROTECT_LEGACY_RANKS`), neither for
+  the round nor in the database. You change them by editing the two files. To let admins with the permissions right change them in game too,
+  comment the line out (`#PROTECT_LEGACY_ADMINS`). Admins and ranks made in the panel itself are never protected.
 - `ROUNDSTART_AWAY`: tg's away missions, off by default. At the round start the server loads one of the maps `config/awaymissionconfig.txt`
   enables (tg ships it with all eight commented out: uncomment the ones you want) as a new level behind the station's gateway;
   `GATEWAY_DELAY` (deciseconds, default 18000) is how long the gateway waits before it reaches it, and `CONFIG_GATEWAY_CHANCE` is tg's
   chance to pick from the config folder's `away_missions/` folder instead (not mounted by this server). An admin loads any enabled map
   with Load Away Mission whether or not this is set.
+- `REOPEN_ROUNDSTART_SUICIDE_ROLES`: tg's reopened suicide roles, off by default. `REOPEN_ROUNDSTART_SUICIDE_ROLES_DELAY` seconds after the
+  round start (default 240, at least 30) the job slot of each crew member who killed himself is free again for a late joiner; command jobs
+  too with `REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_POSITIONS`, and `REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_REPORT` prints a command report
+  naming them.
 - Jukebox music: an admin with the Server right uploads an Ogg Vorbis file with Jukebox Upload Music (named `Title+beat.ogg`, as tg's jukebox
   reads it); the files are kept in `config/jukebox_music/sounds/` next to `server.txt`, where Jukebox Browse Music lists and deletes them. An
   update keeps it, and a backup should include it.
-- `LOGS data/logs`: tg's round logs, off by default. Each round gets a folder with every log tg writes, each as a readable file and a JSON
-  twin: `game.log` keeps everything players say, whisper, emote and write in OOC, with their keys, for moderation, beside tg's other
-  logs (runtime, debug, dynamic, paper, config and the rest; the sample `config/server.txt` lists them). Nothing rotates the logs or
-  caps their size: each round's folder stays until you delete it. Without the key nothing is written to disk, the speech logs are off,
-  and each round starts with a warning in the server's log. Player text in the files is html-encoded as tg writes it; anything that
+- `LOGS data/logs`: tg's round logs, on in the shipped `config/server.txt`. Each round gets a folder with every log tg writes, each as a
+  readable file and a JSON twin: `game.log` keeps everything players say, whisper, emote and write in OOC, with their keys, for
+  moderation; `attack.log`, `admin.log`, `access.log`, `pda.log`, `uplink.log` and the other categories that `config/logging.txt`
+  switches on (all of tg's, as tg ships the file; comment a flag out there to turn its log off) sit beside tg's logs that have no
+  switch (runtime, debug, dynamic, paper, config and the rest) and `round_end_data.json`, every mob's name, key, job and fate at the
+  round's end. Admins read them in game (View Round Logs, investigate, the individual logging panel). Nothing rotates the logs or
+  caps their size: each round's folder stays until you delete it. Without the key nothing is written to disk, the speech logs and
+  the other categories are off, and each round starts with a warning in the server's log. Player text in the files is html-encoded as tg writes it; anything that
   shows it as HTML must still escape it. The JSON twin is the exact record: the readable file shows control characters as `\uXXXX`,
   which a player can imitate by typing those six characters. With an in-memory database, round IDs start over on every
   server start. Each start gets its own `run-<id>/` folder containing the usual date and round folders.
+- Privacy: as tg's do, the logs hold personal data: `access.log` records each login's IP address and key, and the admin logs name
+  addresses an admin looks up. `KEEP_DAYS` also deletes the round logs' day folders not written to since; see **Privacy** below.
 - `RECORD_PATH data/commands.log`: the run's commands, to replay a bug (`--replay`). Keep it in `data/`: an update replaces every other
   folder.
 
@@ -155,8 +172,10 @@ For the launcher (the launcher's own repository, [AnomalyLauncher](https://githu
   `PUBLIC_ADDRESS` is the address the server is listed under and any other that players type, in lower case with the port, several
   with commas: a login is good for one address, and the server refuses one made for another. Without `HUB_KEY` a player is the
   name typed, as before (development servers, bots, tests). When it is first turned on, a name someone played under before
-  belongs to whoever holds that account name on the hub. The game's own traffic is not encrypted: the login stops a stranger from
-  playing as someone else, not someone who can read the network between a player and the server.
+  belongs to whoever holds that account name on the hub. From then on a name belongs to the account that first joined with it: another
+  account with that name is refused, an account plays under one name on the server, and a ban of the name is the account's. The game's
+  own traffic is not encrypted: the login stops a stranger from playing as someone else, not someone who can read the network between a
+  player and the server.
 
 Leave `DEV_COMMANDS` and `CLIENT_CONSOLE` off: either gives every player the dev or console commands. An admin types them in the game's dev
 console with the rights of tg's matching verbs (`spawn` SPAWN; `kick`, `teleport`, `shuttle` ADMIN; `ban` BAN; the dev commands, the
@@ -165,6 +184,12 @@ works only for the same players; everyone else always sees the ceiling.
 
 The AI upload's custom law board takes tg's default laws (Asimov's); a `config/silicon_laws.txt` of your own (tg's format: one law a line,
 `#` comments) replaces them after a restart.
+
+The jobs' slots and limits: with the lobby the server opens tg's jobs with tg's own slots (and, with `OPEN_JOBS`, three late-join cyborg
+slots). A `config/jobconfig.toml` of your own (tg's format; copy tg's `config/jobconfig.toml` from the tgstation clone, where every key
+is commented out, and uncomment the ones you change) replaces that after a restart: each job's total and round-start positions, the
+playtime and account age it needs (with `USE_EXP_TRACKING`), the character age, and for the heads of staff the human authority. A job the
+file does not list, or a key left commented, keeps tg's value, and the cyborg is a round-start job again unless you give it total positions.
 
 ## Running it
 
@@ -186,3 +211,19 @@ admins) and `data/` (the database, the character saves, the bug reports); a conf
 ## Backups
 
 `/opt/anomaly/data/` is nearly all the server keeps: copy it off now and then (`scp -r root@IP:/opt/anomaly/data backup/`). The jukebox tracks admins upload are the exception: they are in `/opt/anomaly/config/jukebox_music/`.
+
+## Round statistics
+
+The server writes tg's blackbox into `data/anomaly.sqlite`, in tg's tables and columns, for the host to read with any SQLite tool
+(`sqlite3 data/anomaly.sqlite`); nothing in the game shows them. `feedback` holds each round's statistics, one row per key with its
+JSON (`round_id`, `key_name`, `key_type`, `version`, `json`: the admin verbs used, the explosions, the deaths by cause and the rest);
+`legacy_population` the player and admin counts every ten minutes; `death` each death of a player's character with its place, its damage and the last
+words; `citation` the security citations and crimes written, edited and paid; `manifest` the crew manifest's rows, at round start and
+for each latejoin. Without `DATABASE` the database is in memory and the statistics go with the server.
+
+**Privacy.** As tg's does, the database keeps personal data: each key's last IP address, first and last seen and launcher account, a
+`connection_log` row for every connection (key, address, time), the addresses of bans, and the library's and polls' rows with the address
+that made them. `KEEP_DAYS` (90 in the shipped config, 0 for ever) is how long the addresses are kept: at each round's start the server
+deletes older connection log rows, clears the address of a key not seen since and of a ban that ended before, and deletes the round logs'
+day folders (`LOGS`) not written to since; an active ban keeps its address. You are responsible for this data where you host: tell your
+players what you keep and for how long, and check what your country's law asks of you.

@@ -222,13 +222,13 @@ public partial class datum_component_stove : datum_component
         mutable_appearance flames = mutable_appearance(real_parent.icon, Dm.text("[]_on_flame", real_parent.base_icon_state), alpha: real_parent.alpha) as mutable_appearance;
         flames.color = flame_color;
         Dm.append(ref overlays, flames);
-        // DEVIATION(DV12): overlays += emissive_appearance(real_parent.icon, "[base_icon_state]_on_flame", real_parent, alpha = real_parent.alpha), the glow on the emissive plane, is not created
+        Dm.append(ref overlays, emissive_appearance(real_parent.icon, Dm.text("[]_on_flame", real_parent.base_icon_state), real_parent, alpha: real_parent.alpha));
 
         // A green light that shows it's active
         mutable_appearance light = mutable_appearance(real_parent.icon, Dm.text("[]_on_overlay", real_parent.base_icon_state), alpha: real_parent.alpha) as mutable_appearance;
         light.color = "#00ff00";
         Dm.append(ref overlays, light);
-        // DEVIATION(DV12): overlays += emissive_appearance(real_parent.icon, "[base_icon_state]_on_overlay", real_parent, alpha = real_parent.alpha) is not created
+        Dm.append(ref overlays, emissive_appearance(real_parent.icon, Dm.text("[]_on_overlay", real_parent.base_icon_state), real_parent, alpha: real_parent.alpha));
     }
 
     // tg: code/modules/food_and_drinks/machinery/stove_component.dm:185

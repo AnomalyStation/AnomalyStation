@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M7x slice D: the pump shotgun, the riot shotgun, the combat shotguns and the double-barrel (the station set). Syndicate N2a (D316): the
 // operatives' Bulldog with its secondary magazine. Gaps GU1 (D333): the hook-modified shotgun of the deathmatch loadouts (its right-click
-// hook). The dual-feed (cycler) shotgun is the fugitive hunters' and the spies' (docs/ai/specs/not-translated.md section 215, D333); the
+// hook). The spies' cycler shotgun (the dual-feed shotgun, a spy bounty's reward; the fugitive hunters carry its bounty kind). The
 // monkey and musket shotguns and the pump-action grenade launcher keep generated var blocks only (section 49). The seclight points are
 // a deferred leaf (the attachment component, M10+); the double-barrel's reskins are live. The var blocks are generated (D111) but
 // the hook shotgun's (below).
@@ -72,6 +72,66 @@ public partial class obj_item_gun_ballistic_shotgun_automatic_combat_compact : o
     public override async DmTask add_seclight_point()
     {
         Waiting.NoSleep(AddComponent(typeof(datum_component_seclite_attachable), Dm.named("light_overlay_icon", Dm.resource("icons/obj/weapons/guns/flashlights.dmi")), Dm.named("light_overlay", "flight"), Dm.named("overlay_x", 16), Dm.named("overlay_y", 11)));
+    }
+}
+
+//Dual Feed Shotgun
+// tg: code/modules/projectiles/guns/ballistic/shotgun.dm:121
+public partial class obj_item_gun_ballistic_shotgun_automatic_dual_tube : obj_item_gun_ballistic_shotgun_automatic
+{
+    // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:150
+    public override async DmTask<object> examine(mob user = null, params object[] __extra)
+    {
+        object dot = await base.examine(user, __extra);
+        Dm.append(ref dot, span_notice(I18n.T("Alt-click to pump it.")));
+        return dot;
+    }
+
+    // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:154
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        alt_mag_type = alt_mag_type ?? spawn_magazine_type;
+        alternate_magazine = Dm.@new(alt_mag_type, this) as obj_item_ammo_box_magazine_internal_shot;
+        return dot;
+    }
+
+    // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:159
+    public override object Destroy(float? force = null)
+    {
+        QDEL_NULL(ref alternate_magazine);
+        return base.Destroy(force);
+    }
+
+    // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:163
+    public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
+    {
+        if (chambered == null && get_ammo() != 0)
+            await rack();
+        else
+            toggle_tube(user as mob_living);
+        return null;
+    }
+
+    // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:169
+    public virtual void toggle_tube(mob_living user = null)
+    {
+        obj_item_ammo_box_magazine current_mag = magazine;
+        obj_item_ammo_box_magazine alt_mag = alternate_magazine;
+        magazine = alt_mag;
+        alternate_magazine = current_mag as obj_item_ammo_box_magazine_internal_shot;
+        toggled = Dm.truthy(toggled) ? FALSE : TRUE;
+        if (Dm.truthy(toggled))
+            balloon_alert(user, I18n.T("switched to tube B"));
+        else
+            balloon_alert(user, I18n.T("switched to tube A"));
+    }
+
+    // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:180
+    public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
+    {
+        await rack();
+        return CLICK_ACTION_SUCCESS;
     }
 }
 

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file: the mail sorter, which holds up to a hundred envelopes and ejects one, dumps them all or sorts out a
-// department's. The var block is generated (D111). The emissive light mask and the output arrow's glow are DV12's.
+// department's. The var block is generated (D111).
 
 // tg: code/modules/vending/mail.dm:7
 public partial class obj_machinery_mailsorter : obj_machinery
@@ -415,15 +415,19 @@ public partial class obj_machinery_mailsorter : obj_machinery
                     break;
             }
             mail_output.color = COLOR_CRAYON_ORANGE;
-            // DEVIATION(DV12): light_out = emissive_appearance(mail_output.icon, mail_output.icon_state, ...), the arrow's glow
+            var light_out = (mutable_appearance)emissive_appearance(mail_output.icon, mail_output.icon_state, offset_spokesman: this, alpha: Dm.num(mail_output.alpha));
+            light_out.pixel_z = mail_output.pixel_z;
+            light_out.pixel_w = mail_output.pixel_w;
             Dm.append(ref dot, mail_output);
+            Dm.append(ref dot, light_out);
             // tg writes mutable_appearance(base_icon_state, currentstate): an overlay with no icon file of its own, drawn from the
             // sorter's own sheet, as here
             Dm.append(ref dot, mutable_appearance(icon, currentstate));
         }
         if (Dm.truthy(panel_open))
             Dm.append(ref dot, panel_type);
-        // DEVIATION(DV12): if(light_mask && !(machine_stat & BROKEN)) . += emissive_appearance(icon, light_mask, src)
+        if (Dm.truthy(light_mask) && !Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
+            Dm.append(ref dot, emissive_appearance(icon, light_mask, this));
         return dot;
     }
 

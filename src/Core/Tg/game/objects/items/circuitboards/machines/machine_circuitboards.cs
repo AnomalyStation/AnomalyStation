@@ -14,7 +14,9 @@ namespace Anomaly.Core.Tg;
 // board, whose security a multitool toggles. Gaps H2 (D333): the smart fridge's board, which a screwdriver switches between the
 // fridge kinds. Gaps MD1: the medical kiosk's board (a multitool sets its price) and the first aid station's (an emag fries its
 // safety chip; it is built against a wall). The processor's board, which a screwdriver switches between food and slimes. The
-// restaurant portal's board: a multitool picks its venue, which the portal built from it serves. The other machine boards of
+// restaurant portal's board: a multitool picks its venue, which the portal built from it serves. The DNA vault's board, which needs
+// a free 3x3 block for the vault. The dish drive's board, whose suction (in hand) and auto-transmit (alt-click) switches the drive
+// built from it reads. The other machine boards of
 // the file are var-only and live with the machine board (circuitboard.cs); their procs come with their machines. The var blocks are
 // generated (D111).
 
@@ -432,5 +434,61 @@ public partial class obj_item_circuitboard_machine_processor : obj_item_circuitb
             to_chat(user, span_notice(I18n.T("Defaulting name protocols.")));
         }
         return TRUE;
+    }
+}
+
+// tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:30
+public partial class obj_item_circuitboard_machine_dna_vault : obj_item_circuitboard_machine
+{
+    // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:39
+    public override object completion_requirements(obj_structure_frame install_frame = null, mob_living user = null)
+    {
+        turf center = get_turf(install_frame);
+        bool blocked = false;
+        foreach (turf potential_turf in Dm.each_cast<turf>(CORNER_BLOCK_OFFSET(center, 3, 3, -1, -2)))
+        {
+            if (Dm.truthy(potential_turf.density))
+            {
+                Dm.@new<obj_effect_temp_visual_point>(potential_turf);
+                blocked = true;
+            }
+        }
+        if (blocked)
+        {
+            balloon_alert_to_viewers(I18n.T("no room! (3x3)"));
+            return FALSE;
+        }
+        return TRUE;
+    }
+}
+
+// tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1286
+public partial class obj_item_circuitboard_machine_dish_drive : obj_item_circuitboard_machine
+{
+    // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1297
+    public override async DmTask<object> examine(mob user = null, params object[] __extra)
+    {
+        object dot = await base.examine(user, __extra);
+        Dm.append(ref dot, span_notice(I18n.T("Its suction function is []. Use it in-hand to switch.", Dm.truthy(suction) ? I18n.T("enabled") : I18n.T("disabled"))));
+        Dm.append(ref dot, span_notice(I18n.T("Its disposal auto-transmit function is []. Alt-click it to switch.", Dm.truthy(transmit) ? I18n.T("enabled") : I18n.T("disabled"))));
+        return dot;
+    }
+
+    // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1302
+    public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
+    {
+        suction = Dm.truthy(suction) ? FALSE : TRUE;
+        to_chat(user, span_notice(I18n.T("You [] the board's suction function.", Dm.truthy(suction) ? I18n.T("enable") : I18n.T("disable"))));
+        await DmTask.CompletedTask;
+        return null;
+    }
+
+    // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1306
+    public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
+    {
+        transmit = Dm.truthy(transmit) ? FALSE : TRUE;
+        to_chat(user, span_notice(I18n.T("You [] the board's automatic disposal transmission.", Dm.truthy(transmit) ? I18n.T("enable") : I18n.T("disable"))));
+        await DmTask.CompletedTask;
+        return CLICK_ACTION_SUCCESS;
     }
 }

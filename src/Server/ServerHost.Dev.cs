@@ -198,6 +198,10 @@ public sealed partial class ServerHost
                 return DevCommands.Gas(dev.Mix, dev.X, dev.Y, dev.Z);
             case DevVerb.StartNow:
                 return DevCommands.StartNow();
+            case DevVerb.Pirates:
+                return DevCommands.Pirates(dev.Mode.Split(' ')[0], dev.Mode.EndsWith(" dock", StringComparison.Ordinal));
+            case DevVerb.Hunters:
+                return DevCommands.Hunters(dev.Mode.Split(' ')[0], dev.Mode.EndsWith(" dock", StringComparison.Ordinal));
             case DevVerb.Tram:
                 return DevCommands.Tram((int)dev.Number);
             case DevVerb.NukeCode:
@@ -508,6 +512,7 @@ public sealed partial class ServerHost
             case DevVerb.Give: return DevCommands.Give(target, dev.TypePath);
             case DevVerb.Outfit: return DevCommands.Outfit(target, dev.TypePath);
             case DevVerb.Antag: return DevCommands.Antag(target, dev.TypePath);
+            case DevVerb.Rift: return DevCommands.Rift(target);
             case DevVerb.Trauma: return DevCommands.Trauma(target, dev.TypePath);
             case DevVerb.Action: return DevCommands.Action(target, dev.TypePath);
             case DevVerb.Quirk: return DevCommands.Quirk(target, dev.TypePath);

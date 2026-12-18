@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but vv_edit_var (the admin var editor) (syndicate G4a, D316: the clumsiness injector and the injectors of the
+// The whole file (syndicate G4a, D316: the clumsiness injector and the injectors of the
 // syndi-kits; gaps P3: a stored DNA's temporary transformation, which the DNA console's makeup injectors carry).
 // The injectors themselves are the generated var blocks (D111).
 
@@ -43,8 +43,6 @@ public partial class obj_item_dnainjector : obj_item
             QDEL_NULL(ref stored_dna);
         return base.Destroy(force);
     }
-
-    // vv_edit_var (:43): the admin var editor (not ported)
 
     // tg: code/game/objects/items/dna_injector.dm:48
     public override async DmTask<object> update_icon_state(params object[] __extra)

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. The blackbox record of the new rating: the blackbox (not translated). DEVIATION(DV1044): the rating is a whole number
+// The whole file. DEVIATION(DV1044): the rating is a whole number
 // from 1 to MACHINE_RATING_MAX (tg takes any number, and a huge one drives the machine's RefreshParts values out of range).
 
 // tg: code/modules/admin/verbs/machine_upgrade.dm:1  ADMIN_VERB_ONLY_CONTEXT_MENU(machine_upgrade, R_DEBUG, "Tweak Component Ratings", /obj/machinery)
@@ -43,5 +43,6 @@ public partial class datum_admin_verb_machine_upgrade : datum_admin_verb
                 P.rating = MathF.Floor(rating);
             await machine.RefreshParts();
         }
+        SSblackbox?.record_feedback("nested tally", "admin_toggle", 1, Dm.list("Machine Upgrade", Dm.text("[]", new_rating))); // If you are copy-pasting this, ensure the 4th parameter is unique to the new proc!
     }
 }

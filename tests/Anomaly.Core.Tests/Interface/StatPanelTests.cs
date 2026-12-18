@@ -59,6 +59,7 @@ public class StatPanelTests
         Assert.Contains(global, line => line.StartsWith("Round ID: ", StringComparison.Ordinal));
         Assert.Contains(global, line => line.StartsWith("Server Time/NST: ", StringComparison.Ordinal));
         Assert.Contains(global, line => line.StartsWith("Shift Time/PT: ", StringComparison.Ordinal));
+        Assert.Contains("Time Dilation: 0% AVG:(0%, 0%, 0%)", global); // no host clock in a core world: the dilation reads 0
         Assert.True(global[0] == "Loading" || global[0].StartsWith("Map: ", StringComparison.Ordinal), global[0]);
         // a human has no lines of its own: tg's offset line only
         Assert.Equal(new[] { "" }, status.GetProperty("other_str").EnumerateArray().Select(e => e.GetString()));
@@ -69,6 +70,35 @@ public class StatPanelTests
         // the page answered at once, so the 30 s load check finds it ready
         r.Step(Second * 31);
         Assert.False(feed.Any("Statpanel failed to load"));
+        r.AssertNoRuntimes();
+    }
+
+    // DV1450: the game client draws the stat panel from its game scene, which it makes once its world is built (a big map can take
+    // more than tg's 30 s); the load check of a client still loading waits, and the page has its 30 s from the client's Loaded.
+    [Fact]
+    public void TheLoadCheckOfAClientStillLoadingTheWorldCountsFromItsLoad()
+    {
+        var r = new AudioRoom(12, 9, seed: 19469);
+        mob_living_carbon_human bob = r.Join(5, 5, "Bob");
+        mob_living_carbon_human ann = r.Join(6, 5, "Ann");
+        Feed feed = Listen(r);
+        bool Told(mob who) => feed.Chat.Any(c => (c.Target == who.client || c.Target == who) && c.Html?.Contains("Statpanel failed to load", StringComparison.Ordinal) == true);
+        r.In(() => bob.client.dm_loading_world = ann.client.dm_loading_world = true);
+
+        // both build their worlds for 40 s: tg's check, 30 s after the login, finds neither page and says nothing
+        r.Step(Second * 40);
+        Assert.False(Told(bob));
+        Assert.False(Told(ann));
+
+        // both load; Ann's page loads with her game scene, Bob's never does
+        r.In(() => ClientSeam.WorldLoaded(bob.client));
+        r.In(() => ClientSeam.WorldLoaded(ann.client));
+        r.In(() => ClientSeam.TguiMessage(ann.client, "statbrowser", "Update-Verbs", null));
+        r.Step(Second * 29);
+        Assert.False(Told(bob));
+        r.Step(Second * 2);
+        Assert.True(Told(bob));
+        Assert.False(Told(ann));
         r.AssertNoRuntimes();
     }
 
@@ -115,6 +145,11 @@ public class StatPanelTests
             foreach (datum_controller_subsystem ss in Dm.each<datum_controller_subsystem>(Master.subsystems))
             {
                 string line = Dm.str(ss.stat_entry());
+                if (ss is datum_controller_subsystem_profiler)
+                {
+                    Assert.Equal("F:0ms|W:0ms", line); // tg's profiler writes only its own costs (profiler.dm:9-12), 0 as tick usage is virtual
+                    continue;
+                }
                 // tg's subsystem line: its cost, tick usage and overrun, ticks, then its own text; or OFFLINE and its text
                 Assert.Matches(@"^(-?[\d.]+ms\|-?[\d.]+%\(-?[\d.]+%\)\|[\d.]+ |OFFLINE\t)", line);
             }

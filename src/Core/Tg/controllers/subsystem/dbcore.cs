@@ -12,9 +12,9 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: an inert subsystem (lead decision W3 G2) that keeps tg's [DmPath], name, init_stage and dependencies, so that
 // Master/New creates it and the dependency graph of the subsystems that name it resolves (controllers/master.dm:361-363), but
 // neither initializes nor fires; SQL is not translated (rules 13). M10 slice I: the round row (InitializeRound, SetRoundStart,
-// SetRoundEnd) through the host's database (RoundDatabaseSeam). Connect, IsConnected and Disconnect are tg's own, down to the
-// sql_enabled check: with the database off (the port's case) they report no connection, so the callers take tg's no-database
-// paths (the library's consoles); the connection pool behind an enabled config is not translated.
+// SetRoundEnd) and Shutdown's end state through the host's database (RoundDatabaseSeam). DEVIATION(DV1638): Connect keeps tg's checks and
+// reports no rust-g connection, so tg's raw NewQuery callers stay on their no-database paths (the translated callers ask the host's
+// seams instead); IsConnected and stat_entry report the host's database, which gave the round its id. reset_tracking for SStime_track.
 
 // tg: code/controllers/subsystem/dbcore.dm:2 SUBSYSTEM_DEF(dbcore)
 [DmPath("/datum/controller/subsystem/dbcore")]
@@ -23,8 +23,18 @@ public partial class datum_controller_subsystem_dbcore : datum_controller_subsys
     // tg: code/controllers/subsystem/dbcore.dm:90
     public override object stat_entry(object msg = null)
     {
-        msg = Dm.text("\n  P:[]|Active:[]|Standby:[]", length(all_queries), length(queries_active), length(queries_standby));
+        // DEVIATION(DV1638): the host's database answers every translated query at once, so the pool's counts stay 0; its state is added
+        msg = Dm.text("\n  P:[]|Active:[]|Standby:[]|[]", length(all_queries), length(queries_active), length(queries_standby),
+            Dm.truthy(IsConnected()) ? "Connected" : "No database");
         return base.stat_entry(msg);
+    }
+
+    // tg: code/controllers/subsystem/dbcore.dm:95
+    public virtual void reset_tracking()
+    {
+        all_queries_num = 0;
+        queries_active_num = 0;
+        queries_standby_num = 0;
     }
 
     // tg: code/controllers/subsystem/dbcore.dm:3
@@ -59,7 +69,7 @@ public partial class datum_controller_subsystem_dbcore : datum_controller_subsys
     // config ships, the callers take tg's own no-database paths (the library's archive, the random books).
     public virtual object Connect()
     {
-        if (Dm.truthy(IsConnected()))
+        if (Dm.truthy(rustg_connected())) // IsConnected(): only rust-g's pool, never the host's database (DV1638)
             return TRUE;
 
         if (Dm.truthy(connection))
@@ -94,7 +104,16 @@ public partial class datum_controller_subsystem_dbcore : datum_controller_subsys
     }
 
     // tg: code/controllers/subsystem/dbcore.dm:366
+    // DEVIATION(DV1638): connected when the host's database gave the round its id (a replay's recorded id too, so a replay asks the same).
     public virtual object IsConnected()
+    {
+        if (RoundDatabaseSeam.Current != null && GLOB.round_id != null)
+            return TRUE;
+        return rustg_connected();
+    }
+
+    // tg's IsConnected body: the SQL pool's own state
+    private object rustg_connected()
     {
         if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_sql_enabled)))) // CONFIG_GET(flag/sql_enabled)
             return FALSE;
@@ -102,6 +121,28 @@ public partial class datum_controller_subsystem_dbcore : datum_controller_subsys
             return FALSE;
         Dm.NotTranslated("code/controllers/subsystem/dbcore.dm:371", "IsConnected: rustg_sql_connected (rules 13)");
         return FALSE;
+    }
+
+    // tg: code/controllers/subsystem/dbcore.dm:183
+    public override async DmTask Shutdown()
+    {
+        shutting_down = TRUE;
+        string initial_msg = I18n.T("Clearing DB Queries. (Standby: []; Active: []; All: [])", length(queries_standby), length(queries_active), length(all_queries));
+        to_chat(world, span_boldannounce(initial_msg));
+        log_world(initial_msg);
+        float start_time = REALTIMEOFDAY();
+        // tg: :189-205  rust-g's waiting queries: the host's database answers each query at once, so none are left
+        //log shutdown to the db
+        if (RoundDatabaseSeam.Current is IRoundDatabase database && GLOB.round_id != null)
+            database.SetRoundShutdown(Dm.text("[]", GLOB.round_id), SSticker?.end_state);
+
+        string completed_message = I18n.T("Done clearing DB queries in [] (Standby: []; Active: []; All: [])]", DisplayTimeText(REALTIMEOFDAY() - start_time),
+            length(queries_standby), length(queries_active), length(all_queries));
+        to_chat(world, span_boldannounce(completed_message));
+        log_world(completed_message);
+        if (Dm.truthy(IsConnected()))
+            Disconnect();
+        // tg: stop_db_daemon(), the database daemon rust-g started (not translated, rules 13)
     }
 
     // tg: code/controllers/subsystem/dbcore.dm:325  (world/ConfigLoaded calls it, game/world.dm:157)

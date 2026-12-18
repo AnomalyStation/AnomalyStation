@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: only the M2 subset translated (M2 P1, the living core): /datum/status_effect/incapacitating and its stun,
 // knockdown, immobilized, paralyzed, incapacitated, unconscious and sleeping subtypes, knocked_out and
 // GLOB.unconscious_appearances, with the file-local defines; M8 slice E: convulsing; M8y slice B: stasis; the other debuffs of the file come
-// with their systems. Syndicate G4c: his_wrath. Gaps P3: spasms, dna_melt, go_away (with deletes_mob) and freezing_blast. Gaps E1a: teleport_madness. Gaps E4: fake_virus. Gaps B1: discoordinated (the discoordination trauma). Gaps MS1: gonbola_pacify (the gonbola's peace and its moodlet). Gaps GU1: designated_target (the .38 flare round's mark). Gaps RG2: necropolis_curse with apply_necropolis_curse and the curse's temp visual. The kinetic crusher's mark (crusher_mark, its detonation and the backstab). The cleaving saw's saw_bleed and its bloodletting kind.
+// with their systems. Syndicate G4c: his_wrath. Gaps P3: spasms, dna_melt, go_away (with deletes_mob) and freezing_blast. Gaps E1a: teleport_madness. Gaps E4: fake_virus. Gaps B1: discoordinated (the discoordination trauma). Gaps MS1: gonbola_pacify (the gonbola's peace and its moodlet). Gaps GU1: designated_target (the .38 flare round's mark). Gaps RG2: necropolis_curse with apply_necropolis_curse and the curse's temp visual. The kinetic crusher's mark (crusher_mark, its detonation and the backstab). The cleaving saw's saw_bleed and its bloodletting kind. The Hand of Midas's midas_blight.
 
 // tg: code/datums/status_effects/debuffs/debuffs.dm:2  #define HEALING_SLEEP_DEFAULT 0.2 (file-local, #undef at the end): a private const of
 // /datum/status_effect/incapacitating/sleeping below; HEALING_SLEEP_ORGAN_MULTIPLIER (:4) and SLEEP_QUALITY_WORKOUT_MULTIPLER
@@ -1656,3 +1656,78 @@ public partial class datum_status_effect_neck_slice : datum_status_effect
     }
 }
 
+// tg: code/datums/status_effects/debuffs/debuffs.dm:1173
+public partial class datum_status_effect_midas_blight : datum_status_effect
+{
+    // tg: code/datums/status_effects/debuffs/debuffs.dm:1184
+    [DmParams("new_owner", "duration")]
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        object duration = Dm.arg(__extra, 0) ?? 1;
+        // Duration is already input in SECONDS
+        this.duration = Dm.num(duration);
+        RegisterSignal(new_owner, COMSIG_ATOM_UPDATE_OVERLAYS, nameof(on_update_overlays));
+        return await base.on_creation(new_owner, Dm.forward(__extra, duration));
+    }
+
+    // tg: code/datums/status_effects/debuffs/debuffs.dm:1196
+    public override async DmTask<object> tick(object seconds_between_ticks = null)
+    {
+        var victim = (mob_living_carbon_human)owner;
+        float seconds = Dm.num(seconds_between_ticks);
+        // We're transmuting blood, time to lose some.
+        victim.adjust_blood_volume(-5 * seconds, minimum: BLOOD_VOLUME_SURVIVE + 50);
+        // This has been hell to try and balance so that you'll actually get anything out of it
+        await ((datum_reagents)victim.reagents).add_reagent(typeof(datum_reagent_gold_cursed), amount: seconds * goldscale, no_react: TRUE);
+        float current_gold_amount = Dm.num(((datum_reagents)victim.reagents).get_reagent_amount(typeof(datum_reagent_gold), type_check: REAGENT_SUB_TYPE));
+        if (current_gold_amount <= 50)
+        {
+            await victim.add_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_midas_blight_soft), update: TRUE);
+            await victim.add_actionspeed_modifier(typeof(datum_actionspeed_modifier_status_effect_midas_blight_soft), update: TRUE);
+            midas_state = "midas_1";
+        }
+        else if (current_gold_amount <= 100)
+        {
+            await victim.add_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_midas_blight_medium), update: TRUE);
+            await victim.add_actionspeed_modifier(typeof(datum_actionspeed_modifier_status_effect_midas_blight_medium), update: TRUE);
+            midas_state = "midas_2";
+        }
+        else if (current_gold_amount <= 200)
+        {
+            await victim.add_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_midas_blight_hard), update: TRUE);
+            await victim.add_actionspeed_modifier(typeof(datum_actionspeed_modifier_status_effect_midas_blight_hard), update: TRUE);
+            midas_state = "midas_3";
+        }
+        else
+        {
+            await victim.add_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_midas_blight_gold), update: TRUE);
+            await victim.add_actionspeed_modifier(typeof(datum_actionspeed_modifier_status_effect_midas_blight_gold), update: TRUE);
+            midas_state = "midas_4";
+        }
+        await victim.update_icon();
+        if (victim.stat == DEAD)
+            qdel(this); // Dead people stop being turned to gold. Don't want people sitting on dead bodies.
+        return null;
+    }
+
+    // tg: code/datums/status_effects/debuffs/debuffs.dm:1224
+    public virtual void on_update_overlays(atom parent_atom = null, DmList overlays = null, params object[] __extra)
+    {
+        if (Dm.truthy(midas_state))
+        {
+            var midas_overlay = (mutable_appearance)mutable_appearance(Dm.resource("icons/mob/effects/debuff_overlays.dmi"), midas_state);
+            midas_overlay.blend_mode = BLEND_MULTIPLY;
+            Dm.append(ref overlays, midas_overlay);
+        }
+    }
+
+    // tg: code/datums/status_effects/debuffs/debuffs.dm:1232
+    public override async DmTask<object> on_remove()
+    {
+        owner.remove_movespeed_modifier(MOVESPEED_ID_MIDAS_BLIGHT, update: TRUE);
+        owner.remove_actionspeed_modifier(ACTIONSPEED_ID_MIDAS_BLIGHT, update: TRUE);
+        UnregisterSignal(owner, COMSIG_ATOM_UPDATE_OVERLAYS);
+        await owner.update_icon();
+        return null;
+    }
+}

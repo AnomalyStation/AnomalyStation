@@ -1909,9 +1909,9 @@ public partial class obj_item_stack_light_w
     }
 }
 
-// tg: code/game/objects/structures/cannons/cannonballs.dm:2
-[DmPath("/obj/item/stack/cannonball"), DmGeneratedOnly, DmInert]
-public partial class obj_item_stack_cannonball : obj_item_stack
+// tg: code/game/objects/structures/cannons/cannonballs.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/stack/cannonball")]
+public partial class obj_item_stack_cannonball
 {
     public Type projectile_type = typeof(obj_projectile_bullet_cannonball); // tg: code/game/objects/structures/cannons/cannonballs.dm:16
 
@@ -1941,7 +1941,7 @@ public partial class obj_item_stack_cannonball : obj_item_stack
 }
 
 // tg: code/game/objects/structures/cannons/cannonballs.dm:23
-[DmPath("/obj/item/stack/cannonball/fourteen"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/cannonball/fourteen"), DmGeneratedOnly]
 public partial class obj_item_stack_cannonball_fourteen : obj_item_stack_cannonball
 {
     // tg: code/game/objects/structures/cannons/cannonballs.dm:23
@@ -1952,7 +1952,7 @@ public partial class obj_item_stack_cannonball_fourteen : obj_item_stack_cannonb
 }
 
 // tg: code/game/objects/structures/cannons/cannonballs.dm:26
-[DmPath("/obj/item/stack/cannonball/four"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/cannonball/four"), DmGeneratedOnly]
 public partial class obj_item_stack_cannonball_four : obj_item_stack_cannonball
 {
     // tg: code/game/objects/structures/cannons/cannonballs.dm:26
@@ -1963,7 +1963,7 @@ public partial class obj_item_stack_cannonball_four : obj_item_stack_cannonball
 }
 
 // tg: code/game/objects/structures/cannons/cannonballs.dm:29
-[DmPath("/obj/item/stack/cannonball/shellball"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/cannonball/shellball"), DmGeneratedOnly]
 public partial class obj_item_stack_cannonball_shellball : obj_item_stack_cannonball
 {
     // tg: code/game/objects/structures/cannons/cannonballs.dm:29
@@ -1979,7 +1979,7 @@ public partial class obj_item_stack_cannonball_shellball : obj_item_stack_cannon
 }
 
 // tg: code/game/objects/structures/cannons/cannonballs.dm:37
-[DmPath("/obj/item/stack/cannonball/shellball/seven"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/cannonball/shellball/seven"), DmGeneratedOnly]
 public partial class obj_item_stack_cannonball_shellball_seven : obj_item_stack_cannonball_shellball
 {
     // tg: code/game/objects/structures/cannons/cannonballs.dm:37
@@ -1990,7 +1990,7 @@ public partial class obj_item_stack_cannonball_shellball_seven : obj_item_stack_
 }
 
 // tg: code/game/objects/structures/cannons/cannonballs.dm:40
-[DmPath("/obj/item/stack/cannonball/shellball/fourteen"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/cannonball/shellball/fourteen"), DmGeneratedOnly]
 public partial class obj_item_stack_cannonball_shellball_fourteen : obj_item_stack_cannonball_shellball
 {
     // tg: code/game/objects/structures/cannons/cannonballs.dm:40
@@ -2001,7 +2001,7 @@ public partial class obj_item_stack_cannonball_shellball_fourteen : obj_item_sta
 }
 
 // tg: code/game/objects/structures/cannons/cannonballs.dm:43
-[DmPath("/obj/item/stack/cannonball/emp"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/cannonball/emp"), DmGeneratedOnly]
 public partial class obj_item_stack_cannonball_emp : obj_item_stack_cannonball
 {
     // tg: code/game/objects/structures/cannons/cannonballs.dm:43
@@ -2019,7 +2019,7 @@ public partial class obj_item_stack_cannonball_emp : obj_item_stack_cannonball
 }
 
 // tg: code/game/objects/structures/cannons/cannonballs.dm:53
-[DmPath("/obj/item/stack/cannonball/the_big_one"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/cannonball/the_big_one"), DmGeneratedOnly]
 public partial class obj_item_stack_cannonball_the_big_one : obj_item_stack_cannonball
 {
     // tg: code/game/objects/structures/cannons/cannonballs.dm:53
@@ -2037,7 +2037,7 @@ public partial class obj_item_stack_cannonball_the_big_one : obj_item_stack_cann
 }
 
 // tg: code/game/objects/structures/cannons/cannonballs.dm:63
-[DmPath("/obj/item/stack/cannonball/the_big_one/five"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/cannonball/the_big_one/five"), DmGeneratedOnly]
 public partial class obj_item_stack_cannonball_the_big_one_five : obj_item_stack_cannonball_the_big_one
 {
     // tg: code/game/objects/structures/cannons/cannonballs.dm:63
@@ -2048,7 +2048,7 @@ public partial class obj_item_stack_cannonball_the_big_one_five : obj_item_stack
 }
 
 // tg: code/game/objects/structures/cannons/cannonballs.dm:66
-[DmPath("/obj/item/stack/cannonball/trashball"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/cannonball/trashball"), DmGeneratedOnly]
 public partial class obj_item_stack_cannonball_trashball : obj_item_stack_cannonball
 {
     // tg: code/game/objects/structures/cannons/cannonballs.dm:66
@@ -2073,7 +2073,7 @@ public partial class obj_item_stack_cannonball_trashball : obj_item_stack_cannon
 }
 
 // tg: code/game/objects/structures/cannons/cannonballs.dm:77
-[DmPath("/obj/item/stack/cannonball/trashball/four"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/stack/cannonball/trashball/four"), DmGeneratedOnly]
 public partial class obj_item_stack_cannonball_trashball_four : obj_item_stack_cannonball_trashball
 {
     // tg: code/game/objects/structures/cannons/cannonballs.dm:77

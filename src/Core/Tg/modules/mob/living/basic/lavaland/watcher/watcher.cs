@@ -46,7 +46,8 @@ public partial class mob_living_basic_mining_watcher : mob_living_basic_mining
         object dot = await base.update_overlays(__extra);
         if (stat == DEAD)
             return dot;
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/watcher/watcher.dm:72", "update_overlays: the watcher's emissive_appearance overlays, its glow in the dark (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, "watcher_emissive", this, effect_type: EMISSIVE_NO_BLOOM));
+        Dm.append(ref dot, emissive_appearance(icon, "watcher_emissive_bloom", this));
         return dot;
     }
 

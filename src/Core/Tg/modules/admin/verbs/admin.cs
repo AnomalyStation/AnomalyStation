@@ -9,10 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only show_tip, announce, drop_everything, cmd_admin_mute and the playtime verbs (Player Playtime, cmd_show_exp_panel,
-// toggle_exempt_status); the rest of the file (UnPrison, the immersion helpers and the other admin verbs) comes with its own verbs.
+// PARTIAL: only show_tip, announce, drop_everything, cmd_admin_mute, modify_traits (View Variables' Modify Traits), the playtime verbs (Player Playtime, cmd_show_exp_panel,
+// toggle_exempt_status) and the shuttle call's CentCom recall (trigger_centcom_recall); the rest of the file (UnPrison, the immersion helpers and the other admin verbs) comes with its own verbs.
 // BYOND's input(...) as message|null is tgui's multiline text prompt (DV217), raw as BYOND's input() returns it (encode = FALSE).
-// BLACKBOX_LOG_ADMIN_VERB at the end of each verb below: the blackbox (not translated).
 
 // tg: code/modules/admin/verbs/admin.dm:1  ADMIN_VERB(show_tip, R_ADMIN, "Show Tip", "Sends a tip to all players.", ADMIN_CATEGORY_MAIN)
 public partial class datum_admin_verb_show_tip : datum_admin_verb
@@ -34,6 +33,7 @@ public partial class datum_admin_verb_show_tip : datum_admin_verb
 
         message_admins(Dm.text("[] sent a tip of the round.", key_name_admin(user)));
         log_admin(Dm.text("[] sent \"[]\" as the Tip of the Round.", key_name(user), input));
+        BLACKBOX_LOG_ADMIN_VERB("Show Tip");
     }
 }
 
@@ -50,6 +50,7 @@ public partial class datum_admin_verb_announce : datum_admin_verb
             message = adminscrub(message, 500);
         send_ooc_announcement(message, Dm.text("From []", Dm.truthy(user.holder.fakekey) ? "Administrator" : user.key));
         log_admin(Dm.text("Announce: [] : []", key_name(user), message));
+        BLACKBOX_LOG_ADMIN_VERB("Announce");
     }
 }
 
@@ -75,11 +76,30 @@ public partial class datum_admin_verb_drop_everything : datum_admin_verb
         string msg = Dm.text("[] made [] drop everything!", key_name_admin(user), ADMIN_LOOKUPFLW(dropee));
         message_admins(msg);
         admin_ticket_log(dropee, msg);
+        BLACKBOX_LOG_ADMIN_VERB("Drop Everything");
     }
 }
 
 public static partial class GlobalProcs
 {
+    // tg: code/modules/admin/verbs/admin.dm:246
+    public static async DmTask immerse_player(mob_living_carbon target = null, float? toggle = null, float? remove = null)
+    {
+        toggle ??= TRUE;
+        remove ??= FALSE;
+        Type[] immersion_components = { typeof(datum_component_manual_breathing), typeof(datum_component_manual_blinking) };
+
+        foreach (Type immersies in immersion_components)
+        {
+            object has_component = target.GetComponent(immersies);
+
+            if (Dm.truthy(has_component) && (Dm.truthy(toggle) || Dm.truthy(remove)))
+                qdel(has_component);
+            else if (Dm.truthy(toggle) || !Dm.truthy(remove))
+                await target.AddComponent(immersies);
+        }
+    }
+
     // tg: code/modules/admin/verbs/admin.dm:168
     public static void cmd_admin_mute(object whom = null, float? mute_type = null, float? automute = null)
     {
@@ -203,6 +223,27 @@ public partial class datum_admin_verb_cmd_admin_check_player_exp : datum_admin_v
     }
 }
 
+public partial class client
+{
+    // tg: code/modules/admin/verbs/admin.dm:53  (BYOND's input() as text|null is tgui's text prompt, DV217)
+    public virtual async DmTask trigger_centcom_recall()
+    {
+        if (!Dm.truthy(check_rights(R_ADMIN)))
+            return;
+        object message = pick(GLOB.admiral_messages);
+        message = await tgui_input_text(usr, "Enter message from the on-call admiral to be put in the recall report.", "Admiral Message", message, encode: FALSE);
+
+        if (!Dm.truthy(message))
+            return;
+
+        if (!Dm.truthy(await SSshuttle.centcom_recall(usr, SSshuttle.emergency.timer, message))) // feedback handled within
+            return;
+
+        message_admins(Dm.text("[] triggered a CentCom recall, with the admiral message of: []", key_name_admin(usr), message));
+        usr.log_message(Dm.text("triggered a CentCom recall, with the message of: []", message), LOG_GAME);
+    }
+}
+
 public partial class datum_admins : datum
 {
     // tg: code/modules/admin/verbs/admin.dm:69
@@ -250,6 +291,73 @@ public partial class datum_admins : datum
         {
             message_admins(Dm.text("[] has [] job exp exempt status on []", key_name_admin(usr), newstate ? "activated" : "deactivated", key_name_admin(C)));
             log_admin(Dm.text("[] has [] job exp exempt status on []", key_name(usr), newstate ? "activated" : "deactivated", key_name(C)));
+        }
+    }
+
+    /// Allow admin to add or remove traits of datum
+    // tg: code/modules/admin/verbs/admin.dm:104  (BYOND's input() as null|anything in ... is tgui's list prompt, DV217)
+    public virtual async DmTask modify_traits(datum D = null)
+    {
+        if (D == null)
+            return;
+        if (!Dm.truthy(check_rights(R_VAREDIT)))
+            return;
+
+        object add_or_remove = await tgui_input_list(usr, "Remove/Add?", "Trait Remove/Add", Dm.list("Add", "Remove"));
+        if (!Dm.truthy(add_or_remove))
+            return;
+        DmList available_traits = Dm.list();
+
+        switch (add_or_remove as string)
+        {
+            case "Add":
+                foreach (object key in Dm.each(GLOB.admin_visible_traits))
+                {
+                    if (Dm.istype(D, key as Type))
+                        Dm.append(ref available_traits, GLOB.admin_visible_traits[key]);
+                }
+                break;
+            case "Remove":
+                if (GLOB.admin_trait_name_map == null)
+                    GLOB.admin_trait_name_map = generate_admin_trait_name_map() as DmList;
+                foreach (object trait in Dm.each(D._status_traits))
+                {
+                    object name = GLOB.admin_trait_name_map[trait] is var mapped && Dm.truthy(mapped) ? mapped : trait;
+                    available_traits[name] = trait;
+                }
+                break;
+        }
+
+        object chosen_trait = await tgui_input_list(usr, "Select trait to modify", "Trait", sort_list(available_traits) as DmList);
+        if (!Dm.truthy(chosen_trait))
+            return;
+        chosen_trait = available_traits[chosen_trait];
+
+        object source = TRAIT_ADMIN_GRANTED;
+        switch (add_or_remove as string)
+        {
+            case "Add": //Not doing source choosing here intentionally to make this bit faster to use, you can always vv it.
+                if (Dm.truthy(GLOB.movement_type_trait_to_flag[chosen_trait])) //include the required element.
+                    await D.AddElement(typeof(datum_element_movetype_handler));
+                ADD_TRAIT(D, chosen_trait, source);
+                break;
+            case "Remove":
+                object specific = await tgui_input_list(usr, "All or specific source ?", "Trait Remove/Add", Dm.list("All", "Specific"));
+                if (!Dm.truthy(specific))
+                    return;
+                switch (specific as string)
+                {
+                    case "All":
+                        source = null;
+                        break;
+                    case "Specific":
+                        source = await tgui_input_list(usr, "Source to be removed", "Trait Remove/Add", sort_list(GET_TRAIT_SOURCES(D, chosen_trait) as DmList) as DmList);
+                        if (!Dm.truthy(source))
+                            return;
+                        break;
+                }
+                REMOVE_TRAIT(D, chosen_trait, source);
+                break;
         }
     }
 }

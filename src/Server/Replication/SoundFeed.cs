@@ -249,6 +249,7 @@ public sealed class SoundFeed : ISoundSink
     private static string PathOf(object file) => file switch
     {
         DmResource r when !string.IsNullOrEmpty(r.Path) => r.Path,
+        DmFileRef f when !string.IsNullOrEmpty(f.Path) => f.Path, // a file of the world's (a jukebox's uploaded track): sent as a ServerFile
         string text when text.Length > 0 => text,
         _ => null,
     };

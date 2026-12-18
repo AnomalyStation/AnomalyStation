@@ -346,7 +346,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             // tg's configuration: world/New loads config/config.txt from the world's file seam (configuration.dm:88-100); the
             // host writes the game options the port reads into it (tg's game_options.txt keys), so tg's walk and run
             // movespeed modifiers read RUN_DELAY and WALK_DELAY through tg's own loader.
-            state.Files.WriteText("config/config.txt", TgConfigText(_config));
+            state.Files.WriteText("config/config.txt", TgConfigText(_config, ReadConfigText("logging.txt")));
             if (_config.Lobby)
                 state.Files.WriteText("config/jobs.txt", TgJobsText(_config.OpenJobs));
             // gaps R2: the station traits an admin planned in the last round (RestartWorld carries the file over the reboot)
@@ -368,7 +368,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             // by SSdynamic's load_config), the custom AI law board's laws (silicon_laws.txt, /datum/ai_laws/custom/New; tg's own by default)
             // the map rotation's stations (maps.txt, D381: read by loadmaplist) and the away missions a round can load
             // (awaymissionconfig.txt, zlevel.dm's generateMapList; none enabled as tg ships it), the message of the day
-            // (motd.txt, LoadMOTD) and the word filter (word_filter.toml, LoadChatFilter)
+            // (motd.txt, LoadMOTD), the word filter (word_filter.toml, LoadChatFilter) and the jobs' settings (jobconfig.toml, read with
+            // the lobby's LOAD_JOBS_FROM_TXT by SSjob's load_jobs_from_config in place of the generated jobs.txt)
             _tgConfigFiles ??= TgConfigFiles.Select(name => (name, ReadConfigText(name))).Where(f => f.Item2 != null).ToArray();
             foreach ((string name, string text) in _tgConfigFiles)
                 state.Files.WriteText("config/" + name, text);
@@ -458,6 +459,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     {
         _tgRoot ??= TgStrings.Locate(AppContext.BaseDirectory, Directory.GetCurrentDirectory()) ?? "";
         int mounted = TgStrings.Mount(state.Files, _tgRoot);
+        TgStrings.MountRebootThemes(state.Files, _tgRoot); // the round-end songs' names (SSticker's Shutdown picks one)
         if (mounted == 0 && !_warnedNoTgStrings)
         {
             _warnedNoTgStrings = true;
@@ -470,7 +472,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     private const string ServerLastRoundendReportFile = "data/server_last_roundend_report.html"; // roundend.dm:397
 
     /// <summary>tg's config files a host edits that the server copies from its config folder into the world's (tools/build-server.sh ships them).</summary>
-    public static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt", "maps.txt", "awaymissionconfig.txt", "motd.txt", "word_filter.toml" };
+    public static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt", "maps.txt", "awaymissionconfig.txt", "motd.txt", "word_filter.toml", "jobconfig.toml", "puzzgrids.txt" };
 
     // M10x slice H (DV200): the port's changelog, CHANGELOG.md (found as the model catalog is), for tg's changelog window and its
     // unread notice (world/SetupLogs' changelog_hash)
@@ -542,7 +544,11 @@ public sealed partial class ServerHost : IClientHost, IDisposable
         return string.Concat(ids.Select(id => "ROUNDSTART_RACES " + id + "\n"));
     }
 
-    public static string TgConfigText(ServerConfig config)
+    /// <summary>
+    /// The config.txt the world loads: the game options the port sets, then, when the round keeps logs, the logging flags:
+    /// <paramref name="loggingText"/> (the host's own config/logging.txt) or <see cref="TgLoggingText"/>.
+    /// </summary>
+    public static string TgConfigText(ServerConfig config, string loggingText = null)
         => string.Create(CultureInfo.InvariantCulture, $"RUN_DELAY {config.RunDelay:R}\nWALK_DELAY {config.WalkDelay:R}\nREACTIONARY_EXPLOSIONS\nBOMBCAP {TgBombCap}\nOOC_DURING_ROUND\n")
             + "PROTECT_ROLES_FROM_ANTAGONIST\nALLOW_LATEJOIN_ANTAGONISTS\nDYNAMIC_CONFIG_ENABLED\n"
             + "ALLOW_AI\nALLOW_AI_MULTICAM\n" // silicons SI4: the AI job and its multicamera mode (game_options.txt:171, :174)
@@ -564,8 +570,18 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + (config.AdminhelpWebhook != null ? $"REGULAR_ADMINHELP_WEBHOOK_URL {config.AdminhelpWebhook}\n" : "") // M10x slice G6: tg's admin help relay
             + (config.YtDlp != null ? "INVOKE_YOUTUBEDL yt-dlp\n" + TgInternetRequestText : "") // DV1070: Play Internet Sound and the players' requests exist only with a yt-dlp
             + string.Concat(config.TgConfig.Select(line => line + "\n")) // the playtime tracking and the VPN check: tg's own entries of the same name
-            + (config.RoundLogsEnabled ? TgLoggingText : "")
-            + (config.PersistenceSavesFolder != null ? TgPictureLoggingText : "");
+            + LoggingFlagsText(config, loggingText);
+
+    // tg's picture logging (logging.txt:60, config.txt:86): a camera's photos are written to data/picture_logs/, where the picture
+    // frames and albums kept between rounds find them, so a persistence folder keeps LOG_PICTURES on even where the logging flags
+    // leave it out (and never names it twice: tg's loader reports a duplicate setting).
+    private static string LoggingFlagsText(ServerConfig config, string loggingText)
+    {
+        string flags = !config.RoundLogsEnabled ? "" : loggingText == null ? TgLoggingText : loggingText.EndsWith('\n') ? loggingText : loggingText + "\n";
+        if (config.PersistenceSavesFolder != null)
+            flags += (System.Text.RegularExpressions.Regex.IsMatch(flags, @"(?m)^LOG_PICTURES[ \t]*$") ? "" : "LOG_PICTURES\n") + "PICTURE_LOGGING_CAMERA\n";
+        return flags;
+    }
 
     /// <summary>
     /// tg's interview questionnaire for the players the panic bunker sends to an interview, its welcome message and questions as
@@ -579,12 +595,6 @@ public sealed partial class ServerHost : IClientHost, IDisposable
         + "INTERVIEW_QUESTIONS Have you read and understood our [rules](https://tgstation13.org/wiki/Rules)?\n"
         + "INTERVIEW_QUESTIONS Do you have any additional comments or questions?\n";
 
-    /// <summary>
-    /// tg's picture logging, as tgstation ships it (logging.txt:60, config.txt:86): a camera's photos are written to data/picture_logs/,
-    /// where the picture frames and albums kept between rounds find them. Only with a persistence folder, which keeps them.
-    /// </summary>
-    public const string TgPictureLoggingText = "LOG_PICTURES\nPICTURE_LOGGING_CAMERA\n";
-
     /// <summary>tg's players' internet sound requests with the sites tg's config.txt allows (config.txt:233, :238; its youtube pattern's <c>?</c> is escaped, as it matches no watch address otherwise): they come with a yt-dlp that can play them.</summary>
     public const string TgInternetRequestText = "REQUEST_INTERNET_SOUND\nREQUEST_INTERNET_ALLOWED youtube\\.com\\/watch\\?v=,youtu\\.be\\/,soundcloud\\.com\\/,bandcamp\\.com\\/track\\/\nLOG_INTERNET_REQUEST\n";
 
@@ -595,10 +605,14 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     public const string LogsFailedWarning = "warning: the LOGS folder refused a round log, so its writes and reads that fail this round are dropped: ";
 
     /// <summary>
-    /// tg's logging flags for speech, as tgstation ships them (logging.txt:33, :39, :51, :66, :75, :106): the game log and its say,
-    /// whisper, emote and OOC lines, and the speech indicator log. tg's other logging.txt flags are not set.
+    /// tg's logging flags, every one as tgstation ships config/logging.txt (all 33 on): the log categories they switch on
+    /// (log_holder.dm:113) write their files, and LOG_AS_HUMAN_READABLE writes each one's readable twin. A host's own
+    /// config/logging.txt replaces the list.
     /// </summary>
-    public const string TgLoggingText = "LOG_EMOTE\nLOG_GAME\nLOG_OOC\nLOG_SAY\nLOG_SPEECH_INDICATORS\nLOG_WHISPER\n";
+    public const string TgLoggingText = "LOGGING_COMPAT_ADMINPRIVATE\nLOG_AS_HUMAN_READABLE\nLOG_ACCESS\nLOG_ADMIN\nLOG_ADMINCHAT\nLOG_ATTACK\n"
+        + "LOG_BLOOD_WORM\nLOG_ECON\nLOG_EMOTE\nLOG_GHOST_POLL\nLOG_GAME\nLOG_MANIFEST\nLOG_MECHA\nLOG_OOC\nLOG_MINIMAP_DRAWING\nLOG_PDA\n"
+        + "LOG_PICTURES\nLOG_PRAYER\nLOG_SAY\nLOG_SHUTTLE\nLOG_SILICON\nLOG_SPEECH_INDICATORS\nLOG_SUSPICIOUS_LOGIN\nLOG_TELECOMMS\n"
+        + "LOG_TOOLS\nLOG_TRAITOR\nLOG_UPLINK\nLOG_VIRUS\nLOG_VOTE\nLOG_WHISPER\nLOG_WORLD_TOPIC\nLOG_ZONE_SWITCH\nLOG_IMAGE\n";
 
     /// <summary>M10 slice F (D270): the one joinable job of the lobby's rounds, tg's overflow role then (<c>OVERFLOW_JOB</c>).</summary>
     public const string LobbyJob = Defines.JOB_STATION_ENGINEER;
@@ -608,7 +622,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     /// jobs.dm <c>legacy_load</c>) that closes every job of tg's job titles (the <c>JOB_*</c> defines) but <see cref="LobbyJob"/>,
     /// as a server operator closes jobs; the overflow role's own positions come from <c>set_overflow_role</c> (unlimited). With
     /// <paramref name="openJobs"/> (<see cref="ServerConfig.OpenJobs"/>) it closes only <see cref="ClosedOpenJobs"/>: a job the file
-    /// does not list keeps tg's own slots (DV181).
+    /// does not list keeps tg's own slots (DV1392). A host's own <c>jobconfig.toml</c> replaces it, as in tg.
     /// </summary>
     public static string TgJobsText(bool openJobs = false)
     {
@@ -738,7 +752,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
         if (!_replay) ReadAccess();
         PollLogins();
 
-        // 4. Replication: the tick's Delta once, then the joins of the tick.
+        // 4. Replication: the tick's Delta once, then the joins of the tick. With the sending, tg's SendMaps for its profilers.
+        Profiler.Begin(StepProfiler.SendMapsPiece);
         DeltaFrame frame = _replicator.BuildDelta(World.Tick);
         if (frame.MapGrowth != null)
             _out.WriteLine(string.Create(CultureInfo.InvariantCulture,
@@ -766,6 +781,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             _replicator.Forget(ordinal);
         _forget.Clear();
         _transport?.Flush();
+        Profiler.End(StepProfiler.SendMapsPiece);
         long t4 = Stopwatch.GetTimestamp();
 
         // 6. Metrics.

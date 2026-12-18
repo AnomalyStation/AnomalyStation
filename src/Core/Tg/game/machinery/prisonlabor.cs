@@ -161,8 +161,8 @@ public partial class obj_machinery_produceporter : obj_machinery
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): if(is_operational) . += emissive_appearance(icon, "produceporter_emissive", src), the glow on the emissive
-        // plane, is not created
+        if (Dm.truthy(is_operational))
+            Dm.append(ref dot, emissive_appearance(icon, "produceporter_emissive", this));
         return dot;
     }
 
@@ -315,3 +315,7 @@ public partial class obj_item_producepad : obj_item
         return base.Destroy(force);
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/game/machinery/prisonlabor.dm:212
+public partial class datum_aas_config_entry_gulag_produce : datum_aas_config_entry { }

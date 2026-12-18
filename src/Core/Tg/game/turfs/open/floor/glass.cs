@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps G2 (D291): the whole file. A glass floor at the bottom of its stack glows with the starlight below it (tg's light of
-// range 2); its z transparency since D325 (multi-z). Left out: the emissive blockers that let the space below glow through
-// (DEVIATION DV12, lighting planes).
+// range 2); its z transparency since D325 (multi-z). Left out: the partial emissive blockers that let the space below glow
+// through (the lit glass floor is its light of range 2).
 
 // tg: code/game/turfs/open/floor/glass.dm:1
 public partial class turf_open_floor_glass : turf_open_floor
@@ -58,9 +58,8 @@ public partial class turf_open_floor_glass : turf_open_floor
         if (Dm.truthy(SSmapping.level_trait(z, ZTRAIT_NOPARALLAX)))
             return;
 
-        // DEVIATION(DV12): glow_stuff = partially_block_emissives(src, alpha_to_leave), the render steps that cut the emissive
-        // blockers away, are lighting planes
-        Dm.Deferred("code/game/turfs/open/floor/glass.dm:51", "setup_glow: partially_block_emissives (DEVIATION DV12)");
+        // glow_stuff = partially_block_emissives(src, alpha_to_leave): the render steps that cut the emissive blockers away
+        // are not made, the space below is its own turf pictures (not translated, see partially_block_emissives)
         if (!Dm.truthy(starlight_color))
             RegisterSignal(SSdcs, COMSIG_STARLIGHT_COLOR_CHANGED, nameof(starlight_changed));
         else

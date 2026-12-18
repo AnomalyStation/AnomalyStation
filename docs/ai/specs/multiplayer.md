@@ -368,7 +368,7 @@ tests and the test room run without it.
   override for that one join).
 - **`OPEN_JOBS`** (`--open-jobs`, with the lobby; off in the shipped config; D271): the host's `jobs.txt` closes only the heads of
   staff (tg's seven `HEAD_OF_STAFF_JOB_FLAGS` jobs: the captaincy is not ported) and the silicons (AI, cyborg, personal AI: no silicon
-  mob is ported), so the late join menu offers every other job with tg's own slots (a job the file does not list keeps them, DV181).
+  mob is ported), so the late join menu offers every other job with tg's own slots (a job the file does not list keeps them, DV1392; a host's own `jobconfig.toml` replaces the file, not-translated.md 379).
   The round start is unchanged (the ready players are the overflow's station engineers). `LobbyGameplayTests`: Bob late-joins as a
   medical doctor in tg's outfit, the captain and the cyborg closed.
 - **Coming back during the round**: the reconnect token takes the body back (tg's SSD, BYOND's client/New finds the keyed mob), and

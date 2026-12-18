@@ -29,7 +29,7 @@ public static class Objectives
         var stack = new UiNode(UiKind.Stack) { Key = key, Fill = fill, Vertical = true }.With(
             // tg: Objectives.tsx:52  <Stack.Item bold>{titleMessage || `Your current objectives`}:</Stack.Item>
             new UiNode(UiKind.StackItem) { Key = key + ":title" }.With(
-                new UiNode(UiKind.Box) { Bold = true, Text = (string.IsNullOrEmpty(titleMessage) ? "Your current objectives" : titleMessage) + ":" }),
+                new UiNode(UiKind.Box) { Bold = true, Wrap = true, Text = (string.IsNullOrEmpty(titleMessage) ? "Your current objectives" : titleMessage) + ":" }),
             lines);
         if (objectiveFollowup != null)
             stack.With(new UiNode(UiKind.StackItem) { Key = key + ":followup" }.With(objectiveFollowup));

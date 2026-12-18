@@ -145,7 +145,7 @@ public partial class datum_tutorial : datum
     [DmProtected]
     public virtual object keybinding_message(Type keybinding_type = null, object message = null, object message_without_keybinds = null)
     {
-        DmList keybinds = user.client?.prefs?.key_bindings?[Dm.initial(keybinding_type, (datum_keybinding k) => k.name)] as DmList;
+        DmList keybinds = ClientSeam.KeysOf(user.client, Dm.initial(keybinding_type, (datum_keybinding k) => k.name) as string);
         return keybinds?.len > 0 ? replacetext(message, "%KEY%", Dm.text("<b>[]</b>", keybinds[1])) : message_without_keybinds;
     }
 

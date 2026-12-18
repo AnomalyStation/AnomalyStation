@@ -9,12 +9,6 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only what a player's mind and its ghost need (the ghosts, 2026-10-16, D151): New, Destroy, set_current,
-// clear_current, set_original_character, set_death_time, get_ghost, grab_ghost, set_assigned_role and sync_mind (with its
-// new player and observer overrides); M6 slice 5 (a gibbed player's brain): transfer_to. The rest of the file (serialize_list,
-// set_holy_role, the greeting) waits for minds' later users (docs/ai/specs/not-translated.md section 16); gaps RG2
-// (D339): the addiction points (add_addiction_points, remove_addiction_points). Gaps package G4: witnessed_death and experienced_death. Syndicate A1 (D316): the traitor panel's Topic and the antagonist
-// HUD and body transfer of transfer_to. Syndicate A2: the traitor panel's uplink and telecrystal links. The personalities: get_work_areas.
 
 // tg: code/datums/mind/_mind.dm:32
 public partial class datum_mind : datum
@@ -353,8 +347,8 @@ public partial class datum_mind : datum
                 to_chat(usr, span_warning("Invalid antagonist ref to be vv'd."));
                 return null;
             }
-            // usr.client?.debug_variables(to_vv): the variable editor is not ported (the admin tools, D275)
-            admin_deferred("code/datums/mind/_mind.dm:256", "Topic: open_antag_vv, the variable editor of the antagonist datum (the admin tools, D275)");
+            if (usr.client != null)
+                await usr.client.debug_variables(to_vv);
         }
 
         if (Dm.truthy(href_list["role_edit"]))
@@ -716,5 +710,27 @@ public partial class datum_mind : datum
             return dot;
         }
         return await base.vv_edit_var(var_name, var_value);
+    }
+}
+
+public partial class datum_mind : datum
+{
+    // tg: code/datums/mind/_mind.dm:127  (what the logs write of a mind: log_manifest, the log holder's data)
+    public override object serialize_list(DmList options = null, DmList semvers = null)
+    {
+        var dot = (DmList)base.serialize_list(options, semvers);
+        dot["key"] = key;
+        dot["name"] = name;
+        dot["ghostname"] = ghostname;
+        dot["memories"] = memories;
+        dot["antag_datums"] = antag_datums;
+        dot["holy_role"] = holy_role;
+        dot["special_role"] = (get_special_roles() as DmList)?.Join(" | ") ?? "";
+        dot["assigned_role"] = assigned_role?.title;
+        dot["current"] = current;
+        dot["enslaved_to"] = enslaved_to?.resolve() as mob;
+        if (semvers != null)
+            semvers[type] = "1.0.0"; // SET_SERIALIZATION_SEMVER
+        return dot;
     }
 }

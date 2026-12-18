@@ -463,9 +463,9 @@ public partial class datum_action_innate_path_debug_jps
     }
 }
 
-// tg: code/modules/admin/verbs/path_debugger.dm:182
-[DmPath("/datum/action/innate/path_debug/sssp"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_path_debug_sssp : datum_action_innate_path_debug
+// tg: code/modules/admin/verbs/path_debugger.dm:182 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/path_debug/sssp")]
+public partial class datum_action_innate_path_debug_sssp
 {
     public turf source_turf; // tg: code/modules/admin/verbs/path_debugger.dm:187
     public object max_distance; // tg: code/modules/admin/verbs/path_debugger.dm:188
@@ -1361,9 +1361,9 @@ public partial class datum_action_innate_ai_voice_changer
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/carp_rift.dm:9
-[DmPath("/datum/action/innate/summon_rift"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_summon_rift : datum_action_innate
+// tg: code/modules/antagonists/space_dragon/carp_rift.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/summon_rift")]
+public partial class datum_action_innate_summon_rift
 {
     // tg: code/modules/antagonists/space_dragon/carp_rift.dm:9
     public datum_action_innate_summon_rift()
@@ -1377,9 +1377,9 @@ public partial class datum_action_innate_summon_rift : datum_action_innate
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/carp_rift.dm:57
-[DmPath("/datum/action/innate/locate_rift"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_locate_rift : datum_action_innate
+// tg: code/modules/antagonists/space_dragon/carp_rift.dm:57 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/locate_rift")]
+public partial class datum_action_innate_locate_rift
 {
     // tg: code/modules/antagonists/space_dragon/carp_rift.dm:57
     public datum_action_innate_locate_rift()
@@ -1393,9 +1393,9 @@ public partial class datum_action_innate_locate_rift : datum_action_innate
     }
 }
 
-// tg: code/modules/basketball/referee.dm:9
-[DmPath("/datum/action/innate/timeout"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_timeout : datum_action_innate
+// tg: code/modules/basketball/referee.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/timeout")]
+public partial class datum_action_innate_timeout
 {
     public float whistle_cooldown_minigame = 0; // tg: code/modules/basketball/referee.dm:16
 
@@ -1511,9 +1511,9 @@ public partial class datum_action_innate_raptor_wings
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:67
-[DmPath("/datum/action/innate/deliver_gondola_package"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_deliver_gondola_package : datum_action_innate
+// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:67 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/deliver_gondola_package")]
+public partial class datum_action_innate_deliver_gondola_package
 {
     // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:67
     public datum_action_innate_deliver_gondola_package()
@@ -1526,9 +1526,9 @@ public partial class datum_action_innate_deliver_gondola_package : datum_action_
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:87
-[DmPath("/datum/action/innate/check_gondola_contents"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_check_gondola_contents : datum_action_innate
+// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:87 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/check_gondola_contents")]
+public partial class datum_action_innate_check_gondola_contents
 {
     // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:87
     public datum_action_innate_check_gondola_contents()

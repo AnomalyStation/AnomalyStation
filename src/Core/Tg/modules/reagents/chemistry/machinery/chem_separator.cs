@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps P5): the distillation apparatus with its burner, condenser, boiling sound and the ChemSeparator window and its
-// screentips; the burner's glow is DV12's (emissive_appearance). The boiling points
+// screentips. The boiling points
 // read the reagents' masses from GLOB.chemical_reagents_list, built at its first read (DV309).
 
 // tg: code/modules/reagents/chemistry/machinery/chem_separator.dm:4
@@ -192,8 +192,7 @@ public partial class obj_structure_chem_separator : obj_structure
         if (Dm.truthy(burner_on))
         {
             Dm.append(ref dot, mutable_appearance(Dm.resource("icons/obj/medical/chemical.dmi"), "separator_burn"));
-            // DEVIATION(DV12): . += emissive_appearance('icons/obj/medical/chemical.dmi', "separator_burn", src): the flame's glow on the
-            // emissive plane (the burner's own light, set_light, still lights the room)
+            Dm.append(ref dot, emissive_appearance(Dm.resource("icons/obj/medical/chemical.dmi"), "separator_burn", this));
         }
 
         // var/static/list/fill_icon_thresholds (rules 10.6: an immutable list, rebuilt per call)

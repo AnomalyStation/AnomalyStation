@@ -14,8 +14,8 @@ namespace Anomaly.Core.Tg;
 // deconstruction; the rotor's multitool link of the three parts (with tg's alignment checks) and its cable layer; its process: the
 // compressor draws the input turf's gas, the rotor and the outlet expand it, the outlet expels it, the work spins the rotor up to the
 // parts' rated RPM and adds energy to the cable; the heat above the parts' rated temperature damages the turbine, the engineering
-// radio alert and the alarm sound, the explosion at zero integrity, the parts' screentips. Not here: the rotor's
-// emissive glow (DV12). The var blocks are generated (D111).
+// radio alert and the alarm sound, the explosion at zero integrity, the parts' screentips; a running part's emissive
+// twin keeps it lit in the dark. The var blocks are generated (D111).
 
 // tg: code/modules/power/turbine/turbine.dm:7
 public partial class obj_machinery_power_turbine : obj_machinery_power
@@ -530,7 +530,7 @@ public partial class obj_machinery_power_turbine_core_rotor : obj_machinery_powe
         if (Dm.truthy(active))
         {
             Dm.append(ref overlays, Dm.text("[]_on", base_icon_state));
-            // DEVIATION(DV12): overlays += emissive_appearance(icon, "[base_icon_state]_on", src), the glow on the emissive plane, is not created
+            Dm.append(ref overlays, emissive_appearance(icon, Dm.text("[]_on", base_icon_state), this));
         }
     }
 
@@ -882,3 +882,7 @@ public partial class obj_machinery_power_turbine_core_rotor : obj_machinery_powe
         return dot;
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/modules/power/turbine/turbine.dm:698
+public partial class datum_aas_config_entry_engineering_turbine_failure : datum_aas_config_entry { }

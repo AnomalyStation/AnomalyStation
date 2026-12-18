@@ -21,7 +21,8 @@ public static partial class GlobalProcs
         var team_datums = Dm.list();
         foreach (var separatist in Dm.each<datum_antagonist_separatist>(GLOB.antagonists))
         {
-            Dm.combine(independent_departments, separatist.owner?.assigned_role?.departments_list?[1]);
+            // DEVIATION(DV1368): an assistant has no departments list; its department is the one it names for the preferences
+            Dm.combine(independent_departments, separatist.owner?.assigned_role?.departments_list?[1] ?? separatist.owner?.assigned_role?.department_for_prefs);
             Dm.combine(team_datums, separatist.nation);
         }
         if (department == null)
@@ -37,8 +38,17 @@ public static partial class GlobalProcs
             }
         }
         var dept = (datum_job_department)SSjob.get_department_type(department);
+        // DEVIATION(DV1368): SSjob files the assistants under the undefined department (job.dm:180), so tg's pick of the assistants
+        // runtimes on a null department here; their department takes the joinable jobs that name it for the preferences
+        if (dept == null)
+        {
+            dept = (datum_job_department)Dm.@new((Type)department);
+            foreach (var job in Dm.each<datum_job>(SSjob.joinable_occupations))
+                if (job.department_for_prefs == (Type)department)
+                    Dm.append(ref dept.department_jobs, job);
+        }
         foreach (var job in Dm.each<datum_job>(dept.department_jobs))
-            if (job.departments_list.len <= 1 || Dm.eq(job.departments_list[1], dept.type))
+            if (Dm.length(job.departments_list) <= 1 || Dm.eq(job.departments_list[1], dept.type))
                 jobs_to_revolt.Add(job.title);
         var nation = Dm.@new<datum_team_nation>(null, jobs_to_revolt, dept);
         nation.name = dept.generate_nation_name();

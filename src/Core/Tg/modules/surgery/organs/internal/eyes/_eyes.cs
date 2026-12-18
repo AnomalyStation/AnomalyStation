@@ -366,9 +366,25 @@ public partial class obj_item_organ_eyes : obj_item_organ
     // tg: code/modules/surgery/organs/internal/eyes/_eyes.dm:345
     public virtual object get_emissive_overlays(mutable_appearance eye_left = null, mutable_appearance eye_right = null, atom spokesman = null)
     {
-        // DEVIATION(DV12): the luminescent and reflective eyes' emissive appearances and the others' emissive blockers (:346-360)
-        // draw on the emissive plane, which the port does not have (D24): no overlays.
-        return Dm.list();
+        DmList return_list = Dm.list();
+        float? emissive_effect = null;
+        if ((owner != null && HAS_TRAIT(owner, TRAIT_LUMINESCENT_EYES)) || Dm.@in(TRAIT_LUMINESCENT_EYES, organ_traits))
+            emissive_effect = EMISSIVE_BLOOM;
+        else if ((owner != null && HAS_TRAIT(owner, TRAIT_REFLECTIVE_EYES)) || Dm.@in(TRAIT_REFLECTIVE_EYES, organ_traits))
+            emissive_effect = EMISSIVE_SPECULAR;
+
+        if (emissive_effect != null)
+        {
+            Dm.append(return_list, emissive_appearance(eye_left.icon as object, eye_left.icon_state, spokesman, -EYES_LAYER, eye_left.alpha, effect_type: emissive_effect));
+            Dm.append(return_list, emissive_appearance(eye_right.icon as object, eye_right.icon_state, spokesman, -EYES_LAYER, eye_right.alpha, effect_type: emissive_effect));
+        }
+        else
+        {
+            Dm.append(return_list, emissive_blocker(eye_left.icon as object, eye_left.icon_state, spokesman, -EYES_LAYER, eye_left.alpha));
+            Dm.append(return_list, emissive_blocker(eye_right.icon as object, eye_right.icon_state, spokesman, -EYES_LAYER, eye_right.alpha));
+        }
+
+        return return_list;
     }
 
     // tg: code/modules/surgery/organs/internal/eyes/_eyes.dm:389

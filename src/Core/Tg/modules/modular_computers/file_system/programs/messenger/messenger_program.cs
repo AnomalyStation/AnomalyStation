@@ -760,8 +760,14 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
             return FALSE;
         }
 
-        // the shell circuit's creator for the talk log's tag (:633-636) and the talk log (source.log_talk(message, LOG_PDA, ...), :639) and the
-        // bomber log of a rigged message (:640-641): the logs (M10)
+        string shell_addendum = "";
+        if (source is obj_item_circuit_component circuit)
+            shell_addendum = Dm.text("[] ", circuit.parent?.get_creator());
+
+        // Log in the talk log
+        source.log_talk(message, LOG_PDA, tag: Dm.text("[][] PDA: [] to []", shell_addendum, Dm.truthy(rigged) ? "Rigged" : "", computer.saved_identification, signal.format_target()));
+        if (Dm.truthy(rigged))
+            log_bomber(sender, Dm.text("sent a rigged PDA message (Name: []. Job: []) to [] []", fake_name, fake_job, english_list(stringified_targets), Dm.truthy(sender?.is_antag()) ? "" : "(SENT BY NON-ANTAG)"));
 
         // Show it to ghosts
         string ghost_message = span_game_say(Dm.text("[] []PDA Message --> []: \"[]\"", span_name(Dm.str(signal.format_sender())), Dm.truthy(rigged) ? Dm.text("(as []) Rigged ", span_name(Dm.str(fake_name))) : "", span_name(Dm.text("[]", signal.format_target())), signal.format_message()));

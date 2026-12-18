@@ -173,6 +173,18 @@ public class ChatLogTests
     }
 
     [Fact]
+    public void TheCommandChannelSendsTheVerbNameAndNoSayWindow()
+    {
+        var input = new ChatInputModel(_sent.Add);
+        input.SetChannel(ChatInputModel.Command);
+        input.Focus();
+        input.Input("Examine", 0);
+        input.Enter();
+        Assert.Contains(new SayOut(SayTypes.Entry, ChatInputModel.Command, "Examine"), _sent);
+        Assert.DoesNotContain(_sent, s => s.Type is SayTypes.Open or SayTypes.Typing or SayTypes.Close);
+    }
+
+    [Fact]
     public void TabCyclesTheWindowsChannelsAndAPrefixMovesToTheButton()
     {
         var input = new ChatInputModel(_sent.Add);
@@ -182,7 +194,7 @@ public class ChatLogTests
             seen.Add(input.Channel);
             input.IncrementChannel();
         }
-        Assert.Equal(new[] { "Say", "Whisper", "Shout", "Radio", "Me", "OOC", "Pray" }, seen);
+        Assert.Equal(new[] { "Say", "Whisper", "Shout", "Radio", "Me", "OOC", "Pray", "Command" }, seen);
         Assert.Equal(SayChannels.Say, input.Channel);
         input.SetChannel(SayChannels.Radio);
         input.Input(":e fire in the SM", 0);

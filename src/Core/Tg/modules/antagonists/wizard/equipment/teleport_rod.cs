@@ -88,6 +88,24 @@ public partial class obj_item_teleport_rod : obj_item
     }
 }
 
+/// The flash left at both ends of a teleport rod's jump.
+// tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:116
+public partial class obj_effect_temp_visual_teleport_flux : obj_effect_temp_visual
+{
+    // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:129
+    [DmParams("mapload", "copy_dir")]
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object copy_dir = __extra.Length > 0 ? __extra[0] : SOUTH;
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(setDir(Dm.num(copy_dir)));
+        particles = Dm.@new<particles_teleport_flux>();
+        apply_wibbly_filters(this);
+        animate(this, Dm.named("alpha", 0), Dm.named("time", duration), Dm.named("flags", ANIMATION_PARALLEL));
+        return dot;
+    }
+}
+
 // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:137
 public partial class datum_status_effect_teleport_flux : datum_status_effect
 {
@@ -110,6 +128,27 @@ public partial class datum_status_effect_teleport_flux : datum_status_effect
             return;
         Waiting.NoSleep(owner.apply_damage(tp_damage, tp_damage_type, spread_damage: TRUE, forced: TRUE));
         log_combat(owner, owner, "teleported too soon");
+    }
+
+    // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:171
+    public override async DmTask update_particles()
+    {
+        if (particle_effect == null)
+            particle_effect = Dm.@new<obj_effect_abstract_particle_holder>(owner, typeof(particles_teleport_flux));
+
+        particle_effect.alpha = 200;
+        var original_duration = Dm.initial(this, (datum_status_effect p) => p.duration);
+        if (Dm.eq(original_duration, STATUS_EFFECT_PERMANENT))
+            return;
+        animate(particle_effect, Dm.named("alpha", 50), Dm.named("time", original_duration));
+        await DmTask.CompletedTask;
+    }
+
+    // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:181
+    public override async DmTask refresh(object effect = null, params object[] __extra)
+    {
+        await base.refresh(effect, __extra);
+        await update_particles();
     }
 }
 

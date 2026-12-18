@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 
 // Every verb of the file but two. Dirty Varedits exists only in tg's TESTING build (#ifdef TESTING), as the Check Missing Sprites verb,
 // so the port has none. Generate job landmarks icons writes a .dmi into tg's source tree with BYOND's icon library: a mapper's tool of
-// the DM project, which says so. BLACKBOX_LOG_ADMIN_VERB at the end of each verb below: the blackbox (not translated).
+// the DM project, which says so.
 // DEVIATION(DV1044): Camera Range Display counts the cameras that see each turf (tg's loop keys its counts by the camera, a bug that
 // writes the numbers on the cameras and leaves the turfs clean, so a second use never switches it off); the verbs that read a typed
 // path, number or coordinate check them after the prompt and the admin's right again; the lists in the pages are bounded.
@@ -41,6 +41,7 @@ public partial class datum_admin_verb_camera_view : datum_admin_verb
             foreach (turf seen_turf in Dm.each<turf>(seen))
                 seen_turf.maptext = MAPTEXT(Dm.text("[]", seen[seen_turf]));
         }
+        BLACKBOX_LOG_ADMIN_VERB("Show Camera Range");
         await DmTask.CompletedTask;
     }
 }
@@ -109,6 +110,7 @@ public partial class datum_admin_verb_sec_camera_report : datum_admin_verb
 
         Dm.append(ref output, "</ul>");
         ClientSeam.Browse(user, output.Join(""), "window=airreport;size=1000x500");
+        BLACKBOX_LOG_ADMIN_VERB("Show Camera Report");
         await DmTask.CompletedTask;
     }
 }
@@ -137,6 +139,7 @@ public partial class datum_admin_verb_intercom_view : datum_admin_verb
                 }
             }
         }
+        BLACKBOX_LOG_ADMIN_VERB("Show Intercom Range");
         await DmTask.CompletedTask;
     }
 }
@@ -170,6 +173,7 @@ public partial class datum_admin_verb_cmd_show_at_list : datum_admin_verb
         }
 
         ClientSeam.Browse(user, dat, "window=at_list");
+        BLACKBOX_LOG_ADMIN_VERB("Show Roundstart Active Turfs");
         await DmTask.CompletedTask;
     }
 }
@@ -197,6 +201,7 @@ public partial class datum_admin_verb_cmd_show_at_markers : datum_admin_verb
             }
             to_chat(user, Dm.text("[] AT markers placed.", count), confidential: TRUE);
         }
+        BLACKBOX_LOG_ADMIN_VERB("Show Roundstart Active Turf Markers");
     }
 }
 
@@ -206,6 +211,7 @@ public partial class datum_admin_verb_enable_mapping_verbs : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await SSadmin_verbs.update_visibility_flag(user, ADMIN_VERB_VISIBLITY_FLAG_MAPPING_DEBUG, TRUE);
+        BLACKBOX_LOG_ADMIN_VERB("Enable Debug Verbs");
     }
 }
 
@@ -215,6 +221,7 @@ public partial class datum_admin_verb_disable_mapping_verbs : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await SSadmin_verbs.update_visibility_flag(user, ADMIN_VERB_VISIBLITY_FLAG_MAPPING_DEBUG, FALSE);
+        BLACKBOX_LOG_ADMIN_VERB("Disable Debug Verbs");
     }
 }
 
@@ -261,6 +268,7 @@ public partial class datum_admin_verb_count_objects_on_z_level : datum_admin_ver
         }
 
         to_chat(world, Dm.text("There are [] objects of type [] on z-level []", count, type_path, num_level), confidential: TRUE);
+        BLACKBOX_LOG_ADMIN_VERB("Count Objects Zlevel");
     }
 }
 
@@ -285,6 +293,7 @@ public partial class datum_admin_verb_count_objects_all : datum_admin_verb
         }
 
         to_chat(world, Dm.text("There are [] objects of type [] in the game world", count, type_path), confidential: TRUE);
+        BLACKBOX_LOG_ADMIN_VERB("Count Objects All");
     }
 }
 
@@ -475,6 +484,7 @@ public partial class datum_admin_verb_check_for_obstructed_atmospherics : datum_
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         message_admins(span_adminnotice(Dm.text("[] is checking for obstructed atmospherics through the debug command.", key_name_admin(user))));
+        BLACKBOX_LOG_ADMIN_VERB("Check For Obstructed Atmospherics");
 
         DmList results = Dm.list();
 

@@ -30,8 +30,8 @@ public partial class obj_item_clothing_suit_costume_ghost_sheet : obj_item_cloth
     {
         bodyshape ??= NONE;
         object dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape);
-        // DEVIATION(DV12): if(!isinhands && check_holidays(HALLOWEEN)) . += emissive_appearance('icons/mob/simple/mob.dmi', "ghost",
-        // offset_spokesman = src, alpha = src.alpha): the Halloween ghost glow on the emissive plane is not created
+        if (!Dm.truthy(isinhands) && Dm.truthy(check_holidays(HALLOWEEN)))
+            Dm.append(dot as DmList, emissive_appearance(Dm.resource("icons/mob/simple/mob.dmi"), "ghost", this, alpha: alpha));
         return dot;
     }
 }

@@ -204,9 +204,9 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_cult_shield : obj_i
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:7
-[DmPath("/obj/item/clothing/suit/hooded/cultrobes/eldritch"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch : obj_item_clothing_suit_hooded_cultrobes
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/cultrobes/eldritch")]
+public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch
 {
     public float hood_up = 0; // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:23
     public Type texture_type = typeof(datum_bodypart_texture_mesh_heretic); // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:25
@@ -1597,9 +1597,9 @@ public partial class obj_item_clothing_suit_armor_reactive_teleport
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:103
-[DmPath("/obj/item/clothing/suit/armor/reactive/psykerboost"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_armor_reactive_psykerboost : obj_item_clothing_suit_armor_reactive
+// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:103 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/armor/reactive/psykerboost")]
+public partial class obj_item_clothing_suit_armor_reactive_psykerboost
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:103
     public obj_item_clothing_suit_armor_reactive_psykerboost()
@@ -1859,9 +1859,9 @@ public partial class obj_item_clothing_suit_armor_vest : obj_item_clothing_suit_
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_equipment.dm:195
-[DmPath("/obj/item/clothing/suit/armor/vest/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_armor_vest_ctf : obj_item_clothing_suit_armor_vest
+// tg: code/modules/capture_the_flag/ctf_equipment.dm:195 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/armor/vest/ctf")]
+public partial class obj_item_clothing_suit_armor_vest_ctf
 {
     public string team_shield_icon = "shield-old"; // tg: code/modules/capture_the_flag/ctf_equipment.dm:209
     public float max_charges = 150; // tg: code/modules/capture_the_flag/ctf_equipment.dm:210
@@ -1895,7 +1895,7 @@ public partial class obj_item_clothing_suit_armor_vest_ctf : obj_item_clothing_s
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:233
-[DmPath("/obj/item/clothing/suit/armor/vest/ctf/light"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/armor/vest/ctf/light"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_armor_vest_ctf_light : obj_item_clothing_suit_armor_vest_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:233
@@ -1914,7 +1914,7 @@ public partial class obj_item_clothing_suit_armor_vest_ctf_light : obj_item_clot
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:501
-[DmPath("/obj/item/clothing/suit/armor/vest/ctf/light/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/armor/vest/ctf/light/red"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_armor_vest_ctf_light_red : obj_item_clothing_suit_armor_vest_ctf_light
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:501
@@ -1929,7 +1929,7 @@ public partial class obj_item_clothing_suit_armor_vest_ctf_light_red : obj_item_
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:519
-[DmPath("/obj/item/clothing/suit/armor/vest/ctf/light/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/armor/vest/ctf/light/blue"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_armor_vest_ctf_light_blue : obj_item_clothing_suit_armor_vest_ctf_light
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:519
@@ -1944,7 +1944,7 @@ public partial class obj_item_clothing_suit_armor_vest_ctf_light_blue : obj_item
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:537
-[DmPath("/obj/item/clothing/suit/armor/vest/ctf/light/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/armor/vest/ctf/light/green"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_armor_vest_ctf_light_green : obj_item_clothing_suit_armor_vest_ctf_light
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:537
@@ -1959,7 +1959,7 @@ public partial class obj_item_clothing_suit_armor_vest_ctf_light_green : obj_ite
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:555
-[DmPath("/obj/item/clothing/suit/armor/vest/ctf/light/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/armor/vest/ctf/light/yellow"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_armor_vest_ctf_light_yellow : obj_item_clothing_suit_armor_vest_ctf_light
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:555
@@ -1974,7 +1974,7 @@ public partial class obj_item_clothing_suit_armor_vest_ctf_light_yellow : obj_it
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:493
-[DmPath("/obj/item/clothing/suit/armor/vest/ctf/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/armor/vest/ctf/red"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_armor_vest_ctf_red : obj_item_clothing_suit_armor_vest_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:493
@@ -1989,7 +1989,7 @@ public partial class obj_item_clothing_suit_armor_vest_ctf_red : obj_item_clothi
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:511
-[DmPath("/obj/item/clothing/suit/armor/vest/ctf/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/armor/vest/ctf/blue"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_armor_vest_ctf_blue : obj_item_clothing_suit_armor_vest_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:511
@@ -2004,7 +2004,7 @@ public partial class obj_item_clothing_suit_armor_vest_ctf_blue : obj_item_cloth
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:529
-[DmPath("/obj/item/clothing/suit/armor/vest/ctf/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/armor/vest/ctf/green"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_armor_vest_ctf_green : obj_item_clothing_suit_armor_vest_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:529
@@ -2019,7 +2019,7 @@ public partial class obj_item_clothing_suit_armor_vest_ctf_green : obj_item_clot
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:547
-[DmPath("/obj/item/clothing/suit/armor/vest/ctf/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/armor/vest/ctf/yellow"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_armor_vest_ctf_yellow : obj_item_clothing_suit_armor_vest_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:547
@@ -6582,8 +6582,8 @@ public partial class obj_item_clothing_suit_apron_surgical
     }
 }
 
-// tg: code/modules/clothing/suits/jobs.dm:184
-[DmPath("/obj/item/clothing/suit/hazardvest"), DmGeneratedOnly]
+// tg: code/modules/clothing/suits/jobs.dm:184 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hazardvest")]
 public partial class obj_item_clothing_suit_hazardvest : obj_item_clothing_suit
 {
     // tg: code/modules/clothing/suits/jobs.dm:184

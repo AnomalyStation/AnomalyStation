@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI4, D326): the intelliCard and its two skins. The screens' emissive glow is DV12's. The var blocks are
+// The whole file (silicons SI4, D326): the intelliCard and its two skins. The var blocks are
 // generated (D111).
 
 // tg: code/game/objects/items/devices/aicard.dm:1
@@ -159,20 +159,20 @@ public partial class obj_item_aicard : obj_item
         }
 
         Dm.append(ref dot, mutable_appearance(icon, card_display));
-        // DEVIATION(DV12): . += emissive_appearance(icon, card_display, src, alpha = src.alpha)
+        Dm.append(ref dot, emissive_appearance(icon, card_display, this, alpha: alpha));
 
         if (Dm.truthy(AI.control_disabled))
         {
             string indicator_state = Dm.text("[]-off", base_icon_state);
             Dm.append(ref dot, mutable_appearance(icon, indicator_state));
-            // DEVIATION(DV12): . += emissive_appearance(icon, indicator_state, src, alpha = src.alpha)
+            Dm.append(ref dot, emissive_appearance(icon, indicator_state, this, alpha: alpha));
         }
 
         if (!Dm.truthy(AI.control_disabled))
         {
             string indicator_state = Dm.text("[]-on", base_icon_state);
             Dm.append(ref dot, mutable_appearance(icon, indicator_state));
-            // DEVIATION(DV12): . += emissive_appearance(icon, indicator_state, src, alpha = src.alpha)
+            Dm.append(ref dot, emissive_appearance(icon, indicator_state, this, alpha: alpha));
         }
         return dot;
     }
@@ -303,11 +303,11 @@ public partial class obj_item_aicard_aitater : obj_item_aicard
 
         string face_state = Dm.text("[][]", base_icon_state, Dm.eq(AI.stat, DEAD) ? "-404" : "-full");
         Dm.append(ref dot, mutable_appearance(icon, face_state));
-        // DEVIATION(DV12): . += emissive_appearance(icon, face_state, src, alpha = src.alpha)
+        Dm.append(ref dot, emissive_appearance(icon, face_state, this, alpha: alpha));
 
         string indicator_state = Dm.text("[][]", base_icon_state, Dm.truthy(AI.control_disabled) ? "-off" : "-on");
         Dm.append(ref dot, mutable_appearance(icon, indicator_state));
-        // DEVIATION(DV12): . += emissive_appearance(icon, indicator_state, src, alpha = src.alpha)
+        Dm.append(ref dot, emissive_appearance(icon, indicator_state, this, alpha: alpha));
         return dot;
     }
 }
@@ -333,11 +333,11 @@ public partial class obj_item_aicard_aispook : obj_item_aicard
 
         string face_state = Dm.text("[][]", base_icon_state, Dm.eq(AI.stat, DEAD) ? "-404" : "-full");
         Dm.append(ref dot, mutable_appearance(icon, face_state));
-        // DEVIATION(DV12): . += emissive_appearance(icon, face_state, src, alpha = src.alpha)
+        Dm.append(ref dot, emissive_appearance(icon, face_state, this, alpha: alpha));
 
         string indicator_state = Dm.text("[][]", base_icon_state, Dm.truthy(AI.control_disabled) ? "-off" : "-on");
         Dm.append(ref dot, mutable_appearance(icon, indicator_state));
-        // DEVIATION(DV12): . += emissive_appearance(icon, indicator_state, src, alpha = src.alpha)
+        Dm.append(ref dot, emissive_appearance(icon, indicator_state, this, alpha: alpha));
         return dot;
     }
 }

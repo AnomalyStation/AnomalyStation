@@ -19,6 +19,19 @@ public partial class datum_preference_toggle_tgui_input : datum_preference_toggl
 {
 }
 
+/// Light mode for tgui say
+// tg: code/modules/client/preferences/tgui.dm:74
+public partial class datum_preference_toggle_tgui_say_light_mode : datum_preference_toggle
+{
+    // tg: code/modules/client/preferences/tgui.dm:80
+    public override void apply_to_client(client client = null, object value = null)
+    {
+        // client.prefs is not set yet while the client's own preferences datum is being built (client/New); the window loads itself later
+        if (client.prefs != null)
+            client.tgui_say?.load();
+    }
+}
+
 /// Changes layout in some UI's, like Vending, Smartfridge etc. Making it list or grid
 // tg: code/modules/client/preferences/tgui.dm:31
 [DmPath("/datum/preference/choiced/tgui_layout")]

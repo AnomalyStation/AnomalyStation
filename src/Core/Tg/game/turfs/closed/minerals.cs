@@ -123,8 +123,7 @@ public partial class turf_closed_mineral : turf_closed
         object dot = await base.update_overlays(__extra);
         if (!Dm.eq(smoothing_junction, ALL_SMOOTHING_JUNCTIONS))
         {
-            // DEVIATION(DV12): . += fast_emissive_blocker(src), the edge rock's emissive blocker
-            Dm.Deferred("code/game/turfs/closed/minerals.dm:216", "update_overlays: fast_emissive_blocker of an edge rock (DEVIATION DV12)");
+            Dm.append(ref dot, fast_emissive_blocker(this));
         }
         return dot;
     }

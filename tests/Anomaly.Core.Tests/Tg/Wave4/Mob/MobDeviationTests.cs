@@ -50,7 +50,7 @@ public class MobDeviationTests
         {
             var m = NewAt<TgMob>();
             var o = NewAt<obj>();
-            Assert.Contains("code/game/atoms_movable.dm:183", DmWorldState.Of(room.World).DeferredSites);
+            Assert.DoesNotContain("code/game/atoms_movable.dm:183", DmWorldState.Of(room.World).DeferredSites); // DEVIATION(DV1600): not made
             Assert.Equal(0f, m.overlays.len);
             Assert.Equal(0f, o.overlays.len);
             Assert.Null(m.managed_overlays);

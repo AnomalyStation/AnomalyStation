@@ -89,4 +89,32 @@ public class CircuitComponentWindowsTests
                 + "\"parameters\":[{\"name\":\"Amount\",\"datatype\":\"number\"}],\"global\":true}"),
         }, acts);
     }
+
+    [Fact]
+    public void TheProcCallMenuSetsTheOutputTypeAndEditsTheArguments()
+    {
+        Assert.NotNull(TguiInterfaces.Find("ProcCallMenu"));
+        const string data = "{\"possible_types\":[\"any\",\"number\"],\"expected_output\":\"any\",\"expected_output_color\":\"blue\","
+            + "\"resolve_weakref\":1,\"input_ports\":[{\"name\":\"Port 0\",\"color\":\"blue\",\"datatype\":\"any\"}]}";
+        var (context, tree, acts) = Render("ProcCallMenu", ProcCallMenu.Render, data);
+        Assert.Equal((500.0, 400.0), (context.WindowWidth, context.WindowHeight));
+        Assert.True(ByKey(tree, "resolve_weakref").Checkbox);
+
+        ByKey(tree, "expected_output").OnSelected("number");
+        ByKey(tree, "resolve_weakref").OnClick();
+        ByKey(tree, "add_argument").OnClick();
+        UiNode argument = ByKey(tree, "argument0");
+        ByKey(argument, "datatype").OnSelected("number");
+        ByKey(argument, "name").OnCommit("Amount");
+        ByKey(argument, "remove").OnClick();
+        Assert.Equal(new (string, string)[]
+        {
+            ("set_expected_output", "{\"datatype\":\"number\"}"),
+            ("resolve_weakref", null),
+            ("add_argument", null),
+            ("set_argument_datatype", "{\"index\":1,\"datatype\":\"number\"}"),
+            ("rename_argument", "{\"index\":1,\"name\":\"Amount\"}"),
+            ("remove_argument", "{\"index\":1}"),
+        }, acts);
+    }
 }

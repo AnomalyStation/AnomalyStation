@@ -39,7 +39,7 @@ public partial class obj_machinery_gulag_item_reclaimer : obj_machinery
             return dot;
 
         Dm.append(ref dot, mutable_appearance(icon, screen_icon));
-        // DEVIATION(DV12): . += emissive_appearance(icon, screen_icon, src), the screen's glow on the emissive plane, is not created
+        Dm.append(ref dot, emissive_appearance(icon, screen_icon, this));
         return dot;
     }
 

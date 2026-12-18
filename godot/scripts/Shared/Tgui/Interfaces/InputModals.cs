@@ -295,6 +295,66 @@ public static class ListInputWindow
     }
 }
 
+public static class CheckboxInput
+{
+    // tg: tgui/packages/tgui/interfaces/CheckboxInput.tsx:29
+    public static UiNode Render(TguiContext c)
+    {
+        UiValue data = c.Data;
+        List<string> items = data.Arr("items").Select(i => i.AsStr()).ToList();
+        double min_checked = data.Num("min_checked");
+        double max_checked = data.Num("max_checked");
+        string message = data.Str("message");
+        double timeout = data.Num("timeout");
+        string title = data.Str("title");
+
+        List<string> selections = c.UseState("selections", new List<string>());
+        string searchQuery = c.UseState("searchQuery", "");
+        List<string> toDisplay = items.Where(item => item != null && item.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)).ToList();
+
+        void SelectItem(string name)
+        {
+            c.SetState("selections", selections.Contains(name) ? selections.Where(item => item != name).ToList() : selections.Append(name).ToList());
+        }
+
+        var table = new UiNode(UiKind.Table) { Key = "items" };
+        for (int index = 0; index < toDisplay.Count; index++)
+        {
+            string item = toDisplay[index];
+            table.With(new UiNode(UiKind.TableRow) { Key = index.ToString(System.Globalization.CultureInfo.InvariantCulture) }.With(
+                new UiNode(UiKind.TableCell).With(new UiNode(UiKind.Button)
+                {
+                    Key = "item",
+                    Fluid = true,
+                    Checkbox = selections.Contains(item),
+                    Disabled = selections.Count >= max_checked && !selections.Contains(item),
+                    OnClick = () => SelectItem(item),
+                    Text = item,
+                })));
+        }
+
+        string notice = message + (min_checked > 0 ? $"  (Min: {min_checked})" : "") + (max_checked < 50 ? $"  (Max: {max_checked})" : "");
+        // The submitted entry pairs each pick with its 1-based place in the whole list (selectionsWithIndexes)
+        UiValue Entry() => UiValue.ListOf(selections.Select(s => UiValue.ListOf(new[] { UiValue.Of(s), UiValue.Of(items.IndexOf(s) + 1) })));
+
+        return c.Window(425, 300, title,
+            timeout != 0 ? Loader.Render(timeout) : null,
+            new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.NoticeBox) { Key = "message", Color = "info", TextAlign = "center", Text = notice }),
+                new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(table)),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Input)
+                {
+                    Key = "search",
+                    Fluid = true,
+                    Tooltip = "Search",
+                    TextValue = searchQuery,
+                    OnInput = query => c.SetState("searchQuery", query),
+                }),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Section).With(
+                    InputButtons.Render(c, () => Entry(), on_submit: () => c.Act("submit", ("entry", Entry())))))));
+    }
+}
+
 public static class AlertModal
 {
     // tg: tgui/packages/tgui/interfaces/AlertModal.tsx:26

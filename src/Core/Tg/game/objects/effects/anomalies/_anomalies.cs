@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The M7 supermatter slice, part 2 (D167): the anomaly base, the anomalies an overpowered supermatter makes, with their cores
 // (the signaler a cored anomaly carries on a random free frequency and code, the analyzer's readout, the core a neutralized
-// anomaly drops or the inert core past SSresearch's cap). Left out: the admins' variable editor (M10). The var block is generated
+// anomaly drops or the inert core past SSresearch's cap), and the admins' variable editor's hook. The var block is generated
 // (D111).
 //
 // GAP(types): tg's `var/obj/item/assembly/signaler/anomaly/anomaly_core` (:13) is generated as a Type (rules 3.2 V3: its default
@@ -137,8 +137,8 @@ public partial class obj_effect_anomaly : obj_effect
     public virtual async DmTask anomalyNeutralize()
     {
         Dm.@new<obj_effect_particle_effect_fluid_smoke_bad>(loc);
-        // SSblackbox.record_feedback("nested tally", "anomaly_defused", ...)
-        Dm.Deferred("code/game/objects/effects/anomalies/_anomalies.dm:102", "anomalyNeutralize: the blackbox tally (statistics, M10+)");
+        SSblackbox.record_feedback("nested tally", "anomaly_defused", 1, Dm.list(Dm.text("[]", type),
+            Dm.truthy(immortal) ? "immortal" : Dm.text("[]ds time left", Dm.round((Dm.num(death_time) - world.time) / 10))));
 
         if (anomaly_core_value != null)
         {

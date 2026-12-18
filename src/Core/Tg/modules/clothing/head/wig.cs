@@ -75,8 +75,7 @@ public partial class obj_item_clothing_head_wig : obj_item_clothing_head
         Dm.append(ref dot, hair_overlay);
 
         // So that the wig actually blocks emissives.
-        // DEVIATION(DV12): hair_overlay.overlays += emissive_blocker(hair_overlay.icon, hair_overlay.icon_state, src, alpha =
-        // hair_overlay.alpha): emissives are not ported
+        Dm.append(ref hair_overlay.overlays, emissive_blocker(hair_overlay.icon as object, hair_overlay.icon_state, this, alpha: hair_overlay.alpha));
         return dot;
     }
 

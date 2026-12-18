@@ -76,7 +76,7 @@ public partial class datum_buildmode_mode_proccall : datum_buildmode_mode
         log_admin(msg);
         message_admins(msg);
         admin_ticket_log(target, msg);
-        // BLACKBOX_LOG_ADMIN_VERB("Atom ProcCall"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Atom ProcCall");
 
         AdminProcResult result = await target_client.run_admin_proc(target, procname, proc_args.Copy()); // Pass the lst as an argument list to the proc
         if (!result.Ok)

@@ -64,7 +64,7 @@ public sealed class AppearanceEntry
     /// <summary>BYOND <c>layer</c> (negative: <c>FLOAT_LAYER</c>-style, above the parent and ordered among the floats).</summary>
     public float Layer { get; set; }
 
-    /// <summary>BYOND <c>plane</c>, only to order the few special planes (lighting and emissive planes are not ported, DV12); <c>FLOAT_PLANE</c> is the parent's.</summary>
+    /// <summary>BYOND <c>plane</c>, to order the few special planes and to mark tg's emissive plane (13: the client's emission mask, protocol 118); <c>FLOAT_PLANE</c> is the parent's.</summary>
     public short Plane { get; set; }
 
     /// <summary>BYOND <c>pixel_x</c> (32 pixels are a tile).</summary>

@@ -29,6 +29,26 @@ anyone could connect with it. [hosting.md](hosting.md) has the step-by-step setu
 
 The server's own console is always an admin and needs no entry.
 
+### The Permissions Panel
+
+Admins can also be kept in the server's database, as tg's SQL admin system keeps them. The **Permissions Panel** verb
+(the permissions right) lists the admins and lets you add or remove one, change an admin's ranks, change one admin's
+rights for this round, deadmin or readmin an admin, and create, edit or delete ranks. With the database ranks right
+(DBRANKS) each change asks whether it is permanent (saved in the database, so it survives a restart) or temporary (this
+round only). The Logging page lists every permanent change; the Housekeeping page lists admins whose rank no longer
+exists and ranks nobody holds. You can only give, take or edit the rights your rank lets you edit (its `Edit =` line)
+and that you hold yourself, and only change admins with fewer rights than yours.
+
+At every start the server copies the admins of `admins.txt` and the ranks of `admin_ranks.txt` into the database, and then
+loads the database's admins and ranks after the files' own. So an admin removed from `admins.txt` stays an admin until you
+also remove him with the Permissions Panel.
+
+The files win over the panel. A rank from `admin_ranks.txt` cannot be edited on the Ranks page (edit the file). With the
+shipped config (`PROTECT_LEGACY_ADMINS` and `PROTECT_LEGACY_RANKS` in `config/server.txt`) the panel also refuses to change
+the rank of an admin from `admins.txt` or the rights of an admin holding a rank from `admin_ranks.txt`, for the round or
+permanently: it says "blocked by server configuration". The host turns this off by commenting those lines out
+([hosting.md](hosting.md)).
+
 ### Rights
 
 | Right | What it unlocks |
@@ -538,10 +558,9 @@ removes one thing. There is no undo.
 
 ### Not available yet
 
-These tg admin verbs are not in the game yet: Stealth Mode, Invisimin, Toggle Admin ESP, Banning Panel, Unbanning Panel,
-Permissions Panel, Admin PM, Admin PM Mob, UnPrison, Change View Range, Change Map, Revert Map Vote, Set Round End
+These tg admin verbs are not in the game yet: Stealth Mode, Invisimin, Toggle Admin ESP, Admin PM, Admin PM Mob, UnPrison, Change View Range, Change Map, Revert Map Vote, Set Round End
 Sound, Possess Obj, Release Object, Make pAI, Load Circuit, Create Or Modify Area, Map Export, Get Server Logs, Get
-Current Logs, Whitelist CKey, Toggle Hub, Library Management, Manage Religious Sect, Show Hallucination Weights, Spawn
+Current Logs, Toggle Hub, Library Management, Manage Religious Sect, Show Hallucination Weights, Spawn
 Debug Full Crew, Debug Stat Panel, Populate World, Reset Tram and a few others.
 
 For some there is another way:
@@ -555,7 +574,6 @@ For some there is another way:
 | Make pAI | the dev command `paiize` |
 | Load Circuit | the console command `load-circuit` |
 | Admin PM | the console command `pm KEY MESSAGE` |
-| Banning Panel | the console commands `ban`, `ban-ip`, `unban`, `bans` |
 
 Some verbs exist but only say they are not available: Display Overlay Log, Edit/Debug Planes, Run Empty Query, Toggle
 Medal Disable, the line profiling verbs, Re-establish Connection To TTS, Allow Browser Inspect, Export Save as Dev
@@ -579,9 +597,11 @@ are not in the game are left out (see [Not available yet](#not-available-yet)).
 | Achievements Admin Panel | `achievements_cleanup` | ADMIN | View achievements management panel. | panel |
 | Announce | `announce` | ADMIN | Announce your desires to the world. | panel |
 | ASay | `cmd_admin_say` | any admin | Send a message to other admins. | panel |
+| Banning Panel | `ban_panel` | BAN | Ban players here. | panel |
 | DeAdmin | `deadmin` | any admin | Shed your admin powers. | panel |
 | Known Alts Panel | `known_alts_panel` | ADMIN | View a panel of known alts. | panel |
 | Paintings Manager | `painting_manager` | ADMIN | View and redact paintings. | panel |
+| Permissions Panel | `edit_admin_permissions` | PERMISSIONS | Edit admin permissions. | panel |
 | Player Playtime | `cmd_admin_check_player_exp` | ADMIN | View player playtime. | panel; needs USE_EXP_TRACKING |
 | Player Ticket History | `player_ticket_history` | ADMIN | Allows you to view the ticket history of a player. | panel |
 | Policy Panel | `policy_panel` | ADMIN | View all policy the server has set. | panel |
@@ -590,7 +610,9 @@ are not in the game are left out (see [Not available yet](#not-available-yet)).
 | Show Tip | `show_tip` | ADMIN | Sends a tip to all players. | panel |
 | Sticky Ban Panel | `panel_sticky_ban` | BAN | List and manage sticky bans. | panel |
 | Trophy Manager | `trophy_manager` | ADMIN | View all trophies. | panel |
+| Unbanning Panel | `unban_panel` | BAN | Unban players here. | panel |
 | View Round Logs | `log_viewer_new` | ADMIN | View the rounds logs. | panel |
+| Whitelist CKey | `whitelist_player` | BAN | Adds a ckey to the Whitelist file. | panel; needs USEWHITELIST |
 
 ### Admin.Events
 

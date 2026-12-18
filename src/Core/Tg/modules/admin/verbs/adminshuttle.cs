@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file: the shuttle verbs and the admins' fly-shuttle prompt of the docking ports. BLACKBOX_LOG_ADMIN_VERB: the blackbox (not
-// translated). The type /obj/docking_port/mobile is declared here because adminshuttle.dm is the earliest .dme file that names it (rules 2.3).
+// The whole file: the shuttle verbs and the admins' fly-shuttle prompt of the docking ports. The type
+// /obj/docking_port/mobile is declared here because adminshuttle.dm is the earliest .dme file that names it (rules 2.3).
 
 // tg: code/modules/admin/verbs/adminshuttle.dm:1  ADMIN_VERB(change_shuttle_events, R_ADMIN|R_FUN, "Change Shuttle Events", ...)
 public partial class datum_admin_verb_change_shuttle_events : datum_admin_verb
@@ -38,6 +38,9 @@ public partial class datum_admin_verb_change_shuttle_events : datum_admin_verb
             // DEVIATION(DV1037): inert events have no live behaviour to offer
             if (Attribute.IsDefined(event_type, typeof(DmInertAttribute), inherit: false))
                 continue; // an event whose code is not translated would run its parent's
+            if (Dm.@new(event_type) is datum_shuttle_event_simple_spawner spawner
+                && System.Linq.Enumerable.Any(Dm.each<Type>(spawner.spawning_list), spawned => Attribute.IsDefined(spawned, typeof(DmInertAttribute), inherit: false)))
+                continue; // nor one that would throw inert things at the shuttle (the heretic's fire sharks)
             options[(Dm.@in(event_type, active) ? "(Remove)" : "(Add)") + Dm.str(Dm.initial(event_type, (datum_shuttle_event e) => e.name))] = event_type;
         }
 
@@ -87,6 +90,7 @@ public partial class datum_admin_verb_call_shuttle : datum_admin_verb
         }
 
         SSshuttle.emergency.request();
+        BLACKBOX_LOG_ADMIN_VERB("Call Shuttle");
         log_admin(Dm.text("[] admin-called the emergency shuttle.", key_name(user)));
         message_admins(span_adminnotice(Dm.text("[] admin-called the emergency shuttle[].", key_name_admin(user), Dm.eq(confirm, "Yes (No Recall)") ? " (non-recallable)" : "")));
     }
@@ -106,6 +110,7 @@ public partial class datum_admin_verb_cancel_shuttle : datum_admin_verb
         if (!Dm.truthy(await SSshuttle.cancel_evac(user.mob, hide_origin: TRUE))) // handles the case where the shuttle is set to unrecallable by another admin or the code
             return;
 
+        BLACKBOX_LOG_ADMIN_VERB("Cancel Shuttle");
         log_admin(Dm.text("[] admin-recalled the emergency shuttle.", key_name(user)));
         message_admins(span_adminnotice(Dm.text("[] admin-recalled the emergency shuttle.", key_name_admin(user))));
     }

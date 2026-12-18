@@ -1,4 +1,4 @@
-// The port's own code (DV1443): the autolathe design of the folding stepladder. Not a translation.
+// The port's own code (DV1700): the autolathe design of the folding stepladder. Not a translation.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -8,7 +8,7 @@ using static Anomaly.Core.Tg.Defines;
 
 namespace Anomaly.Core.Tg;
 
-/// <summary>DEVIATION(DV1443): the autolathe prints a folded stepladder from four sheets of iron, in the engineering tools.</summary>
+/// <summary>DEVIATION(DV1700): the autolathe prints a folded stepladder from four sheets of iron, in the engineering tools.</summary>
 [DmPath("/datum/design/stepladder")]
 public partial class datum_design_stepladder : datum_design
 {
@@ -23,7 +23,7 @@ public partial class datum_design_stepladder : datum_design
     }
 }
 
-// DEVIATION(DV1443): the starter "Construction" node (tg's engi_nodes.dm) unlocks the stepladder with the other engineering tools.
+// DEVIATION(DV1700): the starter "Construction" node (tg's engi_nodes.dm) unlocks the stepladder with the other engineering tools.
 public partial class datum_techweb_node_construction : datum_techweb_node
 {
     public override async DmTask New(params object[] __extra)

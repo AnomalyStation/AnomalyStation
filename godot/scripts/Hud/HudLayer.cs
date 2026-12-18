@@ -1930,8 +1930,10 @@ void fragment() {
         }
     }
 
+    // DV175: the multitool's APC arrow and the heretic living heart's navigate arrow (the same 96x96 bearing sprite) both draw as the bearing indicator
     private bool IsMultitoolArrow(TableRef shown)
-        => _replica.TryGetAppearance(shown, out AppearanceEntry entry) && _replica.ResolveString(entry.IconState) == "multitool_arrow";
+        => _replica.TryGetAppearance(shown, out AppearanceEntry entry)
+            && _replica.ResolveString(entry.IconState) is "multitool_arrow" or "navigate_arrow_appear" or "navigate_arrow_disappear";
 
     // The compass bearing (clockwise from north, radians) the 3D camera looks along: north is -Z, east +X.
     private float CameraBearing()

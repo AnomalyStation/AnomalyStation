@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // M7 slice 4 (the engine's cooling loop): the whole file, the freezer and the heater (their heat transfer, the power use through
 // the APC, the tool acts, the construction from the board and the parts, the picture, the window). Its USB port takes the USB
-// circuit component (wiremod/components/usb/thermomachine.dm). The investigate logs and the emissive glow stay deferred
-// leaves (admin tooling, M10; DEVIATION(DV12)), each with a row in
+// circuit component (wiremod/components/usb/thermomachine.dm). The investigate logs stay deferred leaves (admin tooling,
+// M10), each with a row in
 // docs/ai/specs/not-translated.md. The var block is generated.
 
 // tg: code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm:1  #define THERMOMACHINE_POWER_CONVERSION 0.01 (file-local, #undef at :396)
@@ -159,8 +159,8 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
             // this is cursed but both these emissive_appearance() are needed
             // one gives emissives to mapload machinery that are already on
             // the other gives emissives when updates happen (on/off/pressure change/etc.)
-            // . += emissive_appearance(icon, "thermo-emissive", src, alpha = src.alpha) and the add_overlay of the same: DEVIATION(DV12), the glow on the emissive plane
-            Dm.Deferred("code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm:138", "update_overlays: emissive_appearance of the lit screen (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(Dm.resource("icons/obj/machines/atmospherics/thermomachine.dmi"), "thermo-emissive", this, alpha: alpha));
+            add_overlay(emissive_appearance(Dm.resource("icons/obj/machines/atmospherics/thermomachine.dmi"), "thermo-emissive", this, alpha: alpha));
         }
         return dot;
     }

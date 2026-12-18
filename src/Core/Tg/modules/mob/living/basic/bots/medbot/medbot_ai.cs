@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the EVLOG lines (gaps package C3).
+// The whole file, the admin event logger's EVLOG lines included.
 
 // tg: code/modules/mob/living/basic/bots/medbot/medbot_ai.dm:21
 public partial class datum_ai_movement_jps_bot_medbot : datum_ai_movement_jps_bot
@@ -96,17 +96,27 @@ public partial class datum_bt_node_ai_behavior_tend_to_patient : datum_bt_node_a
     {
         mob_living_carbon_human patient = controller.blackboard[target_key] as mob_living_carbon_human;
         if (QDELETED(patient) || patient.stat == DEAD)
+        {
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] tend_to_patient: patient gone (deleted=[], stat=[])", controller.pawn, QDELETED(patient) ? 1 : 0, patient?.stat));
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
+        }
         if (Dm.num(get_dist(controller.pawn, patient)) > 1)
             return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED; //We technically failed, but we want to try again so succeed.
         mob_living_basic_bot_medbot bot_pawn = (mob_living_basic_bot_medbot)controller.pawn;
         if (Dm.truthy(check_if_healed(patient, bot_pawn.heal_threshold, bot_pawn.damage_type_healer, bot_pawn.bot_access_flags)))
+        {
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] tend_to_patient: [] is fully healed", bot_pawn, patient));
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
+        }
         if (patient.stat >= HARD_CRIT && prob(5))
         {
             datum_action_cooldown_bot_announcement announcement = controller.blackboard[BB_ANNOUNCE_ABILITY] as datum_action_cooldown_bot_announcement;
             announcement?.announce(pick(controller.blackboard[BB_NEAR_DEATH_SPEECH] as DmList));
         }
+        if (EVLOG_ON(controller))
+            EVLOG_MAPTEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] healing [] (dmg=[])", bot_pawn, patient, patient.get_total_damage()), get_turf(patient), "Heal");
         Waiting.NoSleep(bot_pawn.melee_attack(patient));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }

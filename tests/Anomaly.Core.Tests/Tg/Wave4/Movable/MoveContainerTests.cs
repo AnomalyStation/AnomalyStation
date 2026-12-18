@@ -484,9 +484,8 @@ public class MoveContainerTests
             Assert.Equal(FALSE, cone.beam);
 
             var unique = Dm.@new<obj_test_movable_thing>(locate(1, 1, 1));
-            unique.blocks_emissive = EMISSIVE_BLOCK_UNIQUE; // DEVIATION(DV12): a deferred presentation leaf since M3 P3 (the lead's decision)
+            unique.blocks_emissive = EMISSIVE_BLOCK_UNIQUE; // DEVIATION(DV1600): the unique blocker is not made
             unique.Initialize(FALSE);
-            Assert.Contains("code/game/atoms_movable.dm:172", DmWorldState.Current.DeferredSites);
             Assert.Null(unique.em_block);
         }
     }

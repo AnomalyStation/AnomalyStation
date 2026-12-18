@@ -335,6 +335,23 @@ public enum DevVerb : byte
     /// <summary><c>action [WHO] TYPE</c> presses WHO's action button of one <c>/datum/action</c> type (its <c>Trigger</c>, as a click on the
     /// button does): a scripted run's way to an action, such as the tactical map implant's minimap (WHO defaults to <c>me</c>).</summary>
     Action,
+
+    /// <summary><c>rift WHO</c> opens a carp rift at the feet of WHO, a space dragon antagonist, linked to it as its Summon Rift action
+    /// links one, without that action's rule that the rift be in one of its chosen areas: the admins' way to a rift on a map without
+    /// those areas.</summary>
+    Rift,
+
+    /// <summary><c>hunters PACK [dock]</c> runs the Fugitive ruleset's hunter arrival for PACK (cops, russian, bounty, psyker or mi13):
+    /// the ghosts' 30 second poll, the pack's ship loaded in deep space with its pods, the announcement; with <c>dock</c> the ship then
+    /// flies to the station's auxiliary dock at once, as an admin's shuttle move does: the admins' way to the hunters without the
+    /// fugitives' ten minute wait.</summary>
+    Hunters,
+
+    /// <summary><c>pirates GANG [dock]</c> runs the Pirates midround ruleset for GANG (rogues, silverscales, skeletons, interdyne, grey,
+    /// irs, lustrous, medieval or siren): the ransom threat at the communications consoles, and the gang's ship two minutes later unless
+    /// the station pays; with <c>dock</c> there is no threat: the ghosts' poll, the gang's ship and its announcement come at once and
+    /// the ship flies to the station's auxiliary dock, as an admin's shuttle move does.</summary>
+    Pirates,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -478,7 +495,9 @@ public static class DevCommandLine
         + "  drop WHO SLOT                            drops what WHO wears in SLOT (back, suit, head, mask, ...) to the floor (tg's dropItemToGround)\n"
         + "  outfit [WHO] TYPE                        tg's admin Select equipment: equipOutfit of a /datum/outfit type (/datum/outfit/job/security)\n"
         + "  antag [WHO] TYPE                         tg's traitor panel: makes WHO's mind an antagonist of TYPE (/datum/antagonist/traitor)\n"
+        + "  rift WHO                                 opens a carp rift at the feet of WHO, a space dragon, outside its chosen areas too\n"
         + "  buy [WHO] TYPE                           the uplink's buy button: WHO's traitor uplink buys TYPE (/datum/uplink_item/...)\n"
+        + "                                           or WHO's heretic learns TYPE (/datum/heretic_knowledge/...), free\n"
         + "  robotize WHO                             tg's admin Make Cyborg: WHO becomes a cyborg (Robotize)\n"
         + "  aiize WHO [here]                         tg's admin Make AI: WHO becomes an AI at an AI spawn (here: where WHO stands)\n"
         + "  paiize WHO                               tg's admin Make pAI: a pAI card at WHO's feet and WHO's player the pAI in it\n"
@@ -690,6 +709,7 @@ public static class DevCommandLine
             case DevVerb.God:
             case DevVerb.Up:
             case DevVerb.Down:
+            case DevVerb.Rift:
                 if (w.Length != 2) return Fail($"usage: {w[0].ToLowerInvariant()} WHO", out error);
                 command = new DevCommand(verb, w[1]);
                 return true;
@@ -917,6 +937,24 @@ public static class DevCommandLine
                 command = new DevCommand(verb, Mode: w[1].ToLowerInvariant(), Z: level);
                 return true;
             }
+            case DevVerb.Pirates:
+            {
+                string gang = w.Length >= 2 ? w[1].ToLowerInvariant() : "";
+                if (w.Length < 2 || w.Length > 3 || gang is not ("rogues" or "silverscales" or "skeletons" or "interdyne" or "grey" or "irs" or "lustrous" or "medieval" or "siren")
+                    || (w.Length == 3 && !w[2].Equals("dock", StringComparison.OrdinalIgnoreCase)))
+                    return Fail("usage: pirates rogues|silverscales|skeletons|interdyne|grey|irs|lustrous|medieval|siren [dock]", out error);
+                command = new DevCommand(verb, Mode: w.Length == 3 ? gang + " dock" : gang);
+                return true;
+            }
+            case DevVerb.Hunters:
+            {
+                string pack = w.Length >= 2 ? w[1].ToLowerInvariant() : "";
+                if (w.Length < 2 || w.Length > 3 || pack is not ("cops" or "russian" or "bounty" or "psyker" or "mi13")
+                    || (w.Length == 3 && !w[2].Equals("dock", StringComparison.OrdinalIgnoreCase)))
+                    return Fail("usage: hunters cops|russian|bounty|psyker|mi13 [dock]", out error);
+                command = new DevCommand(verb, Mode: w.Length == 3 ? pack + " dock" : pack);
+                return true;
+            }
             case DevVerb.LazyLoad:
             {
                 // syndicate X1a: [WHO] KEY
@@ -949,7 +987,8 @@ public static class DevCommandLine
             case DevVerb.Buy:
             {
                 if (w.Length != 2 && w.Length != 3) return Fail("usage: buy [WHO] TYPE", out error);
-                if (!IsTypePath(w[^1], "/datum/uplink_item")) return Fail($"'{w[^1]}' is not a type path (/datum/uplink_item/...)", out error);
+                if (!IsTypePath(w[^1], "/datum/uplink_item") && !IsTypePath(w[^1], "/datum/heretic_knowledge"))
+                    return Fail($"'{w[^1]}' is not a type path (/datum/uplink_item/... or /datum/heretic_knowledge/...)", out error);
                 command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
                 return true;
             }
@@ -1446,6 +1485,9 @@ public static class DevCommandLine
             case "give": verb = DevVerb.Give; return true;
             case "outfit": verb = DevVerb.Outfit; return true;
             case "antag": verb = DevVerb.Antag; return true;
+            case "rift": verb = DevVerb.Rift; return true;
+            case "hunters": verb = DevVerb.Hunters; return true;
+            case "pirates": verb = DevVerb.Pirates; return true;
             case "trauma": verb = DevVerb.Trauma; return true;
             case "action": verb = DevVerb.Action; return true;
             case "quirk": verb = DevVerb.Quirk; return true;

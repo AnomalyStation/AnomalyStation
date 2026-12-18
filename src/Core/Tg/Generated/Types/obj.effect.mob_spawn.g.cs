@@ -69,9 +69,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human : obj_effect_mob_spaw
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_roles.dm:5
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_pirate : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/antagonists/pirate/pirate_roles.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate")]
+public partial class obj_effect_mob_spawn_ghost_role_human_pirate
 {
     public string rank = "Deserter"; // tg: code/modules/antagonists/pirate/pirate_roles.dm:19
     public float is_leader = 0; // tg: code/modules/antagonists/pirate/pirate_roles.dm:21
@@ -99,7 +99,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate : obj_effect_m
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:47
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/captain"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_captain : obj_effect_mob_spawn_ghost_role_human_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:47
@@ -112,7 +112,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_captain : obj_
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:52
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/gunner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/gunner"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_gunner : obj_effect_mob_spawn_ghost_role_human_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:52
@@ -123,7 +123,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_gunner : obj_e
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:55
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_skeleton : obj_effect_mob_spawn_ghost_role_human_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:55
@@ -144,7 +144,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_skeleton : obj
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:68
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton/captain"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_skeleton_captain : obj_effect_mob_spawn_ghost_role_human_pirate_skeleton
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:68
@@ -157,7 +157,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_skeleton_capta
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:73
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton/gunner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/skeleton/gunner"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_skeleton_gunner : obj_effect_mob_spawn_ghost_role_human_pirate_skeleton
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:73
@@ -167,9 +167,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_skeleton_gunne
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_roles.dm:76
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_pirate_silverscale : obj_effect_mob_spawn_ghost_role_human_pirate
+// tg: code/modules/antagonists/pirate/pirate_roles.dm:76 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale")]
+public partial class obj_effect_mob_spawn_ghost_role_human_pirate_silverscale
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:76
     public obj_effect_mob_spawn_ghost_role_human_pirate_silverscale()
@@ -187,7 +187,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_silverscale : 
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:99
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale/captain"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_silverscale_captain : obj_effect_mob_spawn_ghost_role_human_pirate_silverscale
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:99
@@ -200,7 +200,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_silverscale_ca
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:104
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale/gunner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/silverscale/gunner"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_silverscale_gunner : obj_effect_mob_spawn_ghost_role_human_pirate_silverscale
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:104
@@ -210,9 +210,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_silverscale_gu
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_roles.dm:107
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_pirate_interdyne : obj_effect_mob_spawn_ghost_role_human_pirate
+// tg: code/modules/antagonists/pirate/pirate_roles.dm:107 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne")]
+public partial class obj_effect_mob_spawn_ghost_role_human_pirate_interdyne
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:107
     public obj_effect_mob_spawn_ghost_role_human_pirate_interdyne()
@@ -231,7 +231,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_interdyne : ob
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:131
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne/senior"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne/senior"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_interdyne_senior : obj_effect_mob_spawn_ghost_role_human_pirate_interdyne
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:131
@@ -244,7 +244,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_interdyne_seni
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:136
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne/junior"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/interdyne/junior"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_interdyne_junior : obj_effect_mob_spawn_ghost_role_human_pirate_interdyne
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:136
@@ -255,7 +255,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_interdyne_juni
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:139
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/grey"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/grey"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_grey : obj_effect_mob_spawn_ghost_role_human_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:139
@@ -275,7 +275,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_grey : obj_eff
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:151
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/grey/shitter"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/grey/shitter"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_grey_shitter : obj_effect_mob_spawn_ghost_role_human_pirate_grey
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:151
@@ -285,9 +285,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_grey_shitter :
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_roles.dm:154
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/irs"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_pirate_irs : obj_effect_mob_spawn_ghost_role_human_pirate
+// tg: code/modules/antagonists/pirate/pirate_roles.dm:154 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/irs")]
+public partial class obj_effect_mob_spawn_ghost_role_human_pirate_irs
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:154
     public obj_effect_mob_spawn_ghost_role_human_pirate_irs()
@@ -307,7 +307,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_irs : obj_effe
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:180
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/irs/auditor"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/irs/auditor"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_irs_auditor : obj_effect_mob_spawn_ghost_role_human_pirate_irs
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:180
@@ -320,7 +320,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_irs_auditor : 
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:185
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_lustrous : obj_effect_mob_spawn_ghost_role_human_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:185
@@ -343,7 +343,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_lustrous : obj
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:200
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous/captain"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_lustrous_captain : obj_effect_mob_spawn_ghost_role_human_pirate_lustrous
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:200
@@ -356,7 +356,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_lustrous_capta
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:205
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous/gunner"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/lustrous/gunner"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_lustrous_gunner : obj_effect_mob_spawn_ghost_role_human_pirate_lustrous
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:205
@@ -366,9 +366,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_lustrous_gunne
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_roles.dm:208
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/medieval"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_pirate_medieval : obj_effect_mob_spawn_ghost_role_human_pirate
+// tg: code/modules/antagonists/pirate/pirate_roles.dm:208 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/medieval")]
+public partial class obj_effect_mob_spawn_ghost_role_human_pirate_medieval
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:208
     public obj_effect_mob_spawn_ghost_role_human_pirate_medieval()
@@ -387,9 +387,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_medieval : obj
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_roles.dm:229
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/medieval/warlord"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_pirate_medieval_warlord : obj_effect_mob_spawn_ghost_role_human_pirate_medieval
+// tg: code/modules/antagonists/pirate/pirate_roles.dm:229 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/medieval/warlord")]
+public partial class obj_effect_mob_spawn_ghost_role_human_pirate_medieval_warlord
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:229
     public obj_effect_mob_spawn_ghost_role_human_pirate_medieval_warlord()
@@ -400,9 +400,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_medieval_warlo
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_roles.dm:239
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/siren"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_pirate_siren : obj_effect_mob_spawn_ghost_role_human_pirate
+// tg: code/modules/antagonists/pirate/pirate_roles.dm:239 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/siren")]
+public partial class obj_effect_mob_spawn_ghost_role_human_pirate_siren
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:239
     public obj_effect_mob_spawn_ghost_role_human_pirate_siren()
@@ -424,7 +424,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_siren : obj_ef
 }
 
 // tg: code/modules/antagonists/pirate/pirate_roles.dm:254
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/siren/vocalist"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/pirate/siren/vocalist"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_pirate_siren_vocalist : obj_effect_mob_spawn_ghost_role_human_pirate_siren
 {
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:254
@@ -552,9 +552,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_virtual_domain_island
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:7
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/skeleton"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_skeleton : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/skeleton")]
+public partial class obj_effect_mob_spawn_ghost_role_human_skeleton
 {
     // tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:7
     public obj_effect_mob_spawn_ghost_role_human_skeleton()
@@ -571,9 +571,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_skeleton : obj_effect
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:23
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/zombie"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_zombie : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:23 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/zombie")]
+public partial class obj_effect_mob_spawn_ghost_role_human_zombie
 {
     // tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:23
     public obj_effect_mob_spawn_ghost_role_human_zombie()
@@ -590,9 +590,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_zombie : obj_effect_m
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:3
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_fugitive : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive")]
+public partial class obj_effect_mob_spawn_ghost_role_human_fugitive
 {
     public string back_story = "error"; // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:8
 
@@ -609,7 +609,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive : obj_effect
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:21
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/spacepol"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/spacepol"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_spacepol : obj_effect_mob_spawn_ghost_role_human_fugitive
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:21
@@ -628,7 +628,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_spacepol : o
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:32
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/russian"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/russian"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_russian : obj_effect_mob_spawn_ghost_role_human_fugitive
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:32
@@ -654,7 +654,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_russian : ob
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:45
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/russian/leader"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/russian/leader"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_russian_leader : obj_effect_mob_spawn_ghost_role_human_fugitive_russian
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:45
@@ -666,9 +666,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_russian_lead
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:50
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty : obj_effect_mob_spawn_ghost_role_human_fugitive
+// tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:50 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty")]
+public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:50
     public obj_effect_mob_spawn_ghost_role_human_fugitive_bounty()
@@ -685,7 +685,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty : obj
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:65
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/armor"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/armor"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_armor : obj_effect_mob_spawn_ghost_role_human_fugitive_bounty
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:65
@@ -696,7 +696,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_armor
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:68
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/hook"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/hook"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_hook : obj_effect_mob_spawn_ghost_role_human_fugitive_bounty
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:68
@@ -707,7 +707,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_hook 
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:71
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/synth"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/bounty/synth"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_synth : obj_effect_mob_spawn_ghost_role_human_fugitive_bounty
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:71
@@ -718,7 +718,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty_synth
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:74
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker : obj_effect_mob_spawn_ghost_role_human_fugitive
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:74
@@ -736,7 +736,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker : obj
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:85
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/captain"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/captain"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_captain : obj_effect_mob_spawn_ghost_role_human_fugitive_psyker
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:85
@@ -749,7 +749,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_capta
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:90
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/seer"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/seer"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_seer : obj_effect_mob_spawn_ghost_role_human_fugitive_psyker
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:90
@@ -768,7 +768,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_seer 
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:102
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_mi13 : obj_effect_mob_spawn_ghost_role_human_fugitive
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:102
@@ -787,7 +787,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_mi13 : obj_e
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:114
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13/chef"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13/chef"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_mi13_chef : obj_effect_mob_spawn_ghost_role_human_fugitive_mi13
 {
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:114
@@ -1220,9 +1220,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_director : obj_effect
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:5
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/prisoner_transport"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_prisoner_transport : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/prisoner_transport")]
+public partial class obj_effect_mob_spawn_ghost_role_human_prisoner_transport
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:5
     public obj_effect_mob_spawn_ghost_role_human_prisoner_transport()
@@ -1240,9 +1240,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_prisoner_transport : 
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:44
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/hotel_staff"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:44 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/hotel_staff")]
+public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:44
     public obj_effect_mob_spawn_ghost_role_human_hotel_staff()
@@ -1262,7 +1262,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff : obj_eff
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:69
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/hotel_staff/security"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/hotel_staff/security"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff_security : obj_effect_mob_spawn_ghost_role_human_hotel_staff
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:69
@@ -1277,9 +1277,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff_security 
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:118
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/space_bar_patron"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_space_bar_patron : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:118 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/space_bar_patron")]
+public partial class obj_effect_mob_spawn_ghost_role_human_space_bar_patron
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:118
     public obj_effect_mob_spawn_ghost_role_human_space_bar_patron()
@@ -1295,9 +1295,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_space_bar_patron : ob
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:145
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/exile"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_exile : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:145 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/exile")]
+public partial class obj_effect_mob_spawn_ghost_role_human_exile
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:145
     public obj_effect_mob_spawn_ghost_role_human_exile()
@@ -1376,9 +1376,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_doctor : obj_effect_m
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:210
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/doctor/alive"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_doctor_alive : obj_effect_mob_spawn_ghost_role_human_doctor { }
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:210 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/doctor/alive")]
+public partial class obj_effect_mob_spawn_ghost_role_human_doctor_alive { }
 
 // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:244
 [DmPath("/obj/effect/mob_spawn/ghost_role/human/snow_operative"), DmGeneratedOnly]
@@ -1552,9 +1552,9 @@ public partial class obj_effect_mob_spawn_ghost_role_drone_derelict : obj_effect
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:57
-[DmPath("/obj/effect/mob_spawn/ghost_role/spider"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_spider : obj_effect_mob_spawn_ghost_role
+// tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:57 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/spider")]
+public partial class obj_effect_mob_spawn_ghost_role_spider
 {
     public float ready = 0; // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:72
     public float amount_grown = 0; // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:74
@@ -1593,7 +1593,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider : obj_effect_mob_spa
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:154
-[DmPath("/obj/effect/mob_spawn/ghost_role/spider/abnormal"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/spider/abnormal"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_spider_abnormal : obj_effect_mob_spawn_ghost_role_spider
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:154
@@ -1614,7 +1614,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider_abnormal : obj_effec
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:164
-[DmPath("/obj/effect/mob_spawn/ghost_role/spider/enriched"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/spider/enriched"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_spider_enriched : obj_effect_mob_spawn_ghost_role_spider
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:164
@@ -1636,7 +1636,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider_enriched : obj_effec
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:176
-[DmPath("/obj/effect/mob_spawn/ghost_role/spider/bloody"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/spider/bloody"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_spider_bloody : obj_effect_mob_spawn_ghost_role_spider
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:176
@@ -1663,7 +1663,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider_bloody : obj_effect_
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:191
-[DmPath("/obj/effect/mob_spawn/ghost_role/spider/midwife"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/spider/midwife"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_spider_midwife : obj_effect_mob_spawn_ghost_role_spider
 {
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:191
@@ -1845,9 +1845,9 @@ public partial class obj_effect_mob_spawn_corpse_human_skeleton_mrbones : obj_ef
     }
 }
 
-// tg: code/modules/mob_spawn/corpses/species_corpses.dm:10
-[DmPath("/obj/effect/mob_spawn/corpse/human/skeleton/cerulean"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_corpse_human_skeleton_cerulean : obj_effect_mob_spawn_corpse_human_skeleton
+// tg: code/modules/mob_spawn/corpses/species_corpses.dm:10 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/corpse/human/skeleton/cerulean")]
+public partial class obj_effect_mob_spawn_corpse_human_skeleton_cerulean
 {
     // tg: code/modules/mob_spawn/corpses/species_corpses.dm:10
     public obj_effect_mob_spawn_corpse_human_skeleton_cerulean()
@@ -2837,9 +2837,9 @@ public partial class obj_effect_mob_spawn_corpse_human_intern
     }
 }
 
-// tg: code/modules/mob_spawn/corpses/species_corpses.dm:23
-[DmPath("/obj/effect/mob_spawn/corpse/human/cerulean"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_corpse_human_cerulean : obj_effect_mob_spawn_corpse_human
+// tg: code/modules/mob_spawn/corpses/species_corpses.dm:23 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/corpse/human/cerulean")]
+public partial class obj_effect_mob_spawn_corpse_human_cerulean
 {
     // tg: code/modules/mob_spawn/corpses/species_corpses.dm:23
     public obj_effect_mob_spawn_corpse_human_cerulean()
@@ -2950,9 +2950,9 @@ public partial class obj_effect_mob_spawn_corpse_watcher_crushed : obj_effect_mo
     }
 }
 
-// tg: code/modules/mob_spawn/corpses/nonhuman_corpses.dm:5
-[DmPath("/obj/effect/mob_spawn/corpse/slime"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_corpse_slime : obj_effect_mob_spawn_corpse
+// tg: code/modules/mob_spawn/corpses/nonhuman_corpses.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/corpse/slime")]
+public partial class obj_effect_mob_spawn_corpse_slime
 {
     public Type slime_species = typeof(datum_slime_type_grey); // tg: code/modules/mob_spawn/corpses/nonhuman_corpses.dm:9
 
@@ -3004,6 +3004,6 @@ public partial class obj_effect_mob_spawn_cockroach
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:237
-[DmPath("/obj/effect/mob_spawn/cow"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_cow : obj_effect_mob_spawn { }
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:237 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/cow")]
+public partial class obj_effect_mob_spawn_cow { }

@@ -47,7 +47,7 @@ public partial class obj_effect_anomaly_flux : obj_effect_anomaly
     {
         object dot = null;
         dot = await base.update_overlays(__extra);
-        // . += emissive_appearance(icon, icon_state, src, alpha=src.alpha): DEVIATION(DV12), no emissive plane; its light glows
+        Dm.append(ref dot, emissive_appearance(icon, icon_state, this, alpha: alpha));
         return dot;
     }
 

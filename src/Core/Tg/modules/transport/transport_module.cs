@@ -10,7 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // D325 (multi-z, elevators): /obj/structure/transport/linear and its public, debug and lift door subtypes; the tram port
-// (2026-11-12): the tram's subtypes (/obj/structure/transport/linear/tram, line 865 on). Emissive overlays are lighting (D24, DEVIATION DV12).
+// (2026-11-12): the tram's subtypes (/obj/structure/transport/linear/tram, line 865 on). The platform's own emissive
+// blocker (blocks_emissive) is set as tg's but not made (DEVIATION(DV1600), game/atoms_movable.cs).
 
 /**
  * Base transport structure. A single tile that can form a modular set with neighbouring tiles

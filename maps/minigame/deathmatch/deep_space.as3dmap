@@ -1,0 +1,948 @@
+anomaly-map 1
+source _maps/minigame/deathmatch/deep_space.dmm tg 1d99bd7f
+size 40 40 1
+chunk 32
+default /turf/open/space/basic | /area/deathmatch
+
+[chunk 1 1 1]
+1,32: /turf/closed/mineral/asteroid | /area/deathmatch
+2,32: /turf/closed/mineral/asteroid | /area/deathmatch
+3,32: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/floor/grass | /area/deathmatch
+4,32: /obj/structure/marker_beacon{light_color = "#FFE8AA"; light_range = 20} | /turf/open/floor/grass | /area/deathmatch
+5,32: /obj/structure/flora/tree/palm | /turf/open/floor/grass | /area/deathmatch
+6,32: /obj/structure/flora/bush/flowers_yw/style_random | /turf/open/floor/grass | /area/deathmatch
+7,32: /turf/open/floor/grass | /area/deathmatch
+8,32: /turf/closed/mineral/asteroid | /area/deathmatch
+9,32: /turf/closed/mineral/asteroid | /area/deathmatch
+10,32: /turf/closed/mineral/asteroid | /area/deathmatch
+11,32: /turf/closed/mineral/asteroid | /area/deathmatch
+12,32: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/deathmatch
+13,32: /obj/structure/grille/broken | /obj/item/flashlight/glowstick/red{start_on = 1} | /turf/open/misc/asteroid/airless | /area/deathmatch
+14,32: /obj/effect/mob_spawn/corpse/human/skeleton/cerulean | /turf/open/misc/asteroid/airless | /area/deathmatch
+15,32: /obj/structure/girder/displaced | /turf/open/misc/asteroid/airless | /area/deathmatch
+16,32: /turf/open/misc/asteroid/airless | /area/deathmatch
+28,32: /turf/closed/mineral/asteroid | /area/deathmatch
+29,32: /turf/closed/mineral/asteroid | /area/deathmatch
+30,32: /turf/closed/mineral/asteroid | /area/deathmatch
+31,32: /turf/closed/mineral/asteroid | /area/deathmatch
+32,32: /turf/closed/mineral/asteroid | /area/deathmatch
+1,31: /turf/closed/mineral/asteroid | /area/deathmatch
+2,31: /turf/closed/mineral/asteroid | /area/deathmatch
+3,31: /turf/open/floor/grass | /area/deathmatch
+4,31: /turf/open/floor/grass | /area/deathmatch
+5,31: /turf/open/floor/grass | /area/deathmatch
+6,31: /obj/structure/marker_beacon{light_color = "#FFE8AA"; light_range = 20} | /mob/living/basic/pet/gondola | /turf/open/floor/grass | /area/deathmatch
+7,31: /turf/closed/mineral/asteroid | /area/deathmatch
+8,31: /turf/closed/mineral/asteroid | /area/deathmatch
+9,31: /turf/closed/mineral/asteroid | /area/deathmatch
+10,31: /turf/open/misc/asteroid/dug | /area/deathmatch
+11,31: /turf/open/misc/asteroid/airless | /area/deathmatch
+12,31: /obj/machinery/door/airlock/shuttle | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/deathmatch
+13,31: /obj/effect/decal/cleanable/blood/old | /obj/effect/mapping_helpers/broken_floor | /obj/item/gun/ballistic/shotgun/lethal | /obj/item/ammo_casing/shotgun/buckshot{pixel_x = 11; pixel_y = 7} | /obj/item/ammo_casing/shotgun/buckshot{pixel_x = -3; pixel_y = -9} | /obj/item/ammo_casing/shotgun/buckshot{pixel_x = -9; pixel_y = 10} | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/deathmatch
+14,31: /obj/effect/decal/cleanable/glass/titanium | /obj/item/storage/pod/directional/south | /obj/effect/mapping_helpers/broken_floor | /obj/machinery/computer/pod{dir = 8} | /obj/machinery/light/broken/directional/south | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/deathmatch
+15,31: /obj/structure/grille/broken | /obj/effect/decal/cleanable/glass/titanium | /obj/item/shard/titanium | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/deathmatch
+16,31: /turf/open/misc/asteroid/airless | /area/deathmatch
+28,31: /obj/item/tank/jetpack/improvised{pixel_x = -4; pixel_y = 3} | /obj/item/cigarette/greytide{pixel_x = 13; pixel_y = 10} | /turf/open/misc/asteroid/airless | /area/deathmatch
+29,31: /obj/item/gun/ballistic/rifle/boltaction/pipegun/prime | /obj/item/ammo_casing/shotgun/scatterlaser | /obj/item/ammo_casing/shotgun/scatterlaser | /obj/item/ammo_casing/shotgun/scatterlaser | /turf/open/misc/asteroid/airless | /area/deathmatch
+30,31: /turf/open/misc/asteroid/airless | /area/deathmatch
+31,31: /turf/open/misc/asteroid/airless | /area/deathmatch
+32,31: /turf/closed/mineral/asteroid | /area/deathmatch
+1,30: /turf/closed/mineral/asteroid | /area/deathmatch
+2,30: /turf/closed/mineral/asteroid | /area/deathmatch
+3,30: /obj/machinery/door/airlock/survival_pod/glass{dir = 4} | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/structure/fans/tiny | /turf/open/floor/grass | /area/deathmatch
+4,30: /turf/closed/mineral/asteroid | /area/deathmatch
+5,30: /obj/structure/flora/bush/fullgrass/style_random | /turf/open/floor/grass | /area/deathmatch
+6,30: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/floor/grass | /area/deathmatch
+7,30: /turf/closed/mineral/asteroid | /area/deathmatch
+8,30: /turf/closed/mineral/asteroid | /area/deathmatch
+9,30: /obj/structure/spacevine{can_spread = 0; can_tangle = 0; color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+10,30: /turf/open/misc/asteroid/airless | /area/deathmatch
+11,30: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+12,30: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 8} | /turf/closed/wall/mineral/titanium/nodiagonal | /area/deathmatch
+13,30: /obj/structure/girder/displaced | /turf/open/misc/asteroid/airless | /area/deathmatch
+14,30: /turf/closed/wall/mineral/titanium | /area/deathmatch
+15,30: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/deathmatch
+16,30: /turf/open/misc/asteroid/airless | /area/deathmatch
+17,30: /turf/open/misc/asteroid/airless | /area/deathmatch
+28,30: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/burgundy | /turf/open/space/basic | /area/deathmatch
+29,30: /obj/effect/spawner/random/structure/billboard | /turf/open/misc/asteroid/airless | /area/deathmatch
+30,30: /turf/open/misc/asteroid/airless | /area/deathmatch
+31,30: /turf/open/misc/asteroid/airless | /area/deathmatch
+32,30: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/deathmatch
+1,29: /turf/closed/mineral/asteroid | /area/deathmatch
+2,29: /turf/closed/mineral/asteroid | /area/deathmatch
+3,29: /turf/open/floor/grass | /area/deathmatch
+4,29: /turf/closed/mineral/asteroid | /area/deathmatch
+5,29: /turf/closed/mineral/asteroid | /area/deathmatch
+6,29: /turf/closed/mineral/asteroid | /area/deathmatch
+7,29: /turf/closed/mineral/asteroid | /area/deathmatch
+8,29: /turf/closed/mineral/asteroid | /area/deathmatch
+9,29: /obj/structure/spacevine{can_spread = 0; can_tangle = 0; color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+10,29: /obj/structure/spacevine{can_spread = 0; can_tangle = 0; color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+11,29: /turf/closed/mineral/asteroid | /area/deathmatch
+12,29: /turf/closed/mineral/asteroid | /area/deathmatch
+13,29: /turf/open/misc/asteroid/airless | /area/deathmatch
+14,29: /obj/structure/spacevine{can_spread = 0; can_tangle = 0; color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+15,29: /obj/structure/flora/rock/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+16,29: /turf/closed/mineral/asteroid | /area/deathmatch
+17,29: /turf/closed/mineral/asteroid | /area/deathmatch
+18,29: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+29,29: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+30,29: /obj/structure/lattice/catwalk | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/space/basic | /area/deathmatch
+31,29: /obj/structure/lattice/catwalk | /obj/item/toy/crayon/spraycan{pixel_x = -5; pixel_y = 4} | /turf/open/space/basic | /area/deathmatch
+32,29: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+1,28: /turf/closed/mineral/asteroid | /area/deathmatch
+2,28: /turf/closed/mineral/asteroid | /area/deathmatch
+3,28: /obj/machinery/door/airlock/survival_pod/glass{dir = 4} | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/structure/fans/tiny | /turf/open/floor/grass | /area/deathmatch
+4,28: /turf/closed/mineral/asteroid | /area/deathmatch
+5,28: /turf/closed/mineral/asteroid | /area/deathmatch
+6,28: /turf/closed/mineral/asteroid | /area/deathmatch
+7,28: /turf/closed/mineral/asteroid | /area/deathmatch
+10,28: /obj/structure/spacevine{can_spread = 0; can_tangle = 0; color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+11,28: /turf/closed/mineral/asteroid | /area/deathmatch
+12,28: /turf/closed/mineral/asteroid | /area/deathmatch
+13,28: /obj/structure/spacevine{can_spread = 0; can_tangle = 0; color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+14,28: /obj/structure/spacevine{can_spread = 0; can_tangle = 0; color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+15,28: /turf/closed/mineral/asteroid | /area/deathmatch
+16,28: /turf/closed/mineral/asteroid | /area/deathmatch
+17,28: /turf/closed/mineral/asteroid | /area/deathmatch
+18,28: /turf/closed/mineral/asteroid | /area/deathmatch
+1,27: /turf/closed/mineral/asteroid | /area/deathmatch
+2,27: /turf/closed/mineral/asteroid | /area/deathmatch
+3,27: /obj/structure/falsewall | /turf/open/misc/asteroid/airless | /area/deathmatch
+4,27: /turf/closed/wall | /area/deathmatch
+5,27: /turf/closed/mineral/asteroid | /area/deathmatch
+6,27: /turf/closed/mineral/asteroid | /area/deathmatch
+11,27: /turf/closed/mineral/asteroid | /area/deathmatch
+15,27: /turf/closed/mineral/asteroid | /area/deathmatch
+16,27: /turf/closed/mineral/asteroid | /area/deathmatch
+17,27: /turf/closed/mineral/asteroid | /area/deathmatch
+18,27: /turf/closed/mineral/asteroid | /area/deathmatch
+1,26: /turf/closed/mineral/asteroid | /area/deathmatch
+2,26: /turf/closed/wall | /area/deathmatch
+3,26: /obj/effect/turf_decal/sand/plating | /obj/item/stack/sheet/mineral/wood | /turf/open/floor/plating/airless | /area/deathmatch
+4,26: /obj/effect/turf_decal/sand/plating | /obj/structure/barricade/wooden | /turf/open/floor/plating/airless | /area/deathmatch
+5,26: /turf/closed/wall | /area/deathmatch
+6,26: /obj/structure/sign/warning/directional/west | /turf/open/space/basic | /area/deathmatch
+16,26: /turf/closed/wall | /area/deathmatch
+17,26: /turf/closed/wall | /area/deathmatch
+25,26: /obj/structure/fluff/fake_camera | /turf/open/space/basic | /area/deathmatch
+29,26: /obj/structure/sign/nanotrasen/directional/south | /turf/open/space/basic | /area/deathmatch
+1,25: /turf/open/misc/asteroid/airless | /area/deathmatch
+2,25: /obj/structure/sign/warning/directional/north | /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating/airless | /area/deathmatch
+3,25: /turf/open/floor/plating/airless | /area/deathmatch
+4,25: /obj/item/stack/sheet/iron/ten | /obj/item/stack/cable_coil | /turf/open/floor/plating/airless | /area/deathmatch
+5,25: /obj/structure/sign/warning/directional/north | /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+9,25: /obj/effect/mob_spawn/corpse/human/damaged | /turf/open/space/basic | /area/deathmatch
+16,25: /turf/open/floor/plating/airless | /area/deathmatch
+17,25: /turf/open/floor/plating/airless | /area/deathmatch
+24,25: /turf/closed/wall/mineral/titanium | /area/deathmatch
+25,25: /turf/closed/wall/mineral/titanium | /area/deathmatch
+26,25: /obj/structure/fans/tiny/shield | /obj/machinery/door/poddoor/shutters{id = "dm_deepspace"} | /turf/open/floor/vault | /area/deathmatch
+27,25: /obj/structure/fans/tiny/shield | /obj/machinery/door/poddoor/shutters{id = "dm_deepspace"} | /turf/open/floor/vault | /area/deathmatch
+28,25: /obj/structure/fans/tiny/shield | /obj/machinery/door/poddoor/shutters{id = "dm_deepspace"} | /turf/open/floor/vault | /area/deathmatch
+29,25: /turf/closed/wall/mineral/titanium | /area/deathmatch
+30,25: /turf/closed/wall/mineral/titanium | /area/deathmatch
+32,25: /turf/closed/wall/mineral/titanium | /area/deathmatch
+1,24: /obj/structure/fluff/tram_rail/floor | /turf/open/misc/asteroid/airless | /area/deathmatch
+2,24: /obj/effect/turf_decal/sand/plating | /obj/structure/fluff/tram_rail/floor | /turf/open/floor/plating/airless | /area/deathmatch
+3,24: /obj/structure/fluff/tram_rail/floor | /obj/item/stack/cable_coil | /turf/open/floor/plating/airless | /area/deathmatch
+4,24: /obj/structure/fluff/tram_rail/floor | /obj/item/assembly/igniter | /turf/open/floor/plating/airless | /area/deathmatch
+5,24: /obj/structure/fluff/tram_rail | /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+6,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+7,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+8,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+9,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+10,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+11,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+12,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+13,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+14,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+15,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+16,24: /obj/structure/fluff/tram_rail/anchor | /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+17,24: /obj/structure/fluff/tram_rail/anchor | /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+18,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+19,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+20,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+21,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+22,24: /obj/structure/girder | /turf/open/floor/plating/airless | /area/deathmatch
+23,24: /obj/structure/lattice | /obj/structure/marker_beacon/cerulean | /turf/open/space/basic | /area/deathmatch
+24,24: /turf/closed/wall/mineral/titanium | /area/deathmatch
+25,24: /obj/machinery/light/directional/north | /obj/machinery/porta_turret/syndicate/energy | /turf/open/floor/iron | /area/deathmatch
+26,24: /turf/open/floor/iron/corner | /area/deathmatch
+27,24: /turf/open/floor/iron/half | /area/deathmatch
+28,24: /obj/structure/fluff/fake_vent | /turf/open/floor/iron/corner{dir = 8} | /area/deathmatch
+29,24: /obj/structure/rack | /obj/machinery/light/directional/north | /obj/item/melee/energy/sword/saber/red{pixel_x = 8; pixel_y = 8} | /obj/machinery/button/door/directional/east{id = "dm_deepspace"} | /turf/open/floor/iron | /area/deathmatch
+30,24: /turf/closed/wall/mineral/titanium | /area/deathmatch
+31,24: /obj/structure/lattice | /obj/structure/marker_beacon/cerulean | /turf/open/space/basic | /area/deathmatch
+32,24: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/deathmatch
+1,23: /turf/open/misc/asteroid/airless | /area/deathmatch
+2,23: /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating/airless | /area/deathmatch
+3,23: /obj/effect/turf_decal/delivery | /obj/item/stock_parts/power_store/cell/high | /turf/open/floor/plating/airless | /area/deathmatch
+4,23: /obj/effect/turf_decal/delivery | /turf/open/floor/plating/airless | /area/deathmatch
+5,23: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+16,23: /obj/effect/turf_decal/delivery | /turf/open/floor/plating/airless | /area/deathmatch
+17,23: /obj/effect/turf_decal/delivery | /turf/open/floor/plating/airless | /area/deathmatch
+20,23: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+21,23: /obj/effect/mob_spawn/corpse/human/nanotrasensoldier | /obj/effect/decal/cleanable/blood/gibs | /turf/open/floor/plating/airless | /area/deathmatch
+22,23: /obj/structure/fans/tiny | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/machinery/door/airlock/titanium | /turf/open/floor/iron/small | /area/deathmatch
+23,23: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+24,23: /obj/structure/fans/tiny | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/machinery/door/airlock/titanium | /turf/open/floor/iron/small | /area/deathmatch
+25,23: /turf/open/floor/iron | /area/deathmatch
+26,23: /turf/open/floor/iron/half{dir = 8} | /area/deathmatch
+27,23: /obj/machinery/nuclearbomb{anchored = 1} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /obj/effect/turf_decal/recharge | /turf/open/floor/iron/large | /area/deathmatch
+28,23: /turf/open/floor/iron/half{dir = 8} | /area/deathmatch
+29,23: /turf/open/floor/iron | /area/deathmatch
+30,23: /obj/structure/fans/tiny | /obj/machinery/door/airlock/titanium | /turf/open/floor/iron/small | /area/deathmatch
+31,23: /turf/open/floor/plating | /area/deathmatch
+32,23: /obj/structure/fans/tiny | /obj/machinery/door/airlock/titanium | /turf/open/floor/iron/small | /area/deathmatch
+1,22: /obj/structure/fluff/tram_rail/floor{dir = 1} | /turf/open/misc/asteroid/airless | /area/deathmatch
+2,22: /obj/effect/turf_decal/sand/plating | /obj/structure/fluff/tram_rail/floor{dir = 1} | /turf/open/floor/plating/airless | /area/deathmatch
+3,22: /obj/structure/fluff/tram_rail/floor{dir = 1} | /turf/open/floor/plating/airless | /area/deathmatch
+4,22: /obj/structure/fluff/tram_rail/floor{dir = 1} | /obj/item/wrench/bolter | /turf/open/floor/plating/airless | /area/deathmatch
+5,22: /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+6,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+7,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+8,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+9,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+10,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+11,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+12,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+13,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+14,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+15,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+16,22: /obj/structure/fluff/tram_rail/anchor{dir = 1} | /turf/open/space/basic | /area/deathmatch
+17,22: /obj/structure/fluff/tram_rail/anchor{dir = 1} | /turf/open/space/basic | /area/deathmatch
+18,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+19,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+20,22: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/deathmatch
+21,22: /obj/machinery/light/broken/directional/south | /obj/machinery/porta_turret_construct{anchored = 1} | /turf/open/floor/iron | /area/deathmatch
+22,22: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/deathmatch
+23,22: /obj/structure/lattice | /obj/structure/marker_beacon/cerulean | /turf/open/space/basic | /area/deathmatch
+24,22: /turf/closed/wall/mineral/titanium | /area/deathmatch
+25,22: /obj/structure/rack | /obj/machinery/light/directional/south | /obj/item/melee/energy/sword/saber/blue{pixel_x = 8; pixel_y = 8} | /obj/machinery/button/door/directional/west{id = "dm_deepspace"} | /turf/open/floor/iron | /area/deathmatch
+26,22: /obj/structure/fluff/fake_scrubber | /turf/open/floor/iron/corner{dir = 4} | /area/deathmatch
+27,22: /turf/open/floor/iron/half | /area/deathmatch
+28,22: /turf/open/floor/iron/corner{dir = 1} | /area/deathmatch
+29,22: /obj/machinery/light/directional/south | /obj/machinery/porta_turret/syndicate/energy | /turf/open/floor/iron | /area/deathmatch
+30,22: /turf/closed/wall/mineral/titanium | /area/deathmatch
+31,22: /obj/structure/lattice | /obj/structure/marker_beacon/cerulean | /turf/open/space/basic | /area/deathmatch
+32,22: /turf/closed/wall/mineral/titanium | /area/deathmatch
+1,21: /turf/open/misc/asteroid/airless | /area/deathmatch
+2,21: /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating/airless | /area/deathmatch
+3,21: /obj/effect/turf_decal/stripes/line | /obj/item/stack/sheet/iron/ten | /turf/open/floor/plating/airless | /area/deathmatch
+4,21: /obj/effect/turf_decal/stripes/line | /obj/machinery/transport/crossing_signal/northeast | /turf/open/floor/plating/airless | /area/deathmatch
+5,21: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+19,21: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+20,21: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/deathmatch
+21,21: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/deathmatch
+22,21: /obj/structure/girder | /turf/open/floor/plating/airless | /area/deathmatch
+24,21: /turf/closed/wall/mineral/titanium | /area/deathmatch
+25,21: /turf/closed/wall/mineral/titanium | /area/deathmatch
+26,21: /obj/structure/fans/tiny/shield | /obj/machinery/door/poddoor/shutters{id = "dm_deepspace"} | /turf/open/floor/vault | /area/deathmatch
+27,21: /obj/structure/fans/tiny/shield | /obj/machinery/door/poddoor/shutters{id = "dm_deepspace"} | /turf/open/floor/vault | /area/deathmatch
+28,21: /obj/structure/fans/tiny/shield | /obj/machinery/door/poddoor/shutters{id = "dm_deepspace"} | /turf/open/floor/vault | /area/deathmatch
+29,21: /turf/closed/wall/mineral/titanium | /area/deathmatch
+30,21: /turf/closed/wall/mineral/titanium | /area/deathmatch
+32,21: /obj/structure/girder | /turf/open/floor/plating/airless | /area/deathmatch
+1,20: /turf/closed/mineral/asteroid | /area/deathmatch
+2,20: /obj/structure/railing{dir = 9} | /turf/open/floor/plating/airless | /area/deathmatch
+3,20: /obj/structure/railing/corner/end{dir = 8} | /obj/effect/turf_decal/caution | /obj/effect/turf_decal/arrows{dir = 1; pixel_y = -12} | /turf/open/floor/plating/airless | /area/deathmatch
+4,20: /obj/structure/railing/corner/end/flip{dir = 4} | /obj/effect/turf_decal/caution | /obj/effect/turf_decal/arrows{dir = 1; pixel_y = -12} | /turf/open/floor/plating/airless | /area/deathmatch
+5,20: /obj/structure/railing{dir = 1} | /obj/effect/mob_spawn/corpse/human/charredskeleton | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/deathmatch
+6,20: /obj/structure/railing/corner/end{dir = 8} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/mapping_helpers/broken_floor | /obj/item/grenade/c4/x4 | /turf/open/floor/plating/airless | /area/deathmatch
+12,20: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+13,20: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+14,20: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+21,20: /obj/structure/fluff/fake_camera{dir = 9} | /turf/open/space/basic | /area/deathmatch
+25,20: /obj/structure/sign/nanotrasen/directional/north | /turf/open/space/basic | /area/deathmatch
+29,20: /obj/structure/fluff/fake_camera{dir = 9} | /turf/open/space/basic | /area/deathmatch
+1,19: /turf/closed/mineral/asteroid | /area/deathmatch
+2,19: /obj/structure/railing{dir = 8} | /turf/open/floor/plating/airless | /area/deathmatch
+3,19: /turf/open/floor/plating/airless | /area/deathmatch
+4,19: /obj/structure/railing/corner | /obj/item/stock_parts/power_store/cell/high | /turf/open/floor/plating/airless | /area/deathmatch
+5,19: /obj/structure/railing | /obj/effect/mapping_helpers/broken_floor | /obj/item/grenade/c4/x4 | /turf/open/floor/plating/airless | /area/deathmatch
+6,19: /obj/structure/railing/corner/end/flip{dir = 8} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+10,19: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+11,19: /obj/machinery/porta_turret/syndicate{on = 0; dir = 9} | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+12,19: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+13,19: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+14,19: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+15,19: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+1,18: /turf/closed/mineral/asteroid | /area/deathmatch
+2,18: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+3,18: /obj/structure/lattice/catwalk | /obj/item/stack/sheet/iron/twenty | /turf/open/space/basic | /area/deathmatch
+4,18: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 4} | /obj/item/stack/cable_coil | /turf/open/space/basic | /area/deathmatch
+5,18: /turf/open/floor/plating/foam | /area/deathmatch
+10,18: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating | /area/deathmatch
+11,18: /obj/machinery/computer{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/deathmatch
+12,18: /obj/structure/chair/comfy/shuttle/tactical{dir = 8} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/mineral/plastitanium | /area/deathmatch
+13,18: /obj/machinery/door/airlock/external | /obj/structure/fans/tiny | /turf/open/floor/mineral/plastitanium | /area/deathmatch
+14,18: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+30,18: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+31,18: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+32,18: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+1,17: /turf/closed/mineral/asteroid | /area/deathmatch
+2,17: /obj/structure/lattice/catwalk | /obj/item/assembly/igniter | /turf/open/space/basic | /area/deathmatch
+3,17: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+4,17: /obj/structure/lattice/catwalk | /obj/item/stack/sheet/iron/five | /turf/open/space/basic | /area/deathmatch
+5,17: /turf/open/floor/plating/foam | /area/deathmatch
+6,17: /turf/open/floor/plating/foam | /area/deathmatch
+10,17: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+11,17: /obj/machinery/porta_turret/syndicate{on = 0; dir = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+12,17: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+13,17: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+14,17: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+15,17: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+28,17: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+29,17: /obj/machinery/porta_turret/syndicate{on = 0; dir = 9} | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+30,17: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+31,17: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+32,17: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+1,16: /turf/closed/mineral/asteroid | /area/deathmatch
+2,16: /obj/item/storage/box/smart_metal_foam | /turf/open/floor/plating/airless | /area/deathmatch
+3,16: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+4,16: /obj/item/mecha_parts/mecha_equipment/thrusters/ion | /obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/kill | /obj/item/mecha_parts/mecha_equipment/drill | /turf/open/floor/plating/airless | /area/deathmatch
+5,16: /turf/open/floor/plating/foam | /area/deathmatch
+6,16: /obj/vehicle/sealed/mecha/ripley | /turf/open/floor/plating/foam | /area/deathmatch
+7,16: /turf/open/floor/plating/foam | /area/deathmatch
+12,16: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+13,16: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+14,16: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+28,16: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating | /area/deathmatch
+29,16: /obj/machinery/computer{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/deathmatch
+30,16: /obj/structure/chair/comfy/shuttle/tactical{dir = 8} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/mineral/plastitanium | /area/deathmatch
+31,16: /obj/machinery/door/airlock/external | /obj/structure/fans/tiny | /turf/open/floor/mineral/plastitanium | /area/deathmatch
+32,16: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+1,15: /turf/closed/mineral/asteroid | /area/deathmatch
+2,15: /obj/structure/lattice/catwalk | /obj/structure/reagent_dispensers/watertank | /turf/open/space/basic | /area/deathmatch
+3,15: /obj/structure/lattice/catwalk | /obj/item/crowbar/large | /turf/open/space/basic | /area/deathmatch
+4,15: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+5,15: /obj/item/weldingtool | /turf/open/floor/plating/foam | /area/deathmatch
+6,15: /turf/open/floor/plating/foam | /area/deathmatch
+28,15: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+29,15: /obj/machinery/porta_turret/syndicate{on = 0; dir = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+30,15: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+31,15: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+32,15: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+1,14: /turf/closed/mineral/asteroid | /area/deathmatch
+2,14: /obj/structure/lattice/catwalk | /obj/structure/reagent_dispensers/fueltank | /turf/open/space/basic | /area/deathmatch
+3,14: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+4,14: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 4} | /turf/open/space/basic | /area/deathmatch
+5,14: /obj/item/clothing/glasses/welding/up | /turf/open/floor/plating/foam | /area/deathmatch
+30,14: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/deathmatch
+31,14: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+32,14: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+1,13: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,13: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,13: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/structure/fans/tiny | /turf/open/floor/plating | /area/deathmatch
+4,13: /turf/closed/indestructible/reinforced | /area/deathmatch
+5,13: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+19,13: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/yellow | /turf/open/space/basic | /area/deathmatch
+22,13: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/yellow | /turf/open/space/basic | /area/deathmatch
+1,12: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,12: /obj/machinery/light/small/directional/west | /obj/structure/sign/warning/vacuum/directional/west | /obj/machinery/suit_storage_unit/open | /obj/item/tank/internals/oxygen | /turf/open/floor/plating | /area/deathmatch
+3,12: /obj/item/tank/jetpack/improvised | /turf/open/floor/plating | /area/deathmatch
+4,12: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+5,12: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+19,12: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+20,12: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+21,12: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+22,12: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+1,11: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,11: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,11: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/structure/fans/tiny | /turf/open/floor/iron/small | /area/deathmatch
+4,11: /turf/closed/indestructible/reinforced | /area/deathmatch
+5,11: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+19,11: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/item/tank/jetpack | /turf/open/floor/plating/airless | /area/deathmatch
+20,11: /turf/open/floor/plating/airless | /area/deathmatch
+21,11: /turf/open/floor/plating/airless | /area/deathmatch
+22,11: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+29,11: /turf/closed/mineral/asteroid | /area/deathmatch
+30,11: /turf/closed/mineral/asteroid | /area/deathmatch
+31,11: /obj/effect/decal/cleanable/rubble{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+1,10: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,10: /obj/effect/decal/cleanable/dirt | /obj/structure/fluff/fake_scrubber | /turf/open/floor/iron/herringbone | /area/deathmatch
+3,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/small | /area/deathmatch
+4,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+5,10: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+19,10: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/plating/airless | /area/deathmatch
+20,10: /obj/structure/shipping_container/cybersun | /turf/open/floor/plating/airless | /area/deathmatch
+21,10: /turf/open/floor/plating/airless | /area/deathmatch
+22,10: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+28,10: /turf/closed/mineral/asteroid | /area/deathmatch
+29,10: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/sand/plating | /obj/item/gun/ballistic/revolver/badass{pixel_x = 5; pixel_y = 6} | /turf/open/floor/plating/airless | /area/deathmatch
+30,10: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/sand/plating | /obj/item/ammo_box/speedloader/c357 | /obj/item/ammo_box/speedloader/c357{pixel_x = -8; pixel_y = -2} | /turf/open/floor/plating/airless | /area/deathmatch
+31,10: /turf/closed/mineral/asteroid | /area/deathmatch
+1,9: /turf/closed/indestructible/fakedoor/maintenance | /area/deathmatch
+2,9: /obj/effect/decal/cleanable/dirt | /obj/effect/mob_spawn/corpse/human/cargo_tech | /turf/open/floor/iron/herringbone | /area/deathmatch
+3,9: /obj/effect/spawner/random/trash/food_packaging | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/herringbone | /area/deathmatch
+4,9: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+5,9: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+7,9: /obj/effect/portal/permanent{id = "dm_deepspace"} | /turf/open/space/basic | /area/deathmatch
+19,9: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/plating/airless | /area/deathmatch
+20,9: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/plating/airless | /area/deathmatch
+21,9: /turf/open/floor/plating/airless | /area/deathmatch
+22,9: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+28,9: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+29,9: /turf/closed/mineral/asteroid | /area/deathmatch
+30,9: /turf/closed/mineral/asteroid | /area/deathmatch
+1,8: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,8: /obj/structure/sign/departments/maint/directional/west | /obj/machinery/light/directional/west | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/vomit | /turf/open/floor/iron/herringbone | /area/deathmatch
+3,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/herringbone | /area/deathmatch
+4,8: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+5,8: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+19,8: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/shipping_container/kahraman/alt | /turf/open/floor/plating/airless | /area/deathmatch
+20,8: /turf/open/floor/plating/airless | /area/deathmatch
+21,8: /turf/open/floor/plating/airless | /area/deathmatch
+22,8: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+32,8: /turf/closed/mineral/asteroid | /area/deathmatch
+1,7: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/herringbone | /area/deathmatch
+3,7: /obj/machinery/light/directional/east | /obj/effect/decal/cleanable/dirt | /obj/structure/fluff/fake_vent | /turf/open/floor/iron/herringbone | /area/deathmatch
+4,7: /turf/closed/indestructible/reinforced | /area/deathmatch
+5,7: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+6,7: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+7,7: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/yellow | /turf/open/space/basic | /area/deathmatch
+19,7: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+22,7: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+25,7: /obj/item/pickaxe/mini | /turf/open/misc/asteroid/dug | /area/deathmatch
+26,7: /turf/closed/mineral/asteroid | /area/deathmatch
+27,7: /turf/closed/mineral/asteroid | /area/deathmatch
+28,7: /obj/structure/ore_box | /turf/open/misc/asteroid/airless | /area/deathmatch
+31,7: /turf/closed/mineral/asteroid | /area/deathmatch
+32,7: /turf/closed/mineral/asteroid | /area/deathmatch
+1,6: /obj/structure/sign/warning/directional/north | /turf/closed/indestructible/reinforced | /area/deathmatch
+2,6: /obj/structure/sign/poster/contraband/kss13/directional/west | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+3,6: /obj/effect/turf_decal/siding/wood/corner | /obj/effect/decal/cleanable/dirt/dust | /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/iron/grimy | /area/deathmatch
+4,6: /turf/closed/indestructible/reinforced | /area/deathmatch
+5,6: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+6,6: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+7,6: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+19,6: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+22,6: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+25,6: /turf/closed/mineral/asteroid | /area/deathmatch
+26,6: /turf/closed/mineral/asteroid | /area/deathmatch
+27,6: /turf/closed/mineral/asteroid | /area/deathmatch
+28,6: /turf/closed/mineral/asteroid | /area/deathmatch
+31,6: /obj/structure/flora/rock/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+32,6: /turf/closed/mineral/asteroid | /area/deathmatch
+1,5: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,5: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+3,5: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+4,5: /obj/structure/chair/wood/wings{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/wood | /area/deathmatch
+5,5: /obj/structure/table/wood | /obj/effect/decal/cleanable/dirt/dust | /obj/item/trash/fleet_ration{pixel_y = 9} | /obj/item/reagent_containers/cup/glass/coffee/no_lid{pixel_x = 8; pixel_y = 2} | /obj/item/cigbutt{pixel_x = -9; pixel_y = 2} | /turf/open/floor/wood | /area/deathmatch
+6,5: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+7,5: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+8,5: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+9,5: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+10,5: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+11,5: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+12,5: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+13,5: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+19,5: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+22,5: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+26,5: /turf/closed/mineral/asteroid | /area/deathmatch
+27,5: /turf/closed/mineral/asteroid | /area/deathmatch
+1,4: /turf/closed/indestructible/fakedoor | /area/deathmatch
+2,4: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+3,4: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/iron/grimy | /area/deathmatch
+4,4: /obj/effect/turf_decal/siding/wood{dir = 5} | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+5,4: /obj/structure/chair/wood/wings{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/wood | /area/deathmatch
+6,4: /turf/closed/indestructible/reinforced | /area/deathmatch
+7,4: /turf/closed/indestructible/reinforced | /area/deathmatch
+8,4: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+9,4: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+10,4: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+11,4: /turf/closed/indestructible/reinforced | /area/deathmatch
+12,4: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+13,4: /turf/closed/indestructible/reinforced | /area/deathmatch
+14,4: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 1} | /turf/open/space/basic | /area/deathmatch
+15,4: /obj/structure/lattice/catwalk | /obj/structure/railing/corner/end{dir = 8} | /turf/open/space/basic | /area/deathmatch
+16,4: /turf/open/floor/plating/airless | /area/deathmatch
+17,4: /obj/structure/lattice/catwalk | /obj/structure/railing/corner/end/flip{dir = 4} | /turf/open/space/basic | /area/deathmatch
+18,4: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 1} | /turf/open/space/basic | /area/deathmatch
+19,4: /obj/structure/railing/corner/end{dir = 8} | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/item/storage/toolbox/electrical | /turf/open/floor/plating/airless | /area/deathmatch
+20,4: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/mob_spawn/corpse/human/engineer | /turf/open/floor/plating/airless | /area/deathmatch
+21,4: /obj/structure/railing/corner/end/flip{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating/airless | /area/deathmatch
+22,4: /obj/structure/railing{dir = 5} | /turf/open/floor/plating/airless | /area/deathmatch
+23,4: /obj/structure/sign/warning/directional/south | /turf/open/space/basic | /area/deathmatch
+27,4: /obj/item/ammo_box/rocket{pixel_x = -5} | /turf/open/space/basic | /area/deathmatch
+1,3: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,3: /obj/structure/sign/departments/cargo/directional/west | /obj/effect/turf_decal/siding/wood | /obj/machinery/light/directional/west | /obj/effect/spawner/random/trash/food_packaging | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+3,3: /obj/effect/turf_decal/siding/wood | /mob/living/basic/bot/cleanbot/autopatrol | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+4,3: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+5,3: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+6,3: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /obj/structure/sign/warning/yes_smoking/circle/directional/north | /turf/open/floor/iron/grimy | /area/deathmatch
+7,3: /obj/machinery/light/directional/north | /obj/effect/decal/cleanable/dirt | /obj/structure/fluff/fake_scrubber | /turf/open/floor/iron/herringbone | /area/deathmatch
+8,3: /obj/effect/spawner/random/trash/cigbutt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/herringbone | /area/deathmatch
+9,3: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/herringbone | /area/deathmatch
+10,3: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/small | /area/deathmatch
+11,3: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 4} | /obj/structure/fans/tiny | /turf/open/floor/iron/small | /area/deathmatch
+12,3: /obj/item/tank/jetpack/improvised | /turf/open/floor/plating | /area/deathmatch
+13,3: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 8} | /obj/structure/fans/tiny | /turf/open/floor/plating | /area/deathmatch
+14,3: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+15,3: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+16,3: /obj/item/storage/belt/grenade{pixel_x = 10; pixel_y = -7} | /obj/item/grenade/smokebomb{pixel_x = 13; pixel_y = -6} | /obj/item/grenade/smokebomb{pixel_x = -12; pixel_y = -10} | /obj/item/grenade/empgrenade{pixel_x = -9; pixel_y = 16} | /obj/item/grenade/stingbang{pixel_y = 8; pixel_x = 10} | /turf/open/floor/plating/airless | /area/deathmatch
+17,3: /obj/structure/lattice/catwalk | /obj/item/ammo_casing/rebar/syndie | /obj/effect/decal/cleanable/blood | /turf/open/space/basic | /area/deathmatch
+18,3: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+19,3: /turf/open/floor/plating/airless | /area/deathmatch
+20,3: /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /obj/item/stack/rods/twentyfive | /turf/open/floor/plating/airless | /area/deathmatch
+21,3: /turf/open/floor/plating/airless | /area/deathmatch
+22,3: /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating/airless | /area/deathmatch
+23,3: /turf/closed/wall | /area/deathmatch
+24,3: /obj/effect/decal/cleanable/rubble{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+25,3: /turf/open/misc/asteroid/airless | /area/deathmatch
+26,3: /obj/item/gun/ballistic/rocketlauncher/unrestricted{pixel_x = 3} | /turf/open/misc/asteroid/dug | /area/deathmatch
+27,3: /obj/item/ammo_box/rocket{pixel_x = 4; pixel_y = 8} | /turf/open/space/basic | /area/deathmatch
+31,3: /turf/open/misc/asteroid/airless | /area/deathmatch
+32,3: /obj/structure/ore_box | /turf/open/misc/asteroid/airless | /area/deathmatch
+1,2: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,2: /obj/machinery/vending/cola/pwr_game | /obj/effect/decal/cleanable/dirt/dust | /obj/structure/fluff/fake_camera{dir = 10} | /turf/open/floor/wood | /area/deathmatch
+3,2: /obj/structure/sign/poster/contraband/free_drone/directional/south | /obj/effect/decal/cleanable/dirt/dust | /obj/machinery/vending/coffee | /turf/open/floor/wood | /area/deathmatch
+4,2: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/closet/crate/bin | /obj/effect/spawner/random/trash/crushed_can | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+5,2: /obj/structure/sign/directions/engineering/directional/south{pixel_y = -36} | /obj/structure/sign/directions/supply/directional/south{pixel_y = -28; dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+6,2: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron/grimy | /area/deathmatch
+7,2: /obj/effect/decal/cleanable/ash | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/herringbone | /area/deathmatch
+8,2: /obj/structure/sign/departments/engineering/directional/south | /obj/machinery/light/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/herringbone | /area/deathmatch
+9,2: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/iron/herringbone | /area/deathmatch
+10,2: /obj/effect/decal/cleanable/dirt | /obj/structure/fluff/fake_vent | /turf/open/floor/iron/herringbone | /area/deathmatch
+11,2: /turf/closed/indestructible/reinforced | /area/deathmatch
+12,2: /obj/machinery/light/small/directional/south | /obj/structure/sign/warning/vacuum/directional/south | /obj/machinery/suit_storage_unit/open | /obj/item/tank/internals/oxygen | /turf/open/floor/plating | /area/deathmatch
+13,2: /turf/closed/indestructible/reinforced | /area/deathmatch
+14,2: /obj/structure/lattice/catwalk | /obj/structure/reagent_dispensers/fueltank | /turf/open/space/basic | /area/deathmatch
+15,2: /obj/structure/lattice/catwalk | /obj/structure/reagent_dispensers/watertank | /turf/open/space/basic | /area/deathmatch
+16,2: /obj/item/weldingtool | /turf/open/floor/plating/airless | /area/deathmatch
+17,2: /obj/structure/lattice/catwalk | /obj/item/clothing/glasses/welding/up | /turf/open/space/basic | /area/deathmatch
+18,2: /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/deathmatch
+19,2: /obj/effect/turf_decal/sand/plating | /obj/item/stack/rods/ten | /turf/open/floor/plating/airless | /area/deathmatch
+20,2: /obj/effect/turf_decal/sand/plating | /obj/item/wirecutters | /turf/open/floor/plating/airless | /area/deathmatch
+21,2: /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating/airless | /area/deathmatch
+22,2: /turf/closed/mineral/asteroid | /area/deathmatch
+23,2: /turf/closed/mineral/asteroid | /area/deathmatch
+24,2: /turf/closed/mineral/asteroid | /area/deathmatch
+25,2: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /mob/living/basic/carp | /obj/structure/festivus/anchored | /turf/open/misc/asteroid/airless | /area/deathmatch
+26,2: /mob/living/basic/carp/mega | /turf/open/misc/asteroid/airless | /area/deathmatch
+27,2: /turf/open/misc/asteroid/airless | /area/deathmatch
+28,2: /turf/open/misc/asteroid/airless | /area/deathmatch
+30,2: /turf/open/misc/asteroid/airless | /area/deathmatch
+31,2: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+32,2: /turf/closed/mineral/asteroid | /area/deathmatch
+1,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+4,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+5,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+6,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+7,1: /turf/closed/indestructible/fakedoor/engineering | /area/deathmatch
+8,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+9,1: /turf/closed/indestructible/fakedoor/engineering | /area/deathmatch
+10,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+11,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+12,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+13,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+14,1: /turf/closed/mineral/asteroid | /area/deathmatch
+15,1: /turf/closed/mineral/asteroid | /area/deathmatch
+16,1: /turf/closed/mineral/asteroid | /area/deathmatch
+17,1: /turf/closed/mineral/asteroid | /area/deathmatch
+18,1: /turf/closed/mineral/asteroid | /area/deathmatch
+19,1: /turf/closed/mineral/asteroid | /area/deathmatch
+20,1: /turf/closed/mineral/asteroid | /area/deathmatch
+21,1: /turf/closed/mineral/asteroid | /area/deathmatch
+22,1: /turf/closed/mineral/asteroid | /area/deathmatch
+23,1: /turf/closed/mineral/asteroid | /area/deathmatch
+24,1: /turf/closed/mineral/asteroid | /area/deathmatch
+25,1: /turf/closed/mineral/asteroid | /area/deathmatch
+26,1: /turf/closed/mineral/asteroid | /area/deathmatch
+27,1: /turf/closed/mineral/asteroid | /area/deathmatch
+28,1: /turf/closed/mineral/asteroid | /area/deathmatch
+29,1: /turf/closed/mineral/asteroid | /area/deathmatch
+30,1: /turf/closed/mineral/asteroid | /area/deathmatch
+31,1: /turf/closed/mineral/asteroid | /area/deathmatch
+32,1: /turf/closed/mineral/asteroid | /area/deathmatch
+
+[chunk 33 1 1]
+39,32: /turf/open/misc/asteroid/airless | /area/deathmatch
+40,32: /turf/closed/mineral/asteroid | /area/deathmatch
+33,31: /turf/closed/mineral/asteroid | /area/deathmatch
+37,31: /mob/living/basic/pet/cat/space | /turf/open/space/basic | /area/deathmatch
+39,31: /turf/closed/mineral/asteroid | /area/deathmatch
+40,31: /turf/closed/mineral/asteroid | /area/deathmatch
+33,30: /obj/effect/decal/cleanable/rubble | /turf/open/misc/asteroid/airless | /area/deathmatch
+39,30: /turf/open/misc/asteroid/dug | /area/deathmatch
+40,30: /turf/closed/mineral/asteroid | /area/deathmatch
+39,29: /turf/open/misc/asteroid/airless | /area/deathmatch
+40,29: /turf/closed/mineral/asteroid | /area/deathmatch
+40,28: /obj/effect/decal/cleanable/rubble{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+38,27: /obj/effect/portal/permanent{id = "dm_deepspace"} | /turf/open/space/basic | /area/deathmatch
+33,26: /obj/structure/fluff/fake_camera | /turf/open/space/basic | /area/deathmatch
+33,25: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/deathmatch
+34,25: /turf/open/floor/vault | /area/deathmatch
+35,25: /turf/open/floor/plating/airless | /area/deathmatch
+36,25: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/deathmatch
+37,25: /obj/structure/girder | /turf/open/floor/plating/airless | /area/deathmatch
+38,25: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+33,24: /obj/machinery/light/broken/directional/north | /obj/machinery/porta_turret_construct{anchored = 1} | /turf/open/floor/iron | /area/deathmatch
+34,24: /obj/structure/table_frame | /turf/open/floor/plating | /area/deathmatch
+35,24: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/deathmatch
+36,24: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+37,24: /obj/structure/lattice | /obj/machinery/light/broken/directional/north | /turf/open/space/basic | /area/deathmatch
+38,24: /obj/structure/fluff/tram_rail | /turf/open/space/basic | /area/deathmatch
+39,24: /obj/structure/fluff/tram_rail/anchor | /turf/open/space/basic | /area/deathmatch
+40,24: /obj/structure/fluff/tram_rail/anchor | /turf/open/space/basic | /area/deathmatch
+33,23: /obj/effect/decal/cleanable/blood/footprints{pixel_y = -21} | /turf/open/floor/plating/airless | /area/deathmatch
+34,23: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/deathmatch
+35,23: /obj/machinery/light/floor/broken | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+36,23: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/deathmatch
+39,23: /obj/effect/turf_decal/delivery | /turf/open/floor/plating/airless | /area/deathmatch
+40,23: /obj/effect/turf_decal/delivery | /turf/open/floor/plating/airless | /area/deathmatch
+33,22: /obj/effect/mob_spawn/corpse/human/nanotrasensoldier | /obj/effect/decal/cleanable/blood/splatter/over_window{pixel_x = -32} | /obj/effect/decal/cleanable/blood/gibs | /turf/open/floor/iron | /area/deathmatch
+34,22: /turf/open/floor/plating/airless | /area/deathmatch
+35,22: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+36,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+37,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+38,22: /obj/structure/fluff/tram_rail{dir = 1} | /turf/open/space/basic | /area/deathmatch
+39,22: /obj/structure/fluff/tram_rail/anchor{dir = 1} | /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+40,22: /obj/structure/fluff/tram_rail/anchor{dir = 1} | /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+33,21: /obj/structure/girder | /turf/open/floor/plating/airless | /area/deathmatch
+34,21: /obj/item/tank/jetpack/carbondioxide | /turf/open/floor/vault | /area/deathmatch
+35,21: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/deathmatch
+39,21: /turf/open/floor/plating/airless | /area/deathmatch
+40,21: /turf/open/floor/plating/airless | /area/deathmatch
+39,20: /turf/closed/wall | /area/deathmatch
+40,20: /turf/closed/wall | /area/deathmatch
+36,19: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+38,19: /obj/item/pickaxe/mini | /turf/open/misc/asteroid/airless | /area/deathmatch
+39,19: /turf/closed/mineral/asteroid | /area/deathmatch
+40,19: /turf/closed/mineral/asteroid | /area/deathmatch
+38,18: /obj/structure/sign/warning/directional/south | /turf/closed/mineral/asteroid | /area/deathmatch
+39,18: /turf/closed/mineral/asteroid | /area/deathmatch
+40,18: /turf/closed/mineral/asteroid | /area/deathmatch
+33,17: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+35,17: /turf/open/misc/asteroid/airless | /area/deathmatch
+37,17: /obj/structure/sign/warning/directional/east | /turf/open/misc/asteroid/airless | /area/deathmatch
+38,17: /turf/closed/wall | /area/deathmatch
+39,17: /turf/closed/mineral/asteroid | /area/deathmatch
+40,17: /turf/closed/mineral/asteroid | /area/deathmatch
+37,16: /turf/closed/mineral/asteroid | /area/deathmatch
+38,16: /turf/closed/mineral/asteroid | /area/deathmatch
+39,16: /turf/closed/mineral/asteroid | /area/deathmatch
+40,16: /turf/closed/mineral/asteroid | /area/deathmatch
+33,15: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/deathmatch
+36,15: /obj/effect/mob_spawn/corpse/human/roboticist | /turf/open/misc/asteroid/airless | /area/deathmatch
+37,15: /turf/closed/mineral/asteroid | /area/deathmatch
+38,15: /turf/closed/mineral/asteroid | /area/deathmatch
+39,15: /turf/closed/mineral/asteroid | /area/deathmatch
+40,15: /turf/closed/mineral/asteroid | /area/deathmatch
+35,14: /turf/open/misc/asteroid/airless | /area/deathmatch
+36,14: /turf/closed/mineral/asteroid | /area/deathmatch
+37,14: /turf/closed/mineral/asteroid | /area/deathmatch
+38,14: /turf/closed/mineral/asteroid | /area/deathmatch
+39,14: /obj/vehicle/sealed/mecha/gygax | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating/airless | /area/deathmatch
+40,14: /turf/closed/mineral/asteroid | /area/deathmatch
+35,13: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+36,13: /turf/closed/mineral/asteroid | /area/deathmatch
+37,13: /turf/closed/mineral/asteroid | /area/deathmatch
+38,13: /turf/closed/mineral/asteroid | /area/deathmatch
+39,13: /obj/item/mecha_ammo/lmg | /obj/item/mecha_ammo/lmg{pixel_y = 12} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/sand/plating | /obj/item/mecha_parts/mecha_equipment/thrusters/ion | /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/lmg{pixel_y = -8} | /turf/open/floor/plating/airless | /area/deathmatch
+40,13: /turf/closed/mineral/asteroid | /area/deathmatch
+36,12: /turf/open/misc/asteroid/dug | /area/deathmatch
+37,12: /turf/closed/mineral/asteroid | /area/deathmatch
+38,12: /turf/closed/mineral/asteroid | /area/deathmatch
+39,12: /turf/closed/mineral/asteroid | /area/deathmatch
+40,12: /turf/closed/mineral/asteroid | /area/deathmatch
+35,11: /obj/effect/turf_decal/sand/plating | /obj/structure/holosign/barrier/engineering | /turf/open/floor/plating/airless | /area/deathmatch
+36,11: /obj/structure/holosign/barrier/engineering | /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating/airless | /area/deathmatch
+37,11: /obj/structure/sign/warning/directional/east | /obj/machinery/power/floodlight | /obj/effect/light_emitter{set_cap = 2; light_color = "#DEEFFF"; set_luminosity = 4} | /obj/effect/turf_decal/sand/plating | /obj/structure/cable | /turf/open/floor/plating/airless | /area/deathmatch
+38,11: /turf/closed/wall | /area/deathmatch
+39,11: /turf/closed/mineral/asteroid | /area/deathmatch
+40,11: /turf/closed/mineral/asteroid | /area/deathmatch
+36,10: /obj/effect/turf_decal/sand/plating | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/deathmatch
+37,10: /obj/item/resonator/upgraded | /obj/effect/turf_decal/sand/plating | /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/deathmatch
+38,10: /obj/structure/sign/warning/directional/north | /obj/effect/turf_decal/sand/plating | /obj/structure/cable | /obj/machinery/power/port_gen/pacman/pre_loaded | /turf/open/floor/plating/airless | /area/deathmatch
+39,10: /turf/closed/mineral/asteroid | /area/deathmatch
+40,10: /turf/closed/mineral/asteroid | /area/deathmatch
+37,9: /obj/effect/turf_decal/sand/plating | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/deathmatch
+38,9: /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating/airless | /area/deathmatch
+39,9: /obj/structure/ore_box | /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating/airless | /area/deathmatch
+40,9: /turf/closed/mineral/asteroid | /area/deathmatch
+33,8: /turf/closed/mineral/asteroid | /area/deathmatch
+33,7: /turf/closed/mineral/asteroid | /area/deathmatch
+34,7: /turf/closed/mineral/asteroid | /area/deathmatch
+33,6: /turf/closed/mineral/asteroid | /area/deathmatch
+37,6: /obj/item/pickaxe/mini | /turf/open/misc/asteroid/airless | /area/deathmatch
+38,6: /turf/open/misc/asteroid/airless | /area/deathmatch
+39,6: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+40,6: /turf/closed/mineral/asteroid | /area/deathmatch
+36,5: /turf/open/misc/asteroid/airless | /area/deathmatch
+37,5: /turf/closed/mineral/asteroid | /area/deathmatch
+38,5: /turf/closed/mineral/asteroid | /area/deathmatch
+39,5: /turf/closed/mineral/asteroid | /area/deathmatch
+40,5: /turf/closed/mineral/asteroid | /area/deathmatch
+33,4: /obj/effect/turf_decal/sand/plating | /obj/structure/sign/warning/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/deathmatch
+34,4: /obj/effect/turf_decal/sand/plating | /obj/effect/decal/cleanable/dirt | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/plating/airless | /area/deathmatch
+35,4: /obj/effect/turf_decal/sand/plating | /obj/structure/sign/warning/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/deathmatch
+36,4: /turf/closed/mineral/asteroid | /area/deathmatch
+37,4: /turf/closed/mineral/asteroid | /area/deathmatch
+38,4: /turf/closed/mineral/asteroid | /area/deathmatch
+39,4: /turf/closed/mineral/asteroid | /area/deathmatch
+40,4: /turf/closed/mineral/asteroid | /area/deathmatch
+33,3: /turf/closed/wall | /area/deathmatch
+34,3: /obj/structure/barricade/wooden | /obj/structure/fans/tiny/invisible | /turf/open/misc/asteroid/airless | /area/deathmatch
+35,3: /turf/closed/wall | /area/deathmatch
+36,3: /turf/closed/mineral/asteroid | /area/deathmatch
+37,3: /obj/effect/mob_spawn/corpse/human/miner/explorer | /turf/open/misc/asteroid/dug | /area/deathmatch
+38,3: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+39,3: /turf/closed/mineral/asteroid | /area/deathmatch
+40,3: /turf/closed/mineral/asteroid | /area/deathmatch
+33,2: /turf/closed/mineral/asteroid | /area/deathmatch
+34,2: /obj/effect/decal/cleanable/rubble{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+35,2: /obj/structure/glowshroom/single | /turf/open/misc/asteroid/airless | /area/deathmatch
+36,2: /turf/open/misc/asteroid/airless | /area/deathmatch
+37,2: /obj/structure/glowshroom/single | /turf/open/misc/asteroid/airless | /area/deathmatch
+38,2: /obj/item/gun/energy/recharge/kinetic_accelerator | /obj/item/borg/upgrade/modkit/damage | /obj/item/borg/upgrade/modkit/range | /obj/structure/glowshroom/single | /turf/open/misc/asteroid/airless | /area/deathmatch
+39,2: /turf/closed/mineral/asteroid | /area/deathmatch
+40,2: /turf/closed/mineral/asteroid | /area/deathmatch
+33,1: /turf/closed/mineral/asteroid | /area/deathmatch
+34,1: /turf/closed/mineral/asteroid | /area/deathmatch
+35,1: /turf/closed/mineral/asteroid | /area/deathmatch
+36,1: /turf/closed/mineral/asteroid | /area/deathmatch
+37,1: /turf/closed/mineral/asteroid | /area/deathmatch
+38,1: /turf/closed/mineral/asteroid | /area/deathmatch
+39,1: /turf/closed/mineral/asteroid | /area/deathmatch
+40,1: /turf/closed/mineral/asteroid | /area/deathmatch
+
+[chunk 1 33 1]
+1,40: /turf/closed/mineral/asteroid | /area/deathmatch
+2,40: /turf/closed/mineral/asteroid | /area/deathmatch
+3,40: /turf/closed/mineral/asteroid | /area/deathmatch
+4,40: /turf/closed/mineral/asteroid | /area/deathmatch
+5,40: /turf/closed/mineral/asteroid | /area/deathmatch
+6,40: /turf/closed/mineral/asteroid | /area/deathmatch
+7,40: /turf/closed/mineral/asteroid | /area/deathmatch
+8,40: /turf/closed/mineral/asteroid | /area/deathmatch
+9,40: /turf/closed/mineral/asteroid | /area/deathmatch
+10,40: /turf/closed/mineral/asteroid | /area/deathmatch
+11,40: /turf/closed/mineral/asteroid | /area/deathmatch
+12,40: /turf/closed/mineral/asteroid | /area/deathmatch
+13,40: /turf/closed/wall | /area/deathmatch
+14,40: /obj/structure/sign/warning/directional/west | /obj/structure/flora/rock/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+18,40: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+19,40: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+20,40: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+21,40: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+22,40: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/deathmatch
+23,40: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+24,40: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+25,40: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+26,40: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+32,40: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+1,39: /turf/closed/mineral/asteroid | /area/deathmatch
+2,39: /turf/closed/mineral/asteroid | /area/deathmatch
+3,39: /mob/living/basic/cow/moonicorn | /turf/open/misc/asteroid | /area/deathmatch
+4,39: /turf/closed/mineral/asteroid | /area/deathmatch
+5,39: /turf/closed/mineral/asteroid | /area/deathmatch
+6,39: /turf/closed/mineral/asteroid | /area/deathmatch
+7,39: /turf/closed/mineral/asteroid | /area/deathmatch
+8,39: /turf/closed/mineral/asteroid | /area/deathmatch
+9,39: /turf/closed/mineral/asteroid | /area/deathmatch
+10,39: /turf/closed/mineral/asteroid | /area/deathmatch
+11,39: /turf/closed/mineral/asteroid | /area/deathmatch
+12,39: /turf/closed/mineral/asteroid | /area/deathmatch
+13,39: /obj/structure/sign/warning/directional/north | /turf/closed/mineral/asteroid | /area/deathmatch
+14,39: /turf/open/misc/asteroid/airless | /area/deathmatch
+15,39: /obj/item/pickaxe/mini | /turf/open/misc/asteroid/airless | /area/deathmatch
+18,39: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+20,39: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+21,39: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+22,39: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/deathmatch
+23,39: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+24,39: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+26,39: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+31,39: /obj/machinery/door/airlock/external | /obj/structure/fans/tiny | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 4} | /turf/open/floor/iron/white/small | /area/deathmatch
+32,39: /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/south | /obj/effect/turf_decal/tile/blue/opposingcorners | /turf/open/floor/iron/white | /area/deathmatch
+1,38: /turf/closed/mineral/asteroid | /area/deathmatch
+2,38: /turf/closed/mineral/asteroid | /area/deathmatch
+3,38: /turf/closed/mineral/asteroid | /area/deathmatch
+4,38: /turf/closed/mineral/asteroid | /area/deathmatch
+5,38: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/floor/grass | /area/deathmatch
+6,38: /obj/structure/flora/tree/palm | /turf/open/floor/grass | /area/deathmatch
+7,38: /mob/living/basic/pet/gondola | /obj/structure/flora/bush/flowers_yw/style_random | /turf/open/floor/grass | /area/deathmatch
+8,38: /obj/structure/marker_beacon{light_color = "#FFE8AA"; light_range = 20} | /turf/open/floor/grass | /area/deathmatch
+9,38: /turf/closed/mineral/asteroid | /area/deathmatch
+10,38: /turf/closed/mineral/asteroid | /area/deathmatch
+11,38: /turf/closed/mineral/asteroid | /area/deathmatch
+12,38: /turf/closed/mineral/asteroid | /area/deathmatch
+13,38: /turf/closed/mineral/asteroid | /area/deathmatch
+14,38: /turf/open/misc/asteroid/airless | /area/deathmatch
+18,38: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+19,38: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+20,38: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+21,38: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+22,38: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/deathmatch
+26,38: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+32,38: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+1,37: /turf/closed/mineral/asteroid | /area/deathmatch
+2,37: /turf/closed/mineral/asteroid | /area/deathmatch
+3,37: /turf/closed/mineral/asteroid | /area/deathmatch
+4,37: /obj/structure/flora/bush/flowers_yw/style_random | /turf/open/floor/grass | /area/deathmatch
+5,37: /turf/open/floor/grass | /area/deathmatch
+6,37: /obj/structure/marker_beacon{light_color = "#FFE8AA"; light_range = 20} | /turf/open/floor/grass | /area/deathmatch
+7,37: /obj/structure/flora/bush/fullgrass/style_random | /turf/open/floor/grass | /area/deathmatch
+8,37: /obj/structure/flora/tree/palm | /turf/open/floor/grass | /area/deathmatch
+9,37: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/floor/grass | /area/deathmatch
+10,37: /obj/machinery/door/airlock/survival_pod/glass{dir = 1} | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 4} | /obj/structure/fans/tiny | /turf/open/floor/grass | /area/deathmatch
+11,37: /turf/open/floor/grass | /area/deathmatch
+12,37: /obj/machinery/door/airlock/survival_pod/glass | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 8} | /obj/structure/fans/tiny | /turf/open/floor/grass | /area/deathmatch
+13,37: /obj/structure/spacevine{can_spread = 0; can_tangle = 0; color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+14,37: /obj/effect/decal/cleanable/rubble{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+20,37: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+21,37: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+22,37: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/deathmatch
+23,37: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+24,37: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+29,37: /obj/effect/mob_spawn/corpse/human/clown | /obj/item/stack/ore/bananium | /turf/open/space/basic | /area/deathmatch
+32,37: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+1,36: /turf/closed/mineral/asteroid | /area/deathmatch
+2,36: /turf/closed/mineral/asteroid | /area/deathmatch
+3,36: /turf/open/floor/grass | /area/deathmatch
+4,36: /turf/open/floor/grass | /area/deathmatch
+5,36: /turf/open/floor/grass | /area/deathmatch
+6,36: /obj/structure/flora/bush/fullgrass/style_random | /turf/open/floor/grass | /area/deathmatch
+7,36: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/floor/grass | /area/deathmatch
+8,36: /turf/open/floor/grass | /area/deathmatch
+9,36: /obj/structure/marker_beacon{light_color = "#FFE8AA"; light_range = 20} | /turf/open/floor/grass | /area/deathmatch
+10,36: /turf/closed/mineral/asteroid | /area/deathmatch
+11,36: /turf/closed/mineral/asteroid | /area/deathmatch
+12,36: /turf/closed/mineral/asteroid | /area/deathmatch
+13,36: /turf/closed/mineral/asteroid | /area/deathmatch
+14,36: /turf/open/misc/asteroid/airless | /area/deathmatch
+18,36: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+19,36: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+20,36: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+21,36: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+22,36: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/deathmatch
+23,36: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+24,36: /obj/structure/lattice | /obj/effect/landmark/deathmatch_player_spawn | /turf/open/space/basic | /area/deathmatch
+25,36: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+26,36: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+28,36: /obj/item/bikehorn/airhorn | /turf/open/space/basic | /area/deathmatch
+29,36: /obj/structure/bed/medical/emergency | /turf/open/space/basic | /area/deathmatch
+30,36: /obj/item/grown/bananapeel | /turf/open/space/basic | /area/deathmatch
+1,35: /turf/closed/mineral/asteroid | /area/deathmatch
+2,35: /turf/closed/mineral/asteroid | /area/deathmatch
+3,35: /obj/structure/flora/bush/fullgrass/style_random | /turf/open/floor/grass | /area/deathmatch
+4,35: /obj/structure/flora/tree/palm | /turf/open/floor/grass | /area/deathmatch
+5,35: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/floor/grass | /area/deathmatch
+6,35: /obj/structure/spacevine | /obj/item/gun/energy/recharge/ebow | /turf/open/floor/grass | /area/deathmatch
+7,35: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/floor/grass | /area/deathmatch
+8,35: /turf/open/floor/grass | /area/deathmatch
+9,35: /obj/structure/flora/bush/flowers_yw/style_random | /turf/open/floor/grass | /area/deathmatch
+10,35: /turf/closed/mineral/asteroid | /area/deathmatch
+11,35: /obj/structure/fluff/iced_abductor | /turf/open/misc/asteroid | /area/deathmatch
+12,35: /turf/closed/mineral/asteroid | /area/deathmatch
+13,35: /obj/structure/flora/rock/pile/icy/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+14,35: /turf/open/misc/asteroid/airless | /area/deathmatch
+18,35: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+20,35: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+21,35: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+22,35: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/deathmatch
+23,35: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+24,35: /obj/machinery/power/solar{id = "foreport"; name = "Fore-Port Solar Array"} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/deathmatch
+26,35: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+31,35: /obj/effect/mob_spawn/corpse/human/doctor | /turf/open/space/basic | /area/deathmatch
+1,34: /turf/closed/mineral/asteroid | /area/deathmatch
+2,34: /mob/living/basic/pet/gondola | /turf/open/floor/grass | /area/deathmatch
+3,34: /obj/structure/marker_beacon{light_color = "#FFE8AA"; light_range = 20} | /turf/open/floor/grass | /area/deathmatch
+4,34: /obj/effect/landmark/deathmatch_player_spawn | /turf/open/floor/grass | /area/deathmatch
+5,34: /turf/open/floor/grass | /area/deathmatch
+6,34: /obj/effect/light_emitter/fake_outdoors | /turf/open/floor/grass | /area/deathmatch
+7,34: /obj/structure/flora/bush/fullgrass/style_random | /turf/open/floor/grass | /area/deathmatch
+8,34: /obj/structure/flora/tree/palm | /turf/open/floor/grass | /area/deathmatch
+9,34: /obj/structure/marker_beacon{light_color = "#FFE8AA"; light_range = 20} | /turf/open/floor/grass | /area/deathmatch
+10,34: /turf/closed/mineral/asteroid | /area/deathmatch
+11,34: /turf/closed/mineral/asteroid | /area/deathmatch
+12,34: /turf/closed/wall | /area/deathmatch
+13,34: /obj/structure/sign/warning/directional/west | /turf/open/misc/asteroid/dug | /area/deathmatch
+14,34: /turf/open/misc/asteroid/airless | /area/deathmatch
+18,34: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+19,34: /obj/structure/lattice | /obj/item/tank/jetpack | /turf/open/space/basic | /area/deathmatch
+20,34: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+21,34: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+22,34: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/deathmatch
+23,34: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+24,34: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+25,34: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+26,34: /obj/effect/spawner/random/structure/grille | /turf/open/floor/plating/airless | /area/deathmatch
+29,34: /obj/effect/mob_spawn/corpse/human/monkey | /turf/open/space/basic | /area/deathmatch
+1,33: /turf/closed/mineral/asteroid | /area/deathmatch
+2,33: /obj/structure/flora/bush/flowers_yw/style_random | /turf/open/floor/grass | /area/deathmatch
+3,33: /turf/open/floor/grass | /area/deathmatch
+4,33: /obj/structure/water_source/puddle | /obj/structure/flora/bush/reed/style_random | /turf/open/floor/grass | /area/deathmatch
+5,33: /turf/open/floor/grass | /area/deathmatch
+6,33: /obj/structure/flora/bush/fullgrass/style_random | /turf/open/floor/grass | /area/deathmatch
+7,33: /obj/structure/marker_beacon{light_color = "#FFE8AA"; light_range = 20} | /turf/open/floor/grass | /area/deathmatch
+8,33: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/floor/grass | /area/deathmatch
+9,33: /turf/closed/mineral/asteroid | /area/deathmatch
+10,33: /turf/closed/mineral/asteroid | /area/deathmatch
+11,33: /turf/closed/mineral/asteroid | /area/deathmatch
+12,33: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/deathmatch
+13,33: /turf/open/misc/asteroid/airless | /area/deathmatch
+14,33: /turf/open/misc/asteroid/airless | /area/deathmatch
+15,33: /obj/effect/decal/cleanable/rubble{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch
+22,33: /obj/machinery/power/tracker | /obj/structure/cable | /turf/open/floor/plating/airless | /area/deathmatch
+29,33: /turf/closed/mineral/asteroid | /area/deathmatch
+30,33: /turf/closed/mineral/asteroid | /area/deathmatch
+
+[chunk 33 33 1]
+33,40: /turf/closed/indestructible/reinforced | /area/deathmatch
+34,40: /turf/closed/indestructible/reinforced | /area/deathmatch
+35,40: /turf/closed/indestructible/fakedoor | /area/deathmatch
+36,40: /turf/closed/indestructible/reinforced | /area/deathmatch
+37,40: /turf/closed/indestructible/reinforced | /area/deathmatch
+38,40: /turf/closed/indestructible/fakedoor | /area/deathmatch
+39,40: /turf/closed/indestructible/reinforced | /area/deathmatch
+40,40: /turf/closed/indestructible/reinforced | /area/deathmatch
+33,39: /obj/machinery/door/airlock/external | /obj/structure/fans/tiny | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 8} | /turf/open/floor/iron/white/small | /area/deathmatch
+34,39: /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 1} | /obj/structure/sign/warning/no_smoking/circle/directional/north | /turf/open/floor/iron/white | /area/deathmatch
+35,39: /turf/open/floor/iron/white | /area/deathmatch
+36,39: /obj/effect/turf_decal/tile/blue/half{dir = 1} | /obj/structure/sign/departments/exam_room/directional/north | /turf/open/floor/iron/white | /area/deathmatch
+37,39: /obj/effect/turf_decal/tile/blue/half{dir = 1} | /obj/structure/fluff/fake_camera{dir = 9} | /mob/living/basic/bot/medbot/stationary | /obj/machinery/wall_healer/free/directional/north | /turf/open/floor/iron/white | /area/deathmatch
+38,39: /turf/open/floor/iron/white | /area/deathmatch
+39,39: /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 4} | /obj/structure/sign/poster/official/moth_epi/directional/north | /turf/open/floor/iron/white | /area/deathmatch
+40,39: /turf/closed/indestructible/fakedoor/glass_airlock | /area/deathmatch
+33,38: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+34,38: /obj/structure/table/glass | /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 8} | /obj/item/reagent_containers/hypospray/medipen | /turf/open/floor/iron/white | /area/deathmatch
+35,38: /obj/structure/table/glass | /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/item/statuebust/hippocratic{pixel_y = 13} | /obj/machinery/light/floor | /turf/open/floor/iron/white | /area/deathmatch
+36,38: /obj/structure/fluff/fake_vent | /turf/open/floor/iron/white | /area/deathmatch
+37,38: /obj/effect/decal/cleanable/greenglow | /turf/open/floor/iron/white | /area/deathmatch
+38,38: /obj/effect/turf_decal/tile/blue | /obj/machinery/light/floor | /obj/machinery/recharger | /obj/structure/table | /turf/open/floor/iron/white | /area/deathmatch
+39,38: /obj/effect/turf_decal/tile/blue/anticorner/contrasted | /obj/item/gun/energy/laser | /obj/structure/table | /turf/open/floor/iron/white | /area/deathmatch
+40,38: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/deathmatch
+33,37: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+34,37: /obj/effect/spawner/structure/window/hollow | /obj/structure/flora/bush/large/style_random | /turf/open/floor/grass | /area/deathmatch
+35,37: /obj/structure/table/glass | /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 8} | /obj/effect/spawner/random/medical/surgery_tool_advanced | /turf/open/floor/iron/white | /area/deathmatch
+36,37: /turf/open/floor/iron/white | /area/deathmatch
+37,37: /obj/structure/fluff/fake_scrubber | /turf/open/floor/iron/white | /area/deathmatch
+38,37: /obj/effect/turf_decal/tile/blue/anticorner/contrasted | /obj/item/storage/medkit/fire | /obj/item/storage/medkit/brute{pixel_y = 6} | /obj/structure/rack | /turf/open/floor/iron/white | /area/deathmatch
+39,37: /obj/effect/spawner/structure/window/hollow | /obj/structure/flora/bush/large/style_random | /turf/open/floor/grass | /area/deathmatch
+40,37: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/deathmatch
+33,36: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/teal | /turf/open/space/basic | /area/deathmatch
+34,36: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+35,36: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+36,36: /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/structure/fans/tiny | /obj/machinery/door/airlock/external | /turf/open/floor/iron/white/small | /area/deathmatch
+37,36: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/structure/fans/tiny | /turf/open/floor/iron/white/small | /area/deathmatch
+38,36: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+39,36: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/deathmatch
+40,36: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/teal | /turf/open/space/basic | /area/deathmatch
+34,35: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+35,35: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+36,35: /obj/structure/window/reinforced/spawner/directional/west | /obj/effect/turf_decal/tile/blue/opposingcorners | /turf/open/floor/iron/white | /area/deathmatch
+37,35: /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/turf_decal/tile/blue/opposingcorners | /turf/open/floor/iron/white | /area/deathmatch
+38,35: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+39,35: /obj/structure/lattice | /turf/open/space/basic | /area/deathmatch
+36,34: /obj/structure/window/reinforced/spawner/directional/west | /obj/effect/turf_decal/tile/blue/opposingcorners | /turf/open/floor/iron/white | /area/deathmatch
+37,34: /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/turf_decal/tile/blue/opposingcorners | /turf/open/floor/iron/white | /area/deathmatch
+36,33: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/structure/fans/tiny | /turf/open/floor/iron/white/small | /area/deathmatch
+37,33: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/structure/fans/tiny | /turf/open/floor/iron/white/small | /area/deathmatch
+40,33: /obj/structure/flora/rock/style_random{color = "#E09C96"} | /turf/open/misc/asteroid/airless | /area/deathmatch

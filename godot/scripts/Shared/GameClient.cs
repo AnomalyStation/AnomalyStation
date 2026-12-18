@@ -180,6 +180,13 @@ public sealed class GameClient : IWorldFeed, IDisposable
             _transport.Send(Channel.State, Codec.Encode(input));
     }
 
+    /// <inheritdoc/>
+    public void SendKeyLayout(KeyLayoutMessage layout)
+    {
+        if (_phase == FeedPhase.Playing)
+            _transport.Send(Channel.Control, Codec.Encode(layout));
+    }
+
     /// <summary>Version 84 (gaps E2a): the weather of the own mob's level (<see cref="MessageId.Weather"/>), null before the first.</summary>
     public WeatherMessage Weather { get; private set; }
 
@@ -349,6 +356,14 @@ public sealed class GameClient : IWorldFeed, IDisposable
     public int InternetSoundsReceived { get; private set; }
 
     public bool TryTakeInternetSound(out InternetSoundMessage sound) => _internetSounds.TryDequeue(out sound);
+
+    // Version 119: the server's files (a sound its sounds name, a file offered to save), oldest first; the scene takes them every frame
+    private readonly Queue<ServerFileMessage> _serverFiles = new();
+
+    /// <summary>Protocol version 119: the ServerFile messages received.</summary>
+    public int ServerFilesReceived { get; private set; }
+
+    public bool TryTakeServerFile(out ServerFileMessage file) => _serverFiles.TryDequeue(out file);
 
     public void SendUiActParts(int window, string action, UiValue parameters)
     {
@@ -597,6 +612,17 @@ public sealed class GameClient : IWorldFeed, IDisposable
                 }
                 else
                     Fail($"protocol error: bad InternetSound ({error})");
+                break;
+
+            case MessageId.ServerFile: // version 119: a file of the server's; the codec took only the kinds and contents the client accepts
+                if (Codec.TryDecode(message, out ServerFileMessage serverFile, out error))
+                {
+                    ServerFilesReceived++;
+                    if (_serverFiles.Count < 32) // shortcut: a flood past this is dropped (a waiting sound then plays nothing), never kept without bound
+                        _serverFiles.Enqueue(serverFile);
+                }
+                else
+                    Fail($"protocol error: bad ServerFile ({error})");
                 break;
 
             case MessageId.PhotoRequest: // version 99 (DV685): the camera took a picture this client renders

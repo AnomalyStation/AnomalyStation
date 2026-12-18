@@ -9,8 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the alien firing pin (only a mind with the abductors' knowledge fires its gun) and the shrink ray, whose one-shot copy
-// lies in the heretic away mission. The abductors' other gear waits for the abductors. The var blocks are generated.
+// PARTIAL: the alien firing pin (only a mind with the abductors' knowledge fires its gun), the shrink ray, whose one-shot copy
+// lies in the heretic away mission, and the hard-light energy cuffs (the voidwalker's void cuffs are their subtype). The abductors'
+// other gear waits for the abductors. The var blocks are generated.
 
 // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:236
 public partial class obj_item_firing_pin_abductor : obj_item_firing_pin
@@ -44,5 +45,19 @@ public partial class obj_item_gun_energy_recharge_shrink_ray : obj_item_gun_ener
         // Have to wait until the animate is done
         await Dm.sleep(30 * SECONDS);
         await user.gib(DROP_ALL_REMAINS);
+    }
+}
+
+// tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:491
+public partial class obj_item_restraints_handcuffs_energy : obj_item_restraints_handcuffs
+{
+    // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:498
+    [SignalHandler]
+    public override void on_uncuffed(datum source = null, mob_living wearer = null)
+    {
+        base.on_uncuffed(source, wearer);
+        wearer.visible_message(span_danger(I18n.T("[]'s [] breaks in a discharge of energy!", wearer, name)), span_userdanger(I18n.T("[]'s [] breaks in a discharge of energy!", wearer, name)));
+        do_sparks(4, FALSE, wearer.loc);
+        qdel(this);
     }
 }

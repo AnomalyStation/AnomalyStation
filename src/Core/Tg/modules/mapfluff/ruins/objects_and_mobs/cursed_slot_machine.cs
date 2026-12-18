@@ -51,7 +51,7 @@ public partial class obj_structure_cursed_slot_machine : obj_structure
         DmList dot = await base.update_overlays(__extra) as DmList;
         string overlay_state = icon_screen;
         Dm.append(ref dot, mutable_appearance(icon, overlay_state));
-        // . += emissive_appearance(icon, overlay_state, src): the screen's glow on the emissive plane (DEVIATION DV12)
+        Dm.append(ref dot, emissive_appearance(icon, overlay_state, this));
         return dot;
     }
 

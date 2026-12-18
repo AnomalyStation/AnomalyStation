@@ -24,7 +24,7 @@ public partial class datum_admin_verb_policy_panel : datum_admin_verb
 
         var tgui = Dm.@new<datum_policy_panel>();
         await tgui.ui_interact(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Policy Panel"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Policy Panel");
     }
 }
 

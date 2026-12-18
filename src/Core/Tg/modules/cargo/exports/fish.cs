@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 public partial class datum_export_fish : datum_export
 {
     // tg: code/modules/cargo/exports/fish.dm:7
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         obj_item_fish fish = (obj_item_fish)exported_item;
         return fish.get_export_price(base.get_base_cost(exported_item));

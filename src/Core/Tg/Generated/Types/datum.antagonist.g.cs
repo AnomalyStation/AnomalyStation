@@ -1218,9 +1218,9 @@ public partial class datum_antagonist_evil_clone
     }
 }
 
-// tg: code/modules/antagonists/fugitive/fugitive.dm:3
-[DmPath("/datum/antagonist/fugitive"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_fugitive : datum_antagonist
+// tg: code/modules/antagonists/fugitive/fugitive.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/fugitive")]
+public partial class datum_antagonist_fugitive
 {
     public datum_team_fugitive fugitive_team; // tg: code/modules/antagonists/fugitive/fugitive.dm:13
     public float is_captured = 0; // tg: code/modules/antagonists/fugitive/fugitive.dm:14
@@ -1242,9 +1242,9 @@ public partial class datum_antagonist_fugitive : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter.dm:3
-[DmPath("/datum/antagonist/fugitive_hunter"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_fugitive_hunter : datum_antagonist
+// tg: code/modules/antagonists/fugitive/hunters/hunter.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/fugitive_hunter")]
+public partial class datum_antagonist_fugitive_hunter
 {
     public datum_team_fugitive_hunters hunter_team; // tg: code/modules/antagonists/fugitive/hunters/hunter.dm:12
     public string backstory = "error"; // tg: code/modules/antagonists/fugitive/hunters/hunter.dm:13
@@ -1281,7 +1281,7 @@ public partial class datum_antagonist_greentext
 }
 
 // tg: code/modules/antagonists/heretic/heretic_antag.dm:18 (the var block of a hand-written class)
-[DmPath("/datum/antagonist/heretic"), DmInert]
+[DmPath("/datum/antagonist/heretic")]
 public partial class datum_antagonist_heretic
 {
     public DmList heretic_shops; // tg: code/modules/antagonists/heretic/heretic_antag.dm:35
@@ -1338,8 +1338,8 @@ public partial class datum_antagonist_heretic
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_monsters.dm:3
-[DmPath("/datum/antagonist/heretic_monster"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/heretic/heretic_monsters.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/heretic_monster")]
 public partial class datum_antagonist_heretic_monster : datum_antagonist
 {
     public datum_mind master; // tg: code/modules/antagonists/heretic/heretic_monsters.dm:13
@@ -1412,8 +1412,8 @@ public partial class datum_antagonist_soultrapped_heretic : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/highlander/highlander.dm:2
-[DmPath("/datum/antagonist/highlander"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/highlander/highlander.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/highlander")]
 public partial class datum_antagonist_highlander : datum_antagonist
 {
     public obj_item_claymore_highlander sword; // tg: code/modules/antagonists/highlander/highlander.dm:3
@@ -1431,8 +1431,8 @@ public partial class datum_antagonist_highlander : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/highlander/highlander.dm:88
-[DmPath("/datum/antagonist/highlander/robot"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/highlander/highlander.dm:88 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/highlander/robot")]
 public partial class datum_antagonist_highlander_robot : datum_antagonist_highlander
 {
     // tg: code/modules/antagonists/highlander/highlander.dm:88
@@ -1534,9 +1534,9 @@ public partial class datum_antagonist_morph : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/nightmare/nightmare.dm:2
-[DmPath("/datum/antagonist/nightmare"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_nightmare : datum_antagonist
+// tg: code/modules/antagonists/nightmare/nightmare.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/nightmare")]
+public partial class datum_antagonist_nightmare
 {
     // tg: code/modules/antagonists/nightmare/nightmare.dm:2
     public datum_antagonist_nightmare()
@@ -1599,9 +1599,9 @@ public partial class datum_antagonist_former_obsessed : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:2
-[DmPath("/datum/antagonist/paradox_clone"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_paradox_clone : datum_antagonist
+// tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/paradox_clone")]
+public partial class datum_antagonist_paradox_clone
 {
     // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:2
     public datum_antagonist_paradox_clone()
@@ -1617,9 +1617,9 @@ public partial class datum_antagonist_paradox_clone : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate.dm:2
-[DmPath("/datum/antagonist/pirate"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_pirate : datum_antagonist
+// tg: code/modules/antagonists/pirate/pirate.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/pirate")]
+public partial class datum_antagonist_pirate
 {
     public datum_team_pirate crew; // tg: code/modules/antagonists/pirate/pirate.dm:12
 
@@ -1656,9 +1656,9 @@ public partial class datum_antagonist_pyro_slime
     }
 }
 
-// tg: code/modules/antagonists/revenant/revenant_antag.dm:2
-[DmPath("/datum/antagonist/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_revenant : datum_antagonist
+// tg: code/modules/antagonists/revenant/revenant_antag.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/revenant")]
+public partial class datum_antagonist_revenant
 {
     // tg: code/modules/antagonists/revenant/revenant_antag.dm:2
     public datum_antagonist_revenant()
@@ -1797,9 +1797,9 @@ public partial class datum_antagonist_shade_minion
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/space_carp.dm:2
-[DmPath("/datum/antagonist/space_carp"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_space_carp : datum_antagonist
+// tg: code/modules/antagonists/space_dragon/space_carp.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/space_carp")]
+public partial class datum_antagonist_space_carp
 {
     public datum_weakref rift; // tg: code/modules/antagonists/space_dragon/space_carp.dm:9
 
@@ -1815,9 +1815,9 @@ public partial class datum_antagonist_space_carp : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/space_dragon.dm:2
-[DmPath("/datum/antagonist/space_dragon"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_space_dragon : datum_antagonist
+// tg: code/modules/antagonists/space_dragon/space_dragon.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/space_dragon")]
+public partial class datum_antagonist_space_dragon
 {
     public DmList carp; // tg: code/modules/antagonists/space_dragon/space_dragon.dm:10
     public datum_action_innate_summon_rift rift_ability; // tg: code/modules/antagonists/space_dragon/space_dragon.dm:12
@@ -1880,9 +1880,9 @@ public partial class datum_antagonist_ninja : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/spiders/spiders.dm:2
-[DmPath("/datum/antagonist/spider"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_spider : datum_antagonist
+// tg: code/modules/antagonists/spiders/spiders.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/spider")]
+public partial class datum_antagonist_spider
 {
     public object directive; // tg: code/modules/antagonists/spiders/spiders.dm:9
 
@@ -1898,9 +1898,9 @@ public partial class datum_antagonist_spider : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/spiders/spiders.dm:41
-[DmPath("/datum/antagonist/spider/flesh"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_spider_flesh : datum_antagonist_spider
+// tg: code/modules/antagonists/spiders/spiders.dm:41 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/spider/flesh")]
+public partial class datum_antagonist_spider_flesh
 {
     // tg: code/modules/antagonists/spiders/spiders.dm:41
     public datum_antagonist_spider_flesh()
@@ -1909,9 +1909,9 @@ public partial class datum_antagonist_spider_flesh : datum_antagonist_spider
     }
 }
 
-// tg: code/modules/antagonists/spy/spy.dm:2
-[DmPath("/datum/antagonist/spy"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_spy : datum_antagonist
+// tg: code/modules/antagonists/spy/spy.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/spy")]
+public partial class datum_antagonist_spy
 {
     public float uplink_created = 0; // tg: code/modules/antagonists/spy/spy.dm:14
     public object uplink_location; // tg: code/modules/antagonists/spy/spy.dm:16
@@ -1986,8 +1986,8 @@ public partial class datum_antagonist_survivalist_magic : datum_antagonist_survi
     }
 }
 
-// tg: code/modules/antagonists/survivalist/survivalist.dm:63
-[DmPath("/datum/antagonist/survivalist/battle_royale"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/survivalist/survivalist.dm:63 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/survivalist/battle_royale")]
 public partial class datum_antagonist_survivalist_battle_royale : datum_antagonist_survivalist
 {
     // tg: code/modules/antagonists/survivalist/survivalist.dm:63
@@ -2133,9 +2133,9 @@ public partial class datum_antagonist_venus_human_trap
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/sunwalkers.dm:3
-[DmPath("/datum/antagonist/sunwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_sunwalker : datum_antagonist
+// tg: code/modules/antagonists/voidwalker/sunwalkers.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/sunwalker")]
+public partial class datum_antagonist_sunwalker
 {
     // tg: code/modules/antagonists/voidwalker/sunwalkers.dm:3
     public datum_antagonist_sunwalker()
@@ -2151,9 +2151,9 @@ public partial class datum_antagonist_sunwalker : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker.dm:3
-[DmPath("/datum/antagonist/voidwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_voidwalker : datum_antagonist
+// tg: code/modules/antagonists/voidwalker/voidwalker.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/voidwalker")]
+public partial class datum_antagonist_voidwalker
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker.dm:3
     public datum_antagonist_voidwalker()
@@ -2184,9 +2184,9 @@ public partial class datum_antagonist_wishgranter
     }
 }
 
-// tg: code/modules/antagonists/wizard/imp_antag.dm:8
-[DmPath("/datum/antagonist/imp"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_imp : datum_antagonist
+// tg: code/modules/antagonists/wizard/imp_antag.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/imp")]
+public partial class datum_antagonist_imp
 {
     // tg: code/modules/antagonists/wizard/imp_antag.dm:8
     public datum_antagonist_imp()
@@ -2200,7 +2200,7 @@ public partial class datum_antagonist_imp : datum_antagonist
 }
 
 // tg: code/modules/antagonists/wizard/slaughter_antag.dm:2 (the var block of a hand-written class)
-[DmPath("/datum/antagonist/slaughter"), DmInert]
+[DmPath("/datum/antagonist/slaughter")]
 public partial class datum_antagonist_slaughter
 {
     public string fluff = "You're a Demon of Wrath, often dragged into reality by wizards to terrorize their enemies."; // tg: code/modules/antagonists/wizard/slaughter_antag.dm:10
@@ -2223,7 +2223,7 @@ public partial class datum_antagonist_slaughter
 }
 
 // tg: code/modules/antagonists/wizard/slaughter_antag.dm:69
-[DmPath("/datum/antagonist/slaughter/laughter"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/slaughter/laughter"), DmGeneratedOnly]
 public partial class datum_antagonist_slaughter_laughter : datum_antagonist_slaughter
 {
     // tg: code/modules/antagonists/wizard/slaughter_antag.dm:69
@@ -2309,7 +2309,7 @@ public partial class datum_antagonist_wizard_apprentice_imposter
 }
 
 // tg: code/modules/antagonists/wizard/wizard.dm:383 (the var block of a hand-written class)
-[DmPath("/datum/antagonist/wizard/academy"), DmInert]
+[DmPath("/datum/antagonist/wizard/academy")]
 public partial class datum_antagonist_wizard_academy
 {
     // tg: code/modules/antagonists/wizard/wizard.dm:383
@@ -2324,7 +2324,7 @@ public partial class datum_antagonist_wizard_academy
 }
 
 // tg: code/modules/antagonists/wizard/wizard.dm:33 (the var block of a hand-written class)
-[DmPath("/datum/antagonist/wizard_minion"), DmInert]
+[DmPath("/datum/antagonist/wizard_minion")]
 public partial class datum_antagonist_wizard_minion
 {
     public datum_team_wizard wiz_team; // tg: code/modules/antagonists/wizard/wizard.dm:39

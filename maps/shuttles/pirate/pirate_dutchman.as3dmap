@@ -1,0 +1,257 @@
+anomaly-map 1
+source _maps/shuttles/pirate/pirate_dutchman.dmm tg 1d99bd7f
+size 21 25 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+11,25: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/plating/airless | /area/shuttle/pirate/flying_dutchman
+11,24: /obj/effect/turf_decal/siding/wood/end | /obj/structure/cannon{dir = 1} | /obj/structure/railing{color = "#4C3117"; dir = 8; name = "wooden railing"} | /obj/structure/railing{color = "#4C3117"; dir = 4; name = "wooden railing"} | /obj/structure/railing{color = "#4C3117"; dir = 1; name = "wooden railing"} | /turf/open/floor/plating/airless | /area/shuttle/pirate/flying_dutchman
+10,23: /obj/structure/railing{color = "#4C3117"; dir = 9; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood{dir = 9} | /obj/structure/table/wood | /obj/item/melee/baseball_bat{desc = "Throw the plank! Arr..."; icon_state = "baseball_bat_metal"; name = "knocking stick"; pixel_y = 4} | /obj/item/binoculars{pixel_x = 6; pixel_y = 1} | /obj/item/flashlight/flare/torch | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,23: /obj/structure/railing/corner{color = "#4C3117"; dir = 1; name = "wooden railing"} | /obj/structure/railing/corner{color = "#4C3117"; dir = 4; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/structure/chair/wood{dir = 1} | /obj/effect/mob_spawn/ghost_role/human/pirate/skeleton/gunner | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,23: /obj/structure/railing{color = "#4C3117"; dir = 5; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood{dir = 5} | /obj/structure/table/wood | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_x = -5; pixel_y = 8} | /obj/item/stack/cannonball/fourteen | /obj/item/reagent_containers/cup/bucket/wooden | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+9,22: /obj/structure/railing{color = "#4C3117"; dir = 9; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood{dir = 9} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,22: /obj/structure/railing/corner{color = "#4C3117"; dir = 1; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,22: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,22: /obj/structure/railing/corner{color = "#4C3117"; dir = 4; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,22: /obj/structure/railing{color = "#4C3117"; dir = 5; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood{dir = 5} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+9,21: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/railing{color = "#4C3117"; dir = 8; name = "wooden railing"} | /obj/machinery/light/floor | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,21: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,21: /obj/effect/turf_decal/siding/wood/end{dir = 1} | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+12,21: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,21: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/railing{color = "#4C3117"; dir = 4; name = "wooden railing"} | /obj/machinery/light/floor | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+8,20: /obj/effect/turf_decal/siding/wood{dir = 9} | /obj/structure/railing{color = "#4C3117"; dir = 1; name = "wooden railing"} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+9,20: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/structure/railing/corner{color = "#4C3117"; dir = 1; name = "wooden railing"} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,20: /obj/effect/turf_decal/siding/wood{dir = 9} | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+11,20: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+12,20: /obj/effect/turf_decal/siding/wood{dir = 5} | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+13,20: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/structure/railing/corner{color = "#4C3117"; dir = 4; name = "wooden railing"} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,20: /obj/effect/turf_decal/siding/wood{dir = 5} | /obj/structure/railing{color = "#4C3117"; dir = 1; name = "wooden railing"} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+8,19: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+9,19: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,19: /obj/effect/turf_decal/siding/wood/corner | /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+11,19: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+12,19: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+13,19: /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,19: /obj/effect/turf_decal/siding/wood{dir = 6} | /obj/machinery/light/floor | /obj/docking_port/stationary{dir = 8; dwidth = 11; height = 16; shuttle_id = "pirate_home"; name = "Deep Space"; width = 17} | /obj/docking_port/mobile/pirate{dir = 8; launch_status = 0; movement_force = list("KNOCKDOWN"=0,"THROW"=0); name = "Pirate Ship"; port_direction = 4; preferred_direction = 8} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+8,18: /obj/effect/turf_decal/siding/wood{dir = 10} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+9,18: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,18: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+11,18: /obj/structure/festivus{anchored = 1; color = "#825427"; desc = "A sturdy pole designed to hold the vessel's solar sails in place."; name = "mast"; pixel_x = -16; pixel_y = 2} | /obj/machinery/light/floor | /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+12,18: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+13,18: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/railing/corner{color = "#4C3117"; name = "wooden railing"} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,18: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+8,17: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+9,17: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,17: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/effect/turf_decal/siding/wood{dir = 10} | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+11,17: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+12,17: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/effect/turf_decal/siding/wood{dir = 6} | /turf/open/floor/carpet/blue/airless | /area/shuttle/pirate/flying_dutchman
+13,17: /obj/structure/railing/corner{color = "#4C3117"; dir = 4; name = "wooden railing"} | /obj/structure/railing/corner{color = "#4C3117"; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,17: /obj/structure/railing{color = "#4C3117"; dir = 1; name = "wooden railing"} | /obj/structure/railing{color = "#4C3117"; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/machinery/light/floor | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+15,17: /obj/structure/railing/corner{color = "#4C3117"; dir = 8; name = "wooden railing"} | /obj/structure/railing/corner{color = "#4C3117"; dir = 1; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+16,17: /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+17,17: /obj/effect/turf_decal/siding/wood/end{dir = 4} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+8,16: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+9,16: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/item/food/grown/sugarcane | /obj/item/food/grown/sugarcane | /obj/item/food/grown/sugarcane | /obj/item/reagent_containers/cup/bucket/wooden | /obj/structure/rack/skeletal | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,16: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,16: /obj/structure/mounted_gun/canister_gatling | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,16: /obj/item/ammo_casing/canister_shot{pixel_y = 8; pixel_x = -8} | /obj/item/ammo_casing/canister_shot{pixel_y = -8; pixel_x = -8} | /obj/item/ammo_casing/canister_shot{pixel_x = 6; pixel_y = -8} | /obj/item/ammo_casing/canister_shot{pixel_y = 8; pixel_x = 6} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,16: /obj/structure/railing/corner{color = "#4C3117"; dir = 4; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/headpike/bone | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,16: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+3,15: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+5,15: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+8,15: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+9,15: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/fermenting_barrel | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,15: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,15: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,15: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,15: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/fluff{density = 1; desc = "Ha ha ha, you fool!"; icon = 'icons/obj/stack_objects.dmi'; icon_state = "sheet-gold_3"; name = "fool's gold"} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,15: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+17,15: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+19,15: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+3,14: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+4,14: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+5,14: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+8,14: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+9,14: /obj/effect/turf_decal/siding/wood{dir = 10} | /obj/machinery/light/floor | /obj/item/reagent_containers/condiment/milk{pixel_x = -5} | /obj/item/reagent_containers/condiment/milk{pixel_x = 5} | /obj/structure/rack/skeletal | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,14: /obj/effect/turf_decal/siding/wood | /obj/structure/railing/corner{color = "#4C3117"; name = "wooden railing"} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,14: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,14: /obj/structure/railing/corner{color = "#4C3117"; dir = 8; name = "wooden railing"} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,14: /obj/effect/turf_decal/siding/wood{dir = 6} | /obj/machinery/light/floor | /obj/structure/fluff{density = 1; desc = "Ha ha ha, you fool!"; icon = 'icons/obj/stack_objects.dmi'; icon_state = "sheet-silver_2"; name = "fool's silver"} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,14: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+17,14: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+18,14: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+19,14: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+2,13: /obj/machinery/power/tracker{dir = 8} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+3,13: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+4,13: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+5,13: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+6,13: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+7,13: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+8,13: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+9,13: /obj/structure/window/reinforced/shuttle/survival_pod | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,13: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+11,13: /obj/structure/mineral_door/wood{color = "#6b6536"} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,13: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+13,13: /obj/structure/window/reinforced/shuttle/survival_pod | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,13: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+15,13: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+16,13: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+17,13: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+18,13: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+19,13: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+20,13: /obj/machinery/power/tracker{dir = 8} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+4,12: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+6,12: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+7,12: /obj/structure/cable | /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+8,12: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+9,12: /obj/effect/turf_decal/siding/wood{dir = 9} | /obj/structure/closet/cabinet | /obj/item/restraints/handcuffs/cable/zipties | /obj/item/restraints/handcuffs/cable/zipties | /obj/item/restraints/handcuffs/cable/zipties | /obj/item/restraints/handcuffs/cable/zipties | /obj/item/restraints/handcuffs/cable/zipties | /obj/item/restraints/legcuffs/bola | /obj/item/restraints/legcuffs/bola | /obj/item/restraints/legcuffs/bola | /obj/item/restraints/legcuffs/bola | /obj/item/restraints/legcuffs/bola | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,12: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,12: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,12: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,12: /obj/effect/turf_decal/siding/wood{dir = 5} | /obj/structure/closet/cabinet | /obj/item/storage/bag/money/dutchmen | /obj/item/stack/sheet/mineral/gold{amount = 3; pixel_x = -2; pixel_y = 2} | /obj/item/stack/sheet/mineral/silver{amount = 8; pixel_x = 2; pixel_y = -1} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,12: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+15,12: /obj/structure/cable | /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+16,12: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+18,12: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+7,11: /obj/structure/window/reinforced/shuttle/survival_pod | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+8,11: /obj/effect/turf_decal/siding/wood{dir = 9} | /obj/structure/table/wood | /obj/item/stack/cannonball/fourteen | /obj/item/flashlight/flare/torch | /obj/machinery/light/small/directional/north | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+9,11: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,11: /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,11: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,11: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,11: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,11: /obj/effect/turf_decal/siding/wood{dir = 5} | /obj/structure/table/wood | /obj/item/stack/cannonball/fourteen | /obj/item/flashlight/flare/torch | /obj/machinery/light/small/directional/north | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+15,11: /obj/structure/window/reinforced/shuttle/survival_pod | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+7,10: /obj/effect/turf_decal/siding/wood/end{dir = 4} | /obj/structure/cannon{dir = 8} | /obj/structure/railing{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/pirate/flying_dutchman
+8,10: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+9,10: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,10: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/table/wood | /obj/item/stack/cannonball/shellball/seven | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,10: /obj/structure/festivus{anchored = 1; color = "#825427"; desc = "A sturdy pole designed to hold the vessel's solar sails in place."; name = "mast"; pixel_x = -16; pixel_y = 2} | /obj/machinery/light/floor | /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+12,10: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood | /obj/item/gun/energy/laser{pixel_x = -3; pixel_y = 6} | /obj/item/gun/energy/laser{pixel_y = 3} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,10: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,10: /obj/effect/turf_decal/siding/wood/corner | /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+15,10: /obj/effect/turf_decal/siding/wood/end{dir = 8} | /obj/structure/cannon{dir = 4} | /obj/structure/railing{dir = 4} | /turf/open/floor/plating/airless | /area/shuttle/pirate/flying_dutchman
+6,9: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+7,9: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+8,9: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+9,9: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,9: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/structure/table/wood | /obj/item/grenade/smokebomb{pixel_x = 5} | /obj/item/grenade/smokebomb{pixel_x = -5} | /obj/item/paper/crumpled/muddy/fluff/cannon_instructions | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,9: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/table/wood | /obj/item/storage/box/lethalshot | /obj/item/gun/ballistic/shotgun/automatic/combat | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,9: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/structure/table/wood | /obj/item/claymore/cutlass{pixel_x = -4; pixel_y = 4} | /obj/item/claymore/cutlass | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,9: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,9: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+15,9: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+16,9: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+6,8: /obj/structure/window/reinforced/shuttle/survival_pod | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+7,8: /obj/effect/turf_decal/siding/wood{dir = 9} | /obj/structure/table/wood | /obj/item/stack/cannonball/fourteen | /obj/item/flashlight/flare/torch | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+8,8: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+9,8: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,8: /obj/structure/table/wood | /obj/item/gun/energy/laser{pixel_x = -3; pixel_y = 6} | /obj/item/gun/energy/laser{pixel_y = 3} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,8: /obj/effect/mob_spawn/ghost_role/human/pirate/skeleton | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,8: /obj/structure/table/wood | /obj/machinery/recharger{pixel_y = 2} | /obj/item/stack/cannonball/emp{pixel_x = -8} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,8: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,8: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+15,8: /obj/effect/turf_decal/siding/wood{dir = 5} | /obj/structure/table/wood | /obj/item/stack/cannonball/fourteen | /obj/item/flashlight/flare/torch | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+16,8: /obj/structure/window/reinforced/shuttle/survival_pod | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+6,7: /obj/effect/turf_decal/siding/wood/end{dir = 4} | /obj/structure/cannon{dir = 8} | /obj/structure/railing{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/pirate/flying_dutchman
+7,7: /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/machinery/light/small/directional/south | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+8,7: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+9,7: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+10,7: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,7: /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,7: /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,7: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+14,7: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+15,7: /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/machinery/light/small/directional/south | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+16,7: /obj/effect/turf_decal/siding/wood/end{dir = 8} | /obj/structure/cannon{dir = 4} | /obj/structure/railing{dir = 4} | /turf/open/floor/plating/airless | /area/shuttle/pirate/flying_dutchman
+6,6: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+7,6: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+8,6: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+9,6: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+10,6: /obj/effect/turf_decal/siding/wood{dir = 10} | /obj/machinery/light/small/directional/south | /obj/structure/fermenting_barrel/gunpowder | /obj/item/reagent_containers/cup/bucket/wooden | /obj/item/reagent_containers/cup/bucket/wooden | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,6: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,6: /obj/effect/turf_decal/siding/wood{dir = 6} | /obj/machinery/light/small/directional/south | /obj/structure/fermenting_barrel/gunpowder | /obj/item/reagent_containers/cup/bucket/wooden | /obj/item/reagent_containers/cup/bucket/wooden | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,6: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+14,6: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+15,6: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+16,6: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+1,5: /obj/machinery/power/tracker{dir = 8} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+2,5: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+3,5: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+4,5: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+7,5: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+8,5: /obj/machinery/loot_locator | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+9,5: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+10,5: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+11,5: /obj/machinery/door/airlock/vault{color = "#825427"; name = "Ye Olde Strong Door"} | /obj/effect/mapping_helpers/airlock/cutaiwire | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,5: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+13,5: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+14,5: /obj/machinery/shuttle_scrambler | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+15,5: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+18,5: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+19,5: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+20,5: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+21,5: /obj/machinery/power/tracker{dir = 8} | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+3,4: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+4,4: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+5,4: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+6,4: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+7,4: /obj/structure/cable | /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+8,4: /obj/machinery/piratepad | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+9,4: /obj/machinery/light/small/directional/north | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+10,4: /obj/effect/turf_decal/siding/wood{dir = 9} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,4: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,4: /obj/effect/turf_decal/siding/wood{dir = 5} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,4: /obj/machinery/light/small/directional/north | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+14,4: /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+15,4: /obj/structure/cable | /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+16,4: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+17,4: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+18,4: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+19,4: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+2,3: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+3,3: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+4,3: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+5,3: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+7,3: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+8,3: /obj/machinery/computer/piratepad_control{dir = 4} | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+9,3: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+10,3: /obj/effect/turf_decal/siding/wood{dir = 10} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+11,3: /obj/effect/turf_decal/siding/wood | /obj/structure/chair/comfy/shuttle | /obj/effect/mob_spawn/ghost_role/human/pirate/skeleton/captain | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+12,3: /obj/effect/turf_decal/siding/wood{dir = 6} | /turf/open/floor/wood/airless | /area/shuttle/pirate/flying_dutchman
+13,3: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+14,3: /obj/machinery/computer/monitor{dir = 8} | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+15,3: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+17,3: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+18,3: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+19,3: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+20,3: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+2,2: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+3,2: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+4,2: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+5,2: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+7,2: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+8,2: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+9,2: /obj/structure/closet/cabinet{anchored = 1; desc = "What kind of scary things could be here?"; name = "Davy Jones' Locker"} | /obj/item/restraints/legcuffs/bola | /obj/item/restraints/legcuffs/bola | /obj/item/restraints/legcuffs/bola | /obj/item/gun/energy/laser/soul | /obj/item/megaphone | /obj/item/melee/chainofcommand/tailwhip/kitty | /obj/item/claymore/cutlass | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+10,2: /obj/structure/table | /obj/machinery/recharger{pixel_y = 2} | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+11,2: /obj/machinery/computer/shuttle/pirate{dir = 1} | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+12,2: /obj/structure/table | /obj/item/reagent_containers/cup/glass/bottle/rum{desc = "Rum with ghostly properties that can help the drinker enter the spirit realm. It has fermented under the sea of space for ages."; name = "Ghost Pirate Rum"; pixel_x = -4; pixel_y = 12} | /obj/item/cigarette/cigar{pixel_x = 4} | /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{pixel_x = -7; pixel_y = 5} | /obj/item/lighter{pixel_x = 8; pixel_y = 11} | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+13,2: /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/pirate{dir = 1; x_offset = 7; y_offset = -3; view_range = 10} | /turf/open/floor/carpet/royalblack/airless | /area/shuttle/pirate/flying_dutchman
+14,2: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+15,2: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+17,2: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+18,2: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+19,2: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+20,2: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+2,1: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman
+3,1: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+8,1: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+9,1: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+10,1: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+11,1: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+12,1: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+13,1: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+14,1: /turf/closed/wall/mineral/wood/nonmetal | /area/shuttle/pirate/flying_dutchman
+19,1: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/open/space/basic | /area/shuttle/pirate/flying_dutchman
+20,1: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/pirate/flying_dutchman

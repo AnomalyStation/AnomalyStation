@@ -41,12 +41,15 @@ public static class TguiInterfaces
         ["Adminhelp"] = Adminhelp.Render, // M10x slice G6
         ["AlertModal"] = AlertModal.Render,
         ["ListInputWindow"] = ListInputWindow.Render,
+        ["CheckboxInput"] = CheckboxInput.Render,
         ["StackCrafting"] = StackCrafting.Render,
         ["AirlockElectronics"] = AirlockElectronics.Render,
         ["ReligiousTool"] = ReligiousTool.Render,
         ["SparringContract"] = SparringContract.Render,
         ["AntagInfoShade"] = AntagInfoShade.Render,
         ["AntagInfoMorph"] = AntagInfoMorph.Render,
+        ["AntagInfoNightmare"] = AntagInfoNightmare.Render,
+        ["AntagInfoDemon"] = AntagInfoDemon.Render,
         ["AntagInfoBrainwashed"] = AntagInfoBrainwashed.Render,
         ["Wires"] = Wires.Render,
         ["PersonalCrafting"] = PersonalCrafting.Render,
@@ -88,6 +91,7 @@ public static class TguiInterfaces
         ["CircuitAdminPanel"] = CircuitAdminPanel.Render, // gaps CI1
         ["CircuitAccessChecker"] = CircuitAccessChecker.Render,
         ["CircuitSignalHandler"] = CircuitSignalHandler.Render,
+        ["ProcCallMenu"] = ProcCallMenu.Render,
         ["ScannerGate"] = ScannerGate.Render, // gaps SG1
         ["HypnoChair"] = HypnoChair.Render, // gaps SG1
         ["VotePanel"] = VotePanel.Render, // the owner, 2026-11-08: votes
@@ -148,6 +152,7 @@ public static class TguiInterfaces
         ["NtosCouponMaster"] = NtosCouponMaster.Render, // gaps P4b
         ["CivCargoHoldTerminal"] = CivCargoHoldTerminal.Render, // gaps P4c
         ["NtosCivCargoHoldTerminal"] = NtosCivCargoHoldTerminal.Render, // gaps P4c
+        ["CargoHoldTerminal"] = CargoHoldTerminal.Render, // the pirates' cargo hold terminal
         ["CargoExpress"] = CargoExpress.Render, // gaps P4d
         ["NtosShipping"] = NtosShipping.Render, // gaps P4d
         ["LTSRBT"] = LTSRBT.Render, // gaps P4d
@@ -191,6 +196,10 @@ public static class TguiInterfaces
         ["Experimentor"] = Experimentor.Render, // gaps RD4
         ["InfuserBook"] = InfuserBook.Render, // gaps P3b
         ["MinigamesMenu"] = MinigamesMenu.Render, // gaps S4d
+        ["CTFPanel"] = CTFPanel.Render,
+        ["BasketballPanel"] = BasketballPanel.Render,
+        ["DeathmatchPanel"] = DeathmatchPanel.Render,
+        ["DeathmatchLobby"] = DeathmatchLobby.Render,
         ["Microscope"] = Microscope.Render, // cytology's microscope
         ["NtosRadar"] = NtosRadar.Render, // syndicate N1b
         ["NtosRadarSyndicate"] = NtosRadar.RenderSyndicate, // syndicate N1b: the Fission360
@@ -328,11 +337,17 @@ public static class TguiInterfaces
         ["AntagInfoBrother"] = AntagInfoBrother.Render, // syndicate package X4
         ["AntagInfoRevolution"] = AntagInfoRevolution.Render, // gaps V1
         ["AntagInfoChangeling"] = AntagInfoChangeling.Render, // gaps K1
+        ["AntagInfoHeretic"] = AntagInfoHeretic.Render,
         ["AntagInfoBlob"] = AntagInfoBlob.Render, // the blob B3
         ["CellularEmporium"] = CellularEmporium.Render, // gaps K1
         ["LingMMITalk"] = LingMMITalk.Render, // gaps K1
         ["AntagInfoSentient"] = AntagInfoSentient.Render, // syndicate G3c
         ["AntagInfoGlitch"] = AntagInfoGlitch.Render, // bitrunning
+        ["AntagInfoSeparatist"] = AntagInfoSeparatist.Render,
+        ["AntagInfoSpy"] = AntagInfoSpy.Render,
+        ["AntagInfoVoidwalker"] = AntagInfoVoidwalker.Render,
+        ["AntagInfoSunwalker"] = AntagInfoSunwalker.Render,
+        ["SpyUplink"] = SpyUplink.Render,
         ["Uplink"] = Uplink.Render, // syndicate package A2
         ["DynamicAdmin"] = DynamicAdmin.Render, // syndicate package A3
         ["DynamicTester"] = DynamicTester.Render, // syndicate package A3
@@ -359,6 +374,8 @@ public static class TguiInterfaces
         ["ColorBlindTester"] = ColorBlindTester.Render, // the admin's colour blindness test
         ["LuaEditor"] = LuaEditor.Render, // the admin's Lua editor
         ["Filterrific"] = Filterrific.Render, // the admin's atom filter editor
+        ["ColorMatrixEditor"] = ColorMatrixEditor.Render, // the admin's colour matrix editor
+        ["MatrixMathTester"] = MatrixMathTester.Render, // the admin's transform tester
         ["ChemRecipeDebug"] = ChemRecipeDebug.Render, // the admin's chemical reaction tester
         ["ForceEvent"] = ForceEvent.Render, // the admin's Trigger Event window
         ["CommandReport"] = CommandReport.Render, // the admin's Create Command Report window
@@ -398,6 +415,7 @@ public static class TguiInterfaces
         ["Trophycase"] = Trophycase.Render, // gaps ST2
         ["Vendatray"] = Vendatray.Render, // gaps ST2
         ["AbandonedCrate"] = AbandonedCrate.Render, // gaps ST3
+        ["Puzzgrid"] = Puzzgrid.Render,
         ["TrainingMachine"] = TrainingMachine.Render, // gaps ST4
         ["OreContainer"] = OreContainer.Render, // gaps ST5
         ["QuantumConsole"] = QuantumConsole.Render, // gaps BR1

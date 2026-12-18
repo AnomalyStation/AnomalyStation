@@ -1,0 +1,470 @@
+anomaly-map 1
+source _maps/minigame/basketball/greytide_worldwide.dmm tg 1d99bd7f
+size 23 25 1
+chunk 32
+default /turf/open/floor/plating | /area/centcom/basketball
+
+[chunk 1 1 1]
+1,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+3,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+4,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+5,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+6,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+7,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+8,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+9,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+10,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+11,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+12,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+13,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+14,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+15,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+16,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+17,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+18,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+19,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+20,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+21,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+22,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+23,25: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,24: /turf/closed/indestructible/riveted | /area/centcom/basketball
+8,24: /turf/closed/wall/r_wall | /area/centcom/basketball
+9,24: /turf/closed/wall/r_wall | /area/centcom/basketball
+10,24: /turf/closed/wall/r_wall | /area/centcom/basketball
+11,24: /turf/closed/wall/r_wall | /area/centcom/basketball
+12,24: /turf/closed/wall/r_wall | /area/centcom/basketball
+13,24: /turf/closed/wall/r_wall | /area/centcom/basketball
+14,24: /obj/machinery/door/airlock/maintenance_hatch{name = "Maintenance Hatch"} | /obj/effect/mapping_helpers/airlock/locked | /turf/open/floor/plating | /area/centcom/basketball
+15,24: /turf/closed/wall/r_wall | /area/centcom/basketball
+16,24: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,24: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,23: /turf/closed/indestructible/riveted | /area/centcom/basketball
+5,23: /turf/closed/wall/r_wall | /area/centcom/basketball
+6,23: /turf/closed/wall/r_wall | /area/centcom/basketball
+7,23: /turf/closed/wall/r_wall | /area/centcom/basketball
+8,23: /turf/closed/wall/r_wall | /area/centcom/basketball
+9,23: /obj/structure/closet/mini_fridge/grimy | /turf/open/floor/plating | /area/centcom/basketball
+10,23: /obj/effect/decal/cleanable/dirt | /obj/structure/sink/directional/south | /turf/open/floor/plating | /area/centcom/basketball
+11,23: /obj/effect/spawner/random/trash/graffiti{pixel_y = 32} | /turf/open/floor/plating | /area/centcom/basketball
+12,23: /obj/effect/spawner/random/trash/graffiti{pixel_y = 32} | /obj/item/assembly/mousetrap | /turf/open/floor/plating | /area/centcom/basketball
+13,23: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/graffiti{pixel_y = 32} | /turf/open/floor/plating | /area/centcom/basketball
+14,23: /obj/effect/spawner/random/trash/mess | /turf/open/floor/plating | /area/centcom/basketball
+15,23: /obj/structure/closet/crate/cardboard | /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+16,23: /turf/closed/wall/r_wall | /area/centcom/basketball
+17,23: /turf/closed/wall/r_wall | /area/centcom/basketball
+18,23: /turf/closed/wall/r_wall | /area/centcom/basketball
+19,23: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,23: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,22: /turf/closed/indestructible/riveted | /area/centcom/basketball
+5,22: /turf/closed/wall/r_wall | /area/centcom/basketball
+6,22: /obj/effect/decal/cleanable/cobweb | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+7,22: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+8,22: /obj/structure/sign/poster/contraband/random/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+9,22: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+10,22: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/plating | /area/centcom/basketball
+11,22: /obj/structure/closet | /turf/open/floor/plating | /area/centcom/basketball
+12,22: /obj/effect/spawner/random/structure/tank_holder | /turf/open/floor/plating | /area/centcom/basketball
+13,22: /obj/structure/closet/firecloset | /turf/open/floor/plating | /area/centcom/basketball
+14,22: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+16,22: /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/floor/plating | /area/centcom/basketball
+17,22: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/plating | /area/centcom/basketball
+18,22: /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt | /mob/living/basic/mouse/brown | /turf/open/floor/plating | /area/centcom/basketball
+19,22: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,22: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,21: /turf/closed/indestructible/riveted | /area/centcom/basketball
+5,21: /turf/closed/wall/r_wall | /area/centcom/basketball
+6,21: /obj/effect/spawner/random/trash/moisture_trap | /turf/open/floor/plating | /area/centcom/basketball
+7,21: /obj/structure/grille/indestructible | /turf/open/floor/plating | /area/centcom/basketball
+8,21: /obj/structure/grille/indestructible | /turf/open/floor/plating | /area/centcom/basketball
+9,21: /obj/structure/rack | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 5; pixel_y = -7} | /obj/item/reagent_containers/cup/glass/waterbottle{pixel_x = -7} | /turf/open/floor/plating | /area/centcom/basketball
+11,21: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+12,21: /obj/structure/barricade/wooden | /turf/open/floor/plating | /area/centcom/basketball
+13,21: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+14,21: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+15,21: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+16,21: /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+17,21: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+18,21: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/plating | /area/centcom/basketball
+19,21: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,21: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,20: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,20: /turf/closed/wall/r_wall | /area/centcom/basketball
+3,20: /turf/closed/wall/r_wall | /area/centcom/basketball
+4,20: /turf/closed/wall/r_wall | /area/centcom/basketball
+5,20: /turf/closed/wall/r_wall | /area/centcom/basketball
+7,20: /obj/structure/bonfire | /turf/open/floor/plating | /area/centcom/basketball
+8,20: /obj/structure/grille/indestructible | /turf/open/floor/plating | /area/centcom/basketball
+9,20: /obj/structure/rack | /obj/item/clothing/gloves/cut | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+11,20: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+12,20: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/mess | /turf/open/floor/plating | /area/centcom/basketball
+13,20: /obj/effect/spawner/random/trash/botanical_waste | /turf/open/floor/plating | /area/centcom/basketball
+14,20: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+15,20: /obj/structure/grille/indestructible | /turf/open/floor/plating | /area/centcom/basketball
+16,20: /obj/effect/spawner/random/trash/box | /turf/open/floor/plating | /area/centcom/basketball
+17,20: /turf/closed/indestructible/fakeglass | /area/centcom/basketball
+19,20: /turf/closed/wall/r_wall | /area/centcom/basketball
+20,20: /turf/closed/wall/r_wall | /area/centcom/basketball
+21,20: /turf/closed/wall/r_wall | /area/centcom/basketball
+22,20: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,20: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,19: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,19: /turf/closed/wall/r_wall | /area/centcom/basketball
+3,19: /obj/item/kirbyplants/random | /obj/effect/decal/cleanable/cobweb | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+4,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+5,19: /obj/structure/sign/poster/contraband/random/directional/north | /obj/structure/girder/reinforced | /turf/open/floor/plating | /area/centcom/basketball
+6,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+7,19: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+9,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+10,19: /obj/effect/mob_spawn/cockroach | /turf/open/floor/plating | /area/centcom/basketball
+11,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+12,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+17,19: /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+19,19: /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/floor/plating | /area/centcom/basketball
+21,19: /obj/item/kirbyplants/random | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/plating | /area/centcom/basketball
+22,19: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,19: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,18: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,18: /turf/closed/wall/r_wall | /area/centcom/basketball
+3,18: /obj/item/food/deadmouse | /turf/open/floor/plating | /area/centcom/basketball
+4,18: /obj/effect/mapping_helpers/broken_floor | /obj/effect/spawner/random/trash/grime | /turf/open/floor/plating | /area/centcom/basketball
+5,18: /obj/structure/grille/broken | /turf/open/floor/plating | /area/centcom/basketball
+6,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+7,18: /obj/structure/statue/sandstone/assistant | /turf/open/floor/plating | /area/centcom/basketball
+8,18: /obj/structure/headpike | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+9,18: /obj/structure/girder | /turf/open/floor/plating | /area/centcom/basketball
+10,18: /obj/effect/spawner/random/structure/chair_flipped | /turf/open/floor/plating | /area/centcom/basketball
+11,18: /obj/item/reagent_containers/cup/glass/trophy/bronze_cup | /obj/structure/table_frame | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+12,18: /obj/item/reagent_containers/cup/glass/trophy/gold_cup{pixel_x = 0} | /obj/structure/rack | /turf/open/floor/plating | /area/centcom/basketball
+13,18: /obj/item/reagent_containers/cup/glass/trophy/silver_cup | /obj/structure/table_frame | /turf/open/floor/plating | /area/centcom/basketball
+14,18: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/structure/chair_maintenance | /turf/open/floor/plating | /area/centcom/basketball
+15,18: /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/plating | /area/centcom/basketball
+16,18: /obj/structure/headpike | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+17,18: /obj/structure/statue/sandstone/assistant | /turf/open/floor/plating | /area/centcom/basketball
+19,18: /obj/structure/grille/indestructible | /turf/open/floor/plating | /area/centcom/basketball
+20,18: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/remains/human | /turf/open/floor/plating | /area/centcom/basketball
+21,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+22,18: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,18: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,17: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,17: /turf/closed/wall/r_wall | /area/centcom/basketball
+3,17: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/plating | /area/centcom/basketball
+4,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+5,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+6,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+7,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+8,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+9,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+10,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+11,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+12,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+13,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+14,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+15,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+16,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+17,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+18,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+19,17: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+21,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+22,17: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,17: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,16: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,16: /turf/closed/wall/r_wall | /area/centcom/basketball
+3,16: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/graffiti{pixel_x = -32} | /turf/open/floor/plating | /area/centcom/basketball
+4,16: /obj/structure/girder/reinforced | /turf/open/floor/plating | /area/centcom/basketball
+5,16: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+6,16: /obj/effect/decal/cleanable/cobweb | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+7,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+8,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+9,16: /obj/effect/turf_decal/delivery/white | /turf/open/floor/plating | /area/centcom/basketball
+10,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+11,16: /obj/effect/turf_decal/caution/white | /obj/effect/turf_decal/arrows/white | /turf/open/floor/plating | /area/centcom/basketball
+12,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+13,16: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/caution | /obj/effect/turf_decal/arrows | /turf/open/floor/plating | /area/centcom/basketball
+14,16: /obj/effect/decal/cleanable/generic | /turf/open/floor/plating | /area/centcom/basketball
+15,16: /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/centcom/basketball
+16,16: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/plating | /area/centcom/basketball
+17,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+18,16: /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+19,16: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+21,16: /obj/effect/spawner/random/trash/graffiti{pixel_x = 32} | /turf/open/floor/plating | /area/centcom/basketball
+22,16: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,16: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,15: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,15: /obj/machinery/door/airlock/maintenance_hatch{name = "Maintenance Hatch"} | /obj/effect/mapping_helpers/airlock/locked | /turf/open/floor/plating | /area/centcom/basketball
+5,15: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+6,15: /obj/effect/turf_decal/caution/stand_clear/white | /turf/open/floor/plating | /area/centcom/basketball
+7,15: /obj/effect/turf_decal/loading_area/white{dir = 8} | /obj/effect/landmark/basketball/team_spawn/home | /turf/open/floor/plating | /area/centcom/basketball
+9,15: /obj/effect/turf_decal/delivery/white | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+10,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+12,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+15,15: /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/centcom/basketball
+16,15: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+17,15: /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/effect/landmark/basketball/team_spawn/away | /turf/open/floor/plating | /area/centcom/basketball
+18,15: /obj/effect/turf_decal/caution/stand_clear | /turf/open/floor/plating | /area/centcom/basketball
+19,15: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+20,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+21,15: /obj/structure/girder/reinforced | /turf/open/floor/plating | /area/centcom/basketball
+22,15: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,15: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,14: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,14: /turf/closed/wall/r_wall | /area/centcom/basketball
+5,14: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+6,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+7,14: /obj/effect/turf_decal/loading_area/white{dir = 8} | /turf/open/floor/plating | /area/centcom/basketball
+8,14: /obj/effect/decal/cleanable/blood/old | /obj/effect/landmark/basketball/team_spawn/home | /turf/open/floor/plating | /area/centcom/basketball
+9,14: /obj/effect/turf_decal/delivery/white | /turf/open/floor/plating | /area/centcom/basketball
+10,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+11,14: /obj/effect/spawner/random/trash/graffiti | /turf/open/floor/plating | /area/centcom/basketball
+12,14: /obj/effect/spawner/random/trash/graffiti | /turf/open/floor/plating | /area/centcom/basketball
+13,14: /obj/effect/spawner/random/trash/graffiti | /turf/open/floor/plating | /area/centcom/basketball
+15,14: /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/centcom/basketball
+16,14: /obj/effect/mapping_helpers/broken_floor | /obj/effect/landmark/basketball/team_spawn/away | /turf/open/floor/plating | /area/centcom/basketball
+17,14: /obj/effect/turf_decal/loading_area{dir = 4} | /turf/open/floor/plating | /area/centcom/basketball
+19,14: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+20,14: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/moisture_trap | /turf/open/floor/plating | /area/centcom/basketball
+22,14: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,14: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,13: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,13: /obj/structure/sign/poster/contraband/hacking_guide | /turf/closed/wall/r_wall | /area/centcom/basketball
+3,13: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+4,13: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/botanical_waste | /turf/open/floor/plating | /area/centcom/basketball
+5,13: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+6,13: /obj/effect/turf_decal/bot_white | /obj/effect/landmark/basketball/team_spawn/home_hoop | /obj/structure/hoop/minigame{dir = 4} | /turf/open/floor/plating | /area/centcom/basketball
+7,13: /obj/effect/turf_decal/loading_area/white{dir = 8} | /turf/open/floor/plating | /area/centcom/basketball
+8,13: /obj/effect/decal/cleanable/dirt | /obj/effect/landmark/basketball/team_spawn/home | /turf/open/floor/plating | /area/centcom/basketball
+9,13: /obj/effect/turf_decal/delivery/white | /turf/open/floor/plating | /area/centcom/basketball
+10,13: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+11,13: /obj/effect/spawner/random/trash/graffiti | /turf/open/floor/plating | /area/centcom/basketball
+12,13: /obj/item/toy/basketball | /obj/effect/decal/cleanable/dirt | /obj/structure/bed/maint | /turf/open/floor/plating | /area/centcom/basketball
+13,13: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/graffiti | /turf/open/floor/plating | /area/centcom/basketball
+15,13: /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/garbage | /turf/open/floor/plating | /area/centcom/basketball
+16,13: /obj/effect/landmark/basketball/team_spawn/away | /turf/open/floor/plating | /area/centcom/basketball
+17,13: /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+18,13: /obj/effect/turf_decal/bot | /obj/effect/decal/cleanable/dirt | /obj/effect/landmark/basketball/team_spawn/away_hoop | /obj/structure/hoop/minigame{dir = 8} | /turf/open/floor/plating | /area/centcom/basketball
+19,13: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+20,13: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+21,13: /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/mob_spawn/cockroach | /turf/open/floor/plating | /area/centcom/basketball
+22,13: /obj/structure/sign/poster/contraband/grey_tide | /turf/closed/wall/r_wall | /area/centcom/basketball
+23,13: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,12: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,12: /turf/closed/wall/r_wall | /area/centcom/basketball
+3,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+5,12: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+7,12: /obj/effect/turf_decal/loading_area/white{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+8,12: /obj/effect/landmark/basketball/team_spawn/home | /turf/open/floor/plating | /area/centcom/basketball
+9,12: /obj/effect/turf_decal/delivery/white | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+11,12: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/graffiti | /turf/open/floor/plating | /area/centcom/basketball
+12,12: /obj/effect/spawner/random/trash/graffiti | /turf/open/floor/plating | /area/centcom/basketball
+13,12: /obj/effect/spawner/random/trash/graffiti | /turf/open/floor/plating | /area/centcom/basketball
+14,12: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+15,12: /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/centcom/basketball
+16,12: /obj/effect/landmark/basketball/team_spawn/away | /turf/open/floor/plating | /area/centcom/basketball
+17,12: /obj/effect/turf_decal/loading_area{dir = 4} | /turf/open/floor/plating | /area/centcom/basketball
+18,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+19,12: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+20,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+21,12: /obj/structure/sink/directional/west | /turf/open/floor/plating | /area/centcom/basketball
+22,12: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,12: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,11: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,11: /turf/closed/wall/r_wall | /area/centcom/basketball
+3,11: /obj/structure/girder/displaced | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+4,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+5,11: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+6,11: /obj/effect/turf_decal/caution/stand_clear/white | /turf/open/floor/plating | /area/centcom/basketball
+7,11: /obj/effect/turf_decal/loading_area/white{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/effect/landmark/basketball/team_spawn/home | /turf/open/floor/plating | /area/centcom/basketball
+9,11: /obj/effect/turf_decal/delivery/white | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+10,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+11,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+15,11: /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/centcom/basketball
+17,11: /obj/effect/turf_decal/loading_area{dir = 4} | /obj/effect/landmark/basketball/team_spawn/away | /turf/open/floor/plating | /area/centcom/basketball
+18,11: /obj/effect/turf_decal/caution/stand_clear | /turf/open/floor/plating | /area/centcom/basketball
+19,11: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+20,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+21,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+22,11: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,11: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,10: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,10: /turf/closed/wall/r_wall | /area/centcom/basketball
+3,10: /obj/effect/decal/cleanable/cobweb | /obj/effect/spawner/random/trash/graffiti{pixel_x = -32} | /turf/open/floor/plating | /area/centcom/basketball
+5,10: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+6,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+8,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+9,10: /obj/effect/turf_decal/delivery/white | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/plating | /area/centcom/basketball
+11,10: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/caution/white | /obj/effect/turf_decal/arrows/white{dir = 1; pixel_y = -12} | /turf/open/floor/plating | /area/centcom/basketball
+13,10: /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_floor | /obj/effect/turf_decal/caution | /obj/effect/turf_decal/arrows{dir = 1; pixel_y = -12} | /turf/open/floor/plating | /area/centcom/basketball
+14,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+15,10: /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+17,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+19,10: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+20,10: /obj/effect/decal/cleanable/dirt | /obj/item/assembly/mousetrap/armed | /turf/open/floor/plating | /area/centcom/basketball
+21,10: /obj/effect/mapping_helpers/broken_floor | /obj/effect/spawner/random/trash/graffiti{pixel_x = 32} | /turf/open/floor/plating | /area/centcom/basketball
+22,10: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,10: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,9: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,9: /turf/closed/wall/r_wall | /area/centcom/basketball
+3,9: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/medical/memeorgans{spawn_loot_count = 1} | /turf/open/floor/plating | /area/centcom/basketball
+4,9: /obj/structure/barricade/wooden | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+5,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+6,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+7,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+8,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+9,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+10,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+11,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+12,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+13,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+14,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+15,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+16,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+17,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+18,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+19,9: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+20,9: /obj/structure/girder/reinforced | /turf/open/floor/plating | /area/centcom/basketball
+21,9: /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/plating | /area/centcom/basketball
+22,9: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,9: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,8: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,8: /turf/closed/wall/r_wall | /area/centcom/basketball
+4,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+5,8: /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+7,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+8,8: /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+9,8: /obj/structure/girder/reinforced | /turf/open/floor/plating | /area/centcom/basketball
+11,8: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/oil | /obj/effect/spawner/random/structure/chair_maintenance{dir = 1} | /turf/open/floor/plating | /area/centcom/basketball
+12,8: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/effect/landmark/basketball/team_spawn/referee | /turf/open/floor/plating | /area/centcom/basketball
+13,8: /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_floor | /obj/effect/spawner/random/structure/chair_flipped{dir = 1} | /turf/open/floor/plating | /area/centcom/basketball
+14,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+15,8: /obj/structure/grille/broken | /turf/open/floor/plating | /area/centcom/basketball
+16,8: /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+17,8: /obj/structure/girder | /turf/open/floor/plating | /area/centcom/basketball
+18,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+20,8: /obj/effect/spawner/random/trash/mess | /turf/open/floor/plating | /area/centcom/basketball
+21,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/centcom/basketball
+22,8: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,8: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,7: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,7: /turf/closed/wall/r_wall | /area/centcom/basketball
+3,7: /obj/item/kirbyplants/random | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+5,7: /obj/structure/sign/poster/contraband/random/directional/south | /obj/structure/grille/broken | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+6,7: /obj/effect/mapping_helpers/broken_floor | /obj/effect/spawner/random/trash/mess | /turf/open/floor/plating | /area/centcom/basketball
+7,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+8,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+9,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+10,7: /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/plating | /area/centcom/basketball
+11,7: /mob/living/basic/mouse/gray | /turf/open/floor/plating | /area/centcom/basketball
+12,7: /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+14,7: /obj/effect/mapping_helpers/broken_floor | /obj/effect/spawner/random/trash/grime | /turf/open/floor/plating | /area/centcom/basketball
+15,7: /obj/structure/girder/reinforced | /turf/open/floor/plating | /area/centcom/basketball
+16,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+17,7: /obj/structure/girder/displaced | /turf/open/floor/plating | /area/centcom/basketball
+18,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+19,7: /obj/structure/sign/poster/contraband/random/directional/south | /obj/structure/barricade/wooden | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+21,7: /obj/item/kirbyplants/random | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+22,7: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,7: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,6: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,6: /turf/closed/wall/r_wall | /area/centcom/basketball
+3,6: /turf/closed/wall/r_wall | /area/centcom/basketball
+4,6: /turf/closed/wall/r_wall | /area/centcom/basketball
+5,6: /turf/closed/wall/r_wall | /area/centcom/basketball
+6,6: /obj/effect/mob_spawn/cockroach | /turf/open/floor/plating | /area/centcom/basketball
+7,6: /obj/structure/girder/reinforced | /turf/open/floor/plating | /area/centcom/basketball
+9,6: /obj/structure/cable | /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 9} | /turf/open/floor/plating | /area/centcom/basketball
+10,6: /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 1} | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+11,6: /obj/structure/cable | /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 1} | /turf/open/floor/plating | /area/centcom/basketball
+12,6: /obj/machinery/door/window/right/directional/north | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+13,6: /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 1} | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+14,6: /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 1} | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+15,6: /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 5} | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+16,6: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/plating | /area/centcom/basketball
+17,6: /obj/structure/girder | /turf/open/floor/plating | /area/centcom/basketball
+18,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+19,6: /turf/closed/wall/r_wall | /area/centcom/basketball
+20,6: /turf/closed/wall/r_wall | /area/centcom/basketball
+21,6: /turf/closed/wall/r_wall | /area/centcom/basketball
+22,6: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,6: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,5: /turf/closed/indestructible/riveted | /area/centcom/basketball
+5,5: /turf/closed/wall/r_wall | /area/centcom/basketball
+6,5: /obj/structure/sink/directional/east | /turf/open/floor/plating | /area/centcom/basketball
+7,5: /obj/structure/girder | /turf/open/floor/plating | /area/centcom/basketball
+8,5: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/botanical_waste | /turf/open/floor/plating | /area/centcom/basketball
+9,5: /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 8} | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+10,5: /obj/effect/turf_decal/trimline/white/warning{dir = 9} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/centcom/basketball
+11,5: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/white/warning{dir = 1} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/centcom/basketball
+12,5: /obj/effect/decal/cleanable/blood/old | /obj/effect/turf_decal/trimline/white/warning{dir = 1} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/centcom/basketball
+13,5: /obj/effect/decal/cleanable/blood/old | /obj/effect/turf_decal/trimline/white/warning{dir = 1} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/centcom/basketball
+14,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+15,5: /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+17,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+19,5: /obj/machinery/door/airlock/maintenance_hatch{name = "Maintenance Hatch"} | /obj/effect/mapping_helpers/airlock/locked | /turf/open/floor/plating | /area/centcom/basketball
+23,5: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,4: /turf/closed/indestructible/riveted | /area/centcom/basketball
+5,4: /turf/closed/wall/r_wall | /area/centcom/basketball
+6,4: /obj/structure/closet | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/plating | /area/centcom/basketball
+7,4: /obj/structure/girder | /turf/open/floor/plating | /area/centcom/basketball
+8,4: /obj/structure/sign/poster/contraband/random/directional/south | /obj/structure/closet | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+9,4: /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 8} | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+10,4: /obj/effect/turf_decal/trimline/white/warning{dir = 8} | /obj/effect/mapping_helpers/burnt_floor | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/centcom/basketball
+11,4: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/box/red/corners{dir = 1} | /mob/living/basic/goose/vomit | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/centcom/basketball
+12,4: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/remains/human | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/centcom/basketball
+13,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/basketball
+14,4: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating | /area/centcom/basketball
+15,4: /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+16,4: /obj/structure/sign/poster/contraband/random/directional/south | /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/plating | /area/centcom/basketball
+17,4: /obj/structure/reagent_dispensers/watertank | /turf/open/floor/plating | /area/centcom/basketball
+18,4: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/plating | /area/centcom/basketball
+19,4: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,4: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,3: /turf/closed/indestructible/riveted | /area/centcom/basketball
+5,3: /turf/closed/wall/r_wall | /area/centcom/basketball
+6,3: /turf/closed/wall/r_wall | /area/centcom/basketball
+7,3: /turf/closed/wall/r_wall | /area/centcom/basketball
+8,3: /turf/closed/wall/r_wall | /area/centcom/basketball
+9,3: /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 8} | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+10,3: /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/white/warning{dir = 8} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/centcom/basketball
+11,3: /obj/effect/mapping_helpers/broken_floor | /obj/effect/spawner/random/trash/graffiti{pixel_y = -32} | /turf/open/floor/plating | /area/centcom/basketball
+12,3: /obj/effect/spawner/random/trash/mess | /obj/effect/turf_decal/box/red | /obj/effect/spawner/random/trash/graffiti{pixel_y = -32} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/centcom/basketball
+13,3: /obj/item/storage/toolbox/emergency | /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/graffiti{pixel_y = -32} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/centcom/basketball
+15,3: /obj/effect/spawner/structure/window/hollow/reinforced/directional{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/centcom/basketball
+16,3: /turf/closed/wall/r_wall | /area/centcom/basketball
+17,3: /turf/closed/wall/r_wall | /area/centcom/basketball
+18,3: /turf/closed/wall/r_wall | /area/centcom/basketball
+19,3: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,3: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,2: /turf/closed/indestructible/riveted | /area/centcom/basketball
+8,2: /turf/closed/wall/r_wall | /area/centcom/basketball
+9,2: /turf/closed/wall/r_wall | /area/centcom/basketball
+10,2: /turf/closed/wall/r_wall | /area/centcom/basketball
+11,2: /turf/closed/wall/r_wall | /area/centcom/basketball
+12,2: /turf/closed/wall/r_wall | /area/centcom/basketball
+13,2: /turf/closed/wall/r_wall | /area/centcom/basketball
+14,2: /turf/closed/wall/r_wall | /area/centcom/basketball
+15,2: /turf/closed/wall/r_wall | /area/centcom/basketball
+16,2: /turf/closed/wall/r_wall | /area/centcom/basketball
+23,2: /turf/closed/indestructible/riveted | /area/centcom/basketball
+1,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+2,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+3,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+4,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+5,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+6,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+7,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+8,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+9,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+10,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+11,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+12,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+13,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+14,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+15,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+16,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+17,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+18,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+19,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+20,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+21,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+22,1: /turf/closed/indestructible/riveted | /area/centcom/basketball
+23,1: /turf/closed/indestructible/riveted | /area/centcom/basketball

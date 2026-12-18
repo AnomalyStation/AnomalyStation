@@ -864,9 +864,8 @@ public partial class obj_item_clothing : obj_item
         object emissive_alpha = get_blood_emissive_alpha(is_worn: TRUE);
         if (Dm.truthy(emissive_alpha))
         {
-            // emissive_overlay = emissive_appearance(blood_overlay.icon, blood_overlay.icon_state, src, alpha = emissive_alpha,
-            // effect_type = EMISSIVE_NO_BLOOM); blood_overlay.overlays += emissive_overlay: glowing blood (lighting, D24)
-            Dm.Deferred("code/modules/clothing/clothing.dm:669", "get_blood_overlay: the emissive overlay of glowing blood (emissives, D24)");
+            object emissive_overlay = emissive_appearance(blood_overlay.icon as object, blood_overlay.icon_state, this, alpha: Dm.num(emissive_alpha), effect_type: EMISSIVE_NO_BLOOM);
+            Dm.append(ref blood_overlay.overlays, emissive_overlay);
         }
 
         return blood_overlay;

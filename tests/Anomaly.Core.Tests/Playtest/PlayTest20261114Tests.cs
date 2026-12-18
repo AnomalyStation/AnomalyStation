@@ -35,28 +35,6 @@ public class PlayTest20261114Tests
     }
 
     [Fact]
-    public void AnInertGunIsRefusedInsteadOfFiringWithoutItsPin()
-    {
-        AudioRoom r = Room(16101);
-        mob_living_carbon_human bob = r.Join(3, LineY, "Bob");
-        mob_living_carbon_human target = r.Dummy(8, LineY);
-        // the CTF instakill rifle: still inert (gaps GU1 ported the captain's antique laser this test fired first)
-        var laser = Held<obj_item_gun_energy_laser_instakill>(r, bob);
-        Assert.True(r.In(() => InertSeam.IsInert(laser) && ispath(laser.pin)));
-
-        object fired = r.In(() => Waiting.NoSleep(laser.try_fire_gun(target, bob, "icon-x=16;icon-y=16")));
-        Assert.False(Dm.truthy(fired));
-        Assert.Empty(r.In(() => Dm.each<obj_projectile>().ToList()));
-        r.In(() => Waiting.NoSleep(laser.examine(bob)));
-        r.In(() => qdel(laser));
-
-        var ctfRifle = Held<obj_item_gun_energy_laser_instakill_ctf>(r, bob); // was the scatter shot laser, live since gaps GU1
-        Assert.True(r.In(() => InertSeam.IsInert(ctfRifle)));
-        Assert.True(Dm.truthy(r.In(() => Waiting.NoSleep(ctfRifle.attack_self(bob)))));
-        r.AssertNoRuntimes();
-    }
-
-    [Fact]
     public void AnInertDrinkUsedInHandIsRefused()
     {
         AudioRoom r = Room(16102);

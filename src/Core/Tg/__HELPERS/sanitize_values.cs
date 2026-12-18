@@ -129,4 +129,9 @@ public static partial class GlobalProcs
         //not a supported hex color format.
         return Dm.truthy(@default) ? @default : crunch + repeat_string(desired_format, "0");
     }
+
+    /// Makes sure the input color is text with a # at the start followed by 6 hexadecimal characters. Examples: "#ff1234", "#A38321", COLOR_GREEN_GRAY
+    // tg: code/__HELPERS/sanitize_values.dm:97
+    public static object sanitize_color(object color = null)
+        => Dm.truthy(Dm.findtext(color, GLOB.is_color)) ? color : GLOB.normal_ooc_colour;
 }

@@ -9,12 +9,15 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only COLOR_MATRIX_GRAYSCALE translated (the M7 supermatter slice: a dusted mob greys out, death.dm:135) and
-// COLOR_MATRIX_INVERT (gaps P2: the anti-cannabis); the rest
+// PARTIAL: only COLOR_MATRIX_GRAYSCALE translated (the M7 supermatter slice: a dusted mob greys out, death.dm:135),
+// COLOR_MATRIX_INVERT (gaps P2: the anti-cannabis) and COLOR_MATRIX_IDENTITY (the View Variables colour matrix editor); the rest
 // of matrices.dm comes with its users.
 
 public static partial class GlobalProcs
 {
+    // tg: code/__DEFINES/matrices.dm:5  #define COLOR_MATRIX_IDENTITY list(...) (a new list at each use)
+    public static DmList COLOR_MATRIX_IDENTITY() => Dm.list(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+
     // tg: code/__DEFINES/matrices.dm:7  #define COLOR_MATRIX_INVERT list(...) (a new list at each use)
     public static DmList COLOR_MATRIX_INVERT() => Dm.list(-1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 1, 1, 1, 0);
 

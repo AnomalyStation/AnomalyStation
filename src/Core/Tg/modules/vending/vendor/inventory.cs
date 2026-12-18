@@ -87,7 +87,7 @@ public partial class obj_machinery_vending
     public virtual void build_inventories(float? start_empty = null)
     {
         start_empty ??= FALSE;
-        if (this is obj_machinery_vending_tool && products != null) // DEVIATION(DV1443): YouTool sells the port's folding stepladder
+        if (this is obj_machinery_vending_tool && products != null) // DEVIATION(DV1700): YouTool sells the port's folding stepladder
             products[typeof(obj_item_stepladder)] = 2;
         build_inventory(products, product_records, product_categories, start_empty);
         build_inventory(contraband, hidden_records, Dm.list(Dm.list(Dm.kv("name", "Contraband"), Dm.kv("icon", "mask"), Dm.kv("products", contraband))), start_empty, premium: TRUE);

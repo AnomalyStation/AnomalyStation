@@ -47,9 +47,8 @@ public partial class datum_round_event_processor_overload : datum_round_event
                 continue;
             }
             announce_to_ghosts(spinny_thing);
-            // Damage the surrounding area to indicate that it popped (explosion_cause = src: the event datum is no atom, so the
-            // explosion's logs name no cause)
-            await explosion(spinny_thing, light_impact_range: 2);
+            // Damage the surrounding area to indicate that it popped
+            await explosion(spinny_thing, light_impact_range: 2, explosion_cause: this);
             // Only a level 1 explosion actually damages the machine
             // at all
             Dm.append(ref SSexplosions.high_mov_atom, spinny_thing);

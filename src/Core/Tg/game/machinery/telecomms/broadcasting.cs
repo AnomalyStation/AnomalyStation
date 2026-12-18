@@ -273,7 +273,8 @@ public partial class datum_signal_subspace_vocal : datum_signal_subspace
         }
 
         // This following recording is intended for research and feedback in the use of department radio channels
-        // tg: :201  SSblackbox.LogBroadcast(frequency): the round statistics (M10)
+        if (Dm.truthy(length(receive)))
+            SSblackbox.LogBroadcast(frequency);
 
         string spans_part = "";
         if (Dm.truthy(length(spans)))

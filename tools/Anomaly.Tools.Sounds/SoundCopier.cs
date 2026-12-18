@@ -179,6 +179,43 @@ public static class SoundCopier
             }
         }
 
+        // tg's round-end songs (SSticker's choose_round_end_song picks one from config/reboot_themes/, ticker.dm:861): copied and indexed
+        // at their tg path like the sounds, under tg's default licence (the folder has no licence note)
+        string themes = Path.Combine(options.TgRoot, "config", "reboot_themes");
+        if (Directory.Exists(themes))
+        {
+            foreach (string source in Directory.EnumerateFiles(themes, "*.ogg").Order(StringComparer.Ordinal))
+            {
+                string rel = "config/reboot_themes/" + Path.GetFileName(source);
+                try
+                {
+                    byte[] bytes = File.ReadAllBytes(source);
+                    OggInfo info = OggInfo.Read(bytes);
+                    entries.Add(new SoundIndexEntry
+                    {
+                        Path = rel, Ds = info.Deciseconds, Rate = info.SampleRate, Channels = info.Channels, Licence = Licences.Default,
+                        Format = info.Format, Bytes = bytes.Length, Where = "sound", File = rel,
+                    });
+                    totalBytes += bytes.Length;
+                    string dest = Path.Combine(options.OutputDirectory, rel);
+                    if (IsUpToDate(dest, source, bytes.Length))
+                    {
+                        upToDate++;
+                        continue;
+                    }
+                    Directory.CreateDirectory(Path.GetDirectoryName(dest));
+                    File.WriteAllBytes(dest, bytes);
+                    File.SetLastWriteTimeUtc(dest, File.GetLastWriteTimeUtc(source));
+                    copied++;
+                }
+                catch (Exception e) when (e is InvalidDataException or IOException or UnauthorizedAccessException)
+                {
+                    failed++;
+                    errors.WriteLine($"Anomaly.Tools.Sounds: {rel}: {e.Message}");
+                }
+            }
+        }
+
         // D345: tg's licence notes go beside the sounds at the same paths, so a build names each sound's authors (CC BY asks for it)
         foreach (string note in Directory.EnumerateFiles(soundRoot, "*.txt", SearchOption.AllDirectories))
         {

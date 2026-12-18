@@ -113,7 +113,7 @@ public partial class datum_admins : datum
 
         message_admins(span_adminnotice(Dm.text("[] has put [] in control of [].", key_name_admin(usr), frommob.key, tomob.name)));
         log_admin(Dm.text("[] stuffed [] into [].", key_name(usr), frommob.key, tomob.name));
-        // BLACKBOX_LOG_ADMIN_VERB("Ghost Drag Control"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Ghost Drag Control");
 
         tomob.PossessByPlayer(frommob.key);
         tomob.client?.init_verbs();
@@ -123,13 +123,35 @@ public partial class datum_admins : datum
     }
 }
 
+// tg: code/modules/admin/admin_verbs.dm:152  ADMIN_VERB(ban_panel, R_BAN, "Banning Panel", "Ban players here.", ADMIN_CATEGORY_MAIN)
+public partial class datum_admin_verb_ban_panel : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        user.holder.ban_panel();
+        BLACKBOX_LOG_ADMIN_VERB("Banning Panel");
+        await DmTask.CompletedTask;
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:156  ADMIN_VERB(unban_panel, R_BAN, "Unbanning Panel", "Unban players here.", ADMIN_CATEGORY_MAIN)
+public partial class datum_admin_verb_unban_panel : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        user.holder.unban_panel();
+        BLACKBOX_LOG_ADMIN_VERB("Unbanning Panel");
+        await DmTask.CompletedTask;
+    }
+}
+
 // tg: code/modules/admin/admin_verbs.dm:160  ADMIN_VERB(game_panel, R_ADMIN, "Game Panel", "Look at the state of the game.", ADMIN_CATEGORY_GAME)
 public partial class datum_admin_verb_game_panel : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         user.holder.Game(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Game Panel"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Game Panel");
         await DmTask.CompletedTask;
     }
 }
@@ -168,7 +190,7 @@ public partial class datum_admin_verb_spawn_atom : datum_admin_verb
             }
             menu.init_value = @object;
             await menu.ui_interact(user.mob);
-            // BLACKBOX_LOG_ADMIN_VERB("Spawn Atom"): the blackbox (not translated)
+            BLACKBOX_LOG_ADMIN_VERB("Spawn Atom");
             return;
         }
 
@@ -268,5 +290,14 @@ public partial class client : datum
             message_admins(Dm.text("Admin login: []", key_name(this)));
             return;
         }
+    }
+}
+
+// tg: code/modules/admin/admin.dm:111  ADMIN_VERB(create_or_modify_area, R_DEBUG, "Create Or Modify Area", "Create of modify an area. wow.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_create_or_modify_area : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await create_area(user.mob);
     }
 }

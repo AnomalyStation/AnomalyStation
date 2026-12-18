@@ -57,7 +57,7 @@ public partial class datum_export_material : datum_export
     }
 
     // tg: code/modules/cargo/exports/materials.dm:51
-    public override object get_amount(obj exported_item = null)
+    public override object get_amount(atom_movable exported_item = null)
     {
         if (!isitem(exported_item))
             return 0;
@@ -102,7 +102,7 @@ public partial class datum_export_material_market : datum_export_material
     }
 
     // tg: code/modules/cargo/exports/materials.dm:124
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         float dot = Dm.num(base.get_base_cost(exported_item));
         if (exported_item is not obj_item_stock_block exported_block)
@@ -112,7 +112,7 @@ public partial class datum_export_material_market : datum_export_material
     }
 
     // tg: code/modules/cargo/exports/materials.dm:132
-    public override async DmTask<object> sell_object(obj sold_item = null, datum_export_report report = null, object dry_run = null, object apply_elastic = null)
+    public override async DmTask<object> sell_object(atom_movable sold_item = null, datum_export_report report = null, object dry_run = null, object apply_elastic = null)
     {
         object dot = await base.sell_object(sold_item, report, dry_run, apply_elastic);
         if (Dm.truthy(dry_run))

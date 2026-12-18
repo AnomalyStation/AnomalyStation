@@ -123,8 +123,8 @@ public partial class obj_item_clothing_accessory_kheiral_cuffs : obj_item_clothi
     public override object worn_overlays(mutable_appearance standing = null, float? isinhands = null, object icon_file = null, float? bodyshape = null)
     {
         object dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape);
-        // DEVIATION(DV12): if(!isinhands) . += emissive_appearance(icon_file, "strandcuff_emissive", src, alpha = src.alpha), the worn cuffs'
-        // glow on the emissive plane, is not created
+        if (!Dm.truthy(isinhands))
+            Dm.append(dot as DmList, emissive_appearance(icon_file, "strandcuff_emissive", this, alpha: alpha));
         return dot;
     }
 
@@ -132,8 +132,7 @@ public partial class obj_item_clothing_accessory_kheiral_cuffs : obj_item_clothi
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): . += emissive_appearance(icon, "strand_light", src, alpha = src.alpha), the cuffs' glow on the emissive plane,
-        // is not created
+        Dm.append(dot as DmList, emissive_appearance(icon, "strand_light", this, alpha: alpha));
         return dot;
     }
 

@@ -183,6 +183,68 @@ public sealed class AdminEventsGameplayTests : IDisposable
     }
 
     [Fact]
+    public void A_forced_stray_meteor_is_the_type_the_admin_chose()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        w.Run(4 * Second);
+        boss.Session.DevCommand("admin-verb force_event");
+        w.Run(Second);
+        UiWindowState force = Window(boss, "ForceEvent");
+        Assert.True(force.Merged.Get("events").Items.Single(e => e.Get("type").Text == "/datum/round_event_control/stray_meteor").Get("has_customization").Truthy);
+
+        Act(w, boss, force, "forceevent", ("type", UiValue.Of("/datum/round_event_control/stray_meteor")), ("announce", UiValue.Of(false)));
+        // the meteors the event may throw are listed by their paths, after the "Random Meteor" run option
+        Assert.Contains(Window(boss, "ListInputWindow").Merged.Get("items").Items, i => i.Text == "/obj/effect/meteor/medium");
+        Submit(w, boss, "ListInputWindow", UiValue.Of("/obj/effect/meteor/medium"));
+        w.Run(Second);
+
+        Assert.True(In(w, () => Dm.each_cast<datum_round_event_stray_meteor>(SSevents.running).Any(e => e.chosen_meteor as Type == typeof(obj_effect_meteor_medium))));
+    }
+
+    [Fact]
+    public void A_forced_sandstorm_comes_from_the_side_the_admin_chose()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        w.Run(4 * Second);
+        boss.Session.DevCommand("admin-verb force_event");
+        w.Run(Second);
+        UiWindowState force = Window(boss, "ForceEvent");
+
+        Act(w, boss, force, "forceevent", ("type", UiValue.Of("/datum/round_event_control/sandstorm")), ("announce", UiValue.Of(false)));
+        Submit(w, boss, "ListInputWindow", UiValue.Of("Left"));
+        w.Run(Second);
+
+        Assert.True(In(w, () => Dm.each_cast<datum_round_event_sandstorm>(SSevents.running).Any(e => Dm.eq(e.start_side, Dm.WEST))));
+    }
+
+    [Fact]
+    public void The_space_vines_asks_for_its_mutations_with_checkboxes()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        w.Run(4 * Second);
+        boss.Session.DevCommand("admin-verb force_event");
+        w.Run(Second);
+        UiWindowState force = Window(boss, "ForceEvent");
+
+        // the set_location setup asks first (a turf of the admin or none), then the mutations, the potency and the production
+        Act(w, boss, force, "forceevent", ("type", UiValue.Of("/datum/round_event_control/spacevine")), ("announce", UiValue.Of(false)));
+        Choose(w, boss, "Yes");
+        Choose(w, boss, "Custom");
+        UiWindowState boxes = Window(boss, "CheckboxInput");
+        Assert.NotNull(boxes);
+        string mutation = boxes.Merged.Get("items").Items.First().Text;
+        Submit(w, boss, "CheckboxInput", UiValue.ListOf(new[] { UiValue.ListOf(new[] { UiValue.Of(mutation), UiValue.Of(1) }) }));
+        Submit(w, boss, "NumberInputModal", UiValue.Of(77));
+        Submit(w, boss, "NumberInputModal", UiValue.Of(3));
+
+        // the event ends at once; what stays is the vine it planted with the one mutation the admin ticked
+        Assert.True(In(w, () => Dm.each<obj_structure_spacevine>(get_turf(w.MobOf(boss)).contents).Any(v => Dm.length(v.mutations) == 1 && Dm.text("[]", ((object)Dm.each<datum_spacevine_mutation>(v.mutations).First()).GetType()) == mutation)));
+    }
+
+    [Fact]
     public void A_command_report_reaches_the_players_and_the_command_name_is_restored()
     {
         using var w = new RealHeadlessWorld(config: Config());

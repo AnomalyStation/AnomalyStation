@@ -10,10 +10,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The panel and its buttons but the ones whose systems are not translated: they tell the admin and leave a deferred leaf (the
-// `deferred` helper below): the lists of bombers, signalers, law changes, the manifest, DNA and fingerprints, the CTF toggles, the
+// `deferred` helper below): the lists of bombers, signalers, law changes, the manifest, DNA and fingerprints, the
 // Thunderdome reset, Anonymous Names, Triple AI, There Can Be Only One, Summon Guns, Magic and Events, the Tower of Babel, the Custom
-// Portal Storm, Everyone is the antag, Chinese Cartoons, Make N.E.R.D. and Fully Immerse. Not translated: the blackbox counts and
-// the everyone_is_an_antag_controller (it needs the antagonists of the deferred button).
+// Portal Storm, Everyone is the antag, Chinese Cartoons, Make N.E.R.D. and Fully Immerse. The deferred buttons
+// leave out their blackbox counts. Not translated: the everyone_is_an_antag_controller (it needs the antagonists of the deferred button).
 
 public static partial class GlobalProcs
 {
@@ -23,13 +23,16 @@ public static partial class GlobalProcs
     {
         datum_secrets_menu tgui = Dm.@new<datum_secrets_menu>(user);
         await tgui.ui_interact(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Secrets Panel"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Secrets Panel");
     }
 }
 
 // tg: code/modules/admin/verbs/secrets.dm:8
 public partial class datum_secrets_menu : datum
 {
+    // tg: code/modules/admin/verbs/secrets.dm:43  #define HIGHLANDER_DELAY_TEXT
+    private const string HIGHLANDER_DELAY_TEXT = "40 seconds (crush the hope of a normal shift)";
+
     // tg: code/modules/admin/verbs/secrets.dm:13
     public override async DmTask New(params object[] __extra)
     {
@@ -189,9 +192,30 @@ public partial class datum_secrets_menu : datum
                 holder.holder.list_fingerprints(user);
                 break;
             case "ctfbutton":
-            case "ctf_instagib":
-                deferred(user, "Capture the Flag toggles", "capture_the_flag");
+                await toggle_id_ctf(holder, CTF_GHOST_CTF_GAME_ID);
                 break;
+            case "ctf_instagib":
+            {
+                if (!funmin)
+                    return dot;
+                if (GLOB.ctf_games.Count <= 0)
+                {
+                    await tgui_alert(usr, "No CTF games are set up.");
+                    return dot;
+                }
+                object selected_game = await tgui_input_list(usr, "Select a CTF game to ruin.", "Instagib Mode", GLOB.ctf_games);
+                if (selected_game == null)
+                    return dot;
+                datum_ctf_controller ctf_controller = GLOB.ctf_games[selected_game] as datum_ctf_controller;
+                object choice = await tgui_alert(usr, Dm.text("[] mode?", Dm.truthy(ctf_controller.instagib_mode) ? "Return to standard" : "Enable instagib"), "Instagib Mode", Dm.list("Yes", "No"));
+                if (!Dm.eq(choice, "Yes"))
+                    return dot;
+                ctf_controller.toggle_instagib_mode();
+                string mode_text = Dm.truthy(ctf_controller.instagib_mode) ? "enabled" : "disabled";
+                message_admins(Dm.text("[] [] instagib mode in CTF game: []", key_name_admin(holder), mode_text, selected_game));
+                log_admin(Dm.text("[] [] instagib mode in CTF game: []", key_name_admin(holder), mode_text, selected_game));
+                break;
+            }
             case "tdomereset":
                 deferred(user, "Reset Thunderdome", "the thunderdome map template");
                 break;
@@ -220,6 +244,7 @@ public partial class datum_secrets_menu : datum
                 break;
             }
             case "moveferry":
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Send CentCom Ferry"));
                 if (!Dm.truthy(await SSshuttle.toggleShuttle("ferry", "ferry_home", "ferry_away")))
                 {
                     message_admins(Dm.text("[] moved the CentCom ferry", key_name_admin(holder)));
@@ -233,6 +258,7 @@ public partial class datum_secrets_menu : datum
                 {
                     float new_perma = Dm.truthy(A.perma_docked) ? FALSE : TRUE;
                     A.perma_docked = new_perma;
+                    SSblackbox?.record_feedback("nested tally", "admin_toggle", 1, Dm.list("Permadock Arrivals Shuttle", Dm.truthy(new_perma) ? "Enabled" : "Disabled"));
                     message_admins(Dm.text("[] [] the arrivals shuttle", key_name_admin(holder), Dm.truthy(new_perma) ? "stopped" : "started"));
                     log_admin(Dm.text("[] [] the arrivals shuttle", key_name(holder), Dm.truthy(new_perma) ? "stopped" : "started"));
                 }
@@ -241,6 +267,7 @@ public partial class datum_secrets_menu : datum
                 break;
             }
             case "movelaborshuttle":
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Send Labor Shuttle"));
                 if (!Dm.truthy(await SSshuttle.toggleShuttle("laborcamp", "laborcamp_home", "laborcamp_away")))
                 {
                     message_admins(Dm.text("[] moved labor shuttle", key_name_admin(holder)));
@@ -252,6 +279,7 @@ public partial class datum_secrets_menu : datum
             {
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Virus Outbreak"));
                 datum_round_event_control @event = null;
                 object prompt = await tgui_alert(usr, "What disease system do you want?", "Disease Setup", Dm.list("Advanced", "Simple", "Make Your Own"));
                 switch (Dm.str(prompt))
@@ -283,6 +311,7 @@ public partial class datum_secrets_menu : datum
                 object result = await tgui_input_list(holder, "Please choose a new species", "Species", sortTim(GLOB.species_list, "/proc/" + nameof(GlobalProcs.cmp_text_asc)) as DmList);
                 if (Dm.truthy(result))
                 {
+                    SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Mass Species Change", Dm.text("[]", result)));
                     log_admin(Dm.text("[] turned all humans into []", key_name(holder), result));
                     message_admins(Dm.text("\\blue [] turned all humans into []", key_name_admin(holder), result));
                     object newtype = GLOB.species_list[result];
@@ -294,6 +323,7 @@ public partial class datum_secrets_menu : datum
             case "power":
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Power All APCs"));
                 log_admin(Dm.text("[] made all areas powered", key_name(holder)));
                 message_admins(span_adminnotice(Dm.text("[] made all areas powered", key_name_admin(holder))));
                 await power_restore();
@@ -301,6 +331,7 @@ public partial class datum_secrets_menu : datum
             case "unpower":
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Depower All APCs"));
                 log_admin(Dm.text("[] made all areas unpowered", key_name(holder)));
                 message_admins(span_adminnotice(Dm.text("[] made all areas unpowered", key_name_admin(holder))));
                 await power_failure();
@@ -308,6 +339,7 @@ public partial class datum_secrets_menu : datum
             case "quickpower":
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Power All SMESs"));
                 log_admin(Dm.text("[] made all SMESs powered", key_name(holder)));
                 message_admins(span_adminnotice(Dm.text("[] made all SMESs powered", key_name_admin(holder))));
                 await power_restore_quick();
@@ -320,12 +352,20 @@ public partial class datum_secrets_menu : datum
             case "tripleAI":
                 if (!funmin)
                     return dot;
-                deferred(user, "Triple AI mode", "the triple AI station trait's admin button");
+                holder.triple_ai();
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Triple AI"));
                 break;
             case "onlyone":
                 if (!funmin)
                     return dot;
-                deferred(user, "There Can Be Only One", "the highlander");
+                object response = await tgui_alert(usr, "Delay by 40 seconds?", "There can, in fact, only be one", Dm.list("Instant!", HIGHLANDER_DELAY_TEXT));
+                if (Dm.eq(response, "Instant!"))
+                    await holder.only_one();
+                else if (Dm.eq(response, HIGHLANDER_DELAY_TEXT))
+                    holder.only_one_delayed();
+                else
+                    return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("There Can Be Only One"));
                 break;
             case "guns":
                 if (!funmin)
@@ -353,6 +393,7 @@ public partial class datum_secrets_menu : datum
             {
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Egalitarian Station"));
                 foreach (obj_machinery_door_airlock airlock in Dm.each<obj_machinery_door_airlock>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_door_airlock))))
                 {
                     object airlock_area = get_area(airlock);
@@ -393,6 +434,7 @@ public partial class datum_secrets_menu : datum
                 object new_timer = await tgui_input_number(usr, "How long should the shuttle remain in transit?", "When are we droppin' boys?", 180, 600);
                 if (new_timer == null || SSshuttle.emergency.mode != SHUTTLE_ESCAPE)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Send Shuttle Back"));
                 message_admins(Dm.text("[] sent the escape shuttle back to the station", key_name_admin(holder)));
                 if (!Dm.eq(make_announcement, "No"))
                 {
@@ -414,6 +456,7 @@ public partial class datum_secrets_menu : datum
             {
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Tap Ore Vents"));
                 int vent_count = 0;
                 foreach (obj_structure_ore_vent vent in Dm.each_cast<obj_structure_ore_vent>(SSore_generation.possible_vents.Copy()))
                 {
@@ -429,6 +472,7 @@ public partial class datum_secrets_menu : datum
             case "blackout":
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Break All Lights"));
                 message_admins(Dm.text("[] broke all lights", key_name_admin(holder)));
                 foreach (obj_machinery_light L in Dm.each<obj_machinery_light>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_light))))
                 {
@@ -439,6 +483,7 @@ public partial class datum_secrets_menu : datum
             case "whiteout":
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Fix All Lights"));
                 message_admins(Dm.text("[] fixed all lights", key_name_admin(holder)));
                 foreach (obj_machinery_light L in Dm.each<obj_machinery_light>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_light))))
                 {
@@ -456,6 +501,7 @@ public partial class datum_secrets_menu : datum
             {
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Bomb Cap"));
                 object newBombCap = await tgui_input_number(holder, "What would you like the new bomb cap to be. (entered as the light damage range (the 3rd number in common (1,2,3) notation)) Must be above 4)", "New Bomb Cap", GLOB.MAX_EX_LIGHT_RANGE, 1000, 5);
                 if (newBombCap == null || !Dm.truthy(await config.Set(typeof(datum_config_entry_number_bombcap), newBombCap)))
                     return dot;
@@ -497,6 +543,7 @@ public partial class datum_secrets_menu : datum
             case "monkey":
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Monkeyize All Humans"));
                 message_admins(Dm.text("[] made everyone into monkeys.", key_name_admin(holder)));
                 log_admin(Dm.text("[] made everyone into monkeys.", key_name_admin(holder)));
                 foreach (mob_living_carbon_human human_mob in Dm.each_cast<mob_living_carbon_human>(GLOB.human_list.Copy()))
@@ -510,6 +557,7 @@ public partial class datum_secrets_menu : datum
             case "massbraindamage":
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("Mass Braindamage"));
                 foreach (mob_living_carbon_human human_mob in Dm.each<mob_living_carbon_human>(GLOB.player_list.Copy()))
                 {
                     to_chat(human_mob, span_bolddanger("You suddenly feel stupid."), confidential: TRUE);
@@ -619,6 +667,7 @@ public partial class datum_secrets_menu : datum
             case "fix_gravity":
                 if (!funmin)
                     return dot;
+                SSblackbox?.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("fix_gravity"));
                 message_admins(Dm.text("[] fixed the gravity generator.", key_name_admin(holder)));
 
                 foreach (obj_machinery_gravity_generator_main the_generator in Dm.each<obj_machinery_gravity_generator_main>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_gravity_generator_main))))

@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // The whole file (D325: the disposal system): the disposal machine (its air, the flush into the pipes, the expel of what comes back,
 // stuffing a mob or a body bag in, the rat king's rummage, a shove into it, a push broom's sweep), the disposal bin (its window,
 // DisposalUnit; its pump charging from the room's air; the mounted destination tagger; the critter living in it) and the delivery
-// chute. The bin's emissive lights are DV12.
+// chute.
 
 public partial class datum_controller_global_vars : datum_controller
 {
@@ -823,16 +823,23 @@ public partial class obj_machinery_disposal_bin : obj_machinery_disposal
             return dot;
 
         //check for items in disposal - occupied light
-        // DEVIATION(DV12): each light's emissive_appearance(icon, "...-glow", src, alpha = src.alpha) on the emissive plane is not created
-        // (lighting planes and emissives are not ported)
         if (Dm.truthy(length(contents)))
+        {
             Dm.append(ref dot, "dispover-full");
+            Dm.append(ref dot, emissive_appearance(icon, "dispover-full", this, alpha: alpha));
+        }
 
         //charging and ready light
         if (Dm.truthy(pressure_charging))
+        {
             Dm.append(ref dot, "dispover-charge");
+            Dm.append(ref dot, emissive_appearance(icon, "dispover-charge-glow", this, alpha: alpha));
+        }
         else if (Dm.truthy(full_pressure))
+        {
             Dm.append(ref dot, "dispover-ready");
+            Dm.append(ref dot, emissive_appearance(icon, "dispover-ready-glow", this, alpha: alpha));
+        }
         return dot;
     }
 

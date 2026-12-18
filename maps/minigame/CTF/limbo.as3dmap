@@ -1,0 +1,1918 @@
+anomaly-map 1
+source _maps/minigame/CTF/limbo.dmm tg 1d99bd7f
+size 39 65 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+1,32: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+2,32: /obj/effect/portal/permanent{id = "portal3"} | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+3,32: /turf/open/floor/cult | /area/centcom/ctf
+4,32: /turf/open/floor/cult | /area/centcom/ctf
+5,32: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+6,32: /turf/open/floor/cult | /area/centcom/ctf
+7,32: /turf/open/floor/cult | /area/centcom/ctf
+8,32: /turf/open/floor/cult | /area/centcom/ctf
+9,32: /turf/open/floor/cult | /area/centcom/ctf
+10,32: /turf/open/floor/cult | /area/centcom/ctf
+11,32: /turf/open/floor/cult | /area/centcom/ctf
+12,32: /turf/open/floor/cult | /area/centcom/ctf
+13,32: /turf/open/floor/cult | /area/centcom/ctf
+14,32: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,32: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,32: /obj/effect/turf_decal/tile/green/half/contrasted{dir = 4} | /turf/open/floor/cult | /area/centcom/ctf
+17,32: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+18,32: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+19,32: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+20,32: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+21,32: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+22,32: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+23,32: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+24,32: /obj/effect/turf_decal/tile/green/half/contrasted{dir = 8} | /turf/open/floor/cult | /area/centcom/ctf
+25,32: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,32: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,32: /turf/open/floor/cult | /area/centcom/ctf
+28,32: /turf/open/floor/cult | /area/centcom/ctf
+29,32: /turf/open/floor/cult | /area/centcom/ctf
+30,32: /turf/open/floor/cult | /area/centcom/ctf
+31,32: /turf/open/floor/cult | /area/centcom/ctf
+32,32: /turf/open/floor/cult | /area/centcom/ctf
+1,31: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+2,31: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+3,31: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+4,31: /turf/open/floor/cult | /area/centcom/ctf
+5,31: /turf/open/floor/cult | /area/centcom/ctf
+6,31: /turf/open/floor/cult | /area/centcom/ctf
+7,31: /turf/closed/indestructible/cult | /area/centcom/ctf
+8,31: /turf/open/floor/cult | /area/centcom/ctf
+9,31: /obj/effect/turf_decal/tile/red/half/contrasted | /turf/open/floor/cult | /area/centcom/ctf
+10,31: /turf/open/floor/cult | /area/centcom/ctf
+11,31: /turf/open/floor/cult | /area/centcom/ctf
+12,31: /turf/open/floor/cult | /area/centcom/ctf
+13,31: /turf/open/floor/cult | /area/centcom/ctf
+14,31: /turf/open/floor/cult | /area/centcom/ctf
+15,31: /turf/open/floor/cult | /area/centcom/ctf
+16,31: /obj/effect/turf_decal/tile/green{dir = 4} | /turf/open/floor/cult | /area/centcom/ctf
+17,31: /obj/effect/turf_decal/tile/green/anticorner/contrasted{dir = 4} | /turf/open/floor/cult | /area/centcom/ctf
+18,31: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+19,31: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+20,31: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+21,31: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+22,31: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+23,31: /obj/effect/turf_decal/tile/green/anticorner/contrasted{dir = 1} | /turf/open/floor/cult | /area/centcom/ctf
+24,31: /obj/effect/turf_decal/tile/green{dir = 1} | /turf/open/floor/cult | /area/centcom/ctf
+25,31: /turf/open/floor/cult | /area/centcom/ctf
+26,31: /turf/open/floor/cult | /area/centcom/ctf
+27,31: /turf/open/floor/cult | /area/centcom/ctf
+28,31: /turf/open/floor/cult | /area/centcom/ctf
+29,31: /turf/open/floor/cult | /area/centcom/ctf
+30,31: /turf/open/floor/cult | /area/centcom/ctf
+31,31: /turf/open/floor/cult | /area/centcom/ctf
+32,31: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+3,30: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+4,30: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+5,30: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+6,30: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+7,30: /turf/closed/indestructible/cult | /area/centcom/ctf
+8,30: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+9,30: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+10,30: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+11,30: /turf/closed/indestructible/cult | /area/centcom/ctf
+12,30: /turf/open/floor/cult | /area/centcom/ctf
+13,30: /turf/open/floor/cult | /area/centcom/ctf
+14,30: /turf/open/floor/cult | /area/centcom/ctf
+15,30: /turf/open/floor/cult | /area/centcom/ctf
+16,30: /turf/open/floor/cult | /area/centcom/ctf
+17,30: /obj/effect/turf_decal/tile/green{dir = 4} | /turf/open/floor/cult | /area/centcom/ctf
+18,30: /obj/effect/turf_decal/tile/green/anticorner/contrasted{dir = 4} | /turf/open/floor/cult | /area/centcom/ctf
+19,30: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+20,30: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+21,30: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+22,30: /obj/effect/turf_decal/tile/green/anticorner/contrasted{dir = 1} | /turf/open/floor/cult | /area/centcom/ctf
+23,30: /obj/effect/turf_decal/tile/green{dir = 1} | /turf/open/floor/cult | /area/centcom/ctf
+24,30: /turf/open/floor/cult | /area/centcom/ctf
+25,30: /turf/open/floor/cult | /area/centcom/ctf
+26,30: /turf/open/floor/cult | /area/centcom/ctf
+27,30: /turf/open/floor/cult | /area/centcom/ctf
+28,30: /turf/open/floor/cult | /area/centcom/ctf
+29,30: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+30,30: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,30: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+32,30: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+7,29: /turf/closed/indestructible/cult | /area/centcom/ctf
+8,29: /turf/open/lava | /area/centcom/ctf
+9,29: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+10,29: /turf/open/lava | /area/centcom/ctf
+11,29: /turf/closed/indestructible/cult | /area/centcom/ctf
+12,29: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+13,29: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,29: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,29: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,29: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,29: /turf/open/floor/cult | /area/centcom/ctf
+18,29: /obj/effect/turf_decal/tile/green{dir = 4} | /turf/open/floor/cult | /area/centcom/ctf
+19,29: /obj/effect/turf_decal/tile/green/half/contrasted{dir = 1} | /turf/open/floor/cult | /area/centcom/ctf
+20,29: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,29: /obj/effect/turf_decal/tile/green/half/contrasted{dir = 1} | /turf/open/floor/cult | /area/centcom/ctf
+22,29: /obj/effect/turf_decal/tile/green{dir = 1} | /turf/open/floor/cult | /area/centcom/ctf
+23,29: /turf/open/floor/cult | /area/centcom/ctf
+24,29: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+25,29: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,29: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,29: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,29: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+29,29: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+7,28: /turf/closed/indestructible/cult | /area/centcom/ctf
+8,28: /turf/open/lava | /area/centcom/ctf
+9,28: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+10,28: /turf/open/lava | /area/centcom/ctf
+11,28: /turf/closed/indestructible/cult | /area/centcom/ctf
+16,28: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,28: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+18,28: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,28: /turf/open/floor/cult | /area/centcom/ctf
+20,28: /turf/open/floor/cult | /area/centcom/ctf
+21,28: /turf/open/floor/cult | /area/centcom/ctf
+22,28: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,28: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+24,28: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+7,27: /turf/closed/indestructible/cult | /area/centcom/ctf
+8,27: /turf/open/lava | /area/centcom/ctf
+9,27: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+10,27: /turf/open/lava | /area/centcom/ctf
+11,27: /turf/closed/indestructible/cult | /area/centcom/ctf
+16,27: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,27: /turf/open/floor/cult | /area/centcom/ctf
+18,27: /turf/open/floor/cult | /area/centcom/ctf
+19,27: /turf/open/floor/cult | /area/centcom/ctf
+20,27: /turf/open/floor/cult | /area/centcom/ctf
+21,27: /turf/open/floor/cult | /area/centcom/ctf
+22,27: /turf/open/floor/cult | /area/centcom/ctf
+23,27: /turf/open/floor/cult | /area/centcom/ctf
+24,27: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+7,26: /turf/closed/indestructible/cult | /area/centcom/ctf
+8,26: /turf/open/lava | /area/centcom/ctf
+9,26: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+10,26: /turf/open/lava | /area/centcom/ctf
+11,26: /turf/closed/indestructible/cult | /area/centcom/ctf
+12,26: /turf/closed/indestructible/cult | /area/centcom/ctf
+13,26: /turf/closed/indestructible/cult | /area/centcom/ctf
+14,26: /turf/closed/indestructible/cult | /area/centcom/ctf
+15,26: /turf/closed/indestructible/cult | /area/centcom/ctf
+16,26: /turf/closed/indestructible/cult | /area/centcom/ctf
+17,26: /turf/open/floor/cult | /area/centcom/ctf
+18,26: /turf/open/floor/cult | /area/centcom/ctf
+19,26: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+20,26: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+21,26: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+22,26: /turf/open/floor/cult | /area/centcom/ctf
+23,26: /turf/open/floor/cult | /area/centcom/ctf
+24,26: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,26: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,26: /turf/closed/indestructible/wood | /area/centcom/ctf
+7,25: /turf/closed/indestructible/cult | /area/centcom/ctf
+8,25: /turf/open/lava | /area/centcom/ctf
+9,25: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+10,25: /turf/open/lava | /area/centcom/ctf
+11,25: /turf/open/lava | /area/centcom/ctf
+12,25: /turf/open/lava | /area/centcom/ctf
+13,25: /turf/open/lava | /area/centcom/ctf
+14,25: /turf/open/lava | /area/centcom/ctf
+15,25: /turf/open/lava | /area/centcom/ctf
+16,25: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,25: /turf/open/floor/cult | /area/centcom/ctf
+18,25: /turf/open/floor/cult | /area/centcom/ctf
+19,25: /turf/open/floor/cult | /area/centcom/ctf
+20,25: /turf/open/floor/cult | /area/centcom/ctf
+21,25: /turf/open/floor/cult | /area/centcom/ctf
+22,25: /turf/open/floor/cult | /area/centcom/ctf
+23,25: /turf/open/floor/cult | /area/centcom/ctf
+24,25: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,25: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,25: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door10"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,24: /turf/closed/indestructible/cult | /area/centcom/ctf
+8,24: /turf/open/lava | /area/centcom/ctf
+9,24: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+10,24: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+11,24: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+12,24: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+13,24: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+14,24: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,24: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,24: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,24: /obj/effect/turf_decal/tile/red/half/contrasted{dir = 8} | /turf/open/floor/cult | /area/centcom/ctf
+18,24: /turf/open/floor/cult | /area/centcom/ctf
+19,24: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+20,24: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+21,24: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+22,24: /turf/open/floor/cult | /area/centcom/ctf
+23,24: /turf/open/floor/cult | /area/centcom/ctf
+24,24: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,24: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,24: /turf/closed/indestructible/wood | /area/centcom/ctf
+7,23: /turf/closed/indestructible/cult | /area/centcom/ctf
+8,23: /turf/open/lava | /area/centcom/ctf
+9,23: /turf/open/lava | /area/centcom/ctf
+10,23: /turf/open/lava | /area/centcom/ctf
+11,23: /turf/open/lava | /area/centcom/ctf
+12,23: /turf/open/lava | /area/centcom/ctf
+13,23: /turf/open/lava | /area/centcom/ctf
+14,23: /turf/open/lava | /area/centcom/ctf
+15,23: /turf/open/lava | /area/centcom/ctf
+16,23: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,23: /turf/open/floor/cult | /area/centcom/ctf
+18,23: /turf/open/floor/cult | /area/centcom/ctf
+19,23: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+21,23: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+22,23: /turf/open/floor/cult | /area/centcom/ctf
+23,23: /turf/open/floor/cult | /area/centcom/ctf
+24,23: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,23: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,23: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,22: /turf/closed/indestructible/wood | /area/centcom/ctf
+5,22: /turf/closed/indestructible/wood | /area/centcom/ctf
+6,22: /turf/closed/indestructible/wood | /area/centcom/ctf
+7,22: /turf/closed/indestructible/cult | /area/centcom/ctf
+8,22: /turf/closed/indestructible/cult | /area/centcom/ctf
+9,22: /turf/closed/indestructible/cult | /area/centcom/ctf
+10,22: /turf/closed/indestructible/cult | /area/centcom/ctf
+11,22: /turf/closed/indestructible/cult | /area/centcom/ctf
+12,22: /turf/closed/indestructible/cult | /area/centcom/ctf
+13,22: /turf/closed/indestructible/cult | /area/centcom/ctf
+14,22: /turf/closed/indestructible/cult | /area/centcom/ctf
+15,22: /turf/closed/indestructible/cult | /area/centcom/ctf
+16,22: /turf/closed/indestructible/cult | /area/centcom/ctf
+17,22: /obj/effect/turf_decal/tile/yellow | /turf/open/floor/cult | /area/centcom/ctf
+18,22: /obj/effect/turf_decal/tile/yellow{dir = 8} | /turf/open/floor/cult | /area/centcom/ctf
+19,22: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+21,22: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+22,22: /obj/effect/turf_decal/tile/yellow | /turf/open/floor/cult | /area/centcom/ctf
+23,22: /obj/effect/turf_decal/tile/yellow{dir = 8} | /turf/open/floor/cult | /area/centcom/ctf
+24,22: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,22: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,22: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door8"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+4,21: /turf/closed/indestructible/wood | /area/centcom/ctf
+5,21: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door2"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+6,21: /turf/closed/indestructible/wood | /area/centcom/ctf
+16,21: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,21: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,21: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,21: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+21,21: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+22,21: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,21: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,21: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,21: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,21: /turf/closed/indestructible/wood | /area/centcom/ctf
+1,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+5,20: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+6,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+7,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+16,20: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,20: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,20: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,20: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+21,20: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+22,20: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,20: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,20: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+1,19: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,19: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door9"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+3,19: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+4,19: /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,19: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+6,19: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,19: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+8,19: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door10"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+9,19: /turf/closed/indestructible/wood | /area/centcom/ctf
+14,19: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,19: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,19: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,19: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,19: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,19: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+20,19: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+21,19: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+22,19: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,19: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,19: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+25,19: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,19: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,19: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,19: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door6"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+1,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,18: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,18: /obj/structure/barricade/security/ctf | /turf/open/floor/wood | /area/centcom/ctf
+6,18: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,18: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,18: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,18: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,18: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,18: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,18: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,18: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,18: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,18: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,18: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,18: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,18: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,18: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,18: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,18: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+1,17: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,17: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,17: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,17: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,17: /obj/structure/barricade/security/ctf | /turf/open/floor/wood | /area/centcom/ctf
+6,17: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,17: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,17: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,17: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,17: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,17: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,17: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,17: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+1,16: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,16: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door7"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+3,16: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+4,16: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,16: /turf/open/floor/wood | /area/centcom/ctf
+6,16: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,16: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+8,16: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door8"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+9,16: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,16: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,16: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,16: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,16: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,16: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,16: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,16: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,16: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,16: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,16: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,16: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,16: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,16: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,16: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,16: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+30,16: /turf/closed/indestructible/wood | /area/centcom/ctf
+31,16: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,16: /turf/closed/indestructible/wood | /area/centcom/ctf
+1,15: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,15: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,15: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,15: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,15: /obj/structure/barricade/security/ctf | /turf/open/floor/wood | /area/centcom/ctf
+6,15: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,15: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,15: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,15: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,15: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,15: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,15: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,15: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+30,15: /turf/closed/indestructible/wood | /area/centcom/ctf
+31,15: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door1"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+32,15: /turf/closed/indestructible/wood | /area/centcom/ctf
+1,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,14: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,14: /obj/structure/barricade/security/ctf | /turf/open/floor/wood | /area/centcom/ctf
+6,14: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+18,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,14: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,14: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,14: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+24,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+25,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,14: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+29,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+30,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+31,14: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+32,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+1,13: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,13: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door5"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+3,13: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+4,13: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,13: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+6,13: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,13: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+8,13: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door6"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+9,13: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,13: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,13: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,13: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+28,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+29,13: /obj/effect/turf_decal/siding/wood/corner | /obj/effect/turf_decal/siding/red{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+30,13: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+31,13: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+32,13: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+1,12: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,12: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,12: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,12: /turf/closed/indestructible/wood | /area/centcom/ctf
+5,12: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+6,12: /turf/closed/indestructible/wood | /area/centcom/ctf
+7,12: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,12: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,12: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,12: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+28,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+29,12: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/effect/turf_decal/siding/red{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+30,12: /turf/open/floor/wood | /area/centcom/ctf
+31,12: /turf/open/floor/wood | /area/centcom/ctf
+32,12: /turf/open/floor/wood | /area/centcom/ctf
+4,11: /turf/closed/indestructible/wood | /area/centcom/ctf
+5,11: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door1"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+6,11: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,11: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+28,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+29,11: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/effect/turf_decal/siding/red{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+30,11: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+31,11: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+32,11: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+4,10: /turf/closed/indestructible/wood | /area/centcom/ctf
+5,10: /turf/closed/indestructible/wood | /area/centcom/ctf
+6,10: /turf/closed/indestructible/wood | /area/centcom/ctf
+7,10: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,10: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+9,10: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+10,10: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+11,10: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+12,10: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+13,10: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,10: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,10: /turf/closed/indestructible/wood | /area/centcom/ctf
+29,10: /turf/closed/indestructible/wood | /area/centcom/ctf
+30,10: /turf/closed/indestructible/wood | /area/centcom/ctf
+31,10: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+32,10: /turf/closed/indestructible/wood | /area/centcom/ctf
+7,9: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,9: /obj/effect/turf_decal/siding/yellow{dir = 9} | /obj/structure/bookcase/random{resistance_flags = 64} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+9,9: /obj/effect/turf_decal/siding/yellow{dir = 1} | /obj/effect/turf_decal/siding/yellow/corner | /obj/structure/bookcase/random{resistance_flags = 64} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+10,9: /obj/effect/turf_decal/siding/yellow{dir = 1} | /obj/effect/turf_decal/siding/yellow | /obj/structure/showcase/wizard | /turf/open/floor/carpet/orange | /area/centcom/ctf
+11,9: /obj/effect/turf_decal/siding/yellow{dir = 1} | /obj/effect/turf_decal/siding/yellow/corner{dir = 8} | /obj/structure/bookcase/random{resistance_flags = 64} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+12,9: /obj/effect/turf_decal/siding/yellow{dir = 5} | /obj/structure/bookcase/random{resistance_flags = 64} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+13,9: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,9: /obj/structure/trap/ctf/yellow | /obj/effect/turf_decal/siding/yellow{dir = 8} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+15,9: /obj/structure/trap/ctf/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+16,9: /obj/structure/trap/ctf/yellow | /obj/effect/turf_decal/siding/yellow{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+17,9: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+18,9: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,9: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+20,9: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+21,9: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+22,9: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,9: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+24,9: /obj/structure/trap/ctf/yellow | /obj/effect/turf_decal/siding/yellow{dir = 8} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+25,9: /obj/structure/trap/ctf/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+26,9: /obj/structure/trap/ctf/yellow | /obj/effect/turf_decal/siding/yellow{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+27,9: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+30,9: /turf/closed/indestructible/wood | /area/centcom/ctf
+31,9: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door2"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+32,9: /turf/closed/indestructible/wood | /area/centcom/ctf
+7,8: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,8: /obj/effect/turf_decal/siding/yellow{dir = 8} | /obj/effect/turf_decal/siding/yellow/corner | /turf/open/floor/carpet/orange | /area/centcom/ctf
+9,8: /obj/effect/turf_decal/siding/yellow{dir = 6} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+10,8: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+11,8: /obj/effect/turf_decal/siding/yellow{dir = 10} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+12,8: /obj/effect/turf_decal/siding/yellow{dir = 4} | /obj/effect/turf_decal/siding/yellow/corner{dir = 8} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+13,8: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,8: /obj/effect/turf_decal/siding/yellow{dir = 8} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+15,8: /turf/open/floor/carpet/orange | /area/centcom/ctf
+16,8: /obj/effect/turf_decal/siding/yellow/corner{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+17,8: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+18,8: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+19,8: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+20,8: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+21,8: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+22,8: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+23,8: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+24,8: /obj/effect/turf_decal/siding/yellow/corner{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+25,8: /turf/open/floor/carpet/orange | /area/centcom/ctf
+26,8: /obj/effect/turf_decal/siding/yellow{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+27,8: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+30,8: /turf/closed/indestructible/wood | /area/centcom/ctf
+31,8: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,8: /turf/closed/indestructible/wood | /area/centcom/ctf
+7,7: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,7: /obj/effect/turf_decal/siding/yellow{dir = 8} | /obj/effect/turf_decal/siding/yellow{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+9,7: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+10,7: /obj/machinery/ctf/spawner/yellow | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+11,7: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+12,7: /obj/effect/turf_decal/siding/yellow{dir = 4} | /obj/effect/turf_decal/siding/yellow{dir = 8} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+13,7: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,7: /obj/effect/turf_decal/siding/yellow{dir = 10} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+15,7: /obj/effect/turf_decal/siding/yellow/corner{dir = 8} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+16,7: /turf/open/floor/carpet/orange | /area/centcom/ctf
+17,7: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/orange | /area/centcom/ctf
+18,7: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/orange | /area/centcom/ctf
+19,7: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/orange | /area/centcom/ctf
+20,7: /turf/open/floor/carpet/orange | /area/centcom/ctf
+21,7: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/orange | /area/centcom/ctf
+22,7: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/orange | /area/centcom/ctf
+23,7: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/orange | /area/centcom/ctf
+24,7: /turf/open/floor/carpet/orange | /area/centcom/ctf
+25,7: /obj/effect/turf_decal/siding/yellow/corner | /turf/open/floor/carpet/orange | /area/centcom/ctf
+26,7: /obj/effect/turf_decal/siding/yellow{dir = 6} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+27,7: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+7,6: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,6: /obj/effect/turf_decal/siding/yellow{dir = 8} | /obj/effect/turf_decal/siding/yellow/corner{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+9,6: /obj/effect/turf_decal/siding/yellow{dir = 5} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+10,6: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+11,6: /obj/effect/turf_decal/siding/yellow{dir = 9} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+12,6: /obj/effect/turf_decal/siding/yellow{dir = 4} | /obj/effect/turf_decal/siding/yellow/corner{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+13,6: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,6: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,6: /obj/effect/turf_decal/siding/yellow{dir = 10} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+16,6: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+17,6: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+18,6: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+19,6: /obj/effect/turf_decal/siding/yellow/corner{dir = 8} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+20,6: /turf/open/floor/carpet/orange | /area/centcom/ctf
+21,6: /obj/effect/turf_decal/siding/yellow/corner | /turf/open/floor/carpet/orange | /area/centcom/ctf
+22,6: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+23,6: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+24,6: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+25,6: /obj/effect/turf_decal/siding/yellow{dir = 6} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+26,6: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,6: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+7,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,5: /obj/effect/turf_decal/siding/yellow{dir = 8} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+9,5: /obj/effect/turf_decal/siding/yellow/corner{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+10,5: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+11,5: /obj/effect/turf_decal/siding/yellow/corner{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+12,5: /obj/effect/turf_decal/siding/yellow/corner{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+13,5: /obj/effect/turf_decal/siding/yellow{dir = 5} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+14,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+18,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,5: /obj/effect/turf_decal/siding/yellow{dir = 8} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+20,5: /turf/open/floor/carpet/orange | /area/centcom/ctf
+21,5: /obj/effect/turf_decal/siding/yellow{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+22,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+24,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+25,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+29,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+30,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+32,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+7,4: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,4: /obj/effect/turf_decal/siding/yellow{dir = 8} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+9,4: /turf/open/floor/carpet/orange | /area/centcom/ctf
+10,4: /turf/open/floor/carpet/orange | /area/centcom/ctf
+11,4: /turf/open/floor/carpet/orange | /area/centcom/ctf
+12,4: /turf/open/floor/carpet/orange | /area/centcom/ctf
+13,4: /obj/effect/turf_decal/siding/yellow/corner{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+14,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+15,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+16,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+17,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+18,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+19,4: /obj/effect/turf_decal/siding/yellow/corner{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+20,4: /turf/open/floor/carpet/orange | /area/centcom/ctf
+21,4: /obj/effect/turf_decal/siding/yellow/corner{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+22,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+23,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+24,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+25,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+26,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+27,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+28,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+29,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+30,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+31,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+32,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+7,3: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,3: /obj/effect/turf_decal/siding/yellow{dir = 10} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+9,3: /obj/effect/turf_decal/siding/yellow/corner{dir = 8} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+10,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+11,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+12,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+13,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+14,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+15,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+16,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+17,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+18,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+19,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+20,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+21,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+22,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+23,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+24,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+25,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+26,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+27,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+28,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+29,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+30,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+31,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+32,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+7,2: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,2: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+9,2: /obj/effect/turf_decal/siding/yellow{dir = 10} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+10,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+11,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+12,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+13,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+14,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+15,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+16,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+17,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+18,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+19,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+20,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+21,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+22,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+23,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+24,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+25,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+26,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+27,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+28,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+29,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+30,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+31,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+32,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+8,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+9,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+10,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+11,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+12,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+13,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+18,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+20,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+21,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+22,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+24,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+25,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+29,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+30,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+32,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+
+[chunk 33 1 1]
+33,32: /turf/open/floor/cult | /area/centcom/ctf
+34,32: /turf/open/floor/cult | /area/centcom/ctf
+35,32: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+36,32: /turf/open/floor/cult | /area/centcom/ctf
+37,32: /turf/open/floor/cult | /area/centcom/ctf
+38,32: /obj/effect/portal/permanent{id = "portal3"} | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+39,32: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,31: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+34,31: /turf/open/floor/cult | /area/centcom/ctf
+35,31: /turf/open/floor/cult | /area/centcom/ctf
+36,31: /turf/open/floor/cult | /area/centcom/ctf
+37,31: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+38,31: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+39,31: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,30: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,30: /turf/open/floor/cult | /area/centcom/ctf
+35,30: /turf/open/floor/cult | /area/centcom/ctf
+36,30: /turf/open/floor/cult | /area/centcom/ctf
+37,30: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,29: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,29: /obj/effect/turf_decal/siding/wood/corner | /obj/effect/turf_decal/siding/red{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,29: /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/siding/red{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+36,29: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /obj/effect/turf_decal/siding/red{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,29: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,28: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,28: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,28: /turf/open/floor/wood | /area/centcom/ctf
+36,28: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,28: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,27: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,27: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,27: /turf/open/floor/wood | /area/centcom/ctf
+36,27: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,27: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,26: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,26: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,26: /turf/open/floor/wood | /area/centcom/ctf
+36,26: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,26: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,26: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,26: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,25: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+34,25: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,25: /turf/open/floor/wood | /area/centcom/ctf
+36,25: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,25: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+38,25: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door9"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+39,25: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,24: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,24: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,24: /turf/open/floor/wood | /area/centcom/ctf
+36,24: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,24: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,24: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,24: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,23: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,23: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,23: /turf/open/floor/wood | /area/centcom/ctf
+36,23: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,23: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,23: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,23: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,22: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+34,22: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,22: /turf/open/floor/wood | /area/centcom/ctf
+36,22: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,22: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+38,22: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door7"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+39,22: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,21: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,21: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,21: /turf/open/floor/wood | /area/centcom/ctf
+36,21: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,21: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,21: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,21: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,20: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,20: /turf/open/floor/wood | /area/centcom/ctf
+36,20: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,20: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,19: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+34,19: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,19: /turf/open/floor/wood | /area/centcom/ctf
+36,19: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,19: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+38,19: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door5"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+39,19: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,18: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,18: /turf/open/floor/wood | /area/centcom/ctf
+36,18: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,18: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,17: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,17: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,17: /turf/open/floor/wood | /area/centcom/ctf
+36,17: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,17: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,16: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,16: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,16: /turf/open/floor/wood | /area/centcom/ctf
+36,16: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,16: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,15: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,15: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,15: /turf/open/floor/wood | /area/centcom/ctf
+36,15: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,15: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,14: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,14: /turf/open/floor/wood | /area/centcom/ctf
+36,14: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,14: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,13: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+34,13: /obj/effect/turf_decal/siding/wood{dir = 6} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,13: /turf/open/floor/wood | /area/centcom/ctf
+36,13: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,13: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/iron/freezer | /area/centcom/ctf
+38,13: /obj/structure/toilet{dir = 8} | /turf/open/floor/iron/freezer | /area/centcom/ctf
+39,13: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,12: /turf/open/floor/wood | /area/centcom/ctf
+34,12: /turf/open/floor/wood | /area/centcom/ctf
+35,12: /turf/open/floor/wood | /area/centcom/ctf
+36,12: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,12: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,12: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,12: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,11: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+34,11: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,11: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+36,11: /turf/closed/indestructible/wood | /area/centcom/ctf
+37,11: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,10: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,10: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /obj/structure/trap/ctf/yellow | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,10: /turf/closed/indestructible/wood | /area/centcom/ctf
+36,10: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,9: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,9: /obj/structure/ladder/unbreakable/rune{color = "#ffff00"; id = "yellow_team"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,9: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,8: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,8: /turf/closed/indestructible/wood | /area/centcom/ctf
+35,8: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+34,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+35,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+36,5: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+34,4: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+35,4: /obj/effect/turf_decal/siding/yellow{dir = 5} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+36,4: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,3: /turf/open/floor/carpet/orange | /area/centcom/ctf
+34,3: /obj/structure/ladder/unbreakable/rune{color = "#ffff00"; height = 1; id = "yellow_team"} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+35,3: /obj/effect/turf_decal/siding/yellow{dir = 4} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+36,3: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+34,2: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/carpet/orange | /area/centcom/ctf
+35,2: /obj/effect/turf_decal/siding/yellow{dir = 6} | /turf/open/floor/carpet/orange | /area/centcom/ctf
+36,2: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+34,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+35,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+36,1: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+
+[chunk 1 33 1]
+4,64: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+5,64: /obj/effect/turf_decal/siding/blue{dir = 9} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+6,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+7,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+8,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+9,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+10,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+11,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+12,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+13,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+14,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+15,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+16,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+17,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+18,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+19,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+20,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+21,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+22,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+23,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+24,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+25,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+26,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+27,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+28,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+29,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+30,64: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+31,64: /obj/effect/turf_decal/siding/blue{dir = 5} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+32,64: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+4,63: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+5,63: /obj/effect/turf_decal/siding/blue{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+6,63: /obj/structure/ladder/unbreakable/rune{height = 1; id = "blue_team"} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+7,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+8,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+9,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+10,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+11,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+12,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+13,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+14,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+15,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+16,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+17,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+18,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+19,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+20,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+21,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+22,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+23,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+24,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+25,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+26,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+27,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+28,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+29,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+30,63: /turf/open/floor/carpet/blue | /area/centcom/ctf
+31,63: /obj/effect/turf_decal/siding/blue/corner{dir = 4} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+32,63: /obj/effect/turf_decal/siding/blue{dir = 5} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+4,62: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+5,62: /obj/effect/turf_decal/siding/blue{dir = 10} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+6,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+7,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+8,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+9,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+10,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+11,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+12,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+13,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+14,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+15,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+16,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+17,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+18,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+19,62: /obj/effect/turf_decal/siding/blue/corner{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+20,62: /turf/open/floor/carpet/blue | /area/centcom/ctf
+21,62: /obj/effect/turf_decal/siding/blue/corner | /turf/open/floor/carpet/blue | /area/centcom/ctf
+22,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+23,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+24,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+25,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+26,62: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+27,62: /obj/effect/turf_decal/siding/blue/corner{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+28,62: /turf/open/floor/carpet/blue | /area/centcom/ctf
+29,62: /turf/open/floor/carpet/blue | /area/centcom/ctf
+30,62: /turf/open/floor/carpet/blue | /area/centcom/ctf
+31,62: /turf/open/floor/carpet/blue | /area/centcom/ctf
+32,62: /obj/effect/turf_decal/siding/blue{dir = 4} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+4,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+5,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+6,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+7,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+9,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+10,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+11,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+12,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+13,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+18,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,61: /obj/effect/turf_decal/siding/blue{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+20,61: /turf/open/floor/carpet/blue | /area/centcom/ctf
+21,61: /obj/effect/turf_decal/siding/blue{dir = 4} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+22,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+24,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+25,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,61: /obj/effect/turf_decal/siding/blue{dir = 10} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+28,61: /obj/effect/turf_decal/siding/blue/corner{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+29,61: /obj/effect/turf_decal/siding/blue/corner | /turf/open/floor/carpet/blue | /area/centcom/ctf
+30,61: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+31,61: /obj/effect/turf_decal/siding/blue/corner{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+32,61: /obj/effect/turf_decal/siding/blue{dir = 4} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+13,60: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,60: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,60: /obj/effect/turf_decal/siding/blue{dir = 9} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+16,60: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+17,60: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+18,60: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+19,60: /obj/effect/turf_decal/siding/blue/corner{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+20,60: /turf/open/floor/carpet/blue | /area/centcom/ctf
+21,60: /obj/effect/turf_decal/siding/blue/corner{dir = 4} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+22,60: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+23,60: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+24,60: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+25,60: /obj/effect/turf_decal/siding/blue{dir = 5} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+26,60: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,60: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,60: /obj/effect/turf_decal/siding/blue{dir = 8} | /obj/effect/turf_decal/siding/blue/corner | /turf/open/floor/carpet/blue | /area/centcom/ctf
+29,60: /obj/effect/turf_decal/siding/blue{dir = 6} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+30,60: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+31,60: /obj/effect/turf_decal/siding/blue{dir = 10} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+32,60: /obj/effect/turf_decal/siding/blue{dir = 4} | /obj/effect/turf_decal/siding/blue/corner{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+13,59: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,59: /obj/effect/turf_decal/siding/blue{dir = 9} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+15,59: /obj/effect/turf_decal/siding/blue/corner{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+16,59: /turf/open/floor/carpet/blue | /area/centcom/ctf
+17,59: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/blue | /area/centcom/ctf
+18,59: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/blue | /area/centcom/ctf
+19,59: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/blue | /area/centcom/ctf
+20,59: /turf/open/floor/carpet/blue | /area/centcom/ctf
+21,59: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/blue | /area/centcom/ctf
+22,59: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/blue | /area/centcom/ctf
+23,59: /obj/structure/barricade/security/ctf | /turf/open/floor/carpet/blue | /area/centcom/ctf
+24,59: /turf/open/floor/carpet/blue | /area/centcom/ctf
+25,59: /obj/effect/turf_decal/siding/blue/corner{dir = 4} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+26,59: /obj/effect/turf_decal/siding/blue{dir = 5} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+27,59: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,59: /obj/effect/turf_decal/siding/blue{dir = 4} | /obj/effect/turf_decal/siding/blue{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+29,59: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+30,59: /obj/machinery/ctf/spawner/blue | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+31,59: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+32,59: /obj/effect/turf_decal/siding/blue{dir = 4} | /obj/effect/turf_decal/siding/blue{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+5,58: /turf/closed/indestructible/wood | /area/centcom/ctf
+6,58: /turf/closed/indestructible/wood | /area/centcom/ctf
+7,58: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,58: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,58: /turf/closed/indestructible/wood | /area/centcom/ctf
+10,58: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,58: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,58: /obj/effect/turf_decal/siding/blue{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+15,58: /turf/open/floor/carpet/blue | /area/centcom/ctf
+16,58: /obj/effect/turf_decal/siding/blue/corner | /turf/open/floor/carpet/blue | /area/centcom/ctf
+17,58: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+18,58: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+19,58: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+20,58: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+21,58: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+22,58: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+23,58: /obj/effect/turf_decal/siding/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+24,58: /obj/effect/turf_decal/siding/blue/corner{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+25,58: /turf/open/floor/carpet/blue | /area/centcom/ctf
+26,58: /obj/effect/turf_decal/siding/blue{dir = 4} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+27,58: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,58: /obj/effect/turf_decal/siding/blue{dir = 8} | /obj/effect/turf_decal/siding/blue/corner{dir = 4} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+29,58: /obj/effect/turf_decal/siding/blue{dir = 5} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+30,58: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+31,58: /obj/effect/turf_decal/siding/blue{dir = 9} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+32,58: /obj/effect/turf_decal/siding/blue{dir = 4} | /obj/effect/turf_decal/siding/blue/corner{dir = 1} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+5,57: /turf/closed/indestructible/wood | /area/centcom/ctf
+6,57: /obj/structure/ladder/unbreakable/rune{id = "blue_team"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,57: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,57: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,57: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door3"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+10,57: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,57: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,57: /obj/structure/trap/ctf/blue | /obj/effect/turf_decal/siding/blue{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+15,57: /obj/structure/trap/ctf/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+16,57: /obj/structure/trap/ctf/blue | /obj/effect/turf_decal/siding/blue{dir = 4} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+17,57: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+18,57: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,57: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+20,57: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+21,57: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+22,57: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,57: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+24,57: /obj/structure/trap/ctf/blue | /obj/effect/turf_decal/siding/blue{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+25,57: /obj/structure/trap/ctf/blue | /turf/open/floor/carpet/blue | /area/centcom/ctf
+26,57: /obj/structure/trap/ctf/blue | /obj/effect/turf_decal/siding/blue{dir = 4} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+27,57: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,57: /obj/effect/turf_decal/siding/blue{dir = 10} | /obj/structure/bookcase/random{resistance_flags = 64} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+29,57: /obj/effect/turf_decal/siding/blue | /obj/effect/turf_decal/siding/blue/corner{dir = 4} | /obj/structure/bookcase/random{resistance_flags = 64} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+30,57: /obj/effect/turf_decal/siding/blue | /obj/effect/turf_decal/siding/blue{dir = 1} | /obj/structure/showcase/wizard | /turf/open/floor/carpet/blue | /area/centcom/ctf
+31,57: /obj/effect/turf_decal/siding/blue | /obj/effect/turf_decal/siding/blue/corner{dir = 1} | /obj/structure/bookcase/random{resistance_flags = 64} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+32,57: /obj/effect/turf_decal/siding/blue{dir = 6} | /obj/structure/bookcase/random{resistance_flags = 64} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+4,56: /turf/closed/indestructible/wood | /area/centcom/ctf
+5,56: /turf/closed/indestructible/wood | /area/centcom/ctf
+6,56: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /obj/structure/trap/ctf/blue | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,56: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,56: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,56: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+10,56: /turf/closed/indestructible/wood | /area/centcom/ctf
+11,56: /turf/closed/indestructible/wood | /area/centcom/ctf
+12,56: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,56: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,56: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,56: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,56: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+29,56: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+30,56: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,56: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+32,56: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+3,55: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,55: /turf/closed/indestructible/wood | /area/centcom/ctf
+5,55: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+6,55: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,55: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+8,55: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+9,55: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+10,55: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+11,55: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /obj/effect/turf_decal/siding/red{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+12,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+13,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+14,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,55: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,55: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+1,54: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,54: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,54: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,54: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,54: /turf/open/floor/wood | /area/centcom/ctf
+6,54: /turf/open/floor/wood | /area/centcom/ctf
+7,54: /turf/open/floor/wood | /area/centcom/ctf
+8,54: /turf/open/floor/wood | /area/centcom/ctf
+9,54: /turf/open/floor/wood | /area/centcom/ctf
+10,54: /turf/open/floor/wood | /area/centcom/ctf
+11,54: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/turf_decal/siding/red{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+12,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+13,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+14,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,54: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,54: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,54: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,54: /turf/closed/indestructible/wood | /area/centcom/ctf
+1,53: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,53: /obj/structure/toilet{dir = 4} | /turf/open/floor/iron/freezer | /area/centcom/ctf
+3,53: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/iron/freezer | /area/centcom/ctf
+4,53: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,53: /turf/open/floor/wood | /area/centcom/ctf
+6,53: /obj/effect/turf_decal/siding/wood{dir = 9} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,53: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+8,53: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+9,53: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+10,53: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+11,53: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/effect/turf_decal/siding/red{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+12,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+13,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+14,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,53: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,53: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,53: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,53: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,53: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,53: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door11"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+1,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,52: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,52: /turf/open/floor/wood | /area/centcom/ctf
+6,52: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,52: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+10,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+11,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+12,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+18,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,52: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,52: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,52: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+24,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+25,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,52: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,51: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,51: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,51: /turf/open/floor/wood | /area/centcom/ctf
+6,51: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,51: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,51: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,51: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door4"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+10,51: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,51: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,51: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,51: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,51: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,51: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,51: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,50: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,50: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,50: /turf/open/floor/wood | /area/centcom/ctf
+6,50: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,50: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,50: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,50: /turf/closed/indestructible/wood | /area/centcom/ctf
+10,50: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,50: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,50: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,50: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,50: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,50: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,50: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,50: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,50: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,50: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,50: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,50: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,50: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,50: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,50: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,50: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,50: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,50: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door14"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+3,49: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,49: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,49: /turf/open/floor/wood | /area/centcom/ctf
+6,49: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,49: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,49: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+15,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,49: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,49: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,49: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,49: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,49: /turf/closed/indestructible/wood | /area/centcom/ctf
+1,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,48: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,48: /turf/open/floor/wood | /area/centcom/ctf
+6,48: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+13,48: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,48: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,48: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+16,48: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,48: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,48: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,48: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+20,48: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,48: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+22,48: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,48: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,48: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,48: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,48: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,48: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+1,47: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,47: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door12"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+3,47: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+4,47: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,47: /turf/open/floor/wood | /area/centcom/ctf
+6,47: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,47: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+8,47: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door11"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+9,47: /turf/closed/indestructible/wood | /area/centcom/ctf
+14,47: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,47: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,47: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,47: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,47: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,47: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+20,47: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+21,47: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+22,47: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,47: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,47: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+25,47: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,47: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,47: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,47: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door16"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+1,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,46: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,46: /turf/open/floor/wood | /area/centcom/ctf
+6,46: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+16,46: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,46: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,46: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,46: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+21,46: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+22,46: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,46: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,46: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+32,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+1,45: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,45: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,45: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,45: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,45: /turf/open/floor/wood | /area/centcom/ctf
+6,45: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,45: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,45: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,45: /turf/closed/indestructible/wood | /area/centcom/ctf
+16,45: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,45: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+18,45: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+19,45: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+21,45: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+22,45: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+23,45: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+24,45: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+1,44: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,44: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door13"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+3,44: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+4,44: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,44: /turf/open/floor/wood | /area/centcom/ctf
+6,44: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,44: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+8,44: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door14"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+9,44: /turf/closed/indestructible/wood | /area/centcom/ctf
+16,44: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,44: /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/cult | /area/centcom/ctf
+18,44: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/cult | /area/centcom/ctf
+19,44: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+21,44: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+22,44: /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/cult | /area/centcom/ctf
+23,44: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/cult | /area/centcom/ctf
+24,44: /turf/closed/indestructible/cult | /area/centcom/ctf
+25,44: /turf/closed/indestructible/cult | /area/centcom/ctf
+26,44: /turf/closed/indestructible/cult | /area/centcom/ctf
+27,44: /turf/closed/indestructible/cult | /area/centcom/ctf
+28,44: /turf/closed/indestructible/cult | /area/centcom/ctf
+29,44: /turf/closed/indestructible/cult | /area/centcom/ctf
+30,44: /turf/closed/indestructible/cult | /area/centcom/ctf
+31,44: /turf/closed/indestructible/cult | /area/centcom/ctf
+32,44: /turf/closed/indestructible/cult | /area/centcom/ctf
+1,43: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,43: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,43: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,43: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,43: /turf/open/floor/wood | /area/centcom/ctf
+6,43: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,43: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,43: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,43: /turf/closed/indestructible/wood | /area/centcom/ctf
+16,43: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,43: /turf/open/floor/cult | /area/centcom/ctf
+18,43: /turf/open/floor/cult | /area/centcom/ctf
+19,43: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+21,43: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+22,43: /turf/open/floor/cult | /area/centcom/ctf
+23,43: /turf/open/floor/cult | /area/centcom/ctf
+24,43: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,43: /turf/open/lava | /area/centcom/ctf
+26,43: /turf/open/lava | /area/centcom/ctf
+27,43: /turf/open/lava | /area/centcom/ctf
+28,43: /turf/open/lava | /area/centcom/ctf
+29,43: /turf/open/lava | /area/centcom/ctf
+30,43: /turf/open/lava | /area/centcom/ctf
+31,43: /turf/open/lava | /area/centcom/ctf
+32,43: /turf/open/lava | /area/centcom/ctf
+1,42: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,42: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,42: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,42: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,42: /turf/open/floor/wood | /area/centcom/ctf
+6,42: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,42: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,42: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,42: /turf/closed/indestructible/wood | /area/centcom/ctf
+16,42: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,42: /turf/open/floor/cult | /area/centcom/ctf
+18,42: /turf/open/floor/cult | /area/centcom/ctf
+19,42: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+20,42: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+21,42: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+22,42: /turf/open/floor/cult | /area/centcom/ctf
+23,42: /obj/effect/turf_decal/tile/red/half/contrasted{dir = 4} | /turf/open/floor/cult | /area/centcom/ctf
+24,42: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,42: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+26,42: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+27,42: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+28,42: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+29,42: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+30,42: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+31,42: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+32,42: /turf/open/lava | /area/centcom/ctf
+1,41: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,41: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door15"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+3,41: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+4,41: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,41: /turf/open/floor/wood | /area/centcom/ctf
+6,41: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,41: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+8,41: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door16"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+9,41: /turf/closed/indestructible/wood | /area/centcom/ctf
+16,41: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,41: /turf/open/floor/cult | /area/centcom/ctf
+18,41: /turf/open/floor/cult | /area/centcom/ctf
+19,41: /turf/open/floor/cult | /area/centcom/ctf
+20,41: /turf/open/floor/cult | /area/centcom/ctf
+21,41: /turf/open/floor/cult | /area/centcom/ctf
+22,41: /turf/open/floor/cult | /area/centcom/ctf
+23,41: /turf/open/floor/cult | /area/centcom/ctf
+24,41: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,41: /turf/open/lava | /area/centcom/ctf
+26,41: /turf/open/lava | /area/centcom/ctf
+27,41: /turf/open/lava | /area/centcom/ctf
+28,41: /turf/open/lava | /area/centcom/ctf
+29,41: /turf/open/lava | /area/centcom/ctf
+30,41: /turf/open/lava | /area/centcom/ctf
+31,41: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+32,41: /turf/open/lava | /area/centcom/ctf
+1,40: /turf/closed/indestructible/wood | /area/centcom/ctf
+2,40: /turf/closed/indestructible/wood | /area/centcom/ctf
+3,40: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,40: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,40: /turf/open/floor/wood | /area/centcom/ctf
+6,40: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,40: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,40: /turf/closed/indestructible/wood | /area/centcom/ctf
+9,40: /turf/closed/indestructible/wood | /area/centcom/ctf
+16,40: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,40: /turf/open/floor/cult | /area/centcom/ctf
+18,40: /turf/open/floor/cult | /area/centcom/ctf
+19,40: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+20,40: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+21,40: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+22,40: /turf/open/floor/cult | /area/centcom/ctf
+23,40: /turf/open/floor/cult | /area/centcom/ctf
+24,40: /turf/closed/indestructible/cult | /area/centcom/ctf
+25,40: /turf/closed/indestructible/cult | /area/centcom/ctf
+26,40: /turf/closed/indestructible/cult | /area/centcom/ctf
+27,40: /turf/closed/indestructible/cult | /area/centcom/ctf
+28,40: /turf/closed/indestructible/cult | /area/centcom/ctf
+29,40: /turf/closed/indestructible/cult | /area/centcom/ctf
+30,40: /turf/open/lava | /area/centcom/ctf
+31,40: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+32,40: /turf/open/lava | /area/centcom/ctf
+3,39: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,39: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,39: /turf/open/floor/wood | /area/centcom/ctf
+6,39: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,39: /turf/closed/indestructible/wood | /area/centcom/ctf
+16,39: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,39: /turf/open/floor/cult | /area/centcom/ctf
+18,39: /turf/open/floor/cult | /area/centcom/ctf
+19,39: /turf/open/floor/cult | /area/centcom/ctf
+20,39: /turf/open/floor/cult | /area/centcom/ctf
+21,39: /turf/open/floor/cult | /area/centcom/ctf
+22,39: /turf/open/floor/cult | /area/centcom/ctf
+23,39: /turf/open/floor/cult | /area/centcom/ctf
+24,39: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+29,39: /turf/closed/indestructible/cult | /area/centcom/ctf
+30,39: /turf/open/lava | /area/centcom/ctf
+31,39: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+32,39: /turf/open/lava | /area/centcom/ctf
+3,38: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,38: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,38: /turf/open/floor/wood | /area/centcom/ctf
+6,38: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,38: /turf/closed/indestructible/wood | /area/centcom/ctf
+16,38: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,38: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+18,38: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,38: /turf/open/floor/cult | /area/centcom/ctf
+20,38: /turf/open/floor/cult | /area/centcom/ctf
+21,38: /turf/open/floor/cult | /area/centcom/ctf
+22,38: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,38: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+24,38: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+29,38: /turf/closed/indestructible/cult | /area/centcom/ctf
+30,38: /turf/open/lava | /area/centcom/ctf
+31,38: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+32,38: /turf/open/lava | /area/centcom/ctf
+3,37: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,37: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/effect/turf_decal/siding/red | /turf/open/floor/carpet/red | /area/centcom/ctf
+5,37: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/turf_decal/siding/red | /turf/open/floor/carpet/red | /area/centcom/ctf
+6,37: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/effect/turf_decal/siding/red | /turf/open/floor/carpet/red | /area/centcom/ctf
+7,37: /turf/closed/indestructible/wood | /area/centcom/ctf
+11,37: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+12,37: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+13,37: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,37: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,37: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,37: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,37: /turf/open/floor/cult | /area/centcom/ctf
+18,37: /obj/effect/turf_decal/tile/green | /turf/open/floor/cult | /area/centcom/ctf
+19,37: /obj/effect/turf_decal/tile/green/half/contrasted | /turf/open/floor/cult | /area/centcom/ctf
+20,37: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+21,37: /obj/effect/turf_decal/tile/green/half/contrasted | /turf/open/floor/cult | /area/centcom/ctf
+22,37: /obj/effect/turf_decal/tile/green{dir = 8} | /turf/open/floor/cult | /area/centcom/ctf
+23,37: /turf/open/floor/cult | /area/centcom/ctf
+24,37: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+25,37: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,37: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,37: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,37: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+29,37: /turf/closed/indestructible/cult | /area/centcom/ctf
+30,37: /turf/open/lava | /area/centcom/ctf
+31,37: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+32,37: /turf/open/lava | /area/centcom/ctf
+3,36: /turf/closed/indestructible/wood | /area/centcom/ctf
+4,36: /turf/open/floor/cult | /area/centcom/ctf
+5,36: /turf/open/floor/cult | /area/centcom/ctf
+6,36: /turf/open/floor/cult | /area/centcom/ctf
+7,36: /turf/closed/indestructible/wood | /area/centcom/ctf
+8,36: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+9,36: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+10,36: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+11,36: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+12,36: /turf/open/floor/cult | /area/centcom/ctf
+13,36: /turf/open/floor/cult | /area/centcom/ctf
+14,36: /turf/open/floor/cult | /area/centcom/ctf
+15,36: /turf/open/floor/cult | /area/centcom/ctf
+16,36: /turf/open/floor/cult | /area/centcom/ctf
+17,36: /obj/effect/turf_decal/tile/green | /turf/open/floor/cult | /area/centcom/ctf
+18,36: /obj/effect/turf_decal/tile/green/anticorner/contrasted | /turf/open/floor/cult | /area/centcom/ctf
+19,36: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+20,36: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+21,36: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+22,36: /obj/effect/turf_decal/tile/green/anticorner/contrasted{dir = 8} | /turf/open/floor/cult | /area/centcom/ctf
+23,36: /obj/effect/turf_decal/tile/green{dir = 8} | /turf/open/floor/cult | /area/centcom/ctf
+24,36: /turf/open/floor/cult | /area/centcom/ctf
+25,36: /turf/open/floor/cult | /area/centcom/ctf
+26,36: /turf/open/floor/cult | /area/centcom/ctf
+27,36: /turf/open/floor/cult | /area/centcom/ctf
+28,36: /turf/open/floor/cult | /area/centcom/ctf
+29,36: /turf/closed/indestructible/cult | /area/centcom/ctf
+30,36: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+31,36: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+32,36: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+1,35: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+2,35: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+3,35: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+4,35: /turf/open/floor/cult | /area/centcom/ctf
+5,35: /turf/open/floor/cult | /area/centcom/ctf
+6,35: /turf/open/floor/cult | /area/centcom/ctf
+7,35: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,35: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+9,35: /turf/open/floor/cult | /area/centcom/ctf
+10,35: /turf/open/floor/cult | /area/centcom/ctf
+11,35: /turf/open/floor/cult | /area/centcom/ctf
+12,35: /turf/open/floor/cult | /area/centcom/ctf
+13,35: /turf/open/floor/cult | /area/centcom/ctf
+14,35: /turf/open/floor/cult | /area/centcom/ctf
+15,35: /turf/open/floor/cult | /area/centcom/ctf
+16,35: /obj/effect/turf_decal/tile/green | /turf/open/floor/cult | /area/centcom/ctf
+17,35: /obj/effect/turf_decal/tile/green/anticorner/contrasted | /turf/open/floor/cult | /area/centcom/ctf
+18,35: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+19,35: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+20,35: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+21,35: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+22,35: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+23,35: /obj/effect/turf_decal/tile/green/anticorner/contrasted{dir = 8} | /turf/open/floor/cult | /area/centcom/ctf
+24,35: /obj/effect/turf_decal/tile/green{dir = 8} | /turf/open/floor/cult | /area/centcom/ctf
+25,35: /turf/open/floor/cult | /area/centcom/ctf
+26,35: /turf/open/floor/cult | /area/centcom/ctf
+27,35: /turf/open/floor/cult | /area/centcom/ctf
+28,35: /turf/open/floor/cult | /area/centcom/ctf
+29,35: /turf/open/floor/cult | /area/centcom/ctf
+30,35: /turf/open/floor/cult | /area/centcom/ctf
+31,35: /obj/effect/turf_decal/tile/red/half/contrasted{dir = 1} | /turf/open/floor/cult | /area/centcom/ctf
+32,35: /turf/open/floor/cult | /area/centcom/ctf
+1,34: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+2,34: /obj/effect/portal/permanent{id = "portal1"} | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+3,34: /turf/open/floor/cult | /area/centcom/ctf
+4,34: /turf/open/floor/cult | /area/centcom/ctf
+5,34: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+6,34: /turf/open/floor/cult | /area/centcom/ctf
+7,34: /turf/open/floor/cult | /area/centcom/ctf
+8,34: /turf/open/floor/cult | /area/centcom/ctf
+9,34: /turf/open/floor/cult | /area/centcom/ctf
+10,34: /turf/open/floor/cult | /area/centcom/ctf
+11,34: /turf/open/floor/cult | /area/centcom/ctf
+12,34: /turf/open/floor/cult | /area/centcom/ctf
+13,34: /turf/open/floor/cult | /area/centcom/ctf
+14,34: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,34: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,34: /obj/effect/turf_decal/tile/green/half/contrasted{dir = 4} | /turf/open/floor/cult | /area/centcom/ctf
+17,34: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+18,34: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+19,34: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+20,34: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+21,34: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+22,34: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+23,34: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+24,34: /obj/effect/turf_decal/tile/green/half/contrasted{dir = 8} | /turf/open/floor/cult | /area/centcom/ctf
+25,34: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,34: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,34: /turf/open/floor/cult | /area/centcom/ctf
+28,34: /turf/open/floor/cult | /area/centcom/ctf
+29,34: /turf/open/floor/cult | /area/centcom/ctf
+30,34: /turf/open/floor/cult | /area/centcom/ctf
+31,34: /turf/open/floor/cult | /area/centcom/ctf
+32,34: /turf/open/floor/cult | /area/centcom/ctf
+1,33: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+2,33: /obj/effect/portal/permanent{id = "portal2"} | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+3,33: /turf/open/floor/cult | /area/centcom/ctf
+4,33: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+5,33: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+6,33: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+7,33: /turf/open/floor/cult | /area/centcom/ctf
+8,33: /turf/open/floor/cult | /area/centcom/ctf
+9,33: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+10,33: /turf/open/floor/cult | /area/centcom/ctf
+11,33: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+12,33: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+13,33: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+14,33: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,33: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,33: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+17,33: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+18,33: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+19,33: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+20,33: /obj/machinery/ctf/control_point | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+21,33: /turf/open/floor/circuit/green/off | /area/centcom/ctf
+22,33: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+23,33: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+24,33: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/cult | /area/centcom/ctf
+25,33: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,33: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,33: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+28,33: /obj/structure/window/reinforced/fulltile/indestructible{color = "#008000"} | /turf/open/floor/plating | /area/centcom/ctf
+29,33: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+30,33: /turf/open/floor/cult | /area/centcom/ctf
+31,33: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+32,33: /turf/open/floor/cult | /area/centcom/ctf
+
+[chunk 33 33 1]
+33,64: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,63: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,62: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,61: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,60: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,59: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,58: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,57: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,56: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+34,56: /turf/closed/indestructible/wood | /area/centcom/ctf
+35,56: /turf/closed/indestructible/wood | /area/centcom/ctf
+36,56: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,55: /turf/closed/indestructible/wood | /area/centcom/ctf
+35,55: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door4"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+36,55: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,54: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,54: /turf/closed/indestructible/wood | /area/centcom/ctf
+35,54: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+36,54: /turf/closed/indestructible/wood | /area/centcom/ctf
+37,54: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,54: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,54: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,53: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+34,53: /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,53: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+36,53: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,53: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+38,53: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door12"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+39,53: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,52: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,52: /obj/structure/barricade/security/ctf | /turf/open/floor/wood | /area/centcom/ctf
+36,52: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,52: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,51: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,51: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,51: /obj/structure/barricade/security/ctf | /turf/open/floor/wood | /area/centcom/ctf
+36,51: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,51: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,51: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,51: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,50: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+34,50: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,50: /turf/open/floor/wood | /area/centcom/ctf
+36,50: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,50: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+38,50: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door13"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+39,50: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,49: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,49: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,49: /obj/structure/barricade/security/ctf | /turf/open/floor/wood | /area/centcom/ctf
+36,49: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,49: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,49: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,49: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,48: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,48: /obj/structure/barricade/security/ctf | /turf/open/floor/wood | /area/centcom/ctf
+36,48: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,48: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,47: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+34,47: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+35,47: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+36,47: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/floor/carpet/red | /area/centcom/ctf
+37,47: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+38,47: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door15"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+39,47: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+35,46: /obj/machinery/door/airlock/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+36,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+37,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+38,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+39,46: /turf/closed/indestructible/wood | /area/centcom/ctf
+34,45: /turf/closed/indestructible/wood | /area/centcom/ctf
+35,45: /obj/effect/portal/permanent{icon_state = "portal1"; id = "door3"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+36,45: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,44: /turf/closed/indestructible/cult | /area/centcom/ctf
+34,44: /turf/closed/indestructible/wood | /area/centcom/ctf
+35,44: /turf/closed/indestructible/wood | /area/centcom/ctf
+36,44: /turf/closed/indestructible/wood | /area/centcom/ctf
+33,43: /turf/closed/indestructible/cult | /area/centcom/ctf
+33,42: /turf/closed/indestructible/cult | /area/centcom/ctf
+33,41: /turf/closed/indestructible/cult | /area/centcom/ctf
+33,40: /turf/closed/indestructible/cult | /area/centcom/ctf
+33,39: /turf/closed/indestructible/cult | /area/centcom/ctf
+33,38: /turf/closed/indestructible/cult | /area/centcom/ctf
+33,37: /turf/closed/indestructible/cult | /area/centcom/ctf
+33,36: /turf/closed/indestructible/cult | /area/centcom/ctf
+34,36: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+35,36: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+36,36: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+37,36: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,35: /turf/closed/indestructible/cult | /area/centcom/ctf
+34,35: /turf/open/floor/cult | /area/centcom/ctf
+35,35: /turf/open/floor/cult | /area/centcom/ctf
+36,35: /turf/open/floor/cult | /area/centcom/ctf
+37,35: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+38,35: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+39,35: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,34: /turf/open/floor/cult | /area/centcom/ctf
+34,34: /turf/open/floor/cult | /area/centcom/ctf
+35,34: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+36,34: /turf/open/floor/cult | /area/centcom/ctf
+37,34: /turf/open/floor/cult | /area/centcom/ctf
+38,34: /obj/effect/portal/permanent{id = "portal1"} | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+39,34: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+33,33: /turf/open/floor/cult | /area/centcom/ctf
+34,33: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+35,33: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+36,33: /obj/structure/barricade/security/ctf | /turf/open/floor/cult | /area/centcom/ctf
+37,33: /turf/open/floor/cult | /area/centcom/ctf
+38,33: /obj/effect/portal/permanent{id = "portal2"} | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+39,33: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+
+[chunk 1 65 1]
+4,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+5,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+6,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+7,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+8,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+9,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+10,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+11,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+12,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+13,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+14,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+15,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+16,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+17,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+18,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+19,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+20,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+21,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+22,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+23,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+24,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+25,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+26,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+27,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+28,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+29,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+30,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+31,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf
+32,65: /turf/closed/indestructible/riveted/uranium | /area/centcom/ctf

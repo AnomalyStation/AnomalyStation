@@ -23,7 +23,10 @@ namespace Anomaly.Client.Shared.Icons;
 //  - A child without an icon uses its parent's; without an icon state it draws the icon's default state (BYOND).
 //  - Transforms sample nearest (tg's PIXEL_SCALE), but an appearance without PIXEL_SCALE whose own transform shrinks it (BYOND smooths
 //    it) is averaged over each pixel's footprint, so a projection scaled to a quarter keeps its shapes instead of a few scattered pixels.
-// What it does not follow: planes beyond ordering (lighting and emissive planes are not ported, DV12), filters, maptext (the HUD draws it over
+//  - An overlay on tg's EMISSIVE_PLANE (an emissive_appearance or an emissive blocker) is not painted: it is drawn, in layer order and with its colour
+//    matrix, into the picture's emission mask (ComposedRaster.Emission), as BYOND draws it on the emissive plane master. An emissive's matrix writes
+//    its strength into one channel (red bloom, green no bloom, blue specular), so it raises the mask by its alpha; a blocker is black, so it lowers it.
+// What it does not follow: the other planes beyond ordering (lighting is the 3D light's), filters, maptext (the HUD draws it over
 // the picture, Hud/Maptext, protocol version 18), vis_contents,
 // big icons' offsets (every icon sits at the parent's lower left), and invisibility (the entity rule of M1 is the server's).
 
@@ -45,6 +48,12 @@ public sealed class ComposedRaster
 {
     /// <summary>The picture (alpha where nothing is drawn).</summary>
     public Raster Image { get; init; }
+
+    /// <summary>
+    /// The emission mask, the picture's size (null: nothing in it glows): per pixel how lit it stays in the dark, red tg's bloom kind, green the
+    /// no-bloom kind, blue the specular kind (EMISSIVE_BLOOM, EMISSIVE_NO_BLOOM, EMISSIVE_SPECULAR), alpha 255.
+    /// </summary>
+    public Raster Emission { get; init; }
 
     /// <summary>The x of the icon square's lower left corner inside the picture, in pixels.</summary>
     public int OriginX { get; init; }
@@ -185,7 +194,7 @@ public sealed partial class AppearanceCompositor
         Context top = Context.Root(dir);
         run.Visit(entry, top, Array.Empty<double>(), true, 0, run.Sprites);
         List<IIconState> animated = run.Animated.Count > 0 ? run.Animated : null;
-        ComposedRaster result = run.Sprites.Count == 0 ? null : Render(run.Sprites, run.RootWidth, run.RootHeight, animated != null);
+        ComposedRaster result = run.Sprites.Count == 0 ? null : Render(run.Sprites, run.RootWidth, run.RootHeight, animated != null, run.Emissive);
         if (_library.PendingMisses != misses)
             return false; // an icon is still loading (IconLibrary.Background): nothing cached, composed again on a later frame
         _cache[key] = new Cached
@@ -225,7 +234,7 @@ public sealed partial class AppearanceCompositor
         var run = new Run(this, tables, seconds, rootOffset, rootOpaque) { FilterLooks = rounded };
         run.Visit(entry, Context.Root(dir), Array.Empty<double>(), true, 0, run.Sprites);
         List<IIconState> animated = run.Animated.Count > 0 ? run.Animated : null;
-        ComposedRaster result = run.Sprites.Count == 0 ? null : Render(run.Sprites, run.RootWidth, run.RootHeight, animated != null);
+        ComposedRaster result = run.Sprites.Count == 0 ? null : Render(run.Sprites, run.RootWidth, run.RootHeight, animated != null, run.Emissive);
         if (_library.PendingMisses != misses)
             return false; // an icon is still loading: nothing cached
         if (_animatedFilters.Count >= MaxAnimatedFilterPictures)
@@ -449,6 +458,9 @@ public sealed partial class AppearanceCompositor
         public readonly List<Sprite> Sprites = new();
         public readonly List<IIconState> Animated = new();
 
+        /// <summary>The emissives and emissive blockers (EMISSIVE_PLANE): drawn into the emission mask, not the picture.</summary>
+        public readonly List<Sprite> Emissive = new();
+
         /// <summary>Version 25: the pictures of the render targets met so far, by name (a filter's render source takes them).</summary>
         public readonly Dictionary<string, ComposedRaster> Targets = new(StringComparer.Ordinal);
 
@@ -474,6 +486,8 @@ public sealed partial class AppearanceCompositor
         {
             if (depth > MaxDepth || Sprites.Count > MaxSprites)
                 return;
+            if (!isRoot && IsEmissive(e))
+                into = Emissive;
             string icon = e.Icon.IsNone ? parent.Icon : _tables.ResolveResource(e.Icon);
             string stateName = _tables.ResolveString(e.IconState) ?? string.Empty;
             IIconState state = null;
@@ -535,12 +549,13 @@ public sealed partial class AppearanceCompositor
                 List<(AppearanceEntry Child, double Relative, int Index)> apart = null;
                 foreach ((AppearanceEntry child, double relative, int index) in Children(e))
                 {
-                    if (keepTogether && (child.AppearanceFlags & AppearanceFlag.KeepApart) != 0)
+                    // an emissive is placed by the real context: the mask is the root's, not the group picture's
+                    if (keepTogether && (child.AppearanceFlags & AppearanceFlag.KeepApart) != 0 || IsEmissive(child))
                         (apart ??= new List<(AppearanceEntry, double, int)>()).Add((child, relative, index));
                     else
                         Visit(child, group, new[] { relative, index }, false, depth + 1, inner);
                 }
-                ComposedRaster picture = inner.Count == 0 ? null : _owner.Render(inner, width, height, false);
+                ComposedRaster picture = inner.Count == 0 ? null : _owner.Render(inner, width, height, false, null);
                 if (picture != null)
                 {
                     if (filtered)
@@ -636,6 +651,8 @@ public sealed partial class AppearanceCompositor
             });
         }
 
+        private static bool IsEmissive(AppearanceEntry e) => FloorLayers.IsEmissive(e.Plane);
+
         public static double[] Append(double[] path, double value)
         {
             var result = new double[path.Length + 1];
@@ -703,13 +720,13 @@ public sealed partial class AppearanceCompositor
         }
     }
 
-    private ComposedRaster Render(List<Sprite> sprites, int squareWidth, int squareHeight, bool animated)
+    private ComposedRaster Render(List<Sprite> sprites, int squareWidth, int squareHeight, bool animated, List<Sprite> emissive)
     {
         sprites.Sort(static (a, b) => DrawOrder(a.Path, a.Seq, b.Path, b.Seq));
 
         // The union of the transformed sprites and the icon square (so that the square's origin is stable).
         double minX = 0, minY = 0, maxX = squareWidth, maxY = squareHeight;
-        foreach (Sprite s in sprites)
+        foreach (Sprite s in emissive is { Count: > 0 } ? sprites.Concat(emissive) : sprites)
         {
             double w = s.Image.Width, h = s.Image.Height;
             foreach ((double cx, double cy) in new[] { (0.0, 0.0), (w, 0.0), (0.0, h), (w, h) })
@@ -728,6 +745,32 @@ public sealed partial class AppearanceCompositor
             return null;
 
         var image = new Raster(width, height);
+        Draw(image, sprites, left, top);
+        return new ComposedRaster { Image = image, OriginX = -left, OriginY = -bottom, IsAnimated = animated, Emission = EmissionMask(emissive, width, height, left, top) };
+    }
+
+    // The emissive plane's picture over black: the emissives and blockers in layer order, each through its own colour matrix (Run.Emissive).
+    // Null when nothing in it is lit.
+    private static Raster EmissionMask(List<Sprite> emissive, int width, int height, int left, int top)
+    {
+        if (emissive is not { Count: > 0 })
+            return null;
+        emissive.Sort(static (a, b) => DrawOrder(a.Path, a.Seq, b.Path, b.Seq));
+        var mask = new Raster(width, height);
+        for (int i = 3; i < mask.Pixels.Length; i += 4)
+            mask.Pixels[i] = 255;
+        Draw(mask, emissive, left, top);
+        for (int i = 0; i < mask.Pixels.Length; i += 4)
+        {
+            if (mask.Pixels[i] != 0 || mask.Pixels[i + 1] != 0 || mask.Pixels[i + 2] != 0)
+                return mask;
+        }
+        return null;
+    }
+
+    private static void Draw(Raster image, List<Sprite> sprites, int left, int top)
+    {
+        int width = image.Width, height = image.Height;
         byte[] scratch = new byte[4];
         foreach (Sprite s in sprites)
         {
@@ -773,7 +816,6 @@ public sealed partial class AppearanceCompositor
                 }
             }
         }
-        return new ComposedRaster { Image = image, OriginX = -left, OriginY = -bottom, IsAnimated = animated };
     }
 
     // BLEND_OVERLAY 1, ADD 2, SUBTRACT 3, MULTIPLY 4, INSET_OVERLAY 5: how a drawn pixel joins the picture below it.

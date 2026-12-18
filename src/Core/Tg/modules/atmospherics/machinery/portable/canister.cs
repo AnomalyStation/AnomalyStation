@@ -17,7 +17,7 @@ namespace Anomaly.Core.Tg;
 // unregister_holding and take_atmos_damage; M6 slice 7b: the gas window (update_window, its visuals under tg's alpha filter). Deferred leaves: the shielding's power cell (internal_cell is generated as a
 // Type, a GAP(types); the shielding is switched only from the tgui window, M9), the leak and the volatile gas storage
 // (/datum/component/gas_leaker and /datum/element/volatile_gas_storage: a damaged canister's leak and explosion, M5), the
-// interact's access check (allowed, M4a), the emissives (DEVIATION DV12) and the admin and investigate logs (M10).
+// interact's access check (allowed, M4a) and the admin and investigate logs (M10).
 // Generated live-partial stubs: the map export (M10), the context tips (M9), the deconstruction, tool and item
 // acts (M4a, M5), take_damage and atom_break (M5), replace_tank (the hand-held tanks, M4a), the tgui window (ui_state,
 // ui_interact, ui_static_data, ui_data, ui_act: M9) and the colour menu (recolor, M9). The var blocks are generated.
@@ -146,10 +146,11 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
     {
         object dot = await base.update_overlays(__extra);
 
-        // DEVIATION(DV12): the emissive_appearance overlays below (the shielding's and the pressure light's glow) are not
-        // created (lighting planes and emissives are not ported).
         if (Dm.truthy(shielding_powered))
+        {
             Dm.append(ref dot, mutable_appearance(Dm.resource("icons/obj/pipes_n_cables/canisters.dmi"), "shielding"));
+            Dm.append(ref dot, emissive_appearance(Dm.resource("icons/obj/pipes_n_cables/canisters.dmi"), "shielding", this));
+        }
 
         if (Dm.truthy(panel_open))
             Dm.append(ref dot, mutable_appearance(Dm.resource("icons/obj/pipes_n_cables/canisters.dmi"), "cell_hatch"));
@@ -169,7 +170,10 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
 
         object light_state = get_pressure_state();
         if (Dm.truthy(light_state)) //happens when pressure is below 10kpa which means no light
+        {
             Dm.append(ref dot, mutable_appearance(Dm.resource("icons/obj/pipes_n_cables/canisters.dmi"), light_state as string));
+            Dm.append(ref dot, emissive_appearance(Dm.resource("icons/obj/pipes_n_cables/canisters.dmi"), Dm.text("[]-light", light_state), this, alpha: alpha));
+        }
 
         update_window();
         return dot;

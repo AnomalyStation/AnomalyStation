@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // M7 (the power monitor, D162): the whole file, the base of every computer: its init and power change (the screen and keyboard
 // overlays, the light of the lit screen), the passage of projectiles over it, the screwdriver that takes the monitor out, the
 // glass sounds, breaking, the EMP, the frame it leaves, and the three tgui hooks (the keyboard clicks and the power use of an open
-// window). Var-only computers are live with it. Leaves: the emissive screen (DEVIATION DV12), the leaning component (M9) and the
+// window). Var-only computers are live with it. Leaves: the leaning component (M9) and the
 // computer voice of text to speech (M9).
 
 // tg: code/game/machinery/computer/_computer.dm:2
@@ -99,8 +99,7 @@ public partial class obj_machinery_computer : obj_machinery
         if (Dm.truthy(icon_screen))
         {
             Dm.append(ref dot, mutable_appearance(icon, icon_screen));
-            // . += emissive_appearance(icon, icon_screen, src): the glow on the emissive plane (DEVIATION DV12)
-            Dm.Deferred("code/game/machinery/computer/_computer.dm:84", "update_overlays: emissive_appearance of the screen (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon, icon_screen, this));
         }
         return dot;
     }

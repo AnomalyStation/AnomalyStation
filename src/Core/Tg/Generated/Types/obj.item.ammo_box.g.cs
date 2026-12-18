@@ -831,9 +831,9 @@ public partial class obj_item_ammo_box_magazine_recharge
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_equipment.dm:22
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_item_ammo_box_magazine_recharge_ctf : obj_item_ammo_box_magazine_recharge
+// tg: code/modules/capture_the_flag/ctf_equipment.dm:22 (the var block of a hand-written class)
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf")]
+public partial class obj_item_ammo_box_magazine_recharge_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:22
     public obj_item_ammo_box_magazine_recharge_ctf()
@@ -843,7 +843,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf : obj_item_ammo_box
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:49
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/rifle"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/rifle"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_rifle : obj_item_ammo_box_magazine_recharge_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:49
@@ -854,7 +854,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_rifle : obj_item_am
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:250
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/rifle/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/rifle/red"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_rifle_red : obj_item_ammo_box_magazine_recharge_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:250
@@ -865,7 +865,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_rifle_red : obj_ite
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:313
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/rifle/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/rifle/blue"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_rifle_blue : obj_item_ammo_box_magazine_recharge_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:313
@@ -876,7 +876,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_rifle_blue : obj_it
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:370
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/rifle/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/rifle/green"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_rifle_green : obj_item_ammo_box_magazine_recharge_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:370
@@ -887,7 +887,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_rifle_green : obj_i
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:433
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/rifle/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/rifle/yellow"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_rifle_yellow : obj_item_ammo_box_magazine_recharge_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:433
@@ -898,7 +898,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_rifle_yellow : obj_
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:80
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/shotgun"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/shotgun"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_shotgun : obj_item_ammo_box_magazine_recharge_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:80
@@ -910,7 +910,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_shotgun : obj_item_
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:265
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/shotgun/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/shotgun/red"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_shotgun_red : obj_item_ammo_box_magazine_recharge_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:265
@@ -921,7 +921,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_shotgun_red : obj_i
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:327
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/shotgun/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/shotgun/blue"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_shotgun_blue : obj_item_ammo_box_magazine_recharge_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:327
@@ -932,7 +932,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_shotgun_blue : obj_
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:385
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/shotgun/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/shotgun/green"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_shotgun_green : obj_item_ammo_box_magazine_recharge_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:385
@@ -943,7 +943,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_shotgun_green : obj
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:448
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/shotgun/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/shotgun/yellow"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_shotgun_yellow : obj_item_ammo_box_magazine_recharge_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:448
@@ -954,7 +954,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_shotgun_yellow : ob
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:107
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/marksman"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/marksman"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_marksman : obj_item_ammo_box_magazine_recharge_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:107
@@ -966,7 +966,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_marksman : obj_item
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:280
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/marksman/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/marksman/red"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_marksman_red : obj_item_ammo_box_magazine_recharge_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:280
@@ -977,7 +977,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_marksman_red : obj_
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:341
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/marksman/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/marksman/blue"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_marksman_blue : obj_item_ammo_box_magazine_recharge_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:341
@@ -988,7 +988,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_marksman_blue : obj
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:400
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/marksman/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/marksman/green"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_marksman_green : obj_item_ammo_box_magazine_recharge_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:400
@@ -999,7 +999,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_marksman_green : ob
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:463
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/marksman/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/marksman/yellow"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_marksman_yellow : obj_item_ammo_box_magazine_recharge_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:463
@@ -1010,7 +1010,7 @@ public partial class obj_item_ammo_box_magazine_recharge_ctf_marksman_yellow : o
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:133
-[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/deagle"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_box/magazine/recharge/ctf/deagle"), DmGeneratedOnly]
 public partial class obj_item_ammo_box_magazine_recharge_ctf_deagle : obj_item_ammo_box_magazine_recharge_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:133

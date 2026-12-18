@@ -51,6 +51,7 @@ public class AchievementsInPlayTests
         typeof(datum_award_achievement_misc_healthy), typeof(datum_award_achievement_jobs_feat_of_strength), typeof(datum_award_achievement_misc_kong),
         typeof(datum_award_achievement_misc_no_parking), typeof(datum_award_achievement_misc_meteor_examine), typeof(datum_award_achievement_misc_meteor_punch),
         typeof(datum_award_achievement_misc_clickbait), typeof(datum_award_achievement_skill_legendary_fisher),
+        typeof(datum_award_achievement_misc_toolbox_soul), typeof(datum_award_achievement_misc_grand_ritual_finale),
     };
 
     [Theory]

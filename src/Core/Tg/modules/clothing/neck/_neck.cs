@@ -469,8 +469,8 @@ public partial class obj_item_clothing_neck_wreath : obj_item_clothing_neck
     {
         bodyshape ??= NONE;
         object dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape);
-        // DEVIATION(DV12): if(!isinhands) . += emissive_appearance(icon_file, "wreath_emissive", src, alpha = src.alpha): the wreath's
-        // glow on the emissive plane is not created
+        if (!Dm.truthy(isinhands))
+            Dm.append(dot as DmList, emissive_appearance(icon_file, "wreath_emissive", this, alpha: alpha));
         return dot;
     }
 }

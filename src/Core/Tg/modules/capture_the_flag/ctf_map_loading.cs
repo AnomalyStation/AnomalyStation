@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file's landmark: the spawner of the capture the flag map, whose var block is generated. The game controller it sets the
-// rules of is not ported (see load_map).
+// The whole file: the spawner of the capture the flag map and the map templates, whose var blocks are generated.
 
 // tg: code/modules/capture_the_flag/ctf_map_loading.dm:1  GLOBAL_DATUM(ctf_spawner, /obj/effect/landmark/ctf)
 public partial class datum_controller_global_vars
@@ -83,7 +82,8 @@ public partial class obj_effect_landmark_ctf : obj_effect_landmark
 
         var current_map_template = Dm.@new(current_map) as datum_map_template_ctf;
 
-        // NOT TRANSLATED: GLOB.ctf_games[CTF_GHOST_CTF_GAME_ID].setup_rules(current_map.points_to_win), the CTF game controller (ctf_controller.dm) is not ported
+        datum_ctf_controller ctf_controller = GLOB.ctf_games[CTF_GHOST_CTF_GAME_ID] as datum_ctf_controller;
+        ctf_controller.setup_rules(current_map_template.points_to_win);
 
         if (spawn_area == null)
             throw Dm.CRASH("No spawn area detected for CTF!", "code/modules/capture_the_flag/ctf_map_loading.dm", 56);

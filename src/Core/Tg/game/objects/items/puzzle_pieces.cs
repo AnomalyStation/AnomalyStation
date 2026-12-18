@@ -244,11 +244,13 @@ public partial class obj_structure_light_puzzle : obj_structure
             if (!Dm.truthy(light_list[i]))
                 continue;
             mutable_appearance lit_image = mutable_appearance(Dm.resource("icons/obj/fluff/puzzle_small.dmi"), "light_lit") as mutable_appearance;
-            // DEVIATION(DV12): var/mutable_appearance/emissive_image = emissive_appearance('icons/obj/fluff/puzzle_small.dmi', "light_lit", src), at the lit image's offsets
-            Dm.Deferred("code/game/objects/items/puzzle_pieces.dm:266", "update_overlays: emissive_appearance of a lit light (DEVIATION DV12)");
+            mutable_appearance emissive_image = emissive_appearance(Dm.resource("icons/obj/fluff/puzzle_small.dmi"), "light_lit", this) as mutable_appearance;
             lit_image.pixel_w = 8 * ((Dm.truthy(i % 3) ? i % 3 : 3) - 1);
             lit_image.pixel_z = -8 * (ROUND_UP(i / 3f) - 1);
+            emissive_image.pixel_w = lit_image.pixel_w;
+            emissive_image.pixel_z = lit_image.pixel_z;
             Dm.append(ref dot, lit_image);
+            Dm.append(ref dot, emissive_image);
         }
         return dot;
     }

@@ -162,6 +162,7 @@ public class CreateAndDestroyTests
             GLOB.InitGloballizard_names_female();
             GLOB.InitGlobalmoth_first();
             GLOB.InitGlobalmoth_last();
+            GLOB.InitGlobalvoidwalker_names(); // the voidwalker names itself from it (voidwalker_mob.dm:134)
             // blob B1: tg's station map beside the test room (a station area and the emergency shuttle, for the overmind), off the spawn turf
             TgToyRoom.AddStationStandIns(new[] { TgToyRoom.T(6, 2), TgToyRoom.T(6, 3), TgToyRoom.T(6, 4) }, ToyRoom.FloorTopRight());
             turf spawn_at = ToyRoom.FloorBottomLeft();

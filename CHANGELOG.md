@@ -9,6 +9,63 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- A folding stepladder: carry it in both hands, unfold it under an opening and climb to the deck above; print it, buy it or find it in engineering.
+- A click on food on a griddle or a plate takes that food itself, as in tg.
+- The chat window has a Command channel that runs a verb by name, the game preferences window lists the game settings, and tutorials name your real keys.
+- The chat window's light mode is a game preference; a toolbox soul and the grand ritual's finale give their achievements.
+- Admins can ban, role ban, edit and lift bans from the Banning and Unbanning Panels.
+- Admins manage admins and ranks in the Permissions Panel, kept across restarts, and hosts can use a player whitelist (Whitelist CKey).
+- Admins get the shuttle chat links (CentCom recall, Move and Lock/Unlock Shuttle); by default the panel cannot change admins.txt admins and ranks.
+- Ghosts can play capture the flag: vote from the Minigames menu, join a team, take the enemy flag home; admins load, unload and instagib the arenas.
+- The basketball minigame: ghosts sign up in its lobby from the Minigames menu, play on one of eight stadiums in team uniforms with a referee, and the losers are dusted.
+- The deathmatch minigame: ghosts host and join lobbies from the Minigames menu, pick a map, loadout and modifiers, and fight it out on one of 21 arenas.
+- Uploaded jukebox tracks and custom round end sounds now reach every player, and admins can save jukebox tracks and exported maps to their computer.
+- Admins' Hitsplat, Stackout and Fully Immerse smites, the admin imaging goggles' area view, the field debug multitool and the debug and VR outfits work.
+- Admins' Puzzgrid smite (a four-by-four puzzle window the others must solve to free the target) and its config check verb, and the traitors' rumble royale kit, work.
+- Admins get the rest of tg's admin verbs: There Can Be Only One, Possess and Release, Reset Tram, Make pAI, Spawn Debug Full Crew, and more.
+- The proc call circuit component, gondola pods and newscaster photos work.
+- Servers keep tg's round logs by default (attacks, admin actions, PDA and uplink use, round end data); admins can read them in game.
+- Admins' Map Export verb and build mode's map export mode write an area as an `.as3dmap` map file on the server.
+- Admin path debugger: the Pathmap Test draws every tile a start tile reaches, and the path to a clicked target.
+- On a launcher server a name belongs to the account that first joined with it; admins hear of new players, and playtime is counted.
+- The server's database records each round's map, build, escape shuttle and end state, and holds tg's admin tables for the coming panels.
+- The round end report names the round's first death; a host's database keeps tg's round statistics, deaths, citations and manifest.
+- The Status tab and the Esc menu show the time dilation; the round's logs get tg's perf CSV, and AUTO_PROFILE writes tg's profiler files.
+- Admins forcing an event are asked for its options as in tg: the meteor type, sandstorm side, cargo crate, disease, vine mutations (a new checkbox window) and more.
+- Space pirates: nine gangs demand a ransom at the communications console; refuse it and their ship arrives with ghost-crewed sleepers.
+- Pirate gear: a credit siphon, a loot locator and a cargo hold pad to sell hostages and cash; cannons, mounted guns and the Hand of Midas.
+- Bodies, eyes, implants and worn things glow in the dark as tg draws them: hazard vest stripes, ethereal clothes, glowing eyes and burning mobs.
+- Glowing blood, ants, flux anomalies, neon carpets, lava and holosigns stay lit in the dark, and a burning mob's flames glow.
+- Screens, lamps and lights glow in the dark as tg's emissives do: an APC's screen, buttons and lamps stay lit when the room's power fails.
+- The voidwalker: Dynamic can send a glassy creature that hides in space, walks through windows and drags the fallen into the void.
+- The heretic's core: the Mansus Grasp, transmutation runes, the Living Heart, influences, the Codex Cicatrix and the knowledge window.
+- The heretic's first side knowledge: the mawed crucible and its brews, the phylactery, the ether, the medallion, the focus and the Cloak of Shadow.
+- The heretic's Codex Morbus casts curses through a rune with the victim's prints or blood, and eldritch paintings curse whoever sees them.
+- Heretics carve rune traps with the carving knife, forge eldritch armour and the Mask of Madness that drains the sanity of all who see it.
+- Heretics raise the dead as Shattered Risen with bone-shard hands and link a locker to a hidden haven in the Mansus.
+- Heretics phase through space, forge the life-drinking Crimson Cleaver that curses heathens, and ride the Lionhunter's aimed shots.
+- Heretics sacrifice their targets on the rune: victims fight to survive the shadow realm and come back with corrupt organs.
+- Admins' View Variables menu can add fantasy affixes, give hallucinations, delusions and guardian spirits, copy outfits and apply DNA infusions.
+- Admins' View Variables menu can modify traits and armour, toggle godmode, show hiddenprints, offer a mob to ghosts and navigate to the marked object.
+- Admins' View Variables menu opens the colour matrix editor, with a live preview, and the transform matrix tester.
+- Computer screens, vendors, displays, alarms, doors' lights and the kitchen's and botany's machines glow in the dark as in tg.
+- Engineering, atmospherics and tram machines keep their lights lit in the dark: SMES, emitters, meters, air alarms, canisters, heaters, tram signals.
+- Lavaland creatures, bins, closets, the medbot, AI cards, fish and mining gear glow in the dark as in tg: eyes, cracks, lamps and screens.
+- Dynamic can send a nightmare that terrorizes victims in the dark, or a paradox clone that hunts and replaces a crewmember.
+- Hosts can send a slaughter demon from the Dynamic panel; eating a demon's heart grants its blood crawl, and the demons get their info window.
+- The space dragon: Dynamic can send a fire-breathing dragon that opens carp rifts on the station; ghosts can come through them as carp.
+- The revenant: an invisible spirit that harvests souls, defiles, blights and overloads lights, and glides through walls; Dynamic can spawn it midround.
+- Giant spiders: broodmothers lay eggs that ghosts hatch into eight castes, wrap victims in cocoons and spin webs; Dynamic can spawn a nest.
+- Fugitives: Dynamic can drop escapees on the station, and ten minutes later a hunter ship docks to drag them into its capture machine.
+- Spies: a roundstart antagonist whose PDA, pen or headset uplink lists bounties; scan a bounty's target to steal it for Syndicate gear.
+- Dynamic gets tg's Obsession and Nations rulesets (separatist departments under United Nations laws) and the hidden event that adds antagonists.
+- Ghosts can be shot at the fleeing escape shuttle as carp, hitchhikers, greytide or an alien queen; fireballs may burst past it in hyperspace.
+- The round's end plays one of tg's round-end songs to every player; admins get tg's roundstart logout report.
+- Gun parts slapcraft into guns, doctors tap knees with the reflex hammer, the paramedic's jaws of recovery alert medical, and jobs get tg's extras.
+- The dish drive, the Sheet-meister 2000 and the bluespace scrubber and receiver work; cargo's flora turtle grows a tree that tends plants.
+- Admins can spawn tg's unused ghost roles (exile, escaped prisoner, hotel staff, bar patron, skeletal guardians) and cerulean and slime corpses.
+- Hosts can set each job's slots, playtime, account and character age and human authority in tg's jobconfig.toml.
+- Admins' View Variables can delete a space vine cluster, start Nar'Sie's roundender and take Deadchat Plays off a thing again.
 - A folding stepladder: carry it in both hands, unfold it under an opening and climb to the deck above; print it, buy it or find one around the station.
 
 ### Changed
@@ -24,6 +81,14 @@ client's top-right corner, in its window title and in the first line of the serv
 - In the third person with line of sight on, people and gas seen down through an opening or from a catwalk no longer vanish.
 - Blood on an item now shows on it in the holder's hands too, not only on the floor and in the inventory.
 - A clean item now shows blood from its first bloodying, not only from the second.
+- Using an item on a rune, decal or other effect no longer says "not ported yet": a Codex Morbus cast without a catalyst now says "no catalyst!".
+- A ghost or free camera inside a wall sees the mobs and items beyond it again; they vanished while the camera was in the wall.
+- A slow-loading client is no longer told "Statpanel failed to load"; an opened stat panel stands over the chat instead of under its lines.
+- Beams run from where their ends are drawn: the revenant's overload bolt leaves the floor light itself and strikes the victim's body.
+- Chat and windows colour text written with any CSS colour name, such as the demon window's light blue Blood Jaunt.
+- A spell that can't be cast says why only when clicked, not every time its button updates (the nightmare's "It isn't dark enough here!").
+- The separatist's info window wraps its text over its nation's colour, and its questions header is tg's big bold one with its icon.
+- The arrivals shuttle, cargo, the brig cells, the requests consoles, the turbine and other machines now make their station announcements.
 
 ## [1.28.0-pre-alpha] - 2026-12-16
 

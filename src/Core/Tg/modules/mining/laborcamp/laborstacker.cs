@@ -355,3 +355,7 @@ public partial class obj_machinery_mineral_labor_points_checker : obj_machinery_
         return ITEM_INTERACT_SUCCESS;
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/modules/mining/laborcamp/laborstacker.dm:241
+public partial class datum_aas_config_entry_security_labor_stacker : datum_aas_config_entry { }

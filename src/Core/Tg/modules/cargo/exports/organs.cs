@@ -18,7 +18,7 @@ public partial class datum_export_organ : datum_export
     private const int CLIENT_ORGAN_MULT = 10;
 
     // tg: code/modules/cargo/exports/organs.dm:8
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         // Multiply value for organs that started in a player
         // Unaffected by price elasticity as there's a limited amount of these in play

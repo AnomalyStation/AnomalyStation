@@ -351,6 +351,44 @@ These are images only the patient sees (tg's client images, `override` on an inv
   Meanwhile the client draws tg's sprites in 2D.
 - **Infected AI module** (`AI_modules/hacked.dm:27`, `icons/obj/devices/circuitry_n_data.dmi` `std_mod` with its `damaged` overlay
   once used): the virus board a traitor plugs into an AI core. Meanwhile the client draws tg's sprite in 2D.
+- **The revenant** (A15, `space_fauna/revenant/_revenant.dm`, `icons/mob/simple/mob.dmi`): the hooded violet spirit floating with
+  its tendrils, in its states `revenant_idle` (faint, seen by ghosts only), `revenant_revealed` (glowing, seen by everyone),
+  `revenant_stun` and `revenant_draining` (arms raised over a body, with the `drain_life` beam from `icons/effects/beam.dmi`), and
+  its glimmering residue (`icons/effects/effects.dmi`, `revenantEctoplasm`), a small pile of blue dust with violet mist. Meanwhile
+  the client draws tg's sprites in 2D.
+- **The space dragon** (A21, `space_fauna/space_dragon/space_dragon.dm`, `icons/mob/nonhuman-player/spacedragon.dmi`, a 64x64 sprite):
+  the serpentine leviathan, about four metres tall, its scales tinted by the player's chosen colour and its eyes, fins and claws
+  (`spacedragon_overlay_*`) untinted, with the wing buffet's poses (`spacedragon_gust`, wings raised, and `spacedragon_gust_2`, the
+  slam), its corpse (`spacedragon_dead`) and the same set for the shark form (`sharkdragon*`); and the **carp rift**
+  (`antagonists/space_dragon/carp_rift.dm`, `icons/obj/anomaly.dmi`): a swirling portal tile in three colours, purple while a carp
+  can come through (`carp_rift_carpspawn`), blue when none can (`carp_rift`), yellow once charged (`carp_rift_charged`), with a
+  light of the same colour. Meanwhile tg's sprites as upright camera-facing pictures at tg's size (D460).
+- **The giant spiders** (A22, `space_fauna/spider/**`, `icons/mob/simple/arachnoid.dmi`): one rigged eight-legged spider body with a
+  skin per caste, as big as a man or bigger (the tarantula is MOB_SIZE_LARGE), each with its `_dead` pose: the guard (black, red eyes),
+  ambush (white, pink eyes), hunter (black, purple eyes), scout (blue-black, blue eyes), nurse (black, green eyes), tangle (brown),
+  tank (purple with a white top, yellow eyes), breacher (light brown with red), tarantula (huge, black, abyssal red eyes), viper,
+  broodmother (`midwife`, black, green eyes) and the changeling's flesh spider (`flesh`); the young spiders (`young_*`) and the
+  spiderlings (`spiderling`, `*_spiderling`) as smaller versions. Their nest (`icons/effects/effects.dmi`): the egg cluster (`eggs`, a
+  lumpy pale clutch; the bloody one from `icons/mob/simple/meteor_heart.dmi`), the cocoons (`cocoon1-3`, the humanoid
+  `cocoon_large1-3`) and the web effigy. Meanwhile the client draws tg's sprites as upright camera-facing pictures (D460).
+- **The voidwalker and the sunwalker** (A25, `antagonists/voidwalker/voidwalker_mob.dm`, `icons/mob/simple/voidwalker.dmi`): the
+  voidwalker, a tall thin creature of dark glass with a starry purple sheen (`voidwalker`), its faint self-view in space
+  (`voidwalker_stealthed`), and the sunwalker (`sunwalker`, `sunwalker_stealthed`), the same body wreathed in a blue-white corona;
+  the **wisp** (`icons/obj/weapons/voidwalker_items.dmi`, `wisp`), a small glowing orb the void's victims ride, and the **cosmic
+  skull** (`cosmic_skull_charged`, `cosmic_skull_drained`); the **void eater** arm blade (`tentacle`, with its in-hands in
+  `icons/mob/inhands/antag/voidwalker_*hand.dmi`). Meanwhile tg's sprites as upright camera-facing pictures (D460).
+- **The heretic's mawed crucible and its brews** (A17, `antagonists/heretic/structures/mawed_crucible.dm`,
+  `icons/obj/antags/eldritch.dmi`): the crucible, a deep cast-iron basin held in place by steel teeth, full of glowing green extract
+  (`crucible`) or empty (`crucible_empty`); the three brews, small glass bottles of orange (`crucible_soul`), dull yellow (`clarity`)
+  and dark (`marshal`) liquid; the flask of eldritch essence (`eldritch_flask`), the phylactery (`phylactery`, filling `_1`, `_2`), the
+  ether (`poison_flask`), the warm eldritch medallion (`eye_medalion`) and the amber focus (`icons/obj/clothing/neck.dmi`,
+  `eldritch_necklace`). Meanwhile tg's sprites as upright camera-facing pictures (D460).
+- **The heretic's tier four weapons** (A17, `antagonists/heretic/items/crimson_cleaver.dm`, `items/hunter_rifle.dm`): the Crimson
+  Cleaver, a war cleaver with an intricately designed red handle and a slightly curved back (`icons/obj/weapons/khopesh.dmi` state
+  `butch`, with a pulsing blood-red outline); the Lionhunter's Rifle, an antique, immaculate bolt-action rifle
+  (`icons/obj/weapons/guns/wide_guns.dmi` state `lionhunter`, its in-hands and back sprite `lionhunter`) and its stripper clip of
+  three rough iron balls (`icons/obj/weapons/guns/ammo.dmi` `lionhunter_strip`). Meanwhile tg's sprites as upright camera-facing
+  pictures (D460).
 - **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
   takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 
@@ -725,6 +763,9 @@ models.
 - **The syndicate's last guns** (LO23, `guns/ballistic/rifle.dm:134`, `pistol.dm:74`, `icons/obj/weapons/guns/ballistic.dmi` states
   `speargun` (the ballistic harpoon gun, with its inhands and back sprite) and `pistol_evil_fisher` (the Ansem/SC with its integral
   suppressor and the underbarrel disruptor)), the bioterror shotgun dart and the ball of ants (`trashball`). Meanwhile tg's sprites.
+- **The cycler shotgun and the spy's scan** (A16, `guns/ballistic/shotgun.dm:121`, `icons/obj/weapons/guns/ballistic.dmi` state
+  `cycler`, worn `cshotgun`; the spy uplink's holoray `icons/effects/effects.dmi` `scan_beam`, tinted blue): a pump shotgun with two
+  magazine tubes under the barrel; a flat blue cone of light from the spy to what they scan. Meanwhile tg's sprites, billboarded.
 - **Firing pins** (gaps GU1, `pins.dm`, `icons/obj/devices/gunmod.dmi` `firing_pin_dna`, `firing_pin_explorer`, the gold-tinted paywall
   pin): small parts in the hand. Meanwhile tg's sprites.
 - **Energy projectiles** (gaps GU1, `icons/obj/weapons/guns/projectiles.dmi` `scatterlaser` (scaled as it flies), `flare`, `u_laser`,
@@ -1467,3 +1508,56 @@ the toilet's, the plasma airlock the station airlocks'. Left:
 - **Mr Corporate and the academy's wizards** (`basic/trader/trader.dm`, `basic/ruin_defender/wizard/wizard.dm`): drawn from a
   dressed human (tg's `apply_dynamic_human_appearance`: the trader's suit, the wizards' robes, hats and staff), as the other
   human-shaped mobs; their models are the human model's.
+
+## The department machines
+
+B32, the machines behind the open jobs (`docs/ai/specs/round-departments.md`). Meanwhile the client draws tg's sprites with their
+overlays as standing pictures:
+- **The dish drive** (`game/machinery/dish_drive.dm`, `icons/obj/machines/kitchen.dmi` states `synthesizer`, `synthesizer-o` with the
+  panel open, and the flick `synthesizer_beam` each time it beams a dish in or out): a low kitchen unit that stands under a table
+  (`density = FALSE`, `PASSTABLE`), with an emitter that lights as it beams. Its disposal beam is the RPED's beam (`rped_upgrade`).
+- **The Sheet-meister 2000** (`game/machinery/sheetifier.dm`, `icons/obj/machines/sheetifier.dmi` states `base_machine`,
+  `base_machine_processing`, the `buttons_on` overlay while powered and the `processing` overlay, tinted by the material, for the 6.4
+  seconds it works): a press with a hopper that turns meat into sheets.
+- **The portable bluespace scrubber** (`atmospherics/machinery/portable/bluespace_scrubber.dm`, `icons/obj/pipes_n_cables/atmos.dmi`
+  states `bluespace_scrubber_0`, `bluespace_scrubber_1` with the scrubber's `scrubber-open` and `scrubber-connector` overlays): the
+  portable scrubber's body (`portable_air_scrubber` would do as a base) in bluespace blue.
+- **The bluespace gas receiver** (same file and icon, states `bluespace_gas_receiver_0`, `bluespace_gas_receiver_1`, overlays
+  `siphon-open` with a tank in it and `siphon-connector` on a port): a squat tank on wheels with a receiving dish, lit when on.
+- **The flora turtle** (`mob/living/basic/turtle/`, `icons/mob/simple/pets.dmi` states `turtle`, `turtle_resting`, `turtle_dead`, the
+  sapling overlays `growing_tree` and `dead_tree`; `icons/mob/simple/turtle_trees.dmi`, 32x48, the grown trees `healer_tree`,
+  `killer_tree`, `mutator_tree`): a small green turtle with a tree growing out of its shell, a sapling until it is fed enough plant
+  nutrients, then one of three full trees; the tree sits 2 pixels higher standing than resting. tg draws it facing one side and
+  mirrors it when it walks the other way. Each tree use sends out a coloured ring (`circle_wave`: blue, pink or gold).
+
+## The slaughter and laughter demons
+The demons (`basic/space_fauna/demon/`) and the demon heart, drawn as tg's 2D sprites until their models exist:
+- **The slaughter demon** (`icons/mob/simple/demon.dmi` `slaughter_demon`): a hulking red horned demon with long claws that rises
+  out of blood pools and sinks back into them. **The laughter demon** (`bow_demon`, and `honk_demon` on April Fools): the same
+  frame in a pink bow, hugging rather than tearing.
+- **The demon heart** (`icons/obj/medical/organs/organs.dmi` `demon_heart-on`): a black-red heart that never stops beating, the
+  demon's loot; and the **pile of viscera** (`innards`) the demon leaves when it dies.
+
+## The fugitive hunters' machines
+The hunters' ships (`antagonists/fugitive/hunters/hunter_gear.dm`, `_maps/shuttles/hunter/`) bring machines drawn as tg's 2D sprites
+until their models exist:
+- **The bluespace capture machine** (`icons/obj/machines/research.dmi` `bluespace-prison`): a dense pod-like prison a fugitive is
+  dragged into; the psykers' **recreation cell** is the same machine.
+- **The bounty locator** (`icons/obj/machines/dominator.dmi` `dominator-Purple`): a tall purple tracking pylon that names a fugitive's
+  area aloud.
+- **The bounty trap** (`icons/obj/weapons/restraints.dmi` `bounty_trap_off`, set `bounty_trap_on`): a folding floor snare.
+- **The hunters' sleeper pods** (`icons/obj/machines/sleeper.dmi` `sleeper`, `sleeper_s`, the psykers' `psykerpod`): the pods the
+  hunters wake in, the sleeper model where one exists.
+
+The pirates' ships (`antagonists/pirate/pirate_shuttle_equipment.dm`, `structures/cannons/`, `_maps/shuttles/pirate/`, A23) bring gear
+drawn as tg's 2D sprites until their models exist:
+- **The data siphon** (shuttle scrambler, `icons/obj/machines/dominator.dmi` `dominator`, active `dominator-Blue`): a tall pylon that
+  glows blue while it siphons the station's credits.
+- **The booty locator** (`icons/obj/machines/research.dmi` `tdoppler`): a dense scanner console that names a valuable's area aloud.
+- **The cannons** (`icons/obj/weapons/cannons.dmi` `falconet_patina` with the firing flick `falconet_patina_fire`, the trash cannon
+  `garbagegun`): a rotatable deck cannon facing its muzzle's direction, and the junk version on a skateboard.
+- **The mounted guns** (`icons/obj/weapons/cannons.dmi` `canister_gatling`, `pipeorgangun`, `ratvarian_repeater`, `improvised_ballista`,
+  each with its `_fire` state; the ballista's `improvised_ballista_loaded` and `_loaded_prod`): rotatable floor guns that spin or
+  recoil while firing.
+- **The cannonball stacks** (`icons/obj/stack_objects.dmi` `cannonballs`, `cannonballs_2` to `_14`, `emp_cannonballs`,
+  `biggest_cannonballs`, `trashballs`): piles of balls that grow with the stack.

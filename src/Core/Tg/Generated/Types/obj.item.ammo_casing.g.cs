@@ -644,9 +644,9 @@ public partial class obj_item_ammo_casing_strilka310
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:30
-[DmPath("/obj/item/ammo_casing/strilka310/lionhunter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_ammo_casing_strilka310_lionhunter : obj_item_ammo_casing_strilka310
+// tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:30 (the var block of a hand-written class)
+[DmPath("/obj/item/ammo_casing/strilka310/lionhunter")]
+public partial class obj_item_ammo_casing_strilka310_lionhunter
 {
     public float currently_aiming = 0; // tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:32
     public float seconds_per_distance = 2; // tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:34
@@ -1850,9 +1850,9 @@ public partial class obj_item_ammo_casing_laser
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_equipment.dm:29
-[DmPath("/obj/item/ammo_casing/laser/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_item_ammo_casing_laser_ctf : obj_item_ammo_casing_laser
+// tg: code/modules/capture_the_flag/ctf_equipment.dm:29 (the var block of a hand-written class)
+[DmPath("/obj/item/ammo_casing/laser/ctf")]
+public partial class obj_item_ammo_casing_laser_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:29
     public obj_item_ammo_casing_laser_ctf()
@@ -1862,7 +1862,7 @@ public partial class obj_item_ammo_casing_laser_ctf : obj_item_ammo_casing_laser
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:52
-[DmPath("/obj/item/ammo_casing/laser/ctf/rifle"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/rifle"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_rifle : obj_item_ammo_casing_laser_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:52
@@ -1873,7 +1873,7 @@ public partial class obj_item_ammo_casing_laser_ctf_rifle : obj_item_ammo_casing
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:253
-[DmPath("/obj/item/ammo_casing/laser/ctf/rifle/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/rifle/red"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_rifle_red : obj_item_ammo_casing_laser_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:253
@@ -1884,7 +1884,7 @@ public partial class obj_item_ammo_casing_laser_ctf_rifle_red : obj_item_ammo_ca
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:316
-[DmPath("/obj/item/ammo_casing/laser/ctf/rifle/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/rifle/blue"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_rifle_blue : obj_item_ammo_casing_laser_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:316
@@ -1895,7 +1895,7 @@ public partial class obj_item_ammo_casing_laser_ctf_rifle_blue : obj_item_ammo_c
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:373
-[DmPath("/obj/item/ammo_casing/laser/ctf/rifle/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/rifle/green"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_rifle_green : obj_item_ammo_casing_laser_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:373
@@ -1906,7 +1906,7 @@ public partial class obj_item_ammo_casing_laser_ctf_rifle_green : obj_item_ammo_
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:436
-[DmPath("/obj/item/ammo_casing/laser/ctf/rifle/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/rifle/yellow"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_rifle_yellow : obj_item_ammo_casing_laser_ctf_rifle
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:436
@@ -1917,7 +1917,7 @@ public partial class obj_item_ammo_casing_laser_ctf_rifle_yellow : obj_item_ammo
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:84
-[DmPath("/obj/item/ammo_casing/laser/ctf/shotgun"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/shotgun"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_shotgun : obj_item_ammo_casing_laser_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:84
@@ -1930,7 +1930,7 @@ public partial class obj_item_ammo_casing_laser_ctf_shotgun : obj_item_ammo_casi
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:268
-[DmPath("/obj/item/ammo_casing/laser/ctf/shotgun/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/shotgun/red"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_shotgun_red : obj_item_ammo_casing_laser_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:268
@@ -1941,7 +1941,7 @@ public partial class obj_item_ammo_casing_laser_ctf_shotgun_red : obj_item_ammo_
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:330
-[DmPath("/obj/item/ammo_casing/laser/ctf/shotgun/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/shotgun/blue"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_shotgun_blue : obj_item_ammo_casing_laser_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:330
@@ -1952,7 +1952,7 @@ public partial class obj_item_ammo_casing_laser_ctf_shotgun_blue : obj_item_ammo
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:388
-[DmPath("/obj/item/ammo_casing/laser/ctf/shotgun/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/shotgun/green"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_shotgun_green : obj_item_ammo_casing_laser_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:388
@@ -1963,7 +1963,7 @@ public partial class obj_item_ammo_casing_laser_ctf_shotgun_green : obj_item_amm
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:451
-[DmPath("/obj/item/ammo_casing/laser/ctf/shotgun/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/shotgun/yellow"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_shotgun_yellow : obj_item_ammo_casing_laser_ctf_shotgun
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:451
@@ -1974,7 +1974,7 @@ public partial class obj_item_ammo_casing_laser_ctf_shotgun_yellow : obj_item_am
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:111
-[DmPath("/obj/item/ammo_casing/laser/ctf/marksman"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/marksman"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_marksman : obj_item_ammo_casing_laser_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:111
@@ -1985,7 +1985,7 @@ public partial class obj_item_ammo_casing_laser_ctf_marksman : obj_item_ammo_cas
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:283
-[DmPath("/obj/item/ammo_casing/laser/ctf/marksman/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/marksman/red"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_marksman_red : obj_item_ammo_casing_laser_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:283
@@ -1996,7 +1996,7 @@ public partial class obj_item_ammo_casing_laser_ctf_marksman_red : obj_item_ammo
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:344
-[DmPath("/obj/item/ammo_casing/laser/ctf/marksman/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/marksman/blue"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_marksman_blue : obj_item_ammo_casing_laser_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:344
@@ -2007,7 +2007,7 @@ public partial class obj_item_ammo_casing_laser_ctf_marksman_blue : obj_item_amm
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:403
-[DmPath("/obj/item/ammo_casing/laser/ctf/marksman/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/marksman/green"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_marksman_green : obj_item_ammo_casing_laser_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:403
@@ -2018,7 +2018,7 @@ public partial class obj_item_ammo_casing_laser_ctf_marksman_green : obj_item_am
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:466
-[DmPath("/obj/item/ammo_casing/laser/ctf/marksman/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/marksman/yellow"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_marksman_yellow : obj_item_ammo_casing_laser_ctf_marksman
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:466
@@ -2029,7 +2029,7 @@ public partial class obj_item_ammo_casing_laser_ctf_marksman_yellow : obj_item_a
 }
 
 // tg: code/modules/capture_the_flag/ctf_equipment.dm:137
-[DmPath("/obj/item/ammo_casing/laser/ctf/deagle"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/ammo_casing/laser/ctf/deagle"), DmGeneratedOnly]
 public partial class obj_item_ammo_casing_laser_ctf_deagle : obj_item_ammo_casing_laser_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:137

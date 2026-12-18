@@ -324,8 +324,14 @@ public partial class obj_structure_closet_supplypod : obj_structure_closet
         }
         if (ispath(style, typeof(datum_pod_style_gondola))) //Checks if we are supposed to be a gondola pod. If so, create a gondolapod mob, and move this pod to nullspace. I'd like to give a shout out, to my man oranges
         {
-            // var/mob/living/basic/pet/gondola/gondolapod/benis = new(turf_underneath, src) ... open_pod(benis) after the opening delay
-            Dm.NotTranslated("code/modules/cargo/supplypod.dm:385", "pre_open: the gondola style's pod mob (/mob/living/basic/pet/gondola/gondolapod; only the admins' pod launcher picks the style)");
+            var benis = Dm.@new<mob_living_basic_pet_gondola_gondolapod>(turf_underneath, this);
+            foreach (object thing in Dm.each<object>(contents)) //benis.contents |= contents: move the contents of this supplypod into the gondolapod mob
+                if (thing is atom_movable cargo && !Dm.@in(cargo, benis.contents))
+                    await cargo.forceMove(benis);
+            foreach (mob_living mob_in_pod in Dm.each<mob_living>(benis.contents))
+                await mob_in_pod.reset_perspective(null);
+            await moveToNullspace();
+            _addtimer(Dm.@new<datum_callback>(this, nameof(open_pod), benis), Dm.num(delays[POD_OPENING]), file: "code/modules/cargo/supplypod.dm", line: 376); //After the opening delay passes, we use the open proc from this supplyprod while referencing the contents of the "holder", in this case the gondolapod mob
         }
         else if (ispath(style, typeof(datum_pod_style_seethrough)))
         {

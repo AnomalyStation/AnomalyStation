@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file. DEVIATION(DV1038): what the window sends is checked (the silicon must be one of the silicons in the world; a law's text must be
-// text; a move direction other than up or down is refused where tg crashes). BLACKBOX_LOG_ADMIN_VERB: the blackbox (not translated).
+// text; a move direction other than up or down is refused where tg crashes).
 
 // tg: code/modules/admin/verbs/lawpanel.dm:1  ADMIN_VERB(law_panel, R_ADMIN, "Law Panel", ...)
 public partial class datum_admin_verb_law_panel : datum_admin_verb
@@ -21,6 +21,7 @@ public partial class datum_admin_verb_law_panel : datum_admin_verb
             message_admins(Dm.text("[] checked AI laws via the Law Panel.", key_name_admin(user)));
         var tgui = Dm.@new<datum_law_panel>();
         await tgui.ui_interact(user.mob);
+        BLACKBOX_LOG_ADMIN_VERB("Law Panel");
     }
 }
 

@@ -373,7 +373,7 @@ public class ChangeTurfTests
             Waiting.NoSleep(iron.attempt_lattice_replacement()); // amount 2: iron -> plating -> space, then the lattice over the space
             turf left = locate(6, 3, 1);
             Assert.IsType<turf_open_space>(left);
-            var lattice = Assert.IsType<obj_structure_lattice>(Assert.Single(left.contents.Items()));
+            var lattice = Assert.Single(left.contents.Items().OfType<obj_structure_lattice>()); // only the lattice: a smuggler's satchel may be hidden on any floor
             Assert.Same(left, lattice.loc);
         }
     }

@@ -151,15 +151,18 @@ public partial class obj_machinery_camera : obj_machinery
         if (Dm.truthy(panel_open))
             Dm.append(ref dot, Dm.text("[]_panel", base_icon_state));
 
-        // DEVIATION(DV12): the emissive_appearance overlays (the glow on the emissive plane) are not created.
         string xray_module = Dm.truthy(isXRay(TRUE)) ? "xray" : "";
         if (Dm.truthy(Dm.bitand(machine_stat, EMPED)))
         {
             Dm.append(ref dot, Dm.text("[][]_emp", xray_module, base_icon_state));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[][]_emp", xray_module, base_icon_state), this, alpha: alpha));
             return dot;
         }
         if (Dm.truthy(camera_enabled))
+        {
             Dm.append(ref dot, Dm.text("[][]_[]", xray_module, base_icon_state, Dm.truthy(in_use_lights) ? "in_use" : "on"));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[][]_[]", xray_module, base_icon_state, Dm.truthy(in_use_lights) ? "in_use" : "on"), this, alpha: alpha));
+        }
         return dot;
     }
 

@@ -129,7 +129,8 @@ public partial class obj_effect_goliath_tentacle : obj_effect
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/goliath/tentacle.dm:102", "update_overlays: the tentacle's emissive_appearance overlays, its glow in the dark (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e", icon_state), this, effect_type: EMISSIVE_NO_BLOOM));
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e_bloom", icon_state), this));
         return dot;
     }
 

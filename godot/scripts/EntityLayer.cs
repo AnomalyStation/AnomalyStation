@@ -467,7 +467,7 @@ public partial class EntityLayer : Node3D
             if (e.Billboard != null)
             {
                 bool swaying = steps && e.Walk != null && shownAsPicture && e.Billboard.Visible;
-                e.Billboard.Sway = (swaying ? (float)e.Walk.Roll : 0f) + ClimbShake.Sway(nowSeconds, pose.Climb); // DV1443: a ladder's climber rocks with each rung
+                e.Billboard.Sway = (swaying ? (float)e.Walk.Roll : 0f) + ClimbShake.Sway(nowSeconds, pose.Climb); // DV1700: a ladder's climber rocks with each rung
                 if (swaying)
                     e.Billboard.Position += Vector3.Up * (float)e.Walk.Lift;
             }
@@ -1316,6 +1316,7 @@ public partial class EntityLayer : Node3D
         ShaderMaterial source = picture.Standing;
         e.AnimateMaterial.SetShaderParameter("picture", e.Billboard.DrawnTexture);
         e.AnimateMaterial.SetShaderParameter("scissor", source.GetShaderParameter("scissor"));
+        picture.ApplyEmission(e.AnimateMaterial);
         Affine t = look.Transform;
         e.AnimateMaterial.SetShaderParameter("affine", new Vector4((float)t.A, (float)t.B, (float)t.D, (float)t.E));
         Vector2 offset = e.MeleeVisual ? Vector2.Zero : new Vector2((float)(t.C + look.PixelW) * metresPerPixel, (float)t.F * metresPerPixel);
@@ -2364,6 +2365,7 @@ public partial class EntityLayer : Node3D
         ShaderMaterial source = picture.Standing;
         e.SpinMaterial.SetShaderParameter("picture", e.Billboard.DrawnTexture);
         e.SpinMaterial.SetShaderParameter("scissor", source.GetShaderParameter("scissor"));
+        picture.ApplyEmission(e.SpinMaterial);
         // BYOND turns clockwise; the shader's roll is counter-clockwise in the quad's plane
         float spin = (float)(-LungeVisual.Turn(e.LungeTurn, age) * Math.PI / 180.0);
         e.SpinMaterial.SetShaderParameter("spin", spin);
@@ -2399,6 +2401,7 @@ public partial class EntityLayer : Node3D
         ShaderMaterial source = picture.Standing;
         e.SpinMaterial.SetShaderParameter("picture", e.Billboard.DrawnTexture);
         e.SpinMaterial.SetShaderParameter("scissor", source.GetShaderParameter("scissor"));
+        picture.ApplyEmission(e.SpinMaterial);
         e.SpinMaterial.SetShaderParameter("spin", (float)ThrowVisual.Spin(age));
         SpriteRect rect = e.Billboard.Rect;
         e.SpinMaterial.SetShaderParameter("pivot", new Vector2((float)(rect.Left + rect.Right) / 2f, (float)(rect.Bottom + rect.Top) / 2f));

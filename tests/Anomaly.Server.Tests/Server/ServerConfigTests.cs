@@ -208,6 +208,9 @@ public class ServerConfigTests
         Assert.False(ServerConfig.Parse(new[] { "--ticks", "1", "--no-station-traits" }, p => p == "config/server.txt" ? File.ReadAllText(path) : null, out _).StationTraits);
         Assert.True(c.RealDate); // gaps R6 (D332): the round's clock at the real date, with tg's holidays
         Assert.False(ServerConfig.Parse(new[] { "--ticks", "1", "--no-real-date" }, p => p == "config/server.txt" ? File.ReadAllText(path) : null, out _).RealDate);
+        Assert.Equal(90, c.KeepDays); // the stored addresses and the round logs kept 90 days
+        Assert.Contains("USE_EXP_TRACKING", c.TgConfig); // playtime counted; its job restrictions stay off
+        Assert.Equal(0, Parse(new[] { "--ticks", "1", "--keep-days", "0" }).KeepDays);
     }
 
     private static string FindRepoFile(string relative)

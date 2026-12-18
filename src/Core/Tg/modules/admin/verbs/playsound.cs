@@ -9,13 +9,13 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Play Global Sound, Play Local Sound, Play Direct Mob Sound, Stop All Playing Sounds, Play Internet Sound with its web_sound proc and cooldown.
-// Not translated: Set Round End Sound (the port's round end does not play the sound). DEVIATION(DV1070): web_sound asks the server's yt-dlp
+// Play Global Sound, Play Local Sound, Play Direct Mob Sound, Stop All Playing Sounds, Play Internet Sound with its web_sound proc and cooldown, Set
+// Round End Sound (the admin uploads the file, as in tg; the server sends it to the clients). DEVIATION(DV1070): web_sound asks the server's yt-dlp
 // (Infrastructure/InternetSoundSeam.cs) for the metadata and the audio instead of shelling out and handing the clients the media site's URL; the
 // clients get the track as an Ogg Vorbis file (client.play_music). DEVIATION(DV1071): what a media site writes (the title, the artist, the page's
 // address, yt-dlp's error text) is escaped before it reaches a chat line, only an http(s) page is linked, and a track over 15 minutes or a live
 // stream is refused; the download starts after the admin's confirmations, not before them (the metadata is fetched first, as tg does).
-// DEVIATION(DV1039): the sound an admin plays is one of the game's own sound files, picked by its path (tg: input as sound, a file the
+// DEVIATION(DV1039): the sound an admin plays (all but the round end sound) is one of the game's own sound files, picked by its path (tg: input as sound, a file the
 // admin uploads from their computer, which the client cannot do); the prompt searches the files the server knows (SSsounds.all_sounds).
 
 // tg: code/modules/admin/verbs/playsound.dm:219  ADMIN_VERB(stop_sounds, R_NONE, "Stop All Playing Sounds", "Stops all playing sounds for EVERYONE.", ADMIN_CATEGORY_DEBUG)
@@ -33,7 +33,7 @@ public partial class datum_admin_verb_stop_sounds : datum_admin_verb
         }
 
         GLOB.web_sound_cooldown = 0; // CLIENT_COOLDOWN_RESET(GLOB, web_sound_cooldown)
-        // BLACKBOX_LOG_ADMIN_VERB("Stop All Playing Sounds"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Stop All Playing Sounds");
         await DmTask.CompletedTask;
     }
 }
@@ -155,7 +155,7 @@ public partial class datum_admin_verb_play_sound : datum_admin_verb
             }
         }
 
-        // BLACKBOX_LOG_ADMIN_VERB("Play Global Sound"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Play Global Sound");
     }
 }
 
@@ -176,7 +176,7 @@ public partial class datum_admin_verb_play_local_sound : datum_admin_verb
         message_admins(Dm.text("[] played a local sound []", key_name_admin(user), sound_file));
         object volume = await tgui_input_number(user, "What volume would you like the sound to play at?", max_value: 100);
         playsound(get_turf(user.mob), Dm.resource(Dm.str(sound_file)), Dm.truthy(volume) ? volume : 50, FALSE);
-        // BLACKBOX_LOG_ADMIN_VERB("Play Local Sound"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Play Local Sound");
     }
 }
 
@@ -206,7 +206,7 @@ public partial class datum_admin_verb_play_direct_mob_sound : datum_admin_verb
         if (Dm.truthy(volume))
             admin_sound.volume = Dm.num(volume);
         Dm.output_to(target, admin_sound); // SEND_SOUND (DIRECT_OUTPUT, rules 12); tg sends the file and not the sound with the volume
-        // BLACKBOX_LOG_ADMIN_VERB("Play Direct Mob Sound"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Play Direct Mob Sound");
     }
 }
 
@@ -377,7 +377,7 @@ public static partial class GlobalProcs
                 recipients.Add(user.client);
             to_chat(recipients, fieldset_block(Dm.text("Now Playing: [] by []", span_bold(html_encode(music_extra_data["title"])), span_bold(html_encode(music_extra_data["artist"]))), jointext(to_chat_message, ""), "boxed_message"));
 
-            // SSblackbox.record_feedback("nested tally", "played_url", 1, list("[user.ckey]", "[input]")): the blackbox (not translated)
+            SSblackbox.record_feedback("nested tally", "played_url", 1, Dm.list(Dm.text("[]", user.ckey), Dm.text("[]", input)));
             log_admin(Dm.text("[] played web sound: []", key_name(user), html_encode(input)));
             message_admins(Dm.text("[] played web sound: []", key_name(user), html_encode(input)));
         }
@@ -413,7 +413,7 @@ public static partial class GlobalProcs
 
         GLOB.web_sound_cooldown = REALTIMEOFDAY() + duration; // CLIENT_COOLDOWN_START(GLOB, web_sound_cooldown, duration)
 
-        // BLACKBOX_LOG_ADMIN_VERB("Play Internet Sound"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Play Internet Sound");
     }
 }
 
@@ -448,4 +448,44 @@ public partial class datum_admin_verb_play_web_sound : datum_admin_verb
         else
             await web_sound(user.mob, null);
     }
+}
+
+// tg: code/modules/admin/verbs/playsound.dm:207  ADMIN_VERB(set_round_end_sound, R_SOUND, "Set Round End Sound", "Set the sound that plays on round end.", ADMIN_CATEGORY_FUN)
+// VERB_ARG(sound, VERB_ARG_TYPE_SOUND, VERB_ARG_SOURCE_INPUT) is tg's input() as sound, a file the admin uploads: the verb asks for it itself
+// (FilePromptSeam), since the argument prompt of the other admin sound verbs picks one of the game's sounds (DV1039)
+public partial class datum_admin_verb_set_round_end_sound : datum_admin_verb
+{
+    /// <summary>Where an uploaded round end sound is kept in the world's files: one of the folders the server sends sounds from (ServerFileMessage).</summary>
+    public const string RoundEndSoundsFolder = "data/round_end_sounds/";
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        DmUploadedFile upload = await FilePromptSeam.Ask(user, "sound", "Set Round End Sound", ".ogg,.wav");
+        if (upload == null || !still_holds(user, R_SOUND))
+            return;
+        // the port: a client's file is a sound only when its bytes are one the clients play (Ogg Vorbis or WAV), and its name a plain name
+        string clean_name = Dm.str(SANITIZE_FILENAME(upload.Name));
+        if (!FilePromptSeam.PlainName(clean_name) || !(OggVorbis.IsOggVorbis(upload.Bytes) || IsWav(upload.Bytes)))
+        {
+            await tgui_alert(user, "Invalid file. Please select an OGG Vorbis or WAV file.", "Loading error", Dm.list("Ok"));
+            return;
+        }
+        object volume = await tgui_input_number(user, "What volume would you like this sound to play at?", max_value: 100);
+        if (!still_holds(user, R_SOUND))
+            return;
+        string sound_file = RoundEndSoundsFolder + clean_name;
+        fcopy(upload, sound_file);
+        sound admin_sound = Dm.sound(sound_file);
+        if (Dm.truthy(volume))
+            admin_sound.volume = Dm.num(volume);
+        // tg hands SetRoundEndSound the argument, not the volume-set copy; the round end plays it at each player's own volume preference
+        SSticker.SetRoundEndSound(sound_file);
+
+        log_admin(Dm.text("[] set the round end sound to []", key_name(user), clean_name));
+        message_admins(Dm.text("[] set the round end sound to []", key_name_admin(user), clean_name));
+        BLACKBOX_LOG_ADMIN_VERB("Set Round End Sound");
+    }
+
+    private static bool IsWav(byte[] bytes)
+        => bytes.Length >= 12 && bytes.AsSpan(0, 4).SequenceEqual("RIFF"u8) && bytes.AsSpan(8, 4).SequenceEqual("WAVE"u8);
 }

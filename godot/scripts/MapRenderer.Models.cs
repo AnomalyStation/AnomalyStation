@@ -386,9 +386,9 @@ public partial class MapRenderer
         string keyboard = null, screen = null;
         foreach (TableRef reference in entry.Overlays)
         {
-            if (!_replica.TryGetAppearance(reference, out AppearanceEntry o) || _replica.ResolveResource(o.Icon) != icon
+            if (!_replica.TryGetAppearance(reference, out AppearanceEntry o) || _replica.ResolveResource(o.Icon) != icon || FloorLayers.IsEmissive(o.Plane)
                 || _replica.ResolveString(o.IconState) is not string overlay || overlay.Length == 0)
-                continue; // another icon's overlay (an emissive)
+                continue; // another icon's overlay, or an emissive (its glow is the model's light layer)
             if (overlay.Contains("_key", StringComparison.Ordinal))
                 keyboard ??= overlay;
             else
@@ -589,7 +589,7 @@ public partial class MapRenderer
     {
         foreach (TableRef reference in entry.Overlays)
         {
-            if (_replica.TryGetAppearance(reference, out AppearanceEntry o) && _replica.ResolveResource(o.Icon) == icon
+            if (_replica.TryGetAppearance(reference, out AppearanceEntry o) && _replica.ResolveResource(o.Icon) == icon && !FloorLayers.IsEmissive(o.Plane)
                 && TrySpriteColor(icon, _replica.ResolveString(o.IconState), true, out var c))
                 return ModelColors.Blend(new[] { (c.R, c.G, c.B, 1f) });
         }

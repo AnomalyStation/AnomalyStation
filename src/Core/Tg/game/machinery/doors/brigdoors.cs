@@ -374,3 +374,7 @@ public partial class obj_machinery_status_display_door_timer : obj_machinery_sta
         }
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/game/machinery/doors/brigdoors.dm:279
+public partial class datum_aas_config_entry_brig_cell_release_announcement : datum_aas_config_entry { }

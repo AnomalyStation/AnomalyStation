@@ -32,7 +32,7 @@ internal static class ManifestCharges
 public partial class datum_export_manifest_correct : datum_export
 {
     // tg: code/modules/cargo/exports/manifest.dm:15
-    public override object applies_to(obj exported_item = null, object apply_elastic = null, DmList export_markets = null)
+    public override object applies_to(atom_movable exported_item = null, object apply_elastic = null, DmList export_markets = null)
     {
         if (!Dm.truthy(base.applies_to(exported_item, apply_elastic, export_markets)))
             return FALSE;
@@ -43,7 +43,7 @@ public partial class datum_export_manifest_correct : datum_export
     }
 
     // tg: code/modules/cargo/exports/manifest.dm:24
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var manifest = (obj_item_paper_fluff_jobs_cargo_manifest)exported_item;
         return min(manifest.order_cost * ManifestCharges.MANIFEST_HANDLING_RATE, ManifestCharges.MAX_HANDLING_CHARGE);
@@ -54,7 +54,7 @@ public partial class datum_export_manifest_correct : datum_export
 public partial class datum_export_manifest_error_denied : datum_export
 {
     // tg: code/modules/cargo/exports/manifest.dm:34
-    public override object applies_to(obj exported_item = null, object apply_elastic = null, DmList export_markets = null)
+    public override object applies_to(atom_movable exported_item = null, object apply_elastic = null, DmList export_markets = null)
     {
         if (!Dm.truthy(base.applies_to(exported_item, apply_elastic, export_markets)))
             return FALSE;
@@ -65,7 +65,7 @@ public partial class datum_export_manifest_error_denied : datum_export
     }
 
     // tg: code/modules/cargo/exports/manifest.dm:43
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var manifest = (obj_item_paper_fluff_jobs_cargo_manifest)exported_item;
         return manifest.order_cost + min(manifest.order_cost * ManifestCharges.MANIFEST_CORRECT_RATE, ManifestCharges.MAX_CORRECT_CHARGE);
@@ -76,7 +76,7 @@ public partial class datum_export_manifest_error_denied : datum_export
 public partial class datum_export_manifest_error : datum_export
 {
     // tg: code/modules/cargo/exports/manifest.dm:54
-    public override object applies_to(obj exported_item = null, object apply_elastic = null, DmList export_markets = null)
+    public override object applies_to(atom_movable exported_item = null, object apply_elastic = null, DmList export_markets = null)
     {
         if (!Dm.truthy(base.applies_to(exported_item, apply_elastic, export_markets)))
             return FALSE;
@@ -87,7 +87,7 @@ public partial class datum_export_manifest_error : datum_export
     }
 
     // tg: code/modules/cargo/exports/manifest.dm:63
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var manifest = (obj_item_paper_fluff_jobs_cargo_manifest)exported_item;
         return -min(manifest.order_cost * ManifestCharges.MANIFEST_ERRONEOUS_RATE, ManifestCharges.MAX_ERRONEOUS_CHARGE);
@@ -98,7 +98,7 @@ public partial class datum_export_manifest_error : datum_export
 public partial class datum_export_manifest_correct_denied : datum_export
 {
     // tg: code/modules/cargo/exports/manifest.dm:74
-    public override object applies_to(obj exported_item = null, object apply_elastic = null, DmList export_markets = null)
+    public override object applies_to(atom_movable exported_item = null, object apply_elastic = null, DmList export_markets = null)
     {
         if (!Dm.truthy(base.applies_to(exported_item, apply_elastic, export_markets)))
             return FALSE;
@@ -109,7 +109,7 @@ public partial class datum_export_manifest_correct_denied : datum_export
     }
 
     // tg: code/modules/cargo/exports/manifest.dm:83
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var manifest = (obj_item_paper_fluff_jobs_cargo_manifest)exported_item;
         return -min(manifest.order_cost * ManifestCharges.MANIFEST_ERRONEOUS_RATE, ManifestCharges.MAX_ERRONEOUS_CHARGE);

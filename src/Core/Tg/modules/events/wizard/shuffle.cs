@@ -9,6 +9,14 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
+// An empty event no event control names; the three shuffles below are its siblings, not its subtypes.
+// tg: code/modules/events/wizard/shuffle.dm:1
+public partial class datum_round_event_wizard_shuffle : datum_round_event_wizard
+{
+    // tg: code/modules/events/wizard/shuffle.dm:1
+    public override DmTask<object> start() => DmTask<object>.FromResult(null);
+}
+
 // tg: code/modules/events/wizard/shuffle.dm:14
 public partial class datum_round_event_wizard_shuffleloc : datum_round_event_wizard
 {

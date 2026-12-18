@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Gaps package S2 (docs/ai/specs/gaps.md, D291): the whole of vendor/ (this file, inventory.dm, interaction.dm, throwing.dm, tilting.dm,
 // ui_data.dm). The var blocks are generated. Deferred leaves (rows in live-partial.txt and not-translated.md section 103): view
-// variables (vv_edit_var), the text-to-speech voice (SStts), the light mask's emissive (DV12), the admin logs. The payment component and the prices came with the economy (gaps P4a, D327; DV225 ended).
+// variables (vv_edit_var), the text-to-speech voice (SStts), the admin logs. The payment component and the prices came with the economy (gaps P4a, D327; DV225 ended).
 
 // tg: code/modules/vending/vendor/_vending.dm:7
 [DmPath("/datum/data/vending_product")]
@@ -330,9 +330,8 @@ public partial class obj_machinery_vending : obj_machinery
         object dot = await base.update_overlays(__extra);
         if (Dm.truthy(panel_open))
             Dm.append(ref dot, panel_type);
-        // DEVIATION(DV12): if(light_mask && !(machine_stat & BROKEN) && powered__proc()) . += emissive_appearance(icon, light_mask, src), the glow on
-        // the emissive plane, is not created (lighting planes and emissives are not ported); the client's models light the vendor's light
-        // mask themselves (vending_light_layers.json).
+        if (Dm.truthy(light_mask) && !Dm.truthy(Dm.bitand(machine_stat, BROKEN)) && Dm.truthy(powered__proc()))
+            Dm.append(ref dot, emissive_appearance(icon, (string)light_mask, this));
         return dot;
     }
 
@@ -451,3 +450,7 @@ public partial class obj_machinery_vending
         return dot;
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/modules/vending/vendor/_vending.dm:473
+public partial class datum_aas_config_entry_vendomat_age_control : datum_aas_config_entry { }

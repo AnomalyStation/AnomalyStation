@@ -127,3 +127,21 @@ public partial class datum_round_event_supermatter_surge_poly : datum_round_even
         priority_announce("The Crystal Integrity Monitoring System has detected unusual parrot type resonance in the supermatter chamber, energy output from the supermatter crystal has increased significantly. Engineering intervention is required to stabilize the engine.", "Class P Supermatter Surge Alert", "sound/machines/engine_alert/engine_alert3.ogg");
     }
 }
+
+// tg: code/modules/events/supermatter_surge.dm:56
+public partial class datum_event_admin_setup_input_number_surge_spiciness : datum_event_admin_setup_input_number
+{
+    // tg: code/modules/events/supermatter_surge.dm:61
+    public override async DmTask<object> prompt_admins()
+    {
+        default_value = rand(min_value, max_value);
+        return await base.prompt_admins();
+    }
+
+    // tg: code/modules/events/supermatter_surge.dm:65
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_supermatter_surge)@event).surge_class = Dm.num(chosen_value);
+        return null;
+    }
+}

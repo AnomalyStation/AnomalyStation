@@ -9,9 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The map report datum, its window and its link, and the list of the round's reports. check_for_errors (the validator of a parsed map)
-// stays deferred in the generated partial: reports are made when an admin uploads a map, and the port's maps are converted ahead of
-// time, so nothing makes one (Map Template - Upload is deferred too).
+// The map report datum, its window and its link, the list of the round's reports, and check_for_errors, the validator of a parsed map.
 
 public partial class datum_controller_global_vars
 {
@@ -30,6 +28,9 @@ public partial class datum_controller_global_vars
 // tg: code/modules/mapping/verify.dm:6
 public partial class datum_map_report : datum
 {
+    // tg: code/modules/mapping/verify.dm:13  var/static/tag_number
+    public static ref float tag_number => ref TgState.Current.datum_map_report__tag_number;
+
     // tg: code/modules/mapping/verify.dm:15
     [DmParams("map")]
     public override async DmTask New(params object[] __extra)
@@ -99,4 +100,83 @@ public partial class datum_map_report : datum
             show_to(usr.client);
         return null;
     }
+}
+
+// tg: code/modules/mapping/reader.dm:73
+public partial class datum_parsed_map
+{
+    /// Check a parsed but not yet loaded map for errors.
+    ///
+    /// Returns a [/datum/map_report] if there are errors or `FALSE` otherwise.
+    // tg: code/modules/mapping/verify.dm:66
+    public virtual object check_for_errors()
+    {
+        datum_map_report report = Dm.@new<datum_map_report>(this);
+        // build_cache will check bad paths for us
+        DmList modelCache = (DmList)build_cache(TRUE, report.bad_paths);
+
+        foreach (object path in Dm.each(report.bad_paths))
+        {
+            string text = Dm.str(path);
+            if (text.Contains("/turf/") || text.Contains("/area/"))
+                report.loadable = FALSE;
+        }
+
+        // check for tiles with the wrong number of turfs or areas
+        foreach (object key in Dm.each(modelCache))
+        {
+            if (Dm.eq(key, SPACE_KEY))
+                continue;
+            var model = (DmList)modelCache[key];
+            var members = (DmList)model[1];
+
+            int turfs = 0;
+            int areas = 0;
+            for (int i = 1; i <= members.len; i++)
+            {
+                object path = members[i];
+                turfs += ispath(path, typeof(turf)) ? 1 : 0;
+                areas += ispath(path, typeof(area)) ? 1 : 0;
+            }
+
+            if (turfs == 0)
+            {
+                report.loadable = FALSE;
+                add_bad_key(report, key, "no turf");
+            }
+            else if (turfs > 1)
+                add_bad_key(report, key, Dm.text("[] stacked turfs", turfs));
+
+            if (areas != 1)
+            {
+                report.loadable = FALSE;
+                add_bad_key(report, key, Dm.text("[] areas instead of 1", areas));
+            }
+        }
+
+        // return the report
+        if (report.bad_paths.len > 0 || report.bad_keys.len > 0 || !Dm.truthy(report.loadable))
+        {
+            // keep the report around so it can be referenced later
+            report.tag = Dm.text("mapreport_[]", ++datum_map_report.tag_number);
+            report.crashed = FALSE;
+        }
+        else
+            return FALSE;
+        return report;
+    }
+
+    // LAZYADD(report.bad_keys[key], message) (__DEFINES/_lists.dm), expanded inline
+    private static void add_bad_key(datum_map_report report, object key, string message)
+    {
+        if (report.bad_keys[key] is not DmList messages)
+            report.bad_keys[key] = messages = Dm.list();
+        messages.Add(message);
+    }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/modules/mapping/verify.dm:13  /datum/map_report var/static/tag_number (rules 10.6)
+    internal float datum_map_report__tag_number;
 }

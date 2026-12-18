@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 // The whole file, per the per-proc plan of the wave-4 scope (package A, the Move chain; docs/ai/specs/move-chain.md): the
 // var block and dm_tg_vars are the W4.0 contracts' (rules 10.2), the procs that need modules of later milestones
 // (space underlays, throwing, push and crush, storage, attack animations, languages, factions and allies, deadchat,
-// view variables) are Dm.NotTranslated with the milestone named. The emissive blocker is deferred (DEVIATION DV12, lead
-// decision D2). M7 lumcount: the light_blocking element (the opacity bookkeeping of the server's lumcount). The types
+// view variables) are Dm.NotTranslated with the milestone named. The movable's own emissive blocker is not made
+// (DEVIATION DV1600). M7 lumcount: the light_blocking element (the opacity bookkeeping of the server's lumcount). The types
 // interleave in tg's order (rules 1.9): /atom/movable, the global procs, /mob/living and /mob blocks of this file.
 // The [DmPath] of a BYOND builtin type is on its engine part in src/Core/Tg/Builtin/.
 
@@ -225,8 +225,8 @@ public partial class atom_movable : atom
     public DmList req_one_access;
 
 
-    // tg: code/game/atoms_movable.dm:141-147  /mutable_appearance/emissive_blocker and its New: not declared,
-    // mutable_appearance is not created in M0 (lead decisions D2, D3; DEVIATION DV12).
+    // tg: code/game/atoms_movable.dm:141-147  /mutable_appearance/emissive_blocker and its New: not declared, only the
+    // movable's generic blocker uses it (DEVIATION DV1600).
 
     // tg: code/game/atoms_movable.dm:149
     public override object Initialize(object mapload = null, params object[] __extra)
@@ -250,19 +250,17 @@ public partial class atom_movable : atom
         {
             if (blocks_emissive == EMISSIVE_BLOCK_UNIQUE)
             {
-                // DEVIATION(DV12): the unique emissive blocker (render_target = ref(src), em_block = new(null, src), added to
-                // overlays and managed_overlays, atoms_movable.dm:172-182) is not created: lighting planes and emissives are
-                // not ported (D24, lead decision D2). M3 P3, by the lead's decision: a deferred presentation leaf (doors,
-                // windoors and pod doors set EMISSIVE_BLOCK_UNIQUE).
-                Dm.Deferred("code/game/atoms_movable.dm:172", "Initialize: the EMISSIVE_BLOCK_UNIQUE emissive blocker (render_target, em_block, overlays; DEVIATION DV12)");
+                // DEVIATION(DV1600): the unique emissive blocker (render_target = ref(src), em_block = new(null, src), added to
+                // overlays and managed_overlays, atoms_movable.dm:172-182) is not made: in 3D the depth buffer already hides
+                // a glow behind a door or a body, and the blocker would add an overlay to almost every movable. Blockers
+                // inside one appearance (emissive_blocker overlays) are kept.
             }
         }
         else
         {
-            // DEVIATION(DV12): the generic emissive blocker (a static mutable_appearance/emissive_blocker copying this
-            // atom's icon, flattened into overlays and managed_overlays, atoms_movable.dm:183-203) is not created:
-            // lighting planes are not ported (D24) and mutable_appearance is not created in M0 (lead decision D2).
-            Dm.Deferred("code/game/atoms_movable.dm:183", "Initialize: the generic emissive blocker overlay (DEVIATION DV12)");
+            // DEVIATION(DV1600): the generic emissive blocker (a static mutable_appearance/emissive_blocker copying this
+            // atom's icon, flattened into overlays and managed_overlays, atoms_movable.dm:183-203) is not made: the depth
+            // buffer hides a glow behind the movable in 3D.
         }
 
         if (Dm.truthy(opacity))
@@ -364,11 +362,9 @@ public partial class atom_movable : atom
         {
             if (blocks_emissive == EMISSIVE_BLOCK_UNIQUE)
             {
-                // DEVIATION(DV12): the unique emissive blocker (SET_PLANE of em_block, or render_target and a new em_block,
-                // returned for update_overlays, atoms_movable.dm:284-291) is not created (lighting planes and emissives are
-                // not ported, D24, lead decision D2). M3 P3, by the lead's decision: a deferred presentation leaf; em_block
-                // stays null, so update_overlays adds nothing.
-                Dm.Deferred("code/game/atoms_movable.dm:284", "update_emissive_block: the EMISSIVE_BLOCK_UNIQUE emissive blocker (SET_PLANE of em_block, or render_target and a new em_block; DEVIATION DV12)");
+                // DEVIATION(DV1600): the unique emissive blocker (SET_PLANE of em_block, or render_target and a new em_block,
+                // returned for update_overlays, atoms_movable.dm:284-291) is not made; em_block stays null, so update_overlays
+                // adds nothing.
                 return em_block;
             }
             // Implied else if (blocks_emissive == EMISSIVE_BLOCK_NONE) -> return
@@ -376,9 +372,8 @@ public partial class atom_movable : atom
         // EMISSIVE_BLOCK_GENERIC == 0
         else
         {
-            // DEVIATION(DV12): fast_emissive_blocker (__HELPERS/lighting.dm:36) builds the generic emissive blocker
-            // appearance; it is not created (lighting planes are not ported, D24; no mutable_appearance in M0).
-            Dm.Deferred("code/game/atoms_movable.dm:293", "update_emissive_block: fast_emissive_blocker, the generic emissive blocker (DEVIATION DV12)");
+            // DEVIATION(DV1600): tg returns fast_emissive_blocker(src) (__HELPERS/lighting.dm:36), the generic blocker of the
+            // whole sprite; not made: the depth buffer hides a glow behind the movable in 3D.
             return null;
         }
         return null;
@@ -400,8 +395,8 @@ public static partial class GlobalProcs
         // tg: :302-342  the 2D lighting of the underlay: the turf's render_target, an /atom/movable/render_step/emissive_blocker
         // overlay, the starlight object (GLOB.starlight_objects) masked by a BLEND_MULTIPLY copy of the turf's appearance, and that
         // mask again on the LIGHTING_PLANE. Never as such: BYOND's render relays, emissives and lighting planes are not ported
-        // (D24, DV12); the 3D client lights the hull from space by its starlight cells (D116, DV22).
-        Dm.Deferred("code/game/atoms_movable.dm:302", "generate_space_underlay: the underlay's render relay, emissive blocker and starlight masks (never as such: D24, DV12; the client's starlight, D116/DV22)");
+        // (D24); the movable's emissive blocker is DEVIATION(DV1600); the 3D client lights the hull from space by its
+        // starlight cells (D116, DV22).
     }
 }
 

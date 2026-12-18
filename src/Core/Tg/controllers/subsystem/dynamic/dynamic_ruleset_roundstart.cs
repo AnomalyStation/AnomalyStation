@@ -11,9 +11,9 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (syndicate package A3, D316): the roundstart base (is_valid_candidate, ruleset_forced_job_check: its job_typepath is a Type,
 // Appendix A), the traitors, extended, (syndicate X4) the blood brothers, (N1) the nuclear operatives and (N3) the clown operatives,
-// (silicons SI8) the malfunctioning AI, (gaps V1) the revolution, (gaps K1) the changelings. Inert (DV346, never picked): the blood worms, the
-// heretics, the wizard, the blood cult, the spies and nations. The meteor ruleset (weight 0 as in tg: forced by an admin or the config)
-// starts the meteor mode controller's waves.
+// (silicons SI8) the malfunctioning AI, (gaps V1) the revolution, (gaps K1) the changelings, the spies. Inert (DV346, never picked): the blood
+// worms, the heretics and the blood cult. The meteor and Nations rulesets (weight 0 as in tg: forced by an admin or the config): the
+// meteor mode controller's waves, and every department but the assistants made a separatist nation under the United Nations' laws.
 
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:1
 public partial class datum_dynamic_ruleset_roundstart : datum_dynamic_ruleset
@@ -278,6 +278,16 @@ public partial class datum_dynamic_ruleset_roundstart_extended : datum_dynamic_r
     }
 }
 
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:470
+public partial class datum_dynamic_ruleset_roundstart_spies : datum_dynamic_ruleset_roundstart
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:483
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        await candidate.add_antag_datum(typeof(datum_antagonist_spy));
+    }
+}
+
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500
 public partial class datum_dynamic_ruleset_roundstart_meteor : datum_dynamic_ruleset_roundstart
 {
@@ -286,6 +296,33 @@ public partial class datum_dynamic_ruleset_roundstart_meteor : datum_dynamic_rul
     {
         GLOB.meteor_mode ??= Dm.@new<datum_meteor_mode_controller>();
         GLOB.meteor_mode.start_meteor();
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:511
+public partial class datum_dynamic_ruleset_roundstart_nations : datum_dynamic_ruleset_roundstart
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:518
+    public override async DmTask execute()
+    {
+        // No midrounds no latejoins
+        foreach (object category in Dm.each(SSdynamic.rulesets_to_spawn))
+            SSdynamic.rulesets_to_spawn[category] = 0;
+
+        //notably assistant is not in this list to prevent the round turning into BARBARISM instantly, and silicon is in this list for UN
+        var department_types = Dm.list(
+            typeof(datum_job_department_silicon), //united nations
+            typeof(datum_job_department_cargo),
+            typeof(datum_job_department_engineering),
+            typeof(datum_job_department_medical),
+            typeof(datum_job_department_science),
+            typeof(datum_job_department_security),
+            typeof(datum_job_department_service));
+
+        foreach (object department_type in Dm.each(department_types))
+            await create_separatist_nation(department_type, announcement: FALSE, dangerous: FALSE, notify_admins: FALSE);
+
+        GLOB.round_default_lawset = typeof(datum_ai_laws_united_nations);
     }
 }
 

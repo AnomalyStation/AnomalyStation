@@ -264,4 +264,20 @@ public interface IStepProfiler
 {
     void Begin(string name);
     void End(string name);
+
+    /// <summary>
+    /// The host's real clock in deciseconds, for tg's time dilation (<c>SStime_track</c>), whose <c>REALTIMEOFDAY</c> follows
+    /// <c>world.time</c> in the port; null without one. What it gives must stay out of the state hash.
+    /// </summary>
+    double? RealTime => null;
+
+    /// <summary>The percent of a tick the last tick's replication and sending took (BYOND's <c>world.map_cpu</c>).</summary>
+    float MapCpu => 0f;
+
+    /// <summary>
+    /// BYOND's <c>world.Profile</c> over the host's timings: <paramref name="command"/>'s bits are <c>PROFILE_STOP</c> (1, else
+    /// start) and <c>PROFILE_CLEAR</c> (2); <paramref name="type"/> is null for the procs or <c>"sendmaps"</c>; with
+    /// <paramref name="json"/> the data in BYOND's JSON shape, else null.
+    /// </summary>
+    string Profile(int command, string type, bool json) => null;
 }

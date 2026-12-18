@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: only file2list, modulo_angle_to_dir, angle2dir, dir2angle, type2top, dir2offset (M3 P3: the light fixture's
-// light offset) and heat2colour with its channels (M4b slice 3: the hotspots' colour), body_zone2cover_flags, cover_flags2body_zones (M6 slice 2: the clothing's zone damage; the carbon inventory's copy moved here), slot2body_zone (gaps VI1), color_matrix2color_hex, params2screenpixel (the minimap display), dir2text and text2dir (M5 slice 2: the materials' contact effects and colours, the floor tiles' rotation) translated (the configuration reads its
+// light offset) and heat2colour with its channels (M4b slice 3: the hotspots' colour), body_zone2cover_flags, cover_flags2body_zones (M6 slice 2: the clothing's zone damage; the carbon inventory's copy moved here), slot2body_zone (gaps VI1), color_hex2color_matrix and color_matrix2color_hex, params2screenpixel (the minimap display), dir2text and text2dir (M5 slice 2: the materials' contact effects and colours, the floor tiles' rotation) translated (the configuration reads its
 // files with file2list and names its entries with type2top, boot package, wave 3; the Move chain and the mob's space
 // movement turn directions into angles and back, package D, wave 4); the other conversions of type2type.dm are translated
 // with the code that uses them.
@@ -334,6 +334,31 @@ public static partial class GlobalProcs
         float x = (Dm.num(text2num(x_dirty[1])) - 1) * ICON_SIZE_X + Dm.num(text2num(x_dirty[2]));
         float y = (Dm.num(text2num(y_dirty[1])) - 1) * ICON_SIZE_Y + Dm.num(text2num(y_dirty[2]));
         return Dm.list(x, y);
+    }
+
+    // tg: code/__HELPERS/type2type.dm:333
+    public static DmList color_hex2color_matrix(object @string = null)
+    {
+        float length = Dm.num(Dm.length(@string));
+        if ((length != 7 && length != 9) || length != Dm.num(Dm.length_char(@string)))
+            return COLOR_MATRIX_IDENTITY();
+        // For runtime safety: a text rgb2num cannot read gives the identity, as tg's preset return value does
+        DmList color;
+        try
+        {
+            color = rgb2num(Dm.str(@string));
+        }
+        catch (DmRuntimeException)
+        {
+            return COLOR_MATRIX_IDENTITY();
+        }
+        float r = Dm.num(color[1]) / 255;
+        float g = Dm.num(color[2]) / 255;
+        float b = Dm.num(color[3]) / 255;
+        float a = 1;
+        if (color.len == 4)
+            a = Dm.num(color[4]) / 255;
+        return Dm.list(r, 0, 0, 0, 0, g, 0, 0, 0, 0, b, 0, 0, 0, 0, a, 0, 0, 0, 0);
     }
 
     //will drop all values not on the diagonal

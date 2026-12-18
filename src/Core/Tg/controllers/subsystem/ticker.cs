@@ -13,12 +13,11 @@ namespace Anomaly.Core.Tg;
 // the playing state's checks), setup and PostSetup, create_characters, collect_minds, equip_characters, transfer_characters and
 // release_characters, the join queue, the round-start and round-end callbacks, the state queries, the time left and the lobby music.
 // M10 slice H: the round's end (declare_completion, __HELPERS/roundend.cs) and the reboot with its timer; the round-end sound, the news
-// report and Shutdown wait.
+// report and Shutdown wait; Shutdown's round-end song, the roundstart logout report and the suicide roles' reopening.
 // Syndicate A3 (D316): the antagonists' selection (SSdynamic's roundstart rulesets in setup, run in PostSetup) and the round-start
 // command report's queue. Not translated: the security
 // officers' departments (no security job is joinable in M10),
-// the TGS chat relays (send2chat, send2adminchat), and the roundstart logout report and
-// the suicide roles' reopening (admin tooling).
+// the TGS chat relays (send2chat, send2adminchat) and Shutdown's gather_newscaster (the cross-server news, never).
 
 // tg: code/controllers/subsystem/ticker.dm:4 SUBSYSTEM_DEF(ticker)
 // The [DmPath] of /datum/controller/subsystem/ticker is on its part in __HELPERS/hearted.cs, the earliest .dme file that declares it (rules 2.3).
@@ -361,7 +360,29 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         // Queue roundstart intercept report
         if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_no_intercept_report)))) // CONFIG_GET(flag/no_intercept_report)
             GLOB.communications_controller.queue_roundstart_report();
-        // Queue admin logout report, the suicide roles' reopening and send2adminchat: the admin relays (not ported)
+        // Queue admin logout report
+        float roundstart_logout_timer = Dm.num(config.Get(typeof(datum_config_entry_number_roundstart_logout_report_time_average)));
+        float roundstart_report_variance = Dm.num(config.Get(typeof(datum_config_entry_number_roundstart_logout_report_time_variance)));
+        float randomized_callback_timer = rand(roundstart_logout_timer - roundstart_report_variance, roundstart_logout_timer + roundstart_report_variance);
+        _addtimer(Dm.@new<datum_callback>(this, nameof(display_roundstart_logout_report)), randomized_callback_timer, file: "code/controllers/subsystem/ticker.dm", line: 302);
+        GLOB.logout_timer_set = randomized_callback_timer;
+        // Queue suicide slot handling
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_reopen_roundstart_suicide_roles))))
+        {
+            float delay = Dm.num(config.Get(typeof(datum_config_entry_number_reopen_roundstart_suicide_roles_delay))) * SECONDS;
+            if (delay == 0)
+                delay = 4 * MINUTES;
+            _addtimer(Dm.@new<datum_callback>(this, nameof(reopen_roundstart_suicide_roles)), delay, file: "code/controllers/subsystem/ticker.dm", line: 307);
+        }
+        // Handle database
+        if (RoundDatabaseSeam.Current is IRoundDatabase database && GLOB.round_id != null) // SSdbcore.Connect(): the host's database (DV1638)
+        {
+            // GLOB.revdata.originmastercommit, GetDatabaseCommitSha(): the build's own commit (TGS's revision is not ported)
+            string commit_hash = BuildCommitSha();
+            if (commit_hash != null)
+                database.SetRoundValue(Dm.text("[]", GLOB.round_id), "commit_hash", commit_hash);
+        }
+        // tg: :327-329  send2adminchat's round-start notice (the TGS relay, not ported)
 
         GLOB.start_state = Dm.@new<datum_station_state>();
         GLOB.start_state.count();
@@ -731,6 +752,24 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         return timeLeft;
     }
 
+
+    // tg: code/controllers/subsystem/ticker.dm:786
+    // the_sound is the path of the uploaded file in the world's files (Set Round End Sound keeps it under data/round_end_sounds/): load_rsc sends it
+    // to each client now, so it plays at once at the round end, before the clients move to the next round
+    public virtual void SetRoundEndSound(object the_sound = null)
+    {
+        round_end_sound_sent = FALSE;
+        round_end_sound = fcopy_rsc(the_sound);
+        foreach (object thing in Dm.each(GLOB.clients))
+        {
+            client C = thing as client;
+            if (C == null)
+                continue;
+            C.load_rsc(Dm.str(round_end_sound)); // C.Export("##action=load_rsc", round_end_sound)
+        }
+        round_end_sound_sent = TRUE;
+    }
+
     // tg: code/controllers/subsystem/ticker.dm:768
     public virtual void SetTimeLeft(float newtime)
     {
@@ -839,5 +878,175 @@ public partial class datum_controller_subsystem_ticker
         if (Dm.eq(var_name, "login_music"))
             set_lobby_music(var_value, TRUE);
         return await base.vv_edit_var(var_name, var_value);
+    }
+}
+
+// The roundstart logout report, the suicide roles' reopening (ticker.dm:355-442) and Shutdown's round-end song (:849-866)
+public partial class datum_controller_subsystem_ticker
+{
+    // tg: code/controllers/subsystem/ticker.dm:355
+    public virtual void display_roundstart_logout_report()
+    {
+        DmList msg = Dm.list(Dm.text("[]\n\n", span_boldnotice(I18n.T("Roundstart logout report"))));
+
+        foreach (object i in Dm.each(GLOB.mob_living_list))
+        {
+            mob_living L = i as mob_living;
+            if (L == null)
+                continue;
+            mob_living_carbon C = L as mob_living_carbon;
+            if (C != null && C.last_mind == null)
+                continue;  // never had a client
+
+            if (Dm.truthy(L.ckey) && !Dm.truthy(GLOB.directory[L.ckey]))
+                Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] (<font color='#ffcc00'><b>Disconnected</b></font>)\n", L.name, L.key, L.job));
+
+
+            if (Dm.truthy(L.ckey) && L.client != null)
+            {
+                bool failed = false;
+                if (L.client.inactivity >= Dm.num(GLOB.logout_timer_set)) //Connected, but inactive (alt+tabbed or something)
+                {
+                    Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] (<font color='#ffcc00'><b>Connected, Inactive</b></font>)\n", L.name, L.key, L.job));
+                    failed = true; //AFK client
+                }
+                if (!failed && IS_UNCONSCIOUS_OR_CRIT(L))
+                {
+                    if (HAS_TRAIT(L, TRAIT_SUICIDED)) //Suicider
+                    {
+                        Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] ([])\n", L.name, L.key, L.job, span_bolddanger(I18n.T("Suicide"))));
+                        failed = true; //Disconnected client
+                    }
+                    if (!failed && Dm.eq(L.stat, HARD_CRIT))
+                    {
+                        Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] (Dying)\n", L.name, L.key, L.job));
+                        failed = true; //Unconscious
+                    }
+                    if (!failed && Dm.eq(L.stat, DEAD))
+                    {
+                        Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] (Dead)\n", L.name, L.key, L.job));
+                        failed = true; //Dead
+                    }
+                }
+
+                continue; //Happy connected client
+            }
+            foreach (object d in Dm.each(GLOB.dead_mob_list))
+            {
+                if (d is not mob_dead_observer D)
+                    continue;
+                if (D.mind != null && ReferenceEquals(D.mind.current, L))
+                {
+                    if (Dm.eq(L.stat, DEAD))
+                    {
+                        if (HAS_TRAIT(L, TRAIT_SUICIDED)) //Suicider
+                        {
+                            Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] ([])\n", L.name, ckey(D.mind.key), L.job, span_bolddanger(I18n.T("Suicide"))));
+                            continue; //Disconnected client
+                        }
+                        else
+                        {
+                            Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] (Dead)\n", L.name, ckey(D.mind.key), L.job));
+                            continue; //Dead mob, ghost abandoned
+                        }
+                    }
+                    else
+                    {
+                        if (Dm.truthy(D.can_reenter_corpse))
+                            continue; //Adminghost, or cult/wizard ghost
+                        else
+                        {
+                            Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] ([])\n", L.name, ckey(D.mind.key), L.job, span_bolddanger(I18n.T("Ghosted"))));
+                            continue; //Ghosted while alive
+                        }
+                    }
+                }
+            }
+        }
+
+        Dm.append(ref msg, Dm.text("[]\n", span_boldnotice(I18n.T("Roundstart logout reported at: []", DisplayTimeText(GLOB.logout_timer_set)))));
+
+        string concatenated_message = msg.Join("");
+        log_admin(concatenated_message);
+        to_chat(GLOB.admins, concatenated_message);
+    }
+
+    // tg: code/controllers/subsystem/ticker.dm:407
+    public virtual void reopen_roundstart_suicide_roles()
+    {
+        object include_command = config.Get(typeof(datum_config_entry_flag_reopen_roundstart_suicide_roles_command_positions));
+        DmList reopened_jobs = Dm.list();
+
+        foreach (object q in Dm.each(GLOB.suicided_mob_list))
+        {
+            if (q is not mob_living quitter)
+                continue;
+            datum_job job = SSjob.get_job(quitter.job) as datum_job;
+            if (job == null || !Dm.truthy(Dm.bitand(job.job_flags, JOB_REOPEN_ON_ROUNDSTART_LOSS)))
+                continue;
+            if (!Dm.truthy(include_command) && Dm.truthy(Dm.bitand(job.departments_bitflags, DEPARTMENT_BITFLAG_COMMAND)))
+                continue;
+            job.current_positions = max(job.current_positions - 1, 0);
+            Dm.append(ref reopened_jobs, quitter.job);
+        }
+
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_reopen_roundstart_suicide_roles_command_report))))
+        {
+            if (reopened_jobs.len > 0)
+            {
+                string reopened_job_report_positions = null;
+                foreach (object dead_dudes_job in Dm.each(reopened_jobs))
+                    reopened_job_report_positions = Dm.text("[][]", reopened_job_report_positions != null ? Dm.text("[]\n", reopened_job_report_positions) : "", dead_dudes_job);
+
+                string suicide_command_report = I18n.T(@"
+				<font size = 3><b>[] Human Resources Board</b><br>
+				Notice of Personnel Change</font><hr>
+				To personnel management staff aboard []:<br><br>
+				Our medical staff have detected a series of anomalies in the vital sensors
+				of some of the staff aboard your station.<br><br>
+				Further investigation into the situation on our end resulted in us discovering
+				a series of rather... unforturnate decisions that were made on the part of said staff.<br><br>
+				As such, we have taken the liberty to automatically reopen employment opportunities for the positions of the crew members
+				who have decided not to partake in our research. We will be forwarding their cases to our employment review board
+				to determine their eligibility for continued service with the company (and of course the
+				continued storage of cloning records within the central medical backup server.)<br><br>
+				<i>The following positions have been reopened on our behalf:<br><br>
+				[]</i>
+			", command_name(), station_name(), reopened_job_report_positions);
+
+                print_command_report(suicide_command_report, I18n.T("Central Command Personnel Update"));
+            }
+        }
+    }
+
+    // tg: code/controllers/subsystem/ticker.dm:849
+    public override async DmTask Shutdown()
+    {
+        gather_newscaster(); //called here so we ensure the log is created even upon admin reboot
+        if (!Dm.truthy(round_end_sound))
+            round_end_sound = choose_round_end_song();
+        foreach (object m in Dm.each(GLOB.player_list))
+        {
+            mob M = m as mob;
+            float pref_volume = Dm.num(M?.client?.prefs?.read_preference(typeof(datum_preference_numeric_volume_sound_midi)));
+            if (pref_volume > 0)
+                Dm.output_to(M.client, sound(round_end_sound, volume: pref_volume)); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
+        }
+
+        text2file(login_music, "data/last_round_lobby_music.txt");
+        await DmTask.CompletedTask;
+    }
+
+    // tg: code/controllers/subsystem/ticker.dm:860
+    public virtual object choose_round_end_song()
+    {
+        DmList reboot_sounds = flist(Dm.text("[]/reboot_themes/", config.directory));
+        DmList possible_themes = Dm.list();
+
+        foreach (object themes in Dm.each(reboot_sounds))
+            Dm.append(ref possible_themes, themes);
+        if (possible_themes.len > 0)
+            return Dm.text("[]/reboot_themes/[]", config.directory, pick(possible_themes));
+        return null;
     }
 }

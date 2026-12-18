@@ -191,8 +191,14 @@ public partial class mob : atom_movable
     // tg: code/modules/mob/mob.dm:123
     public override object serialize_list(DmList options = null, DmList semvers = null)
     {
-        Dm.NotTranslated("code/modules/mob/mob.dm:123", "serialize_list: datum serialization has no M0 consumer");
-        return null;
+        var dot = (DmList)base.serialize_list(options, semvers);
+        dot["tag"] = tag;
+        dot["name"] = name;
+        dot["ckey"] = ckey;
+        dot["key"] = key;
+        if (semvers != null)
+            semvers[type] = "1.0.0"; // SET_SERIALIZATION_SEMVER
+        return dot;
     }
 }
 
@@ -1851,7 +1857,11 @@ public partial class mob : atom_movable
         }
 
         if (Dm.truthy(href_list[VV_HK_GODMODE]))
-            admin_deferred("code/modules/mob/mob.dm:1379", "VV_HK_GODMODE: client.cmd_admin_godmode comes with the admin tools' later slices");
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return dot;
+            usr.client.cmd_admin_godmode(this);
+        }
 
         if (Dm.truthy(href_list[VV_HK_GIVE_AI]))
         {
@@ -1921,7 +1931,7 @@ public partial class mob : atom_movable
         }
 
         if (Dm.truthy(href_list[VV_HK_OFFER_GHOSTS]))
-            admin_deferred("code/modules/mob/mob.dm:1419", "VV_HK_OFFER_GHOSTS: offer_control (the ghost control poll) comes with the admin tools' later slices");
+            await offer_control(this);
 
         if (Dm.truthy(href_list[VV_HK_VIEW_PLANES]))
             Dm.NotTranslated("code/modules/mob/mob.dm:1422", "VV_HK_VIEW_PLANES: the plane masters editor edits BYOND's renderer planes (rules 13)");

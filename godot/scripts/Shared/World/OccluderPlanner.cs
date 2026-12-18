@@ -56,4 +56,18 @@ public static class OccluderPlanner
         boxes.Sort((a, b) => a.MinY != b.MinY ? a.MinY.CompareTo(b.MinY) : a.MinX.CompareTo(b.MinX));
         return boxes;
     }
+
+    /// <summary>
+    /// The chunk whose occluder holds the eye: the chunk of the wall cell the camera is in (a ghost or a free camera passing
+    /// through a wall), null when its cell is no wall. Godot's occlusion culling tests the boxes from both sides, so from inside
+    /// one every direction is covered half a tile away and everything smaller than a chunk's tiles behind it is culled (the
+    /// mobs and items vanish while the walls and floors stay); that chunk's occluder is left out while the eye is there.
+    /// </summary>
+    public static (int X, int Y, int Z)? EyeChunk(System.Numerics.Vector3 eye, Func<int, int, int, bool> isWall)
+    {
+        (int x, int y, int z) = AiWallCrossing.LensCell(eye);
+        if (x < 1 || y < 1 || z < 1 || !isWall(x, y, z))
+            return null;
+        return (ChunkPlanner.ChunkIndex(x), ChunkPlanner.ChunkIndex(y), z);
+    }
 }

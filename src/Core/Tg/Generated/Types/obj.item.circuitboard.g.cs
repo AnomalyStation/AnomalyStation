@@ -144,9 +144,9 @@ public partial class obj_item_circuitboard_machine_bsa_middle : obj_item_circuit
     }
 }
 
-// tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:30
-[DmPath("/obj/item/circuitboard/machine/dna_vault"), DmGeneratedOnly, DmInert]
-public partial class obj_item_circuitboard_machine_dna_vault : obj_item_circuitboard_machine
+// tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:30 (the var block of a hand-written class)
+[DmPath("/obj/item/circuitboard/machine/dna_vault")]
+public partial class obj_item_circuitboard_machine_dna_vault
 {
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:30
     public obj_item_circuitboard_machine_dna_vault()
@@ -2753,9 +2753,9 @@ public partial class obj_item_circuitboard_machine_range : obj_item_circuitboard
     }
 }
 
-// tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1286
-[DmPath("/obj/item/circuitboard/machine/dish_drive"), DmGeneratedOnly, DmInert]
-public partial class obj_item_circuitboard_machine_dish_drive : obj_item_circuitboard_machine
+// tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1286 (the var block of a hand-written class)
+[DmPath("/obj/item/circuitboard/machine/dish_drive")]
+public partial class obj_item_circuitboard_machine_dish_drive
 {
     public float suction = 1; // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1293
     public float transmit = 1; // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1294

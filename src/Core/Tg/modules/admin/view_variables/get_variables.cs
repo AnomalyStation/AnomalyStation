@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // DEVIATION(DV217): BYOND's input() and alert() prompts are tgui's (text, multiline text, number, list, color and alert); a text
 // prompt keeps the text as typed (encode FALSE, as BYOND's input), a number prompt takes any value up to SHORT_REAL_LIMIT either
 // way. DEVIATION(DV912): the bitfield editor (input_bitfield, browser.dm: an HTML checkbox page) is the number prompt. Not
-// translated: picking a file or an icon (BYOND's upload dialog, rules 13: the class is cancelled). Deferred: the color matrix editor (color_matrix_editor.dm, a tgui window of its own).
+// translated: picking a file or an icon (BYOND's upload dialog, rules 13: the class is cancelled).
 
 public partial class client
 {
@@ -408,8 +408,9 @@ public partial class client
                 break;
 
             case VV_COLOR_MATRIX:
-                admin_deferred("code/modules/admin/view_variables/get_variables.dm:323", "the color matrix editor (open_color_matrix_editor) comes with the admin tools' debug windows");
-                dot["class"] = null;
+                dot["value"] = await open_color_matrix_editor();
+                if (Dm.eq(dot["value"], COLOR_MATRIX_IDENTITY())) //identity is equivalent to null (a new list never equals: DM's == on lists compares references)
+                    dot["class"] = null;
                 break;
 
             case VV_INFINITY:

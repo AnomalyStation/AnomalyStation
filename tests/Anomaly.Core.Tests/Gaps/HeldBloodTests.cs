@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tests.Gaps;
 
-/// DV1444: an item's blood stain is drawn on its in-hand sprite too, cut to it, and leaves it when washed.
+/// DV1701: an item's blood stain is drawn on its in-hand sprite too, cut to it, and leaves it when washed.
 public class HeldBloodTests
 {
     private static List<IDmAppearance> HandStains(mob_living_carbon_human h)
@@ -47,7 +47,7 @@ public class HeldBloodTests
             Assert.True(Dm.truthy(Waiting.NoSleep(bob.put_in_hands(knife))));
             Assert.Empty(HandStains(bob));
 
-            // once: a clean item's first blood is drawn (DV1445)
+            // once: a clean item's first blood is drawn (DV1702)
             Waiting.NoSleep(knife.add_mob_blood(bob));
             Assert.Contains("itemblood", System.Linq.Enumerable.Select(Dm.each(knife.overlays), o => (o as IDmAppearance)?.icon_state));
             IDmAppearance stain = Assert.Single(HandStains(bob));

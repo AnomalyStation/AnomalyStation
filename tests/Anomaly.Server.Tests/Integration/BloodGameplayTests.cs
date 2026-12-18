@@ -182,7 +182,7 @@ public class BloodGameplayTests
         _output.WriteLine($"{blows} blows; the victim's brute {In(w, () => victim.get_brute_loss())}");
         Assert.True(In(w, () => GET_ATOM_BLOOD_DNA_LENGTH(toolbox)) > 0, "a blow bloodied the toolbox");
         w.Run(Second);
-        // DV1444: the stain shows on the toolbox in the player's hand too, in the client's picture of the player
+        // DV1701: the stain shows on the toolbox in the player's hand too, in the client's picture of the player
         List<(string Icon, string State, float Layer)> holderLook = Looks(replica, me.dm_id);
         _output.WriteLine("the player holding it: " + string.Join(", ", holderLook.Select(l => $"{l.Icon}:{l.State}")));
         Assert.Contains(holderLook, l => l.State == "itemblood");

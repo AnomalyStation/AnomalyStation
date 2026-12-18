@@ -12,9 +12,12 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (syndicate package A3, D316): the midround base, the from-ghosts and from-living bases, the midround traitor and mass traitors;
 // syndicate N1c: the from-ghosts base's poll of the ghosts (SSpolling, since X2) and the nuclear operatives; N3: the clown operatives;
 // gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob;
-// the wizard (weight 0: a host executes it, DV1016); the morph (weight 0 as tg ships it). Inert (DV346, never picked): spiders,
-// pirates, the blood worms, the nightmare, the space dragon, the abductors, the space ninja, the revenant, the paradox clone, the
-// voidwalker, the fugitives, the slaughter demon, the malfunctioning AI, the blob infection and the obsessed.
+// the wizard (weight 0: a host executes it, DV1016); the morph and the slaughter demon (weight 0 as tg ships them); the nightmare,
+// the paradox clone, the revenant, the space dragon, the spiders, the voidwalker and the fugitives (their hunters' ship ten minutes
+// later); the pirates, light and heavy (a ransom threat at the communications consoles, the gang's ship two minutes later unless
+// paid). Inert (DV346, never picked): the blood worms, the abductors, the space ninja and the blob infection. The obsessed: any
+// living crewman with a brain, an antagonist
+// too, gets the obsession brain trauma.
 
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1
 public partial class datum_dynamic_ruleset_midround : datum_dynamic_ruleset
@@ -37,6 +40,219 @@ public partial class datum_dynamic_ruleset_midround : datum_dynamic_ruleset
     public virtual async DmTask false_alarm()
     {
         return;
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:23
+public partial class datum_dynamic_ruleset_midround_spiders : datum_dynamic_ruleset_midround
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:40
+    public override object can_be_selected()
+    {
+        return Dm.truthy(base.can_be_selected()) && Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_MIDROUND_EVENT)) && find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: TRUE) != null ? TRUE : FALSE;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:43
+    public override async DmTask execute()
+    {
+        float num_egg = Dm.num(get_antag_cap(length(GLOB.alive_player_list), egg_count));
+        while (num_egg > 0)
+        {
+            turf spawn_loc = find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: TRUE) as turf;
+            if (spawn_loc == null)
+                break;
+            obj_effect_mob_spawn_ghost_role_spider_midwife new_eggs = Dm.@new<obj_effect_mob_spawn_ghost_role_spider_midwife>(spawn_loc);
+            new_eggs.amount_grown = 98;
+            num_egg--;
+        }
+
+        _addtimer(Dm.@new<datum_callback>(this, nameof(announce_spiders)), rand(375, 600) * SECONDS, file: "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", line: 53);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:55
+    public virtual async DmTask announce_spiders()
+    {
+        priority_announce(I18n.T("Unidentified lifesigns detected coming aboard []. Secure any exterior access, including ducting and ventilation.", station_name()), I18n.T("Lifesign Alert"), ANNOUNCER_ALIENS);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:58
+    public override async DmTask false_alarm()
+    {
+        await announce_spiders();
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:62
+public partial class datum_dynamic_ruleset_midround_pirates : datum_dynamic_ruleset_midround
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:74
+    public override async DmTask New(params object[] __extra)
+    {
+        await base.New(__extra);
+        pirate_pool = default_pirate_pool();
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:78
+    public override object can_be_selected()
+    {
+        return Dm.num(Dm.truthy(base.can_be_selected()) && !Dm.truthy(SSmapping.is_planetary()) && Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_MIDROUND_EVENT)) && Dm.length(default_pirate_pool()) > 0);
+    }
+
+    // An abornmal ruleset that selects no players, but just spawns a pirate ship
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:82
+    public override async DmTask execute()
+    {
+        await send_pirate_threat(pirate_pool);
+    }
+
+    /// Returns what pool of pirates to drawn from
+    /// Returned list is mutated by the ruleset
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:87
+    public virtual DmList default_pirate_pool()
+    {
+        return GLOB.light_pirate_gangs;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:103  #define RANDOM_PIRATE_POOL "Random" (#undef at :120)
+    private const string RANDOM_PIRATE_POOL = "Random";
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:105
+    public override async DmTask<object> configure_ruleset(mob admin = null)
+    {
+        DmList admin_pool = Dm.list(Dm.kv(RULESET_CONFIG_CANCEL, TRUE), Dm.kv(RANDOM_PIRATE_POOL, TRUE));
+        foreach (datum_pirate_gang gang in Dm.each<datum_pirate_gang>(default_pirate_pool()))
+            admin_pool[gang.name] = gang;
+        object picked = await tgui_input_list(admin, I18n.T("Select a pirate gang"), I18n.T("Pirate Gang Selection"), admin_pool);
+        if (!Dm.truthy(picked) || Dm.eq(picked, RULESET_CONFIG_CANCEL))
+            return RULESET_CONFIG_CANCEL;
+        if (Dm.eq(picked, RANDOM_PIRATE_POOL))
+            return null;
+
+        pirate_pool = Dm.list(admin_pool[picked]);
+        return null;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:122  #define NO_ANSWER 0 (and :123-124; #undef at :217-219)
+    private const int NEGATIVE_ANSWER = 2;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:124
+    public virtual async DmTask send_pirate_threat(DmList pirate_selection = null)
+    {
+        var chosen_gang = pick_n_take(pirate_selection) as datum_pirate_gang;
+        //If there was nothing to pull from our requested list, stop here.
+        if (chosen_gang == null)
+        {
+            message_admins("Error attempting to run the space pirate event, as the given pirate gangs list was empty.");
+            return;
+        }
+        //set payoff
+        float payoff = 0;
+        datum_bank_account account = SSeconomy.get_dep_account(ACCOUNT_CAR);
+        if (account != null)
+            payoff = Math.Max(PAYOFF_MIN, FLOOR(Dm.num(account.account_balance) * 0.80f, 1000));
+        var threat = await chosen_gang.generate_message(payoff) as datum_comm_message;
+        //send message
+        priority_announce(I18n.T("Incoming subspace communication. Secure channel opened at all communication consoles."), I18n.T("Incoming Message"), ((datum_centcom_announcer)SSstation.announcer).get_rand_report_sound());
+        threat.answer_callback = Dm.@new<datum_callback>(this, nameof(pirates_answered), threat, chosen_gang, payoff, Dm.world.time);
+        _addtimer(Dm.@new<datum_callback>(this, nameof(spawn_pirates), threat, chosen_gang), RESPONSE_MAX_TIME, file: "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", line: 139);
+        GLOB.communications_controller.send_message(threat, unique: TRUE);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:142
+    public virtual async DmTask pirates_answered(datum_comm_message threat = null, datum_pirate_gang chosen_gang = null, object payoff = null, object initial_send_time = null)
+    {
+        if (Dm.world.time > Dm.num(initial_send_time) + RESPONSE_MAX_TIME)
+        {
+            priority_announce(I18n.T(chosen_gang.response_too_late), sender_override: chosen_gang.ship_name, color_override: chosen_gang.announcement_color);
+            return;
+        }
+        if (!Dm.truthy(threat?.answered))
+            return;
+        if (Dm.num(threat.answered) == NEGATIVE_ANSWER)
+        {
+            priority_announce(I18n.T(chosen_gang.response_rejected), sender_override: chosen_gang.ship_name, color_override: chosen_gang.announcement_color);
+            return;
+        }
+
+        datum_bank_account plundered_account = SSeconomy.get_dep_account(ACCOUNT_CAR);
+        if (plundered_account != null)
+        {
+            if (Dm.truthy(plundered_account.adjust_money(-Dm.num(payoff))))
+            {
+                chosen_gang.paid_off = TRUE;
+                priority_announce(I18n.T(chosen_gang.response_received), sender_override: chosen_gang.ship_name, color_override: chosen_gang.announcement_color);
+            }
+            else
+                priority_announce(I18n.T(chosen_gang.response_not_enough), sender_override: chosen_gang.ship_name, color_override: chosen_gang.announcement_color);
+        }
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:160
+    public virtual async DmTask spawn_pirates(datum_comm_message threat = null, datum_pirate_gang chosen_gang = null)
+    {
+        if (Dm.truthy(chosen_gang.paid_off))
+            return;
+
+        DmList candidates = await SSpolling.poll_ghost_candidates(I18n.T("Do you wish to be considered for a []", span_notice(I18n.T("pirate crew of []?", chosen_gang.name))), check_jobban: ROLE_TRAITOR, alert_pic: typeof(obj_item_claymore_cutlass), role_name_text: I18n.T("pirate crew")) as DmList ?? Dm.list();
+        shuffle_inplace(candidates);
+
+        string template_key = Dm.text("pirate_[]", chosen_gang.ship_template_id);
+        var ship = SSmapping.shuttle_templates[template_key] as datum_map_template_shuttle_pirate;
+        float x = rand(TRANSITIONEDGE, world.maxx - TRANSITIONEDGE - ship.width);
+        float y = rand(TRANSITIONEDGE, world.maxy - TRANSITIONEDGE - ship.height);
+        float z = SSmapping.empty_space.z_value;
+        var T = locate(x, y, z) as turf;
+        if (T == null)
+            throw Dm.CRASH("Pirate event found no turf to load in", "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 174);
+
+        if (!Dm.truthy(await ship.load(T)))
+            throw Dm.CRASH("Loading pirate ship failed!", "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 177);
+
+        //if the pirate has a "leader" type, fill that first
+        DmList spawners = Dm.list();
+        foreach (turf area_turf in Dm.each<turf>(ship.get_affected_turfs(T) as DmList))
+        {
+            foreach (obj_effect_mob_spawn_ghost_role_human_pirate spawner in Dm.each<obj_effect_mob_spawn_ghost_role_human_pirate>(area_turf.contents))
+            {
+                if (Dm.truthy(spawner.is_leader))
+                    spawners.Insert(1, spawner);
+                else
+                    Dm.append(spawners, spawner);
+            }
+        }
+
+        foreach (obj_effect_mob_spawn_ghost_role_human_pirate spawner in Dm.each<obj_effect_mob_spawn_ghost_role_human_pirate>(spawners))
+        {
+            if (Dm.length(candidates) > 0)
+            {
+                mob our_candidate = candidates[1] as mob;
+                mob spawned_mob = spawner.create_from_ghost(our_candidate as mob_dead_observer) as mob;
+                candidates.Remove(our_candidate);
+                notify_ghosts(
+                    I18n.T("The [] has an object of interest: []!", chosen_gang.ship_name, spawned_mob),
+                    source: spawned_mob,
+                    header: I18n.T("Pirates!"));
+            }
+            else
+            {
+                notify_ghosts(
+                    I18n.T("The [] has an object of interest: []!", chosen_gang.ship_name, spawner),
+                    source: spawner,
+                    header: I18n.T("Pirate Spawn Here!"));
+            }
+        }
+
+        priority_announce(I18n.T(chosen_gang.arrival_announcement), sender_override: chosen_gang.ship_name);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:90
+public partial class datum_dynamic_ruleset_midround_pirates_heavy : datum_dynamic_ruleset_midround_pirates
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:100
+    public override DmList default_pirate_pool()
+    {
+        return GLOB.heavy_pirate_gangs;
     }
 }
 
@@ -436,6 +652,444 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_xenomorph : datu
     }
 }
 
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:526
+public partial class datum_dynamic_ruleset_midround_from_ghosts_nightmare : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:538
+    public override async DmTask<object> apply_prefs_to_body(mob_living_carbon_human body = null)
+    {
+        await DmTask.CompletedTask;
+        return FALSE;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:541
+    public override object can_be_selected()
+        => Dm.truthy(base.can_be_selected()) && find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: TRUE) != null ? TRUE : FALSE;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:544
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        await candidate.add_antag_datum(typeof(datum_antagonist_nightmare));
+        ((mob_living_carbon_human)candidate.current).set_species(typeof(datum_species_shadow_nightmare));
+        await candidate.current.forceMove(find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: TRUE) as atom);
+        playsound(candidate.current, Dm.resource("sound/effects/magic/ethereal_exit.ogg"), 50, TRUE, -1);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:550
+public partial class datum_dynamic_ruleset_midround_from_ghosts_space_dragon : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:569
+    public override object can_be_selected()
+        => Dm.truthy(base.can_be_selected()) && find_space_spawn() != null ? TRUE : FALSE;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:572
+    public override object create_ruleset_body()
+    {
+        // DEVIATION(DV1478): tg makes the dragon in nullspace, which its basic mob Initialize reports as a runtime
+        // (basic.dm:118) before assign_role moves it to a space spawn; it is made at that spawn instead.
+        return Dm.@new<mob_living_basic_space_dragon>(find_space_spawn());
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:575
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        await candidate.add_antag_datum(typeof(datum_antagonist_space_dragon));
+        await candidate.current.forceMove(find_space_spawn() as atom);
+        playsound(candidate.current, Dm.resource("sound/effects/magic/ethereal_exit.ogg"), 50, TRUE, -1);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:580
+    public override async DmTask execute()
+    {
+        await base.execute();
+        _addtimer(Dm.@new<datum_callback>(this, nameof(announce_space_dragon)), rand(5, 10) * SECONDS, file: "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", line: 582);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:584
+    public virtual async DmTask announce_space_dragon()
+    {
+        priority_announce(I18n.T("A large organic energy flux has been recorded near of [], please stand-by.", station_name()), I18n.T("Lifesign Alert"));
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:587
+    public override async DmTask false_alarm()
+    {
+        await announce_space_dragon();
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:738
+public partial class datum_dynamic_ruleset_midround_from_ghosts_paradox_clone : datum_dynamic_ruleset_midround_from_ghosts
+{
+    private const string RANDOM_CLONE_TARGET = "Random";
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:754
+    [DmParams("dynamic_config")]
+    public override async DmTask New(params object[] __extra)
+    {
+        await base.New(__extra);
+        max_antag_cap = Dm.num(max_antag_cap) + Dm.num(prob(bonus_clone_chance));
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:758
+    public override object can_be_selected()
+    {
+        if (clone_target_ref != null && clone_target_ref.resolve() == null) // our chosen original was deleted while we were polling, bail
+            return FALSE;
+        return Dm.truthy(base.can_be_selected()) && find_clone() != null && find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: FALSE) != null ? TRUE : FALSE;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:765
+    public override async DmTask<object> configure_ruleset(mob admin = null)
+    {
+        DmList admin_pool = Dm.list(Dm.kv(RULESET_CONFIG_CANCEL, TRUE), Dm.kv(RANDOM_CLONE_TARGET, TRUE));
+        foreach (mob_living_carbon_human target in Dm.each_cast<mob_living_carbon_human>(find_clone_candidates()))
+            admin_pool[Dm.text("[], the []", target.real_name, target.mind.assigned_role.title)] = target;
+        object picked = await tgui_input_list(admin, I18n.T("Select a crewmember to clone"), I18n.T("Clone Target"), admin_pool);
+        if (!Dm.truthy(picked) || Dm.eq(picked, RULESET_CONFIG_CANCEL))
+            return RULESET_CONFIG_CANCEL;
+        if (!Dm.eq(picked, RANDOM_CLONE_TARGET))
+            clone_target_ref = WEAKREF(admin_pool[picked] as datum) as datum_weakref;
+        return null;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:778
+    public override async DmTask<object> collect_candidates()
+    {
+        mob_living_carbon_human original = (clone_target_ref?.resolve() ?? find_clone()) as mob_living_carbon_human;
+        if (original == null)
+            return Dm.list();
+        clone_target_ref = WEAKREF(original) as datum_weakref;
+        candidate_role = I18n.T("clone of [] ([])", original.real_name, original.mind.assigned_role.title);
+        return await base.collect_candidates();
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:786
+    public override async DmTask<object> create_execute_args()
+    {
+        await DmTask.CompletedTask;
+        return Dm.list(clone_target_ref.resolve());
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:789
+    public override object create_ruleset_body()
+    {
+        return null; // handled by assign_role() entirely
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:792
+    [DmParams("candidate", "good_version")]
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        mob_living_carbon_human good_version = Dm.arg<mob_living_carbon_human>(__extra, 0);
+        mob_living_carbon_human bad_version = await good_version.make_full_human_copy(find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: FALSE) as turf) as mob_living_carbon_human;
+        await candidate.transfer_to(bad_version, force_key_move: TRUE);
+
+        datum_antagonist_paradox_clone antag = await candidate.add_antag_datum(typeof(datum_antagonist_paradox_clone)) as datum_antagonist_paradox_clone;
+        await antag.setup_clone(good_version.mind);
+
+        playsound(bad_version, Dm.resource("sound/items/weapons/zapbang.ogg"), 30, TRUE);
+        await bad_version.put_in_hands(Dm.@new<obj_item_storage_toolbox_mechanical>()); //so they dont get stuck in maints
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:802
+    public virtual object find_clone()
+    {
+        DmList possible_targets = find_clone_candidates();
+        if (Dm.length(possible_targets) > 0)
+            return pick(possible_targets);
+        return null;
+    }
+
+    /// Returns every crewmember currently valid to be cloned
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:809
+    public virtual DmList find_clone_candidates()
+    {
+        DmList possible_targets = Dm.list();
+
+        foreach (mob_living_carbon_human player in Dm.each<mob_living_carbon_human>(GLOB.player_list))
+        {
+            if (player.client == null || player.mind == null || IS_UNCONSCIOUS_OR_CRIT(player))
+                continue;
+            if (!Dm.truthy(Dm.bitand(player.mind.assigned_role.job_flags, JOB_CREW_MEMBER)))
+                continue;
+            possible_targets.Add(player);
+        }
+
+        return possible_targets;
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:847
+public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:865
+    public override object can_be_selected()
+    {
+        return Dm.num(Dm.truthy(base.can_be_selected()) && !Dm.truthy(SSmapping.is_planetary()) && find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: FALSE) != null);
+    }
+
+    // If less than a certain number of candidates accept the poll, it varies how many antags are spawned
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:869
+    public override async DmTask<object> collect_candidates()
+    {
+        object dot = await base.collect_candidates();
+        if (Dm.length(dot) <= 1 || prob(30 - (Dm.length(dot) * 2)))
+        {
+            min_antag_cap = 1;
+            max_antag_cap = 1;
+        }
+        return dot;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:875
+    public override async DmTask<object> create_execute_args()
+    {
+        return Dm.list(
+            await Dm.new_async<datum_team_fugitive>(),
+            find_maintenance_spawn(atmos_sensitive: TRUE, require_darkness: FALSE));
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:881  #define RANDOM_BACKSTORY "Random" (#undef at :917)
+    private const string RANDOM_BACKSTORY = "Random";
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:883
+    public override async DmTask<object> configure_ruleset(mob admin = null)
+    {
+        DmList fugitive_backstories = Dm.list(
+            FUGITIVE_BACKSTORY_CULTIST,
+            FUGITIVE_BACKSTORY_INVISIBLE,
+            FUGITIVE_BACKSTORY_PRISONER,
+            FUGITIVE_BACKSTORY_SYNTH,
+            FUGITIVE_BACKSTORY_WALDO,
+            RANDOM_BACKSTORY,
+            RULESET_CONFIG_CANCEL);
+        DmList hunter_backstories = Dm.list(
+            HUNTER_PACK_BOUNTY,
+            HUNTER_PACK_COPS,
+            HUNTER_PACK_MI13,
+            HUNTER_PACK_PSYKER,
+            HUNTER_PACK_RUSSIAN,
+            RANDOM_BACKSTORY,
+            RULESET_CONFIG_CANCEL);
+
+        object picked_fugitive_backstory = await tgui_input_list(admin, I18n.T("Select a fugitive backstory"), I18n.T("Fugitive Backstory"), fugitive_backstories);
+        if (!Dm.truthy(picked_fugitive_backstory) || Dm.eq(picked_fugitive_backstory, RULESET_CONFIG_CANCEL))
+            return RULESET_CONFIG_CANCEL;
+        if (!Dm.eq(picked_fugitive_backstory, RANDOM_BACKSTORY))
+            fugitive_backstory = picked_fugitive_backstory;
+
+        object picked_hunter_backstory = await tgui_input_list(admin, I18n.T("Select a hunter backstory"), I18n.T("Hunter Backstory"), hunter_backstories);
+        if (!Dm.truthy(picked_hunter_backstory) || Dm.eq(picked_hunter_backstory, RULESET_CONFIG_CANCEL))
+            return RULESET_CONFIG_CANCEL;
+        if (!Dm.eq(picked_hunter_backstory, RANDOM_BACKSTORY))
+            hunter_backstory = picked_hunter_backstory;
+
+        return null;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:919
+    public override async DmTask execute()
+    {
+        if (Dm.length(selected_minds) == 1)
+            fugitive_backstory ??= pick(
+                FUGITIVE_BACKSTORY_INVISIBLE,
+                FUGITIVE_BACKSTORY_WALDO);
+        else
+            fugitive_backstory ??= pick(
+                FUGITIVE_BACKSTORY_CULTIST,
+                FUGITIVE_BACKSTORY_PRISONER,
+                FUGITIVE_BACKSTORY_SYNTH);
+
+        hunter_backstory ??= pick(
+            HUNTER_PACK_COPS,
+            HUNTER_PACK_RUSSIAN,
+            HUNTER_PACK_BOUNTY,
+            HUNTER_PACK_PSYKER,
+            HUNTER_PACK_MI13);
+        await base.execute();
+        _addtimer(Dm.@new<datum_callback>(this, nameof(check_spawn_hunters), 10 * MINUTES), 1 * MINUTES, file: "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", line: 940);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:942
+    [DmParams("candidate", "team", "team_spawn")]
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        var team = Dm.arg<datum_team_fugitive>(__extra, 0);
+        var team_spawn = Dm.arg<turf>(__extra, 1);
+        await candidate.current.forceMove(team_spawn);
+        await equip_fugitive(candidate.current as mob_living_carbon_human, team);
+        if (candidate == selected_minds[1])
+            await equip_fugitive_leader(candidate.current as mob_living_carbon_human);
+        playsound(candidate.current, Dm.resource("sound/items/weapons/emitter.ogg"), 50, TRUE);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:949
+    public virtual async DmTask equip_fugitive(mob_living_carbon_human fugitive = null, datum_team_fugitive team = null)
+    {
+        fugitive.set_species(typeof(datum_species_human));
+        await randomize_human_normie(fugitive);
+
+        var antag = await Dm.new_async<datum_antagonist_fugitive>();
+        antag.backstory = Dm.str(fugitive_backstory);
+        await fugitive.mind.add_antag_datum(antag, team);
+        // Should really datumize this at some point
+        switch (Dm.str(fugitive_backstory))
+        {
+            case FUGITIVE_BACKSTORY_PRISONER:
+                await fugitive.equipOutfit(typeof(datum_outfit_prisoner));
+                break;
+            case FUGITIVE_BACKSTORY_CULTIST:
+                await fugitive.equipOutfit(typeof(datum_outfit_yalp_cultist));
+                break;
+            case FUGITIVE_BACKSTORY_WALDO:
+                await fugitive.equipOutfit(typeof(datum_outfit_waldo));
+                break;
+            case FUGITIVE_BACKSTORY_SYNTH:
+                await fugitive.equipOutfit(typeof(datum_outfit_synthetic));
+                break;
+            case FUGITIVE_BACKSTORY_INVISIBLE:
+                await fugitive.equipOutfit(typeof(datum_outfit_invisible_man));
+                break;
+        }
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:969
+    public virtual async DmTask equip_fugitive_leader(mob_living_carbon_human fugitive = null)
+    {
+        turf leader_turf = get_turf(fugitive);
+        var toolbox = await Dm.new_async<obj_item_storage_toolbox_mechanical>(leader_turf);
+        await fugitive.put_in_hands(toolbox);
+
+        switch (Dm.str(fugitive_backstory))
+        {
+            case FUGITIVE_BACKSTORY_SYNTH:
+                await Dm.new_async<obj_item_choice_beacon_augments>(leader_turf);
+                await Dm.new_async<obj_item_autosurgeon>(leader_turf);
+                break;
+        }
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:979
+    public virtual async DmTask check_spawn_hunters(object remaining_time = null)
+    {
+        //if the emergency shuttle has been called, spawn hunters now to give them a chance
+        if (Dm.num(remaining_time) == 0 || !datum_controller_subsystem_shuttle.EMERGENCY_IDLE_OR_RECALLED())
+        {
+            await spawn_hunters();
+            return;
+        }
+        _addtimer(Dm.@new<datum_callback>(this, nameof(check_spawn_hunters), Dm.num(remaining_time) - 1 * MINUTES), 1 * MINUTES, file: "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", line: 984);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:986
+    public virtual async DmTask spawn_hunters()
+    {
+        DmList candidates = await SSpolling.poll_ghost_candidates(I18n.T("Do you wish to be considered for a group of []?", span_notice(Dm.str(hunter_backstory))), check_jobban: Dm.list(ROLE_FUGITIVE_HUNTER, ROLE_SYNDICATE), alert_pic: typeof(obj_machinery_sleeper), role_name_text: hunter_backstory) as DmList ?? Dm.list();
+        shuffle_inplace(candidates);
+
+        datum_map_template_shuttle_hunter ship = null;
+        switch (Dm.str(hunter_backstory))
+        {
+            case HUNTER_PACK_COPS:
+                ship = await Dm.new_async<datum_map_template_shuttle_hunter_space_cop>();
+                break;
+            case HUNTER_PACK_RUSSIAN:
+                ship = await Dm.new_async<datum_map_template_shuttle_hunter_russian>();
+                break;
+            case HUNTER_PACK_BOUNTY:
+                ship = await Dm.new_async<datum_map_template_shuttle_hunter_bounty>();
+                break;
+            case HUNTER_PACK_PSYKER:
+                ship = await Dm.new_async<datum_map_template_shuttle_hunter_psyker>();
+                break;
+            case HUNTER_PACK_MI13:
+                ship = await Dm.new_async<datum_map_template_shuttle_hunter_mi13_foodtruck>();
+                break;
+        }
+
+        float x = rand(TRANSITIONEDGE, world.maxx - TRANSITIONEDGE - ship.width);
+        float y = rand(TRANSITIONEDGE, world.maxy - TRANSITIONEDGE - ship.height);
+        float z = SSmapping.empty_space.z_value;
+        var placement_turf = locate(x, y, z) as turf;
+        if (placement_turf == null)
+            throw Dm.CRASH("Fugitive Hunters (Created from fugitive event) found no turf to load in", "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 1008);
+        if (!Dm.truthy(await ship.load(placement_turf)))
+            throw Dm.CRASH(Dm.text("Loading [] ship failed!", hunter_backstory), "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 1010);
+
+        foreach (turf shuttle_turf in Dm.each<turf>(ship.get_affected_turfs(placement_turf) as DmList))
+        {
+            foreach (obj_effect_mob_spawn_ghost_role_human_fugitive spawner in Dm.each<obj_effect_mob_spawn_ghost_role_human_fugitive>(shuttle_turf.contents))
+            {
+                if (Dm.length(candidates) > 0)
+                {
+                    mob our_candidate = candidates[1] as mob;
+                    mob spawned_mob = spawner.create_from_ghost(our_candidate as mob_dead_observer) as mob;
+                    candidates.Remove(our_candidate);
+                    notify_ghosts(
+                        I18n.T("[] has awoken: []!", spawner.prompt_name, spawned_mob),
+                        source: spawned_mob,
+                        header: I18n.T("Come look!"));
+                }
+                else
+                {
+                    notify_ghosts(
+                        I18n.T("[] spawner has been created!", spawner.prompt_name),
+                        source: spawner,
+                        header: I18n.T("Spawn Here!"));
+                }
+            }
+        }
+
+        DmList announcement_text_list = Dm.list();
+        string announcement_title = "";
+        switch (Dm.str(hunter_backstory))
+        {
+            case HUNTER_PACK_COPS:
+                Dm.append(announcement_text_list, I18n.T("Attention Crew of [], this is the Police. A wanted criminal has been reported taking refuge on your station.", station_name()));
+                Dm.append(announcement_text_list, I18n.T("We have a warrant from the SSC authorities to take them into custody. Officers have been dispatched to your location."));
+                Dm.append(announcement_text_list, I18n.T("We demand your cooperation in bringing this criminal to justice."));
+                announcement_title += I18n.T("Spacepol Command");
+                break;
+            case HUNTER_PACK_RUSSIAN:
+                Dm.append(announcement_text_list, I18n.T("Zdraviya zhelaju, [] crew. We are coming to your station.", station_name()));
+                Dm.append(announcement_text_list, I18n.T("There is a criminal aboard. We will arrest them and return them to the gulag. That's good, yes?"));
+                announcement_title += I18n.T("Russian Freighter");
+                break;
+            case HUNTER_PACK_BOUNTY:
+                Dm.append(announcement_text_list, I18n.T("[]. One of our bounty marks has ended up on your station. We will be arriving to collect shortly.", station_name()));
+                Dm.append(announcement_text_list, I18n.T("Let's make this quick. If you don't want trouble, stay the hell out of our way."));
+                announcement_title += I18n.T("Unregistered Signal");
+                break;
+            case HUNTER_PACK_PSYKER:
+                Dm.append(announcement_text_list, I18n.T("HEY, CAN YOU HEAR US? We're coming to your station. There's a bad guy down there, really bad guy. We need to arrest them."));
+                Dm.append(announcement_text_list, I18n.T("We're also offering fortune telling services out of the front door if you have paying customers."));
+                announcement_title += I18n.T("Fortune-Telling Entertainment Shuttle");
+                break;
+            case HUNTER_PACK_MI13:
+                Dm.append(announcement_text_list, I18n.T("Illegal intrusion detected in the crew monitoring network. Central Command has been informed."));
+                Dm.append(announcement_text_list, I18n.T("Please report any suspicious individuals or behaviour to your local security team."));
+                announcement_title += I18n.T("Nanotrasen Intrusion Countermeasures Electronics");
+                break;
+        }
+
+        if (Dm.length(announcement_text_list) == 0)
+        {
+            Dm.append(announcement_text_list, I18n.T("Unidentified ship detected near the station."));
+            stack_trace(Dm.text("Fugitive hunter announcement was unable to generate an announcement text based on backstory: []", hunter_backstory), "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 1057);
+        }
+
+        if (announcement_title.Length == 0)
+        {
+            announcement_title += I18n.T("Unknown Signal");
+            stack_trace(Dm.text("Fugitive hunter announcement was unable to generate an announcement title based on backstory: []", hunter_backstory), "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 1061);
+        }
+
+        priority_announce(jointext(announcement_text_list, " "), announcement_title);
+    }
+}
+
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1065  (the morph: weight 0 as tg ships it, so it runs when a host
 // executes it from the Dynamic panel or the config weighs it)
 public partial class datum_dynamic_ruleset_midround_from_ghosts_morph : datum_dynamic_ruleset_midround_from_ghosts
@@ -455,5 +1109,139 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_morph : datum_dy
     {
         candidate.set_assigned_role(SSjob.get_job_type(typeof(datum_job_morph)) as datum_job);
         await candidate.add_antag_datum(typeof(datum_antagonist_morph));
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822
+public partial class datum_dynamic_ruleset_midround_from_ghosts_voidwalker : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:836
+    public override object can_be_selected()
+        => Dm.truthy(base.can_be_selected()) && !Dm.truthy(SSmapping.is_planetary()) && find_space_spawn() != null ? TRUE : FALSE;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:839
+    public override object create_ruleset_body()
+    {
+        // DEVIATION(DV1478): tg makes the voidwalker in nullspace, which its basic mob Initialize reports as a runtime
+        // (basic.dm:118) before assign_role moves it to a space spawn; it is made at that spawn instead, as the space dragon is.
+        return Dm.@new<mob_living_basic_voidwalker>(find_space_spawn());
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:842
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        await candidate.add_antag_datum(typeof(datum_antagonist_voidwalker));
+        await candidate.current.forceMove(find_space_spawn() as atom);
+        playsound(candidate.current, Dm.resource("sound/effects/magic/ethereal_exit.ogg"), 50, TRUE, -1);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:653
+public partial class datum_dynamic_ruleset_midround_from_ghosts_revenant : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:669
+    public override object can_be_selected()
+    {
+        if (!Dm.truthy(base.can_be_selected()))
+            return FALSE;
+        int num_station_corpses = 0;
+        foreach (mob deceased in Dm.each<mob>(GLOB.dead_mob_list))
+        {
+            turf deceased_turf = get_turf(deceased) as turf;
+            if (Dm.truthy(is_station_level(deceased_turf?.z)))
+                num_station_corpses++;
+        }
+
+        return Dm.num(num_station_corpses > required_station_corpses);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:680
+    public override object create_ruleset_body()
+    {
+        return Dm.@new<mob_living_basic_revenant>(pick(get_revenant_spawns()));
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:683
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        return; // revenant new() handles everything
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:686
+    public virtual DmList get_revenant_spawns()
+    {
+        DmList spawn_locs = Dm.list();
+        foreach (mob deceased in Dm.each<mob>(GLOB.dead_mob_list))
+        {
+            turf deceased_turf = get_turf(deceased) as turf;
+            if (Dm.truthy(is_station_level(deceased_turf?.z)))
+                Dm.append(spawn_locs, deceased_turf);
+        }
+        if (!Dm.truthy(length(spawn_locs)) || length(spawn_locs) < 12) // get a comfortably large pool of spawnpoints
+        {
+            foreach (obj_structure_bodycontainer corpse_container in Dm.each<obj_structure_bodycontainer>(GLOB.bodycontainers))
+            {
+                turf container_turf = get_turf(corpse_container) as turf;
+                if (Dm.truthy(is_station_level(container_turf?.z)))
+                    Dm.append(spawn_locs, container_turf);
+            }
+        }
+        if (!Dm.truthy(length(spawn_locs)) || length(spawn_locs) < 4) // get a comfortably large pool of spawnpoints
+        {
+            foreach (obj_effect_landmark_carpspawn carpspawn in Dm.each<obj_effect_landmark_carpspawn>(GLOB.landmarks_list))
+                Dm.append(spawn_locs, carpspawn.loc);
+        }
+
+        return spawn_locs;
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1087  (the slaughter demon: weight 0 as tg ships it, so it runs
+// when a host executes it from the Dynamic panel or the config weighs it)
+public partial class datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1100
+    public override object can_be_selected()
+        => Dm.truthy(base.can_be_selected()) && find_space_spawn() != null ? TRUE : FALSE;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1103
+    public override object create_ruleset_body()
+    {
+        var spawnloc = find_space_spawn() as turf;
+        var demon = Dm.@new<mob_living_basic_demon_slaughter>(spawnloc);
+        Dm.@new<obj_effect_dummy_phased_mob_blood>(spawnloc, demon);
+        return demon;
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1108
+    public override DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        return DmTask.CompletedTask; // handled by new() entirely
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250
+public partial class datum_dynamic_ruleset_midround_from_living_obsesed : datum_dynamic_ruleset_midround_from_living
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1264
+    public override async DmTask<object> is_valid_candidate(mob candidate = null, client candidate_client = null)
+        => Dm.truthy(await base.is_valid_candidate(candidate, candidate_client)) && candidate.get_organ_by_type(typeof(obj_item_organ_brain)) != null ? TRUE : FALSE;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1267
+    public override object antag_check(mob candidate = null)
+    {
+        // Obsessed is a special case, it can select other antag players
+        return Dm.num(!Dm.truthy(candidate.mind.has_antag_datum(typeof(datum_antagonist_obsessed))));
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1271
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        var brain = (obj_item_organ_brain)candidate.current.get_organ_by_type(typeof(obj_item_organ_brain));
+        await brain.brain_gain_trauma(typeof(datum_brain_trauma_special_obsessed));
+        notify_ghosts(
+            I18n.T("[] has developed an obsession with someone!", candidate.current.real_name),
+            source: candidate.current,
+            header: I18n.T("Love Can Bloom"));
     }
 }

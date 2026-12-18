@@ -140,7 +140,14 @@ public sealed partial class CeilingSystem
     /// shortcut: read when the cell's ceiling is made; a floor built later in that space leaves the roof below until the cell is reloaded.
     /// </summary>
     public static bool HasLevelAbove(turf t)
-        => t != null && GET_TURF_ABOVE(t) is turf above && (above is not turf_open_space || above is turf_open_space_openspace);
+        => t != null && !ReservationWithoutBounds(t) && GET_TURF_ABOVE(t) is turf above && (above is not turf_open_space || above is turf_open_space_openspace);
+
+    /// A turf a reservation is still claiming: tg's <c>_reserve_area</c> marks it and changes it (the reservation's turf type, a floor
+    /// for the heretic's Mansus) before it records the block's corners, so the reservation cannot answer <c>get_turf_above</c> yet;
+    /// a reservation's level has no level above anyway.
+    private static bool ReservationWithoutBounds(turf t)
+        => Dm.truthy(Dm.bitand(t.turf_flags, RESERVATION_TURF))
+            && SSmapping?.get_reservation_from_turf(t) is datum_turf_reservation reservation && Dm.length(reservation.bottom_left_turfs) == 0;
 
     public bool Set(int x, int y, int z, CeilingState state)
     {

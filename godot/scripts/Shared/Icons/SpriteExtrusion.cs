@@ -25,6 +25,21 @@ public sealed class ExtrudedSprite
     /// <summary>The picture cropped to its pixels (the faint ones included).</summary>
     public Raster Texture { get; init; }
 
+    /// <summary>Where the crop starts in the picture: pixels from its left and from its top.</summary>
+    public int CropX { get; init; }
+
+    public int CropY { get; init; }
+
+    /// <summary>Another picture of the same size (its emission mask) cropped as <see cref="Texture"/> is.</summary>
+    public Raster CropOf(Raster same)
+    {
+        int cw = Texture.Width, ch = Texture.Height;
+        var crop = new byte[cw * ch * 4];
+        for (int y = 0; y < ch; y++)
+            Array.Copy(same.Pixels, ((y + CropY) * same.Width + CropX) * 4, crop, y * cw * 4, cw * 4);
+        return new Raster(cw, ch, crop);
+    }
+
     /// <summary>How many side faces the outline has (one per edge between a drawn pixel and an empty one).</summary>
     public int SideFaces { get; init; }
 
@@ -144,6 +159,8 @@ public static class SpriteExtrusion
             Uvs = uv.ToArray(),
             Indices = idx.ToArray(),
             Texture = new Raster(cw, ch, crop),
+            CropX = x0,
+            CropY = y0,
             SideFaces = sides,
         };
     }

@@ -1,3 +1,4 @@
+using Anomaly.Client.Shared.World;
 using System.Globalization;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -73,7 +74,8 @@ public class ReplicatedAppearanceTests
             return $"{icon}:{state}@{e.Layer.ToString(CultureInfo.InvariantCulture)}#{color}";
         }
 
-        public string[] Stack() => Top().Overlays.Select(o => Describe(Entry(o))).ToArray();
+        // the picture stack: the limbs' emissive blockers (on the emissive plane) are left out
+        public string[] Stack() => Top().Overlays.Select(Entry).Where(e => !FloorLayers.IsEmissive(e.Plane)).Select(Describe).ToArray();
     }
 
     // layers: BODYPARTS_LAYER 23 and BODYPARTS_HIGH_LAYER 17.5 (the hands), DAMAGE_LAYER 20 and DAMAGE_OVERLAY_LAYER 19.9; a
@@ -108,7 +110,7 @@ public class ReplicatedAppearanceTests
         var rig = new Rig();
         Assert.Equal(string.Join("\n", Healthy()), string.Join("\n", rig.Stack()));
         // and the same list the world's snapshot gives (the replicator interned exactly what IDmAppearance says)
-        string[] world = rig.Run.In(() => Dm.each(rig.Subject.overlays).Cast<object>().Select(o => (IDmAppearance)o)
+        string[] world = rig.Run.In(() => Dm.each(rig.Subject.overlays).Cast<object>().Select(o => (IDmAppearance)o).Where(a => a.plane != EMISSIVE_PLANE)
             .Select(a => $"{(a.icon is DmResource r ? r.Path : a.icon is icon made ? made.dm_resource() : a.icon as string)}:{a.icon_state}@{a.layer.ToString(CultureInfo.InvariantCulture)}#{(a.color is string c ? c.TrimStart('#') : "")}").ToArray());
         Assert.Equal(world.Select(w => w.ToLowerInvariant()), rig.Stack().Select(w => w.ToLowerInvariant()));
     }
@@ -125,7 +127,7 @@ public class ReplicatedAppearanceTests
         Assert.StartsWith("icons/mob/human/human_eyes.dmi:eyes_l@-21#", stack[LimbEntries]);
         Assert.StartsWith("icons/mob/human/human_eyes.dmi:eyes_r@-21#", stack[LimbEntries + 1]);
         Assert.Equal(LimbEntries + 3, stack.Length);
-        AppearanceEntry damage = rig.Entry(rig.Top().Overlays[LimbEntries + 2]);
+        AppearanceEntry damage = rig.Top().Overlays.Select(rig.Entry).Where(e => !FloorLayers.IsEmissive(e.Plane)).ElementAt(LimbEntries + 2);
         Assert.Equal(":@-20#", rig.Describe(damage)); // no icon, no state, at -DAMAGE_LAYER
         Assert.Equal(new[]
         {

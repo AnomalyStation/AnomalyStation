@@ -5,6 +5,7 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_disabled;
 
 #include "res://shaders/light_grid.gdshaderinc"
+#include "res://shaders/emission_mask.gdshaderinc"
 #include "res://shaders/world_light.gdshaderinc"
 
 uniform sampler2D picture : source_color, filter_nearest, repeat_disable;
@@ -33,7 +34,7 @@ void fragment() {
 	ROUGHNESS = 0.95;
 	vec3 key = normalize(vec3(-0.45, 0.8, 0.35));
 	float facet = 1.0 - facet_contrast + facet_contrast * clamp(dot(normalize(v_normal), key) * 0.5 + 0.5, 0.0, 1.0);
-	EMISSION = shown * anomaly_grid_light(v_world) * facet;
+	EMISSION = shown * anomaly_emissive_light(anomaly_grid_light(v_world) * facet, texture(emission_mask, UV).rgb);
 	EMISSION += shown * anomaly_sky_light(v_world, normalize(v_normal));
 	anomaly_sun_share = anomaly_sun_share_at(v_world, normalize(v_normal), length(VERTEX));
 }

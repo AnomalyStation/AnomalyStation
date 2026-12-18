@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
-/// <summary>DV1443: a stepladder's climber is drawn on the step side it climbs, and rocks with each rung.</summary>
+/// <summary>DV1700: a stepladder's climber is drawn on the step side it climbs, and rocks with each rung.</summary>
 public class StepladderClimbTests
 {
     // a stepladder facing north on tile (5, 5) of level 1

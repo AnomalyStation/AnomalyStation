@@ -202,14 +202,16 @@ public partial class mob_living_basic_bot : mob_living_basic
         if (can_announce)
             offer_ghosts_cooldown = world.time + 30 * SECONDS; // COOLDOWN_START, inline
 
-        // log_silicon: admin logs
+        if (user != null)
+            log_silicon(Dm.text("[] enabled sapience for [] ([])", key_name(user), this, Dm.initial(this, (mob_living_basic_bot p) => p.name))); // Not technically a silicon but who is counting
     }
 
     /// Disables this bot from being possessed by ghosts
     // tg: code/modules/mob/living/basic/bots/_bots.dm:251
     public virtual void disable_possession(mob user = null)
     {
-        // log_silicon: admin logs
+        if (user != null)
+            log_silicon(Dm.text("[] disabled sapience for [] ([])", key_name(user), this, Dm.initial(this, (mob_living_basic_bot p) => p.name)));
         can_be_possessed = FALSE;
         if (key == null)
             return;

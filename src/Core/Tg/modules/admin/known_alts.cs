@@ -10,9 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file: the Known Alts panel over the known_alts table of the host's database (AdminSqlSeam, rules 13). DEVIATION(DV1063): the
-// ban panel that tg offers after an alt is added (sql_ban_system.dm's ban_panel) is not ported: the question is asked and a yes points to
-// the console's ban command; a key that the server's bans already hold is not asked about. What an admin types is encoded and bounded,
+// The whole file: the Known Alts panel over the known_alts table of the host's database (AdminSqlSeam, rules 13). DEVIATION(DV1063): a key
+// that the server's bans already hold is not asked about the ban panel. What an admin types is encoded and bounded,
 // and the admin's rights are checked again after each prompt.
 
 public partial class datum_controller_global_vars
@@ -108,9 +107,7 @@ public partial class datum_known_alts : datum
                     object ban_choice = await tgui_alert(usr, Dm.text("[] is not banned from the server. Do you want to open up the ban panel as well?", ckey2), "Known alts", Dm.list("Yes", "No"));
                     if (Dm.eq(ban_choice, "Yes") && Dm.truthy(check_rights(R_ADMIN)))
                     {
-                        // holder.ban_panel(ckey2, role = "Server", duration = BAN_PANEL_PERMANENT): the ban panel (not ported)
-                        Dm.Deferred("code/modules/admin/known_alts.dm:78", "known alts: the ban panel offered after adding an alt (sql_ban_system.dm's ban_panel); the console's ban command bans a key");
-                        to_chat(usr, span_notice(Dm.text("The ban panel is not available: use the console's ban command for []. ", ckey2)), confidential: TRUE);
+                        usr.client.holder.ban_panel(ckey2, role: "Server", duration: BAN_PANEL_PERMANENT);
                     }
                 }
                 break;

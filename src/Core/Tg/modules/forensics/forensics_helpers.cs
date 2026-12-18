@@ -209,7 +209,7 @@ public partial class obj : atom_movable
         }
         cached_blood_color = null;
         cached_blood_emissive = null;
-        // DEVIATION(DV1445): made empty first, then given the blood, so check_blood sees parent.forensics and a clean item's first blood is drawn
+        // DEVIATION(DV1702): made empty first, then given the blood, so check_blood sees parent.forensics and a clean item's first blood is drawn
         if (!Dm.truthy(forensics))
             forensics = Dm.@new<datum_forensics>(this);
         forensics.inherit_new(blood_DNA: blood_DNA_to_add);

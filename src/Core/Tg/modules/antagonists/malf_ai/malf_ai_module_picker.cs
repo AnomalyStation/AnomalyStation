@@ -162,7 +162,7 @@ public partial class datum_module_picker : datum
         }
         processing_time -= AM.cost;
         log_malf_upgrades(Dm.text("[] purchased []", key_name(AI), AM.name));
-        // SSblackbox.record_feedback("nested tally", "malfunction_modules_bought", ...): the statistics database (not-translated section 19)
+        SSblackbox.record_feedback("nested tally", "malfunction_modules_bought", 1, Dm.list(Dm.text("[]", Dm.initial(AM, (datum_ai_module m) => m.name)), Dm.text("[]", AM.cost)));
     }
 }
 

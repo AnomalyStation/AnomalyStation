@@ -236,6 +236,12 @@ public static class Program
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(LazyTemplates);
         // Gaps S4d (D327): the Mafia maps the game board loads on CentCom's game area, at maps/minigame/mafia/<name>.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(MafiaMaps);
+        // The capture the flag arenas (code/modules/capture_the_flag/ctf_map_loading.dm mappaths), at maps/minigame/CTF/<name>.as3dmap
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(CtfMaps);
+        // The basketball minigame's stadiums (/datum/lazy_template/basketball's map_name values), at maps/minigame/basketball/<name>.as3dmap
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(BasketballMaps);
+        // The deathmatch minigame's arenas (the lazy templates of code/modules/deathmatch/deathmatch_maps.dm), at maps/minigame/deathmatch/<name>.as3dmap
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(DeathmatchMaps);
         // Gaps BR1 (D339): the virtual domains the quantum server loads (lazy templates at maps/virtual_domains/<name>.as3dmap) and the
         // safehouses their modular map roots load (maps/safehouses/<name>.as3dmap)
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(VirtualDomains);
@@ -244,6 +250,9 @@ public static class Program
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(Shelters);
         // The Arena emergency shuttle's arena level (code/datums/shuttles/emergency.dm's /datum/map_template/arena), at maps/templates/the_arena.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.Add("templates/the_arena.dmm");
+        // The heretic's Mansus backdoor (the Keys to the Backdoor knowledge's /datum/map_template/masus_backdoor), at
+        // maps/templates/mansus_backdoor.as3dmap
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.Add("templates/mansus_backdoor.dmm");
         // Lavaland's ruins (tg's /datum/map_template/ruin/lavaland prefix and suffix values, and the syndicate base's modules), at
         // maps/RandomRuins/<folder>/<name>.as3dmap, which SSmapping's seedRuins places over the caves
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(LavaRuins);
@@ -325,6 +334,23 @@ public static class Program
     internal static readonly string[] MafiaMaps = ["minigame/mafia/mafia_ball.dmm", "minigame/mafia/mafia_ayylmao.dmm",
         "minigame/mafia/mafia_spiderclan.dmm", "minigame/mafia/mafia_gothic.dmm", "minigame/mafia/mafia_syndie.dmm",
         "minigame/mafia/mafia_snow.dmm", "minigame/mafia/mafia_lavaland.dmm"];
+
+    /// <summary>The capture the flag arenas (the map_template_ctf subtypes' mappath values).</summary>
+    internal static readonly string[] CtfMaps = ["minigame/CTF/classic.dmm", "minigame/CTF/fourSide.dmm", "minigame/CTF/downtown.dmm",
+        "minigame/CTF/limbo.dmm", "minigame/CTF/cruiser.dmm", "minigame/CTF/turbine.dmm"];
+    /// <summary>The basketball minigame's stadiums (code/modules/basketball/basketball_map_loading.dm's lazy templates).</summary>
+    internal static readonly string[] BasketballMaps = ["minigame/basketball/stadium.dmm", "minigame/basketball/lusty_xenomorphs.dmm",
+        "minigame/basketball/space_surfers.dmm", "minigame/basketball/greytide_worldwide.dmm", "minigame/basketball/ass_blast_usa.dmm",
+        "minigame/basketball/soviet_bear.dmm", "minigame/basketball/ash_gladiators.dmm", "minigame/basketball/beach_bums.dmm"];
+
+    /// <summary>
+    /// The deathmatch minigame's arenas: every map of tg's _maps/minigame/deathmatch (the map_name of each subtype of
+    /// /datum/lazy_template/deathmatch).
+    /// </summary>
+    internal static readonly string[] DeathmatchMaps = new[] { "OSHA_violator", "arena_station", "backalley", "deep_space", "finaldestination",
+        "instagib", "lattice_battles", "maint_mania", "meat_tower", "mech_madness", "meta_brig", "ragecage", "ragin_mages", "ragnarok",
+        "secu_ring", "shooting_range", "sniper_elite", "species_warfare", "sunrise", "train", "underground_arena" }
+        .Select(name => "minigame/deathmatch/" + name + ".dmm").ToArray();
 
     /// <summary>
     /// Gaps BR1 (D339): every virtual domain of tg's _maps/virtual_domains (the subtypes of /datum/lazy_template/virtual_domain, their
@@ -459,7 +485,11 @@ public static class Program
     internal static readonly string[] LazyTemplates = ["templates/lazy_templates/ninja_den.dmm",
         // Syndicate N1b (D316): the nuclear operatives' base and the elevator they arrive in
         "templates/lazy_templates/nukie_base.dmm", "templates/lazy_templates/nukie_elevator.dmm",
-        "templates/lazy_templates/wizard_den.dmm"];
+        "templates/lazy_templates/wizard_den.dmm",
+        // the void the voidwalker's victims are taken to
+        "templates/lazy_templates/voidwalker_void.dmm",
+        // The heretic's shadow realm, where the sacrificed are sent (the sacrifice's hunt_and_sacrifice knowledge)
+        "templates/lazy_templates/heretic_sacrifice.dmm"];
 
     /// The shuttle templates of MetaStation's round-start docks (the stationary ports' roundstart_template, the map json's shuttles and
     /// the CentCom docks' json keys, which slice G's stand-in loads): arrivals, cargo, emergency, ferry, the mining, common mining and
@@ -478,6 +508,11 @@ public static class Program
         "infiltrator/infiltrator_basic.dmm", "assault_pod_default.dmm",
         // Syndicate N3 (D316): the clown operatives' infiltrator (their leader loads it)
         "infiltrator/infiltrator_clown.dmm",
+        // the fugitive hunters' ships, which the Fugitive midround ruleset loads in empty space (code/datums/shuttles/hunter.dm)
+        "hunter/hunter_space_cop.dmm", "hunter/hunter_russian.dmm", "hunter/hunter_bounty.dmm", "hunter/hunter_psyker.dmm", "hunter/hunter_mi13_foodtruck.dmm",
+        // the pirates' ships, which the Pirates midround rulesets load in empty space (code/datums/shuttles/pirate.dm)
+        "pirate/pirate_default.dmm", "pirate/pirate_silverscale.dmm", "pirate/pirate_dutchman.dmm", "pirate/pirate_ex_interdyne.dmm",
+        "pirate/pirate_grey.dmm", "pirate/pirate_irs.dmm", "pirate/pirate_geode.dmm", "pirate/pirate_medieval.dmm", "pirate/pirate_siren.dmm",
         // the white ship: the templates the white ship dock of the whiteshipdock space ruin picks from (/obj/docking_port/stationary/picked/whiteship)
         "whiteship/whiteship_meta.dmm", "whiteship/whiteship_pubby.dmm", "whiteship/whiteship_box.dmm", "whiteship/whiteship_cere.dmm", "whiteship/whiteship_kilo.dmm", "whiteship/whiteship_donut.dmm", "whiteship/whiteship_delta.dmm", "whiteship/whiteship_tram.dmm", "whiteship/whiteship_birdshot.dmm", "whiteship/whiteship_personalshuttle.dmm", "whiteship/whiteship_obelisk.dmm",
         // the Arena emergency shuttle (its level is templates/the_arena.dmm, which its post_load loads), and the unsold pod and cramped ones

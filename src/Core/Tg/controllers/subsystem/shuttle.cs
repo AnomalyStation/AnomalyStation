@@ -431,7 +431,7 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
             log_shuttle(Dm.text("Shuttle call reason: []", call_reason));
             SSticker.emergency_reason = call_reason;
         }
-        message_admins(Dm.text("[] has called the shuttle.", key_name_admin(user))); // tg: + the TRIGGER CENTCOM RECALL link (the admin panel's topic, M10+)
+        message_admins(Dm.text("[] has called the shuttle. (<A href='byond://?_src_=holder;[];trigger_centcom_recall=1'>TRIGGER CENTCOM RECALL</A>)", ADMIN_LOOKUPFLW(user), HrefToken()));
     }
 
     /// Call the emergency shuttle.
@@ -671,6 +671,9 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
         }
         supply_blocked = trade_blockade.len;
 
+        // a map without a cargo shuttle (a test room) has nothing to strand; tg always has one
+        if (supply == null)
+            return;
         if (Dm.truthy(supply_blocked) && Dm.eq(supply.mode, SHUTTLE_IGNITING))
         {
             supply.mode = SHUTTLE_STRANDED;

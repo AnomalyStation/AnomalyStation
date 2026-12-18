@@ -532,7 +532,8 @@ public partial class obj_item_fishing_hook_anomaly : obj_item_fishing_hook
         core_color.color = core.core_color;
         Dm.append(ref dot, core_color);
 
-        // DEVIATION(DV12): . += emissive_appearance(icon, "anom_overlay_light", src, alpha = src.alpha), the core's glow on the emissive plane
+        mutable_appearance core_emissive = emissive_appearance(icon, "anom_overlay_light", this, alpha: alpha) as mutable_appearance;
+        Dm.append(ref dot, core_emissive);
         return dot;
     }
 }

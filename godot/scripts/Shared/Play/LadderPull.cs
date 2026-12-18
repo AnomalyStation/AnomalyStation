@@ -29,7 +29,7 @@ public sealed class LadderPull
     /// newest announced ride, <paramref name="ladderAt"/> whether a ladder stands on a tile, <paramref name="dt"/> real seconds since the last frame.
     /// </summary>
     /// <remarks>
-    /// DV1443: a stepladder's climber (<paramref name="stepladderDir"/> gives a stepladder's dir on a tile, 0 for none) is drawn on the step side
+    /// DV1700: a stepladder's climber (<paramref name="stepladderDir"/> gives a stepladder's dir on a tile, 0 for none) is drawn on the step side
     /// it climbs: going up, the side nearest it beside the ladder; going down from its top, the side its <paramref name="dir"/> faces along the
     /// ladder, else the ladder's front, the other side when that tile is solid, as the server lands it (<c>obj_structure_stepladder.landing_turf</c>).
     /// </remarks>
@@ -58,10 +58,10 @@ public sealed class LadderPull
     /// <summary>How much of the way onto the ladder the drawn place is (0 to 1): how far a body is drawn climbing.</summary>
     public double Share => _share;
 
-    /// <summary>DV1443: how far from a stepladder's centre its climber is drawn, tiles: on its steps, half way up their slope.</summary>
+    /// <summary>DV1700: how far from a stepladder's centre its climber is drawn, tiles: on its steps, half way up their slope.</summary>
     public const float StepladderReach = 0.35f;
 
-    // DV1443: the spot on a stepladder's step side for a climb up from beside it, or down from the tile over it
+    // DV1700: the spot on a stepladder's step side for a climb up from beside it, or down from the tile over it
     private static bool TryStepladder(float x, float y, int z, int dz, byte dir, Func<int, int, int, byte> stepladderDir, Func<int, int, int, bool> isSolid, out float lx, out float ly)
     {
         lx = ly = 0;

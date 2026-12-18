@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate G4d, D316): the turret control panel. Left out: the panel's emissive overlays (DEVIATION DV12) and the
+// The whole file (syndicate G4d, D316): the turret control panel. Left out: the
 // AI's and the cyborgs' ctrl- and alt-clicks on it (_onclick/ai.dm:285-294, cyborg.dm:163-183: live-partial rows, the silicons'
 // click handling is not ported). The var block is generated (D111).
 
@@ -77,19 +77,19 @@ public partial class obj_machinery_turretid : obj_machinery
         if (Dm.truthy(enabled))
         {
             Dm.append(dot, mutable_appearance(icon, "button_left"));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "emissive_button_left", src), the glow on the emissive plane, is not created
+            Dm.append(dot, emissive_appearance(icon, "emissive_button_left", this));
             if (Dm.truthy(lethal))
             {
                 Dm.append(dot, mutable_appearance(icon, "kill"));
                 Dm.append(dot, mutable_appearance(icon, "button_right"));
-                // DEVIATION(DV12): . += emissive_appearance(icon, "emissive_button_right", src)
+                Dm.append(dot, emissive_appearance(icon, "emissive_button_right", this));
             }
             else
                 Dm.append(dot, mutable_appearance(icon, "stun"));
         }
         else
             Dm.append(dot, mutable_appearance(icon, "standby"));
-        // DEVIATION(DV12): . += emissive_appearance(icon, "emissive_screen", src)
+        Dm.append(dot, emissive_appearance(icon, "emissive_screen", this));
         return dot;
     }
 

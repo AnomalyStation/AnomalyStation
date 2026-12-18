@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M8 slice G (D187): the whole file but for the admin tooling (the debug verb with its popup, the tgui pickers of select_hallucination_type and
-// create_delusion: marked leaves, not-translated.md section 56). The var blocks are generated (D111). [DmPath("/mob/living")] stays on this
+// M8 slice G (D187): the whole file but for the debug verb with its popup (not-translated.md section 56); the admin pickers
+// select_hallucination_type and create_delusion since the View Variables pickers. The var blocks are generated (D111). [DmPath("/mob/living")] stays on this
 // part (rules 2.3): hallucinations.dm is the earliest file that declares something on /mob/living.
 
 public partial class datum_controller_global_vars
@@ -230,17 +230,141 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/hallucinations.dm:225
     public static async DmTask<object> select_hallucination_type(mob user = null, string message = null, string title = null)
     {
-        Dm.NotTranslated("code/__HELPERS/hallucinations.dm:225", "select_hallucination_type: the tgui list picker (tgui_input_list), admin tooling");
-        return default;
+        message ??= "Select a hallucination subtype";
+        title ??= "Choose Hallucination";
+        if (TgState.Current.select_hallucination_type_list == null)
+        {
+            DmList hallucinations = typesof(typeof(datum_hallucination));
+            foreach (Type hallucination_type in Dm.each<Type>(hallucinations))
+                if (Dm.initial(hallucination_type, (datum_hallucination p) => p.abstract_hallucination_parent) == hallucination_type)
+                    hallucinations.Remove(hallucination_type);
+            TgState.Current.select_hallucination_type_list = hallucinations;
+        }
+
+        object chosen = await tgui_input_list(user, message, title, TgState.Current.select_hallucination_type_list);
+        if (!Dm.truthy(chosen) || !ispath(chosen, typeof(datum_hallucination)))
+            return null;
+
+        return chosen;
     }
+
 
     /// Helper to give the passed mob the ability to create a delusion hallucination (even a custom one).
     /// Returns a list of arguments - pass these to _cause_hallucination to cause the desired hallucination
     // tg: code/__HELPERS/hallucinations.dm:238
     public static async DmTask<object> create_delusion(mob user = null)
     {
-        Dm.NotTranslated("code/__HELPERS/hallucinations.dm:238", "create_delusion: the tgui pickers (tgui_input_list, tgui_alert, tgui_input_number), admin tooling");
-        return default;
+        if (TgState.Current.create_delusion_list == null)
+        {
+            DmList delusions = typesof(typeof(datum_hallucination_delusion));
+            foreach (Type delusion_type in Dm.each<Type>(delusions))
+                if (Dm.initial(delusion_type, (datum_hallucination p) => p.abstract_hallucination_parent) == delusion_type)
+                    delusions.Remove(delusion_type);
+            TgState.Current.create_delusion_list = delusions;
+        }
+
+        object chosen = await tgui_input_list(user, "Select a delusion type. Custom will allow for custom icon entry.", "Select Delusion", TgState.Current.create_delusion_list);
+        if (!Dm.truthy(chosen) || !ispath(chosen, typeof(datum_hallucination_delusion)))
+            return null;
+
+        DmList options = Dm.list("Yes", "No");
+        object duration = await tgui_input_number(user, "How long should it last in seconds?", "Delusion: Duration", max_value: INFINITY, min_value: 1, @default: 30);
+        bool affects_us = Dm.eq(await tgui_alert(user, "Should they see themselves as the delusion?", "Delusion: Affects us", options), "Yes");
+        bool affects_others = Dm.eq(await tgui_alert(user, "Should they see everyone else delusion?", "Delusion: Affects others", options), "Yes");
+        bool skip_nearby = Dm.eq(await tgui_alert(user, "Should the delusion only affect people outside of their view?", "Delusion: Skip in view", options), "Yes");
+        bool play_wabbajack = Dm.eq(await tgui_alert(user, "Play the wabbajack sound when it happens?", "Delusion: Wabbajack sound", options), "Yes");
+
+        DmList delusion_args = Dm.list(
+            chosen,
+            "forced delusion",
+            Dm.kv("duration", Dm.mul(duration, 1 * SECONDS)),
+            Dm.kv("affects_us", affects_us ? TRUE : FALSE),
+            Dm.kv("affects_others", affects_others ? TRUE : FALSE),
+            Dm.kv("skip_nearby", skip_nearby ? TRUE : FALSE),
+            Dm.kv("play_wabbajack", play_wabbajack ? TRUE : FALSE));
+
+        if (ispath(chosen, typeof(datum_hallucination_delusion_custom)))
+        {
+            // DEVIATION(DV1510): tg asks for a file from the admin's computer (input() as null|file); the client draws only the
+            // game's own icons, so the admin names one of the game's icon files and a state the server's icon table holds.
+            object custom_icon_file = await tgui_input_text(user, "Which of the game's icon files? (e.g. icons/mob/simple/animal.dmi)", "Custom Delusion: File");
+            if (!Dm.truthy(custom_icon_file))
+                return null;
+
+            object custom_icon_state = await tgui_input_text(user, "What icon state do you wanna use from the file?", "Custom Delusion: Icon State");
+            if (!Dm.truthy(custom_icon_state))
+                return null;
+            if (!Dm.truthy(icon_exists(Dm.str(custom_icon_file), custom_icon_state)))
+            {
+                to_chat(user, span_warning(Dm.text("[] has no icon state \"[]\".", custom_icon_file, custom_icon_state)));
+                return null;
+            }
+
+            object custom_name = await tgui_input_text(user, "What name should it show up as? (Can be empty)", "Custom Delusion: Name", max_length: MAX_NAME_LEN);
+
+            Dm.append(delusion_args, Dm.list(
+                Dm.kv("custom_icon_file", Dm.resource(Dm.str(custom_icon_file))),
+                Dm.kv("custom_icon_state", custom_icon_state),
+                Dm.kv("custom_name", custom_name)));
+        }
+
+        return delusion_args;
+    }
+}
+
+// tg: code/__HELPERS/hallucinations.dm:172  ADMIN_VERB(debug_hallucination_weighted_list_per_type, R_DEBUG, "Show Hallucination Weights", ...)
+public partial class datum_admin_verb_debug_hallucination_weighted_list_per_type : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        string header = "<tr><th>Type</th> <th>Weight</th> <th>Tier</th> <th>Percent</th>";
+
+        float total_weight = Dm.num(GlobalProcs.debug_hallucination_weighted_list());
+        DmList all_weights = Dm.list();
+        Type last_type = null;
+        float last_type_weight = 0;
+        foreach (object tier in Dm.each(GLOB.random_hallucination_weighted_list))
+        {
+            foreach (Type hallucination_type in Dm.each_cast<Type>(((DmList)GLOB.random_hallucination_weighted_list)[tier]))
+            {
+                float this_weight = Dm.num(((DmList)((DmList)GLOB.random_hallucination_weighted_list)[tier])[hallucination_type]);
+                // Last_type is the abstract parent of the last hallucination type we iterated over
+                if (last_type != null)
+                {
+                    // If this hallucination is the same path as the last type (subtype), add it to the total of the last type weight
+                    if (ispath(hallucination_type, last_type))
+                    {
+                        last_type_weight += this_weight;
+                        continue;
+                    }
+
+                    // Otherwise we moved onto the next hallucination subtype so we can stop
+                    all_weights[Dm.text("<tr><td>[]</td> <td>[] / []</td> <td>[]</td> <td>[]% chance</td></tr>", last_type, last_type_weight, total_weight, Dm.initial(hallucination_type, (datum_hallucination p) => p.hallucination_tier), round(100 * (last_type_weight / total_weight), 0.01f))] = last_type_weight;
+                }
+
+                // Set last_type to the abstract parent of this hallucination
+                last_type = Dm.initial(hallucination_type, (datum_hallucination p) => p.abstract_hallucination_parent);
+                // If last_type is the base hallucination it has no distinct subtypes so we can total it up immediately
+                if (last_type == typeof(datum_hallucination))
+                {
+                    all_weights[Dm.text("<tr><td>[]</td> <td>[] / []</td> <td>[]</td> <td>[]% chance</td></tr>", hallucination_type, this_weight, total_weight, Dm.initial(hallucination_type, (datum_hallucination p) => p.hallucination_tier), round(100 * (this_weight / total_weight), 0.01f))] = this_weight;
+                    last_type = null;
+                }
+                // Otherwise we start the weight sum for the next entry here
+                else
+                    last_type_weight = this_weight;
+            }
+        }
+
+        // Sort by weight descending, where weight is the values (not the keys). We assoc_to_keys later to get JUST the text
+        sortTim(all_weights, "/proc/" + nameof(GlobalProcs.cmp_numeric_dsc), associative: TRUE);
+
+        string page_style = "<style>table, th, td {border: 1px solid black;border-collapse: collapse;}</style>";
+        string page_contents = Dm.text("[]<table style=\"width:100%\">[][]</table>", page_style, header, jointext(assoc_to_keys(all_weights) as DmList, ""));
+        var popup = Dm.@new<datum_browser>(user.mob, "hallucinationdebug", "Hallucination Weights", 600, 400);
+        popup.set_content(page_contents);
+        popup.open();
+        await DmTask.CompletedTask;
     }
 }
 
@@ -309,4 +433,12 @@ public partial class mob_living : mob
         investigate_log(Dm.text("was afflicted with a hallucination of type [] by: []. ([])", hallucination_type, hallucination_source, new_hallucination.feedback_details), INVESTIGATE_HALLUCINATIONS);
         return new_hallucination;
     }
+}
+
+public sealed partial class TgState
+{
+    // var/static/list/hallucinations of select_hallucination_type: per world, built on first use
+    internal DmList select_hallucination_type_list;
+    // var/static/list/delusions of create_delusion
+    internal DmList create_delusion_list;
 }

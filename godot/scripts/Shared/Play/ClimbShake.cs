@@ -3,7 +3,7 @@ namespace Anomaly.Client.Shared;
 // Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
 
 /// <summary>
-/// DEVIATION(DV1443): a ladder's climb is drawn as rung-by-rung effort: the climber's picture rocks side to side and the own eye bobs and sways
+/// DEVIATION(DV1700): a ladder's climb is drawn as rung-by-rung effort: the climber's picture rocks side to side and the own eye bobs and sways
 /// a little with each rung, scaled by how far the body is drawn on the ladder (<see cref="LadderPull.Share"/>, carried as
 /// <see cref="RenderPose.Climb"/>), so both fade in and out with the climb. tg's climb is a still sprite on a timer.
 /// </summary>

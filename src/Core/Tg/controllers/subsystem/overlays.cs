@@ -9,14 +9,71 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only the /atom overlay procs build_appearance_list, cut_overlays, cut_overlay and add_overlay (:40-86) and
-// the two appearance helpers they call (:28-38) translated (package B, wave 4: /turf/Initialize, /atom/update_icon and
-// /atom/movable/on_changed_z_level call them). SSoverlays itself (:1-14) is not declared (a live subsystem would change
-// the boot; its stats are profiling, rules 13); copy_overlays, the /image procs and the debug procs (:88-212) come with
-// the presentation work (M3).
+// PARTIAL: SSoverlays with its statistics (:1-14; the counts of each type's overlay changes, whose times read 0 as tick usage
+// is virtual, DV3), the /atom overlay procs build_appearance_list, cut_overlays, cut_overlay and add_overlay (:40-86) and
+// the two appearance helpers they call (:28-38). copy_overlays, the /image procs and the debug procs (:88-212) come with
+// the presentation work.
+
+// tg: code/controllers/subsystem/overlays.dm:1  SUBSYSTEM_DEF(overlays)
+public partial class datum_controller_subsystem_overlays : datum_controller_subsystem
+{
+    // The New() that SUBSYSTEM_DEF(overlays) defines (__DEFINES/MC.dm), with NEW_SS_GLOBAL(SSoverlays) (__DEFINES/MC.dm:29)
+    // expanded inline.
+    // tg: code/controllers/subsystem/overlays.dm:1
+    public override async DmTask New(params object[] __extra)
+    {
+        if (SSoverlays != this)
+        {
+            if (SSoverlays is datum_controller_subsystem_overlays)
+            {
+                Recover();
+                qdel(SSoverlays);
+            }
+            SSoverlays = this;
+        }
+        PreInit();
+    }
+
+    // tg: code/controllers/subsystem/overlays.dm:6
+    public override void PreInit()
+    {
+        stats = Dm.list();
+    }
+
+    // tg: code/controllers/subsystem/overlays.dm:9
+    public override async DmTask Shutdown()
+    {
+        text2file(render_stats(stats), Dm.text("[]/overlay.log", GLOB.log_directory));
+    }
+
+    // tg: code/controllers/subsystem/overlays.dm:12
+    public override void Recover()
+    {
+        stats = SSoverlays.stats;
+    }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/controllers/subsystem/overlays.dm:1  SUBSYSTEM_DEF(overlays): GLOBAL_REAL(SSoverlays, /datum/controller/subsystem/overlays)
+    internal datum_controller_subsystem_overlays SSoverlays;
+}
 
 public static partial class GlobalProcs
 {
+    public static ref datum_controller_subsystem_overlays SSoverlays => ref TgState.Current.SSoverlays;
+
+    // STAT_LOG_ENTRY(entrylist, entryname) (__DEFINES/stat_tracking.dm:8-10), after STAT_STOP_STOPWATCH's STAT_TIME. A null
+    // entrylist (a world without the subsystem that keeps it) logs nothing.
+    public static void STAT_LOG_ENTRY(DmList entrylist, object entryname, float STAT_TIME)
+    {
+        if (entrylist == null)
+            return;
+        DmList STAT_ENTRY = entrylist[entryname] as DmList ?? (DmList)(entrylist[entryname] = Dm.list_n(STAT_ENTRY_LENGTH));
+        STAT_ENTRY[STAT_ENTRY_TIME] = Dm.add(STAT_ENTRY[STAT_ENTRY_TIME], STAT_TIME);
+        STAT_ENTRY[STAT_ENTRY_COUNT] = Dm.add(STAT_ENTRY[STAT_ENTRY_COUNT], 1f);
+    }
+
     // M3 R4 (the station's gravity generator adds an icon state as an overlay): BYOND's read of an image's appearance var is
     // the image's interned snapshot (DmAppearance.Of, as the engine's overlay lists convert an image).
     // tg: code/controllers/subsystem/overlays.dm:28
@@ -95,7 +152,7 @@ public partial class atom : datum
     // tg: code/controllers/subsystem/overlays.dm:62
     public virtual void cut_overlays()
     {
-        // STAT_START_STOPWATCH (__DEFINES/stat_tracking.dm:6): profiling, not translated (rules 13)
+        float STAT_STOP_WATCH = TICK_USAGE(); // STAT_START_STOPWATCH (__DEFINES/stat_tracking.dm:6)
         overlays = null;
         // POST_OVERLAY_CHANGE(src) (__DEFINES/overlays.dm:17), expanded inline (rules 11.1 (d): it reads src's alternate_appearances)
         if (Dm.truthy(alternate_appearances))
@@ -105,9 +162,8 @@ public partial class atom : datum
                 if (Dm.truthy(AA.transfer_overlays))
                     AA.copy_overlays(this);
             }
-        // STAT_STOP_STOPWATCH, STAT_LOG_ENTRY(SSoverlays.stats, type) (__DEFINES/stat_tracking.dm:7-8): profiling into
-        // SSoverlays, which is not declared (rules 13)
-        Dm.Deferred("code/controllers/subsystem/overlays.dm:67", "cut_overlays: STAT_LOG_ENTRY(SSoverlays.stats, type), overlay profiling (rules 13)");
+        float STAT_TIME = TICK_USAGE_TO_MS(STAT_STOP_WATCH); // STAT_STOP_STOPWATCH (__DEFINES/stat_tracking.dm:7)
+        STAT_LOG_ENTRY(SSoverlays?.stats, type, STAT_TIME); // tg: code/controllers/subsystem/overlays.dm:67
     }
 
     // tg: code/controllers/subsystem/overlays.dm:69
@@ -117,7 +173,7 @@ public partial class atom : datum
     {
         if (!Dm.truthy(overlays))
             return;
-        // STAT_START_STOPWATCH (__DEFINES/stat_tracking.dm:6): profiling, not translated (rules 13)
+        float STAT_STOP_WATCH = TICK_USAGE(); // STAT_START_STOPWATCH (__DEFINES/stat_tracking.dm:6)
         Dm.remove(overlays, build_appearance_list(remove_overlays));
         // POST_OVERLAY_CHANGE(src) (__DEFINES/overlays.dm:17), expanded inline (rules 11.1 (d))
         if (Dm.truthy(alternate_appearances))
@@ -127,8 +183,8 @@ public partial class atom : datum
                 if (Dm.truthy(AA.transfer_overlays))
                     AA.copy_overlays(this);
             }
-        // STAT_STOP_STOPWATCH, STAT_LOG_ENTRY(SSoverlays.stats, type): profiling into SSoverlays (rules 13)
-        Dm.Deferred("code/controllers/subsystem/overlays.dm:76", "cut_overlay: STAT_LOG_ENTRY(SSoverlays.stats, type), overlay profiling (rules 13)");
+        float STAT_TIME = TICK_USAGE_TO_MS(STAT_STOP_WATCH); // STAT_STOP_STOPWATCH (__DEFINES/stat_tracking.dm:7)
+        STAT_LOG_ENTRY(SSoverlays?.stats, type, STAT_TIME); // tg: code/controllers/subsystem/overlays.dm:76
     }
 
     // tg: code/controllers/subsystem/overlays.dm:78
@@ -137,7 +193,7 @@ public partial class atom : datum
     {
         if (!Dm.truthy(overlays))
             return;
-        // STAT_START_STOPWATCH (__DEFINES/stat_tracking.dm:6): profiling, not translated (rules 13)
+        float STAT_STOP_WATCH = TICK_USAGE(); // STAT_START_STOPWATCH (__DEFINES/stat_tracking.dm:6)
         Dm.append(overlays, build_appearance_list(add_overlays));
         // VALIDATE_OVERLAY_LIMIT(src) (__DEFINES/overlays.dm:6), expanded inline (rules 11.1 (c), (f))
         if (length(this.overlays) >= MAX_ATOM_OVERLAYS)
@@ -150,8 +206,8 @@ public partial class atom : datum
                 if (Dm.truthy(AA.transfer_overlays))
                     AA.copy_overlays(this);
             }
-        // STAT_STOP_STOPWATCH, STAT_LOG_ENTRY(SSoverlays.stats, type): profiling into SSoverlays (rules 13)
-        Dm.Deferred("code/controllers/subsystem/overlays.dm:86", "add_overlay: STAT_LOG_ENTRY(SSoverlays.stats, type), overlay profiling (rules 13)");
+        float STAT_TIME = TICK_USAGE_TO_MS(STAT_STOP_WATCH); // STAT_STOP_STOPWATCH (__DEFINES/stat_tracking.dm:7)
+        STAT_LOG_ENTRY(SSoverlays?.stats, type, STAT_TIME); // tg: code/controllers/subsystem/overlays.dm:86
     }
 }
 
@@ -168,6 +224,7 @@ public partial class atom
             return;
         }
 
+        float STAT_STOP_WATCH = TICK_USAGE(); // STAT_START_STOPWATCH (__DEFINES/stat_tracking.dm:6)
         DmList cached_other = other.overlays.Copy();
         if (Dm.truthy(cut_old))
         {
@@ -175,10 +232,14 @@ public partial class atom
                 overlays = cached_other;
             else
                 overlays = null;
-            // VALIDATE_OVERLAY_LIMIT, POST_OVERLAY_CHANGE, STAT_*: the overlay limit's debug check and profiling (rules 13)
+            // VALIDATE_OVERLAY_LIMIT, POST_OVERLAY_CHANGE: the overlay limit's debug check
+            STAT_LOG_ENTRY(SSoverlays?.stats, type, TICK_USAGE_TO_MS(STAT_STOP_WATCH)); // tg: code/controllers/subsystem/overlays.dm:103-104
         }
         else if (Dm.truthy(cached_other))
+        {
             Dm.append(overlays, cached_other);
+            STAT_LOG_ENTRY(SSoverlays?.stats, type, TICK_USAGE_TO_MS(STAT_STOP_WATCH)); // tg: code/controllers/subsystem/overlays.dm:109-110
+        }
     }
 
     // tg: code/controllers/subsystem/overlays.dm:103  (silicons SI4: tg's `other` may be any appearance, an /image or a mutable

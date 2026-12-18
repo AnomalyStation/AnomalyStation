@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The tram port (2026-11-12): the whole file but the variable editor's hook (vv_edit_var), live-partial.txt. The emissive overlays are lighting (DEVIATION DV12). The arrival jingle's /datum/threed_sound (which re-mixes
+// The tram port (2026-11-12): the whole file but the variable editor's hook (vv_edit_var), live-partial.txt. The arrival jingle's /datum/threed_sound (which re-mixes
 // a playing sound's volume as its listeners walk) is not made: the 3D client places every sound at its source itself.
 
 /**
@@ -1157,43 +1157,59 @@ public partial class obj_machinery_transport_tram_controller : obj_machinery_tra
             }
         }
 
-        // the emissive_appearance copies of each light are lighting (DV12)
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
         {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-estop", base_icon_state)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-estop", base_icon_state), this, alpha: alpha));
             return dot;
         }
 
         Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-power", base_icon_state)));
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-power", base_icon_state), this, alpha: alpha));
 
         if (controller_datum == null)
         {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-fatal", base_icon_state)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-fatal", base_icon_state), this, alpha: alpha));
             return dot;
         }
 
         if ((controller_datum.status_bits & EMERGENCY_STOP) != 0)
         {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-estop", base_icon_state)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-estop", base_icon_state), this, alpha: alpha));
             return dot;
         }
 
         if ((controller_datum.status_bits & SYSTEM_FAULT) != 0 || !Dm.eq(controller_datum.malf_active, TRANSPORT_SYSTEM_NORMAL))
         {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-fault", base_icon_state)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-fault", base_icon_state), this, alpha: alpha));
             return dot;
         }
 
         if ((controller_datum.status_bits & DOORS_READY) == 0)
+        {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-doors", base_icon_state)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-doors", base_icon_state), this, alpha: alpha));
+        }
 
         if (Dm.truthy(controller_datum.controller_active))
+        {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-active", base_icon_state)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-active", base_icon_state), this, alpha: alpha));
+        }
 
         if ((controller_datum.status_bits & COMM_ERROR) != 0)
+        {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-comms", base_icon_state)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-comms", base_icon_state), this, alpha: alpha));
+        }
         else
+        {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]-normal", base_icon_state)));
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-normal", base_icon_state), this, alpha: alpha));
+        }
         return dot;
     }
 

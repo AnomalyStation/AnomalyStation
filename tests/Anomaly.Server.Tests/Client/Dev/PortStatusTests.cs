@@ -71,10 +71,10 @@ public class PortStatusTests
             Assert.DoesNotContain(wizard.Own, proc => proc.Status == "not translated");
         }
         // the extinguisher cabinet was the example until gaps ST5 translated its attack_tk, the linen bin until the world's screentips, the
-        // bedsheet until the items' screentips
-        PortReport photo = index.Of("/obj/item/photo");
-        Assert.Equal(PortLevel.Yellow, photo.Level); // the Rename photo verb is a deferred stub (the verbs)
-        Assert.Contains(photo.Own, p => p.Name == "item_interaction" && p.Ported);
+        // bedsheet until the items' screentips, the photo until its Rename photo verb
+        PortReport camera = index.Of("/obj/item/camera");
+        Assert.Equal(PortLevel.Yellow, camera.Level); // camera_get_icon is a deferred stub
+        Assert.Contains(camera.Own, p => p.Name == "camera_get_icon" && !p.Ported);
     }
 
     private static string RepoRoot()

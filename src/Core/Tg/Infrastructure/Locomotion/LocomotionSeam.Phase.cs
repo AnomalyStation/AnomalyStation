@@ -453,12 +453,16 @@ public static partial class LocomotionSeam
     // DEVIATION(DV29): an incorporeal capsule's crossing (the dev noclip): tg's Process_Incorpmove's INCORPOREAL_MOVE_BASIC
     // branch (mob_movement.dm:186-190), `forceMove(get_step(L, direct))`, without its setDir (DV15: dir follows the view).
     // True when the mob is on that turf after it.
+    // A jaunting mob (the revenant, tg's INCORPOREAL_MOVE_JAUNT) crosses through the jaunt's step (mob_movement.dm:234-251): salt,
+    // a NOJAUNT turf and a blessed one refuse it, as they refuse tg's tile step.
     private static async DmTask<bool> IncorporealMove(mob_living mob, turf to, byte dir)
     {
         if (to == null)
             return false;
         if (await ClimbOffStairs(mob, dir))
             return false; // on the level above: the capsule follows it
+        if (Dm.eq(mob.incorporeal_move, INCORPOREAL_MOVE_JAUNT))
+            return await client.jaunt_step(mob, to) && ReferenceEquals(mob.loc, to);
         await mob.forceMove(to);
         return ReferenceEquals(mob.loc, to);
     }
@@ -577,8 +581,10 @@ public static partial class LocomotionSeam
     }
 
     // DEVIATION(DV29): the capsule of a mob with tg's INCORPOREAL_MOVE_BASIC ignores everything but the map's edge, as tg's
-    // incorporeal step goes through walls; tg's other incorporeal kinds (the shadow walk, the jaunt) keep the gate's refusal.
-    internal static bool IsNoClip(mob_living mob) => Dm.eq(mob.incorporeal_move, INCORPOREAL_MOVE_BASIC) && !Dm.truthy(is_secret_level(mob.z));
+    // incorporeal step goes through walls; DEVIATION(DV1449): so does a jaunting one's (the revenant), whose crossings the jaunt's
+    // own step refuses on salt, NOJAUNT and blessed tiles (IncorporealMove). The shadow walk keeps the gate's refusal.
+    internal static bool IsNoClip(mob_living mob) => (Dm.eq(mob.incorporeal_move, INCORPOREAL_MOVE_BASIC) || Dm.eq(mob.incorporeal_move, INCORPOREAL_MOVE_JAUNT))
+        && !Dm.truthy(is_secret_level(mob.z));
 
     // ---- following tg ----
 
@@ -630,7 +636,7 @@ public static partial class LocomotionSeam
         // onto a ladder's tile is a climb (a ladder holds what stands above it: no fall ends there)
         if (z != tz && World.CurrentOrNull is World world && LadderAt(world, x, y, z))
             (c.State.X, c.State.Y) = LadderBody.Front(x, y, MotionMath.Quantize(MotionMath.DefaultRadius));
-        // DEVIATION(DV1443): a stepladder's climber arrives on the middle of its platform going up (from its edge the capsule slid off into
+        // DEVIATION(DV1700): a stepladder's climber arrives on the middle of its platform going up (from its edge the capsule slid off into
         // the open space beside it and fell), and against its step side going down, where the client drew the climb (LadderPull)
         else if (z == tz + 1 && World.CurrentOrNull is World up && StepladderAt(up, x, y, tz))
             (c.State.X, c.State.Y) = (x * MotionMath.SubunitsPerTile, y * MotionMath.SubunitsPerTile);

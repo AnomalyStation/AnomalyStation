@@ -122,7 +122,10 @@ public partial class StatPanelWindow : PanelContainer
         }
         _loadedAt = 0;
         _toggle.Visible = true;
-        Visible = state.Merged.Get("shown")?.Truthy ?? true;
+        bool shown = state.Merged.Get("shown")?.Truthy ?? true;
+        if (shown && !Visible)
+            MoveToFront(); // over the chat, which its first place under the minimap reaches into: the chat's lines would print over the rows
+        Visible = shown;
         if (state.Serial == _serial)
             return;
         _serial = state.Serial;

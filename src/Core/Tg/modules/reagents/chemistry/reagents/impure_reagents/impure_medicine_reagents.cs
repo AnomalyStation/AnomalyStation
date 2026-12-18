@@ -596,8 +596,7 @@ public partial class datum_reagent_inverse_penthrite : datum_reagent_inverse
         obj_item_organ_heart heart = carbon.get_organ_slot(ORGAN_SLOT_HEART) as obj_item_organ_heart;
         if (carbon.health < (5 * carbon.dead_threshold) || Dm.truthy(Dm.bitand(heart?.organ_flags, ORGAN_FAILING))) // Honestly commendable if you get -500
         {
-            // tg passes the reagent as explosion_cause (a datum where the proc types an atom, read only by the logs): left null
-            await explosion(carbon, light_impact_range: 1);
+            await explosion(carbon, light_impact_range: 1, explosion_cause: this);
             carbon.visible_message(span_boldwarning(I18n.T("[]'s heart explodes!", carbon)));
             qdel(heart);
         }
@@ -619,7 +618,7 @@ public partial class datum_reagent_inverse_penthrite : datum_reagent_inverse
         }
         else
         {
-            await explosion(affected_mob, light_impact_range: 1); // explosion_cause = src: see on_mob_delete
+            await explosion(affected_mob, light_impact_range: 1, explosion_cause: this);
             affected_mob.visible_message(span_boldwarning(I18n.T("[]'s heart explodes!", affected_mob)));
             qdel(heart);
         }

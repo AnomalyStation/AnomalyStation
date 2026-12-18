@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The tram port (2026-11-12): the whole file. The sign face's
-// emissive overlay is lighting (DEVIATION DV12); the sign's own light (set_light) is tg's.
+// emissive twin keeps it lit in the dark; the sign's own light (set_light) is tg's.
 
 // tg: code/modules/transport/tram/tram_displays.dm:1
 public partial class obj_machinery_transport_destination_sign : obj_machinery_transport
@@ -127,7 +127,7 @@ public partial class obj_machinery_transport_destination_sign : obj_machinery_tr
         }
 
         await set_light(l_on: TRUE, l_color: sign_color);
-        // . += emissive_appearance(icon, "[sign_face]_e", src, alpha = src.alpha): the glow on the emissive plane (DV12)
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e", sign_face), this, alpha: alpha));
         return dot;
     }
 }

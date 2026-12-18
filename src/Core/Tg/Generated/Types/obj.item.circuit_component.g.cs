@@ -1793,9 +1793,9 @@ public partial class obj_item_circuit_component_input_request
     }
 }
 
-// tg: code/modules/wiremod/components/admin/proccall.dm:11
-[DmPath("/obj/item/circuit_component/proccall"), DmGeneratedOnly, DmInert]
-public partial class obj_item_circuit_component_proccall : obj_item_circuit_component
+// tg: code/modules/wiremod/components/admin/proccall.dm:11 (the var block of a hand-written class)
+[DmPath("/obj/item/circuit_component/proccall")]
+public partial class obj_item_circuit_component_proccall
 {
     public datum_port_input_option proccall_options; // tg: code/modules/wiremod/components/admin/proccall.dm:16
     public datum_port_input entity; // tg: code/modules/wiremod/components/admin/proccall.dm:19

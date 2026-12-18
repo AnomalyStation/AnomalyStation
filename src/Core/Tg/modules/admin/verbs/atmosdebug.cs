@@ -9,13 +9,14 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. BLACKBOX_LOG_ADMIN_VERB at the start of each verb: the blackbox (not translated).
+// The whole file.
 
 // tg: code/modules/admin/verbs/atmosdebug.dm:2  ADMIN_VERB(atmos_debug, R_DEBUG, "Check Plumbing", "Verifies the integrity of the plumbing network.", ADMIN_CATEGORY_MAPPING)
 public partial class datum_admin_verb_atmos_debug : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
+        BLACKBOX_LOG_ADMIN_VERB("Check Plumbing");
         //all plumbing - yes, some things might get stated twice, doesn't matter.
         foreach (obj_machinery_atmospherics_components pipe in Dm.each_cast<obj_machinery_atmospherics_components>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_atmospherics_components))))
         {
@@ -50,6 +51,7 @@ public partial class datum_admin_verb_power_debug : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
+        BLACKBOX_LOG_ADMIN_VERB("Check Power");
         DmList results = Dm.list();
 
         foreach (datum_powernet PN in Dm.each<datum_powernet>(SSmachines.powernets))

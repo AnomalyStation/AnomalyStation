@@ -38,7 +38,7 @@ public sealed class TraitJobGameplayTests(ITestOutputHelper output)
         return windows.Open.FirstOrDefault(x => x.Interface == @interface);
     }
 
-    private static void RunUntil(RealHeadlessWorld w, Func<bool> done, int ticks, string what)
+    internal static void RunUntil(RealHeadlessWorld w, Func<bool> done, int ticks, string what)
     {
         for (int i = 0; i < ticks && !done(); i++)
             w.Run(1);
@@ -49,7 +49,7 @@ public sealed class TraitJobGameplayTests(ITestOutputHelper output)
         => w.World.Objects.TryGet(w.Host.AvatarOf(p.Name), out object o) ? o as mob : null;
 
     // The player signs up with the trait's lobby button and readies
-    private static void SignUp(RealHeadlessWorld w, RealHeadlessWorld.Player p, string trait)
+    internal static void SignUp(RealHeadlessWorld w, RealHeadlessWorld.Player p, string trait)
     {
         TguiWindows windows = WindowsOf(p);
         RunUntil(w, () => Window(windows, p, Limits.LobbyUiInterface)?.Context.Data.Arr("stationTraits").Any(t => t.Str("name") == trait) == true,

@@ -107,6 +107,7 @@ public static class TgStrings
         "strings/antagonist_flavor/heretic_influences.json",
         "strings/ion_laws.json", "strings/antagonist_flavor/traitor_flavor.json",
         "strings/antagonist_flavor/malfunction_flavor.json", // silicons SI8: the malfunctioning AI's flavor (malf_ai.dm:38)
+        "strings/antagonist_flavor/spy_objective.json", // the spies' custom missions (spy.dm:132, SPY_OBJECTIVE_FILE)
         // the round-start command report's flavour text (datums/communications.dm:165, through pick_list_replacements; syndicate A3)
         "strings/flavor_reports.json",
         // the cards (syndicate G3d): the Wiz-Off deck's (modules/cards/deck/wizoff.dm:10, through strings()); the CAS decks' texts
@@ -157,6 +158,8 @@ public static class TgStrings
         "strings/gizmo_words.txt",
         // the title screen turf's splashes (turfs/closed/indestructible.dm:97, through strings(): SPLASH_FILE)
         "strings/splashes.json",
+        // the revenant's name parts (space_fauna/revenant/_revenant.dm:404, REVENANT_NAME_FILE through strings())
+        "strings/revenant_names.json",
         // the admin Lua editor's library (SSlua's scripts require these; DreamLuauHost.ModuleSource reads them from the world's files)
         "lua/SS13.lua", "lua/SS13_base.lua", "lua/handler_group.lua", "lua/state.lua", "lua/timer.lua"
     ).AddRange(GeneticsFiles).AddRange(CardFiles).AddRange(AdventureFiles);
@@ -188,6 +191,30 @@ public static class TgStrings
             copied++;
         }
         return copied;
+    }
+
+    /// <summary>tg's folder of round-end songs, which SSticker's choose_round_end_song lists (ticker.dm:861).</summary>
+    public const string RebootThemes = "config/reboot_themes/";
+
+    /// <summary>
+    /// Writes an empty file into <paramref name="files"/> for each song in the clone's <c>config/reboot_themes/</c>, and returns how
+    /// many: the round end picks one by its name and sends the name, and each client plays its own copy of the file (the sound tool
+    /// copies the songs with tg's sounds), so the server needs only the names.
+    /// </summary>
+    // DEVIATION(DV1379): the clone's songs, not the host's config folder's
+    public static int MountRebootThemes(IDmFileSystem files, string tgRoot)
+    {
+        ArgumentNullException.ThrowIfNull(files);
+        string folder = string.IsNullOrEmpty(tgRoot) ? null : Path.Combine(tgRoot, "config", "reboot_themes");
+        if (folder == null || !Directory.Exists(folder))
+            return 0;
+        int mounted = 0;
+        foreach (string file in Directory.EnumerateFiles(folder, "*.ogg"))
+        {
+            files.WriteText(RebootThemes + Path.GetFileName(file), "");
+            mounted++;
+        }
+        return mounted;
     }
 
     /// <summary>

@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 // M7 slice G1 (Meta's solars, D163): the whole file but the paper guide (a var-only type) and, in the control computer, the history chart's
 // extras. The var blocks are generated (D111). The panel's 2.5D look is tg's: two vis_contents overlays (the glass and its edge) that
 // animate() turns toward the sun (get_panel_transform); the replicator flattens them into the panel's overlays with their transform and
-// pixel_z, and the client draws the panel turned by that transform (docs/ai/specs/models.md, "azimuth"). The emissive blocker of the overlays
-// (blocks_emissive) is DEVIATION(DV12). The control computer's investigate logs do not exist in tg's file.
+// pixel_z, and the client draws the panel turned by that transform (docs/ai/specs/models.md, "azimuth"). The movable's own emissive blocker
+// (blocks_emissive) is not made (DEVIATION(DV1600), game/atoms_movable.cs). The control computer's investigate logs do not exist in tg's file.
 
 // tg: code/modules/power/solar.dm:1
 public partial class obj_machinery_power_solar : obj_machinery_power

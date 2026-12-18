@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Package E9 (docs/ai/specs/engineering.md): the whole file, the space heater and the improvised chem heater. The examines (examine and heating_examine of both) are translated (X1), and the
-// screentips of the heater's Initialize. Deferred leaves: the emissive overlays (DEVIATION DV12, as the other machines') and the beaker's reactions: the improvised heater's handle_reactions
+// screentips of the heater's Initialize. The emissive twin and its blockers keep the lit display glowing in the dark. Deferred leaf: the beaker's reactions: the improvised heater's handle_reactions
 // is the holder's own, whose reaction lookup is a deferred leaf (chemistry, 0/717 reactions). The var blocks are generated.
 //
 // GAP(types): tg's `var/obj/item/stock_parts/power_store/cell/cell = /obj/item/...` (:23) is generated as a Type (rules 3.2 V3: other
@@ -139,12 +139,12 @@ public partial class obj_machinery_space_heater : obj_machinery
     {
         object dot = await base.update_overlays(__extra);
 
-        // DEVIATION(DV12): if(on) . += emissive_appearance(icon, "[emissive_state ? emissive_state : base_icon_state + "-" + mode]-emissive", src, alpha = src.alpha),
-        // the glow on the emissive plane, is not created (lighting planes and emissives are not ported).
+        if (Dm.truthy(on))
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-emissive", Dm.truthy(emissive_state) ? emissive_state : Dm.text("[]-[]", base_icon_state, mode)), this, alpha: alpha));
         if (Dm.truthy(panel_open))
         {
             Dm.append(ref dot, Dm.text("[]-open", base_icon_state));
-            // DEVIATION(DV12): . += emissive_blocker(icon, "[base_icon_state]-open", src, alpha = src.alpha) is not created either.
+            Dm.append(ref dot, emissive_blocker(icon, Dm.text("[]-open", base_icon_state), this, alpha: alpha));
         }
         return dot;
     }
@@ -702,7 +702,7 @@ public partial class obj_machinery_space_heater_improvised_chem_heater : obj_mac
         object dot = await base.update_overlays(__extra);
         Dm.append(ref dot, Dm.text("[]-beaker", icon_state));
         Dm.append(ref dot, Dm.text("[]-rigged", base_icon_state));
-        // DEVIATION(DV12): . += emissive_blocker(icon, "[base_icon_state]-rigged", src, alpha = src.alpha) is not created (as the heater's).
+        Dm.append(ref dot, emissive_blocker(icon, Dm.text("[]-rigged", base_icon_state), this, alpha: alpha));
         return dot;
     }
 

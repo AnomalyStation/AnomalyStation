@@ -137,8 +137,7 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
         if (!Dm.truthy(on))
             return dot;
         Dm.append(ref dot, on == GENERATOR_ACTIVE ? "active" : "wantpower");
-        // DEVIATION(DV12): . += emissive_appearance(icon, on == GENERATOR_ACTIVE ? "active" : "wantpower", src, alpha = src.alpha), the glow on the
-        // emissive plane, is not created
+        Dm.append(ref dot, emissive_appearance(icon, on == GENERATOR_ACTIVE ? "active" : "wantpower", this, alpha: alpha));
         return dot;
     }
 
@@ -391,7 +390,7 @@ public partial class obj_effect_atmos_shield : obj_effect
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): . += emissive_appearance(icon, icon_state, src, alpha = src.alpha), the glow on the emissive plane, is not created
+        Dm.append(ref dot, emissive_appearance(icon, icon_state, this, alpha: alpha));
         return dot;
     }
 

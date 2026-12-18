@@ -44,9 +44,9 @@ public partial class obj_item_clothing_neck_pillow_tag : obj_item_clothing_neck
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_necks.dm:2
-[DmPath("/obj/item/clothing/neck/heretic_focus"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_neck_heretic_focus : obj_item_clothing_neck
+// tg: code/modules/antagonists/heretic/items/heretic_necks.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/neck/heretic_focus")]
+public partial class obj_item_clothing_neck_heretic_focus
 {
     public float cooldown_period = 1800; // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:9
     public float spell_recharge_cd = 0; // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:10
@@ -79,9 +79,9 @@ public partial class obj_item_clothing_neck_heretic_focus_crimson_medallion : ob
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_necks.dm:134
-[DmPath("/obj/item/clothing/neck/eldritch_amulet"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_neck_eldritch_amulet : obj_item_clothing_neck
+// tg: code/modules/antagonists/heretic/items/heretic_necks.dm:134 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/neck/eldritch_amulet")]
+public partial class obj_item_clothing_neck_eldritch_amulet
 {
     public string heretic_only_trait = "thermal_vision"; // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:142
 
@@ -98,7 +98,7 @@ public partial class obj_item_clothing_neck_eldritch_amulet : obj_item_clothing_
 }
 
 // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:158
-[DmPath("/obj/item/clothing/neck/eldritch_amulet/piercing"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/neck/eldritch_amulet/piercing"), DmGeneratedOnly]
 public partial class obj_item_clothing_neck_eldritch_amulet_piercing : obj_item_clothing_neck_eldritch_amulet
 {
     // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:158

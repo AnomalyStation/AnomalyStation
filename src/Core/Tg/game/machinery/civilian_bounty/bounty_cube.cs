@@ -130,3 +130,10 @@ public partial class obj_item_bounty_cube_debug_cube : obj_item_bounty_cube
         return await base.attack_self(user, modifiers, __extra);
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): these entries are data only.
+// tg: code/game/machinery/civilian_bounty/bounty_cube.dm:123
+public partial class datum_aas_config_entry_bounty_cube_created : datum_aas_config_entry { }
+
+// tg: code/game/machinery/civilian_bounty/bounty_cube.dm:135
+public partial class datum_aas_config_entry_bounty_cube_unsent : datum_aas_config_entry { }

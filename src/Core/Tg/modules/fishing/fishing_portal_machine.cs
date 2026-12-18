@@ -253,7 +253,7 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
         Dm.append(ref dot, "portal_on");
         datum_fish_source portal = active.fish_source;
         Dm.append(ref dot, portal.overlay_state);
-        // DEVIATION(DV12): . += emissive_appearance(icon, "portal_emissive", src)
+        Dm.append(ref dot, emissive_appearance(icon, "portal_emissive", this));
         return dot;
     }
 

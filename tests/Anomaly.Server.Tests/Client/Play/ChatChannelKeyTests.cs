@@ -480,8 +480,8 @@ public class ChatChannelKeyTests
         input.SetChannel(SayChannels.Radio);
         input.SetRadioPrefixes(new[] { ":e ", ":s ", ":zz " });
         IReadOnlyList<ChannelChoice> choices = input.Choices();
-        Assert.Equal(new[] { "Say", "Whisper", "Shout", "Radio", "Engi", "Sec", "Me", "OOC", "Pray" }, choices.Select(c => c.Label)); // an unknown prefix is not listed
-        Assert.Equal(new[] { "", "#", "", ";", ":e", ":s", "", "", "" }, choices.Select(c => c.Key));
+        Assert.Equal(new[] { "Say", "Whisper", "Shout", "Radio", "Engi", "Sec", "Me", "OOC", "Pray", "Command" }, choices.Select(c => c.Label)); // an unknown prefix is not listed
+        Assert.Equal(new[] { "", "#", "", ";", ":e", ":s", "", "", "", "" }, choices.Select(c => c.Key));
         Assert.Equal("Radio", Assert.Single(choices, c => c.Selected).Label);
         Assert.Equal((SayChannels.Say, ":s "), (choices[5].Channel, choices[5].Prefix));
         Assert.Equal("Engi", choices[4].Theme);
@@ -497,12 +497,12 @@ public class ChatChannelKeyTests
         string[] radio = { ":e ", ":s " };
         input.SetRadioPrefixes(radio);
         var seen = new List<string>();
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 11; i++)
         {
             seen.Add(input.ButtonContent);
             input.IncrementChannel();
         }
-        Assert.Equal(new[] { "Say", "Whisper", "Shout", "Radio", "Engi", "Sec", "Me", "OOC", "Pray", "Say" }, seen);
+        Assert.Equal(new[] { "Say", "Whisper", "Shout", "Radio", "Engi", "Sec", "Me", "OOC", "Pray", "Command", "Say" }, seen);
         Assert.Null(input.Prefix);
         Assert.Equal(ChatInputModel.Whisper, input.Channel); // the tenth press, past the wrap
     }
@@ -544,7 +544,7 @@ public class ChatChannelKeyTests
             Assert.True(input.Departments.Includes(prefix));
             input.Departments.SetIncluded(prefix, false);
         }
-        foreach (string expected in new[] { "Whisper", "Shout", "Radio", "Me", "OOC", "Pray", "Say" })
+        foreach (string expected in new[] { "Whisper", "Shout", "Radio", "Me", "OOC", "Pray", "Command", "Say" })
         {
             input.IncrementChannel();
             Assert.Equal(expected, input.ButtonContent);

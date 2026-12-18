@@ -278,7 +278,7 @@ public partial class obj_machinery_computer_shuttle : obj_machinery_computer
                 }
                 request_cooldown = Dm.world.time + 1 * MINUTES; // COOLDOWN_START, inline
                 to_chat(user, span_notice("Your request has been received by CentCom."));
-                message_admins(Dm.text("SHUTTLE: [] is requesting to move or unlock the shuttle [].", key_name(user), shuttleId));
+                to_chat(GLOB.admins, Dm.text("<b>SHUTTLE: <font color='#3d5bc3'>[] (<A href='byond://?_src_=holder;[];move_shuttle=[]'>Move Shuttle</a>)(<A href='byond://?_src_=holder;[];unlock_shuttle=[]'>Lock/Unlock Shuttle</a>)</b> is requesting to move or unlock the shuttle.</font>", ADMIN_LOOKUPFLW(user), HrefToken(), shuttleId, HrefToken(), REF(this)));
                 return TRUE;
         }
         return null;

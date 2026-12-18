@@ -297,14 +297,38 @@ public partial class obj_item_bodypart : obj_item
         atom location = (loc is var or__2 && Dm.truthy(or__2) ? or__2 : (owner is var or__3 && Dm.truthy(or__3) ? or__3 : (atom)this)) as atom;
         if (blocks_emissive != EMISSIVE_BLOCK_NONE)
         {
-            // DEVIATION(DV12): emissive blockers are not created (lighting planes are not ported)
-            Dm.Deferred("code/modules/surgery/bodyparts/_bodyparts.dm:1386", "get_limb_icon: the limb's (and hand's) emissive blockers (DV12)");
+            mutable_appearance limb_em_block = (mutable_appearance)emissive_blocker(limb.icon as object, limb.icon_state, location, limb.layer, limb.alpha);
+            image limb_em_block_image = limb_em_block;
+            if (Dm.truthy(dropped))
+                limb_em_block_image = image(limb_em_block, dir: SOUTH);
+            dot[limb_em_block_image] = LIMB_OVERLAY_META;
+
+            if (Dm.truthy(aux_zone))
+            {
+                mutable_appearance aux_em_block = (mutable_appearance)emissive_blocker(aux.icon as object, aux.icon_state, location, aux.layer, aux.alpha);
+                image aux_em_block_image = aux_em_block;
+                if (Dm.truthy(dropped))
+                    aux_em_block_image = image(aux_em_block, dir: SOUTH);
+                dot[aux_em_block_image] = LIMB_OVERLAY_META;
+            }
         }
 
         if (!Dm.truthy(is_husked) && Dm.truthy(is_emissive))
         {
-            // DEVIATION(DV12): emissive appearances are not created (lighting planes are not ported)
-            Dm.Deferred("code/modules/surgery/bodyparts/_bodyparts.dm:1398", "get_limb_icon: the limb's emissive appearances (DV12)");
+            mutable_appearance limb_em = (mutable_appearance)emissive_appearance(limb.icon as object, Dm.text("[]_e", limb.icon_state), location, limb.layer, limb.alpha);
+            image limb_em_image = limb_em;
+            if (Dm.truthy(dropped))
+                limb_em_image = image(limb_em, dir: SOUTH);
+            dot[limb_em_image] = LIMB_OVERLAY_META;
+
+            if (Dm.truthy(aux_zone))
+            {
+                mutable_appearance aux_em = (mutable_appearance)emissive_appearance(aux.icon as object, Dm.text("[]_e", aux.icon_state), location, aux.layer, aux.alpha);
+                image aux_em_image = aux_em;
+                if (Dm.truthy(dropped))
+                    aux_em_image = image(aux_em, dir: SOUTH);
+                dot[aux_em_image] = LIMB_OVERLAY_META;
+            }
         }
 
         if (Dm.truthy(is_husked))
@@ -439,8 +463,10 @@ public partial class obj_item_bodypart : obj_item
             return dot;
 
         average_emissive_alpha = Dm.div(average_emissive_alpha, LAZYLEN(blood_dna_info));
-        // DEVIATION(DV12): the husk blood's emissive appearance is not created (lighting planes are not ported)
-        Dm.Deferred("code/modules/surgery/bodyparts/_bodyparts.dm:1513", "huskify_image: the husk blood's emissive appearance (DV12)");
+        mutable_appearance husk_blood_em = (mutable_appearance)emissive_appearance(husk_blood.icon, husk_blood.icon_state, (loc is var or__e && Dm.truthy(or__e) ? or__e : (owner is var or__f && Dm.truthy(or__f) ? or__f : (atom)this)) as atom, husk_blood.layer, Dm.num(average_emissive_alpha));
+        husk_blood_em.blend_mode = BLEND_INSET_OVERLAY;
+        husk_blood_em.dir = husk_blood.dir;
+        Dm.append(ref dot, husk_blood_em);
         return dot;
     }
 

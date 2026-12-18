@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps P2 (D298): the whole file: converting food into biomass, printing the biogenerator's designs, the beaker, the Biogenerator
-// window, with its auto-unlocking techweb and SSresearch's design table since silicons SI3 (D326; DV306 retired). The emissive
-// overlays are DV12's.
+// window, with its auto-unlocking techweb and SSresearch's design table since silicons SI3 (D326; DV306 retired).
 
 // tg: code/modules/hydroponics/biogenerator.dm:6
 public partial class obj_machinery_biogenerator : obj_machinery
@@ -214,7 +213,7 @@ public partial class obj_machinery_biogenerator : obj_machinery
             // Round up to get the corresponding overlay icon
             float biomass_level = ROUND_UP(biomass_volume_sin * 7);
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_o_biomass_[]", icon_state, biomass_level)));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "[icon_state]_o_biomass_[biomass_level]", src)
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_o_biomass_[]", icon_state, biomass_level), this));
         }
 
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))))
@@ -223,11 +222,11 @@ public partial class obj_machinery_biogenerator : obj_machinery
         if (Dm.truthy(processing))
         {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_o_process", icon_state)));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "[icon_state]_o_process", src)
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_o_process", icon_state), this));
         }
 
         Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_o_screen", icon_state)));
-        // DEVIATION(DV12): . += emissive_appearance(icon, "[icon_state]_o_screen", src)
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_o_screen", icon_state), this));
         return dot;
     }
 

@@ -21,3 +21,20 @@ public partial class datum_round_event_wizard_madness : datum_round_event_wizard
         return null;
     }
 }
+
+// tg: code/modules/events/wizard/madness.dm:19
+public partial class datum_event_admin_setup_text_input_madness : datum_event_admin_setup_text_input
+{
+    // tg: code/modules/events/wizard/madness.dm:22
+    public override object get_text_suggestion()
+    {
+        return pick(strings(REDPILL_FILE, "redpill_questions"));
+    }
+
+    // tg: code/modules/events/wizard/madness.dm:25
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_wizard_madness)@event).horrifying_truth = chosen;
+        return null;
+    }
+}

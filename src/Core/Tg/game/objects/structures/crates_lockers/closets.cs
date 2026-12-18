@@ -17,7 +17,7 @@ namespace Anomaly.Core.Tg;
 // multitool's access panel) and the crafted closet's access. M7 EMP: emp_act. Gaps ST5: get_save_vars, vv_edit_var, attack_self_tk
 // and get_remote_view_fullscreens. The later procs stay Dm.NotTranslated roots or docs/ai/specs/live-partial.txt rows with their
 // milestone: air (M4b), resisting and shaking (M9). The Toggle Open verb is translated. A shove into the closet's tile pushes the target into it
-// (locker_living), and the knock spell unlocks and opens it. Sounds are translated (M4b audio slice 6); emissives are DV12's; the paint
+// (locker_living), and the knock spell unlocks and opens it. Sounds are translated (M4b audio slice 6); the paint
 // and access pickers are tgui (M9).
 
 // tg: code/game/objects/structures/crates_lockers/closets.dm:1  #define LOCKER_FULL -1 (file-local, rules 11)
@@ -242,10 +242,10 @@ public partial class obj_structure_closet : obj_structure
             object overlay_state = base_icon_state == null ? Dm.initial<obj_structure_closet, string>(this, c => c.icon_state) : base_icon_state;
             if (Dm.truthy(opened) && Dm.truthy(has_opened_overlay))
             {
-                object door_overlay = mutable_appearance(icon, Dm.text("[]_open", overlay_state), alpha: this.alpha);
+                mutable_appearance door_overlay = (mutable_appearance)mutable_appearance(icon, Dm.text("[]_open", overlay_state), alpha: this.alpha);
                 Dm.append(ref dot, door_overlay);
-                // DEVIATION(DV12): door_overlay.overlays += emissive_blocker(...): emissives are not ported (D24, lead decision D2).
-                Dm.Deferred("code/game/objects/structures/crates_lockers/closets.dm:262", "closet_update_overlays: emissive_blocker over the open door overlay (DEVIATION DV12)");
+                // If we don't do this the door doesn't block emissives and it looks weird.
+                Dm.append(ref door_overlay.overlays, emissive_blocker(door_overlay.icon, door_overlay.icon_state, this, alpha: door_overlay.alpha));
             }
             else if (Dm.truthy(has_closed_overlay))
             {
@@ -263,16 +263,14 @@ public partial class obj_structure_closet : obj_structure
         if (Dm.truthy(broken) && Dm.truthy(secure))
         {
             Dm.append(ref dot, mutable_appearance(icon, icon_broken, alpha: alpha));
-            // DEVIATION(DV12): . += emissive_appearance(icon, icon_broken, src, alpha = alpha)
-            Dm.Deferred("code/game/objects/structures/crates_lockers/closets.dm:275", "closet_update_overlays: emissive_appearance of the broken lock (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon, icon_broken, this, alpha: alpha));
             return dot;
         }
 
         if (Dm.truthy(broken) || !Dm.truthy(secure))
             return dot;
         //Overlay is similar enough for both that we can use the same mask for both
-        // DEVIATION(DV12): . += emissive_appearance(icon, "locked", src, alpha = src.alpha)
-        Dm.Deferred("code/game/objects/structures/crates_lockers/closets.dm:282", "closet_update_overlays: emissive_appearance of the lock light (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, "locked", this, alpha: alpha));
         Dm.append(ref dot, Dm.truthy(locked) ? "locked" : "unlocked");
         return dot;
     }

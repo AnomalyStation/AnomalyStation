@@ -287,7 +287,7 @@ public partial class client
             }
         }
 
-        // BLACKBOX_LOG_ADMIN_VERB("Select Equipment"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Select Equipment");
         float includes_flags = delete_pocket ? INCLUDE_POCKETS : NONE;
         foreach (obj_item item in Dm.each_cast<obj_item>(human_target.get_equipped_items(includes_flags)).ToList())
             qdel(item);

@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M8y slice A (D218, D223): the whole file: the bed (its elevation, the patient lying at buckle_lying by the headrest's side,
 // the lay-down messages), the medical bed (brakes, the raised mattress with a patient), the emergency medical bed folded into
-// the roller bed item and deployed from it, the silicon dock, the dog beds, the dirty mattress and the double bed. Marked
-// leaves: the emissive brakes (DV12).
+// the roller bed item and deployed from it, the silicon dock, the dog beds, the dirty mattress and the double bed.
 // The var blocks are generated.
 
 /* Beds... get your mind out of the gutter, they're for sleeping!
@@ -265,12 +264,12 @@ public partial class obj_structure_bed_medical : obj_structure_bed
         if (Dm.truthy(has_buckled_mobs()))
         {
             Dm.append(ref dot, mutable_appearance(icon, "brakes_up"));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "brakes_up", src, alpha = src.alpha), the glow on the emissive plane, is not created
+            Dm.append(ref dot, emissive_appearance(icon, "brakes_up", this, alpha: alpha));
         }
         else
         {
             Dm.append(ref dot, mutable_appearance(icon, "brakes_down"));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "brakes_down", src, alpha = src.alpha)
+            Dm.append(ref dot, emissive_appearance(icon, "brakes_down", this, alpha: alpha));
         }
         return dot;
     }

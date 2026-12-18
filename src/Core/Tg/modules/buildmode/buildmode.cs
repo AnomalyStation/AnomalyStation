@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file. The buttons are screen objects of the admin's client, drawn by the client's HUD at their screen_loc, so the mode and direction
 // lists are the same grids of buttons as tg's; the grid's offsets are given in pixels (the client's screen_loc has whole tiles and pixels).
-// map_export (the submode that is not translated) is left out of the mode grid.
+// map_export is the mode that exports an area as an .as3dmap (admin/verbs/map_export.cs).
 // DEVIATION(DV1041): a build mode of a client that no longer has R_BUILD (a deadmin, a reloaded rank) ends at its next click, and
 // togglebuildmode does nothing for a mob whose client has not R_BUILD (tg gives build mode to any mob the View Variables dropdown names).
 
@@ -124,7 +124,7 @@ public partial class datum_buildmode : datum
         float pos_idx = 0;
         foreach (object thing in Dm.each(elements))
         {
-            // the submodes that are not translated (map_export) have no button
+            // a submode that is generated only (not translated) has no button
             if (thing is Type mode_type && Attribute.IsDefined(mode_type, typeof(DmGeneratedOnlyAttribute), inherit: false))
             {
                 string file = (Dm.str(DmTypes.PathOf(mode_type)) ?? "").Split('/')[^1];
@@ -312,7 +312,7 @@ public partial class datum_admin_verb_build_mode_self : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         togglebuildmode(user.mob); // why is this a global proc???
-        // BLACKBOX_LOG_ADMIN_VERB("Toggle Build Mode"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Toggle Build Mode");
         await DmTask.CompletedTask;
     }
 }

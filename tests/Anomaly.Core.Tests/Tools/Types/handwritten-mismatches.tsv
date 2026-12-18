@@ -9,6 +9,7 @@
 /datum/controller/subsystem/dbcore	runlevels	override	code/controllers/subsystem/dbcore.dm:7	15	14
 /datum/controller/subsystem/dbcore	priority	override	code/controllers/subsystem/dbcore.dm:8	16	50
 /datum/controller/failsafe	processing_interval	decl	code/controllers/failsafe.dm:15	20	0
+/datum/pathfind/sssp	working_index	decl	code/__HELPERS/paths/sssp.dm:202	null	0
 /datum/map_template/ruin	name	override	code/datums/ruins.dm:3	null	"Default Template Name"
 /datum/brain_trauma	abstract_type	override	code/datums/brain_damage/brain_trauma.dm:8	/datum/brain_trauma	/datum
 /datum/admin_help	id	decl	code/modules/admin/verbs/adminhelp.dm:171	null	0

@@ -203,7 +203,18 @@ public partial class obj_item_clothing_suit_utility_fire : obj_item_clothing_sui
         Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_CHEST, typeof(datum_bodypart_texture_mesh_firesuit)));
         return dot;
     }
-    // tg: code/modules/clothing/suits/utility.dm:58  worn_overlays: the emissive (DV12), a row
+
+    // tg: code/modules/clothing/suits/utility.dm:58
+    public override object worn_overlays(mutable_appearance standing = null, float? isinhands = null, object icon_file = null, float? bodyshape = null)
+    {
+        isinhands ??= FALSE;
+        bodyshape ??= NONE;
+        DmList dot = null;
+        dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape) as DmList;
+        if (!Dm.truthy(isinhands))
+            Dm.append(ref dot, emissive_appearance(Dm.truthy(Dm.bitand(bodyshape, BODYSHAPE_CERULEAN)) ? Dm.resource("icons/mob/human/species/misc/cerulean_suit.dmi") : icon_file, Dm.text("[]-emissive", icon_state), this, alpha: alpha, effect_type: EMISSIVE_SPECULAR));
+        return dot;
+    }
 }
 
 // tg: code/modules/clothing/suits/utility.dm:95
@@ -267,7 +278,18 @@ public partial class obj_item_clothing_head_utility_hardhat_welding_atmos : obj_
         Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_HEAD, typeof(datum_bodypart_texture_mesh_firesuit)));
         return dot;
     }
-    // tg: code/modules/clothing/head/hardhat.dm:230  worn_overlays: the emissive (DV12), a row
+
+    // tg: code/modules/clothing/head/hardhat.dm:230
+    public override object worn_overlays(mutable_appearance standing = null, float? isinhands = null, object icon_file = null, float? bodyshape = null)
+    {
+        isinhands ??= FALSE;
+        bodyshape ??= NONE;
+        DmList dot = null;
+        dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape) as DmList;
+        if (!Dm.truthy(isinhands))
+            Dm.append(ref dot, emissive_appearance(icon_file, Dm.text("[]-emissive", icon_state), this, alpha: alpha, effect_type: EMISSIVE_SPECULAR));
+        return dot;
+    }
 }
 
 // tg: code/modules/clothing/head/welding.dm:2

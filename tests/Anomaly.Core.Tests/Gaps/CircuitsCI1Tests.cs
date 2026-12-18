@@ -514,8 +514,8 @@ public class CircuitsCI1Tests
             Assert.True(Dm.@in("speed", loaded.circuit_variables));
         });
 
-        // a component the port has not translated is skipped with an error (DV569)
-        string inert = json.Replace("/obj/item/circuit_component/tostring", "/obj/item/circuit_component/proccall");
+        // a component the port has not translated is skipped with an error (DV569); the SDQL operation stays untranslated (an admin query tool)
+        string inert = json.Replace("/obj/item/circuit_component/tostring", "/obj/item/circuit_component/sdql_operation");
         r.In(() =>
         {
             var copy = Dm.@new<obj_item_integrated_circuit>(locate(6, 6, 1));

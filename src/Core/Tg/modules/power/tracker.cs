@@ -10,7 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M7 slice G1 (Meta's solars, D163): the whole file. The var block is generated (D111). As the panel's (solar.cs), the dish is two
-// vis_contents overlays that animate() turns; the emissive blocker is DEVIATION(DV12).
+// vis_contents overlays that animate() turns; the movable's own emissive blocker is not made
+// (DEVIATION(DV1600)).
 
 //Solar tracker
 

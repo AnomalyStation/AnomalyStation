@@ -319,6 +319,12 @@ public sealed class ServerConfig
     public string DatabasePath { get; init; }
 
     /// <summary>
+    /// D448: the days the stored addresses and the round logs are kept (<c>--keep-days N</c>, <c>KEEP_DAYS</c>; default 90): at each round's
+    /// start the database forgets older addresses and the logs folder's older day folders are deleted. 0 keeps everything.
+    /// </summary>
+    public int KeepDays { get; init; } = 90;
+
+    /// <summary>
     /// M10x slice G5: the folder the Esc menu's bug reports are saved in, <c>DATE/ROUND-N/</c> each (<c>--bug-reports DIR</c>,
     /// <c>BUG_REPORTS</c>; the shipped config/server.txt names data/bug_reports); null: not saved (the tests that do not set it).
     /// </summary>
@@ -372,7 +378,8 @@ public sealed class ServerConfig
 
     /// <summary>
     /// The settings of tg's own config that the host passes through to the world, as tg's <c>KEY value</c> lines (<see cref="TgPassThrough"/>):
-    /// the playtime tracking, the VPN check, the round start's away mission and the panic bunker. World input, so a replay's log keeps them.
+    /// the playtime tracking, the VPN check, the round start's away mission, the panic bunker, the reopened suicide roles, the profiling, the player whitelist (its keys in the config folder's whitelist.txt) and the protection of the text files' admins and ranks. World input, so a
+    /// replay's log keeps them.
     /// </summary>
     public IReadOnlyList<string> TgConfig { get; init; } = [];
 
@@ -385,6 +392,11 @@ public sealed class ServerConfig
         ("ipintel_rate_minute", false), ("ipintel_cache_length", false), ("ipintel_exempt_playtime_living", false),
         ("roundstart_away", true), ("gateway_delay", false), ("config_gateway_chance", false),
         ("panic_bunker", true), ("panic_bunker_living", false), ("panic_bunker_interview", true),
+        ("reopen_roundstart_suicide_roles", true), ("reopen_roundstart_suicide_roles_command_positions", true),
+        ("reopen_roundstart_suicide_roles_delay", false), ("reopen_roundstart_suicide_roles_command_report", true),
+        ("auto_profile", true), ("profiler_interval", false),
+        ("usewhitelist", true),
+        ("protect_legacy_admins", true), ("protect_legacy_ranks", true),
     ];
 
     /// <summary>Where yt-dlp finds ffmpeg, which converts the sound to Ogg Vorbis (<c>--ffmpeg PATH</c>, <c>FFMPEG</c>): ffmpeg's folder or its program; null: it is on the server's path.</summary>
@@ -459,6 +471,7 @@ public sealed class ServerConfig
         + "  --npc-saves DIR       the folder of the pets' memories between rounds (default: in memory)\n"
         + "  --persistence-saves DIR  the folder of what rounds keep: paintings, framed photos, piggy banks, counters (default: in memory)\n"
         + "  --logs DIR            the folder of tg's round logs, chat with each speaker's key included (default: not written to disk)\n"
+        + "  --keep-days N         the days stored addresses and round logs are kept, 0 for ever (default 90)\n"
         + "  --bug-reports DIR     the folder the Esc menu's bug reports are saved in (default: not saved)\n"
         + "  --bug-report-webhook URL  a Discord webhook each bug report is posted to (default: none)\n"
         + "  --adminhelp-webhook URL   a Discord webhook an admin help goes to when no admin is on (default: none)\n"
@@ -554,6 +567,7 @@ public sealed class ServerConfig
         ["npc_saves"] = ("npc_saves", Kind.Text),
         ["persistence_saves"] = ("persistence_saves", Kind.Text),
         ["logs"] = ("logs", Kind.Text),
+        ["keep_days"] = ("keep_days", Kind.Int),
         ["bug_report_webhook_url"] = ("bug_report_webhook_url", Kind.Text),
         ["bug_report_webhook"] = ("bug_report_webhook_url", Kind.Text),
         ["adminhelp_webhook_url"] = ("adminhelp_webhook_url", Kind.Text),
@@ -576,6 +590,15 @@ public sealed class ServerConfig
         ["panic_bunker"] = ("panic_bunker", Kind.Flag),
         ["panic_bunker_living"] = ("panic_bunker_living", Kind.Text),
         ["panic_bunker_interview"] = ("panic_bunker_interview", Kind.Flag),
+        ["reopen_roundstart_suicide_roles"] = ("reopen_roundstart_suicide_roles", Kind.Flag),
+        ["reopen_roundstart_suicide_roles_command_positions"] = ("reopen_roundstart_suicide_roles_command_positions", Kind.Flag),
+        ["reopen_roundstart_suicide_roles_delay"] = ("reopen_roundstart_suicide_roles_delay", Kind.Text),
+        ["reopen_roundstart_suicide_roles_command_report"] = ("reopen_roundstart_suicide_roles_command_report", Kind.Flag),
+        ["auto_profile"] = ("auto_profile", Kind.Flag),
+        ["profiler_interval"] = ("profiler_interval", Kind.Text),
+        ["usewhitelist"] = ("usewhitelist", Kind.Flag),
+        ["protect_legacy_admins"] = ("protect_legacy_admins", Kind.Flag),
+        ["protect_legacy_ranks"] = ("protect_legacy_ranks", Kind.Flag),
         ["server_name"] = ("server_name", Kind.Text),
         ["server_description"] = ("server_description", Kind.Text),
         ["server_mode"] = ("server_mode", Kind.Text),
@@ -724,6 +747,8 @@ public sealed class ServerConfig
         error = null;
         var d = new ServerConfig();
         int port = d.Port, maxPlayers = d.MaxPlayers, width = d.RoomWidth, height = d.RoomHeight, statusEvery = d.StatusEveryTicks;
+        int keepDays = d.KeepDays;
+        if (!Int(values, "keep_days", 0, 100000, ref keepDays, out error)) return null;
         int hashEvery = d.HashEvery, smoke = d.SmokeActors, roomSpace = d.RoomSpace, airflowRadius = d.AirflowRadius;
         ulong seed = d.Seed;
         long? ticks = null;
@@ -881,6 +906,7 @@ public sealed class ServerConfig
             StatusEveryTicks = statusEvery,
             NetworkTimeoutSeconds = networkTimeout,
             HashEvery = hashEvery,
+            KeepDays = keepDays,
             RecordPath = record,
             ReplayPath = replay,
             Console = console,

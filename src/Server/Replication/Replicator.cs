@@ -921,6 +921,12 @@ public sealed partial class Replicator : IReplicator
                 s.Appearance = appearance;
                 mask |= NetField.Appearance;
             }
+            ScreenChildren children = WorldVisChildren(movable, s.VisChildren); // version 119
+            if (!ScreenChildren.Same(children, s.VisChildren))
+            {
+                s.VisChildren = children;
+                mask |= NetField.VisChildren;
+            }
         }
 
         // Posture of a living mob, from its vars.
@@ -1137,6 +1143,7 @@ public sealed partial class Replicator : IReplicator
             Flight = s.Flight,
             GasColour = s.GasColour,
             Mount = s.Mount,
+            VisChildren = s.VisChildren,
         };
         if (s.Layer == 0 && _interest == null)
             _delta.Changed.Add(record);
@@ -1286,6 +1293,7 @@ public sealed partial class Replicator : IReplicator
         if (movable is mob_living living)
             s.Posture = ReplicatedFields.WirePosture(living);
         s.Mount = ReplicatedFields.WireMount(movable); // version 103 (DV890), 111
+        s.VisChildren = WorldVisChildren(movable, null); // version 119
         if (s.IsMob)
         {
             if (_locomotion.TryGetCapsule(_world, id, out MotionState state))
@@ -1390,6 +1398,30 @@ public sealed partial class Replicator : IReplicator
         return "/datum";
     }
 
+    // ---- protocol version 119: a world entity's clickable vis_contents children ----
+
+    private readonly List<(atom Child, float Plane, int Under, float Layer, int Order)> _worldChildren = new();
+
+    private static readonly Func<atom, bool> WorldVisChild = ReplicatedFields.IsWorldVisChild;
+
+    // The entity's clickable children, bottom to top, each drawn alone in the public tables; the previous list when nothing changed; null for none.
+    private ScreenChildren WorldVisChildren(atom_movable m, ScreenChildren previous)
+    {
+        if (m.vis_contents.Count == 0 || !SessionState.CollectVisChildren(m, _worldChildren, WorldVisChild))
+            return null;
+        var items = new List<ScreenChild>(_worldChildren.Count);
+        foreach (var c in _worldChildren)
+        {
+            uint look = _public.InternVisChild(c.Child);
+            if (look != 0) // a child that shows nothing has no pixel to click
+                items.Add(new ScreenChild(c.Child.dm_id, TableRef.Public(look), c.Child.mouse_opacity == Defines.MOUSE_OPACITY_OPAQUE));
+        }
+        if (items.Count == 0)
+            return null;
+        var made = new ScreenChildren { Items = items.ToArray() };
+        return made.Equals(previous) ? previous : made;
+    }
+
     private static EntityState StateOf(in Shadow s) => new(s.Id, s.Type, s.X, s.Y, s.Z, s.Dir, s.WireName, s.Glide, s.LastMoveTick)
     {
         HasPos = s.PosMode,
@@ -1412,6 +1444,7 @@ public sealed partial class Replicator : IReplicator
         Flight = s.Flight,
         GasColour = s.GasColour,
         Mount = s.Mount,
+        VisChildren = s.VisChildren,
     };
 
     private int SweepPerTick() => Math.Max(_minSweep, (_slotCount + _sweepDivisor - 1) / _sweepDivisor);
@@ -1797,10 +1830,10 @@ public sealed partial class Replicator : IReplicator
     {
         NetField.X, NetField.Y, NetField.Z, NetField.Dir, NetField.Name, NetField.GlideSize, NetField.LastMoveTick,
         NetField.Pos, NetField.Yaw, NetField.Posture, NetField.Appearance, NetField.Light, NetField.Flags, NetField.Flick, NetField.Animation,
-        NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight, NetField.GasColour, NetField.Mount,
+        NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight, NetField.GasColour, NetField.Mount, NetField.VisChildren,
     };
 
-    private const int StampCount = 23;
+    private const int StampCount = 24;
 
     private static int StampIndex(NetField field)
     {
@@ -1847,6 +1880,7 @@ public sealed partial class Replicator : IReplicator
         public FlightArc Flight; // the free motion as last sent (version 81, DV416)
         public uint GasColour; // a pipe's gas colour as last sent, 0x01RRGGBB or 0 (version 102, DV822)
         public long Mount; // the mob it is buckled to as last sent, 0 for none (version 103, DV890)
+        public ScreenChildren VisChildren; // the clickable vis_contents children as last sent, null for none (version 119)
         public int MobListIndex; // position in the polled list, -1 for a non-mob
         public byte Layer; // version 22: 0 the shared body, 1 the observer layer (Replicator.Layer.cs)
         public int Area; // M10 slice C: the interest's index of the entity's area, -1 for none (Replicator.Interest.cs)
@@ -2437,28 +2471,31 @@ public sealed partial class Replicator : IReplicator
         private static readonly Comparison<(atom Child, float Plane, int Under, float Layer, int Order)> DrawOrder = static (a, b) =>
             a.Plane != b.Plane ? a.Plane.CompareTo(b.Plane) : a.Under != b.Under ? b.Under.CompareTo(a.Under) : a.Layer != b.Layer ? a.Layer.CompareTo(b.Layer) : a.Order.CompareTo(b.Order);
 
-        private bool CollectVisChildren(atom_movable m)
+        private bool CollectVisChildren(atom_movable m) => CollectVisChildren(m, _children, null);
+
+        // Version 119: a world entity's children take a filter (WorldVisChild); a screen object's take every clickable one.
+        internal static bool CollectVisChildren(atom_movable m, List<(atom Child, float Plane, int Under, float Layer, int Order)> into, Func<atom, bool> filter)
         {
-            _children.Clear();
+            into.Clear();
             DmList vis = m.vis_contents;
             if (vis.Count == 0)
                 return false;
-            for (int i = 1; i <= vis.Count && _children.Count < Limits.MaxScreenChildren; i++)
+            for (int i = 1; i <= vis.Count && into.Count < Limits.MaxScreenChildren; i++)
             {
-                if (vis[(float)i] is not atom child || child.dm_id == 0 || !ClientSeam.IsClickableVisChild(child))
+                if (vis[(float)i] is not atom child || child.dm_id == 0 || !ClientSeam.IsClickableVisChild(child) || filter != null && !filter(child))
                     continue;
                 bool listed = false;
-                foreach (var known in _children)
+                foreach (var known in into)
                     listed |= ReferenceEquals(known.Child, child);
                 if (listed)
                     continue;
                 int flags = (int)child.vis_flags;
                 float plane = (flags & (int)Dm.VIS_INHERIT_PLANE) != 0 ? m.plane : child.plane;
                 float layer = (flags & (int)Dm.VIS_INHERIT_LAYER) != 0 || child.layer < 0 ? m.layer : child.layer;
-                _children.Add((child, plane, (flags & (int)Dm.VIS_UNDERLAY) != 0 ? 1 : 0, layer, i));
+                into.Add((child, plane, (flags & (int)Dm.VIS_UNDERLAY) != 0 ? 1 : 0, layer, i));
             }
-            _children.Sort(DrawOrder);
-            return _children.Count > 0;
+            into.Sort(DrawOrder);
+            return into.Count > 0;
         }
 
         // True when the children collected for this tick are the ones sent before (by id and order).

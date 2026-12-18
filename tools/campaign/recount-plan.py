@@ -73,7 +73,7 @@ def ntclass(sec,cell,what,ms):
     return ('B',TODO)
 sec=None
 for l in ntl.split('\n'):
-    mm=re.match(r'## (\d+)\. ',l)
+    mm=re.match(r'## (\d+)[a-z]?\. ',l)
     if mm: sec=int(mm.group(1)); hdr=True; continue
     if not(sec and sec>=259 and l.startswith('| ') and not l.startswith('| ---')): continue
     if hdr: hdr=False; continue

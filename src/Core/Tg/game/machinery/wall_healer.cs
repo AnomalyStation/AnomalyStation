@@ -13,7 +13,6 @@ namespace Anomaly.Core.Tg;
 // seconds a tenth of its brute, burn, toxin and blood pools for a price (free for the medical staff and on red alert), its pools
 // refill while nobody uses it, its four reservoirs show them, it hands out gauze on a right click and takes gauze to restock, and an
 // emag turns it into a stabbing machine. The emergency station is free and quicker. The var blocks are generated (D111).
-// Not here: the reservoirs' glow on the emissive plane (DEVIATION DV12).
 
 // tg: code/game/machinery/wall_healer.dm:4
 public partial class obj_machinery_wall_healer : obj_machinery
@@ -190,8 +189,8 @@ public partial class obj_machinery_wall_healer : obj_machinery
         blood.pixel_w = Dm.num(blood.pixel_w) + 12;
         Dm.append(ref dot, blood);
 
-        // DEVIATION(DV12): if(is_operational) . += emissive_appearance(icon, "bar_emissive", src, alpha = src.alpha), the
-        // reservoirs' glow on the emissive plane, is not created (lighting planes and emissives are not ported).
+        if (Dm.truthy(is_operational))
+            Dm.append(ref dot, emissive_appearance(icon, "bar_emissive", this, alpha: alpha));
         Dm.append(ref dot, mutable_appearance(icon, "bar_shadow", alpha: alpha, appearance_flags: RESET_COLOR));
         return dot;
     }

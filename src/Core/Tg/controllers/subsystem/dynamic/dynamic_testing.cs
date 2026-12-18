@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Syndicate package A3 (D316): the whole file. The verb's body is open_dynamic_tester, which the admin console's dynamic-tester runs
-// (D275); its blackbox count is not translated. The tester weighs every tg ruleset, the inert ones at 0 (DV346).
+// (D275). The tester weighs every tg ruleset, the inert ones at 0 (DV346).
 
 public static partial class GlobalProcs
 {
@@ -20,7 +20,7 @@ public static partial class GlobalProcs
     // tg: code/controllers/subsystem/dynamic/dynamic_testing.dm:2
     public static async DmTask open_dynamic_tester(mob user = null)
     {
-        // BLACKBOX_LOG_ADMIN_VERB("Dynamic Tester"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Dynamic Tester");
         datum_dynamic_tester tgui = await Dm.new_async<datum_dynamic_tester>();
         await tgui.ui_interact(user);
     }

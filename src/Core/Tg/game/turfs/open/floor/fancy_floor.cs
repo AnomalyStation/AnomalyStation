@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Gaps G2 (D291): the whole file. The wood floors unscrew (a screwdriver keeps the planks) or pry off (a crowbar breaks them),
 // the grass and the fake snow dig up with a shovel (the diggable element), the carpets turn to plating when broken or burnt.
-// Left out: the emissive test floor's and the neon carpet's emissive overlays (DEVIATION DV12, lighting planes), the carpet's
-// narsie_act (a live-partial row, Nar'Sie).
+// Left out: the carpet's narsie_act (a live-partial row, Nar'Sie).
 
 /* In this file:
  * Wood floor
@@ -349,8 +348,7 @@ public partial class turf_open_floor_emissive_test : turf_open_floor
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // DEVIATION(DV12): . += emissive_appearance(icon, icon_state, src, alpha = src.alpha), the glow on the emissive plane
-        Dm.Deferred("code/game/turfs/open/floor/fancy_floor.dm:550", "update_overlays: emissive_appearance of the test floor (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, icon_state, this, alpha: alpha));
         return dot;
     }
 }
@@ -363,8 +361,7 @@ public partial class turf_open_floor_carpet_neon : turf_open_floor_carpet
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_decal), neon_icon ?? icon, neon_icon_state ?? base_icon_state, dir, null, null, alpha, neon_color, smoothing_junction));
-        // DEVIATION(DV12): the second decal, on EMISSIVE_PLANE with emissive_alpha, is the glow of lighting planes
-        Dm.Deferred("code/game/turfs/open/floor/fancy_floor.dm:579", "Initialize: the neon carpet's emissive decal (DEVIATION DV12)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_decal), neon_icon ?? icon, neon_icon_state ?? base_icon_state, dir, EMISSIVE_PLANE, null, emissive_alpha, null, smoothing_junction));
         return dot;
     }
 }

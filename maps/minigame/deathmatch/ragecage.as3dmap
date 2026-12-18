@@ -1,0 +1,171 @@
+anomaly-map 1
+source _maps/minigame/deathmatch/ragecage.dmm tg 1d99bd7f
+size 17 15 1
+chunk 32
+default /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+
+[chunk 1 1 1]
+1,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+4,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+5,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+6,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+7,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+8,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+9,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+10,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+11,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+12,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+13,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+14,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+15,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+16,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+17,15: /turf/closed/indestructible/reinforced | /area/deathmatch
+1,14: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,14: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /obj/machinery/power/rtg/debug{power_gen = 50000; name = "dumb idiot shocker powerer"; desc = "Dont touch the grilles idiot"} | /obj/structure/cable | /turf/open/indestructible/plating | /area/deathmatch
+6,14: /obj/effect/decal/cleanable/dirt/dust | /obj/item/storage/toolbox/mechanical/old | /turf/open/indestructible/plating | /area/deathmatch
+9,14: /obj/effect/decal/cleanable/dirt/dust | /obj/item/clothing/mask/gas | /turf/open/indestructible/plating | /area/deathmatch
+11,14: /obj/effect/decal/cleanable/dirt/dust | /obj/item/spear | /turf/open/indestructible/plating | /area/deathmatch
+16,14: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+17,14: /turf/closed/indestructible/reinforced | /area/deathmatch
+1,13: /turf/closed/indestructible/fakedoor/maintenance | /area/deathmatch
+2,13: /obj/effect/decal/cleanable/dirt/dust | /obj/structure/cable | /turf/open/indestructible/plating | /area/deathmatch
+3,13: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /obj/structure/cable | /turf/open/indestructible/plating | /area/deathmatch
+4,13: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/indestructible/plating | /area/deathmatch
+5,13: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/indestructible/plating | /area/deathmatch
+6,13: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/indestructible/plating | /area/deathmatch
+7,13: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/indestructible/plating | /area/deathmatch
+8,13: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/indestructible/plating | /area/deathmatch
+9,13: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/indestructible/plating | /area/deathmatch
+10,13: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/indestructible/plating | /area/deathmatch
+11,13: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/indestructible/plating | /area/deathmatch
+12,13: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/indestructible/plating | /area/deathmatch
+13,13: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/indestructible/plating | /area/deathmatch
+14,13: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/indestructible/plating | /area/deathmatch
+15,13: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+17,13: /turf/closed/indestructible/fakedoor/maintenance | /area/deathmatch
+1,12: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,12: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+4,12: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible/plating | /area/deathmatch
+10,12: /obj/effect/spawner/random/trash/graffiti | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+14,12: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/indestructible/plating | /area/deathmatch
+15,12: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+17,12: /turf/closed/indestructible/reinforced | /area/deathmatch
+1,11: /turf/closed/indestructible/grille | /area/deathmatch
+3,11: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+4,11: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible/plating | /area/deathmatch
+6,11: /obj/effect/decal/cleanable/dirt/dust | /obj/item/flashlight/flare{start_on = 1; icon_state = "flare-on"} | /turf/open/indestructible/plating | /area/deathmatch
+9,11: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+14,11: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/indestructible/plating | /area/deathmatch
+15,11: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+16,11: /obj/effect/decal/cleanable/dirt/dust | /obj/item/storage/toolbox/mechanical/old | /turf/open/indestructible/plating | /area/deathmatch
+17,11: /turf/closed/indestructible/grille | /area/deathmatch
+1,10: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,10: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+4,10: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible/plating | /area/deathmatch
+7,10: /obj/effect/spawner/random/trash/graffiti | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+10,10: /obj/effect/decal/cleanable/blood/gibs/torso | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+13,10: /obj/effect/decal/cleanable/blood/gibs/limb | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+14,10: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/indestructible/plating | /area/deathmatch
+15,10: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+17,10: /turf/closed/indestructible/reinforced | /area/deathmatch
+1,9: /turf/closed/indestructible/fakedoor/maintenance | /area/deathmatch
+2,9: /obj/effect/decal/cleanable/dirt/dust | /obj/item/clothing/mask/gas | /turf/open/indestructible/plating | /area/deathmatch
+3,9: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+4,9: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible/plating | /area/deathmatch
+5,9: /obj/effect/decal/cleanable/blood | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+8,9: /obj/effect/spawner/random/trash/mess | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+9,9: /obj/item/melee/baseball_bat | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+11,9: /obj/effect/decal/cleanable/dirt/dust | /obj/item/flashlight/flare{start_on = 1; icon_state = "flare-on"} | /turf/open/indestructible/plating | /area/deathmatch
+14,9: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/indestructible/plating | /area/deathmatch
+15,9: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+17,9: /turf/closed/indestructible/fakedoor/maintenance | /area/deathmatch
+1,8: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,8: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+4,8: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible/plating | /area/deathmatch
+5,8: /obj/effect/decal/cleanable/blood/tracks | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+6,8: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+8,8: /obj/item/melee/baseball_bat | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+10,8: /obj/item/melee/baseball_bat | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+12,8: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+14,8: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/indestructible/plating | /area/deathmatch
+15,8: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+17,8: /turf/closed/indestructible/reinforced | /area/deathmatch
+1,7: /turf/closed/indestructible/fakedoor/maintenance | /area/deathmatch
+3,7: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+4,7: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible/plating | /area/deathmatch
+5,7: /obj/effect/decal/cleanable/blood/tracks{dir = 10} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+6,7: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+7,7: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+9,7: /obj/item/melee/baseball_bat | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+12,7: /obj/effect/spawner/random/trash/graffiti | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+14,7: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/indestructible/plating | /area/deathmatch
+15,7: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+17,7: /turf/closed/indestructible/fakedoor/maintenance | /area/deathmatch
+1,6: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,6: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+4,6: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible/plating | /area/deathmatch
+5,6: /obj/effect/spawner/random/trash/graffiti | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+8,6: /obj/effect/decal/cleanable/blood/gibs/down | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+14,6: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/indestructible/plating | /area/deathmatch
+15,6: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+16,6: /obj/effect/decal/cleanable/dirt/dust | /obj/item/spear | /turf/open/indestructible/plating | /area/deathmatch
+17,6: /turf/closed/indestructible/reinforced | /area/deathmatch
+1,5: /turf/closed/indestructible/grille | /area/deathmatch
+2,5: /obj/effect/decal/cleanable/dirt/dust | /obj/item/spear | /turf/open/indestructible/plating | /area/deathmatch
+3,5: /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+4,5: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible/plating | /area/deathmatch
+7,5: /obj/effect/decal/cleanable/dirt/dust | /obj/item/flashlight/flare{start_on = 1; icon_state = "flare-on"} | /turf/open/indestructible/plating | /area/deathmatch
+9,5: /obj/effect/landmark/deathmatch_player_spawn | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+14,5: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/indestructible/plating | /area/deathmatch
+15,5: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+17,5: /turf/closed/indestructible/grille | /area/deathmatch
+1,4: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,4: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+4,4: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible/plating | /area/deathmatch
+9,4: /obj/effect/spawner/random/trash/graffiti | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+12,4: /obj/effect/spawner/random/trash/mess | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+13,4: /obj/effect/decal/cleanable/dirt/dust | /obj/item/flashlight/flare{start_on = 1; icon_state = "flare-on"} | /turf/open/indestructible/plating | /area/deathmatch
+14,4: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/indestructible/plating | /area/deathmatch
+15,4: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+17,4: /turf/closed/indestructible/reinforced | /area/deathmatch
+1,3: /turf/closed/indestructible/fakedoor/maintenance | /area/deathmatch
+3,3: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+4,3: /obj/structure/window/reinforced/spawner/directional/south | /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/indestructible/plating | /area/deathmatch
+5,3: /obj/structure/window/reinforced/spawner/directional/south | /obj/effect/spawner/structure/electrified_grille | /turf/open/indestructible/plating | /area/deathmatch
+6,3: /obj/structure/window/reinforced/spawner/directional/south | /obj/effect/spawner/structure/electrified_grille | /turf/open/indestructible/plating | /area/deathmatch
+7,3: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/indestructible/plating | /area/deathmatch
+8,3: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/indestructible/plating | /area/deathmatch
+9,3: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/indestructible/plating | /area/deathmatch
+10,3: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/indestructible/plating | /area/deathmatch
+11,3: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/indestructible/plating | /area/deathmatch
+12,3: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/indestructible/plating | /area/deathmatch
+13,3: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/indestructible/plating | /area/deathmatch
+14,3: /obj/effect/spawner/structure/electrified_grille | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/indestructible/plating | /area/deathmatch
+15,3: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt/dust | /obj/item/cardboard_cutout/adaptive{starting_cutout = "Private Security Officer"} | /turf/open/indestructible/plating | /area/deathmatch
+17,3: /turf/closed/indestructible/fakedoor/maintenance | /area/deathmatch
+1,2: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,2: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+3,2: /obj/effect/decal/cleanable/dirt/dust | /obj/item/storage/toolbox/mechanical/old | /turf/open/indestructible/plating | /area/deathmatch
+9,2: /obj/effect/decal/cleanable/dirt/dust | /obj/item/clothing/mask/gas | /turf/open/indestructible/plating | /area/deathmatch
+12,2: /obj/effect/decal/cleanable/dirt/dust | /obj/item/spear | /turf/open/indestructible/plating | /area/deathmatch
+16,2: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/plating | /area/deathmatch
+17,2: /turf/closed/indestructible/reinforced | /area/deathmatch
+1,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+2,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+3,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+4,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+5,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+6,1: /turf/closed/indestructible/fakedoor/engineering | /area/deathmatch
+7,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+8,1: /turf/closed/indestructible/grille | /area/deathmatch
+9,1: /turf/closed/indestructible/grille | /area/deathmatch
+10,1: /turf/closed/indestructible/grille | /area/deathmatch
+11,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+12,1: /turf/closed/indestructible/fakedoor/engineering | /area/deathmatch
+13,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+14,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+15,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+16,1: /turf/closed/indestructible/reinforced | /area/deathmatch
+17,1: /turf/closed/indestructible/reinforced | /area/deathmatch

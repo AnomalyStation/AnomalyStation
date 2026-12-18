@@ -1,0 +1,164 @@
+anomaly-map 1
+source _maps/shuttles/hunter/hunter_mi13_foodtruck.dmm tg 1d99bd7f
+size 13 15 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+4,15: /obj/structure/lattice | /obj/structure/marker_beacon/burgundy | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+5,15: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable/layer1 | /obj/machinery/door/poddoor{id = "foodtruck_left_window"} | /turf/open/floor/plating | /area/shuttle/hunter/mi13_foodtruck
+6,15: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable/layer1 | /obj/machinery/door/poddoor{id = "foodtruck_left_window"} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+7,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+8,15: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable/layer1 | /obj/machinery/door/poddoor{id = "foodtruck_right_window"} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+9,15: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable/layer1 | /obj/machinery/door/poddoor{id = "foodtruck_right_window"} | /turf/open/floor/plating | /area/shuttle/hunter/mi13_foodtruck
+10,15: /obj/structure/lattice | /obj/structure/marker_beacon/burgundy | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+4,14: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable/layer1 | /obj/machinery/door/poddoor{id = "foodtruck_left_window"} | /turf/open/floor/plating | /area/shuttle/hunter/mi13_foodtruck
+5,14: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable/layer1 | /obj/machinery/door/poddoor{id = "foodtruck_left_window"} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+6,14: /obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/hunter{x_offset = 6; y_offset = 1} | /obj/structure/cable/layer1 | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+7,14: /obj/structure/table/reinforced/plastitaniumglass | /obj/machinery/light/dim/directional/north | /obj/structure/cable/layer1 | /obj/machinery/button/door{id = "foodtruck_right_window"; pixel_x = 6; name = "SHUTTERS - R"} | /obj/machinery/button/door{id = "foodtruck_left_window"; pixel_x = -6; name = "SHUTTERS - L"} | /obj/item/reagent_containers/cup/glass/mug/tea{pixel_x = 8; pixel_y = -9} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+8,14: /obj/structure/cable/layer1 | /obj/machinery/computer/shuttle/hunter{req_access = list("syndicate")} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+9,14: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable/layer1 | /obj/machinery/door/poddoor{id = "foodtruck_right_window"} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+10,14: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable/layer1 | /obj/machinery/door/poddoor{id = "foodtruck_right_window"} | /turf/open/floor/plating | /area/shuttle/hunter/mi13_foodtruck
+4,13: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable/layer1 | /obj/machinery/door/poddoor{id = "foodtruck_left_window"} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+5,13: /obj/structure/closet/cardboard | /obj/structure/cable/layer1 | /obj/item/cardboard_cutout | /obj/item/cardboard_cutout | /obj/item/cardboard_cutout | /obj/item/cardboard_cutout | /obj/item/storage/crayons | /obj/item/soap/syndie{pixel_y = -7} | /obj/item/mop{pixel_y = 2; pixel_x = 4} | /obj/effect/spawner/random/trash/bucket | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+6,13: /obj/structure/chair/comfy/shuttle/tactical{dir = 1} | /obj/structure/cable/layer1 | /obj/effect/turf_decal/siding/dark_red/end{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+7,13: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/pinpointer/shuttle | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+8,13: /obj/structure/chair/comfy/shuttle/tactical{dir = 1} | /obj/structure/cable/layer1 | /obj/effect/turf_decal/siding/dark_red/end{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+9,13: /obj/structure/tank_dispenser/oxygen | /obj/structure/cable/layer1 | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+10,13: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable/layer1 | /obj/machinery/door/poddoor{id = "foodtruck_right_window"} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+2,12: /obj/structure/lattice | /obj/structure/marker_beacon/burgundy | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+4,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+5,12: /obj/effect/mob_spawn/ghost_role/human/fugitive/mi13{dir = 4} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+6,12: /obj/structure/cable/layer1 | /obj/effect/turf_decal/siding/dark_red{dir = 4} | /obj/effect/turf_decal/siding/dark_red{dir = 8} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+7,12: /obj/machinery/power/smes/magical{cable_layer = 1; name = "cybersun power storage unit"; desc = "A high-capacity superconducting magnetic energy storage (SMES) unit. Produces power via a top-secret method."} | /obj/structure/cable/layer1 | /turf/open/floor/circuit/red | /area/shuttle/hunter/mi13_foodtruck
+8,12: /obj/structure/cable/layer1 | /obj/effect/turf_decal/siding/dark_red{dir = 4} | /obj/effect/turf_decal/siding/dark_red{dir = 8} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+9,12: /obj/machinery/suit_storage_unit/syndicate{mod_type = null; suit_type = /obj/item/clothing/suit/space/syndicate/black; helmet_type = /obj/item/clothing/head/helmet/space/syndicate/black} | /obj/machinery/button/door/directional/east{id = "foodtruck_firescape"; normaldoorcontrol = 1; specialfunctions = 4; pixel_y = -10; name = "Fire Escape Bolt Switch"} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+10,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+12,12: /obj/structure/lattice | /obj/structure/marker_beacon/burgundy | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+2,11: /obj/structure/lattice | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+3,11: /obj/structure/lattice/catwalk | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+4,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+5,11: /obj/effect/turf_decal/siding/dark_red{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+6,11: /obj/structure/cable/layer1 | /obj/effect/turf_decal/siding/dark_red/corner{dir = 4} | /obj/effect/turf_decal/siding/dark_red/corner{dir = 1} | /obj/machinery/airalarm/directional/south | /obj/effect/mapping_helpers/airalarm/syndicate_access | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+7,11: /obj/machinery/light/dim/directional/south | /obj/structure/cable/layer1 | /obj/effect/turf_decal/siding/dark_red{dir = 1} | /obj/machinery/power/terminal{dir = 1; cable_layer = 1} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+8,11: /obj/machinery/power/apc/auto_name/directional/south{cable_layer = 1} | /obj/structure/cable/layer1 | /obj/effect/turf_decal/siding/dark_red/corner{dir = 4} | /obj/effect/turf_decal/siding/dark_red/corner{dir = 1} | /obj/effect/mapping_helpers/apc/syndicate_access | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+9,11: /obj/effect/turf_decal/siding/dark_red{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+10,11: /obj/machinery/door/airlock/external{name = "Fire Escape"; desc = "If you really need to escape in a hurry, try this door."; id_tag = "foodtruck_firescape"} | /obj/structure/fans/tiny | /obj/effect/mapping_helpers/airlock/access/any/syndicate/general | /obj/effect/mapping_helpers/airlock/locked | /obj/effect/mapping_helpers/airlock/cutaiwire | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+11,11: /obj/structure/lattice/catwalk | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+12,11: /obj/structure/lattice | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+1,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+2,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+3,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+4,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+5,10: /obj/machinery/door/airlock/vault{normalspeed = 0; name = "Secure Door"; desc = "An imposing looking door. It looks reinforced."} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/mapping_helpers/airlock/access/any/syndicate/general | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+6,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+7,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+8,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+9,10: /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/mapping_helpers/airlock/access/any/syndicate/general | /obj/machinery/door/airlock/vault{normalspeed = 0; name = "Secure Door"; desc = "An imposing looking door. It looks reinforced."} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+10,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+11,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+12,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+13,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+1,9: /obj/structure/fans/tiny | /obj/machinery/door/poddoor/shutters{id = "foodtruck_shutters"; dir = 8} | /obj/effect/turf_decal/stripes{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+2,9: /obj/structure/sign/poster/contraband/bountyhunters/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+3,9: /obj/structure/noticeboard/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+4,9: /obj/structure/table/reinforced | /obj/machinery/computer/security/telescreen/entertainment/directional/north | /obj/structure/railing{dir = 4} | /obj/item/reagent_containers/condiment/vinegar{pixel_y = 9} | /obj/item/reagent_containers/condiment/mayonnaise{pixel_x = 5; pixel_y = 6} | /obj/item/reagent_containers/condiment/ketchup{pixel_x = -5; pixel_y = 6} | /obj/item/reagent_containers/condiment/saltshaker{pixel_x = -2; pixel_y = -3} | /obj/item/reagent_containers/condiment/peppermill{pixel_y = -4; pixel_x = 4} | /obj/effect/turf_decal/siding/dark{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+5,9: /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+6,9: /obj/machinery/deepfryer | /obj/structure/noticeboard/directional/north | /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+7,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+8,9: /obj/machinery/vending/medical/syndicate/cybersun | /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/syndicate_access | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+9,9: /obj/effect/turf_decal/siding/dark_red{dir = 4} | /obj/effect/turf_decal/siding/dark_red{dir = 8} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+10,9: /obj/machinery/vending/clothing | /obj/structure/sign/poster/official/high_class_martini/directional/north | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+11,9: /obj/machinery/computer/records/security/syndie | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+12,9: /obj/structure/table/reinforced/plastitaniumglass | /obj/structure/sign/poster/contraband/kss13/directional/north | /obj/machinery/reagentgrinder | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+13,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "foodtruck_backroom_shutters"; dir = 4} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+1,8: /obj/structure/fans/tiny | /obj/effect/turf_decal/stripes{dir = 8} | /obj/machinery/door/poddoor/shutters{id = "foodtruck_shutters"; dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+2,8: /obj/effect/turf_decal/arrows{dir = 4} | /obj/structure/railing/corner | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+3,8: /obj/structure/railing/corner{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+4,8: /obj/machinery/light/floor | /obj/structure/table/reinforced | /obj/structure/railing{dir = 4} | /obj/effect/turf_decal/siding/dark{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+5,8: /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+6,8: /obj/structure/table/reinforced | /obj/item/food/classic_hard_shell_taco{pixel_x = 2; pixel_y = 10} | /obj/item/food/classic_hard_shell_taco{pixel_y = 8} | /obj/item/food/classic_hard_shell_taco{pixel_y = 6; pixel_x = -2} | /obj/item/food/classic_hard_shell_taco{pixel_y = 4; pixel_x = -4} | /obj/item/food/classic_hard_shell_taco{pixel_y = 2; pixel_x = -6} | /obj/item/food/classic_hard_shell_taco{pixel_x = -8} | /obj/structure/sign/poster/contraband/eat/directional/east | /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+7,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+8,8: /obj/effect/turf_decal/siding/dark_red/corner | /obj/item/storage/toolbox/syndicate | /obj/effect/turf_decal/siding/dark_red{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+9,8: /obj/effect/turf_decal/siding/dark_red | /obj/effect/turf_decal/siding/dark_red/corner{dir = 4} | /obj/effect/turf_decal/siding/dark_red/corner{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+10,8: /obj/effect/turf_decal/siding/dark_red | /obj/effect/turf_decal/siding/dark_red{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+11,8: /obj/structure/chair/comfy/shuttle/tactical{dir = 4} | /obj/effect/turf_decal/siding/dark_red/end{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+12,8: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/reagent_containers/cup/glass/mug/tea{pixel_x = 8; pixel_y = 9} | /obj/item/reagent_containers/cup/beaker{pixel_x = 8} | /obj/item/reagent_containers/cup/beaker{pixel_x = -5; pixel_y = 3} | /obj/item/reagent_containers/applicator/pill/cyanide{pixel_y = -9; pixel_x = -2} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+13,8: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "foodtruck_backroom_shutters"; dir = 4} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+1,7: /obj/structure/fans/tiny | /obj/docking_port/stationary{dir = 4; dwidth = 7; height = 15; name = "Deep Space"; shuttle_id = "huntership_home"; width = 13} | /obj/docking_port/mobile{name = "food truck"; rechargeTime = 1800; dir = 4; shuttle_id = "huntership"; port_direction = 8} | /obj/effect/turf_decal/stripes{dir = 8} | /obj/machinery/door/poddoor/shutters{id = "foodtruck_shutters"; dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+2,7: /obj/structure/railing{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+3,7: /obj/structure/railing{dir = 8} | /obj/effect/turf_decal/arrows{pixel_y = 16} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+4,7: /obj/structure/table/reinforced | /obj/structure/railing{dir = 4} | /obj/effect/turf_decal/siding/dark{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+5,7: /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+6,7: /obj/structure/closet/secure_closet/freezer/empty | /obj/machinery/light/dim/directional/east | /obj/item/food/fries{pixel_x = -2; pixel_y = -8} | /obj/item/food/fries{pixel_y = -11} | /obj/item/food/fries{pixel_x = 3; pixel_y = -7} | /obj/item/food/fries{pixel_x = -3; pixel_y = -3} | /obj/item/food/fries{pixel_x = -3} | /obj/item/food/fries{pixel_x = 5; pixel_y = -2} | /obj/item/food/burger/cheese{pixel_y = 7; pixel_x = -5} | /obj/item/food/burger/cheese{pixel_y = 7; pixel_x = 5} | /obj/item/food/fishandchips{pixel_y = -8} | /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+7,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+8,7: /obj/machinery/light/dim/directional/west | /obj/effect/turf_decal/siding/dark_red{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+9,7: /obj/machinery/fugitive_capture | /turf/open/floor/circuit/red | /area/shuttle/hunter/mi13_foodtruck
+10,7: /obj/effect/mob_spawn/ghost_role/human/fugitive/mi13{dir = 4} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+11,7: /obj/machinery/computer/camera_advanced/syndie{dir = 1} | /turf/open/floor/circuit/red | /area/shuttle/hunter/mi13_foodtruck
+12,7: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/reagent_containers/syringe{pixel_y = -3; pixel_x = -5} | /obj/item/reagent_containers/dropper{pixel_y = 6; pixel_x = -3} | /obj/item/reagent_containers/cup/beaker/large{pixel_y = 6; pixel_x = 8} | /obj/item/reagent_containers/applicator/pill/cyanide{pixel_y = -6; pixel_x = 10} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+13,7: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "foodtruck_backroom_shutters"; dir = 4} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+1,6: /obj/structure/fans/tiny | /obj/effect/turf_decal/stripes{dir = 8} | /obj/machinery/door/poddoor/shutters{id = "foodtruck_shutters"; dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+2,6: /obj/structure/railing{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+3,6: /obj/effect/turf_decal/arrows | /obj/structure/railing{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+4,6: /obj/structure/table/reinforced | /obj/structure/railing{dir = 4} | /obj/effect/turf_decal/siding/dark{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+5,6: /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+6,6: /obj/machinery/vending/dinnerware | /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/syndicate_access | /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+7,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+8,6: /obj/effect/turf_decal/siding/dark_red{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+9,6: /obj/machinery/fugitive_locator | /turf/open/floor/circuit/red | /area/shuttle/hunter/mi13_foodtruck
+10,6: /obj/effect/mob_spawn/ghost_role/human/fugitive/mi13/chef{dir = 4} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+11,6: /obj/machinery/computer/crew/syndie | /turf/open/floor/circuit/red | /area/shuttle/hunter/mi13_foodtruck
+12,6: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/binoculars{pixel_y = 10} | /obj/item/storage/box/zipties{pixel_y = -4; pixel_x = 4} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+13,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "foodtruck_backroom_shutters"; dir = 4} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+1,5: /obj/structure/fans/tiny | /obj/effect/turf_decal/stripes{dir = 8} | /obj/machinery/door/poddoor/shutters{id = "foodtruck_shutters"; dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+2,5: /obj/effect/turf_decal/arrows{dir = 8; pixel_x = 16} | /obj/structure/railing/corner{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+3,5: /obj/structure/railing/corner{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+4,5: /obj/machinery/light/floor | /obj/structure/table/reinforced | /obj/structure/railing{dir = 4} | /obj/effect/turf_decal/siding/dark{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+5,5: /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+6,5: /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+7,5: /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/mapping_helpers/airlock/access/any/syndicate/general | /obj/machinery/door/airlock/vault{normalspeed = 0; name = "Secure Door"; desc = "An imposing looking door. It looks reinforced."} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+8,5: /obj/effect/turf_decal/siding/dark_red/corner{dir = 4} | /obj/effect/turf_decal/siding/dark_red | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+9,5: /obj/effect/turf_decal/siding/dark_red{dir = 1} | /obj/effect/turf_decal/siding/dark_red | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+10,5: /obj/effect/turf_decal/siding/dark_red{dir = 1} | /obj/effect/turf_decal/siding/dark_red | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+11,5: /obj/structure/chair/comfy/shuttle/tactical{dir = 4} | /obj/effect/turf_decal/siding/dark_red/end{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+12,5: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/ammo_box/c9mm{pixel_x = 5; pixel_y = 8} | /obj/item/ammo_box/magazine/m9mm/ap{pixel_x = -7} | /obj/item/ammo_box/magazine/m9mm/ap | /obj/item/ammo_box/magazine/m9mm/ap{pixel_x = 7} | /obj/effect/turf_decal/siding/dark_red{dir = 1} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+13,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "foodtruck_backroom_shutters"; dir = 4} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+1,4: /obj/structure/fans/tiny | /obj/effect/turf_decal/stripes{dir = 8} | /obj/machinery/door/poddoor/shutters{id = "foodtruck_shutters"; dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+2,4: /obj/structure/sign/poster/contraband/donk_co/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+3,4: /obj/structure/sign/poster/ripped/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+4,4: /obj/machinery/door/window/brigdoor/right/directional/east{req_access = list("syndicate")} | /obj/effect/turf_decal/caution/stand_clear{dir = 8} | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/siding/dark{dir = 4} | /obj/effect/turf_decal/siding/dark{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+5,4: /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+6,4: /obj/machinery/button/door/directional/east{id = "foodtruck_shutters"; name = "External Shutter Switch"} | /obj/structure/table/reinforced | /obj/item/storage/cans/sixsoda | /turf/open/floor/iron/kitchen/small | /area/shuttle/hunter/mi13_foodtruck
+7,4: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+8,4: /obj/structure/closet/crate/freezer | /obj/machinery/button/door/directional/west{name = "External Shutter Switch"; id = "foodtruck_backroom_shutters"} | /obj/item/pizzabox/margherita{pixel_y = 5} | /obj/item/food/burrito{pixel_x = -9; pixel_y = 2} | /obj/item/food/burrito{pixel_x = -1; pixel_y = 2} | /obj/item/food/burrito{pixel_x = 8; pixel_y = 2} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+9,4: /obj/structure/closet/crate/cardboard/mothic | /obj/item/storage/box/mothic_rations{pixel_x = -6; pixel_y = 7} | /obj/item/storage/box/mothic_rations{pixel_x = 8; pixel_y = 7} | /obj/item/storage/box/mothic_rations{pixel_x = -6; pixel_y = -1} | /obj/item/storage/box/mothic_rations{pixel_x = 8; pixel_y = -1} | /obj/item/poster/random_contraband{poster_type = /obj/structure/sign/poster/contraband/mothic_rations; name = "mothic ration poster"; desc = "A rolled up poster."; pixel_y = 7} | /turf/open/floor/mineral/plastitanium | /area/shuttle/hunter/mi13_foodtruck
+10,4: /obj/structure/table/optable | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+11,4: /obj/machinery/computer/operating{dir = 1} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+12,4: /obj/structure/table/reinforced/plastitaniumglass | /obj/effect/spawner/surgery_tray/full | /obj/structure/sign/poster/contraband/hacking_guide/directional/south | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+13,4: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "foodtruck_backroom_shutters"; dir = 4} | /turf/open/floor/circuit/red/off | /area/shuttle/hunter/mi13_foodtruck
+1,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+2,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+3,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+4,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+5,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+6,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+7,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+8,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+9,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+10,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+11,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+12,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+13,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/hunter/mi13_foodtruck
+2,2: /obj/structure/marker_beacon/burgundy | /obj/structure/lattice | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+3,2: /obj/machinery/power/shuttle_engine/heater | /turf/closed/wall/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+4,2: /obj/machinery/power/shuttle_engine/heater | /turf/closed/wall/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+5,2: /obj/structure/lattice | /obj/structure/marker_beacon/burgundy | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+9,2: /obj/structure/lattice | /obj/structure/marker_beacon/burgundy | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+10,2: /obj/machinery/power/shuttle_engine/heater | /turf/closed/wall/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+11,2: /obj/machinery/power/shuttle_engine/heater | /turf/closed/wall/mineral/titanium | /area/shuttle/hunter/mi13_foodtruck
+12,2: /obj/structure/marker_beacon/burgundy | /obj/structure/lattice | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+3,1: /obj/machinery/power/shuttle_engine/propulsion/left | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+4,1: /obj/machinery/power/shuttle_engine/propulsion/right | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+10,1: /obj/machinery/power/shuttle_engine/propulsion/left | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck
+11,1: /obj/machinery/power/shuttle_engine/propulsion/right | /turf/template_noop | /area/shuttle/hunter/mi13_foodtruck

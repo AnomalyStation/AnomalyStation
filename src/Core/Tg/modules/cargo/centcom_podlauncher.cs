@@ -245,7 +245,7 @@ public partial class datum_centcom_podlauncher : datum
             ////////////////////////////UTILITIES//////////////////
             case "gamePanel":
                 holder.holder?.Game(holder.mob);
-                // BLACKBOX_LOG_ADMIN_VERB("Game Panel"): the blackbox (not translated)
+                BLACKBOX_LOG_ADMIN_VERB("Game Panel");
                 return TRUE;
             case "buildMode":
             {
@@ -253,7 +253,7 @@ public partial class datum_centcom_podlauncher : datum
                 if (holder_mob != null && ((int)Dm.num(holder.holder?.rank_flags()) & R_BUILD) != 0)
                 {
                     togglebuildmode(holder_mob);
-                    // BLACKBOX_LOG_ADMIN_VERB("Toggle Build Mode"): the blackbox (not translated)
+                    BLACKBOX_LOG_ADMIN_VERB("Toggle Build Mode");
                 }
                 return TRUE;
             }

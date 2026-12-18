@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file (M9 slice E: the crew manifest): GLOB.manifest, a joining crew member's records, the manifest by department, its
 // html and its CrewManifest window; M10 slice F: the round start's build; gaps SC2: change_pictures recreates the records' photos.
-// Left out with a comment or a marked leaf: the blackbox's roundstart manifest (the database). The var block is generated (D111).
+// The var block is generated (D111).
 
 // tg: code/datums/records/manifest.dm:1  GLOBAL_DATUM_INIT(manifest, /datum/manifest, new)
 public partial class datum_controller_global_vars : datum_controller
@@ -48,7 +48,8 @@ public partial class datum_manifest : datum
                 inject(readied_player.new_character as mob_living_carbon_human);
             CHECK_TICK();
         }
-        // if(length(players_to_log)) SSblackbox.ReportRoundstartManifest(players_to_log): the database's manifest table (the SQL database: never, translation-rules 13)
+        if (Dm.truthy(length(players_to_log)))
+            SSblackbox.ReportRoundstartManifest(players_to_log);
     }
 
     /// Gets the current manifest.

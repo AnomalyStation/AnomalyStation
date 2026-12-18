@@ -7,6 +7,7 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_disabled;
 
 #include "res://shaders/light_grid.gdshaderinc"
+#include "res://shaders/emission_mask.gdshaderinc"
 #define ANOMALY_PICTURE_LIGHT
 #include "res://shaders/world_light.gdshaderinc"
 #include "res://shaders/depth_order.gdshaderinc"
@@ -90,7 +91,7 @@ void fragment() {
 	c.rgb = anomaly_previewed(c.rgb, v_world - vec3(0.0, 0.3, 0.0), 0.0); // the editor's preview, asked where the picture stands
 	ALBEDO = fullbright > 0.0 ? vec3(0.0) : c.rgb;
 	ROUGHNESS = 1.0;
-	EMISSION = c.rgb * (fullbright > 0.0 ? vec3(fullbright) : anomaly_grid_light(v_world));
+	EMISSION = c.rgb * (fullbright > 0.0 ? vec3(fullbright) : anomaly_emissive_light(anomaly_grid_light(v_world), texture(emission_mask, UV).rgb));
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}

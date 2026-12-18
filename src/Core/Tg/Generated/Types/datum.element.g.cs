@@ -578,9 +578,9 @@ public partial class datum_element_consumable_mob
 [DmPath("/datum/element/content_barfer")]
 public partial class datum_element_content_barfer { }
 
-// tg: code/datums/elements/corrupted_organ.dm:5
-[DmPath("/datum/element/corrupted_organ"), DmGeneratedOnly, DmInert]
-public partial class datum_element_corrupted_organ : datum_element { }
+// tg: code/datums/elements/corrupted_organ.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/element/corrupted_organ")]
+public partial class datum_element_corrupted_organ { }
 
 // tg: code/datums/elements/crackable.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/crackable")]
@@ -733,9 +733,9 @@ public partial class datum_element_death_gases : datum_element
     }
 }
 
-// tg: code/datums/elements/delete_on_drop.dm:5
-[DmPath("/datum/element/delete_on_drop"), DmGeneratedOnly, DmInert]
-public partial class datum_element_delete_on_drop : datum_element
+// tg: code/datums/elements/delete_on_drop.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/element/delete_on_drop")]
+public partial class datum_element_delete_on_drop
 {
     public DmList myvar; // tg: code/datums/elements/delete_on_drop.dm:5
 
@@ -1200,9 +1200,9 @@ public partial class datum_element_give_turf_traits
     }
 }
 
-// tg: code/datums/elements/glass_pacifist.dm:4
-[DmPath("/datum/element/glass_pacifist"), DmGeneratedOnly, DmInert]
-public partial class datum_element_glass_pacifist : datum_element { }
+// tg: code/datums/elements/glass_pacifist.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/element/glass_pacifist")]
+public partial class datum_element_glass_pacifist { }
 
 // tg: code/datums/elements/gravedigger.dm:5 (the var block of a hand-written class)
 [DmPath("/datum/element/gravedigger")]
@@ -1304,9 +1304,9 @@ public partial class datum_element_immerse
     }
 }
 
-// tg: code/datums/elements/inverted_movement.dm:3
-[DmPath("/datum/element/inverted_movement"), DmGeneratedOnly, DmInert]
-public partial class datum_element_inverted_movement : datum_element { }
+// tg: code/datums/elements/inverted_movement.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/inverted_movement")]
+public partial class datum_element_inverted_movement { }
 
 // tg: code/datums/elements/item_fov.dm:3
 [DmPath("/datum/element/item_fov"), DmGeneratedOnly, DmInert]
@@ -1727,9 +1727,9 @@ public partial class datum_element_cultist_pet : datum_element
     }
 }
 
-// tg: code/datums/elements/pick_and_drop_only.dm:3
-[DmPath("/datum/element/pick_and_drop_only"), DmGeneratedOnly, DmInert]
-public partial class datum_element_pick_and_drop_only : datum_element
+// tg: code/datums/elements/pick_and_drop_only.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/pick_and_drop_only")]
+public partial class datum_element_pick_and_drop_only
 {
     // tg: code/datums/elements/pick_and_drop_only.dm:3
     public datum_element_pick_and_drop_only()

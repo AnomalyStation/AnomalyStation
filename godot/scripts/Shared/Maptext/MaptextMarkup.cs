@@ -605,7 +605,7 @@ public static class MaptextMarkup
         ["pink"] = 0xFFC0CBFF, ["brown"] = 0xA52A2AFF, ["gold"] = 0xFFD700FF,
     };
 
-    /// <summary>A colour as <c>0xRRGGBBAA</c>: <c>#rgb</c>, <c>#rrggbb</c>, <c>#rrggbbaa</c> or an HTML colour name.</summary>
+    /// <summary>A colour as <c>0xRRGGBBAA</c>: <c>#rgb</c>, <c>#rrggbb</c>, <c>#rrggbbaa</c> or an HTML colour name (any CSS name).</summary>
     public static bool TryColor(string text, out uint rgba)
     {
         rgba = 0xFFFFFFFF;
@@ -621,7 +621,7 @@ public static class MaptextMarkup
             return true;
         }
 
-        return Named.TryGetValue(text, out rgba);
+        return Named.TryGetValue(text, out rgba) || CssColors.TryName(text, out rgba);
     }
 
     private static bool TryFont(string text, out MaptextFont font)

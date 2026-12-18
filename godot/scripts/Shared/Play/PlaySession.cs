@@ -210,6 +210,7 @@ public sealed class PlaySession
     /// </summary>
     public CameraOffsets CameraFrame(double dtSeconds)
     {
+        SyncKeyLayout();
         Camera.HeadBob = Options.HeadBob;
         Camera.Shake = Options.CameraShake;
         Camera.FloatBob = Options.ZeroGBob;
@@ -528,6 +529,23 @@ public sealed class PlaySession
             SayChannel = message.Channel,
             SayVisible = message.Visible,
         });
+    }
+
+    // Protocol version 119: the player's keys go to the server on joining and after a rebind (it names them in tutorials); a change is told at most once a second
+    private string _keyLayoutSent;
+    private double _keyLayoutAt = double.NegativeInfinity;
+
+    private void SyncKeyLayout()
+    {
+        if (_feed.Phase != FeedPhase.Playing || Environment.TickCount64 / 1000.0 - _keyLayoutAt < 1.5)
+            return;
+        KeyLayoutMessage layout = KeyLayouts.Of(Options.Bindings);
+        string text = string.Join('\n', layout.Entries.Select(e => e.Name + " " + string.Join(' ', e.Keys)));
+        if (text == _keyLayoutSent)
+            return;
+        _keyLayoutSent = text;
+        _keyLayoutAt = Environment.TickCount64 / 1000.0;
+        _feed.SendKeyLayout(layout);
     }
 
     // DV1083–1085, DV1091: send the SS14 faithful switch before the first click, interact, key or verb after a preset change.

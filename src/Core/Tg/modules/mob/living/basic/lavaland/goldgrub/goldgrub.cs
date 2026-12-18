@@ -150,7 +150,7 @@ public partial class mob_living_basic_mining_goldgrub : mob_living_basic_mining
     {
         object dot = await base.update_overlays(__extra);
         if (Dm.truthy(has_emissive))
-            Dm.Deferred("code/modules/mob/living/basic/lavaland/goldgrub/goldgrub.dm:151", "update_overlays: emissive_appearance(icon, \"[icon_state]_e\", src), the goldgrub's glow in the dark (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e", icon_state), this));
         return dot;
     }
 

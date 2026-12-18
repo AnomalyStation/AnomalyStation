@@ -554,8 +554,8 @@ public partial class datum_status_effect_grouped_nearsighted
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/dreams.dm:2
-[DmPath("/datum/status_effect/grouped/heretic_dreams"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/heretic/status_effects/dreams.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/grouped/heretic_dreams")]
 public partial class datum_status_effect_grouped_heretic_dreams : datum_status_effect_grouped
 {
     public float dreaming_cooldown = 0; // tg: code/modules/antagonists/heretic/status_effects/dreams.dm:7
@@ -2409,9 +2409,9 @@ public partial class datum_status_effect_incapacitating_immobilized_wizard_tenta
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:58
-[DmPath("/datum/status_effect/incapacitating/paralyzed/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_incapacitating_paralyzed_revenant : datum_status_effect_incapacitating_paralyzed
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:58 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/incapacitating/paralyzed/revenant")]
+public partial class datum_status_effect_incapacitating_paralyzed_revenant
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:58
     public datum_status_effect_incapacitating_paralyzed_revenant()
@@ -2727,9 +2727,9 @@ public partial class datum_status_effect_careful_driving
     }
 }
 
-// tg: code/datums/status_effects/debuffs/debuffs.dm:1173
-[DmPath("/datum/status_effect/midas_blight"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_midas_blight : datum_status_effect
+// tg: code/datums/status_effects/debuffs/debuffs.dm:1173 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/midas_blight")]
+public partial class datum_status_effect_midas_blight
 {
     public string midas_state = "midas_1"; // tg: code/datums/status_effects/debuffs/debuffs.dm:1180
     public float goldscale = 30; // tg: code/datums/status_effects/debuffs/debuffs.dm:1182
@@ -3413,9 +3413,9 @@ public partial class datum_status_effect_temperature_over_time_chip_overheat : d
     }
 }
 
-// tg: code/datums/status_effects/debuffs/terrified.dm:7
-[DmPath("/datum/status_effect/terrified"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_terrified : datum_status_effect
+// tg: code/datums/status_effects/debuffs/terrified.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/terrified")]
+public partial class datum_status_effect_terrified
 {
     // tg: code/datums/status_effects/debuffs/terrified.dm:7
     public datum_status_effect_terrified()
@@ -3795,9 +3795,9 @@ public partial class datum_status_effect_darkness_adapted
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_curses.dm:240
-[DmPath("/datum/status_effect/race_swap"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_race_swap : datum_status_effect
+// tg: code/modules/antagonists/heretic/heretic_curses.dm:240 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/race_swap")]
+public partial class datum_status_effect_race_swap
 {
     public object old_species; // tg: code/modules/antagonists/heretic/heretic_curses.dm:246
 
@@ -3812,9 +3812,9 @@ public partial class datum_status_effect_race_swap : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:158
-[DmPath("/datum/status_effect/crimson_cleaver_curse"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_crimson_cleaver_curse : datum_status_effect
+// tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:158 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/crimson_cleaver_curse")]
+public partial class datum_status_effect_crimson_cleaver_curse
 {
     public float curse_timer = 0; // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:162
     public float curse_level = 0; // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:164
@@ -3828,9 +3828,9 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:85
-[DmPath("/datum/status_effect/eldritch_sleep"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_sleep : datum_status_effect
+// tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:85 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_sleep")]
+public partial class datum_status_effect_eldritch_sleep
 {
     public DmList sleeping_traits; // tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:92
 
@@ -3868,9 +3868,9 @@ public partial class datum_status_effect_void_prison : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:12
-[DmPath("/datum/status_effect/unholy_determination"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_unholy_determination : datum_status_effect
+// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:12 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/unholy_determination")]
+public partial class datum_status_effect_unholy_determination
 {
     public float heal_per_second = 0.25f; // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:17
 
@@ -3884,9 +3884,9 @@ public partial class datum_status_effect_unholy_determination : datum_status_eff
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:3
-[DmPath("/datum/status_effect/heretic_curse"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_curse : datum_status_effect
+// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_curse")]
+public partial class datum_status_effect_heretic_curse
 {
     public mob_living the_curser; // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:7
     public float consequence_cooldown = 0; // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_curse.dm:9
@@ -3958,9 +3958,9 @@ public partial class datum_status_effect_realignment : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:117
-[DmPath("/datum/status_effect/shadow_cloak"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_shadow_cloak : datum_status_effect
+// tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:117 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/shadow_cloak")]
+public partial class datum_status_effect_shadow_cloak
 {
     public float damage_sustained = 0; // tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:121
     public float damage_before_reveal = 25; // tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:123
@@ -4000,22 +4000,9 @@ public partial class datum_status_effect_cosmic_beam : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:5
-[DmPath("/datum/status_effect/crucible_soul"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_crucible_soul : datum_status_effect
-{
-    public Type location; // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:11
-
-    // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:5
-    public datum_status_effect_crucible_soul()
-    {
-        id = "Blessing of Crucible Soul";
-        status_type = 3;
-        duration = 400;
-        alert_type = typeof(atom_movable_screen_alert_status_effect_crucible_soul);
-        show_duration = 1;
-    }
-}
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:5 (the vars the hand-written class does not declare)
+[DmPath("/datum/status_effect/crucible_soul")]
+public partial class datum_status_effect_crucible_soul { }
 
 // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:48
 [DmPath("/datum/status_effect/crucible_soul_cooldown"), DmGeneratedOnly]
@@ -4033,9 +4020,9 @@ public partial class datum_status_effect_crucible_soul_cooldown : datum_status_e
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:57
-[DmPath("/datum/status_effect/duskndawn"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_duskndawn : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:57 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/duskndawn")]
+public partial class datum_status_effect_duskndawn
 {
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:57
     public datum_status_effect_duskndawn()
@@ -4048,9 +4035,9 @@ public partial class datum_status_effect_duskndawn : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:72
-[DmPath("/datum/status_effect/marshal"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_marshal : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/marshal")]
+public partial class datum_status_effect_marshal
 {
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:72
     public datum_status_effect_marshal()
@@ -4134,9 +4121,9 @@ public partial class datum_status_effect_moon_grasp_hide : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:366
-[DmPath("/datum/status_effect/heretic_lastresort"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_lastresort : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:366 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_lastresort")]
+public partial class datum_status_effect_heretic_lastresort
 {
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:366
     public datum_status_effect_heretic_lastresort()
@@ -4149,9 +4136,9 @@ public partial class datum_status_effect_heretic_lastresort : datum_status_effec
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:3
-[DmPath("/datum/status_effect/forced_combat"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_forced_combat : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/forced_combat")]
+public partial class datum_status_effect_forced_combat
 {
     public float num_attacks = 1E+31f; // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:9
 
@@ -4166,9 +4153,9 @@ public partial class datum_status_effect_forced_combat : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:44
-[DmPath("/datum/status_effect/forced_combat/amok"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_forced_combat_amok : datum_status_effect_forced_combat
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:44 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/forced_combat/amok")]
+public partial class datum_status_effect_forced_combat_amok
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:44
     public datum_status_effect_forced_combat_amok()
@@ -4195,9 +4182,9 @@ public partial class datum_status_effect_cloudstruck : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:77
-[DmPath("/datum/status_effect/corrosion_curse"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_corrosion_curse : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:77 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/corrosion_curse")]
+public partial class datum_status_effect_corrosion_curse
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:77
     public datum_status_effect_corrosion_curse()
@@ -4276,9 +4263,9 @@ public partial class datum_status_effect_moon_slept : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:275
-[DmPath("/datum/status_effect/eldritch_painting"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_painting : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:275 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_painting")]
+public partial class datum_status_effect_eldritch_painting
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:275
     public datum_status_effect_eldritch_painting()
@@ -4291,9 +4278,9 @@ public partial class datum_status_effect_eldritch_painting : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:310
-[DmPath("/datum/status_effect/eldritch_painting/weeping"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_painting_weeping : datum_status_effect_eldritch_painting
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:310 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_painting/weeping")]
+public partial class datum_status_effect_eldritch_painting_weeping
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:310
     public datum_status_effect_eldritch_painting_weeping()
@@ -4304,9 +4291,9 @@ public partial class datum_status_effect_eldritch_painting_weeping : datum_statu
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:328
-[DmPath("/datum/status_effect/eldritch_painting/desire"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_painting_desire : datum_status_effect_eldritch_painting
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:328 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_painting/desire")]
+public partial class datum_status_effect_eldritch_painting_desire
 {
     public float hunger_rate = 15; // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:331
 
@@ -4319,7 +4306,7 @@ public partial class datum_status_effect_eldritch_painting_desire : datum_status
 }
 
 // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:364
-[DmPath("/datum/status_effect/eldritch_painting/desire/permanent"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/status_effect/eldritch_painting/desire/permanent"), DmGeneratedOnly]
 public partial class datum_status_effect_eldritch_painting_desire_permanent : datum_status_effect_eldritch_painting_desire
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:364
@@ -4329,9 +4316,9 @@ public partial class datum_status_effect_eldritch_painting_desire_permanent : da
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:368
-[DmPath("/datum/status_effect/eldritch_painting/beauty"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_painting_beauty : datum_status_effect_eldritch_painting
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:368 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_painting/beauty")]
+public partial class datum_status_effect_eldritch_painting_beauty
 {
     public float scratch_damage = 3; // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:372
 
@@ -4344,9 +4331,9 @@ public partial class datum_status_effect_eldritch_painting_beauty : datum_status
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:397
-[DmPath("/datum/status_effect/eldritch_painting/rusting"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_painting_rusting : datum_status_effect_eldritch_painting
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:397 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch_painting/rusting")]
+public partial class datum_status_effect_eldritch_painting_rusting
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:397
     public datum_status_effect_eldritch_painting_rusting()
@@ -4377,9 +4364,9 @@ public partial class datum_status_effect_moon_parade : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/ghoul.dm:2
-[DmPath("/datum/status_effect/ghoul"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_ghoul : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/ghoul.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/ghoul")]
+public partial class datum_status_effect_ghoul
 {
     public object new_max_health; // tg: code/modules/antagonists/heretic/status_effects/ghoul.dm:7
     public object stamina_mod_applied; // tg: code/modules/antagonists/heretic/status_effects/ghoul.dm:9
@@ -4604,8 +4591,8 @@ public partial class datum_status_effect_heretic_passive_void : datum_status_eff
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:2
-[DmPath("/datum/status_effect/eldritch"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch")]
 public partial class datum_status_effect_eldritch : datum_status_effect
 {
     public mutable_appearance marked_underlay; // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:8
@@ -4767,9 +4754,9 @@ public partial class datum_status_effect_void_conduit : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:6
-[DmPath("/datum/status_effect/planet_allergy"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_planet_allergy : datum_status_effect
+// tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/planet_allergy")]
+public partial class datum_status_effect_planet_allergy
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:6
     public datum_status_effect_planet_allergy()
@@ -4780,9 +4767,9 @@ public partial class datum_status_effect_planet_allergy : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:20
-[DmPath("/datum/status_effect/void_chomped"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_void_chomped : datum_status_effect
+// tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/void_chomped")]
+public partial class datum_status_effect_void_chomped
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:20
     public datum_status_effect_void_chomped()
@@ -4796,7 +4783,7 @@ public partial class datum_status_effect_void_chomped : datum_status_effect
 }
 
 // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:138 (the var block of a hand-written class)
-[DmPath("/datum/status_effect/teleport_flux"), DmInert]
+[DmPath("/datum/status_effect/teleport_flux")]
 public partial class datum_status_effect_teleport_flux
 {
     public float tp_damage = 15; // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:146
@@ -4815,7 +4802,7 @@ public partial class datum_status_effect_teleport_flux
 }
 
 // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:186 (the var block of a hand-written class)
-[DmPath("/datum/status_effect/teleport_flux/perma"), DmInert]
+[DmPath("/datum/status_effect/teleport_flux/perma")]
 public partial class datum_status_effect_teleport_flux_perma
 {
     // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:186
@@ -5081,9 +5068,9 @@ public partial class datum_status_effect_overwatch_immune
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:3
-[DmPath("/datum/status_effect/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_revenant : datum_status_effect
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/revenant")]
+public partial class datum_status_effect_revenant
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:3
     public datum_status_effect_revenant()
@@ -5094,9 +5081,9 @@ public partial class datum_status_effect_revenant : datum_status_effect
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:13
-[DmPath("/datum/status_effect/revenant/revealed"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_revenant_revealed : datum_status_effect_revenant
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:13 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/revenant/revealed")]
+public partial class datum_status_effect_revenant_revealed
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:13
     public datum_status_effect_revenant_revealed()
@@ -5105,9 +5092,9 @@ public partial class datum_status_effect_revenant_revealed : datum_status_effect
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:37
-[DmPath("/datum/status_effect/revenant/inhibited"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_revenant_inhibited : datum_status_effect_revenant
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:37 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/revenant/inhibited")]
+public partial class datum_status_effect_revenant_inhibited
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_effects.dm:37
     public datum_status_effect_revenant_inhibited()
@@ -5116,9 +5103,9 @@ public partial class datum_status_effect_revenant_inhibited : datum_status_effec
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:18
-[DmPath("/datum/status_effect/carp_invigoration"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_carp_invigoration : datum_status_effect
+// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:18 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/carp_invigoration")]
+public partial class datum_status_effect_carp_invigoration
 {
     // tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:18
     public datum_status_effect_carp_invigoration()

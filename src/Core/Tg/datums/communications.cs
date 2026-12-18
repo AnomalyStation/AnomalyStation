@@ -67,7 +67,7 @@ public partial class datum_communciations_controller : datum
         }
         // tg: :55
         user.log_talk(input, LOG_SAY, tag: "priority announcement");
-        message_admins(Dm.text("[] has made a priority announcement.", key_name_admin(user))); // tg: ADMIN_LOOKUPFLW(user): the admin links (M10+)
+        message_admins(Dm.text("[] has made a priority announcement.", ADMIN_LOOKUPFLW(user)));
         return null;
     }
 

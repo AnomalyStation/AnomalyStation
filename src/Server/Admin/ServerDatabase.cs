@@ -279,6 +279,130 @@ public sealed partial class ServerDatabase : IRoundDatabase, IDisposable
             tutorial_key TEXT NOT NULL,
             UNIQUE (ckey, tutorial_key));
         """,
+        // 7: the blackbox's tables (SQL/tgstation_schema.sql): the round's statistics (feedback), the population count, the deaths, the
+        // citations and the crew manifest
+        """
+        CREATE TABLE feedback (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            datetime TEXT NOT NULL,
+            round_id INTEGER NULL,
+            key_name TEXT NOT NULL,
+            key_type TEXT NOT NULL CHECK (key_type IN ('text', 'amount', 'tally', 'nested tally', 'associative')),
+            version INTEGER NOT NULL,
+            json TEXT NOT NULL);
+        CREATE TABLE legacy_population (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            playercount INTEGER NULL,
+            admincount INTEGER NULL,
+            time TEXT NOT NULL,
+            server_ip INTEGER NOT NULL DEFAULT 0,
+            server_port INTEGER NOT NULL,
+            round_id INTEGER NULL);
+        CREATE TABLE death (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            pod TEXT NOT NULL,
+            x_coord INTEGER NOT NULL,
+            y_coord INTEGER NOT NULL,
+            z_coord INTEGER NOT NULL,
+            mapname TEXT NOT NULL,
+            server_ip INTEGER NOT NULL DEFAULT 0,
+            server_port INTEGER NOT NULL,
+            round_id INTEGER NULL,
+            tod TEXT NOT NULL,
+            job TEXT NOT NULL,
+            special TEXT NULL,
+            name TEXT NOT NULL,
+            byondkey TEXT NOT NULL,
+            laname TEXT NULL,
+            lakey TEXT NULL,
+            bruteloss INTEGER NOT NULL,
+            brainloss INTEGER NOT NULL,
+            fireloss INTEGER NOT NULL,
+            oxyloss INTEGER NOT NULL,
+            toxloss INTEGER NOT NULL,
+            cloneloss INTEGER NULL DEFAULT 0,
+            staminaloss INTEGER NOT NULL,
+            last_words TEXT NULL,
+            suicide INTEGER NOT NULL DEFAULT 0);
+        CREATE TABLE citation (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            round_id INTEGER NULL,
+            server_ip INTEGER NOT NULL DEFAULT 0,
+            server_port INTEGER NOT NULL,
+            citation TEXT NOT NULL,
+            action TEXT NOT NULL DEFAULT '',
+            sender TEXT NOT NULL DEFAULT '',
+            sender_ic TEXT NOT NULL DEFAULT '',
+            recipient TEXT NOT NULL DEFAULT '',
+            crime TEXT NOT NULL,
+            crime_desc TEXT NULL DEFAULT NULL,
+            fine INTEGER NULL DEFAULT NULL,
+            paid INTEGER NULL DEFAULT 0,
+            timestamp TEXT NOT NULL,
+            UNIQUE (round_id, server_ip, server_port, citation));
+        CREATE TABLE manifest (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            server_ip INTEGER NOT NULL DEFAULT 0,
+            server_port INTEGER NOT NULL,
+            round_id INTEGER NOT NULL,
+            ckey TEXT NOT NULL,
+            character_name TEXT NOT NULL,
+            job TEXT NOT NULL,
+            special TEXT NULL DEFAULT NULL,
+            latejoin INTEGER NOT NULL DEFAULT 0,
+            timestamp TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')));
+        """,
+        // 8: the launcher account that holds each key (the hub token's sub, D447), tg's player columns the port lacked (the computer id
+        // stays empty: the port's clients have none) and tg's connection_log (SQL/tgstation_schema.sql:134)
+        """
+        ALTER TABLE player ADD COLUMN account_id TEXT NULL;
+        ALTER TABLE player ADD COLUMN computerid TEXT NOT NULL DEFAULT '';
+        ALTER TABLE player ADD COLUMN lastadminrank TEXT NOT NULL DEFAULT 'Player';
+        ALTER TABLE player ADD COLUMN accountjoindate TEXT NULL;
+        CREATE UNIQUE INDEX idx_player_account ON player (account_id);
+        CREATE TABLE connection_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            datetime TEXT NULL,
+            server_ip INTEGER NOT NULL DEFAULT 0,
+            server_port INTEGER NOT NULL,
+            round_id INTEGER NULL,
+            ckey TEXT NULL,
+            ip TEXT NULL,
+            computerid TEXT NULL);
+        """,
+        // 9: the round row's last columns (tg's shutdown time, commit, end state, escape shuttle and map), and tg's admin, admin_ranks,
+        // admin_log and schema_revision tables (SQL/tgstation_schema.sql), empty: the admins are config/admins.txt's (DV193), and this
+        // file's schema version is PRAGMA user_version
+        """
+        ALTER TABLE round ADD COLUMN shutdown_datetime TEXT NULL;
+        ALTER TABLE round ADD COLUMN commit_hash TEXT NULL;
+        ALTER TABLE round ADD COLUMN end_state TEXT NULL;
+        ALTER TABLE round ADD COLUMN shuttle_name TEXT NULL;
+        ALTER TABLE round ADD COLUMN map_name TEXT NULL;
+        CREATE TABLE admin (
+            ckey TEXT PRIMARY KEY,
+            rank TEXT NOT NULL,
+            feedback TEXT NULL);
+        CREATE TABLE admin_ranks (
+            rank TEXT PRIMARY KEY,
+            flags INTEGER NOT NULL,
+            exclude_flags INTEGER NOT NULL,
+            can_edit_flags INTEGER NOT NULL);
+        CREATE TABLE admin_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            datetime TEXT NOT NULL,
+            round_id INTEGER NULL,
+            adminckey TEXT NOT NULL,
+            adminip INTEGER NOT NULL,
+            operation TEXT NOT NULL CHECK (operation IN ('add admin', 'remove admin', 'change admin rank', 'add rank', 'remove rank', 'change rank flags')),
+            target TEXT NOT NULL,
+            log TEXT NOT NULL);
+        CREATE TABLE schema_revision (
+            major INTEGER NOT NULL,
+            minor INTEGER NOT NULL,
+            date TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            PRIMARY KEY (major, minor));
+        """,
     };
 
     /// <summary>Opens (and migrates) the database at <paramref name="path"/>; null: a database in memory, gone with the host.</summary>
@@ -374,28 +498,70 @@ public sealed partial class ServerDatabase : IRoundDatabase, IDisposable
         => Execute("UPDATE round SET end_datetime = $now, game_mode_result = $result, station_name = $station WHERE id = $id",
             ("$now", Now()), ("$result", modeResult), ("$station", stationName), ("$id", roundId));
 
+    // The round row's columns a translated query may set alone: ticker.dm:318's commit, emergency.dm:141's shuttle, mapping.dm:476's map.
+    private static readonly HashSet<string> RoundColumns = new(StringComparer.Ordinal) { "commit_hash", "shuttle_name", "map_name" };
+
+    /// <inheritdoc/>
+    public void SetRoundValue(string roundId, string column, string value)
+    {
+        if (!RoundColumns.Contains(column))
+            throw new ArgumentException("not a round column a query sets: " + column, nameof(column));
+        Execute("UPDATE round SET " + column + " = $value WHERE id = $id", ("$value", value), ("$id", roundId));
+    }
+
+    /// <inheritdoc/>
+    public void SetRoundShutdown(string roundId, string endState)
+        => Execute("UPDATE round SET shutdown_datetime = $now, end_state = $state WHERE id = $id", ("$now", Now()), ("$state", endState), ("$id", roundId));
+
     // ---- keys (D275; tg's player table, client_procs.dm:719-791) ----
 
-    /// <summary>A key's row: its first spelling, its token, its last address and when it was last seen.</summary>
-    public sealed record PlayerRow(string Ckey, string Key, SessionToken Token, string Ip, string LastSeen);
+    /// <summary>A key's row: its first spelling, its token, its last address, when it was last seen and the launcher account that holds it (D447).</summary>
+    public sealed record PlayerRow(string Ckey, string Key, SessionToken Token, string Ip, string LastSeen, string AccountId = null);
 
     /// <summary>The row of <paramref name="ckey"/>, or null for a key never seen.</summary>
     public PlayerRow FindPlayer(string ckey)
     {
-        using SqliteCommand c = Command("SELECT ckey, byond_key, token, ip, lastseen FROM player WHERE ckey = $ckey", ("$ckey", ckey));
+        using SqliteCommand c = Command("SELECT ckey, byond_key, token, ip, lastseen, account_id FROM player WHERE ckey = $ckey", ("$ckey", ckey));
         using SqliteDataReader r = c.ExecuteReader();
-        return r.Read() ? new PlayerRow(r.GetString(0), r.IsDBNull(1) ? r.GetString(0) : r.GetString(1), ParseToken(r.GetString(2)), r.IsDBNull(3) ? null : r.GetString(3), r.GetString(4)) : null;
+        return r.Read() ? new PlayerRow(r.GetString(0), r.IsDBNull(1) ? r.GetString(0) : r.GetString(1), ParseToken(r.GetString(2)), r.IsDBNull(3) ? null : r.GetString(3),
+            r.GetString(4), r.IsDBNull(5) ? null : r.GetString(5)) : null;
     }
 
-    /// <summary>A key's first connection: its row with its token (tg's INSERT INTO player, client_procs.dm:734).</summary>
-    public void AddPlayer(string ckey, string key, SessionToken token, string ip, string roundId)
-        => Execute("INSERT INTO player (ckey, byond_key, firstseen, firstseen_round_id, lastseen, lastseen_round_id, ip, token) VALUES ($ckey, $key, $now, $round, $now, $round, $ip, $token)",
-            ("$ckey", ckey), ("$key", key), ("$now", Now()), ("$round", roundId), ("$ip", ip), ("$token", FormatToken(token)));
+    /// <summary>The key a launcher account holds on this server (D447), or null.</summary>
+    public string AccountCkey(string accountId) => Scalar("SELECT ckey FROM player WHERE account_id = $account", ("$account", accountId)) as string;
 
-    /// <summary>A key's later connection (tg's UPDATE player SET lastseen ..., client_procs.dm:778).</summary>
-    public void UpdatePlayerSeen(string ckey, string ip, string roundId)
-        => Execute("UPDATE player SET lastseen = $now, lastseen_round_id = $round, ip = $ip WHERE ckey = $ckey",
-            ("$now", Now()), ("$round", roundId), ("$ip", ip), ("$ckey", ckey));
+    /// <summary>A key's first connection: its row with its token and its account, if any (tg's INSERT INTO player, client_procs.dm:734).</summary>
+    public void AddPlayer(string ckey, string key, SessionToken token, string ip, string roundId, string accountId = null)
+        => Execute("INSERT INTO player (ckey, byond_key, firstseen, firstseen_round_id, lastseen, lastseen_round_id, ip, token, account_id) VALUES ($ckey, $key, $now, $round, $now, $round, $ip, $token, $account)",
+            ("$ckey", ckey), ("$key", key), ("$now", Now()), ("$round", roundId), ("$ip", ip), ("$token", FormatToken(token)), ("$account", accountId));
+
+    /// <summary>A key's later connection (tg's UPDATE player SET lastseen ..., client_procs.dm:778); an account logging in to a key no account holds yet takes it.</summary>
+    public void UpdatePlayerSeen(string ckey, string ip, string roundId, string accountId = null)
+        => Execute("UPDATE player SET lastseen = $now, lastseen_round_id = $round, ip = $ip, account_id = IFNULL(account_id, $account) WHERE ckey = $ckey",
+            ("$now", Now()), ("$round", roundId), ("$ip", ip), ("$account", accountId), ("$ckey", ckey));
+
+    /// <summary>
+    /// The addresses kept longer than <paramref name="days"/> are forgotten (D448): the connection log's old rows, the address of a key not seen
+    /// since, of a ban that ended before (an active ban keeps its address, or the ban by address would stop), of the library's and the polls'
+    /// old rows. 0 keeps them all.
+    /// </summary>
+    public void ForgetOldAddresses(int days)
+    {
+        if (days <= 0)
+            return;
+        string before = Time(_now().AddDays(-days));
+        Execute("""
+            DELETE FROM connection_log WHERE datetime < $before;
+            UPDATE player SET ip = NULL WHERE ip IS NOT NULL AND lastseen < $before;
+            UPDATE ban SET ip = NULL, a_ip = NULL, unbanned_ip = NULL
+                WHERE (ip IS NOT NULL OR a_ip IS NOT NULL OR unbanned_ip IS NOT NULL)
+                AND (unbanned_datetime < $before OR expiration_time < $before);
+            UPDATE library_action SET ip_addr = NULL WHERE ip_addr IS NOT NULL AND datetime < $before;
+            UPDATE poll_vote SET ip = '' WHERE ip <> '' AND datetime < $before;
+            UPDATE poll_textreply SET ip = '' WHERE ip <> '' AND datetime < $before;
+            UPDATE poll_question SET createdby_ip = '' WHERE createdby_ip <> '' AND created_datetime < $before;
+            """, ("$before", before));
+    }
 
     private static string FormatToken(SessionToken t) => t.Low.ToString("X16", CultureInfo.InvariantCulture) + t.High.ToString("X16", CultureInfo.InvariantCulture);
 

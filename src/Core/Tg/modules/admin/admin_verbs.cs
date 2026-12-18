@@ -38,7 +38,7 @@ public partial class datum_admin_verb_deadmin : datum_admin_verb
         to_chat(user, span_interface("You are now a normal player."));
         log_admin(Dm.text("[] deadminned themselves.", key_name(user)));
         message_admins(Dm.text("[] deadminned themselves.", key_name_admin(user)));
-        // BLACKBOX_LOG_ADMIN_VERB("Deadmin"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Deadmin");
         await DmTask.CompletedTask;
     }
 }
@@ -64,7 +64,7 @@ public partial class datum_admin_verb_admin_ghost : datum_admin_verb
             }
             ghost.can_reenter_corpse = 1; //force re-entering even when otherwise not possible
             ghost.reenter_corpse();
-            // BLACKBOX_LOG_ADMIN_VERB("Admin Reenter"): the blackbox (not translated)
+            BLACKBOX_LOG_ADMIN_VERB("Admin Reenter");
         }
         else if (isnewplayer(user.mob))
         {
@@ -103,7 +103,7 @@ public partial class datum_admin_verb_admin_ghost : datum_admin_verb
                 qdel(ghost.orbiters); // QDEL_NULL(ghost.orbiters)
                 ghost.orbiters = null;
             }
-            // BLACKBOX_LOG_ADMIN_VERB("Admin Ghost"): the blackbox (not translated)
+            BLACKBOX_LOG_ADMIN_VERB("Admin Ghost");
         }
         await DmTask.CompletedTask;
     }
@@ -118,7 +118,7 @@ public partial class datum_admin_verb_check_antagonists : datum_admin_verb
         log_admin(Dm.text("[] checked antagonists.", key_name(user)));
         if (!isobserver(user.mob) && Dm.truthy(SSticker.HasRoundStarted()))
             message_admins(Dm.text("[] checked antagonists.", key_name_admin(user)));
-        // BLACKBOX_LOG_ADMIN_VERB("Check Antagonists"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Check Antagonists");
     }
 }
 
@@ -139,7 +139,7 @@ public partial class datum_admin_verb_object_say : datum_admin_verb
         await speaker.say(message, sanitize: FALSE);
         log_admin(Dm.text("[] made [] at [] say \"[]\"", key_name(user), speaker, AREACOORD(speaker), message));
         message_admins(span_adminnotice(Dm.text("[] made [] at []. say \"[]\"", key_name_admin(user), speaker, AREACOORD(speaker), message)));
-        // BLACKBOX_LOG_ADMIN_VERB("Object Say"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Object Say");
     }
 }
 
@@ -193,7 +193,7 @@ public partial class datum_admin_verb_drop_bomb : datum_admin_verb
         }
         message_admins(Dm.text("[] creating an admin explosion at [].", ADMIN_LOOKUPFLW(user.mob), epicenter.loc));
         log_admin(Dm.text("[] created an admin explosion at [].", key_name(user), epicenter.loc));
-        // BLACKBOX_LOG_ADMIN_VERB("Drop Bomb"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Drop Bomb");
     }
 }
 
@@ -209,7 +209,7 @@ public partial class datum_admin_verb_drop_bomb_dynex : datum_admin_verb
         await dyn_explosion(epicenter, ex_power);
         message_admins(Dm.text("[] creating an admin explosion at [].", ADMIN_LOOKUPFLW(user.mob), epicenter.loc));
         log_admin(Dm.text("[] created an admin explosion at [].", key_name(user), epicenter.loc));
-        // BLACKBOX_LOG_ADMIN_VERB("Drop Dynamic Bomb"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Drop Dynamic Bomb");
     }
 }
 
@@ -629,5 +629,345 @@ public partial class datum_admin_verb_load_lazy_template : datum_admin_verb
         }
 
         message_admins(Dm.text("[] has loaded lazy template '[]'", key_name_admin(user), choice));
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:782  ADMIN_VERB(new_blackmarket_item, R_BUILD, "Create Black Market Item", ...)
+public partial class datum_admin_verb_new_blackmarket_item : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_new_blackmarket_item), "/datum/admin_verb/new_blackmarket_item/proc/__avd_do_verb", "object", VERB_ARG_TYPE_TYPEPATH, null, VERB_ARG_SOURCE_INPUT);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        object @object = structured_args["object"];
+        if (!Dm.truthy(@object))
+        {
+            to_chat(user, span_boldwarning("Failed! Provide a full or partial typepath!"));
+            return;
+        }
+        // first: have admins select a typepath for the item they want to offer.
+        Type chosen = await pick_closest_path(@object, make_types_fancy(subtypesof(typeof(obj))) as DmList) as Type;
+        // second: poll admins for the name, description, price, and quantity.
+        if (chosen == null)
+            return;
+        object name = await tgui_input_text(user, "Name of the item to sell?", "Item listing name", "Arcane Object", max_length: MAX_NAME_LEN);
+        if (name == null)
+            return;
+        object description = await tgui_input_text(user, "Custom description of the item to sell?", "Item listing description", Dm.text("[]", Dm.initial(chosen, (atom a) => a.desc)), max_length: 200);
+        if (description == null)
+            return;
+        object price = await tgui_input_number(user, "Price for the item listing?", "Item listing price", max_value: float.PositiveInfinity, min_value: 1, round_value: TRUE);
+        if (price == null)
+            return;
+        object quantity = await tgui_input_number(user, "Quantity of the item to sell?", "Item listing quantity", @default: 1, max_value: 100, min_value: 1, round_value: TRUE);
+        if (quantity == null)
+            return;
+        // lastly: pick a category for the item to go under
+        object category = await tgui_input_list(user, "Category to list the item under?", "Item listing category", Dm.list(BLACKMARKET_CATEGORY_CLOTHING, BLACKMARKET_CATEGORY_CONSUMABLES, BLACKMARKET_CATEGORY_HOSTAGES, BLACKMARKET_CATEGORY_LOCAL_GOODS, BLACKMARKET_CATEGORY_MISC, BLACKMARKET_CATEGORY_FENCED_GOODS, BLACKMARKET_CATEGORY_TOOLS, BLACKMARKET_CATEGORY_WEAPONS));
+        if (category == null)
+            return;
+
+        var admin_item = Dm.@new<datum_market_item>();
+        // tg notes that the market type needs no pick while there is only one market.
+        admin_item.item = chosen;
+        SSblackbox.record_feedback("tally", "admin blackmarket items", 1, chosen);
+
+        admin_item.name = name;
+        admin_item.desc = description;
+        admin_item.price = price;
+        admin_item.stock = quantity;
+        admin_item.category = category;
+        admin_item.restockable = FALSE;
+
+        SSmarket.admin_items_spawned++;
+        admin_item.identifier = Dm.text("admin_[]", SSmarket.admin_items_spawned);
+
+        SSmarket.initialize_admin_item(admin_item);
+        log_admin(Dm.text("[] created a new black market item: [] ([]) for [] credits, of quantity [].", key_name(user), name, chosen, price, quantity));
+        message_admins(Dm.text("[] created a new black market item: [] ([]) for [] credits, of quantity [].", key_name(user), name, chosen, price, quantity));
+
+        BLACKBOX_LOG_ADMIN_VERB("Create Black Market Item");
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:94  ADMIN_VERB(toggle_admin_esp, R_ADMIN, "Toggle Admin ESP", "Toggle to be able to see ghosts and invisimins.", ADMIN_CATEGORY_GAME)
+public partial class datum_admin_verb_toggle_admin_esp : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        // Toggle OFF
+        if (HAS_TRAIT(user.mob, TRAIT_ADMIN_ESP))
+        {
+            if (user.mob is mob_living living_user)
+                living_user.remove_status_effect(typeof(datum_status_effect_admin_esp));
+            else if (Dm.truthy(isobserver(user.mob)))
+                user.mob.set_invis_see(SEE_INVISIBLE_OBSERVER);
+            else
+                user.mob.set_invis_see(SEE_INVISIBLE_LIVING);
+            REMOVE_TRAIT(user.mob, TRAIT_ADMIN_ESP, ADMIN_TRAIT);
+            to_chat(user.mob, span_adminnotice(Dm.text("Admin ESP off. You will no longer see []invisimins.", user.mob is mob_living ? "ghosts or " : "")), confidential: TRUE);
+            return;
+        }
+
+        // Toggle ON
+        if (user.mob is mob_living living_user_on)
+            await living_user_on.apply_status_effect(typeof(datum_status_effect_admin_esp));
+        else if (user.mob != null)
+            user.mob.set_invis_see(SEE_INVISIBLE_ADMIN);
+        else
+        {
+            to_chat(user.mob, span_warning("Admin ESP only works if you are in a mob!"), confidential: TRUE);
+            return;
+        }
+
+        ADD_TRAIT(user.mob, TRAIT_ADMIN_ESP, ADMIN_TRAIT);
+        to_chat(user.mob, span_adminnotice(Dm.text("Admin ESP on. You will now be able to see []invisimins.", user.mob is mob_living ? "ghosts and " : "")), confidential: TRUE);
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:516  ADMIN_VERB(manage_sect, R_ADMIN, "Manage Religious Sect", "Manages the chaplain's religion.", ADMIN_CATEGORY_GAME)
+public partial class datum_admin_verb_manage_sect : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (GLOB.religious_sect != null)
+        {
+            object you_sure = await tgui_alert(user, Dm.text("The Chaplain has already chosen [], override their selection?", GLOB.religious_sect.name), "Replace God?", Dm.list("Yes", "Cancel"));
+            if (!Dm.eq(you_sure, "Yes"))
+                return;
+        }
+
+        DmList choices = Dm.list();
+        choices["nothing"] = null;
+        foreach (Type sect in Dm.each_cast<Type>(subtypesof(typeof(datum_religion_sect))))
+            choices[Dm.initial(sect, (datum_religion_sect p) => p.name)] = sect;
+        object choice = await tgui_input_list(user, "Set new Chaplain sect", "God Picker", choices);
+        if (choice == null)
+            return;
+        if (Dm.eq(choice, "nothing"))
+        {
+            reset_religious_sect();
+            return;
+        }
+        await set_new_religious_sect(choices[choice], reset_existing: TRUE);
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:547  ADMIN_VERB(populate_world, R_DEBUG, "Populate World", "Populate the world with test mobs.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_populate_world : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_populate_world), "/datum/admin_verb/populate_world/proc/__avd_do_verb", "amount", VERB_ARG_TYPE_NUM, null, VERB_ARG_SOURCE_INPUT);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        float amount = Dm.num(structured_args["amount"]);
+        DmList outfits = subtypesof(typeof(datum_outfit));
+        for (float i = 1; i <= amount; i++)
+        {
+            turf tile = get_safe_random_station_turf_equal_weight();
+            var hooman = Dm.@new<mob_living_carbon_human>(tile);
+            await hooman.equipOutfit(pick(outfits));
+            // testing(...): tg's debug-build log line
+        }
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:632  ADMIN_VERB(debug_spell_requirements, R_DEBUG, "Debug Spell Requirements", "View all spells and their requirements.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_debug_spell_requirements : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        string header = "<tr><th>Name</th> <th>Requirements</th>";
+        DmList all_requirements = Dm.list();
+        DmList spells = subtypesof(typeof(datum_action_cooldown_spell));
+        spells.Insert(1, typeof(datum_action_cooldown_spell));
+        foreach (Type spell in Dm.each_cast<Type>(spells))
+        {
+            string spell_name = Dm.initial(spell, (datum_action_cooldown_spell p) => p.name) as string;
+            if (spell_name == "Spell")
+                continue;
+
+            DmList real_reqs = Dm.list();
+            object reqs = Dm.initial(spell, (datum_action_cooldown_spell p) => p.spell_requirements);
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_CASTABLE_AS_BRAIN)))
+                real_reqs.Add("Castable as brain");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_HUMAN)))
+                real_reqs.Add("Must be human");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_MIME_VOW)))
+                real_reqs.Add("Must be miming");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_MIND)))
+                real_reqs.Add("Must have a mind");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_NO_ANTIMAGIC)))
+                real_reqs.Add("Must have no antimagic");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_STATION)))
+                real_reqs.Add("Must be on the station z-level");
+            if (Dm.truthy(Dm.bitand(reqs, SPELL_REQUIRES_WIZARD_GARB)))
+                real_reqs.Add("Must have wizard clothes");
+
+            all_requirements.Add(Dm.text("<tr><td>[]</td> <td>[]</td></tr>", spell_name, english_list(real_reqs, "No requirements")));
+        }
+
+        string page_style = "<style>table, th, td {border: 1px solid black;border-collapse: collapse;}</style>";
+        string page_contents = Dm.text("[]<table style=\"width:100%\">[][]</table>", page_style, header, jointext(all_requirements, ""));
+        var popup = Dm.@new<datum_browser>(user.mob, "spellreqs", "Spell Requirements", 600, 400);
+        popup.set_content(page_contents);
+        popup.open();
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:320  ADMIN_VERB(reload_cards, R_DEBUG, "Reload Cards", "Reload all TCG cards.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_reload_cards : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (!Dm.truthy(SStrading_card_game.loaded))
+        {
+            message_admins("The card subsystem is not currently loaded");
+            return;
+        }
+        SStrading_card_game.reloadAllCardFiles();
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:326  ADMIN_VERB(validate_cards, R_DEBUG, "Validate Cards", "Validate the card settings.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_validate_cards : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (!Dm.truthy(SStrading_card_game.loaded))
+        {
+            message_admins("The card subsystem is not currently loaded");
+            return;
+        }
+        object message = SStrading_card_game.check_cardpacks(SStrading_card_game.card_packs);
+        message = Dm.add(message, SStrading_card_game.check_card_datums());
+        if (Dm.truthy(message))
+            message_admins(message);
+        else
+            message_admins("No errors found in card rarities or overrides.");
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:337  ADMIN_VERB(test_cardpack_distribution, R_DEBUG, "Test Cardpack Distribution", "Test the distribution of a card pack.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_test_cardpack_distribution : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (!Dm.truthy(SStrading_card_game.loaded))
+        {
+            message_admins("The card subsystem is not currently loaded");
+            return;
+        }
+        object pack = await tgui_input_list(user, "Which pack should we test?", "You fucked it didn't you", sort_list(SStrading_card_game.card_packs as DmList) as DmList);
+        if (!Dm.truthy(pack))
+            return;
+        object batch_count = await tgui_input_number(user, "How many times should we open it?", "Don't worry, I understand");
+        object batch_size = await tgui_input_number(user, "How many cards per batch?", "I hope you remember to check the validation");
+        object guar = await tgui_input_number(user, "Should we use the pack's guaranteed rarity? If so, how many?", "We've all been there. Man you should have seen the old system");
+        SStrading_card_game.check_card_distribution(pack, batch_size, batch_count, guar);
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:349  ADMIN_VERB(print_cards, R_DEBUG, "Print Cards", "Print all cards to chat.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_print_cards : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        SStrading_card_game.printAllCards();
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:571  ADMIN_VERB(spawn_debug_full_crew, R_DEBUG, "Spawn Debug Full Crew", "Creates a full crew for the station, flling datacore and assigning minds and jobs.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_spawn_debug_full_crew : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (!Dm.eq(SSticker.current_state, GAME_STATE_PLAYING))
+        {
+            to_chat(user, "You should only be using this after a round has setup and started.");
+            return;
+        }
+
+        // Two input checks here to make sure people are certain when they're using this.
+        if (!Dm.eq(await tgui_alert(user, "This command will create a bunch of dummy crewmembers with minds, job, and datacore entries, which will take a while and fill the manifest.", "Spawn Crew", Dm.list("Yes", "Cancel")), "Yes"))
+            return;
+
+        if (!Dm.truthy(user.is_localhost()) && !Dm.eq(await tgui_alert(user, "You are not on localhost! Are you sure?", "Spawn Crew (Be certain)", Dm.list("Yes", "Cancel")), "Yes"))
+            return;
+
+        // Find the observer spawn, so we have a place to dump the dummies.
+        var observer_point = Dm.locate<obj_effect_landmark_observer_start>(GLOB.landmarks_list);
+        turf destination = get_turf(observer_point);
+        if (destination == null)
+        {
+            to_chat(user, "Failed to find the observer spawn to send the dummies.");
+            return;
+        }
+
+        // Every crew job gets a dummy human with a mind, the job's gear and a manifest entry.
+        float number_made = 0;
+        foreach (object rank in Dm.each(SSjob.name_occupations))
+        {
+            datum_job job = SSjob.get_job(rank) as datum_job;
+            if (!Dm.truthy(Dm.bitand(job.job_flags, JOB_CREW_MEMBER)))
+                continue;
+
+            var new_guy = Dm.@new<mob_dead_new_player>();
+            await new_guy.mind_initialize();
+            new_guy.mind.name = Dm.text("[] Dummy", rank);
+
+            if (!Dm.truthy(SSjob.assign_role(new_guy, job, do_eligibility_checks: FALSE)))
+            {
+                qdel(new_guy);
+                to_chat(user, Dm.text("[] wasn't able to be spawned.", rank));
+                continue;
+            }
+
+            var character = Dm.@new<mob_living_carbon_human>(destination);
+            character.name = Dm.str(new_guy.mind.name);
+            await new_guy.mind.transfer_to(character);
+            qdel(new_guy);
+
+            await SSjob.equip_rank(character, job);
+            await job.after_latejoin_spawn(character);
+
+            Dm.append(ref SSticker.minds, character.mind);
+            GLOB.manifest.inject(character);
+
+            number_made++;
+            CHECK_TICK();
+        }
+
+        to_chat(user, Dm.text("[] crewmembers have been created.", number_made));
+    }
+}
+
+// tg: code/modules/admin/verbs/admin.dm:30  ADMIN_VERB(unprison, R_ADMIN, "UnPrison", ADMIN_VERB_NO_DESCRIPTION, ADMIN_CATEGORY_HIDDEN)
+public partial class datum_admin_verb_unprison : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_unprison), "/datum/admin_verb/unprison/proc/__avd_do_verb", "prisoner", VERB_ARG_TYPE_MOB, typeof(mob), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var prisoner = structured_args["prisoner"] as mob;
+        if (!Dm.truthy(is_centcom_level(prisoner.z)))
+        {
+            await tgui_alert(user, Dm.text("[] is not prisoned.", prisoner.name));
+            return;
+        }
+
+        SSjob.send_to_late_join(prisoner);
+        message_admins(Dm.text("[] has unprisoned []", key_name_admin(user), key_name_admin(prisoner)));
+        log_admin(Dm.text("[] has unprisoned []", key_name(user), key_name(prisoner)));
+        BLACKBOX_LOG_ADMIN_VERB("Unprison");
     }
 }

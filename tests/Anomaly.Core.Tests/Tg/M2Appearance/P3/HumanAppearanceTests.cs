@@ -50,19 +50,23 @@ public class HumanAppearanceTests
                 $"icons/mob/human/human_eyes.dmi:eyes_missing@{-HAIR_LAYER}#",
                 $"icons/mob/human/human_face.dmi:debrained@{-HAIR_LAYER}#",
             };
-            Assert.Equal(expected, Overlays(human).Select(Describe).ToArray());
+            // (the limbs' emissive blockers, one per limb image on the emissive plane, are not part of the picture stack)
+            Assert.Equal(expected, Overlays(human).Where(NotEmissive).Select(Describe).ToArray());
+            Assert.Contains(Overlays(human), o => !NotEmissive(o));
             // the limb images inherit the human's direction (made without a dir)
-            Assert.All(Overlays(human), a => Assert.True(((DmAppearance)a).InheritsDir));
+            Assert.All(Overlays(human).Where(NotEmissive), a => Assert.True(((DmAppearance)a).InheritsDir));
             // the limb icon cache keyed by tg's render key ("m-human-chest-#ffcc99-<height>" for the chest)
             Assert.Equal(Dm.text("m-human-chest-[]-[]", Skin, human.mob_height), human.icon_render_keys[BODY_ZONE_CHEST]);
 
             // a second update with nothing changed rebuilds nothing (limb_count_update 0) and keeps the same stack
             Assert.True(Dm.eq(0, Waiting.NoSleep(human.update_body_parts())));
-            Assert.Equal(expected, Overlays(human).Select(Describe).ToArray());
+            Assert.Equal(expected, Overlays(human).Where(NotEmissive).Select(Describe).ToArray());
             DmWorldState.Current.NotTranslatedThrows = false;
         });
         Assert.Empty(room.RuntimeText);
     }
+
+    private static bool NotEmissive(IDmAppearance a) => a.plane != EMISSIVE_PLANE;
 
     public static TheoryData<string, int, bool> DamageLevels()
     {

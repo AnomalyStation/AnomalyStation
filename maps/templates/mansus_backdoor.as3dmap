@@ -1,0 +1,449 @@
+anomaly-map 1
+source _maps/templates/mansus_backdoor.dmm tg 1d99bd7f
+size 59 51 1
+chunk 32
+default /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+
+[chunk 1 1 1]
+13,32: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,32: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,32: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,31: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,31: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,31: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,30: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,30: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,30: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+32,30: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+13,29: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,29: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,29: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+27,29: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+28,29: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+29,29: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+30,29: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+31,29: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+32,29: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+13,28: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,28: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,28: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+27,28: /obj/effect/spawner/structure/window | /obj/structure/curtain/bounty/start_closed | /turf/open/indestructible/plating | /area/centcom/heretic_backdoor
+28,28: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/chair/sofa/left/brown{dir = 4} | /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+29,28: /turf/open/floor/stone | /area/centcom/heretic_backdoor
+30,28: /obj/structure/fireplace{desc = "It looks like it hasn't been lit in a long time."} | /obj/effect/decal/cleanable/ash{pixel_y = 0; pixel_x = 4} | /turf/open/floor/stone | /area/centcom/heretic_backdoor
+31,28: /turf/open/floor/stone | /area/centcom/heretic_backdoor
+32,28: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+13,27: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,27: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,27: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+27,27: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+28,27: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/structure/chair/sofa/corner/brown{dir = 1} | /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+29,27: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/chair/sofa/right/brown{dir = 1} | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+30,27: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+31,27: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+32,27: /obj/structure/mineral_door/wood | /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/stone | /area/centcom/heretic_backdoor
+13,26: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,26: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,26: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+27,26: /obj/structure/mineral_door/wood | /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/stone | /area/centcom/heretic_backdoor
+28,26: /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+29,26: /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+30,26: /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+31,26: /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+32,26: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+13,25: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,25: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,25: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+27,25: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+28,25: /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+29,25: /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+30,25: /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+31,25: /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+32,25: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/closet/cabinet | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+13,24: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,24: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,24: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+27,24: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+28,24: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+29,24: /obj/structure/chair/wood{dir = 4} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+30,24: /obj/structure/table/wood/shuttle_bar | /obj/effect/turf_decal/siding/wood | /obj/item/paper/crumpled{default_raw_text = "We know you're here."} | /obj/item/pen | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+31,24: /obj/structure/chair/wood{dir = 8} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+32,24: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+13,23: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,23: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,23: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+28,23: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+29,23: /obj/effect/spawner/structure/window | /obj/structure/curtain/bounty | /turf/open/indestructible/plating | /area/centcom/heretic_backdoor
+30,23: /obj/effect/spawner/structure/window | /obj/structure/curtain/bounty | /turf/open/indestructible/plating | /area/centcom/heretic_backdoor
+31,23: /obj/effect/spawner/structure/window | /obj/structure/curtain/bounty | /turf/open/indestructible/plating | /area/centcom/heretic_backdoor
+32,23: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+13,22: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,22: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,22: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,21: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,21: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,21: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,20: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,20: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,20: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,19: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,19: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,19: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,18: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,18: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,18: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,17: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,17: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,17: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,16: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,16: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,16: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,15: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,15: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,15: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,14: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,14: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,14: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,13: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,13: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,13: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,12: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,12: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,12: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,11: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3; teleport_y_offset = 1} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,11: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+16,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+17,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+18,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+19,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+20,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+21,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+22,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+23,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+24,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+25,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+26,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+27,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+28,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+29,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+30,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+31,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+32,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,10: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3; teleport_y_offset = 2} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+15,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+16,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+17,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+18,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+19,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+20,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+21,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+22,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+23,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+24,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+25,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+26,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+27,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+28,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+29,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+30,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+31,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+32,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+13,9: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3; teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,9: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 2; teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+15,9: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 1; teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+16,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+17,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+18,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+19,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+20,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+21,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+22,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+23,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+24,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+25,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+26,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+27,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+28,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+29,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+30,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+31,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+32,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+2,2: /obj/item/paper/crumpled{invisibility = 101; default_raw_text = "How do mirage work: TL;DR projects a number of turfs in front of the target turf (according to direction and offset) based on range."} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+
+[chunk 33 1 1]
+45,32: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,32: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,32: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,31: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,31: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,31: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,30: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+34,30: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+35,30: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+45,30: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,30: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,30: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,29: /obj/structure/dresser | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+34,29: /obj/structure/table/wood/shuttle_bar | /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+35,29: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+45,29: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,29: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,29: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,28: /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+34,28: /obj/structure/bed/double | /obj/item/bedsheet/cosmos/double | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+35,28: /obj/effect/spawner/structure/window | /obj/structure/curtain/bounty/start_closed | /turf/open/indestructible/plating | /area/centcom/heretic_backdoor
+45,28: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,28: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,28: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,27: /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+34,27: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/floor/wood/large | /area/centcom/heretic_backdoor
+35,27: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+45,27: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,27: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,27: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,26: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+34,26: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+35,26: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+45,26: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,26: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,26: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,25: /obj/effect/spawner/structure/window | /obj/structure/curtain/bounty/start_closed | /turf/open/indestructible/plating | /area/centcom/heretic_backdoor
+45,25: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,25: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,25: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,24: /turf/closed/indestructible/wood | /area/centcom/heretic_backdoor
+45,24: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,24: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,24: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,23: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,23: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,23: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,22: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,22: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,22: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,21: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,21: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,21: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,20: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,20: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,20: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,19: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,19: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,19: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,18: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,18: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,18: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,17: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,17: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,17: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,16: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,16: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,16: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,15: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,15: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,15: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,14: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,14: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,14: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,13: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,13: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,13: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,12: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,12: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,12: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+34,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+35,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+36,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+37,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+38,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+39,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+40,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+41,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+42,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+43,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+44,11: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,11: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,11: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3; teleport_y_offset = 1} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+34,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+35,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+36,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+37,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+38,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+39,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+40,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+41,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+42,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+43,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+44,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+45,10: /turf/open/mirage{target_turf_y = 31; range = 7} | /area/centcom/heretic_backdoor
+47,10: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3; teleport_y_offset = 2} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+34,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+35,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+36,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+37,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+38,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+39,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+40,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+41,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+42,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+43,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+44,9: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,9: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -1; teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,9: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -2; teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+47,9: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3; teleport_y_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+
+[chunk 1 33 1]
+13,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3; teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3; teleport_x_offset = 2} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+15,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3; teleport_x_offset = 1} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+16,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+17,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+18,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+19,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+20,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+21,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+22,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+23,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+24,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+25,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+26,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+27,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+28,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+29,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+30,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+31,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+32,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,42: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -2; teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+15,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+16,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+17,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+18,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+19,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+20,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+21,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+22,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+23,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+24,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+25,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+26,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+27,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+28,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+29,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+30,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+31,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+32,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+13,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -1; teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,41: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+16,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+17,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+18,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+19,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+20,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+21,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+22,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+23,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+24,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+25,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+26,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+27,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+28,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+29,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+30,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+31,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+32,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,40: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,40: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,40: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,39: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,39: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,39: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,38: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,38: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,38: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,37: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,37: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,37: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,36: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,36: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,36: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,35: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,35: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,35: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,34: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,34: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,34: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+13,33: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+14,33: /turf/open/mirage{dir = 8; target_turf_x = 31; range = 12} | /area/centcom/heretic_backdoor
+15,33: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = 30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+
+[chunk 33 33 1]
+33,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+34,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+35,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+36,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+37,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+38,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+39,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+40,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+41,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+42,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+43,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+44,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3; teleport_x_offset = -1} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3; teleport_x_offset = -2} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+47,43: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -3; teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+34,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+35,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+36,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+37,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+38,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+39,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+40,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+41,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+42,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+43,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+44,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+45,42: /turf/open/mirage{dir = 1; target_turf_y = -31; range = 7} | /area/centcom/heretic_backdoor
+47,42: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -2; teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+33,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+34,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+35,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+36,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+37,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+38,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+39,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+40,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+41,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+42,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+43,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+44,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,41: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,41: /obj/effect/step_trigger/teleporter/offset{teleport_y_offset = -1; teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,40: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,40: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,40: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,39: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,39: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,39: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,38: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,38: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,38: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,37: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,37: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,37: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,36: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,36: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,36: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,35: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,35: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,35: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,34: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,34: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,34: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+45,33: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -30} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor
+46,33: /turf/open/mirage{dir = 4; target_turf_x = -31; range = 12} | /area/centcom/heretic_backdoor
+47,33: /obj/effect/step_trigger/teleporter/offset{teleport_x_offset = -3} | /turf/open/floor/grass/norandomicon{desc = "Focusing intently on individual blades of grass, it almost looks like they're moving."} | /area/centcom/heretic_backdoor

@@ -1,4 +1,4 @@
-// Translated from tgstation (snapshot 1d99bd7f): code/modules/shuttle/shuttle_events/_shuttle_events.dm, turbulence.dm, misc.dm, carp.dm, projectile.dm,
+// Translated from tgstation (snapshot 1d99bd7f): code/modules/shuttle/shuttle_events/_shuttle_events.dm, turbulence.dm, misc.dm, carp.dm,
 // blackhole.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// D299, DV238: the emergency shuttle's flight events. An event whose spawns are not ported yet (the fake bomb, fireballs) or that needs a ghost poll (player_controlled) is not
-// selected (obj_docking_port_mobile_emergency.setup_shuttle_events): it joins as soon as what it spawns turns live.
+// D299: the emergency shuttle's flight events; the ghost-controlled ones and the projectiles are in player_controlled.cs.
 
 // tg: code/modules/shuttle/shuttle_events/_shuttle_events.dm:2
 public partial class datum_shuttle_event : datum

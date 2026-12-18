@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The station's gateway, its destinations and its control console: the console lists the away gateways and the away start landmarks
-// of the loaded away missions. The emissive copy of the portal's light overlays is the glow of
-// lighting planes (DEVIATION DV12): the plain overlay is drawn.
+// of the loaded away missions. Each of the portal's light overlays has an emissive
+// copy that keeps it lit in the dark.
 
 public partial class datum_controller_global_vars
 {
@@ -396,7 +396,10 @@ public partial class obj_machinery_gateway : obj_machinery
 
         DmList to_animate = Dm.list();
         Dm.append(ref to_animate, image(Dm.resource("icons/obj/machines/gateway.dmi"), light_state));
-        // DEVIATION(DV12): the second image, GLOB.emissive_color on EMISSIVE_PLANE, is the glow of lighting planes
+        image glowing_light = image(Dm.resource("icons/obj/machines/gateway.dmi"), light_state);
+        glowing_light.color = GLOB.emissive_color;
+        SET_PLANE_EXPLICIT(glowing_light, EMISSIVE_PLANE, this);
+        Dm.append(ref to_animate, glowing_light);
         return to_animate;
     }
 

@@ -219,10 +219,17 @@ public static class TguiRender
         Control content = UiNode.FlowsInline(node.Children)
             ? Flow(node.Children, env)
             : Container(node.Children, env, false);
+        if (node.Fill) // a filling box (tgui's Window.Content) spans its window: its background reaches the bottom
+        {
+            content.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+            content.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
+        }
         if (node.Background == null)
             return content;
         // silicons SI1: a box with tgui's backgroundColor (LawRack's coloured slots) is a panel of that colour around its children
         var panel = new PanelContainer();
+        if (node.Fill)
+            panel.SizeFlagsHorizontal = panel.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
         StyleBoxFlat style = Flat(TguiTheme.Named(node.Background) ?? TguiTheme.Hex(node.Background), 4);
         style.ContentMarginLeft = style.ContentMarginRight = style.ContentMarginTop = style.ContentMarginBottom = 4;
         panel.AddThemeStyleboxOverride("panel", style);
@@ -1196,7 +1203,8 @@ public static class TguiRender
         for (int index = 0; index < rows.Count; index++)
         {
             UiNode row = rows[index];
-            Color stripe = row.Candystripe && index % 2 == 1 ? new Color(0, 0, 0, 0.25f) : new Color(0, 0, 0, 0);
+            // a row's own Background (a #rrggbbaa colour, tg's highlighted row) wins over the stripe
+            Color stripe = row.Background != null ? Color.FromString(row.Background, new Color(0, 0, 0, 0)) : row.Candystripe && index % 2 == 1 ? new Color(0, 0, 0, 0.25f) : new Color(0, 0, 0, 0);
             for (int column = 0; column < grid.Columns; column++)
             {
                 // a column with a cell of a pixel width keeps that width (an HTML table's), the others share the rest

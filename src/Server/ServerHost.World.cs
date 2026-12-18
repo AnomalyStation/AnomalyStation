@@ -200,6 +200,9 @@ public sealed partial class ServerHost
             case CommandKind.FileAnswer:
                 ApplyFileAnswer(SessionOf(command.Session), command);
                 break;
+            case CommandKind.KeyLayout:
+                ApplyKeyLayout(SessionOf(command.Session), command);
+                break;
             case CommandKind.MinimapInput:
                 ApplyMinimapInput(SessionOf(command.Session), command);
                 break;
@@ -253,6 +256,8 @@ public sealed partial class ServerHost
         Profiler.End(JoinConnectPiece);
         s.Login = login;
         s.Client = _connectingClientDeleted ? null : login.Client;
+        if (s.Client != null)
+            s.Client.dm_loading_world = s.AwaitingLoad; // DV1450: its stat panel's load check waits for the client's Loaded
         avatar ??= s.Client?.mob;
         if (!_config.Lobby && avatar is mob_dead_new_player && !_directJoins.Contains(s))
             _directJoins.Add(s);
@@ -545,6 +550,8 @@ public sealed partial class ServerHost
             case ActionKind.Loaded:
                 // version 97 (DV597): the client has loaded the world; a new player waiting for that joins the round now (no lobby)
                 s.AwaitingLoad = false;
+                if (s.Client != null)
+                    _clients.WorldLoaded(s.Client); // DV1450: the stat panel's load check counts from now
                 DirectJoins(world);
                 break;
             case ActionKind.ContextPick:
@@ -611,7 +618,17 @@ public sealed partial class ServerHost
         switch (kind)
         {
             case TargetKind.Entity:
-                if (!World.Objects.TryGet(id, out object found) || !ReplicatedFields.IsEntity(found, out atom_movable entity, out turf on) || QDELETED(entity))
+                if (!World.Objects.TryGet(id, out object found))
+                    return false;
+                // Version 119: BYOND gives a click on an object drawn in a world atom's vis_contents to that object (the steak on a griddle)
+                if (found is atom child && !ReplicatedFields.IsEntity(found, out _, out _))
+                {
+                    if (mob == null || !ShownInView(child, mob, here))
+                        return false;
+                    target = child;
+                    return true;
+                }
+                if (!ReplicatedFields.IsEntity(found, out atom_movable entity, out turf on) || QDELETED(entity))
                     return false;
                 // Version 22: BYOND shows no atom above the viewer's see_invisible, so a client cannot target one (a living player
                 // never has a ghost's id; one that guesses it is refused like an unknown id).
@@ -640,6 +657,21 @@ public sealed partial class ServerHost
             default:
                 return false;
         }
+    }
+
+    // Version 119: the child is one the replicator sends as a world entity's vis_contents child (ReplicatedFields.IsWorldVisChild), held in the
+    // vis_contents of an entity the mob may target (not invisible to it, in view). Reach is tg's own (IsContainedAtomAccessible).
+    private static bool ShownInView(atom child, mob mob, turf here)
+    {
+        if (!ReplicatedFields.IsWorldVisChild(child))
+            return false;
+        foreach (object holder in Dm.each_cast<object>(child.vis_locs))
+        {
+            if (ReplicatedFields.IsEntity(holder, out atom_movable shown, out turf on) && !QDELETED(shown) && Dm.@in(child, shown.vis_contents)
+                && shown.invisibility <= mob.see_invisible && InViewOf(here, on))
+                return true;
+        }
+        return false;
     }
 
     private static bool InViewOf(turf here, turf there)
@@ -1342,6 +1374,16 @@ public sealed partial class ServerHost
             s.CloseAfterTick = true; // the reason is set already for a kick; ClientDeleted otherwise
     }
 
+    void IClientHost.ClientBanned(client player, string text)
+    {
+        Session s = SessionOfClient(player);
+        if (s != null && s.CloseReason == DisconnectReason.None)
+        {
+            s.CloseReason = DisconnectReason.Banned;
+            s.CloseText = text;
+        }
+    }
+
     void IClientHost.ClientReconnect(client player)
     {
         Session s = SessionOfClient(player);
@@ -1498,6 +1540,10 @@ public sealed partial class ServerHost
                     return;
                 case mob m when m.client != null:
                     Send(_host.SessionOfClient(m.client), text);
+                    return;
+                // tg's CLIENT_FROM_VAR (__DEFINES/mobs.dm:947): a mind's line goes to its current body's client
+                case datum_mind mind when mind.current?.client != null:
+                    Send(_host.SessionOfClient(mind.current.client), text);
                     return;
                 case DmList list when depth < 4:
                     foreach (object item in Dm.each(list))

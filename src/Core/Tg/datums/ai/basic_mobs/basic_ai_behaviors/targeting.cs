@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The file but the proximity field (tg's own failed_to_find_anyone keeps it commented out, "TEMP DISABLED") and the EVLOG lines (gaps package C1).
+// The file but the proximity field (tg's own failed_to_find_anyone keeps it commented out, "TEMP DISABLED") (the admin event logger's EVLOG lines are in).
 
 // tg: code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:2-6
 public partial class datum_controller_global_vars : datum_controller
@@ -149,6 +149,11 @@ public partial class datum_bt_node_ai_behavior_acquire_target_update_combat_targ
         datum_target_priority_strategy priority_strategy = get_target_priority_strategy(controller) as datum_target_priority_strategy;
         atom current_target = controller.blackboard[target_key] as atom;
         atom target = pick_final_target(controller, accepted_targets, priority_strategy, current_target) as atom;
+        if (EVLOG_ON(controller))
+        {
+            EVLOG_MAPTEXT(controller, EVLOG_CATEGORY_AI_TARGETING, Dm.text("[] has selected [] as a target for blackboard key []! Behavior: []", controller.pawn, target, target_key, this), get_turf(target), Dm.text("Target: []", target));
+            EVLOG_LINES(controller, EVLOG_CATEGORY_AI_TARGETING, "Line to target", get_turf(controller.pawn), get_turf(target));
+        }
         if (target != current_target)
             controller.set_blackboard_key(target_key, target);
         on_target_found(controller, target, strategy);

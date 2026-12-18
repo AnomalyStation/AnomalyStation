@@ -111,7 +111,7 @@ public partial class obj_item_mob_holder : obj_item
     }
 
     // tg: code/modules/mob/living/inhand_holder.dm:77
-    public virtual async DmTask<object> release(float? display_messages = null)
+    public virtual async DmTask<object> release(float? display_messages = null, params object[] __extra)
     {
         display_messages ??= TRUE;
         if (held_mob == null)
@@ -238,3 +238,27 @@ public partial class obj_item_mob_holder_drone : obj_item_mob_holder
     }
 }
 
+
+// tg: code/modules/mob/living/inhand_holder.dm:139  (the held bee: the mob dies with its holder)
+public partial class obj_item_mob_holder_destructible : obj_item_mob_holder
+{
+    // tg: code/modules/mob/living/inhand_holder.dm:141
+    public override object Destroy(float? force = null)
+    {
+        if (held_mob != null)
+            Waiting.NoSleep(release(TRUE, TRUE));
+        return base.Destroy(force);
+    }
+
+    // tg: code/modules/mob/living/inhand_holder.dm:146
+    [DmParams("display_messages", "delete_mob")]
+    public override async DmTask<object> release(float? display_messages = null, params object[] __extra)
+    {
+        float? delete_mob = Dm.arg<float?>(__extra, 0);
+        display_messages ??= TRUE;
+        delete_mob ??= FALSE;
+        if (Dm.truthy(delete_mob) && held_mob != null)
+            QDEL_NULL(ref held_mob);
+        return await base.release(display_messages, Dm.forward(__extra, delete_mob));
+    }
+}

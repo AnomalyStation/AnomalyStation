@@ -287,7 +287,10 @@ public partial class datum_bodypart_overlay_mutant_cat_ears_cybernetic : datum_b
         if (!Dm.eq(layer_index, inner_layer))
             return await base.get_overlay(limb, layer_index, layer_real);
         DmList all_images = await base.get_overlay(limb, layer_index, layer_real) as DmList;
-        // tg: :255-257  the inner ear's emissive overlay (LIMB_OVERLAY_META): DEVIATION(DV12), emissives are not ported
+        mutable_appearance ear_holder = all_images[1] as mutable_appearance;
+        mutable_appearance inner = ear_holder.overlays[2] as mutable_appearance;
+        mutable_appearance emissive_overlay = (mutable_appearance)emissive_appearance(inner.icon as object, inner.icon_state, limb, inner.layer, inner.alpha * 0.75f);
+        all_images[emissive_overlay] = LIMB_OVERLAY_META;
         return all_images;
     }
 }

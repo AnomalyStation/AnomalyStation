@@ -1,0 +1,2008 @@
+anomaly-map 1
+source _maps/minigame/CTF/downtown.dmm tg 1d99bd7f
+size 68 36 1
+chunk 32
+default /turf/closed/wall/mineral/iron | /area/centcom/ctf
+
+[chunk 1 1 1]
+11,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+12,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+13,32: /turf/open/floor/plating | /area/centcom/ctf
+14,32: /turf/open/floor/plating | /area/centcom/ctf
+15,32: /turf/open/floor/plating | /area/centcom/ctf
+16,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+17,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+18,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+19,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+20,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+21,32: /turf/open/floor/plating | /area/centcom/ctf
+22,32: /obj/structure/closet/crate/trashcart{resistance_flags = 64} | /turf/open/floor/plating | /area/centcom/ctf
+24,32: /obj/effect/turf_decal/siding/wood/corner | /obj/structure/sign/poster/random/directional/west | /turf/open/floor/eighties | /area/centcom/ctf
+25,32: /obj/effect/turf_decal/siding/wood | /obj/structure/sign/poster/random/directional/north | /turf/open/floor/eighties | /area/centcom/ctf
+26,32: /obj/effect/turf_decal/siding/wood | /obj/structure/sign/poster/random/directional/north | /turf/open/floor/eighties | /area/centcom/ctf
+27,32: /obj/effect/turf_decal/siding/wood | /turf/open/floor/eighties | /area/centcom/ctf
+28,32: /obj/effect/turf_decal/siding/wood | /turf/open/floor/eighties | /area/centcom/ctf
+29,32: /obj/effect/turf_decal/siding/wood | /turf/open/floor/eighties | /area/centcom/ctf
+30,32: /obj/effect/turf_decal/siding/wood | /obj/structure/sign/poster/random/directional/north | /turf/open/floor/eighties | /area/centcom/ctf
+31,32: /obj/effect/turf_decal/siding/wood | /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/floor/eighties | /area/centcom/ctf
+32,32: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /turf/open/floor/eighties | /area/centcom/ctf
+2,31: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,31: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,31: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+5,31: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,31: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+7,31: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+8,31: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+9,31: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,31: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+12,31: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+17,31: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+18,31: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+19,31: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+24,31: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/eighties | /area/centcom/ctf
+25,31: /turf/open/floor/wood | /area/centcom/ctf
+26,31: /obj/effect/spawner/random/entertainment/arcade{dir = 4; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+27,31: /obj/structure/chair/stool/bar/directional/west{item_chair = null; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+28,31: /turf/open/floor/wood | /area/centcom/ctf
+29,31: /turf/open/floor/wood | /area/centcom/ctf
+30,31: /obj/effect/spawner/random/entertainment/arcade{dir = 4; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+31,31: /obj/structure/chair/stool/bar/directional/west{item_chair = null; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+32,31: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/eighties | /area/centcom/ctf
+2,30: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,30: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,30: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+5,30: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,30: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+7,30: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+8,30: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+9,30: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,30: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+12,30: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+13,30: /obj/machinery/door/airlock{name = "Hat Store"; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+14,30: /turf/open/floor/wood | /area/centcom/ctf
+15,30: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+16,30: /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+17,30: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/utility/hardhat/dblue{name = "blue hardhat"} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+18,30: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/fedora/white{color = "#3333AA"; name = "blue fedora"} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+19,30: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/beret/sec/navywarden{name = "blue beret"} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+20,30: /turf/open/floor/carpet/blue | /area/centcom/ctf
+21,30: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+22,30: /obj/machinery/computer{icon_keyboard = "rd_key"; icon_screen = "teleport"; name = "checkout computer"; resistance_flags = 64} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+24,30: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/sign/poster/random/directional/west | /turf/open/floor/eighties | /area/centcom/ctf
+25,30: /obj/structure/chair/stool/bar/directional/east{item_chair = null; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+26,30: /obj/effect/spawner/random/entertainment/arcade{dir = 8; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+27,30: /turf/open/floor/wood | /area/centcom/ctf
+28,30: /turf/open/floor/wood | /area/centcom/ctf
+29,30: /obj/structure/chair/stool/bar/directional/east{item_chair = null; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+30,30: /obj/effect/spawner/random/entertainment/arcade{dir = 8; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+31,30: /turf/open/floor/wood | /area/centcom/ctf
+32,30: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/eighties | /area/centcom/ctf
+2,29: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,29: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,29: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+5,29: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,29: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+7,29: /obj/item/ctf_flag/blue | /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+8,29: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+9,29: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,29: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+12,29: /turf/open/floor/plating | /area/centcom/ctf
+14,29: /turf/open/floor/wood | /area/centcom/ctf
+15,29: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+16,29: /turf/open/floor/carpet/blue | /area/centcom/ctf
+17,29: /turf/open/floor/carpet/blue | /area/centcom/ctf
+18,29: /turf/open/floor/carpet/blue | /area/centcom/ctf
+19,29: /turf/open/floor/carpet/blue | /area/centcom/ctf
+20,29: /turf/open/floor/carpet/blue | /area/centcom/ctf
+21,29: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+22,29: /turf/open/floor/carpet/blue | /area/centcom/ctf
+24,29: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/eighties | /area/centcom/ctf
+25,29: /turf/open/floor/wood | /area/centcom/ctf
+26,29: /obj/effect/spawner/random/entertainment/arcade{dir = 4; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+27,29: /obj/structure/chair/stool/bar/directional/west{item_chair = null; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+28,29: /turf/open/floor/wood | /area/centcom/ctf
+29,29: /turf/open/floor/wood | /area/centcom/ctf
+30,29: /obj/effect/spawner/random/entertainment/arcade{dir = 4; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+31,29: /obj/structure/chair/stool/bar/directional/west{item_chair = null; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+32,29: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/sign/poster/contraband/random/directional/east | /turf/open/floor/eighties | /area/centcom/ctf
+2,28: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,28: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,28: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+5,28: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,28: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+7,28: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+8,28: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+9,28: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,28: /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+12,28: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+14,28: /turf/open/floor/wood | /area/centcom/ctf
+15,28: /obj/effect/turf_decal/siding/wood{dir = 10} | /turf/open/floor/carpet/blue | /area/centcom/ctf
+16,28: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/soft/blue | /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/blue | /area/centcom/ctf
+17,28: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/helmet/space/syndicate/blue | /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/blue | /area/centcom/ctf
+18,28: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/helmet/space/plasmaman/captain{name = "blue plasma envirosuit helmet"} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/blue | /area/centcom/ctf
+19,28: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/helmet/knight/blue | /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/blue | /area/centcom/ctf
+20,28: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/blue | /area/centcom/ctf
+21,28: /obj/structure/table/wood{resistance_flags = 64} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/blue | /area/centcom/ctf
+22,28: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/blue | /area/centcom/ctf
+24,28: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/sign/poster/contraband/random/directional/west | /turf/open/floor/eighties | /area/centcom/ctf
+25,28: /obj/structure/chair/stool/bar/directional/east{item_chair = null; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+26,28: /obj/effect/spawner/random/entertainment/arcade{dir = 8; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+27,28: /turf/open/floor/wood | /area/centcom/ctf
+28,28: /turf/open/floor/wood | /area/centcom/ctf
+29,28: /obj/structure/chair/stool/bar/directional/east{item_chair = null; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+30,28: /obj/effect/spawner/random/entertainment/arcade{dir = 8; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+31,28: /turf/open/floor/wood | /area/centcom/ctf
+32,28: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/eighties | /area/centcom/ctf
+2,27: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,27: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,27: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+5,27: /obj/machinery/button/door/directional/south{id = "flag2"; name = "Flag Shutters"; resistance_flags = 64} | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,27: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+7,27: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+8,27: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+9,27: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,27: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+12,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+14,27: /turf/open/floor/wood | /area/centcom/ctf
+15,27: /turf/open/floor/wood | /area/centcom/ctf
+16,27: /turf/open/floor/wood | /area/centcom/ctf
+17,27: /turf/open/floor/wood | /area/centcom/ctf
+18,27: /turf/open/floor/wood | /area/centcom/ctf
+19,27: /turf/open/floor/wood | /area/centcom/ctf
+20,27: /turf/open/floor/wood | /area/centcom/ctf
+21,27: /turf/open/floor/wood | /area/centcom/ctf
+22,27: /turf/open/floor/wood | /area/centcom/ctf
+24,27: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/floor/eighties | /area/centcom/ctf
+25,27: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/eighties | /area/centcom/ctf
+26,27: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/eighties | /area/centcom/ctf
+27,27: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/eighties | /area/centcom/ctf
+28,27: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/eighties | /area/centcom/ctf
+29,27: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/eighties | /area/centcom/ctf
+30,27: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/eighties | /area/centcom/ctf
+31,27: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/eighties | /area/centcom/ctf
+32,27: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/floor/eighties | /area/centcom/ctf
+2,26: /obj/machinery/door/poddoor/shutters/window{id = "flag2"; name = "Flag Shutters"; resistance_flags = 64} | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,26: /obj/machinery/door/poddoor/shutters/window{id = "flag2"; name = "Flag Shutters"; resistance_flags = 64} | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,26: /obj/machinery/door/poddoor/shutters/window{id = "flag2"; name = "Flag Shutters"; resistance_flags = 64} | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,26: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+12,26: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+15,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+16,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+18,26: /obj/machinery/door/airlock/public/glass{name = "Hat Store"; resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+20,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+21,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+26,26: /obj/machinery/door/airlock/public/glass{name = "Arcade"; resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+27,26: /obj/machinery/door/airlock/public/glass{name = "Arcade"; resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+29,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+30,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+2,25: /obj/effect/turf_decal/trimline/blue/line{dir = 9} | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+3,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+4,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+5,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/machinery/button/door/directional/north{id = "flag2"; name = "Flag Shutters"; resistance_flags = 64} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+6,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/plastic | /turf/open/floor/iron | /area/centcom/ctf
+7,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/structure/sign/poster/random/directional/north | /turf/open/floor/iron | /area/centcom/ctf
+8,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+9,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+10,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+11,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+12,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+13,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+14,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+15,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+16,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+17,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+18,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+19,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron | /area/centcom/ctf
+20,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+21,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+22,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+23,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+24,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+25,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+26,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+27,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+28,25: /obj/effect/decal/cleanable/plastic | /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+29,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+30,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+31,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/structure/sign/poster/random/directional/north | /turf/open/floor/iron | /area/centcom/ctf
+32,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+2,24: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron | /area/centcom/ctf
+3,24: /turf/open/floor/iron | /area/centcom/ctf
+4,24: /turf/open/floor/iron | /area/centcom/ctf
+5,24: /obj/effect/turf_decal/trimline/blue/corner | /turf/open/floor/iron | /area/centcom/ctf
+6,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+7,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+8,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+9,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+10,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+11,24: /obj/effect/turf_decal/trimline/blue/line | /obj/effect/decal/cleanable/plastic | /turf/open/floor/iron | /area/centcom/ctf
+12,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+13,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+14,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+15,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+16,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+17,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+18,24: /obj/effect/turf_decal/trimline/blue/line | /obj/effect/decal/cleanable/dirt | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+19,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+20,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+21,24: /obj/effect/turf_decal/trimline/blue/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+22,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+23,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+24,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+25,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+26,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+27,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+28,24: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+29,24: /obj/effect/turf_decal/trimline/blue/line | /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron | /area/centcom/ctf
+30,24: /obj/effect/turf_decal/trimline/blue/line | /obj/structure/fluff/bus/dense{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+31,24: /obj/effect/turf_decal/trimline/blue/line | /obj/structure/fluff/bus/dense{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+32,24: /obj/effect/turf_decal/trimline/blue/line | /obj/structure/fluff/bus/dense{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+2,23: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+3,23: /turf/open/floor/iron | /area/centcom/ctf
+4,23: /obj/effect/turf_decal/trimline/blue/corner | /turf/open/floor/iron | /area/centcom/ctf
+5,23: /obj/effect/turf_decal/trimline/blue/line{dir = 6} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+6,23: /obj/effect/turf_decal/siding/white{dir = 9} | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,23: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+8,23: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+9,23: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+10,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+11,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+12,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+13,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+14,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+15,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+16,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+17,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+18,23: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+19,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+20,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+21,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+22,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+23,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+24,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+25,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+26,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+27,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+28,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+29,23: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/effect/turf_decal/siding/yellow{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+30,23: /obj/structure/fluff/bus/passable/seat{resistance_flags = 64} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+31,23: /obj/structure/fluff/bus/passable/seat{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+32,23: /obj/effect/decal/cleanable/dirt | /obj/structure/fluff/bus/passable/seat{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+2,22: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+3,22: /turf/open/floor/iron | /area/centcom/ctf
+4,22: /obj/effect/turf_decal/trimline/blue/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+5,22: /obj/effect/turf_decal/siding/white{dir = 9} | /turf/open/floor/iron/dark | /area/centcom/ctf
+6,22: /obj/effect/turf_decal/siding/white/corner{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+8,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+9,22: /obj/effect/decal/cleanable/blood/oil | /obj/structure/barricade/security/ctf | /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+10,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+11,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+12,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+13,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+14,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+15,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+16,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+17,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+18,22: /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+19,22: /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron/dark | /area/centcom/ctf
+20,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+21,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+22,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+23,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+24,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+25,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+26,22: /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+27,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+28,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+29,22: /obj/effect/turf_decal/siding/yellow{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+30,22: /obj/effect/decal/cleanable/dirt | /obj/structure/fluff/bus/passable{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+31,22: /obj/structure/fluff/bus/passable{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+32,22: /obj/structure/fluff/bus/passable{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+2,21: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+3,21: /turf/open/floor/iron | /area/centcom/ctf
+4,21: /obj/effect/turf_decal/trimline/blue/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+5,21: /obj/effect/turf_decal/siding/white{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/ctf
+6,21: /obj/effect/turf_decal/siding/yellow/corner | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+8,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+9,21: /obj/effect/turf_decal/siding/yellow | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+10,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+11,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+12,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+13,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+14,21: /obj/effect/turf_decal/siding/yellow | /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron/dark | /area/centcom/ctf
+15,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+16,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+17,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+18,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+19,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+20,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+21,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+22,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+23,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+24,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+25,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+26,21: /obj/effect/turf_decal/siding/yellow | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+27,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+28,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+29,21: /obj/effect/turf_decal/siding/yellow | /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/iron/dark | /area/centcom/ctf
+30,21: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottomrear"; resistance_flags = 64} | /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+31,21: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"; resistance_flags = 64} | /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+32,21: /obj/structure/fluff/bus/dense{icon_state = "reartire"; resistance_flags = 64} | /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+2,20: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+3,20: /turf/open/floor/iron | /area/centcom/ctf
+4,20: /obj/effect/turf_decal/trimline/blue/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+5,20: /obj/effect/turf_decal/siding/white{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/ctf
+6,20: /obj/effect/turf_decal/siding/yellow/corner{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+8,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+9,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+10,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+11,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+12,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+13,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+14,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+15,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+16,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+17,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+18,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+19,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+20,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+21,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+22,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+23,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+24,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+25,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+26,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+27,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+28,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+29,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+30,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+31,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+32,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+2,19: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /obj/effect/decal/cleanable/plastic | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+3,19: /turf/open/floor/iron | /area/centcom/ctf
+4,19: /obj/effect/turf_decal/trimline/blue/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+5,19: /obj/effect/turf_decal/siding/white{dir = 10} | /turf/open/floor/iron/dark | /area/centcom/ctf
+6,19: /obj/effect/turf_decal/siding/white/corner{dir = 8} | /obj/effect/decal/cleanable/shreds | /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+8,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+9,19: /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+10,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+11,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+12,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+13,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+14,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+15,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+16,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+17,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+18,19: /obj/structure/barricade/sandbags{resistance_flags = 64} | /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+19,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+20,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+21,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+22,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+23,19: /obj/effect/decal/cleanable/blood/oil | /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+24,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+25,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+26,19: /obj/structure/barricade/sandbags{resistance_flags = 64} | /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+27,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+28,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+29,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+30,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+31,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+32,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+2,18: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+3,18: /turf/open/floor/iron | /area/centcom/ctf
+4,18: /obj/effect/turf_decal/trimline/blue/corner{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+5,18: /obj/effect/turf_decal/trimline/blue/line{dir = 5} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+6,18: /obj/effect/turf_decal/siding/white{dir = 10} | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,18: /obj/effect/turf_decal/siding/white | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+8,18: /obj/effect/turf_decal/siding/white | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+9,18: /obj/effect/turf_decal/siding/white | /obj/effect/decal/cleanable/blood/oil | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+10,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+11,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+12,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+13,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+14,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+15,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+16,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+17,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+18,18: /obj/effect/turf_decal/siding/white | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+19,18: /obj/effect/turf_decal/siding/white | /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron/dark | /area/centcom/ctf
+20,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+21,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+22,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+23,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+24,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+25,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+26,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+27,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+28,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+29,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+30,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+31,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+32,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+2,17: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+3,17: /turf/open/floor/iron | /area/centcom/ctf
+4,17: /turf/open/floor/iron | /area/centcom/ctf
+5,17: /obj/effect/turf_decal/trimline/blue/corner{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+6,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+7,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+8,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+9,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+10,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+11,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+12,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+13,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+14,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/effect/decal/cleanable/shreds | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+15,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+16,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+17,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+18,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+19,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+20,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+21,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+22,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+23,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+24,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+25,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+26,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+27,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+28,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+29,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+30,17: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+31,17: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+32,17: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+2,16: /obj/effect/turf_decal/trimline/blue/line{dir = 10} | /obj/effect/turf_decal/tile/blue/half/contrasted | /turf/open/floor/iron | /area/centcom/ctf
+3,16: /obj/effect/turf_decal/trimline/blue/line | /obj/effect/turf_decal/tile/blue/half/contrasted | /turf/open/floor/iron | /area/centcom/ctf
+4,16: /obj/effect/turf_decal/trimline/blue/line | /obj/effect/turf_decal/tile/blue/half/contrasted | /turf/open/floor/iron | /area/centcom/ctf
+5,16: /obj/effect/turf_decal/trimline/blue/line | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+6,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+7,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+8,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+9,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+10,16: /obj/effect/turf_decal/trimline/blue/line | /obj/effect/decal/cleanable/plastic | /turf/open/floor/iron | /area/centcom/ctf
+11,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+12,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+13,16: /obj/effect/turf_decal/trimline/blue/line | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+14,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+15,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+16,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+17,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+18,16: /obj/effect/turf_decal/trimline/blue/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+19,16: /obj/effect/turf_decal/trimline/blue/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+20,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+21,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+22,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+23,16: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+24,16: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+25,16: /obj/effect/turf_decal/trimline/blue/corner{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+26,16: /turf/open/floor/iron | /area/centcom/ctf
+27,16: /turf/open/floor/iron | /area/centcom/ctf
+28,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+29,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+30,16: /turf/open/floor/iron | /area/centcom/ctf
+31,16: /turf/open/floor/iron | /area/centcom/ctf
+32,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+2,15: /obj/structure/trap/ctf/blue | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,15: /obj/structure/trap/ctf/blue | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,15: /obj/structure/trap/ctf/blue | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,15: /turf/open/floor/plating | /area/centcom/ctf
+12,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+19,15: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+20,15: /obj/machinery/door/airlock/command{name = "Warehouse"; resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+22,15: /turf/open/floor/plating | /area/centcom/ctf
+23,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+25,15: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+26,15: /obj/structure/hedge{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+27,15: /obj/structure/hedge{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+28,15: /obj/structure/hedge{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+29,15: /turf/open/floor/iron | /area/centcom/ctf
+30,15: /turf/open/floor/iron | /area/centcom/ctf
+31,15: /turf/open/floor/iron | /area/centcom/ctf
+32,15: /turf/open/floor/iron | /area/centcom/ctf
+2,14: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,14: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,14: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,14: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,14: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+8,14: /obj/effect/turf_decal/stripes/corner | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+9,14: /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/tile/blue/opposingcorners | /turf/open/floor/iron/dark | /area/centcom/ctf
+11,14: /turf/open/floor/plating | /area/centcom/ctf
+12,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+14,14: /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+15,14: /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/structure/sign/poster/contraband/random/directional/north | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+16,14: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+17,14: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+18,14: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+19,14: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+20,14: /obj/effect/turf_decal/tile/blue/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+22,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+23,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+25,14: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+26,14: /obj/structure/flora/bush/grassy/style_random | /turf/open/misc/grass | /area/centcom/ctf
+27,14: /turf/open/misc/grass | /area/centcom/ctf
+28,14: /obj/structure/flora/bush/grassy/style_random | /turf/open/misc/grass | /area/centcom/ctf
+29,14: /turf/open/floor/iron | /area/centcom/ctf
+30,14: /obj/effect/turf_decal/stripes/white/line{dir = 6} | /turf/open/floor/iron/dark/side{dir = 9} | /area/centcom/ctf
+31,14: /obj/effect/turf_decal/stripes/white/line{dir = 1} | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+32,14: /obj/effect/turf_decal/stripes/white/line{dir = 1} | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+2,13: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,13: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,13: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,13: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,13: /turf/open/floor/iron/dark | /area/centcom/ctf
+8,13: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+9,13: /obj/machinery/disposal/delivery_chute{dir = 8; resistance_flags = 64} | /obj/structure/disposalpipe/trunk{dir = 4; resistance_flags = 64} | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/dark | /area/centcom/ctf
+10,13: /obj/structure/disposalpipe/segment{dir = 4; resistance_flags = 64} | /turf/closed/wall/mineral/iron | /area/centcom/ctf
+11,13: /obj/effect/decal/cleanable/dirt | /obj/structure/disposalpipe/segment{dir = 4; resistance_flags = 64} | /turf/open/floor/plating | /area/centcom/ctf
+12,13: /obj/effect/decal/cleanable/dirt | /obj/structure/disposalpipe/segment{dir = 4; resistance_flags = 64} | /turf/open/floor/plating | /area/centcom/ctf
+13,13: /obj/structure/disposalpipe/segment{dir = 4; resistance_flags = 64} | /turf/closed/wall/mineral/iron | /area/centcom/ctf
+14,13: /obj/structure/disposalpipe/trunk{dir = 8; resistance_flags = 64} | /obj/structure/disposaloutlet{dir = 4; resistance_flags = 64} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+15,13: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/turf_decal/caution/stand_clear{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+16,13: /turf/open/floor/iron | /area/centcom/ctf
+17,13: /turf/open/floor/iron | /area/centcom/ctf
+18,13: /turf/open/floor/iron | /area/centcom/ctf
+19,13: /turf/open/floor/iron | /area/centcom/ctf
+20,13: /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+22,13: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+23,13: /turf/open/floor/plating | /area/centcom/ctf
+25,13: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+26,13: /turf/open/misc/grass | /area/centcom/ctf
+27,13: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+28,13: /turf/open/misc/grass | /area/centcom/ctf
+29,13: /turf/open/floor/iron | /area/centcom/ctf
+30,13: /obj/effect/turf_decal/stripes/white/line{dir = 8} | /turf/open/floor/iron/dark/side{dir = 8} | /area/centcom/ctf
+31,13: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+32,13: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+2,12: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,12: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,12: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,12: /obj/effect/turf_decal/tile/blue/opposingcorners | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,12: /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/dark | /area/centcom/ctf
+8,12: /obj/effect/turf_decal/stripes/corner{dir = 4} | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/dark | /area/centcom/ctf
+9,12: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/dark | /area/centcom/ctf
+11,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+12,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+14,12: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+15,12: /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+16,12: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+17,12: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+18,12: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+19,12: /turf/open/floor/iron | /area/centcom/ctf
+20,12: /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+22,12: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+23,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+25,12: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+26,12: /obj/structure/chair{dir = 4; item_chair = null; resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+27,12: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+28,12: /obj/structure/chair{dir = 8; item_chair = null; resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+29,12: /turf/open/floor/iron | /area/centcom/ctf
+30,12: /obj/effect/turf_decal/stripes/white/line{dir = 8} | /turf/open/floor/iron/dark/side{dir = 8} | /area/centcom/ctf
+31,12: /obj/structure/hoop{dir = 4; resistance_flags = 64} | /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+32,12: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron/dark | /area/centcom/ctf
+2,11: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,11: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,11: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,11: /obj/effect/turf_decal/caution/stand_clear | /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/tile/blue/opposingcorners | /turf/open/floor/iron/dark | /area/centcom/ctf
+11,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+12,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+14,11: /obj/effect/turf_decal/delivery/red | /obj/structure/closet/crate/large{resistance_flags = 64} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+15,11: /turf/open/floor/iron | /area/centcom/ctf
+16,11: /turf/open/floor/iron | /area/centcom/ctf
+17,11: /turf/open/floor/iron | /area/centcom/ctf
+18,11: /turf/open/floor/iron | /area/centcom/ctf
+19,11: /turf/open/floor/iron | /area/centcom/ctf
+20,11: /obj/effect/turf_decal/delivery/red | /obj/structure/closet/crate/large{resistance_flags = 64} | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+22,11: /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+23,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+25,11: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+26,11: /obj/structure/flora/bush/grassy/style_random | /turf/open/misc/grass | /area/centcom/ctf
+27,11: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+28,11: /turf/open/misc/grass | /area/centcom/ctf
+29,11: /turf/open/floor/iron | /area/centcom/ctf
+30,11: /obj/effect/turf_decal/stripes/white/line{dir = 8} | /turf/open/floor/iron/dark/side{dir = 8} | /area/centcom/ctf
+31,11: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+32,11: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+2,10: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,10: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,10: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,10: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,10: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+8,10: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+9,10: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+10,10: /obj/structure/trap/ctf/blue | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+11,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+12,10: /turf/open/floor/plating | /area/centcom/ctf
+14,10: /obj/effect/turf_decal/delivery/red | /obj/structure/closet/crate/large{resistance_flags = 64} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+15,10: /turf/open/floor/iron | /area/centcom/ctf
+16,10: /turf/open/floor/iron | /area/centcom/ctf
+17,10: /turf/open/floor/iron | /area/centcom/ctf
+18,10: /turf/open/floor/iron | /area/centcom/ctf
+19,10: /turf/open/floor/iron | /area/centcom/ctf
+20,10: /obj/effect/turf_decal/delivery/red | /obj/structure/closet/crate/large{resistance_flags = 64} | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+22,10: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+23,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+25,10: /obj/effect/turf_decal/trimline/blue/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+26,10: /turf/open/misc/grass | /area/centcom/ctf
+27,10: /turf/open/misc/grass | /area/centcom/ctf
+28,10: /obj/structure/flora/bush/grassy/style_random | /turf/open/misc/grass | /area/centcom/ctf
+29,10: /turf/open/floor/iron | /area/centcom/ctf
+30,10: /obj/effect/turf_decal/stripes/white/line{dir = 5} | /turf/open/floor/iron/dark/side{dir = 10} | /area/centcom/ctf
+31,10: /obj/effect/turf_decal/stripes/white/line | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+32,10: /obj/effect/turf_decal/stripes/white/line | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+2,9: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,9: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,9: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+5,9: /obj/machinery/door/airlock/command{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+6,9: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,9: /turf/open/floor/iron/dark | /area/centcom/ctf
+8,9: /turf/open/floor/iron/dark | /area/centcom/ctf
+9,9: /turf/open/floor/iron/dark | /area/centcom/ctf
+10,9: /obj/structure/trap/ctf/blue | /turf/open/floor/iron/dark | /area/centcom/ctf
+11,9: /turf/open/floor/plating | /area/centcom/ctf
+12,9: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/east | /turf/open/floor/plating | /area/centcom/ctf
+14,9: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+15,9: /turf/open/floor/iron | /area/centcom/ctf
+16,9: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+17,9: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+18,9: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+19,9: /turf/open/floor/iron | /area/centcom/ctf
+20,9: /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+22,9: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+23,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+25,9: /obj/effect/turf_decal/trimline/blue/line{dir = 10} | /turf/open/floor/iron | /area/centcom/ctf
+26,9: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+27,9: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+28,9: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+29,9: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+30,9: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+31,9: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+32,9: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+2,8: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,8: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,8: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,8: /obj/effect/turf_decal/tile/blue/opposingcorners | /turf/open/floor/iron/dark | /area/centcom/ctf
+7,8: /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/dark | /area/centcom/ctf
+8,8: /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/dark | /area/centcom/ctf
+9,8: /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/dark | /area/centcom/ctf
+10,8: /obj/structure/trap/ctf/blue | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/dark | /area/centcom/ctf
+11,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+12,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+13,8: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+14,8: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+15,8: /turf/open/floor/iron | /area/centcom/ctf
+16,8: /turf/open/floor/iron | /area/centcom/ctf
+17,8: /turf/open/floor/iron | /area/centcom/ctf
+18,8: /turf/open/floor/iron | /area/centcom/ctf
+19,8: /turf/open/floor/iron | /area/centcom/ctf
+20,8: /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+22,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+23,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+29,8: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+30,8: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+2,7: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,7: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,7: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+12,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+13,7: /obj/machinery/door/airlock/command{name = "Warehouse"; resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+14,7: /obj/effect/turf_decal/tile/blue/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+15,7: /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+16,7: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+17,7: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+18,7: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+19,7: /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+20,7: /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/centcom/ctf
+22,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+23,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+24,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+25,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+26,7: /turf/open/floor/plating | /area/centcom/ctf
+27,7: /turf/open/floor/plating | /area/centcom/ctf
+28,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+29,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+30,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+31,7: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+32,7: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+2,6: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,6: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,6: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+5,6: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,6: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+7,6: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+8,6: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+9,6: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+12,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+22,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+23,6: /turf/open/floor/plating | /area/centcom/ctf
+24,6: /turf/open/floor/plating | /area/centcom/ctf
+25,6: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+26,6: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+27,6: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+28,6: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+29,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+30,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+31,6: /turf/open/floor/plating | /area/centcom/ctf
+32,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+2,5: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+3,5: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,5: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+5,5: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,5: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+7,5: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+8,5: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+9,5: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+12,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+13,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+14,5: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+15,5: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+16,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+17,5: /turf/open/floor/plating | /area/centcom/ctf
+18,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+19,5: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+20,5: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+21,5: /turf/open/floor/plating | /area/centcom/ctf
+22,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+23,5: /turf/open/floor/plating | /area/centcom/ctf
+3,4: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+4,4: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+5,4: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,4: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+7,4: /obj/machinery/ctf/spawner/blue | /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+8,4: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+9,4: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,4: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/trashcart{resistance_flags = 64} | /turf/open/floor/plating | /area/centcom/ctf
+12,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+13,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+14,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+15,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+16,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+17,4: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+18,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+19,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+20,4: /turf/open/floor/plating | /area/centcom/ctf
+21,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+22,4: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/south | /turf/open/floor/plating | /area/centcom/ctf
+23,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+25,4: /turf/template_noop | /area/template_noop
+26,4: /turf/template_noop | /area/template_noop
+27,4: /turf/template_noop | /area/template_noop
+28,4: /turf/template_noop | /area/template_noop
+29,4: /turf/template_noop | /area/template_noop
+30,4: /turf/template_noop | /area/template_noop
+31,4: /turf/template_noop | /area/template_noop
+32,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+4,3: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+5,3: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,3: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+7,3: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+8,3: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+9,3: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+25,3: /turf/template_noop | /area/template_noop
+26,3: /turf/template_noop | /area/template_noop
+27,3: /turf/template_noop | /area/template_noop
+28,3: /turf/template_noop | /area/template_noop
+29,3: /turf/template_noop | /area/template_noop
+30,3: /turf/template_noop | /area/template_noop
+31,3: /turf/template_noop | /area/template_noop
+32,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+5,2: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+6,2: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+7,2: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+8,2: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+9,2: /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+11,2: /turf/template_noop | /area/template_noop
+12,2: /turf/template_noop | /area/template_noop
+13,2: /turf/template_noop | /area/template_noop
+14,2: /turf/template_noop | /area/template_noop
+15,2: /turf/template_noop | /area/template_noop
+16,2: /turf/template_noop | /area/template_noop
+17,2: /turf/template_noop | /area/template_noop
+18,2: /turf/template_noop | /area/template_noop
+19,2: /turf/template_noop | /area/template_noop
+20,2: /turf/template_noop | /area/template_noop
+21,2: /turf/template_noop | /area/template_noop
+22,2: /turf/template_noop | /area/template_noop
+23,2: /turf/template_noop | /area/template_noop
+24,2: /turf/template_noop | /area/template_noop
+25,2: /turf/template_noop | /area/template_noop
+26,2: /turf/template_noop | /area/template_noop
+27,2: /turf/template_noop | /area/template_noop
+28,2: /turf/template_noop | /area/template_noop
+29,2: /turf/template_noop | /area/template_noop
+30,2: /turf/template_noop | /area/template_noop
+31,2: /turf/template_noop | /area/template_noop
+32,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+11,1: /turf/template_noop | /area/template_noop
+12,1: /turf/template_noop | /area/template_noop
+13,1: /turf/template_noop | /area/template_noop
+14,1: /turf/template_noop | /area/template_noop
+15,1: /turf/template_noop | /area/template_noop
+16,1: /turf/template_noop | /area/template_noop
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/template_noop | /area/template_noop
+19,1: /turf/template_noop | /area/template_noop
+20,1: /turf/template_noop | /area/template_noop
+21,1: /turf/template_noop | /area/template_noop
+22,1: /turf/template_noop | /area/template_noop
+23,1: /turf/template_noop | /area/template_noop
+24,1: /turf/template_noop | /area/template_noop
+25,1: /turf/template_noop | /area/template_noop
+26,1: /turf/template_noop | /area/template_noop
+27,1: /turf/template_noop | /area/template_noop
+28,1: /turf/template_noop | /area/template_noop
+29,1: /turf/template_noop | /area/template_noop
+30,1: /turf/template_noop | /area/template_noop
+31,1: /turf/template_noop | /area/template_noop
+32,1: /turf/template_noop | /area/template_noop
+
+[chunk 33 1 1]
+34,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+35,32: /turf/open/floor/plating | /area/centcom/ctf
+37,32: /obj/item/reagent_containers/cup/glass/bottle/absinthe | /obj/structure/table/reinforced/ctf | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+38,32: /obj/item/reagent_containers/cup/glass/bottle/beer | /obj/structure/table/reinforced/ctf | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+39,32: /obj/item/reagent_containers/cup/glass/bottle/cognac | /obj/structure/table/reinforced/ctf | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+40,32: /obj/item/reagent_containers/cup/glass/bottle/gin | /obj/structure/table/reinforced/ctf | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+41,32: /obj/structure/table/reinforced/ctf | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+42,32: /obj/structure/table/reinforced/ctf | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+43,32: /obj/structure/table/reinforced/ctf | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+44,32: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+45,32: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood | /area/centcom/ctf
+47,32: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/trashcart{resistance_flags = 64} | /turf/open/floor/plating | /area/centcom/ctf
+48,32: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/south | /turf/open/floor/plating | /area/centcom/ctf
+49,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+50,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+51,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+52,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+53,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+54,32: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/south | /turf/open/floor/plating | /area/centcom/ctf
+55,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+56,32: /turf/open/floor/plating | /area/centcom/ctf
+57,32: /turf/open/floor/plating | /area/centcom/ctf
+58,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+34,31: /turf/open/floor/plating | /area/centcom/ctf
+35,31: /turf/open/floor/plating | /area/centcom/ctf
+37,31: /obj/structure/sign/poster/random/directional/west | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+38,31: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+39,31: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+40,31: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+41,31: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+42,31: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+43,31: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+44,31: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+45,31: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/wood | /area/centcom/ctf
+50,31: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+51,31: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+52,31: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+57,31: /turf/open/floor/plating | /area/centcom/ctf
+58,31: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+60,31: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+61,31: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+62,31: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+63,31: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+64,31: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+34,30: /turf/open/floor/plating | /area/centcom/ctf
+35,30: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+37,30: /obj/structure/table/wood{resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+38,30: /obj/item/reagent_containers/cup/glass/bottle/beer | /obj/structure/table/wood{resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+39,30: /obj/item/reagent_containers/cup/glass/drinkingglass | /obj/structure/table/wood{resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+40,30: /obj/item/reagent_containers/cup/glass/bottle/beer | /obj/structure/table/wood{resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+41,30: /obj/item/reagent_containers/cup/glass/drinkingglass{pixel_x = 4; pixel_y = 5} | /obj/structure/table/wood{resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+42,30: /obj/item/reagent_containers/cup/glass/bottle/beer | /obj/structure/table/wood{resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+43,30: /obj/structure/table/wood{resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+44,30: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+45,30: /turf/open/floor/wood | /area/centcom/ctf
+47,30: /obj/machinery/computer{icon_keyboard = "syndie_key"; icon_screen = "tcboss"; name = "checkout computer"; resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+48,30: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+49,30: /turf/open/floor/carpet/red | /area/centcom/ctf
+50,30: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/beret/sec{name = "red beret"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+51,30: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/fedora/white{color = "#FF3333"; name = "red fedora"} | /turf/open/floor/carpet/red | /area/centcom/ctf
+52,30: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/utility/hardhat/red | /turf/open/floor/carpet/red | /area/centcom/ctf
+53,30: /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+54,30: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+55,30: /turf/open/floor/wood | /area/centcom/ctf
+56,30: /obj/machinery/door/airlock{name = "Hat Store"; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+57,30: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+58,30: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+60,30: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+61,30: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+62,30: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+63,30: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+64,30: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+34,29: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+35,29: /obj/structure/sign/poster/contraband/random/directional/east | /turf/open/floor/plating | /area/centcom/ctf
+37,29: /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+38,29: /obj/effect/turf_decal/siding/wood | /obj/structure/chair/stool/bar/directional/north{item_chair = null; resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+39,29: /obj/effect/turf_decal/siding/wood | /obj/structure/chair/stool/bar/directional/north{item_chair = null; resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+40,29: /obj/effect/turf_decal/siding/wood | /obj/structure/chair/stool/bar/directional/north{item_chair = null; resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+41,29: /obj/effect/turf_decal/siding/wood | /obj/structure/chair/stool/bar/directional/north{item_chair = null; resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+42,29: /obj/effect/turf_decal/siding/wood | /obj/structure/chair/stool/bar/directional/north{item_chair = null; resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+43,29: /obj/effect/turf_decal/siding/wood | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+44,29: /obj/effect/turf_decal/siding/wood{dir = 6} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+45,29: /turf/open/floor/wood | /area/centcom/ctf
+47,29: /turf/open/floor/carpet/red | /area/centcom/ctf
+48,29: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/carpet/red | /area/centcom/ctf
+49,29: /turf/open/floor/carpet/red | /area/centcom/ctf
+50,29: /turf/open/floor/carpet/red | /area/centcom/ctf
+51,29: /turf/open/floor/carpet/red | /area/centcom/ctf
+52,29: /turf/open/floor/carpet/red | /area/centcom/ctf
+53,29: /turf/open/floor/carpet/red | /area/centcom/ctf
+54,29: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet/red | /area/centcom/ctf
+55,29: /turf/open/floor/wood | /area/centcom/ctf
+57,29: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+58,29: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+60,29: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+61,29: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+62,29: /obj/item/ctf_flag/red | /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+63,29: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+64,29: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+34,28: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+35,28: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+37,28: /turf/open/floor/wood | /area/centcom/ctf
+38,28: /turf/open/floor/wood | /area/centcom/ctf
+39,28: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/wood | /area/centcom/ctf
+40,28: /turf/open/floor/wood | /area/centcom/ctf
+41,28: /turf/open/floor/wood | /area/centcom/ctf
+42,28: /turf/open/floor/wood | /area/centcom/ctf
+43,28: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/wood | /area/centcom/ctf
+44,28: /turf/open/floor/wood | /area/centcom/ctf
+45,28: /obj/structure/chair/stool/bar/directional/south{item_chair = null; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+47,28: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+48,28: /obj/structure/table/wood{resistance_flags = 64} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+49,28: /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+50,28: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/helmet/knight/red | /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+51,28: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/helmet/space/plasmaman/security{name = "red plasma envirosuit helmet"} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+52,28: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/helmet/space/syndicate | /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+53,28: /obj/structure/rack{resistance_flags = 64} | /obj/item/clothing/head/soft/red | /obj/effect/turf_decal/siding/wood | /turf/open/floor/carpet/red | /area/centcom/ctf
+54,28: /obj/effect/turf_decal/siding/wood{dir = 6} | /turf/open/floor/carpet/red | /area/centcom/ctf
+55,28: /turf/open/floor/wood | /area/centcom/ctf
+57,28: /turf/open/floor/plating | /area/centcom/ctf
+58,28: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+60,28: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+61,28: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+62,28: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+63,28: /obj/structure/barricade/security/ctf | /turf/open/floor/circuit/green/off | /area/centcom/ctf
+64,28: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+34,27: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/west | /turf/open/floor/plating | /area/centcom/ctf
+35,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+37,27: /obj/structure/sign/poster/random/directional/west | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/wood | /area/centcom/ctf
+38,27: /obj/structure/chair/stool/bar/directional/east{item_chair = null; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+39,27: /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{pixel_x = -9; pixel_y = -4} | /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass | /obj/structure/table/wood{resistance_flags = 64} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/wood | /area/centcom/ctf
+40,27: /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+41,27: /obj/effect/turf_decal/siding/wood/corner | /obj/structure/chair/stool/bar/directional/west{item_chair = null; resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+42,27: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood | /area/centcom/ctf
+43,27: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood | /area/centcom/ctf
+44,27: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /turf/open/floor/wood | /area/centcom/ctf
+45,27: /obj/item/reagent_containers/cup/glass/drinkingglass/filled/cola | /obj/structure/table/wood{resistance_flags = 64} | /turf/open/floor/wood | /area/centcom/ctf
+47,27: /turf/open/floor/wood | /area/centcom/ctf
+48,27: /turf/open/floor/wood | /area/centcom/ctf
+49,27: /turf/open/floor/wood | /area/centcom/ctf
+50,27: /turf/open/floor/wood | /area/centcom/ctf
+51,27: /turf/open/floor/wood | /area/centcom/ctf
+52,27: /turf/open/floor/wood | /area/centcom/ctf
+53,27: /turf/open/floor/wood | /area/centcom/ctf
+54,27: /turf/open/floor/wood | /area/centcom/ctf
+55,27: /turf/open/floor/wood | /area/centcom/ctf
+57,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+58,27: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+60,27: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+61,27: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+62,27: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+63,27: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+64,27: /obj/machinery/button/door/directional/south{id = "flag1"; name = "Flag Shutters"; resistance_flags = 64} | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+34,26: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+35,26: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+39,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+40,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+42,26: /obj/machinery/door/airlock/public/glass{name = "Bar"; resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+43,26: /obj/machinery/door/airlock/public/glass{name = "Bar"; resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/centcom/ctf
+44,26: /obj/machinery/barsign/all_access{resistance_flags = 64} | /turf/closed/wall/mineral/iron | /area/centcom/ctf
+48,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+49,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+51,26: /obj/machinery/door/airlock/public/glass{name = "Hat Store"; resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+53,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+54,26: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+57,26: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+58,26: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+33,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+34,25: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+35,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+36,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+37,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+38,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/structure/sign/poster/random/directional/north | /turf/open/floor/iron | /area/centcom/ctf
+39,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+40,25: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+41,25: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+42,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+43,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+44,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+45,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+46,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+47,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+48,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+49,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+50,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+51,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+52,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+53,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+54,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/plastic | /turf/open/floor/iron | /area/centcom/ctf
+55,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+56,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+57,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+58,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+59,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+60,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+61,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+62,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/floor/iron | /area/centcom/ctf
+63,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+64,25: /obj/machinery/button/door/directional/north{id = "flag1"; name = "Flag Shutters"; resistance_flags = 64} | /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+33,24: /obj/effect/turf_decal/trimline/blue/line | /obj/structure/fluff/bus/dense{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+34,24: /obj/effect/turf_decal/trimline/blue/line | /obj/structure/fluff/bus/dense{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+35,24: /obj/effect/turf_decal/trimline/red/line | /obj/structure/fluff/bus/dense{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+36,24: /obj/effect/turf_decal/trimline/red/line | /obj/structure/fluff/bus/dense{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+37,24: /obj/effect/turf_decal/trimline/red/line | /obj/structure/fluff/bus/dense{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+38,24: /obj/structure/fluff/bus/dense{resistance_flags = 64} | /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+39,24: /obj/structure/fluff/bus/passable{icon_state = "wheredahoodat"; resistance_flags = 64} | /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+40,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+41,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+42,24: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+43,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+44,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+45,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+46,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+47,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+48,24: /obj/effect/turf_decal/trimline/red/line | /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron | /area/centcom/ctf
+49,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+50,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+51,24: /obj/effect/turf_decal/trimline/red/line | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+52,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+53,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+54,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+55,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+56,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+57,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+58,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+59,24: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+60,24: /obj/effect/turf_decal/trimline/red/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+61,24: /obj/effect/turf_decal/trimline/red/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+62,24: /obj/effect/turf_decal/trimline/red/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+63,24: /obj/effect/turf_decal/trimline/red/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+64,24: /obj/effect/turf_decal/trimline/red/corner{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+33,23: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+34,23: /obj/structure/fluff/bus/passable/seat{pixel_y = 15; resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+35,23: /obj/effect/decal/cleanable/dirt | /obj/structure/fluff/bus/passable/seat{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+36,23: /obj/structure/fluff/bus/passable/seat{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+37,23: /obj/effect/decal/cleanable/dirt | /obj/structure/fluff/bus/passable/seat{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+38,23: /obj/structure/fluff/bus/passable/seat/driver{resistance_flags = 64} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+39,23: /obj/structure/fluff/bus/dense{icon_state = "hoodtop"; resistance_flags = 64} | /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+40,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+41,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+42,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+43,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+44,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+45,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+46,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+47,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+48,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+49,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+50,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+51,23: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+52,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+53,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+54,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+55,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+56,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+57,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+58,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+59,23: /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+60,23: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+61,23: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+62,23: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+63,23: /obj/effect/turf_decal/siding/white{dir = 5} | /turf/open/floor/iron/dark | /area/centcom/ctf
+64,23: /obj/effect/turf_decal/trimline/red/line{dir = 10} | /turf/open/floor/iron | /area/centcom/ctf
+33,22: /obj/structure/fluff/bus/passable{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+34,22: /obj/structure/fluff/bus/passable{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+35,22: /obj/item/reagent_containers/condiment/saltshaker | /obj/effect/decal/cleanable/dirt | /obj/structure/fluff/bus/passable{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+36,22: /obj/effect/decal/cleanable/dirt | /obj/structure/fluff/bus/passable{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+37,22: /obj/structure/fluff/bus/passable{resistance_flags = 64} | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+38,22: /obj/structure/fluff/bus/passable{icon_state = "topdoor"; resistance_flags = 64} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark{icon_state = "bus"; name = "bus"} | /area/centcom/ctf
+39,22: /obj/structure/fluff/bus/dense{icon_state = "hoodbottom"; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+40,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+41,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+42,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+43,22: /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+44,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+45,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+46,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+47,22: /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/iron/dark | /area/centcom/ctf
+48,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+49,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+50,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+51,22: /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+52,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+53,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+54,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+55,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+56,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+57,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+58,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+59,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+60,22: /obj/structure/barricade/security/ctf | /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+61,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+62,22: /turf/open/floor/iron/dark | /area/centcom/ctf
+63,22: /obj/effect/turf_decal/siding/white/corner{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+64,22: /obj/effect/turf_decal/siding/white{dir = 5} | /turf/open/floor/iron/dark | /area/centcom/ctf
+33,21: /obj/effect/turf_decal/siding/yellow | /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+34,21: /obj/effect/turf_decal/siding/yellow | /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+35,21: /obj/effect/turf_decal/siding/yellow | /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+36,21: /obj/effect/turf_decal/siding/yellow | /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+37,21: /obj/effect/turf_decal/siding/yellow | /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+38,21: /obj/structure/fluff/bus/passable{icon_state = "bottomdoor"; resistance_flags = 64} | /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+39,21: /obj/structure/fluff/bus/dense{icon_state = "fronttire"; resistance_flags = 64} | /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+40,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+41,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+42,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+43,21: /obj/effect/turf_decal/siding/yellow | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+44,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+45,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+46,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+47,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+48,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+49,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+50,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+51,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+52,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+53,21: /obj/effect/turf_decal/siding/yellow | /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron/dark | /area/centcom/ctf
+54,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+55,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+56,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+57,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+58,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+59,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+60,21: /obj/effect/turf_decal/siding/yellow | /obj/effect/decal/cleanable/blood/oil | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+61,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+62,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+63,21: /obj/effect/turf_decal/siding/yellow | /turf/open/floor/iron/dark | /area/centcom/ctf
+64,21: /obj/effect/turf_decal/siding/yellow/corner{dir = 8} | /obj/effect/turf_decal/siding/white{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+33,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+34,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+35,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+36,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron/dark | /area/centcom/ctf
+37,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+38,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+39,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+40,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+41,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+42,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+43,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+44,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+45,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+46,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+47,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+48,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+49,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+50,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+51,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+52,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+53,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+54,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+55,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+56,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+57,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+58,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+59,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+60,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+61,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+62,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+63,20: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+64,20: /obj/effect/turf_decal/siding/yellow/corner{dir = 1} | /obj/effect/turf_decal/siding/white{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+33,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+34,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+35,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+36,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+37,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+38,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+39,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+40,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+41,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+42,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+43,19: /obj/structure/barricade/sandbags{resistance_flags = 64} | /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+44,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+45,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+46,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+47,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+48,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+49,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+50,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+51,19: /obj/structure/barricade/sandbags{resistance_flags = 64} | /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+52,19: /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron/dark | /area/centcom/ctf
+53,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+54,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+55,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+56,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+57,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+58,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+59,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+60,19: /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+61,19: /turf/open/floor/iron/dark | /area/centcom/ctf
+62,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+63,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible{dir = 4; mouse_opacity = 0; resistance_flags = 64} | /obj/effect/turf_decal/siding/white/corner | /turf/open/floor/iron/dark | /area/centcom/ctf
+64,19: /obj/effect/turf_decal/siding/white{dir = 6} | /turf/open/floor/iron/dark | /area/centcom/ctf
+33,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+34,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+35,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+36,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+37,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+38,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+39,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+40,18: /obj/effect/turf_decal/siding/white | /obj/structure/railing{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+41,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+42,18: /obj/effect/turf_decal/siding/white | /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/iron/dark | /area/centcom/ctf
+43,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+44,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+45,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+46,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+47,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+48,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+49,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+50,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+51,18: /obj/effect/turf_decal/siding/white | /obj/structure/barricade/security/ctf | /turf/open/floor/iron/dark | /area/centcom/ctf
+52,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+53,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+54,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+55,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+56,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+57,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+58,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+59,18: /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/centcom/ctf
+60,18: /obj/effect/turf_decal/siding/white | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+61,18: /obj/effect/turf_decal/siding/white | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+62,18: /obj/effect/turf_decal/siding/white | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+63,18: /obj/effect/turf_decal/siding/white{dir = 6} | /turf/open/floor/iron/dark | /area/centcom/ctf
+64,18: /obj/effect/turf_decal/trimline/red/line{dir = 9} | /turf/open/floor/iron | /area/centcom/ctf
+33,17: /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+34,17: /obj/effect/decal/cleanable/shreds | /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+35,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+36,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+37,17: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+38,17: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+39,17: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+40,17: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+41,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+42,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+43,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+44,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+45,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+46,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+47,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+48,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+49,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+50,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+51,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/decal/cleanable/plastic | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+52,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+53,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+54,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+55,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+56,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+57,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+58,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+59,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+60,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+61,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+62,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+63,17: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+64,17: /obj/effect/turf_decal/trimline/red/corner{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+33,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+34,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+35,16: /turf/open/floor/iron | /area/centcom/ctf
+36,16: /turf/open/floor/iron | /area/centcom/ctf
+37,16: /turf/open/floor/iron | /area/centcom/ctf
+38,16: /turf/open/floor/iron | /area/centcom/ctf
+39,16: /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/iron | /area/centcom/ctf
+40,16: /turf/open/floor/iron | /area/centcom/ctf
+41,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+42,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+43,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+44,16: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/trimline/red/corner | /turf/open/floor/iron | /area/centcom/ctf
+45,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+46,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+47,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+48,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+49,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+50,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+51,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+52,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+53,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+54,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+55,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+56,16: /obj/effect/turf_decal/trimline/red/line | /obj/structure/barricade/sandbags{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+57,16: /obj/effect/turf_decal/trimline/red/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+58,16: /obj/effect/turf_decal/trimline/red/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+59,16: /obj/effect/turf_decal/trimline/red/line | /obj/effect/decal/cleanable/plastic | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+60,16: /obj/effect/turf_decal/trimline/red/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+61,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+62,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+63,16: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+64,16: /obj/effect/turf_decal/trimline/red/line | /obj/effect/turf_decal/tile/red | /turf/open/floor/iron | /area/centcom/ctf
+33,15: /turf/open/floor/iron | /area/centcom/ctf
+34,15: /turf/open/floor/iron | /area/centcom/ctf
+35,15: /turf/open/floor/iron | /area/centcom/ctf
+36,15: /turf/open/floor/iron | /area/centcom/ctf
+37,15: /turf/open/floor/iron | /area/centcom/ctf
+38,15: /turf/open/floor/iron | /area/centcom/ctf
+39,15: /turf/open/floor/iron | /area/centcom/ctf
+40,15: /turf/open/floor/iron | /area/centcom/ctf
+41,15: /obj/structure/hedge{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+42,15: /obj/structure/hedge{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+43,15: /obj/structure/hedge{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+44,15: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+46,15: /turf/open/floor/plating | /area/centcom/ctf
+47,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+49,15: /obj/machinery/door/airlock/security{name = "Warehouse"; resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+50,15: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+57,15: /turf/open/floor/plating | /area/centcom/ctf
+58,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+33,14: /obj/effect/turf_decal/stripes/white/line{dir = 1} | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+34,14: /obj/effect/turf_decal/stripes/white/line{dir = 1} | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+35,14: /obj/effect/turf_decal/stripes/white/line{dir = 1} | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+36,14: /obj/effect/turf_decal/stripes/white/line{dir = 1} | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+37,14: /obj/effect/turf_decal/stripes/white/line{dir = 1} | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+38,14: /obj/effect/turf_decal/stripes/white/line{dir = 1} | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+39,14: /obj/effect/turf_decal/stripes/white/line{dir = 10} | /turf/open/floor/iron/dark/side{dir = 5} | /area/centcom/ctf
+40,14: /turf/open/floor/iron | /area/centcom/ctf
+41,14: /obj/structure/flora/bush/flowers_yw/style_random | /turf/open/misc/grass | /area/centcom/ctf
+42,14: /turf/open/misc/grass | /area/centcom/ctf
+43,14: /obj/structure/flora/bush/flowers_yw/style_random | /turf/open/misc/grass | /area/centcom/ctf
+44,14: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+46,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+47,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+49,14: /obj/effect/turf_decal/tile/red/opposingcorners{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+50,14: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+51,14: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+52,14: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+53,14: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+54,14: /obj/effect/turf_decal/stripes/corner | /obj/structure/sign/poster/contraband/random/directional/north | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+55,14: /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+57,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+58,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+60,14: /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+61,14: /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+62,14: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+63,14: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+33,13: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+34,13: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron/dark/corner{dir = 8} | /area/centcom/ctf
+35,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron/dark/corner | /area/centcom/ctf
+36,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+37,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+38,13: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+39,13: /obj/effect/turf_decal/stripes/white/line{dir = 4} | /turf/open/floor/iron/dark/side{dir = 4} | /area/centcom/ctf
+40,13: /turf/open/floor/iron | /area/centcom/ctf
+41,13: /turf/open/misc/grass | /area/centcom/ctf
+42,13: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+43,13: /turf/open/misc/grass | /area/centcom/ctf
+44,13: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+46,13: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+47,13: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+49,13: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+50,13: /turf/open/floor/iron | /area/centcom/ctf
+51,13: /turf/open/floor/iron | /area/centcom/ctf
+52,13: /turf/open/floor/iron | /area/centcom/ctf
+53,13: /turf/open/floor/iron | /area/centcom/ctf
+54,13: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/caution/stand_clear{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+55,13: /obj/structure/disposalpipe/trunk{dir = 4; resistance_flags = 64} | /obj/structure/disposaloutlet{dir = 8; resistance_flags = 64} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+56,13: /obj/structure/disposalpipe/segment{dir = 4; resistance_flags = 64} | /turf/closed/wall/mineral/iron | /area/centcom/ctf
+57,13: /obj/effect/decal/cleanable/dirt | /obj/structure/disposalpipe/segment{dir = 4; resistance_flags = 64} | /turf/open/floor/plating | /area/centcom/ctf
+58,13: /obj/structure/disposalpipe/segment{dir = 4; resistance_flags = 64} | /turf/open/floor/plating | /area/centcom/ctf
+59,13: /obj/structure/disposalpipe/segment{dir = 4; resistance_flags = 64} | /turf/closed/wall/mineral/iron | /area/centcom/ctf
+60,13: /obj/machinery/disposal/delivery_chute{dir = 4; resistance_flags = 64} | /obj/structure/disposalpipe/trunk{dir = 8; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+61,13: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/ctf
+62,13: /turf/open/floor/iron/dark | /area/centcom/ctf
+63,13: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+33,12: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron/dark | /area/centcom/ctf
+34,12: /obj/item/toy/basketball | /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron/dark/side{dir = 8} | /area/centcom/ctf
+35,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron/dark/side{dir = 4} | /area/centcom/ctf
+36,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron/dark | /area/centcom/ctf
+37,12: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron/dark | /area/centcom/ctf
+38,12: /obj/structure/hoop{dir = 8; resistance_flags = 64} | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+39,12: /obj/effect/turf_decal/stripes/white/line{dir = 4} | /turf/open/floor/iron/dark/side{dir = 4} | /area/centcom/ctf
+40,12: /turf/open/floor/iron | /area/centcom/ctf
+41,12: /obj/structure/chair{dir = 4; item_chair = null; resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+42,12: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+43,12: /obj/structure/chair{dir = 8; item_chair = null; resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+44,12: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+46,12: /turf/open/floor/plating | /area/centcom/ctf
+47,12: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+49,12: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+50,12: /turf/open/floor/iron | /area/centcom/ctf
+51,12: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+52,12: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+53,12: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+54,12: /obj/effect/turf_decal/stripes/corner{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+55,12: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+57,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+58,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+60,12: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/ctf
+61,12: /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/ctf
+62,12: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/ctf
+63,12: /obj/effect/turf_decal/tile/red/opposingcorners{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+33,11: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+34,11: /obj/effect/turf_decal/tile/green/fourcorners | /turf/open/floor/iron/dark/corner{dir = 1} | /area/centcom/ctf
+35,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron/dark/corner{dir = 4} | /area/centcom/ctf
+36,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+37,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron/dark/side{dir = 1} | /area/centcom/ctf
+38,11: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+39,11: /obj/effect/turf_decal/stripes/white/line{dir = 4} | /turf/open/floor/iron/dark/side{dir = 4} | /area/centcom/ctf
+40,11: /turf/open/floor/iron | /area/centcom/ctf
+41,11: /turf/open/misc/grass | /area/centcom/ctf
+42,11: /obj/structure/table/wood{resistance_flags = 64} | /turf/open/misc/grass | /area/centcom/ctf
+43,11: /obj/structure/flora/bush/flowers_yw/style_random | /turf/open/misc/grass | /area/centcom/ctf
+44,11: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+46,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+47,11: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+49,11: /obj/effect/turf_decal/delivery/red | /obj/structure/closet/crate/large{resistance_flags = 64} | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+50,11: /turf/open/floor/iron | /area/centcom/ctf
+51,11: /turf/open/floor/iron | /area/centcom/ctf
+52,11: /turf/open/floor/iron | /area/centcom/ctf
+53,11: /turf/open/floor/iron | /area/centcom/ctf
+54,11: /turf/open/floor/iron | /area/centcom/ctf
+55,11: /obj/effect/turf_decal/delivery/red | /obj/structure/closet/crate/large{resistance_flags = 64} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+57,11: /turf/open/floor/plating | /area/centcom/ctf
+58,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+63,11: /obj/effect/turf_decal/caution/stand_clear | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/tile/red/opposingcorners{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+33,10: /obj/effect/turf_decal/stripes/white/line | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+34,10: /obj/effect/turf_decal/stripes/white/line | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+35,10: /obj/effect/turf_decal/stripes/white/line | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+36,10: /obj/effect/turf_decal/stripes/white/line | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+37,10: /obj/effect/turf_decal/stripes/white/line | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+38,10: /obj/effect/turf_decal/stripes/white/line | /turf/open/floor/iron/dark/side | /area/centcom/ctf
+39,10: /obj/effect/turf_decal/stripes/white/line{dir = 9} | /turf/open/floor/iron/dark/side{dir = 6} | /area/centcom/ctf
+40,10: /turf/open/floor/iron | /area/centcom/ctf
+41,10: /obj/structure/flora/bush/flowers_yw/style_random | /turf/open/misc/grass | /area/centcom/ctf
+42,10: /turf/open/misc/grass | /area/centcom/ctf
+43,10: /turf/open/misc/grass | /area/centcom/ctf
+44,10: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+46,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+47,10: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+49,10: /obj/effect/turf_decal/delivery/red | /obj/structure/closet/crate/large{resistance_flags = 64} | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+50,10: /turf/open/floor/iron | /area/centcom/ctf
+51,10: /turf/open/floor/iron | /area/centcom/ctf
+52,10: /turf/open/floor/iron | /area/centcom/ctf
+53,10: /turf/open/floor/iron | /area/centcom/ctf
+54,10: /turf/open/floor/iron | /area/centcom/ctf
+55,10: /obj/effect/turf_decal/delivery/red | /obj/structure/closet/crate/large{resistance_flags = 64} | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+57,10: /obj/structure/sign/poster/contraband/random/directional/west | /turf/open/floor/plating | /area/centcom/ctf
+58,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+59,10: /obj/structure/trap/ctf/red | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+60,10: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+61,10: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+62,10: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+63,10: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+33,9: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+34,9: /obj/effect/turf_decal/trimline/blue/line | /turf/open/floor/iron | /area/centcom/ctf
+35,9: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+36,9: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+37,9: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+38,9: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+39,9: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+40,9: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+41,9: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+42,9: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+43,9: /obj/effect/turf_decal/trimline/red/line | /turf/open/floor/iron | /area/centcom/ctf
+44,9: /obj/effect/turf_decal/trimline/red/line{dir = 6} | /turf/open/floor/iron | /area/centcom/ctf
+46,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+47,9: /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+49,9: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+50,9: /turf/open/floor/iron | /area/centcom/ctf
+51,9: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+52,9: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+53,9: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+54,9: /turf/open/floor/iron | /area/centcom/ctf
+55,9: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+57,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+58,9: /turf/open/floor/plating | /area/centcom/ctf
+59,9: /obj/structure/trap/ctf/red | /turf/open/floor/iron/dark | /area/centcom/ctf
+60,9: /turf/open/floor/iron/dark | /area/centcom/ctf
+61,9: /turf/open/floor/iron/dark | /area/centcom/ctf
+62,9: /turf/open/floor/iron/dark | /area/centcom/ctf
+63,9: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/centcom/ctf
+64,9: /obj/machinery/door/airlock/security{resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+34,8: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+35,8: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+39,8: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+40,8: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+46,8: /turf/open/floor/plating | /area/centcom/ctf
+47,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+49,8: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+50,8: /turf/open/floor/iron | /area/centcom/ctf
+51,8: /turf/open/floor/iron | /area/centcom/ctf
+52,8: /turf/open/floor/iron | /area/centcom/ctf
+53,8: /turf/open/floor/iron | /area/centcom/ctf
+54,8: /turf/open/floor/iron | /area/centcom/ctf
+55,8: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+56,8: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+57,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+58,8: /turf/open/floor/plating | /area/centcom/ctf
+59,8: /obj/structure/trap/ctf/red | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/ctf
+60,8: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/ctf
+61,8: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/ctf
+62,8: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron/dark | /area/centcom/ctf
+63,8: /obj/effect/turf_decal/tile/red/opposingcorners{dir = 1} | /turf/open/floor/iron/dark | /area/centcom/ctf
+33,7: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+34,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+35,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+36,7: /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+37,7: /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+38,7: /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+39,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+40,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+41,7: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/floor/plating | /area/centcom/ctf
+42,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+43,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+44,7: /turf/open/floor/plating | /area/centcom/ctf
+45,7: /turf/open/floor/plating | /area/centcom/ctf
+46,7: /turf/open/floor/plating | /area/centcom/ctf
+47,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+49,7: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+50,7: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+51,7: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+52,7: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+53,7: /obj/effect/turf_decal/bot | /obj/structure/rack{resistance_flags = 64} | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+54,7: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+55,7: /obj/effect/turf_decal/tile/red/opposingcorners{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+56,7: /obj/machinery/door/airlock/security{name = "Warehouse"; resistance_flags = 64} | /turf/open/floor/iron | /area/centcom/ctf
+57,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+58,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+33,6: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/south | /turf/open/floor/plating | /area/centcom/ctf
+34,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+35,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+36,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+37,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+38,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+39,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+40,6: /turf/open/floor/plating | /area/centcom/ctf
+41,6: /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+42,6: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+43,6: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+44,6: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+45,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+46,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+47,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+57,6: /turf/open/floor/plating | /area/centcom/ctf
+58,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+60,6: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+61,6: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+62,6: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+63,6: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+64,6: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+46,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+47,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+48,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+49,5: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+50,5: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+51,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+52,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+53,5: /turf/open/floor/plating | /area/centcom/ctf
+54,5: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/floor/plating | /area/centcom/ctf
+55,5: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+56,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+57,5: /turf/open/floor/plating | /area/centcom/ctf
+58,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+60,5: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+61,5: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+62,5: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+63,5: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+64,5: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+33,4: /turf/template_noop | /area/template_noop
+34,4: /turf/template_noop | /area/template_noop
+35,4: /turf/template_noop | /area/template_noop
+36,4: /turf/template_noop | /area/template_noop
+37,4: /turf/template_noop | /area/template_noop
+38,4: /turf/template_noop | /area/template_noop
+39,4: /turf/template_noop | /area/template_noop
+40,4: /turf/template_noop | /area/template_noop
+41,4: /turf/template_noop | /area/template_noop
+42,4: /turf/template_noop | /area/template_noop
+43,4: /turf/template_noop | /area/template_noop
+44,4: /turf/template_noop | /area/template_noop
+46,4: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/west | /turf/open/floor/plating | /area/centcom/ctf
+47,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+48,4: /turf/open/floor/plating | /area/centcom/ctf
+49,4: /turf/open/floor/plating | /area/centcom/ctf
+50,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+51,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+52,4: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+53,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+54,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+55,4: /turf/open/floor/plating | /area/centcom/ctf
+56,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+57,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+58,4: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/trashcart{resistance_flags = 64} | /turf/open/floor/plating | /area/centcom/ctf
+60,4: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+61,4: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+62,4: /obj/machinery/ctf/spawner/red | /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+63,4: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+64,4: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+33,3: /turf/template_noop | /area/template_noop
+34,3: /turf/template_noop | /area/template_noop
+35,3: /turf/template_noop | /area/template_noop
+36,3: /turf/template_noop | /area/template_noop
+37,3: /turf/template_noop | /area/template_noop
+38,3: /turf/template_noop | /area/template_noop
+39,3: /turf/template_noop | /area/template_noop
+40,3: /turf/template_noop | /area/template_noop
+41,3: /turf/template_noop | /area/template_noop
+42,3: /turf/template_noop | /area/template_noop
+43,3: /turf/template_noop | /area/template_noop
+44,3: /turf/template_noop | /area/template_noop
+60,3: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+61,3: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+62,3: /turf/open/floor/circuit/green/anim | /area/centcom/ctf
+63,3: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+64,3: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+33,2: /turf/template_noop | /area/template_noop
+34,2: /turf/template_noop | /area/template_noop
+35,2: /turf/template_noop | /area/template_noop
+36,2: /turf/template_noop | /area/template_noop
+37,2: /turf/template_noop | /area/template_noop
+38,2: /turf/template_noop | /area/template_noop
+39,2: /turf/template_noop | /area/template_noop
+40,2: /turf/template_noop | /area/template_noop
+41,2: /turf/template_noop | /area/template_noop
+42,2: /turf/template_noop | /area/template_noop
+43,2: /turf/template_noop | /area/template_noop
+44,2: /turf/template_noop | /area/template_noop
+45,2: /turf/template_noop | /area/template_noop
+46,2: /turf/template_noop | /area/template_noop
+47,2: /turf/template_noop | /area/template_noop
+48,2: /turf/template_noop | /area/template_noop
+49,2: /turf/template_noop | /area/template_noop
+50,2: /turf/template_noop | /area/template_noop
+51,2: /turf/template_noop | /area/template_noop
+52,2: /turf/template_noop | /area/template_noop
+53,2: /turf/template_noop | /area/template_noop
+54,2: /turf/template_noop | /area/template_noop
+55,2: /turf/template_noop | /area/template_noop
+56,2: /turf/template_noop | /area/template_noop
+57,2: /turf/template_noop | /area/template_noop
+58,2: /turf/template_noop | /area/template_noop
+60,2: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+61,2: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+62,2: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+63,2: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+64,2: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+33,1: /turf/template_noop | /area/template_noop
+34,1: /turf/template_noop | /area/template_noop
+35,1: /turf/template_noop | /area/template_noop
+36,1: /turf/template_noop | /area/template_noop
+37,1: /turf/template_noop | /area/template_noop
+38,1: /turf/template_noop | /area/template_noop
+39,1: /turf/template_noop | /area/template_noop
+40,1: /turf/template_noop | /area/template_noop
+41,1: /turf/template_noop | /area/template_noop
+42,1: /turf/template_noop | /area/template_noop
+43,1: /turf/template_noop | /area/template_noop
+44,1: /turf/template_noop | /area/template_noop
+45,1: /turf/template_noop | /area/template_noop
+46,1: /turf/template_noop | /area/template_noop
+47,1: /turf/template_noop | /area/template_noop
+48,1: /turf/template_noop | /area/template_noop
+49,1: /turf/template_noop | /area/template_noop
+50,1: /turf/template_noop | /area/template_noop
+51,1: /turf/template_noop | /area/template_noop
+52,1: /turf/template_noop | /area/template_noop
+53,1: /turf/template_noop | /area/template_noop
+54,1: /turf/template_noop | /area/template_noop
+55,1: /turf/template_noop | /area/template_noop
+56,1: /turf/template_noop | /area/template_noop
+57,1: /turf/template_noop | /area/template_noop
+58,1: /turf/template_noop | /area/template_noop
+
+[chunk 65 1 1]
+65,31: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,31: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,31: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,30: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,30: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,30: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,29: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,29: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,29: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,28: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,28: /obj/structure/barricade/security/ctf | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,28: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,27: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,27: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,27: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,26: /obj/machinery/door/poddoor/shutters/window{id = "flag1"; name = "Flag Shutters"; resistance_flags = 64} | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,26: /obj/machinery/door/poddoor/shutters/window{id = "flag1"; name = "Flag Shutters"; resistance_flags = 64} | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,26: /obj/machinery/door/poddoor/shutters/window{id = "flag1"; name = "Flag Shutters"; resistance_flags = 64} | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/turf_decal/tile/red/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+66,25: /obj/effect/turf_decal/trimline/red/line{dir = 1} | /obj/effect/turf_decal/tile/red/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+67,25: /obj/effect/turf_decal/trimline/red/line{dir = 5} | /obj/effect/turf_decal/tile/red/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+65,24: /turf/open/floor/iron | /area/centcom/ctf
+66,24: /turf/open/floor/iron | /area/centcom/ctf
+67,24: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+65,23: /obj/effect/turf_decal/trimline/red/corner{dir = 8} | /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron | /area/centcom/ctf
+66,23: /turf/open/floor/iron | /area/centcom/ctf
+67,23: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+65,22: /obj/effect/turf_decal/trimline/red/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+66,22: /turf/open/floor/iron | /area/centcom/ctf
+67,22: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+65,21: /obj/effect/turf_decal/trimline/red/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+66,21: /turf/open/floor/iron | /area/centcom/ctf
+67,21: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+65,20: /obj/effect/turf_decal/trimline/red/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+66,20: /obj/effect/decal/cleanable/plastic | /turf/open/floor/iron | /area/centcom/ctf
+67,20: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /turf/open/floor/iron | /area/centcom/ctf
+65,19: /obj/effect/turf_decal/trimline/red/line{dir = 8} | /turf/open/floor/iron | /area/centcom/ctf
+66,19: /turf/open/floor/iron | /area/centcom/ctf
+67,19: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+65,18: /obj/effect/turf_decal/trimline/red/corner{dir = 1} | /turf/open/floor/iron | /area/centcom/ctf
+66,18: /turf/open/floor/iron | /area/centcom/ctf
+67,18: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+65,17: /turf/open/floor/iron | /area/centcom/ctf
+66,17: /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron | /area/centcom/ctf
+67,17: /obj/effect/turf_decal/trimline/red/line{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/centcom/ctf
+65,16: /obj/effect/turf_decal/trimline/red/line | /obj/effect/turf_decal/tile/red/half/contrasted | /turf/open/floor/iron | /area/centcom/ctf
+66,16: /obj/effect/turf_decal/trimline/red/line | /obj/effect/turf_decal/tile/red/half/contrasted | /turf/open/floor/iron | /area/centcom/ctf
+67,16: /obj/effect/turf_decal/trimline/red/line{dir = 6} | /obj/effect/turf_decal/tile/red/half/contrasted | /turf/open/floor/iron | /area/centcom/ctf
+65,15: /obj/structure/trap/ctf/red | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,15: /obj/structure/trap/ctf/red | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,15: /obj/structure/trap/ctf/red | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,14: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,14: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,14: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,13: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,13: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,13: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,12: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,12: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,12: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,11: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,11: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,11: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,10: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,10: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,10: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,9: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,9: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,9: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,8: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,8: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,8: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,7: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,7: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,7: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,6: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,6: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,6: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,5: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,5: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+67,5: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,4: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+66,4: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+65,3: /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron | /area/centcom/ctf
+68,3: /turf/template_noop | /area/template_noop
+67,2: /turf/template_noop | /area/template_noop
+68,2: /turf/template_noop | /area/template_noop
+66,1: /turf/template_noop | /area/template_noop
+67,1: /turf/template_noop | /area/template_noop
+68,1: /turf/template_noop | /area/template_noop
+
+[chunk 1 33 1]
+1,36: /turf/template_noop | /area/template_noop
+2,36: /turf/template_noop | /area/template_noop
+3,36: /turf/template_noop | /area/template_noop
+4,36: /turf/template_noop | /area/template_noop
+5,36: /turf/template_noop | /area/template_noop
+6,36: /turf/template_noop | /area/template_noop
+7,36: /turf/template_noop | /area/template_noop
+8,36: /turf/template_noop | /area/template_noop
+9,36: /turf/template_noop | /area/template_noop
+10,36: /turf/template_noop | /area/template_noop
+11,36: /turf/template_noop | /area/template_noop
+12,36: /turf/template_noop | /area/template_noop
+13,36: /turf/template_noop | /area/template_noop
+14,36: /turf/template_noop | /area/template_noop
+15,36: /turf/template_noop | /area/template_noop
+16,36: /turf/template_noop | /area/template_noop
+17,36: /turf/template_noop | /area/template_noop
+18,36: /turf/template_noop | /area/template_noop
+19,36: /turf/template_noop | /area/template_noop
+1,35: /turf/template_noop | /area/template_noop
+2,35: /turf/template_noop | /area/template_noop
+3,35: /turf/template_noop | /area/template_noop
+4,35: /turf/template_noop | /area/template_noop
+5,35: /turf/template_noop | /area/template_noop
+6,35: /turf/template_noop | /area/template_noop
+7,35: /turf/template_noop | /area/template_noop
+8,35: /turf/template_noop | /area/template_noop
+9,35: /turf/template_noop | /area/template_noop
+10,35: /turf/template_noop | /area/template_noop
+11,35: /turf/template_noop | /area/template_noop
+12,35: /turf/template_noop | /area/template_noop
+13,35: /turf/template_noop | /area/template_noop
+14,35: /turf/template_noop | /area/template_noop
+15,35: /turf/template_noop | /area/template_noop
+16,35: /turf/template_noop | /area/template_noop
+17,35: /turf/template_noop | /area/template_noop
+18,35: /turf/template_noop | /area/template_noop
+19,35: /turf/template_noop | /area/template_noop
+21,35: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/west | /turf/open/floor/plating | /area/centcom/ctf
+22,35: /turf/open/floor/plating | /area/centcom/ctf
+23,35: /turf/open/floor/plating | /area/centcom/ctf
+24,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+25,35: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+26,35: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/floor/plating | /area/centcom/ctf
+27,35: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+28,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+29,35: /turf/open/floor/plating | /area/centcom/ctf
+30,35: /turf/open/floor/plating | /area/centcom/ctf
+31,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+32,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+1,34: /turf/template_noop | /area/template_noop
+2,34: /turf/template_noop | /area/template_noop
+3,34: /turf/template_noop | /area/template_noop
+4,34: /turf/template_noop | /area/template_noop
+5,34: /turf/template_noop | /area/template_noop
+6,34: /turf/template_noop | /area/template_noop
+7,34: /turf/template_noop | /area/template_noop
+8,34: /turf/template_noop | /area/template_noop
+9,34: /turf/template_noop | /area/template_noop
+21,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+22,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+23,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+24,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+25,34: /turf/open/floor/plating | /area/centcom/ctf
+26,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+27,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+28,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+29,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+30,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+31,34: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+32,34: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+1,33: /turf/template_noop | /area/template_noop
+2,33: /turf/template_noop | /area/template_noop
+3,33: /turf/template_noop | /area/template_noop
+4,33: /turf/template_noop | /area/template_noop
+5,33: /turf/template_noop | /area/template_noop
+6,33: /turf/template_noop | /area/template_noop
+7,33: /turf/template_noop | /area/template_noop
+8,33: /turf/template_noop | /area/template_noop
+9,33: /turf/template_noop | /area/template_noop
+11,33: /turf/open/floor/plating | /area/centcom/ctf
+12,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+13,33: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/floor/plating | /area/centcom/ctf
+14,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+15,33: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+16,33: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+17,33: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+18,33: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+19,33: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+20,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+21,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+22,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+24,33: /obj/machinery/door/airlock{name = "Arcade"; resistance_flags = 64} | /turf/open/floor/iron/dark | /area/centcom/ctf
+27,33: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+28,33: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+29,33: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+
+[chunk 33 33 1]
+50,36: /turf/template_noop | /area/template_noop
+51,36: /turf/template_noop | /area/template_noop
+52,36: /turf/template_noop | /area/template_noop
+53,36: /turf/template_noop | /area/template_noop
+54,36: /turf/template_noop | /area/template_noop
+55,36: /turf/template_noop | /area/template_noop
+56,36: /turf/template_noop | /area/template_noop
+57,36: /turf/template_noop | /area/template_noop
+58,36: /turf/template_noop | /area/template_noop
+59,36: /turf/template_noop | /area/template_noop
+60,36: /turf/template_noop | /area/template_noop
+61,36: /turf/template_noop | /area/template_noop
+62,36: /turf/template_noop | /area/template_noop
+63,36: /turf/template_noop | /area/template_noop
+64,36: /turf/template_noop | /area/template_noop
+33,35: /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/floor/plating | /area/centcom/ctf
+34,35: /turf/open/floor/plating | /area/centcom/ctf
+35,35: /turf/open/floor/plating | /area/centcom/ctf
+36,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+37,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+38,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+39,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+40,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+41,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+42,35: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+43,35: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+44,35: /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+45,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+46,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+47,35: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/floor/plating | /area/centcom/ctf
+48,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+50,35: /turf/template_noop | /area/template_noop
+51,35: /turf/template_noop | /area/template_noop
+52,35: /turf/template_noop | /area/template_noop
+53,35: /turf/template_noop | /area/template_noop
+54,35: /turf/template_noop | /area/template_noop
+55,35: /turf/template_noop | /area/template_noop
+56,35: /turf/template_noop | /area/template_noop
+57,35: /turf/template_noop | /area/template_noop
+58,35: /turf/template_noop | /area/template_noop
+59,35: /turf/template_noop | /area/template_noop
+60,35: /turf/template_noop | /area/template_noop
+61,35: /turf/template_noop | /area/template_noop
+62,35: /turf/template_noop | /area/template_noop
+63,35: /turf/template_noop | /area/template_noop
+64,35: /turf/template_noop | /area/template_noop
+33,34: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+34,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+35,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+36,34: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+37,34: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+38,34: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+39,34: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/south | /turf/open/floor/plating | /area/centcom/ctf
+40,34: /turf/open/floor/plating | /area/centcom/ctf
+41,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+42,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+43,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+44,34: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/south | /turf/open/floor/plating | /area/centcom/ctf
+45,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+46,34: /turf/open/floor/plating | /area/centcom/ctf
+47,34: /turf/open/floor/plating | /area/centcom/ctf
+48,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+60,34: /turf/template_noop | /area/template_noop
+61,34: /turf/template_noop | /area/template_noop
+62,34: /turf/template_noop | /area/template_noop
+63,34: /turf/template_noop | /area/template_noop
+64,34: /turf/template_noop | /area/template_noop
+34,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+35,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+40,33: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+41,33: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+42,33: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/floor/plating | /area/centcom/ctf
+45,33: /obj/machinery/door/airlock{name = "Bar"; resistance_flags = 64} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/dark | /area/centcom/ctf
+47,33: /turf/open/floor/plating | /area/centcom/ctf
+48,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+49,33: /turf/open/floor/plating | /area/centcom/ctf
+50,33: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+51,33: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+52,33: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+53,33: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+54,33: /obj/structure/table/reinforced/ctf | /turf/open/floor/plating | /area/centcom/ctf
+55,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+56,33: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/floor/plating | /area/centcom/ctf
+57,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+58,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/centcom/ctf
+60,33: /turf/template_noop | /area/template_noop
+61,33: /turf/template_noop | /area/template_noop
+62,33: /turf/template_noop | /area/template_noop
+63,33: /turf/template_noop | /area/template_noop
+64,33: /turf/template_noop | /area/template_noop
+
+[chunk 65 33 1]
+65,36: /turf/template_noop | /area/template_noop
+66,36: /turf/template_noop | /area/template_noop
+67,36: /turf/template_noop | /area/template_noop
+68,36: /turf/template_noop | /area/template_noop
+65,35: /turf/template_noop | /area/template_noop
+66,35: /turf/template_noop | /area/template_noop
+67,35: /turf/template_noop | /area/template_noop
+68,35: /turf/template_noop | /area/template_noop
+65,34: /turf/template_noop | /area/template_noop
+66,34: /turf/template_noop | /area/template_noop
+67,34: /turf/template_noop | /area/template_noop
+68,34: /turf/template_noop | /area/template_noop
+65,33: /turf/template_noop | /area/template_noop
+66,33: /turf/template_noop | /area/template_noop
+67,33: /turf/template_noop | /area/template_noop
+68,33: /turf/template_noop | /area/template_noop

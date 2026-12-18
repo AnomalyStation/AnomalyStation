@@ -22,7 +22,7 @@ namespace Anomaly.Server;
 public sealed partial class ServerHost
 {
     private ServerDatabase _db;
-    private string _adminsText, _adminRanksText;
+    private string _adminsText, _adminRanksText, _whitelistText;
 
     /// <summary>The server's database (null in a replay).</summary>
     public ServerDatabase Database => _db;
@@ -32,8 +32,33 @@ public sealed partial class ServerHost
         // tg's admin files are world input (the admins' datums roll the world's RNG); this first read is the text a later read falls back to
         _adminsText = ReadConfigText("admins.txt");
         _adminRanksText = ReadConfigText("admin_ranks.txt");
+        _whitelistText = ReadConfigText("whitelist.txt");
         if (!_replay)
             _db = new ServerDatabase(_config.DatabasePath, _config.Port);
+    }
+
+    // D448: what is older than KEEP_DAYS goes at each round's start: the database's addresses, and the logs' day folders (DATE is
+    // yyyy/MM/dd) not written to since. The folder's write time, not its name: without the real date every round logs under 2000/01/01.
+    private void ForgetOld()
+    {
+        if (_config.KeepDays <= 0 || _db == null)
+            return;
+        _db.ForgetOldAddresses(_config.KeepDays);
+        if (_logsFolder == null || !Directory.Exists(_logsFolder))
+            return;
+        DateTime before = DateTime.Now.AddDays(-_config.KeepDays);
+        try
+        {
+            foreach (string year in Directory.EnumerateDirectories(_logsFolder, "????"))
+                foreach (string month in Directory.EnumerateDirectories(year, "??"))
+                    foreach (string day in Directory.EnumerateDirectories(month, "??"))
+                        if (Directory.GetLastWriteTime(day) < before)
+                            Directory.Delete(day, recursive: true);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            _err.WriteLine("could not delete old round logs: " + e.Message);
+        }
     }
 
     private string ReadConfigText(string name)
@@ -48,10 +73,13 @@ public sealed partial class ServerHost
             state.Files.WriteText("config/admins.txt", _adminsText);
         if (_adminRanksText != null)
             state.Files.WriteText("config/admin_ranks.txt", _adminRanksText);
+        if (_whitelistText != null)
+            state.Files.WriteText("config/whitelist.txt", _whitelistText);
         state.Files = new AdminTextFiles(this, world, state.Files);
         RoundDatabaseSeam.Install(world, new RoundRows(this));
         LibraryArchiveSeam.Install(world, new LibraryRows(this));
         AdminSqlSeam.Install(world, new AdminSqlRows(this));
+        BlackboxDatabaseSeam.Install(world, new BlackboxRows(this));
     }
 
     // tg's load_admins reads the two admin files from disk on every call (the boot, Reload Admins), so an edit is seen without a restart. Once the
@@ -85,7 +113,24 @@ public sealed partial class ServerHost
 
         public void WriteText(string path, string text) => inner.WriteText(path, text);
 
-        public void AppendText(string path, string text) => inner.AppendText(path, text);
+        // The Whitelist CKey verb's line goes into the host's config/whitelist.txt too, so the next round and the next start have it (a replay
+        // writes nothing outside its world).
+        public void AppendText(string path, string text)
+        {
+            if (path.Replace('\\', '/') == "config/whitelist.txt" && !host._replay)
+            {
+                host._whitelistText = (host._whitelistText ?? "") + text;
+                try
+                {
+                    File.AppendAllText(Path.Combine(host._config.ConfigFolder, "whitelist.txt"), text);
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+                {
+                    host._err.WriteLine("could not write the whitelist: " + e.Message);
+                }
+            }
+            inner.AppendText(path, text);
+        }
 
         public bool Delete(string path) => inner.Delete(path);
 
@@ -172,6 +217,7 @@ public sealed partial class ServerHost
     {
         public string InitializeRound()
         {
+            host.ForgetOld();
             string id = host._db != null ? host._db.InitializeRound() : host._replayLog?.RoundId;
             host.Log.RoundId ??= id;
             return id;
@@ -180,6 +226,24 @@ public sealed partial class ServerHost
         public void SetRoundStart(string roundId) => host._db?.SetRoundStart(roundId);
 
         public void SetRoundEnd(string roundId, string modeResult, string stationName) => host._db?.SetRoundEnd(roundId, modeResult, stationName);
+
+        public void SetRoundValue(string roundId, string column, string value) => host._db?.SetRoundValue(roundId, column, value);
+
+        public void SetRoundShutdown(string roundId, string endState) => host._db?.SetRoundShutdown(roundId, endState);
+    }
+
+    // The blackbox's tables: writes the world never reads back, so nothing is recorded; a replay, which has no database, writes nothing.
+    private sealed class BlackboxRows(ServerHost host) : IBlackboxDatabase
+    {
+        public void SaveFeedback(string roundId, IReadOnlyList<FeedbackRow> rows) => host._db?.SaveFeedback(roundId, rows);
+
+        public void RecordPopulation(long playerCount, long adminCount, string roundId) => host._db?.RecordPopulation(playerCount, adminCount, roundId);
+
+        public void ReportDeath(DeathRow death) => host._db?.ReportDeath(death);
+
+        public void ReportCitation(CitationRow citation) => host._db?.ReportCitation(citation);
+
+        public void ReportManifest(IReadOnlyList<ManifestRow> rows) => host._db?.ReportManifest(rows);
     }
 
     // The admin panels' tables (D76). What they answer decides what the world does (a page's windows and datums, the playtime that gates a
@@ -243,6 +307,24 @@ public sealed partial class ServerHost
         public List<(string Ckey, string Role, bool AppliesToAdmins)> ActiveRoleBans(IReadOnlyList<string> ckeys) => A(db => db.ActiveRoleBans(ckeys));
 
         public bool? IsBannedFrom(string ckey, IReadOnlyList<string> roles, bool mustApplyToAdmins) => A(db => db.IsBannedFrom(ckey, roles, mustApplyToAdmins));
+
+        public BanPlayerRow BanPlayer(string ckey, long? banId) => A(db => db.BanPlayer(ckey, banId));
+
+        public bool CreateBans(BanNew ban, IReadOnlyList<string> roles) => A(db => db.CreateBans(ban, roles));
+
+        public long? CountBans(BanSearch search) => A(db => db.CountBans(search));
+
+        public List<BanPanelRow> SearchBans(BanSearch search, int skip, int take) => A(db => db.SearchBans(search, skip, take));
+
+        public bool LiftBan(long id, string adminCkey, string adminIp, string roundId, string changeMessage) => A(db => db.LiftBan(id, adminCkey, adminIp, roundId, changeMessage));
+
+        public bool Reban(long id, string changeMessage) => A(db => db.Reban(id, changeMessage));
+
+        public bool EditBans(BanEdit edit) => A(db => db.EditBans(edit));
+
+        public string BanEdits(long id) => A(db => db.BanEdits(id));
+
+        public long? AdminBanCount(string adminCkey) => A(db => db.AdminBanCount(adminCkey));
 
         public bool LogTicket(long ticket, string action, string message, string recipient, string sender, string roundId, bool urgent)
             => A(db => db.LogTicket(ticket, action, message, recipient, sender, roundId, urgent));
@@ -341,7 +423,50 @@ public sealed partial class ServerHost
 
         public bool SaveTutorialCompletion(string ckey, string key) => A(db => db.SaveTutorialCompletion(ckey, key));
 
-        public string PlayerJoinDate(string ckey) => A(db => db.PlayerJoinDate(ckey));
+        public List<string> RelatedCkeysByIp(string address, string ckey) => A(db => db.RelatedCkeysByIp(address, ckey));
+
+        // The connecting key's row was made or seen again at the accept; whether it was there before is the session's
+        public bool? ClientInDb(string ckey)
+            => A(db => host._connecting is { } connecting && connecting.Ckey == ckey ? connecting.LastSeenBefore != null : db.ClientInDb(ckey));
+
+        // DEVIATION(DV1634): BYOND's member page is the hub's token, read when the account logged in
+        public string AccountJoinDate(string ckey)
+            => A(db => host._connecting is { } connecting && connecting.Ckey == ckey ? connecting.AccountJoinDate : null);
+
+        public bool SetPlayerLoginColumns(string ckey, string adminRank, string accountJoinDate) => A(db => db.SetPlayerLoginColumns(ckey, adminRank, accountJoinDate));
+
+        public ClientAgeRow ClientAge(string ckey) => A(db => db.ClientAge(ckey));
+
+        public long? DaysSince(string date) => A(db => db.DaysSince(date));
+
+        public bool LogConnection(string ckey, string address, string roundId) => A(db => db.LogConnection(ckey, address, roundId));
+
+        public List<AdminRow> Admins() => A(db => db.Admins());
+
+        public List<AdminRankRow> AdminRanks() => A(db => db.AdminRanks());
+
+        public bool AddAdmin(string ckey) => A(db => db.AddAdmin(ckey));
+
+        public bool RemoveAdmin(string ckey) => A(db => db.RemoveAdmin(ckey));
+
+        public bool SetAdminRank(string ckey, string rank) => A(db => db.SetAdminRank(ckey, rank));
+
+        public bool AddAdminRank(AdminRankRow rank) => A(db => db.AddAdminRank(rank));
+
+        public bool RemoveAdminRank(string rank) => A(db => db.RemoveAdminRank(rank));
+
+        public bool SetAdminRankFlags(string rank, string column, long flags) => A(db => db.SetAdminRankFlags(rank, column, flags));
+
+        public bool LogAdminChange(string roundId, string adminCkey, string adminIp, string operation, string target, string log)
+            => A(db => db.LogAdminChange(roundId, adminCkey, adminIp, operation, target, log));
+
+        public long? CountAdminLogs(AdminLogSearch search) => A(db => db.CountAdminLogs(search));
+
+        public List<AdminLogRow> SearchAdminLogs(AdminLogSearch search, int skip, int take) => A(db => db.SearchAdminLogs(search, skip, take));
+
+        public bool SyncAdmins(IReadOnlyList<AdminRankRow> ranks, IReadOnlyList<(string Ckey, string Rank)> admins) => A(db => db.SyncAdmins(ranks, admins));
+
+        public bool SetLastAdminRank(string ckey, string rank) => A(db => db.SetLastAdminRank(ckey, rank));
     }
 
     /// <summary>The IP address of a transport end point (<c>ADDRESS:PORT</c>), or null for one that names none (a loopback test client).</summary>
@@ -368,11 +493,26 @@ public sealed partial class ServerHost
     // admins (tg logs it and tells the admins).
     private string BanRefusal(string ckey, string address)
     {
-        if (_db == null)
-            return null;
         using (World.Enter())
         {
             bool admin = GLOB.admin_datums[ckey] != null || Dm.truthy(GLOB.deadmins[ckey]);
+            // tg: IsBanned.dm:56  the whitelist, for a key that is not connected now
+            if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_usewhitelist))) && GLOB.directory[ckey] == null && !check_whitelist(ckey))
+            {
+                if (admin)
+                {
+                    log_admin(Dm.text("The admin [] has been allowed to bypass the whitelist", ckey));
+                    message_admins(span_adminnotice(Dm.text("The admin [] has been allowed to bypass the whitelist", ckey)));
+                    addclientmessage(ckey, span_adminnotice("You have been allowed to bypass the whitelist"));
+                }
+                else
+                {
+                    log_access(Dm.text("Failed Login: [] - Not on whitelist", ckey));
+                    return "\nReason: You are not on the white list for this server";
+                }
+            }
+            if (_db == null)
+                return null;
             foreach (ServerDatabase.BanRow i in _db.ActiveBans(ckey, address, "Server"))
             {
                 if (admin)

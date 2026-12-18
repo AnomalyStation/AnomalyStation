@@ -100,7 +100,7 @@ public class SmesTests
             Assert.Equal(4f, Out(r).cables.len);
             Assert.Equal(2f, In(r).cables.len);
             // the display lights: output, input and the charge level (smes.dm:140)
-            Assert.Equal(new[] { "smes-op1", "smes-oc0", "smes-og4" }, Overlays(r, smes));
+            Assert.Equal(new[] { "smes-op1", "smes-oc0", "smes-og4", "smes-emissive" }, Overlays(r, smes));
             Assert.Equal("smes", smes.icon_state);
         });
         r.AssertNoRuntimes();
@@ -120,7 +120,7 @@ public class SmesTests
         {
             Assert.Equal(0f, Dm.num(Smes(empty).total_charge()));
             Assert.Equal(0f, Dm.num(Smes(empty).chargedisplay()));
-            Assert.Equal(new[] { "smes-op0", "smes-oc0" }, Overlays(empty, Smes(empty))); // nothing to output, nothing to take
+            Assert.Equal(new[] { "smes-op0", "smes-oc0", "smes-emissive" }, Overlays(empty, Smes(empty))); // nothing to output, nothing to take
         });
         r.AssertNoRuntimes();
         empty.AssertNoRuntimes();
@@ -186,7 +186,7 @@ public class SmesTests
             // is left of the 150 kJ: 50 kJ
             Assert.Equal(150000f, In(r).avail);
             Assert.Equal(50000f, In(r).netexcess);
-            Assert.Equal(new[] { "smes-op0", "smes-oc1" }, Overlays(r, smes)); // output off; 400 kJ of 50 MJ: no charge light yet
+            Assert.Equal(new[] { "smes-op0", "smes-oc1", "smes-emissive" }, Overlays(r, smes)); // output off; 400 kJ of 50 MJ: no charge light yet; the lights' emissive twin
         });
         r.AssertNoRuntimes();
     }
@@ -296,7 +296,7 @@ public class SmesTests
             obj_machinery_power_smes smes = Smes(r);
             Assert.Equal(0f, Out(r).avail);
             Assert.Equal(0f, smes.outputting);
-            Assert.Equal(new[] { "smes-op0", "smes-oc0", "smes-og4" }, Overlays(r, smes));
+            Assert.Equal(new[] { "smes-op0", "smes-oc0", "smes-og4", "smes-emissive" }, Overlays(r, smes));
         });
         // the one output in flight at the switch came back at the next reset (the unit was still outputting then); no new one left
         Assert.Equal(before + Cycle, Charge(r), 8);
@@ -430,7 +430,7 @@ public class SmesTests
             string said = DevCommands.Recharge(locate(4, Y, 1));
             Assert.Equal("recharge: 1 power storage unit at (4,4,1) full, 50 MJ stored", said);
             Assert.Equal(Smes(r).total_capacity, Dm.num(Smes(r).total_charge()));
-            Assert.Equal(new[] { "smes-op0", "smes-oc0", "smes-og5" }, Overlays(r, Smes(r))); // the charge light follows, the rest waits for a cycle
+            Assert.Equal(new[] { "smes-op0", "smes-oc0", "smes-og5", "smes-emissive" }, Overlays(r, Smes(r))); // the charge light follows, the rest waits for a cycle
             Waiting.NoSleep(Smes(r).adjust_charge(-30000000));
             Assert.Equal("recharge: 1 power storage unit everywhere full, 50 MJ stored", DevCommands.Recharge(null));
             Assert.Equal(Smes(r).total_capacity, Dm.num(Smes(r).total_charge()));

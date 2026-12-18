@@ -10,7 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // SKELETON: holds the [DmPath] of a type that the wave-4 var blocks and signatures name (rules 2.3: the earliest .dme file that declares it), written by the W4.0 contracts; only the type is declared, and the file is translated with its module.
-// M4b slice 1 (the air that moves): /obj/effect/experience_pressure_difference (:36), so the space wind leaves effects
+// attackby (:13): an item used on an effect sends the item's COMSIG_ITEM_ATTACK_EFFECT, then the plain obj hit, which an effect's
+// NONE obj_flags ends. M4b slice 1 (the air that moves): /obj/effect/experience_pressure_difference (:36), so the space wind leaves effects
 // where they are. M4b slice 3 (fire): /obj/effect/fire_act (:24), so fire leaves effects alone. M5x slice 1 (explosions):
 // /obj/effect/ex_act (:39), so a blast leaves effects alone. The MetaStation leftovers: attack_hulk (:33), a hulk does not punch effects.
 // take_damage (:21), so a thrown thing or a shot that hits an effect leaves it alone.
@@ -19,6 +20,14 @@ namespace Anomaly.Core.Tg;
 [DmPath("/obj/effect")]
 public partial class obj_effect : obj
 {
+    // tg: code/game/objects/effects/effects.dm:13
+    public override async DmTask<object> attackby(obj_item attacking_item = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
+    {
+        if (Dm.truthy(Dm.bitand(!Dm.truthy(attacking_item._listen_lookup?[COMSIG_ITEM_ATTACK_EFFECT]) ? (object)NONE : attacking_item._SendSignal(COMSIG_ITEM_ATTACK_EFFECT, Dm.list(attacking_item, this, user, modifiers, attack_modifiers)), COMPONENT_NO_AFTERATTACK)))
+            return TRUE;
+        return await base.attackby(attacking_item, user, modifiers, attack_modifiers);
+    }
+
     // tg: code/game/objects/effects/effects.dm:21
     public override async DmTask<object> take_damage(object damage_amount = null, string damage_type = null, object damage_flag = null, float? sound_effect = null, object attack_dir = null, float? armour_penetration = null)
     {

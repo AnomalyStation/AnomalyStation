@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// D325 (multi-z, elevators): the whole file. The light mask's emissive overlay is lighting (DEVIATION DV12).
+// D325 (multi-z, elevators): the whole file. The light mask's emissive twin keeps the panel lit in the dark.
 
 /**
  * # Elevator control panel
@@ -459,8 +459,7 @@ public partial class obj_machinery_elevator_control_panel : obj_machinery
 
         if (!Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))) && !Dm.truthy(panel_open))
         {
-            // DEVIATION(DV12): . += emissive_appearance(icon, light_mask, src, alpha = alpha)
-            Dm.Deferred("code/modules/transport/elevator/elev_panel.dm:392", "update_overlays: the panel's light mask emissive_appearance (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon, light_mask, this, alpha: alpha));
         }
         return dot;
     }

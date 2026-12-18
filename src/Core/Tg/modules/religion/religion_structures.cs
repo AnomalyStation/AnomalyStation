@@ -32,9 +32,10 @@ public partial class obj_structure_altar : obj_structure
         if (Dm.truthy(lit_candles))
         {
             Dm.append(ref dot, mutable_appearance(icon, "convertaltarcandle", alpha: this.alpha));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "convertaltarcandle", src, alpha = src.alpha), the candles' glow on the emissive plane, is not created
+            Dm.append(ref dot, emissive_appearance(icon, "convertaltarcandle", this, alpha: alpha));
         }
-        // DEVIATION(DV12): if(emissive_icon_state) . += emissive_appearance(icon, emissive_icon_state, src, alpha = src.alpha), the dream altar's glow, is not created
+        if (Dm.truthy(emissive_icon_state))
+            Dm.append(ref dot, emissive_appearance(icon, (string)emissive_icon_state, this, alpha: alpha));
         return dot;
     }
 

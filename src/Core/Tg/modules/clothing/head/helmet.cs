@@ -125,8 +125,8 @@ public partial class obj_item_clothing_head_helmet_press : obj_item_clothing_hea
     {
         bodyshape ??= NONE;
         object dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape);
-        // DEVIATION(DV12): if(!isinhands) . += emissive_appearance(icon_file, "[icon_state]-emissive", src, alpha = src.alpha,
-        // effect_type = EMISSIVE_SPECULAR): the press letters' glow on the emissive plane is not created
+        if (!Dm.truthy(isinhands))
+            Dm.append(dot as DmList, emissive_appearance(icon_file, Dm.text("[]-emissive", icon_state), this, alpha: alpha, effect_type: EMISSIVE_SPECULAR));
         return dot;
     }
 }

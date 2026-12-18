@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Package E12b (docs/ai/specs/engineering.md): the whole file, the eight parts around the core (the fuel, moderator and waste ports, the
-// interface and the corners), the interface's Hypertorus window and the boxes that deploy the machine. The two examines are translated (X1). Deferred leaves: the emissive glow of the active parts (DEVIATION DV12) and the recipe change's investigate log (admin
-// tooling, not-translated.md 92). The var blocks are generated.
+// interface and the corners), the interface's Hypertorus window and the boxes that deploy the machine. The two examines are translated (X1). The active parts' emissive twins keep them lit in the dark. Deferred
+// leaf: the recipe change's investigate log (admin tooling, not-translated.md 92). The var blocks are generated.
 
 /**
  * This file contain the eight parts surrounding the main core, those are: fuel input, moderator input, waste output, interface and the corners
@@ -93,8 +93,7 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus : ob
         if (Dm.truthy(active))
         {
             Dm.append(ref dot, Dm.text("[]_active", base_icon_state));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]_active", src, alpha = src.alpha), the glow on the
-            // emissive plane, is not created (lighting planes and emissives are not ported).
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_active", base_icon_state), this, alpha: alpha));
         }
         return dot;
     }
@@ -157,7 +156,7 @@ public partial class obj_machinery_hypertorus : obj_machinery
         if (Dm.truthy(active))
         {
             Dm.append(ref dot, Dm.text("[]_active", base_icon_state));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]_active", src, alpha = src.alpha) is not created.
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_active", base_icon_state), this, alpha: alpha));
         }
         return dot;
     }

@@ -1,0 +1,74 @@
+// Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/status_effects/mark_effects.dm
+// (the base mark; each path's mark comes with its path)
+// Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using Anomaly.Core.DmShim;
+using Anomaly.Core.Kernel;
+using static Anomaly.Core.DmShim.Dm;
+using static Anomaly.Core.Tg.Builtins;
+using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.GlobalProcs;
+
+namespace Anomaly.Core.Tg;
+
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:1
+public partial class datum_status_effect_eldritch
+{
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:14
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        marked_underlay = mutable_appearance(effect_icon, effect_icon_state, BELOW_MOB_LAYER) as mutable_appearance;
+        return await base.on_creation(new_owner, __extra);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:18
+    public override object Destroy(float? force = null)
+    {
+        qdel(marked_underlay);
+        marked_underlay = null;
+        return base.Destroy(force);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:22
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        if (owner.mob_size >= MOB_SIZE_HUMAN)
+        {
+            RegisterSignal(owner, COMSIG_ATOM_UPDATE_OVERLAYS, nameof(update_owner_underlay));
+            await owner.update_icon(UPDATE_OVERLAYS);
+            return TRUE;
+        }
+        return FALSE;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:29
+    public override async DmTask<object> on_remove()
+    {
+        UnregisterSignal(owner, COMSIG_ATOM_UPDATE_OVERLAYS);
+        await owner.update_icon(UPDATE_OVERLAYS);
+        return await base.on_remove();
+    }
+
+    // We WANT to call on_remove when replaced, else effects might not be cleaned up in the case where a mark is applied while a
+    // different mark is active.
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:35
+    public override async DmTask be_replaced()
+    {
+        qdel(this);
+        await DmTask.CompletedTask;
+    }
+
+    /// Signal proc for COMSIG_ATOM_UPDATE_OVERLAYS: adds the generated mark overlay to the afflicted.
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:43
+    public virtual void update_owner_underlay(atom source = null, DmList overlays = null)
+    {
+        Dm.append(overlays, marked_underlay);
+    }
+
+    /// Called when the mark is activated by the heretic.
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:51
+    public virtual async DmTask on_effect()
+    {
+        playsound(owner, Dm.resource("sound/effects/magic/repulse.ogg"), 75, TRUE);
+        qdel(this); //what happens when this is procced.
+    }
+}

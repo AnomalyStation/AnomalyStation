@@ -83,7 +83,7 @@ public sealed class MultiLevelPickTests
     [Fact]
     public void LookingDownFromTheTopOfAStepladderPicksItThroughTheOpenSpace()
     {
-        // DV1443: a mob stands on the open space over a stepladder whose platform (its model box, grown a hand's thickness) reaches the upper floor's
+        // DV1700: a mob stands on the open space over a stepladder whose platform (its model box, grown a hand's thickness) reaches the upper floor's
         // plane; looking almost straight down (pitch -85, facing south) it aims at the ladder under its feet to climb down
         var world = new PickFixture { Levels = 2 };
         world.Open.Add((5, 5, 2));

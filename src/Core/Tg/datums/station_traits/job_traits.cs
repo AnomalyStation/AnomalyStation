@@ -232,8 +232,8 @@ public partial class datum_station_trait_job_human_ai : datum_station_trait_job
     {
         var department = SSjob.joinable_departments_by_type[typeof(datum_job_department_silicon)] as datum_job_department;
         department.remove_job(typeof(datum_job_ai));
-        // if(GLOB.triple_ai_controller) position_amount = 3: the AI triumvirate's admin verb (admin/verbs/ai_triumvirate.dm) is not
-        // ported, so its controller is never made
+        if (GLOB.triple_ai_controller != null)
+            position_amount = 3;
     }
 
     /// Gives the AI SAT a fax machine if it doesn't have one. This is copy pasted from Bridge Assistant's coffee maker.

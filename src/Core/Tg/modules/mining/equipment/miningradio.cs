@@ -19,7 +19,7 @@ public partial class obj_item_radio_weather_monitor : obj_item_radio
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         DmList dot = await base.update_overlays(__extra) as DmList;
-        Dm.Deferred("code/modules/mining/equipment/miningradio.dm:13", "update_overlays: emissive_appearance of the radio (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, "small_emissive", this, alpha: alpha));
         return dot;
     }
 

@@ -9,13 +9,14 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The /world procs are DmWorld extension methods (rules 1.5). Translated: Genesis (without byond-tracy, BYOND's profiler and
-// the debugger, rules 13), New, InitTgs (a no-op seam: TGS is not ported, rules 13), ConfigLoaded and SetupLogs (with deferred
+// The /world procs are DmWorld extension methods (rules 1.5). Translated: Genesis (without byond-tracy and the debugger,
+// rules 13), New, InitTgs (a no-op seam: TGS is not ported, rules 13), ConfigLoaded and SetupLogs (with deferred
 // leaves for the admin, poll, RETA, changelog and revision parts, M9-M10), RunUnattendedFunctions, get_world_state_for_logging,
-// Tick, increase_max_x, increase_max_y, incrementMaxZ, change_fps, change_tick_lag (both under DV6) and on_tickrate_change.
+// Tick, increase_max_x, increase_max_y, incrementMaxZ, change_fps, change_tick_lag (both under DV6), on_tickrate_change and
+// Profile (over the host's profiler, DV1631).
 // Not translated (M10 round loop, admin and hub tooling, or test-run only): HandleTestRun, queue_performance_tests,
 // run_performance_tests, Topic, AnnouncePR, FinishTestRun, check_hard_reboot, Reboot, Del, update_status,
-// update_hub_visibility and Profile (profiling, rules 13).
+// update_hub_visibility.
 
 public partial class datum_controller_global_vars
 {
@@ -52,6 +53,31 @@ public static partial class GlobalProcs
     /// Prevent the master controller from starting automatically
     // tg: code/game/world.dm:7  #define NO_INIT_PARAMETER "no-init" (file-local, #undef at :526)
     private const string NO_INIT_PARAMETER = "no-init";
+
+    /// <summary>The runtime log's revision lines in getrev.dm:24's form: the build's version, then its commit or "No commit information".</summary>
+    public static string RevisionLogMessage()
+    {
+        string informational = System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>(typeof(GlobalProcs).Assembly)?.InformationalVersion ?? "";
+        int plus = informational.IndexOf('+');
+        string version = plus < 0 ? informational : informational[..plus];
+        string commit = plus < 0 ? "" : informational[(plus + 1)..];
+        return "Running Anomaly Station revision: " + (version.Length > 0 ? version : "unknown") + "\n" + (commit.Length > 0 ? "HEAD: " + commit : "No commit information");
+    }
+
+    /// <summary>
+    /// The round row's commit in getrev.dm:44 GetDatabaseCommitSha's place: the commit the build was made from (a build with local
+    /// changes is based on it too), or null without commit information. TGS's revision (originmastercommit) is not ported (rules 13).
+    /// </summary>
+    public static string BuildCommitSha()
+    {
+        string informational = System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>(typeof(GlobalProcs).Assembly)?.InformationalVersion ?? "";
+        int plus = informational.IndexOf('+');
+        string commit = plus < 0 ? "" : informational[(plus + 1)..];
+        int dot = commit.IndexOf('.');
+        if (dot >= 0)
+            commit = commit[..dot];
+        return commit.Length > 0 ? commit : null;
+    }
 
     /**
      * WORLD INITIALIZATION
@@ -116,8 +142,8 @@ public static partial class GlobalProcs
         // tg: code/game/world.dm:68-85  if(!tracy_initialized) Tracy = new ... Genesis(tracy_initialized = TRUE): PORT: byond-tracy, a
         // native profiler, is not ported (translation-rules.md 13), so Genesis never restarts itself with it.
 
-        // tg: code/game/world.dm:87-88  Profile(PROFILE_RESTART) and Profile(PROFILE_RESTART, type = "sendmaps"): PORT: BYOND's
-        // profiler is not ported (translation-rules.md 13).
+        world.Profile(PROFILE_RESTART);
+        world.Profile(PROFILE_RESTART, type: "sendmaps");
 
         // Write everything to this log file until we get to SetupLogs() later
         world._initialize_log_files(Dm.text("data/logs/config_error.[].log", GUID()));
@@ -308,7 +334,9 @@ public static partial class GlobalProcs
         // This was printed early in startup to the world log and config_error.log,
         // but those are both private, so let's put the commit info in the runtime
         // log which is ultimately public.
-        Dm.Deferred("code/game/world.dm:263", "SetupLogs: log_runtime(GLOB.revdata.get_log_message()), the commit info for the runtime log (/datum/getrev, M10+)");
+        // tg's GLOB.revdata.get_log_message() (getrev.dm:24) reads the revision TGS deployed, which the port has not (translation-rules.md
+        // 13): the lines name the port's own build instead, its version and the commit Version.props stamps on the assembly.
+        log_runtime(RevisionLogMessage());
 
         // tg: #ifndef USE_CUSTOM_ERROR_HANDLER ... #else: USE_CUSTOM_ERROR_HANDLER is defined (_compile_options.dm:8), so the #else
         // branch is the active one.
@@ -518,9 +546,10 @@ public static partial class GlobalProcs
     }
 
     // tg: code/game/world.dm:522
+    // DEVIATION(DV1631): BYOND's profiler is the host's (World.Profiler): it times each subsystem's init and fire and the tick's
+    // pieces, not each proc; without a host profiler the data is empty.
     public static object Profile(this DmWorld world, object command = null, object type = null, object format = null)
     {
-        Dm.NotTranslated("code/game/world.dm:522", "Profile: BYOND's profiler is not ported (translation-rules.md 13)");
-        return null;
+        return World.CurrentOrNull?.Profiler?.Profile((int)Dm.num(command), type as string, Dm.text("[]", format) == "json");
     }
 }

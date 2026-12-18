@@ -284,9 +284,9 @@ public partial class datum_action_cooldown_mob_cooldown_charge_rust : datum_acti
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:91
-[DmPath("/datum/action/cooldown/mob_cooldown/charge/sunwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_charge_sunwalker : datum_action_cooldown_mob_cooldown_charge
+// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:91 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/charge/sunwalker")]
+public partial class datum_action_cooldown_mob_cooldown_charge_sunwalker
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:91
     public datum_action_cooldown_mob_cooldown_charge_sunwalker()
@@ -300,9 +300,9 @@ public partial class datum_action_cooldown_mob_cooldown_charge_sunwalker : datum
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:113
-[DmPath("/datum/action/cooldown/mob_cooldown/charge/voidwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_charge_voidwalker : datum_action_cooldown_mob_cooldown_charge
+// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:113 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/charge/voidwalker")]
+public partial class datum_action_cooldown_mob_cooldown_charge_voidwalker
 {
     public Type valid_target_turf = typeof(turf_open_space); // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:124
 
@@ -555,9 +555,9 @@ public partial class datum_action_cooldown_mob_cooldown_fire_breath_ice_eruption
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:3
-[DmPath("/datum/action/cooldown/mob_cooldown/fire_breath/carp"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_fire_breath_carp : datum_action_cooldown_mob_cooldown_fire_breath
+// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/fire_breath/carp")]
+public partial class datum_action_cooldown_mob_cooldown_fire_breath_carp
 {
     // tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:3
     public datum_action_cooldown_mob_cooldown_fire_breath_carp()
@@ -2924,9 +2924,9 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_sealer
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:97
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/solid_web"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_lay_web_solid_web : datum_action_cooldown_mob_cooldown_lay_web
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:97 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/solid_web")]
+public partial class datum_action_cooldown_mob_cooldown_lay_web_solid_web
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:97
     public datum_action_cooldown_mob_cooldown_lay_web_solid_web()
@@ -2939,9 +2939,9 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_solid_web : datu
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:110
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/web_passage"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_lay_web_web_passage : datum_action_cooldown_mob_cooldown_lay_web
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:110 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/web_passage")]
+public partial class datum_action_cooldown_mob_cooldown_lay_web_web_passage
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:110
     public datum_action_cooldown_mob_cooldown_lay_web_web_passage()
@@ -2984,9 +2984,9 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_web_spikes
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:177
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/web_reflector"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_lay_web_web_reflector : datum_action_cooldown_mob_cooldown_lay_web
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:177 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_web/web_reflector")]
+public partial class datum_action_cooldown_mob_cooldown_lay_web_web_reflector
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:177
     public datum_action_cooldown_mob_cooldown_lay_web_web_reflector()
@@ -3085,9 +3085,9 @@ public partial class datum_action_cooldown_mob_cooldown_riot
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:6
-[DmPath("/datum/action/cooldown/mob_cooldown/wing_buffet"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_wing_buffet : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/wing_buffet")]
+public partial class datum_action_cooldown_mob_cooldown_wing_buffet
 {
     public object active_timer; // tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:15
     public float gust_distance = 4; // tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:17
@@ -3112,9 +3112,9 @@ public partial class datum_action_cooldown_mob_cooldown_wing_buffet : datum_acti
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:6
-[DmPath("/datum/action/cooldown/mob_cooldown/set_spider_directive"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_set_spider_directive : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/set_spider_directive")]
+public partial class datum_action_cooldown_mob_cooldown_set_spider_directive
 {
     public string current_directive = ""; // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:18
 
@@ -3135,9 +3135,9 @@ public partial class datum_action_cooldown_mob_cooldown_set_spider_directive : d
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:34
-[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_command_spiders : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:34 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders")]
+public partial class datum_action_cooldown_mob_cooldown_command_spiders
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:34
     public datum_action_cooldown_mob_cooldown_command_spiders()
@@ -3156,9 +3156,9 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders : datum_
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:80
-[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders/communication_spiders"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_command_spiders_communication_spiders : datum_action_cooldown_mob_cooldown_command_spiders
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:80 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders/communication_spiders")]
+public partial class datum_action_cooldown_mob_cooldown_command_spiders_communication_spiders
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:80
     public datum_action_cooldown_mob_cooldown_command_spiders_communication_spiders()
@@ -3170,9 +3170,9 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders_communic
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:92
-[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders/warning_spiders"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_command_spiders_warning_spiders : datum_action_cooldown_mob_cooldown_command_spiders
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:92 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/command_spiders/warning_spiders")]
+public partial class datum_action_cooldown_mob_cooldown_command_spiders_warning_spiders
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:92
     public datum_action_cooldown_mob_cooldown_command_spiders_warning_spiders()
@@ -3184,9 +3184,9 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders_warning_
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:2
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_lay_eggs : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs")]
+public partial class datum_action_cooldown_mob_cooldown_lay_eggs
 {
     public float egg_lay_time = 40; // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:13
     public Type egg_type = typeof(obj_effect_mob_spawn_ghost_role_spider); // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:15
@@ -3208,7 +3208,7 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs : datum_action_
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:64
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs/abnormal"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs/abnormal"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_lay_eggs_abnormal : datum_action_cooldown_mob_cooldown_lay_eggs
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:64
@@ -3222,9 +3222,9 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs_abnormal : datu
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:71
-[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs/enriched"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_lay_eggs_enriched : datum_action_cooldown_mob_cooldown_lay_eggs
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:71 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/lay_eggs/enriched")]
+public partial class datum_action_cooldown_mob_cooldown_lay_eggs_enriched
 {
     public float charges = 0; // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:77
 
@@ -3239,9 +3239,9 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs_enriched : datu
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:150
-[DmPath("/datum/action/cooldown/mob_cooldown/web_effigy"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_web_effigy : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:150 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/web_effigy")]
+public partial class datum_action_cooldown_mob_cooldown_web_effigy
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:150
     public datum_action_cooldown_mob_cooldown_web_effigy()
@@ -3259,9 +3259,9 @@ public partial class datum_action_cooldown_mob_cooldown_web_effigy : datum_actio
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:2
-[DmPath("/datum/action/cooldown/mob_cooldown/wrap"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/wrap")]
+public partial class datum_action_cooldown_mob_cooldown_wrap
 {
     public float wrap_time = 50; // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:15
 
@@ -3280,9 +3280,9 @@ public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cool
     }
 }
 
-// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:5
-[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_turtle_tree : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree")]
+public partial class datum_action_cooldown_mob_cooldown_turtle_tree
 {
     public Type effect_path; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:12
     public float maximum_intervals = 5; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:14
@@ -3302,9 +3302,9 @@ public partial class datum_action_cooldown_mob_cooldown_turtle_tree : datum_acti
     }
 }
 
-// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:62
-[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/healer"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_turtle_tree_healer : datum_action_cooldown_mob_cooldown_turtle_tree
+// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:62 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/healer")]
+public partial class datum_action_cooldown_mob_cooldown_turtle_tree_healer
 {
     public float heal_amount = 5; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:64
 
@@ -3315,9 +3315,9 @@ public partial class datum_action_cooldown_mob_cooldown_turtle_tree_healer : dat
     }
 }
 
-// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:77
-[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/killer"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_turtle_tree_killer : datum_action_cooldown_mob_cooldown_turtle_tree
+// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:77 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/killer")]
+public partial class datum_action_cooldown_mob_cooldown_turtle_tree_killer
 {
     public float vermin_damage_amount = 20; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:79
     public float weed_level_reduce = 2; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:86
@@ -3329,9 +3329,9 @@ public partial class datum_action_cooldown_mob_cooldown_turtle_tree_killer : dat
     }
 }
 
-// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:110
-[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/mutator"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_turtle_tree_mutator : datum_action_cooldown_mob_cooldown_turtle_tree
+// tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:110 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/turtle_tree/mutator")]
+public partial class datum_action_cooldown_mob_cooldown_turtle_tree_mutator
 {
     public float mutator_boost = 1; // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:112
 
@@ -4775,9 +4775,9 @@ public partial class datum_action_cooldown_spell_pointed_void_phase : datum_acti
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:3
-[DmPath("/datum/action/cooldown/spell/pointed/unsettle"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_unsettle : datum_action_cooldown_spell_pointed
+// tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/unsettle")]
+public partial class datum_action_cooldown_spell_pointed_unsettle
 {
     public float stare_time = 60; // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:16
     public float stun_time = 20; // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:18
@@ -5130,9 +5130,9 @@ public partial class datum_action_cooldown_spell_pointed_swap
     }
 }
 
-// tg: code/modules/spells/spell_types/pointed/terrorize.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/terrorize"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_terrorize : datum_action_cooldown_spell_pointed
+// tg: code/modules/spells/spell_types/pointed/terrorize.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/terrorize")]
+public partial class datum_action_cooldown_spell_pointed_terrorize
 {
     // tg: code/modules/spells/spell_types/pointed/terrorize.dm:2
     public datum_action_cooldown_spell_pointed_terrorize()
@@ -5697,9 +5697,9 @@ public partial class datum_action_cooldown_spell_touch_mad_touch : datum_action_
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/mansus_grasp.dm:2
-[DmPath("/datum/action/cooldown/spell/touch/mansus_grasp"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_touch_mansus_grasp : datum_action_cooldown_spell_touch
+// tg: code/modules/antagonists/heretic/magic/mansus_grasp.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/touch/mansus_grasp")]
+public partial class datum_action_cooldown_spell_touch_mansus_grasp
 {
     // tg: code/modules/antagonists/heretic/magic/mansus_grasp.dm:2
     public datum_action_cooldown_spell_touch_mansus_grasp()
@@ -5976,9 +5976,9 @@ public partial class datum_action_cooldown_spell_aoe_void_pull : datum_action_co
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/wave_of_desperation.dm:2
-[DmPath("/datum/action/cooldown/spell/aoe/wave_of_desperation"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_wave_of_desperation : datum_action_cooldown_spell_aoe
+// tg: code/modules/antagonists/heretic/magic/wave_of_desperation.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/wave_of_desperation")]
+public partial class datum_action_cooldown_spell_aoe_wave_of_desperation
 {
     // tg: code/modules/antagonists/heretic/magic/wave_of_desperation.dm:2
     public datum_action_cooldown_spell_aoe_wave_of_desperation()
@@ -5999,9 +5999,9 @@ public partial class datum_action_cooldown_spell_aoe_wave_of_desperation : datum
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:49
-[DmPath("/datum/action/cooldown/spell/aoe/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_revenant : datum_action_cooldown_spell_aoe
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:49 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/revenant")]
+public partial class datum_action_cooldown_spell_aoe_revenant
 {
     public float unlock_amount = 100; // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:57
     public float cast_amount = 50; // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:59
@@ -6019,9 +6019,9 @@ public partial class datum_action_cooldown_spell_aoe_revenant : datum_action_coo
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:91
-[DmPath("/datum/action/cooldown/spell/aoe/revenant/overload"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_revenant_overload : datum_action_cooldown_spell_aoe_revenant
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:91 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/revenant/overload")]
+public partial class datum_action_cooldown_spell_aoe_revenant_overload
 {
     public float shock_range = 2; // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:102
     public float shock_damage = 15; // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:104
@@ -6040,9 +6040,9 @@ public partial class datum_action_cooldown_spell_aoe_revenant_overload : datum_a
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:130
-[DmPath("/datum/action/cooldown/spell/aoe/revenant/defile"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_revenant_defile : datum_action_cooldown_spell_aoe_revenant
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:130 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/revenant/defile")]
+public partial class datum_action_cooldown_spell_aoe_revenant_defile
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:130
     public datum_action_cooldown_spell_aoe_revenant_defile()
@@ -6059,9 +6059,9 @@ public partial class datum_action_cooldown_spell_aoe_revenant_defile : datum_act
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:300
-[DmPath("/datum/action/cooldown/spell/aoe/revenant/malfunction"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_revenant_malfunction : datum_action_cooldown_spell_aoe_revenant
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:300 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/revenant/malfunction")]
+public partial class datum_action_cooldown_spell_aoe_revenant_malfunction
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:300
     public datum_action_cooldown_spell_aoe_revenant_malfunction()
@@ -6076,9 +6076,9 @@ public partial class datum_action_cooldown_spell_aoe_revenant_malfunction : datu
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:349
-[DmPath("/datum/action/cooldown/spell/aoe/revenant/blight"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_revenant_blight : datum_action_cooldown_spell_aoe_revenant
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:349 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/revenant/blight")]
+public partial class datum_action_cooldown_spell_aoe_revenant_blight
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:349
     public datum_action_cooldown_spell_aoe_revenant_blight()
@@ -6093,9 +6093,9 @@ public partial class datum_action_cooldown_spell_aoe_revenant_blight : datum_act
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:398
-[DmPath("/datum/action/cooldown/spell/aoe/revenant/haunt_object"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_revenant_haunt_object : datum_action_cooldown_spell_aoe_revenant
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:398 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/revenant/haunt_object")]
+public partial class datum_action_cooldown_spell_aoe_revenant_haunt_object
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:398
     public datum_action_cooldown_spell_aoe_revenant_haunt_object()
@@ -6112,9 +6112,9 @@ public partial class datum_action_cooldown_spell_aoe_revenant_haunt_object : dat
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:449
-[DmPath("/datum/action/cooldown/spell/aoe/revenant/vortex"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_revenant_vortex : datum_action_cooldown_spell_aoe_revenant
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:449 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/revenant/vortex")]
+public partial class datum_action_cooldown_spell_aoe_revenant_vortex
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:449
     public datum_action_cooldown_spell_aoe_revenant_vortex()
@@ -6131,9 +6131,9 @@ public partial class datum_action_cooldown_spell_aoe_revenant_vortex : datum_act
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:477
-[DmPath("/datum/action/cooldown/spell/aoe/revenant/vortex/scatter"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_aoe_revenant_vortex_scatter : datum_action_cooldown_spell_aoe_revenant_vortex
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:477 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/aoe/revenant/vortex/scatter")]
+public partial class datum_action_cooldown_spell_aoe_revenant_vortex_scatter
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:477
     public datum_action_cooldown_spell_aoe_revenant_vortex_scatter()
@@ -6828,9 +6828,9 @@ public partial class datum_action_cooldown_spell_jaunt_mirror_walk : datum_actio
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/space_crawl.dm:9
-[DmPath("/datum/action/cooldown/spell/jaunt/space_crawl"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_jaunt_space_crawl : datum_action_cooldown_spell_jaunt
+// tg: code/modules/antagonists/heretic/magic/space_crawl.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/jaunt/space_crawl")]
+public partial class datum_action_cooldown_spell_jaunt_space_crawl
 {
     // tg: code/modules/antagonists/heretic/magic/space_crawl.dm:9
     public datum_action_cooldown_spell_jaunt_space_crawl()
@@ -7053,17 +7053,17 @@ public partial class datum_action_cooldown_spell_emp_disable_tech : datum_action
     }
 }
 
-// tg: code/modules/spells/spell_types/list_target/_list_target.dm:12
-[DmPath("/datum/action/cooldown/spell/list_target"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_list_target : datum_action_cooldown_spell
+// tg: code/modules/spells/spell_types/list_target/_list_target.dm:12 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/list_target")]
+public partial class datum_action_cooldown_spell_list_target
 {
     public string choose_target_message = "Choose a target."; // tg: code/modules/spells/spell_types/list_target/_list_target.dm:12
     public float target_radius = 7; // tg: code/modules/spells/spell_types/list_target/_list_target.dm:14
 }
 
-// tg: code/modules/spells/spell_types/list_target/telepathy.dm:3
-[DmPath("/datum/action/cooldown/spell/list_target/telepathy"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_list_target_telepathy : datum_action_cooldown_spell_list_target
+// tg: code/modules/spells/spell_types/list_target/telepathy.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/list_target/telepathy")]
+public partial class datum_action_cooldown_spell_list_target_telepathy
 {
     public object message; // tg: code/modules/spells/spell_types/list_target/telepathy.dm:14
     public string telepathy_span = "notice"; // tg: code/modules/spells/spell_types/list_target/telepathy.dm:16
@@ -7083,7 +7083,7 @@ public partial class datum_action_cooldown_spell_list_target_telepathy : datum_a
 }
 
 // tg: code/modules/antagonists/heretic/magic/eldritch_telepathy.dm:3
-[DmPath("/datum/action/cooldown/spell/list_target/telepathy/eldritch"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/list_target/telepathy/eldritch"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_list_target_telepathy_eldritch : datum_action_cooldown_spell_list_target_telepathy
 {
     // tg: code/modules/antagonists/heretic/magic/eldritch_telepathy.dm:3
@@ -7099,7 +7099,7 @@ public partial class datum_action_cooldown_spell_list_target_telepathy_eldritch 
 }
 
 // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:80
-[DmPath("/datum/action/cooldown/spell/list_target/telepathy/voidwalker"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/list_target/telepathy/voidwalker"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_list_target_telepathy_voidwalker : datum_action_cooldown_spell_list_target_telepathy
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:80
@@ -7114,7 +7114,7 @@ public partial class datum_action_cooldown_spell_list_target_telepathy_voidwalke
 }
 
 // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:87
-[DmPath("/datum/action/cooldown/spell/list_target/telepathy/voidwalker/sunwalker"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/list_target/telepathy/voidwalker/sunwalker"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_list_target_telepathy_voidwalker_sunwalker : datum_action_cooldown_spell_list_target_telepathy_voidwalker
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:87
@@ -7125,9 +7125,9 @@ public partial class datum_action_cooldown_spell_list_target_telepathy_voidwalke
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:6
-[DmPath("/datum/action/cooldown/spell/list_target/telepathy/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_list_target_telepathy_revenant : datum_action_cooldown_spell_list_target_telepathy
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/list_target/telepathy/revenant")]
+public partial class datum_action_cooldown_spell_list_target_telepathy_revenant
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:6
     public datum_action_cooldown_spell_list_target_telepathy_revenant()
@@ -7339,9 +7339,9 @@ public partial class datum_action_cooldown_spell_basic_projectile_juggernaut
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:2
-[DmPath("/datum/action/cooldown/spell/shadow_cloak"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_shadow_cloak : datum_action_cooldown_spell
+// tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/shadow_cloak")]
+public partial class datum_action_cooldown_spell_shadow_cloak
 {
     public float uncloak_time = 1800; // tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:19
     public object uncloak_timer; // tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:21
@@ -8435,9 +8435,9 @@ public partial class datum_action_cooldown_hivehead_spawn_minions_legion
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:69
-[DmPath("/datum/action/cooldown/track_target"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_track_target : datum_action_cooldown
+// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:69 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/track_target")]
+public partial class datum_action_cooldown_track_target
 {
     public float right_clicked = 0; // tg: code/modules/antagonists/heretic/heretic_living_heart.dm:78
     public object last_tracked_name; // tg: code/modules/antagonists/heretic/heretic_living_heart.dm:80

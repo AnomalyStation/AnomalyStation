@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 // the inventory slots and hands (M4a), screentips (M9); the action palette, the action groups and the buttons came with
 // M4c slice 3 (D146), except fitting them into a changed view (the view, M9); the plane master groups and
 // controllers, parallax and the starlight and darkness overlays are never ported as such (lighting and planes, rules 13,
-// D24, DV12).
+// D24).
 
 // tg: code/_onclick/hud/hud.dm:23
 [DmPath("/datum/hud")]
@@ -182,7 +182,7 @@ public partial class datum_hud : datum
 
         // var/datum/plane_master_group/main/main_group = new(PLANE_GROUP_MAIN); main_group.attach_to(src) (:96-97): the
         // plane masters are BYOND's 2D render planes, which the 3D client does not use (lighting and planes are not ported,
-        // rules 13, D24, DV12); master_groups stays empty.
+        // rules 13, D24); master_groups stays empty.
         Dm.Deferred("code/_onclick/hud/hud.dm:96", "New: the main plane master group (2D render planes; never as such: rules 13, D24)");
 
         datum_preferences preferences = owner?.client?.prefs;
@@ -199,9 +199,9 @@ public partial class datum_hud : datum
             plane_master_controllers[controller_instance.name] = controller_instance;
         }
 
-        // owner.overlay_fullscreen("see_through_darkness", /atom/movable/screen/fullscreen/see_through_darkness) (:109): a
-        // lighting-plane fullscreen (the 3D client renders light itself, D24, DV12).
-        Dm.Deferred("code/_onclick/hud/hud.dm:109", "New: the see_through_darkness lighting fullscreen (lighting is the client's, D24, DV12)");
+        // owner.overlay_fullscreen("see_through_darkness", /atom/movable/screen/fullscreen/see_through_darkness) (:109): never
+        // as such: a lighting-plane fullscreen; the 3D client renders the light itself (D24) and keeps an emissive's pixels
+        // lit by its own mask (godot/scripts/Shared/Icons/AppearanceCompositor.cs).
 
         // Register onto the global spacelight appearances
         // So they can be render targeted by anything in the world

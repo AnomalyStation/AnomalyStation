@@ -20,9 +20,9 @@ public partial class obj_effect_spawner
     }
 }
 
-// tg: code/datums/components/leash.dm:191
-[DmPath("/obj/effect/spawner/debug_leash"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_debug_leash : obj_effect_spawner { }
+// tg: code/datums/components/leash.dm:191 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/debug_leash")]
+public partial class obj_effect_spawner_debug_leash { }
 
 // tg: code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:497 (the var block of a hand-written class)
 [DmPath("/obj/effect/spawner/foam_starter")]
@@ -6833,9 +6833,9 @@ public partial class obj_effect_spawner_random_special_lighter : obj_effect_spaw
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:78
-[DmPath("/obj/effect/spawner/random/glass_shards"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_glass_shards : obj_effect_spawner_random
+// tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:78 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/glass_shards")]
+public partial class obj_effect_spawner_random_glass_shards
 {
     public float min_spawn = 4; // tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:82
     public float max_spawn = 6; // tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:84
@@ -6855,7 +6855,7 @@ public partial class obj_effect_spawner_random_glass_shards : obj_effect_spawner
 }
 
 // tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:92
-[DmPath("/obj/effect/spawner/random/glass_shards/mini"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/glass_shards/mini"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_glass_shards_mini : obj_effect_spawner_random_glass_shards
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:92

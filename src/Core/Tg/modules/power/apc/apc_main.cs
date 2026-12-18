@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // M7 slice 3 (the APC): the whole file. Left to their milestones (rows in docs/ai/specs/live-partial.txt, ## M7 slice 3):
 // on_saboteur (the saboteur's disruptor, antagonist gear, the parity tier after M10); connect_remote_access and disconnect_remote_access came with the APC control console (the engineering package E6,
 // D287). The AI's malfunction procs are apc_malf.cs's. Deferred leaves:
-// the speech of say (M9) and the emissive overlays (DEVIATION DV12, apc_appearance.cs).
+// the speech of say (M9).
 //
 // GAP(types): tg's `var/area/area` (:35) and `var/obj/item/stock_parts/power_store/cell` (:39) would be generated as Types (rules
 // 3.2 V3: tg assigns typepaths to vars of those names elsewhere), which the APC's area and its cell instance do not fit

@@ -48,7 +48,7 @@ public partial class datum_element_decal_blood : datum_element_decal
         object dot = await base.Attach(target, _icon, _icon_state, _dir, _plane, _layer, _alpha, _color, _smoothing, _cleanable, _description, _pic);
         RegisterSignal(as_item, COMSIG_ATOM_GET_EXAMINE_NAME, nameof(get_examine_name), TRUE);
         RegisterSignal(as_item, COMSIG_ATOM_COLOR_UPDATED, nameof(on_color_update), TRUE);
-        // DEVIATION(DV1444): the stain shows on the in-hand sprite too, so a held item is redrawn when it gets or loses one
+        // DEVIATION(DV1701): the stain shows on the in-hand sprite too, so a held item is redrawn when it gets or loses one
         RegisterSignal(as_item, COMSIG_ITEM_GET_SEPARATE_WORN_OVERLAYS, nameof(held_stain), TRUE);
         as_item.update_slot_icon();
         return dot;
@@ -64,7 +64,7 @@ public partial class datum_element_decal_blood : datum_element_decal
             obj_item source_item = (obj_item)source;
             REMOVE_KEEP_TOGETHER(source_item, type);
             dot = base.Detach(source, __extra);
-            source_item.update_slot_icon(); // DV1444: the held sprite loses its stain
+            source_item.update_slot_icon(); // DV1701: the held sprite loses its stain
             return dot;
         }
         return base.Detach(source, __extra);
@@ -83,10 +83,11 @@ public partial class datum_element_decal_blood : datum_element_decal
         blood_splatter.transform = ((matrix)blood_splatter.transform).Scale(scale_factor_x, scale_factor_y);
         blood_splatter.blend_mode = BLEND_INSET_OVERLAY;
         blood_splatter.color = _color;
+        mutable_appearance emissive_splatter = null;
         if (Dm.truthy(emissive_alpha))
         {
-            // emissive_splatter = emissive_appearance('icons/effects/blood.dmi', "itemblood", ...): glowing blood (lighting, D24)
-            Dm.Deferred("code/datums/elements/decals/blood.dm:40", "generate_appearance: the emissive splatter of glowing blood (emissives, D24)");
+            emissive_splatter = (mutable_appearance)emissive_appearance(Dm.resource("icons/effects/blood.dmi"), "itemblood", as_item, alpha: Dm.num(emissive_alpha), effect_type: EMISSIVE_NO_BLOOM);
+            emissive_splatter.blend_mode = BLEND_INSET_OVERLAY;
         }
         if (Dm.truthy(uses_filter))
         {
@@ -94,8 +95,11 @@ public partial class datum_element_decal_blood : datum_element_decal
             if (!Dm.truthy(as_item.render_target))
                 as_item.render_target = Dm.text("blood_target_[]", REF(as_item));
             blood_splatter.add_filter("blood_cutout", -1, alpha_mask_filter(render_source: as_item.render_target) as DmList); // M6 slice 7b (D156)
-            // if (emissive_splatter) emissive_splatter.add_filter("blood_cutout", ...) (:47): the emissive splatter waits for emissives (D24)
+            if (emissive_splatter != null)
+                emissive_splatter.add_filter("blood_cutout", -1, alpha_mask_filter(render_source: as_item.render_target) as DmList);
         }
+        if (emissive_splatter != null)
+            Dm.append(ref blood_splatter.overlays, emissive_splatter);
         pic = blood_splatter;
         return TRUE;
     }
@@ -115,7 +119,7 @@ public partial class datum_element_decal_blood : datum_element_decal
         @override[EXAMINE_POSITION_BEFORE] = Dm.text("[]-stained", blood_descriptor);
     }
 
-    /// DEVIATION(DV1444): tg draws no blood on in-hand sprites; here the item's stain is laid over its in-hand sprite, cut to its shape
+    /// DEVIATION(DV1701): tg draws no blood on in-hand sprites; here the item's stain is laid over its in-hand sprite, cut to its shape
     /// as the item's own stain is (inset over the worn icon's KEEP_TOGETHER group, human_update_icons build_worn_icon)
     [SignalHandler, DmCallable]
     public virtual void held_stain(obj_item source = null, DmList overlays = null, mutable_appearance standing = null, mutable_appearance draw_target = null, object isinhands = null, object icon_file = null, object bodyshape = null)

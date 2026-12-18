@@ -1919,13 +1919,12 @@ public partial class datum_pathfind_jps
     public float diagonal_handling = 2; // tg: code/__HELPERS/paths/jps.dm:77
 }
 
-// tg: code/__HELPERS/paths/sssp.dm:198
-[DmPath("/datum/pathfind/sssp"), DmGeneratedOnly, DmInert]
-public partial class datum_pathfind_sssp : datum_pathfind
+// tg: code/__HELPERS/paths/sssp.dm:198 (the vars the hand-written class does not declare)
+[DmPath("/datum/pathfind/sssp")]
+public partial class datum_pathfind_sssp
 {
     public DmList working_queue; // tg: code/__HELPERS/paths/sssp.dm:198
     public DmList working_distances; // tg: code/__HELPERS/paths/sssp.dm:200
-    public object working_index; // tg: code/__HELPERS/paths/sssp.dm:202
 }
 
 // tg: code/__HELPERS/paths/path.dm:273 (the vars the hand-written class does not declare)
@@ -1951,13 +1950,12 @@ public partial class datum_can_pass_info
     public datum_weakref requester_ref; // tg: code/__HELPERS/paths/path.dm:317
 }
 
-// tg: code/__HELPERS/paths/sssp.dm:6
-[DmPath("/datum/path_map"), DmGeneratedOnly, DmInert]
-public partial class datum_path_map : datum
+// tg: code/__HELPERS/paths/sssp.dm:6 (the vars the hand-written class does not declare)
+[DmPath("/datum/path_map")]
+public partial class datum_path_map
 {
     public DmList next_closest; // tg: code/__HELPERS/paths/sssp.dm:6
     public DmList distances; // tg: code/__HELPERS/paths/sssp.dm:8
-    public Type start; // tg: code/__HELPERS/paths/sssp.dm:10
     public object creation_time; // tg: code/__HELPERS/paths/sssp.dm:12
     public datum_can_pass_info pass_info; // tg: code/__HELPERS/paths/sssp.dm:14
     public float pass_space = 1; // tg: code/__HELPERS/paths/sssp.dm:16
@@ -2552,9 +2550,9 @@ public partial class datum_hud_dextrous_guardian
     }
 }
 
-// tg: code/_onclick/hud/voidwalker.dm:2
-[DmPath("/datum/hud/dextrous/voidwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_hud_dextrous_voidwalker : datum_hud_dextrous
+// tg: code/_onclick/hud/voidwalker.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/hud/dextrous/voidwalker")]
+public partial class datum_hud_dextrous_voidwalker
 {
     // tg: code/_onclick/hud/voidwalker.dm:2
     public datum_hud_dextrous_voidwalker()
@@ -2608,9 +2606,9 @@ public partial class datum_hud_pai
     }
 }
 
-// tg: code/_onclick/hud/revenanthud.dm:2
-[DmPath("/datum/hud/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_hud_revenant : datum_hud
+// tg: code/_onclick/hud/revenanthud.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/hud/revenant")]
+public partial class datum_hud_revenant
 {
     // tg: code/_onclick/hud/revenanthud.dm:2
     public datum_hud_revenant()
@@ -3082,20 +3080,10 @@ public partial class datum_screen_object_holder : datum
     }
 }
 
-// tg: code/controllers/subsystem/blackbox.dm:287
-[DmPath("/datum/feedback_variable"), DmGeneratedOnly, DmInert]
-public partial class datum_feedback_variable : datum
+// tg: code/controllers/subsystem/blackbox.dm:287 (the vars the hand-written class does not declare)
+public partial class datum_feedback_variable
 {
     public object key; // tg: code/controllers/subsystem/blackbox.dm:287
-    public Type key_type; // tg: code/controllers/subsystem/blackbox.dm:288
-    public DmList json; // tg: code/controllers/subsystem/blackbox.dm:289
-
-    // tg: code/controllers/subsystem/blackbox.dm:289
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        json = Dm.list(); // tg: code/controllers/subsystem/blackbox.dm:289
-    }
 }
 
 // tg: code/controllers/subsystem/dbcore.dm:551
@@ -3428,9 +3416,9 @@ public partial class datum_dynamic_ruleset_midround
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:24
-[DmPath("/datum/dynamic_ruleset/midround/spiders"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_spiders : datum_dynamic_ruleset_midround
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/spiders")]
+public partial class datum_dynamic_ruleset_midround_spiders
 {
     public float egg_count = 2; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:38
 
@@ -3454,9 +3442,9 @@ public partial class datum_dynamic_ruleset_midround_spiders : datum_dynamic_rule
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:62
-[DmPath("/datum/dynamic_ruleset/midround/pirates"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_pirates : datum_dynamic_ruleset_midround
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:62 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/pirates")]
+public partial class datum_dynamic_ruleset_midround_pirates
 {
     public DmList pirate_pool; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:72
 
@@ -3474,9 +3462,9 @@ public partial class datum_dynamic_ruleset_midround_pirates : datum_dynamic_rule
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:91
-[DmPath("/datum/dynamic_ruleset/midround/pirates/heavy"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_pirates_heavy : datum_dynamic_ruleset_midround_pirates
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:91 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/pirates/heavy")]
+public partial class datum_dynamic_ruleset_midround_pirates_heavy
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:91
     public datum_dynamic_ruleset_midround_pirates_heavy()
@@ -3666,9 +3654,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_blood_worms : da
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:527
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/nightmare"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_nightmare : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:527 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/nightmare")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_nightmare
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:527
     public datum_dynamic_ruleset_midround_from_ghosts_nightmare()
@@ -3686,9 +3674,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_nightmare : datu
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:551
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/space_dragon"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_space_dragon : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:551 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/space_dragon")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_space_dragon
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:551
     public datum_dynamic_ruleset_midround_from_ghosts_space_dragon()
@@ -3770,9 +3758,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_ninja : da
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:654
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_revenant : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:654 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/revenant")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_revenant
 {
     public float required_station_corpses = 10; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:667
 
@@ -3839,9 +3827,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_changeling
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:739
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_paradox_clone : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:739 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/paradox_clone")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_paradox_clone
 {
     public float bonus_clone_chance = 20; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:750
     public datum_weakref clone_target_ref; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:752
@@ -3862,9 +3850,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_paradox_clone : 
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/voidwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_voidwalker : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/voidwalker")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_voidwalker
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822
     public datum_dynamic_ruleset_midround_from_ghosts_voidwalker()
@@ -3889,9 +3877,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_voidwalker : dat
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:848
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/fugitives"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:848 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/fugitives")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives
 {
     public object fugitive_backstory; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:861
     public object hunter_backstory; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:863
@@ -3933,9 +3921,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_morph
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1088
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1088 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1088
     public datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon()
@@ -4069,9 +4057,9 @@ public partial class datum_dynamic_ruleset_midround_from_living_blob : datum_dyn
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250
-[DmPath("/datum/dynamic_ruleset/midround/from_living/obsesed"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_living_obsesed : datum_dynamic_ruleset_midround_from_living
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_living/obsesed")]
+public partial class datum_dynamic_ruleset_midround_from_living_obsesed
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250
     public datum_dynamic_ruleset_midround_from_living_obsesed()
@@ -4375,9 +4363,9 @@ public partial class datum_dynamic_ruleset_roundstart_revolution
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:470
-[DmPath("/datum/dynamic_ruleset/roundstart/spies"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_roundstart_spies : datum_dynamic_ruleset_roundstart
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:470 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/roundstart/spies")]
+public partial class datum_dynamic_ruleset_roundstart_spies
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:470
     public datum_dynamic_ruleset_roundstart_spies()
@@ -4429,9 +4417,9 @@ public partial class datum_dynamic_ruleset_roundstart_meteor
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:511
-[DmPath("/datum/dynamic_ruleset/roundstart/nations"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_roundstart_nations : datum_dynamic_ruleset_roundstart
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:511 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/roundstart/nations")]
+public partial class datum_dynamic_ruleset_roundstart_nations
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:511
     public datum_dynamic_ruleset_roundstart_nations()
@@ -6489,10 +6477,6 @@ public partial class datum_http_request
     public object timeout_seconds; // tg: code/datums/http.dm:13
     public object _raw_response; // tg: code/datums/http.dm:15
 }
-
-// tg: code/datums/http.dm:88 (the vars the hand-written class does not declare)
-[DmInert]
-public partial class datum_http_response { }
 
 // tg: code/datums/hud.dm:48 (the var block of a hand-written class)
 public partial class datum_atom_hud
@@ -10523,9 +10507,9 @@ public partial class datum_motion_group
     }
 }
 
-// tg: code/datums/components/puzzgrid.dm:243
-[DmPath("/datum/puzzgrid"), DmGeneratedOnly, DmInert]
-public partial class datum_puzzgrid : datum
+// tg: code/datums/components/puzzgrid.dm:243 (the var block of a hand-written class)
+[DmPath("/datum/puzzgrid")]
+public partial class datum_puzzgrid
 {
     public DmList answers; // tg: code/datums/components/puzzgrid.dm:243
     public DmList groups; // tg: code/datums/components/puzzgrid.dm:244
@@ -10650,9 +10634,9 @@ public partial class datum_aas_config_entry_researched_node
     }
 }
 
-// tg: code/game/machinery/announcement_system.dm:335
-[DmPath("/datum/aas_config_entry/arrivals_broken"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_arrivals_broken : datum_aas_config_entry
+// tg: code/game/machinery/announcement_system.dm:335 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/arrivals_broken")]
+public partial class datum_aas_config_entry_arrivals_broken
 {
     // tg: code/game/machinery/announcement_system.dm:335
     public datum_aas_config_entry_arrivals_broken()
@@ -10690,9 +10674,9 @@ public partial class datum_aas_config_entry_announce_officer
     }
 }
 
-// tg: code/game/machinery/prisonlabor.dm:213
-[DmPath("/datum/aas_config_entry/gulag_produce"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_gulag_produce : datum_aas_config_entry
+// tg: code/game/machinery/prisonlabor.dm:213 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/gulag_produce")]
+public partial class datum_aas_config_entry_gulag_produce
 {
     // tg: code/game/machinery/prisonlabor.dm:213
     public datum_aas_config_entry_gulag_produce()
@@ -10747,9 +10731,9 @@ public partial class datum_aas_config_entry_rc_reta_announcement
     }
 }
 
-// tg: code/game/machinery/requests_console.dm:638
-[DmPath("/datum/aas_config_entry/rc_new_message"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_rc_new_message : datum_aas_config_entry
+// tg: code/game/machinery/requests_console.dm:638 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/rc_new_message")]
+public partial class datum_aas_config_entry_rc_new_message
 {
     // tg: code/game/machinery/requests_console.dm:638
     public datum_aas_config_entry_rc_new_message()
@@ -10766,9 +10750,9 @@ public partial class datum_aas_config_entry_rc_new_message : datum_aas_config_en
     }
 }
 
-// tg: code/game/machinery/civilian_bounty/bounty_cube.dm:124
-[DmPath("/datum/aas_config_entry/bounty_cube_created"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_bounty_cube_created : datum_aas_config_entry
+// tg: code/game/machinery/civilian_bounty/bounty_cube.dm:124 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/bounty_cube_created")]
+public partial class datum_aas_config_entry_bounty_cube_created
 {
     // tg: code/game/machinery/civilian_bounty/bounty_cube.dm:124
     public datum_aas_config_entry_bounty_cube_created()
@@ -10785,9 +10769,9 @@ public partial class datum_aas_config_entry_bounty_cube_created : datum_aas_conf
     }
 }
 
-// tg: code/game/machinery/civilian_bounty/bounty_cube.dm:136
-[DmPath("/datum/aas_config_entry/bounty_cube_unsent"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_bounty_cube_unsent : datum_aas_config_entry
+// tg: code/game/machinery/civilian_bounty/bounty_cube.dm:136 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/bounty_cube_unsent")]
+public partial class datum_aas_config_entry_bounty_cube_unsent
 {
     // tg: code/game/machinery/civilian_bounty/bounty_cube.dm:136
     public datum_aas_config_entry_bounty_cube_unsent()
@@ -10804,9 +10788,9 @@ public partial class datum_aas_config_entry_bounty_cube_unsent : datum_aas_confi
     }
 }
 
-// tg: code/game/machinery/computer/arcade/orion.dm:549
-[DmPath("/datum/aas_config_entry/orion_violent_behavior_alert"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_orion_violent_behavior_alert : datum_aas_config_entry
+// tg: code/game/machinery/computer/arcade/orion.dm:549 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/orion_violent_behavior_alert")]
+public partial class datum_aas_config_entry_orion_violent_behavior_alert
 {
     // tg: code/game/machinery/computer/arcade/orion.dm:549
     public datum_aas_config_entry_orion_violent_behavior_alert()
@@ -10842,9 +10826,9 @@ public partial class datum_aas_config_entry_order_console
     }
 }
 
-// tg: code/game/machinery/doors/brigdoors.dm:280
-[DmPath("/datum/aas_config_entry/brig_cell_release_announcement"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_brig_cell_release_announcement : datum_aas_config_entry
+// tg: code/game/machinery/doors/brigdoors.dm:280 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/brig_cell_release_announcement")]
+public partial class datum_aas_config_entry_brig_cell_release_announcement
 {
     // tg: code/game/machinery/doors/brigdoors.dm:280
     public datum_aas_config_entry_brig_cell_release_announcement()
@@ -10861,9 +10845,9 @@ public partial class datum_aas_config_entry_brig_cell_release_announcement : dat
     }
 }
 
-// tg: code/game/objects/items/tools/engineering/crowbar.dm:241
-[DmPath("/datum/aas_config_entry/jaws_entry_alert"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_jaws_entry_alert : datum_aas_config_entry
+// tg: code/game/objects/items/tools/engineering/crowbar.dm:241 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/jaws_entry_alert")]
+public partial class datum_aas_config_entry_jaws_entry_alert
 {
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:241
     public datum_aas_config_entry_jaws_entry_alert()
@@ -10880,9 +10864,9 @@ public partial class datum_aas_config_entry_jaws_entry_alert : datum_aas_config_
     }
 }
 
-// tg: code/game/objects/items/tools/engineering/crowbar.dm:324
-[DmPath("/datum/aas_config_entry/jaws_entry_alert_paramedic"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_jaws_entry_alert_paramedic : datum_aas_config_entry
+// tg: code/game/objects/items/tools/engineering/crowbar.dm:324 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/jaws_entry_alert_paramedic")]
+public partial class datum_aas_config_entry_jaws_entry_alert_paramedic
 {
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:324
     public datum_aas_config_entry_jaws_entry_alert_paramedic()
@@ -10918,9 +10902,9 @@ public partial class datum_aas_config_entry_medical_cryo_announcements
     }
 }
 
-// tg: code/modules/bitrunning/server/_parent.dm:199
-[DmPath("/datum/aas_config_entry/bitrunning_QS_ready_announcement"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_bitrunning_QS_ready_announcement : datum_aas_config_entry
+// tg: code/modules/bitrunning/server/_parent.dm:199 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/bitrunning_QS_ready_announcement")]
+public partial class datum_aas_config_entry_bitrunning_QS_ready_announcement
 {
     // tg: code/modules/bitrunning/server/_parent.dm:199
     public datum_aas_config_entry_bitrunning_QS_ready_announcement()
@@ -10937,9 +10921,9 @@ public partial class datum_aas_config_entry_bitrunning_QS_ready_announcement : d
     }
 }
 
-// tg: code/modules/cargo/orderconsole.dm:524
-[DmPath("/datum/aas_config_entry/cargo_orders_announcement"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_cargo_orders_announcement : datum_aas_config_entry
+// tg: code/modules/cargo/orderconsole.dm:524 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/cargo_orders_announcement")]
+public partial class datum_aas_config_entry_cargo_orders_announcement
 {
     // tg: code/modules/cargo/orderconsole.dm:524
     public datum_aas_config_entry_cargo_orders_announcement()
@@ -10956,9 +10940,9 @@ public partial class datum_aas_config_entry_cargo_orders_announcement : datum_aa
     }
 }
 
-// tg: code/modules/lost_crew/lost_crew_manager.dm:164
-[DmPath("/datum/aas_config_entry/medical_lost_crew_reward"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_medical_lost_crew_reward : datum_aas_config_entry
+// tg: code/modules/lost_crew/lost_crew_manager.dm:164 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/medical_lost_crew_reward")]
+public partial class datum_aas_config_entry_medical_lost_crew_reward
 {
     // tg: code/modules/lost_crew/lost_crew_manager.dm:164
     public datum_aas_config_entry_medical_lost_crew_reward()
@@ -10976,9 +10960,9 @@ public partial class datum_aas_config_entry_medical_lost_crew_reward : datum_aas
     }
 }
 
-// tg: code/modules/mining/laborcamp/laborstacker.dm:242
-[DmPath("/datum/aas_config_entry/security_labor_stacker"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_security_labor_stacker : datum_aas_config_entry
+// tg: code/modules/mining/laborcamp/laborstacker.dm:242 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/security_labor_stacker")]
+public partial class datum_aas_config_entry_security_labor_stacker
 {
     // tg: code/modules/mining/laborcamp/laborstacker.dm:242
     public datum_aas_config_entry_security_labor_stacker()
@@ -10995,9 +10979,9 @@ public partial class datum_aas_config_entry_security_labor_stacker : datum_aas_c
     }
 }
 
-// tg: code/modules/modular_computers/file_system/programs/dept_order.dm:269
-[DmPath("/datum/aas_config_entry/department_orders"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_department_orders : datum_aas_config_entry
+// tg: code/modules/modular_computers/file_system/programs/dept_order.dm:269 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/department_orders")]
+public partial class datum_aas_config_entry_department_orders
 {
     // tg: code/modules/modular_computers/file_system/programs/dept_order.dm:269
     public datum_aas_config_entry_department_orders()
@@ -11014,9 +10998,9 @@ public partial class datum_aas_config_entry_department_orders : datum_aas_config
     }
 }
 
-// tg: code/modules/modular_computers/file_system/programs/dept_order.dm:280
-[DmPath("/datum/aas_config_entry/department_orders_cargo"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_department_orders_cargo : datum_aas_config_entry
+// tg: code/modules/modular_computers/file_system/programs/dept_order.dm:280 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/department_orders_cargo")]
+public partial class datum_aas_config_entry_department_orders_cargo
 {
     // tg: code/modules/modular_computers/file_system/programs/dept_order.dm:280
     public datum_aas_config_entry_department_orders_cargo()
@@ -11033,9 +11017,9 @@ public partial class datum_aas_config_entry_department_orders_cargo : datum_aas_
     }
 }
 
-// tg: code/modules/power/turbine/turbine.dm:699
-[DmPath("/datum/aas_config_entry/engineering_turbine_failure"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_engineering_turbine_failure : datum_aas_config_entry
+// tg: code/modules/power/turbine/turbine.dm:699 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/engineering_turbine_failure")]
+public partial class datum_aas_config_entry_engineering_turbine_failure
 {
     // tg: code/modules/power/turbine/turbine.dm:699
     public datum_aas_config_entry_engineering_turbine_failure()
@@ -11052,9 +11036,9 @@ public partial class datum_aas_config_entry_engineering_turbine_failure : datum_
     }
 }
 
-// tg: code/modules/vending/vendor/_vending.dm:474
-[DmPath("/datum/aas_config_entry/vendomat_age_control"), DmGeneratedOnly]
-public partial class datum_aas_config_entry_vendomat_age_control : datum_aas_config_entry
+// tg: code/modules/vending/vendor/_vending.dm:474 (the var block of a hand-written class)
+[DmPath("/datum/aas_config_entry/vendomat_age_control")]
+public partial class datum_aas_config_entry_vendomat_age_control
 {
     // tg: code/modules/vending/vendor/_vending.dm:474
     public datum_aas_config_entry_vendomat_age_control()
@@ -15249,16 +15233,16 @@ public partial class datum_icon_snapshot
     public DmList overlays; // tg: code/datums/helper_datums/icon_snapshot.dm:5
 }
 
-// tg: code/datums/job_configs/_job_configs.dm:11
-[DmPath("/datum/job_config_type"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/_job_configs.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type")]
 public partial class datum_job_config_type : datum
 {
     public string name = "DEFAULT"; // tg: code/datums/job_configs/_job_configs.dm:11
     public string datum_var_name = "type"; // tg: code/datums/job_configs/_job_configs.dm:14
 }
 
-// tg: code/datums/job_configs/default_positions.dm:3
-[DmPath("/datum/job_config_type/default_positions"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/default_positions.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/default_positions")]
 public partial class datum_job_config_type_default_positions : datum_job_config_type
 {
     // tg: code/datums/job_configs/default_positions.dm:3
@@ -15269,8 +15253,8 @@ public partial class datum_job_config_type_default_positions : datum_job_config_
     }
 }
 
-// tg: code/datums/job_configs/human_authority.dm:3
-[DmPath("/datum/job_config_type/human_authority"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/human_authority.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/human_authority")]
 public partial class datum_job_config_type_human_authority : datum_job_config_type
 {
     // tg: code/datums/job_configs/human_authority.dm:3
@@ -15281,8 +15265,8 @@ public partial class datum_job_config_type_human_authority : datum_job_config_ty
     }
 }
 
-// tg: code/datums/job_configs/playtime_requirements.dm:3
-[DmPath("/datum/job_config_type/playtime_requirements"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/playtime_requirements.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/playtime_requirements")]
 public partial class datum_job_config_type_playtime_requirements : datum_job_config_type
 {
     // tg: code/datums/job_configs/playtime_requirements.dm:3
@@ -15293,8 +15277,8 @@ public partial class datum_job_config_type_playtime_requirements : datum_job_con
     }
 }
 
-// tg: code/datums/job_configs/required_account_age.dm:3
-[DmPath("/datum/job_config_type/required_account_age"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/required_account_age.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/required_account_age")]
 public partial class datum_job_config_type_required_account_age : datum_job_config_type
 {
     // tg: code/datums/job_configs/required_account_age.dm:3
@@ -15305,8 +15289,8 @@ public partial class datum_job_config_type_required_account_age : datum_job_conf
     }
 }
 
-// tg: code/datums/job_configs/required_character_age.dm:3
-[DmPath("/datum/job_config_type/required_character_age"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/required_character_age.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/required_character_age")]
 public partial class datum_job_config_type_required_character_age : datum_job_config_type
 {
     // tg: code/datums/job_configs/required_character_age.dm:3
@@ -15317,8 +15301,8 @@ public partial class datum_job_config_type_required_character_age : datum_job_co
     }
 }
 
-// tg: code/datums/job_configs/starting_positions.dm:3
-[DmPath("/datum/job_config_type/starting_positions"), DmGeneratedOnly, DmInert]
+// tg: code/datums/job_configs/starting_positions.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/job_config_type/starting_positions")]
 public partial class datum_job_config_type_starting_positions : datum_job_config_type
 {
     // tg: code/datums/job_configs/starting_positions.dm:3
@@ -19881,9 +19865,9 @@ public partial class datum_proximity_monitor_advanced
     }
 }
 
-// tg: code/datums/proximity_monitor/field.dm:199
-[DmPath("/datum/proximity_monitor/advanced/debug"), DmGeneratedOnly, DmInert]
-public partial class datum_proximity_monitor_advanced_debug : datum_proximity_monitor_advanced
+// tg: code/datums/proximity_monitor/field.dm:199 (the var block of a hand-written class)
+[DmPath("/datum/proximity_monitor/advanced/debug")]
+public partial class datum_proximity_monitor_advanced_debug
 {
     public string set_fieldturf_color = "#aaffff"; // tg: code/datums/proximity_monitor/field.dm:200
     public string set_edgeturf_color = "#ffaaff"; // tg: code/datums/proximity_monitor/field.dm:201
@@ -27394,16 +27378,16 @@ public partial class datum_cardboard_cutout_abductor : datum_cardboard_cutout
     }
 }
 
-// tg: code/game/objects/items/devices/battle_royale.dm:149
-[DmPath("/datum/battle_royale_master"), DmGeneratedOnly, DmInert]
-public partial class datum_battle_royale_master : datum
+// tg: code/game/objects/items/devices/battle_royale.dm:149 (the var block of a hand-written class)
+[DmPath("/datum/battle_royale_master")]
+public partial class datum_battle_royale_master
 {
     public DmList active_battles; // tg: code/game/objects/items/devices/battle_royale.dm:149
 }
 
-// tg: code/game/objects/items/devices/battle_royale.dm:172
-[DmPath("/datum/battle_royale_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_battle_royale_controller : datum
+// tg: code/game/objects/items/devices/battle_royale.dm:172 (the var block of a hand-written class)
+[DmPath("/datum/battle_royale_controller")]
+public partial class datum_battle_royale_controller
 {
     public object chosen_area; // tg: code/game/objects/items/devices/battle_royale.dm:172
     public float battle_running = 1; // tg: code/game/objects/items/devices/battle_royale.dm:174
@@ -28232,13 +28216,13 @@ public partial class datum_team_ert
     }
 }
 
-// tg: code/modules/antagonists/fugitive/fugitive.dm:106
-[DmPath("/datum/team/fugitive"), DmGeneratedOnly, DmInert]
-public partial class datum_team_fugitive : datum_team { }
+// tg: code/modules/antagonists/fugitive/fugitive.dm:106 (the var block of a hand-written class)
+[DmPath("/datum/team/fugitive")]
+public partial class datum_team_fugitive { }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter.dm:83
-[DmPath("/datum/team/fugitive_hunters"), DmGeneratedOnly, DmInert]
-public partial class datum_team_fugitive_hunters : datum_team
+// tg: code/modules/antagonists/fugitive/hunters/hunter.dm:83 (the var block of a hand-written class)
+[DmPath("/datum/team/fugitive_hunters")]
+public partial class datum_team_fugitive_hunters
 {
     public string backstory = "error"; // tg: code/modules/antagonists/fugitive/hunters/hunter.dm:83
 }
@@ -28259,9 +28243,9 @@ public partial class datum_team_nuclear
 [DmPath("/datum/team/nuclear/loneop")]
 public partial class datum_team_nuclear_loneop { }
 
-// tg: code/modules/antagonists/pirate/pirate.dm:56
-[DmPath("/datum/team/pirate"), DmGeneratedOnly, DmInert]
-public partial class datum_team_pirate : datum_team
+// tg: code/modules/antagonists/pirate/pirate.dm:56 (the var block of a hand-written class)
+[DmPath("/datum/team/pirate")]
+public partial class datum_team_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate.dm:56
     public datum_team_pirate()
@@ -28313,9 +28297,9 @@ public partial class datum_team_nation
     }
 }
 
-// tg: code/modules/antagonists/wizard/wizard.dm:114
-[DmPath("/datum/team/wizard"), DmGeneratedOnly, DmInert]
-public partial class datum_team_wizard : datum_team
+// tg: code/modules/antagonists/wizard/wizard.dm:114 (the var block of a hand-written class)
+[DmPath("/datum/team/wizard")]
+public partial class datum_team_wizard
 {
     public datum_antagonist_wizard master_wizard; // tg: code/modules/antagonists/wizard/wizard.dm:115
 
@@ -28596,9 +28580,9 @@ public partial class datum_smite_gib_divine : datum_smite_gib
     }
 }
 
-// tg: code/modules/admin/smites/hitsplat.dm:2
-[DmPath("/datum/smite/hitsplat"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_hitsplat : datum_smite
+// tg: code/modules/admin/smites/hitsplat.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/smite/hitsplat")]
+public partial class datum_smite_hitsplat
 {
     // tg: code/modules/admin/smites/hitsplat.dm:2
     public datum_smite_hitsplat()
@@ -28607,9 +28591,9 @@ public partial class datum_smite_hitsplat : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/hitsplat.dm:11
-[DmPath("/datum/smite/hitsplat/stackout"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_hitsplat_stackout : datum_smite_hitsplat
+// tg: code/modules/admin/smites/hitsplat.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/smite/hitsplat/stackout")]
+public partial class datum_smite_hitsplat_stackout
 {
     // tg: code/modules/admin/smites/hitsplat.dm:11
     public datum_smite_hitsplat_stackout()
@@ -28633,9 +28617,9 @@ public partial class datum_smite_custom_imaginary_friend
     }
 }
 
-// tg: code/modules/admin/smites/immerse.dm:3
-[DmPath("/datum/smite/immerse"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_immerse : datum_smite
+// tg: code/modules/admin/smites/immerse.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/immerse")]
+public partial class datum_smite_immerse
 {
     // tg: code/modules/admin/smites/immerse.dm:3
     public datum_smite_immerse()
@@ -28723,9 +28707,9 @@ public partial class datum_smite_ocky_icky
     }
 }
 
-// tg: code/modules/admin/smites/puzzgrid.dm:3
-[DmPath("/datum/smite/puzzgrid"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_puzzgrid : datum_smite
+// tg: code/modules/admin/smites/puzzgrid.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/puzzgrid")]
+public partial class datum_smite_puzzgrid
 {
     public object timer; // tg: code/modules/admin/smites/puzzgrid.dm:5
     public object gib_on_loss; // tg: code/modules/admin/smites/puzzgrid.dm:6
@@ -28930,9 +28914,9 @@ public partial class datum_admin_help_ui_handler
     }
 }
 
-// tg: code/modules/admin/verbs/ai_triumvirate.dm:12
-[DmPath("/datum/triple_ai_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_triple_ai_controller : datum { }
+// tg: code/modules/admin/verbs/ai_triumvirate.dm:12 (the var block of a hand-written class)
+[DmPath("/datum/triple_ai_controller")]
+public partial class datum_triple_ai_controller { }
 
 // tg: code/modules/admin/verbs/anonymousnames.dm:42 (the var block of a hand-written class)
 [DmPath("/datum/anonymous_theme")]
@@ -29053,9 +29037,9 @@ public partial class datum_ghost_pool_menu
     public float new_role_flags = 16777215; // tg: code/modules/admin/verbs/ghost_pool_protection.dm:11
 }
 
-// tg: code/modules/admin/verbs/highlander_datum.dm:10
-[DmPath("/datum/highlander_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_highlander_controller : datum { }
+// tg: code/modules/admin/verbs/highlander_datum.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/highlander_controller")]
+public partial class datum_highlander_controller { }
 
 // tg: code/modules/admin/verbs/lawpanel.dm:10 (the var block of a hand-written class)
 [DmPath("/datum/law_panel")]
@@ -29206,9 +29190,9 @@ public partial class datum_sdql_parser
     }
 }
 
-// tg: code/modules/admin/view_variables/color_matrix_editor.dm:2
-[DmPath("/datum/color_matrix_editor"), DmGeneratedOnly, DmInert]
-public partial class datum_color_matrix_editor : datum
+// tg: code/modules/admin/view_variables/color_matrix_editor.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/color_matrix_editor")]
+public partial class datum_color_matrix_editor
 {
     public client owner; // tg: code/modules/admin/view_variables/color_matrix_editor.dm:2
     public datum_weakref target; // tg: code/modules/admin/view_variables/color_matrix_editor.dm:3
@@ -29224,9 +29208,9 @@ public partial class datum_filter_editor
     public atom target; // tg: code/modules/admin/view_variables/filterrific.dm:2
 }
 
-// tg: code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:11
-[DmPath("/datum/nobody_wants_to_learn_matrix_math"), DmGeneratedOnly, DmInert]
-public partial class datum_nobody_wants_to_learn_matrix_math : datum
+// tg: code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/nobody_wants_to_learn_matrix_math")]
+public partial class datum_nobody_wants_to_learn_matrix_math
 {
     public atom target; // tg: code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:11
     public matrix testing_matrix; // tg: code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:12
@@ -29883,9 +29867,9 @@ public partial class datum_changeling_profile
     }
 }
 
-// tg: code/modules/antagonists/heretic/influences.dm:18
-[DmPath("/datum/reality_smash_tracker"), DmGeneratedOnly, DmInert]
-public partial class datum_reality_smash_tracker : datum
+// tg: code/modules/antagonists/heretic/influences.dm:18 (the var block of a hand-written class)
+[DmPath("/datum/reality_smash_tracker")]
+public partial class datum_reality_smash_tracker
 {
     public float num_drained = 0; // tg: code/modules/antagonists/heretic/influences.dm:18
     public DmList smashes; // tg: code/modules/antagonists/heretic/influences.dm:20
@@ -29900,9 +29884,9 @@ public partial class datum_reality_smash_tracker : datum
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:15
-[DmPath("/datum/heretic_knowledge_tree_column"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_tree_column : datum
+// tg: code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:15 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge_tree_column")]
+public partial class datum_heretic_knowledge_tree_column
 {
     public string route = "Start Path"; // tg: code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:17
     public string icon_state = "dark_blade"; // tg: code/modules/antagonists/heretic/knowledge/_heretic_paths.dm:18
@@ -29946,7 +29930,7 @@ public partial class datum_heretic_knowledge_tree_column : datum
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/ash"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/ash"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_ash : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:2
@@ -29982,7 +29966,7 @@ public partial class datum_heretic_knowledge_tree_column_ash : datum_heretic_kno
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/blade"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/blade"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_blade : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:2
@@ -30018,7 +30002,7 @@ public partial class datum_heretic_knowledge_tree_column_blade : datum_heretic_k
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/cosmic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/cosmic"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_cosmic : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:2
@@ -30054,7 +30038,7 @@ public partial class datum_heretic_knowledge_tree_column_cosmic : datum_heretic_
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/flesh"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/flesh"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_flesh : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:2
@@ -30090,7 +30074,7 @@ public partial class datum_heretic_knowledge_tree_column_flesh : datum_heretic_k
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/lock"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/lock"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_lock : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:2
@@ -30127,7 +30111,7 @@ public partial class datum_heretic_knowledge_tree_column_lock : datum_heretic_kn
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/moon"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/moon"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_moon : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:2
@@ -30163,7 +30147,7 @@ public partial class datum_heretic_knowledge_tree_column_moon : datum_heretic_kn
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/rust"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/rust"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_rust : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:2
@@ -30199,7 +30183,7 @@ public partial class datum_heretic_knowledge_tree_column_rust : datum_heretic_kn
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:2
-[DmPath("/datum/heretic_knowledge_tree_column/void"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/heretic_knowledge_tree_column/void"), DmGeneratedOnly]
 public partial class datum_heretic_knowledge_tree_column_void : datum_heretic_knowledge_tree_column
 {
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:2
@@ -30242,8 +30226,8 @@ public partial class datum_dream
     public float sleep_until_finished = 0; // tg: code/modules/flufftext/dreaming.dm:93
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/dreams.dm:52
-[DmPath("/datum/dream/heretic"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/heretic/status_effects/dreams.dm:52 (the var block of a hand-written class)
+[DmPath("/datum/dream/heretic")]
 public partial class datum_dream_heretic : datum_dream
 {
     public atom dream_center; // tg: code/modules/antagonists/heretic/status_effects/dreams.dm:54
@@ -31661,9 +31645,9 @@ public partial class datum_species_zombie
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_gangs.dm:20
-[DmPath("/datum/pirate_gang"), DmGeneratedOnly, DmInert]
-public partial class datum_pirate_gang : datum
+// tg: code/modules/antagonists/pirate/pirate_gangs.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/pirate_gang")]
+public partial class datum_pirate_gang
 {
     public string name = "Space Bugs"; // tg: code/modules/antagonists/pirate/pirate_gangs.dm:20
     public float is_heavy_threat = 0; // tg: code/modules/antagonists/pirate/pirate_gangs.dm:23
@@ -31690,7 +31674,7 @@ public partial class datum_pirate_gang : datum
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:72
-[DmPath("/datum/pirate_gang/rogues"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/rogues"), DmGeneratedOnly]
 public partial class datum_pirate_gang_rogues : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:72
@@ -31717,7 +31701,7 @@ public partial class datum_pirate_gang_rogues : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:92
-[DmPath("/datum/pirate_gang/silverscales"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/silverscales"), DmGeneratedOnly]
 public partial class datum_pirate_gang_silverscales : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:92
@@ -31744,7 +31728,7 @@ public partial class datum_pirate_gang_silverscales : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:110
-[DmPath("/datum/pirate_gang/skeletons"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/skeletons"), DmGeneratedOnly]
 public partial class datum_pirate_gang_skeletons : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:110
@@ -31772,7 +31756,7 @@ public partial class datum_pirate_gang_skeletons : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:128
-[DmPath("/datum/pirate_gang/interdyne"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/interdyne"), DmGeneratedOnly]
 public partial class datum_pirate_gang_interdyne : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:128
@@ -31801,7 +31785,7 @@ public partial class datum_pirate_gang_interdyne : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:148
-[DmPath("/datum/pirate_gang/grey"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/grey"), DmGeneratedOnly]
 public partial class datum_pirate_gang_grey : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:148
@@ -31829,7 +31813,7 @@ public partial class datum_pirate_gang_grey : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:167
-[DmPath("/datum/pirate_gang/irs"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/irs"), DmGeneratedOnly]
 public partial class datum_pirate_gang_irs : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:167
@@ -31858,7 +31842,7 @@ public partial class datum_pirate_gang_irs : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:191
-[DmPath("/datum/pirate_gang/lustrous"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/lustrous"), DmGeneratedOnly]
 public partial class datum_pirate_gang_lustrous : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:191
@@ -31886,7 +31870,7 @@ public partial class datum_pirate_gang_lustrous : datum_pirate_gang
 }
 
 // tg: code/modules/antagonists/pirate/pirate_gangs.dm:211
-[DmPath("/datum/pirate_gang/medieval"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/pirate_gang/medieval"), DmGeneratedOnly]
 public partial class datum_pirate_gang_medieval : datum_pirate_gang
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:211
@@ -31913,9 +31897,9 @@ public partial class datum_pirate_gang_medieval : datum_pirate_gang
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_gangs.dm:233
-[DmPath("/datum/pirate_gang/siren"), DmGeneratedOnly, DmInert]
-public partial class datum_pirate_gang_siren : datum_pirate_gang
+// tg: code/modules/antagonists/pirate/pirate_gangs.dm:233 (the var block of a hand-written class)
+[DmPath("/datum/pirate_gang/siren")]
+public partial class datum_pirate_gang_siren
 {
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:233
     public datum_pirate_gang_siren()
@@ -31931,9 +31915,9 @@ public partial class datum_pirate_gang_siren : datum_pirate_gang
 [DmPath("/datum/revolution_handler")]
 public partial class datum_revolution_handler { }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:13
-[DmPath("/datum/spy_bounty"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty : datum
+// tg: code/modules/antagonists/spy/spy_bounty.dm:13 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty")]
+public partial class datum_spy_bounty
 {
     public object name; // tg: code/modules/antagonists/spy/spy_bounty.dm:13
     public object help; // tg: code/modules/antagonists/spy/spy_bounty.dm:18
@@ -31947,15 +31931,15 @@ public partial class datum_spy_bounty : datum
     public datum_uplink_item reward_item; // tg: code/modules/antagonists/spy/spy_bounty.dm:37
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:235
-[DmPath("/datum/spy_bounty/objective_item"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_objective_item : datum_spy_bounty
+// tg: code/modules/antagonists/spy/spy_bounty.dm:235 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/objective_item")]
+public partial class datum_spy_bounty_objective_item
 {
     public datum_objective_item desired_item; // tg: code/modules/antagonists/spy/spy_bounty.dm:235
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:309
-[DmPath("/datum/spy_bounty/objective_item/random_easy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/objective_item/random_easy"), DmGeneratedOnly]
 public partial class datum_spy_bounty_objective_item_random_easy : datum_spy_bounty_objective_item
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:309
@@ -31967,7 +31951,7 @@ public partial class datum_spy_bounty_objective_item_random_easy : datum_spy_bou
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:313
-[DmPath("/datum/spy_bounty/objective_item/random_medium"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/objective_item/random_medium"), DmGeneratedOnly]
 public partial class datum_spy_bounty_objective_item_random_medium : datum_spy_bounty_objective_item
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:313
@@ -31979,7 +31963,7 @@ public partial class datum_spy_bounty_objective_item_random_medium : datum_spy_b
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:317
-[DmPath("/datum/spy_bounty/objective_item/random_hard"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/objective_item/random_hard"), DmGeneratedOnly]
 public partial class datum_spy_bounty_objective_item_random_hard : datum_spy_bounty_objective_item
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:317
@@ -31989,9 +31973,9 @@ public partial class datum_spy_bounty_objective_item_random_hard : datum_spy_bou
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:320
-[DmPath("/datum/spy_bounty/machine"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_machine : datum_spy_bounty
+// tg: code/modules/antagonists/spy/spy_bounty.dm:320 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/machine")]
+public partial class datum_spy_bounty_machine
 {
     public Type target_type; // tg: code/modules/antagonists/spy/spy_bounty.dm:323
     public Type location_type; // tg: code/modules/antagonists/spy/spy_bounty.dm:327
@@ -32011,9 +31995,9 @@ public partial class datum_spy_bounty_machine : datum_spy_bounty
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:417
-[DmPath("/datum/spy_bounty/machine/random"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_machine_random : datum_spy_bounty_machine
+// tg: code/modules/antagonists/spy/spy_bounty.dm:417 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/machine/random")]
+public partial class datum_spy_bounty_machine_random
 {
     public DmList random_options; // tg: code/modules/antagonists/spy/spy_bounty.dm:417
 
@@ -32026,7 +32010,7 @@ public partial class datum_spy_bounty_machine_random : datum_spy_bounty_machine
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:435
-[DmPath("/datum/spy_bounty/machine/random/easy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/machine/random/easy"), DmGeneratedOnly]
 public partial class datum_spy_bounty_machine_random_easy : datum_spy_bounty_machine_random
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:435
@@ -32045,7 +32029,7 @@ public partial class datum_spy_bounty_machine_random_easy : datum_spy_bounty_mac
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:454
-[DmPath("/datum/spy_bounty/machine/random/medium"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/machine/random/medium"), DmGeneratedOnly]
 public partial class datum_spy_bounty_machine_random_medium : datum_spy_bounty_machine_random
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:454
@@ -32063,9 +32047,9 @@ public partial class datum_spy_bounty_machine_random_medium : datum_spy_bounty_m
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:480
-[DmPath("/datum/spy_bounty/machine/random/hard"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_machine_random_hard : datum_spy_bounty_machine_random
+// tg: code/modules/antagonists/spy/spy_bounty.dm:480 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/machine/random/hard")]
+public partial class datum_spy_bounty_machine_random_hard
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:480
     public datum_spy_bounty_machine_random_hard()
@@ -32082,7 +32066,7 @@ public partial class datum_spy_bounty_machine_random_hard : datum_spy_bounty_mac
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:491
-[DmPath("/datum/spy_bounty/machine/random/hard/ai_sat_teleporter"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/machine/random/hard/ai_sat_teleporter"), DmGeneratedOnly]
 public partial class datum_spy_bounty_machine_random_hard_ai_sat_teleporter : datum_spy_bounty_machine_random_hard
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:495
@@ -32099,9 +32083,9 @@ public partial class datum_spy_bounty_machine_random_hard_ai_sat_teleporter : da
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:472
-[DmPath("/datum/spy_bounty/machine/engineering_emitter"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_machine_engineering_emitter : datum_spy_bounty_machine
+// tg: code/modules/antagonists/spy/spy_bounty.dm:472 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/machine/engineering_emitter")]
+public partial class datum_spy_bounty_machine_engineering_emitter
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:472
     public datum_spy_bounty_machine_engineering_emitter()
@@ -32112,9 +32096,9 @@ public partial class datum_spy_bounty_machine_engineering_emitter : datum_spy_bo
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:499
-[DmPath("/datum/spy_bounty/targets_person"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person : datum_spy_bounty
+// tg: code/modules/antagonists/spy/spy_bounty.dm:499 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person")]
+public partial class datum_spy_bounty_targets_person
 {
     public datum_weakref target_ref; // tg: code/modules/antagonists/spy/spy_bounty.dm:502
 
@@ -32126,17 +32110,17 @@ public partial class datum_spy_bounty_targets_person : datum_spy_bounty
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:560
-[DmPath("/datum/spy_bounty/targets_person/some_item"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person_some_item : datum_spy_bounty_targets_person
+// tg: code/modules/antagonists/spy/spy_bounty.dm:560 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person/some_item")]
+public partial class datum_spy_bounty_targets_person_some_item
 {
     public Type desired_type; // tg: code/modules/antagonists/spy/spy_bounty.dm:560
     public datum_weakref target_original_desired_ref; // tg: code/modules/antagonists/spy/spy_bounty.dm:562
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:605
-[DmPath("/datum/spy_bounty/targets_person/some_item/id"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person_some_item_id : datum_spy_bounty_targets_person_some_item
+// tg: code/modules/antagonists/spy/spy_bounty.dm:605 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person/some_item/id")]
+public partial class datum_spy_bounty_targets_person_some_item_id
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:605
     public datum_spy_bounty_targets_person_some_item_id()
@@ -32145,9 +32129,9 @@ public partial class datum_spy_bounty_targets_person_some_item_id : datum_spy_bo
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:620
-[DmPath("/datum/spy_bounty/targets_person/some_item/pda"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person_some_item_pda : datum_spy_bounty_targets_person_some_item
+// tg: code/modules/antagonists/spy/spy_bounty.dm:620 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person/some_item/pda")]
+public partial class datum_spy_bounty_targets_person_some_item_pda
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:620
     public datum_spy_bounty_targets_person_some_item_pda()
@@ -32156,9 +32140,9 @@ public partial class datum_spy_bounty_targets_person_some_item_pda : datum_spy_b
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:635
-[DmPath("/datum/spy_bounty/targets_person/some_item/heirloom"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person_some_item_heirloom : datum_spy_bounty_targets_person_some_item
+// tg: code/modules/antagonists/spy/spy_bounty.dm:635 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person/some_item/heirloom")]
+public partial class datum_spy_bounty_targets_person_some_item_heirloom
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:635
     public datum_spy_bounty_targets_person_some_item_heirloom()
@@ -32168,9 +32152,9 @@ public partial class datum_spy_bounty_targets_person_some_item_heirloom : datum_
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:648
-[DmPath("/datum/spy_bounty/targets_person/some_item/limb_or_organ"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_targets_person_some_item_limb_or_organ : datum_spy_bounty_targets_person_some_item
+// tg: code/modules/antagonists/spy/spy_bounty.dm:648 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/targets_person/some_item/limb_or_organ")]
+public partial class datum_spy_bounty_targets_person_some_item_limb_or_organ
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:648
     public datum_spy_bounty_targets_person_some_item_limb_or_organ()
@@ -32179,9 +32163,9 @@ public partial class datum_spy_bounty_targets_person_some_item_limb_or_organ : d
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:671
-[DmPath("/datum/spy_bounty/some_bot"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_some_bot : datum_spy_bounty
+// tg: code/modules/antagonists/spy/spy_bounty.dm:671 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/some_bot")]
+public partial class datum_spy_bounty_some_bot
 {
     public Type bot_type; // tg: code/modules/antagonists/spy/spy_bounty.dm:674
     public datum_weakref target_bot_ref; // tg: code/modules/antagonists/spy/spy_bounty.dm:676
@@ -32195,7 +32179,7 @@ public partial class datum_spy_bounty_some_bot : datum_spy_bounty
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:717
-[DmPath("/datum/spy_bounty/some_bot/beepsky"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/some_bot/beepsky"), DmGeneratedOnly]
 public partial class datum_spy_bounty_some_bot_beepsky : datum_spy_bounty_some_bot
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:717
@@ -32208,7 +32192,7 @@ public partial class datum_spy_bounty_some_bot_beepsky : datum_spy_bounty_some_b
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:723
-[DmPath("/datum/spy_bounty/some_bot/ofitser"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/some_bot/ofitser"), DmGeneratedOnly]
 public partial class datum_spy_bounty_some_bot_ofitser : datum_spy_bounty_some_bot
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:723
@@ -32221,7 +32205,7 @@ public partial class datum_spy_bounty_some_bot_ofitser : datum_spy_bounty_some_b
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:728
-[DmPath("/datum/spy_bounty/some_bot/armsky"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/some_bot/armsky"), DmGeneratedOnly]
 public partial class datum_spy_bounty_some_bot_armsky : datum_spy_bounty_some_bot
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:728
@@ -32234,7 +32218,7 @@ public partial class datum_spy_bounty_some_bot_armsky : datum_spy_bounty_some_bo
 }
 
 // tg: code/modules/antagonists/spy/spy_bounty.dm:733
-[DmPath("/datum/spy_bounty/some_bot/pingsky"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spy_bounty/some_bot/pingsky"), DmGeneratedOnly]
 public partial class datum_spy_bounty_some_bot_pingsky : datum_spy_bounty_some_bot
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:733
@@ -32246,9 +32230,9 @@ public partial class datum_spy_bounty_some_bot_pingsky : datum_spy_bounty_some_b
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty.dm:738
-[DmPath("/datum/spy_bounty/some_bot/scrubs"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_some_bot_scrubs : datum_spy_bounty_some_bot
+// tg: code/modules/antagonists/spy/spy_bounty.dm:738 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty/some_bot/scrubs")]
+public partial class datum_spy_bounty_some_bot_scrubs
 {
     // tg: code/modules/antagonists/spy/spy_bounty.dm:738
     public datum_spy_bounty_some_bot_scrubs()
@@ -32259,9 +32243,9 @@ public partial class datum_spy_bounty_some_bot_scrubs : datum_spy_bounty_some_bo
     }
 }
 
-// tg: code/modules/antagonists/spy/spy_bounty_handler.dm:55
-[DmPath("/datum/spy_bounty_handler"), DmGeneratedOnly, DmInert]
-public partial class datum_spy_bounty_handler : datum
+// tg: code/modules/antagonists/spy/spy_bounty_handler.dm:55 (the var block of a hand-written class)
+[DmPath("/datum/spy_bounty_handler")]
+public partial class datum_spy_bounty_handler
 {
     public float refresh_time = 7200; // tg: code/modules/antagonists/spy/spy_bounty_handler.dm:55
     public object refresh_timer; // tg: code/modules/antagonists/spy/spy_bounty_handler.dm:57
@@ -35101,12 +35085,12 @@ public partial class datum_trader_data_mr_bones : datum_trader_data
     }
 }
 
-// tg: code/modules/basketball/controller.dm:21
-[DmPath("/datum/basketball_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_basketball_controller : datum
+// tg: code/modules/basketball/controller.dm:21 (the var block of a hand-written class)
+[DmPath("/datum/basketball_controller")]
+public partial class datum_basketball_controller
 {
     public datum_lazy_template_basketball current_map; // tg: code/modules/basketball/controller.dm:21
-    public Type location; // tg: code/modules/basketball/controller.dm:23
+    public datum_turf_reservation location; // tg: code/modules/basketball/controller.dm:23
     public float game_duration = 1800; // tg: code/modules/basketball/controller.dm:25
     public DmList minigame_players_ckeys; // tg: code/modules/basketball/controller.dm:28
     public DmList minigame_basketball_mobs; // tg: code/modules/basketball/controller.dm:30
@@ -35156,9 +35140,9 @@ public partial class datum_event_admin_setup_listed_options
     public object chosen; // tg: code/modules/events/_event_admin_setup.dm:29
 }
 
-// tg: code/modules/bitrunning/event.dm:38
-[DmPath("/datum/event_admin_setup/listed_options/bitrunning_glitch"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_bitrunning_glitch : datum_event_admin_setup_listed_options
+// tg: code/modules/bitrunning/event.dm:38 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/bitrunning_glitch")]
+public partial class datum_event_admin_setup_listed_options_bitrunning_glitch
 {
     // tg: code/modules/bitrunning/event.dm:38
     public datum_event_admin_setup_listed_options_bitrunning_glitch()
@@ -35179,9 +35163,9 @@ public partial class datum_event_admin_setup_listed_options_brand_intelligence
     }
 }
 
-// tg: code/modules/events/disease_outbreak.dm:80
-[DmPath("/datum/event_admin_setup/listed_options/disease_outbreak"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_disease_outbreak : datum_event_admin_setup_listed_options
+// tg: code/modules/events/disease_outbreak.dm:80 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/disease_outbreak")]
+public partial class datum_event_admin_setup_listed_options_disease_outbreak
 {
     // tg: code/modules/events/disease_outbreak.dm:80
     public datum_event_admin_setup_listed_options_disease_outbreak()
@@ -35196,9 +35180,9 @@ public partial class datum_event_admin_setup_listed_options_disease_outbreak : d
 [DmPath("/datum/event_admin_setup/listed_options/disease_outbreak_advanced"), DmGeneratedOnly]
 public partial class datum_event_admin_setup_listed_options_disease_outbreak_advanced : datum_event_admin_setup_listed_options { }
 
-// tg: code/modules/events/disease_outbreak.dm:192
-[DmPath("/datum/event_admin_setup/listed_options/disease_outbreak_advanced/severity"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_disease_outbreak_advanced_severity : datum_event_admin_setup_listed_options_disease_outbreak_advanced
+// tg: code/modules/events/disease_outbreak.dm:192 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/disease_outbreak_advanced/severity")]
+public partial class datum_event_admin_setup_listed_options_disease_outbreak_advanced_severity
 {
     // tg: code/modules/events/disease_outbreak.dm:192
     public datum_event_admin_setup_listed_options_disease_outbreak_advanced_severity()
@@ -35208,9 +35192,9 @@ public partial class datum_event_admin_setup_listed_options_disease_outbreak_adv
     }
 }
 
-// tg: code/modules/events/disease_outbreak.dm:212
-[DmPath("/datum/event_admin_setup/listed_options/disease_outbreak_advanced/transmissibility"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_disease_outbreak_advanced_transmissibility : datum_event_admin_setup_listed_options_disease_outbreak_advanced
+// tg: code/modules/events/disease_outbreak.dm:212 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/disease_outbreak_advanced/transmissibility")]
+public partial class datum_event_admin_setup_listed_options_disease_outbreak_advanced_transmissibility
 {
     // tg: code/modules/events/disease_outbreak.dm:212
     public datum_event_admin_setup_listed_options_disease_outbreak_advanced_transmissibility()
@@ -35231,9 +35215,9 @@ public partial class datum_event_admin_setup_listed_options_false_alarm
     }
 }
 
-// tg: code/modules/events/sandstorm.dm:87
-[DmPath("/datum/event_admin_setup/listed_options/sandstorm"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_sandstorm : datum_event_admin_setup_listed_options
+// tg: code/modules/events/sandstorm.dm:87 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/sandstorm")]
+public partial class datum_event_admin_setup_listed_options_sandstorm
 {
     // tg: code/modules/events/sandstorm.dm:87
     public datum_event_admin_setup_listed_options_sandstorm()
@@ -35243,9 +35227,9 @@ public partial class datum_event_admin_setup_listed_options_sandstorm : datum_ev
     }
 }
 
-// tg: code/modules/events/scrubber_overflow.dm:167
-[DmPath("/datum/event_admin_setup/listed_options/scrubber_overflow"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_scrubber_overflow : datum_event_admin_setup_listed_options
+// tg: code/modules/events/scrubber_overflow.dm:167 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/scrubber_overflow")]
+public partial class datum_event_admin_setup_listed_options_scrubber_overflow
 {
     // tg: code/modules/events/scrubber_overflow.dm:167
     public datum_event_admin_setup_listed_options_scrubber_overflow()
@@ -35255,9 +35239,9 @@ public partial class datum_event_admin_setup_listed_options_scrubber_overflow : 
     }
 }
 
-// tg: code/modules/events/shuttle_catastrophe.dm:76
-[DmPath("/datum/event_admin_setup/listed_options/shuttle_catastrophe"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_shuttle_catastrophe : datum_event_admin_setup_listed_options
+// tg: code/modules/events/shuttle_catastrophe.dm:76 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/shuttle_catastrophe")]
+public partial class datum_event_admin_setup_listed_options_shuttle_catastrophe
 {
     // tg: code/modules/events/shuttle_catastrophe.dm:76
     public datum_event_admin_setup_listed_options_shuttle_catastrophe()
@@ -35267,9 +35251,9 @@ public partial class datum_event_admin_setup_listed_options_shuttle_catastrophe 
     }
 }
 
-// tg: code/modules/events/stray_cargo.dm:19
-[DmPath("/datum/event_admin_setup/listed_options/stray_cargo"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_stray_cargo : datum_event_admin_setup_listed_options
+// tg: code/modules/events/stray_cargo.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/stray_cargo")]
+public partial class datum_event_admin_setup_listed_options_stray_cargo
 {
     // tg: code/modules/events/stray_cargo.dm:19
     public datum_event_admin_setup_listed_options_stray_cargo()
@@ -35279,9 +35263,9 @@ public partial class datum_event_admin_setup_listed_options_stray_cargo : datum_
     }
 }
 
-// tg: code/modules/events/wisdomcow.dm:45
-[DmPath("/datum/event_admin_setup/listed_options/wisdom_cow_wisdom"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_wisdom_cow_wisdom : datum_event_admin_setup_listed_options
+// tg: code/modules/events/wisdomcow.dm:45 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/wisdom_cow_wisdom")]
+public partial class datum_event_admin_setup_listed_options_wisdom_cow_wisdom
 {
     // tg: code/modules/events/wisdomcow.dm:45
     public datum_event_admin_setup_listed_options_wisdom_cow_wisdom()
@@ -35291,9 +35275,9 @@ public partial class datum_event_admin_setup_listed_options_wisdom_cow_wisdom : 
     }
 }
 
-// tg: code/modules/events/wisdomcow.dm:64
-[DmPath("/datum/event_admin_setup/listed_options/wisdom_cow_milk"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_wisdom_cow_milk : datum_event_admin_setup_listed_options
+// tg: code/modules/events/wisdomcow.dm:64 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/wisdom_cow_milk")]
+public partial class datum_event_admin_setup_listed_options_wisdom_cow_milk
 {
     // tg: code/modules/events/wisdomcow.dm:64
     public datum_event_admin_setup_listed_options_wisdom_cow_milk()
@@ -35339,9 +35323,9 @@ public partial class datum_event_admin_setup_listed_options_weather_thunder
     }
 }
 
-// tg: code/modules/events/meteors/stray_meteor_event.dm:36
-[DmPath("/datum/event_admin_setup/listed_options/stray_meteor"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_stray_meteor : datum_event_admin_setup_listed_options
+// tg: code/modules/events/meteors/stray_meteor_event.dm:36 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/stray_meteor")]
+public partial class datum_event_admin_setup_listed_options_stray_meteor
 {
     // tg: code/modules/events/meteors/stray_meteor_event.dm:36
     public datum_event_admin_setup_listed_options_stray_meteor()
@@ -35351,9 +35335,9 @@ public partial class datum_event_admin_setup_listed_options_stray_meteor : datum
     }
 }
 
-// tg: code/modules/events/shuttle_loan/shuttle_loan_event.dm:113
-[DmPath("/datum/event_admin_setup/listed_options/shuttle_loan"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_shuttle_loan : datum_event_admin_setup_listed_options
+// tg: code/modules/events/shuttle_loan/shuttle_loan_event.dm:113 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/shuttle_loan")]
+public partial class datum_event_admin_setup_listed_options_shuttle_loan
 {
     // tg: code/modules/events/shuttle_loan/shuttle_loan_event.dm:113
     public datum_event_admin_setup_listed_options_shuttle_loan()
@@ -35362,9 +35346,9 @@ public partial class datum_event_admin_setup_listed_options_shuttle_loan : datum
     }
 }
 
-// tg: code/modules/events/wizard/departmentrevolt.dm:31
-[DmPath("/datum/event_admin_setup/listed_options/departmental_revolt"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_departmental_revolt : datum_event_admin_setup_listed_options
+// tg: code/modules/events/wizard/departmentrevolt.dm:31 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/departmental_revolt")]
+public partial class datum_event_admin_setup_listed_options_departmental_revolt
 {
     // tg: code/modules/events/wizard/departmentrevolt.dm:31
     public datum_event_admin_setup_listed_options_departmental_revolt()
@@ -35374,9 +35358,9 @@ public partial class datum_event_admin_setup_listed_options_departmental_revolt 
     }
 }
 
-// tg: code/modules/events/wizard/object_rain.dm:152
-[DmPath("/datum/event_admin_setup/listed_options/object_rain"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_object_rain : datum_event_admin_setup_listed_options
+// tg: code/modules/events/wizard/object_rain.dm:152 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/object_rain")]
+public partial class datum_event_admin_setup_listed_options_object_rain
 {
     // tg: code/modules/events/wizard/object_rain.dm:152
     public datum_event_admin_setup_listed_options_object_rain()
@@ -35394,9 +35378,9 @@ public partial class datum_event_admin_setup_minimum_candidate_requirement
     public float min_candidates = 1; // tg: code/modules/events/_event_admin_setup.dm:129
 }
 
-// tg: code/modules/bitrunning/event.dm:53
-[DmPath("/datum/event_admin_setup/minimum_candidate_requirement/bitrunning_glitch"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_minimum_candidate_requirement_bitrunning_glitch : datum_event_admin_setup_minimum_candidate_requirement
+// tg: code/modules/bitrunning/event.dm:53 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/minimum_candidate_requirement/bitrunning_glitch")]
+public partial class datum_event_admin_setup_minimum_candidate_requirement_bitrunning_glitch
 {
     // tg: code/modules/bitrunning/event.dm:53
     public datum_event_admin_setup_minimum_candidate_requirement_bitrunning_glitch()
@@ -35405,9 +35389,9 @@ public partial class datum_event_admin_setup_minimum_candidate_requirement_bitru
     }
 }
 
-// tg: code/modules/events/disease_outbreak.dm:70
-[DmPath("/datum/event_admin_setup/minimum_candidate_requirement/disease_outbreak"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_minimum_candidate_requirement_disease_outbreak : datum_event_admin_setup_minimum_candidate_requirement
+// tg: code/modules/events/disease_outbreak.dm:70 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/minimum_candidate_requirement/disease_outbreak")]
+public partial class datum_event_admin_setup_minimum_candidate_requirement_disease_outbreak
 {
     // tg: code/modules/events/disease_outbreak.dm:70
     public datum_event_admin_setup_minimum_candidate_requirement_disease_outbreak()
@@ -35416,9 +35400,9 @@ public partial class datum_event_admin_setup_minimum_candidate_requirement_disea
     }
 }
 
-// tg: code/modules/events/heart_attack.dm:87
-[DmPath("/datum/event_admin_setup/minimum_candidate_requirement/heart_attack"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_minimum_candidate_requirement_heart_attack : datum_event_admin_setup_minimum_candidate_requirement
+// tg: code/modules/events/heart_attack.dm:87 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/minimum_candidate_requirement/heart_attack")]
+public partial class datum_event_admin_setup_minimum_candidate_requirement_heart_attack
 {
     // tg: code/modules/events/heart_attack.dm:87
     public datum_event_admin_setup_minimum_candidate_requirement_heart_attack()
@@ -35435,9 +35419,9 @@ public partial class datum_event_admin_setup_text_input
     public object chosen; // tg: code/modules/events/_event_admin_setup.dm:52
 }
 
-// tg: code/modules/events/wizard/madness.dm:20
-[DmPath("/datum/event_admin_setup/text_input/madness"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_text_input_madness : datum_event_admin_setup_text_input
+// tg: code/modules/events/wizard/madness.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/text_input/madness")]
+public partial class datum_event_admin_setup_text_input_madness
 {
     // tg: code/modules/events/wizard/madness.dm:20
     public datum_event_admin_setup_text_input_madness()
@@ -35454,9 +35438,9 @@ public partial class datum_event_admin_setup_warn_admin
     public string snitch_text = "Unset snitching text (be mad at coders AND the admin responsible)"; // tg: code/modules/events/_event_admin_setup.dm:71
 }
 
-// tg: code/modules/events/shuttle_catastrophe.dm:69
-[DmPath("/datum/event_admin_setup/warn_admin/shuttle_catastrophe"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_warn_admin_shuttle_catastrophe : datum_event_admin_setup_warn_admin
+// tg: code/modules/events/shuttle_catastrophe.dm:69 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/warn_admin/shuttle_catastrophe")]
+public partial class datum_event_admin_setup_warn_admin_shuttle_catastrophe
 {
     // tg: code/modules/events/shuttle_catastrophe.dm:69
     public datum_event_admin_setup_warn_admin_shuttle_catastrophe()
@@ -35466,9 +35450,9 @@ public partial class datum_event_admin_setup_warn_admin_shuttle_catastrophe : da
     }
 }
 
-// tg: code/modules/events/meteors/dark_matteor_event.dm:31
-[DmPath("/datum/event_admin_setup/warn_admin/dark_matteor"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_warn_admin_dark_matteor : datum_event_admin_setup_warn_admin
+// tg: code/modules/events/meteors/dark_matteor_event.dm:31 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/warn_admin/dark_matteor")]
+public partial class datum_event_admin_setup_warn_admin_dark_matteor
 {
     // tg: code/modules/events/meteors/dark_matteor_event.dm:31
     public datum_event_admin_setup_warn_admin_dark_matteor()
@@ -35497,9 +35481,9 @@ public partial class datum_event_admin_setup_set_location_earthquake
     }
 }
 
-// tg: code/modules/events/stray_cargo.dm:13
-[DmPath("/datum/event_admin_setup/set_location/stray_cargo"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_set_location_stray_cargo : datum_event_admin_setup_set_location
+// tg: code/modules/events/stray_cargo.dm:13 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/set_location/stray_cargo")]
+public partial class datum_event_admin_setup_set_location_stray_cargo
 {
     // tg: code/modules/events/stray_cargo.dm:13
     public datum_event_admin_setup_set_location_stray_cargo()
@@ -35508,9 +35492,9 @@ public partial class datum_event_admin_setup_set_location_stray_cargo : datum_ev
     }
 }
 
-// tg: code/modules/events/wisdomcow.dm:39
-[DmPath("/datum/event_admin_setup/set_location/wisdom_cow"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_set_location_wisdom_cow : datum_event_admin_setup_set_location
+// tg: code/modules/events/wisdomcow.dm:39 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/set_location/wisdom_cow")]
+public partial class datum_event_admin_setup_set_location_wisdom_cow
 {
     // tg: code/modules/events/wisdomcow.dm:39
     public datum_event_admin_setup_set_location_wisdom_cow()
@@ -35530,9 +35514,9 @@ public partial class datum_event_admin_setup_set_location_anomaly
     }
 }
 
-// tg: code/modules/events/immovable_rod/immovable_rod_event.dm:33
-[DmPath("/datum/event_admin_setup/set_location/immovable_rod"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_set_location_immovable_rod : datum_event_admin_setup_set_location
+// tg: code/modules/events/immovable_rod/immovable_rod_event.dm:33 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/set_location/immovable_rod")]
+public partial class datum_event_admin_setup_set_location_immovable_rod
 {
     // tg: code/modules/events/immovable_rod/immovable_rod_event.dm:33
     public datum_event_admin_setup_set_location_immovable_rod()
@@ -35541,9 +35525,9 @@ public partial class datum_event_admin_setup_set_location_immovable_rod : datum_
     }
 }
 
-// tg: code/modules/events/space_vines/vine_event.dm:76
-[DmPath("/datum/event_admin_setup/set_location/spacevine"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_set_location_spacevine : datum_event_admin_setup_set_location
+// tg: code/modules/events/space_vines/vine_event.dm:76 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/set_location/spacevine")]
+public partial class datum_event_admin_setup_set_location_spacevine
 {
     // tg: code/modules/events/space_vines/vine_event.dm:76
     public datum_event_admin_setup_set_location_spacevine()
@@ -35563,9 +35547,9 @@ public partial class datum_event_admin_setup_input_number
     public object chosen_value; // tg: code/modules/events/_event_admin_setup.dm:117
 }
 
-// tg: code/modules/events/disease_outbreak.dm:232
-[DmPath("/datum/event_admin_setup/input_number/disease_outbreak_advanced"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_input_number_disease_outbreak_advanced : datum_event_admin_setup_input_number
+// tg: code/modules/events/disease_outbreak.dm:232 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/input_number/disease_outbreak_advanced")]
+public partial class datum_event_admin_setup_input_number_disease_outbreak_advanced
 {
     // tg: code/modules/events/disease_outbreak.dm:232
     public datum_event_admin_setup_input_number_disease_outbreak_advanced()
@@ -35577,9 +35561,9 @@ public partial class datum_event_admin_setup_input_number_disease_outbreak_advan
     }
 }
 
-// tg: code/modules/events/heart_attack.dm:95
-[DmPath("/datum/event_admin_setup/input_number/heart_attack"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_input_number_heart_attack : datum_event_admin_setup_input_number
+// tg: code/modules/events/heart_attack.dm:95 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/input_number/heart_attack")]
+public partial class datum_event_admin_setup_input_number_heart_attack
 {
     // tg: code/modules/events/heart_attack.dm:95
     public datum_event_admin_setup_input_number_heart_attack()
@@ -35591,9 +35575,9 @@ public partial class datum_event_admin_setup_input_number_heart_attack : datum_e
     }
 }
 
-// tg: code/modules/events/supermatter_surge.dm:57
-[DmPath("/datum/event_admin_setup/input_number/surge_spiciness"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_input_number_surge_spiciness : datum_event_admin_setup_input_number
+// tg: code/modules/events/supermatter_surge.dm:57 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/input_number/surge_spiciness")]
+public partial class datum_event_admin_setup_input_number_surge_spiciness
 {
     // tg: code/modules/events/supermatter_surge.dm:57
     public datum_event_admin_setup_input_number_surge_spiciness()
@@ -35604,9 +35588,9 @@ public partial class datum_event_admin_setup_input_number_surge_spiciness : datu
     }
 }
 
-// tg: code/modules/events/wisdomcow.dm:55
-[DmPath("/datum/event_admin_setup/input_number/wisdom_cow"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_input_number_wisdom_cow : datum_event_admin_setup_input_number
+// tg: code/modules/events/wisdomcow.dm:55 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/input_number/wisdom_cow")]
+public partial class datum_event_admin_setup_input_number_wisdom_cow
 {
     // tg: code/modules/events/wisdomcow.dm:55
     public datum_event_admin_setup_input_number_wisdom_cow()
@@ -35618,9 +35602,9 @@ public partial class datum_event_admin_setup_input_number_wisdom_cow : datum_eve
     }
 }
 
-// tg: code/modules/events/space_vines/vine_event.dm:106
-[DmPath("/datum/event_admin_setup/input_number/spacevine_potency"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_input_number_spacevine_potency : datum_event_admin_setup_input_number
+// tg: code/modules/events/space_vines/vine_event.dm:106 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/input_number/spacevine_potency")]
+public partial class datum_event_admin_setup_input_number_spacevine_potency
 {
     // tg: code/modules/events/space_vines/vine_event.dm:106
     public datum_event_admin_setup_input_number_spacevine_potency()
@@ -35630,9 +35614,9 @@ public partial class datum_event_admin_setup_input_number_spacevine_potency : da
     }
 }
 
-// tg: code/modules/events/space_vines/vine_event.dm:117
-[DmPath("/datum/event_admin_setup/input_number/spacevine_production"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_input_number_spacevine_production : datum_event_admin_setup_input_number
+// tg: code/modules/events/space_vines/vine_event.dm:117 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/input_number/spacevine_production")]
+public partial class datum_event_admin_setup_input_number_spacevine_production
 {
     // tg: code/modules/events/space_vines/vine_event.dm:117
     public datum_event_admin_setup_input_number_spacevine_production()
@@ -35651,9 +35635,9 @@ public partial class datum_event_admin_setup_question
     public object chosen; // tg: code/modules/events/_event_admin_setup.dm:151
 }
 
-// tg: code/modules/events/immovable_rod/immovable_rod_event.dm:40
-[DmPath("/datum/event_admin_setup/question/immovable_rod"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_question_immovable_rod : datum_event_admin_setup_question
+// tg: code/modules/events/immovable_rod/immovable_rod_event.dm:40 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/question/immovable_rod")]
+public partial class datum_event_admin_setup_question_immovable_rod
 {
     // tg: code/modules/events/immovable_rod/immovable_rod_event.dm:40
     public datum_event_admin_setup_question_immovable_rod()
@@ -35662,9 +35646,9 @@ public partial class datum_event_admin_setup_question_immovable_rod : datum_even
     }
 }
 
-// tg: code/modules/events/wizard/departmentrevolt.dm:42
-[DmPath("/datum/event_admin_setup/question/departmental_revolt_annouce"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_question_departmental_revolt_annouce : datum_event_admin_setup_question
+// tg: code/modules/events/wizard/departmentrevolt.dm:42 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/question/departmental_revolt_annouce")]
+public partial class datum_event_admin_setup_question_departmental_revolt_annouce
 {
     // tg: code/modules/events/wizard/departmentrevolt.dm:42
     public datum_event_admin_setup_question_departmental_revolt_annouce()
@@ -35673,9 +35657,9 @@ public partial class datum_event_admin_setup_question_departmental_revolt_annouc
     }
 }
 
-// tg: code/modules/events/wizard/departmentrevolt.dm:49
-[DmPath("/datum/event_admin_setup/question/departmental_revolt_dangerous"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_question_departmental_revolt_dangerous : datum_event_admin_setup_question
+// tg: code/modules/events/wizard/departmentrevolt.dm:49 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/question/departmental_revolt_dangerous")]
+public partial class datum_event_admin_setup_question_departmental_revolt_dangerous
 {
     // tg: code/modules/events/wizard/departmentrevolt.dm:49
     public datum_event_admin_setup_question_departmental_revolt_dangerous()
@@ -35684,9 +35668,9 @@ public partial class datum_event_admin_setup_question_departmental_revolt_danger
     }
 }
 
-// tg: code/modules/events/_event_admin_setup.dm:165
-[DmPath("/datum/event_admin_setup/multiple_choice"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_multiple_choice : datum_event_admin_setup
+// tg: code/modules/events/_event_admin_setup.dm:165 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/multiple_choice")]
+public partial class datum_event_admin_setup_multiple_choice
 {
     public string input_text = "Unset Text"; // tg: code/modules/events/_event_admin_setup.dm:165
     public float min_choices = 1; // tg: code/modules/events/_event_admin_setup.dm:167
@@ -35701,9 +35685,9 @@ public partial class datum_event_admin_setup_multiple_choice : datum_event_admin
     }
 }
 
-// tg: code/modules/events/space_vines/vine_event.dm:82
-[DmPath("/datum/event_admin_setup/multiple_choice/spacevine"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_multiple_choice_spacevine : datum_event_admin_setup_multiple_choice
+// tg: code/modules/events/space_vines/vine_event.dm:82 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/multiple_choice/spacevine")]
+public partial class datum_event_admin_setup_multiple_choice_spacevine
 {
     // tg: code/modules/events/space_vines/vine_event.dm:82
     public datum_event_admin_setup_multiple_choice_spacevine()
@@ -35727,17 +35711,17 @@ public partial class datum_event_admin_setup_carp_migration
     }
 }
 
-// tg: code/modules/events/mass_hallucination.dm:101
-[DmPath("/datum/event_admin_setup/mass_hallucination"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_mass_hallucination : datum_event_admin_setup
+// tg: code/modules/events/mass_hallucination.dm:101 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/mass_hallucination")]
+public partial class datum_event_admin_setup_mass_hallucination
 {
     public object admin_forced_hallucination; // tg: code/modules/events/mass_hallucination.dm:101
     public DmList admin_forced_args; // tg: code/modules/events/mass_hallucination.dm:103
 }
 
-// tg: code/modules/events/stray_cargo.dm:182
-[DmPath("/datum/event_admin_setup/syndicate_cargo_pod"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_syndicate_cargo_pod : datum_event_admin_setup
+// tg: code/modules/events/stray_cargo.dm:182 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/syndicate_cargo_pod")]
+public partial class datum_event_admin_setup_syndicate_cargo_pod
 {
     public object pack_type_override; // tg: code/modules/events/stray_cargo.dm:182
 }
@@ -36302,9 +36286,9 @@ public partial class datum_buildmode_mode_fill
     }
 }
 
-// tg: code/modules/buildmode/submodes/map_export.dm:2
-[DmPath("/datum/buildmode_mode/map_export"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_map_export : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/map_export.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/map_export")]
+public partial class datum_buildmode_mode_map_export
 {
     public float shuttle_flag = 0; // tg: code/modules/buildmode/submodes/map_export.dm:5
     public float save_flag = 16777215; // tg: code/modules/buildmode/submodes/map_export.dm:7
@@ -36428,9 +36412,9 @@ public partial class datum_buildmode
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_controller.dm:7
-[DmPath("/datum/ctf_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_ctf_controller : datum
+// tg: code/modules/capture_the_flag/ctf_controller.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/ctf_controller")]
+public partial class datum_ctf_controller
 {
     public string game_id = "centcom"; // tg: code/modules/capture_the_flag/ctf_controller.dm:7
     public float ctf_enabled = 0; // tg: code/modules/capture_the_flag/ctf_controller.dm:9
@@ -36453,9 +36437,9 @@ public partial class datum_ctf_controller : datum
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_controller.dm:193
-[DmPath("/datum/ctf_team"), DmGeneratedOnly, DmInert]
-public partial class datum_ctf_team : datum
+// tg: code/modules/capture_the_flag/ctf_controller.dm:193 (the var block of a hand-written class)
+[DmPath("/datum/ctf_team")]
+public partial class datum_ctf_team
 {
     public obj_machinery_ctf_spawner spawner; // tg: code/modules/capture_the_flag/ctf_controller.dm:193
     public object team_color; // tg: code/modules/capture_the_flag/ctf_controller.dm:195
@@ -36471,13 +36455,13 @@ public partial class datum_ctf_team : datum
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_panel.dm:5
-[DmPath("/datum/ctf_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_ctf_panel : datum { }
+// tg: code/modules/capture_the_flag/ctf_panel.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/ctf_panel")]
+public partial class datum_ctf_panel { }
 
-// tg: code/modules/capture_the_flag/ctf_voting.dm:5
-[DmPath("/datum/ctf_voting_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_ctf_voting_controller : datum
+// tg: code/modules/capture_the_flag/ctf_voting.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/ctf_voting_controller")]
+public partial class datum_ctf_voting_controller
 {
     public DmList volunteers; // tg: code/modules/capture_the_flag/ctf_voting.dm:5
     public object game_id; // tg: code/modules/capture_the_flag/ctf_voting.dm:7
@@ -38644,8 +38628,8 @@ public partial class datum_armour_dimensional_theme_dangerous_lavaland
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_controller.dm:3
-[DmPath("/datum/deathmatch_controller"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_controller.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_controller")]
 public partial class datum_deathmatch_controller : datum
 {
     public DmList lobbies; // tg: code/modules/deathmatch/deathmatch_controller.dm:3
@@ -38662,15 +38646,15 @@ public partial class datum_deathmatch_controller : datum
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_lobby.dm:3
-[DmPath("/datum/deathmatch_lobby"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_lobby.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_lobby")]
 public partial class datum_deathmatch_lobby : datum
 {
     public object host; // tg: code/modules/deathmatch/deathmatch_lobby.dm:3
     public DmList players; // tg: code/modules/deathmatch/deathmatch_lobby.dm:5
     public DmList observers; // tg: code/modules/deathmatch/deathmatch_lobby.dm:7
     public datum_lazy_template_deathmatch map; // tg: code/modules/deathmatch/deathmatch_lobby.dm:9
-    public Type location; // tg: code/modules/deathmatch/deathmatch_lobby.dm:11
+    public datum_turf_reservation location; // tg: code/modules/deathmatch/deathmatch_lobby.dm:11
     public float playing = 0; // tg: code/modules/deathmatch/deathmatch_lobby.dm:13
     public object ready_count; // tg: code/modules/deathmatch/deathmatch_lobby.dm:15
     public DmList loadouts; // tg: code/modules/deathmatch/deathmatch_lobby.dm:17
@@ -38761,8 +38745,8 @@ public partial class datum_deathmatch_modifier
     public float random_exempted = 0; // tg: code/modules/deathmatch/deathmatch_modifier.dm:14
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:65
-[DmPath("/datum/deathmatch_modifier/health"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:65 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/health")]
 public partial class datum_deathmatch_modifier_health : datum_deathmatch_modifier
 {
     public float multiplier = 2; // tg: code/modules/deathmatch/deathmatch_modifier.dm:68
@@ -38783,7 +38767,7 @@ public partial class datum_deathmatch_modifier_health : datum_deathmatch_modifie
 }
 
 // tg: code/modules/deathmatch/deathmatch_modifier.dm:75
-[DmPath("/datum/deathmatch_modifier/health/half"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/deathmatch_modifier/health/half"), DmGeneratedOnly]
 public partial class datum_deathmatch_modifier_health_half : datum_deathmatch_modifier_health
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:75
@@ -38803,7 +38787,7 @@ public partial class datum_deathmatch_modifier_health_half : datum_deathmatch_mo
 }
 
 // tg: code/modules/deathmatch/deathmatch_modifier.dm:81
-[DmPath("/datum/deathmatch_modifier/health/triple"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/deathmatch_modifier/health/triple"), DmGeneratedOnly]
 public partial class datum_deathmatch_modifier_health_triple : datum_deathmatch_modifier_health
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:81
@@ -38822,8 +38806,8 @@ public partial class datum_deathmatch_modifier_health_triple : datum_deathmatch_
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:88
-[DmPath("/datum/deathmatch_modifier/tenacity"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:88 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/tenacity")]
 public partial class datum_deathmatch_modifier_tenacity : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:88
@@ -38834,8 +38818,8 @@ public partial class datum_deathmatch_modifier_tenacity : datum_deathmatch_modif
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:95
-[DmPath("/datum/deathmatch_modifier/no_wounds"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:95 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/no_wounds")]
 public partial class datum_deathmatch_modifier_no_wounds : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:95
@@ -38846,8 +38830,8 @@ public partial class datum_deathmatch_modifier_no_wounds : datum_deathmatch_modi
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:102
-[DmPath("/datum/deathmatch_modifier/no_knockdown"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:102 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/no_knockdown")]
 public partial class datum_deathmatch_modifier_no_knockdown : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:102
@@ -38858,8 +38842,8 @@ public partial class datum_deathmatch_modifier_no_knockdown : datum_deathmatch_m
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:109
-[DmPath("/datum/deathmatch_modifier/no_slowdown"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:109 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/no_slowdown")]
 public partial class datum_deathmatch_modifier_no_slowdown : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:109
@@ -38870,8 +38854,8 @@ public partial class datum_deathmatch_modifier_no_slowdown : datum_deathmatch_mo
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:116
-[DmPath("/datum/deathmatch_modifier/teleport"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:116 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/teleport")]
 public partial class datum_deathmatch_modifier_teleport : datum_deathmatch_modifier
 {
     public DmList signed_lobbies; // tg: code/modules/deathmatch/deathmatch_modifier.dm:119
@@ -38885,8 +38869,8 @@ public partial class datum_deathmatch_modifier_teleport : datum_deathmatch_modif
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:168
-[DmPath("/datum/deathmatch_modifier/snail_crawl"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:168 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/snail_crawl")]
 public partial class datum_deathmatch_modifier_snail_crawl : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:168
@@ -38904,8 +38888,8 @@ public partial class datum_deathmatch_modifier_snail_crawl : datum_deathmatch_mo
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:176
-[DmPath("/datum/deathmatch_modifier/blinking_and_breathing"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:176 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/blinking_and_breathing")]
 public partial class datum_deathmatch_modifier_blinking_and_breathing : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:176
@@ -38916,8 +38900,8 @@ public partial class datum_deathmatch_modifier_blinking_and_breathing : datum_de
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:184
-[DmPath("/datum/deathmatch_modifier/forcefield_trail"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:184 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/forcefield_trail")]
 public partial class datum_deathmatch_modifier_forcefield_trail : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:184
@@ -38928,8 +38912,8 @@ public partial class datum_deathmatch_modifier_forcefield_trail : datum_deathmat
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:191
-[DmPath("/datum/deathmatch_modifier/xray"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:191 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/xray")]
 public partial class datum_deathmatch_modifier_xray : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:191
@@ -38947,8 +38931,8 @@ public partial class datum_deathmatch_modifier_xray : datum_deathmatch_modifier
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:199
-[DmPath("/datum/deathmatch_modifier/thermal"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:199 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/thermal")]
 public partial class datum_deathmatch_modifier_thermal : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:199
@@ -38966,8 +38950,8 @@ public partial class datum_deathmatch_modifier_thermal : datum_deathmatch_modifi
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:207
-[DmPath("/datum/deathmatch_modifier/regen"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:207 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/regen")]
 public partial class datum_deathmatch_modifier_regen : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:207
@@ -38978,8 +38962,8 @@ public partial class datum_deathmatch_modifier_regen : datum_deathmatch_modifier
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:214
-[DmPath("/datum/deathmatch_modifier/nearsightness"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:214 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/nearsightness")]
 public partial class datum_deathmatch_modifier_nearsightness : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:214
@@ -38990,8 +38974,8 @@ public partial class datum_deathmatch_modifier_nearsightness : datum_deathmatch_
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:221
-[DmPath("/datum/deathmatch_modifier/ocelot"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:221 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/ocelot")]
 public partial class datum_deathmatch_modifier_ocelot : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:221
@@ -39009,8 +38993,8 @@ public partial class datum_deathmatch_modifier_ocelot : datum_deathmatch_modifie
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:243
-[DmPath("/datum/deathmatch_modifier/stormtrooper"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:243 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/stormtrooper")]
 public partial class datum_deathmatch_modifier_stormtrooper : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:243
@@ -39028,8 +39012,8 @@ public partial class datum_deathmatch_modifier_stormtrooper : datum_deathmatch_m
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:256
-[DmPath("/datum/deathmatch_modifier/four_hands"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:256 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/four_hands")]
 public partial class datum_deathmatch_modifier_four_hands : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:256
@@ -39040,8 +39024,8 @@ public partial class datum_deathmatch_modifier_four_hands : datum_deathmatch_mod
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:263
-[DmPath("/datum/deathmatch_modifier/paraplegic"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:263 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/paraplegic")]
 public partial class datum_deathmatch_modifier_paraplegic : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:263
@@ -39052,8 +39036,8 @@ public partial class datum_deathmatch_modifier_paraplegic : datum_deathmatch_mod
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:276
-[DmPath("/datum/deathmatch_modifier/mounts"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:276 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/mounts")]
 public partial class datum_deathmatch_modifier_mounts : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:276
@@ -39064,8 +39048,8 @@ public partial class datum_deathmatch_modifier_mounts : datum_deathmatch_modifie
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:301
-[DmPath("/datum/deathmatch_modifier/no_gravity"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:301 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/no_gravity")]
 public partial class datum_deathmatch_modifier_no_gravity : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:301
@@ -39083,8 +39067,8 @@ public partial class datum_deathmatch_modifier_no_gravity : datum_deathmatch_mod
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:316
-[DmPath("/datum/deathmatch_modifier/drop_pod"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:316 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/drop_pod")]
 public partial class datum_deathmatch_modifier_drop_pod : datum_deathmatch_modifier
 {
     public DmList signed_lobbies; // tg: code/modules/deathmatch/deathmatch_modifier.dm:319
@@ -39110,8 +39094,8 @@ public partial class datum_deathmatch_modifier_drop_pod : datum_deathmatch_modif
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:389
-[DmPath("/datum/deathmatch_modifier/drop_pod/monsters"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:389 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/drop_pod/monsters")]
 public partial class datum_deathmatch_modifier_drop_pod_monsters : datum_deathmatch_modifier_drop_pod
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:389
@@ -39122,8 +39106,8 @@ public partial class datum_deathmatch_modifier_drop_pod_monsters : datum_deathma
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:417
-[DmPath("/datum/deathmatch_modifier/drop_pod/missiles"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:417 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/drop_pod/missiles")]
 public partial class datum_deathmatch_modifier_drop_pod_missiles : datum_deathmatch_modifier_drop_pod
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:417
@@ -39143,8 +39127,8 @@ public partial class datum_deathmatch_modifier_drop_pod_missiles : datum_deathma
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:427
-[DmPath("/datum/deathmatch_modifier/explode_on_death"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:427 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/explode_on_death")]
 public partial class datum_deathmatch_modifier_explode_on_death : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:427
@@ -39155,8 +39139,8 @@ public partial class datum_deathmatch_modifier_explode_on_death : datum_deathmat
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:438
-[DmPath("/datum/deathmatch_modifier/helgrasp"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:438 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/helgrasp")]
 public partial class datum_deathmatch_modifier_helgrasp : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:438
@@ -39167,8 +39151,8 @@ public partial class datum_deathmatch_modifier_helgrasp : datum_deathmatch_modif
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:446
-[DmPath("/datum/deathmatch_modifier/wasted"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:446 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/wasted")]
 public partial class datum_deathmatch_modifier_wasted : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:446
@@ -39179,8 +39163,8 @@ public partial class datum_deathmatch_modifier_wasted : datum_deathmatch_modifie
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:455
-[DmPath("/datum/deathmatch_modifier/monkeys"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:455 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/monkeys")]
 public partial class datum_deathmatch_modifier_monkeys : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:455
@@ -39191,8 +39175,8 @@ public partial class datum_deathmatch_modifier_monkeys : datum_deathmatch_modifi
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:463
-[DmPath("/datum/deathmatch_modifier/inverted_movement"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:463 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/inverted_movement")]
 public partial class datum_deathmatch_modifier_inverted_movement : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:463
@@ -39203,8 +39187,8 @@ public partial class datum_deathmatch_modifier_inverted_movement : datum_deathma
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:470
-[DmPath("/datum/deathmatch_modifier/minefield"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:470 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/minefield")]
 public partial class datum_deathmatch_modifier_minefield : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:470
@@ -39215,8 +39199,8 @@ public partial class datum_deathmatch_modifier_minefield : datum_deathmatch_modi
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:498
-[DmPath("/datum/deathmatch_modifier/random"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:498 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/random")]
 public partial class datum_deathmatch_modifier_random : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:498
@@ -39228,8 +39212,8 @@ public partial class datum_deathmatch_modifier_random : datum_deathmatch_modifie
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:536
-[DmPath("/datum/deathmatch_modifier/any_loadout"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:536 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/any_loadout")]
 public partial class datum_deathmatch_modifier_any_loadout : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:536
@@ -39241,8 +39225,8 @@ public partial class datum_deathmatch_modifier_any_loadout : datum_deathmatch_mo
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:559
-[DmPath("/datum/deathmatch_modifier/hear_global_chat"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:559 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/hear_global_chat")]
 public partial class datum_deathmatch_modifier_hear_global_chat : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:559
@@ -39254,8 +39238,8 @@ public partial class datum_deathmatch_modifier_hear_global_chat : datum_deathmat
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:567
-[DmPath("/datum/deathmatch_modifier/apply_quirks"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:567 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/apply_quirks")]
 public partial class datum_deathmatch_modifier_apply_quirks : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:567
@@ -39266,8 +39250,8 @@ public partial class datum_deathmatch_modifier_apply_quirks : datum_deathmatch_m
     }
 }
 
-// tg: code/modules/deathmatch/deathmatch_modifier.dm:577
-[DmPath("/datum/deathmatch_modifier/martial_artistry"), DmGeneratedOnly, DmInert]
+// tg: code/modules/deathmatch/deathmatch_modifier.dm:577 (the var block of a hand-written class)
+[DmPath("/datum/deathmatch_modifier/martial_artistry")]
 public partial class datum_deathmatch_modifier_martial_artistry : datum_deathmatch_modifier
 {
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:577
@@ -45359,9 +45343,9 @@ public partial class datum_job_department
     }
 }
 
-// tg: code/modules/jobs/departments/departments.dm:62
-[DmPath("/datum/job_department/assistant"), DmGeneratedOnly, DmInert]
-public partial class datum_job_department_assistant : datum_job_department
+// tg: code/modules/jobs/departments/departments.dm:62 (the var block of a hand-written class)
+[DmPath("/datum/job_department/assistant")]
+public partial class datum_job_department_assistant
 {
     // tg: code/modules/jobs/departments/departments.dm:62
     public datum_job_department_assistant()
@@ -45418,8 +45402,8 @@ public partial class datum_job_department_command : datum_job_department
     }
 }
 
-// tg: code/modules/jobs/departments/departments.dm:91
-[DmPath("/datum/job_department/security"), DmGeneratedOnly, DmInert]
+// tg: code/modules/jobs/departments/departments.dm:91 (the var block of a hand-written class)
+[DmPath("/datum/job_department/security")]
 public partial class datum_job_department_security : datum_job_department
 {
     // tg: code/modules/jobs/departments/departments.dm:91
@@ -45584,9 +45568,9 @@ public partial class datum_job_department_service : datum_job_department
     }
 }
 
-// tg: code/modules/jobs/departments/departments.dm:194
-[DmPath("/datum/job_department/silicon"), DmGeneratedOnly, DmInert]
-public partial class datum_job_department_silicon : datum_job_department
+// tg: code/modules/jobs/departments/departments.dm:194 (the var block of a hand-written class)
+[DmPath("/datum/job_department/silicon")]
+public partial class datum_job_department_silicon
 {
     // tg: code/modules/jobs/departments/departments.dm:194
     public datum_job_department_silicon()
@@ -55105,8 +55089,8 @@ public partial class datum_shuttle_event_simple_spawner_carp_magic : datum_shutt
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/player_controlled.dm:3
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled"), DmGeneratedOnly, DmInert]
+// tg: code/modules/shuttle/shuttle_events/player_controlled.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled")]
 public partial class datum_shuttle_event_simple_spawner_player_controlled : datum_shuttle_event_simple_spawner
 {
     public float spawn_anyway_if_no_player = 0; // tg: code/modules/shuttle/shuttle_events/player_controlled.dm:6
@@ -55122,7 +55106,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled : datu
 }
 
 // tg: code/modules/shuttle/shuttle_events/carp.dm:66
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/fire_shark"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/fire_shark"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_fire_shark : datum_shuttle_event_simple_spawner_player_controlled
 {
     // tg: code/modules/shuttle/shuttle_events/carp.dm:66
@@ -55149,15 +55133,15 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_fire_s
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/humans.dm:4
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human"), DmGeneratedOnly, DmInert]
+// tg: code/modules/shuttle/shuttle_events/humans.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human")]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human : datum_shuttle_event_simple_spawner_player_controlled
 {
     public Type outfit = typeof(datum_outfit_job_assistant); // tg: code/modules/shuttle/shuttle_events/humans.dm:4
 }
 
 // tg: code/modules/shuttle/shuttle_events/humans.dm:16
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human_greytide : datum_shuttle_event_simple_spawner_player_controlled_human
 {
     // tg: code/modules/shuttle/shuttle_events/humans.dm:16
@@ -55185,8 +55169,8 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/humans.dm:40
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide/interns"), DmGeneratedOnly, DmInert]
+// tg: code/modules/shuttle/shuttle_events/humans.dm:40 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide/interns")]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human_greytide_interns : datum_shuttle_event_simple_spawner_player_controlled_human_greytide
 {
     // tg: code/modules/shuttle/shuttle_events/humans.dm:40
@@ -55201,7 +55185,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
 }
 
 // tg: code/modules/shuttle/shuttle_events/humans.dm:54
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide/interns/armed"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/greytide/interns/armed"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human_greytide_interns_armed : datum_shuttle_event_simple_spawner_player_controlled_human_greytide_interns
 {
     // tg: code/modules/shuttle/shuttle_events/humans.dm:54
@@ -55216,7 +55200,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
 }
 
 // tg: code/modules/shuttle/shuttle_events/humans.dm:62
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/hitchhiker"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/hitchhiker"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human_hitchhiker : datum_shuttle_event_simple_spawner_player_controlled_human
 {
     // tg: code/modules/shuttle/shuttle_events/humans.dm:62
@@ -55244,7 +55228,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
 }
 
 // tg: code/modules/shuttle/shuttle_events/humans.dm:88
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/nukie"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/human/nukie"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_human_nukie : datum_shuttle_event_simple_spawner_player_controlled_human
 {
     // tg: code/modules/shuttle/shuttle_events/humans.dm:88
@@ -55271,7 +55255,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
 }
 
 // tg: code/modules/shuttle/shuttle_events/player_controlled.dm:33
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/alien_queen"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/alien_queen"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_alien_queen : datum_shuttle_event_simple_spawner_player_controlled
 {
     // tg: code/modules/shuttle/shuttle_events/player_controlled.dm:33
@@ -55297,8 +55281,8 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_alien_
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/player_controlled.dm:50
-[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/carp"), DmGeneratedOnly, DmInert]
+// tg: code/modules/shuttle/shuttle_events/player_controlled.dm:50 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/player_controlled/carp")]
 public partial class datum_shuttle_event_simple_spawner_player_controlled_carp : datum_shuttle_event_simple_spawner_player_controlled
 {
     public float max_carp_spawns = 3; // tg: code/modules/shuttle/shuttle_events/player_controlled.dm:66
@@ -55479,15 +55463,15 @@ public partial class datum_shuttle_event_simple_spawner_maintenance
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/projectile.dm:4
-[DmPath("/datum/shuttle_event/simple_spawner/projectile"), DmGeneratedOnly, DmInert]
+// tg: code/modules/shuttle/shuttle_events/projectile.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/projectile")]
 public partial class datum_shuttle_event_simple_spawner_projectile : datum_shuttle_event_simple_spawner
 {
     public float angle_spread = 0; // tg: code/modules/shuttle/shuttle_events/projectile.dm:4
 }
 
 // tg: code/modules/shuttle/shuttle_events/projectile.dm:15
-[DmPath("/datum/shuttle_event/simple_spawner/projectile/fireball"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/shuttle_event/simple_spawner/projectile/fireball"), DmGeneratedOnly]
 public partial class datum_shuttle_event_simple_spawner_projectile_fireball : datum_shuttle_event_simple_spawner_projectile
 {
     // tg: code/modules/shuttle/shuttle_events/projectile.dm:15
@@ -55838,9 +55822,9 @@ public partial class datum_tgui_alert
     public datum_ui_state state; // tg: code/modules/tgui_input/alert.dm:67
 }
 
-// tg: code/modules/tgui_input/checkboxes.dm:40
-[DmPath("/datum/tgui_checkbox_input"), DmGeneratedOnly, DmInert]
-public partial class datum_tgui_checkbox_input : datum
+// tg: code/modules/tgui_input/checkboxes.dm:40 (the var block of a hand-written class)
+[DmPath("/datum/tgui_checkbox_input")]
+public partial class datum_tgui_checkbox_input
 {
     public object title; // tg: code/modules/tgui_input/checkboxes.dm:40
     public object message; // tg: code/modules/tgui_input/checkboxes.dm:42

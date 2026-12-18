@@ -188,6 +188,31 @@ public partial class obj_item_crowbar_power : obj_item_crowbar
     }
 }
 
+// The announcement system makes one entry of every written subtype (init_subtypes): the jaws' alerts are data only.
+// tg: code/game/objects/items/tools/engineering/crowbar.dm:239
+public partial class datum_aas_config_entry_jaws_entry_alert : datum_aas_config_entry { }
+
+// tg: code/game/objects/items/tools/engineering/crowbar.dm:273
+public partial class obj_item_crowbar_power_paramedic : obj_item_crowbar_power
+{
+    // tg: code/game/objects/items/tools/engineering/crowbar.dm:311
+    public override async DmTask sound_the_alarms(mob user = null, obj_machinery_door_airlock target = null)
+    {
+        await aas_config_announce(typeof(datum_aas_config_entry_jaws_entry_alert_paramedic), Dm.list(
+            Dm.kv("PERSON", user.name),
+            Dm.kv("LOCATION", get_area_name(target)),
+            Dm.kv("TOOL", name)), this, Dm.list(RADIO_CHANNEL_SECURITY), RADIO_CHANNEL_SECURITY);
+
+        await aas_config_announce(typeof(datum_aas_config_entry_jaws_entry_alert_paramedic), Dm.list(
+            Dm.kv("PERSON", user.name),
+            Dm.kv("LOCATION", get_area_name(target)),
+            Dm.kv("TOOL", name)), this, Dm.list(RADIO_CHANNEL_MEDICAL), RADIO_CHANNEL_MEDICAL);
+    }
+}
+
+// tg: code/game/objects/items/tools/engineering/crowbar.dm:322
+public partial class datum_aas_config_entry_jaws_entry_alert_paramedic : datum_aas_config_entry { }
+
 // tg: code/game/objects/items/tools/engineering/crowbar.dm:353
 public partial class obj_item_crowbar_mechremoval : obj_item_crowbar
 {

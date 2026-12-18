@@ -283,6 +283,12 @@ public static partial class GlobalProcs
         return A is mob_living_basic_bot;
     }
 
+    // tg: code/__DEFINES/is_helpers.dm:232
+    public static bool isspider(object A)
+    {
+        return A is mob_living_basic_spider;
+    }
+
     // tg: code/__DEFINES/is_helpers.dm:157  (M4b: the extinguisher cabinet refuses aliens)
     public static bool isalien(object A)
     {
@@ -337,9 +343,7 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/is_helpers.dm:206
     public static bool isrevenant(object A)
     {
-        // GAP(lead): /mob/living/basic/revenant (modules/mob/living/basic/space_fauna/revenant/_revenant.dm) is not
-        // declared, so no value is one (revenants, a later milestone).
-        return false;
+        return A is mob_living_basic_revenant;
     }
 
     // tg: code/__DEFINES/is_helpers.dm:253  (overrides BYOND's isobj, which is true for children of /atom/movable that aren't objs)
@@ -663,6 +667,9 @@ public static partial class GlobalProcs
 
     // tg: code/__DEFINES/is_helpers.dm:143  #define isjellyperson(A) (is_species(A, /datum/species/jelly)) (gaps P1: the dissection's value)
     public static bool isjellyperson(object A) => Dm.truthy(is_species(A, typeof(datum_species_jelly)));
+
+    // tg: code/__DEFINES/is_helpers.dm:145  #define isskeleton(A) (is_species(A, /datum/species/skeleton)) (the Hand of Midas spares skeletons; a skeleton cannot be husked into a heretic's ghoul)
+    public static bool isskeleton(object A) => Dm.truthy(is_species(A, typeof(datum_species_skeleton)));
 
     // tg: code/__DEFINES/is_helpers.dm:146  #define ismoth(A) (is_species(A, /datum/species/moth)) (silicons SI2: the flyswatter)
     public static bool ismoth(object A) => Dm.truthy(is_species(A, typeof(datum_species_moth)));

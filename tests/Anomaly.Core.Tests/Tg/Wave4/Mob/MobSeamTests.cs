@@ -71,7 +71,11 @@ public class MobSeamTests
             Waiting.NoSleep(m.open_memory_panel());
             // M2 F1: update_equipment_speed_mods is translated (mob.dm:1486); a mob with nothing equipped has no equipment slowdown
             Waiting.NoSleep(m.update_equipment_speed_mods());
-            AssertSeam(mobdm, () => m.serialize_list(null, null));
+            // serialize_list is translated (mob.dm:123): the logs' data (log_manifest, the log holder) names the mob
+            var semvers = Dm.list();
+            var data = (DmList)m.serialize_list(null, semvers);
+            Assert.Equal(Dm.str(m.name), Dm.str(data["name"]));
+            Assert.Equal("1.0.0", Dm.str(semvers[m.type]));
             // vv_get_dropdown and vv_do_topic are translated (D362 AD2, View Variables): ViewVariablesGameplayTests.
             // M4a P2: mode (mode__proc) is translated: it queues or calls execute_mode (DEFAULT_QUEUE_OR_CALL_VERB).
         });

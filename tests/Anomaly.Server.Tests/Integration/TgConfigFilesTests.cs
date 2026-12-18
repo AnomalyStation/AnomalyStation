@@ -86,6 +86,14 @@ public sealed class TgConfigFilesTests : IDisposable
         Assert.Contains("word_filter.toml", inRepo);
         foreach (string file in inRepo)
             Assert.Contains("\"$repo/config/" + file + "\"", script, StringComparison.Ordinal);
+        Assert.Contains("\"$repo/config/logging.txt\"", script, StringComparison.Ordinal); // the logging flags, read with LOGS
+    }
+
+    [Fact]
+    public void TheShippedLoggingFlagsAreTheOnesTheServerTurnsOnWithoutTheFile()
+    {
+        string[] shipped = File.ReadAllLines(Path.Combine(RepoRoot(), "config", "logging.txt")).Where(l => l.Length > 0 && l[0] != '#').ToArray();
+        Assert.Equal(ServerHost.TgLoggingText.Split('\n', StringSplitOptions.RemoveEmptyEntries), shipped);
     }
 
     [Fact]

@@ -4106,9 +4106,9 @@ public partial class atom_movable_screen_alert_shoes_knotted : atom_movable_scre
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/alert.dm:1185
-[DmPath("/atom/movable/screen/alert/unpossess_object"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_unpossess_object : atom_movable_screen_alert
+// tg: code/_onclick/hud/screen_objects/alert.dm:1185 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/unpossess_object")]
+public partial class atom_movable_screen_alert_unpossess_object
 {
     // tg: code/_onclick/hud/screen_objects/alert.dm:1185
     public atom_movable_screen_alert_unpossess_object()
@@ -6381,9 +6381,9 @@ public partial class atom_movable_screen_screentip
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/voidwalker.dm:6
-[DmPath("/atom/movable/screen/space_camo"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_space_camo : atom_movable_screen
+// tg: code/_onclick/hud/screen_objects/voidwalker.dm:6 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/space_camo")]
+public partial class atom_movable_screen_space_camo
 {
     public float invisibility_toggle = 1; // tg: code/_onclick/hud/screen_objects/voidwalker.dm:12
 
@@ -6397,9 +6397,9 @@ public partial class atom_movable_screen_space_camo : atom_movable_screen
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/voidwalker.dm:31
-[DmPath("/atom/movable/screen/vomit_jump"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_vomit_jump : atom_movable_screen
+// tg: code/_onclick/hud/screen_objects/voidwalker.dm:31 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/vomit_jump")]
+public partial class atom_movable_screen_vomit_jump
 {
     public float? index = 1; // tg: code/_onclick/hud/screen_objects/voidwalker.dm:36
 
@@ -6556,9 +6556,9 @@ public partial class atom_movable_screen_light_button_move
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:275
-[DmPath("/atom/movable/screen/navigate_arrow"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_navigate_arrow : atom_movable_screen
+// tg: code/modules/antagonists/heretic/heretic_living_heart.dm:275 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/navigate_arrow")]
+public partial class atom_movable_screen_navigate_arrow
 {
     // tg: code/modules/antagonists/heretic/heretic_living_heart.dm:275
     public atom_movable_screen_navigate_arrow()

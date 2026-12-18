@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the map saving (get_save_vars); the shown picture is the photographer's client's render (DV685). The var blocks are generated.
+// The whole file (get_save_vars is in modules/admin/verbs/map_export.cs with the map export); the shown picture is the photographer's client's render (DV685). The var blocks are generated.
 
 /*
  * Photo

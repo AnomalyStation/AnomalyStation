@@ -61,10 +61,13 @@ public partial class datum_action_cooldown_mob_cooldown_resurface : datum_action
             worm.update_appearance(UPDATE_OVERLAYS);
             atom_movable visual = worm.flick_overlay_view(mutable_appearance(worm.icon_jump, Dm.text("[]_jump_1", worm.icon_living)), jump_length) as atom_movable;
             visual.vis_flags = Dm.bitor(visual.vis_flags, VIS_INHERIT_ID); // So you can attack it
-            // tg also flicks the emissive jump frames (emissive_appearance(worm.icon_jump, "[worm.emissive_state]_jump_1", worm)): the glow in the dark (DEVIATION DV12)
+            atom_movable emissive_visual = worm.flick_overlay_view(emissive_appearance(worm.icon_jump, Dm.text("[]_jump_1", worm.emissive_state), worm), jump_length) as atom_movable;
             // We have to manually animate these to get around BYOND icon_state animations happening in world time and not per-object
             for (float i = 2; i <= BILEWORM_JUMP_FRAMES; i++)
+            {
                 animate(visual, Dm.named("time", jump_length / BILEWORM_JUMP_FRAMES), Dm.named("icon_state", Dm.text("[]_jump_[]", worm.icon_living, i)), Dm.named("flags", ANIMATION_CONTINUE));
+                animate(emissive_visual, Dm.named("time", jump_length / BILEWORM_JUMP_FRAMES), Dm.named("icon_state", Dm.text("[]_jump_[]", worm.emissive_state, i)), Dm.named("flags", ANIMATION_CONTINUE));
+            }
             jump_damaged = FALSE;
             RegisterSignal(worm, COMSIG_ATOM_WAS_ATTACKED, nameof(on_attacked));
             // Not in an if check direclty to reduce duplicate code
@@ -77,7 +80,10 @@ public partial class datum_action_cooldown_mob_cooldown_resurface : datum_action
             if (!Dm.truthy(jump_result) && Dm.truthy(jump_stun))
             {
                 if (!QDELETED(visual))
+                {
                     QDEL_NULL(ref visual);
+                    QDEL_NULL(ref emissive_visual);
+                }
                 worm.flick_overlay_view(mutable_appearance(Dm.resource("icons/effects/effects.dmi"), "dazed"), jump_stun);
                 await worm.Stun(jump_stun);
                 _addtimer(Dm.@new<datum_callback>(this, nameof(burrow_again), burrower, target), jump_stun, file: "code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm", line: 65);
@@ -217,7 +223,7 @@ public partial class obj_effect_bileworm_acid : obj_effect
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:179", "update_overlays: the bile glob's emissive_appearance, its glow in the dark (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, icon_state, this, alpha: 20, effect_type: EMISSIVE_BLOOM));
         return dot;
     }
 
@@ -307,7 +313,7 @@ public partial class obj_effect_bileworm_target : obj_effect
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:247", "update_overlays: the target circle's emissive_appearance, its glow in the dark (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, icon_state, this, alpha: 90, effect_type: EMISSIVE_BLOOM));
         return dot;
     }
 }

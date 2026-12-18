@@ -50,7 +50,7 @@ public sealed partial class ReplicaWorld
             return false;
         if (!IsSolid(x, y, z))
             return true;
-        // DV1443: nor one under a stepladder, whose platform holds who stands over it (its BLOCK_Z_IN_DOWN)
+        // DV1700: nor one under a stepladder, whose platform holds who stands over it (its BLOCK_Z_IN_DOWN)
         foreach (ReplicaEntity e in Entities)
             if (e.State.X == x && e.State.Y == y && e.State.Z == z && (IsOrUnder(e.TypePath, "/obj/structure/window") || IsOrUnder(e.TypePath, StepladderPath)))
                 return false;
@@ -59,7 +59,7 @@ public sealed partial class ReplicaWorld
 
     private const string StepladderPath = "/obj/structure/stepladder";
 
-    /// <summary>DV1443: the dir of a stepladder standing on the tile (the axis of its two step sides), 0 when none stands there.</summary>
+    /// <summary>DV1700: the dir of a stepladder standing on the tile (the axis of its two step sides), 0 when none stands there.</summary>
     public byte StepladderDir(int x, int y, int z)
     {
         foreach (ReplicaEntity e in Entities)

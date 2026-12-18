@@ -302,7 +302,7 @@ public partial class datum_bodypart_overlay_mutant_tail_fish_cerulean_abyss : da
     {
         DmList created_overlays = await base.get_overlay(limb, layer_index, layer_real) as DmList;
         Dm.append(ref created_overlays, mutable_appearance(sprite_datum.icon, "abyss_skeleton", offset_spokesman: limb, alpha: 105, layer: Dm.num(layer_real)));
-        // tg: :269  the skeleton's emissive_appearance: DEVIATION(DV12), emissives are not ported
+        Dm.append(ref created_overlays, emissive_appearance(sprite_datum.icon, "abyss_skeleton", limb, Dm.num(layer_real), 35));
         return created_overlays;
     }
 

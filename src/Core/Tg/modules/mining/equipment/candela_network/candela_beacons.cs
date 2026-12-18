@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps J6 (D298): the file whole. The light power and the beams follow the network; the emissive overlays stay under DV12.
+// Gaps J6 (D298): the file whole. The light power and the beams follow the network;
 
 // tg: code/modules/mining/equipment/candela_network/candela_beacons.dm:2
 public partial class obj_item_stack_candela_beacon : obj_item_stack
@@ -114,7 +114,7 @@ public partial class obj_item_stack_candela_beacon : obj_item_stack
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         DmList dot = await base.update_overlays(__extra) as DmList;
-        Dm.Deferred("code/modules/mining/equipment/candela_network/candela_beacons.dm", "update_overlays: emissive_appearance of the beacon (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e", icon_state), this, alpha: 192));
         return dot;
     }
 
@@ -170,7 +170,7 @@ public partial class obj_structure_candela_beacon : obj_structure
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         DmList dot = await base.update_overlays(__extra) as DmList;
-        Dm.Deferred("code/modules/mining/equipment/candela_network/candela_beacons.dm", "update_overlays: emissive_appearance of the beacon (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_e", icon_state), this, alpha: 192));
         return dot;
     }
 

@@ -41,6 +41,17 @@ public class PreferenceReadersTests
     }
 
     [Fact]
+    public void TheSayWindowsLightModeIsAPreferenceTheWindowReads()
+    {
+        var r = new AudioRoom(9, 9, seed: 20900);
+        mob_living_carbon_human bob = r.Join(4, 4, "Bob");
+        Assert.Equal(FALSE, r.In(() => safe_read_pref(bob.client, typeof(datum_preference_toggle_tgui_say_light_mode))));
+        Set(r, bob, typeof(datum_preference_toggle_tgui_say_light_mode), TRUE);
+        Assert.Equal(TRUE, r.In(() => safe_read_pref(bob.client, typeof(datum_preference_toggle_tgui_say_light_mode))));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void TheRecoilMultiplierScalesTheLeastRecoil()
     {
         var r = new AudioRoom(9, 9, seed: 19092);

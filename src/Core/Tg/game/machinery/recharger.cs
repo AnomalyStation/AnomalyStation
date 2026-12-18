@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M7x slice B: the recharger, whole. The speech lines ("has finished recharging!", say(), M9) and the emissive overlay (DV12) are
-// deferred leaves. The power pack branch is translated (M7x slice C), and the battle rifle recalibration branch (M7x slice D). The var
+// M7x slice B: the recharger, whole. The speech lines ("has finished recharging!", say(), M9) are a deferred leaf; the
+// light's emissive twin keeps it lit in the dark. The power pack branch is translated (M7x slice C), and the battle rifle recalibration branch (M7x slice D). The var
 // block is generated (D111).
 
 // tg: code/game/machinery/recharger.dm:1
@@ -330,8 +330,7 @@ public partial class obj_machinery_recharger : obj_machinery
 
         string icon_to_use = Dm.text("[]-[]", base_icon_state, charging == null ? "empty" : (Dm.truthy(using_power) ? "charging" : "full"));
         Dm.append(ref dot, mutable_appearance(icon, icon_to_use, alpha: this.alpha));
-        // DEVIATION(DV12): . += emissive_appearance(icon, icon_to_use, src, alpha = src.alpha), the glow on the emissive plane, is not created
-        // (lighting planes and emissives are not ported).
+        Dm.append(ref dot, emissive_appearance(icon, icon_to_use, this, alpha: this.alpha));
         return dot;
     }
 }

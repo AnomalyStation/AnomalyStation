@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tests.Tg.MultiZ;
 
 /// <summary>
-/// DV1443: the port's folding stepladder on the multi-z fixture (tests/fixtures/maps/t2/multiz.dmm: two linked levels, a 3 x 3 room on
+/// DV1700: the port's folding stepladder on the multi-z fixture (tests/fixtures/maps/t2/multiz.dmm: two linked levels, a 3 x 3 room on
 /// each from (2, 2) to (4, 4), open space at (3, 3, 2) over the middle of the lower room).
 /// </summary>
 public class StepladderTests

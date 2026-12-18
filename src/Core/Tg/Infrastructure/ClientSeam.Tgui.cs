@@ -11,6 +11,21 @@ namespace Anomaly.Core.Tg;
 public static partial class ClientSeam
 {
     /// <summary>
+    /// DEVIATION(DV1450): the player's game client has built the world and left its loading screen (its Loaded). A stat panel load check
+    /// that came while it loaded runs again 30 s from now, as tg's from <c>client/New</c> (<c>client_procs.dm:428</c>).
+    /// </summary>
+    public static void WorldLoaded(client player)
+    {
+        ArgumentNullException.ThrowIfNull(player);
+        player.dm_loading_world = false;
+        if (!player.dm_panel_check_waits || !player.dm_connected || player.gc_destroyed != null)
+            return;
+        player.dm_panel_check_waits = false;
+        GlobalProcs._addtimer(Dm.@new<datum_callback>(player, nameof(client.check_panel_loaded)), 30 * Defines.SECONDS,
+            file: "code/modules/client/client_procs.dm", line: 428);
+    }
+
+    /// <summary>
     /// The player's window <paramref name="windowId"/> (tg's <c>"tgui-window-N"</c>) sent the message <paramref name="type"/> with
     /// <paramref name="payload"/> (tg's decoded JSON payload, or null): tg's <c>tgui_Topic</c> from <c>:226</c>, with <c>usr</c> the
     /// client's mob. A window the client does not have is force-closed (<c>SStgui.force_close_window</c>), as tg does. Detached, as

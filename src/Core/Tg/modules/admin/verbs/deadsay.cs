@@ -48,7 +48,7 @@ public partial class datum_admin_verb_dsay : datum_admin_verb
 
         deadchat_broadcast(Dm.text("[] [] says, <span class='message'>\"[]\"</span>", span_prefix("DEAD:"), name_and_rank, emoji_parse(message)));
 
-        // BLACKBOX_LOG_ADMIN_VERB("Dsay"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Dsay");
         await DmTask.CompletedTask;
     }
 }

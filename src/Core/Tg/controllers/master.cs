@@ -90,6 +90,8 @@ public partial class datum_controller_master : datum_controller
     public float queue_priority_count_bg = 0; //Same, but for background subsystems
     // tg: code/controllers/master.dm:54
     public float map_loading = FALSE; //!Are we loading in a new map?
+    // DEVIATION(DV3): how many map loads wait in StartLoadingMap for the one loading now; Initialize sleeps until they ran.
+    public int map_loads_waiting = 0;
 
     // tg: code/controllers/master.dm:56
     public object current_runlevel; //!for scheduling different subsystems for different stages of the round
@@ -550,6 +552,11 @@ public partial class datum_controller_master : datum_controller
                 evaluated_order++;
                 await init_subsystem(subsystem);
 
+                // DEVIATION(DV3): CHECK_TICK never sleeps here, but in tg it always does after a long init such as SSmapping's, so a
+                // map load that waited for the one before it (a modular map root's module inside a ruin) runs before the next
+                // subsystem initializes: before SSatoms, whose world-wide init then takes in the module's atoms as tg's does.
+                while (map_loads_waiting > 0)
+                    await stoplag();
                 CHECK_TICK();
             }
             current_initializing_subsystem = null;
@@ -1291,7 +1298,11 @@ public partial class datum_controller_master : datum_controller
     {
         //disallow more than one map to load at once, multithreading it will just cause race conditions
         while (Dm.truthy(map_loading))
+        {
+            map_loads_waiting++;
             await stoplag();
+            map_loads_waiting--;
+        }
         foreach (object S in Dm.each(subsystems))
         {
             datum_controller_subsystem SS = S as datum_controller_subsystem;

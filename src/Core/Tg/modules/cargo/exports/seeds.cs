@@ -30,7 +30,7 @@ public partial class datum_export_seed : datum_export
     }
 
     // tg: code/modules/cargo/exports/seeds.dm:19
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var S = (obj_item_seeds)exported_item;
         object discovered = discovered_plants[S.type];
@@ -42,7 +42,7 @@ public partial class datum_export_seed : datum_export
     }
 
     // tg: code/modules/cargo/exports/seeds.dm:27
-    public override async DmTask<object> sell_object(obj sold_item = null, datum_export_report report = null, object dry_run = null, object apply_elastic = null)
+    public override async DmTask<object> sell_object(atom_movable sold_item = null, datum_export_report report = null, object dry_run = null, object apply_elastic = null)
     {
         object dot = await base.sell_object(sold_item, report, dry_run, apply_elastic);
         if (Dm.truthy(dot) && !Dm.truthy(dry_run))
@@ -55,7 +55,7 @@ public partial class datum_export_seed : datum_export
 public partial class datum_export_seed_potency : datum_export_seed
 {
     // tg: code/modules/cargo/exports/seeds.dm:37
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var S = (obj_item_seeds)exported_item;
         return Dm.num(base.get_base_cost(exported_item)) * (Dm.num(S.potency) - Dm.num(TgState.Current.datum_export_seed__discovered_plants?[S.type]));

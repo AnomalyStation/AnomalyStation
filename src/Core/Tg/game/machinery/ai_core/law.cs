@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI1, D326) but vv_edit_var (the admin variable editor), a live-partial row.
+// The whole file (silicons SI1, D326).
 
 // tg: code/game/machinery/ai_core/law.dm:1-6  the file-local #defines (#undef at :1068-1073)
 // tg: code/game/machinery/ai_core/law.dm:21
@@ -744,7 +744,7 @@ public partial class obj_machinery_ai_law_rack_broadcaster : obj_machinery_ai_la
         if (Dm.truthy(is_operational))
         {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_[]", base_icon_state, get_parent_rack() != null ? "linked" : "unlinked"), alpha: this.alpha));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]_em", src, alpha = src.alpha), the glow on the emissive plane
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_em", base_icon_state), this, alpha: this.alpha));
         }
         return dot;
     }

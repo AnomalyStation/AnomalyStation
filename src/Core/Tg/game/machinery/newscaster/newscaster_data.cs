@@ -213,7 +213,6 @@ public partial class datum_feed_network : datum
         {
             new_article.img = picture.picture_image;
             new_article.caption = Dm.str(picture.caption);
-            // new_article.photo_file = save_photo(picture.picture_image): a picture has no image to save here (section 107)
             if (picture.picture_image != null)
                 new_article.photo_file = save_photo(picture.picture_image);
         }
@@ -261,7 +260,7 @@ public partial class datum_feed_network : datum
         if (picture != null)
         {
             wanted_issue.img = picture.picture_image;
-            if (picture.picture_image != null) // a picture has no image to save here (section 107)
+            if (picture.picture_image != null)
                 wanted_issue.photo_file = save_photo(picture.picture_image);
         }
         if (Dm.truthy(newMessage))
@@ -286,10 +285,16 @@ public partial class datum_feed_network : datum
     // tg: code/game/machinery/newscaster/newscaster_data.dm:275
     public virtual object save_photo(icon photo = null)
     {
-        // var/photo_file = copytext_char(md5("\icon[photo]"), 1, 6), and the photo saved as a PNG in the round's log folder
-        // (fcopy of a cleaned icon): the server renders no icons (D104), so no picture reaches here with an image to save
-        Dm.Deferred("code/game/machinery/newscaster/newscaster_data.dm:275", "save_photo: the photo's PNG in the round's log folder (the server renders no icons, D104)");
-        return null;
+        // DEVIATION(DV1624): the photo is the PNG its photographer's client rendered (DV1171), named by the md5 of its bytes in
+        // place of BYOND's "\icon[photo]" text; a picture the server changed with icon operations has no PNG and no file (D104).
+        byte[] png = datum_picture.IconPng(photo);
+        if (png == null)
+            return null;
+        string photo_file = copytext_char(System.Convert.ToHexStringLower(System.Security.Cryptography.MD5.HashData(png)), 1, 6);
+        string path = Dm.text("[]/photos/[].png", GLOB.log_directory, photo_file);
+        if (!Dm.truthy(fexists(path)))
+            DmWorldState.Current.Files.WriteBytes(path, png); // the client's render is one frame facing south: tg's clean-up of repeated frames
+        return photo_file;
     }
 }
 

@@ -858,7 +858,7 @@ public sealed class FlightSeam
     }
 
     /// <summary>
-    /// DEVIATION(DV1443): <paramref name="thing"/>, just made on its tile, falls to the floor from <paramref name="liftPixels"/> over it under
+    /// DEVIATION(DV1700): <paramref name="thing"/>, just made on its tile, falls to the floor from <paramref name="liftPixels"/> over it under
     /// gravity (a folded stepladder's item, let go at the folded ladder's height). Nothing happens without gravity or while it already moves.
     /// </summary>
     public static void LetFall(atom_movable thing, float liftPixels)

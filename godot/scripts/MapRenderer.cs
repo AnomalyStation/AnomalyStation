@@ -49,6 +49,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private double _aiBinaryScroll;
     private HashSet<(int, int, int)> _aiOccludersHidden = new();
     private HashSet<(int, int, int)> _aiOccludersNext = new();
+    private (int, int, int)? _eyeOccluder; // the chunk whose occluder the camera is inside (OccluderPlanner.EyeChunk), left out
     private PropAtlas _atlas;
     private ModelLibrary _models;
     private BlobCarpetLayer _carpet; // DV916: the blob tiles' carpet of flesh (the carpet alone draws the normal, strong and reflective blobs)
@@ -215,6 +216,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _aiBinaryVersion = -1;
         _aiOccludersHidden.Clear();
         _aiOccludersNext.Clear();
+        _eyeOccluder = null;
         _atlas = props ? new PropAtlas(textures) : null;
         // The 3D models that replace tg's pictures (docs/ai/specs/models.md); their meshes and textures are made on first use.
         _models = _atlas != null ? new ModelLibrary(_atlas) : null;
@@ -933,7 +935,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             if (node == null)
                 root.AddChild(node = new OccluderInstance3D { Name = "Occluder" });
             node.Occluder = WorldMeshes.Occluder(OccluderPlanner.Merge(walls, chunk.Z));
-            node.Visible = !_aiOccludersHidden.Contains(at);
+            node.Visible = !_aiOccludersHidden.Contains(at) && _eyeOccluder != at;
         }
         else if (node != null)
             node.Occluder = null;
@@ -1019,11 +1021,30 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 SetOccluder(chunk, false);
         (_aiOccludersHidden, _aiOccludersNext) = (_aiOccludersNext, _aiOccludersHidden);
 
-        void SetOccluder((int, int, int) key, bool visible)
-        {
-            if (_turfNodes.TryGetValue(key, out Node3D root) && root.GetNodeOrNull<OccluderInstance3D>("Occluder") is { } node)
-                node.Visible = visible;
-        }
+        void SetOccluder((int, int, int) key, bool visible) => ShowOccluder(key, visible && _eyeOccluder != key);
+    }
+
+    /// <summary>
+    /// Leaves out the occluder of the chunk whose wall the camera is in (a ghost or a free camera passing through a wall): from
+    /// inside its box Godot's occlusion culling hid every mob and item behind it (OccluderPlanner.EyeChunk).
+    /// </summary>
+    public void SetEyeOccluder(Vector3 eye)
+    {
+        (int, int, int)? at = _replica == null ? null : OccluderPlanner.EyeChunk(new(eye.X, eye.Y, eye.Z), IsWallCell);
+        if (at == _eyeOccluder)
+            return;
+        (int, int, int)? was = _eyeOccluder;
+        _eyeOccluder = at;
+        if (was is { } left)
+            ShowOccluder(left, !_aiOccludersHidden.Contains(left));
+        if (at is { } entered)
+            ShowOccluder(entered, false);
+    }
+
+    private void ShowOccluder((int, int, int) key, bool visible)
+    {
+        if (_turfNodes.TryGetValue(key, out Node3D root) && root.GetNodeOrNull<OccluderInstance3D>("Occluder") is { } node)
+            node.Visible = visible;
     }
 
     private static Vector3 TileCenter(int x, int y, int z) => new(TileSpace.WorldX(x), TileSpace.WorldY(z), TileSpace.WorldZ(y));
@@ -2114,7 +2135,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         var parts = new List<(int Mesh, int Picture, float Yaw, bool Live, float Glow, ModelPart Spec, bool Shaded, Vector3 Pivot, AtlasAnimation Animation)>(placements.Length);
         ModelFrame liveFrame = null;
         int livePicture = -1;
-        HashSet<string> overlays = null;
+        HashSet<string> overlays = null, emissives = null;
         string icon = _replica.ResolveResource(entry.Icon);
         string gags = icon != null && icon.StartsWith("gags:", StringComparison.Ordinal) ? icon : null;
         _models.PrepareFamily(model, entry.Rgba, gags);
@@ -2163,7 +2184,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     // as a lit lamp's picture. Its strength is the material's (a button's light mask is a soft halo, tg's mask alpha).
                     float glow = ModelLightLayers.Is(piece.Material) || piece.Emissive ? piece.Glow : 0f;
                     glow = partSpec.Glow ?? glow;
-                    if (partSpec.GlowOverlays.Length > 0 && !partSpec.GlowOverlays.Any((overlays ??= ModelOverlayStates(record, entry).ToHashSet()).Contains))
+                    // the overlays that switch the light layer on: a visible overlay's state or an emissive's (ModelOverlays.EmissiveStates)
+                    if (partSpec.GlowOverlays.Length > 0 && !partSpec.GlowOverlays.Any((overlays ??= ModelOverlayStates(record, entry).ToHashSet()).Contains)
+                        && !partSpec.GlowOverlays.Any((emissives ??= ModelOverlays.EmissiveStates(_tables, entry).ToHashSet()).Contains))
                         glow = 0f;
                     AtlasAnimation animation = null;
                     int piecePicture = live ? livePicture : piece.Picture;
@@ -2500,9 +2523,6 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         return !broken && (light.IsNone || light.On);
     }
 
-    // tg's light/overlay_icon (light.dm:16): update_overlays' glow of a working lamp, emissive_appearance(overlay_icon, base_state).
-    private const string LampGlowIcon = "icons/obj/lighting_overlay.dmi";
-
     // tg's pixels at one scale on a lamp's box: the tube's trimmed 22 x 4 fills the D113 box (0.84 x 0.14 m), and a bulb is drawn small at
     // its own proportions instead of stretched to a tube's width.
     private const float LampMetresPerPixel = 0.0375f;
@@ -2510,19 +2530,17 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     // D142: tg's own picture on the lamp's box, so a tube, a bulb and their states can be told apart: the fixture's icon_state
     // (update_icon_state: the base state, _emergency, -empty, -burned, -broken), the state's first dir, south (the tube or bulb along the
     // tile's edge, the straight east-west run the box's front face shows, as windows and walls take one picture per type, D121), trimmed to
-    // the fitting. A lit lamp has tg's glow sheet at its base state put over it (the pixels tg's emissive overlay lights: the tube or the
-    // bulb, not the fitting), and the shader lights it. A colour swatch is left only for an icon the client does not have (the box keeps
-    // the mesh's size then).
+    // the fitting. A lit lamp is its whole appearance: update_overlays' tube or bulb overlay over it (the emergency or night shift one too)
+    // and its emissive twin, whose mask the shader lights (light.dm:194). A colour swatch is left only for an icon the client does not have
+    // (the box keeps the mesh's size then).
     private bool TryLampPicture(StaticRecord record, out int id)
     {
         record.SeenLit = LightIsOn(record);
         record.LampHalfWidth = WorldGeometry.LampHalfWidth;
         record.LampHalfHeight = WorldGeometry.LampHalfHeight;
         string state = record.SeenState ?? string.Empty;
-        int cut = state.IndexOfAny(new[] { '-', '_' });
-        string baseState = cut > 0 ? state.Substring(0, cut) : state;
         if (state.Length > 0 && _replica.TryGetAppearance(record.Entity.State.Appearance, out AppearanceEntry entry)
-            && ((record.SeenLit && _atlas.TryLitLibraryPicture(_replica.ResolveResource(entry.Icon), state, LampGlowIcon, baseState, trim: true, out id))
+            && ((record.SeenLit && _atlas.TryPictureFacing(_tables, Look(record), ByondDir.South, trim: true, out id))
                 || _atlas.TryLibraryPicture(_replica.ResolveResource(entry.Icon), state, trim: true, out id)))
         {
             (int w, int h) = _atlas.PixelSizeOf(id);
@@ -3093,7 +3111,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 record.SeenDir = s.Dir;
                 BuildInstances(record);
             }
-            // A lamp turned on or off (its light on the wire; tg's emissive overlay is not replicated, DV12): lit by the shader or not.
+            // A lamp turned on or off (its light on the wire, its emissive overlay in its appearance): its picture again, lit by its mask or not.
             else if (record.Placed.Shape == RenderKind.LightFixture && LightIsOn(record) != record.SeenLit)
                 BuildInstances(record);
             if (s.FlickTick != record.SeenFlickTick)

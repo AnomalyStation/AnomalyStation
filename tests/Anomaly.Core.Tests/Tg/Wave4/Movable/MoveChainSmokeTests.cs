@@ -534,19 +534,17 @@ public class MoveChainSmokeTests
     }
 
     [Fact]
-    public void InitializeDefersTheGenericEmissiveBlocker()
+    public void InitializeMakesNoGenericEmissiveBlocker()
     {
         var map = MovableWorld.Create();
         using (map.World.Enter())
         {
             var thing = Dm.@new<obj_test_movable_thing>(locate(1, 1, 1));
             thing.blocks_emissive = EMISSIVE_BLOCK_GENERIC; // as every mob (mob_defines.dm:18); a movable's default is NONE
-            int before = DmWorldState.Current.DeferredCount;
             thing.Initialize(FALSE);
-            Assert.Contains("code/game/atoms_movable.dm:183", DmWorldState.Current.DeferredSites); // DEVIATION(DV12)
-            Assert.True(DmWorldState.Current.DeferredCount > before);
-            Assert.Null(thing.update_emissive_block()); // the same leaf (:293)
-            Assert.Contains("code/game/atoms_movable.dm:293", DmWorldState.Current.DeferredSites);
+            // DEVIATION(DV1600): the depth buffer hides a glow behind a movable in 3D, so no whole-sprite blocker is made
+            Assert.Equal(0f, thing.overlays.len);
+            Assert.Null(thing.update_emissive_block());
             MovableWorld.AssertNoRuntimes(map);
         }
     }

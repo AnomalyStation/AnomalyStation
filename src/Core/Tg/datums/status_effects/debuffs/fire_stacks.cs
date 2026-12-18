@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M4b slice 3 (fire): the whole file. The var blocks of /datum/status_effect/fire_handler and its fire_stacks subtype are the
 // hand-written ones of the M2 contracts (rules 10.2: kept); the others are generated. Deferred leaves (the burning memory
-// since gaps package G4): the fire's emissive overlay (emissive_appearance, the emissive plane, which the client's
-// light does not use: D24). The wet stacks' droplets are particles the client draws (DV687).
+// since gaps package G4). The wet stacks' droplets are particles the client draws (DV687).
 
 // tg: code/datums/status_effects/debuffs/fire_stacks.dm:1
 [DmPath("/datum/status_effect/fire_handler")]
@@ -448,8 +447,7 @@ public partial class datum_status_effect_fire_handler_fire_stacks : datum_status
             return;
 
         Dm.combine(overlays, created_overlay);
-        // overlays |= source.make_fire_emissive(created_overlay): the emissive plane (the client's light does not use it, D24)
-        Dm.Deferred("code/datums/status_effects/debuffs/fire_stacks.dm:299", "add_fire_overlay: make_fire_emissive (the emissive plane, D24)");
+        Dm.combine(overlays, source.make_fire_emissive(created_overlay));
     }
 }
 

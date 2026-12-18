@@ -11,71 +11,6 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// tg: code/controllers/subsystem/pathfinder.dm:3
-public partial class datum_controller_subsystem_pathfinder
-{
-    // tg: code/controllers/subsystem/pathfinder.dm:70
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual DmTask<object> swarmed_pathfind(atom_movable requester = null, atom end = null, float? max_distance = null, float? mintargetdist = null, float? age = null, object access = null, float? simulated_only = null, turf exclude = null, float? skip_first = null, DmList on_finish = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:70", "swarmed_pathfind: the path maps (sssp.dm): only tg's admin path debugger reaches them at this snapshot (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:104
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void path_map_cache(turf target = null, datum_path_map hand_back = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:104", "path_map_cache: the path maps (sssp.dm) (M10+)");
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:110
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void path_map_fill(turf target = null, datum_path_map fill_into = null, datum_path_map hand_back = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:110", "path_map_fill: the path maps (sssp.dm) (M10+)");
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:132
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object build_map(atom_movable requester = null, turf source = null, float? max_distance = null, object access = null, float? simulated_only = null, turf exclude = null, DmList on_finish = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:132", "build_map: the path maps (sssp.dm) (M10+)");
-        return default;
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:141
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object can_pass_build_map(datum_can_pass_info pass_info = null, turf source = null, float? max_distance = null, float? simulated_only = null, turf exclude = null, DmList on_finish = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:141", "can_pass_build_map: the path maps (sssp.dm) (M10+)");
-        return default;
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:158
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual DmTask<object> get_valid_map(datum_can_pass_info pass_info = null, turf target = null, float? simulated_only = null, turf exclude = null, float? age = null, float? min_range = null, float? include_building = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:158", "get_valid_map: the path maps (sssp.dm) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:220
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object get_valid_maps(datum_can_pass_info pass_info = null, turf target = null, float? simulated_only = null, turf exclude = null, float? age = null, float? min_range = null, float? include_building = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:220", "get_valid_maps: the path maps (sssp.dm) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/controllers/subsystem/shuttle.dm:13
 public partial class datum_controller_subsystem_shuttle
 {
@@ -119,41 +54,6 @@ public partial class datum_controller_subsystem_tts
     }
 }
 
-// tg: code/__HELPERS/paths/path.dm:273
-public partial class datum_can_pass_info
-{
-    // tg: code/__HELPERS/paths/path.dm:371
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object compare_against(datum_can_pass_info check_against = null)
-    {
-        Dm.Deferred("code/__HELPERS/paths/path.dm:371", "compare_against: only the path maps read it (sssp.dm, tg's admin path debugger at this snapshot) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/datums/components/deadchat_control.dm:8
-public partial class datum_component_deadchat_control
-{
-    // tg: code/datums/components/deadchat_control.dm:176
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object handle_vv_topic(datum source = null, mob user = null, DmList href_list = null)
-    {
-        Dm.Deferred("code/datums/components/deadchat_control.dm:176", "handle_vv_topic: the admins' removal from the variable editor's dropdown (view variables, admin tooling) (M10+)");
-        return default;
-    }
-
-    // tg: code/datums/components/deadchat_control.dm:184
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual DmTask async_handle_vv_topic(mob user = null, DmList href_list = null)
-    {
-        Dm.Deferred("code/datums/components/deadchat_control.dm:184", "async_handle_vv_topic: the admins' removal from the variable editor's dropdown (view variables, admin tooling) (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
 // tg: code/datums/components/scope.dm:7
 public partial class datum_component_scope
 {
@@ -163,19 +63,6 @@ public partial class datum_component_scope
     public override object process(object seconds_per_tick = null, params object[] __extra)
     {
         Dm.Deferred("code/datums/components/scope.dm:59", "process: the 2D view's panning to the cursor (DV98: the first-person camera zooms by the field of view instead) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/datums/memory/_memory.dm:15
-public partial class datum_memory
-{
-    // tg: code/datums/memory/_memory.dm:78
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object serialize_list(DmList options = null, DmList semvers = null)
-    {
-        Dm.Deferred("code/datums/memory/_memory.dm:78", "serialize_list: the datum serialization (the persistence of engravings and the logs; /datum/serialize_list is not translated, datum.cs) (M10+)");
         return default;
     }
 }
@@ -224,19 +111,6 @@ public partial class datum_paintable_decal_category_warning
     }
 }
 
-// tg: code/modules/admin/admin_ranks.dm:9
-public partial class datum_admin_rank
-{
-    // tg: code/modules/admin/admin_ranks.dm:124
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual object pretty_print_source()
-    {
-        Dm.Deferred("code/modules/admin/admin_ranks.dm:124", "pretty_print_source: the permissions panel's rank source (admin tools, not ported) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/modules/antagonists/cult/datums/cult_team.dm:2
 public partial class datum_team_cult
 {
@@ -246,28 +120,6 @@ public partial class datum_team_cult
     public virtual DmTask<object> set_blood_target(atom new_target = null, mob marker = null, float? duration = null)
     {
         Dm.Deferred("code/modules/antagonists/cult/datums/cult_team.dm:144", "set_blood_target: the blood cult's target (the cult, not ported) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/events/space_vines/vine_controller.dm:15
-public partial class datum_spacevine_controller
-{
-    // tg: code/modules/events/space_vines/vine_controller.dm:49
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object vv_get_dropdown()
-    {
-        Dm.Deferred("code/modules/events/space_vines/vine_controller.dm:49", "vv_get_dropdown: the Delete Vines option of the view variables menu (admin tooling) (M10+)");
-        return default;
-    }
-
-    // tg: code/modules/events/space_vines/vine_controller.dm:54
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> vv_do_topic(DmList href_list = null)
-    {
-        Dm.Deferred("code/modules/events/space_vines/vine_controller.dm:54", "vv_do_topic: the Delete Vines option of the view variables menu (admin tooling) (M10+)");
         return DmTask<object>.FromResult(default);
     }
 }
@@ -346,19 +198,6 @@ public partial class datum_fish_source_surgery
     public override object generate_wiki_contents(datum_autowiki_fish_sources wiki = null)
     {
         Dm.NotTranslated("code/modules/fishing/sources/subtypes/surgery.dm:43", "generate_wiki_contents: the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/mapping/reader.dm:73
-public partial class datum_parsed_map
-{
-    // tg: code/modules/mapping/verify.dm:66
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P2
-    [DmGeneratedStub]
-    public virtual object check_for_errors()
-    {
-        Dm.Deferred("code/modules/mapping/verify.dm:66", "check_for_errors: the map verification report of the admin map loader (code/modules/mapping/verify.dm) (M10+)");
         return default;
     }
 }

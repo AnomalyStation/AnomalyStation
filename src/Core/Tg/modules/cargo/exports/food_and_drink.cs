@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 public partial class datum_export_food : datum_export
 {
     // tg: code/modules/cargo/exports/food_and_drink.dm:13
-    public override object get_base_cost(obj exported_item = null)
+    public override object get_base_cost(atom_movable exported_item = null)
     {
         var @object = (obj_item_food)exported_item;
         if (HAS_TRAIT(@object, TRAIT_FOOD_SILVER))

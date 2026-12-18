@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the EVLOG lines (gaps package C3).
+// The whole file, the admin event logger's EVLOG lines included.
 
 // tg: code/modules/mob/living/basic/bots/cleanbot/cleanbot_ai.dm:4
 public partial class datum_ai_controller_basic_controller_bot_cleanbot : datum_ai_controller_basic_controller_bot
@@ -56,9 +56,15 @@ public partial class datum_bt_node_ai_behavior_execute_clean : datum_bt_node_ai_
         mob_living_basic living_pawn = controller.pawn as mob_living_basic;
         atom target = controller.blackboard[target_key] as atom;
         if (QDELETED(target))
+        {
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] execute_clean: target deleted", living_pawn));
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
+        }
         if (Dm.num(get_dist(living_pawn, target)) > 1)
             return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED;
+        if (EVLOG_ON(controller))
+            EVLOG_MAPTEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] cleaning []", living_pawn, target), get_turf(target), "Cleaning");
         Waiting.NoSleep(living_pawn.UnarmedAttack(target, proximity_flag: TRUE));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }

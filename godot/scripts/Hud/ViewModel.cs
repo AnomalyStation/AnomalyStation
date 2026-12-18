@@ -348,7 +348,7 @@ public partial class ViewModel : Node3D
         int flip = (flips.X ? 1 : 0) + (flips.Y ? 2 : 0);
         if (ReferenceEquals(hand.Built?.Picture, raster.Image) && hand.Built.Flip == flip)
             return;
-        Built built = Meshes[flip].GetValue(raster.Image, image => Build(image, hand.Kind == HeldKind.Gun, flips.X, flips.Y));
+        Built built = Meshes[flip].GetValue(raster.Image, image => Build(image, raster.Emission, hand.Kind == HeldKind.Gun, flips.X, flips.Y));
         if (built == null)
             return;
         hand.Built = built;
@@ -491,9 +491,11 @@ public partial class ViewModel : Node3D
 
     // A picture's solid, its grip (a gun's and a long thing's by its handle, a small thing's by its middle), its muzzle and its materials; a
     // flipped picture is mirrored first, so its grip, head and muzzle are found on the mirrored picture
-    private static Built Build(Raster picture, bool gun, bool flipX, bool flipY)
+    private static Built Build(Raster picture, Raster emission, bool gun, bool flipX, bool flipY)
     {
         Raster image = flipX || flipY ? picture.Flipped(flipX, flipY) : picture;
+        if (emission != null && (flipX || flipY))
+            emission = emission.Flipped(flipX, flipY);
         int x0 = image.Width, y0 = image.Height, x1 = -1, y1 = -1;
         for (int y = 0; y < image.Height; y++)
         {
@@ -535,6 +537,8 @@ public partial class ViewModel : Node3D
         var material = (ShaderMaterial)_baseMaterial.Duplicate();
         material.SetShaderParameter("picture", texture);
         material.SetShaderParameter("view_fov", Fov);
+        if (emission != null)
+            material.SetShaderParameter("emission_mask", ImageTexture.CreateFromImage(AppearanceTextures.ToImage(solid.CropOf(emission))));
         material.NextPass = glow;
         bool hasMuzzle = ShotLook.TryMuzzle(image.Pixels, image.Width, image.Height, out float mx, out float my);
         // the way from the grip to the drawn pixels' middle (the head's side), y up

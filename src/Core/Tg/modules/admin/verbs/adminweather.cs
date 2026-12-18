@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file. DEVIATION(DV1034): input_bitfield (an HTML checkbox page) is the number prompt of the flags' sum, as View Variables'
-// bitfield editor. The pick lists are keyed by the path text (a typepath in a list the window shows is its text). BLACKBOX_LOG_ADMIN_VERB:
-// the blackbox (not translated).
+// bitfield editor. The pick lists are keyed by the path text (a typepath in a list the window shows is its text).
 
 // tg: code/modules/admin/verbs/adminweather.dm:1  ADMIN_VERB(run_weather, R_ADMIN|R_FUN, "Run Weather", ...)
 public partial class datum_admin_verb_run_weather : datum_admin_verb
@@ -50,6 +49,7 @@ public partial class datum_admin_verb_run_weather : datum_admin_verb
                 SSweather.run_weather(weather_choice, z_level); // default settings
                 message_admins(Dm.text("[] started weather of type [] on the z-level [].", key_name_admin(user), weather_choice, z_level));
                 log_admin(Dm.text("[] started weather of type [] on the z-level [].", key_name(user), weather_choice, z_level));
+                BLACKBOX_LOG_ADMIN_VERB("Run Weather");
                 return;
             case "Cancel":
                 return;
@@ -118,6 +118,7 @@ public partial class datum_admin_verb_run_weather : datum_admin_verb
 
         message_admins(Dm.text("[] started weather of type [] on the z-level [].", key_name_admin(user), weather_choice, z_level));
         log_admin(Dm.text("[] started weather of type [] on the z-level [].", key_name(user), weather_choice, z_level));
+        BLACKBOX_LOG_ADMIN_VERB("Run Weather");
     }
 }
 
@@ -133,6 +134,7 @@ public partial class datum_admin_verb_stop_weather : datum_admin_verb
             if (Dm.truthy(Dm.@in(current_weather, SSweather.processing)))
                 current_weather.end();
         }
+        BLACKBOX_LOG_ADMIN_VERB("Stop All Active Weather");
         await DmTask.CompletedTask;
     }
 }

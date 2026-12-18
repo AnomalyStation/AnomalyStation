@@ -37,10 +37,14 @@ public sealed class AtlasBuilder
     /// <summary>The most pages the atlas grows to (16 MB each; Meta's map needs 3 or 4, every new picture of a round adds to them).</summary>
     public const int MaxPages = 16;
 
+    /// <summary>Texels per entry in <see cref="Metrics"/> (prop_atlas.gdshaderinc's metric()).</summary>
+    public const int MetricTexels = 3;
+
     /// <summary>Alpha at or above which a pixel counts as drawn when trimming.</summary>
     public const int TrimAlpha = 8;
 
     private readonly List<AtlasEntry> _entries = new();
+    private readonly List<(int X, int Y)> _masks = new(); // per entry, its emission mask's place; default: none
     private readonly List<Shelf> _shelves = new();
     private int _nextShelfY;
     private readonly List<Raster> _pages = new() { new Raster(AtlasWidth, PageHeight) };
@@ -99,9 +103,10 @@ public sealed class AtlasBuilder
     /// Adds the picture of a standing or wall-mounted thing: <paramref name="image"/> with its icon square's lower-left corner at
     /// (<paramref name="originX"/>, <paramref name="originY"/> from the bottom) as the compositor gives it. With <paramref name="trim"/> only the
     /// drawn pixels are stored and the quad covers just them (billboards); without it the whole picture is stored (pieces map it on faces).
-    /// Returns the entry's id.
+    /// <paramref name="mask"/> (the picture's emission mask, the same size; null: nothing glows) is stored cut as the picture is, its rectangle in
+    /// <see cref="MaskOf"/>; it takes no id, so a picture's direction frames keep consecutive ids. Returns the entry's id.
     /// </summary>
-    public int Add(Raster image, int originX, int originY, bool trim = true)
+    public int Add(Raster image, int originX, int originY, bool trim = true, Raster mask = null)
     {
         int tx = 0, ty = 0, tw = image.Width, th = image.Height;
         if (trim)
@@ -110,9 +115,33 @@ public sealed class AtlasBuilder
         if (tw <= 0 || th <= 0)
         {
             _entries.Add(new AtlasEntry(id, 0, 0, 0, 0, 0f, 0f, 0f, 0f));
+            _masks.Add(default);
             Version++;
             return id;
         }
+        (int px, int py) = Store(image, tx, ty, tw, th);
+        if (mask != null)
+        {
+            (int mx, int my) = Store(mask, tx, ty, tw, th);
+            _masks.Add((mx, my));
+        }
+        else
+            _masks.Add(default);
+        SpriteRect full = SpriteRect.Of(image.Width, image.Height, originX, originY);
+        double ps = SpriteRect.MetresPerPixel;
+        double left = full.Left + tx * ps, top = full.Top - ty * ps;
+        var entry = new AtlasEntry(id, px, py, tw, th, (float)(tw * ps), (float)(th * ps), (float)(left + tw * ps / 2), (float)(top - th * ps));
+        _entries.Add(entry);
+        Version++;
+        return id;
+    }
+
+    /// <summary>Where entry <paramref name="id"/>'s emission mask lies in the atlas (its size is the entry's); null when the entry has none.</summary>
+    public (int X, int Y)? MaskOf(int id) => id >= 0 && id < _masks.Count && _masks[id] != default ? _masks[id] : null;
+
+    // Copies the (tx, ty, tw, th) part of an image into a new place with a one pixel border; returns where its first pixel lies.
+    private (int X, int Y) Store(Raster image, int tx, int ty, int tw, int th)
+    {
         PlaceRect(tw + 2, th + 2, out int px, out int py);
         int pageIndex = py / PageHeight;
         byte[] page = _pages[pageIndex].Pixels;
@@ -143,26 +172,23 @@ public sealed class AtlasBuilder
             image.Pixels.AsSpan(from, 3).CopyTo(page.AsSpan(at, 3));
             page[at + 3] = 0;
         }
-        SpriteRect full = SpriteRect.Of(image.Width, image.Height, originX, originY);
-        double ps = SpriteRect.MetresPerPixel;
-        double left = full.Left + tx * ps, top = full.Top - ty * ps;
-        var entry = new AtlasEntry(id, px + 1, py + 1, tw, th, (float)(tw * ps), (float)(th * ps), (float)(left + tw * ps / 2), (float)(top - th * ps));
-        _entries.Add(entry);
-        Version++;
-        return id;
+        return (px + 1, py + 1);
     }
 
     /// <summary>Adds a one colour swatch (a light fixture's emissive colour, a bar's metal): <paramref name="rgba"/> is <c>0xRRGGBBAA</c>.</summary>
     public int AddSwatch(uint rgba) => Add(Raster.Solid(2, 2, rgba), 0, 0, trim: false);
 
-    /// <summary>The metrics table for the shader: two texels (RGBA, 8 floats) per entry, entry after entry: the stored rectangle (x, y, w, h in pixels), then the quad (width, height, centre x, bottom y in metres).</summary>
+    /// <summary>
+    /// The metrics table for the shader: three texels (RGBA, 12 floats) per entry, entry after entry: the stored rectangle (x, y, w, h in pixels),
+    /// the quad (width, height, centre x, bottom y in metres), then the emission mask's rectangle (all 0 when it has none).
+    /// </summary>
     public float[] Metrics()
     {
-        var table = new float[_entries.Count * 8];
+        var table = new float[_entries.Count * MetricTexels * 4];
         for (int i = 0; i < _entries.Count; i++)
         {
             AtlasEntry e = _entries[i];
-            int o = i * 8;
+            int o = i * MetricTexels * 4;
             table[o] = e.X;
             table[o + 1] = e.Y;
             table[o + 2] = e.Width;
@@ -171,6 +197,13 @@ public sealed class AtlasBuilder
             table[o + 5] = e.QuadHeight;
             table[o + 6] = e.CenterX;
             table[o + 7] = e.BottomY;
+            if (MaskOf(i) is (int mx, int my))
+            {
+                table[o + 8] = mx;
+                table[o + 9] = my;
+                table[o + 10] = e.Width;
+                table[o + 11] = e.Height;
+            }
         }
         return table;
     }

@@ -268,8 +268,7 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
         }
 
         currentpart = SSAIR_PIPENETS;
-        // SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10)
-        Dm.Deferred("code/controllers/subsystem/air.dm:217", "fire: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10+)");
+        SStgui?.update_uis(this); // the admin atmos control panel refreshes each cycle (a world without the tgui subsystem has no windows)
     }
 
     // tg: code/controllers/subsystem/air.dm:233
@@ -613,10 +612,13 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
                     continue;
                 if (item.parent != null)
                 {
-                    // var/static/pipenetwarnings = 10 and log_mapping("build_pipeline(): [item.type] added to a pipenet while
-                    // still having one. ... around [AREACOORD(item)].") (:456-462): the mapping log of the pipes stacked in
-                    // one turf, which reads nothing else (AREACOORD, the admin coordinates, M10)
-                    Dm.Deferred("code/controllers/subsystem/air.dm:456", "expand_pipeline: the mapping log of pipes stacked into one pipenet (AREACOORD, M10+)");
+                    if (expand_pipeline__pipenetwarnings > 0)
+                    {
+                        log_mapping(Dm.text("build_pipeline(): [] added to a pipenet while still having one. (pipes leading to the same spot stacking in one turf) around [].", item.type, AREACOORD(item)));
+                        expand_pipeline__pipenetwarnings--;
+                        if (expand_pipeline__pipenetwarnings == 0)
+                            log_mapping("build_pipeline(): further messages about pipenets will be suppressed");
+                    }
                 }
 
                 Dm.append(ref net.members, item);
@@ -821,9 +823,70 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
     // tg: code/controllers/subsystem/air.dm:619
     public virtual void log_active_turfs()
     {
-        // The mapping log of the roundstart active turfs per z-level and z-trait, and their SSblackbox feedback, are mapping
-        // diagnostics (logging and SSblackbox, M10); the count already went to log_mapping above.
-        Dm.Deferred("code/controllers/subsystem/air.dm:609", "log_active_turfs: the per-level mapping log and SSblackbox feedback of roundstart active turfs (M10+)");
+        // (tg returns at once under UNIT_TESTS, which the port never builds: rules 1.7)
+        // Associated lists, left-hand-side is the z-level or z-trait, right-hand-side is the number of active turfs associated with that.
+        DmList tally_by_level = Dm.list();
+        // Discriminate for certain z-traits, stuff like "Linkage" is not helpful.
+        DmList tally_by_level_trait = Dm.list(
+            Dm.kv(ZTRAIT_AWAY, 0),
+            Dm.kv(ZTRAIT_CENTCOM, 0),
+            Dm.kv(ZTRAIT_ICE_RUINS, 0),
+            Dm.kv(ZTRAIT_ICE_RUINS_UNDERGROUND, 0),
+            Dm.kv(ZTRAIT_ISOLATED_RUINS, 0),
+            Dm.kv(ZTRAIT_LAVA_RUINS, 0),
+            Dm.kv(ZTRAIT_MINING, 0),
+            Dm.kv(ZTRAIT_RESERVED, 0),
+            Dm.kv(ZTRAIT_SPACE_RUINS, 0),
+            Dm.kv(ZTRAIT_STATION, 0));
+
+        DmList message_to_log = Dm.list();
+
+        Dm.append(ref message_to_log, "\nAll that follows is a turf with an active air difference at roundstart. To clear this, make sure that all of the turfs listed below are connected to a turf with the same air contents.\nIn an ideal world, this list should have enough information to help you locate the active turf(s) in question. Unfortunately, this might not be an ideal world.\nIf the round is still ongoing, you can use the \"Mapping -> Show roundstart AT list\" verb to see exactly what active turfs were detected. Otherwise, good luck.");
+
+        foreach (turf active_turf in Dm.each<turf>(GLOB.active_turfs_startlist))
+        {
+            float turf_z = active_turf.z;
+            var level = SSmapping?.z_list?[turf_z] as datum_space_level; // (test rooms boot without SSmapping's levels)
+            DmList level_traits = Dm.list();
+            foreach (object trait in Dm.each(level?.traits))
+            {
+                if (tally_by_level_trait[trait] != null)
+                {
+                    Dm.append(ref level_traits, trait);
+                    Dm.append_at(tally_by_level_trait, trait, 1);
+                }
+            }
+
+            // so we can pass along the area type for the log, making it much easier to locate the active turf for a mapper assuming all area types are unique. This is only really a problem for stuff like ruin areas.
+            var turf_area = get_area(active_turf) as area;
+            Dm.append(ref message_to_log, Dm.text("Active turf: [] ([]). Turf type: []. Relevant Z-Trait(s): [].", AREACOORD(active_turf), turf_area?.type, active_turf.type, english_list(level_traits)));
+
+            Dm.append_at(tally_by_level, Dm.text("[]", turf_z), 1);
+        }
+
+        // Following is so we can detect which rounds were "problematic" as far as active turfs go.
+        SSblackbox?.record_feedback("amount", "overall_roundstart_active_turfs", length(GLOB.active_turfs_startlist));
+
+        foreach (object z_level in Dm.each(tally_by_level))
+        {
+            object level_turf_count = tally_by_level[z_level];
+            if (Dm.num(level_turf_count) == 0) // no point logging it
+                continue;
+            Dm.append(ref message_to_log, Dm.text("Z-Level [] has [] active turf(s).", z_level, level_turf_count));
+            SSblackbox?.record_feedback("tally", "roundstart_active_turfs_per_z", level_turf_count, z_level);
+        }
+
+        foreach (object z_trait in Dm.each(tally_by_level_trait))
+        {
+            object trait_turf_count = tally_by_level_trait[z_trait];
+            if (Dm.num(trait_turf_count) == 0)
+                continue;
+            Dm.append(ref message_to_log, Dm.text("Z-Level trait [] has [] active turf(s).", z_trait, trait_turf_count));
+            SSblackbox?.record_feedback("amount", Dm.text("roundstart_active_turfs_for_trait_[]", z_trait), trait_turf_count);
+        }
+
+        Dm.append(ref message_to_log, "End of active turf list.");
+        log_mapping(message_to_log.Join("\n"));
     }
 
     // tg: code/controllers/subsystem/air.dm:710
@@ -997,6 +1060,13 @@ public sealed partial class TgState
 {
     // tg: code/controllers/subsystem/air.dm:1  SUBSYSTEM_DEF(air): GLOBAL_REAL(SSair, /datum/controller/subsystem/air)
     internal datum_controller_subsystem_air SSair;
+    // tg: code/controllers/subsystem/air.dm:455  /datum/controller/subsystem/air/proc/expand_pipeline's var/static/pipenetwarnings = 10
+    internal float datum_controller_subsystem_air__expand_pipeline__pipenetwarnings = 10;
+}
+
+public partial class datum_controller_subsystem_air
+{
+    private static ref float expand_pipeline__pipenetwarnings => ref TgState.Current.datum_controller_subsystem_air__expand_pipeline__pipenetwarnings;
 }
 
 public static partial class GlobalProcs

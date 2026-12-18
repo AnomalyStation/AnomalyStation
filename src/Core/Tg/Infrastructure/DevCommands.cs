@@ -782,6 +782,133 @@ public static class DevCommands
         return Inv($"{Label(target)}: {typePath} {(made != null ? "added" : "refused by tg")}");
     }
 
+    /// <summary>
+    /// <c>rift WHO</c>: a carp rift at the feet of WHO, a space dragon antagonist, linked to it as its Summon Rift action links one
+    /// (carp_rift.dm:40-46: the dragon's rift list, its rift timer stopped, the ghosts told), without that action's rule that the rift be in
+    /// one of its chosen areas, nor its ten seconds: the admins' way to a rift on a map without those areas, such as the showroom.
+    /// </summary>
+    public static string Rift(mob_living target)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        if (target.mind?.has_antag_datum(typeof(datum_antagonist_space_dragon)) is not datum_antagonist_space_dragon dragon)
+            return Inv($"rift: {Label(target)} is no space dragon");
+        if (Dm.locate<obj_structure_carp_rift>(target.loc) != null)
+            return Inv($"rift: {Label(target)} already stands on a rift");
+        obj_structure_carp_rift rift = Dm.@new<obj_structure_carp_rift>(get_turf(target));
+        dragon.riftTimer = -1;
+        rift.dragon = dragon;
+        Dm.append(ref dragon.rift_list, rift);
+        notify_ghosts(I18n.T("The Space Dragon has opened a rift!"), source: rift, header: I18n.T("Carp Rift Opened"), notify_flags: NOTIFY_CATEGORY_NOFLASH);
+        return Inv($"{Label(target)}: rift #{rift.dm_id} opened at ({Dm.str(rift.x)},{Dm.str(rift.y)},{Dm.str(rift.z)})");
+    }
+
+    /// <summary>
+    /// <c>hunters PACK [dock]</c>: the Fugitive ruleset's hunter arrival for PACK (its <c>spawn_hunters</c>: the ghosts' poll, the ship in
+    /// deep space with its pods, the announcement), without the fugitives; with <paramref name="dock"/> the hunters' shuttle then moves to
+    /// the station's auxiliary dock (<c>whiteship_home</c>, one of its console's destinations) at once, as an admin's shuttle move does.
+    /// </summary>
+    public static string Hunters(string pack, bool dock)
+    {
+        string backstory = pack switch
+        {
+            "cops" => HUNTER_PACK_COPS,
+            "russian" => HUNTER_PACK_RUSSIAN,
+            "bounty" => HUNTER_PACK_BOUNTY,
+            "psyker" => HUNTER_PACK_PSYKER,
+            "mi13" => HUNTER_PACK_MI13,
+            _ => null,
+        };
+        if (backstory == null)
+            return Inv($"hunters: no pack {pack}");
+        var ruleset = Dm.@new<datum_dynamic_ruleset_midround_from_ghosts_fugitives>();
+        ruleset.hunter_backstory = backstory;
+        Waiting.Detach(ArriveHunters(ruleset, dock));
+        return Inv($"hunters: the {backstory} are polled for 30 seconds, then their ship loads{(dock ? " and docks at the station" : "")}");
+    }
+
+    /// <summary>
+    /// <c>pirates GANG [dock]</c>: the Pirates midround ruleset (light or heavy, by the gang) run for GANG, as an admin's configured
+    /// ruleset is: the ransom threat at every communications console and, two minutes later unless the station pays, the ghosts' poll
+    /// and the gang's ship. With <paramref name="dock"/> no threat is sent: the poll, the ship and its announcement come at once
+    /// (<c>spawn_pirates</c>) and the ship then moves to the station's auxiliary dock (<c>whiteship_home</c>).
+    /// </summary>
+    public static string Pirates(string gang, bool dock)
+    {
+        Type gangType = gang switch
+        {
+            "rogues" => typeof(datum_pirate_gang_rogues),
+            "silverscales" => typeof(datum_pirate_gang_silverscales),
+            "skeletons" => typeof(datum_pirate_gang_skeletons),
+            "interdyne" => typeof(datum_pirate_gang_interdyne),
+            "grey" => typeof(datum_pirate_gang_grey),
+            "irs" => typeof(datum_pirate_gang_irs),
+            "lustrous" => typeof(datum_pirate_gang_lustrous),
+            "medieval" => typeof(datum_pirate_gang_medieval),
+            "siren" => typeof(datum_pirate_gang_siren),
+            _ => null,
+        };
+        if (gangType == null)
+            return Inv($"pirates: no gang {gang}");
+        // the gang from its pool, as the admin's choice is; a gang already sent this round comes again as a new one
+        var chosen = Dm.each<datum_pirate_gang>(GLOB.light_pirate_gangs).Concat(Dm.each<datum_pirate_gang>(GLOB.heavy_pirate_gangs))
+            .FirstOrDefault(g => g.GetType() == gangType) ?? Dm.@new(gangType) as datum_pirate_gang;
+        var ruleset = Dm.truthy(chosen.is_heavy_threat)
+            ? Dm.@new<datum_dynamic_ruleset_midround_pirates_heavy>()
+            : Dm.@new<datum_dynamic_ruleset_midround_pirates>();
+        if (!dock)
+        {
+            Waiting.Detach(ruleset.send_pirate_threat(Dm.list(chosen)));
+            return Inv($"pirates: the {chosen.name} send their threat; their ship comes in two minutes unless paid");
+        }
+        Waiting.Detach(ArrivePirates(ruleset, chosen));
+        return Inv($"pirates: the {chosen.name} are polled for 30 seconds, then their ship loads and docks at the station");
+    }
+
+    private static async DmTask ArrivePirates(datum_dynamic_ruleset_midround_pirates ruleset, datum_pirate_gang chosen)
+    {
+        var existing = Dm.each<obj_docking_port_mobile>(SSshuttle.mobile_docking_ports).ToHashSet();
+        await ruleset.spawn_pirates(null, chosen);
+        // the ship's mobile port registers as its atoms initialize, after spawn_pirates returns
+        obj_docking_port_mobile ship = null;
+        for (int i = 0; i < 100 && ship == null; i++)
+        {
+            ship = Dm.each<obj_docking_port_mobile>(SSshuttle.mobile_docking_ports)
+                .LastOrDefault(p => p is obj_docking_port_mobile_pirate && !existing.Contains(p));
+            if (ship == null)
+                await Dm.sleep(Dm.world.tick_lag);
+        }
+        if (ship == null)
+        {
+            log_world("pirates: no pirate ship registered to dock");
+            return;
+        }
+        object result = await SSshuttle.moveShuttle(ship.shuttle_id, "whiteship_home", Dm.FALSE);
+        log_world(Inv($"pirates: {Dm.str(ship.shuttle_id)} docking at whiteship_home: {Dm.str(result)}"));
+    }
+
+    private static async DmTask ArriveHunters(datum_dynamic_ruleset_midround_from_ghosts_fugitives ruleset, bool dock)
+    {
+        await ruleset.spawn_hunters();
+        if (!dock)
+            return;
+        // the ship's mobile port registers as its atoms initialize; a second ship's id gets a counter (huntership_2)
+        obj_docking_port_mobile ship = null;
+        for (int i = 0; i < 100 && ship == null; i++)
+        {
+            ship = Dm.each<obj_docking_port_mobile>(SSshuttle.mobile_docking_ports)
+                .LastOrDefault(p => Dm.str(p.shuttle_id).StartsWith("huntership", StringComparison.Ordinal));
+            if (ship == null)
+                await Dm.sleep(Dm.world.tick_lag);
+        }
+        if (ship == null)
+        {
+            log_world("hunters: no hunter ship registered to dock");
+            return;
+        }
+        object result = await SSshuttle.moveShuttle(ship.shuttle_id, "whiteship_home", Dm.FALSE);
+        log_world(Inv($"hunters: {Dm.str(ship.shuttle_id)} docking at whiteship_home: {Dm.str(result)}"));
+    }
+
     /// <summary>Syndicate N3b (D316): <c>trauma [WHO] TYPE</c> is tg's admin "Give brain trauma": WHO gains a lobotomy-resilient brain
     /// trauma of TYPE (a <c>/datum/brain_trauma</c> path), as the admin verb does (<c>gain_trauma(type, TRAUMA_RESILIENCE_LOBOTOMY)</c>).</summary>
     public static string Trauma(mob_living target, string typePath)
@@ -863,6 +990,8 @@ public static class DevCommands
     {
         ArgumentNullException.ThrowIfNull(target);
         Type type = DmTypes.FromPath(typePath);
+        if (type != null && typeof(datum_heretic_knowledge).IsAssignableFrom(type))
+            return Research(target, type, typePath);
         if (type == null || !typeof(datum_uplink_item).IsAssignableFrom(type))
             return Inv($"buy: {typePath} is no /datum/uplink_item type of tg's");
         datum_uplink_handler handler = (target.mind?.has_antag_datum(typeof(datum_antagonist_traitor)) as datum_antagonist_traitor)?.uplink_handler;
@@ -873,6 +1002,21 @@ public static class DevCommands
         float before = handler.telecrystals;
         Waiting.Detach(handler.purchase_item(target, item, target));
         return Inv($"{Label(target)}: {typePath} {(handler.telecrystals < before ? "bought" : "refused by tg")}, {handler.telecrystals} TC left");
+    }
+
+    /// <summary>
+    /// <c>buy WHO TYPE</c> with a <c>/datum/heretic_knowledge</c> type: WHO's heretic learns it through tg's <c>gain_knowledge</c>, as the
+    /// knowledge window's research does, free of its points and its tier (the way an admin hands out knowledge).
+    /// </summary>
+    private static string Research(mob_living target, Type type, string typePath)
+    {
+        datum_antagonist_heretic heretic = GET_HERETIC(target);
+        if (heretic == null)
+            return Inv($"buy: {Label(target)} is no heretic");
+        if (heretic.get_knowledge(type) != null)
+            return Inv($"buy: {Label(target)} already knows {typePath}");
+        Waiting.Detach(heretic.gain_knowledge(type));
+        return Inv($"{Label(target)}: {typePath} {(heretic.get_knowledge(type) != null ? "learned" : "refused by tg")}");
     }
 
     /// <summary>

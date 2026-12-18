@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (silicons SI4, D326): the holopad, the AI's and the crew's holograms, holocalls' ends, the recorded messages and the
-// holoray. The emissive glow of the pad's lights and of the holoray is DV12's. The var blocks are generated (D111).
+// holoray. The var blocks are generated (D111).
 
 /* Holograms!
  * Contains:
@@ -768,12 +768,12 @@ public partial class obj_machinery_holopad : obj_machinery
             }
             hololine_overlay.color = default_color;
             Dm.append(ref dot, hololine_overlay);
-            // DEVIATION(DV12): . += emissive_appearance(icon, "holopad1_mask", src, alpha = src.alpha)
+            Dm.append(ref dot, emissive_appearance(icon, "holopad1_mask", this, alpha: alpha));
         }
         if (Dm.truthy(ringing))
         {
             Dm.append(ref dot, mutable_appearance(icon, "holopad_ringing_mask"));
-            // DEVIATION(DV12): . += emissive_appearance(icon, "holopad_ringing_mask", src, alpha = src.alpha)
+            Dm.append(ref dot, emissive_appearance(icon, "holopad_ringing_mask", this, alpha: alpha));
         }
         return dot;
     }
@@ -1284,7 +1284,10 @@ public partial class obj_effect_overlay_holoray : obj_effect_overlay
             TgState.Current.obj_effect_overlay_holoray__uid++;
         }
         // Let's GLOW BROTHER! (Doing it like this is the most robust option compared to duped overlays)
-        // DEVIATION(DV12): glow = new /atom/movable/render_step/emissive(null, src), its overlay and update_overlays_on_z: the emissive glow
+        // DEVIATION(DV1605): tg's glow = new /atom/movable/render_step/emissive(null, src) relays the whole ray onto the emissive plane through
+        // its render_target; the client draws no render relays, so the ray carries the duplicate overlay tg's comment names instead (its own
+        // state at its own alpha, which the relay copies)
+        add_overlay(emissive_appearance(icon, icon_state, this, alpha: alpha));
         return dot;
     }
 

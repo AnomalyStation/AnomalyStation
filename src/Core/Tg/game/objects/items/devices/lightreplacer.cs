@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // M7 power helpers slice (D164): the whole file: the light replacer, its high capacity subtype and the bluespace subtype with its
 // scan (dview, the firefly marks). The var block is generated (D111). The glass sheet and the shard hand themselves to it in
 // glass.cs (glass.dm:53, :393). Left in live-partial.txt: vv_edit_var (admin tooling, M10); deferred (not-translated.md): the
-// firefly's emissive glow (DV12; the bluespace beam is drawn since gaps OD3); not translated: the emagged replacer's plasma.
+// bluespace beam is drawn since gaps OD3; not translated: the emagged replacer's plasma.
 //
 // Light replacer (LR)
 //
@@ -482,8 +482,7 @@ public partial class obj_effect_temp_visual_blue_firefly : obj_effect_temp_visua
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
         object dot = await base.update_overlays(__extra);
-        // . += emissive_appearance(icon, icon_state, src, alpha = src.alpha): the glow on the emissive plane (DEVIATION DV12)
-        Dm.Deferred("code/game/objects/items/devices/lightreplacer.dm:384", "update_overlays: emissive_appearance of the bluespace firefly (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, icon_state, this, alpha: alpha));
         return dot;
     }
 }

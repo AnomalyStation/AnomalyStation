@@ -7,10 +7,14 @@ render_mode cull_disabled, diffuse_burley;
 #include "res://shaders/light_grid.gdshaderinc"
 #include "res://shaders/world_light.gdshaderinc"
 #include "res://shaders/ai_coverage.gdshaderinc"
+#define ANOMALY_NO_MASK_SAMPLER
+#include "res://shaders/emission_mask.gdshaderinc"
 
 uniform sampler2DArray pictures : source_color, filter_nearest_mipmap_anisotropic, repeat_disable;
 uniform float ceiling_dim = 0.55;
 uniform bool ceilings = true;
+uniform sampler2DArray anomaly_emission_masks : filter_nearest, repeat_disable; // one layer per picture, tg's emissive overlays as the picture's emission mask
+uniform bool anomaly_masked = false; // the page has a layer that glows
 
 varying flat float v_layer;
 varying flat float v_part;
@@ -59,8 +63,9 @@ void fragment() {
 	// The light grid lights what the surface shows; the sample sits just off the surface so a wall face reads its own tile's corners.
 	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 p = v_world + vec3(0.0, wn.y * 0.01, 0.0); // D325: each side of a level's boundary reads its own level (turf_kit.gdshader)
-	EMISSION = albedo * anomaly_grid_light(p);
-	EMISSION += albedo * anomaly_sky_light(p, wn);
+	vec3 anomaly_lit = anomaly_grid_light(p) + anomaly_sky_light(p, wn);
+	if (anomaly_masked) { anomaly_lit = anomaly_emissive_light(anomaly_lit, textureLod(anomaly_emission_masks, vec3(centre, v_layer), 0.0).rgb); }
+	EMISSION = albedo * anomaly_lit;
 	anomaly_sun_share = anomaly_sun_share_at(p, wn, length(VERTEX));
 	// the windows' sheen toward a grazing view (prop_atlas.gdshaderinc), on the face turned to the eye
 	float sheen = FRONT_FACING ? pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 4.0) : 0.0;

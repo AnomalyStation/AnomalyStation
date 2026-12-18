@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (syndicate package A1, D316): only the admin combo HUD (enable_combo_hud and disable_combo_hud, and the Toggle Combo HUD verb's
 // body, which the admin console's combo-hud runs, D275): the data HUDs and every mind's antagonist icons; gaps SL1 (D333) the Show Skill
-// Panel verb's body (the console's skill-panel); the Respawn Character verb. The file's other verbs (the player panel and the rest) are the admin tools not ported
+// Panel verb's body (the console's skill-panel); the Respawn Character verb; the Godmode verb's body (View Variables' Toggle Godmode). The file's other verbs (the player panel and the rest) are the admin tools not ported
 // (the console's commands stand in, D275).
 
 // tg: code/modules/admin/verbs/admingame.dm:404
@@ -117,7 +117,7 @@ public partial class datum_admin_verb_show_traitor_panel : datum_admin_verb
         }
         // if(!istype(target_mob) && !istype(target_mind)): both are typed here
         await target_mind.traitor_panel();
-        // BLACKBOX_LOG_ADMIN_VERB("Traitor Panel"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Traitor Panel");
     }
 }
 
@@ -141,7 +141,7 @@ Works kind of like entering the game with a new character. Character receives a 
 Traitors and the like can also be revived with the previous role mostly intact.
 /N */
 // tg: code/modules/admin/verbs/admingame.dm:249  ADMIN_VERB(respawn_character, R_ADMIN, "Respawn Character", ...)
-// The key's text prompt is tgui's (DV217). BLACKBOX_LOG_ADMIN_VERB("Respawn Character"): the blackbox (not translated).
+// The key's text prompt is tgui's (DV217).
 public partial class datum_admin_verb_respawn_character : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
@@ -271,6 +271,7 @@ public partial class datum_admin_verb_respawn_character : datum_admin_verb
 
         to_chat(new_character, "You have been fully respawned. Enjoy the game.", confidential: TRUE);
 
+        BLACKBOX_LOG_ADMIN_VERB("Respawn Character");
         return new_character;
     }
 }
@@ -303,7 +304,7 @@ public partial class datum_admin_verb_show_player_panel : datum_admin_verb
             panels[key] = panel = Dm.@new<datum_player_panel>(user, player);
         panel.owner = user; // the holder outlives a reconnect; the window belongs to the client that opened it
         await panel.ui_interact(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Player Panel"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Player Panel");
     }
 }
 
@@ -401,7 +402,7 @@ public partial class datum_admin_verb_spawn_panel : datum_admin_verb
             user.holder.spawn_panel = panel;
         }
         await panel.ui_interact(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Spawn Panel"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Spawn Panel");
     }
 }
 
@@ -411,7 +412,7 @@ public partial class datum_admin_verb_manage_job_slots : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await user.holder.manage_free_slots(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Manage Job Slots"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Manage Job Slots");
     }
 }
 
@@ -500,5 +501,50 @@ public partial class datum_admin_verb_lag_switch_panel : datum_admin_verb
         Dm.append(dat, "</body></html>");
         ClientSeam.Browse(user, dat.Join(""), "window=lag_switch_panel;size=420x480"); // user << browse(...)
         await DmTask.CompletedTask;
+    }
+}
+
+public partial class client
+{
+    // tg: code/modules/admin/verbs/admingame.dm:226  GAME_VERB_PROC(/client, cmd_admin_godmode, "Godmode", "Admin.Game"): the body
+    public virtual async DmTask<object> __gvb_cmd_admin_godmode(DmList structured_args = null)
+    {
+        // VERB_ARG_TYPED(mob, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob): registered in the metadata's register_args
+        mob mob = structured_args?["mob"] as mob;
+        if (mob == null)
+            return null;
+        if (!Dm.truthy(check_rights(R_ADMIN)))
+            return null;
+
+        bool had_trait = HAS_TRAIT_FROM(mob, TRAIT_GODMODE, ADMIN_TRAIT);
+        if (had_trait)
+            REMOVE_TRAIT(mob, TRAIT_GODMODE, ADMIN_TRAIT);
+        else
+            ADD_TRAIT(mob, TRAIT_GODMODE, ADMIN_TRAIT);
+        to_chat(usr, span_adminnotice(Dm.text("Toggled []", had_trait ? "OFF" : "ON")), confidential: TRUE);
+
+        log_admin(Dm.text("[] has toggled []'s nodamage to []", key_name(usr), key_name(mob), had_trait ? "Off" : "On"));
+        string msg = Dm.text("[] has toggled []'s nodamage to []", key_name_admin(usr), ADMIN_LOOKUPFLW(mob), had_trait ? "Off" : "On");
+        message_admins(msg);
+        admin_ticket_log(mob, msg);
+        SSblackbox.record_feedback("nested tally", "admin_toggle", 1, Dm.list("Godmode", Dm.text("[]", had_trait ? "Disabled" : "Enabled"))); // If you are copy-pasting this, ensure the 4th parameter is unique to the new proc!
+        await DmTask.CompletedTask;
+        return null;
+    }
+
+    // tg: code/modules/admin/verbs/admingame.dm:226  the verb proc (__DEFINES/verb.dm:105): it queues the verb through SSverbs
+    public virtual object cmd_admin_godmode(params object[] __extra)
+    {
+        Waiting.Detach(SSverbs.invoke_verb(this, "/client/proc/cmd_admin_godmode", Dm.list(__extra), usr));
+        return null;
+    }
+}
+
+public partial class datum_verb_metadata_client_cmd_admin_godmode
+{
+    // tg: code/modules/admin/verbs/admingame.dm:227
+    public override void register_args()
+    {
+        ____register_verb_arg(typeof(client), "/client/proc/__gvb_cmd_admin_godmode", "mob", VERB_ARG_TYPE_MOB, typeof(mob), VERB_ARG_SOURCE_WORLD);
     }
 }

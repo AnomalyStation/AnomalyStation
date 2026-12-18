@@ -47,6 +47,9 @@ public static class TguiTheme
         ["malfunction"] = Dark("#1b3443", "#13252f", "#235577", "#910101", "#7fb5d4", "#c42424", "#2c4c5c", "#ffffff"),
         ["hackerman"] = Dark("#000000", "#000000", "#001a00", "#00ff00", "#00cc00", "#00ff00", "#003300", "#00ff00"),
         ["cardtable"] = Dark("#0f4d24", "#0b3a1b", "#6b1f1f", "#d4af37", "#d8c58f", "#d4af37", "#8b5a2b", "#ffffff"),
+        // tgui's Heretic theme (styles/interfaces/AntagInfoHeretic.scss, the heretic's info window): its near-black blue-violet radial
+        // gradient as a flat base, the Mansus purple (#bd54e0) for rules and inputs; the per-path gradients are this one palette
+        ["Heretic"] = Dark("#09091a", "#030307", "#0d071a", "#bd54e0", "#a48fbf", "#bd54e0", "#3a2350", "#ffffff"),
         ["abductor"] = Dark("#2c1c3d", "#201429", "#4a2f68", "#b89cff", "#c9b3ff", "#b89cff", "#6a43a0", "#ffffff"),
         ["neutral"] = Dark("#3a3a3a", "#2f2f2f", "#4a4a4a", "#8a8a8a", "#b0b0b0", "#9a9a9a", "#5a5a5a", "#ffffff"),
         // tgui's operating_computer theme (gaps P1, styles/interfaces/OperatingComputer.scss): a deep green base, hsl(150, 100%, 18%), its
@@ -156,13 +159,9 @@ public static class TguiTheme
     };
 
     // A CSS colour name (tgui-core's ProgressBar sets a colour outside its palette as the fill's background-color: the gases' colours of
-    // tgui's constants.ts, lightsteelblue and the like, E2); Godot's named colours are CSS's. Null for an unknown name.
+    // tgui's constants.ts, lightsteelblue and the like, E2; AntagInfoDemon's lightblue text). Null for an unknown name.
     private static Color? CssNamed(string name)
-    {
-        var none = new Color(0, 0, 0, -1);
-        Color color = Color.FromString(name, none);
-        return color == none ? null : color;
-    }
+        => Anomaly.Client.Shared.CssColors.TryName(name, out uint rgba) ? new Color(rgba) : null;
 
     /// <summary>
     /// A button's CSS background <c>linear-gradient(to right, c1, ..., cn)</c> of hex colours, spread evenly (gaps package G4: MemoryPanel's

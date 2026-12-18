@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The base spider (gaps package C2: Sergeant Araneus) but its growing young (spiderlings, the antagonists' stages stay inert); the
+// The base spider, its growing young (spiderlings and young spiders grow into the giants) and the
 // maintenance spider (gaps E1a: the vent clogs). Rows: the elements of a player spider and the web ability.
 
 /**
@@ -132,6 +132,71 @@ public sealed partial class TgState
 {
     internal DmList mob_living_basic_spider__tamed_commands;
     internal DmList mob_living_basic_spider__food_types;
+}
+
+/// Spider which turns into another spider over time
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:138
+public partial class mob_living_basic_spider_growing : mob_living_basic_spider
+{
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:144
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddComponent(typeof(datum_component_growth_and_differentiation),
+            Dm.named("growth_time", spider_growth_time),
+            Dm.named("growth_path", grow_as),
+            Dm.named("growth_probability", 25),
+            Dm.named("lower_growth_value", 1),
+            Dm.named("upper_growth_value", 2),
+            Dm.named("optional_checks", Dm.@new<datum_callback>(this, nameof(ready_to_grow))),
+            Dm.named("optional_grow_behavior", Dm.@new<datum_callback>(this, nameof(grow_up)))));
+        return dot;
+    }
+
+    /**
+     * Checks to see if we're ready to grow, primarily if we are on solid ground and not in a vent or something.
+     * The component will automagically grow us when we return TRUE and that threshold has been met.
+     */
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:161
+    public virtual object ready_to_grow()
+    {
+        if (isturf(loc))
+            return TRUE;
+
+        return FALSE;
+    }
+
+    /**
+     * Actually move to our next stage of life.
+     */
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:171
+    public virtual async DmTask grow_up()
+    {
+        if (grow_as == null)
+        {
+            if (prob(3))
+                grow_as = (Type)pick(typeof(mob_living_basic_spider_giant_tarantula), typeof(mob_living_basic_spider_giant_viper), typeof(mob_living_basic_spider_giant_midwife));
+            else
+                grow_as = (Type)pick(typeof(mob_living_basic_spider_giant_guard), typeof(mob_living_basic_spider_giant_ambush), typeof(mob_living_basic_spider_giant_hunter), typeof(mob_living_basic_spider_giant_scout), typeof(mob_living_basic_spider_giant_nurse), typeof(mob_living_basic_spider_giant_tangle));
+        }
+
+        mob_living_basic_spider grown = await change_mob_type(grow_as, get_turf(this), Dm.initial(grow_as, "name")) as mob_living_basic_spider;
+        ADD_TRAIT(grown, TRAIT_WAS_EVOLVED, REF(this));
+        // SET_FACTION_AND_ALLIES_FROM(grown, src) (__DEFINES/mobfactions.dm:119), inline
+        grown.set_faction(get_faction());
+        grown.set_allies(LAZYLISTDUPLICATE(allies));
+        grown.directive = directive;
+        grown.set_name();
+        await grown.set_brute_loss(get_brute_loss());
+        await grown.set_fire_loss(get_fire_loss());
+
+        if (HAS_TRAIT(this, TRAIT_TAMED))
+            await grown.tamed();
+        else if (istype(grown, typeof(mob_living_basic_spider_giant))) // Adults cannot be tamed via snacks
+            qdel(grown.GetComponent(typeof(datum_component_tameable)));
+
+        qdel(this);
+    }
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:197  (gaps E1a: the vent clogs' maintenance spider)

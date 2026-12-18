@@ -1641,9 +1641,9 @@ public partial class mob_living_basic_pet_gondola_virtual_domain : mob_living_ba
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:2
-[DmPath("/mob/living/basic/pet/gondola/gondolapod"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_pet_gondola_gondolapod : mob_living_basic_pet_gondola
+// tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/pet/gondola/gondolapod")]
+public partial class mob_living_basic_pet_gondola_gondolapod
 {
     public float opened = 0; // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:18
     public obj_structure_closet_supplypod_centcompod linked_pod; // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:20
@@ -2259,16 +2259,14 @@ public partial class mob_living_basic_blood_worm_adult_polymorph : mob_living_ba
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:6
-[DmPath("/mob/living/basic/voidwalker"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_voidwalker : mob_living_basic
+// tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:6 (the vars the hand-written class does not declare)
+[DmPath("/mob/living/basic/voidwalker")]
+public partial class mob_living_basic_voidwalker
 {
     public string regenerate_colour = "#808080"; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:49
     public float kidnap_time = 60; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:52
     public float kidnapping = 0; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:54
     public datum_action_cooldown_spell_pointed_unsettle unsettle; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:57
-    public Type telepathy = typeof(datum_action_cooldown_spell_list_target_telepathy_voidwalker); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:59
-    public Type charge = typeof(datum_action_cooldown_mob_cooldown_charge_voidwalker); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:61
     public float space_alpha = 0; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:64
     public float non_space_alpha = 255; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:66
     public Type speed_modifier = typeof(datum_movespeed_modifier_grounded_voidwalker); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:69
@@ -2279,51 +2277,11 @@ public partial class mob_living_basic_voidwalker : mob_living_basic
     public Type home_turf = typeof(turf_open_space); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:81
     public Type kidnapping_decal = typeof(obj_effect_decal_cleanable_vomit_nebula); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:83
     public float can_do_abductions = 1; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:85
-
-    // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:6
-    public mob_living_basic_voidwalker()
-    {
-        name = "voidwalker";
-        desc = "A glass-like entity from the void between stars. You probably shouldn't stare.";
-        icon = Dm.resource("icons/mob/simple/voidwalker.dmi");
-        icon_state = "voidwalker";
-        mob_biotypes = 128;
-        maxHealth = 150;
-        health = 150;
-        pressure_resistance = 200;
-        combat_mode = 1;
-        obj_damage = 15;
-        melee_damage_lower = 12;
-        melee_damage_upper = 15;
-        melee_attack_cooldown = 8;
-        melee_damage_type = "oxygen";
-        attack_sound = Dm.resource("sound/items/weapons/shrink_hit.ogg");
-        attack_vis_effect = "void";
-        minimum_survivable_temperature = 0;
-        maximum_survivable_temperature = 1500;
-        basic_mob_flags = 1;
-        speed = 0;
-        hud_type = typeof(datum_hud_dextrous_voidwalker);
-        sight = 20;
-        lighting_cutoff_red = 30;
-        lighting_cutoff_green = 15;
-        lighting_cutoff_blue = 30;
-    }
-
-    // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:14
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        physiology = Dm.list(Dm.kv("burn", 0.66f), Dm.kv("oxygen", 0)); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:14
-        faction = Dm.list("carp"); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:30
-        habitable_atmos = null; // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:32
-        hud_possible = Dm.list("19"); // tg: code/modules/antagonists/voidwalker/voidwalker_mob.dm:40
-    }
 }
 
-// tg: code/modules/antagonists/voidwalker/sunwalker_mob.dm:3
-[DmPath("/mob/living/basic/voidwalker/sunwalker"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_voidwalker_sunwalker : mob_living_basic_voidwalker
+// tg: code/modules/antagonists/voidwalker/sunwalker_mob.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/voidwalker/sunwalker")]
+public partial class mob_living_basic_voidwalker_sunwalker
 {
     public float hotspot_temperature = 1000; // tg: code/modules/antagonists/voidwalker/sunwalker_mob.dm:29
     public float hotspot_volume = 100; // tg: code/modules/antagonists/voidwalker/sunwalker_mob.dm:31
@@ -11410,9 +11368,9 @@ public partial class mob_living_basic_carp_mega
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/changeling/flesh_spider.dm:7
-[DmPath("/mob/living/basic/flesh_spider"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_flesh_spider : mob_living_basic
+// tg: code/modules/mob/living/basic/space_fauna/changeling/flesh_spider.dm:7 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/flesh_spider")]
+public partial class mob_living_basic_flesh_spider
 {
     // tg: code/modules/mob/living/basic/space_fauna/changeling/flesh_spider.dm:7
     public mob_living_basic_flesh_spider()
@@ -12085,9 +12043,9 @@ public partial class mob_living_basic_regal_rat_controlled : mob_living_basic_re
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:8
-[DmPath("/mob/living/basic/revenant"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_revenant : mob_living_basic
+// tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:8 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/revenant")]
+public partial class mob_living_basic_revenant
 {
     public string icon_idle = "revenant_idle"; // tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:51
     public string icon_reveal = "revenant_revealed"; // tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:53
@@ -12253,9 +12211,9 @@ public partial class mob_living_basic_snake_banded_harmless : mob_living_basic_s
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:12
-[DmPath("/mob/living/basic/space_dragon"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_space_dragon : mob_living_basic
+// tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:12 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/space_dragon")]
+public partial class mob_living_basic_space_dragon
 {
     public object chosen_colour; // tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:61
     public float devastation_damage_min_percentage = 0.4f; // tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:63
@@ -12324,9 +12282,9 @@ public partial class mob_living_basic_space_dragon : mob_living_basic
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:312
-[DmPath("/mob/living/basic/space_dragon/spawn_with_antag"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_space_dragon_spawn_with_antag : mob_living_basic_space_dragon { }
+// tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:312 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/space_dragon/spawn_with_antag")]
+public partial class mob_living_basic_space_dragon_spawn_with_antag { }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:5 (the var block of a hand-written class)
 [DmPath("/mob/living/basic/spider")]
@@ -12385,17 +12343,17 @@ public partial class mob_living_basic_spider
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:140
-[DmPath("/mob/living/basic/spider/growing"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing : mob_living_basic_spider
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:140 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing")]
+public partial class mob_living_basic_spider_growing
 {
     public Type grow_as; // tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:140
     public float spider_growth_time = 600; // tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:142
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:9
-[DmPath("/mob/living/basic/spider/growing/spiderling"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing_spiderling : mob_living_basic_spider_growing
+// tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:9 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing/spiderling")]
+public partial class mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:9
     public mob_living_basic_spider_growing_spiderling()
@@ -12429,7 +12387,7 @@ public partial class mob_living_basic_spider_growing_spiderling : mob_living_bas
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:4
-[DmPath("/mob/living/basic/spider/growing/spiderling/guard"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/spiderling/guard"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_spiderling_guard : mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:4
@@ -12442,7 +12400,7 @@ public partial class mob_living_basic_spider_growing_spiderling_guard : mob_livi
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:10
-[DmPath("/mob/living/basic/spider/growing/spiderling/ambush"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/spiderling/ambush"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_spiderling_ambush : mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:10
@@ -12458,7 +12416,7 @@ public partial class mob_living_basic_spider_growing_spiderling_ambush : mob_liv
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:19
-[DmPath("/mob/living/basic/spider/growing/spiderling/scout"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/spiderling/scout"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_spiderling_scout : mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:19
@@ -12475,7 +12433,7 @@ public partial class mob_living_basic_spider_growing_spiderling_scout : mob_livi
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:29
-[DmPath("/mob/living/basic/spider/growing/spiderling/hunter"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/spiderling/hunter"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_spiderling_hunter : mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:29
@@ -12491,7 +12449,7 @@ public partial class mob_living_basic_spider_growing_spiderling_hunter : mob_liv
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:38
-[DmPath("/mob/living/basic/spider/growing/spiderling/nurse"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/spiderling/nurse"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_spiderling_nurse : mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:38
@@ -12507,7 +12465,7 @@ public partial class mob_living_basic_spider_growing_spiderling_nurse : mob_livi
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:47
-[DmPath("/mob/living/basic/spider/growing/spiderling/tangle"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/spiderling/tangle"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_spiderling_tangle : mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:47
@@ -12523,7 +12481,7 @@ public partial class mob_living_basic_spider_growing_spiderling_tangle : mob_liv
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:56
-[DmPath("/mob/living/basic/spider/growing/spiderling/tank"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/spiderling/tank"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_spiderling_tank : mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:56
@@ -12539,7 +12497,7 @@ public partial class mob_living_basic_spider_growing_spiderling_tank : mob_livin
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:65
-[DmPath("/mob/living/basic/spider/growing/spiderling/breacher"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/spiderling/breacher"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_spiderling_breacher : mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:65
@@ -12555,7 +12513,7 @@ public partial class mob_living_basic_spider_growing_spiderling_breacher : mob_l
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:74
-[DmPath("/mob/living/basic/spider/growing/spiderling/midwife"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/spiderling/midwife"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_spiderling_midwife : mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:74
@@ -12571,7 +12529,7 @@ public partial class mob_living_basic_spider_growing_spiderling_midwife : mob_li
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:83
-[DmPath("/mob/living/basic/spider/growing/spiderling/viper"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/spiderling/viper"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_spiderling_viper : mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:83
@@ -12587,7 +12545,7 @@ public partial class mob_living_basic_spider_growing_spiderling_viper : mob_livi
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:92
-[DmPath("/mob/living/basic/spider/growing/spiderling/tarantula"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/spiderling/tarantula"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_spiderling_tarantula : mob_living_basic_spider_growing_spiderling
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling_subtypes.dm:92
@@ -12602,9 +12560,9 @@ public partial class mob_living_basic_spider_growing_spiderling_tarantula : mob_
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider.dm:9
-[DmPath("/mob/living/basic/spider/growing/young"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing_young : mob_living_basic_spider_growing
+// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider.dm:9 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing/young")]
+public partial class mob_living_basic_spider_growing_young
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider.dm:9
     public mob_living_basic_spider_growing_young()
@@ -12632,9 +12590,9 @@ public partial class mob_living_basic_spider_growing_young : mob_living_basic_sp
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:5
-[DmPath("/mob/living/basic/spider/growing/young/guard"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing_young_guard : mob_living_basic_spider_growing_young
+// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:5 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing/young/guard")]
+public partial class mob_living_basic_spider_growing_young_guard
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:5
     public mob_living_basic_spider_growing_young_guard()
@@ -12650,9 +12608,9 @@ public partial class mob_living_basic_spider_growing_young_guard : mob_living_ba
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:21
-[DmPath("/mob/living/basic/spider/growing/young/ambush"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing_young_ambush : mob_living_basic_spider_growing_young
+// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:21 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing/young/ambush")]
+public partial class mob_living_basic_spider_growing_young_ambush
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:21
     public mob_living_basic_spider_growing_young_ambush()
@@ -12671,9 +12629,9 @@ public partial class mob_living_basic_spider_growing_young_ambush : mob_living_b
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:41
-[DmPath("/mob/living/basic/spider/growing/young/scout"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing_young_scout : mob_living_basic_spider_growing_young
+// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:41 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing/young/scout")]
+public partial class mob_living_basic_spider_growing_young_scout
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:41
     public mob_living_basic_spider_growing_young_scout()
@@ -12696,7 +12654,7 @@ public partial class mob_living_basic_spider_growing_young_scout : mob_living_ba
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:62
-[DmPath("/mob/living/basic/spider/growing/young/hunter"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/young/hunter"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_young_hunter : mob_living_basic_spider_growing_young
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:62
@@ -12717,9 +12675,9 @@ public partial class mob_living_basic_spider_growing_young_hunter : mob_living_b
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:82
-[DmPath("/mob/living/basic/spider/growing/young/nurse"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing_young_nurse : mob_living_basic_spider_growing_young
+// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:82 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing/young/nurse")]
+public partial class mob_living_basic_spider_growing_young_nurse
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:82
     public mob_living_basic_spider_growing_young_nurse()
@@ -12740,9 +12698,9 @@ public partial class mob_living_basic_spider_growing_young_nurse : mob_living_ba
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:113
-[DmPath("/mob/living/basic/spider/growing/young/tangle"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing_young_tangle : mob_living_basic_spider_growing_young
+// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:113 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing/young/tangle")]
+public partial class mob_living_basic_spider_growing_young_tangle
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:113
     public mob_living_basic_spider_growing_young_tangle()
@@ -12765,9 +12723,9 @@ public partial class mob_living_basic_spider_growing_young_tangle : mob_living_b
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:155
-[DmPath("/mob/living/basic/spider/growing/young/tank"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing_young_tank : mob_living_basic_spider_growing_young
+// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:155 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing/young/tank")]
+public partial class mob_living_basic_spider_growing_young_tank
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:155
     public mob_living_basic_spider_growing_young_tank()
@@ -12793,9 +12751,9 @@ public partial class mob_living_basic_spider_growing_young_tank : mob_living_bas
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:193
-[DmPath("/mob/living/basic/spider/growing/young/breacher"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing_young_breacher : mob_living_basic_spider_growing_young
+// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:193 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing/young/breacher")]
+public partial class mob_living_basic_spider_growing_young_breacher
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:193
     public mob_living_basic_spider_growing_young_breacher()
@@ -12814,9 +12772,9 @@ public partial class mob_living_basic_spider_growing_young_breacher : mob_living
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:212
-[DmPath("/mob/living/basic/spider/growing/young/midwife"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing_young_midwife : mob_living_basic_spider_growing_young
+// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:212 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing/young/midwife")]
+public partial class mob_living_basic_spider_growing_young_midwife
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:212
     public mob_living_basic_spider_growing_young_midwife()
@@ -12838,7 +12796,7 @@ public partial class mob_living_basic_spider_growing_young_midwife : mob_living_
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:233
-[DmPath("/mob/living/basic/spider/growing/young/viper"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/growing/young/viper"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_growing_young_viper : mob_living_basic_spider_growing_young
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:233
@@ -12860,9 +12818,9 @@ public partial class mob_living_basic_spider_growing_young_viper : mob_living_ba
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:249
-[DmPath("/mob/living/basic/spider/growing/young/tarantula"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_growing_young_tarantula : mob_living_basic_spider_growing_young
+// tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:249 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/growing/young/tarantula")]
+public partial class mob_living_basic_spider_growing_young_tarantula
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider_subtypes.dm:249
     public mob_living_basic_spider_growing_young_tarantula()
@@ -12942,9 +12900,9 @@ public partial class mob_living_basic_spider_giant
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:37
-[DmPath("/mob/living/basic/spider/giant/ambush"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_giant_ambush : mob_living_basic_spider_giant
+// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:37 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/giant/ambush")]
+public partial class mob_living_basic_spider_giant_ambush
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:37
     public mob_living_basic_spider_giant_ambush()
@@ -12974,9 +12932,9 @@ public partial class mob_living_basic_spider_giant_ambush : mob_living_basic_spi
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:67
-[DmPath("/mob/living/basic/spider/giant/guard"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_giant_guard : mob_living_basic_spider_giant
+// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:67 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/giant/guard")]
+public partial class mob_living_basic_spider_giant_guard
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:67
     public mob_living_basic_spider_giant_guard()
@@ -13072,9 +13030,9 @@ public partial class mob_living_basic_spider_giant_hunter_scrawny : mob_living_b
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:119
-[DmPath("/mob/living/basic/spider/giant/scout"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_giant_scout : mob_living_basic_spider_giant
+// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:119 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/giant/scout")]
+public partial class mob_living_basic_spider_giant_scout
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:119
     public mob_living_basic_spider_giant_scout()
@@ -13178,9 +13136,9 @@ public partial class mob_living_basic_spider_giant_nurse_scrawny : mob_living_ba
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:192
-[DmPath("/mob/living/basic/spider/giant/tangle"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_giant_tangle : mob_living_basic_spider_giant
+// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:192 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/giant/tangle")]
+public partial class mob_living_basic_spider_giant_tangle
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:192
     public mob_living_basic_spider_giant_tangle()
@@ -13215,9 +13173,9 @@ public partial class mob_living_basic_spider_giant_tangle : mob_living_basic_spi
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:249
-[DmPath("/mob/living/basic/spider/giant/tank"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_giant_tank : mob_living_basic_spider_giant
+// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:249 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/giant/tank")]
+public partial class mob_living_basic_spider_giant_tank
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:249
     public mob_living_basic_spider_giant_tank()
@@ -13245,9 +13203,9 @@ public partial class mob_living_basic_spider_giant_tank : mob_living_basic_spide
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:299
-[DmPath("/mob/living/basic/spider/giant/breacher"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_giant_breacher : mob_living_basic_spider_giant
+// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:299 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/giant/breacher")]
+public partial class mob_living_basic_spider_giant_breacher
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:299
     public mob_living_basic_spider_giant_breacher()
@@ -13278,46 +13236,12 @@ public partial class mob_living_basic_spider_giant_breacher : mob_living_basic_s
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:341
-[DmPath("/mob/living/basic/spider/giant/tarantula"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_giant_tarantula : mob_living_basic_spider_giant
-{
-    public Type charge; // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:366
-
-    // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:341
-    public mob_living_basic_spider_giant_tarantula()
-    {
-        name = "tarantula";
-        desc = "Furry and black, it makes you shudder to look at it. This one has abyssal red eyes.";
-        icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
-        icon_state = "tarantula";
-        icon_living = "tarantula";
-        icon_dead = "tarantula_dead";
-        maxHealth = 400;
-        health = 400;
-        melee_damage_lower = 35;
-        melee_damage_upper = 40;
-        obj_damage = 100;
-        speed = 6;
-        player_speed_modifier = -5.5f;
-        mob_size = 3;
-        gold_core_spawnable = 0;
-        web_speed = 0.7f;
-        web_type = typeof(datum_action_cooldown_mob_cooldown_lay_web_sealer);
-        menu_description = "Tank spider variant with an enormous amount of health and damage, but is very slow when not on webbing. It also has a charge ability to close distance with a target after a small windup.";
-    }
-
-    // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:352
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        physiology = Dm.list(Dm.kv("burn", 1.25f), Dm.kv("stamina", 0)); // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:352
-        innate_actions = Dm.list(typeof(datum_action_cooldown_mob_cooldown_charge_basic_charge), typeof(datum_action_cooldown_mob_cooldown_lay_web_solid_web), typeof(datum_action_cooldown_mob_cooldown_lay_web_web_passage)); // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:360
-    }
-}
+// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:341 (the vars the hand-written class does not declare)
+[DmPath("/mob/living/basic/spider/giant/tarantula")]
+public partial class mob_living_basic_spider_giant_tarantula { }
 
 // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:525
-[DmPath("/mob/living/basic/spider/giant/tarantula/scrawny"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/spider/giant/tarantula/scrawny"), DmGeneratedOnly]
 public partial class mob_living_basic_spider_giant_tarantula_scrawny : mob_living_basic_spider_giant_tarantula
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:525
@@ -13397,9 +13321,9 @@ public partial class mob_living_basic_spider_giant_viper_wizard
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:423
-[DmPath("/mob/living/basic/spider/giant/midwife"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_giant_midwife : mob_living_basic_spider_giant
+// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:423 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/giant/midwife")]
+public partial class mob_living_basic_spider_giant_midwife
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:423
     public mob_living_basic_spider_giant_midwife()
@@ -13796,9 +13720,9 @@ public partial class mob_living_basic_viscerator
     }
 }
 
-// tg: code/modules/mob/living/basic/turtle/turtle.dm:9
-[DmPath("/mob/living/basic/turtle"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_turtle : mob_living_basic
+// tg: code/modules/mob/living/basic/turtle/turtle.dm:9 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/turtle")]
+public partial class mob_living_basic_turtle
 {
     public mutable_appearance grown_tree; // tg: code/modules/mob/living/basic/turtle/turtle.dm:29
     public DmList path_growth_progress; // tg: code/modules/mob/living/basic/turtle/turtle.dm:31

@@ -230,3 +230,7 @@ public partial class obj_item_storage_lockbox_mind : obj_item_storage_lockbox
         return CONTEXTUAL_SCREENTIP_SET;
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/modules/lost_crew/lost_crew_manager.dm:163
+public partial class datum_aas_config_entry_medical_lost_crew_reward : datum_aas_config_entry { }

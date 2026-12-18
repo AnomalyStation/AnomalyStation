@@ -464,3 +464,7 @@ public partial class datum_aas_config_entry_researched_node : datum_aas_config_e
 public partial class datum_aas_config_entry_announce_officer : datum_aas_config_entry
 {
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/game/machinery/announcement_system.dm:334
+public partial class datum_aas_config_entry_arrivals_broken : datum_aas_config_entry { }

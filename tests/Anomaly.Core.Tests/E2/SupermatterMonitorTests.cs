@@ -164,14 +164,14 @@ public class SupermatterMonitorTests
             Assert.Contains(display, Dm.each<object>(GLOB.map_incident_displays));
             // SSpersistence's counters without saved files: 0 shifts, the record 0 (the shame screen, the rising arrow)
             Assert.Equal((0f, 0f, "display_shame"), (display.last_delam, display.delam_record, display.icon_state));
-            var overlays = Dm.each<object>(Waiting.NoSleep(display.update_overlays()) as DmList).OfType<mutable_appearance>().ToArray();
+            var overlays = Dm.each<object>(Waiting.NoSleep(display.update_overlays()) as DmList).OfType<mutable_appearance>().Where(o => o.plane != EMISSIVE_PLANE).ToArray(); // the lit copies on the emissive plane aside
             Assert.Equal(new[] { "overlay_delam", "num_0", "num_0", "rising" }, overlays.Select(o => Dm.str(o.icon_state)));
             Assert.Equal(COLOR_DISPLAY_GREEN, Dm.str(overlays[3].color));
 
             // 15 shifts below a record of 20: the digits in yellow at tg's offsets, the falling arrow in red
             display.update_delam_count(15, 20);
             Assert.Equal("display_normal", display.icon_state);
-            overlays = Dm.each<object>(Waiting.NoSleep(display.update_overlays()) as DmList).OfType<mutable_appearance>().ToArray();
+            overlays = Dm.each<object>(Waiting.NoSleep(display.update_overlays()) as DmList).OfType<mutable_appearance>().Where(o => o.plane != EMISSIVE_PLANE).ToArray();
             Assert.Equal(new[] { "overlay_delam", "num_5", "num_1", "falling" }, overlays.Select(o => Dm.str(o.icon_state)));
             Assert.Equal((21f, -2f, "#FFF743"), (overlays[1].pixel_w, overlays[1].pixel_z, Dm.str(overlays[1].color)));
             Assert.Equal(16f, overlays[2].pixel_w);

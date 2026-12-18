@@ -1,9 +1,5 @@
 # The interface and the admin tools' leftovers: group 2's plan (computer B)
 
-The plan of D358's group 2 after the admin campaign (`admin.md`, D362, AD1 to AD13, done), worked by computer B
-(`docs/ai/campaign/parallel.md`). Its items are the 346 group 2 rows of `leftovers-inventory.tsv` (section 4 of
-`leftovers.md`, recount of 2026-12-09). Each package adds its result paragraph to section 7 when it lands.
-
 ## 1. What group 2 is
 
 D358 orders the rest of the port in four groups; group 2 is the interface and the admin tools: the tgui windows not drawn,
@@ -64,18 +60,20 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | **done**, section 7 |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | **done**, section 7 |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | **done**, section 7 |
-| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | deferred (D433: player content first) |
-| B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | deferred (D433: player content first) |
-| B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | deferred (D433: player content first) |
-| B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | deferred (D433: player content first) |
-| B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | deferred (D433: player content first) |
-| B20 | The events' admin setups left | 10 | 4 | deferred (D433: player content first) |
-| B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | deferred (D433: player content first) |
-| B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | deferred (D433: player content first) |
-| B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | deferred (D433: player content first) |
-| B24 | The CTF minigame | 2 | 8 | |
-| B25 | The basketball minigame | 2 | 5 | |
-| B26 | The deathmatch minigame | 2 | 8 | |
+| B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | done |
+| B16 | View Variables' hooks on types: `vv_edit_var`, `vv_get_dropdown`, `vv_do_topic` | 21 | 4 | **done**, section 7 |
+| B17 | View Variables' windows: the dropdown actions that open pickers, the antagonist panel's rest | 11 | 5 | **done** (3 parts), section 7 |
+| B18 | Map export (`get_save_vars`, the Map Export verb and build mode's mode) | 13 | 6 | **done**, section 7 (the client download came with B40) |
+| B19 | The path debugger's path maps (`sssp.dm`, the Pathmap Test) | 10 | 4 | **done**, section 7 |
+| B20 | The events' admin setups left | 10 | 4 | done (two parts folded into one) |
+| B21 | The admin verbs left: tram reset, black market item, Make pAI, triumvirate, highlander, round end sound, jukebox, proc call circuit, newscaster | 14 | 7 | done (four parts; the verbs left are rows of not-translated 380b) |
+| B22 | The smites and admin items left: hitsplat, immerse, puzzgrid, battle royale, admin outfits, admin goggles, debug items | 8 | 6 | done |
+| B23 | Debug and serialization: the AI event log lines, Lua references, the atmos panel refresh, map verification, pickers, datum serialization | 9 | 4 | done (the helper's commit) |
+| B24 | The CTF minigame | 2 | 8 | done (the helper's commit) |
+| B25 | The basketball minigame | 2 | 5 | **done**, section 7 |
+| B26 | The deathmatch minigame | 2 | 8 | **done**, section 7 |
+| B39 | The player side's last rows: the award sites, the say window's light mode, stale rows; the vis_contents click catcher, the tgui kit's leftovers, the command bar and the preferences window follow | 14 | 20900 | done (4 parts) |
+| B40 | Group 2's last rows: the file sent to a client (the jukebox's uploaded tracks, an uploaded round end sound, the jukebox and map export downloads), the stale rows | 11 | 8 | **done** (3 parts), section 7 |
 
 315 rows in packages (4 of them partly done, narrowed), 29 stale on main (section 5), 2 handed to computer A's wizard
 sweep (section 4): 346 in all. About 147 hours. Each row's package id is in the inventory's
@@ -347,7 +345,7 @@ section 359+n; each package's section repeats them.
 - **Owners.** The ninja's `ninjadrain_act` in the same rows (`energy.dm:574`, the mop) is the ninja's (group 4); the
   stealing objectives (`objective_items.dm:255`, the stamps and documents) are the traitor's, ported: done here.
 - **Tests.** Core: each edit's side effect; a sweep that every hooked type's dropdown builds.
-- **Numbers.** DV1375-DV1379, seeds 19300-19319, not-translated section 375.
+- **Numbers.** DV1500-DV1509, seeds 20000-20049, not-translated section 410 (none needed).
 
 ### B17. View Variables' windows
 
@@ -366,9 +364,9 @@ section 359+n; each package's section repeats them.
 - **Pieces.** `admin/verbs/map_export.dm` (the Map Export verb) and build mode's map export mode; `get_save_vars` and
   `on_object_saved` of the airlock, poddoor, atmospherics and their components, air alarm, portable atmospherics and
   canister, button, pipe item, photo, ore silo, noticeboard, photocopier (13 live-partial rows).
-- **The format** waits for the owner (question 3).
+- **The format** is `.as3dmap` (D430 question 3).
 - **Tests.** Core: an exported area reloads with the same objects and saved vars; gameplay: an admin exports a room.
-- **Numbers.** DV1385-DV1389, seeds 19340-19359, not-translated section 377.
+- **Numbers.** DV1385-DV1389, seeds 19340-19359, not-translated section 377 (taken by round-departments B31: the rows are in section 377b).
 
 ### B19. The path debugger's path maps
 
@@ -387,7 +385,15 @@ section 359+n; each package's section repeats them.
   (`disease_outbreak.dm:73-247`), the bitrunning glitch (`event.dm:38-69`), and section 287's list (the supermatter surge,
   the department revolt, the scrubber overflow, the madness text).
 - **Tests.** Gameplay: an admin forces a stray meteor of a chosen type and a sandstorm from a chosen side.
-- **Numbers.** DV1395-DV1399, seeds 19380-19399, not-translated section 379.
+- **Numbers.** DV1395-DV1399, seeds 19380-19399, not-translated section 379 (taken: 379b).
+- **Result.** Every `/datum/event_admin_setup` that was generated-only is translated in its event's file: the stray and dark
+  matter meteors, the sandstorm, the immovable rod, the stray cargo and syndicate pod, the shuttle catastrophe and loan, the
+  heart attack, the mass hallucination, the wisdom cow, the space vines, the disease outbreaks (classic and advanced), the
+  bitrunning glitch, the supermatter surge, the department revolt, the scrubber overflow, the madness text and the object
+  rain. `tgui_input_checkboxes` (`checkboxes.dm` whole) has its window, CheckboxInput, in the client's kit. The shuttle loan's
+  pick, the wise cow's milk and the department were typed as datums in the generated vars and now hold a path
+  (DV1396); the space vines' "Random" mutation starts with its mutation (DV1395). Tested: a forced stray meteor of a chosen
+  type, a sandstorm from a chosen side and the vines' checkbox window, in `AdminEventsGameplayTests`; not-translated 379b.
 
 ### B21. The admin verbs left
 
@@ -440,6 +446,15 @@ section 359+n; each package's section repeats them.
 - **Tests.** Gameplay: two players score through a hoop and the controller counts it.
 - **Numbers.** DV1420-DV1424, seeds 19480-19499, not-translated section 384.
 
+### B39. The player side's last rows
+
+- **Parts.** 1: the award sites (the soulstone's toolbox soul and the grand ritual's finale), the say window's light mode
+  preference, the rows found stale (the overmind's stat panel lines, the field debug and the uplink and drone multitools, the
+  OOC key's heart). 2: the vis_contents click catcher (needs a protocol number: ask the lead) and the tgui kit's
+  leftovers (Hypertorus window size, chart axis and recipe table, the operating computer's search). 3: the command bar and
+  the game preferences window. Handoff: `$C/logs/b39/handoff.md`.
+- **Numbers.** DV1580-DV1584, seeds 20900-20919.
+
 ### B26. The deathmatch minigame
 
 - **Pieces.** `modules/deathmatch` beyond the pads, modifiers and scoreboard on main: the controller, the lobby and its
@@ -448,6 +463,22 @@ section 359+n; each package's section repeats them.
 - **Beside the port's arena** (DV583-585): question 6.
 - **Tests.** Gameplay: two ghosts join a lobby, pick a map and loadout, fight, and the winner is announced.
 - **Numbers.** DV1425-DV1429, seeds 19500-19519, not-translated section 385.
+
+### B40. Group 2's last rows
+
+- **Pieces.** One new server-to-client message (protocol 118 to 119), the file BYOND sends a client with `browse_rsc`, `load_rsc`,
+  `ftp` or a `sound()` of a file the client lacks: the jukebox's uploaded tracks played near a jukebox (`components/jukebox.dm`),
+  an uploaded round end sound (`ticker.dm:786`, `:849`), the jukebox Browse window's Download (`jukebox_moderation.dm:57`) and B18's
+  map export download. The stale rows: the photo's, notice board's and photocopier's `get_save_vars` (B18), the admin and VV
+  outfits, the species cookie, the Pathmap Test (B19), the Atmos Control Panel's toggles; reclassified: the cross-server topics
+  (never), the MC tab lines of SSipintel and SSping (with their subsystems).
+- **The message is a trust boundary.** Only files the server picks, a size cap, the client takes only the kinds it expects (Ogg or
+  WAV for a sound, the map text for a saved map), runs and opens nothing, and writes a saved file only through the user's own save
+  dialog.
+- **Parts.** 1: the stale and reclassified rows (done). 2 (done): the message (codec, limits, protocol.md), the client's in-memory server
+  sounds and save dialog, the jukebox tracks and the Browse window's Download. 3 (done): the uploaded round end sound, the map export
+  download, the docs and the wide sweep.
+- **Numbers.** DV1585-DV1589, seeds 20920-20939; no new not-translated section.
 
 ## 4. Handed to computer A
 
@@ -600,7 +631,7 @@ gives an uplink purchase its picture in the round-end report, which a page now d
 (the "unknown" mark over it for a partly understood language, scaled to 9 pixels, cached by language) and puts its picture tag in
 front of the runechat text, after the emphasis so the recipe's separators stay intact; the client's runechat draws the line's
 pictures before its first line, after the radio or emote icon, and the over-the-head translation keeps them in front. A dev command
-`buy [WHO] TYPE` presses the uplink's buy button for a traitor (for the round-end report's shot). Tests: core `ChatPicturesTests`
+`buy [WHO] TYPE` presses the uplink's buy button for a traitor (for the round-end report's shot); with a `/datum/heretic_knowledge` type it teaches a heretic that knowledge, free. Tests: core `ChatPicturesTests`
 (seed 19125); client `RunechatModelTests`, `ChatTranslationTests`; server `ChatIconsGameplayTests` (seed 19126: an OOC emoji reaches
 the hearer's chat as the set's picture, a Draconic line's runechat carries the 9-pixel lizard icon). Section 366 closed.
 
@@ -737,6 +768,163 @@ CentCom ban database stays out (no outside HTTP). The bunker's refusal with the 
 section 290's row. Tests: `InterviewGameplayTests` (19268-19270), `InterviewWindowsTests`, `TgConfigTests`. Deviations DV1366,
 DV1367. B14 is done.
 
+**B16: View Variables' hooks on types.** Most of the hooks had come with the admin campaign's View Variables (AD2b: the
+energy and ballistic guns, the anomalies, the carbon's bodypart edit, the cleanbot, the label, the lipstick, the DNA injector, the
+law rack, the pAI card, the song, the language, the dreams sect, the dynamic rulesets and the admin tgui state, and the
+`COMSIG_GLOB_VAR_EDIT` that the awakened plushie listens for); their rows and stale comments are closed. Ported now: Nar'Sie's
+dropdown entry Begin Nar'Sie Roundender (`narsie.dm:128`), the space vine controller's Delete Vines (`vine_controller.dm:49`, `:54`)
+and the deadchat control component's removal through the shared Start/Stop Deadchat Plays option (`deadchat_control.dm:176`, `:184`:
+the component answers `COMSIG_VV_TOPIC` with `COMPONENT_VV_HANDLED`, so the movable's own Allow prompt does not run). Four
+live-partial rows go (regenerated). Left to their owners: the energy gun's and the mop's `ninjadrain_act` (the ninja, group 4), the
+notice board's and photocopier's map export (B18). Tests: `ViewVariablesTypeHookTests` (20000-20004: every hooked type's dropdown
+builds, each edit's side effect, the plushie's complaint, Delete Vines, the deadchat removal) and the server's
+`ViewVariablesDropdownGameplayTests` (20010). No deviations. B16 is done.
+
+**B17, View Variables' windows.** The dropdown actions that open pickers are tg's: Give Hallucination and Give Delusion
+Hallucination (`living.dm:2972`, `:2988`, with `select_hallucination_type` and `create_delusion`), Give Guardian Spirit to a
+picked player (`:3002`), Add Fantasy Affix (`items.dm:487-538`), Copy Outfit (`human.dm:742`, `vv_outfit.dm`: the copy keeps the
+worn items' edited vars), Apply DNA Infusion (`human.dm:823`, `grant_dna_infusion.dm`), a steal objective's custom target by type
+search (`objective.dm:665`), and the variable editors opened from the circuit and Dynamic panels and the antagonist panel
+(`admin_panel.dm:62`, `dynamic_admin.dm:137`, `_mind.dm:256`); Add Mood Event was already live. The admin-deferred ones: Modify
+Traits (`admin.dm:104`), Show Hiddenprints (`hiddenprints.dm`, a browser page sorted by the last touch), Toggle Godmode
+(`admingame.dm:226`), Offer Control to Ghosts (`mob_helpers.dm:369` `offer_control`), Navigate To Marked Object (`living.dm:2279`)
+and Modify Armor (`atom_vv.dm:95`, one text prompt per rating, DV1514). Edit Color as Matrix and a colour matrix value typed in a
+prompt open the colour matrix editor (`color_matrix_editor.dm`): its window ColorMatrixEditor shows the matrix's twenty entries and
+a preview of the atom (the proxy map view drawn as a picture, as MODpaint's), recoloured live; confirm writes the colour (a sent
+matrix must be 20 finite numbers, DV1515). Test Matrices opens MatrixMathTester (`nobody_wants_to_learn_matrix_math.dm`): the
+transform's six components, Scale, Translate, Shear and Rotate, and the PIXEL_SCALE toggle, each change animated on the atom (only
+a to f are editable, DV1516). Section 84's umbrella row of admin tooling now points at the packages that hold its rest. Tests:
+`ViewVariablesPickerTests` (core, 20060-20074), `ViewVariablesPickerGameplayTests` (server, 20050), `AdminDebugWindowsTests`
+(the two windows). Deviations DV1510-DV1516. B17 is done.
+The plan of D358's group 2 after the admin campaign (`admin.md`, D362, AD1 to AD13, done), worked by computer B
+(`docs/ai/campaign/parallel.md`). Its items are the 346 group 2 rows of `leftovers-inventory.tsv` (section 4 of
+`leftovers.md`, recount of 2026-12-09). Each package adds its result paragraph to section 7 when it lands.
+
+**B18: Map export.** tg's `write_map` is ported as a writer of the port's own `.as3dmap` (a `MapDocument` of the area, the same
+file the map editor saves and the loader reads): the objects, mobs, turf and area of each tile with the vars their
+`get_save_vars` name, and `on_object_saved` (the silo's sheets, a welded door's helper, the notice board's papers). The Map Export
+verb (Debug) and build mode's map export mode (corner selection, the toggled save flags on the mode button's right click) run it.
+All the `get_save_vars` of the base types and the thirteen live-partial rows are translated. The finished file is written under
+the server's `data/` folder and its path told to the admin (DV1386): giving it to the admin's own computer needs a new
+server-to-client file message (a protocol change), which waits for the lead. Tests: `MapExportTests` (19340-19342: an exported area
+reloads with the same objects and saved vars, the save flags, the encoding) and the server's `AdminMapExportGameplayTests` (19343).
+Deviations DV1385-DV1388. B18 is done; the download came with B40 (protocol 119's ServerFile).
+
+**B19, the path debugger's path maps.** `__HELPERS/paths/sssp.dm` whole (`/datum/path_map`: `turfs_in_range`, `generate_path`,
+`get_path_to` and `get_path_from`, `display`, `copy_from`, the comparisons, `expand`, `sanity_check`; `/datum/pathfind/sssp`, the
+breadth first search with tg's diagonal handling), SSpathfinder's path maps (`swarmed_pathfind`, `path_map_cache`, `path_map_fill`,
+`build_map`, `can_pass_build_map`, `get_valid_map`, `get_valid_maps`, `path_map_passalong`), `can_pass_info.compare_against`,
+`get_swarm_path_to` and `get_sssp`. The Pathmap Test action is granted with the JPS Test: a left click draws an arrow on every turf
+the map reaches, a right click turns the view into the path to the target, drawn on the admin's client with the same arrow images
+as the JPS Test. Deviations DV1390, DV1391, DV1393, DV1394. Left: the turf blacklist prompt (as in the JPS Test, section 378b of
+not-translated). Tests: core `PathMapTests` (distances against the jump point search's path, the cache); server
+`AdminDebugWindowsGameplayTests` (the Pathmap Test draws its map and the path). B19 is done.
+
+**B21, the admin verbs left.** Reset Tram, Make pAI, Create Black Market Item, the AI triumvirate toggle and Set Round End Sound (a game sound, DV1400); There Can Be Only One with the highlander antagonist, its claymore and the robot kind, wired to the Secrets panel's tripleAI and onlyone rows; the gondola pod's mob; the proc call circuit component with its client window; Possess and Release with the object possession component, Check Bomb Impact, Manage Religious Sect, Populate World, the OOC colour verbs, the card verbs, Admin ESP, Pause Camera Updates, the admin PM panel and context verbs, Create or Modify Area, Spawn Debug Full Crew (DV1401: the spawn text overlay waits for a client) and UnPrison; the newscaster's, the newspaper's and the admin newscaster's photos reach their windows. The verbs with nothing to work on here (BYOND's caches and hub, the 2D HUD tests, file generators, the RETA module) have rows in not-translated section 380b; the ban, unban and permissions panels are B15's. Tests: `AdminEventVerbsGameplayTests` (19400), `AdminVerbsLeftGameplayTests` (19401-19406), `CircuitComponentWindowsTests`. B21 is done.
+
+**B15 part 1 of 3: the banning and unbanning panels.** `sql_ban_system.dm`'s `ban_panel`, `ban_parse_href`, `create_ban`, `unban_panel`,
+`unban`, `reban`, `edit_ban`, `ban_log`, `ban_target_string`, `can_place_additional_admin_ban` and `notify_all_banned_players` are live
+(`sql_ban_system.panels.cs`) on the host's `ban` table (nine `IAdminSql` queries, `ServerDatabase.BanPanels.cs`), with topic.dm's ban keys,
+the Banning Panel and Unbanning Panel verbs and the known alts' offer of the panel. The panels are browse pages of links (DV1370: the
+form is a draft, its Submit runs tg's `ban_parse_href`); a server ban disconnects with the Banned reason (`IClientHost.ClientBanned`).
+Departments' `get_jobban_jobs` and `get_label_class` are live. Gameplay test: an admin bans a key from the panel and lifts it.
+
+**B15 part 2 of 3: the permissions panel and the whitelist.** `permissionedit.dm` is live whole (its four pages, the admins' add, remove,
+rank and rights, the forced deadmin and readmin, the ranks' create, edit and delete, `sync_lastadminrank`) with topic.dm:51-76 and the
+Permissions Panel verb, on the host's `admin`, `admin_ranks` and `admin_log` tables (`ServerDatabase.Permissions.cs`); `admin_ranks.dm`
+loads the database's ranks and admins after the text files' and syncs the files' into the tables (DV193 rewritten; no backup json);
+`pretty_print_source` is live. DV1371: an admin gives or edits only the rights it may edit and holds, never raises its own, and every
+prompt and link is checked again; the bitfield picker is a toggle list. `whitelist.dm` is live (the load, the check at connection with the
+admin bypass, the Whitelist CKey verb, which also writes the host's file; `USEWHITELIST` passes through). Gameplay tests: a rank made and
+given survives a restart; a lesser admin cannot raise its rights or touch a greater admin; a whitelisted key joins, another is refused.
+
+**B15 part 3 of 3: the shuttle links and the protected text files.** Section 80's round shuttle name (`ShuttleDBStuff`), Fly Shuttle and the
+arrivals shuttle's var editing were already done by the admin campaign; topic.dm's `trigger_centcom_recall`, `move_shuttle` and
+`unlock_shuttle` keys are live with `client/trigger_centcom_recall` (admin.dm:53), and the links that use them are sent as tg sends them:
+the shuttle call's TRIGGER CENTCOM RECALL, the shuttle consoles' request (Move Shuttle, Lock/Unlock Shuttle), `ADMIN_LOOKUPFLW` in the
+communications console's and controller's admin lines. `PROTECT_LEGACY_ADMINS` and `PROTECT_LEGACY_RANKS` pass through as host keys and the
+shipped `config/server.txt` turns both on (DV1371; docs/hosting.md, docs/admin-guide.md). Section 83's umbrella rows are closed but the
+admins' backup file and the 2FA (DV193); no not-translated section was needed. Gameplay test: with the text files protected, a DBRANKS
+admin's change of an `admins.txt` admin's rank or rights is refused. B15 is done.
+
+**B22, the smites and admin items left.** The Hitsplat and Stackout smites (`components/hitsplat.dm`), Fully Immerse with manual breathing, the Puzzgrid smite with its client window and Validate Puzzgrids (`config/puzzgrids.txt` shipped), the battle royale (implanter, remote, implant, controller, contestant role, kit box), the admin goggles' area view (lying flat over the floor, DV1405), the field debug multitool, the debug leash spawner, and the debug, admin, special and VR outfits. Deviations DV1405-DV1408. Tests: `AdminSmitesLeftGameplayTests` and `PuzzgridAndRoyaleGameplayTests` (19420-19421). B22 is done.
+
+**B23, debug and serialization.** The Event Logger's lines of the bot search, the beacon finders, the cleanbot, honkbot and medbot
+behaviours and the two target pickers; `qdel` of a non-datum clears its Lua references; SSair refreshes the Atmos Control Panel every
+cycle; `parsed_map.check_for_errors` makes the map report (bad paths, tiles without a turf or an area, stacked turfs; `load_new_z_level`
+and the map template's loader now stop on a broken map as tg's do); the Show Hallucination Weights verb; an ID's honorific before the
+first or last name. Found done: the hallucination pickers, the nature map generator's verb, the martial art's and the memory's
+`serialize_list`, the moods, memories and the lag switch (its parallax measure is section 290's row). No deviation. Tests: core
+`DebugSerializationTests` (19440-19442: the report on a broken and on a sound map, the JSON round trip of a martial art and a memory).
+
+**B24, the CTF minigame.** `modules/capture_the_flag` whole: the controller and its voting, the spawners, flags, control points,
+barricades and powerups, the player component, the map loading with tg's six arenas converted to `maps/minigame/CTF`, the equipment's
+procs and the class outfit's `post_equip`, the medieval simulation shuttle's spawner, the ghost's panel (the `CTFPanel` window, opened
+from the Minigames menu), Unload CTF, and the Secrets and check-antagonists toggles and the Instagib button. Deviations DV1415-DV1417;
+`stationCollision.dm` has no CTF code at this snapshot. Section 383. Tests: core `CaptureTheFlagTests` (19460-19467), the server gameplay test `CaptureTheFlagGameplayTests` (19468: two ghosts join red and blue from the panel, a flag capture ends the round and the win reaches both) and the window test `CtfPanelWindowTests`.
+
+**B25, the basketball minigame.** `modules/basketball` whole: the controller (the signup lobby and its BasketballPanel window, the stadium
+picked at random and loaded as a lazy template, the signed-up ghosts dealt into a home and an away team with the odd one out as the
+referee, their bodies with the no-fire, no-breath and pacifist traits and the team's uniform locked on with `TRAIT_NODROP`, the hoops'
+countdown of the last ten seconds, the winner's line with the losers dusted, and the cleanup), the eight teams' outfits with the tall
+players and the Lusty Xenomorphs' numbered IDs, and the referee's whistle with its Call foul action (a five second timestop on a human
+within seven tiles). The eight stadiums are converted to `maps/minigame/basketball` by the maps tool and mounted by MapSeam at tg's
+paths; the Minigames menu's Basketball button opens the lobby. The hoops and the ball were done earlier. The types tool types the
+controller's `location` as a turf reservation (the name is a typepath elsewhere in tg). Deviations: DV1420 (the cleanup runs before the
+controller's vars are cleared), DV1421 (a disconnected player's mind is read with a null check). Nothing is left of the files. Tests:
+server `BasketballGameplayTests` (19480: two ghosts sign up from the menu, a stadium loads, each gets a team body, they dunk the ball
+into their hoops by clicking them, the hoops count the points, and the end of the game dusts the losing player).
+
+**B26, the deathmatch minigame.** `modules/deathmatch` whole: the controller (the lobby list and its DeathmatchPanel window, the twenty-one
+maps as lazy templates, the loadouts and the modifiers), the lobby (hosting, joining and spectating, the map, loadout and modifier choices in
+the DeathmatchLobby window with its modifier menu, the ready-up, the arena loaded as a lazy template, each player put into a temporary body
+in their loadout with the chosen modifiers applied, the deaths, the winner's announcement, the cleanup) and every modifier of
+`deathmatch_modifier.dm` (health, speed, fog, drop pods, monkeys, the martial arts, the explosive implants and the rest). The twenty-one
+arenas are converted to `maps/minigame/deathmatch` by the maps tool and mounted by MapSeam at tg's paths; the Minigames menu's Deathmatch
+button opens the lobby list. The wrestling martial art stays out (DV1425, a Goonstation file, D80); the random modifier rebuilds its pool
+on every call, as the simulation keeps no static state (DV1426). Left: the cult's blood spells and the artificer's charges (the cult is
+not ported) and the forcefield trail's cosmic field (the heretic's cosmic path), a row each in section 385. Tests: core
+`DeathmatchMinigameTests` (19500-19509), the window test `DeathmatchWindowTests`, and the server gameplay test `DeathmatchGameplayTests`
+(19510: two ghosts host and join from the panel, ready up, fight on Ragecage, and the survivor is announced the winner).
+
+**B40, group 2's last rows.** Protocol 119 adds one message, ServerFile (server to client, on the Media channel): BYOND's resource
+sending (`browse_rsc`, `load_rsc`, `ftp`, a `sound()` of a file the client lacks). It is a trust boundary: the server sends only files of
+its own folders it chose, up to 12 MiB, and one check on both ends allows only a sound under the server's sound folders (the jukebox's
+uploaded tracks, the uploaded round end sounds) with Ogg or WAV bytes, or a file to save with a plain name (an `.ogg` or `.wav` sound, or
+an `.as3dmap` map's UTF-8 text); the client keeps a sound in memory, offers a file to save only through the player's own save dialog,
+and runs or opens nothing. Live with it: a jukebox's uploaded track is heard by the players near it (the client holds the sound's start
+until the file arrives), the jukebox Browse window's Download (`client.ftp`), Set Round End Sound with tg's upload (the file goes to every
+client when it is set, tg's `load_rsc`, so the round end plays it at once; the other admin sound verbs stay on the game's sounds, DV1039)
+and the Map Export download (DV1386 narrowed: the file stays in the world's data folder). The stale rows closed: the photo's, notice
+board's and photocopier's `get_save_vars`, the admin and VV outfits, the species cookie, the Pathmap Test, the Atmos Control Panel's
+toggles; the cross-server topics are never (no cross-server link) and the MC tab lines of SSipintel and SSping wait for their
+subsystems. DV490 is retired, DV1073, DV1386 and DV1400 narrowed. Tests: the server's `ProtocolV119Tests`, `ServerFileClientTests`
+(20920: a track sent once, the Download, the round end sound) and `AdminMapExportGameplayTests` (the download). B40 is done.
+
 ## Progress
 
-Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, B11, B12.
+Planned 2026-12-09: B1 to B26. Done: B1 to B26.
+
+**B39 part 1.** The soulstone's toolbox soul and the grand ritual's finale give their achievements as tg does. The say window's light mode
+(`tgui_say_light_mode`) is a live preference: writing it reloads the window, which reads it. Found stale and closed: the overmind's stat panel
+lines (live since the stat panel), the field debug multitool, the uplink and drone multitools, the OOC key's heart (the BYOND member badge is
+BYOND-only). The cult's shuttle curse and Nar'Sie's summoning, the Rust ascension and the clown car's two awards wait for their inert
+types (group 4). `keybinding_message` reads tg's `key_bindings` preference; a key rebound in the client's options does not reach it (needs the
+client's key layout on the wire: a protocol number). Tests: `PreferenceReadersTests`, `AchievementsInPlayTests`.
+
+**B39 part 2.** The Hypertorus window tints the active recipe's row as tg's stylesheet does (a table row may carry its own background). The window's clamp to the screen, the chart's x axis and tick lines, the recipe header's column spans and the operating computer's fuzzy search (tgui-core's library is not in the tg snapshot, so its scoring cannot be ported as written) stay as they were and their rows are reclassified. The vis_contents click catcher is not done: the server reads no icon pixels, so the pixel test must be the client's, which needs the children's ids and pictures on the wire (protocol 119); it is the next part.
+
+**B39 part 3.** The vis_contents click catcher: protocol 119 sends a world entity's clickable `vis_contents` children (the steak on a griddle, the
+food on a plate) with their own pictures; the client tests their pixels in the entity's picture topmost first (a model's face point stands for
+the sprite's, DV1580) and a click or hover names the child, which the server takes only as a child of an entity in view; tg's reach decides the
+rest. No new message or action field: the target id is the child's. Tests: `ProtocolV119VisChildrenTests`, `WorldVisChildClickTests`.
+
+**B39 part 4.** The command bar is the chat window's Command channel (Tab cycles to it): the line is a verb's name (dashes for spaces), which the server
+already ran by name (`ClientSeam.RunCommand`: Pull, Examine, Point To, Jump to Mob, Observe, the verbs without a category); no suggestions or
+argument prompts (DV1583). The game preferences window opens its Settings page: every game preference of the character data in a section of its
+category with its tg name and description (a table generated from tgui's `game_preferences/*.tsx`), toggles, colours, numbers and dropdowns, and a
+search box; the Keybindings page points at the Controls page (DV1581) and the category buttons are left out (DV1582). `keybinding_message` and the
+climbing rope name the player's real key: protocol 119's KeyLayout message (id 47, client to server) carries the keys of tg's keybinding datums in tg's
+key form, sent on joining and after a rebind; the server keeps only names of datums that exist, at most 128 datums with 3 keys each, and a datum the
+client lists with no key is unbound (tg's text for no key). Tests: `ProtocolV119KeyLayoutTests`, `KeyLayoutGameplayTests` (seed 20901),
+`PreferencesGameWindowTests`, `ChatLogTests`.

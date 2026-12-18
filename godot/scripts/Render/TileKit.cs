@@ -29,6 +29,7 @@ public sealed class TileKit
     private readonly List<int> _uploaded = new(); // the layers of each page that its Texture2DArray has
     private readonly Dictionary<string, Variant> _parameters = new();
     private readonly Dictionary<(int Page, int Layer), int> _groups = new();
+    private readonly Dictionary<(int Page, int Layer), Image> _emissions = new(); // the layers whose picture has an emission mask (tg's emissive overlays), beside the picture's layer
 
     public TileKit(AppearanceTextures textures, IAppearanceSource tables)
     {
@@ -68,8 +69,14 @@ public sealed class TileKit
             if (_layers.TryGetValue(key, out var existing))
                 return existing;
             (IAppearanceSource source, TableRef look) = Shown(tile.Appearance);
-            if (TryTurfImages(source, look, out List<Image> images, out AnimationTimeline timeline))
-                return images.Count == 1 ? Get(key, () => images[0], textured: true) : GetAnimated(key, images, timeline);
+            if (TryTurfImages(source, look, out List<Image> images, out AnimationTimeline timeline, out List<Image> masks))
+            {
+                var made = images.Count == 1 ? Get(key, () => images[0], textured: true) : GetAnimated(key, images, timeline);
+                for (int i = 0; i < masks.Count; i++)
+                    if (masks[i] != null)
+                        _emissions[(made.Page, made.Layer + i)] = masks[i];
+                return made;
+            }
         }
         long tintKey = -1000L - tile.TypeIndex * 2L - (tile.Shape == TileShape.Wall ? 1 : 0);
         string type = tile.TypeIndex >= 0 && tile.TypeIndex < turfTypes.Count ? turfTypes[tile.TypeIndex] : null;
@@ -272,30 +279,46 @@ public sealed class TileKit
     private (IAppearanceSource Source, TableRef Look) Shown(TableRef appearance)
         => Stripper == null ? (_tables, appearance) : (Stripper, Stripper.Strip(appearance));
 
-    private bool TryTurfImages(IAppearanceSource source, TableRef appearance, out List<Image> images, out AnimationTimeline timeline)
+    private bool TryTurfImages(IAppearanceSource source, TableRef appearance, out List<Image> images, out AnimationTimeline timeline, out List<Image> masks)
     {
         images = null;
         timeline = null;
+        masks = null;
         // the turf's own dir: a floor's side or corner (iron/dark/side, its dark edge on that side) draws that direction of its icon state
         byte dir = source.TryGetAppearance(appearance, out AppearanceEntry entry) && entry.Dir != 0 ? entry.Dir : ByondDir.South;
         if (!_textures.TryGet(source, appearance, dir, 0, out ComposedRaster raster, out _))
             return false;
         images = new List<Image> { SquareImage(raster) };
+        masks = new List<Image> { SquareMask(raster) };
         if (!raster.IsAnimated)
             return true;
         AnimationTimeline animated = AnimationTimeline.Of(_textures.Compositor.AnimatedStates(source, appearance, dir), once: false);
         if (animated == null || animated.Count <= 1)
             return true;
         var frames = new List<Image>(animated.Count);
+        var frameMasks = new List<Image>(animated.Count);
         for (int i = 0; i < animated.Count; i++)
         {
             if (!_textures.TryGet(source, appearance, dir, animated.SampleAt(i), out ComposedRaster frame, out _))
                 return true; // the still picture, as before
             frames.Add(SquareImage(frame));
+            frameMasks.Add(SquareMask(frame));
         }
         images = frames;
+        masks = frameMasks;
         timeline = animated;
         return true;
+    }
+
+    // The picture's emission mask cut to the same square as its picture; null when nothing glows.
+    private static Image SquareMask(ComposedRaster raster)
+    {
+        if (raster.Emission == null)
+            return null;
+        Raster square = raster.Emission.Width == Side && raster.Emission.Height == Side && raster.OriginX == 0 && raster.OriginY == 0
+            ? raster.Emission
+            : raster.Emission.Crop(raster.OriginX, raster.Emission.Height - raster.OriginY - Side, Side, Side);
+        return AppearanceTextures.ToImage(square);
     }
 
     private static Image SquareImage(ComposedRaster raster)
@@ -355,6 +378,44 @@ public sealed class TileKit
             _materials[i].SetShaderParameter("pictures", array);
             if (_glassMaterials.TryGetValue(i, out var glassMaterial)) glassMaterial.SetShaderParameter("pictures", array);
             _uploaded[i] = _pages[i].Count;
+            SetEmissionMasks(i);
+        }
+    }
+
+    // The page's emission masks: one layer per picture, black where nothing glows; the shaders skip the array when no layer of the page has a mask.
+    private void SetEmissionMasks(int page)
+    {
+        var masked = new List<Image>(_pages[page].Count);
+        bool any = false;
+        for (int layer = 0; layer < _pages[page].Count; layer++)
+        {
+            if (_emissions.TryGetValue((page, layer), out Image mask))
+            {
+                any = true;
+                masked.Add(mask);
+            }
+            else
+            {
+                masked.Add(AppearanceTextures.ToImage(Raster.Solid(Side, Side, 0x000000FF)));
+            }
+        }
+        if (!any)
+            return;
+        foreach (Image image in masked)
+            if (image.GetMipmapCount() == 0)
+                image.GenerateMipmaps();
+        var array = new Texture2DArray();
+        var images = new Godot.Collections.Array<Image>();
+        foreach (Image image in masked)
+            images.Add(image);
+        if (array.CreateFromImages(images) != Error.Ok)
+            return;
+        _materials[page].SetShaderParameter("anomaly_emission_masks", array);
+        _materials[page].SetShaderParameter("anomaly_masked", true);
+        if (_glassMaterials.TryGetValue(page, out var glassMaterial))
+        {
+            glassMaterial.SetShaderParameter("anomaly_emission_masks", array);
+            glassMaterial.SetShaderParameter("anomaly_masked", true);
         }
     }
 
@@ -368,6 +429,8 @@ public sealed class TileKit
             material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/turf_glass.gdshader") };
             foreach (var parameter in _parameters) material.SetShaderParameter(parameter.Key, parameter.Value);
             material.SetShaderParameter("pictures", _materials[page].GetShaderParameter("pictures"));
+            material.SetShaderParameter("anomaly_emission_masks", _materials[page].GetShaderParameter("anomaly_emission_masks"));
+            material.SetShaderParameter("anomaly_masked", _materials[page].GetShaderParameter("anomaly_masked"));
             _glassMaterials.Add(page, material);
         }
         return material;

@@ -120,11 +120,28 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/antagonists.dm:283  #define GET_CULTIST(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/cult))
     public static datum_antagonist_cult GET_CULTIST(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_cult)) as datum_antagonist_cult;
 
+    /// Checks if the passed mob can become a heretic ghoul: a human (type, not species), not a skeleton (they cannot be husked),
+    /// not a monkey.
+    // tg: code/__DEFINES/antagonists.dm:158  #define IS_VALID_GHOUL_MOB(mob) (ishuman(mob) && !isskeleton(mob) && !HAS_TRAIT(mob, TRAIT_LESSER_HUMANOID))
+    public static bool IS_VALID_GHOUL_MOB(object mob) => ishuman(mob) && !isskeleton(mob) && !HAS_TRAIT(mob, TRAIT_LESSER_HUMANOID);
+
     // tg: code/__DEFINES/antagonists.dm:293  #define IS_HERETIC(mob) (mob.mind?.has_antag_datum(/datum/antagonist/heretic) || HAS_TRAIT(mob, TRAIT_ACT_AS_HERETIC))
     public static bool IS_HERETIC(object mob) => Dm.truthy((mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_heretic))) || HAS_TRAIT(mob, TRAIT_ACT_AS_HERETIC);
 
     // tg: code/__DEFINES/antagonists.dm:295  #define GET_HERETIC(mob) (mob.mind?.has_antag_datum(/datum/antagonist/heretic))
     public static datum_antagonist_heretic GET_HERETIC(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_heretic)) as datum_antagonist_heretic;
+
+    // tg: code/__DEFINES/antagonists.dm:332  #define IS_SPY(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/spy))
+    public static object IS_SPY(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_spy));
+    // tg: code/__DEFINES/antagonists.dm:298  #define IS_LUNATIC(mob) (mob.mind?.has_antag_datum(/datum/antagonist/lunatic))
+    public static bool IS_LUNATIC(object mob) => Dm.truthy((mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_lunatic)));
+
+    // tg: code/__DEFINES/antagonists.dm:300  #define IS_HERETIC_OR_MONSTER(mob) (IS_HERETIC(mob) || HAS_TRAIT(mob, TRAIT_HERETIC_SUMMON) || IS_LUNATIC(mob))
+    public static bool IS_HERETIC_OR_MONSTER(object mob) => IS_HERETIC(mob) || HAS_TRAIT(mob, TRAIT_HERETIC_SUMMON) || IS_LUNATIC(mob);
+
+    /// CHecks if the given mob is in the mansus realm
+    // tg: code/__DEFINES/antagonists.dm:302  #define IS_IN_MANSUS(mob) (istype(get_area(mob), /area/centcom/heretic_sacrifice))
+    public static bool IS_IN_MANSUS(object mob) => Dm.istype(get_area(mob as atom), typeof(area_centcom_heretic_sacrifice));
 
     // tg: code/__DEFINES/antagonists.dm:273  #define IS_TRAITOR(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/traitor))
     public static object IS_TRAITOR(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_traitor));

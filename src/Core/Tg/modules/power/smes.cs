@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // M7 slice 2 (the power storage): the whole file but get_save_vars (admin variable editing and map saving, M10). The var block is
 // generated (D111). The investigate logs and the admin messages stay deferred leaves (admin tooling, M10); the shock of a live
-// cable under the terminal's installer is the M7 shocks slice's; the glow on the emissive plane is
-// DEVIATION(DV12) (lighting planes and emissives are not ported). The SMES's charge lives in the power cells of its component
+// cable under the terminal's installer is the M7 shocks slice's; the charge lights' emissive twin keeps
+// them lit in the dark. The SMES's charge lives in the power cells of its component
 // parts (battery.dm, power_store.dm), as in tg.
 
 // the SMES
@@ -192,7 +192,7 @@ public partial class obj_machinery_power_smes : obj_machinery_power
             if (Dm.num(clevel) > 0)
                 Dm.append(ref dot, Dm.text("smes-og[]", clevel));
 
-            // . += emissive_appearance(icon, light_mask, src, alpha = src.alpha): DEVIATION(DV12), the glow on the emissive plane
+            Dm.append(ref dot, emissive_appearance(icon, light_mask, this, alpha: alpha));
         }
         return dot;
     }

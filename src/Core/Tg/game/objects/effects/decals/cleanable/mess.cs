@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: the dirt and the dust (M3 I1a: their init, the tiled dirt's smoothing), the glass debris (M5x slice 1: its init and
-// ex_act, so a blast clears the debris of the windows it breaks), the shreds (M6 slice 2: shredded clothing leaves them), the vomit's slurping (gaps S1), the ashes (syndicate G4a), the glowing goo (silicons SI1c), the glitter (gaps ST3), the old vomit, the black bile a legion's tumour makes its host throw up and the rubble's bounce (a Lavaland ruin's collapsed walls); the other messes' procs come with their modules. The vomit's [DmPath] is package B's (wave 4: the signatures of its turf and area files name the type, rules 2.3).
+// ex_act, so a blast clears the debris of the windows it breaks), the shreds (M6 slice 2: shredded clothing leaves them), the vomit's slurping (gaps S1), the ashes (syndicate G4a), the glowing goo (silicons SI1c), the glitter (gaps ST3), the old vomit, the nebula vomit and its worms (the voidwalker's victims and a heretic's corrupt appendix throw it up), the black bile a legion's tumour makes its host throw up and the rubble's bounce (a Lavaland ruin's collapsed walls); the other messes' procs come with their modules. The vomit's [DmPath] is package B's (wave 4: the signatures of its turf and area files name the type, rules 2.3).
 // The var blocks are generated (D111).
 
 //Vomit (sorry)
@@ -206,6 +206,68 @@ public partial class obj_effect_decal_cleanable_glitter : obj_effect_decal_clean
         if (Dm.eq(dot, INITIALIZE_HINT_QDEL))
             return dot;
         add_overlay(mutable_appearance(Dm.resource("icons/effects/glitter.dmi"), "glitter_sparkle" + rand(1, 9), appearance_flags: EMISSIVE_APPEARANCE_FLAGS));
+        return dot;
+    }
+}
+
+public partial class datum_controller_global_vars
+{
+    /// Tracked for voidwalkers to jump to and from
+    // tg: code/game/objects/effects/decals/cleanable/mess.dm:222  GLOBAL_LIST_EMPTY(nebula_vomits)
+    public DmList nebula_vomits;
+
+    // tg: code/game/objects/effects/decals/cleanable/mess.dm:222
+    public virtual void InitGlobalnebula_vomits()
+    {
+        nebula_vomits = Dm.list();
+        Dm.append(ref gvars_datum_init_order, "nebula_vomits");
+    }
+}
+
+// tg: code/game/objects/effects/decals/cleanable/mess.dm:224
+public partial class obj_effect_decal_cleanable_vomit_nebula : obj_effect_decal_cleanable_vomit
+{
+    // tg: code/game/objects/effects/decals/cleanable/mess.dm:231
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        if (Dm.eq(dot, INITIALIZE_HINT_QDEL))
+            return dot;
+        update_appearance(UPDATE_OVERLAYS);
+        Dm.append(ref GLOB.nebula_vomits, this);
+        return dot;
+    }
+
+    // tg: code/game/objects/effects/decals/cleanable/mess.dm:238
+    public override async DmTask<object> update_overlays(params object[] __extra)
+    {
+        object dot = await base.update_overlays(__extra);
+        Dm.append(ref dot, emissive_appearance(icon, icon_state, this, alpha: alpha));
+        return dot;
+    }
+
+    // tg: code/game/objects/effects/decals/cleanable/mess.dm:242
+    public override object Destroy(float? force = null)
+    {
+        object dot = base.Destroy(force);
+
+        Dm.remove(GLOB.nebula_vomits, this);
+        return dot;
+    }
+}
+
+/// Nebula vomit with extra guests
+// tg: code/game/objects/effects/decals/cleanable/mess.dm:248
+public partial class obj_effect_decal_cleanable_vomit_nebula_worms : obj_effect_decal_cleanable_vomit_nebula
+{
+    // tg: code/game/objects/effects/decals/cleanable/mess.dm:250
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        if (Dm.eq(dot, INITIALIZE_HINT_QDEL))
+            return dot;
+        for (float i = 1, n = rand(2, 3); i <= n; i++)
+            Dm.@new<mob_living_basic_hivelord_brood>(loc);
         return dot;
     }
 }

@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 public partial class datum_export_stack : datum_export
 {
     // tg: code/modules/cargo/exports/sheets.dm:5
-    public override object get_amount(obj exported_item = null)
+    public override object get_amount(atom_movable exported_item = null)
     {
         if (exported_item is obj_item_stack S)
             return S.amount;

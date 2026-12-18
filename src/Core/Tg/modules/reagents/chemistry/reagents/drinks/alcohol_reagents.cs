@@ -845,15 +845,13 @@ public partial class datum_reagent_consumable_ethanol_devilskiss : datum_reagent
                 continue;
             Waiting.NoSleep(source.forceMove(get_turf(nearby_blood)));
             source.visible_message(span_warning(I18n.T("[] violently expels []!", nearby_blood, source)));
-            // crawl.exit_blood_effect(source): the blood crawl spell is inert (the slaughter demon, an antagonist, is not ported)
-            Dm.Deferred("code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1091", "on_bloodcrawl_consumed: crawl.exit_blood_effect(source) (the blood crawl spell and the slaughter demon are not ported)");
+            crawl.exit_blood_effect(source);
             return dot;
         }
         // Fuck it, just eject them, thanks to some split second cleaning
         Waiting.NoSleep(source.forceMove(get_turf(source)));
         source.visible_message(span_warning(I18n.T("[] appears from nowhere, covered in blood!", source)));
-        // crawl.exit_blood_effect(source): as above
-        Dm.Deferred("code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1096", "on_bloodcrawl_consumed: crawl.exit_blood_effect(source) (the blood crawl spell and the slaughter demon are not ported)");
+        crawl.exit_blood_effect(source);
         return dot;
     }
 }
@@ -2299,10 +2297,7 @@ public partial class datum_reagent_consumable_ethanol_poets_dream : datum_reagen
     public override async DmTask on_mob_metabolize(mob_living affected_mob = null, params object[] __extra)
     {
         await base.on_mob_metabolize(affected_mob, __extra);
-        if (InertSeam.IsInertType(typeof(datum_status_effect_grouped_heretic_dreams)))
-            Dm.Deferred("code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3457", "on_mob_metabolize: apply_status_effect(/datum/status_effect/grouped/heretic_dreams) (the heretic's dreams: the heretic is not ported, D333)");
-        else
-            await affected_mob.apply_status_effect(typeof(datum_status_effect_grouped_heretic_dreams), type);
+        await affected_mob.apply_status_effect(typeof(datum_status_effect_grouped_heretic_dreams), type);
     }
 
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3459

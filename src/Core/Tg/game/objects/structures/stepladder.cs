@@ -1,4 +1,4 @@
-// The port's own code (DV1443): the folding stepladder. Not a translation; tg has no stepladder. It stands on tg's pieces: the two-handed
+// The port's own code (DV1700): the folding stepladder. Not a translation; tg has no stepladder. It stands on tg's pieces: the two-handed
 // component (datums/components/twohanded.dm, as the potted plant), the deployable component (datums/components/deployable.dm), simple
 // rotation (datums/elements/rotation.dm), the ladder's timed climb (structures/ladders.dm start_travelling) and open space's fall blocking
 // (BLOCK_Z_IN_DOWN, turfs/open/_open.dm zPassIn).
@@ -16,7 +16,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 /// <summary>
-/// DEVIATION(DV1443): the folded stepladder, carried in both hands (it cannot be held in one). Used in hand it unfolds into
+/// DEVIATION(DV1700): the folded stepladder, carried in both hands (it cannot be held in one). Used in hand it unfolds into
 /// <see cref="obj_structure_stepladder"/> on the tile in front of the user, facing the user's way.
 /// </summary>
 [DmPath("/obj/item/stepladder")]
@@ -50,7 +50,7 @@ public partial class obj_item_stepladder : obj_item
 }
 
 /// <summary>
-/// DEVIATION(DV1443): the unfolded stepladder. Dense, pullable and rotatable. Its platform reaches the floor of the level above, so it is
+/// DEVIATION(DV1700): the unfolded stepladder. Dense, pullable and rotatable. Its platform reaches the floor of the level above, so it is
 /// climbed only into open space over it, and only from its two step sides (its dir and the opposite one); the climb takes
 /// <see cref="climb_time"/> and is announced as a ladder's is (DV371), so the clients draw the climber going up its steps. Open space over it
 /// holds whoever stands there (BLOCK_Z_IN_DOWN); a mob standing there reaches the ladder under its feet to climb down (DV425 reaches up only).

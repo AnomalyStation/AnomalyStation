@@ -434,7 +434,7 @@ public static partial class GlobalProcs
                 stack_trace("Lists should not be directly passed to qdel! You likely want either list.Cut(), QDEL_LIST(list), QDEL_LIST_ASSOC(list), or QDEL_LIST_ASSOC_VAL(list)", "code/controllers/subsystem/garbage.dm", 351);
             else if (!Dm.eq(to_delete, world))
                 stack_trace(Dm.text("Tried to qdel possibly invalid value: []", to_delete), "code/controllers/subsystem/garbage.dm", 353);
-            // tg: #ifndef DISABLE_DREAMLUAU ... #endif not translated (inactive in production)
+            DreamLuau.clear_ref_userdata(to_delete); // tg: DREAMLUAU_CLEAR_REF_USERDATA before the hard delete
             Dm.NotTranslated("code/controllers/subsystem/garbage.dm:357", "del(to_delete): hard delete is not translated (object-model.md section 7, DV7)");
             return;
         }

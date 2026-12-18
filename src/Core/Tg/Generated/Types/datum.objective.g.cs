@@ -775,9 +775,9 @@ public partial class datum_objective_accept_no_substitutes
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_antag.dm:1101
-[DmPath("/datum/objective/pick_path"), DmGeneratedOnly]
-public partial class datum_objective_pick_path : datum_objective
+// tg: code/modules/antagonists/heretic/heretic_antag.dm:1101 (the var block of a hand-written class)
+[DmPath("/datum/objective/pick_path")]
+public partial class datum_objective_pick_path
 {
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1101
     public datum_objective_pick_path()
@@ -787,9 +787,9 @@ public partial class datum_objective_pick_path : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_antag.dm:1106
-[DmPath("/datum/objective/minor_sacrifice"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_minor_sacrifice : datum_objective
+// tg: code/modules/antagonists/heretic/heretic_antag.dm:1106 (the var block of a hand-written class)
+[DmPath("/datum/objective/minor_sacrifice")]
+public partial class datum_objective_minor_sacrifice
 {
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1106
     public datum_objective_minor_sacrifice()
@@ -798,9 +798,9 @@ public partial class datum_objective_minor_sacrifice : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_antag.dm:1125
-[DmPath("/datum/objective/major_sacrifice"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_major_sacrifice : datum_objective
+// tg: code/modules/antagonists/heretic/heretic_antag.dm:1125 (the var block of a hand-written class)
+[DmPath("/datum/objective/major_sacrifice")]
+public partial class datum_objective_major_sacrifice
 {
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1125
     public datum_objective_major_sacrifice()
@@ -811,9 +811,9 @@ public partial class datum_objective_major_sacrifice : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_antag.dm:1137
-[DmPath("/datum/objective/heretic_research"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_heretic_research : datum_objective
+// tg: code/modules/antagonists/heretic/heretic_antag.dm:1137 (the var block of a hand-written class)
+[DmPath("/datum/objective/heretic_research")]
+public partial class datum_objective_heretic_research
 {
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1137
     public datum_objective_heretic_research()
@@ -823,9 +823,9 @@ public partial class datum_objective_heretic_research : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_antag.dm:1166
-[DmPath("/datum/objective/heretic_summon"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_heretic_summon : datum_objective
+// tg: code/modules/antagonists/heretic/heretic_antag.dm:1166 (the var block of a hand-written class)
+[DmPath("/datum/objective/heretic_summon")]
+public partial class datum_objective_heretic_summon
 {
     public float num_summoned = 0; // tg: code/modules/antagonists/heretic/heretic_antag.dm:1170
 
@@ -864,9 +864,9 @@ public partial class datum_objective_heretic_trapped : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/nightmare/nightmare.dm:37
-[DmPath("/datum/objective/nightmare_fluff"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_nightmare_fluff : datum_objective { }
+// tg: code/modules/antagonists/nightmare/nightmare.dm:37 (the var block of a hand-written class)
+[DmPath("/datum/objective/nightmare_fluff")]
+public partial class datum_objective_nightmare_fluff { }
 
 // tg: code/modules/antagonists/nukeop/datums/operative_support.dm:54 (the var block of a hand-written class)
 [DmPath("/datum/objective/overwatch")]
@@ -918,9 +918,9 @@ public partial class datum_objective_polaroid
     }
 }
 
-// tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:64
-[DmPath("/datum/objective/paradox_clone_replace"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_paradox_clone_replace : datum_objective
+// tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:64 (the var block of a hand-written class)
+[DmPath("/datum/objective/paradox_clone_replace")]
+public partial class datum_objective_paradox_clone_replace
 {
     public object name_and_job; // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:66
 
@@ -931,9 +931,9 @@ public partial class datum_objective_paradox_clone_replace : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate.dm:75
-[DmPath("/datum/objective/loot"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_loot : datum_objective
+// tg: code/modules/antagonists/pirate/pirate.dm:75 (the var block of a hand-written class)
+[DmPath("/datum/objective/loot")]
+public partial class datum_objective_loot
 {
     public obj_machinery_computer_piratepad_control cargo_hold; // tg: code/modules/antagonists/pirate/pirate.dm:75
     public float target_value = 50000; // tg: code/modules/antagonists/pirate/pirate.dm:77
@@ -987,9 +987,9 @@ public partial class datum_objective_united_nations
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/space_carp.dm:24
-[DmPath("/datum/objective/space_carp"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_space_carp : datum_objective
+// tg: code/modules/antagonists/space_dragon/space_carp.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/objective/space_carp")]
+public partial class datum_objective_space_carp
 {
     public datum_weakref rift; // tg: code/modules/antagonists/space_dragon/space_carp.dm:25
 
@@ -1000,9 +1000,9 @@ public partial class datum_objective_space_carp : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/space_dragon/space_dragon.dm:230
-[DmPath("/datum/objective/summon_carp"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_summon_carp : datum_objective
+// tg: code/modules/antagonists/space_dragon/space_dragon.dm:230 (the var block of a hand-written class)
+[DmPath("/datum/objective/summon_carp")]
+public partial class datum_objective_summon_carp
 {
     // tg: code/modules/antagonists/space_dragon/space_dragon.dm:230
     public datum_objective_summon_carp()
@@ -1069,9 +1069,9 @@ public partial class datum_objective_research_secrets : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/spiders/spiders.dm:24
-[DmPath("/datum/objective/spider"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_spider : datum_objective
+// tg: code/modules/antagonists/spiders/spiders.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/objective/spider")]
+public partial class datum_objective_spider
 {
     // tg: code/modules/antagonists/spiders/spiders.dm:24
     public datum_objective_spider()
@@ -1098,13 +1098,13 @@ public partial class datum_objective_venus_human_trap
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/sunwalkers.dm:30
-[DmPath("/datum/objective/sunwalker"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_sunwalker : datum_objective { }
+// tg: code/modules/antagonists/voidwalker/sunwalkers.dm:30 (the var block of a hand-written class)
+[DmPath("/datum/objective/sunwalker")]
+public partial class datum_objective_sunwalker { }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker.dm:36
-[DmPath("/datum/objective/voidwalker_objective"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_voidwalker_objective : datum_objective { }
+// tg: code/modules/antagonists/voidwalker/voidwalker.dm:36 (the var block of a hand-written class)
+[DmPath("/datum/objective/voidwalker_objective")]
+public partial class datum_objective_voidwalker_objective { }
 
 // tg: code/modules/antagonists/xeno/xeno.dm:85 (the var block of a hand-written class)
 [DmPath("/datum/objective/escape_captivity")]
@@ -1122,10 +1122,10 @@ public partial class datum_objective_bitrunning_glitch_fluff { }
 [DmPath("/datum/objective/bitrunner_ghost_fluff")]
 public partial class datum_objective_bitrunner_ghost_fluff { }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:3
-[DmPath("/datum/objective/revenant"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_revenant : datum_objective { }
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/objective/revenant")]
+public partial class datum_objective_revenant { }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:19
-[DmPath("/datum/objective/revenant_fluff"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_revenant_fluff : datum_objective { }
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_objectives.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/objective/revenant_fluff")]
+public partial class datum_objective_revenant_fluff { }

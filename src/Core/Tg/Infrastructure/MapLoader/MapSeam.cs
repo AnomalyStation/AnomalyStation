@@ -128,11 +128,32 @@ public static class MapSeam
 
         // Gaps S4d (D327): the converted Mafia maps, <MapsFolder>/minigame/mafia/<name>.as3dmap, at tg's _maps/minigame/mafia/<name>.dmm,
         // where /datum/map_template/mafia's New points its mappath
-        string mafiaMaps = Path.Combine(selection.MapsFolder, "minigame", "mafia");
-        if (Directory.Exists(mafiaMaps))
+        // The capture the flag arenas are mounted the same way, at _maps/minigame/CTF/<name>.dmm
+        foreach (string minigame in new[] { "mafia", "CTF" })
         {
-            foreach (string converted in Directory.GetFiles(mafiaMaps, "*" + MapText.Extension).OrderBy(f => f, StringComparer.Ordinal))
-                seam.WriteText("_maps/minigame/mafia/" + Path.GetFileNameWithoutExtension(converted) + ".dmm", File.ReadAllText(converted));
+            string minigameMaps = Path.Combine(selection.MapsFolder, "minigame", minigame);
+            if (!Directory.Exists(minigameMaps))
+                continue;
+            foreach (string converted in Directory.GetFiles(minigameMaps, "*" + MapText.Extension).OrderBy(f => f, StringComparer.Ordinal))
+                seam.WriteText("_maps/minigame/" + minigame + "/" + Path.GetFileNameWithoutExtension(converted) + ".dmm", File.ReadAllText(converted));
+        }
+
+        // The basketball stadiums, <MapsFolder>/minigame/basketball/<name>.as3dmap, at tg's _maps/minigame/basketball/<name>.dmm, where
+        // /datum/lazy_template/basketball's lazy_load finds them
+        string basketballMaps = Path.Combine(selection.MapsFolder, "minigame", "basketball");
+        if (Directory.Exists(basketballMaps))
+        {
+            foreach (string converted in Directory.GetFiles(basketballMaps, "*" + MapText.Extension).OrderBy(f => f, StringComparer.Ordinal))
+                seam.WriteText("_maps/minigame/basketball/" + Path.GetFileNameWithoutExtension(converted) + ".dmm", File.ReadAllText(converted));
+        }
+
+        // The deathmatch minigame's arenas, <MapsFolder>/minigame/deathmatch/<name>.as3dmap, at tg's _maps/minigame/deathmatch/<name>.dmm,
+        // where /datum/lazy_template/deathmatch's lazy_load finds them
+        string deathmatchMaps = Path.Combine(selection.MapsFolder, "minigame", "deathmatch");
+        if (Directory.Exists(deathmatchMaps))
+        {
+            foreach (string converted in Directory.GetFiles(deathmatchMaps, "*" + MapText.Extension).OrderBy(f => f, StringComparer.Ordinal))
+                seam.WriteText("_maps/minigame/deathmatch/" + Path.GetFileNameWithoutExtension(converted) + ".dmm", File.ReadAllText(converted));
         }
 
         // Gaps BR1 (D339): the converted virtual domains, <MapsFolder>/virtual_domains/<name>.as3dmap, at tg's _maps/virtual_domains/<name>.dmm,

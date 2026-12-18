@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // text overlays (status_display_text, drawn by the clients as world maptext, protocol version 74) and the global alert procs.
 // The greenscreen (the location indicator, the appearance holder, the greenscreen display and the captain-caster camera) is
 // translated in the syndicate campaign (D316). The evac display's USB port takes its circuit
-// component, which sets the displays' message or picture from a circuit. DEVIATION(DV12): the displays' emissive "outline" overlay is not created.
+// component, which sets the displays' message or picture from a circuit.
 
 // tg: code/game/machinery/status_display.dm:11  GLOBAL_DATUM_INIT(status_font, /datum/font, new /datum/font/tiny_unicode/size_12pt())
 public partial class datum_controller_global_vars : datum_controller
@@ -280,8 +280,7 @@ public partial class obj_machinery_status_display : obj_machinery
                 break;
         }
 
-        // DEVIATION(DV12): . += emissive_appearance(icon, "outline", src, alpha = src.alpha), the screen's glow on the emissive plane, is not
-        // created (lighting planes and emissives are not ported); the clients light the screen from the display's light (update_appearance).
+        Dm.append(ref dot, emissive_appearance(icon, "outline", this, alpha: alpha));
         return dot;
     }
 
@@ -1545,7 +1544,7 @@ public partial class obj_machinery_greenscreen_camera : obj_machinery
         else
         {
             Dm.append(ref dot, "camera_on");
-            // DEVIATION(DV12): . += emissive_appearance(icon, "camera_emissive", src, alpha = src.alpha), the glow on the emissive plane, is not created
+            Dm.append(ref dot, emissive_appearance(icon, "camera_emissive", this, alpha: alpha));
         }
         return dot;
     }

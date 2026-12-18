@@ -145,8 +145,7 @@ public partial class obj_machinery_button : obj_machinery
 
         if (!Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))) && !Dm.truthy(panel_open))
         {
-            // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]-light-mask", src, alpha = src.alpha)
-            Dm.Deferred("code/game/machinery/buttons.dm:118", "update_overlays: emissive_appearance of the button's light mask (DEVIATION DV12)");
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-light-mask", base_icon_state), this, alpha: alpha));
         }
         return dot;
     }

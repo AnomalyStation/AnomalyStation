@@ -9,14 +9,14 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the magic traps whole but the fugitive hunters' bounty trap (gaps ST5, D333). The traps lie nearly invisible (alpha 30);
-// a living thing stepping on one sets it off once a minute (not an effect or a ghost, not a mind it spares; one that blocks magic only
-// reveals it): it flares with sparks and fades back over its cooldown, and its charges run out into nothing; examined from a step
-// away it is revealed the same way. The shock trap electrocutes and paralyzes ten seconds, the flame trap sets a hotspot, the frost
-// trap freezes (minus 300 K and tg's freon status), the earth trap throws a rock up for twenty seconds, the unholy trap lets two
-// hostile proteons out and goes; the divine ward fades after two minutes. The bounty trap (`/obj/structure/trap/stun/hunter`,
-// `/obj/item/bountytrap`: a fugitive hunter's tool, which only fugitives set off) waits with the fugitive hunters (antagonists,
-// D333, not-translated.md 213). The var blocks are generated (D111).
+// The whole file: the traps lie nearly invisible (alpha 30); a living thing stepping on one sets it off once a minute (not an effect
+// or a ghost, not a mind it spares; one that blocks magic only reveals it): it flares with sparks and fades back over its cooldown,
+// and its charges run out into nothing; examined from a step away it is revealed the same way. The shock trap electrocutes and
+// paralyzes ten seconds, the flame trap sets a hotspot, the frost trap freezes (minus 300 K and tg's freon status), the earth trap
+// throws a rock up for twenty seconds, the unholy trap lets two hostile proteons out and goes; the divine ward fades after two
+// minutes. The fugitive hunters' bounty trap is an item set up on the floor: only a fugitive sets it off, which stuns them twenty
+// seconds and announces their area on the common channel, and the trap folds back into its item. The var blocks are generated
+// (D111).
 
 // tg: code/game/objects/structures/traps.dm:1
 public partial class obj_structure_trap : obj_structure
@@ -134,6 +134,126 @@ public partial class obj_structure_trap_stun : obj_structure_trap
     {
         await victim.electrocute_act(30, this, flags: SHOCK_NOGLOVES); // electrocute act does a message.
         await victim.Paralyze(stun_time);
+    }
+}
+
+// tg: code/game/objects/structures/traps.dm:99
+public partial class obj_structure_trap_stun_hunter : obj_structure_trap_stun
+{
+    // tg: code/game/objects/structures/traps.dm:110
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        time_between_triggers = 1 * SECONDS;
+        flare_message = span_warning(I18n.T("[] snaps shut!", this));
+        return dot;
+    }
+
+    // tg: code/game/objects/structures/traps.dm:115
+    public override object Destroy(float? force = null)
+    {
+        if (!QDELETED(stored_item))
+            qdel(stored_item);
+        stored_item = null;
+        return base.Destroy(force);
+    }
+
+    // tg: code/game/objects/structures/traps.dm:121
+    [SignalHandler]
+    public override void on_entered(datum source = null, atom_movable victim = null)
+    {
+        if (isliving(victim))
+        {
+            mob_living living_victim = (mob_living)victim;
+            if (!Dm.truthy(living_victim.mind?.has_antag_datum(typeof(datum_antagonist_fugitive))))
+                return;
+        }
+        caught = TRUE;
+        base.on_entered(source, victim);
+    }
+
+    // tg: code/game/objects/structures/traps.dm:129
+    public override async DmTask flare()
+    {
+        await base.flare();
+        turf our_turf = get_turf(this);
+        if (our_turf == null)
+            return;
+        await stored_item.forceMove(get_turf(this));
+        await forceMove(stored_item);
+        if (Dm.truthy(caught))
+        {
+            await stored_item.announce_fugitive();
+            caught = FALSE;
+        }
+    }
+}
+
+// tg: code/game/objects/structures/traps.dm:141
+public partial class obj_item_bountytrap : obj_item
+{
+    // tg: code/game/objects/structures/traps.dm:145
+    public obj_structure_trap_stun_hunter stored_trap;
+    // tg: code/game/objects/structures/traps.dm:146
+    public obj_item_radio radio;
+    // tg: code/game/objects/structures/traps.dm:147
+    public datum_effect_system_basic_spark_spread spark_system;
+
+    // tg: code/game/objects/structures/traps.dm:141
+    public obj_item_bountytrap()
+    {
+        name = "bounty trap";
+        desc = "A trap that only goes off when a fugitive steps on it, announcing the location and stunning the target. It's currently inactive.";
+        icon = Dm.resource("icons/obj/weapons/restraints.dmi");
+        icon_state = "bounty_trap_off";
+    }
+
+    // tg: code/game/objects/structures/traps.dm:149
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        radio = Dm.@new<obj_item_radio>(this);
+        radio.subspace_transmission = TRUE;
+        radio.canhear_range = 0;
+        radio.recalculateChannels();
+        spark_system = Dm.@new<datum_effect_system_basic_spark_spread>(this, 4, TRUE);
+        spark_system.attach(this);
+        name = Dm.text("[] #[]", name, rand(1, 999));
+        stored_trap = Dm.@new<obj_structure_trap_stun_hunter>(this);
+        stored_trap.name = name;
+        stored_trap.stored_item = this;
+        return dot;
+    }
+
+    // tg: code/game/objects/structures/traps.dm:162
+    public virtual async DmTask announce_fugitive()
+    {
+        await spark_system.start();
+        playsound(this, Dm.resource("sound/machines/ding.ogg"), 50, TRUE);
+        radio.talk_into(this, I18n.T("Fugitive has triggered this trap in the []!", get_area_name(this)), RADIO_CHANNEL_COMMON);
+    }
+
+    // tg: code/game/objects/structures/traps.dm:167
+    public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
+    {
+        turf target_turf = get_turf(this);
+        if (user == null || !Dm.truthy(await user.transferItemToLoc(this, target_turf)))//visibly unequips
+            return null;
+        to_chat(user, span_notice(I18n.T("You set up []. Examine while close to disarm it.", this)));
+        await stored_trap.forceMove(target_turf);//moves trap to ground
+        await forceMove(stored_trap);//moves item into trap
+        return null;
+    }
+
+    // tg: code/game/objects/structures/traps.dm:175
+    public override object Destroy(float? force = null)
+    {
+        if (!QDELETED(stored_trap))
+            qdel(stored_trap);
+        stored_trap = null;
+        QDEL_NULL(ref radio);
+        QDEL_NULL(ref spark_system);
+        return base.Destroy(force);
     }
 }
 

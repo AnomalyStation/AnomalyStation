@@ -33,7 +33,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // Not translated (not-translated.md 79): the game preferences window.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
-public static class PreferencesMenu
+public static partial class PreferencesMenu
 {
     // preferences/gender.ts
     private static readonly (string Gender, string Icon, string Text)[] Genders =
@@ -49,10 +49,97 @@ public static class PreferencesMenu
     {
         int window = (int)c.Data.Num("window");
         string title = window switch { 1 => "Game Preferences", 2 => "Keybindings", _ => "Character Preferences" };
-        UiNode content = window == 0
-            ? CharacterWindow(c)
-            : new UiNode(UiKind.NoticeBox) { Key = "game", Text = "The game preferences are not ported yet." };
+        UiNode content = window == 0 ? CharacterWindow(c) : GameWindow(c, window == 2);
         return c.Window(920, 770, title, content);
+    }
+
+    // GamePreferences/index.tsx GamePreferenceWindow: the Settings and Keybindings page buttons over the page (startingPage: Keybindings for window 2)
+    private static UiNode GameWindow(TguiContext c, bool startOnKeybindings)
+    {
+        string current = c.UseState("gamePage", startOnKeybindings ? "Keybindings" : "Settings");
+        UiNode Page(string text) => new UiNode(UiKind.StackItem) { Key = "page:" + text, Grow = 1 }.With(new UiNode(UiKind.Button)
+        {
+            Text = text, Fluid = true, TextAlign = "center", Selected = current == text, OnClick = () => c.SetState("gamePage", text),
+        });
+        return new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "pages" }.With(new UiNode(UiKind.Stack) { Fill = true }.With(Page("Settings"), Page("Keybindings"))),
+            new UiNode(UiKind.Divider) { Key = "divider" },
+            new UiNode(UiKind.StackItem) { Key = "content", Grow = 1 }.With(current == "Keybindings"
+                // DEVIATION(DV1581): tg's page lists the keybinding datums for BYOND's key capture; the port's keys are rebound on the Controls page of the
+                // client's options (D430), which sends them to the server (KeyLayout)
+                ? new UiNode(UiKind.NoticeBox) { Key = "keys", Text = "The keys are rebound on the Controls page of the options window (F10)." }
+                : GamePreferencesPage(c)));
+    }
+
+    // GamePreferences/GamePreferencesPage.tsx + TabbedMenu.tsx: every game preference of data.character_preferences.game_preferences in a section of its category
+    // (the categories sorted by name, the rows by name), under a search box that filters by name from two letters on. DEVIATION(DV1582): the category
+    // buttons that scroll to a section are left out; the sections are one scrolling list.
+    private static UiNode GamePreferencesPage(TguiContext c)
+    {
+        string search = c.UseState("gameSearch", "");
+        var rows = new SortedDictionary<string, List<(string Name, UiNode Row)>>(StringComparer.Ordinal);
+        foreach (KeyValuePair<string, UiValue> preference in c.Data.Get("character_preferences")?.Get("game_preferences")?.Fields ?? [])
+        {
+            bool known = GameFeatures.TryGetValue(preference.Key, out var feature);
+            string name = known ? feature.Name : preference.Key;
+            var label = new UiNode(UiKind.Box) { Key = "label", Text = name, Tooltip = known ? feature.Description : null };
+            UiNode input = known
+                ? GameValueInput(c, preference.Key, preference.Value, c.Data.Get("constant_data")?.Get(preference.Key), feature.Kind)
+                : new UiNode(UiKind.Box) { Key = "unknown", Bold = true, Color = "red", Text = "...is not filled out properly!!!" };
+            var row = new UiNode(UiKind.Stack) { Key = "row:" + preference.Key, Align = "center" }.With(
+                new UiNode(UiKind.StackItem) { Key = "name", Grow = 1 }.With(label), new UiNode(UiKind.StackItem) { Key = "input", Grow = 1 }.With(input));
+            string category = known ? feature.Category : "ERROR";
+            if (!rows.TryGetValue(category, out var list))
+                rows[category] = list = new();
+            list.Add((name, row));
+        }
+        var sections = new UiNode(UiKind.Stack) { Vertical = true };
+        foreach ((string category, var list) in rows)
+        {
+            var shown = list.Where(r => search.Length < 2 || r.Name.Contains(search, StringComparison.OrdinalIgnoreCase)).OrderBy(r => r.Name, StringComparer.Ordinal).ToList();
+            if (shown.Count > 0)
+                sections.With(new UiNode(UiKind.StackItem) { Key = "section:" + category }.With(new UiNode(UiKind.Section) { Title = category }.With(shown.Select(r => r.Row).ToArray())));
+        }
+        return new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "search" }.With(new UiNode(UiKind.Input)
+            {
+                Key = "gameSearch", Fluid = true, TextValue = search, OnCommit = v => c.SetState("gameSearch", v),
+            }),
+            new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(sections)));
+    }
+
+    // preferences/features/base.tsx FeatureValueInput for the game preferences: a toggle (the inverse ones show the opposite), a colour, a number with the
+    // constant data's bounds, or a dropdown of its choices; what has none of them is shown as its value
+    private static UiNode GameValueInput(TguiContext c, string key, UiValue value, UiValue serverData, string kind)
+    {
+        void Set(object v) => c.Act("set_preference", ("preference", key), ("value", v));
+        switch (kind)
+        {
+            case "check":
+                return new UiNode(UiKind.Button) { Key = key, Checkbox = value.Truthy, OnClick = () => Set(value.Truthy ? 0 : 1) };
+            case "checkinv":
+                return new UiNode(UiKind.Button) { Key = key, Checkbox = !value.Truthy, OnClick = () => Set(value.Truthy ? 0 : 1) };
+            case "color":
+                return ColorInput(c, key, value?.Text);
+        }
+        if (serverData?.Get("choices") is { } choices)
+        {
+            UiValue names = serverData.Get("display_names");
+            string Display(string choice) => names?.Get(choice)?.Text is string n && n.Length > 0 ? n : Capitalize(choice);
+            List<string> values = choices.Items.Select(i => i.Text).Where(t => t != null).ToList();
+            return new UiNode(UiKind.Dropdown)
+            {
+                Key = key, Options = values.Select(Display).ToList(), TextValue = value?.Text == null ? "" : Display(value.Text), Width = "100%",
+                OnSelected = text => Set(values.FirstOrDefault(v => Display(v) == text) ?? text),
+            };
+        }
+        if (serverData?.Get("minimum") != null || serverData?.Get("maximum") != null)
+            return new UiNode(UiKind.NumberInput)
+            {
+                Key = key, CommitOnly = true, Value = value?.Number ?? 0,
+                MinValue = serverData.Num("minimum", 0), MaxValue = serverData.Num("maximum", 100), Step = serverData.Num("step", 1), OnChange = v => Set(v),
+            };
+        return new UiNode(UiKind.Box) { Key = key, Text = value?.Text ?? TguiFormat.JsNumber(value?.Number ?? 0) };
     }
 
     // CharacterPreferences/index.tsx CharacterPreferenceWindow: the page in useState (Page.Main first) and the PageButtons that set it

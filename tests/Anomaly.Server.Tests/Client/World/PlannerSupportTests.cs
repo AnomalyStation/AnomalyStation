@@ -1,3 +1,4 @@
+using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.World;
 
@@ -85,15 +86,16 @@ public sealed class PlannerSupportTests
     }
 
     [Fact]
-    public void TheMetricsTableHasTwoTexelsPerEntry()
+    public void TheMetricsTableHasThreeTexelsPerEntry()
     {
         var atlas = new AtlasBuilder();
         atlas.Add(Picture(32, 32, 0, 0, 31, 31), 0, 0, trim: false);
         atlas.AddSwatch(0x00FF00FF);
         float[] metrics = atlas.Metrics();
-        Assert.Equal(16, metrics.Length);
+        Assert.Equal(24, metrics.Length); // place, quad, emissive mask
         Assert.Equal(32f, metrics[2]);
         Assert.Equal(2f, metrics[4]); // the 32 px picture is 2 m wide
+        Assert.Equal(0f, metrics[10]); // no emissive mask: the third texel stays empty
     }
 
     [Theory]
@@ -193,6 +195,24 @@ public sealed class PlannerSupportTests
     {
         List<WallBox> boxes = OccluderPlanner.Merge(new[] { (1, 1), (2, 1), (4, 1) }, 1);
         Assert.Equal(2, boxes.Count);
+    }
+
+    [Fact]
+    public void AnEyeInsideAWallLeavesOutItsChunksOccluder()
+    {
+        // A ghost on 1 5, inside the map's outer wall, looking into the room: from inside that wall's occluder box Godot's
+        // occlusion culling hid every mob and item behind it, so the box's chunk is the one left out.
+        var walls = new HashSet<(int, int, int)> { (1, 5, 1), (40, 70, 2) };
+        bool IsWall(int x, int y, int z) => walls.Contains((x, y, z));
+        static System.Numerics.Vector3 Eye(float x, float y, int z)
+            => new(TileSpace.WorldX(x), TileSpace.WorldY(z) + TileSpace.EyeHeight, TileSpace.WorldZ(y));
+
+        Assert.Equal((0, 0, 1), OccluderPlanner.EyeChunk(Eye(1, 5, 1), IsWall));
+        Assert.Equal((0, 0, 1), OccluderPlanner.EyeChunk(Eye(1.4f, 5.4f, 1), IsWall)); // anywhere in the wall's cell
+        Assert.Null(OccluderPlanner.EyeChunk(Eye(1.6f, 5, 1), IsWall)); // out of it, on the floor beside it
+        Assert.Null(OccluderPlanner.EyeChunk(Eye(2, 5, 1), IsWall));
+        Assert.Equal((ChunkPlanner.ChunkIndex(40), ChunkPlanner.ChunkIndex(70), 2), OccluderPlanner.EyeChunk(Eye(40, 70, 2), IsWall));
+        Assert.Null(OccluderPlanner.EyeChunk(Eye(40, 70, 1), IsWall)); // the same cell on the level below is no wall
     }
 
     [Fact]

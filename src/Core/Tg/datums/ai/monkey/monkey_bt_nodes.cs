@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps package C5); the var overrides and the subtrees' json paths are generated.
+// The whole file; the var overrides and the subtrees' json paths are generated.
 
 /// Base equip behavior; handles blacklist updates and key cleanup on finish
 // tg: code/datums/ai/monkey/monkey_bt_nodes.dm:10
@@ -302,6 +302,12 @@ public partial class datum_bt_node_ai_behavior_monkey_set_combat_target : datum_
         }
 
         mob_living target = pick_weight(valids) as mob_living;
+
+        if (EVLOG_ON(controller))
+        {
+            EVLOG_MAPTEXT(controller, EVLOG_CATEGORY_AI_TARGETING, Dm.text("[] has selected [] as a target for blackboard key []! Behavior: []", living_pawn, target, attack_target_key, this), get_turf(target), Dm.text("Target: []", target));
+            EVLOG_LINES(controller, EVLOG_CATEGORY_AI_TARGETING, "Line to target", get_turf(living_pawn), get_turf(target));
+        }
 
         living_pawn.set_combat_mode(TRUE);
         controller.set_blackboard_key(attack_target_key, target);

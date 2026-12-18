@@ -100,9 +100,9 @@ public partial class obj_effect_overlay_vis
     }
 }
 
-// tg: code/datums/components/hitsplat.dm:104
-[DmPath("/obj/effect/overlay/vis/hitsplat"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_overlay_vis_hitsplat : obj_effect_overlay_vis
+// tg: code/datums/components/hitsplat.dm:104 (the var block of a hand-written class)
+[DmPath("/obj/effect/overlay/vis/hitsplat")]
+public partial class obj_effect_overlay_vis_hitsplat
 {
     public float damage_amount = 0; // tg: code/datums/components/hitsplat.dm:112
     public float rounding = 1; // tg: code/datums/components/hitsplat.dm:114
@@ -122,13 +122,13 @@ public partial class obj_effect_overlay_vis_hitsplat : obj_effect_overlay_vis
     }
 }
 
-// tg: code/datums/components/hitsplat.dm:154
-[DmPath("/obj/effect/overlay/vis/hitsplat/lore_accurate"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_overlay_vis_hitsplat_lore_accurate : obj_effect_overlay_vis_hitsplat { }
+// tg: code/datums/components/hitsplat.dm:154 (the var block of a hand-written class)
+[DmPath("/obj/effect/overlay/vis/hitsplat/lore_accurate")]
+public partial class obj_effect_overlay_vis_hitsplat_lore_accurate { }
 
-// tg: code/datums/components/hitsplat.dm:165
-[DmPath("/obj/effect/overlay/vis/hitsplat/debugging"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_overlay_vis_hitsplat_debugging : obj_effect_overlay_vis_hitsplat
+// tg: code/datums/components/hitsplat.dm:165 (the var block of a hand-written class)
+[DmPath("/obj/effect/overlay/vis/hitsplat/debugging")]
+public partial class obj_effect_overlay_vis_hitsplat_debugging
 {
     // tg: code/datums/components/hitsplat.dm:165
     public obj_effect_overlay_vis_hitsplat_debugging()
@@ -2912,9 +2912,9 @@ public partial class obj_effect_portal_jaunt_tunnel
     }
 }
 
-// tg: code/game/objects/effects/powerup.dm:2
-[DmPath("/obj/effect/powerup"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_powerup : obj_effect
+// tg: code/game/objects/effects/powerup.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/effect/powerup")]
+public partial class obj_effect_powerup
 {
     public object respawn_time; // tg: code/game/objects/effects/powerup.dm:8
     public object lifetime; // tg: code/game/objects/effects/powerup.dm:10
@@ -2933,9 +2933,9 @@ public partial class obj_effect_powerup : obj_effect
     }
 }
 
-// tg: code/game/objects/effects/powerup.dm:56
-[DmPath("/obj/effect/powerup/health"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_powerup_health : obj_effect_powerup
+// tg: code/game/objects/effects/powerup.dm:56 (the var block of a hand-written class)
+[DmPath("/obj/effect/powerup/health")]
+public partial class obj_effect_powerup_health
 {
     public float heal_amount = 50; // tg: code/game/objects/effects/powerup.dm:64
     public float full_heal = 0; // tg: code/game/objects/effects/powerup.dm:66
@@ -2955,7 +2955,7 @@ public partial class obj_effect_powerup_health : obj_effect_powerup
 }
 
 // tg: code/game/objects/effects/powerup.dm:80
-[DmPath("/obj/effect/powerup/health/full"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/powerup/health/full"), DmGeneratedOnly]
 public partial class obj_effect_powerup_health_full : obj_effect_powerup_health
 {
     // tg: code/game/objects/effects/powerup.dm:80
@@ -2968,9 +2968,9 @@ public partial class obj_effect_powerup_health_full : obj_effect_powerup_health
     }
 }
 
-// tg: code/game/objects/effects/powerup.dm:86
-[DmPath("/obj/effect/powerup/ammo"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_powerup_ammo : obj_effect_powerup
+// tg: code/game/objects/effects/powerup.dm:86 (the var block of a hand-written class)
+[DmPath("/obj/effect/powerup/ammo")]
+public partial class obj_effect_powerup_ammo
 {
     // tg: code/game/objects/effects/powerup.dm:86
     public obj_effect_powerup_ammo()
@@ -2986,7 +2986,7 @@ public partial class obj_effect_powerup_ammo : obj_effect_powerup
 }
 
 // tg: code/game/objects/effects/powerup.dm:104
-[DmPath("/obj/effect/powerup/ammo/ctf"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/powerup/ammo/ctf"), DmGeneratedOnly]
 public partial class obj_effect_powerup_ammo_ctf : obj_effect_powerup_ammo
 {
     // tg: code/game/objects/effects/powerup.dm:104
@@ -2999,9 +2999,9 @@ public partial class obj_effect_powerup_ammo_ctf : obj_effect_powerup_ammo
     }
 }
 
-// tg: code/game/objects/effects/powerup.dm:110
-[DmPath("/obj/effect/powerup/speed"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_powerup_speed : obj_effect_powerup
+// tg: code/game/objects/effects/powerup.dm:110 (the var block of a hand-written class)
+[DmPath("/obj/effect/powerup/speed")]
+public partial class obj_effect_powerup_speed
 {
     // tg: code/game/objects/effects/powerup.dm:110
     public obj_effect_powerup_speed()
@@ -3013,9 +3013,9 @@ public partial class obj_effect_powerup_speed : obj_effect_powerup
     }
 }
 
-// tg: code/game/objects/effects/powerup.dm:122
-[DmPath("/obj/effect/powerup/mayhem"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_powerup_mayhem : obj_effect_powerup
+// tg: code/game/objects/effects/powerup.dm:122 (the var block of a hand-written class)
+[DmPath("/obj/effect/powerup/mayhem")]
+public partial class obj_effect_powerup_mayhem
 {
     // tg: code/game/objects/effects/powerup.dm:122
     public obj_effect_powerup_mayhem()
@@ -4900,9 +4900,9 @@ public partial class obj_effect_glowing_rune : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/transmutation_rune.dm:3
-[DmPath("/obj/effect/heretic_rune"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_heretic_rune : obj_effect
+// tg: code/modules/antagonists/heretic/transmutation_rune.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/effect/heretic_rune")]
+public partial class obj_effect_heretic_rune
 {
     public float is_in_use = 0; // tg: code/modules/antagonists/heretic/transmutation_rune.dm:13
 
@@ -4921,9 +4921,9 @@ public partial class obj_effect_heretic_rune : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/transmutation_rune.dm:267
-[DmPath("/obj/effect/heretic_rune/big"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_heretic_rune_big : obj_effect_heretic_rune
+// tg: code/modules/antagonists/heretic/transmutation_rune.dm:267 (the var block of a hand-written class)
+[DmPath("/obj/effect/heretic_rune/big")]
+public partial class obj_effect_heretic_rune_big
 {
     // tg: code/modules/antagonists/heretic/transmutation_rune.dm:267
     public obj_effect_heretic_rune_big()
@@ -5025,9 +5025,9 @@ public partial class obj_effect_scan_effect_cone : obj_effect_scan_effect
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:28
-[DmPath("/obj/effect/wisp_mobile"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_wisp_mobile : obj_effect
+// tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/effect/wisp_mobile")]
+public partial class obj_effect_wisp_mobile
 {
     public float move_delay = 5; // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:40
     public object can_move; // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:42
@@ -5566,9 +5566,9 @@ public partial class obj_effect_ctf : obj_effect
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:331
-[DmPath("/obj/effect/ctf/flag_reset"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_ctf_flag_reset : obj_effect_ctf
+// tg: code/modules/capture_the_flag/ctf_game.dm:331 (the var block of a hand-written class)
+[DmPath("/obj/effect/ctf/flag_reset")]
+public partial class obj_effect_ctf_flag_reset
 {
     public obj_item_ctf_flag flag; // tg: code/modules/capture_the_flag/ctf_game.dm:336
 
@@ -5583,9 +5583,9 @@ public partial class obj_effect_ctf_flag_reset : obj_effect_ctf
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:447
-[DmPath("/obj/effect/ctf/dead_barricade"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_ctf_dead_barricade : obj_effect_ctf
+// tg: code/modules/capture_the_flag/ctf_game.dm:447 (the var block of a hand-written class)
+[DmPath("/obj/effect/ctf/dead_barricade")]
+public partial class obj_effect_ctf_dead_barricade
 {
     public string game_id = "centcom"; // tg: code/modules/capture_the_flag/ctf_game.dm:451
     public datum_ctf_controller ctf_game; // tg: code/modules/capture_the_flag/ctf_game.dm:452

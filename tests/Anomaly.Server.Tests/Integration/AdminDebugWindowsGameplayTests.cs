@@ -915,6 +915,51 @@ public sealed class AdminDebugWindowsGameplayTests : IDisposable
     }
 
     [Fact]
+    public void Pathmap_testing_draws_the_reachable_turfs_of_a_clicked_start_and_then_the_path_to_a_target()
+    {
+        var (w, boss, _) = Start();
+        using (w)
+        {
+            Verb(w, boss, "test_pathfinding");
+            var sssp = In(w, () => Dm.each(w.MobOf(boss).actions).OfType<datum_action_innate_path_debug_sssp>().FirstOrDefault());
+            Assert.NotNull(sssp);
+
+            // the action asks for its distance and the space question, then waits for clicks
+            In(w, () => { w.World.usr = w.MobOf(boss); Waiting.Detach(sssp.Trigger(w.MobOf(boss))); return 0; });
+            w.Run(Second / 2);
+            Submit(w, boss, "NumberInputModal", UiValue.Of(6));
+            Choose(w, boss, "Yes");
+            Assert.Equal(Dm.TRUE, In(w, () => sssp.active));
+            Assert.Equal(6f, In(w, () => Dm.num(sssp.max_distance)));
+
+            turf a = Floor(w, boss, 2, 0);
+            turf b = Floor(w, boss, 4, 1);
+            Assert.True(boss.Session.Click(new ClickTarget(TargetKind.Turf, 0, (int)In(w, () => a.x), (int)In(w, () => a.y), (int)In(w, () => a.z), 16, 16), ClickButton.Left, ClickModifiers.None));
+            w.Run(3 * Second);
+            Assert.Same(a, In(w, () => sssp.source_turf));
+            Assert.NotNull(In(w, () => sssp.shown_map));
+            Assert.Same(a, In(w, () => sssp.shown_map.start));
+            // the start marker, and an arrow on every other turf the map reaches
+            int reached = In(w, () => (int)Dm.length(sssp.shown_map.next_closest));
+            Assert.True(reached > 2, "the map reaches the neighbours");
+            Assert.Equal(1 + reached - 1, ImageCount(w, "boss"));
+            Assert.True(In(w, () => Dm.num(sssp.shown_map.distances[(int)Dm.length(sssp.shown_map.distances)]) <= 6));
+
+            // a target turns the view into the path to it: start, end and an arrow for each step but the last
+            Assert.True(boss.Session.Click(new ClickTarget(TargetKind.Turf, 0, (int)In(w, () => b.x), (int)In(w, () => b.y), (int)In(w, () => b.z), 16, 16), ClickButton.Right, ClickModifiers.None));
+            w.Run(Second / 2);
+            Assert.Same(b, In(w, () => sssp.target_turf));
+            int steps = In(w, () => (int)Dm.length(sssp.shown_map.get_path_to(b)));
+            Assert.True(steps >= 2, "the map holds a path to the target");
+            Assert.Equal(2 + steps - 1, ImageCount(w, "boss"));
+
+            // turned off, the images leave the client
+            Verb(w, boss, "test_pathfinding");
+            Assert.Equal(0, ImageCount(w, "boss"));
+        }
+    }
+
+    [Fact]
     public void Pathfind_testing_turns_off_with_the_verb_and_takes_its_action_away()
     {
         var (w, boss, _) = Start();

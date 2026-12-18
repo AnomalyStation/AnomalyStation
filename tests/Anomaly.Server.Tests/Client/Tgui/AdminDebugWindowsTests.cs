@@ -4,7 +4,7 @@ using Anomaly.Protocol;
 
 namespace Anomaly.Server.Tests.Client.Tgui;
 
-/// <summary>The client's admin debug windows: the Controller Overview, the dependency graph, the Atmos Control Panel, the Behavior Tree Viewer, the Event Logger, the light windows, the colour blindness test, Filterrific and the chemical reaction tester.</summary>
+/// <summary>The client's admin debug windows: the Controller Overview, the dependency graph, the Atmos Control Panel, the Behavior Tree Viewer, the Event Logger, the light windows, the colour blindness test, Filterrific, the chemical reaction tester, the colour matrix editor and the matrix tester.</summary>
 public class AdminDebugWindowsTests
 {
     private readonly TguiLocalState _local = new();
@@ -19,7 +19,7 @@ public class AdminDebugWindowsTests
     [Fact]
     public void The_windows_are_registered()
     {
-        foreach (string name in new[] { "ControllerOverview", "MCDependencyDebug", "AtmosControlPanel", "BehaviorTreeViewer", "EventLogger", "LightSpawn", "LightController", "ColorBlindTester", "Filterrific", "ChemRecipeDebug" })
+        foreach (string name in new[] { "ControllerOverview", "MCDependencyDebug", "AtmosControlPanel", "BehaviorTreeViewer", "EventLogger", "LightSpawn", "LightController", "ColorBlindTester", "Filterrific", "ChemRecipeDebug", "ColorMatrixEditor", "MatrixMathTester" })
             Assert.NotNull(TguiInterfaces.Find(name));
     }
 
@@ -417,5 +417,45 @@ public class AdminDebugWindowsTests
         Assert.Contains("The buffer is empty.", bare.AllText());
         Assert.Contains("No reaction is running.", bare.AllText());
         Assert.True(ByKey(bare, "export").Disabled);
+    }
+
+    [Fact]
+    public void The_colour_matrix_editor_shows_twenty_entries_and_the_preview_and_confirms_on_the_second_click()
+    {
+        const string json = "{\"mapRef\":\"color_matrix_proxy_[0x5]\",\"currentColor\":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0]}";
+        UiNode tree = ColorMatrixEditor.Render(Context("ColorMatrixEditor", json));
+        string text = tree.AllText();
+        Assert.Contains("rr:", text);
+        Assert.Contains("cg:", text);
+        Assert.Contains("ca:", text);
+        Assert.Equal(20, tree.Walk().Count(n => n.Kind == UiKind.NumberInput));
+        Assert.Contains(tree.Walk(), n => n.Kind == UiKind.ByondUi && n.MapRef == "color_matrix_proxy_[0x5]" && n.MapPicture);
+
+        // gb (green into blue) is entry 6: the whole matrix goes with it
+        ByKey(tree, "input:6").OnChange(0.5);
+        Assert.Equal(("transition_color", "{\"color\":[1,0,0,0,0,1,0.5,0,0,0,1,0,0,0,0,1,0,0,0,0]}"), _acts[^1]);
+
+        ByKey(tree, "confirm").OnClick();
+        Assert.DoesNotContain(_acts, a => a.Action == "confirm");
+        tree = ColorMatrixEditor.Render(Context("ColorMatrixEditor", json));
+        ByKey(tree, "confirm").OnClick();
+        Assert.Equal("confirm", _acts[^1].Action);
+    }
+
+    [Fact]
+    public void The_matrix_tester_edits_a_component_and_sends_the_typed_scale()
+    {
+        const string json = "{\"matrix_a\":1,\"matrix_b\":0,\"matrix_c\":0,\"matrix_d\":0,\"matrix_e\":1,\"matrix_f\":0,\"pixelated\":512}";
+        UiNode tree = MatrixMathTester.Render(Context("MatrixMathTester", json));
+        Assert.Contains("1 (fixed value)", tree.AllText() + string.Concat(tree.Walk().Select(n => n.Tooltip)));
+        Assert.True(ByKey(tree, "pet").Selected);
+
+        ByKey(tree, "var:c").OnChange(4);
+        Assert.Equal(("change_var", "{\"var_name\":\"c\",\"var_value\":4}"), _acts[^1]);
+
+        ByKey(tree, "state:scaleX").OnChange(2);
+        tree = MatrixMathTester.Render(Context("MatrixMathTester", json));
+        ByKey(tree, "scale").OnClick();
+        Assert.Equal(("scale", "{\"x\":2,\"y\":1}"), _acts[^1]);
     }
 }

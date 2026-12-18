@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M7 lighting slice L1 (D168): the whole file, with its circuit component on the USB port. The wall light switch flips its
 // area's lightswitch and tells the area's machines through power_change (the fixtures switch on or off); the wall frame it
-// leaves is generated. A click on the wall it is drawn on flips it too (redirect_attack_hand_from_turf). Deferred leaf: the emissive glow (DEVIATION DV12). The var block is generated: tg's `area` is
+// leaves is generated. A click on the wall it is drawn on flips it too (redirect_attack_hand_from_turf). The var block is generated: tg's `area` is
 // an object there (the maps write a path or text; Initialize resolves it to the area instance, read through `the_area`).
 
 // tg: code/game/machinery/lightswitch.dm:2
@@ -89,8 +89,7 @@ public partial class obj_machinery_light_switch : obj_machinery
         object dot = await base.update_overlays(__extra);
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
             return await base.update_overlays(__extra);
-        // DEVIATION(DV12): . += emissive_appearance(icon, "[base_icon_state]-emissive[area.lightswitch ? "-on" : "-off"]", src, alpha = src.alpha)
-        Dm.Deferred("code/game/machinery/lightswitch.dm:71", "update_overlays: emissive_appearance of the switch's glow (DEVIATION DV12)");
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-emissive[]", base_icon_state, Dm.truthy(the_area.lightswitch) ? "-on" : "-off"), this, alpha: alpha));
         return dot;
     }
 

@@ -44,9 +44,9 @@ public partial class datum_export
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:425
-[DmPath("/datum/export/pirate"), DmGeneratedOnly, DmInert]
-public partial class datum_export_pirate : datum_export
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:425 (the var block of a hand-written class)
+[DmPath("/datum/export/pirate")]
+public partial class datum_export_pirate
 {
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:425
     public datum_export_pirate()
@@ -56,9 +56,9 @@ public partial class datum_export_pirate : datum_export
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:433
-[DmPath("/datum/export/pirate/ransom"), DmGeneratedOnly, DmInert]
-public partial class datum_export_pirate_ransom : datum_export_pirate
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:433 (the var block of a hand-written class)
+[DmPath("/datum/export/pirate/ransom")]
+public partial class datum_export_pirate_ransom
 {
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:433
     public datum_export_pirate_ransom()
@@ -75,9 +75,9 @@ public partial class datum_export_pirate_ransom : datum_export_pirate
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:483
-[DmPath("/datum/export/pirate/parrot"), DmGeneratedOnly, DmInert]
-public partial class datum_export_pirate_parrot : datum_export_pirate
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:483 (the var block of a hand-written class)
+[DmPath("/datum/export/pirate/parrot")]
+public partial class datum_export_pirate_parrot
 {
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:483
     public datum_export_pirate_parrot()
@@ -94,9 +94,9 @@ public partial class datum_export_pirate_parrot : datum_export_pirate
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:494
-[DmPath("/datum/export/pirate/cash"), DmGeneratedOnly, DmInert]
-public partial class datum_export_pirate_cash : datum_export_pirate
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:494 (the var block of a hand-written class)
+[DmPath("/datum/export/pirate/cash")]
+public partial class datum_export_pirate_cash
 {
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:494
     public datum_export_pirate_cash()
@@ -114,9 +114,9 @@ public partial class datum_export_pirate_cash : datum_export_pirate
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:506
-[DmPath("/datum/export/pirate/holochip"), DmGeneratedOnly, DmInert]
-public partial class datum_export_pirate_holochip : datum_export_pirate
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:506 (the var block of a hand-written class)
+[DmPath("/datum/export/pirate/holochip")]
+public partial class datum_export_pirate_holochip
 {
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:506
     public datum_export_pirate_holochip()

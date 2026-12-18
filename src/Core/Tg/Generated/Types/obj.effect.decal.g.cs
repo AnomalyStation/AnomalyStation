@@ -1539,9 +1539,9 @@ public partial class obj_effect_decal_cleanable_vomit_nanites : obj_effect_decal
     }
 }
 
-// tg: code/game/objects/effects/decals/cleanable/mess.dm:225
-[DmPath("/obj/effect/decal/cleanable/vomit/nebula"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_decal_cleanable_vomit_nebula : obj_effect_decal_cleanable_vomit
+// tg: code/game/objects/effects/decals/cleanable/mess.dm:225 (the var block of a hand-written class)
+[DmPath("/obj/effect/decal/cleanable/vomit/nebula")]
+public partial class obj_effect_decal_cleanable_vomit_nebula
 {
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:225
     public obj_effect_decal_cleanable_vomit_nebula()
@@ -1560,9 +1560,9 @@ public partial class obj_effect_decal_cleanable_vomit_nebula : obj_effect_decal_
     }
 }
 
-// tg: code/game/objects/effects/decals/cleanable/mess.dm:250
-[DmPath("/obj/effect/decal/cleanable/vomit/nebula/worms"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_decal_cleanable_vomit_nebula_worms : obj_effect_decal_cleanable_vomit_nebula { }
+// tg: code/game/objects/effects/decals/cleanable/mess.dm:250 (the var block of a hand-written class)
+[DmPath("/obj/effect/decal/cleanable/vomit/nebula/worms")]
+public partial class obj_effect_decal_cleanable_vomit_nebula_worms { }
 
 // tg: code/game/objects/effects/decals/cleanable/mess.dm:258 (the var block of a hand-written class)
 [DmPath("/obj/effect/decal/cleanable/vomit/old")]

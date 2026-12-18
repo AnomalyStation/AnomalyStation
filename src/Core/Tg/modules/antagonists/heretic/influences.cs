@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/influences.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.DmShim;
 using static Anomaly.Core.DmShim.Dm;
@@ -9,9 +10,93 @@ using static Anomaly.Core.Tg.Defines;
 
 namespace Anomaly.Core.Tg;
 
-public partial class datum_controller_global_vars
+/**
+ * #Reality smash tracker
+ *
+ * A global singleton data that tracks all the heretic
+ * influences ("reality smashes") that we've created,
+ * and all of the heretics (minds) that can see them.
+ *
+ * Handles ensuring all minds can see influences, generating
+ * new influences for new heretic minds, and allowing heretics
+ * to see new influences that are created.
+ */
+// tg: code/modules/antagonists/heretic/influences.dm:15
+public partial class datum_reality_smash_tracker : datum
 {
-    public datum_reality_smash_tracker reality_smash_track;
+    /// The number of influences spawned per heretic
+    // tg: code/modules/antagonists/heretic/influences.dm:2  #define NUM_INFLUENCES_PER_HERETIC 5
+    private const int NUM_INFLUENCES_PER_HERETIC = 5;
+
+    // tg: code/modules/antagonists/heretic/influences.dm:23
+    public override object Destroy(float? force = null)
+    {
+        if (GLOB.reality_smash_track == this)
+        {
+            stack_trace(Dm.text("[] was deleted. Heretics may no longer access any influences. Fix it, or call coder support.", type), "code/modules/antagonists/heretic/influences.dm", 25);
+            message_admins(Dm.text("The [] was deleted. Heretics may no longer access any influences. Fix it, or call coder support.", type));
+        }
+        QDEL_LIST(smashes);
+        tracked_heretics.Cut();
+        return base.Destroy(force);
+    }
+
+    /**
+     * Generates a set amount of reality smashes
+     * based on the number of already existing smashes
+     * and the number of minds we're tracking.
+     */
+    // tg: code/modules/antagonists/heretic/influences.dm:37
+    public virtual void generate_new_influences()
+    {
+        int how_many_can_we_make = 0;
+        for (int heretic_number = 1; heretic_number <= tracked_heretics.len; heretic_number++)
+            how_many_can_we_make += Math.Max(NUM_INFLUENCES_PER_HERETIC - heretic_number + 1, 1);
+
+        int location_sanity = 0;
+        while (smashes.len + num_drained < how_many_can_we_make && location_sanity < 100)
+        {
+            var chosen_location = get_safe_random_station_turf_equal_weight() as turf;
+
+            // We don't want them close to each other - at least 1 tile of separation
+            var nearby_things = range(1, chosen_location);
+            var what_if_i_have_one = Dm.locate_type(typeof(obj_effect_heretic_influence), nearby_things);
+            var what_if_i_had_one_but_its_used = Dm.locate_type(typeof(obj_effect_visible_heretic_influence), nearby_things);
+            if (what_if_i_have_one != null || what_if_i_had_one_but_its_used != null)
+            {
+                location_sanity++;
+                continue;
+            }
+
+            Dm.@new<obj_effect_heretic_influence>(chosen_location);
+        }
+    }
+
+    /**
+     * Adds a mind to the list of people that can see the reality smashes
+     *
+     * Use this whenever you want to add someone to the list
+     */
+    // tg: code/modules/antagonists/heretic/influences.dm:61
+    public virtual void add_tracked_mind(datum_mind heretic = null)
+    {
+        Dm.combine(tracked_heretics, heretic);
+
+        // If our heretic's on station, generate some new influences
+        if (ishuman(heretic.current) && !Dm.truthy(is_centcom_level(heretic.current.z)))
+            generate_new_influences();
+    }
+
+    /**
+     * Removes a mind from the list of people that can see the reality smashes
+     *
+     * Use this whenever you want to remove someone from the list
+     */
+    // tg: code/modules/antagonists/heretic/influences.dm:73
+    public virtual void remove_tracked_mind(datum_mind heretic = null)
+    {
+        Dm.remove(tracked_heretics, heretic);
+    }
 }
 
 public partial class obj_effect_heretic_influence : obj_effect
@@ -20,7 +105,6 @@ public partial class obj_effect_heretic_influence : obj_effect
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         var result = base.Initialize(mapload, __extra);
-        GLOB.reality_smash_track ??= Dm.@new<datum_reality_smash_tracker>();
         GLOB.reality_smash_track.smashes.Add(this);
         generate_name();
         var appearance = Dm.image(icon, this, real_icon_state, OBJ_LAYER);

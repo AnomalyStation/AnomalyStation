@@ -842,6 +842,7 @@ public partial class GameScene : Node3D
         {
             // D306: tg's world/Reboot ended the round: the connection waits on the host's lobby for the next one
             GD.Print("[anomaly] the round has ended: waiting for the next one");
+            _sound?.CarryOver(GetTree().Root); // the round-end song plays on over the screen between the rounds
             _leaving = true;
             _keepFeed = true;
             App.Instance.GoToBetweenRounds();
@@ -1093,7 +1094,7 @@ public partial class GameScene : Node3D
         Vector3 feet = hasOwn ? new Vector3(TileSpace.WorldX(pose.X), TileSpace.WorldY(pose.Z) + standHeight + pose.Rise, TileSpace.WorldZ(pose.Y)) : Vector3.Zero; // DV371: a level change's rise
         if (hasOwn && pose.Climb > 0f)
         {
-            // DV1443: on a ladder the eye bobs and sways with each rung
+            // DV1700: on a ladder the eye bobs and sways with each rung
             (float bobUp, float bobRight) = ClimbShake.Eye(now, pose.Climb);
             feet += new Vector3(MathF.Cos(_rig.Yaw) * bobRight, bobUp, -MathF.Sin(_rig.Yaw) * bobRight);
         }
@@ -1111,6 +1112,7 @@ public partial class GameScene : Node3D
             _rig.Rotation = new Vector3(_lensView.Pitch, _lensView.Yaw, 0f);
         }
         UpdateAiWallFade(delta);
+        _map.SetEyeOccluder(_rig.Camera.GlobalPosition);
         _aiLensObstructed = aiOrbit && AiLensInsideSolid(_rig.Camera.GlobalPosition);
         Vector2 window = GetViewport().GetVisibleRect().Size; // DV786: the docked bar pushes the view (last frame's layout; the HUD is laid out after)
         float offset = HudLayer.ViewMiddle is Vector2 middle ? middle.X - window.X / 2f : 0f;
@@ -1709,6 +1711,13 @@ public partial class GameScene : Node3D
                 }
                 case ScriptAction.Radial:
                 {
+                    if (_radialModel.ServerMenu != 0 && _radialModel.Phase == RadialPhase.Open)
+                    {
+                        // tg's radial is open: the right button would be its close button, so the slice is only aimed by its label now
+                        // and the script's next left click picks it (PickServerRadial), as a player aims and clicks
+                        AimScriptedRadial(step.Text);
+                        break;
+                    }
                     // slice T4c: the right button held at the crosshair (the radial opens after RadialModel.HoldSeconds), the entry aimed by its label
                     // at 0.5 s (fresh hints have come by then), then let go: the release chooses it (OnRightReleased)
                     Vector2 centre = GetViewport().GetVisibleRect().Size / 2f;

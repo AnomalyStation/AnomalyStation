@@ -31,7 +31,7 @@ public partial class obj_item_autosurgeon : obj_item
         if (stored_organ != null)
         {
             dot.Add(loaded_overlay);
-            // DEVIATION(DV12): . += emissive_appearance(icon, loaded_overlay, src), the glow on the emissive plane
+            dot.Add(emissive_appearance(icon, loaded_overlay as string, this));
         }
         return dot;
     }

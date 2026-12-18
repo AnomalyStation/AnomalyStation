@@ -1060,8 +1060,8 @@ public partial class datum_verb_metadata_client_showrevinfo : datum_verb_metadat
     }
 }
 
-// tg: code/modules/admin/verbs/admingame.dm:226
-[DmPath("/datum/verb_metadata/client/cmd_admin_godmode"), DmGeneratedOnly]
+// tg: code/modules/admin/verbs/admingame.dm:226 (the var block of a hand-written class)
+[DmPath("/datum/verb_metadata/client/cmd_admin_godmode")]
 public partial class datum_verb_metadata_client_cmd_admin_godmode : datum_verb_metadata_client
 {
     // tg: code/modules/admin/verbs/admingame.dm:226
@@ -1150,8 +1150,8 @@ public partial class datum_verb_metadata_client_anon_names : datum_verb_metadata
     }
 }
 
-// tg: code/modules/admin/verbs/grant_dna_infusion.dm:6
-[DmPath("/datum/verb_metadata/client/grant_dna_infusion"), DmGeneratedOnly]
+// tg: code/modules/admin/verbs/grant_dna_infusion.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/verb_metadata/client/grant_dna_infusion")]
 public partial class datum_verb_metadata_client_grant_dna_infusion : datum_verb_metadata_client
 {
     // tg: code/modules/admin/verbs/grant_dna_infusion.dm:6

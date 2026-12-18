@@ -9,11 +9,11 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the Download button and the blackbox tally. DEVIATION(DV1073): the file the admin picks (input as sound|null) comes through
+// The whole file but the blackbox tally. DEVIATION(DV1073): the file the admin picks (input as sound|null) comes through
 // the file prompt (Infrastructure/FilePromptSeam.cs), and what a client sends is not trusted: the name must be a plain name that still ends in
 // .ogg once tg's SANITIZE_FILENAME has run, and the bytes must be an Ogg Vorbis file (OggVorbis), neither of which BYOND's own dialog checks.
-// Play sends the track to the admin's own client through the internet sound channel (SEND_SOUND of a file the client does not have); Download (ftp) has
-// no counterpart in the port's client and tells the admin so. The rights are checked again after every prompt, as the admin may have been deadmined.
+// Play sends the track to the admin's own client through the internet sound channel (SEND_SOUND of a file the client does not have); Download (ftp)
+// sends the file to the admin's client, which offers its own save dialog (client.ftp). The rights are checked again after every prompt, as the admin may have been deadmined.
 
 public static partial class GlobalProcs
 {
@@ -117,14 +117,13 @@ public partial class datum_admin_verb_browse_jukebox_music : datum_admin_verb
                 string msg = Dm.text("[] deleted [] from the jukebox!", key_name_admin(user), choice);
                 message_admins(msg);
                 log_admin(msg);
-                // SSblackbox.record_feedback("associative", "jukebox_deletion", ...): the blackbox (not translated)
+                SSblackbox.record_feedback("associative", "jukebox_deletion", 1, Dm.list(Dm.kv("round_id", Dm.text("[]", GLOB.round_id)), Dm.kv("deletor", Dm.text("[]", key_name_admin(user))), Dm.kv("deleted", Dm.text("[]", choice))));
                 refresh_jukebox_songs();
                 break;
             }
             case "Download":
-                // user << ftp(file(path)): the admin's client has no way to be given a file to save
-                Dm.Deferred("code/modules/admin/verbs/jukebox_moderation.dm:57", "Jukebox Browse Music: Download (ftp of the file to the admin's computer)");
-                to_chat(user, span_warning("Download is not available in this client: the track is in the server's config/jukebox_music folder."));
+                // user << ftp(file(path)): the admin's client offers its save dialog
+                user.ftp(path);
                 break;
             default:
                 return;

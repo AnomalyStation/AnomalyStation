@@ -1593,9 +1593,9 @@ public partial class obj_effect_landmark_abductor_scientist : obj_effect_landmar
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:8
-[DmPath("/obj/effect/landmark/heretic"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_heretic : obj_effect_landmark
+// tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:8 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/heretic")]
+public partial class obj_effect_landmark_heretic
 {
     public string for_heretic_path = "Start Path"; // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:11
 
@@ -1608,7 +1608,7 @@ public partial class obj_effect_landmark_heretic : obj_effect_landmark
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:22
-[DmPath("/obj/effect/landmark/heretic/ash"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/heretic/ash"), DmGeneratedOnly]
 public partial class obj_effect_landmark_heretic_ash : obj_effect_landmark_heretic
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:22
@@ -1620,7 +1620,7 @@ public partial class obj_effect_landmark_heretic_ash : obj_effect_landmark_heret
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:26
-[DmPath("/obj/effect/landmark/heretic/flesh"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/heretic/flesh"), DmGeneratedOnly]
 public partial class obj_effect_landmark_heretic_flesh : obj_effect_landmark_heretic
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:26
@@ -1632,7 +1632,7 @@ public partial class obj_effect_landmark_heretic_flesh : obj_effect_landmark_her
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:30
-[DmPath("/obj/effect/landmark/heretic/void"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/heretic/void"), DmGeneratedOnly]
 public partial class obj_effect_landmark_heretic_void : obj_effect_landmark_heretic
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:30
@@ -1644,7 +1644,7 @@ public partial class obj_effect_landmark_heretic_void : obj_effect_landmark_here
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:34
-[DmPath("/obj/effect/landmark/heretic/rust"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/heretic/rust"), DmGeneratedOnly]
 public partial class obj_effect_landmark_heretic_rust : obj_effect_landmark_heretic
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:34
@@ -1656,7 +1656,7 @@ public partial class obj_effect_landmark_heretic_rust : obj_effect_landmark_here
 }
 
 // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:38
-[DmPath("/obj/effect/landmark/heretic/lock"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/heretic/lock"), DmGeneratedOnly]
 public partial class obj_effect_landmark_heretic_lock : obj_effect_landmark_heretic
 {
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:38
@@ -1667,9 +1667,9 @@ public partial class obj_effect_landmark_heretic_lock : obj_effect_landmark_here
     }
 }
 
-// tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:6
-[DmPath("/obj/effect/landmark/voidwalker_void"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_voidwalker_void : obj_effect_landmark
+// tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:6 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/voidwalker_void")]
+public partial class obj_effect_landmark_voidwalker_void
 {
     // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:6
     public obj_effect_landmark_voidwalker_void()

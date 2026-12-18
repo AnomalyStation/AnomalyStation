@@ -154,7 +154,7 @@ public partial class MapRenderer
         {
             if (!IsStandingOverlay(reference) || !_textures.TryGet(_tables, reference, ByondDir.South, 0, out ComposedRaster raster, out _))
                 continue;
-            Mesh mesh = StandingMeshes.GetValue(raster.Image, image => StandingMesh(image, raster.OriginX + AppearanceCompositor.DefaultIconSize / 2.0, pixel));
+            Mesh mesh = StandingMeshes.GetValue(raster.Image, image => StandingMesh(image, raster.Emission, raster.OriginX + AppearanceCompositor.DefaultIconSize / 2.0, pixel));
             if (mesh == null)
                 continue;
             var node = new MeshInstance3D { Name = "Standing", Mesh = mesh, Transform = new Transform3D(along, feet.Value), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
@@ -187,8 +187,9 @@ public partial class MapRenderer
             node.QueueFree();
     }
 
-    // The picture's solid, its lowest drawn row's bottom at the origin under the icon's middle (x: pixels from the picture's left); null when nothing is drawn.
-    private static Mesh StandingMesh(Raster image, double middleX, float pixel)
+    // The picture's solid, its lowest drawn row's bottom at the origin under the icon's middle (x: pixels from the picture's left), lit where its
+    // emission mask is (null: nowhere); null when nothing is drawn.
+    private static Mesh StandingMesh(Raster image, Raster emission, double middleX, float pixel)
     {
         int bottom = -1;
         for (int i = 3; i < image.Pixels.Length; i += 4)
@@ -220,6 +221,8 @@ public partial class MapRenderer
         _standingShader ??= GD.Load<Shader>("res://shaders/extruded_picture.gdshader");
         var material = new ShaderMaterial { Shader = _standingShader };
         material.SetShaderParameter("picture", ImageTexture.CreateFromImage(AppearanceTextures.ToImage(solid.Texture)));
+        if (emission != null)
+            material.SetShaderParameter("emission_mask", ImageTexture.CreateFromImage(AppearanceTextures.ToImage(solid.CropOf(emission))));
         mesh.SurfaceSetMaterial(0, material);
         return mesh;
     }
@@ -319,6 +322,8 @@ public partial class MapRenderer
         _standingShader ??= GD.Load<Shader>("res://shaders/extruded_picture.gdshader");
         var material = new ShaderMaterial { Shader = _standingShader };
         material.SetShaderParameter("picture", ImageTexture.CreateFromImage(AppearanceTextures.ToImage(image)));
+        if (sheet.Emission != null)
+            material.SetShaderParameter("emission_mask", ImageTexture.CreateFromImage(AppearanceTextures.ToImage(sheet.Emission)));
         mesh.SurfaceSetMaterial(0, material);
         // IgnoreOcclusionCulling: the wall occluders' coarse depth test culled the flat sheet's zero-height bounds from some sides
         var node = new MeshInstance3D { Name = "SheetOnBed", Mesh = mesh, Transform = new Transform3D(new Basis(Vector3.Up, bed.ModelYaw), bed.ModelOrigin + bed.CarryOffset),

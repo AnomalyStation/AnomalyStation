@@ -16,8 +16,9 @@ public class ConsoleTests
 {
     private static int AdminLogLines(IntegrationRig rig)
     {
+        // each bot's first login adds tg's "New login" line (client_procs.dm:535), which these console actions do not write
         using (rig.World.Enter())
-            return (int)GLOB.admin_activities.len;
+            return Dm.each(GLOB.admin_activities).Count(l => !Dm.str(l).Contains("for the first time", StringComparison.Ordinal));
     }
 
     [Fact]

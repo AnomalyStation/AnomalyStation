@@ -236,17 +236,17 @@ public sealed class AdminBuildModeGameplayTests : IDisposable
             long[] ids = In(w, () => buttons.Select(b => b.dm_id).ToArray());
             Assert.Equal(4, boss.Session.Replica.Screen.Values.Count(e => ids.Contains(e.Id)));
 
-            // the mode button opens the grid of modes (14 are translated: map export is not), a second click closes it
+            // the mode button opens the grid of modes (all 15 are translated), a second click closes it
             Click(w, boss, Screen(w, buttons[0]));
             int modes = In(w, () => (int)Dm.length(bm.modeswitch_buttons));
-            Assert.Equal(14, modes);
+            Assert.Equal(15, modes);
             Assert.All(In(w, () => Dm.each_cast<atom_movable_screen_buildmode_modeswitch>(bm.modeswitch_buttons).ToList()), b => Assert.True(In(w, () => Dm.@in(b, admin.screen))));
-            Assert.DoesNotContain(In(w, () => Dm.each_cast<atom_movable_screen_buildmode_modeswitch>(bm.modeswitch_buttons).Select(b => b.name).ToList()), n => n is "mapexport");
+            Assert.Contains("mapexport", In(w, () => Dm.each_cast<atom_movable_screen_buildmode_modeswitch>(bm.modeswitch_buttons).Select(b => b.name).ToList()));
             Assert.Contains("fill", In(w, () => Dm.each_cast<atom_movable_screen_buildmode_modeswitch>(bm.modeswitch_buttons).Select(b => b.name).ToList()));
-            // the submode that is not translated is listed as deferred
+            // no submode is left deferred
             IReadOnlyList<string> deferred = In(w, () => DmWorldState.Of(w.World).DeferredSites);
             Assert.DoesNotContain("code/modules/buildmode/submodes/proccall.dm:2", deferred);
-            Assert.Contains("code/modules/buildmode/submodes/map_export.dm:2", deferred);
+            Assert.DoesNotContain("code/modules/buildmode/submodes/map_export.dm:2", deferred);
             // the first button of the grid is a tile and a half below the corner, as tg's offsets
             Assert.Equal("NORTH:-48,WEST:16", In(w, () => (Dm.each_cast<atom_movable_screen_buildmode_modeswitch>(bm.modeswitch_buttons).First()).screen_loc));
             Click(w, boss, Screen(w, buttons[0]));

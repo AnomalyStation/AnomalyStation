@@ -156,7 +156,9 @@ public partial class obj_narsie : obj
     public override object vv_get_dropdown()
     {
         object dot = base.vv_get_dropdown();
-        Dm.Deferred("code/modules/power/singularity/narsie.dm:131", "vv_get_dropdown: the roundender's entry in the view variables panel (admin tooling, M10+)");
+        var dotList = (DmList)dot;
+        VV_DROPDOWN_OPTION(dotList, "", "--- /narsie ---");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_BEGIN_NARSIE_ROUNDEND, "Begin Nar'Sie Roundender");
         return dot;
     }
 

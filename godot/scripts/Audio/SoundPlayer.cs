@@ -381,6 +381,15 @@ public partial class SoundPlayer : Node
         // A one-shot the player finished on its own frees its voice (a frame after its start at least: Play() is not instant).
         foreach (VoiceRef v in Mixer.Active().ToList())
         {
+            if (_parked.TryGetValue(v, out var held))
+            {
+                if (now - held.At > ParkSeconds)
+                {
+                    _parked.Remove(v);
+                    Mixer.Missing(v, held.Start.Generation);
+                }
+                continue;
+            }
             bool playing = v.Pool == VoicePool.Positional ? _positional[v.Index].Playing : _centred[v.Index].Playing;
             double at = v.Pool == VoicePool.Positional ? _positionalAt[v.Index] : _centredAt[v.Index];
             if (!playing && now - at > 0.2)
@@ -412,6 +421,32 @@ public partial class SoundPlayer : Node
 
     private int Gen(VoiceRef v) => v.Pool == VoicePool.Positional ? _positionalGen[v.Index] : _centredGen[v.Index];
 
+    // Protocol 119: the starts of a server sound (a jukebox's uploaded track) whose file has not arrived, by voice. The file comes on the Media channel,
+    // which is not ordered against the sounds, so the voice stays the mixer's until the file starts it, a later command on the voice drops it, or
+    // ParkSeconds pass (the file never came: the play counts as missing). The last change of the voice is applied after the start.
+    private readonly Dictionary<VoiceRef, (VoiceCommand Start, VoiceCommand? Change, double At)> _parked = new();
+    private const double ParkSeconds = 30;
+
+    /// <summary>A server sound arrived and the library holds it (protocol 119): the starts that waited for it play now.</summary>
+    public void ServerSoundArrived(string path)
+    {
+        if (Mixer == null)
+            return;
+        foreach (VoiceRef v in _parked.Where(p => p.Value.Start.File == path).Select(p => p.Key).ToList())
+        {
+            _parked.Remove(v, out var held);
+            AudioStream stream = Library.Get(held.Start.File, held.Start.Repeat);
+            if (stream == null)
+            {
+                Mixer.Missing(v, held.Start.Generation);
+                continue;
+            }
+            Start(held.Start, stream, held.Start.FromSeconds);
+            if (held.Change is VoiceCommand change)
+                Change(change);
+        }
+    }
+
     private void Run(IReadOnlyList<VoiceCommand> commands)
     {
         // The list is the mixer's own: a missing file below must not call into the mixer while it is read.
@@ -421,7 +456,14 @@ public partial class SoundPlayer : Node
             switch (c.Op)
             {
                 case VoiceOp.Start:
+                    _parked.Remove(c.Voice);
                     AudioStream stream = Library.Get(c.File, c.Repeat);
+                    if (stream == null && Library.Awaits(c.File))
+                    {
+                        StopPlayer(c.Voice);
+                        _parked[c.Voice] = (c, null, App.NowSeconds);
+                        break;
+                    }
                     if (stream == null)
                     {
                         StopPlayer(c.Voice);
@@ -431,14 +473,25 @@ public partial class SoundPlayer : Node
                     Start(c, stream, c.FromSeconds);
                     break;
                 case VoiceOp.Change:
-                    Change(c);
+                    if (_parked.TryGetValue(c.Voice, out var parked))
+                        _parked[c.Voice] = (parked.Start, c, parked.At);
+                    else
+                        Change(c);
                     break;
                 case VoiceOp.Stop:
+                    _parked.Remove(c.Voice);
                     if (FadesOut(c.Channel))
                         FadeOut(c.Voice);
                     StopPlayer(c.Voice);
                     break;
                 case VoiceOp.Move:
+                    if (_parked.Remove(c.From, out var waiting))
+                    {
+                        // the sound moves on before its file came: it waits on its new voice (the move carries the sound's whole state)
+                        StopPlayer(c.From);
+                        _parked[c.Voice] = (c, null, waiting.At);
+                        break;
+                    }
                     AudioStream moving = StreamOf(c.From);
                     float at = PositionOf(c.From);
                     StopPlayer(c.From);
@@ -547,6 +600,30 @@ public partial class SoundPlayer : Node
         Tween tween = CreateTween();
         tween.TweenMethod(Callable.From<float>(g => fading.VolumeDb = SoundMixer.LinearToDb(g)), start, 0f, FadeOutSeconds);
         tween.TweenCallback(Callable.From(fading.QueueFree));
+    }
+
+    /// <summary>
+    /// Moves the one-shot effects that still play without a place (sounds sent to the player himself, as tg's round-end song is) into
+    /// players of their own under <paramref name="parent"/>, from where each was, each freed when it ends. BYOND keeps playing a client's
+    /// sounds through world/Reboot's reconnect, and tg plays the round-end song just before it (ticker.dm:849); here the round's scene
+    /// goes at once, so the game scene hands them over before it leaves.
+    /// </summary>
+    // DEVIATION(DV1378)
+    public void CarryOver(Node parent)
+    {
+        if (Mixer == null || parent == null)
+            return;
+        foreach (VoiceRef v in Mixer.Active())
+        {
+            VoiceState state = Mixer.Voice(v);
+            AudioStreamPlayer from = v.Pool == VoicePool.Centred ? _centred[v.Index] : null;
+            if (from == null || state.Repeat || SoundMixer.CategoryOf(state.Channel) != SoundCategory.Effects || !from.Playing || from.Stream == null)
+                continue;
+            var carried = new AudioStreamPlayer { Name = "Carried", Stream = from.Stream, Bus = from.Bus, VolumeDb = from.VolumeDb, PitchScale = from.PitchScale };
+            parent.AddChild(carried);
+            carried.Finished += carried.QueueFree;
+            carried.Play(from.GetPlaybackPosition());
+        }
     }
 
     private void StopPlayer(VoiceRef v)

@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Gaps H3 (D333, the bar): the whole file: the bar sign (picking a sign from the list, the area it renames, its neon light, the EMP and
 // the emag signs, repairing it with cable, the panel, taking it down) and its wall frame. The sign datums and the var blocks are
-// generated (D111). The light mask's emissive overlay is DV12 (the client draws the lit sign).
+// generated (D111).
 
 // tg: code/game/machinery/barsigns.dm:1
 public partial class obj_machinery_barsign : obj_machinery
@@ -88,8 +88,8 @@ public partial class obj_machinery_barsign : obj_machinery
         if ((Dm.truthy(Dm.bitand(machine_stat, NOPOWER)) && !Dm.truthy(Dm.bitand(machine_stat, EMPED))) || Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
             return dot;
 
-        // DEVIATION(DV12): if(chosen_sign && chosen_sign.light_mask) . += emissive_appearance(icon, "[chosen_sign.icon_state]-light-mask", src),
-        // the glow on the emissive plane, is not created; the client lights the sign by its own state.
+        if (chosen_sign is datum_barsign sign && Dm.truthy(sign.light_mask))
+            Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]-light-mask", sign.icon_state), this));
         return dot;
     }
 
@@ -321,7 +321,7 @@ public partial class obj_machinery_barsign : obj_machinery
         if (picked_name == null)
             return;
         set_sign_by_name(picked_name);
-        // tg: barsigns.dm:220  SSblackbox.record_feedback("tally", "barsign_picked", 1, chosen_sign.type): the statistics (the statistics database, not ported)
+        SSblackbox.record_feedback("tally", "barsign_picked", 1, chosen_sign?.GetType()); // tg: barsigns.dm:220
     }
 }
 

@@ -77,6 +77,9 @@ public sealed class Session
     /// <summary>M10 slice I: when the key was last seen before this connection (tg's lastseen), for its unread notes; null for a new key.</summary>
     public string LastSeenBefore { get; set; }
 
+    /// <summary>D448: the day the launcher account was made (<c>yyyy-MM-dd</c>, tg's account_join_date), when the login's token names it; else null.</summary>
+    public string AccountJoinDate { get; init; }
+
     /// <summary>The transport connection (null in a replay).</summary>
     public IConnection Connection { get; }
 
@@ -163,6 +166,9 @@ public sealed class Session
     /// <summary>Version 113: the minimap window's mouse (<see cref="Limits.MinimapInputRate"/>).</summary>
     internal TokenBucket MinimapInputBucket = new(Limits.MinimapInputRate);
 
+    /// <summary>Version 119: the key layout messages (<see cref="Limits.KeyLayoutRate"/>).</summary>
+    internal TokenBucket KeyLayoutBucket = new(Limits.KeyLayoutRate);
+
     /// <summary>Version 113 (D430): the last MinimapDisplay message this join's client got, null before the first.</summary>
     public byte[] MinimapDisplaySent { get; set; }
 
@@ -175,6 +181,12 @@ public sealed class Session
 
     /// <summary>Version 107: the internet sound messages sent to this client (a play or a stop).</summary>
     public int InternetSoundsSent { get; set; }
+
+    /// <summary>Version 119: the server's files sent to this client (an uploaded sound its sounds name, or a file offered to save).</summary>
+    public int ServerFilesSent { get; set; }
+
+    /// <summary>Version 119: the server sounds already sent to this client (it keeps them in memory), each sent once.</summary>
+    internal HashSet<string> ServerSounds { get; } = new(StringComparer.Ordinal);
 
     /// <summary>Version 101: the long window action being received (its params' JSON so far), or null; <see cref="UiActFirst"/> is its first part.</summary>
     internal System.IO.MemoryStream UiActBody { get; set; }

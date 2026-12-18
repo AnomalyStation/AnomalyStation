@@ -78,8 +78,8 @@ public partial class obj_machinery_oven : obj_machinery
         else
         {
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_lid_closed", base_icon_state)));
-            // DEVIATION(DV12): if(length(used_tray?.contents)) . += emissive_appearance(icon, "[base_icon_state]_light_mask", src, alpha = src.alpha),
-            // the glow on the emissive plane, is not created
+            if (Dm.truthy(Dm.length(used_tray?.contents)))
+                Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_light_mask", base_icon_state), this, alpha: alpha));
         }
         return dot;
     }

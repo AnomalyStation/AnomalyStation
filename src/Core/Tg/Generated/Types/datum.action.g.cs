@@ -1151,9 +1151,9 @@ public partial class datum_action_changeling_expel_worm
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:34
-[DmPath("/datum/action/cancel_crucible_soul"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cancel_crucible_soul : datum_action
+// tg: code/modules/antagonists/heretic/status_effects/buffs.dm:34 (the var block of a hand-written class)
+[DmPath("/datum/action/cancel_crucible_soul")]
+public partial class datum_action_cancel_crucible_soul
 {
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:34
     public datum_action_cancel_crucible_soul()
@@ -1165,9 +1165,9 @@ public partial class datum_action_cancel_crucible_soul : datum_action
     }
 }
 
-// tg: code/modules/antagonists/spy/spy.dm:216
-[DmPath("/datum/action/backup_uplink"), DmGeneratedOnly, DmInert]
-public partial class datum_action_backup_uplink : datum_action
+// tg: code/modules/antagonists/spy/spy.dm:216 (the var block of a hand-written class)
+[DmPath("/datum/action/backup_uplink")]
+public partial class datum_action_backup_uplink
 {
     public DmList valid_types; // tg: code/modules/antagonists/spy/spy.dm:218
 
@@ -1379,9 +1379,9 @@ public partial class datum_action_consume_fleshblob : datum_action_consume
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:24
-[DmPath("/datum/action/mirror_talk"), DmGeneratedOnly, DmInert]
-public partial class datum_action_mirror_talk : datum_action
+// tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/action/mirror_talk")]
+public partial class datum_action_mirror_talk
 {
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:24
     public datum_action_mirror_talk()

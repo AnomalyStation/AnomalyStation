@@ -272,7 +272,15 @@ public static class ProtocolVersion
     /// that pulls it. The clients draw a rider where its seat is drawn and a pulled thing following its puller.
     /// Version 117 (docs/ai/specs/protocol.md section 121; MessagesV117.cs): the <see cref="ActionKind.ObjectRange"/> action, the client's object distance in
     /// chunks, which the server's interest uses as its far radius for that client.
-    public const ushort Current = 117;
+    /// Version 118 (docs/ai/specs/protocol.md section 122; no new bytes): appearances carry tg's emissive overlays (plane 13), which the client reads
+    /// as the picture's emission mask; an older client would paint them as shapes.
+    /// Version 119 (docs/ai/specs/protocol.md section 123; MessagesV119.cs): the ServerFile message (id 46), a file of the server's on the Media
+    /// channel: an uploaded sound the client's sounds name (a jukebox's track), or a file the player is offered to save through their own dialog.
+    /// Version 119 also (docs/ai/specs/protocol.md section 123): the KeyLayout message (id 47), the keys the player has bound to tg's keybinding datums,
+    /// so the server's tutorial names the player's real key.
+    /// Version 119 also carries (Codec.V119.VisChildren.cs) a world entity's clickable vis_contents children
+    /// (<see cref="NetField.VisChildren"/>), which the client hit-tests in the entity's picture: a click on the steak on a griddle names the steak.
+    public const ushort Current = 119;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

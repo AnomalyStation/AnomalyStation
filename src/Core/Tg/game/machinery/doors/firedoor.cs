@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // closes the row), activation and reset with the area's fire effect and fire alarm, crack_open and its release, the power
 // signals, the knock on a closed firelock, the weld, the crowbar hold and toggle, the pictures, the door animation timing,
 // open, close and Moved; the knock and bash sounds (M4b audio slice 1); the fire alarm siren (/datum/looping_sound/firealarm,
-// M4b audio slice 5). Deferred leaves: the hazard lights' emissive (DEVIATION DV12) and the weld log line. Generated
+// M4b audio slice 5). Deferred leaf: the weld log line. Generated
 // live-partial stubs: add_context (M9), the AI's and cyborgs' clicks and the pseudocircuit (since silicons SI2; the alien's since gaps X5) and the ninja's
 // drain (M10+). M5 slice 10: the bolt lock (screwdriver) and the unbolting (wrench) of a welded firelock, on_deconstruction
 // (the frame or the electronics) and the firelock frame (/obj/structure/firelock_frame and its heavy and border_only
@@ -799,9 +799,10 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
             hazards.pixel_w = light_xoffset;
             hazards.pixel_z = light_yoffset;
             Dm.append(ref dot, hazards);
-            // DEVIATION(DV12): emissive_appearance (__HELPERS/lighting.dm:2), the hazard lights' glow on the emissive plane, is
-            // not created (lighting planes and emissives are not ported).
-            Dm.Deferred("code/game/machinery/doors/firedoor.dm:662", "update_overlays: emissive_appearance of the hazard lights (DEVIATION DV12)");
+            hazards = (mutable_appearance)emissive_appearance(icon, Dm.text("[]", Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) ? "firelock_alarm_type_emag" : alarm_type), this, alpha: alpha);
+            hazards.pixel_w = light_xoffset;
+            hazards.pixel_z = light_yoffset;
+            Dm.append(ref dot, hazards);
         }
         return dot;
     }

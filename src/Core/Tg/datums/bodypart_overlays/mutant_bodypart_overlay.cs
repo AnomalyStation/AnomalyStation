@@ -52,7 +52,11 @@ public partial class datum_bodypart_overlay_mutant : datum_bodypart_overlay
     {
         inherit_color(limb); // If draw_color is not set yet, go ahead and do that
         object created_overlays = await base.get_overlay(limb, layer_index, layer_real);
-        // tg: :46-53  the emissive layers of a sprite accessory: DEVIATION(DV12), emissives are not ported
+        if (sprite_datum != null && !Dm.eq(sprite_datum.icon_state, SPRITE_ACCESSORY_NONE))
+        {
+            if (Dm.@in(layer_index, sprite_datum.emissive_layers))
+                Dm.append(ref created_overlays, emissive_appearance(sprite_datum.icon, build_icon_state(layer_index, limb) as string, limb, Dm.num(layer_real)));
+        }
         return created_overlays;
     }
 

@@ -337,7 +337,7 @@ public partial class obj_item_soulstone : obj_item
         to_chat(occupant, span_userdanger(I18n.T("[] holds you up briefly, then forces you into []!", user, target_toolbox)));
         to_chat(occupant, span_deadsay(I18n.T("<b>Your eternal soul has been sacrificed to restore the soul of a toolbox. Them's the breaks!</b>")));
 
-        Dm.Deferred("code/modules/antagonists/wizard/equipment/soulstone.dm:265", "occupant.client?.give_award(/datum/award/achievement/misc/toolbox_soul, occupant): the achievements (D332)");
+        occupant.client?.give_award(typeof(datum_award_achievement_misc_toolbox_soul), occupant);
         occupant.death_message = I18n.T("shrieks out in unholy pain as [] soul is absorbed into []!", occupant.p_their(), target_toolbox);
         await release_shades(user, TRUE);
         await occupant.death();

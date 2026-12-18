@@ -10,9 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps E4b (D327): the whole file, the space vines' controller (the vines it owns, their growth queue, the spread rate and cap, the
-// mutation chance and the severity cap; the last vine's death leaves a kudzu seed pack with the cluster's stats) but its view
-// variables menu (vv_get_dropdown, vv_do_topic: the admins' Delete Vines, rules 13; live-partial.txt rows). The var block is
-// generated (D111).
+// mutation chance and the severity cap; the last vine's death leaves a kudzu seed pack with the cluster's stats; the admins'
+// Delete Vines in View Variables). The var block is generated (D111).
 
 ///A list of the possible mutations for a vine
 // tg: code/modules/events/space_vines/vine_controller.dm:2  GLOBAL_LIST_INIT(vine_mutations_list, init_vine_mutation_list())
@@ -99,8 +98,31 @@ public partial class datum_spacevine_controller : datum
         }
     }
 
-    // tg: code/modules/events/space_vines/vine_controller.dm:49  vv_get_dropdown and :54 vv_do_topic (the Delete Vines option of
-    // the view variables menu): admin tooling (rules 13), live-partial.txt rows.
+    // tg: code/modules/events/space_vines/vine_controller.dm:49
+    public override object vv_get_dropdown()
+    {
+        object dot = base.vv_get_dropdown();
+        var dotList = (DmList)dot;
+        VV_DROPDOWN_OPTION(dotList, "", "--- /spacevine_controller ---");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_SPACEVINE_PURGE, "Delete Vines");
+        return dot;
+    }
+
+    // tg: code/modules/events/space_vines/vine_controller.dm:54
+    public override async DmTask<object> vv_do_topic(DmList href_list = null)
+    {
+        object dot = await base.vv_do_topic(href_list);
+
+        if (!Dm.truthy(dot))
+            return dot;
+
+        if (Dm.truthy(href_list[VV_HK_SPACEVINE_PURGE]))
+        {
+            if (Dm.eq(await tgui_alert(usr, "Are you sure you want to delete this spacevine cluster?", "Delete Vines", Dm.list("Yes", "No")), "Yes"))
+                DeleteVines();
+        }
+        return dot;
+    }
 
     // tg: code/modules/events/space_vines/vine_controller.dm:64
     public virtual void DeleteVines() //this is kill

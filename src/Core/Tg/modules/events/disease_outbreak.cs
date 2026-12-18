@@ -59,7 +59,7 @@ public partial class datum_round_event_control_disease_outbreak : datum_round_ev
 public partial class datum_round_event_disease_outbreak : datum_round_event
 {
     /// How long the virus stays hidden before announcement
-    private const float ADV_ANNOUNCE_DELAY = 75;
+    internal const float ADV_ANNOUNCE_DELAY = 75;
 
     // tg: code/modules/events/disease_outbreak.dm:104
     public override async DmTask announce__proc(object fake = null)
@@ -152,19 +152,19 @@ public partial class datum_round_event_disease_outbreak : datum_round_event
 public partial class datum_round_event_disease_outbreak_advanced : datum_round_event_disease_outbreak
 {
     /// Advanced virus lower limit for symptoms
-    private const float ADV_MIN_SYMPTOMS = 3;
+    internal const float ADV_MIN_SYMPTOMS = 3;
     /// Advanced virus upper limit for symptoms
-    private const float ADV_MAX_SYMPTOMS = 4;
+    internal const float ADV_MAX_SYMPTOMS = 4;
     /// Numerical define for medium severity advanced virus
-    private const float ADV_DISEASE_MEDIUM = 1;
+    internal const float ADV_DISEASE_MEDIUM = 1;
     /// Numerical define for harmful severity advanced virus
-    private const float ADV_DISEASE_HARMFUL = 3;
+    internal const float ADV_DISEASE_HARMFUL = 3;
     /// Numerical define for dangerous severity advanced virus
-    private const float ADV_DISEASE_DANGEROUS = 5;
+    internal const float ADV_DISEASE_DANGEROUS = 5;
     /// Percentile for low severity advanced virus
-    private const float ADV_RNG_LOW = 40;
+    internal const float ADV_RNG_LOW = 40;
     /// Percentile for mid severity advanced virus
-    private const float ADV_RNG_MID = 85;
+    internal const float ADV_RNG_MID = 85;
 
     /**
      * Generate virus base values
@@ -242,17 +242,19 @@ public partial class datum_round_event_disease_outbreak_advance : datum_round_ev
 public partial class datum_disease_advance_random_event : datum_disease_advance_random
 {
     /// How long the virus stays hidden before announcement
-    private const float ADV_ANNOUNCE_DELAY = 75;
+    internal const float ADV_ANNOUNCE_DELAY = 75;
     /// Numerical define for harmful severity advanced virus
-    private const float ADV_DISEASE_HARMFUL = 3;
+    internal const float ADV_DISEASE_HARMFUL = 3;
     /// Numerical define for dangerous severity advanced virus
-    private const float ADV_DISEASE_DANGEROUS = 5;
+    internal const float ADV_DISEASE_DANGEROUS = 5;
     /// Percentile for high vs. low transmissibility
-    private const float ADV_SPREAD_THRESHOLD = 85;
+    internal const float ADV_SPREAD_THRESHOLD = 85;
     /// Admin custom low spread
-    private const float ADV_SPREAD_FORCED_LOW = 0;
+    internal const float ADV_SPREAD_FORCED_LOW = 0;
     /// Admin custom high spread
-    private const float ADV_SPREAD_FORCED_HIGH = 90;
+    internal const float ADV_SPREAD_FORCED_HIGH = 90;
+    /// Admin custom mid spread
+    internal const float ADV_SPREAD_FORCED_MID = 70;
 
     /**
      * Generate advanced virus
@@ -438,5 +440,141 @@ public partial class datum_disease_advance_random_event : datum_disease_advance_
             update_spread_flags(DISEASE_SPREAD_BLOOD | DISEASE_SPREAD_CONTACT_FLUIDS | DISEASE_SPREAD_CONTACT_SKIN | DISEASE_SPREAD_AIRBORNE);
             spread_text = "Respiration";
         }
+    }
+}
+
+///Handles checking and alerting admins about the number of valid candidates
+// tg: code/modules/events/disease_outbreak.dm:69
+public partial class datum_event_admin_setup_minimum_candidate_requirement_disease_outbreak : datum_event_admin_setup_minimum_candidate_requirement
+{
+    // tg: code/modules/events/disease_outbreak.dm:72
+    public override object count_candidates()
+    {
+        var disease_control = (datum_round_event_control_disease_outbreak)event_control;
+        disease_control.generate_candidates(); //can_spawn_event() is bypassed by admin_setup, so this makes sure that the candidates are still generated
+        return length(disease_control.disease_candidates);
+    }
+}
+
+///Handles actually selecting whicch disease will spawn.
+// tg: code/modules/events/disease_outbreak.dm:79
+public partial class datum_event_admin_setup_listed_options_disease_outbreak : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/disease_outbreak.dm:84
+    public override object get_list()
+    {
+        return subtypesof(typeof(datum_disease));
+    }
+
+    // tg: code/modules/events/disease_outbreak.dm:87
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        object virus;
+        if (Dm.eq(chosen, special_run_option))
+            virus = pick(get_list());
+        else
+            virus = chosen;
+        ((datum_round_event_disease_outbreak)@event).virus_type = virus as Type;
+        return null;
+    }
+}
+
+/**
+ * Admin virus customization
+ *
+ * If the admin wishes, give them the opportunity to select the severity and number of symptoms.
+ */
+// tg: code/modules/events/disease_outbreak.dm:191
+public partial class datum_event_admin_setup_listed_options_disease_outbreak_advanced_severity : datum_event_admin_setup_listed_options_disease_outbreak_advanced
+{
+    // tg: code/modules/events/disease_outbreak.dm:195
+    public override object get_list()
+    {
+        return Dm.list("Medium", "Harmful", "Dangerous");
+    }
+
+    // tg: code/modules/events/disease_outbreak.dm:198
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var advanced = (datum_round_event_disease_outbreak_advanced)@event;
+        switch (Dm.str(chosen))
+        {
+            case "Medium":
+                advanced.requested_severity = datum_round_event_disease_outbreak_advanced.ADV_DISEASE_MEDIUM;
+                break;
+            case "Harmful":
+                advanced.requested_severity = datum_round_event_disease_outbreak_advanced.ADV_DISEASE_HARMFUL;
+                break;
+            case "Dangerous":
+                advanced.requested_severity = datum_round_event_disease_outbreak_advanced.ADV_DISEASE_DANGEROUS;
+                break;
+            case "Random":
+                advanced.requested_severity = null;
+                break;
+            default:
+                return ADMIN_CANCEL_EVENT;
+        }
+        return null;
+    }
+}
+
+// tg: code/modules/events/disease_outbreak.dm:211
+public partial class datum_event_admin_setup_listed_options_disease_outbreak_advanced_transmissibility : datum_event_admin_setup_listed_options_disease_outbreak_advanced
+{
+    // tg: code/modules/events/disease_outbreak.dm:215
+    public override object get_list()
+    {
+        return Dm.list("Blood/Fluids", "Skin Contact", "Airborne");
+    }
+
+    // tg: code/modules/events/disease_outbreak.dm:218
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var advanced = (datum_round_event_disease_outbreak_advanced)@event;
+        switch (Dm.str(chosen))
+        {
+            case "Blood/Fluids":
+                advanced.requested_transmissibility = datum_disease_advance_random_event.ADV_SPREAD_FORCED_LOW;
+                break;
+            case "Skin Contact":
+                advanced.requested_transmissibility = datum_disease_advance_random_event.ADV_SPREAD_FORCED_MID;
+                break;
+            case "Airborne":
+                advanced.requested_transmissibility = datum_disease_advance_random_event.ADV_SPREAD_FORCED_HIGH;
+                break;
+            case "Random":
+                advanced.requested_transmissibility = null;
+                break;
+            default:
+                return ADMIN_CANCEL_EVENT;
+        }
+        return null;
+    }
+}
+
+// tg: code/modules/events/disease_outbreak.dm:231
+public partial class datum_event_admin_setup_input_number_disease_outbreak_advanced : datum_event_admin_setup_input_number
+{
+    // tg: code/modules/events/disease_outbreak.dm:237
+    public override async DmTask<object> prompt_admins()
+    {
+        object customize_number_of_symptoms = await tgui_alert(usr, "Select number of symptoms?", event_control.name, Dm.list("Default", "Custom"));
+        switch (Dm.str(customize_number_of_symptoms))
+        {
+            case "Custom":
+                return await base.prompt_admins();
+            case "Default":
+                chosen_value = null;
+                return null;
+            default:
+                return ADMIN_CANCEL_EVENT;
+        }
+    }
+
+    // tg: code/modules/events/disease_outbreak.dm:247
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_disease_outbreak_advanced)@event).max_symptoms = chosen_value;
+        return null;
     }
 }

@@ -162,7 +162,9 @@ public class PortedTgTests
         {
             // the load itself leaves nothing (InitializeDefaultZLevels' "More or less map attributes pre-defined" line, which
             // D108 causes, has no coordinates and so is not a failure in tg either)
-            Assert.Empty(TgMapChecks.MappingLogs(log.Lines));
+            // tg skips SSair's roundstart active turf list under UNIT_TESTS; the port has no such build and the test map has active turfs
+            List<string> lines = log.Lines.Where(l => !l.Contains("is a turf with an active air difference at roundstart", StringComparison.Ordinal)).ToList();
+            Assert.Empty(TgMapChecks.MappingLogs(lines));
             Assert.Contains(log.Lines, l => l.Contains("map attributes pre-defined", StringComparison.Ordinal));
 
             // positive control: a message with an AREACOORD on the station z is caught, one without is not, a z that is no
@@ -170,7 +172,7 @@ public class PortedTgTests
             log_mapping("Mapper error at Hallway (3,3,1)");
             log_mapping("Mapper note without coordinates");
             log_mapping("Out of the station (3,3,0)");
-            string[] fails = TgMapChecks.MappingLogs(log.Lines).ToArray();
+            string[] fails = TgMapChecks.MappingLogs(log.Lines.Skip(log.Lines.Count - 3)).ToArray();
             Assert.Equal("Mapper error at Hallway (3,3,1)", Assert.Single(fails));
         }
     }

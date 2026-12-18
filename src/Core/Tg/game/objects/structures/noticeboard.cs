@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but on_object_saved (the admin map export: a live-partial row), gaps S3 (D298). The var blocks are generated.
+// The whole file (on_object_saved is in modules/admin/verbs/map_export.cs with the map export), gaps S3 (D298). The var blocks are generated.
 
 // tg: code/game/objects/structures/noticeboard.dm:3
 public partial class obj_structure_noticeboard : obj_structure

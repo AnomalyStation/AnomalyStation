@@ -100,3 +100,37 @@ public partial class datum_round_event_shuttle_catastrophe : datum_round_event
         return null;
     }
 }
+
+// tg: code/modules/events/shuttle_catastrophe.dm:68
+public partial class datum_event_admin_setup_warn_admin_shuttle_catastrophe : datum_event_admin_setup_warn_admin
+{
+    // tg: code/modules/events/shuttle_catastrophe.dm:72
+    public override object should_warn()
+    {
+        return datum_controller_subsystem_shuttle.EMERGENCY_AT_LEAST_DOCKED() || istype(SSshuttle.emergency, typeof(obj_docking_port_mobile_emergency_shuttle_build)) ? TRUE : FALSE;
+    }
+}
+
+// tg: code/modules/events/shuttle_catastrophe.dm:75
+public partial class datum_event_admin_setup_listed_options_shuttle_catastrophe : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/shuttle_catastrophe.dm:79
+    public override object get_list()
+    {
+        DmList valid_shuttle_templates = Dm.list();
+        foreach (object shuttle_id in Dm.each(SSmapping.shuttle_templates))
+        {
+            datum_map_template_shuttle template = SSmapping.shuttle_templates[shuttle_id] as datum_map_template_shuttle;
+            if (template.who_can_purchase != null && template.credit_cost < INFINITY) //Even admins cannot force the cargo shuttle to act as an escape shuttle
+                Dm.append(ref valid_shuttle_templates, template);
+        }
+        return valid_shuttle_templates;
+    }
+
+    // tg: code/modules/events/shuttle_catastrophe.dm:87
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_shuttle_catastrophe)@event).new_shuttle = chosen as datum_map_template_shuttle;
+        return null;
+    }
+}

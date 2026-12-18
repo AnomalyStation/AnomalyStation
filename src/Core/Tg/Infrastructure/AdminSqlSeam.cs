@@ -24,6 +24,30 @@ public sealed record AdminMessageNew(string Type, string TargetCkey, string Admi
 /// <summary>A row of tg's <c>known_alts</c> table.</summary>
 public sealed record KnownAltRow(long Id, string Ckey1, string Ckey2, string AdminCkey);
 
+/// <summary>
+/// create_ban's and edit_ban's lookup of the player (sql_ban_system.dm:557, :888): whether the player table knows the ckey, the player's key
+/// and last address, and the bantime of the edited ban.
+/// </summary>
+public sealed record BanPlayerRow(bool Known, string Key, string Ip, string BanTime);
+
+/// <summary>The values of create_ban's MassInsert (sql_ban_system.dm:620), one row per role: the expiry is now plus <c>Duration</c> <c>Interval</c>s, none when null.</summary>
+public sealed record BanNew(string RoundId, double? Duration, string Interval, bool AppliesToAdmins, string Reason, string Ckey, string Ip, string AdminCkey,
+    string AdminIp, string Who, string AdminWho);
+
+/// <summary>The unban panel's search (sql_ban_system.dm:672): a null field matches every ban.</summary>
+public sealed record BanSearch(string Ckey, string AdminCkey, string Ip);
+
+/// <summary>A ban as the unban panel lists it (sql_ban_system.dm:697): the keys are the player table's keys where it knows them, the duration in minutes.</summary>
+public sealed record BanPanelRow(long Id, string BanTime, string RoundId, string Role, string ExpirationTime, long? Duration, bool Expired, bool AppliesToAdmins,
+    string Reason, string Key, string Ip, string AdminKey, bool Edited, string UnbannedTime, string UnbannedKey, string UnbannedRoundId);
+
+/// <summary>
+/// edit_ban's UPDATE (sql_ban_system.dm:945): the ban <c>Id</c>, or with <c>Mirror</c> every ban made at <c>MirrorBanTime</c> with the old key and
+/// address; the new expiry is each ban's bantime plus <c>Duration</c> <c>Interval</c>s, none when null.
+/// </summary>
+public sealed record BanEdit(long Id, bool Mirror, double? Duration, string Interval, bool AppliesToAdmins, string Reason, string Ckey, string Ip, string ChangeMessage,
+    string MirrorBanTime, string OldCkey, string OldIp);
+
 /// <summary>A row of tg's <c>ticket</c> table as the ticket history reads it.</summary>
 public sealed record TicketLogRow(string Action, string Message, string Timestamp, string Recipient, string Sender);
 
@@ -196,6 +220,35 @@ public interface IAdminSql
     /// </summary>
     bool? IsBannedFrom(string ckey, IReadOnlyList<string> roles, bool mustApplyToAdmins);
 
+    // ---- sql_ban_system.dm's ban and unban panels ----
+
+    /// <summary>create_ban's and edit_ban's player lookup; null when the query fails.</summary>
+    BanPlayerRow BanPlayer(string ckey, long? banId);
+
+    /// <summary>create_ban's MassInsert of a ban per role; false when it fails.</summary>
+    bool CreateBans(BanNew ban, IReadOnlyList<string> roles);
+
+    /// <summary>unban_panel's count of the bans the search matches; null when it fails.</summary>
+    long? CountBans(BanSearch search);
+
+    /// <summary>unban_panel's search, newest first, a page of <paramref name="take"/> after <paramref name="skip"/>; null when it fails.</summary>
+    List<BanPanelRow> SearchBans(BanSearch search, int skip, int take);
+
+    /// <summary>unban's UPDATE (:810); false when it fails.</summary>
+    bool LiftBan(long id, string adminCkey, string adminIp, string roundId, string changeMessage);
+
+    /// <summary>reban's UPDATE (:856); false when it fails.</summary>
+    bool Reban(long id, string changeMessage);
+
+    /// <summary>edit_ban's UPDATE; false when it fails.</summary>
+    bool EditBans(BanEdit edit);
+
+    /// <summary>ban_log's query (:999): the ban's edit log; null when it fails or the ban has none.</summary>
+    string BanEdits(long id);
+
+    /// <summary>can_place_additional_admin_ban's count (:1038) of the admin's active admin bans (made at distinct times); null when it fails.</summary>
+    long? AdminBanCount(string adminCkey);
+
     // ---- the ticket log (blackbox.dm:295) and its history (player_ticket_history.dm) ----
 
     /// <summary>LogAhelp's INSERT, stamped with the database's time.</summary>
@@ -359,9 +412,94 @@ public interface IAdminSql
     /// <summary>log_completion_to_database's INSERT (_tutorial.dm:237); a row already there stays.</summary>
     bool SaveTutorialCompletion(string ckey, string key);
 
-    /// <summary>The player's <c>firstseen</c> (set_client_age_from_db's query, client_procs.dm:747): tg's player_join_date; null for a key never seen.</summary>
-    string PlayerJoinDate(string ckey);
+    // ---- set_client_age_from_db (client_procs.dm:661-791) ----
+
+    /// <summary>The related-address query (:666): the other keys whose last address is <paramref name="address"/>; null when it fails.</summary>
+    List<string> RelatedCkeysByIp(string address, string ckey);
+
+    /// <summary>
+    /// The in-database query (:689): true when the key had its row before this connection. The host makes a connecting key's row (it claims the
+    /// key, D275, D447) before the client exists, so a first connection answers false as tg's does. Null when it fails.
+    /// </summary>
+    bool? ClientInDb(string ckey);
+
+    /// <summary>findJoinDate (:793): the date the launcher account was made (<c>yyyy-MM-dd</c>, from the hub's token), or null when it is not known.</summary>
+    string AccountJoinDate(string ckey);
+
+    /// <summary>
+    /// The player row's columns tg's INSERT (:735) and UPDATE (:778) give at a login that the host's row has not: the admin rank and the
+    /// account's join date (the host wrote the times and the address). False when it fails.
+    /// </summary>
+    bool SetPlayerLoginColumns(string ckey, string adminRank, string accountJoinDate);
+
+    /// <summary>The age query (:747): the first seen, the days since, the account's join date and the days since; null when it fails or there is no row.</summary>
+    ClientAgeRow ClientAge(string ckey);
+
+    /// <summary><c>SELECT DATEDIFF(Now(), :account_join_date)</c> (:763): null when it fails.</summary>
+    long? DaysSince(string date);
+
+    /// <summary>The connection log's INSERT (:784).</summary>
+    bool LogConnection(string ckey, string address, string roundId);
+
+    // ---- the permissions panel (permissionedit.dm) and the admins' database load (admin_ranks.dm) ----
+
+    /// <summary>The admin table, by rank; null when the query fails.</summary>
+    List<AdminRow> Admins();
+
+    /// <summary>The admin_ranks table; null when the query fails.</summary>
+    List<AdminRankRow> AdminRanks();
+
+    /// <summary>add_admin's INSERT (:502): the ckey with the rank 'NEW ADMIN'; false when it fails.</summary>
+    bool AddAdmin(string ckey);
+
+    /// <summary>remove_admin's DELETE (:534); false when it fails.</summary>
+    bool RemoveAdmin(string ckey);
+
+    /// <summary>change_admin_rank's UPDATE (:719); false when it fails.</summary>
+    bool SetAdminRank(string ckey, string rank);
+
+    /// <summary>add_rank's and change_admin_rank's INSERT of a rank; false when it fails.</summary>
+    bool AddAdminRank(AdminRankRow rank);
+
+    /// <summary>remove_rank's DELETE (:986); false when it fails.</summary>
+    bool RemoveAdminRank(string rank);
+
+    /// <summary>change_rank's UPDATE (:1162) of one column: <c>flags</c>, <c>exclude_flags</c> or <c>can_edit_flags</c>; false when it fails.</summary>
+    bool SetAdminRankFlags(string rank, string column, long flags);
+
+    /// <summary>An admin_log INSERT: NOW(), the round, the acting admin and address, the operation, the target and the line; false when it fails.</summary>
+    bool LogAdminChange(string roundId, string adminCkey, string adminIp, string operation, string target, string log);
+
+    /// <summary>The logging page's count (:231); null when it fails.</summary>
+    long? CountAdminLogs(AdminLogSearch search);
+
+    /// <summary>The logging page's search (:256), newest first, a page of <paramref name="take"/> after <paramref name="skip"/>; null when it fails.</summary>
+    List<AdminLogRow> SearchAdminLogs(AdminLogSearch search, int skip, int take);
+
+    /// <summary>
+    /// sync_admins_with_db (admin_ranks.dm:384): the ranks and the admins upserted (sync_ranks_with_db's and its own MassInsert with
+    /// duplicate_key), then every player row that is an admin's given its rank as lastadminrank; false when it fails.
+    /// </summary>
+    bool SyncAdmins(IReadOnlyList<AdminRankRow> ranks, IReadOnlyList<(string Ckey, string Rank)> admins);
+
+    /// <summary>sync_lastadminrank's UPDATE (:1196) of the player row; false when it fails.</summary>
+    bool SetLastAdminRank(string ckey, string rank);
 }
+
+/// <summary>An admin table row (permissionedit.dm, admin_ranks.dm's load_admins): the ckey, its key (the player row's, else the ckey), the rank and the feedback link.</summary>
+public sealed record AdminRow(string Ckey, string Key, string Rank, string Feedback);
+
+/// <summary>An admin_ranks table row: the rank's name, its rights, its excluded rights and the rights it may edit.</summary>
+public sealed record AdminRankRow(string Rank, long Flags, long ExcludeFlags, long CanEditFlags);
+
+/// <summary>The permissions panel's logging search (permissionedit.dm:231): parts of the target and the acting admin, and an operation or null.</summary>
+public sealed record AdminLogSearch(string Target, string AdminCkey, string Operation);
+
+/// <summary>An admin_log row as the permissions panel's logging page reads it, with the keys of the admin and the target.</summary>
+public sealed record AdminLogRow(string Datetime, string RoundId, string AdminKey, string Operation, string Target, string Log);
+
+/// <summary>set_client_age_from_db's age query (client_procs.dm:747); a day count is null where its date is.</summary>
+public sealed record ClientAgeRow(string FirstSeen, long? PlayerAge, string AccountJoinDate, long? AccountAge);
 
 /// <summary>The world's admin SQL database (none by default).</summary>
 public static class AdminSqlSeam

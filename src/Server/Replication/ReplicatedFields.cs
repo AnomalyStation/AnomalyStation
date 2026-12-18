@@ -84,6 +84,7 @@ public static class ReplicatedFields
         new(NetField.GasColour, "DV822: tg's gas visual (/obj/effect/abstract/gas_visual, datum_pipeline.dm:353) in a pipe's vis_contents: its color, the weighted blend of its pipenet's gases (CalculateGasmixColor); none for any other entity", "appearance changed of the visual, which re-reads its holders (the vis_contents index)"),
         new(NetField.Flight, "DV416: the port's dm_flight (FlightSeam): a thrown thing's ballistic arc, a fall, a slide the air pushes, the point it rests at; none off a turf or once tg moved it itself", "polled while FlightSeam announces it (a change, every tick while it moves)"),
         new(NetField.Tram, "DV403: a tram's trip, announced when it starts: the port's dm_tram_ride of the tram's platform (TramRides: dispatch_transport, a step off the schedule, the stops); none for any other movable", "polled every tick while TramRides holds the platform"),
+        new(NetField.VisChildren, "BYOND's vis_contents of the movable: the children that take their own clicks (not VIS_INHERIT_ID or VIS_HIDE, mouse_opacity not 0) and are in something (the steak in a griddle), each as its id, its appearance drawn alone and mouse_opacity 2; none for none", "read with the appearance (a write to its vis_contents or a child's appearance change re-reads the holder)"),
         new(NetField.Shot, "D177: a shot's 3D line, the port's vars of tg's /obj/projectile (dm_origin_x, dm_origin_y, dm_origin_h, dm_slope and tg's angle) and of the effects a shot leaves (/obj/effect: its tracer, muzzle and impact); none for any other entity", "read with the entity (a projectile is read every tick it moves; the line changes on a turn in flight, set_angle)"),
     };
 
@@ -156,6 +157,15 @@ public static class ReplicatedFields
     /// A visual that sits inside its host and joins its <c>vis_contents</c>: a gun's firing effect (D176), and the smart SMG's lock reticle on the
     /// mob its bullets home on (DV96).
     /// </summary>
+    /// <summary>
+    /// Version 119: a child of a world entity's <c>vis_contents</c> that takes its own clicks (<see cref="NetField.VisChildren"/>): clickable
+    /// (<see cref="ClientSeam.IsClickableVisChild"/>), in something (the steak in a griddle, griddle.dm:153; not a nullspace object such as a shared
+    /// vis overlay), and no visual the clients draw as an entity of its own (a held, inner or inside visual).
+    /// </summary>
+    public static bool IsWorldVisChild(atom child)
+        => child != null && child.loc != null && ClientSeam.IsClickableVisChild(child)
+            && !(child is atom_movable m && (IsHeldVisual(m) || IsInnerVisual(m) || IsInsideVisual(m)));
+
     public static bool IsInsideVisual(atom_movable v) => v is obj_effect_temp_visual_dir_setting_firing_effect or obj_effect_temp_visual_smartgun_target;
 
     private static bool IsVisualOf(object obj, atom host, out atom_movable visual, out turf on, out long hostId)

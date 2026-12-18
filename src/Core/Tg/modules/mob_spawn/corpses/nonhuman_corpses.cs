@@ -9,8 +9,21 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps X5, D333): the dead facehugger's spawner; the other non-human corpses come with their mobs. The var blocks are
-// generated (D111).
+// The var blocks are generated (D111).
+
+//full of weird and wacky mob spawns. this is probably the darkest corner of mob spawns even after cleanup so be ready for shitcode
+///dead slimes, with a var for whatever color you want.
+// tg: code/modules/mob_spawn/corpses/nonhuman_corpses.dm:4
+public partial class obj_effect_mob_spawn_corpse_slime : obj_effect_mob_spawn_corpse
+{
+    // tg: code/modules/mob_spawn/corpses/nonhuman_corpses.dm:11
+    [DmParams("spawned_slime", "mob_possessor", "apply_prefs")]
+    public override void special(mob_living spawned_mob = null, mob mob_possessor = null, object apply_prefs = null)
+    {
+        base.special(spawned_mob, mob_possessor, apply_prefs);
+        ((mob_living_basic_slime)spawned_mob).set_slime_type(slime_species);
+    }
+}
 
 ///dead facehuggers, great for xeno ruins so you can have a cool ruin without spiraling the entire round into xenomorph hell. also, this is a terrible terrible artifact of time
 // tg: code/modules/mob_spawn/corpses/nonhuman_corpses.dm:18

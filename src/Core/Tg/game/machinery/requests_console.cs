@@ -146,8 +146,7 @@ public partial class obj_machinery_requests_console : obj_machinery
             screen_state = Dm.text("[]0", base_icon_state);
 
         Dm.append(ref dot, mutable_appearance(icon, screen_state));
-        // DEVIATION(DV12): . += emissive_appearance(icon, screen_state, src, alpha = src.alpha), the screen's glow on the emissive
-        // plane, is not created
+        Dm.append(ref dot, emissive_appearance(icon, screen_state, this, alpha: alpha));
         return dot;
     }
 
@@ -853,3 +852,7 @@ public partial class datum_aas_config_entry_rc_reta_announcement : datum_aas_con
         return trimed_message.Join(" ");
     }
 }
+
+// The announcement system makes one entry of every written subtype (init_subtypes): this entry is data only.
+// tg: code/game/machinery/requests_console.dm:637
+public partial class datum_aas_config_entry_rc_new_message : datum_aas_config_entry { }

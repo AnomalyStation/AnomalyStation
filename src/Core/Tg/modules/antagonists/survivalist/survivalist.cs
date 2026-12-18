@@ -85,3 +85,61 @@ public partial class datum_antagonist_survivalist_magic
         await base.on_removal();
     }
 }
+
+// tg: code/modules/antagonists/survivalist/survivalist.dm:63
+public partial class datum_antagonist_survivalist_battle_royale
+{
+    // tg: code/modules/antagonists/survivalist/survivalist.dm:69
+    public override async DmTask on_gain()
+    {
+        await base.on_gain();
+        if (owner.current == null)
+            return;
+        RegisterSignals(owner.current, Dm.list(COMSIG_LIVING_DEATH, COMSIG_QDELETING), nameof(on_died));
+    }
+
+    // tg: code/modules/antagonists/survivalist/survivalist.dm:75
+    public override async DmTask greet()
+    {
+        to_chat(owner, span_warning(Dm.text("[]Welcome contestant to Rumble Royale, the galaxy's greatest show! \nYou may have already heard our announcement, but we're glad to tell you that you are on live TV! \nYour objective in this contest is simple: Within ten minutes be the last contestant left alive, to win a fabulous prize! \nYour fellow contestants will be hearing this too, so you should grab a GPS quick and get hunting! \nNoncompliance and removal of this implant is not recommended, and remember to smile for the cameras!", span_bold("You hear a tinny voice in your ear: "))));
+        await base.greet();
+    }
+
+    // tg: code/modules/antagonists/survivalist/survivalist.dm:85
+    public override async DmTask on_removal()
+    {
+        if (owner.current == null)
+        {
+            await base.on_removal();
+            return;
+        }
+        UnregisterSignal(owner.current, Dm.list(COMSIG_LIVING_DEATH, COMSIG_QDELETING));
+        if (owner.current.stat == DEAD)
+        {
+            await base.on_removal();
+            return;
+        }
+        to_chat(owner, span_notice("Your body is flooded with relief. Against all the odds, you've made it out alive."));
+        await (owner.current as mob_living).add_mood_event("battle_royale", typeof(datum_mood_event_royale_survivor));
+        await base.on_removal();
+    }
+
+    /// Add an objective to go to a specific place.
+    // tg: code/modules/antagonists/survivalist/survivalist.dm:96
+    public virtual async DmTask set_target_area(object target_area_name = null)
+    {
+        datum_objective_custom travel = Dm.@new<datum_objective_custom>();
+        travel.owner = owner;
+        travel.explanation_text = Dm.text("Reach the [] before time runs out.", target_area_name);
+        objectives.Insert(1, travel);
+        await owner.announce_objectives();
+    }
+
+    /// Called if you fail to survive.
+    // tg: code/modules/antagonists/survivalist/survivalist.dm:102
+    [SignalHandler]
+    public virtual void on_died(params object[] __extra)
+    {
+        Waiting.Detach(owner.remove_antag_datum(GetType()));
+    }
+}

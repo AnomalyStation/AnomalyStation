@@ -143,8 +143,13 @@ HASH_EVERY 0
 
 ## M10 slice I (D76, D275): the SQLite file of the keys (a name with its client's token, claimed by its first connection), the bans,
 ## the notes and the round ids. Without it they live in memory and are gone when the server stops. The admins are tg's
-## config/admins.txt with the ranks of config/admin_ranks.txt.
+## config/admins.txt with the ranks of config/admin_ranks.txt. With HUB_KEY a name belongs to the launcher account that first joined
+## with it, and an account to one name.
 DATABASE data/anomaly.sqlite
+
+## The days the players' stored IP addresses (the player rows, the connection log, ended bans, the library's and the polls' rows) and the
+## round logs' day folders are kept; older ones are deleted at each round's start. 0 keeps them for ever. An active ban keeps its address.
+KEEP_DAYS 90
 
 ## tg's character savefiles (each player's slots and game preferences, data/player_saves/C/CKEY/preferences.json in tg). Without it
 ## they live in memory and are gone when the server stops.
@@ -159,13 +164,13 @@ NPC_SAVES data/npc_saves
 ## Back it up or empty it as one folder. Without it they live in memory and nothing outlives the round.
 PERSISTENCE_SAVES data/persistence
 
-## tg's round logs, in tg's layout: a folder per round (DATE/round-N/) with each log as a readable file and a JSON twin. game.log holds
-## every say, whisper, emote and OOC line with the speaker's key, and speech-indiciator.log (tg's spelling) the typing indicators; tg's
-## logs that have no switch are written too (runtime, debug, dynamic, transport, config, signal, qdel, paper, href, internal-error,
-## filter, cave-generation, silo, and the world's reta, perf and initialize logs). Nothing rotates them or caps their size: each round's
-## folder stays until you delete it. Off by default: without it nothing is written to disk, the speech logs are off, and each round
-## starts with a warning. With an in-memory database the date and round folders are grouped under a separate run folder per server start.
-#LOGS data/logs
+## tg's round logs, in tg's layout: a folder per round (DATE/round-N/) with each log as a readable file and a JSON twin, every
+## category tg's config/logging.txt switches on (that file says which: game, say, attack, admin, access, PDA, uplink and the rest),
+## tg's logs that have no switch (runtime, debug, dynamic, paper, config and the rest) and round_end_data.json. The access and admin
+## logs hold the players' IP addresses as tg's do. Nothing rotates them or caps their size: each round's folder stays until you
+## delete it. Commented out: nothing is written to disk, the logs an admin reads in game are off, and each round starts with a
+## warning. With an in-memory database the date and round folders are grouped under a separate run folder per server start.
+LOGS data/logs
 
 ## M10x slice G5: the Esc menu's bug reports, saved as DATE/ROUND-N/ (report.txt and screenshot.webp) in this folder, and posted with
 ## the screenshot to a Discord webhook when one is set (the channel's Edit Channel > Integrations > Webhooks). In a forum channel each
@@ -186,8 +191,16 @@ BUG_REPORTS data/bug_reports
 #FFMPEG /usr/bin
 
 ## tg's playtime tracking (USE_EXP_TRACKING): the living and job minutes of each key are kept in the server's database and show in the
-## player panel, the Check Players Playtime verb and a card's playtime report. Off by default, as in tg.
-#USE_EXP_TRACKING
+## player panel, the Check Players Playtime verb and a card's playtime report. On here (tg ships it off); the job restrictions on playtime
+## (USE_EXP_RESTRICTIONS_*) stay off as in tg.
+USE_EXP_TRACKING
+
+## tg's profiling (AUTO_PROFILE), into the round's log folder (LOGS): init_profiler.json with each subsystem's init time at the
+## start, and every PROFILER_INTERVAL deciseconds (default 3000, five minutes) profiler/profiler-N.json and sendmaps-N.json with the
+## time each subsystem's fire, each piece of the tick and the sending to the clients took. Off by default, as in tg. The round's
+## perf-N-map.csv (the time dilation and the atmos costs every 10 seconds) is written without it.
+#AUTO_PROFILE
+#PROFILER_INTERVAL 3000
 
 ## tg's panic bunker, on from the server's start (admins also toggle it in the round with Toggle Panic Bunker): with
 ## PANIC_BUNKER_INTERVIEW, a new player with fewer living minutes than PANIC_BUNKER_LIVING (needs USE_EXP_TRACKING to count them; without
@@ -196,6 +209,16 @@ BUG_REPORTS data/bug_reports
 #PANIC_BUNKER
 #PANIC_BUNKER_LIVING 60
 #PANIC_BUNKER_INTERVIEW
+
+## tg's player whitelist: only the keys listed in config/whitelist.txt (one a line, "#" starts a comment) may join; admins always may.
+## Admins with the ban right add a key with the Whitelist CKey verb. Off by default, as in tg.
+#USEWHITELIST
+
+## tg's protection of the admins in admins.txt and the ranks in admin_ranks.txt: the Permissions Panel refuses to change such an admin's rank
+## (PROTECT_LEGACY_ADMINS) or the rights of an admin holding such a rank (PROTECT_LEGACY_RANKS), for the round or in the database. On here
+## (tg ships both off): edit the text files to change them, or comment a line out to let admins with the permissions right change them in game.
+PROTECT_LEGACY_ADMINS
+PROTECT_LEGACY_RANKS
 
 ## tg's VPN check (ipintel): each connecting address is looked up at the service named by IPINTEL_BASE (the contact address in
 ## IPINTEL_EMAIL goes with the request, so use a real one; tg's example address is refused) and the answer is cached in the server's
@@ -222,6 +245,15 @@ BUG_REPORTS data/bug_reports
 #ROUNDSTART_AWAY
 #GATEWAY_DELAY 18000
 #CONFIG_GATEWAY_CHANCE 0
+
+## tg's reopened roundstart suicide roles: REOPEN_ROUNDSTART_SUICIDE_ROLES frees the job slot of each crew member who killed himself
+## early in the round, REOPEN_ROUNDSTART_SUICIDE_ROLES_DELAY seconds after the round start (at least 30; tg's default 4 minutes), so a
+## late joiner can take it. Command jobs only with REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_POSITIONS; with
+## REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_REPORT the crew gets a command report naming the reopened jobs. Off by default, as in tg.
+#REOPEN_ROUNDSTART_SUICIDE_ROLES
+#REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_POSITIONS
+#REOPEN_ROUNDSTART_SUICIDE_ROLES_DELAY 240
+#REOPEN_ROUNDSTART_SUICIDE_ROLES_COMMAND_REPORT
 
 ## D335: the launcher. The name, the text and the mode its server list shows (with the map the server has loaded), and the status
 ## answer the list is made from: GET /status over TCP on the game's port number (open that TCP port too).

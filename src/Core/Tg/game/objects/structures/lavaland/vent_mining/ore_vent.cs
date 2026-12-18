@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Lavaland L2c (D304): the whole file. The var block is generated (D111). The wave defence runs as tg's: the NODE drone, the
 // clearing of the vent's surroundings and the spawner's waves of fauna.
-// The tapped vent's emissive glow stays under DV12, and the trimming of the vent's top
-// when a mob stands behind it is not done (DV261).
+// The trimming of the vent's top when a mob stands behind it is not done (DV261).
 
 // tg: code/game/objects/structures/lavaland/vent_mining/ore_vent.dm:8
 public partial class obj_structure_ore_vent : obj_structure
@@ -425,7 +424,7 @@ public partial class obj_structure_ore_vent : obj_structure
         vent_visual.icon_state = "well";
         vent_visual.layer = ABOVE_MOB_LAYER;
         vent_visual.vis_flags = Dm.bitor(VIS_INHERIT_PLANE, VIS_INHERIT_ID);
-        // DEVIATION(DV12): vent_visual.overlays += emissive_appearance('icons/obj/mining_zones/terrain.dmi', "well_e", src, alpha = 192)
+        vent_visual.add_overlay(emissive_appearance(Dm.resource("icons/obj/mining_zones/terrain.dmi"), "well_e", this, alpha: 192));
         Dm.append(vis_contents, vent_visual);
     }
 

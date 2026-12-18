@@ -95,3 +95,15 @@ public partial class obj_item_necromantic_stone : obj_item
         await human.equipOutfit(applied_outfit);
     }
 }
+
+// The outfit the necromantic stone dresses its thralls in (its default applied_outfit).
+// tg: code/modules/antagonists/wizard/equipment/artefact.dm:299
+public partial class datum_outfit_roman : datum_outfit
+{
+    // tg: code/modules/antagonists/wizard/equipment/artefact.dm:308
+    public override async DmTask pre_equip(mob_living_carbon_human H = null, float? visuals_only = null)
+    {
+        await base.pre_equip(H, visuals_only);
+        head = (Type)pick(typeof(obj_item_clothing_head_helmet_roman), typeof(obj_item_clothing_head_helmet_roman_legionnaire));
+    }
+}

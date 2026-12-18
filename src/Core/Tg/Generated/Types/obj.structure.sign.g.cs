@@ -1219,9 +1219,9 @@ public partial class obj_structure_sign_painting
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:13
-[DmPath("/obj/structure/sign/painting/eldritch"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_painting_eldritch : obj_structure_sign_painting
+// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:13 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/painting/eldritch")]
+public partial class obj_structure_sign_painting_eldritch
 {
     public Type applied_status_effect = typeof(datum_status_effect_eldritch_painting); // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:25
     public string text_to_display = "Some things should not be seen by mortal eyes..."; // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:27
@@ -1248,9 +1248,9 @@ public partial class obj_structure_sign_painting_eldritch : obj_structure_sign_p
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:89
-[DmPath("/obj/structure/sign/painting/eldritch/weeping"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_painting_eldritch_weeping : obj_structure_sign_painting_eldritch
+// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:89 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/painting/eldritch/weeping")]
+public partial class obj_structure_sign_painting_eldritch_weeping
 {
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:89
     public obj_structure_sign_painting_eldritch_weeping()
@@ -1263,9 +1263,9 @@ public partial class obj_structure_sign_painting_eldritch_weeping : obj_structur
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:114
-[DmPath("/obj/structure/sign/painting/eldritch/desire"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_painting_eldritch_desire : obj_structure_sign_painting_eldritch
+// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:114 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/painting/eldritch/desire")]
+public partial class obj_structure_sign_painting_eldritch_desire
 {
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:114
     public obj_structure_sign_painting_eldritch_desire()
@@ -1278,9 +1278,9 @@ public partial class obj_structure_sign_painting_eldritch_desire : obj_structure
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:162
-[DmPath("/obj/structure/sign/painting/eldritch/vines"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_painting_eldritch_vines : obj_structure_sign_painting_eldritch
+// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:162 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/painting/eldritch/vines")]
+public partial class obj_structure_sign_painting_eldritch_vines
 {
     public DmList mutations; // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:167
     public DmList items_to_spawn; // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:175
@@ -1303,9 +1303,9 @@ public partial class obj_structure_sign_painting_eldritch_vines : obj_structure_
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:207
-[DmPath("/obj/structure/sign/painting/eldritch/beauty"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_painting_eldritch_beauty : obj_structure_sign_painting_eldritch
+// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:207 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/painting/eldritch/beauty")]
+public partial class obj_structure_sign_painting_eldritch_beauty
 {
     public DmList reagents_to_add; // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:213
 
@@ -1327,9 +1327,9 @@ public partial class obj_structure_sign_painting_eldritch_beauty : obj_structure
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:237
-[DmPath("/obj/structure/sign/painting/eldritch/rust"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_painting_eldritch_rust : obj_structure_sign_painting_eldritch
+// tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:237 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/painting/eldritch/rust")]
+public partial class obj_structure_sign_painting_eldritch_rust
 {
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:237
     public obj_structure_sign_painting_eldritch_rust()

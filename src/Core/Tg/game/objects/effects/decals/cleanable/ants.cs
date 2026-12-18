@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the admin var edit and the emissive light (DV12) (gaps package C6).
+// The whole file but the admin var edit (gaps package C6).
 
 // tg: code/game/objects/effects/decals/cleanable/ants.dm:1
 public partial class obj_effect_decal_cleanable_ants : obj_effect_decal_cleanable
@@ -82,8 +82,9 @@ public partial class obj_effect_decal_cleanable_ants : obj_effect_decal_cleanabl
     // tg: code/game/objects/effects/decals/cleanable/ants.dm:70
     public override async DmTask<object> update_overlays(params object[] __extra)
     {
-        // the emissive overlay of the live ants: DV12
-        return await base.update_overlays(__extra);
+        object dot = await base.update_overlays(__extra);
+        Dm.append(ref dot, emissive_appearance(icon, Dm.text("[]_light", icon_state), this, alpha: alpha, effect_type: EMISSIVE_NO_BLOOM));
+        return dot;
     }
 
     // tg: code/game/objects/effects/decals/cleanable/ants.dm:74

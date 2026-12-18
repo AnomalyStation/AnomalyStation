@@ -225,7 +225,7 @@ public partial class EscMenu : Control
         bool server = Field("stationName") != null; // the server's init has come (tg: 3 s after the connection)
         _station.Text = Field("stationName") ?? "";
         _details.Text = server
-            ? $"Round ID: {Field("roundId") ?? "Unset"}\nServer Time: {Field("serverTime")}\nShift Time: {Field("shiftTime")}\nMap: {Field("mapName")}"
+            ? $"Round ID: {Field("roundId") ?? "Unset"}\nServer Time: {Field("serverTime")}\nShift Time: {Field("shiftTime")}\nMap: {Field("mapName")}\nTime Dilation: {Field("timeDilation")}%"
             : "";
         switch (name)
         {

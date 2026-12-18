@@ -451,6 +451,6 @@ public partial class datum_admin_verb_requests : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await GLOB.requests.ui_interact(user.mob);
-        // BLACKBOX_LOG_ADMIN_VERB("Request Manager"): the blackbox (not translated)
+        BLACKBOX_LOG_ADMIN_VERB("Request Manager");
     }
 }

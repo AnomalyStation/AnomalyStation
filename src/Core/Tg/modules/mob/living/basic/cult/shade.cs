@@ -50,7 +50,8 @@ public partial class mob_living_basic_shade : mob_living_basic
     // tg: code/modules/mob/living/basic/cult/shade.dm:60
     public override async DmTask<object> death(object gibbed = null, params object[] __extra)
     {
-        // tg: :60-61  SSblackbox.record_feedback("tally", "cult_shade_killed", 1): the statistics (the statistics database, not ported)
+        if (Dm.truthy(IS_CULTIST(this)))
+            SSblackbox.record_feedback("tally", "cult_shade_killed", 1);
         if (death_message == Dm.initial(this, (mob_living_basic_shade p) => p.death_message))
             death_message = I18n.T("lets out a contented sigh as [] form unwinds.", p_their());
         return await base.death(gibbed, __extra);
@@ -67,7 +68,8 @@ public partial class mob_living_basic_shade : mob_living_basic
     // tg: code/modules/mob/living/basic/cult/shade.dm:72
     public override void suicide_log(obj_item suicide_tool = null)
     {
-        // tg: :72-73  SSblackbox.record_feedback("tally", "cult_shade_suicided", 1): the statistics (the statistics database, not ported)
+        if (Dm.truthy(IS_CULTIST(this)))
+            SSblackbox.record_feedback("tally", "cult_shade_suicided", 1);
         base.suicide_log(suicide_tool);
     }
 

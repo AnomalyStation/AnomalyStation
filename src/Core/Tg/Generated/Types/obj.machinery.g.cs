@@ -1659,9 +1659,9 @@ public partial class obj_machinery_digital_clock_directional_west : obj_machiner
     }
 }
 
-// tg: code/game/machinery/dish_drive.dm:2
-[DmPath("/obj/machinery/dish_drive"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_dish_drive : obj_machinery
+// tg: code/game/machinery/dish_drive.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/dish_drive")]
+public partial class obj_machinery_dish_drive
 {
     public float suction_enabled = 1; // tg: code/game/machinery/dish_drive.dm:33
     public float transmit_enabled = 1; // tg: code/game/machinery/dish_drive.dm:35
@@ -4176,9 +4176,9 @@ public partial class obj_machinery_scanner_gate_luxury_shuttle
     }
 }
 
-// tg: code/game/machinery/sheetifier.dm:2
-[DmPath("/obj/machinery/sheetifier"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_sheetifier : obj_machinery
+// tg: code/game/machinery/sheetifier.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/sheetifier")]
+public partial class obj_machinery_sheetifier
 {
     public float busy_processing = 0; // tg: code/game/machinery/sheetifier.dm:9
     public datum_material_container materials; // tg: code/game/machinery/sheetifier.dm:10
@@ -9757,9 +9757,9 @@ public partial class obj_machinery_nuclearbomb_selfdestruct
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:4
-[DmPath("/obj/machinery/fugitive_capture"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_fugitive_capture : obj_machinery
+// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/machinery/fugitive_capture")]
+public partial class obj_machinery_fugitive_capture
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:4
     public obj_machinery_fugitive_capture()
@@ -9774,9 +9774,9 @@ public partial class obj_machinery_fugitive_capture : obj_machinery
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:79
-[DmPath("/obj/machinery/fugitive_capture/psyker"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_fugitive_capture_psyker : obj_machinery_fugitive_capture
+// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:79 (the var block of a hand-written class)
+[DmPath("/obj/machinery/fugitive_capture/psyker")]
+public partial class obj_machinery_fugitive_capture_psyker
 {
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:79
     public obj_machinery_fugitive_capture_psyker()
@@ -9786,9 +9786,9 @@ public partial class obj_machinery_fugitive_capture_psyker : obj_machinery_fugit
     }
 }
 
-// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:176
-[DmPath("/obj/machinery/fugitive_locator"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_fugitive_locator : obj_machinery
+// tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:176 (the var block of a hand-written class)
+[DmPath("/obj/machinery/fugitive_locator")]
+public partial class obj_machinery_fugitive_locator
 {
     public float locate_cooldown = 0; // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:183
 
@@ -9849,9 +9849,9 @@ public partial class obj_machinery_ai_voicechanger
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:4
-[DmPath("/obj/machinery/shuttle_scrambler"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_shuttle_scrambler : obj_machinery
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/machinery/shuttle_scrambler")]
+public partial class obj_machinery_shuttle_scrambler
 {
     public float? active = 0; // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:10
     public float credits_stored = 0; // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:12
@@ -9868,9 +9868,9 @@ public partial class obj_machinery_shuttle_scrambler : obj_machinery
     }
 }
 
-// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:124
-[DmPath("/obj/machinery/loot_locator"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_loot_locator : obj_machinery
+// tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:124 (the var block of a hand-written class)
+[DmPath("/obj/machinery/loot_locator")]
+public partial class obj_machinery_loot_locator
 {
     public float locate_cooldown = 0; // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:130
 
@@ -10170,9 +10170,9 @@ public partial class obj_machinery_portable_atmospherics_scrubber
     }
 }
 
-// tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:3
-[DmPath("/obj/machinery/portable_atmospherics/scrubber/bluespace"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_portable_atmospherics_scrubber_bluespace : obj_machinery_portable_atmospherics_scrubber
+// tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/machinery/portable_atmospherics/scrubber/bluespace")]
+public partial class obj_machinery_portable_atmospherics_scrubber_bluespace
 {
     public obj_machinery_portable_atmospherics_gas_receiver target; // tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:7
 
@@ -10227,9 +10227,9 @@ public partial class obj_machinery_portable_atmospherics_scrubber_huge_movable_c
     }
 }
 
-// tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:74
-[DmPath("/obj/machinery/portable_atmospherics/gas_receiver"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_portable_atmospherics_gas_receiver : obj_machinery_portable_atmospherics
+// tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:74 (the var block of a hand-written class)
+[DmPath("/obj/machinery/portable_atmospherics/gas_receiver")]
+public partial class obj_machinery_portable_atmospherics_gas_receiver
 {
     public float on = 0; // tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:82
     public DmList senders; // tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:84
@@ -11240,9 +11240,9 @@ public partial class obj_machinery_quantum_server
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:10
-[DmPath("/obj/machinery/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_ctf : obj_machinery
+// tg: code/modules/capture_the_flag/ctf_game.dm:10 (the var block of a hand-written class)
+[DmPath("/obj/machinery/ctf")]
+public partial class obj_machinery_ctf
 {
     public string game_id = "centcom"; // tg: code/modules/capture_the_flag/ctf_game.dm:17
     public datum_ctf_controller ctf_game; // tg: code/modules/capture_the_flag/ctf_game.dm:19
@@ -11259,9 +11259,9 @@ public partial class obj_machinery_ctf : obj_machinery
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:28
-[DmPath("/obj/machinery/ctf/spawner"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_ctf_spawner : obj_machinery_ctf
+// tg: code/modules/capture_the_flag/ctf_game.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/machinery/ctf/spawner")]
+public partial class obj_machinery_ctf_spawner
 {
     public string team = "White"; // tg: code/modules/capture_the_flag/ctf_game.dm:28
     public string team_span = ""; // tg: code/modules/capture_the_flag/ctf_game.dm:30
@@ -11283,7 +11283,7 @@ public partial class obj_machinery_ctf_spawner : obj_machinery_ctf
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:52
-[DmPath("/obj/machinery/ctf/spawner/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/red"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_red : obj_machinery_ctf_spawner
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:52
@@ -11305,7 +11305,7 @@ public partial class obj_machinery_ctf_spawner_red : obj_machinery_ctf_spawner
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:60
-[DmPath("/obj/machinery/ctf/spawner/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/blue"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_blue : obj_machinery_ctf_spawner
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:60
@@ -11327,7 +11327,7 @@ public partial class obj_machinery_ctf_spawner_blue : obj_machinery_ctf_spawner
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:68
-[DmPath("/obj/machinery/ctf/spawner/green"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/green"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_green : obj_machinery_ctf_spawner
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:68
@@ -11349,7 +11349,7 @@ public partial class obj_machinery_ctf_spawner_green : obj_machinery_ctf_spawner
 }
 
 // tg: code/modules/capture_the_flag/ctf_game.dm:76
-[DmPath("/obj/machinery/ctf/spawner/yellow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/yellow"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_yellow : obj_machinery_ctf_spawner
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:76
@@ -11370,9 +11370,9 @@ public partial class obj_machinery_ctf_spawner_yellow : obj_machinery_ctf_spawne
     }
 }
 
-// tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:8
-[DmPath("/obj/machinery/ctf/spawner/medisim"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_ctf_spawner_medisim : obj_machinery_ctf_spawner
+// tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:8 (the var block of a hand-written class)
+[DmPath("/obj/machinery/ctf/spawner/medisim")]
+public partial class obj_machinery_ctf_spawner_medisim
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:8
     public obj_machinery_ctf_spawner_medisim()
@@ -11390,7 +11390,7 @@ public partial class obj_machinery_ctf_spawner_medisim : obj_machinery_ctf_spawn
 }
 
 // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:40
-[DmPath("/obj/machinery/ctf/spawner/medisim/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/medisim/red"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_medisim_red : obj_machinery_ctf_spawner_medisim
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:40
@@ -11411,7 +11411,7 @@ public partial class obj_machinery_ctf_spawner_medisim_red : obj_machinery_ctf_s
 }
 
 // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:47
-[DmPath("/obj/machinery/ctf/spawner/medisim/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/ctf/spawner/medisim/blue"), DmGeneratedOnly]
 public partial class obj_machinery_ctf_spawner_medisim_blue : obj_machinery_ctf_spawner_medisim
 {
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:47
@@ -11431,9 +11431,9 @@ public partial class obj_machinery_ctf_spawner_medisim_blue : obj_machinery_ctf_
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:346
-[DmPath("/obj/machinery/ctf/control_point"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_ctf_control_point : obj_machinery_ctf
+// tg: code/modules/capture_the_flag/ctf_game.dm:346 (the var block of a hand-written class)
+[DmPath("/obj/machinery/ctf/control_point")]
+public partial class obj_machinery_ctf_control_point
 {
     public object controlling_team; // tg: code/modules/capture_the_flag/ctf_game.dm:351
     public float point_rate = 1; // tg: code/modules/capture_the_flag/ctf_game.dm:353

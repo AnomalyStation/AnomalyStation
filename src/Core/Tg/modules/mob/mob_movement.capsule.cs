@@ -79,8 +79,9 @@ public partial class client : datum
         if (Dm.truthy(L.incorporeal_move) && !Dm.truthy(is_secret_level(mob.z))) //Move though walls
         {
             // DEVIATION(DV29): INCORPOREAL_MOVE_BASIC moves the capsule through walls, and the bridge's crossings are
-            // Process_Incorpmove's forceMove (LocomotionSeam.IncorporealMove); the other kinds call tg's proc as before.
-            if (Dm.eq(L.incorporeal_move, INCORPOREAL_MOVE_BASIC))
+            // Process_Incorpmove's forceMove (LocomotionSeam.IncorporealMove); DEVIATION(DV1449): so are the jaunt's (its step's
+            // salt, NOJAUNT and blessed checks); the shadow walk calls tg's proc as before.
+            if (Dm.eq(L.incorporeal_move, INCORPOREAL_MOVE_BASIC) || Dm.eq(L.incorporeal_move, INCORPOREAL_MOVE_JAUNT))
                 return TRUE;
             // tg: :71
             await Process_Incorpmove(direct);
