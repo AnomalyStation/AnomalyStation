@@ -89,10 +89,11 @@ public class NegativeQuirksGameplayTests(ITestOutputHelper output)
         Assert.Equal(["Freerunning", "Paraplegic"], Selected(prefs).Order().ToList());
 
         // the paraplegic's Customize cog opens tg's dropdown with its name
-        Card(prefs, "current", "Paraplegic").Walk().Single(n => n.Kind == UiKind.Button && n.Tooltip == "Customize").OnClick();
+        Card(prefs, "current", "Paraplegic").Walk().Single(n => n.Kind == UiKind.Floating && n.Key == "quirkPopper:Paraplegic").OnOpenChange(true);
         prefs = Window(windows, alice.Session.Replica, "PreferencesMenu");
-        Assert.Contains(prefs.Content.Walk(), n => n.Kind == UiKind.LabeledItem && n.Label == "Paraplegic");
-        Assert.DoesNotContain(prefs.Content.Walk(), n => n.Kind == UiKind.Box && (n.Text ?? "").StartsWith("Feature ", StringComparison.Ordinal));
+        UiNode popup = Card(prefs, "current", "Paraplegic").Walk().Single(n => n.Kind == UiKind.Floating && n.Key == "quirkPopper:Paraplegic").Content();
+        Assert.Contains(popup.Walk(), n => n.Kind == UiKind.LabeledItem && n.Label == "Paraplegic");
+        Assert.DoesNotContain(popup.Walk(), n => n.Kind == UiKind.Box && (n.Text ?? "").StartsWith("Feature ", StringComparison.Ordinal));
 
         Window(windows, alice.Session.Replica, Limits.LobbyUiInterface).Context.Act("ready_toggle");
         w.Run(Second / 2);

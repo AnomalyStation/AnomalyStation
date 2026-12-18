@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 118 rows over 69 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 116 rows over 68 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -143,7 +143,5 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_vehicle_sealed_car_clowncar), "atom_destruction"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:191)
         (typeof(obj_vehicle_sealed_car_clowncar), "item_interaction"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:102)
         (typeof(obj_vehicle_sealed_car_clowncar), "take_damage"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:96)
-        (typeof(turf_closed_indestructible_hoteldoor), "attack_hand"), // /turf/closed/indestructible/hoteldoor (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:366)
-        (typeof(turf_closed_indestructible_hoteldoor), "click_alt"), // /turf/closed/indestructible/hoteldoor (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:385)
     };
 }
