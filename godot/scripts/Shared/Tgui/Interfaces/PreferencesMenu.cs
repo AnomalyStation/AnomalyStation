@@ -680,7 +680,7 @@ public static partial class PreferencesMenu
         // the quirks' own preferences, shown in their customization popups (blindfold_color.tsx, chipped.tsx, food_allergy.tsx,
         // glasses.tsx, hemiplegic.tsx, junkie.tsx, language.tsx, paint_color.tsx, paraplegic.tsx, phobia.tsx, prosthetic_limb.tsx,
         // prosthetic_organ.tsx, rds_limit.tsx, scarred_eye.tsx, spacer_born.tsx, trans_prosthetic.tsx); the iconned dropdowns
-        // (chipped, glasses, language) are drawn as plain dropdowns
+        // (chipped, glasses, language) show their icons
         ["alcoholic"] = "Favorite Drink",
         ["blindfold_color"] = "Blindfold color", // FeatureColorInput
         ["chipped"] = "Chipped",
@@ -735,6 +735,10 @@ public static partial class PreferencesMenu
         ["csl_strength"] = "The percentage of Common you can understand.",
         ["rds_limit"] = "Checking this box will remove limitations on hallucinations, causing them to be more frequent, intrusive, and (generally) wacky.",
     };
+
+    // the features drawn by FeatureIconnedDropdownInput
+    private static readonly HashSet<string> IconnedDropdowns = new(StringComparer.Ordinal)
+        { "ai_core_display", "ai_emote_display", "ai_hologram_display", "chipped", "glasses", "language" };
 
     private static bool IsColorFeature(string key) => key is "eye_color" or "facial_hair_color" or "facial_hair_gradient_color" or "hair_color"
         or "hair_gradient_color" or "underwear_color" or "feature_mcolor" or "feature_fish_tail_color" or "heterochromatic" or "paint_color"
@@ -971,9 +975,13 @@ public static partial class PreferencesMenu
         List<string> choices = (serverData?.Get("choices")?.Items ?? []).Select(i => i.Text).Where(t => t != null).ToList();
         if (key == "body_type" && gender is not ("male" or "female"))
             choices = choices.Where(v => v is "male" or "female").ToList();
+        // FeatureIconnedDropdownInput (chipped.tsx, glasses.tsx, language.tsx, the AI core's displays): a choice with an icon in the
+        // server data shows it before its name
+        UiValue iconData = IconnedDropdowns.Contains(key) ? serverData?.Get("icons") : null;
         return new UiNode(UiKind.Dropdown)
         {
             Key = key, Options = choices.Select(Display).ToList(), TextValue = value?.Text == null ? "" : Display(value.Text), Width = "100%",
+            OptionIcons = iconData == null ? null : choices.Select(ch => iconData.Get(ch) is { Items.Count: >= 2 } icon ? ((string, string)?)(icon.Items[0].Text, icon.Items[1].Text ?? "") : null).ToList(),
             Disabled = serverData == null,
             OnSelected = text => Set(choices.FirstOrDefault(v => Display(v) == text) ?? text),
         };
@@ -1545,7 +1553,7 @@ public static partial class PreferencesMenu
 
     // QuirkDisplay: the quirk's card (its icon, its name and value on a band of its quality's colour, its description); a click gives or
     // removes it, and a quirk that can't be given or removed shows why in the card's tooltip. A selected customizable quirk has the
-    // Customize cog; tg floats its PreferenceList under the cog, here it opens under the card (the kit's Floating opens on hover).
+    // Customize cog; its click floats the PreferenceList under the cog (QuirkPopper: the kit's Floating on a click, the bottom-end placement).
     private static UiNode QuirkDisplay(TguiContext c, string quirkKey, UiValue quirk, string failTooltip, bool selected, Action<string, UiValue> handleClick,
         UiValue serverData, UiValue manuallyRendered, string gender, Func<string, int?> randomizations)
     {
@@ -1565,12 +1573,21 @@ public static partial class PreferencesMenu
                 new UiNode(UiKind.StackItem) { Key = "name", Grow = 1 }.With(new UiNode(UiKind.Box) { Text = quirk.Str("name"), Bold = true, Color = "black", FontSize = "1.2em" }),
                 new UiNode(UiKind.StackItem) { Key = "value" }.With(new UiNode(UiKind.Box) { Text = TguiFormat.JsNumber(value), Bold = true, Color = "black", FontSize = "1.2em" })))),
             new UiNode(UiKind.StackItem) { Key = "description" }.With(new UiNode(UiKind.Box) { Text = quirk.Str("description"), Color = "black", Wrap = true }));
+        // getCorrespondingPreferences: the quirk's options among the manually rendered features
+        var corresponding = (manuallyRendered?.Fields ?? []).Where(f => options.Contains(f.Key)).ToList();
         if (quirk.Truthy("customizable") && selected)
-            description.With(new UiNode(UiKind.StackItem) { Key = "customize", Align = "flex-end" }.With(new UiNode(UiKind.Button)
-            {
-                Icon = "cog", Tooltip = "Customize", Selected = customizationExpanded,
-                OnClick = () => c.SetState(expandedKey, !customizationExpanded),
-            }));
+        {
+            var cog = new UiNode(UiKind.Button) { Icon = "cog", Tooltip = "Customize", Selected = customizationExpanded };
+            description.With(new UiNode(UiKind.StackItem) { Key = "customize", Align = "flex-end" }.With(!hasExpandableCustomization ? cog
+                : new UiNode(UiKind.Floating)
+                {
+                    Key = "quirkPopper:" + quirkKey, ClickOpen = true, Open = customizationExpanded,
+                    OnOpenChange = open => c.SetState(expandedKey, open),
+                    // the box of tg's popper: black, at most 300 px wide
+                    Content = () => new UiNode(UiKind.Box) { Key = "popup", Background = "black", Width = "300px" }.With(
+                        PreferenceList(c, "customization:" + quirkKey, corresponding, serverData, gender, key => corresponding.Any(f => f.Key == key) ? randomizations(key) : null)),
+                }.With(cog)));
+        }
 
         var card = new UiNode(UiKind.Button)
         {
@@ -1584,16 +1601,7 @@ public static partial class PreferencesMenu
         }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "icon", Width = "15%", Align = "center" }.With(new UiNode(UiKind.Icon) { Icon = icon, Color = "#333333", Size = 3 }),
             new UiNode(UiKind.StackItem) { Key = "text", Grow = 1 }.With(description)));
-        if (!(hasExpandableCustomization && customizationExpanded))
-            return card;
-
-        // getCorrespondingPreferences: the quirk's options among the manually rendered features
-        var corresponding = (manuallyRendered?.Fields ?? []).Where(f => options.Contains(f.Key)).ToList();
-        UiNode popup = new UiNode(UiKind.Box) { Key = "popup", Background = "black", Width = "300px" }.With(
-            PreferenceList(c, "customization:" + quirkKey, corresponding, serverData, gender, key => corresponding.Any(f => f.Key == key) ? randomizations(key) : null));
-        return new UiNode(UiKind.Stack) { Vertical = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "card" }.With(card),
-            new UiNode(UiKind.StackItem) { Key = "popup" }.With(popup));
+        return card;
     }
 
     // ---- SpeciesPage.tsx (gaps SP1) ----

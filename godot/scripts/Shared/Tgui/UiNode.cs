@@ -420,6 +420,12 @@ public sealed class UiNode
     /// <summary>A dropdown's options (tgui's <c>options</c>).</summary>
     public IReadOnlyList<string> Options { get; set; }
 
+    /// <summary>
+    /// A dropdown's option pictures, one per option (tgui's iconned dropdown: a <c>preferences32x32</c> box before the option's text):
+    /// the icon file and state of a DM icon, or null for an option without one. Null: no pictures.
+    /// </summary>
+    public IReadOnlyList<(string Icon, string State)?> OptionIcons { get; set; }
+
     public string DmIconState { get; set; }
 
     /// <summary>
@@ -548,6 +554,16 @@ public sealed class UiNode
     public Action<double, double, double> OnStamp { get; set; }
 
     public Func<UiNode> Content { get; set; }
+
+    /// <summary>
+    /// A <see cref="UiKind.Floating"/> that opens on a click of its anchor and closes on a click outside, as tgui-core's Floating does
+    /// without <c>hoverOpen</c>, its popup's right edge on the anchor's (<c>placement="bottom-end"</c>). <see cref="Open"/> is the state
+    /// it is drawn in (the window is redrawn on every server update, which would otherwise close it) and <see cref="OnOpenChange"/> is
+    /// told of the player's opening and closing it (<c>onOpenChange</c>).
+    /// </summary>
+    public bool ClickOpen { get; set; }
+
+    public Action<bool> OnOpenChange { get; set; }
 
     public List<UiNode> Children { get; } = new();
 

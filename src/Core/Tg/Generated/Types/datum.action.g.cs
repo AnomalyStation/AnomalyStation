@@ -1237,9 +1237,9 @@ public partial class datum_action_change_pointer_color
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:409
-[DmPath("/datum/action/peephole_cancel"), DmGeneratedOnly, DmInert]
-public partial class datum_action_peephole_cancel : datum_action
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:409 (the var block of a hand-written class)
+[DmPath("/datum/action/peephole_cancel")]
+public partial class datum_action_peephole_cancel
 {
     public turf_closed_indestructible_hoteldoor door; // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:413
 

@@ -1304,7 +1304,7 @@ inquisitive ghost preference; the client's `Supermatter` and `NtosSupermatter` w
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| the inert types' own `attack_ghost`: the CTF spawner (minigames), the lock tear (antagonists), Hilbert's hotel door (section 312); the sound emitter (admin), the portals, ladders, gateway, the carp rift (section 403) and the spider egg cluster (section 404) are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
+| the inert types' own `attack_ghost`: the CTF spawner (minigames), the lock tear (antagonists); the sound emitter (admin), Hilbert's hotel door, the portals, ladders, gateway, the carp rift (section 403) and the spider egg cluster (section 404) are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
 
 ## 86. The station alert and atmospheric alert consoles, Canary, the power flow control console (E6, D287)
 
@@ -1763,7 +1763,7 @@ NoticeBoard, Photocopier, Fax, NtosFaxBond. The deferred leaves and what stays i
 |---|---|---|---|---|
 | `paperwork.dm:65` | the chameleon stamp's `update_look` (`Dm.Deferred`): the chameleon actions are inert | a chameleon stamp on paperwork | antagonists | `paperwork/paperwork.cs` |
 | `fax.dm:366` | `send_special`'s request manager entry and the admins' fax message (`Dm.Deferred`; the forced fax in a supply pod came with gaps P4d) | a fax to CentCom or the Syndicate | admin tooling | `paperwork/fax.cs` |
-| `mail.dm:365`, `forgottenship.dm:62`, `abductor_items.dm:318`, `hilbertshotel.dm:653`, `pamphlet.dm:58-77`, `vday.dm:132`, `special.dm:235-311` | the papers whose own procs are their systems' (the red pill junk mail, the away mission's pamphlet, the forgotten ship's code, the abductors' guide, Hilbert's note, the valentine, the secret recipes; the scrambled password came with gaps OD1, the honorbound writ with gaps CH1, the human AI's lawset note with gaps JB1, Station Collision's safe hints with the away missions, section 320): 8 types stay inert (an inert Initialize stub would skip the paper's own) | their maps, events and systems | with those systems (P4, antagonists, ruins, away missions) | (inert) |
+| `abductor_items.dm:318` | the abductors' guide (`/obj/item/paper/guides/antag/abductor`: its `click_alt` that stops the paperplane fold): the type stays inert, an inert Initialize stub would skip the paper's own (the red pill junk mail, the forgotten ship's code, Hilbert's note, the away mission's pamphlet, the valentine and the secret recipes are live) | its antagonist | with the abductors (antagonists) | (inert) |
 | `paper.dm:516`, `stamps.dm:22` | the stamps' and logos' tgui assets: the client draws the stamps from tg's icons (DV44, DV300 proposed) | the PaperSheet window | DV300 | `paperwork/paper.cs` |
 
 ## 130. The antagonist core (syndicate A1, D316)
@@ -4655,7 +4655,7 @@ to what is left. Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `mapfluff/ruins/spaceruin_code/hilbertshotel.dm:306-410` | Hilbert's hotel door (`/turf/closed/indestructible/hoteldoor`: the peek, the exit prompt, the ghost's and telekinesis' clicks) is inert, though the rest of the hotel is translated | a room of Hilbert's hotel | the space ruins' leftovers | (generated) |
+| `mapfluff/ruins/spaceruin_code/hilbertshotel.dm:1-300`, `:431-565` | Hilbert's hotel itself is inert (`/obj/item/hilbertshotel` with its prompts, rooms and the reservations, `/area/misc/hilbertshotel` and its storage, the bluespace turf, `/obj/item/abstracthotelstorage`) and its four room maps (`_maps/templates/hilbertshotel*.dmm`) are not converted; the hotel door (`:306-426`: the peek, the exit prompt, the ghost's click, the peephole action) is live and tested with a stand-in item as its sphere | the hotel item, a room of the hotel | the space ruins' leftovers | `mapfluff/ruins/spaceruin_code/hilbertshotel.cs` |
 
 ## 313. The quirks, first part (group 3's A4, D381)
 
@@ -4673,7 +4673,6 @@ types out), so each joins them when its package ports it. Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `CharacterPreferences/QuirksPage.tsx` QuirkPopper, `preferences/features/dropdowns.tsx` FeatureIconnedDropdownInput | the customization popup opens under the quirk's card, not floated (the kit's Floating opens on hover); the chipped and language dropdowns have no icons by their choices | the Quirks page | the tgui kit's floating panels | `PreferencesMenu.cs` |
 
 ## 314. The quirks, second part: the negative quirks (group 3's A5, D381)
 

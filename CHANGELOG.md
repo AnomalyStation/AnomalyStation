@@ -11,6 +11,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - The Export Preferences verb saves your preferences as a JSON file through your own save dialog.
 - Admins with the sound right can place a sound emitter and, as a ghost, click it to pick its sound, volume, mode and range, or Alt-click it to play it.
+- The Quirks page's Customize cog floats its options under it on a click, and the chipped, glasses and language choices show their icons.
 - A click on food on a griddle or a plate takes that food itself, as in tg.
 - The chat window has a Command channel that runs a verb by name, the game preferences window lists the game settings, and tutorials name your real keys.
 - The chat window's light mode is a game preference; a toolbox soul and the grand ritual's finale give their achievements.

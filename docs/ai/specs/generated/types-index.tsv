@@ -8078,9 +8078,9 @@ proc	/datum/action/change_pointer_color	Destroy	code/modules/library/skill_learn
 proc	/datum/action/change_pointer_color	Trigger	code/modules/library/skill_learning/generic_skillchips/point.dm:56	clicker,trigger_flags	yes	full	proc
 proc	/datum/action/change_pointer_color	pick_color	code/modules/library/skill_learning/generic_skillchips/point.dm:74	user	yes	full	proc root
 proc	/datum/action/change_pointer_color	apply_button_icon	code/modules/library/skill_learning/generic_skillchips/point.dm:82	current_button,force	yes	full	proc
-type	/datum/action/peephole_cancel	/datum/action	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:409	inert	datum_action_peephole_cancel	0	0
-proc	/datum/action/peephole_cancel	Trigger	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:415	clicker,trigger_flags	no	-	proc
-proc	/datum/action/peephole_cancel	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:426	force	no	-	proc
+type	/datum/action/peephole_cancel	/datum/action	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:409	live	datum_action_peephole_cancel	1	0
+proc	/datum/action/peephole_cancel	Trigger	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:415	clicker,trigger_flags	yes	full	proc
+proc	/datum/action/peephole_cancel	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:426	force	yes	full	proc
 type	/datum/action/minimap	/datum/action	code/modules/minimap/minimap_action.dm:3	live	datum_action_minimap	1	0
 proc	/datum/action/minimap	Trigger	code/modules/minimap/minimap_action.dm:25	clicker,trigger_flags	yes	full	proc
 proc	/datum/action/minimap	Grant	code/modules/minimap/minimap_action.dm:51	grant_to	yes	full	proc
@@ -108437,24 +108437,24 @@ proc	/turf/closed/indestructible/grille	Initialize	code/game/turfs/closed/indest
 type	/turf/closed/indestructible/meat	/turf/closed/indestructible	code/game/turfs/closed/indestructible.dm:402	live	turf_closed_indestructible_meat	0	0
 type	/turf/closed/indestructible/binary	/turf/closed/indestructible	code/modules/bitrunning/turfs.dm:7	live	turf_closed_indestructible_binary	0	0
 type	/turf/closed/indestructible/hotelwall	/turf/closed/indestructible	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:265	live	turf_closed_indestructible_hotelwall	0	0
-type	/turf/closed/indestructible/hoteldoor	/turf/closed/indestructible	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:307	inert	turf_closed_indestructible_hoteldoor	0	0
-proc	/turf/closed/indestructible/hoteldoor	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:314	mapload	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:318	force	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	add_context	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:322	source,context,held_item,user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	ChangeTurf	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:328	path,new_baseturfs,flags	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	on_peeker_qdeleted	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:334	source,force	no	-	proc root
-proc	/turf/closed/indestructible/hoteldoor	cancel_peek	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:339	user	no	-	proc root
-proc	/turf/closed/indestructible/hoteldoor	promptExit	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:343	user	no	-	proc root
-proc	/turf/closed/indestructible/hoteldoor	attack_ghost	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:357	user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_tk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:363	user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_hand	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:366	user,modifiers	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_animal	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:369	user,modifiers	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_paw	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:372	user,modifiers	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_hulk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:375	user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_larva	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:378	user,modifiers	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	attack_robot	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:381	user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	click_alt	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:385	user	no	-	proc
-proc	/turf/closed/indestructible/hoteldoor	check_eye	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:401	user,oldloc,direction	no	-	proc root
+type	/turf/closed/indestructible/hoteldoor	/turf/closed/indestructible	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:307	live	turf_closed_indestructible_hoteldoor	1	0
+proc	/turf/closed/indestructible/hoteldoor	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:314	mapload	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	Destroy	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:318	force	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	add_context	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:322	source,context,held_item,user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	ChangeTurf	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:328	path,new_baseturfs,flags	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	on_peeker_qdeleted	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:334	source,force	yes	full	proc root
+proc	/turf/closed/indestructible/hoteldoor	cancel_peek	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:339	user	yes	full	proc root
+proc	/turf/closed/indestructible/hoteldoor	promptExit	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:343	user	yes	full	proc root
+proc	/turf/closed/indestructible/hoteldoor	attack_ghost	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:357	user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_tk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:363	user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_hand	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:366	user,modifiers	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_animal	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:369	user,modifiers	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_paw	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:372	user,modifiers	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_hulk	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:375	user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_larva	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:378	user,modifiers	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	attack_robot	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:381	user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	click_alt	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:385	user	yes	full	proc
+proc	/turf/closed/indestructible/hoteldoor	check_eye	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:401	user,oldloc,direction	yes	full	proc root
 type	/turf/closed/mineral	/turf/closed	code/game/turfs/closed/minerals.dm:7	live	turf_closed_mineral	1	1
 proc	/turf/closed/mineral	Initialize	code/game/turfs/closed/minerals.dm:53	mapload	yes	full	proc
 proc	/turf/closed/mineral	Bumped	code/game/turfs/closed/minerals.dm:58	bumped_atom	yes	full	proc
