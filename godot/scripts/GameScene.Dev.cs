@@ -62,6 +62,9 @@ public partial class GameScene
         if (System.Environment.GetEnvironmentVariable("ANOMALY_CELL_COORDS") == "1") _cellCoordsOn = true;
         // ANOMALY_PLAYER_MARKERS=1: the player markers on from the start (scripted shots)
         if (System.Environment.GetEnvironmentVariable("ANOMALY_PLAYER_MARKERS") == "1") SetPlayerMarkers(true);
+        // ANOMALY_DRAW_CENSUS=S: where the draw calls come from, S seconds in (Dev/DrawCensus.cs)
+        if (double.TryParse(System.Environment.GetEnvironmentVariable("ANOMALY_DRAW_CENSUS"), System.Globalization.CultureInfo.InvariantCulture, out double census))
+            AddChild(new Dev.DrawCensus(census));
         _imgui = new ImGuiLayer();
         AddChild(_imgui);
         _imgui.UiScale = _options.DevUiScale;
@@ -624,6 +627,8 @@ public partial class GameScene
         ImGui.TextDisabled("Sent as from the console (`); the switches of any player are in the Player tab");
         // D362: tg's own list of the admin verbs the admin's rights allow (a window)
         if (ImGui.Button("Admin Verb Panel")) OnConsoleSubmitted("admin-verb");
+        ImGui.SameLine();
+        if (ImGui.Button("Secrets Panel")) OnConsoleSubmitted("secrets");
         ImGui.SeparatorText("You");
         if (ImGui.Button("Heal me")) OnConsoleSubmitted("heal me");
         ImGui.SameLine();

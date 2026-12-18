@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- The frame's draw calls in the statistics readout (the draws line).
 - Vertical sync (off, on, adaptive) and a frame rate cap in the graphics settings.
 - An optional FSR 2.2 upscaler in the graphics settings (Upscaler): sharper than FSR 1.0 at a lower render scale; no preset turns it on.
 - A folding stepladder: carry it in both hands, unfold it under an opening and climb to the deck above; print it, buy it or find one around the station.

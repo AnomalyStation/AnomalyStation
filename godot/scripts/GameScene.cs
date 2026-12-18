@@ -1916,6 +1916,8 @@ public partial class GameScene : Node3D
             string.Create(c, $"tick {_feed.Tick} (lag {_session.Clock.LagTicks:0.0})"),
             PredictionLine(c),
             string.Create(c, $"in {Bytes(_receivedPerSecond)}/s   out {Bytes(_sentPerSecond)}/s"),
+            // the last frame's draw calls: the world's passes, the lamps' and the sun's shadows, the HUD
+            string.Create(c, $"draws {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)}"),
             WhereLine(c),
         };
     }
@@ -1936,6 +1938,11 @@ public partial class GameScene : Node3D
         CultureInfo c = CultureInfo.InvariantCulture;
         yield return string.Create(c, $"{_feed.Description}   tick {_feed.Tick}   render {_session.Clock.RenderTick:0.0} (lag {_session.Clock.LagTicks:0.0})");
         yield return string.Create(c, $"ping {_feed.RoundTripMs} ms   fps {Engine.GetFramesPerSecond():0}   entities {_feed.Count} (mobs {_entities.MobCount})");
+        // the GPU's and the renderer's CPU time against the whole frame: a frame much longer than the GPU's time is held by the CPU, which no
+        // render scale speeds up; measured only while this tab is open
+        Viewport root = GetViewport();
+        RenderingServer.ViewportSetMeasureRenderTime(root.GetViewportRid(), true);
+        yield return string.Create(c, $"frame {1000.0 / Math.Max(1.0, Engine.GetFramesPerSecond()):0.0} ms   gpu {RenderingServer.ViewportGetMeasuredRenderTimeGpu(root.GetViewportRid()):0.0} ms   render cpu {RenderingServer.ViewportGetMeasuredRenderTimeCpu(root.GetViewportRid()) + RenderingServer.GetFrameSetupTimeCpu():0.0} ms   3d {root.Scaling3DMode} {root.Scaling3DScale * 100:0}%");
         yield return string.Create(c, $"net in {Bytes(_receivedPerSecond)}/s   out {Bytes(_sentPerSecond)}/s");
         (double ackLast, double ackMean, int ackN) = _session.Probe.Ack;
         (double motionLast, double motionMean, int motionN) = _session.Probe.Motion;
