@@ -72,7 +72,6 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins can spawn tg's unused ghost roles (exile, escaped prisoner, hotel staff, bar patron, skeletal guardians) and cerulean and slime corpses.
 - Hosts can set each job's slots, playtime, account and character age and human authority in tg's jobconfig.toml.
 - Admins' View Variables can delete a space vine cluster, start Nar'Sie's roundender and take Deadchat Plays off a thing again.
-- A folding stepladder: carry it in both hands, unfold it under an opening and climb to the deck above; print it, buy it or find one around the station.
 
 ### Changed
 
