@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.29.0-pre-alpha] - 2026-12-19
+
+### Protocol
+
+- Network protocol 119: clients and servers older than 1.29.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - The frame's draw calls in the statistics readout (the draws line).
