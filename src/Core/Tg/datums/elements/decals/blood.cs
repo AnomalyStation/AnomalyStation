@@ -48,17 +48,24 @@ public partial class datum_element_decal_blood : datum_element_decal
         object dot = await base.Attach(target, _icon, _icon_state, _dir, _plane, _layer, _alpha, _color, _smoothing, _cleanable, _description, _pic);
         RegisterSignal(as_item, COMSIG_ATOM_GET_EXAMINE_NAME, nameof(get_examine_name), TRUE);
         RegisterSignal(as_item, COMSIG_ATOM_COLOR_UPDATED, nameof(on_color_update), TRUE);
+        // DEVIATION(DV1444): the stain shows on the in-hand sprite too, so a held item is redrawn when it gets or loses one
+        RegisterSignal(as_item, COMSIG_ITEM_GET_SEPARATE_WORN_OVERLAYS, nameof(held_stain), TRUE);
+        as_item.update_slot_icon();
         return dot;
     }
 
     // tg: code/datums/elements/decals/blood.dm:22
     public override object Detach(datum source = null, params object[] __extra)
     {
-        UnregisterSignal(source, Dm.list(COMSIG_ATOM_GET_EXAMINE_NAME, COMSIG_ATOM_COLOR_UPDATED));
+        UnregisterSignal(source, Dm.list(COMSIG_ATOM_GET_EXAMINE_NAME, COMSIG_ATOM_COLOR_UPDATED, COMSIG_ITEM_GET_SEPARATE_WORN_OVERLAYS));
+        object dot = null;
         if (isitem(source))
         {
             obj_item source_item = (obj_item)source;
             REMOVE_KEEP_TOGETHER(source_item, type);
+            dot = base.Detach(source, __extra);
+            source_item.update_slot_icon(); // DV1444: the held sprite loses its stain
+            return dot;
         }
         return base.Detach(source, __extra);
     }
@@ -106,6 +113,21 @@ public partial class datum_element_decal_blood : datum_element_decal
             blood_descriptor = LOWER_TEXT(blood_type.get_blood_name()) as string;
 
         @override[EXAMINE_POSITION_BEFORE] = Dm.text("[]-stained", blood_descriptor);
+    }
+
+    /// DEVIATION(DV1444): tg draws no blood on in-hand sprites; here the item's stain is laid over its in-hand sprite, cut to its shape
+    /// as the item's own stain is (inset over the worn icon's KEEP_TOGETHER group, human_update_icons build_worn_icon)
+    [SignalHandler, DmCallable]
+    public virtual void held_stain(obj_item source = null, DmList overlays = null, mutable_appearance standing = null, mutable_appearance draw_target = null, object isinhands = null, object icon_file = null, object bodyshape = null)
+    {
+        if (!Dm.truthy(isinhands) || pic == null || overlays == null)
+            return;
+        (int width, int height) = IconSizes.Of(icon_file ?? draw_target?.icon);
+        mutable_appearance stain = (mutable_appearance)mutable_appearance(Dm.resource("icons/effects/blood.dmi"), "itemblood", appearance_flags: RESET_COLOR);
+        stain.transform = ((matrix)stain.transform).Scale(width / (float)ICON_SIZE_X, height / (float)ICON_SIZE_Y);
+        stain.blend_mode = BLEND_INSET_OVERLAY;
+        stain.color = pic.color;
+        overlays.Add(stain);
     }
 
     // tg: code/datums/elements/decals/blood.dm:67  (SIGNAL_HANDLER is dropped, rules 7.9)

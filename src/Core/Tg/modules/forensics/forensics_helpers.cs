@@ -209,10 +209,10 @@ public partial class obj : atom_movable
         }
         cached_blood_color = null;
         cached_blood_emissive = null;
-        if (Dm.truthy(forensics))
-            forensics.inherit_new(blood_DNA: blood_DNA_to_add);
-        else
-            forensics = Dm.@new<datum_forensics>(this, Dm.named("blood_DNA", blood_DNA_to_add));
+        // DEVIATION(DV1445): made empty first, then given the blood, so check_blood sees parent.forensics and a clean item's first blood is drawn
+        if (!Dm.truthy(forensics))
+            forensics = Dm.@new<datum_forensics>(this);
+        forensics.inherit_new(blood_DNA: blood_DNA_to_add);
         return TRUE;
     }
 }
