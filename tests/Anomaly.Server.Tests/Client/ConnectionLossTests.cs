@@ -162,4 +162,38 @@ public class ConnectionLossTests
             File.Delete(path);
         }
     }
+
+    [Fact]
+    public void TheLaunchersStartNeverShowsTheFieldsButAServerFileStillDoes()
+    {
+        Assert.True(ClientArgs.Parse(new[] { "--connect=play.example:7777", "--name=Alice" }).FixedTarget);
+        Assert.False(ClientArgs.Parse(Array.Empty<string>()).FixedTarget);
+        Assert.False(ClientArgs.Parse(new[] { "--server-file=lan-box:7777" }).FixedTarget);
+    }
+
+    [Fact]
+    public void TheFailurePanelSaysWhatToDoAndKeepsTheServersWords()
+    {
+        GameClient client = ClosedByTheServer(DisconnectReason.Flooding, FloodText);
+        JoinFailure lost = JoinFailure.Of(client.CloseCode, client.CloseReason, duringGame: true);
+        Assert.Equal("Connection lost", lost.Title);
+        Assert.True(lost.CanRetry);
+        Assert.Contains(FloodText, lost.Detail);
+        Assert.StartsWith("Disconnected", lost.Detail);
+
+        JoinFailure silent = JoinFailure.Of(DisconnectReason.None, "could not connect to 127.0.0.1:7777", duringGame: false);
+        Assert.Equal("Couldn't connect", silent.Title);
+        Assert.Contains("didn't answer", silent.Text);
+        Assert.True(silent.CanRetry);
+        Assert.Equal(string.Empty, JoinFailure.Of(DisconnectReason.None, null, false).Detail);
+    }
+
+    [Theory]
+    [InlineData(DisconnectReason.WrongVersion)]
+    [InlineData(DisconnectReason.Banned)]
+    [InlineData(DisconnectReason.LoginRequired)]
+    public void AFailureThatRepeatsOffersExitOnly(DisconnectReason code)
+    {
+        Assert.False(JoinFailure.Of(code, "refused", duringGame: false).CanRetry);
+    }
 }

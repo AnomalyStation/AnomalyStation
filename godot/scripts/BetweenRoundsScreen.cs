@@ -91,7 +91,7 @@ public partial class BetweenRoundsScreen : Control
                 break;
             case FeedPhase.Closed:
                 GD.PrintErr("[anomaly] the connection ended between rounds: " + _feed.CloseReason);
-                App.Instance.GoToConnect(_feed.CloseReason);
+                App.Instance.GoToConnect(_feed.CloseReason, _feed.CloseCode);
                 break;
         }
     }

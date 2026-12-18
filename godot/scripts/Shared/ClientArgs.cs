@@ -191,6 +191,12 @@ public sealed class ClientArgs
     public bool SkipConnectScreen => FakeServer || HasConnect && (!ServerFromFile || NameGiven);
 #endif
 
+    /// <summary>
+    /// True when the address came on the command line (the launcher's start): the player never sees the host, port and name fields, and the
+    /// failure panel (<see cref="JoinFailure"/>) offers Exit where it otherwise offers Back to the fields.
+    /// </summary>
+    public bool FixedTarget => HasConnect && !ServerFromFile;
+
     /// <summary>True when the server came from server.txt beside the exe (<c>--server-file</c>, set by the app): the player still types a name.</summary>
     public bool ServerFromFile { get; private set; }
 

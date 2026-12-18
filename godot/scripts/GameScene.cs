@@ -860,7 +860,7 @@ public partial class GameScene : Node3D
                 App.Instance.Quit(loss.ExitCode);
                 return;
             }
-            App.Instance.GoToConnect(loss.Notice);
+            App.Instance.GoToConnect(loss.Notice, _feed.CloseCode);
             return;
         }
 

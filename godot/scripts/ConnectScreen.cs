@@ -15,7 +15,9 @@ namespace Anomaly.Client;
 /// <c>_Process</c> (scope risk 6). With <c>--connect</c> or
 /// <c>--fake-server</c> the screen connects at once, without waiting for a click, and a scripted run that fails exits with
 /// status 1 after printing the reason. While a connection is made, and while the map editor's world starts, the fields give way to
-/// the loading screen (<see cref="ShowLoading"/>): the program's name, and a bar along the bottom under what is being done.
+/// the loading screen (<see cref="ShowLoading"/>): the program's name, and a bar along the bottom under what is being done. A failed or lost
+/// connection shows the failure panel (<see cref="ShowFailure"/>); started by the launcher (<see cref="ClientArgs.FixedTarget"/>), the screen never
+/// shows the fields at all.
 /// </summary>
 public partial class ConnectScreen : Control
 {
@@ -73,14 +75,20 @@ public partial class ConnectScreen : Control
         if (!string.IsNullOrEmpty(App.Instance.Notice))
         {
             GD.Print($"[anomaly] connect screen: {App.Instance.Notice} (host {_host.Text}, port {_port.Text}, name {_name.Text})");
-            ShowStatus(App.Instance.Notice, true);
             if (_loading != null)
+            {
+                ShowStatus(App.Instance.Notice, true);
                 _loading.BarVisible = false; // (the editor's world ended: nothing is loading)
+            }
+            else if (App.Instance.LastTarget != null)
+                ShowFailure(JoinFailure.Of(App.Instance.NoticeCode, App.Instance.Notice, duringGame: true)); // a connection lost in the game
+            else
+                ShowStatus(App.Instance.Notice, true);
         }
         App.Instance.Notice = null;
 
         // A scripted start leaves the screen on the first frame (the scene tree is still being set up in _Ready).
-        _autoStartPending = (args.SkipConnectScreen && string.IsNullOrEmpty(_status.Text)) || editorStarts;
+        _autoStartPending = (args.SkipConnectScreen && string.IsNullOrEmpty(_status.Text) && _failure == null) || editorStarts;
     }
 
     public override void _Process(double delta)
@@ -163,7 +171,7 @@ public partial class ConnectScreen : Control
                 App.Instance.GoToGame();
                 break;
             case FeedPhase.Closed:
-                Failed(_join.Advice);
+                Failed(_join.Advice, JoinFailure.Of(_client.CloseCode, _client.CloseReason, duringGame: false));
                 break;
         }
     }
@@ -255,7 +263,7 @@ public partial class ConnectScreen : Control
         ShowStatus("Cancelled.", false);
     }
 
-    private void Failed(string reason)
+    private void Failed(string reason, JoinFailure failure)
     {
         // M3 I1c: a scripted run (the soak, the smoke, a screenshot run, a headless one) has no one to click again and exits with 1; an interactive one, with
         // or without --connect, stays here with the reason on the screen.
@@ -266,17 +274,19 @@ public partial class ConnectScreen : Control
             _client.Dispose();
             _join = null;
         }
-        Reset();
-        ShowStatus(loss.Notice, true);
         if (loss.Quit)
+        {
             App.Instance.Quit(loss.ExitCode);
+            return;
+        }
+        ShowFailure(failure);
     }
 
     private void Reset()
     {
         _button.Text = "Connect";
         SetFieldsEnabled(true);
-        // the fields are back, with the reason under them
+        // the fields are back
         if (_loading != null)
             _loading.Visible = false;
         GetNode<Control>("Center").Visible = true;
@@ -292,6 +302,7 @@ public partial class ConnectScreen : Control
     private void ShowStatus(string text, bool error)
     {
         _status.Text = text;
+        _formStatus.Visible = _formStatus.Text.Length > 0; // (an empty line would leave a gap at the bottom of the frame)
         _status.AddThemeColorOverride("font_color", error ? new Color(1f, 0.45f, 0.4f) : new Color(0.8f, 0.85f, 0.95f));
     }
 
@@ -413,6 +424,7 @@ public partial class ConnectScreen : Control
         _center = GetNode<Control>("Center");
         _box = GetNode<Control>("Center/Box");
         GetNode<Control>("Center/Box/Title").Visible = false; // the logo names the game
+        GetNode<Control>("Center/Box/Spacer").Visible = false; // (it set the fields off the title)
         int at = GetNode<Control>("Background").GetIndex() + 1;
         TextureRect picture = Hud.LoadingCover.Picture(Hud.LoadingCover.GamePicture);
         AddChild(picture);
@@ -433,17 +445,26 @@ public partial class ConnectScreen : Control
             }
             return box;
         }
-        _formTheme.SetStylebox("normal", "LineEdit", Box(0.06f, 0.88f));
-        _formTheme.SetStylebox("read_only", "LineEdit", Box(0.06f, 0.7f));
+        // (a shade lighter than the frame they sit in, with a faint edge, so each field and button reads as one)
+        var edge = new Color(1f, 1f, 1f, 0.14f);
+        _formTheme.SetStylebox("normal", "LineEdit", Box(0.11f, 0.95f, edge));
+        _formTheme.SetStylebox("read_only", "LineEdit", Box(0.11f, 0.7f, edge));
         _formTheme.SetStylebox("focus", "LineEdit", Box(0.06f, 0f, new Color(0.45f, 0.68f, 1f)));
-        _formTheme.SetStylebox("normal", "Button", Box(0.09f, 0.9f));
-        _formTheme.SetStylebox("hover", "Button", Box(0.14f, 0.92f));
-        _formTheme.SetStylebox("pressed", "Button", Box(0.05f, 0.95f));
-        _formTheme.SetStylebox("disabled", "Button", Box(0.09f, 0.6f));
+        _formTheme.SetStylebox("normal", "Button", Box(0.14f, 0.95f, edge));
+        _formTheme.SetStylebox("hover", "Button", Box(0.19f, 0.95f, edge));
+        _formTheme.SetStylebox("pressed", "Button", Box(0.08f, 0.95f, edge));
+        _formTheme.SetStylebox("disabled", "Button", Box(0.11f, 0.6f, edge));
         _formTheme.SetStylebox("focus", "Button", Box(0f, 0f, new Color(0.45f, 0.68f, 1f)));
         _center.Theme = _formTheme;
         foreach (Control label in new[] { "HostLabel", "PortLabel", "NameLabel" }.Select(n => GetNode<Control>("Center/Box/Form/" + n)))
             label.AddThemeColorOverride("font_color", new Color(0.92f, 0.95f, 1f));
+        // the fields in the failure panel's frame
+        _formFrame = new PanelContainer();
+        _formFrame.AddThemeStyleboxOverride("panel", Frame(new Color(0.45f, 0.68f, 1f, 0.55f)));
+        _center.RemoveChild(_box);
+        _formFrame.AddChild(_box);
+        _center.AddChild(_formFrame);
+        _formStatus.Visible = false;
         Resized += LayoutForm;
         LayoutForm();
     }
@@ -462,12 +483,112 @@ public partial class ConnectScreen : Control
         _button.CustomMinimumSize = new Vector2(0, Math.Max(40f, unit * 6f));
         foreach (LineEdit field in new[] { _host, _port, _name })
             field.CustomMinimumSize = new Vector2(0, Math.Max(31f, unit * 4.4f));
-        _formStatus.CustomMinimumSize = new Vector2(0, Math.Max(48f, unit * 6f));
+        ((StyleBox)_formFrame.GetThemeStylebox("panel")).SetContentMarginAll(Math.Max(16, (int)(unit * 3f)));
+        if (_failure != null)
+            LayoutFailure(unit);
+    }
+
+    private PanelContainer _formFrame; // the frame around the fields
+    private PanelContainer _failure; // the failure panel, while shown
+    private Label _failureTitle, _failureText, _failureDetail;
+    private Button _retry, _exit;
+
+    // A dark, nearly opaque box with a thin border: the form's frame and the failure panel's.
+    private static StyleBoxFlat Frame(Color border)
+    {
+        var box = new StyleBoxFlat { BgColor = new Color(0.05f, 0.055f, 0.07f, 0.94f), BorderColor = border };
+        box.SetBorderWidthAll(2);
+        return box;
+    }
+
+    /// <summary>
+    /// A failed or lost connection: over the loading picture, a panel half the screen wide says what went wrong and what to do, the server's own words
+    /// under it in grey, with Try reconnect (Enter) and, for the launcher's start, Exit, else Back to the fields (Esc). Try reconnect is left out when the
+    /// same try would fail the same way.
+    /// </summary>
+    private void ShowFailure(JoinFailure failure)
+    {
+        ShowLoading("Anomaly Station", Hud.LoadingCover.GamePicture);
+        _loading.BarVisible = false;
+        _loading.Status = string.Empty;
+        _failure?.QueueFree();
+        StyleBoxFlat box = Frame(new Color(1f, 0.45f, 0.4f, 0.55f));
+        _failure = new PanelContainer { Theme = _formTheme, AnchorLeft = 0.25f, AnchorRight = 0.75f, AnchorTop = 0.42f, AnchorBottom = 0.42f, GrowVertical = GrowDirection.End };
+        _failure.AddThemeStyleboxOverride("panel", box);
+        var column = new VBoxContainer();
+        _failureTitle = new Label { Text = failure.Title, HorizontalAlignment = HorizontalAlignment.Center };
+        _failureTitle.AddThemeFontOverride("font", Hud.LoadingCover.HeadingFont);
+        _failureTitle.AddThemeColorOverride("font_color", new Color(1f, 0.55f, 0.5f));
+        _failureText = new Label { Text = failure.Text, AutowrapMode = TextServer.AutowrapMode.WordSmart, HorizontalAlignment = HorizontalAlignment.Center };
+        _failureText.AddThemeColorOverride("font_color", new Color(0.92f, 0.95f, 1f));
+        _failureDetail = new Label { Text = failure.Detail, AutowrapMode = TextServer.AutowrapMode.WordSmart, HorizontalAlignment = HorizontalAlignment.Center, Visible = failure.Detail.Length > 0 };
+        _failureDetail.AddThemeColorOverride("font_color", new Color(0.6f, 0.63f, 0.7f));
+        var buttons = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
+        _retry = new Button { Text = "Try reconnect", Visible = failure.CanRetry };
+        _exit = new Button { Text = App.Instance.Args.FixedTarget ? "Exit" : "Back" };
+        _retry.Pressed += Retry;
+        _exit.Pressed += Leave;
+        buttons.AddChild(_retry);
+        buttons.AddChild(_exit);
+        foreach (Control part in new Control[] { _failureTitle, _failureText, _failureDetail, buttons })
+            column.AddChild(part);
+        _failure.AddChild(column);
+        AddChild(_failure);
+        LayoutFailure(GetViewportRect().Size.Y / 100f);
+        (failure.CanRetry ? _retry : _exit).CallDeferred(Control.MethodName.GrabFocus); // Enter presses it
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
+    private void LayoutFailure(float unit)
+    {
+        int margin = Math.Max(16, (int)(unit * 3f));
+        var box = (StyleBoxFlat)_failure.GetThemeStylebox("panel");
+        box.SetContentMarginAll(margin);
+        ((VBoxContainer)_failure.GetChild(0)).AddThemeConstantOverride("separation", Math.Max(10, (int)(unit * 1.6f)));
+        _failureTitle.AddThemeFontSizeOverride("font_size", Math.Max(20, (int)(unit * 4.6f)));
+        _failureText.AddThemeFontSizeOverride("font_size", Math.Max(13, (int)(unit * 2.6f)));
+        _failureDetail.AddThemeFontSizeOverride("font_size", Math.Max(11, (int)(unit * 1.9f)));
+        foreach (Button button in new[] { _retry, _exit })
+            button.CustomMinimumSize = new Vector2(Math.Max(140f, unit * 22f), Math.Max(40f, unit * 6f));
+        ((HBoxContainer)_exit.GetParent()).AddThemeConstantOverride("separation", margin);
+    }
+
+    private void Retry()
+    {
+        if (App.Instance.LastTarget is not { } last || !ClientArgs.TryParsePort(last.Port, out int port))
+            return;
+        _failure.QueueFree();
+        _failure = null;
+        Begin(last.Host, port, last.Name);
+    }
+
+    // Exit for the launcher's start (it has no fields to go back to); else Back to the fields, still filled in.
+    private void Leave()
+    {
+        if (App.Instance.Args.FixedTarget)
+        {
+            App.Instance.Quit(0);
+            return;
+        }
+        _failure.QueueFree();
+        _failure = null;
+        Reset();
+        ShowStatus(string.Empty, false);
+        _button.CallDeferred(Control.MethodName.GrabFocus);
+    }
+
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (_failure != null && e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
+        {
+            GetViewport().SetInputAsHandled();
+            Leave();
+        }
     }
 
     /// <summary>
     /// The loading screen (the owner, 2026-11-18; <see cref="Hud.LoadingCover"/>) in place of the fields. The game shows it from Connect until the
-    /// game's scene has loaded the world under the same look, and goes back to the fields when the connection fails. The map editor, which makes no
+    /// game's scene has loaded the world under the same look, and gives way to the failure panel when the connection fails. The map editor, which makes no
     /// connection, shows nothing else while the game's world starts for its map, in a small window in the middle of the screen: at the program's
     /// start (App.TakeFirstWindow), and for another map opened later (App.TakeSplashWindow). Each has its picture: the editor's own, the game's
     /// lobby picture.

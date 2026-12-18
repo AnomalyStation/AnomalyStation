@@ -10,6 +10,8 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Changed
 
 - Same F keys in every control preset: F1 admin ticket, F2 hides the HUD, F12 fullscreen; the ceiling, names and dev flashlight keys are gone.
+- Joining from the launcher never shows the address form: a failed or lost connection says why, with Try reconnect and Exit.
+- The address form sits in a frame, and its failed or lost connections show the same short panel, with Try reconnect and Back.
 
 ### Fixed
 

@@ -123,6 +123,9 @@ public partial class App : Node
     /// <summary>A message for the connect screen (why the game ended).</summary>
     public string Notice { get; set; }
 
+    /// <summary>The server's reason code of the connection that ended with <see cref="Notice"/> (the failure panel's words, <see cref="Shared.JoinFailure"/>).</summary>
+    public Anomaly.Protocol.DisconnectReason NoticeCode { get; set; }
+
     /// <summary>
     /// The host, the port text and the name of the last connection attempt (M3 I1c): the connect screen shows them again after a lost connection, so
     /// that one click on Connect (with the reconnect token the client kept) takes the character back. Null before the first attempt.
@@ -570,9 +573,10 @@ public partial class App : Node
     }
 #endif
 
-    public void GoToConnect(string notice)
+    public void GoToConnect(string notice, Anomaly.Protocol.DisconnectReason code = Anomaly.Protocol.DisconnectReason.None)
     {
         Notice = notice;
+        NoticeCode = code;
         Feed = null;
         _gameStartedAt = null;
         _splashHeld?.QueueFree(); // (a scene that left before its first frame: the held picture would cover the connect screen)
