@@ -214,19 +214,24 @@ public class ProtocolV13Tests
     }
 
     [Fact]
-    public void SoundsAppliedBeforeAnyoneListensReachTheFirstListener()
+    public void SoundsAppliedBeforeAnyoneListensReachEverySetupListener()
     {
-        // D296: the join tick's sounds (the area's buzz) are applied by the connect screen before the game scene listens
+        // D296: the join tick's sounds (the area's buzz, the lobby track) are applied by the connect screen before the game scene listens
         var replica = new ReplicaWorld();
         replica.Apply(Grid());
         replica.Apply(Message(1, new[] { "sound/ambience/general/shipambience.ogg" }, Play(1) with { Channel = 1017, Repeat = true }));
         var heard = new List<SoundEvent>();
         replica.SoundsReceived += events => heard.AddRange(events);
         Assert.Equal("sound/ambience/general/shipambience.ogg", Assert.Single(heard).File);
-        // once heard, they are not handed out again; a new MapGrid drops what nobody heard
+        // a second listener of the scene's setup (the sound player after the footsteps' one) gets them too
         var second = new List<SoundEvent>();
         replica.SoundsReceived += events => second.AddRange(events);
-        Assert.Empty(second);
+        Assert.Equal("sound/ambience/general/shipambience.ogg", Assert.Single(second).File);
+        // the next delivered message drops them: a later listener hears only what comes after; a new MapGrid drops what nobody heard
+        replica.Apply(Message(0, Array.Empty<string>(), Play(1)));
+        var late = new List<SoundEvent>();
+        replica.SoundsReceived += events => late.AddRange(events);
+        Assert.Empty(late);
 
         var other = new ReplicaWorld();
         other.Apply(Grid());

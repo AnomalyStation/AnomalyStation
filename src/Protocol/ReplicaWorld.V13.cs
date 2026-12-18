@@ -27,11 +27,11 @@ public sealed partial class ReplicaWorld
         {
             _soundsReceivedHandlers += value;
             // the events applied while nothing listened (the join tick's, applied by the connect screen's poll before the game
-            // scene's sound player exists: the area's buzz, sent once at Login, was lost)
+            // scene's sound player exists: the area's buzz and the lobby track, sent once at Login, were lost). Every listener
+            // of the scene's setup gets them, not only the first: the footsteps' listener subscribes before the sound player.
+            // The next delivered message drops them.
             if (_unheardSounds.Count == 0 || value == null) return;
-            SoundEvent[] kept = _unheardSounds.ToArray();
-            _unheardSounds.Clear();
-            value(kept);
+            value(_unheardSounds.ToArray());
         }
         remove => _soundsReceivedHandlers -= value;
     }
@@ -73,6 +73,7 @@ public sealed partial class ReplicaWorld
                 _unheardSounds.RemoveRange(0, _unheardSounds.Count - MaxUnheardSounds);
             return;
         }
+        _unheardSounds.Clear();
         _soundsReceivedHandlers.Invoke(events);
     }
 

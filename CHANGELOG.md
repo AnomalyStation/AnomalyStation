@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- The lobby music starts at once on joining, not only with the second track a few minutes later.
+
 ## [1.28.0-pre-alpha] - 2026-12-16
 
 ### Protocol
