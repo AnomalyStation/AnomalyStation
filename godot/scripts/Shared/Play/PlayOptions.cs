@@ -1490,6 +1490,16 @@ public sealed class PlayOptions
     /// </summary>
     public (int Width, int Height) FullscreenResolution { get; set; }
 
+    /// <summary>Vertical sync: 0 off, 1 on, 2 adaptive (off while the frame rate is under the monitor's refresh rate).</summary>
+    public int VSync { get; set; } = 1;
+
+    /// <summary>The frame rate cap, 0 unlimited, else <see cref="MinMaxFps"/> to <see cref="MaxMaxFps"/>.</summary>
+    public int MaxFps { get; set; }
+
+    public const int MinMaxFps = 30, MaxMaxFps = 1000;
+
+    private static readonly string[] VSyncNames = { "off", "on", "adaptive" };
+
     /// <summary>The settings in force: the named preset, else <see cref="CustomGraphics"/>.</summary>
     public RenderPreset Graphics => RenderPreset.TryParse(Quality, out RenderPreset preset) ? preset : CustomGraphics;
 
@@ -2024,6 +2034,8 @@ public sealed class PlayOptions
         sb.Append("crosshair_scale=").Append(CrosshairScalePercent.ToString(c)).Append('\n');
         sb.Append("fov=").Append(FovDegrees.ToString("0.#", c)).Append('\n');
         sb.Append("fullscreen_resolution=").Append(FullscreenResolution.Width > 0 ? FullscreenResolution.Width.ToString(c) + "," + FullscreenResolution.Height.ToString(c) : "native").Append('\n');
+        sb.Append("vsync=").Append(VSyncNames[Math.Clamp(VSync, 0, 2)]).Append('\n');
+        sb.Append("max_fps=").Append(MaxFps.ToString(c)).Append('\n');
         sb.Append("quality=").Append(Quality).Append('\n');
         if (Quality == RenderPreset.CustomName)
             foreach (GraphicsSetting setting in GraphicsSetting.All)
@@ -2548,6 +2560,23 @@ public sealed class PlayOptions
                     return true;
                 }
                 problem = "expected native or w,h in pixels";
+                return false;
+            case "vsync":
+                int vsync = Array.FindIndex(VSyncNames, n => string.Equals(n, value, StringComparison.OrdinalIgnoreCase));
+                if (vsync >= 0)
+                {
+                    VSync = vsync;
+                    return true;
+                }
+                problem = "expected off, on or adaptive";
+                return false;
+            case "max_fps":
+                if (int.TryParse(value, NumberStyles.None, c, out int maxFps) && (maxFps == 0 || maxFps is >= MinMaxFps and <= MaxMaxFps))
+                {
+                    MaxFps = maxFps;
+                    return true;
+                }
+                problem = $"expected 0 (unlimited) or {MinMaxFps} to {MaxMaxFps}";
                 return false;
             case "quality":
                 if (RenderPreset.TryParse(value, out RenderPreset preset))

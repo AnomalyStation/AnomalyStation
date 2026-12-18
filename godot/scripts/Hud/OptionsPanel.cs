@@ -103,14 +103,31 @@ public partial class OptionsPanel : PanelContainer
 
         // D288: a preset sets every setting under it; changing one of them makes the player's own set, custom
         VBoxContainer graphics = Tab(tabs, "Graphics");
-        Group(graphics, "graphics.display", I18n.T("Display"), true).AddChild(Row("Fullscreen resolution", Resolutions(options)));
+        VBoxContainer display = Group(graphics, "graphics.display", I18n.T("Display"), true);
+        display.AddChild(Row("Fullscreen resolution", Resolutions(options)));
+        display.AddChild(Choice("Vertical sync", new[] { ("off", 0), ("on", 1), ("adaptive", 2) }, options.VSync, v => options.VSync = v));
+        display.AddChild(Choice("Frame rate cap", new[] { ("unlimited", 0), ("30", 30), ("60", 60), ("120", 120), ("144", 144), ("165", 165), ("240", 240) },
+            options.MaxFps, v => options.MaxFps = v));
         string[] qualityNames = RenderPreset.All.Select(p => p.Name).Append(RenderPreset.CustomName).ToArray();
         var quality = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         foreach (string name in qualityNames)
-            quality.AddItem(name);
+            quality.AddItem(RenderPreset.TryParse(name, out RenderPreset named) ? named.Label : name);
         quality.Selected = Math.Max(0, Array.IndexOf(qualityNames, options.Quality));
-        Group(graphics, "graphics.quality", I18n.T("Quality"), true).AddChild(Row("Preset", quality));
+        VBoxContainer qualityGroup = Group(graphics, "graphics.quality", I18n.T("Quality"), true);
+        qualityGroup.AddChild(Row("Preset", quality));
+        // shown under the preset while the top one is chosen: it is not meant to run smoothly
+        var extremeWarning = new Label
+        {
+            Text = I18n.T("Extreme is every setting at its highest, beyond what current hardware runs smoothly. High is the recommended top preset."),
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+        };
+        extremeWarning.AddThemeColorOverride("font_color", ExtremeWarningColor);
+        qualityGroup.AddChild(extremeWarning);
+        void ShowWarning() => extremeWarning.Visible = RenderPreset.TryParse(options.Quality, out RenderPreset chosen) && chosen.WarnsOfFrameRate;
+        ShowWarning();
         VBoxContainer details = Group(graphics, "graphics.quality_details", I18n.T("Quality details"), false);
+        // its own group so players find it: the render scale is what buys frames, the upscaler only picks how the smaller picture is enlarged
+        VBoxContainer upscaling = Group(graphics, "graphics.upscaling", I18n.T("Upscaling (FSR): more FPS for a softer picture"), true);
         var picks = new List<(GraphicsSetting Setting, OptionButton Pick)>();
         void ShowSettings()
         {
@@ -126,15 +143,17 @@ public partial class OptionsPanel : PanelContainer
             {
                 options.SetGraphics(setting, setting.Choices[(int)index].Value);
                 quality.Selected = qualityNames.Length - 1;
+                ShowWarning();
             });
             picks.Add((setting, pick));
-            details.AddChild(Row(setting.Title, pick));
+            (setting.Id is "render_scale" or "upscaler" ? upscaling : details).AddChild(Row(setting.Title, pick));
         }
         ShowSettings();
         quality.ItemSelected += index => Apply(() =>
         {
             options.Quality = qualityNames[(int)index];
             ShowSettings();
+            ShowWarning();
         });
         // D298: the post-processing look, a style beside the preset
         VBoxContainer picture = Group(graphics, "graphics.picture", I18n.T("Picture"), true);
@@ -533,6 +552,7 @@ public partial class OptionsPanel : PanelContainer
     }
 
     // one label column for the pickers, the sliders and the keys; a longer label wraps inside it
+    private static readonly Color ExtremeWarningColor = new(1f, 0.35f, 0.3f);
     private const float LabelWidth = 240;
 
     private static Label RowLabel(string text) => new() { Text = text, CustomMinimumSize = new Vector2(LabelWidth, 0), AutowrapMode = TextServer.AutowrapMode.WordSmart };

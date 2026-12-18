@@ -7,7 +7,7 @@ namespace Anomaly.Client.Render;
 /// <summary>
 /// Applies a graphics preset (scope 2i, D114, D288): the lamps (P7's <see cref="LightLayer.SetPreset"/>: how far they are drawn, how many cast
 /// shadows, their shadow mode), the positional shadow atlas (sized for the count, <see cref="ShadowAtlasPlan"/>) and the shadows' softness, the
-/// sun's shadow (<see cref="SunShadowPlan"/>), MSAA, the 3D render scale (FSR below 100 per cent), the view distance, the ambient occlusion
+/// sun's shadow (<see cref="SunShadowPlan"/>), MSAA, the 3D render scale (FSR below 100 per cent, or the opt-in FSR 2.2), the view distance, the ambient occlusion
 /// (<see cref="AmbientOcclusionPass"/>), SSIL, the bloom and the volumetric fog (DV62). Occlusion culling is on unless <c>--occlusion=off</c> (<see cref="Occlusion"/>).
 /// </summary>
 public static class Quality
@@ -29,14 +29,15 @@ public static class Quality
     {
         if (viewport != null)
         {
-            viewport.Msaa3D = preset.Msaa switch
+            viewport.Msaa3D = preset.Fsr2 ? Viewport.Msaa.Disabled : preset.Msaa switch // FSR 2.2 anti-aliases itself
             {
                 0 => Viewport.Msaa.Disabled,
                 2 => Viewport.Msaa.Msaa2X,
                 4 => Viewport.Msaa.Msaa4X,
                 _ => Viewport.Msaa.Msaa8X,
             };
-            viewport.Scaling3DMode = preset.Fsr ? Viewport.Scaling3DModeEnum.Fsr : Viewport.Scaling3DModeEnum.Bilinear;
+            viewport.Scaling3DMode = preset.Fsr2 ? Viewport.Scaling3DModeEnum.Fsr2
+                : preset.Fsr ? Viewport.Scaling3DModeEnum.Fsr : Viewport.Scaling3DModeEnum.Bilinear;
             viewport.Scaling3DScale = preset.RenderScale;
             ShadowAtlasPlan atlas = ShadowAtlasPlan.For(preset.ShadowedLights, preset.ShadowAtlas);
             viewport.PositionalShadowAtlasSize = atlas.Size;

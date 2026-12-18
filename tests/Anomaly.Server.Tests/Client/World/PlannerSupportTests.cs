@@ -220,6 +220,7 @@ public sealed class PlannerSupportTests
     {
         Assert.Equal(new[] { 4, 8, 16, 32 }, RenderPreset.All.Select(p => p.ShadowedLights));
         Assert.True(RenderPreset.Low.Fsr);
+        Assert.All(RenderPreset.All, p => Assert.False(p.Fsr2)); // FSR 2.2 stays opt-in
         Assert.Equal(0.75f, RenderPreset.Low.RenderScale);
         Assert.Equal(new[] { 64f, 96f, 160f, 256f }, RenderPreset.All.Select(p => p.ViewDistance)); // D444: 4, 6, 10 and 16 chunks of 8 tiles
         Assert.Equal(new[] { 4, 6, 8, 8 }, RenderPreset.All.Select(p => p.ObjectChunks));

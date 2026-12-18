@@ -9,6 +9,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Vertical sync (off, on, adaptive) and a frame rate cap in the graphics settings.
+- An optional FSR 2.2 upscaler in the graphics settings (Upscaler): sharper than FSR 1.0 at a lower render scale; no preset turns it on.
 - A folding stepladder: carry it in both hands, unfold it under an opening and climb to the deck above; print it, buy it or find it in engineering.
 - A click on food on a griddle or a plate takes that food itself, as in tg.
 - The chat window has a Command channel that runs a verb by name, the game preferences window lists the game settings, and tutorials name your real keys.
@@ -70,6 +72,11 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- The max graphics preset is named Extreme and shows a red note while chosen: it is not meant to run smoothly, High is the recommended top.
+- Higher frame rate on foot: the movement prediction no longer goes through every entity at each step, and the client builds optimized.
+- Higher frame rate while walking: the client asks the engine far less each frame about every entity and chunk.
+- Higher frame rate in rooms full of things: a model part is drawn, and shadowed by a lamp, only where it stands, not across its whole map chunk.
+- One chat: the chat window stays open, showing only its text until you point at it or press T; the say box, fading lines and Shift+T are gone.
 - Same F keys in every control preset: F1 admin ticket, F2 hides the HUD, F12 fullscreen; the ceiling, names and dev flashlight keys are gone.
 - Joining from the launcher never shows the address form: a failed or lost connection says why, with Try reconnect and Exit.
 - The address form sits in a frame, and its failed or lost connections show the same short panel, with Try reconnect and Back.

@@ -56,6 +56,10 @@ public sealed record RenderPreset
     /// <summary>The 3D render scale in per cent; below 100 FSR upscales it.</summary>
     public int RenderScalePercent { get; init; } = 100;
 
+    /// <summary>The upscaler: 0 FSR 1.0 (spatial, only below 100 per cent), 1 FSR 2.2 (temporal, also anti-aliases at 100 per cent, MSAA off).
+    /// Opt-in: no preset turns FSR 2.2 on, its smearing of the thin sprites is not checked yet.</summary>
+    public int Upscaler { get; init; }
+
     /// <summary>The camera's far plane in metres (the draw distance: past it nothing is drawn, walls and floors neither), a whole number of 8-tile chunks.</summary>
     public float ViewDistance { get; init; } = 96f;
 
@@ -69,7 +73,18 @@ public sealed record RenderPreset
 
     public bool Fsr => RenderScalePercent < 100;
 
+    public bool Fsr2 => Upscaler == 1;
+
     public const string CustomName = "custom";
+
+    /// <summary>
+    /// The name the options show: "max" is shown as "extreme" (its saved name stays). It is every setting at its top, more than today's
+    /// machines draw smoothly, and the name says so; high is the top preset meant to be played on.
+    /// </summary>
+    public string Label => Name == Max.Name ? "extreme" : Name;
+
+    /// <summary>Whether the options warn about this preset's frame rate (the top one alone).</summary>
+    public bool WarnsOfFrameRate => Name == Max.Name;
 
     public static readonly RenderPreset Low = new()
     {
@@ -134,8 +149,9 @@ public sealed record GraphicsSetting(string Id, string Title, (string Label, int
         new("reflections", "Floor reflections", OffOn, p => p.Reflections ? 1 : 0, (p, v) => p with { Reflections = v != 0 }),
         new("glow", "Bloom", OffOn, p => p.Glow ? 1 : 0, (p, v) => p with { Glow = v != 0 }),
         new("msaa", "Anti-aliasing", new[] { ("off", 0), ("MSAA 2x", 2), ("MSAA 4x", 4), ("MSAA 8x", 8) }, p => p.Msaa, (p, v) => p with { Msaa = v }),
-        new("render_scale", "Render scale", new[] { ("50% (FSR)", 50), ("67% (FSR)", 67), ("75% (FSR)", 75), ("100%", 100) },
+        new("render_scale", "Render scale", new[] { ("50% (fastest)", 50), ("67%", 67), ("75%", 75), ("100% (native, no upscaling)", 100) },
             p => p.RenderScalePercent, (p, v) => p with { RenderScalePercent = v }),
+        new("upscaler", "Upscaler", new[] { ("FSR 1.0 (basic)", 0), ("FSR 2.2 (sharper)", 1) }, p => p.Upscaler, (p, v) => p with { Upscaler = v }),
         new("view_distance", "Draw distance", new[] { 4, 6, 8, 10, 12, 16 }.Select(n => ($"{n} chunks ({n * ChunkMetres} m)", n * ChunkMetres)).ToArray(),
             p => (int)p.ViewDistance, (p, v) => p with { ViewDistance = v }),
         new("object_distance", "Object distance", new[] { 2, 3, 4, 6, 8 }.Select(n => ($"{n} chunks ({n * 8} tiles)", n)).ToArray(),

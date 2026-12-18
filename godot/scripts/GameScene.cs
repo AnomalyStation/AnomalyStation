@@ -593,6 +593,7 @@ public partial class GameScene : Node3D
         _optionsPanel.HighlightsApplied += RehighlightChat;
         InterfaceThemes.Current = _options.Theme; // DV740: the saved theme, for every surface that follows it
         ApplyDevUiScale();
+        ApplyFrameRate();
         BuildInteractionUi(ui, textures);
         BuildSpeechUi(ui, (textures as AppearanceTextures)?.Library);
         BuildTextToSpeech();
@@ -1601,6 +1602,7 @@ public partial class GameScene : Node3D
         ApplyQuality(_options.Graphics);
         ApplyLook();
         ApplyFullscreenResolution();
+        ApplyFrameRate();
         ApplyDevUiScale();
         _crosshair.SetScale(_options.CrosshairScalePercent / 100f);
         _session.Options.HeadBob = _options.HeadBob;
@@ -1627,6 +1629,19 @@ public partial class GameScene : Node3D
 
     // The owner (2026-10-30): in fullscreen the whole frame is drawn at the options' resolution and scaled to the monitor (bars
     // keep its shape), so the world and every HUD piece scale together; windowed, the frame is the window's own size.
+    private void ApplyFrameRate()
+    {
+        if (_bench != null)
+            return; // the benchmark measures with vsync off and no cap
+        DisplayServer.WindowSetVsyncMode(_options.VSync switch
+        {
+            0 => DisplayServer.VSyncMode.Disabled,
+            2 => DisplayServer.VSyncMode.Adaptive,
+            _ => DisplayServer.VSyncMode.Enabled,
+        });
+        Engine.MaxFps = _options.MaxFps;
+    }
+
     private void ApplyFullscreenResolution()
     {
         Window root = GetTree().Root;

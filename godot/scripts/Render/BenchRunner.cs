@@ -53,6 +53,7 @@ public sealed class BenchRunner
         _startupSeconds = App.Instance.Uptime;
         _track = BuildTrack(feed, args, args.BenchSeconds);
         DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
+        Engine.MaxFps = 0;
         _rig.SetMode(CameraMode.Free);
         GD.Print(string.Create(CultureInfo.InvariantCulture, $"[anomaly] bench: path {_track.Length:0} m at {_track.Speed:0.0} m/s, {args.BenchSeconds:0}s per preset: {string.Join(", ", args.BenchPresets)}; window {_viewport.GetVisibleRect().Size}"));
     }
