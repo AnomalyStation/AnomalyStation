@@ -65,6 +65,8 @@ public partial class ViewModel : Node3D
     private static ShaderMaterial _baseMaterial, _glowMaterial;
     // a picture's solids by its flips (HeldFlip.X + 2 * Y)
     private static readonly ConditionalWeakTable<Raster, Built>[] Meshes = { new(), new(), new(), new() };
+    // the same, built on a shape kept from the thing's first picture (Shape)
+    private static readonly ConditionalWeakTable<Raster, Dictionary<Shape, Built>>[] ShapedMeshes = { new(), new(), new(), new() };
 
     /// <summary>Whether the active hand holds something (the doll's click on itself, DragModel).</summary>
     public bool HasItem => !(_leftActive ? _left : _right).Appearance.IsNone;
@@ -348,7 +350,18 @@ public partial class ViewModel : Node3D
         int flip = (flips.X ? 1 : 0) + (flips.Y ? 2 : 0);
         if (ReferenceEquals(hand.Built?.Picture, raster.Image) && hand.Built.Flip == flip)
             return;
-        Built built = Meshes[flip].GetValue(raster.Image, image => Build(image, raster.Emission, hand.Kind == HeldKind.Gun, flips.X, flips.Y));
+        // the thing's other looks (a lighter lit, a flamethrower's flame) keep the shape of the picture it was taken as: a flame drawn over it would
+        // make it long, or move its grip and lean, and the thing would jump in the hand
+        Built built;
+        bool gun = hand.Kind == HeldKind.Gun;
+        if (hand.Built is { } held && held.Flip == flip && held.Shape.Gun == gun)
+        {
+            Dictionary<Shape, Built> shaped = ShapedMeshes[flip].GetOrCreateValue(raster.Image);
+            if (!shaped.TryGetValue(held.Shape, out built))
+                shaped[held.Shape] = built = Build(raster.Image, raster.Emission, gun, flips.X, flips.Y, held.Shape);
+        }
+        else
+            built = Meshes[flip].GetValue(raster.Image, image => Build(image, raster.Emission, gun, flips.X, flips.Y));
         if (built == null)
             return;
         hand.Built = built;
@@ -491,7 +504,7 @@ public partial class ViewModel : Node3D
 
     // A picture's solid, its grip (a gun's and a long thing's by its handle, a small thing's by its middle), its muzzle and its materials; a
     // flipped picture is mirrored first, so its grip, head and muzzle are found on the mirrored picture
-    private static Built Build(Raster picture, Raster emission, bool gun, bool flipX, bool flipY)
+    private static Built Build(Raster picture, Raster emission, bool gun, bool flipX, bool flipY, Shape? kept = null)
     {
         Raster image = flipX || flipY ? picture.Flipped(flipX, flipY) : picture;
         if (emission != null && (flipX || flipY))
@@ -511,8 +524,8 @@ public partial class ViewModel : Node3D
         }
         if (x1 < 0)
             return null;
-        (double gx, double gy) = HeldItemGrip.Grip(image, (x0 + x1 + 1) / 2.0, (y0 + y1 + 1) / 2.0);
-        bool isLong = gun || HeldItemGrip.IsLarge(x1 - x0 + 1, y1 - y0 + 1);
+        (double gx, double gy) = kept is { } k ? (k.GripX, k.GripY) : HeldItemGrip.Grip(image, (x0 + x1 + 1) / 2.0, (y0 + y1 + 1) / 2.0);
+        bool isLong = kept?.Long ?? (gun || HeldItemGrip.IsLarge(x1 - x0 + 1, y1 - y0 + 1));
         float pixel = HeldPose.PixelMetres(gun ? HeldKind.Gun : isLong ? HeldKind.Long : HeldKind.Small);
         ExtrudedSprite solid = SpriteExtrusion.Build(image, gx, gy, pixel, gun ? HeldPose.GunThickness : HeldPose.Thickness);
         if (solid == null)
@@ -555,14 +568,16 @@ public partial class ViewModel : Node3D
                 count++;
             }
         }
+        float headAngle = kept?.HeadAngle ?? (float)Math.Atan2(gy - cy / count, cx / count - gx);
         return new Built
         {
             Picture = picture,
             Flip = (flipX ? 1 : 0) + (flipY ? 2 : 0),
+            Shape = new Shape(gx, gy, isLong, headAngle, gun),
             Mesh = mesh,
             Material = material,
             Long = isLong,
-            HeadAngle = (float)Math.Atan2(gy - cy / count, cx / count - gx),
+            HeadAngle = headAngle,
             HasMuzzle = gun && hasMuzzle,
             Muzzle = new Vector3((float)((mx - gx) * pixel), (float)((gy - my) * pixel), 0f),
         };
@@ -588,10 +603,14 @@ public partial class ViewModel : Node3D
         }
     }
 
+    // Where a picture is held (its grip, pixels of the flipped picture), whether it is long and its head's angle (Built.HeadAngle)
+    private readonly record struct Shape(double GripX, double GripY, bool Long, float HeadAngle, bool Gun);
+
     private sealed class Built
     {
         public Raster Picture; // as tg draws it, before a flip
         public int Flip;
+        public Shape Shape;
         public ArrayMesh Mesh;
         public ShaderMaterial Material;
         public bool Long, HasMuzzle;
