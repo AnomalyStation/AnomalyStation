@@ -116,6 +116,13 @@ public static class HeldHands
     public static bool SameThing(string iconA, string stateA, string iconB, string stateB) =>
         iconA == iconB && stateA != null && stateB != null && (stateA.StartsWith(stateB, StringComparison.Ordinal) || stateB.StartsWith(stateA, StringComparison.Ordinal));
 
+    /// <summary>
+    /// Whether one look of the same thing is the other's turned form by tg's transforming component (transforming.dm: <c>"[icon_state]_on"</c>,
+    /// an energy sword's <c>"e_sword_on_red"</c>): a new shape, unlike a lighter's <c>"-on"</c> flame drawn over the same lighter.
+    /// </summary>
+    public static bool Transformed(string stateA, string stateB) =>
+        stateA != null && stateB != null && (stateA.StartsWith(stateB + "_on", StringComparison.Ordinal) || stateB.StartsWith(stateA + "_on", StringComparison.Ordinal));
+
     /// <summary>Whether a held look is a lit flashlight's: tg's flashlight.dm draws one that is on as <c>"[icon_state]-on"</c>.</summary>
     public static bool IsLit(ReplicaWorld replica, TableRef item) =>
         !item.IsNone && replica.TryGetAppearance(item, out AppearanceEntry app) && (replica.ResolveString(app.IconState) ?? string.Empty).EndsWith("-on", StringComparison.Ordinal);

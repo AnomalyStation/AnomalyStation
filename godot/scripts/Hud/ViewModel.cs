@@ -316,6 +316,8 @@ public partial class ViewModel : Node3D
             hand.Node = null;
             hand.Built = null;
         }
+        if (same && HeldHands.Transformed(state, hand.State))
+            hand.Built = null; // a sword's blade out or in: its grip, length and lean are measured afresh, the thing staying in the hand
         if (!same)
             hand.TakenAt = now;
         hand.Appearance = appearance;

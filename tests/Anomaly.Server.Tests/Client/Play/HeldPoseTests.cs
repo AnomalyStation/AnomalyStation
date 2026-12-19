@@ -21,6 +21,16 @@ public class HeldPoseTests
     }
 
     [Fact]
+    public void ATransformedThingIsMeasuredAfreshButALitLighterIsNot()
+    {
+        Assert.True(HeldHands.SameThing("w.dmi", "e_sword", "w.dmi", "e_sword_on_red"));
+        Assert.True(HeldHands.Transformed("e_sword", "e_sword_on_red"));
+        Assert.True(HeldHands.Transformed("baton_on", "baton"));
+        Assert.False(HeldHands.Transformed("zippo", "zippo-on"));
+        Assert.False(HeldHands.Transformed("e_sword", "e_sword"));
+    }
+
+    [Fact]
     public void TheLeftHandMirrorsTheRight()
     {
         foreach (HeldKind kind in Enum.GetValues<HeldKind>())

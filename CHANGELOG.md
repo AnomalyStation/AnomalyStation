@@ -33,6 +33,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- An energy sword switched on or off in your hand is held at its proper angle again instead of at the other form's.
 - A body on a pushed or pulled bed now moves with the bed instead of staying behind.
 - Shots fired lying down leave from the lying body's eye and gun hand, not from where a standing shooter's would be.
 - Another player's shots leave his gun even while he runs, not from a point above him.
