@@ -98,6 +98,9 @@ public class LiteNetSocketTests
 
     private static void Pump(Host host, Peer peer, Func<bool> done, string what) => Pump(host, new[] { peer }, done, what);
 
+    // The header bytes of a message's parts (2 bytes a part of at most 7000 bytes).
+    private static int PartHeaders(int length) => 2 * ((length + 6999) / 7000);
+
     private static DisconnectInfo Info(TransportDisconnect end)
     {
         Assert.True(Codec.TryDecode(end.Data, out DisconnectInfo info, out ProtocolError error), "the reject data is a Disconnect message: " + error);
@@ -160,11 +163,11 @@ public class LiteNetSocketTests
         // Counters: the payload per channel, the transport's own bytes on top, and a round-trip time once measured.
         var counters = (IChannelCounters)fromA;
         Assert.Equal(frame.Length, counters.BytesReceivedOn(Channel.Control));
-        Assert.Equal(welcome.Length * 2 + big.Length, counters.BytesSentOn(Channel.State));
+        Assert.Equal(welcome.Length * 2 + big.Length + PartHeaders(big.Length), counters.BytesSentOn(Channel.State)); // version 120: a large message leaves in parts
         Assert.Equal(text.Length, counters.BytesSentOn(Channel.Control));
         Assert.True(counters.WireBytesSent > counters.BytesSentOn(Channel.State), "wire bytes include the headers");
         Assert.True(counters.WireBytesReceived > 0);
-        Assert.Equal(track.Length, counters.BytesSentOn(Channel.Media));
+        Assert.Equal(track.Length + PartHeaders(track.Length), counters.BytesSentOn(Channel.Media));
         Assert.Equal(fromA.BytesSent, new[] { Channel.Control, Channel.State, Channel.Media, Channel.Input }.Sum(c => counters.BytesSentOn(c)));
         Assert.True(a.Transport.BytesSent >= frame.Length);
         Assert.True(a.Transport.BytesReceived >= big.Length);
@@ -185,6 +188,42 @@ public class LiteNetSocketTests
 
         // Every event of the transports came on this thread, from Poll.
         Assert.Equal(new[] { Environment.CurrentManagedThreadId }, host.EventThreads.ToArray());
+    }
+
+    [Fact]
+    public void ALargeServerMessageTravelsPackedAndAClientCannotMakeTheServerUnpack()
+    {
+        using var host = new Host();
+        using var a = new Peer();
+        a.Connect(host);
+        Pump(host, a, () => a.ConnectedEvents == 1 && host.Connections.Count == 1, "the connection");
+
+        // Protocol version 120: repeating records, as a join's MapGrid is; the client gets the same bytes, far fewer travel.
+        var big = new byte[300_000];
+        for (int i = 0; i < big.Length; i++) big[i] = (byte)(i % 37 == 0 ? i / 37 : i % 7);
+        var small = new byte[] { 1, 2, 3 };
+        var noise = new byte[50_000]; // nothing to gain: it goes as it is
+        new Random(7).NextBytes(noise);
+        IConnection conn = host.Connections[0];
+        // The noise is over a part's size: it leaves in parts at the paced rate, and the small message sent after it waits its turn.
+        var clock = Stopwatch.StartNew();
+        conn.Send(Channel.State, big);
+        conn.Send(Channel.State, noise);
+        conn.Send(Channel.State, small);
+        conn.Send(Channel.Control, small); // another channel is not held back
+        Pump(host, a, () => a.Received.Count == 4, "four server messages");
+        Assert.Equal(new[] { big, noise, small }, a.Received.Where(r => r.Channel == Channel.State).Select(r => r.Data).ToArray());
+        Assert.True(a.Received.FindIndex(r => r.Channel == Channel.Control) < 3, "the Control message waited for the State channel's parts");
+        Assert.True(clock.ElapsedMilliseconds >= 80, $"50 KB left in {clock.ElapsedMilliseconds} ms: not paced");
+        Assert.InRange(conn.BytesSent, noise.Length + 2 * small.Length, noise.Length + 2 * small.Length + big.Length / 4 + PartHeaders(noise.Length));
+
+        // A client's message that looks packed reaches the host as it came (an unknown message id there: a strike), never inflated.
+        var forged = new byte[5000];
+        forged[0] = 255;
+        forged[3] = 16; // claims a megabyte
+        a.Transport.Send(Channel.Control, forged);
+        Pump(host, a, () => host.Received.Count == 1, "the forged message");
+        Assert.Equal(forged, host.Received[0].Data);
     }
 
     [Fact]

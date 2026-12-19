@@ -3972,3 +3972,37 @@ the rate `Limits.KeyLayoutRate`, a malformed one a strike. The server queues it 
 preference: tg's `keybinding_message` and the climbing rope name the player's key. Ids 46 and 47 are the other 119 branch's.
 
 Tests: `Protocol/ProtocolV119KeyLayoutTests`, `Integration/KeyLayoutGameplayTests`.
+
+## 124. Version 120 (less traffic: the own parameters on change, packed large messages)
+
+**The own block's motion parameters only when they change.** An idle Delta was about 80 bytes, most of them the own capsule's parameters (speeds,
+radius, the speed ramp, belts, wind, gravity), which are the same tick after tick. The own motion is now
+`[state: pos, z, yaw, packed, press timer, velocity, the slide] [u8 has parameters 0|1] [the parameters as before, if 1]`. A block without them means
+the last ones a block of this connection carried: the State channel is reliable and ordered, so the client always holds them (`ReplicaWorld` keeps
+them; `OwnBlock.ParamsOmitted`). The replicator compares each session's parameters with the last it sent (`SessionState._paramsSent`); a Snapshot's
+block always carries them. The packed byte's parameter bits (can move, no clip, drift, on climbable) are written as before and unread without the
+parameters. Measured on MetaStation with one standing bot: a tick with no change went from about 85 to about 40 bytes (the own block from 65 to 16-20).
+
+**Packed large messages.** The LiteNetLib server connection sends a reliable message of `Packing.MinBytes` (4096) bytes or more as
+`[u8 255] [u32 raw length, little endian] [Brotli bytes]` when that is smaller, and the LiteNetLib client transport unpacks it before the client's
+codec sees it (`src/Net/Packing.cs`). 255 is no message id. The raw length is at most `Limits.MaxOutboundMessageBytes`; a message that does not
+unpack is handed on as it came and fails as an unknown message. Only the server packs and only the client unpacks: a 255 from a client is an unknown
+message id (a strike), so nothing a client sends is ever inflated. The loopback transport does not pack. The transports' byte counters hold the bytes
+that travelled.
+
+**Paced parts.** A reliable server-to-client message over `Packing.PartBytes` (7000) as sent (packed or not) leaves as parts,
+`[u8 254] [u8 last 0|1] [bytes]`, at `Packing.PacedBytesPerSecond` (about 300 KB/s, 16 KB at once after a pause): a join was a burst of thousands of
+packets, and on the 2026-12-13 play test three players' connections went dead right after their handshake at every try, as a flow cut by a router's or
+a provider's flood filter does. A MetaStation join now takes a little over a second to send. The parts wait in a queue of their connection and
+channel, which `LiteNetServerTransport.Poll` and `Flush` drain; a later message of the same channel waits behind them, so the channel keeps its
+order, and the other channels are not held back. The client transport joins the parts (at most `Limits.MaxOutboundMessageBytes`) and then unpacks.
+254 is no message id; a server never joins parts.
+
+**Diagnostics.** The server's `leave` line ends with what it had from the client (`; 0 messages in, wire in 310 B out 52110 B, rtt 0 ms`), and the
+client's timeout text names its phase, the messages and kilobytes it received and the age of the last one.
+
+Not a wire change, same commit series: the client flushes its transport after an input frame or an action (`IClientTransport.Flush`, LiteNetLib's
+`TriggerUpdate`) instead of waiting for the transport's next update, and a pipe's gas colour is sent again only when a channel moved
+`Replicator.GasColourStep` from the colour last sent (DV1708).
+
+Tests: `Protocol/ProtocolV120ParamsTests`, `Net/LiteNetSocketTests` (the packed message).

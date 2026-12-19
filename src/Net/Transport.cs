@@ -198,6 +198,9 @@ public interface IClientTransport : IDisposable
     /// <summary>Queues <paramref name="message"/> on <paramref name="channel"/>; dropped when not connected.</summary>
     void Send(Channel channel, ReadOnlySpan<byte> message);
 
+    /// <summary>Sends what was queued now instead of at the transport's next update (nothing to do for a transport that sends at once).</summary>
+    void Flush() { }
+
     /// <summary>Closes the connection (no data); <see cref="Disconnected"/> follows in a later <see cref="Poll"/>.</summary>
     void Disconnect();
 

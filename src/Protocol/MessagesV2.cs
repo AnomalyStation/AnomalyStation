@@ -301,6 +301,12 @@ public sealed partial class OwnBlock
     /// <summary>The motion parameters the server will use for the next tick (speed, radius, the gate, the move delay): the predictor's parameters.</summary>
     public MotionParams Params { get; set; }
 
+    /// <summary>
+    /// Version 120: the block carries no <see cref="Params"/>: they are the last ones a block of this connection carried (a Delta's
+    /// block only; a Snapshot's always carries them).
+    /// </summary>
+    public bool ParamsOmitted { get; set; }
+
     /// <summary>Frames waiting in the server's jitter buffer for this connection after the tick: the client's input clock aims for about one (scope 2d).</summary>
     public byte InputBufferDepth { get; set; }
 

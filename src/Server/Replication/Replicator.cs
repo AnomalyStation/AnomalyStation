@@ -566,6 +566,22 @@ public sealed partial class Replicator : IReplicator
         return new PrivateFrame(new ReadOnlyMemory<byte>(session.Buffer, 0, length), session.ScreenChanges, session.NewEntries);
     }
 
+    /// <summary>The least step of a colour channel (of 255) that sends a pipe's gas colour again.</summary>
+    public const int GasColourStep = 4;
+
+    /// <summary>Whether a pipe whose colour was last sent as <paramref name="sent"/> sends <paramref name="now"/> (both 0x01RRGGBB, or 0 for none).</summary>
+    // DEVIATION(DV1708): a pipenet's colour is a blend that moves by a shade every air cycle while its mix settles, and every pipe
+    // of the net would send it each time. A pipe sends its colour when it gains or loses one, or when a channel has moved
+    // GasColourStep from the colour last sent (so the error never grows past a step no eye sees).
+    public static bool GasColourMoved(uint sent, uint now)
+    {
+        if (sent == now) return false;
+        if (sent == 0 || now == 0) return true;
+        for (int shift = 0; shift < 24; shift += 8)
+            if (Math.Abs((int)((sent >> shift) & 255) - (int)((now >> shift) & 255)) >= GasColourStep) return true;
+        return false;
+    }
+
     /// <inheritdoc/>
     public void Forget(int session) => _sessions.Remove(session);
 
@@ -1077,7 +1093,7 @@ public sealed partial class Replicator : IReplicator
 
         // A pipe's gas colour (version 102, DV822): its pipenet's gas visual, re-read when the visual's colour changes (the vis_contents index).
         uint gasColour = ReplicatedFields.WireGasColour(movable);
-        if (gasColour != s.GasColour)
+        if (GasColourMoved(s.GasColour, gasColour))
         {
             s.GasColour = gasColour;
             mask |= NetField.GasColour;
@@ -2182,6 +2198,7 @@ public sealed partial class Replicator : IReplicator
 
         private IReadOnlyList<string> _accessSent; // version 43: the access list the last block carried
         private long _eyeSent = -1; // version 51: the eye the last block named (-1 before the first)
+        private MotionParams? _paramsSent; // version 120: the motion parameters the last block with motion carried
 
         /// <summary>Fills <see cref="Block"/>: the own motion, the new private table entries and the screen entries' changes (all of them added when <paramref name="full"/>).</summary>
         public void Update(Replicator owner, in PrivateInputs inputs, long tick, bool full)
@@ -2190,6 +2207,10 @@ public sealed partial class Replicator : IReplicator
             block.HasMotion = inputs.HasMotion;
             block.Motion = inputs.HasMotion ? inputs.Motion : default;
             block.Params = inputs.HasMotion ? inputs.Params : default;
+            // version 120: the parameters go only when they differ from the last ones this session was sent (a join sends them always)
+            block.ParamsOmitted = !full && inputs.HasMotion && _paramsSent == inputs.Params;
+            if (inputs.HasMotion) _paramsSent = inputs.Params;
+            else if (full) _paramsSent = null;
             block.InputBufferDepth = inputs.InputBufferDepth;
             block.ActionsDone = inputs.ActionsDone; // version 43
             block.HandsBlocked = inputs.HandsBlocked; // version 89

@@ -239,8 +239,10 @@ public sealed partial class ServerHost
         if (!_byConnection.TryGetValue(connection.Id, out Session s) || s.State is SessionState.Leaving or SessionState.Closed)
             return;
         s.BytesReceived += message.Length;
+        s.MessagesReceived++;
         _tickBytesIn += message.Length;
         _totalBytesIn += message.Length;
+        CountMessage(_windowIn, message);
 
         if (!_codec.TryPeekId(message, out MessageId id)) { Strike(s, "an unknown message id"); return; }
         // version 38: a say action carries up to 1024 characters, every other message keeps the 256-byte cap
@@ -720,7 +722,10 @@ public sealed partial class ServerHost
     {
         if (!_byConnection.Remove(connection.Id, out Session s)) return;
         if (s.State is SessionState.Leaving or SessionState.Closed) return;
-        _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"leave #{s.Ordinal} {s.Key} at tick {World.Tick} ({info.Kind}{(info.Detail == null ? "" : ": " + info.Detail)})"));
+        // What the transport moved for this connection tells a client that fell silent from one never heard after its connect (a timeout
+        // with a few hundred bytes in: its handshake and nothing more).
+        var (wireOut, wireIn) = TransportBytes(connection);
+        _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"leave #{s.Ordinal} {s.Key} at tick {World.Tick} ({info.Kind}{(info.Detail == null ? "" : ": " + info.Detail)}); {s.MessagesReceived} messages in, wire in {wireIn} B out {wireOut} B, rtt {connection.RoundTripMs} ms"));
         SessionGone(s);
     }
 
@@ -1125,6 +1130,34 @@ public sealed partial class ServerHost
         s.BytesSent += message.Length;
         _tickBytesOut += message.Length;
         _totalBytesOut += message.Length;
+        CountMessage(_windowOut, message);
+    }
+
+    // The window's payload by message id (a message's first byte), for the status line: [id] is (messages, bytes).
+    private readonly (long Count, long Bytes)[] _windowOut = new (long, long)[256], _windowIn = new (long, long)[256];
+
+    private static void CountMessage((long Count, long Bytes)[] window, ReadOnlySpan<byte> message)
+    {
+        if (message.IsEmpty) return;
+        ref (long Count, long Bytes) entry = ref window[message[0]];
+        entry.Count++;
+        entry.Bytes += message.Length;
+    }
+
+    /// <summary>The window's traffic by message id, the heaviest first (<c>Delta 600x45=27000</c>: messages, mean bytes, bytes), and the window's reset; null when nothing moved.</summary>
+    private static string TakeMessageCounts((long Count, long Bytes)[] window)
+    {
+        var parts = new List<(long Bytes, string Text)>();
+        for (int id = 0; id < window.Length; id++)
+        {
+            (long count, long bytes) = window[id];
+            if (count == 0) continue;
+            parts.Add((bytes, string.Create(CultureInfo.InvariantCulture, $"{(MessageId)id} {count}x{bytes / count}={bytes}")));
+        }
+        Array.Clear(window);
+        if (parts.Count == 0) return null;
+        parts.Sort((a, b) => b.Bytes.CompareTo(a.Bytes));
+        return string.Join(", ", parts.ConvertAll(p => p.Text));
     }
 
     // Cuts text to a UTF-8 byte cap at a character boundary (an encoder refuses text over its cap: a sender bug).

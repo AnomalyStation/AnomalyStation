@@ -145,6 +145,7 @@ public sealed class LiteNetServerTransport : IServerTransport
     {
         _requestsThisPoll = 0;
         _manager?.PollEvents();
+        SendPaced();
         while (_deferred.Count > 0)
         {
             (LiteNetConnection connection, TransportDisconnect info) = _deferred.Dequeue();
@@ -152,7 +153,18 @@ public sealed class LiteNetServerTransport : IServerTransport
         }
     }
 
-    public void Flush() => _manager?.TriggerUpdate();
+    public void Flush()
+    {
+        SendPaced();
+        _manager?.TriggerUpdate();
+    }
+
+    // Version 120: the connections with a large message on its way send the next parts their rate allows.
+    private void SendPaced()
+    {
+        foreach (LiteNetConnection connection in _connections.Values)
+            connection.SendPaced();
+    }
 
     public void Stop()
     {
@@ -456,6 +468,87 @@ internal sealed class LiteNetConnection : IConnection, IChannelCounters
             throw new ArgumentException("an unreliable message of " + message.Length + " bytes is over the limit of " + Channels.MaxUnreliableBytes, nameof(message));
         if (!IsConnected)
             return;
+        // Version 120: a large message goes packed (the client's transport unpacks it); the counters hold the bytes sent.
+        byte[] packed = null;
+        if (Channels.IsReliable(channel) && Packing.TryPack(message, out packed, out int packedLength))
+            message = packed.AsSpan(0, packedLength);
+        try
+        {
+            if (!Channels.IsReliable(channel))
+                SendNow(channel, message);
+            else if (message.Length > Packing.PartBytes)
+                QueueParts(channel, message);
+            else if (_paced[(int)channel].Count > 0)
+                Queue(channel, message.ToArray()); // behind the parts on their way: the channel keeps its order
+            else
+                SendNow(channel, message);
+        }
+        finally
+        {
+            if (packed != null)
+                System.Buffers.ArrayPool<byte>.Shared.Return(packed);
+        }
+    }
+
+    // Version 120: a message over Packing.PartBytes leaves in parts at Packing.PacedBytesPerSecond, so a join is not a burst of thousands of
+    // packets (which some routers and providers take for a flood and cut the flow). Per channel: what waits behind the parts waits in order.
+    private readonly Queue<byte[]>[] _paced = { new(), new(), new(), new() };
+    private int _pacedCount;
+    private double _budget = Packing.PacedBurstBytes;
+    private long _budgetAt = Stopwatch.GetTimestamp();
+
+    private void Queue(Channel channel, byte[] message)
+    {
+        _paced[(int)channel].Enqueue(message);
+        _pacedCount++;
+    }
+
+    private void QueueParts(Channel channel, ReadOnlySpan<byte> message)
+    {
+        while (!message.IsEmpty)
+        {
+            int take = Math.Min(message.Length, Packing.PartBytes);
+            var part = new byte[Packing.PartHeaderBytes + take];
+            part[0] = Packing.PartMarker;
+            part[1] = take == message.Length ? (byte)1 : (byte)0;
+            message.Slice(0, take).CopyTo(part.AsSpan(Packing.PartHeaderBytes));
+            Queue(channel, part);
+            message = message.Slice(take);
+        }
+
+        SendPaced();
+    }
+
+    /// <summary>Sends the queued messages the rate allows now (the host calls it every poll and flush).</summary>
+    internal void SendPaced()
+    {
+        if (_pacedCount == 0)
+            return;
+        if (!IsConnected)
+        {
+            foreach (Queue<byte[]> queue in _paced) queue.Clear();
+            _pacedCount = 0;
+            return;
+        }
+
+        long now = Stopwatch.GetTimestamp();
+        _budget = Math.Min(Packing.PacedBurstBytes, _budget + (now - _budgetAt) * (double)Packing.PacedBytesPerSecond / Stopwatch.Frequency);
+        _budgetAt = now;
+        while (_budget > 0 && _pacedCount > 0)
+        {
+            for (int channel = 0; channel < _paced.Length; channel++)
+            {
+                if (!_paced[channel].TryDequeue(out byte[] message))
+                    continue;
+                _pacedCount--;
+                _budget -= message.Length;
+                SendNow((Channel)channel, message);
+            }
+        }
+    }
+
+    private void SendNow(Channel channel, ReadOnlySpan<byte> message)
+    {
         if (message.Length > LiteNetServerTransport.SmallMessageBytes)
         {
             // One knob limits both directions (see MaxInboundFragments): widen it for this send only.
@@ -662,6 +755,8 @@ public sealed class LiteNetClientTransport : IClientTransport, IChannelCounters
 
     private void StartConnect(IPAddress address)
     {
+        foreach (System.IO.MemoryStream parts in _parts)
+            parts?.SetLength(0); // a new connection starts no message in its middle
         var manager = new NetManager(_listener)
         {
             AutoRecycle = true,
@@ -741,7 +836,56 @@ public sealed class LiteNetClientTransport : IClientTransport, IChannelCounters
             return;
         ReadOnlySpan<byte> message = reader.GetRemainingBytesSpan();
         _tally.Received(channel, message.Length);
+        // Version 120: a large message comes in parts; the whole is handed on when its last part is in
+        if (Channels.IsReliable(channel) && Packing.IsPart(message))
+        {
+            System.IO.MemoryStream parts = _parts[(int)channel] ??= new System.IO.MemoryStream();
+            if (parts.Length + message.Length > Limits.MaxOutboundMessageBytes + 64)
+            {
+                parts.SetLength(0);
+                Received?.Invoke(channel, message); // more than any message may be: handed on as it came, a protocol error
+                return;
+            }
+
+            parts.Write(message.Slice(Packing.PartHeaderBytes));
+            if (!Packing.IsLastPart(message))
+                return;
+            byte[] whole = parts.ToArray();
+            parts.SetLength(0);
+            Deliver(channel, whole);
+            return;
+        }
+
+        Deliver(channel, message);
+    }
+
+    private readonly System.IO.MemoryStream[] _parts = new System.IO.MemoryStream[Channels.Count];
+
+    private void Deliver(Channel channel, ReadOnlySpan<byte> message)
+    {
+        // Version 120: a packed message is handed on unpacked; one that does not unpack goes on as it came (no message id: a protocol error)
+        if (Channels.IsReliable(channel) && Packing.TryUnpack(message, out byte[] unpacked, out int length))
+        {
+            try
+            {
+                Received?.Invoke(channel, unpacked.AsSpan(0, length));
+            }
+            finally
+            {
+                System.Buffers.ArrayPool<byte>.Shared.Return(unpacked);
+            }
+
+            return;
+        }
+
         Received?.Invoke(channel, message);
+    }
+
+    /// <summary>Sends what was queued now instead of at LiteNetLib's next update (up to 15 ms later).</summary>
+    public void Flush()
+    {
+        if (!ManualMode)
+            _manager?.TriggerUpdate();
     }
 
     private sealed class Listener : INetEventListener

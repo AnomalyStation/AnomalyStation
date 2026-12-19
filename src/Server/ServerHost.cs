@@ -834,6 +834,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
         _out.WriteLine("status " + Profiler.WindowSummary(_config.StatusEveryTicks)
             + string.Create(CultureInfo.InvariantCulture, $" | gc gen0 {GC.CollectionCount(0)} gen1 {GC.CollectionCount(1)} gen2 {GC.CollectionCount(2)} pause total {GC.GetTotalPauseDuration().TotalMilliseconds:0} ms heap {GC.GetTotalMemory(false) / (1024 * 1024)} MB")
             + (StallCreditedTicks > 0 ? string.Create(CultureInfo.InvariantCulture, $" | stall credit {StallCreditedTicks} ticks") : ""));
+        if (TakeMessageCounts(_windowOut) is string netOut) _out.WriteLine("status net out: " + netOut);
+        if (TakeMessageCounts(_windowIn) is string netIn) _out.WriteLine("status net in: " + netIn);
         _rejectLinesThisWindow = 0;
         Log.Flush();
     }

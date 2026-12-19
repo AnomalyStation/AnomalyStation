@@ -49,6 +49,8 @@ public sealed class SimulatedNetworkTransport : IClientTransport
 
     public int RoundTripMs => _inner.RoundTripMs + (int)Math.Round((_sendDelay + _receiveDelay) * 1000.0);
 
+    public void Flush() => _inner.Flush();
+
     public long BytesSent => _inner.BytesSent;
 
     public long BytesReceived => _inner.BytesReceived;

@@ -627,7 +627,7 @@ public static partial class Codec
     private const int OwnFlagImages = 8; // version 4: the private images
     private const int OwnFlagsAll = 255; // version 22: OwnFlagLayer (16), Codec.V22.cs; version 23: OwnFlagBody (32), Codec.V23.cs; version 29: OwnFlagGamePlane (64), Codec.V29.cs; version 31: OwnFlagVision (128), Codec.V31.cs
 
-    private const int MaxMotionBytes = 2 + 2 + 5 + 2 + 1 + 2 + 5 + 5 + 4 + 4 + 5 + 10 + 3 + 3; // version 101: the pulled world id and the view's turn; version 115: the unsteady mob's three bytes
+    private const int MaxMotionBytes = 2 + 2 + 5 + 2 + 1 + 2 + 5 + 5 + 4 + 4 + 5 + 10 + 3 + 3 + 1; // version 101: the pulled world id and the view's turn; version 115: the unsteady mob's three bytes
     private const int MaxAppearanceFixedBytes = 5 + 5 + 5 + 1 + 4 + 80 + 1 + 4 + 5 + 10 + 10 + 24 + 5 + 1 + 5 + 5 + 5 + 5 + 5 + 5 + 5;
     private const int MaxScreenEntryFixedBytes = 10 + 5 + 5 + 1;
 
@@ -716,7 +716,7 @@ public static partial class Codec
         w.WriteByte((byte)((own.HasMotion ? OwnFlagMotion : 0) | (tables ? OwnFlagTables : 0) | (screen ? OwnFlagScreen : 0) | (images ? OwnFlagImages : 0) | (layer ? OwnFlagLayer : 0)
             | (own.BodyChanged ? OwnFlagBody : 0) | (own.GamePlaneChanged ? OwnFlagGamePlane : 0) | (own.VisionChanged ? OwnFlagVision : 0)));
         if (own.HasMotion)
-            WriteMotion(ref w, own.Motion, own.Params);
+            WriteMotion(ref w, own.Motion, own.Params, own.ParamsOmitted);
         w.WriteByte(own.InputBufferDepth);
         WriteOwnV43(ref w, own);
         if (tables)
@@ -764,7 +764,7 @@ public static partial class Codec
         if ((flags & OwnFlagMotion) != 0)
         {
             own.HasMotion = true;
-            ReadMotion(ref r, out MotionState state, out MotionParams parameters);
+            own.ParamsOmitted = !ReadMotion(ref r, out MotionState state, out MotionParams parameters);
             own.Motion = state;
             own.Params = parameters;
         }
@@ -812,7 +812,7 @@ public static partial class Codec
             ReadVision(ref r, own);
     }
 
-    private static void WriteMotion(ref WireWriter w, in MotionState state, in MotionParams parameters)
+    private static void WriteMotion(ref WireWriter w, in MotionState state, in MotionParams parameters, bool paramsOmitted)
     {
         WritePos(ref w, state.X, state.Y);
         w.WriteVarUInt(CheckCoordinate(state.Z, Limits.MaxMapLevels, "z"));
@@ -837,6 +837,10 @@ public static partial class Codec
             throw Bad("a slide that is not active carries a target");
         }
 
+        // version 120: the parameters follow only when they differ from the last ones sent (the packed byte's parameter bits are then unread)
+        w.WriteByte(paramsOmitted ? (byte)0 : (byte)1);
+        if (paramsOmitted)
+            return;
         CheckParams(parameters);
         w.WriteSingle(parameters.TilesPerTick);
         w.WriteSingle(parameters.Radius);
@@ -921,7 +925,7 @@ public static partial class Codec
         }
     }
 
-    private static void ReadMotion(ref WireReader r, out MotionState state, out MotionParams parameters)
+    private static bool ReadMotion(ref WireReader r, out MotionState state, out MotionParams parameters)
     {
         state = default;
         ReadPos(ref r, out state.X, out state.Y);
@@ -946,6 +950,15 @@ public static partial class Codec
             if (ticks < 1 || ticks > ushort.MaxValue)
                 throw Bad("an active slide with ticks left outside 1 to 65535");
             state.Slide = new Slide(targetX, targetY, (ushort)ticks);
+        }
+
+        byte hasParams = r.ReadByte(); // version 120
+        if (hasParams > 1)
+            throw Bad("the own motion's parameters flag is not 0 or 1");
+        if (hasParams == 0)
+        {
+            parameters = default;
+            return false;
         }
 
         float tilesPerTick = r.ReadSingle();
@@ -1025,6 +1038,7 @@ public static partial class Codec
             Stagger = stagger, Sway = sway, Tremor = tremor,
         };
         CheckParams(parameters);
+        return true;
     }
 
     // Version 69 (DV347): the running belts around; CheckParams checks the speed and the field's bits.

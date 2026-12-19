@@ -408,7 +408,7 @@ public class CodecV2Tests
         Assert.Equal(Codec.EmptyOwnBlockBytes, Codec.EncodeOwnBlock(empty, buffer));
         var motion = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(10, 10, 1), Params = MotionParams.DefaultRun, InputBufferDepth = 1 };
         int length = Codec.EncodeOwnBlock(motion, buffer);
-        Assert.InRange(length, 20, 47); // about 16 bytes of state and 8 of parameters (scope 2d), the velocity and the feel's 10 (DV263), the flaps byte (DV360), the handhold halt byte (version 89)
+        Assert.InRange(length, 20, 48); // version 120's parameters flag byte; about 16 bytes of state and 8 of parameters (scope 2d), the velocity and the feel's 10 (DV263), the flaps byte (DV360), the handhold halt byte (version 89)
         Delta withMotion = Msg.Delta(1);
         withMotion.Own = motion;
         Assert.True(Codec.TryDecode(Codec.Encode(withMotion), out Delta d, out _));

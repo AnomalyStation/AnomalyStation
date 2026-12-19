@@ -119,6 +119,9 @@ public sealed class Session
     /// <summary>Payload bytes received from this session.</summary>
     public long BytesReceived { get; set; }
 
+    /// <summary>Protocol messages received from this session's client.</summary>
+    public long MessagesReceived { get; set; }
+
     // ---- added by P3 ----
 
     /// <summary>The session's jitter buffer of MotionInput frames (M2): one frame is taken per tick.</summary>

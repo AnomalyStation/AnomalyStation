@@ -280,7 +280,9 @@ public static class ProtocolVersion
     /// so the server's tutorial names the player's real key.
     /// Version 119 also carries (Codec.V119.VisChildren.cs) a world entity's clickable vis_contents children
     /// (<see cref="NetField.VisChildren"/>), which the client hit-tests in the entity's picture: a click on the steak on a griddle names the steak.
-    public const ushort Current = 119;
+    /// Version 120 (docs/ai/specs/protocol.md section 124): the own block's motion parameters travel only when they changed, and the
+    /// transport packs a large server-to-client message (Brotli; a join's MapGrid and Snapshot).
+    public const ushort Current = 120;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

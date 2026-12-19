@@ -471,9 +471,13 @@ public sealed partial class ReplicaWorld
         if (block.Eye != null || isSnapshot) // version 51: a Snapshot's block names the eye or the eye is the own mob
             EyeEntity = block.Eye ?? 0;
         ApplyOwnV78(block, isSnapshot); // version 78
-        _own = new OwnState(tick, ackedSeq, block.HasMotion, block.Motion, block.Params, block.InputBufferDepth) { ActionsDone = block.ActionsDone, HandsBlocked = block.HandsBlocked, MeleeCooldownMs = block.MeleeCooldownMs };
+        if (block.HasMotion && !block.ParamsOmitted)
+            _ownParams = block.Params; // version 120: a block without parameters means the last ones sent
+        _own = new OwnState(tick, ackedSeq, block.HasMotion, block.Motion, block.HasMotion ? _ownParams : default, block.InputBufferDepth) { ActionsDone = block.ActionsDone, HandsBlocked = block.HandsBlocked, MeleeCooldownMs = block.MeleeCooldownMs };
         _ownPending = true;
     }
+
+    private MotionParams _ownParams;
 
     private static void AppendPrivate(List<string> table, uint first, List<string> added, string what)
     {

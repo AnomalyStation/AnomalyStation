@@ -258,8 +258,12 @@ public sealed class GameClient : IWorldFeed, IDisposable
         }
     }
 
+    private double _now, _lastMessageAt = -1;
+    private long _messagesReceived;
+
     public void Poll(double nowSeconds)
     {
+        _now = nowSeconds;
         if (_phase == FeedPhase.Idle || _phase == FeedPhase.Closed || _disposed)
             return;
         try
@@ -287,6 +291,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
         int length = Codec.Encode(frames, buffer);
         // The Input channel is unreliable and carries the newest frames of every tick (scope 2d).
         _transport.Send(Channel.Input, buffer.Slice(0, length));
+        _transport.Flush(); // an input frame is late by every millisecond it waits in the transport
         _seq = frames.Frames[frames.Frames.Count - 1].Seq;
     }
 
@@ -297,6 +302,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
         Span<byte> buffer = stackalloc byte[action.Kind == ActionKind.Say ? Limits.MaxSayActionBytes : Limits.MaxActionMessageBytes]; // version 38: a say entry is longer
         int length = Codec.Encode(action, buffer);
         _transport.Send(Channel.Control, buffer.Slice(0, length));
+        _transport.Flush();
     }
 
     public void SendBugReport(BugReportMessage report)
@@ -417,6 +423,8 @@ public sealed class GameClient : IWorldFeed, IDisposable
     {
         if (_phase == FeedPhase.Closed)
             return;
+        _lastMessageAt = _now;
+        _messagesReceived++;
         // A message proves the connection is up, whatever order the transport raised its events in.
         if (_phase == FeedPhase.Connecting)
             _phase = FeedPhase.Joining;
@@ -690,7 +698,9 @@ public sealed class GameClient : IWorldFeed, IDisposable
                 Close($"could not connect to {_host}:{_port}", false);
                 break;
             case TransportDisconnectKind.Timeout:
-                Close(_phase == FeedPhase.Connecting ? $"no answer from {_host}:{_port} (timed out)" : "the connection timed out", false);
+                // how much came says where it broke: nothing at all after the connect, the map cut short, or a silence in the middle of play
+                Close(_phase == FeedPhase.Connecting ? $"no answer from {_host}:{_port} (timed out)"
+                    : $"the connection timed out ({_phase}: {_messagesReceived} messages, {_transport.BytesReceived / 1024} KB received; the last {(_lastMessageAt < 0 ? "never" : $"{_now - _lastMessageAt:0} s ago")})", false);
                 break;
             case TransportDisconnectKind.LocalClose:
                 Close("you disconnected", false);

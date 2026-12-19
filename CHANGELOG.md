@@ -7,6 +7,11 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Changed
+
+- The join download is sent evenly over about a second instead of one burst, and a connection timeout says how much the client had received.
+- Less network traffic: joining downloads about six times less, a quiet connection about half, and your input leaves the client without waiting.
+
 ## [1.29.0-pre-alpha] - 2026-12-19
 
 ### Protocol

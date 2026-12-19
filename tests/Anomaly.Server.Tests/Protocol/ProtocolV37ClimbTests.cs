@@ -36,7 +36,7 @@ public class ProtocolV37ClimbTests
             d.Own = own;
             Assert.True(Codec.TryDecode(Codec.Encode(d), out Delta decoded, out ProtocolError error), error.ToString());
             Assert.Equal(own.Params, decoded.Own.Params);
-            Assert.InRange(length, 20, 47); // with version 66's velocity and movement feel (DV263), version 73's flaps byte (DV360) and version 89's handhold halt byte
+            Assert.InRange(length, 20, 48); // version 120's parameters flag byte; with version 66's velocity and movement feel (DV263), version 73's flaps byte (DV360) and version 89's handhold halt byte
         }
     }
 }
