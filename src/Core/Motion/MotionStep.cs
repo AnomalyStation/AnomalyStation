@@ -660,7 +660,8 @@ public static class MotionStep
         return blown;
     }
 
-    private static void AdvanceSlide(ref MotionState state)
+    /// <summary>One tick of <paramref name="state"/>'s slide (a capsule nobody steps, as a parked vehicle, glides on by this).</summary>
+    public static void AdvanceSlide(ref MotionState state)
     {
         Slide slide = state.Slide;
         int left = slide.TicksLeft;

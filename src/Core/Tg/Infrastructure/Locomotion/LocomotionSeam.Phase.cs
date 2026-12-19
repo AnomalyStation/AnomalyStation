@@ -74,6 +74,7 @@ public static partial class LocomotionSeam
             SyncPosture(c);
             Follow(c);
         }
+        FollowRides(seam); // DV1719: after its driver's capsule followed
     }
 
     // ---- one capsule ----
@@ -150,7 +151,18 @@ public static partial class LocomotionSeam
             // The gate (client/Move's checks, DV15) runs each tick the wish is not zero; tg's speed is read every tick.
             bool canMove;
             byte direct = MotionDir.None; // the direction client/Move's direct holds after the gate's PRE_MOVE handlers
-            if (wishDir != MotionDir.None && weightless && world.Tick < c.GateAgainTick)
+            // DEVIATION(DV1719): a driver's capsule drives its ridden vehicle: handle_ride's head is the gate (its relaymove would step a tile)
+            RideCapsule ride = DrivenRide(seam, mob);
+            if (ride != null)
+            {
+                canMove = wishDir != MotionDir.None ? await RideGate(world, ride, mob, wishDir) : RidePreview(ride, mob);
+                if (!QDELETED(mob) && DrivenRide(seam, mob) != ride) // the gate threw the rider off (an incapacitated rider, a crash)
+                {
+                    ride = null;
+                    canMove = false;
+                }
+            }
+            else if (wishDir != MotionDir.None && weightless && world.Tick < c.GateAgainTick)
             {
                 canMove = c.GateAnswer && PreviewCanMove(mob); // a cached grant cannot outlive its fuel or handhold
                 direct = c.GateDir;
@@ -186,7 +198,7 @@ public static partial class LocomotionSeam
                     moveDir = c.GateDir;
             }
             // DEVIATION(DV1436): an unsteady player's capsule weaves by its motion parameters instead of taking tg's turned steps
-            else if (canMove && wishDir != MotionDir.None && Dm.truthy(mob._listen_lookup?[COMSIG_MOB_CLIENT_PRE_MOVE]) && ViewEffects.StaggerOf(mob as mob_living) == 0)
+            else if (ride == null && canMove && wishDir != MotionDir.None && Dm.truthy(mob._listen_lookup?[COMSIG_MOB_CLIENT_PRE_MOVE]) && ViewEffects.StaggerOf(mob as mob_living) == 0)
             {
                 if (world.Tick >= c.TurnAgainTick || wishDir != c.TurnWish)
                 {
@@ -212,12 +224,15 @@ public static partial class LocomotionSeam
             (short driftX, short driftY) = weightless ? DriftOf(mob) : ((short)0, (short)0);
             var parameters = Carried(new MotionParams(MotionMath.TilesPerTickFor(c.Slowdown, c.Scaled(seam.SpeedScale)), MotionMath.DefaultRadius, canMove, MoveDelayTicks(c.Slowdown), IsNoClip(mob), driftX, driftY, HAS_TRAIT(mob, TRAIT_ON_CLIMBABLE),
                 Feel: seam.Feel, Belt: BeltsAround(c), PassesFlaps: PassesFlaps(mob)), c);
+            if (ride != null)
+                parameters = RideParams(ride, mob, parameters, canMove, seam.SpeedScale);
 
             var events = new MotionEvents();
             int fromX = c.State.X, fromY = c.State.Y;
             // the owner (2026-10-26): a mob tg will not let turn (unconscious, dead, buckled) keeps its replicated yaw, so the others
             // see a still body however its player looks around
-            MotionInput stepFrame = c.Framed && !CanFace(mob, wishDir) ? frame with { Yaw = c.State.Yaw } : frame;
+            // DV1719: a driver steps by its view, as its client predicts (the walk feel's slower sides are the view's); its wire yaw is its dir anyway
+            MotionInput stepFrame = c.Framed && !CanFace(mob, wishDir) && ride == null ? frame with { Yaw = c.State.Yaw } : frame;
             // DV534: a step that starts with a handhold in reach may leave it behind: tg's push off (Moved's newtonian_move) follows it
             bool heldAtStart = weightless && canMove && wishDir != MotionDir.None && Waiting.NoSleep(mob.get_spacemove_backup(0, FALSE)) != null;
             MotionState before = c.State;
@@ -226,6 +241,8 @@ public static partial class LocomotionSeam
             int dx = c.State.X - fromX, dy = c.State.Y - fromY;
             float? inertiaAngle = dx == 0 && dy == 0 ? null : (float)((Math.Atan2(dx, dy) * 180 / Math.PI + 360) % 360);
             await ApplyEvents(world, seam, c, events, parameters, inertiaAngle);
+            if (ride != null && canMove && wishDir != MotionDir.None && !QDELETED(mob) && DrivenRide(seam, mob) == ride)
+                await RideFace(ride, dx, dy);
             // DEVIATION(DV535): a press that pushed (PushAM) freed the tile within this step: the step is taken again through it, so the
             // press costs no time (the predictor takes it again on its guess of the push)
             if (c.Pushed && !QDELETED(mob) && StandsOn(mob, c.State.TileX, c.State.TileY, c.State.Z) && MotionStep.WalksOnAfterPush(in c.State, events, 0))
@@ -239,7 +256,7 @@ public static partial class LocomotionSeam
             c.Pushed = false;
             if (events.Drifting && !QDELETED(mob) && UsesZeroG(mob))
                 await HaltInReach(mob);
-            if (!events.Drifting && !parameters.NoClip && !c.State.Slide.Active)
+            if (!events.Drifting && !parameters.NoClip && !c.State.Slide.Active && ride == null)
                 Stride(seam, c, dx, dy);
 
             // DV177: thrust within a tile is still an impulse. Waiting for Moved would discard a short tap's
@@ -284,6 +301,7 @@ public static partial class LocomotionSeam
         mob_living mob = c.Mob;
         int z = c.State.Z;
         bool moving = true;
+        RideCapsule ride = DrivenRide(seam, mob); // DV1719: its crossings and presses move the vehicle, which carries it
         for (int i = 0; i < events.Count; i++)
         {
             if (QDELETED(mob))
@@ -301,11 +319,12 @@ public static partial class LocomotionSeam
                         break;
                     }
                     turf to = locate(e.ToX, e.ToY, z);
-                    if (!(parameters.NoClip ? await IncorporealMove(mob, to, e.Dir) : events.Drifting ? await DriftMove(mob, to, e.Dir) : await BridgeMove(c, to, e.Dir, c.Scaled(seam.SpeedScale), inertiaAngle)))
+                    if (!(ride != null ? await RideMove(ride, mob, to, e.Dir, seam.SpeedScale) && StandsOn(mob, e.ToX, e.ToY, z)
+                        : parameters.NoClip ? await IncorporealMove(mob, to, e.Dir) : events.Drifting ? await DriftMove(mob, to, e.Dir) : await BridgeMove(c, to, e.Dir, c.Scaled(seam.SpeedScale), inertiaAngle)))
                     {
                         moving = false;
                         if (StandsOn(mob, e.FromX, e.FromY, z))
-                            MotionStep.ClampToTile(ref c.State, e.FromX, e.FromY, MotionMath.DefaultRadius);
+                            MotionStep.ClampToTile(ref c.State, e.FromX, e.FromY, parameters.Radius);
                     }
                     break;
                 }
@@ -316,19 +335,42 @@ public static partial class LocomotionSeam
                     turf to = locate(e.ToX, e.ToY, z);
                     if (to == null)
                         break; // the map's edge: tg's client/Move gets no new_loc and stops (:53)
-                    if (events.Drifting ? await DriftMove(mob, to, e.Dir) : await BridgeMove(c, to, e.Dir, c.Scaled(seam.SpeedScale), inertiaAngle))
+                    if (ride != null ? await RideMove(ride, mob, to, e.Dir, seam.SpeedScale)
+                        : events.Drifting ? await DriftMove(mob, to, e.Dir) : await BridgeMove(c, to, e.Dir, c.Scaled(seam.SpeedScale), inertiaAngle))
                         moving = false; // the face was not blocked after all (a stale grid): the capsule follows loc
                     break;
                 }
                 case MotionEventKind.Contact:
                 {
+                    if (seam.Rides.TryGetValue(e.OtherId, out RideCapsule hit) && !QDELETED(hit.Vehicle))
+                    {
+                        // DV1719: a ridden vehicle's place is an obstacle, not a solid tile: walking into it is tg's Bump of it (living/Bump pushes it,
+                        // PushAM), driving into it the vehicle's Bump; once a move delay, as a press into a solid tile is
+                        if (c.ContactReady.TryGetValue(hit.Id, out long hitReady) && world.Tick < hitReady)
+                            break;
+                        c.ContactReady[hit.Id] = world.Tick + parameters.MoveDelayTicks;
+                        if (ride != null)
+                            await ride.Vehicle.Bump(hit.Vehicle);
+                        else
+                        {
+                            // the push's own step after the pushed thing (PushAM) is the capsule's to walk, as after a press (DV535): its
+                            // centre may already be on the vehicle's tile, and tg's step would put it onto the vehicle's new one
+                            c.Bridging = true;
+                            try { await mob.Bump(hit.Vehicle); }
+                            finally { c.Bridging = false; }
+                        }
+                        break;
+                    }
                     if (!seam.Capsules.TryGetValue(e.OtherId, out Capsule other) || QDELETED(other.Mob))
                         break;
                     long tick = world.Tick;
                     if (c.ContactReady.TryGetValue(other.Id, out long ready) && tick < ready)
                         break;
                     c.ContactReady[other.Id] = tick + parameters.MoveDelayTicks;
-                    mob.capsule_mob_bump(other.Mob);
+                    if (ride != null)
+                        await ride.Vehicle.Bump(other.Mob); // tg's dense vehicle meets the body in its way
+                    else
+                        mob.capsule_mob_bump(other.Mob);
                     break;
                 }
             }
@@ -625,6 +667,19 @@ public static partial class LocomotionSeam
             // DEVIATION(DV187): a buckled mob sits at its tile's centre, where tg draws it; buckle_mob's Move(loc) onto the
             // tile it already stands on does not move the capsule, so it glides there.
             int cx = x * MotionMath.SubunitsPerTile, cy = y * MotionMath.SubunitsPerTile;
+            // DEVIATION(DV1719): on a ridden vehicle it sits at the vehicle's place: its driver's capsule is that place once it got there
+            if (World.CurrentOrNull is World rideWorld && RideOf(Seam.Of(rideWorld), mob) is RideCapsule ride)
+            {
+                if (ride.DriverId == c.Id)
+                    return;
+                if (ride.DriverId != 0)
+                {
+                    c.State.X = ride.State.X; // a passenger: the client draws it on the vehicle (DV573)
+                    c.State.Y = ride.State.Y;
+                    return;
+                }
+                (cx, cy) = (ride.State.X, ride.State.Y);
+            }
             if (Dm.truthy(mob.buckled) && !c.State.Slide.Active && (c.State.X != cx || c.State.Y != cy))
                 c.State.Slide = new Slide(cx, cy, Math.Max((ushort)1, GlideTicks(mob.glide_size)));
             return;
@@ -891,6 +946,14 @@ public static partial class LocomotionSeam
     // wish this tick (a COMSIG_MOB_CLIENT_PRE_LIVING_MOVE blocker such as a slip's force_move, a direction Process_Spacemove
     // refuses, a failed grab resist): the predictor follows the server's own answer, not only the preview's.
     internal static MotionParams NextParamsOf(Capsule c, float speedScale, bool gateRefused = false)
+    {
+        MotionParams walk = NextWalkParamsOf(c, speedScale, gateRefused);
+        // DV1719: a driver's capsule takes its ridden vehicle's speed and bulk
+        Seam seam = Seam.Of(World.Current);
+        return DrivenRide(seam, c.Mob) is RideCapsule ride ? RideParams(ride, c.Mob, walk, !gateRefused && RidePreview(ride, c.Mob), seam.SpeedScale) : walk;
+    }
+
+    private static MotionParams NextWalkParamsOf(Capsule c, float speedScale, bool gateRefused)
     {
         c.Slowdown = Dm.num(c.Mob.cached_multiplicative_slowdown);
         bool canMove = !gateRefused && PreviewCanMove(c.Mob);

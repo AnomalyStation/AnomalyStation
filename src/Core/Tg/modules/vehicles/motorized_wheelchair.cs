@@ -109,6 +109,9 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
         return await base.relaymove(user, direction);
     }
 
+    // DV1719: relaymove's own refusal, for the free drive's predictor
+    public override bool capsule_ride_preview(mob_living driver) => power_cell != null && !(power_cell.charge < energy_usage / Dm.max(power_efficiency, 1));
+
     // tg: code/modules/vehicles/motorized_wheelchair.dm:85  VARSET_CALLBACK(src, canmove, TRUE)
     [DmCallable]
     public virtual void restore_canmove() => canmove = TRUE;

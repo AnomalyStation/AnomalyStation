@@ -1296,6 +1296,17 @@ public static class DevCommands
             Waiting.NoSleep(inside.mob_exit(target));
             return Inv($"{Label(target)}: out of {inside.name}");
         }
+        // the other vehicles: off the ridden one sat on, out of the car sat in
+        if (target.buckled is obj_vehicle_ridden seat)
+        {
+            Waiting.NoSleep(seat.unbuckle_mob(target, Dm.TRUE));
+            return Inv($"{Label(target)}: off {seat.name}");
+        }
+        if (target.loc is obj_vehicle_sealed sitIn && sitIn is not obj_vehicle_sealed_mecha)
+        {
+            Waiting.NoSleep(sitIn.mob_exit(target));
+            return Inv($"{Label(target)}: out of {sitIn.name}");
+        }
         foreach (obj_vehicle_sealed_mecha mech in Dm.each<obj_vehicle_sealed_mecha>(range(1, target)))
         {
             if (mech.gc_destroyed != null || Dm.num(LAZYLEN(mech.occupants)) >= Dm.num(mech.max_occupants))
@@ -1313,7 +1324,28 @@ public static class DevCommands
             Waiting.NoSleep(mech.moved_inside(target));
             return Inv($"{Label(target)}: pilots {mech.name}");
         }
-        return Inv($"pilot: no free mech by {Label(target)}");
+        if (target.buckled == null)
+        {
+            // tg's buckle by drag (MouseDrop_T, user_buckle_mob) without its do_after: onto the seat, then into it
+            foreach (obj_vehicle_ridden ride in Dm.each<obj_vehicle_ridden>(range(1, target)))
+            {
+                if (ride.gc_destroyed != null || ride.loc is not turf || Dm.num(LAZYLEN(ride.buckled_mobs)) >= Dm.num(ride.max_buckled_mobs))
+                    continue;
+                Waiting.NoSleep(target.forceMove(ride.loc));
+                if (!Dm.truthy(Waiting.NoSleep(ride.buckle_mob(target, Dm.TRUE))))
+                    continue;
+                return Inv($"{Label(target)}: rides {ride.name}");
+            }
+            // tg's mob_try_enter without its do_after
+            foreach (obj_vehicle_sealed car in Dm.each<obj_vehicle_sealed>(range(1, target)))
+            {
+                if (car is obj_vehicle_sealed_mecha || car.gc_destroyed != null || !Dm.truthy(car.enter_checks(target)))
+                    continue;
+                Waiting.NoSleep(car.mob_enter(target));
+                return Inv($"{Label(target)}: drives {car.name}");
+            }
+        }
+        return Inv($"pilot: no free mech or vehicle by {Label(target)}");
     }
 
     /// <summary>

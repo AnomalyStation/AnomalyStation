@@ -238,6 +238,9 @@ public partial class EntityLayer : Node3D
         return (viewerX + aheadX * 2 * side, viewerY - aheadZ * 2 * side);
     }
 
+    // How far a free vehicle's picture stands before or behind its rider's (metres): past the rider's thick body, both ways.
+    private const float RideOverRider = 0.15f;
+
     // A thing the eye sits on (the own wheelchair, a chair): the bearing from it to the eye is undefined there (BillboardMath.ChooseDir would
     // show its front whichever way it faces), so it is seen from behind the eye, as the view looks over it.
     private const double UnderEyeTiles = 0.25;
@@ -404,7 +407,9 @@ public partial class EntityLayer : Node3D
             long mountId = e.Entity.IsMob() ? RiderPose.MountId(e.Entity.State) : 0;
             e.Mount = mountId != 0 && _entries.TryGetValue(mountId, out Entry mountEntry) && mountEntry.Entity.IsMob() ? mountEntry : null;
             // DV434: a standing mob's picture steps as it moves over the ground
-            bool steps = e.Entity.IsMob() && e.Mount == null && !PostureBits.IsLying(pose.Posture) && !PostureBits.IsIncorporeal(pose.Posture);
+            // (a rider buckled to a vehicle or a seat is carried, not walking: it does not step either)
+            bool steps = e.Entity.IsMob() && e.Mount == null && !PostureBits.IsLying(pose.Posture) && !PostureBits.IsIncorporeal(pose.Posture)
+                && !PostureBits.IsBuckled(e.Entity.State.Posture);
             if (steps && e.HasPose && deltaSeconds > 0)
                 (e.Walk ??= new WalkSway()).Step(Math.Sqrt((pose.X - e.Pose.X) * (pose.X - e.Pose.X) + (pose.Y - e.Pose.Y) * (pose.Y - e.Pose.Y)) * TileSpace.TileSize, deltaSeconds,
                     e.Entity.IsExosuit() ? WalkSway.ExosuitStepMetres : e.Entity.HasPos ? WalkSway.CapsuleStepMetres : WalkSway.TileStepMetres);
@@ -1113,6 +1118,13 @@ public partial class EntityLayer : Node3D
         // it over the items and mobs on its tile (a floor-plane layer such as the alien weeds' ranks highest of all), by an amount that changes with the view
         if (liesFlat || playerBody)
             e.Billboard.SetDepthRank(0f, false);
+        else if (!e.IsVisual && PoseSource.IsFreeRide(e.Entity))
+        {
+            // DV1719: a free vehicle is ordered at its own point (it stands anywhere on its tile, its rider at that point too). tg draws the
+            // vehicle under its rider and its ABOVE_MOB overlay (a wheelchair's backrest seen from behind, its armrests) over them; one picture
+            // holds both here, so it stands before the rider where its back is shown (the north frame) and behind them elsewhere
+            e.Billboard.SetDepthRank(dir == ByondDir.North ? RideOverRider : -RideOverRider, false);
+        }
         else
             e.Billboard.SetDepthRank(e.IsVisual ? DepthRank.Of(float.PositiveInfinity, e.Entity.Id) : DepthRank.Of(_tables.TryGetAppearance(own, out AppearanceEntry layered) ? layered.Layer : 0f, e.Entity.Id), !onMob && !looseItem);
         // the owner (2026-11-20): a lying body faces the eye as an item does, tilted back about its lowest pixels; a standing one turns about the vertical

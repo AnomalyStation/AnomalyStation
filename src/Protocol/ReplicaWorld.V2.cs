@@ -598,15 +598,18 @@ public sealed partial class ReplicaWorld
 
         public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into)
         {
+            // DV1719: the stepping body's own ridden vehicle is no obstacle to it (the own prediction excludes itself afterwards: OwnExcludingView)
+            long rider = exclude != 0 ? exclude : _world.OwnEntity;
+            long ownRide = _world.TryGet(rider, out ReplicaEntity self) && _world.TryGet(self.State.Mount, out ReplicaEntity seat) && IsFreeRide(seat) ? seat.Id : 0;
             foreach (ReplicaEntity e in _world.Entities)
             {
                 // few things are capsules: the rest are passed before their whole state is copied (the own prediction asks at every step of every frame)
                 if (!e.HasPos)
                     continue;
                 EntityState s = e.State;
-                // DV892: a mob riding a mob (its mount, version 103) moves with its mount, whose capsule stands for both
-                if (!s.HasPos || s.Id == exclude || s.Z != z || PostureBits.IsLying(s.Posture)
-                    || PostureBits.IsBuckled(s.Posture) && _world.TryGet(s.Mount, out ReplicaEntity mount) && mount.TypePath?.StartsWith("/mob", StringComparison.Ordinal) == true)
+                // DV892: a mob riding a mob (its mount, version 103) moves with its mount, whose capsule stands for both; DV1719: so does a ridden vehicle's rider
+                if (!s.HasPos || s.Id == exclude || s.Id == ownRide || s.Z != z || PostureBits.IsLying(s.Posture)
+                    || PostureBits.IsBuckled(s.Posture) && _world.TryGet(s.Mount, out ReplicaEntity mount) && (mount.TypePath?.StartsWith("/mob", StringComparison.Ordinal) == true || IsFreeRide(mount)))
                     continue;
                 int px = s.PosX, py = s.PosY;
                 if (_frameTick != long.MinValue && _world.TramTrips.Count > 0)
@@ -618,11 +621,15 @@ public sealed partial class ReplicaWorld
                 }
                 if (Math.Abs(px - x) > range || Math.Abs(py - y) > range)
                     continue;
-                into.Add(new CapsuleObstacle(s.Id, px, py, e.TypePath?.StartsWith(MechPath, StringComparison.Ordinal) == true ? MotionMath.MechRadius : MotionMath.DefaultRadius));
+                into.Add(new CapsuleObstacle(s.Id, px, py, e.TypePath?.StartsWith(MechPath, StringComparison.Ordinal) == true ? MotionMath.MechRadius
+                    : IsFreeRide(e) ? MotionMath.VehicleRadius : MotionMath.DefaultRadius));
             }
         }
 
         private const string MechPath = "/obj/vehicle/sealed/mecha";
+
+        // DV1719: a ridden vehicle with a free place (the server sends one for every ridden vehicle but the golf cart)
+        private static bool IsFreeRide(ReplicaEntity e) => e.HasPos && e.TypePath?.StartsWith("/obj/vehicle/ridden", StringComparison.Ordinal) == true;
     }
 }
 

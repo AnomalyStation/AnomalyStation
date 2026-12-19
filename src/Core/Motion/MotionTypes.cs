@@ -440,6 +440,9 @@ public static class MotionMath
     /// <summary>DEVIATION(DV358): an exosuit's capsule radius in tiles (1.2 m across at 2 m tiles): a bulk that still walks through a one-tile door.</summary>
     public const float MechRadius = 0.3f;
 
+    /// <summary>DEVIATION(DV1719): a freely driven ridden vehicle's capsule radius in tiles, its riders inside it: as an exosuit's, it still passes a one-tile door.</summary>
+    public const float VehicleRadius = MechRadius;
+
     /// <summary>The tile of a quantized coordinate: <c>floor((q + 128) / 256)</c> (a tile centre is a multiple of 256; a tile covers [256x - 128, 256x + 128)).</summary>
     public static int TileOf(int q) => (q + SubunitsPerTile / 2) >> 8;
 

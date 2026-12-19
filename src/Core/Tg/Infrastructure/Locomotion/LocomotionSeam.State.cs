@@ -24,6 +24,7 @@ public static partial class LocomotionSeam
         internal readonly SortedDictionary<long, Capsule> Capsules = new();
         internal readonly SortedDictionary<long, GhostCapsule> Ghosts = new(); // DV68: the ghosts' free flight
         internal readonly SortedDictionary<long, MechCapsule> Mechs = new(); // DV358: the exosuits' walk
+        internal readonly SortedDictionary<long, RideCapsule> Rides = new(); // DV1719: the ridden vehicles' places
         internal readonly SortedDictionary<long, EyeCapsule> Eyes = new(); // DV423: the AI eyes' free flight
         // DV357: the wind of SSair's last finished pass over high_pressure_delta (WindKey: its direction and pressure difference),
         // the pass in progress, and the passes finished
@@ -75,6 +76,8 @@ public static partial class LocomotionSeam
                 g.Hash(ref h);
             foreach (MechCapsule m in Mechs.Values)
                 m.Hash(ref h);
+            foreach (RideCapsule r in Rides.Values)
+                r.Hash(ref h);
             foreach (EyeCapsule e in Eyes.Values)
                 e.Hash(ref h);
         }
@@ -327,6 +330,8 @@ public static partial class LocomotionSeam
         public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into)
         {
             ArgumentNullException.ThrowIfNull(into);
+            // DV1719: the stepping mob's own vehicle is no obstacle to it
+            object ownRide = _seam.Capsules.TryGetValue(exclude, out Capsule self) ? self.Mob.buckled : null;
             foreach (Capsule c in _seam.Capsules.Values) // dm_id order
             {
                 if (c.Id == exclude || c.State.Z != z || c.State.Posture != Posture.Standing)
@@ -337,6 +342,9 @@ public static partial class LocomotionSeam
                 // its mount's tile and moves with it (tg's CanAllowThrough lets the mount through its buckled mobs): the mount's capsule stands
                 // for both, so the rider blocks neither the mount nor anyone else
                 if (c.Mob.buckled is mob)
+                    continue;
+                // DV1719: a ridden vehicle's capsule place stands for its riders too
+                if (c.Mob.buckled is obj_vehicle_ridden ridden && _seam.Rides.ContainsKey(ridden.dm_id))
                     continue;
                 if (Math.Abs(c.State.X - x) > range || Math.Abs(c.State.Y - y) > range)
                     continue;
@@ -349,6 +357,14 @@ public static partial class LocomotionSeam
                 if (Math.Abs(m.State.X - x) > range || Math.Abs(m.State.Y - y) > range)
                     continue;
                 into.Add(new CapsuleObstacle(m.Id, m.State.X, m.State.Y, MotionMath.MechRadius));
+            }
+            foreach (RideCapsule r in _seam.Rides.Values) // DV1719: the ridden vehicles, in dm_id order after the exosuits
+            {
+                if (r.Id == exclude || ReferenceEquals(r.Vehicle, ownRide) || r.State.Z != z || r.Vehicle.gc_destroyed != null || r.Vehicle.dm_loc_raw is not turf)
+                    continue;
+                if (Math.Abs(r.State.X - x) > range || Math.Abs(r.State.Y - y) > range)
+                    continue;
+                into.Add(new CapsuleObstacle(r.Id, r.State.X, r.State.Y, MotionMath.VehicleRadius));
             }
         }
     }

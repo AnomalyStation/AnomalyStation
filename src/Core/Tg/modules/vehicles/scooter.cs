@@ -98,6 +98,9 @@ public partial class obj_vehicle_ridden_scooter_skateboard : obj_vehicle_ridden_
         return base.Destroy(force);
     }
 
+    // DV1719: relaymove's own refusal, for the free drive's predictor
+    public override bool capsule_ride_preview(mob_living driver) => !Dm.truthy(grinding) && !(world.time < Dm.num(next_crash));
+
     // tg: code/modules/vehicles/scooter.dm:75
     public override async DmTask<object> relaymove(mob_living user = null, object direction = null)
     {

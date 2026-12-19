@@ -146,6 +146,9 @@ public partial class datum_component_riding_vehicle : datum_component_riding
         return base.driver_move(movable_parent, user, direction);
     }
 
+    /// <summary>DEVIATION(DV1719): the move delay driver_move would set for <paramref name="driver"/> now, without moving (the free drive's speed before its first gate).</summary>
+    public virtual float capsule_move_delay(mob_living driver) => vehicle_move_delay;
+
     /// This handles the actual movement for vehicles once [/datum/component/riding/vehicle/proc/driver_move] has given us the green light
     // tg: code/datums/components/riding/riding_vehicle.dm:86
     public virtual async DmTask<object> handle_ride(mob user = null, object direction = null)
@@ -156,6 +159,15 @@ public partial class datum_component_riding_vehicle : datum_component_riding
         var current = get_turf(movable_parent);
         if (next == null || current == null)
             return null; //not happening.
+        if (movable_parent is obj_vehicle_ridden { dm_capsule_gating: true } gated)
+        {
+            // DEVIATION(DV1719): the free drive asks for leave only; the driver's capsule makes the steps, and its crossings ask turf_check
+            if (!Dm.truthy(Process_Spacemove(direction)) || !isturf(movable_parent.loc))
+                return null;
+            vehicle_move_cooldown = world.time + vehicle_move_delay;
+            gated.dm_capsule_granted = true;
+            return TRUE;
+        }
         if (!Dm.truthy(turf_check(next, current)))
         {
             to_chat(user, span_warning(I18n.T("\\The [] can not go onto []!", movable_parent, next)));
@@ -544,9 +556,13 @@ public partial class datum_component_riding_vehicle_wheelchair_hand : datum_comp
     public override object driver_move(atom_movable movable_parent = null, mob_living user = null, object direction = null)
     {
         // CONFIG_GET(number/movedelay/run_delay): the hands push the wheels, one hand at half the speed of two
-        vehicle_move_delay = Dm.round(Dm.num(config.Get(typeof(datum_config_entry_number_movedelay_run_delay))) * delay_multiplier) / Dm.clamp(Dm.num(user.usable_hands), 1, 2);
+        vehicle_move_delay = capsule_move_delay(user);
         return base.driver_move(movable_parent, user, direction);
     }
+
+    // DV1719: driver_move's delay, read without driving
+    public override float capsule_move_delay(mob_living driver)
+        => Dm.round(Dm.num(config.Get(typeof(datum_config_entry_number_movedelay_run_delay))) * delay_multiplier) / Dm.clamp(Dm.num(driver.usable_hands), 1, 2);
 }
 
 // tg: code/datums/components/riding/riding_vehicle.dm:471
@@ -556,11 +572,17 @@ public partial class datum_component_riding_vehicle_wheelchair_motorized : datum
     [SignalHandler]
     public override object driver_move(atom_movable movable_parent = null, mob_living user = null, object direction = null)
     {
+        vehicle_move_delay = capsule_move_delay(user);
+        return base.driver_move(movable_parent, user, direction);
+    }
+
+    // DV1719: driver_move's delay, read without driving
+    public override float capsule_move_delay(mob_living driver)
+    {
         var our_chair = parent as obj_vehicle_ridden_wheelchair_motorized;
         float speed = our_chair.speed;
         float delay_multiplier = our_chair.delay_multiplier;
-        vehicle_move_delay = Dm.round(Dm.num(config.Get(typeof(datum_config_entry_number_movedelay_run_delay))) * delay_multiplier) / speed;
-        return base.driver_move(movable_parent, user, direction);
+        return Dm.round(Dm.num(config.Get(typeof(datum_config_entry_number_movedelay_run_delay))) * delay_multiplier) / speed;
     }
 
     // tg: code/datums/components/riding/riding_vehicle.dm:480

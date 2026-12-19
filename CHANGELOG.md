@@ -20,11 +20,13 @@ client's top-right corner, in its window title and in the first line of the serv
 - Resin membranes are see-through cubes joined to the resin walls beside them.
 - The alien queen can stack resin on a resin wall where the room is open above it.
 - The action bar has two rows of ten (Shift+1 to 0, then Alt+Shift+1 to 0), so every action shows; an Edit actions button opens the actions menu.
+- Wheelchairs, the janicart, scooters and other ridden vehicles drive freely off the tile grid and face the way they go, their rider with them.
 - The join download is sent evenly over about a second instead of one burst, and a connection timeout says how much the client had received.
 - Less network traffic: joining downloads about six times less, a quiet connection about half, and your input leaves the client without waiting.
 
 ### Fixed
 
+- A wheelchair's rider no longer slips in front of its backrest or behind it at random, nor sways and bobs as if walking.
 - An alien queen's neurotoxin spit and shots now fly where she looks instead of falling short.
 - Alien eggs sit on the floor instead of hanging above it.
 - A hatching alien egg's facehugger now leaps at a person next to the egg instead of lying on the floor until stepped on.

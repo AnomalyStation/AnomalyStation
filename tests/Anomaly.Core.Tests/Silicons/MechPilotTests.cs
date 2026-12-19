@@ -287,4 +287,18 @@ public class MechPilotTests
         Assert.True(feed.Any("You have been uploaded to the exosuits onboard computer."), "the AI is told");
         r.AssertNoRuntimes();
     }
+
+    [Fact]
+    public void TheDevPilotCommandSeatsABodyOnARiddenVehicleBesideItAndTakesItOff()
+    {
+        var (r, _, bob) = Room(16714);
+        var chair = r.In(() => Dm.@new<obj_vehicle_ridden_wheelchair>(locate(4, 5, 1)));
+        r.Step(Second);
+        Assert.Contains("rides", r.In(() => DevCommands.Pilot(bob)));
+        Assert.Same(chair, r.In(() => bob.buckled));
+        Assert.Same(r.In(() => chair.loc), r.In(() => bob.loc));
+        Assert.Contains("off", r.In(() => DevCommands.Pilot(bob)));
+        Assert.Null(r.In(() => bob.buckled));
+        r.AssertNoRuntimes();
+    }
 }

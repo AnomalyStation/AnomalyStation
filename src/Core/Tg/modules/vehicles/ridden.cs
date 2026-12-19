@@ -121,4 +121,41 @@ public partial class obj_vehicle_ridden : obj_vehicle
         await zap_buckle_check(power);
         return await base.zap_act(power, zap_flags);
     }
+
+    // DEVIATION(DV1719): the free drive (LocomotionSeam.Rides.cs). Registered with the locomotion seam from its Initialize to its Destroy.
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        LocomotionSeam.RegisterRide(this);
+        return dot;
+    }
+
+    public override object Destroy(float? force = null)
+    {
+        LocomotionSeam.UnregisterRide(this);
+        return base.Destroy(force);
+    }
+
+    // DV1719: while true, handle_ride answers whether it would step and leaves the step to the driver's capsule (capsule_ride_gate).
+    public bool dm_capsule_gating;
+    public bool dm_capsule_granted;
+
+    /// <summary>DV1719: tg's relaymove chain for <paramref name="driver"/>'s key in <paramref name="direction"/>, all its checks, messages and costs, without the step.</summary>
+    public async DmTask<bool> capsule_ride_gate(mob_living driver, float direction)
+    {
+        dm_capsule_gating = true;
+        dm_capsule_granted = false;
+        try
+        {
+            await relaymove(driver, direction);
+        }
+        finally
+        {
+            dm_capsule_gating = false;
+        }
+        return dm_capsule_granted;
+    }
+
+    /// <summary>DV1719: whether this vehicle's own relaymove would let <paramref name="driver"/> set off now, without its messages (the predictor's guess).</summary>
+    public virtual bool capsule_ride_preview(mob_living driver) => true;
 }

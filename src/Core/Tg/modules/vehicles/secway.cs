@@ -16,6 +16,9 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/vehicles/secway.dm:1
 public partial class obj_vehicle_ridden_secway : obj_vehicle_ridden
 {
+    // DV1719: the secway component's driver_move refusal (a banana in the exhaust), for the free drive's predictor
+    public override bool capsule_ride_preview(mob_living driver) => eddie_murphy == null;
+
     // tg: code/modules/vehicles/secway.dm:20
     public override object Initialize(object mapload = null, params object[] __extra)
     {

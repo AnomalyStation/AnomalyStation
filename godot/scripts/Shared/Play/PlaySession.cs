@@ -247,7 +247,9 @@ public sealed class PlaySession
         Camera.Sway = Prediction.Params.Sway / 255f; // DV1436: the dizzy view and the jitter's tremble
         Camera.Tremor = Prediction.Params.Tremor / 255f;
         Camera.Stumble = CameraLayer.StumbleLean(Prediction.Predicted.Lurch, Prediction.Yaw); // DV1710
-        return Camera.Update(dtSeconds, lying, _ownSpeed, !lying && !floating && Prediction.Params.CanMove, floating, floating ? _ownSideways : 0f);
+        // a seated rider (a wheelchair, a skateboard, a mount) is carried, not walking: no stride in the view
+        bool seated = _replica.TryGet(_replica.OwnEntity, out ReplicaEntity self) && PostureBits.IsBuckled(self.State.Posture);
+        return Camera.Update(dtSeconds, lying, _ownSpeed, !lying && !floating && !seated && Prediction.Params.CanMove, floating, floating ? _ownSideways : 0f);
     }
 
     private float _ownSideways;

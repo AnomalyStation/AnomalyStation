@@ -200,11 +200,19 @@ public sealed class PoseSource : IPoseSource
         track.Has = Evaluate(entity, track, out track.Pose);
         if (track.Has)
             track.Pose = Carry(entity, track, track.Pose);
+        // DEVIATION(DV1719): the own ridden vehicle's place is its rider's capsule: it is drawn where the own prediction is, not at the server's place a
+        // round trip behind
+        if (track.Has && IsFreeRide(entity) && OwnRides(entity.Id))
+        {
+            (float ox, float oy, _) = _own.RenderPosition();
+            track.Pose = track.Pose with { X = ox, Y = oy };
+        }
         // DEVIATION(DV573): a mob buckled to an object is drawn where that object is drawn (a dragged bed and its patient, a wheelchair and its
         // rider move as one; the mob's own glide and the object's differ), the own one too, so the own eye rides with the seat
         // DEVIATION(DV890): a mob riding a mob (a carried body, a piggyback rider) is drawn where its carrier is drawn
         track.MountId = 0;
-        if (track.Has && MountOf(entity) is ReplicaEntity mount && TryGetPose(mount, out RenderPose carrier) && carrier.Z == track.Pose.Z)
+        if (track.Has && MountOf(entity) is ReplicaEntity mount && !(entity.IsOwn && IsFreeRide(mount) && OwnRides(mount.Id))
+            && TryGetPose(mount, out RenderPose carrier) && carrier.Z == track.Pose.Z)
         {
             track.Pose = track.Pose with { X = carrier.X, Y = carrier.Y };
             track.MountId = mount.Id;
@@ -233,6 +241,15 @@ public sealed class PoseSource : IPoseSource
 
     // What a mob is buckled to by the server's word (its mount while its posture says buckled: version 103 a mob, 116 an object too), when the
     // replica has it and it is not buckled itself (no loop of two riders)
+    // DV1719: a ridden vehicle that drives freely (its place comes with it; the golf cart keeps tg's steps and has none)
+    /// <summary>A ridden vehicle that moves off the tile grid (DV1719): it has a continuous place of its own.</summary>
+    public static bool IsFreeRide(ReplicaEntity entity) => entity.HasPos && entity.TypePath?.StartsWith("/obj/vehicle/ridden", StringComparison.Ordinal) == true;
+
+    // Whether the own predicted body sits buckled on the entity with this id.
+    private bool OwnRides(long id)
+        => _own != null && _own.Active && !_own.TileDriven && _replica.TryGet(_replica.OwnEntity, out ReplicaEntity own)
+            && PostureBits.IsBuckled(own.State.Posture) && RiderPose.MountId(own.State) == id;
+
     private ReplicaEntity MountOf(ReplicaEntity rider)
     {
         long id = RiderPose.MountId(rider.State);
@@ -272,7 +289,10 @@ public sealed class PoseSource : IPoseSource
             bool lying = predicted.Posture == Posture.Lying;
             int angle = PostureBits.IsLying(state.Posture) ? PostureBits.LyingAngle(state.Posture) : 90;
             byte posture = PostureBits.Encode(lying, lying ? angle : 0, PostureBits.IsLimp(state.Posture));
-            pose = new RenderPose(x, y, z, state.Dir, MoveWish.YawByte(_own.Yaw), posture);
+            // DV1719: a rider faces the way the vehicle under it faces (the server turns it with the vehicle), not the way the view looks
+            byte ownYaw = PostureBits.IsBuckled(state.Posture) && _replica.TryGet(RiderPose.MountId(state), out ReplicaEntity ride) && IsFreeRide(ride)
+                ? BillboardMath.YawOfDir(state.Dir) : MoveWish.YawByte(_own.Yaw);
+            pose = new RenderPose(x, y, z, state.Dir, ownYaw, posture);
             return true;
         }
         // DEVIATION(DV403): a thing on a moving tram is drawn in the tram's frame: where it stands on the car, the car where it is at the own

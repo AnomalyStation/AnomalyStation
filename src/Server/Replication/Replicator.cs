@@ -1296,7 +1296,7 @@ public sealed partial class Replicator : IReplicator
                 ? _public.InternTop(movable, false, (ushort)Dm.PASS_MOUSE) : 0,
             FullPileAppearance = movable is obj_effect_decal_cleanable_powder_pile
                 ? _public.InternTop(movable, false, (ushort)Dm.TILE_BOUND) : 0,
-            IsMob = movable is mob or obj_vehicle_sealed_mecha, // an exosuit walks a capsule of its own (DV358)
+            IsMob = movable is mob or obj_vehicle_sealed_mecha || LocomotionSeam.RidesFree(movable), // an exosuit walks a capsule of its own (DV358), a ridden vehicle has a free place (DV1719)
             MobListIndex = -1,
             IsVisual = visual,
             VisHost = visHost,

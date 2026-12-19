@@ -200,6 +200,12 @@ public static partial class LocomotionSeam
             parameters = g.NextParams;
             return true;
         }
+        if (seam.Rides.TryGetValue(mobId, out RideCapsule r)) // DV1719: a ridden vehicle's continuous place, for the replicator
+        {
+            state = r.State;
+            parameters = default;
+            return true;
+        }
         if (seam.Eyes.TryGetValue(mobId, out EyeCapsule e)) // DV423: an AI eye's continuous place, for the replicator
         {
             state = e.State;
@@ -280,7 +286,7 @@ public static partial class LocomotionSeam
             return true;
         foreach (atom thing in cell.dm_held)
         {
-            if (thing is mob or obj_vehicle_sealed_mecha || thing is not atom_movable movable)
+            if (thing is mob or obj_vehicle_sealed_mecha || RidesFree(thing) || thing is not atom_movable movable)
                 continue; // mobs (D105) and exosuits (DV358) are capsules, not solid tiles
             if (Dm.truthy(movable.density) && !BlocksFace(movable))
                 return true; // a dense obj; an ON_BORDER_1 one blocks a face, not the tile (TileEdges, M3)
@@ -312,7 +318,7 @@ public static partial class LocomotionSeam
         bool any = false;
         foreach (atom thing in cell.dm_held)
         {
-            if (thing is mob or obj_vehicle_sealed_mecha || thing is not atom_movable movable)
+            if (thing is mob or obj_vehicle_sealed_mecha || RidesFree(thing) || thing is not atom_movable movable)
                 continue;
             if (!Dm.truthy(movable.density) || BlocksFace(movable))
                 continue;
