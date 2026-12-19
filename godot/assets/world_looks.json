@@ -138,6 +138,9 @@
     "scale": 0.41,
     "y": 0.067
   },
+  "/obj/structure/alien/egg": {
+    "y": -0.254
+  },
   "/obj/structure/bed/nest": {
     "mode": "floor",
     "y": 0.06

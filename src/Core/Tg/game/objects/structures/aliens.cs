@@ -484,21 +484,24 @@ public partial class obj_structure_alien_egg : obj_structure_alien
         kill ??= TRUE;
         status = BURST;
         update_appearance();
-        if (child != null)
+        // DEVIATION(DV1718): tg moves the child out first, and Exited then nulls `child`, so its die() and leap below never ran; the child is
+        // kept in a local, so a hatched hugger leaps at a host within a tile and a destroyed egg's hugger dies, as the code means
+        var hatched = child;
+        if (hatched != null)
         {
-            await child.forceMove(get_turf(this));
+            await hatched.forceMove(get_turf(this));
             // TECHNICALLY you could put non-facehuggers in the child var
-            if (child is obj_item_clothing_mask_facehugger)
+            if (hatched is obj_item_clothing_mask_facehugger)
             {
                 if (Dm.truthy(kill))
-                    await child.die();
+                    await hatched.die();
                 else
                 {
                     foreach (mob M in Dm.each<mob>(range(1, this)))
                     {
                         if (Dm.truthy(CanHug(M as mob_living)))
                         {
-                            await child.leap_to(M as mob_living);
+                            await hatched.leap_to(M as mob_living);
                             break;
                         }
                     }

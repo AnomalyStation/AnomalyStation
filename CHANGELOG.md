@@ -26,6 +26,8 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - An alien queen's neurotoxin spit and shots now fly where she looks instead of falling short.
+- Alien eggs sit on the floor instead of hanging above it.
+- A hatching alien egg's facehugger now leaps at a person next to the egg instead of lying on the floor until stepped on.
 - Resin floors lie flat with no seams between tiles, resin walls are joined wall blocks, and a nest stands out over the resin floor.
 - The alien HUD's corner buttons no longer leave gaps, and its health and plasma column no longer covers them.
 - The things in a locker, a crate or on a rack now fall to the floor when it is destroyed, instead of hanging in the air.

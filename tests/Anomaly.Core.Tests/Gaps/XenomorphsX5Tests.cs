@@ -380,20 +380,16 @@ public class XenomorphsX5Tests
         Assert.Equal("egg", r.In(() => egg.icon_state));
         var hugger = r.In(() => egg.child);
         Assert.NotNull(hugger);
-        // Bob steps up to it: it opens and drops its hugger (tg's finish_bursting moves the hugger out first, and the egg's Exited
-        // forgets its child, so the leap of :434-437 never runs, as in tg); stepping onto the hugger's tile, Bob is leapt at
+        // Bob steps up to it: it opens, drops its hugger and the hugger leaps at him a tile away (DV1718: tg's Exited forgot the child first)
         r.In(() => Waiting.NoSleep(bob.forceMove(locate(8, 5, 1))));
         r.Step(3 * Second);
         Assert.Equal("burst", r.In(() => egg.status));
         Assert.Equal("egg_hatched", r.In(() => egg.icon_state));
-        Assert.Same(r.In(() => locate(9, 5, 1)), r.In(() => hugger.loc));
-        r.In(() => Waiting.NoSleep(bob.forceMove(locate(9, 5, 1))));
-        r.Step(2);
         Assert.Same(hugger, r.In(() => bob.wear_mask));
 
         // a drone nests him: the host is sustained
-        var drone = JoinAs<mob_living_carbon_alien_adult_drone>(r, 8, 5, "Dana");
-        var nest = Place<obj_structure_bed_nest>(r, 9, 5);
+        var drone = JoinAs<mob_living_carbon_alien_adult_drone>(r, 7, 5, "Dana");
+        var nest = Place<obj_structure_bed_nest>(r, 8, 5);
         r.Step(Second);
         r.In(() => Waiting.NoSleep(nest.user_buckle_mob(bob, drone)));
         Assert.Same(nest, r.In(() => bob.buckled));
