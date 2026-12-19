@@ -76,6 +76,21 @@ public class GhostTogglesTests
         r.AssertNoRuntimes();
     }
 
+    // DV1720: GHOST_FUN_VERBS gives every new ghost Boo! and Possess; without it a ghost has none, as in tg.
+    [Fact]
+    public void TheGhostFunVerbsEntryGivesNewGhostsTheFunVerbs()
+    {
+        var r = Room(15127);
+        var alice = r.Join(4, 4, "Alice");
+        var bob = r.Join(8, 4, "Bob");
+        mob_dead_observer plain = Ghost(r, alice);
+        r.In(() => Assert.False(Dm.truthy(plain.fun_verbs)));
+        r.In(() => Waiting.NoSleep(config.Set(typeof(datum_config_entry_flag_ghost_fun_verbs), TRUE)));
+        mob_dead_observer fun = Ghost(r, bob);
+        r.In(() => Assert.True(Dm.truthy(fun.fun_verbs)));
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void TheGhostSeeAndDarknessVerbsChangeWhatTheGhostSees()
     {

@@ -141,6 +141,8 @@ public partial class mob_dead_observer : mob_dead
 
         dot = base.Initialize(mapload, __extra);
 
+        if (Dm.truthy(config?.Get(typeof(datum_config_entry_flag_ghost_fun_verbs)))) // DEVIATION(DV1720)
+            fun_verbs = TRUE;
         grant_all_languages();
         setup_hud_traits();
         toggle_ghost_hud_flag(Dm.bitor(GHOST_VISION, GHOST_DATA_HUDS));

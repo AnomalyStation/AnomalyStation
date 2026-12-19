@@ -378,7 +378,7 @@ public sealed class ServerConfig
 
     /// <summary>
     /// The settings of tg's own config that the host passes through to the world, as tg's <c>KEY value</c> lines (<see cref="TgPassThrough"/>):
-    /// the playtime tracking, the VPN check, the round start's away mission, the panic bunker, the reopened suicide roles, the profiling, the player whitelist (its keys in the config folder's whitelist.txt) and the protection of the text files' admins and ranks. World input, so a
+    /// the playtime tracking, the VPN check, the round start's away mission, the panic bunker, the reopened suicide roles, the profiling, the player whitelist (its keys in the config folder's whitelist.txt) and the protection of the text files' admins and ranks and the ghosts' fun verbs. World input, so a
     /// replay's log keeps them.
     /// </summary>
     public IReadOnlyList<string> TgConfig { get; init; } = [];
@@ -397,6 +397,7 @@ public sealed class ServerConfig
         ("auto_profile", true), ("profiler_interval", false),
         ("usewhitelist", true),
         ("protect_legacy_admins", true), ("protect_legacy_ranks", true),
+        ("ghost_fun_verbs", true),
     ];
 
     /// <summary>Where yt-dlp finds ffmpeg, which converts the sound to Ogg Vorbis (<c>--ffmpeg PATH</c>, <c>FFMPEG</c>): ffmpeg's folder or its program; null: it is on the server's path.</summary>
@@ -598,6 +599,7 @@ public sealed class ServerConfig
         ["profiler_interval"] = ("profiler_interval", Kind.Text),
         ["usewhitelist"] = ("usewhitelist", Kind.Flag),
         ["protect_legacy_admins"] = ("protect_legacy_admins", Kind.Flag),
+        ["ghost_fun_verbs"] = ("ghost_fun_verbs", Kind.Flag),
         ["protect_legacy_ranks"] = ("protect_legacy_ranks", Kind.Flag),
         ["server_name"] = ("server_name", Kind.Text),
         ["server_description"] = ("server_description", Kind.Text),

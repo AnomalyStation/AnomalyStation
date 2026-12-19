@@ -49,6 +49,11 @@ STATION_TRAITS
 ## plasmaman, ethereal, cerulean). For testing; leave it commented out for normal rounds.
 #ALL_SPECIES_ROUNDSTART
 
+## DV1720: every ghost gets the fun verbs, Boo! (flickers a light beside it, once a minute) and Possess (takes over a mob no player
+## controls), in the Ghost Menu. tg gives them only through the Possessing wizard event; on here for the play tests. Comment it out for
+## tg's ghosts.
+GHOST_FUN_VERBS
+
 ## Gaps R6 (D332): the round's clock at the real date (UTC), so tg's holidays come by the calendar (the host turns on ALLOW_HOLIDAYS)
 ## and the commendations' hearts last a real day. Comment it out for the fixed 2000-01-01 clock without holidays (--no-real-date on
 ## the command line turns it off for one run).

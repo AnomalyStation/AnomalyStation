@@ -7,6 +7,8 @@ using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
+[assembly: DmPortType(typeof(Anomaly.Core.Tg.datum_config_entry_flag_ghost_fun_verbs))]
+
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: only damage_multiplier (:17, read by every damage proc of living mobs) and the move delay entries translated (:219-246: /datum/config_entry/number/movedelay, run_delay and
@@ -173,4 +175,11 @@ public partial class datum_config_entry_number_movedelay
             await update_mob_config_movespeeds();
         return dot;
     }
+}
+
+// DEVIATION(DV1720): the port's own entry: every new ghost gets the fun verbs (Boo! and Possess in the Ghost Menu), which tg gives
+// only through the Possessing wizard event (events/wizard/ghost.dm:28). Off by default; play-test servers turn it on.
+[DmPath("/datum/config_entry/flag/ghost_fun_verbs")]
+public partial class datum_config_entry_flag_ghost_fun_verbs : datum_config_entry_flag
+{
 }

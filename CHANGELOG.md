@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Ghosts can now use Boo! and Possess from the Ghost Menu on servers that turn on GHOST_FUN_VERBS (on in the shipped config).
 - Each release now ships a macOS server for Apple Silicon Macs beside the Linux and Windows ones.
 
 ### Changed
