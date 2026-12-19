@@ -89,6 +89,38 @@ public partial class datum_action_cooldown_alien_make_structure : datum_action_c
         return TRUE;
     }
 
+    /// <summary>
+    /// DEVIATION(DV1714): where the structure is made. tg makes it on the alien's own turf; in first person it is made where the alien aims, as a
+    /// stack's recipe is built (<c>obj_item_stack.build_location</c>, DV65: the aimed turf or the open one next to the alien toward it), weeds
+    /// under the alien too when it looks down. Space stays out, as tg keeps the alien standing in space from building. The queen, 3 m tall
+    /// (DV1713), reaches the level above too where only open space is over her: the floor up there over her or next to that, and the open space
+    /// over a resin structure she aims at, so she stacks a wall on a wall (anchored, it does not fall: tg's <c>can_z_move</c>).
+    /// </summary>
+    public turf build_turf()
+    {
+        if (UpperReach() is turf up)
+            return up;
+        turf aimed = get_turf(obj_item_stack.build_location(owner));
+        return aimed == null || isspaceturf(aimed) ? owner.loc as turf : aimed;
+    }
+
+    // the queen's aimed floor on the level above: open space over her (no low roof), the aimed turf (or the open space over an aimed resin
+    // structure) a floor at most a tile off the turf over her
+    private turf UpperReach()
+    {
+        if (owner is not mob_living_carbon_alien_adult_royal_queen || owner.loc is not turf here || owner.client?.dm_aim_turf is not turf aimed
+            || aimed.gc_destroyed != null || XenoSizes.LowRoof(here) || GET_TURF_ABOVE(here) is not turf over)
+            return null;
+        // a resin structure aimed at on her own level: the open space over it, to stack on it
+        if (aimed.z == here.z && Dm.locate_type(typeof(obj_structure_alien_resin), aimed) != null && GET_TURF_ABOVE(aimed) is turf_open_openspace stack)
+            aimed = stack;
+        else if (aimed.z != over.z || aimed is turf_open_openspace)
+            return null;
+        if (Math.Abs(Dm.num(aimed.x) - Dm.num(over.x)) > 1 || Math.Abs(Dm.num(aimed.y) - Dm.num(over.y)) > 1)
+            return null;
+        return aimed is turf_open && !isspaceturf(aimed) ? aimed : null;
+    }
+
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:71
     public override async DmTask<object> PreActivate(atom target = null)
     {
@@ -104,7 +136,7 @@ public partial class datum_action_cooldown_alien_make_structure : datum_action_c
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:80
     public override async DmTask<object> Activate(atom target = null)
     {
-        Dm.@new(made_structure_type, owner.loc);
+        Dm.@new(made_structure_type, build_turf());
         return TRUE;
     }
 
@@ -112,7 +144,7 @@ public partial class datum_action_cooldown_alien_make_structure : datum_action_c
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:85
     public virtual object check_for_duplicate()
     {
-        obj_structure existing_thing = Dm.locate_type(made_structure_type, owner.loc) as obj_structure;
+        obj_structure existing_thing = Dm.locate_type(made_structure_type, build_turf()) as obj_structure;
         if (existing_thing != null)
         {
             to_chat(owner, span_warning(I18n.T("There is already \\a [] here!", existing_thing)));
@@ -126,7 +158,7 @@ public partial class datum_action_cooldown_alien_make_structure : datum_action_c
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:94
     public virtual async DmTask<object> check_for_vents()
     {
-        obj_machinery_atmospherics_components_unary atmos_thing = Dm.locate<obj_machinery_atmospherics_components_unary>(owner.loc);
+        obj_machinery_atmospherics_components_unary atmos_thing = Dm.locate<obj_machinery_atmospherics_components_unary>(build_turf());
         if (atmos_thing != null)
         {
             object are_you_sure = await tgui_alert(owner, I18n.T("Laying eggs and shaping resin here would block access to []. Do you want to continue?", atmos_thing), I18n.T("Blocking Atmospheric Component"), Dm.list("Yes", "No"));
@@ -395,7 +427,7 @@ public partial class datum_action_cooldown_alien_make_structure_resin : datum_ac
         foreach (object blocker_name in Dm.each(structures))
         {
             Type blocker_type = structures[blocker_name] as Type;
-            if (Dm.locate_type(blocker_type, owner.loc) != null)
+            if (Dm.locate_type(blocker_type, build_turf()) != null)
             {
                 to_chat(owner, span_warning(I18n.T("There is already a resin structure there!")));
                 return FALSE;
@@ -420,7 +452,7 @@ public partial class datum_action_cooldown_alien_make_structure_resin : datum_ac
             span_notice(I18n.T("[] vomits up a thick purple substance and begins to shape it.", owner)),
             span_notice(I18n.T("You shape a [] out of resin.", choice)));
 
-        Dm.@new(choice_path, owner.loc);
+        Dm.@new(choice_path, build_turf());
         return TRUE;
     }
 }

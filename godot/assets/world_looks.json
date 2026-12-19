@@ -14,6 +14,10 @@
     "mode": "billboard",
     "y": -0.496
   },
+  "/obj/effect/temp_visual/dir_setting/tailsweep": {
+    "mode": "floor",
+    "y": 0.8
+  },
   "/obj/item/ammo_box/magazine/napad": {
     "scale": 0.72
   },

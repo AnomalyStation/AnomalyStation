@@ -17,6 +17,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Adult aliens stand 1.7 m, praetorians 1.9 m and the queen 3 m, stooping to 1.9 m in low tunnels; her camera follows her head.
 - A tail sweep now shows the alien's tail swirling round it in the air.
 - Resin membranes are see-through cubes joined to the resin walls beside them.
+- The alien queen can stack resin on a resin wall where the room is open above it.
 - The join download is sent evenly over about a second instead of one burst, and a connection timeout says how much the client had received.
 - Less network traffic: joining downloads about six times less, a quiet connection about half, and your input leaves the client without waiting.
 

@@ -114,12 +114,32 @@ public partial class datum_action_cooldown_spell_aoe_repulse_xeno : datum_action
         if (cast_on is mob_living_carbon carbon_caster)
         {
             playsound(get_turf(carbon_caster), "sound/mobs/non-humanoids/hiss/hiss5.ogg", 80, TRUE, TRUE);
+            float facing = Dm.num(carbon_caster.dir); // before the spin turns it
             carbon_caster.spin(0.6f * SECONDS, 1);
+            // DEVIATION(DV1715): the spin turns the caster's facing, which a first-person view does not show; the tail is drawn sweeping round it
+            // instead: tg's tailsweep swirl on each of the eight tiles about it in turn, the way the spin turns (clockwise), over the spin's 0.6 s
+            for (int step = 0; step < TailSweepSteps; step++)
+                _addtimer(Dm.@new<datum_callback>(this, nameof(sweep_tail), carbon_caster, facing, (float)step), step * 0.6f * SECONDS / TailSweepSteps, file: "code/modules/spells/spell_types/aoe_spell/repulse.dm", line: 109);
         }
         if (cast_on is mob_living living_caster && !Dm.truthy(is_strongman(living_caster)))
             _addtimer(Dm.@new<datum_callback>(this, nameof(after_spin)), 0.6f * SECONDS, TIMER_DELETE_ME, file: "code/modules/spells/spell_types/aoe_spell/repulse.dm", line: 111);
 
         return await base.cast(cast_on);
+    }
+
+    private const int TailSweepSteps = 8;
+
+    // DV1715: one step of the tail's sweep: the swirl on the tile `step` eighths of a turn clockwise from the facing the caster had, turned away from it
+    [DmCallable]
+    public virtual void sweep_tail(mob_living_carbon caster = null, float facing = 0, float step = 0)
+    {
+        if (QDELETED(caster) || get_turf(caster) is not turf here)
+            return;
+        float dir = facing;
+        for (int i = 0; i < step; i++)
+            dir = turn(dir, -45); // BYOND's turn() is counterclockwise for a positive angle
+        if (get_step(here, dir) is turf there && !isclosedturf(there))
+            Dm.@new<obj_effect_temp_visual_dir_setting_tailsweep>(there, dir);
     }
 
     /// Returns true if you're strong enough
