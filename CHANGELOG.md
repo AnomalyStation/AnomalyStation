@@ -18,6 +18,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The things in a locker, a crate or on a rack now fall to the floor when it is destroyed, instead of hanging in the air.
+- A lit lighter, a flamethrower and other things that change their look when used now stay in the same pose and size in your hand.
 - Riding a wheelchair or another vehicle, you now see it facing the way it faces instead of always its front.
 - The dev menu's Clear effects purges the drugs from the blood too, so a mushroom trip and its colours end instead of coming back.
 - Speech over a short or seated creature starts just over its head instead of at a standing human's height.

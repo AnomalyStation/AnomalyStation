@@ -1605,8 +1605,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (_byCell.TryGetValue(record.Cell, out List<StaticRecord> here))
             here.Remove(record);
         RebuildDeckLinks(record, deckModel);
-        if (deckModel is { RestOnTop: true })
-            RebuildRestingOn(record); // a bedsheet laid on the bed goes back to the floor
+        if (deckModel != null)
+            RebuildRestingOn(record); // a bedsheet on a bed, the things on a broken locker's or crate's shelves go back to the floor
         if (record.IsDoor)
             _doors.Remove(record);
         _closets.Remove(record);
