@@ -1056,6 +1056,7 @@ public partial class EntityLayer : Node3D
         if (miningPing)
             e.Billboard.Fullbright = 1f; // (the inside of a rock has no light)
         e.Billboard.LiesFlat = liesFlat || prone;
+        e.Billboard.FlatThin = liesFlat && !prone && groundDepth == 0f && look.Mode != WorldLookMode.Floor && !e.Entity.IsMob() && !PropKinds.IsItem(e.Entity.TypePath); // as MapRenderer's floor decals; a tuned floor look keeps its thickness
         e.Billboard.FlatYaw = prone ? PlayerSpritePose.Yaw(pose.Posture, yaw, e.Support.Model, e.Support.Yaw) : 0f;
         e.Billboard.SpriteDepth = playerBody ? Billboard.BodyDepth : groundDepth;
         e.Billboard.SetPicture(raster, picture, lying, scale, e.IsVisual ? e.HostTrim : pointArrow ? PointArrowTrim : null,

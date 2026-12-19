@@ -58,10 +58,13 @@ public partial class MapRenderer
         // A grille with no window on it (tg's maintenance grilles, dense: grille.dm:10) is a fence of bars: its sides show tg's grille sprite, the room behind seen
         // between the bars (the owner, 2026-10-17); it falls through to the side faces below, its top tg's bars over a metal cap (the owner, 2026-11-08: without a top it
         // looked hollow, and a plain cap should show the bars).
-        byte covered = BlockFaces.Covered(p.X, p.Y, p.Z, p.Shape, record.SeenState ?? StateOf(record.Entity.State.Appearance), IsClosedAt, SameKindAt(p.Shape));
-        Basis basis = Basis.Identity;
         // tg's windows smooth only with windows (window.dm:754): a run's end against a wall keeps its frame. A girder smooths with walls too (girders.dm:13).
-        Func<int, int, int, bool> sameKind = SameKindAt(p.Shape);
+        // A resin membrane hides its faces against membranes and walls; the walls keep theirs toward it, seen through it.
+        Func<int, int, int, bool> sameKind = PropKinds.IsMembrane(record.Entity.TypePath)
+            ? (x, y, z) => _plan.Index.Membranes.Contains((x, y, z)) || _plan.Index.Girders.Contains((x, y, z))
+            : SameKindAt(p.Shape);
+        byte covered = BlockFaces.Covered(p.X, p.Y, p.Z, p.Shape, record.SeenState ?? StateOf(record.Entity.State.Appearance), IsClosedAt, sameKind);
+        Basis basis = Basis.Identity;
         int joined = p.Shape == RenderKind.FullWindow ? NeighboursOf(p, sameKind) : 15;
         int diagonals = p.Shape == RenderKind.FullWindow ? BlockFaces.DiagonalsOf(p.X, p.Y, p.Z, sameKind) : 0;
         bool window = p.Shape == RenderKind.FullWindow;
@@ -101,8 +104,12 @@ public partial class MapRenderer
         _ => (x, y, z) => _plan.Index.Girders.Contains((x, y, z)),
     };
 
+    // A resin membrane's share of its half-transparent pixels (tg's alpha 130 and 180) drawn: nearly all, as BYOND blends them; under 1, which is the tinted veil.
+    private const float MembranePaneShare = 0.95f;
+
     private static float Pane(StaticRecord record)
-        => record.Placed.Shape is not (RenderKind.FullWindow or RenderKind.DirectionalWindow) ? 0f
+        => PropKinds.IsMembrane(record.Entity.TypePath) ? MembranePaneShare
+            : record.Placed.Shape is not (RenderKind.FullWindow or RenderKind.DirectionalWindow) ? 0f
             : record.Entity.TypePath.Contains("/tinted", StringComparison.Ordinal) ? TintedPaneShare : PaneShare;
 
     private void AddBlockFace(StaticRecord record, Basis basis, Vector3 center, int part, int pictureId, float pane = 0f)

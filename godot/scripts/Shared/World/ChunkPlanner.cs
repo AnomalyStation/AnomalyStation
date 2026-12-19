@@ -242,6 +242,9 @@ public sealed class PlanIndex
     /// <summary>Cells with a false wall (a wall mount hangs on it as on a wall: tg's get_mountable_objects).</summary>
     public HashSet<(int X, int Y, int Z)> FalseWalls { get; } = new();
 
+    /// <summary>The cells of tg's resin membranes: see-through blocks, which hide their faces against each other and against walls, but not the walls' toward them.</summary>
+    public HashSet<(int X, int Y, int Z)> Membranes { get; } = new();
+
     /// <summary>
     /// The directional windows by tile and the edge they stand on (D152 (block windows): a pane's frame follows the panes beside it,
     /// <see cref="BlockFaces.BorderWindowJunction"/>; a windoor is a door of its own, so the panes beside it keep their frame toward it, the owner 2026-10-16).
@@ -282,6 +285,7 @@ public sealed class PlanIndex
         {
             Girders.Remove(cell);
             FalseWalls.Remove(cell);
+            Membranes.Remove(cell);
         }
         if (!windowLeft)
             Windows.Remove(cell);
@@ -320,6 +324,9 @@ public sealed class PlanIndex
                 break;
             case RenderKind.Girder:
                 Girders.Add(cell);
+                break;
+            case RenderKind.FalseWall when PropKinds.IsMembrane(e.TypePath):
+                Membranes.Add(cell); // see-through: the blocks beside it keep their faces toward it
                 break;
             case RenderKind.FalseWall:
                 Girders.Add(cell); // a false wall hides its face against a girder or another false wall, as against a wall

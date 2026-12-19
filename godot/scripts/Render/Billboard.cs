@@ -351,6 +351,23 @@ public partial class Billboard : Node3D
     /// <summary>
     /// The picture lies horizontally about the icon square's centre. Its up points north at zero <see cref="FlatYaw"/>.
     /// </summary>
+    /// <summary>A flat floor thing drawn with no thickness (the shader's <c>flat_thin</c>), as the map's floor decals are; a flat item keeps its thickness.</summary>
+    public bool FlatThin
+    {
+        get => _flatThin;
+        set
+        {
+            if (value == _flatThin)
+                return;
+            if (_instance == null)
+                _Ready();
+            _flatThin = value;
+            _instance.SetInstanceShaderParameter("flat_thin", value);
+        }
+    }
+
+    private bool _flatThin;
+
     public bool LiesFlat
     {
         get => _flat;

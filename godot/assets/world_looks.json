@@ -134,6 +134,10 @@
     "scale": 0.41,
     "y": 0.067
   },
+  "/obj/structure/bed/nest": {
+    "mode": "floor",
+    "y": 0.06
+  },
   "/obj/structure/broken_flooring": {
     "mode": "floor"
   },

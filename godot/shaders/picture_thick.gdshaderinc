@@ -5,6 +5,9 @@
 #define SPRITE_TEXEL_ALPHA(base, cell) texelFetch(picture, cell, 0).a
 #include "res://shaders/sprite_trace.gdshaderinc"
 
+// A floor thing lying flat (weeds, decals) has no thickness, as the map's floor decals: a box under each would show its sides between tiles
+instance uniform bool flat_thin = false;
+
 // xyz the ray from the eye in texel space, w the fragment's depth in the box (0 front, 1 back); v_thick 1 for a traced picture
 varying vec4 v_vol;
 varying flat float v_thick;
@@ -13,7 +16,7 @@ varying flat float v_thick;
 // vertex's place in the box's depth (0 front, 1 back) for thick_ray.
 float thick_box(inout vec3 vertex, vec2 uv2, bool lying) {
 	float box_z = -vertex.z;
-	vertex.z = anomaly_sprite_thickness * uv2.y * ((lying ? 1.0 : 0.0) - box_z);
+	vertex.z = (flat_thin ? 0.0 : anomaly_sprite_thickness) * uv2.y * ((lying ? 1.0 : 0.0) - box_z);
 	return box_z;
 }
 
@@ -22,7 +25,7 @@ float thick_box(inout vec3 vertex, vec2 uv2, bool lying) {
 // own (the map is affine). With no thickness the box's faces are folded away.
 // (A function may not write a varying: THICK_RAY stores what thick_ray gives.)
 bool thick_ray(inout vec3 vertex, mat4 modelview, mat4 projection, mat2 plane, float box_z, vec2 uv2, out vec4 vol) {
-	float depth = anomaly_sprite_thickness * uv2.y;
+	float depth = (flat_thin ? 0.0 : anomaly_sprite_thickness) * uv2.y;
 	vol = vec4(0.0);
 	mat3 linear = mat3(modelview);
 	if (depth > 0.0 && abs(determinant(linear)) > 1e-12 && abs(determinant(plane)) > 1e-12) {

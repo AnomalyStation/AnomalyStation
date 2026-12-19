@@ -73,6 +73,9 @@ public enum RenderKind : byte
 /// <summary>The classification of DM type paths for the renderer.</summary>
 public static class PropKinds
 {
+    /// <summary>tg's resin membrane: a see-through resin block (<see cref="RenderKind.FalseWall"/> drawn as glass).</summary>
+    public static bool IsMembrane(string typePath) => Is(typePath, "/obj/structure/alien/resin/membrane");
+
     /// <summary>The shape of an entity of this type (<paramref name="onBorder"/> is <c>ON_BORDER_1</c>).</summary>
     public static RenderKind Classify(string typePath)
     {
@@ -115,6 +118,10 @@ public static class PropKinds
         if (Is(typePath, "/obj/structure/curtain"))
             return RenderKind.Curtain;
         if (Is(typePath, "/obj/structure/falsewall"))
+            return RenderKind.FalseWall;
+        // tg's resin wall and membrane (structures/aliens.dm, SMOOTH_BITMASK): blocks of their smoothing states, as a false wall; the membrane's
+        // half-transparent pixels are drawn as a window's glass (IsMembrane)
+        if (Is(typePath, "/obj/structure/alien/resin/wall") || IsMembrane(typePath))
             return RenderKind.FalseWall;
         // tg's tram wall (tram_structures.dm: titanium glass panels, SMOOTH_BITMASK as a window): a block of its smoothing states, as a full-tile window
         // (the owner, 2026-11-19: tram walls are cubes); its spoiler is a model of its own

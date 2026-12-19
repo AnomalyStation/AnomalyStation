@@ -3105,10 +3105,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 Replace(record, rebuildAlways: true);
                 Rejoin(record.Cell.X, record.Cell.Y, record.Cell.Z);
             }
-            else if (s.Appearance != record.SeenAppearance && record.Placed.Kind == PlacedKind.Piece && record.Placed.Shape == RenderKind.FullWindow)
+            else if (s.Appearance != record.SeenAppearance && record.Placed.Kind == PlacedKind.Piece && record.Placed.Shape is RenderKind.FullWindow or RenderKind.FalseWall)
             {
                 // M5 slice 5: a full-tile window's smoothing junction (its icon state) follows its neighbours' anchoring (icon_smoothing.dm:201): its arms are
-                // placed again with its new look (the crack overlays included).
+                // placed again with its new look (the crack overlays included); so are a wall block's faces (a resin wall grown beside another).
                 record.SeenAppearance = s.Appearance;
                 record.SeenState = StateOf(s.Appearance);
                 record.AnimationStart = _clock;
