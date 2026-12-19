@@ -644,8 +644,10 @@ public partial class EntityLayer : Node3D
         if (!_entries.TryGetValue(id, out Entry e) || e.Node == null || !e.Node.IsInsideTree())
             return shown = MapHost?.TryChatPoint(id, out world) == true;
         float up = e.Entity.IsMob() ? TileSpace.EyeHeight + 0.45f : 0.85f;
-        if (e.Billboard != null && e.Billboard.Shown && e.Billboard.Raster != null)
-            up = e.Billboard.At.Y + (float)e.Billboard.Rect.Top + 0.1f;
+        // DEVIATION(DV1709): over the picture's visible top, not its icon box's (tg's maptext starts at the box top), so the text follows a short
+        // or seated creature instead of floating at a standing human's height.
+        if (e.Billboard != null && e.Billboard.Shown && TryGetPictureTop(id, out float top))
+            up = top + 0.1f;
         world = e.Node.GlobalPosition + new Vector3(0, up, 0);
         shown = e.NodeVisible && e.Billboard?.ShadowOnly != true;
         return true;
