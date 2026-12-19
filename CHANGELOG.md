@@ -34,6 +34,8 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - A body on a pushed or pulled bed now moves with the bed instead of staying behind.
+- Shots fired lying down leave from the lying body's eye and gun hand, not from where a standing shooter's would be.
+- Another player's shots leave his gun even while he runs, not from a point above him.
 - A wheelchair's rider no longer slips in front of its backrest or behind it at random, nor sways and bobs as if walking.
 - An alien queen's neurotoxin spit and shots now fly where she looks instead of falling short.
 - Alien eggs sit on the floor instead of hanging above it.

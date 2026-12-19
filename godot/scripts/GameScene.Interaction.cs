@@ -503,7 +503,7 @@ public partial class GameScene
             dir = (-camera.GlobalTransform.Basis.Z).Normalized();
         }
         (float px, float py, int pz) = ViewerPosition();
-        var mob = new Vector3(TileSpace.WorldX(px), TileSpace.WorldY(pz) + TileSpace.EyeHeight, TileSpace.WorldZ(py));
+        var mob = new Vector3(TileSpace.WorldX(px), TileSpace.WorldY(pz) + _session.Camera.EyeHeight, TileSpace.WorldZ(py));
         Vector3 view = (-camera.GlobalTransform.Basis.Z).Normalized(); // the camera's forward: an item's picture is square to it (PickShape.FacesEye)
         var ray = new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, dir.X, -dir.Z, dir.Y, WorldPicker.DefaultRange, view.X, -view.Z, view.Y);
         lead = WorldPicker.CameraLead(ray, mob.X, -mob.Z, mob.Y - TileSpace.WorldY(z));
@@ -514,10 +514,10 @@ public partial class GameScene
     // body, not the camera behind it.
     private PickRay EyeRay(in PickRay ray, float ox, float oy, int z) => EyeRay(ray, ox, oy, z, _hit);
 
-    // the ray from the own eye through what the camera's ray hit (the ray's end without a hit)
-    private static PickRay EyeRay(in PickRay ray, float ox, float oy, int z, in PickHit _hit)
+    // the ray from the own eye (the camera layer's: lower lying, a small body's own) through what the camera's ray hit (the ray's end without a hit)
+    private PickRay EyeRay(in PickRay ray, float ox, float oy, int z, in PickHit _hit)
     {
-        double eastE = TileSpace.WorldX(ox), northE = -TileSpace.WorldZ(oy), upE = TileSpace.EyeHeight;
+        double eastE = TileSpace.WorldX(ox), northE = -TileSpace.WorldZ(oy), upE = _session.Camera.EyeHeight;
         double tx = _hit.IsHit ? _hit.HitEast : ray.OriginEast + ray.DirEast * ray.MaxMetres;
         double ty = _hit.IsHit ? _hit.HitNorth : ray.OriginNorth + ray.DirNorth * ray.MaxMetres;
         // (a hit on another level: its height is over that level's floor, D325)

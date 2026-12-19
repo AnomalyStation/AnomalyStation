@@ -118,7 +118,9 @@ public partial class EntityLayer : Node3D
     /// D285: how far a bolt flies from the gun to its line, how near the muzzle its line must start to be the own (metres), and how near a mob's
     /// middle it must start to be that mob's (metres: its line starts at its eye, DV94).
     /// </summary>
-    private const float MuzzleBlendMetres = 6f, OwnShotReach = 3f, ShooterReach = 1f;
+    // ShooterReach: the server trusts a shooter's eye up to 0.75 tile (1.5 m) from the mob, and a moving shooter is drawn a little behind
+    // where it fired; a nearer reach missed him and drew the shot from his eye's height instead of his gun
+    private const float MuzzleBlendMetres = 6f, OwnShotReach = 3f, ShooterReach = 2f;
     private static readonly Vector3 OwnMuzzleFallback = new(0.2f, -0.25f, -0.5f); // in the camera's space
 
     /// <summary>D285: a shot and a flash of one firing: the flash takes the shot's colour (the owner, 2026-10-28: a laser's flash was not the laser's colour).</summary>
@@ -2237,10 +2239,23 @@ public partial class EntityLayer : Node3D
             return false;
         float a = (float)(angleDegrees * Math.PI / 180.0);
         var forward = new Vector3(Mathf.Sin(a), 0f, -Mathf.Cos(a));
-        gun = shooter.Entity.IsExosuit() ? ExosuitArm(shooter, forward)
-            : shooter.Node.GlobalPosition + new Vector3(0f, HandHeight, 0f) + forward * HandReach + forward.Cross(Vector3.Up) * (GunInLeftHand(shooter) ? -HandSide : HandSide);
+        gun = shooter.Entity.IsExosuit() ? ExosuitArm(shooter, forward) : GunHand(shooter, forward);
         return true;
     }
+
+    // A shooter's gun hand, out along the shot on the side of the hand that holds the gun: at the hand's height standing; lying, low over
+    // the floor at the drawn body's head (DV1721's card), where a prone shooter holds the gun.
+    private Vector3 GunHand(Entry mob, Vector3 forward)
+    {
+        Vector3 side = forward.Cross(Vector3.Up) * (GunInLeftHand(mob) ? -HandSide : HandSide), feet = mob.Node.GlobalPosition;
+        if (!PostureBits.IsLying(mob.Entity.State.Posture))
+            return feet + new Vector3(0f, HandHeight, 0f) + forward * HandReach + side;
+        Vector3 hand = mob.DrawnProne ? new Vector3((float)mob.LyingHead.X, (float)mob.LyingHead.Y + LyingHandLift, (float)mob.LyingHead.Z)
+            : feet + new Vector3(0f, LyingHandHeight, 0f);
+        return hand + forward * LyingHandReach + side;
+    }
+
+    private const float LyingHandHeight = 0.3f, LyingHandLift = 0.15f, LyingHandReach = 0.25f;
 
     // DV361: an exosuit's gun arm, higher and wider than a man's hand: the side of the arm that fired is its firing effect's line start
     // (ShotGeometry.MarkArm on the server), the right arm when no such effect is seen
@@ -2307,18 +2322,16 @@ public partial class EntityLayer : Node3D
         {
             case ShotKind.Firing:
                 // another shooter's gun: at the hand's height, a little out along the shot (the effect's dir: tg's firing_dir)
-                Vector3 feet = host != 0 && _entries.TryGetValue(host, out Entry h) && h.HasPose ? h.Node.GlobalPosition : e.Node.GlobalPosition;
                 Vector3 forward = e.Entity.Shot is ShotState aim
                     ? new Vector3(Mathf.Sin((float)(aim.AngleDegrees * Math.PI / 180)), 0f, -Mathf.Cos((float)(aim.AngleDegrees * Math.PI / 180)))
                     : Vector3.Forward.Rotated(Vector3.Up, TileSpace.DirYaw(state.Dir == 0 ? ByondDir.South : state.Dir));
                 Entry holder = host != 0 && _entries.TryGetValue(host, out Entry hostEntry) ? hostEntry : null;
                 if (holder != null && holder.HasPose && holder.Entity.IsExosuit())
                     at = ExosuitArm(holder, forward); // DV361: a mech's gun arm
+                else if (holder != null && holder.HasPose)
+                    at = GunHand(holder, forward);
                 else
-                {
-                    bool left = holder != null && GunInLeftHand(holder);
-                    at = feet + new Vector3(0f, HandHeight, 0f) + forward * HandReach + forward.Cross(Vector3.Up) * (left ? -HandSide : HandSide);
-                }
+                    at = e.Node.GlobalPosition + new Vector3(0f, HandHeight, 0f) + forward * HandReach + forward.Cross(Vector3.Up) * HandSide;
                 flash = ShotFlash.Spawn(this, at, FiringColour(at, colour), FlashStarMetres, FlashLightTiles * TileSpace.TileSize, FlashEnergy, ShotLook.FlashSeconds);
                 Remember(flash, at);
                 return;
