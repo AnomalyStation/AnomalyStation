@@ -286,8 +286,8 @@ void vertex() {
 			|| ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
 		VERTEX = vec3(0.0);
 	}
-	// A lamp model's light layer and its bulb or tube (MapRenderer marks both with the lamp's 2 in blue) are where the lamp's light comes from:
-	// they cast no shadow, or the bulb shades the wall behind it.
+	// No piece of a lamp model (MapRenderer marks them all with the lamp's 2 in blue) casts a shadow: a lamp blocks no light in tg, and its
+	// fitting's shadow ran as a long fan along the wall from every lamp.
 	if (IN_SHADOW_PASS && mode > 5.5 && COLOR.b > 1.5) {
 		VERTEX = vec3(0.0);
 	}

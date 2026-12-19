@@ -12,6 +12,11 @@ client's top-right corner, in its window title and in the first line of the serv
 - The join download is sent evenly over about a second instead of one burst, and a connection timeout says how much the client had received.
 - Less network traffic: joining downloads about six times less, a quiet connection about half, and your input leaves the client without waiting.
 
+### Fixed
+
+- Things in your hands no longer shine brightly in the dark from lamps on the other side of a wall.
+- A lamp no longer casts shadows of its own: no dark halo behind a bulb and no long shadow fanning along the wall from its fitting.
+
 ## [1.29.0-pre-alpha] - 2026-12-19
 
 ### Protocol

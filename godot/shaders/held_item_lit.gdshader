@@ -3,7 +3,7 @@
 // with a fixed key direction, so its edges read as the solid's sides. It is drawn with its own field of view (the player's does not stretch it)
 // and in front of the world (its depth squeezed next to the near plane, its own faces still in order), so it never sinks into a wall.
 shader_type spatial;
-render_mode cull_disabled, diffuse_burley, specular_disabled, shadows_disabled;
+render_mode cull_disabled, diffuse_burley, specular_disabled;
 
 // a lamp lights it from every side, as the grid does, by its fixed key: its own light, at the body behind it, lit only its back before
 #define ANOMALY_WRAP_VARYING
@@ -39,6 +39,6 @@ void fragment() {
 	EMISSION += texel.rgb * anomaly_sky_light(v_world, normalize(v_normal));
 	float bright = smoothstep(0.5, 0.85, dot(texel.rgb, vec3(0.299, 0.587, 0.114)));
 	EMISSION += texel.rgb * lit * (0.35 + 2.0 * bright);
-	// held right before the eye, it takes no shadow: the sun only where the sky over it is open
+	// the lamps' shadows where it is (before the eye) keep their light from reaching it through a wall; the sun only where the sky over it is open
 	anomaly_sun_share = anomaly_open_sky(v_world, vec3(0.0));
 }
