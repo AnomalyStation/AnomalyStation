@@ -9,11 +9,15 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Shift+X swaps the items in your two hands.
 - Ghosts can now use Boo! and Possess from the Ghost Menu on servers that turn on GHOST_FUN_VERBS (on in the shipped config).
 - Each release now ships a macOS server for Apple Silicon Macs beside the Linux and Windows ones.
 
 ### Changed
 
+- A new player's chat sits at the left edge under the minimap, which is now at the top left.
+- The default keys are tg's again (U rest, C walk, R throw, E quick equip, Y radio, M me, O OOC, G give); the preset is now named Defaults.
+- Space only changes level; it no longer holds throw mode for a mob that cannot climb.
 - A lying body lies flat along the floor with a soft shadow, shows its side only from afar, turns the way it crawls and lies on its back crawling backward.
 - On a bed you lie face up and see your own body; the third-person camera centres past a lying head.
 - The dark rim of critical condition leaves a 70% wider hole to see through.

@@ -43,7 +43,7 @@ public class KeyChipsTests
     {
         KeyBindings b = KeyBindings.Defaults();
         Assert.Equal("H", KeyChips.KeyOf(b, PlayAction.StopPulling)); // H and Delete: the first
-        Assert.Equal("Ctrl+Q", KeyChips.KeyOf(b, PlayAction.ThrowMode));
+        Assert.Equal("R", KeyChips.KeyOf(b, PlayAction.ThrowMode));
         b.Set(PlayAction.ThrowMode);
         Assert.Null(KeyChips.KeyOf(b, PlayAction.ThrowMode));
     }
@@ -172,7 +172,7 @@ public class KeyChipsTests
         List<PromptLine> lines = KeyChips.Prompts(hints, KeyBindings.Defaults());
         Assert.Equal(new[]
         {
-            new PromptLine("LMB", "Pick up"), new PromptLine("E", "Take"), new PromptLine("RMB", "Open"), new PromptLine("Alt+E", "Rotate"),
+            new PromptLine("LMB", "Pick up"), new PromptLine("Ctrl+E", "Take"), new PromptLine("RMB", "Open"), new PromptLine("Alt+E", "Rotate"),
             new PromptLine("Ctrl+LMB", "Pull"), new PromptLine("Shift+LMB", "Examine"),
         }, lines);
         Assert.Equal(KeyChips.MaxClickLines, lines.Count);
@@ -194,7 +194,7 @@ public class KeyChipsTests
         List<PromptLine> lines = KeyChips.Prompts(hints, KeyBindings.Defaults());
         Assert.Equal(new[]
         {
-            new PromptLine("LMB", "Hug"), new PromptLine("E", "Hug"), new PromptLine("RMB", "Shove"), new PromptLine("Alt+E", "Look"),
+            new PromptLine("LMB", "Hug"), new PromptLine("Ctrl+E", "Hug"), new PromptLine("RMB", "Shove"), new PromptLine("Alt+E", "Look"),
             new PromptLine("Ctrl+LMB", "Grab"), new PromptLine("Shift+LMB", "Examine"), new PromptLine("H", "Stop pulling"),
         }, lines);
         Assert.Equal(KeyChips.MaxPromptLines, lines.Count);
@@ -207,7 +207,7 @@ public class KeyChipsTests
         ContextHintsMessage hints = Hints(new ContextHint(ClickButton.Left, ClickModifiers.None, "Pry open"));
         Assert.Equal(new[] { new PromptLine("LMB", "Pry open") }, KeyChips.Prompts(hints, KeyBindings.Defaults())); // no empty-hand line: none
         hints.EmptyHand = "Open";
-        Assert.Equal(new[] { new PromptLine("LMB", "Pry open"), new PromptLine("E", "Open") }, KeyChips.Prompts(hints, KeyBindings.Defaults()));
+        Assert.Equal(new[] { new PromptLine("LMB", "Pry open"), new PromptLine("Ctrl+E", "Open") }, KeyChips.Prompts(hints, KeyBindings.Defaults()));
         KeyBindings b = KeyBindings.Defaults();
         b.Bind(PlayAction.WorldInteract, "V"); // rebound: the chip follows
         Assert.Equal(new[] { new PromptLine("LMB", "Pry open"), new PromptLine("V", "Open") }, KeyChips.Prompts(hints, b));

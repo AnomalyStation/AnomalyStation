@@ -41,8 +41,8 @@ public class BlobKeybindTests
         Assert.Equal(Enum.GetValues<PlayAction>().TakeLast(group.Length), group);
         // the body's keys on the same keys keep them
         Assert.Equal(new[] { "Q" }, keys.KeysOf(PlayAction.DropItem));
-        Assert.Equal(new[] { "E" }, keys.KeysOf(PlayAction.WorldInteract));
-        Assert.Equal(new[] { "R" }, keys.KeysOf(PlayAction.QuickEquip));
+        Assert.Equal(new[] { "E" }, keys.KeysOf(PlayAction.QuickEquip));
+        Assert.Equal(new[] { "R" }, keys.KeysOf(PlayAction.ThrowMode));
         Assert.Equal(new[] { "H", "Delete" }, keys.KeysOf(PlayAction.StopPulling));
         Assert.Equal(new[] { "Key1", "Kp1" }, keys.KeysOf(PlayAction.Hotbar1));
         // and a saved file without the blob lines (one from before them) gets the defaults
@@ -133,7 +133,7 @@ public class BlobKeybindTests
         Assert.Equal("Q now does 'Say'; 'Say', 'Put the item in hand down at the crosshair' and 'Jump to core' are unbound.",
             KeyBindings.BoundMessage("Q", PlayAction.Say, new[] { PlayAction.Say, PlayAction.DropItem, PlayAction.BlobJumpToCore }));
         // the same on E, H and 1 (Classic TG's first action button takes 1 from the belt bar and the blobbernaut key)
-        foreach ((string key, PlayAction[] body, PlayAction blob) in new[] { ("E", new[] { PlayAction.WorldInteract }, PlayAction.BlobJumpToNode),
+        foreach ((string key, PlayAction[] body, PlayAction blob) in new[] { ("E", new[] { PlayAction.QuickEquip }, PlayAction.BlobJumpToNode),
             ("H", new[] { PlayAction.StopPulling }, PlayAction.BlobHelp), ("Key1", new[] { PlayAction.Hotbar1, PlayAction.SlotSuitStorage }, PlayAction.BlobBlobbernaut) })
         {
             keys = KeyBindings.Defaults();
@@ -169,12 +169,12 @@ public class BlobKeybindTests
             Assert.False(KeyBindings.IsBlob(keys.ActionOf(key) ?? PlayAction.MoveForward), key + " does nothing of the blob's for another mob");
         }
         Assert.Equal(PlayAction.DropItem, keys.ActionOfPress("Q", shift: false));
-        Assert.Equal(PlayAction.WorldInteract, keys.ActionOf("E"));
+        Assert.Equal(PlayAction.QuickEquip, keys.ActionOf("E"));
         Assert.Equal(PlayAction.SlotSuitStorage, keys.MatchPress("Key1", shift: false).Action);
-        // the overmind's other keys are as before: moving, Shift and a digit, Ctrl+Q, the keypad
+        // the overmind's other keys are as before: moving, Shift and a digit, Ctrl+E, the keypad
         Assert.Equal(PlayAction.MoveForward, keys.ActionOf("W", overmind: true));
         Assert.Equal(PlayAction.ActionButton1, keys.MatchPress("Key1", shift: true, overmind: true).Action);
-        Assert.Equal(PlayAction.ThrowMode, keys.MatchPress("Q", shift: false, ctrl: true, overmind: true).Action);
+        Assert.Equal(PlayAction.WorldInteract, keys.MatchPress("E", shift: false, ctrl: true, overmind: true).Action);
         Assert.Equal(PlayAction.SlotSuitStorage, keys.LiveActionOf("Kp1", overmind: true));
         // on a slot keys server the digits are the bottom slots' for another mob, and still the blob's for the overmind
         keys.SlotKeysLive = true;

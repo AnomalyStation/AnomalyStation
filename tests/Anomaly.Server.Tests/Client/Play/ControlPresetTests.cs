@@ -69,9 +69,13 @@ public class ControlPresetTests
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
             foreach (string key in classic.KeysOf(action))
                 Assert.True(KeyBindings.IsValidKeyName(key), $"{action}: '{key}' is not a key name");
-        // the port's actions on the keys tg uses for something else are left for the player to bind (tg's E, M, L and K)
-        foreach (PlayAction freed in new[] { PlayAction.WorldInteract, PlayAction.LanguageMenu, PlayAction.Navigate, PlayAction.ActionsMenu })
+        // the port's actions on the keys tg uses for something else are left for the player to bind (tg's L and K); the default layout's moves
+        // of world interact, crafting and navigate onto modifier keys tg has free come with it
+        foreach (PlayAction freed in new[] { PlayAction.LanguageMenu, PlayAction.ActionsMenu })
             Assert.Empty(classic.KeysOf(freed));
+        Assert.Equal(new[] { "Ctrl_E" }, classic.KeysOf(PlayAction.WorldInteract));
+        Assert.Equal(new[] { "Shift_G" }, classic.KeysOf(PlayAction.CraftingMenu));
+        Assert.Equal(new[] { "Shift_M" }, classic.KeysOf(PlayAction.Navigate));
         // the number row stays the hotbar's and the slots' (tg has combat mode there, whose datums stay unbound), the action buttons on Shift; the keypad
         // is tg's target keys (DV1321) but its 0
         Assert.Equal(new[] { "Key1" }, classic.KeysOf(PlayAction.Hotbar1));
@@ -276,13 +280,13 @@ public class ControlPresetTests
     public void ARebindOnOnePresetSurvivesASwitchToTheOtherAndBack()
     {
         var options = new PlayOptions();
-        options.Bindings.Bind(PlayAction.Point, "MouseMiddle"); // on SS14-style (the default)
+        options.Bindings.Bind(PlayAction.Point, "MouseMiddle"); // on the default preset
         options.LoadControlPreset(ControlPreset.ClassicTg);
         Assert.Equal(KeysById(KeyBindings.ClassicTg()), KeysById(options.Bindings)); // Classic TG's own stock keys the first time
         options.Bindings.Bind(PlayAction.Rest, "Apostrophe"); // on Classic TG
         options.LoadControlPreset(ControlPreset.Default);
         Assert.Equal(new[] { "MouseMiddle" }, options.Bindings.KeysOf(PlayAction.Point));
-        Assert.Equal(new[] { "C" }, options.Bindings.KeysOf(PlayAction.Rest)); // Classic TG's rebind stays on Classic TG
+        Assert.Equal(new[] { "U" }, options.Bindings.KeysOf(PlayAction.Rest)); // Classic TG's rebind stays on Classic TG
         options.LoadControlPreset(ControlPreset.ClassicTg);
         Assert.Equal(new[] { "Apostrophe" }, options.Bindings.KeysOf(PlayAction.Rest));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.Point));

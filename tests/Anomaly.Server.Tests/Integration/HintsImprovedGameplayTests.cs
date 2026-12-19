@@ -84,11 +84,11 @@ public class HintsImprovedGameplayTests
         Assert.False(In(w, () => Dm.truthy(closet.opened)));
         List<PromptLine> lines = KeyChips.Prompts(holding, KeyBindings.Defaults());
         Assert.Equal(new PromptLine("LMB", "Weld"), lines[0]);
-        Assert.Equal(new PromptLine("E", "Open"), lines[1]);
+        Assert.Equal(new PromptLine("Ctrl+E", "Open"), lines[1]);
         List<PromptLine> strip = LiveHud.HintLines(KeyBindings.Defaults(), alice.Session.Held);
         Assert.Equal("Z", strip[0].Key);
         Assert.Contains(new PromptLine("Q", "Drop"), strip);
-        Assert.Contains(new PromptLine("R", "Equip"), strip);
+        Assert.Contains(new PromptLine("E", "Equip"), strip);
 
         // the drop key; the client sees its hand empty and asks again at once, still looking at the closet
         alice.Session.Keybinding(KeybindingCode.DropItem);

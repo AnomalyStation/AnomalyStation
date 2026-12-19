@@ -19,8 +19,8 @@ public sealed record TgKeybinding(string Name, string Title, string Category, pa
 /// <summary>
 /// D430: tg's keybinding datums run on the server, and the client's Controls page binds them: the datums the client has an action of its own for
 /// (moving, the say channels, the hands, the quick-equip keys, rest, combat mode, throw mode, resist, the pet commands, the admin help, the
-/// fullscreen, the minimal HUD, closing the windows) keep it; every other datum is listed here, bound to no key in the default and SS14 presets and to
-/// tg's default key in Classic TG, and its key sends the datum's name (<c>PlaySession.NamedKeybinding</c>). Each is a <see cref="PlayAction"/> past the
+/// fullscreen, the minimal HUD, closing the windows) keep it; every other datum is listed here, bound to tg's default key in Classic TG and, where that
+/// key is free, in the default layout too (give, look down, drop specific), and its key sends the datum's name (<c>PlaySession.NamedKeybinding</c>). Each is a <see cref="PlayAction"/> past the
 /// named ones (<see cref="FirstAction"/> and on), so every binding rule of <see cref="KeyBindings"/> holds for it. tg's screenshot keys are BYOND's skin's
 /// and are left out. A test keeps this table equal to the server's registry.
 /// </summary>
@@ -40,7 +40,7 @@ public static class TgKeybindings
         new("look down", "Look Down", "HUMAN", "Semicolon"),
         new("enable_combat_mode", "Enable Combat Mode", "HUMAN"), // tg's 4 and 1: the number row stays the belt bar's (DV1321)
         new("disable_combat_mode", "Disable Combat Mode", "HUMAN"),
-        new("Give_Item", "Give item", "HUMAN"), // tg's G stays the crafting menu's (DV1321)
+        new("Give_Item", "Give item", "HUMAN"), // G in every layout (KeyBindings.Defaults)
         new("stop_interactions", "Cancel Interactions", "HUMAN"),
         // mob.dm
         new("select_right_hand", "Swap to Right Hand", "HUMAN"),
@@ -118,6 +118,9 @@ public static class TgKeybindings
         int i = (int)action - FirstAction;
         return i >= 0 && i < All.Count ? All[i] : null;
     }
+
+    /// <summary>The action of the datum named <paramref name="name"/> (tg's <c>name</c>).</summary>
+    public static PlayAction ActionOf(string name) => All.First(kb => kb.Name == name).Action;
 
     /// <summary>The Controls page's heading of a category (tg's preferences page names them so too).</summary>
     public static string CategoryTitle(string category) => category switch

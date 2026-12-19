@@ -229,7 +229,7 @@ public class Ss14ControlsGameplayTests
     }
 
     [Fact]
-    public void SpaceCannotArmThrowInSs14AndReleasingItStillClearsAHoldFromAnotherPreset()
+    public void SpaceNeverArmsThrowAndItsReleaseLeavesAnExplicitHoldAlone()
     {
         var (w, alice, me) = Room(7514);
         using (w)
@@ -251,8 +251,7 @@ public class Ss14ControlsGameplayTests
             foreach (ControlPreset preset in new[] { ControlPreset.Default, ControlPreset.ClassicTg })
             {
                 alice.Session.Options.LoadControlPreset(preset);
-                Key(KeybindingCode.ZLevelUp, false, THROW_MODE_HOLD);
-                alice.Session.Options.LoadControlPreset(ControlPreset.Ss14);
+                Key(KeybindingCode.ZLevelUp, false, THROW_MODE_DISABLED);
                 Key(KeybindingCode.ZLevelUp, true, THROW_MODE_DISABLED);
             }
 

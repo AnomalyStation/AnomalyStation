@@ -320,6 +320,9 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     /// </summary>
     AnatomicalFocus,
 
+    /// <summary>DEVIATION(DV1722) [Shift+X]: puts the active hand's item in the other hand and that hand's item in the active one (tg has no such key).</summary>
+    SwapHeldItems,
+
     /// <summary>
     /// DEVIATION(DV918): the blob overmind's keys (tg has none): each presses one of the overmind's HUD buttons, as a click on it does
     /// (<see cref="LiveHud.ButtonEntry"/>) [1 to 6, Q, E, R, H]. Live only while the own mob is the overmind, where they come before the body's keys
@@ -341,12 +344,12 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     BlobHelp,
 }
 
-/// <summary>DV720: a named key layout the player can load in Settings. Default is the port's own, SS14-style keys (<see cref="KeyBindings.Defaults"/>).</summary>
+/// <summary>DV720: a named key layout the player can load in Settings. Default is the port's own keys, tg's where the port has the action (<see cref="KeyBindings.Defaults"/>).</summary>
 public enum ControlPreset : byte
 {
     Default,
 
-    /// <summary>tg's keys as the port had them before the SS14-style defaults (<see cref="KeyBindings.ClassicTg"/>).</summary>
+    /// <summary>tg's keys throughout, the port's own actions on the keys tg leaves free (<see cref="KeyBindings.ClassicTg"/>).</summary>
     ClassicTg,
 
     /// <summary>DEVIATION(DV871): Space Station 14's (Wizden's) default keys for the actions the game has (<see cref="KeyBindings.Ss14"/>).</summary>
@@ -397,8 +400,10 @@ public sealed class KeyBindings
     }
 
     /// <summary>
-    /// The default layout (ui-overhaul.md section 3): Space Station 14's key where SS14 has the same function (Shift to switch walk and run, C to lie
-    /// down, Ctrl+Q to throw, Shift and Ctrl with the left click to examine and pull), and tg's or the port's own keys for the rest.
+    /// The default layout (ui-overhaul.md section 3): tg's own default keys (<c>code/datums/keybinding</c>) wherever the port has the action and the key is
+    /// free: U rests, C switches walk and run (a toggle), R throws at the crosshair on the press, E quick equips, Y, M and O the radio, me and OOC, G gives,
+    /// held Shift shows the pet commands. The port's own keys stay where tg's would clash: Space and Ctrl change level (PageUp and PageDown too), Ctrl+E
+    /// world interact, Shift+G crafting, Shift+M navigate, J the emote wheel, L the language menu, the numpad the hotbar, Alt push to talk while typing.
     /// </summary>
     public static KeyBindings Defaults()
     {
@@ -407,25 +412,26 @@ public sealed class KeyBindings
         b.Set(PlayAction.MoveBack, "S", "Down");
         b.Set(PlayAction.MoveLeft, "A", "Left");
         b.Set(PlayAction.MoveRight, "D", "Right");
-        b.Set(PlayAction.Rest, "C");
-        b.Set(PlayAction.ToggleMoveIntent, "Shift");
+        b.Set(PlayAction.Rest, "U");
+        b.Set(PlayAction.ToggleMoveIntent, "C");
         b.Set(PlayAction.ToggleCombatMode, "F");
         b.Set(PlayAction.PrimaryClick, "MouseLeft");
         b.Set(PlayAction.SecondaryClick, "MouseRight");
         b.Set(PlayAction.MiddleClick, "MouseMiddle");
         b.Set(PlayAction.DropItem, "Q");
-        b.Set(PlayAction.ThrowMode, "Ctrl_Q");
+        b.Set(PlayAction.ThrowMode, "R");
         b.Set(PlayAction.SwapHand, "X");
+        b.Set(PlayAction.SwapHeldItems, "Shift_X");
         b.Set(PlayAction.ActivateInHand, "Z");
-        b.Set(PlayAction.QuickEquip, "R"); // slice 4E: E is world interact
-        b.Set(PlayAction.WorldInteract, "E");
+        b.Set(PlayAction.QuickEquip, "E");
+        b.Set(PlayAction.WorldInteract, "Ctrl_E");
         b.Set(PlayAction.AltInteract, "Alt_E");
         b.Set(PlayAction.AltUseInHand, "Alt_Z");
         b.Set(PlayAction.QuickEquipBag, "Shift_B");
         b.Set(PlayAction.QuickEquipBelt, "Shift_E");
-        b.Set(PlayAction.QuickEquipLeftPocket, "Shift_G");
-        b.Set(PlayAction.QuickEquipRightPocket, "Shift_H");
-        b.Set(PlayAction.QuickEquipSuitStorage, "Shift_F"); // section 15: the open-backpack and open-belt keys have no default (the inventory key, I)
+        b.Set(PlayAction.QuickEquipLeftPocket, "Ctrl_Key1");
+        b.Set(PlayAction.QuickEquipRightPocket, "Ctrl_Key2");
+        b.Set(PlayAction.QuickEquipSuitStorage, "Shift_Q"); // section 15: the open-backpack and open-belt keys have no default (the inventory key, I)
         b.Set(PlayAction.Whisper, "Comma");
         b.Set(PlayAction.MovePulled, "Ctrl_MouseRight");
         b.Set(PlayAction.CursorMode, "Tab");
@@ -434,22 +440,25 @@ public sealed class KeyBindings
         b.Set(PlayAction.Pull, "Ctrl_MouseLeft");
         b.Set(PlayAction.Resist, "B");
         b.Set(PlayAction.Say, "T");
-        b.Set(PlayAction.Radio, "Semicolon");
-        b.Set(PlayAction.Me, "Shift_Apostrophe");
-        b.Set(PlayAction.Ooc, "Bracketleft");
+        b.Set(PlayAction.Radio, "Y");
+        b.Set(PlayAction.Me, "M");
+        b.Set(PlayAction.Ooc, "O");
         b.Set(PlayAction.Pray, "P");
-        b.Set(PlayAction.EmoteWheel, "Y");
+        b.Set(PlayAction.EmoteWheel, "J");
         b.Set(PlayAction.CycleChannel, "Ctrl_T");
-        b.Set(PlayAction.CraftingMenu, "G");
+        b.Set(PlayAction.CraftingMenu, "Shift_G");
         b.Set(PlayAction.LanguageMenu, "L");
-        b.Set(PlayAction.Navigate, "M");
-        b.Set(PlayAction.ViewPetCommands, "J");
-        b.Set(PlayAction.CloseWindows, "Shift_Escape");
+        b.Set(PlayAction.Navigate, "Shift_M");
+        b.Set(PlayAction.ViewPetCommands, "Shift"); // held; Shift with another key or a click is that pair's
+        b.Set(PlayAction.CloseWindows, "Home", "Shift_Escape");
         b.Set(PlayAction.Inventory, "I");
         b.Set(PlayAction.PushToTalk, "N");
         b.Set(PlayAction.PushToTalkTyping, "Alt");
-        b.Set(PlayAction.MoveUpLevel, "Space");
-        b.Set(PlayAction.MoveDownLevel, "Ctrl");
+        b.Set(PlayAction.MoveUpLevel, "Space", "Pageup");
+        b.Set(PlayAction.MoveDownLevel, "Ctrl", "Pagedown");
+        b.Set(TgKeybindings.ActionOf("Give_Item"), "G");
+        b.Set(TgKeybindings.ActionOf("look down"), "Semicolon"); // look up stays unbound: L is the language menu
+        b.Set(TgKeybindings.ActionOf("drop_item_specific"), "Ctrl_X");
         for (int n = 1; n <= 10; n++)
             b.Set((PlayAction)((int)PlayAction.Hotbar1 + n - 1), "Key" + n % 10, "Kp" + n % 10); // section 10: the hotbar on 1 to 9 and 0
         for (int n = 1; n <= SlotKeys.Count; n++)
@@ -509,6 +518,22 @@ public sealed class KeyBindings
     public static KeyBindings Ss14()
     {
         KeyBindings b = Defaults();
+        // the default layout is tg's: SS14's keys for the actions both games have
+        b.Claim(PlayAction.Rest, "C"); // ToggleKnockdown
+        b.Claim(PlayAction.ThrowMode, "Ctrl_Q"); // ThrowItemInHand
+        b.Claim(PlayAction.WorldInteract, "E"); // ActivateItemInWorld
+        b.Claim(PlayAction.QuickEquip, "R"); // SS14 has none; E is taken
+        b.Claim(PlayAction.Radio, "Semicolon"); // FocusRadioWindow
+        b.Claim(PlayAction.Me, "Shift_Apostrophe"); // FocusEmote
+        b.Claim(PlayAction.Ooc, "Bracketleft"); // FocusOOCWindow
+        b.Claim(PlayAction.EmoteWheel, "Y"); // OpenEmotesMenu
+        b.Claim(PlayAction.CraftingMenu, "G"); // OpenCraftingMenu
+        b.Claim(PlayAction.Navigate, "M");
+        b.Claim(PlayAction.ViewPetCommands, "J");
+        b.Claim(PlayAction.CloseWindows, "Shift_Escape"); // WindowCloseAll
+        b.Claim(PlayAction.MoveUpLevel, "Space");
+        b.Claim(PlayAction.MoveDownLevel, "Ctrl");
+        b.Unbind(TgKeybindings.ActionOf("drop_item_specific"));
         b.Claim(PlayAction.MoveForward, "W");
         b.Claim(PlayAction.MoveBack, "S");
         b.Claim(PlayAction.MoveLeft, "A");
@@ -539,26 +564,14 @@ public sealed class KeyBindings
     }
 
     /// <summary>
-    /// DEVIATION(DV720): the Classic TG preset: tg's own default keys (<c>code/datums/keybinding</c>) for every action tg has a key for: U rests, C switches walk
-    /// and run, R throws, E quick equips (with Shift for the belt, the bag and suit storage on Shift+Q, Ctrl+1 and Ctrl+2 the pockets), Y the radio, M, O and P
-    /// as tg has them, Shift pets, PageUp and PageDown change level with Space held for throw mode, Home closes the windows (the F row is the default layout's); Shift and Ctrl with the left click examine and pull, and H and Delete stop pulling, as the default layout has them (they are tg's too). The port's
-    /// own actions take the keys tg has free: the actions that sat on keys tg uses (the world interact key, the language, navigate and actions menus) are left for the player to bind.
+    /// DEVIATION(DV720): the Classic TG preset: the default layout (tg's keys already where the port has the action) and tg's keys where the default keeps
+    /// the port's own: PageUp and PageDown alone change level with Space held for throw mode, Home alone closes the windows, K the scoreboard, and tg's
+    /// datums with no client action of their own on tg's keys (the keypad targets, L looks up, Alt blocks movement, the admin keys on Shift and the F key),
+    /// which takes L from the language menu and the keypad from the hotbar.
     /// </summary>
     public static KeyBindings ClassicTg()
     {
-        KeyBindings b = Defaults();
-        b.Claim(PlayAction.Rest, "U");
-        b.Claim(PlayAction.ToggleMoveIntent, "C");
-        b.Claim(PlayAction.ThrowMode, "R");
-        b.Claim(PlayAction.QuickEquip, "E");
-        b.Claim(PlayAction.QuickEquipSuitStorage, "Shift_Q");
-        b.Claim(PlayAction.QuickEquipLeftPocket, "Ctrl_Key1");
-        b.Claim(PlayAction.QuickEquipRightPocket, "Ctrl_Key2");
-        b.Claim(PlayAction.Radio, "Y");
-        b.Claim(PlayAction.Me, "M");
-        b.Claim(PlayAction.Ooc, "O");
-        b.Claim(PlayAction.EmoteWheel, "J");
-        b.Claim(PlayAction.ViewPetCommands, "Shift");
+        KeyBindings b = Defaults(); // tg's keys already, where the port has the action and tg's key is free
         b.Claim(PlayAction.MoveUpLevel, "Pageup");
         b.Claim(PlayAction.MoveDownLevel, "Pagedown");
         b.Claim(PlayAction.HoldThrow, "Space");
@@ -659,7 +672,7 @@ public sealed class KeyBindings
     /// clicks, Ctrl and Alt clicks, cursor mode, speech, the windows, the camera and function keys, the action buttons), so a blob key on it clashes.
     /// </summary>
     public static bool IsBodyOnly(PlayAction action) => action is PlayAction.Rest or PlayAction.ToggleMoveIntent or PlayAction.ToggleCombatMode
-        or PlayAction.DropItem or PlayAction.ThrowMode or PlayAction.SwapHand or PlayAction.ActivateInHand or PlayAction.QuickEquip or PlayAction.HoldThrow
+        or PlayAction.DropItem or PlayAction.ThrowMode or PlayAction.SwapHand or PlayAction.SwapHeldItems or PlayAction.ActivateInHand or PlayAction.QuickEquip or PlayAction.HoldThrow
         or PlayAction.StopPulling or PlayAction.Resist or PlayAction.CraftingMenu or PlayAction.ViewPetCommands or PlayAction.Inventory
         or (>= PlayAction.Hotbar1 and <= PlayAction.Hotbar10) or PlayAction.QuickTransfer or PlayAction.WorldInteract or PlayAction.AltUseInHand
         or PlayAction.QuickEquipBag or PlayAction.QuickEquipBelt or PlayAction.QuickEquipLeftPocket or PlayAction.QuickEquipRightPocket
@@ -905,6 +918,7 @@ public sealed class KeyBindings
         PlayAction.DropItem => "Put the item in hand down at the crosshair",
         PlayAction.ThrowMode => "Throw the held item at the crosshair",
         PlayAction.SwapHand => "Swap hands",
+        PlayAction.SwapHeldItems => "Swap the items in your hands",
         PlayAction.ActivateInHand => "Use the item in hand",
         PlayAction.QuickEquip => "Quick equip",
         PlayAction.HoldThrow => "Throw mode (hold)",
@@ -1446,6 +1460,9 @@ public sealed class PlayOptions
     /// <summary>DV723: the verb path of the server's SS14-style alt use in hand (the core's <c>ClientSeam.AltUseHeldVerb</c>; a test keeps the two equal).</summary>
     public const string AltUseHeldVerb = "/mob/proc/alt_use_held";
 
+    /// <summary>DV1722: the verb path of the server's swap of the held items (the core's <c>ClientSeam.SwapHeldVerb</c>; a test keeps the two equal).</summary>
+    public const string SwapHeldVerb = "/mob/proc/swap_held";
+
     /// <summary>DV1083: the verbs that turn the server's tool click fallback on and off for this player (the core's <c>ClientSeam.ToolClickFallbackOnVerb</c> and <c>ToolClickFallbackOffVerb</c>; a test keeps the pairs equal).</summary>
     public const string ToolClickFallbackOnVerb = "/mob/proc/tool_click_fallback_on", ToolClickFallbackOffVerb = "/mob/proc/tool_click_fallback_off";
 
@@ -1896,17 +1913,11 @@ public sealed class PlayOptions
             Bindings.Set(PlayAction.OpenBelt);
     }
 
-    // Slice 4E: quick equip moves from E to R (E is world interact) when the file kept the old default and R is free; and a file from before
-    // ui-overhaul.md section 10 that still has the action buttons on the plain digits gets them on Shift and the digits, and the number row back
-    // for the hotbar (its digits were taken from the hotbar by those lines, so the belt cells had only the keypad; UpgradeTo8 gives the slot keys
-    // the same).
+    // A file from before ui-overhaul.md section 10 that still has the action buttons on the plain digits gets them on Shift and the digits, and the
+    // number row back for the hotbar (its digits were taken from the hotbar by those lines, so the belt cells had only the keypad; UpgradeTo8 gives
+    // the slot keys the same). Slice 4E's move of quick equip from E to R is gone: E is quick equip again.
     private void UpgradeTo6()
     {
-        if (IsOnly(PlayAction.QuickEquip, "E") && Bindings.ActionOf("R") == null)
-        {
-            Bindings.Set(PlayAction.QuickEquip, "R");
-            Bindings.Claim(PlayAction.WorldInteract, "E");
-        }
         for (int n = 1; n <= 9; n++)
         {
             var button = (PlayAction)((int)PlayAction.ActionButton1 + n - 1);

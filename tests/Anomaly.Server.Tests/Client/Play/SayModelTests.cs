@@ -67,11 +67,11 @@ public class SayModelTests
             input.SelectForSpeech(ChatInputModel.ChannelOfKey(key));
             Assert.Equal(ChatInputModel.ChannelOfKey(key), input.Channel);
         }
-        // the default keys reach them: ;, [ and Shift+'
+        // the default keys reach them: tg's Y, O and M
         KeyBindings keys = KeyBindings.Defaults();
-        Assert.Equal(SayChannels.Radio, ChatInputModel.ChannelOfKey(keys.ActionOfPress("Semicolon", shift: false)));
-        Assert.Equal(SayChannels.Ooc, ChatInputModel.ChannelOfKey(keys.ActionOfPress("Bracketleft", shift: false)));
-        Assert.Equal(SayChannels.Me, ChatInputModel.ChannelOfKey(keys.ActionOfPress("Apostrophe", shift: true)));
+        Assert.Equal(SayChannels.Radio, ChatInputModel.ChannelOfKey(keys.ActionOfPress("Y", shift: false)));
+        Assert.Equal(SayChannels.Ooc, ChatInputModel.ChannelOfKey(keys.ActionOfPress("O", shift: false)));
+        Assert.Equal(SayChannels.Me, ChatInputModel.ChannelOfKey(keys.ActionOfPress("M", shift: false)));
     }
 
     [Fact]

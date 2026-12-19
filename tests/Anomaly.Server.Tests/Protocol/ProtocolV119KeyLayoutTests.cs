@@ -39,7 +39,8 @@ public class ProtocolV119KeyLayoutTests
         string[] KeysOf(string name) => layout.Entries.Single(e => e.Name == name).Keys;
         Assert.Equal(new[] { "Q" }, KeysOf("drop_item"));
         Assert.Equal(new[] { "X" }, KeysOf("swap_hands"));
-        Assert.Equal(new[] { "CtrlQ" }, KeysOf("toggle_throw_mode"));
+        Assert.Equal(new[] { "R" }, KeysOf("toggle_throw_mode"));
+        Assert.Equal(new[] { "G" }, KeysOf("Give_Item")); // a tg datum the default layout binds
         Assert.Equal(new[] { "H", "Delete" }, KeysOf("stop_pulling"));
         Assert.Equal("Numpad8", KeyLayouts.Combo("Kp8"));
         Assert.Null(KeyLayouts.Combo("MouseLeft"));

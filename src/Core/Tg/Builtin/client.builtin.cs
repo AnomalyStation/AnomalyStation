@@ -259,9 +259,6 @@ public partial class client : datum
     /// </summary>
     internal object dm_capsule_direct;
 
-    /// <summary>DEVIATION(DV422): the Space press of a mob that could not change level held tg's throw mode, so its release lets it go.</summary>
-    internal bool dm_level_key_threw;
-
     /// <summary>
     /// Protocol version 15 (M4c slice 4, DV40): the radial menus (<c>/datum/radial_menu</c>) shown to this client, oldest first.
     /// tg shows a menu by putting its holder image, whose <c>vis_contents</c> are the menu's slices, in <c>client.images</c>

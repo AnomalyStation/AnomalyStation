@@ -148,50 +148,52 @@ information (D70: the doll keeps its hatching); every key can be rebound (D53); 
 
 ## 3. Keys
 
-Rule: an action that SS14 also has gets SS14's default key, taken from `Resources/keybinds.yml` of
-space-wizards/space-station-14. An action SS14 does not have keeps its key unless SS14 uses that key for something this
-game also has. A key the wireframes name for a new feature (Tab, 1 to 9, Alt) is used when SS14 does not claim it for
-an existing function. Saved options files keep the keys their player had.
+Rule (D466, 2026-12-19; it replaced the first rule, "SS14's key where SS14 has the action"): an action that tg has gets
+tg's default key (`code/datums/keybinding`) when the port has no use of its own for that key; otherwise the port's own key
+stays (Space and Ctrl for the levels, the number row and the keypad for the slots and the hotbar, L the language menu, Alt
+push to talk while typing) and the port's action that loses its key to tg moves to a modifier key (Ctrl+E world interact,
+Shift+G crafting, Shift+M navigate). SS14's keys live on in the SS14 faithful preset (DV871). Saved options files keep the
+keys their player changed; untouched keys follow the layout. The "Default now" column is today's key.
 
 | Action | Was | SS14 function | Default now |
 |---|---|---|---|
 | Move | W A S D, arrows | MoveUp, MoveLeft, MoveDown, MoveRight | unchanged |
-| Walk instead of run | C (toggle) | Walk: hold Shift | Shift, as a toggle: a tap switches walking and running (SS14 holds it; see section 5) |
-| Lie down, get up | U | ToggleKnockdown: C | C |
+| Walk instead of run | C (toggle) | Walk: hold Shift | C, a toggle (tg's key; tg holds it) |
+| Lie down, get up | U | ToggleKnockdown: C | U (tg) |
 | Combat mode | F | none (an action button) | F (the wireframes' C is SS14's lie down) |
 | Left, right click | mouse | Use, UseSecondary | unchanged |
 | Drop | Q | Drop: Q | unchanged |
-| Throw | R | ThrowItemInHand: Ctrl+Q | Ctrl+Q |
+| Throw | R | ThrowItemInHand: Ctrl+Q | R (tg), throws at the crosshair on the press |
 | Swap hands | X, middle click | SwapHands: X | X (middle click stays as a second binding) |
 | Use held item | Z | ActivateItemInHand: Z | unchanged |
 | Examine | V, Shift+left click | ExamineEntity: Shift+left click | Shift+left click only |
 | Pull | Ctrl+left click | TryPullObject: Ctrl+left click | Ctrl+left click only |
 | Stop pulling | Delete (H was the pull key) | ReleasePulledObject: H | H and Delete, as in tg. A pull is not held in a hand and Drop does not end it (decided 2026-11-23) |
 | Say | T | FocusChatInputWindow: T | unchanged |
-| Radio | Y | FocusRadioWindow: ; | ; |
-| Me (emote text) | M | FocusEmote: Shift+' | Shift+' |
-| OOC | O | FocusOOCWindow: [ | [ |
-| Emote wheel | J | OpenEmotesMenu: Y | Y |
+| Radio | Y | FocusRadioWindow: ; | Y (tg) |
+| Me (emote text) | M | FocusEmote: Shift+' | M (tg) |
+| OOC | O | FocusOOCWindow: [ | O (tg) |
+| Emote wheel | J | OpenEmotesMenu: Y | J |
 | Inventory | I | OpenInventoryMenu: I | unchanged |
-| Close all windows | Shift+Esc | WindowCloseAll: Shift+Esc | unchanged |
+| Close all windows | Shift+Esc | WindowCloseAll: Shift+Esc | Home (tg) and Shift+Esc |
 | Action buttons 1 to 9 | 1 to 9 | Hotbar1 to Hotbar9 | unchanged until package 3 |
 | Console | ` | ShowDebugConsole: ~ | unchanged (the same key) |
 | Debug HUD | F4 | ShowDebugMonitors: F3 | F3 |
 | Hide interface | F6 | HideUI: Shift+F4 | Shift+F4 |
 | Fullscreen | F12 | ToggleFullscreen: F11 | F11, back to F12 after the playtest of 2026-11-29 |
 | Names | F3 | none | F4 |
-| Pet commands (held) | Shift | none; Shift is Walk | J |
+| Pet commands (held) | Shift | none; Shift is Walk | held Shift (tg) |
 | Cursor mode / Tab overlay | Tab | none in play | unchanged |
-| Quick equip | E | (E is ActivateItemInWorld) | R (slice 4E; an old file's E moves to R when R is free) |
-| World interact (slice 4E, DV697) | none | ActivateItemInWorld: E | E: tg's empty-hand click, also while holding an item; never on a mob in combat mode |
+| Quick equip | E | (E is ActivateItemInWorld) | E (tg) |
+| World interact (slice 4E, DV697) | none | ActivateItemInWorld: E | Ctrl+E: tg's empty-hand click, also while holding an item; never on a mob in combat mode |
 | Alt-click (slice 4E) | Alt+left click | AltActivateItemInWorld: Alt+left click, Alt+E | Alt+left click (not rebindable) and Alt+E |
 | Alt-click the held item (slice 4E) | none | AltActivateItemInHand: Alt+Z | Alt+Z |
-| Quick equip of a slot (slice 4E) | none | SmartEquipBackpack, Belt, Pocket1, Pocket2, SuitStorage: Shift+B, E, G, H, F | Shift+B, Shift+E, Shift+G, Shift+H, Shift+F (tg's quick_equip_belt keybindings) |
+| Quick equip of a slot (slice 4E) | none | SmartEquipBackpack, Belt, Pocket1, Pocket2, SuitStorage: Shift+B, E, G, H, F | Shift+B, Shift+E, Ctrl+1, Ctrl+2, Shift+Q (tg's quick_equip_belt keybindings) |
 | Open the backpack, the belt (slice 4E) | none | OpenBackpack: V, OpenBelt: Shift+V | V, Shift+V: the inventory with that panel in view |
 | Whisper (slice 4E) | none | FocusWhisperChatWindow: , | , (comma) |
 | Move the pulled thing (slice 4E) | none | MovePulledObject: Ctrl+right click | Ctrl+right click, with an empty hand and the cursor captured |
 | Point | Shift+middle click | Point: Shift+middle click | unchanged |
-| Up a level, down a level | Space, Ctrl | none; Ctrl is the modifier of pull and throw | unchanged keys (DV422). Ctrl alone acts when it is let go with nothing else pressed meanwhile, so Ctrl+Q and Ctrl+left click do not also go down a level |
+| Up a level, down a level | Space, Ctrl | none; Ctrl is the modifier of pull and throw | Space and PageUp, Ctrl and PageDown (DV422). Ctrl alone acts when it is let go with nothing else pressed meanwhile, so Ctrl+E and Ctrl+left click do not also go down a level; Space never throws (DV1091) |
 | Resist, pray, give, push to talk, flashlight, scoreboard, the other function keys | B, P, G, N, L, K, F1 F2 F5 F9 F10, \ | none | unchanged |
 
 Later packages: 1 to 9 become the belt hotbar and the action buttons move to Shift+1 to 9 (package 3); E becomes world

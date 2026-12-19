@@ -42,7 +42,7 @@ public sealed class ControlsEditor
             or PlayAction.CursorMode or PlayAction.Examine or PlayAction.Point or PlayAction.Pull or PlayAction.StopPulling or PlayAction.MovePulled
             or PlayAction.WorldInteract or PlayAction.AltInteract or PlayAction.Navigate);
         Add("hands", "Hands and inventory", a => a is PlayAction.Inventory or PlayAction.CraftingMenu or PlayAction.DropItem
-            or PlayAction.ThrowMode or PlayAction.HoldThrow or PlayAction.SwapHand or PlayAction.ActivateInHand or PlayAction.AltUseInHand
+            or PlayAction.ThrowMode or PlayAction.HoldThrow or PlayAction.SwapHand or PlayAction.SwapHeldItems or PlayAction.ActivateInHand or PlayAction.AltUseInHand
             or PlayAction.QuickEquip or PlayAction.QuickTransfer or PlayAction.QuickEquipBag or PlayAction.QuickEquipBelt
             or PlayAction.QuickEquipLeftPocket or PlayAction.QuickEquipRightPocket or PlayAction.QuickEquipSuitStorage
             or PlayAction.OpenBackpack or PlayAction.OpenBelt);

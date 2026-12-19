@@ -286,11 +286,11 @@ public class FakeInventoryTests
         // A file written by M2 holds no key for the new actions: their tg defaults stand.
         PlayOptions m2 = PlayOptions.Parse("bind.help=MouseLeft\nbind.shove=MouseRight\n");
         Assert.Equal(new[] { "Q" }, m2.Bindings.KeysOf(PlayAction.DropItem));
-        Assert.Equal(new[] { "Ctrl_Q" }, m2.Bindings.KeysOf(PlayAction.ThrowMode)); // ui-overhaul.md section 3 (R before)
+        Assert.Equal(new[] { "R" }, m2.Bindings.KeysOf(PlayAction.ThrowMode)); // tg's key again (Ctrl+Q for a while)
         Assert.Equal(new[] { "X" }, m2.Bindings.KeysOf(PlayAction.SwapHand));
         Assert.Equal(new[] { "Z" }, m2.Bindings.KeysOf(PlayAction.ActivateInHand));
-        Assert.Equal(new[] { "R" }, m2.Bindings.KeysOf(PlayAction.QuickEquip)); // ui-overhaul.md section 12, slice 4E (E before; E is world interact)
-        Assert.Equal(new[] { "Space" }, m2.Bindings.KeysOf(PlayAction.MoveUpLevel)); // DV422: Space, which is hold throw mode for a mob that cannot change level
+        Assert.Equal(new[] { "E" }, m2.Bindings.KeysOf(PlayAction.QuickEquip)); // tg's key again (R for a while; world interact is Ctrl+E)
+        Assert.Equal(new[] { "Space", "Pageup" }, m2.Bindings.KeysOf(PlayAction.MoveUpLevel)); // DV422: Space, and tg's PageUp
         Assert.Equal(new[] { "MouseMiddle" }, m2.Bindings.KeysOf(PlayAction.MiddleClick));
     }
 

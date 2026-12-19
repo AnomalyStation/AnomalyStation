@@ -1920,6 +1920,10 @@ public partial class GameScene
                 _heldStorage.CancelRequest();
                 _session.Keybinding(KeybindingCode.SwapHands);
                 break;
+            case PlayAction.SwapHeldItems:
+                _heldStorage.CancelRequest();
+                _session.RunVerb(PlayOptions.SwapHeldVerb); // DV1722
+                break;
             case PlayAction.ActivateInHand:
                 if (_options.UseInHandOnSelf)
                 {

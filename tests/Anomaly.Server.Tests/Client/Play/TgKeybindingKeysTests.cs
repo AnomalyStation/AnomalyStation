@@ -12,7 +12,7 @@ public class TgKeybindingKeysTests
     private static PlayAction Of(string name) => TgKeybindings.All.Single(kb => kb.Name == name).Action;
 
     [Fact]
-    public void ClassicTgPutsTheDatumsOnTgsKeysAndTheOtherPresetsOnNone()
+    public void ClassicTgPutsTheDatumsOnTgsKeysDefaultsOnlyTheFreeOnesAndSs14None()
     {
         KeyBindings classic = KeyBindings.ClassicTg();
         Assert.Equal(new[] { "L" }, classic.KeysOf(Of("look up")));
@@ -38,8 +38,12 @@ public class TgKeybindingKeysTests
         foreach (PlayAction action in KeyBindings.AllActions)
             foreach (string key in classic.KeysOf(action))
                 Assert.True(seen.TryAdd(key, action) || KeyBindings.SharesKeys(seen[key], action), key + " is bound twice");
-        foreach (KeyBindings other in new[] { KeyBindings.Defaults(), KeyBindings.Ss14() })
-            Assert.All(TgKeybindings.All, kb => Assert.Empty(other.KeysOf(kb.Action)));
+        Assert.All(TgKeybindings.All, kb => Assert.Empty(KeyBindings.Ss14().KeysOf(kb.Action)));
+        // the default layout gives tg's key to the datums whose key it has free: give, look down and drop specific
+        var inDefaults = new Dictionary<string, string> { ["Give_Item"] = "G", ["look down"] = "Semicolon", ["drop_item_specific"] = "Ctrl_X" };
+        Assert.All(TgKeybindings.All, kb => Assert.Equal(inDefaults.TryGetValue(kb.Name, out string key) ? new[] { key } : Array.Empty<string>(),
+            KeyBindings.Defaults().KeysOf(kb.Action)));
+        Assert.Equal(new[] { "G" }, classic.KeysOf(Of("Give_Item")));
         Assert.All(TgKeybindings.All.Where(kb => kb.Category == TgKeybindings.EmoteCategory), kb => Assert.Empty(classic.KeysOf(kb.Action)));
     }
 

@@ -66,12 +66,12 @@ Open the belt like any other storage to see all its contents. The retired belt s
 | Input | Action |
 |---|---|
 | WASD, mouse | move, look |
-| Shift / C / F | switch walk and run (tap Shift alone; Shift with a click or a key does not switch) / lie down and get up / combat mode |
+| C / U / F | switch walk and run / lie down and get up / combat mode |
 | Left click / right tap / right hold | tg's left click / tg's right click / the radial menu |
-| Middle click, X | swap hands |
-| Q / Ctrl+Q / R / Z | drop / throw the held item at the crosshair / quick equip / use the held item (tg's activate in hand) |
-| E / Alt+E or Alt+left click / Alt+Z | use what is under the crosshair with an empty hand, even while holding something (a mob only out of combat mode) / alt-click it / alt-click the held item |
-| Shift+B / Shift+E / Shift+G / Shift+H / Shift+F | quick equip into or out of the backpack / belt / left pocket / right pocket / suit storage |
+| Middle click, X / Shift+X | swap hands / swap the items in your hands |
+| Q / R / E / Z / G | drop / throw the held item at the crosshair / quick equip / use the held item (tg's activate in hand) / give |
+| Ctrl+E / Alt+E or Alt+left click / Alt+Z | use what is under the crosshair with an empty hand, even while holding something (a mob only out of combat mode) / alt-click it / alt-click the held item |
+| Shift+B / Shift+E / Ctrl+1 / Ctrl+2 / Shift+Q | quick equip into or out of the backpack / belt / left pocket / right pocket / suit storage |
 | 1 to 6 or keypad 1 to 6 / Shift+1 to 9 | Default equipment slots in order (suit storage, ID, worn belt, back, left pocket, right pocket) / abilities |
 | 1 to 9 / keypad 1 to 6 | SS14 faithful abilities / equipment slots in the same order. Classic TG uses the number row for equipment and keeps its keypad targeting keys. |
 | Equipment slot key | With an item in hand, put it into the slot or its storage. With an empty hand, take the item. For storage, tap to open it or hold, scroll and release to draw an item. Esc or right-click cancels. |
@@ -80,12 +80,13 @@ Open the belt like any other storage to see all its contents. The retired belt s
 | I | the inventory |
 | Ctrl+right click | move what you pull one step toward the tile under the crosshair (empty hand only) |
 | Shift+middle click | point |
-| Space / Ctrl | up a level / down a level (a ghost, a flyer, one on a ladder or without gravity); Ctrl acts when it is let go with nothing else pressed, so Ctrl+Q and Ctrl+click do not also go down. Any other mob holds throw mode while Space is held |
+| Space or PageUp / Ctrl or PageDown | up a level / down a level (a ghost, a flyer, one on a ladder or without gravity; for any other mob nothing); Ctrl acts when it is let go with nothing else pressed, so Ctrl+E and Ctrl+click do not also go down |
 | Tab | cursor mode: the mouse is free for the HUD and open windows |
 | Shift+left click | examine |
 | Ctrl+left click / H or Delete | pull what is under the crosshair (or the pointer in cursor mode) / stop pulling (also the HUD's pull button) |
-| T / , / ; / Shift+' / [ / Y | say / whisper / radio / me (an emote) / OOC / the emote wheel |
-| hold J / hold Caps Lock | pet commands (hover a friendly pet) / the deathmatch scoreboard |
+| T / , / Y / M / O / J | say / whisper / radio / me (an emote) / OOC / the emote wheel |
+| hold Shift / hold Caps Lock | pet commands (hover a friendly pet) / the deathmatch scoreboard |
+| Shift+G / Shift+M / L / ; / Home | the crafting menu / navigate / the language menu / look down / close the windows |
 | hold V | anatomical focus: the mob under the crosshair (within 15 m) shows its body zones on its picture, each named beside it; the zone under the crosshair is outlined. Selects nothing. Not in cursor mode; the SS14 faithful preset gives V to the backpack, so the focus has no key there |
 | ` (backtick) | the dev console (the commands below) |
 | F1 / F2 / F3 / F5 / F7 | admin ticket / hide the interface / debug HUD / third person / stat panel |

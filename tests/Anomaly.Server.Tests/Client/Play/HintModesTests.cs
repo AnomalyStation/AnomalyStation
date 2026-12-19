@@ -68,11 +68,11 @@ public class HintModesTests
         // a crowbar: tg's airlock context names the pry and the weld, and the interact key opens it by hand
         ContextHintsMessage crowbar = Thing("airlock", Click(ClickButton.Left, ClickModifiers.None, "Pry open"));
         crowbar.EmptyHand = "Open";
-        Assert.Equal(new[] { "LMB Pry open", "E Open" }, Lines(crowbar, HintMode.Basic));
+        Assert.Equal(new[] { "LMB Pry open", "Ctrl+E Open" }, Lines(crowbar, HintMode.Basic));
         ContextHintsMessage welder = Thing("airlock", Click(ClickButton.Right, ClickModifiers.None, "Weld shut"));
         welder.EmptyHand = "Open";
-        Assert.Equal(new[] { "E Open", "RMB Weld shut" }, Lines(welder, HintMode.Basic));
-        Assert.Equal(new[] { "E Open", "RMB Weld shut", "Shift+LMB Examine" }, Lines(welder, HintMode.All));
+        Assert.Equal(new[] { "Ctrl+E Open", "RMB Weld shut" }, Lines(welder, HintMode.Basic));
+        Assert.Equal(new[] { "Ctrl+E Open", "RMB Weld shut", "Shift+LMB Examine" }, Lines(welder, HintMode.All));
     }
 
     [Fact]
@@ -94,7 +94,7 @@ public class HintModesTests
         // a tool in hand: carbon_context's attack label, the interact key's hug
         ContextHintsMessage armed = Thing("Jane Doe", Click(ClickButton.Left, ClickModifiers.None, "Attack"), Click(ClickButton.Left, ClickModifiers.Ctrl, "Pull"));
         armed.EmptyHand = "Hug";
-        Assert.Equal(new[] { "LMB Attack", "E Hug", "Ctrl+LMB Pull" }, Lines(armed, HintMode.Basic));
+        Assert.Equal(new[] { "LMB Attack", "Ctrl+E Hug", "Ctrl+LMB Pull" }, Lines(armed, HintMode.Basic));
     }
 
     [Fact]

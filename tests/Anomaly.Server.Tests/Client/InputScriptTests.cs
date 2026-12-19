@@ -35,9 +35,9 @@ public class InputScriptTests
         Assert.True(InputScript.TryParse("1:SEMICOLON+,1.1:SEMICOLON-,2:BRACKETLEFT+,2.1:BRACKETLEFT-,3:SHIFT+,3.1:APOSTROPHE+,3.2:APOSTROPHE-,3.3:SHIFT-,4:F11+,4.1:F11-",
             out List<ScriptedInput> steps, out string error), error);
         Assert.Equal(new[] { "SEMICOLON", "BRACKETLEFT", "SHIFT", "APOSTROPHE", "F11" }, steps.Where(s => s.Action == ScriptAction.Press).Select(s => s.Key));
-        // the engine's names of the keys (GameScene.ScriptKey parses them so), which the default bindings name
+        // the engine's names of the keys (GameScene.ScriptKey parses them so), which SS14 faithful's bindings name (the default layout has tg's Y, O and M)
         foreach (string key in new[] { "SEMICOLON", "BRACKETLEFT", "APOSTROPHE", "F12" })
-            Assert.Contains(KeyBindings.Defaults().ActionOfPress(key == "F12" ? "F12" : char.ToUpperInvariant(key[0]) + key.Substring(1).ToLowerInvariant(), shift: key == "APOSTROPHE"),
+            Assert.Contains(KeyBindings.Ss14().ActionOfPress(key == "F12" ? "F12" : char.ToUpperInvariant(key[0]) + key.Substring(1).ToLowerInvariant(), shift: key == "APOSTROPHE"),
                 new PlayAction?[] { PlayAction.Radio, PlayAction.Ooc, PlayAction.Me, PlayAction.Fullscreen });
         Assert.False(InputScript.TryParse("1:COLON+", out _, out _));
     }

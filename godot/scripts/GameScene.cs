@@ -1435,7 +1435,7 @@ public partial class GameScene : Node3D
                 break;
             case PlayAction.MoveUpLevel:
             case PlayAction.MoveDownLevel:
-                // DV422, DV1091: the server decides whether the mob can change level and whether Space falls back to hold throw.
+                // DV422, DV1091: the server decides whether the mob can change level; for any other the key does nothing.
                 _session.Keybinding(action == PlayAction.MoveUpLevel ? KeybindingCode.ZLevelUp : KeybindingCode.ZLevelDown);
                 break;
             case PlayAction.Console:

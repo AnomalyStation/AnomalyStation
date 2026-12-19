@@ -47,7 +47,7 @@ public class HudSizesTests
         Assert.Contains("options_version=7", starter);
         PlayOptions shipped = Read(starter);
         Assert.Equal(new[] { "Key1", "Kp1" }, shipped.Bindings.KeysOf(PlayAction.SlotSuitStorage));
-        PlayOptions changed = Read(starter.Replace("bind.hotbar1=Key1,Kp1", "bind.hotbar1=Kp1"));
+        PlayOptions changed = Read(starter + "\nbind.hotbar1=Kp1\n"); // the starter names no key: the default layout's stand
         Assert.Equal(new[] { "Kp1" }, changed.Bindings.KeysOf(PlayAction.SlotSuitStorage));
         Fresh(shipped);
         Fresh(Read(shipped.ToText()));

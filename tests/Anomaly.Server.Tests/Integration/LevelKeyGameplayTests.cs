@@ -10,12 +10,12 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV422, DV1091 on tg's multi-z debug map through the real server. Only the fallback for a walker depends on the preset.
+/// DV422, DV1091 on tg's multi-z debug map through the real server. Space never holds throw mode, in any preset.
 /// </summary>
 public class LevelKeyGameplayTests
 {
     [Theory]
-    [InlineData(ControlPreset.Default, true)]
+    [InlineData(ControlPreset.Default, false)]
     [InlineData(ControlPreset.Ss14, false)]
     public void SpaceAndCtrlMoveFlyersAndGhostsAndWalkersUseTheirPresetsThrowRule(ControlPreset preset, bool holdsThrow)
     {

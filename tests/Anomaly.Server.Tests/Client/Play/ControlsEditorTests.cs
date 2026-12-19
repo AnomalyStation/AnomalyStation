@@ -339,7 +339,7 @@ public class ControlsEditorTests
         editor.Begin(PlayAction.Rest);
         Assert.Equal(BindingInput.Pass, editor.Keyboard("Tab", true, ctrl: ctrl, alt: alt, meta: meta));
         Assert.Null(editor.Capturing);
-        Assert.Equal(new[] { "C" }, options.Bindings.KeysOf(PlayAction.Rest));
+        Assert.Equal(new[] { "U" }, options.Bindings.KeysOf(PlayAction.Rest));
     }
 
     [Fact]
@@ -347,7 +347,7 @@ public class ControlsEditorTests
     {
         var options = new PlayOptions();
         var editor = new ControlsEditor(options);
-        editor.Clear(PlayAction.ToggleMoveIntent);
+        editor.Clear(PlayAction.ViewPetCommands); // Shift's action in the default layout
         editor.Begin(PlayAction.Rest);
         editor.Keyboard("Shift", true, shift: true);
         Assert.Equal(BindingInput.Handled, editor.Mouse("MouseRight", true, shift: true));
@@ -355,7 +355,7 @@ public class ControlsEditorTests
         Assert.Equal(PlayAction.Rest, editor.Capturing);
         Assert.Equal(BindingInput.Handled, editor.Keyboard("Key0", true, ctrl: true));
         Assert.Equal(BindingInput.Handled, editor.Keyboard("M", true, meta: true));
-        Assert.True(options.Bindings.Has(PlayAction.Rest, "C"));
+        Assert.True(options.Bindings.Has(PlayAction.Rest, "U"));
         editor.Keyboard("Shift", true, shift: true);
         Assert.Equal(BindingInput.Changed, editor.Keyboard("Shift", false));
         Assert.Equal(new[] { "Shift" }, options.Bindings.KeysOf(PlayAction.Rest));

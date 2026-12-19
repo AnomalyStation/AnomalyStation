@@ -103,27 +103,14 @@ public static partial class ClientSeam
             datum_deathmatch_scoreboard.Current?.Hold(player, down); // DV585: version 93's scoreboard key
     }
 
-    // DEVIATION(DV422): Space and Ctrl are tg's Move Upwards and Move Downwards (version 83) for a mob that can change level.
-    // Otherwise Ctrl does nothing and Space normally holds tg's throw mode until released.
+    // DEVIATION(DV422): Space and Ctrl are tg's Move Upwards and Move Downwards (version 83) for a mob that can change level, and do nothing for
+    // any other (DV1091: Space never holds throw mode; throwing has its own keys).
     private static void LevelKey(client player, bool up, bool down)
     {
         if (!player.dm_connected || player.gc_destroyed != null || player.mob == null)
             return;
         if (down && ChangesLevel(player.mob))
             PressKeybinding(player, up ? typeof(datum_keybinding_movement_zlevel_upwards) : typeof(datum_keybinding_movement_zlevel_downwards));
-        else if (up && down)
-        {
-            // DEVIATION(DV1091): SS14 faithful has a separate throw key. Still honor a release owed from another preset below.
-            if (Ss14Faithful(player.mob))
-                return;
-            player.dm_level_key_threw = true;
-            PressKeybinding(player, typeof(datum_keybinding_living_hold_throw_mode));
-        }
-        else if (up && player.dm_level_key_threw)
-        {
-            player.dm_level_key_threw = false;
-            PressKeybinding(player, typeof(datum_keybinding_living_hold_throw_mode), down: false);
-        }
     }
 
     /// <summary>

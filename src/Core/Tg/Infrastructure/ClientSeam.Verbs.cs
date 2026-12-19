@@ -286,6 +286,11 @@ public static partial class ClientSeam
             UseHeld(player); // DV723: the SS14-style use in hand, a port verb the stat panel does not list
             return;
         }
+        if (string.Equals(path, SwapHeldVerb, StringComparison.Ordinal))
+        {
+            SwapHeld(player); // DV1722: the swap-held-items key, a port verb the stat panel does not list
+            return;
+        }
         if (string.Equals(path, AltUseHeldVerb, StringComparison.Ordinal))
         {
             AltUseHeld(player); // DV723: the SS14-style alt use in hand (a smokable on the mouth), likewise

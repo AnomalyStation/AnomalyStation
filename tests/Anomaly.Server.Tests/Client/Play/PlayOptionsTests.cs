@@ -165,8 +165,8 @@ public class PlayOptionsTests
     {
         // Shift+Ctrl_T and the like are their own bindings; a key with Shift held (to run) still does its own action
         KeyBindings keys = KeyBindings.Defaults();
-        Assert.Equal(new[] { "Shift_Apostrophe" }, keys.KeysOf(PlayAction.Me));
-        Assert.Equal(PlayAction.Me, keys.ActionOfPress("Apostrophe", shift: true));
+        Assert.Equal(new[] { "Shift_G" }, keys.KeysOf(PlayAction.CraftingMenu));
+        Assert.Equal(PlayAction.CraftingMenu, keys.ActionOfPress("G", shift: true));
         Assert.Equal(PlayAction.Say, keys.ActionOfPress("T", shift: true)); // the retired chat window key falls back to Say
         Assert.Equal(PlayAction.Say, keys.ActionOfPress("T", shift: false));
         Assert.Equal(PlayAction.MoveForward, keys.ActionOfPress("W", shift: true));
@@ -311,7 +311,7 @@ public class PlayOptionsTests
         Assert.True(options.HeadBob);
         Assert.Equal(75f, options.FovDegrees);
         Assert.Equal(150, options.UiScalePercent);
-        Assert.Equal(new[] { "C" }, options.Bindings.KeysOf(PlayAction.Rest));
+        Assert.Equal(new[] { "U" }, options.Bindings.KeysOf(PlayAction.Rest));
     }
 
     [Fact]
@@ -607,21 +607,22 @@ public class PlayOptionsTests
         Assert.Equal(new[] { "Space" }, chosen.Bindings.KeysOf(PlayAction.HoldThrow));
     }
 
-    // ui-overhaul.md section 3, row by row ("Default now"); the rows that name several actions are split into theirs
+    // ui-overhaul.md section 3, row by row; the rows that name several actions are split into theirs
     private static readonly Dictionary<PlayAction, string[]> KeysTable = new()
     {
         [PlayAction.MoveForward] = new[] { "W", "Up" },
         [PlayAction.MoveBack] = new[] { "S", "Down" },
         [PlayAction.MoveLeft] = new[] { "A", "Left" },
         [PlayAction.MoveRight] = new[] { "D", "Right" },
-        [PlayAction.ToggleMoveIntent] = new[] { "Shift" }, // walk and run: Shift (tapped alone, ModifierTap)
-        [PlayAction.Rest] = new[] { "C" },
+        [PlayAction.ToggleMoveIntent] = new[] { "C" }, // walk and run: tg's C, a toggle
+        [PlayAction.Rest] = new[] { "U" },
         [PlayAction.ToggleCombatMode] = new[] { "F" },
         [PlayAction.PrimaryClick] = new[] { "MouseLeft" },
         [PlayAction.SecondaryClick] = new[] { "MouseRight" },
         [PlayAction.DropItem] = new[] { "Q" },
-        [PlayAction.ThrowMode] = new[] { "Ctrl_Q" },
+        [PlayAction.ThrowMode] = new[] { "R" }, // throws at the crosshair on the press
         [PlayAction.SwapHand] = new[] { "X" },
+        [PlayAction.SwapHeldItems] = new[] { "Shift_X" }, // DV1722: the port's own, beside tg's X
         [PlayAction.MiddleClick] = new[] { "MouseMiddle" }, // swap hands' second binding
         [PlayAction.ActivateInHand] = new[] { "Z" },
         [PlayAction.Examine] = new[] { "Shift_MouseLeft" },
@@ -629,12 +630,12 @@ public class PlayOptionsTests
         [PlayAction.QuickTransfer] = new[] { "Ctrl_MouseLeft" }, // section 12, slice 4B-2: on an item of the Tab inventory, Pull elsewhere
         [PlayAction.StopPulling] = new[] { "H", "Delete" }, // H and Delete, as in tg
         [PlayAction.Say] = new[] { "T" },
-        [PlayAction.Radio] = new[] { "Semicolon" },
-        [PlayAction.Me] = new[] { "Shift_Apostrophe" },
-        [PlayAction.Ooc] = new[] { "Bracketleft" },
-        [PlayAction.EmoteWheel] = new[] { "Y" },
+        [PlayAction.Radio] = new[] { "Y" },
+        [PlayAction.Me] = new[] { "M" },
+        [PlayAction.Ooc] = new[] { "O" },
+        [PlayAction.EmoteWheel] = new[] { "J" },
         [PlayAction.Inventory] = new[] { "I" },
-        [PlayAction.CloseWindows] = new[] { "Shift_Escape" },
+        [PlayAction.CloseWindows] = new[] { "Home", "Shift_Escape" },
         // ui-overhaul.md section 10: the bottom slots on 1 to 6, the number row and the keypad, in tg's order; 7 to 0 free
         [PlayAction.Hotbar1] = new[] { "Key1", "Kp1" }, [PlayAction.Hotbar2] = new[] { "Key2", "Kp2" }, [PlayAction.Hotbar3] = new[] { "Key3", "Kp3" },
         [PlayAction.Hotbar4] = new[] { "Key4", "Kp4" }, [PlayAction.Hotbar5] = new[] { "Key5", "Kp5" }, [PlayAction.Hotbar6] = new[] { "Key6", "Kp6" },
@@ -659,29 +660,29 @@ public class PlayOptionsTests
         [PlayAction.DebugHud] = new[] { "F3" },
         [PlayAction.HideInterface] = new[] { "F2" },
         [PlayAction.Fullscreen] = new[] { "F12" },
-        [PlayAction.ViewPetCommands] = new[] { "J" },
+        [PlayAction.ViewPetCommands] = new[] { "Shift" }, // held, as tg
         [PlayAction.CursorMode] = new[] { "Tab" },
-        [PlayAction.QuickEquip] = new[] { "R" }, // section 12, slice 4E: E is world interact
-        // section 12, slice 4E: Space Station 14's keys
-        [PlayAction.WorldInteract] = new[] { "E" },
+        [PlayAction.QuickEquip] = new[] { "E" },
+        // section 12, slice 4E
+        [PlayAction.WorldInteract] = new[] { "Ctrl_E" },
         [PlayAction.AltInteract] = new[] { "Alt_E" },
         [PlayAction.AltUseInHand] = new[] { "Alt_Z" },
         [PlayAction.QuickEquipBag] = new[] { "Shift_B" },
         [PlayAction.QuickEquipBelt] = new[] { "Shift_E" },
-        [PlayAction.QuickEquipLeftPocket] = new[] { "Shift_G" },
-        [PlayAction.QuickEquipRightPocket] = new[] { "Shift_H" },
-        [PlayAction.QuickEquipSuitStorage] = new[] { "Shift_F" },
+        [PlayAction.QuickEquipLeftPocket] = new[] { "Ctrl_Key1" },
+        [PlayAction.QuickEquipRightPocket] = new[] { "Ctrl_Key2" },
+        [PlayAction.QuickEquipSuitStorage] = new[] { "Shift_Q" },
         [PlayAction.OpenBackpack] = Array.Empty<string>(), // section 15: no default (V and Shift+V are free; the inventory key is I)
         [PlayAction.OpenBelt] = Array.Empty<string>(),
         [PlayAction.Whisper] = new[] { "Comma" },
         [PlayAction.MovePulled] = new[] { "Ctrl_MouseRight" },
         // the last row: resist, pray, push to talk, scoreboard, levels, the other function keys, the | key; slice E (section 6): the flashlight moved
-        // to U, L is the language menu, G (the give key's, which is gone) crafting, M navigate
+        // to U, L is the language menu; G is tg's give, crafting and navigate on Shift
         [PlayAction.Resist] = new[] { "B" },
         [PlayAction.Pray] = new[] { "P" },
-        [PlayAction.CraftingMenu] = new[] { "G" },
+        [PlayAction.CraftingMenu] = new[] { "Shift_G" },
         [PlayAction.LanguageMenu] = new[] { "L" },
-        [PlayAction.Navigate] = new[] { "M" },
+        [PlayAction.Navigate] = new[] { "Shift_M" },
         [PlayAction.PushToTalk] = new[] { "N" },
         [PlayAction.Scoreboard] = new[] { "Capslock" }, // section 15: K is the actions menu
         [PlayAction.ActionsMenu] = new[] { "K" },
@@ -692,8 +693,8 @@ public class PlayOptionsTests
         [PlayAction.CharacterMenu] = new string[0],
         [PlayAction.EscapeMenu] = new string[0],
         [PlayAction.ChatCommand] = new string[0], // DV871: Slash only in SS14 faithful
-        [PlayAction.MoveUpLevel] = new[] { "Space" },
-        [PlayAction.MoveDownLevel] = new[] { "Ctrl" },
+        [PlayAction.MoveUpLevel] = new[] { "Space", "Pageup" },
+        [PlayAction.MoveDownLevel] = new[] { "Ctrl", "Pagedown" },
         [PlayAction.CameraMode] = new[] { "Shift_F1" }, // the free camera: admins only
         [PlayAction.ThirdPersonView] = new[] { "F5" },
         [PlayAction.Options] = new[] { "F10" },
@@ -767,17 +768,17 @@ public class PlayOptionsTests
     public void CtrlWithAKeyOrAClickIsItsOwnBindingAndFallsBackToTheKey()
     {
         KeyBindings keys = KeyBindings.Defaults();
-        // Ctrl+Q throws (SS14's ThrowItemInHand) and only throws: the press is one action, not Q's drop as well
-        Assert.Equal(PlayAction.ThrowMode, keys.ActionOfPress("Q", shift: false, ctrl: true));
-        Assert.Equal(PlayAction.DropItem, keys.ActionOfPress("Q", shift: false));
-        Assert.Equal(PlayAction.ThrowMode, keys.ActionOfPress("Q", shift: true, ctrl: true)); // walking (Shift held) and throwing
+        // Ctrl+E is world interact and only that: the press is one action, not E's quick equip as well
+        Assert.Equal(PlayAction.WorldInteract, keys.ActionOfPress("E", shift: false, ctrl: true));
+        Assert.Equal(PlayAction.QuickEquip, keys.ActionOfPress("E", shift: false));
+        Assert.Equal(PlayAction.WorldInteract, keys.ActionOfPress("E", shift: true, ctrl: true)); // the Ctrl pair before the Shift one
         // Ctrl itself is the level key, not a pair with itself
         Assert.Equal("Ctrl", KeyBindings.NameOf("Ctrl", false, true));
         Assert.Equal(PlayAction.MoveDownLevel, keys.ActionOfPress("Ctrl", shift: false, ctrl: true));
-        Assert.Equal(PlayAction.ToggleMoveIntent, keys.ActionOfPress("Shift", shift: true, ctrl: true));
+        Assert.Equal(PlayAction.ViewPetCommands, keys.ActionOfPress("Shift", shift: true, ctrl: true));
         // a key without a Ctrl binding does its own action
         Assert.Equal(PlayAction.MoveForward, keys.ActionOfPress("W", shift: false, ctrl: true));
-        Assert.Equal(PlayAction.EmoteWheel, keys.ActionOfPress("Y", shift: false, ctrl: true));
+        Assert.Equal(PlayAction.Radio, keys.ActionOfPress("Y", shift: false, ctrl: true));
         // Ctrl before Shift in a name; with both held the Ctrl pair comes first, then the Shift one
         Assert.Equal("Ctrl_Shift_T", KeyBindings.NameOf("T", true, true));
         Assert.Equal(PlayAction.CycleChannel, keys.ActionOfPress("T", shift: true, ctrl: true)); // Ctrl+T is a binding of its own, so it comes before Shift+T
@@ -792,7 +793,8 @@ public class PlayOptionsTests
         // the Shift pairs of the table
         Assert.Equal(PlayAction.CameraMode, keys.ActionOfPress("F1", shift: true));
         Assert.Equal(PlayAction.AdminHelp, keys.ActionOfPress("F1", shift: false));
-        Assert.Equal(PlayAction.Me, keys.ActionOfPress("Apostrophe", shift: true));
+        Assert.Equal(PlayAction.CraftingMenu, keys.ActionOfPress("G", shift: true));
+        Assert.Equal(TgKeybindings.ActionOf("Give_Item"), keys.ActionOfPress("G", shift: false));
         Assert.Null(keys.ActionOfPress("Apostrophe", shift: false));
     }
 
@@ -911,14 +913,13 @@ public class PlayOptionsTests
         // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key, DV722's point key and DV918's ten blob keys, and the
         // give, analyzer, ceiling, names, flashlight and chat window keys
         Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 6 - 2 - 3 - 1 - 3, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus
-        // slice 4E: quick equip stays on E there, as R is that file's throw key; the world interact key then has none
+        // quick equip stays on E there, and world interact has its own Ctrl+E
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
-        Assert.Empty(options.Bindings.KeysOf(PlayAction.WorldInteract));
-        // slice E's menu keys keep their defaults where the old file left the key free (G and L: the give and flashlight keys' lines are ignored), and
-        // lose it where the old file gave it to another action (M the me key's), as a key serves one action
-        Assert.Equal(new[] { "G" }, options.Bindings.KeysOf(PlayAction.CraftingMenu));
+        Assert.Equal(new[] { "Ctrl_E" }, options.Bindings.KeysOf(PlayAction.WorldInteract));
+        // the menu keys keep their defaults, which the old file left free (the give and flashlight keys' lines are ignored, so G is tg's give)
+        Assert.Equal(new[] { "Shift_G" }, options.Bindings.KeysOf(PlayAction.CraftingMenu));
         Assert.Equal(new[] { "L" }, options.Bindings.KeysOf(PlayAction.LanguageMenu));
-        Assert.Empty(options.Bindings.KeysOf(PlayAction.Navigate));
+        Assert.Equal(new[] { "Shift_M" }, options.Bindings.KeysOf(PlayAction.Navigate));
         // and the old keys do what they did: R throws, Ctrl+Q drops (no Ctrl pair there), Shift+left click is the plain left click, V examines
         Assert.Equal(PlayAction.ThrowMode, options.Bindings.ActionOfPress("R", shift: false));
         Assert.Equal(PlayAction.DropItem, options.Bindings.ActionOfPress("Q", shift: false, ctrl: true));
@@ -939,21 +940,21 @@ public class PlayOptionsTests
     }
 
     [Fact]
-    public void Slice4EOptionsUpgradeMovesQuickEquipToRAndGivesETheWorldInteractKey()
+    public void QuickEquipOnEStaysInEveryOldFileAndWorldInteractKeepsCtrlE()
     {
         var errors = new List<string>();
+        // a version 5 file: slice 4E's move of quick equip to R is gone, as E is tg's quick equip again
         PlayOptions options = PlayOptions.Parse("options_version=5\nbind.quick_equip=E\nbind.throw_mode=Ctrl_Q\n", errors);
         Assert.Empty(errors);
-        Assert.Equal(new[] { "R" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
-        Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.WorldInteract));
-        Assert.Equal(PlayAction.WorldInteract, options.Bindings.ActionOfPress("E", shift: false));
+        Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
+        Assert.Equal(new[] { "Ctrl_E" }, options.Bindings.KeysOf(PlayAction.WorldInteract));
+        Assert.Equal(PlayAction.QuickEquip, options.Bindings.ActionOfPress("E", shift: false));
         // a version 6 file is read as it is: quick equip on E stays the player's choice
         PlayOptions chosen = PlayOptions.Parse("options_version=6\nbind.quick_equip=E\n", errors);
         Assert.Equal(new[] { "E" }, chosen.Bindings.KeysOf(PlayAction.QuickEquip));
-        Assert.Empty(chosen.Bindings.KeysOf(PlayAction.WorldInteract));
-        // the defaults and the shipped starting file agree
-        Assert.Equal(new[] { "R" }, KeyBindings.Defaults().KeysOf(PlayAction.QuickEquip));
-        Assert.Equal(new[] { "E" }, KeyBindings.Defaults().KeysOf(PlayAction.WorldInteract));
+        Assert.Equal(new[] { "Ctrl_E" }, chosen.Bindings.KeysOf(PlayAction.WorldInteract));
+        Assert.Equal(new[] { "E" }, KeyBindings.Defaults().KeysOf(PlayAction.QuickEquip));
+        Assert.Equal(new[] { "Ctrl_E" }, KeyBindings.Defaults().KeysOf(PlayAction.WorldInteract));
     }
 
     [Fact]
@@ -962,13 +963,14 @@ public class PlayOptionsTests
         KeyBindings keys = KeyBindings.Defaults();
         Assert.Equal(PlayAction.AltInteract, keys.ActionOfPress("E", shift: false, ctrl: false, alt: true));
         Assert.Equal(PlayAction.AltUseInHand, keys.ActionOfPress("Z", shift: false, ctrl: false, alt: true));
-        Assert.Equal(PlayAction.WorldInteract, keys.ActionOfPress("E", shift: false));
+        Assert.Equal(PlayAction.QuickEquip, keys.ActionOfPress("E", shift: false));
+        Assert.Equal(PlayAction.WorldInteract, keys.ActionOfPress("E", shift: false, ctrl: true));
         Assert.Equal(PlayAction.QuickEquipBelt, keys.ActionOfPress("E", shift: true));
         Assert.Equal(PlayAction.QuickEquipBag, keys.ActionOfPress("B", shift: true));
         Assert.Equal(PlayAction.Resist, keys.ActionOfPress("B", shift: false));
-        Assert.Equal(PlayAction.QuickEquipLeftPocket, keys.ActionOfPress("G", shift: true));
-        Assert.Equal(PlayAction.QuickEquipRightPocket, keys.ActionOfPress("H", shift: true));
-        Assert.Equal(PlayAction.QuickEquipSuitStorage, keys.ActionOfPress("F", shift: true));
+        Assert.Equal(PlayAction.QuickEquipLeftPocket, keys.ActionOfPress("Key1", shift: false, ctrl: true));
+        Assert.Equal(PlayAction.QuickEquipRightPocket, keys.ActionOfPress("Key2", shift: false, ctrl: true));
+        Assert.Equal(PlayAction.QuickEquipSuitStorage, keys.ActionOfPress("Q", shift: true));
         Assert.Equal(PlayAction.ToggleCombatMode, keys.ActionOfPress("F", shift: false));
         Assert.Equal(PlayAction.AnatomicalFocus, keys.ActionOfPress("V", shift: false)); // section 20: V is the anatomical focus (held); with no Shift_V of its own, Shift+V falls back to it
         Assert.Equal(PlayAction.AnatomicalFocus, keys.ActionOfPress("V", shift: true));
@@ -979,7 +981,7 @@ public class PlayOptionsTests
         Assert.Equal(PlayAction.SecondaryClick, keys.ActionOfPress("MouseRight", shift: false));
         Assert.Equal(PlayAction.Pull, keys.ActionOfPress("MouseLeft", shift: false, ctrl: true));
         // Alt with a key that has no Alt binding is the key's own action (as Shift and Ctrl held out of habit), and Alt alone the push to talk key
-        Assert.Equal(PlayAction.QuickEquip, keys.ActionOfPress("R", shift: false, ctrl: false, alt: true));
+        Assert.Equal(PlayAction.ThrowMode, keys.ActionOfPress("R", shift: false, ctrl: false, alt: true));
         Assert.Equal(PlayAction.PushToTalkTyping, keys.ActionOfPress("Alt", shift: false, ctrl: false, alt: true));
         Assert.Equal("Alt_E", KeyBindings.NameOf("E", false, false, alt: true));
         Assert.Equal("Ctrl_Alt_Shift_E", KeyBindings.NameOf("E", true, true, alt: true));
@@ -1009,7 +1011,7 @@ public class PlayOptionsTests
         var errors = new List<string>();
         PlayOptions options = PlayOptions.Parse("bind.give_item=G\nbind.flashlight=U\n", errors);
         Assert.Empty(errors);
-        Assert.Equal(new[] { "G" }, options.Bindings.KeysOf(PlayAction.CraftingMenu));
+        Assert.Equal(new[] { "Shift_G" }, options.Bindings.KeysOf(PlayAction.CraftingMenu)); // G is tg's give datum (TgKeybindings)
         PlayOptions taken = PlayOptions.Parse("bind.give_item=L\n", errors);
         Assert.Empty(errors);
         Assert.Equal(new[] { "L" }, taken.Bindings.KeysOf(PlayAction.LanguageMenu)); // it takes no key from today's actions

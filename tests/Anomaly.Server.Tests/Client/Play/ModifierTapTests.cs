@@ -8,7 +8,8 @@ namespace Anomaly.Server.Tests.Client.Play;
 /// </summary>
 public class ModifierTapTests
 {
-    private static readonly KeyBindings Keys = KeyBindings.Defaults();
+    // SS14 faithful keeps the lone-modifier actions these cases need: Shift tapped switches walk and run, Ctrl tapped goes down a level, Ctrl+Q throws
+    private static readonly KeyBindings Keys = KeyBindings.Ss14();
     private const long LeftButton = 1, RightButton = 2;
 
     // GameScene's order: every press is seen first (_Input), then the press's action is resolved and maybe held back (OnKey), with the event's
