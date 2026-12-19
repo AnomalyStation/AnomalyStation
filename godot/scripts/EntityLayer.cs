@@ -231,10 +231,21 @@ public partial class EntityLayer : Node3D
 
     // A point two tiles before the eye (tile coordinates), on the ground, the way the view faces (its yaw: past straight down the camera's
     // forward points back, T5a).
-    private static (double X, double Y) FrontViewer(Camera3D camera, double viewerX, double viewerY)
+    // With side -1, a point two tiles behind it.
+    private static (double X, double Y) FrontViewer(Camera3D camera, double viewerX, double viewerY, int side = 1)
     {
         (double aheadX, double aheadZ) = LookDown.Ahead(camera.GlobalBasis.X.X, camera.GlobalBasis.X.Z);
-        return (viewerX + aheadX * 2, viewerY - aheadZ * 2);
+        return (viewerX + aheadX * 2 * side, viewerY - aheadZ * 2 * side);
+    }
+
+    // A thing the eye sits on (the own wheelchair, a chair): the bearing from it to the eye is undefined there (BillboardMath.ChooseDir would
+    // show its front whichever way it faces), so it is seen from behind the eye, as the view looks over it.
+    private const double UnderEyeTiles = 0.25;
+
+    private static bool UnderEye(RenderPose pose, double viewerX, double viewerY)
+    {
+        double dx = pose.X - viewerX, dy = pose.Y - viewerY;
+        return dx * dx + dy * dy < UnderEyeTiles * UnderEyeTiles;
     }
 
     private static readonly byte[] SelfSideDirs = { ByondDir.South, ByondDir.East, ByondDir.North, ByondDir.West };
@@ -460,7 +471,8 @@ public partial class EntityLayer : Node3D
             // the own hidden body shows the side the mirror before it sees (MirrorViewer), not its back
             bool mirrored = own && hideOwn && !OwnBodyInView && MirrorViewer is Vector2;
             // With no mirror it shows its front for shadows. Glass traces its own view of the body (NoteSelfSides).
-            (double eyeX, double eyeY) = mirrored ? (MirrorViewer.Value.X, MirrorViewer.Value.Y) : own && hideOwn && hasViewer ? FrontViewer(camera, viewerX, viewerY) : (viewerX, viewerY);
+            (double eyeX, double eyeY) = mirrored ? (MirrorViewer.Value.X, MirrorViewer.Value.Y) : own && hideOwn && hasViewer ? FrontViewer(camera, viewerX, viewerY)
+                : !own && hasViewer && UnderEye(pose, viewerX, viewerY) ? FrontViewer(camera, viewerX, viewerY, -1) : (viewerX, viewerY);
             bool shownAsPicture = UpdateVisual(e, pose, position, nowSeconds, hasViewer, eyeX, eyeY);
             if (shownAsPicture)
                 pictures++;

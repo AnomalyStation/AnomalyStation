@@ -18,6 +18,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Riding a wheelchair or another vehicle, you now see it facing the way it faces instead of always its front.
 - Speech over a short or seated creature starts just over its head instead of at a standing human's height.
 - Looking down at the seat you sit or stand in now aims at the seat instead of the floor under it; things beside it stay aimable.
 - Things in your hands no longer shine brightly in the dark from lamps on the other side of a wall.
