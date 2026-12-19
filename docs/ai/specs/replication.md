@@ -557,8 +557,11 @@ occupied cell) is a turf type change and, through the hint of the replaced turf,
 
 **Doors have no density hint.** `density` is a plain field of the atom (`set_density` is a tg proc), so nothing names a door that
 opens. The replicator therefore **polls** the entities whose type path starts with `/obj/machinery/door`, `/obj/structure/mineral_door`
-or `/obj/structure/plasticflaps` (their slots stay in a list, like the capsule mobs): they are examined every tick, and a change of
-their key marks their cell, so a door's opacity and faces reach the clients in the tick they change. Windows and railings are
+or `/obj/structure/plasticflaps` (their slots stay in a list, like the capsule mobs, with each one's atom beside it): every tick
+the poll reads from the atom itself what nothing hints (its tile, invisibility, cell key and, for an airlock, the door state of
+`WireDoor`) and compares it with the shadow (`DoorAtRest`). Only a door that differs becomes a candidate and is examined in
+full, and a change of its key marks its cell, so a door's opacity and faces reach the clients in the tick they change. A door's
+other fields come by hint or by the sweep, as any other entity's do. Windows and railings are
 examined by hint and sweep only (their density rarely changes; a built or destroyed one is a creation or a despawn). A real
 `density` hint (`set_density` calling the replication sink) would remove the poll: requested in `open_issues`.
 
@@ -583,6 +586,11 @@ the MapGrid round trip. Every one compares the replica with the world's raw pred
   one idle session, p50 over 400 ticks, three alternating rounds: 0.55-0.86 ms with the poll, 0.30 ms without it, so the poll costs
   about 0.25-0.55 ms per tick (median about 0.3 ms). Below the 0.5 ms threshold the lead set, so the poll stays and no
   density/opacity hint was added (the engine change it would need is `set_density`/`set_opacity` calling the hint sink).
+  Later fields made a full examination about five times dearer, and on MetaStation Tall (2,504 polled entities, Release, idle)
+  examining every door took 3.1 ms of `BuildDelta`'s 6.9 ms per tick: 0.85 ms of it the registry's lookup of each id, 0.65 ms
+  the entity checks, and 0.55 ms the cell key and door state. The poll now reads only those last two from the atoms it keeps
+  (`DoorAtRest`): `BuildDelta` 6.9 to 2.9 ms idle and 6.4 to 2.8 ms with 8 walking bots, the tick's p50 7.7 to 3.9 ms and
+  8.1 to 4.5 ms. What is left is mostly the entity sweep (about 870 entities a tick, 2 ms).
 - **The step profiler** (`World.Profiler`, the host's `StepProfiler`): the server's status window prints tg's MC costs per
   subsystem (avg/max ms per tick), the GC counters and the stall credit; a step over 250 ms prints a `slow tick` line with the
   pieces of the tick (the scheduler, each phase, each subsystem's fire, each timer callback), the GC's collections and pause, the

@@ -464,7 +464,7 @@ public static class ReplicatedFields
     /// sealed; closed; ID scan on; powered; the open wire whole; openable by hand; no cycling pump or a locked elevator door); null for
     /// any other entity.
     /// </summary>
-    public static DoorState WireDoor(atom_movable movable)
+    public static DoorState WireDoor(atom_movable movable, DoorState last = null)
     {
         // DEVIATION(DV179): the requirements reach every client (a BYOND client never sees them), for the guess of the own opening
         if (movable is not obj_machinery_door_airlock door)
@@ -478,7 +478,27 @@ public static class ReplicatedFields
             && ((int)Dm.num(door.obj_flags) & EMAGGED) == 0 && door.can_open_with_hands != 0 && door.elevator_mode == 0 && door.cycle_pump == null
             && idScan && powered && !(cut != null && cut.Find(WIRE_OPEN) > 0);
         DoorFlags flags = (openable ? DoorFlags.Openable : DoorFlags.None) | (Dm.truthy(door.emergency) ? DoorFlags.Emergency : DoorFlags.None);
-        return new DoorState(flags, (byte)((int)door.unres_sides & 15), AccessList(door.req_access), AccessList(door.req_one_access));
+        byte unres = (byte)((int)door.unres_sides & 15);
+        // the state last sent, when it still holds: the poll reads every airlock every tick, and builds nothing for one at rest
+        if (last != null && last.Flags == flags && last.UnresSides == unres && SameAccess(door.req_access, last.ReqAll) && SameAccess(door.req_one_access, last.ReqAny))
+            return last;
+        return new DoorState(flags, unres, AccessList(door.req_access), AccessList(door.req_one_access));
+    }
+
+    // Whether AccessList(list) would give exactly sent.
+    private static bool SameAccess(DmList list, string[] sent)
+    {
+        int n = 0;
+        if (list != null)
+        {
+            for (int i = 1; i <= list.Count && n < Limits.MaxDoorAccessEntries; i++)
+            {
+                if (list[(float)i] is not string a || a.Length == 0 || Encoding.UTF8.GetByteCount(a) > Limits.MaxAccessBytes) continue;
+                if (n >= sent.Length || !string.Equals(a, sent[n], StringComparison.Ordinal)) return false;
+                n++;
+            }
+        }
+        return n == sent.Length;
     }
 
     private static string[] AccessList(DmList list)

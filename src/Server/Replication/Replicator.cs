@@ -136,6 +136,7 @@ public sealed partial class Replicator : IReplicator
     private readonly Dictionary<string, int> _gasKindIndex = new();
     private readonly List<(string State, int Level)> _gasScratch = new();
     private readonly List<int> _cellPollSlots = new(); // entities that open and close (doors): their cell flags are polled every tick
+    private readonly List<atom_movable> _cellPollAtoms = new(); // the atom of each, in the same order: the poll reads it without a registry lookup
     private readonly HashSet<long> _hits = new(); // the entities tg showed an attack visual on since the last read (HitEffectSeam)
     private readonly Dictionary<long, byte> _lunges = new(); // the attack lunges (tg's do_attack_animation) since the last read: id to BYOND dir
     private readonly Dictionary<long, object> _flicks = new(); // version 8: the flick(state, atom) calls since the last read: id to the flicked icon state or icon
@@ -240,6 +241,7 @@ public sealed partial class Replicator : IReplicator
         _visuals.Clear();
         _visHolders.Clear();
         _visShownIn.Clear();
+        _cellPollAtoms.Clear();
         _animations.Clear();
         _slots = new Shadow[64];
         _free.Clear();
@@ -404,8 +406,9 @@ public sealed partial class Replicator : IReplicator
         }
         for (int i = 0; i < _cellPollSlots.Count; i++)
         {
-            _candidates.Add(new Candidate(_slots[_cellPollSlots[i]].Id, FromPoll));
+            ref Shadow d = ref _slots[_cellPollSlots[i]];
             _polled++;
+            if (!DoorAtRest(_cellPollAtoms[i], in d)) _candidates.Add(new Candidate(d.Id, FromPoll));
         }
         foreach (long flaggedId in _flagged)
         {
@@ -1054,7 +1057,7 @@ public sealed partial class Replicator : IReplicator
         }
 
         // An airlock's access and state (version 43): the client's guess of its opening.
-        DoorState door = ReplicatedFields.WireDoor(movable);
+        DoorState door = ReplicatedFields.WireDoor(movable, s.Door);
         if (door != null && !door.Equals(s.Door))
         {
             s.Door = door;
@@ -1344,6 +1347,7 @@ public sealed partial class Replicator : IReplicator
         {
             s.CellPollIndex = _cellPollSlots.Count;
             _cellPollSlots.Add(slot);
+            _cellPollAtoms.Add(movable);
         }
         for (int i = 0; i < StampCount; i++) s.ChangedAt[i] = tick;
         _index.Add(id, slot);
@@ -1366,6 +1370,8 @@ public sealed partial class Replicator : IReplicator
             _cellPollSlots[s.CellPollIndex] = moved;
             _slots[moved].CellPollIndex = s.CellPollIndex;
             _cellPollSlots.RemoveAt(last);
+            _cellPollAtoms[s.CellPollIndex] = _cellPollAtoms[last];
+            _cellPollAtoms.RemoveAt(last);
         }
         if (s.MobListIndex >= 0)
         {
@@ -1697,6 +1703,14 @@ public sealed partial class Replicator : IReplicator
         if (m is obj_structure_plasticflaps flaps && Dm.truthy(flaps.require_resting)) key |= 8; // the flaps bit (DV360)
         return key;
     }
+
+    // Whether a polled door shows none of what the poll is there to find, the changes nothing hints: its cell key (density,
+    // opacity, a face's dir) and an airlock's state. Only a door that fails this is examined; its other fields come by hint or by
+    // the sweep, as any other entity's do. (Examining every door in full each tick costs milliseconds on a station: replication.md 9.)
+    private static bool DoorAtRest(atom_movable door, in Shadow s)
+        => door.gc_destroyed == null && door.loc is turf on && (int)on.x == s.X && (int)on.y == s.Y && (int)on.z == s.Z
+            && door.invisibility == s.Invisibility && CellKeyOf(door, false) == s.CellKey
+            && ReferenceEquals(ReplicatedFields.WireDoor(door, s.Door), s.Door);
 
     // Doors and the like change density, opacity and so their cell's flags without any hint; they are polled (replication.md 8).
     private static bool PollsCell(string path)

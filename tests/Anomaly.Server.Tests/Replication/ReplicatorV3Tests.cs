@@ -107,6 +107,45 @@ public class ReplicatorV3Tests
     }
 
     [Fact]
+    public void ADoorsUnhintedChangesReachTheClientsInTheTickTheyHappen()
+    {
+        V2Run run = V2Run.Quiet(size: 14);
+        SessionView session = run.Connect("Early", NewMob(run, 2, 2));
+        obj_machinery_door_airlock door = run.In(() => Dm.@new<obj_machinery_door_airlock>(run.Turf(6, 6)));
+        for (int i = 0; i < 3; i++) run.Step();
+        Assert.True(session.Replica.IsSolid(6, 6, 1));
+        long id = door.dm_id;
+
+        // density is a plain var: only the door poll names a door that opens
+        run.In(() => door.density = 0);
+        run.Step();
+        Assert.False(session.Replica.IsSolid(6, 6, 1));
+        run.In(() => door.density = 1);
+        run.Step();
+        Assert.True(session.Replica.IsSolid(6, 6, 1));
+        run.Step();
+        Assert.DoesNotContain(Wire.DecodeDelta(run.LastFrame).Changed, c => c.Id == id); // at rest the poll sends nothing
+
+        // nor has an airlock's state a hint: bolted, a bump no longer opens it
+        run.In(() => door.locked = 1);
+        run.Step();
+        EntityChange bolted = Assert.Single(Wire.DecodeDelta(run.LastFrame).Changed, c => c.Id == id);
+        Assert.Equal(NetField.Door, bolted.Mask & NetField.Door);
+        Assert.Equal(DoorFlags.None, bolted.Door.Flags & DoorFlags.Openable);
+        run.In(() => { door.locked = 0; door.req_access = Dm.list("engine"); });
+        run.Step();
+        EntityChange unbolted = Assert.Single(Wire.DecodeDelta(run.LastFrame).Changed, c => c.Id == id);
+        Assert.Equal(DoorFlags.Openable, unbolted.Door.Flags & DoorFlags.Openable);
+        Assert.Equal(new[] { "engine" }, unbolted.Door.ReqAll);
+
+        // a hinted field of a polled door still goes out with its hint
+        run.In(() => door.name = "vault door");
+        run.Step();
+        Assert.Contains(Wire.DecodeDelta(run.LastFrame).Changed, c => c.Id == id && (c.Mask & NetField.Name) != 0);
+        Assert.Empty(V3Differences(session.Replica, run.World.World));
+    }
+
+    [Fact]
     public void OpacityIsTgsRuleOfTheTurfOrAnyAtomOnIt()
     {
         V2Run run = V2Run.Quiet(size: 14, cellSweep: 100000);
