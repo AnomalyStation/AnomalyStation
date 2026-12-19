@@ -13,6 +13,7 @@ namespace Anomaly.Client;
 public partial class GameScene
 {
     private RunechatView _runechat;
+    private DataHudView _dataHud; // DV1723: the data HUDs over the hosts, the same kind of world-anchored UI
 
     private void BuildSpeechUi(CanvasLayer ui, IconLibrary library)
     {
@@ -20,6 +21,10 @@ public partial class GameScene
         ui.AddChild(_runechat);
         _runechat.Bind(MaptextRenderer.Shared, library);
         ui.MoveChild(_runechat, 0); // under the HUD's windows and panels
+        _dataHud = new DataHudView();
+        ui.AddChild(_dataHud);
+        ui.MoveChild(_dataHud, 0); // under the runechat
+        _runechat.LiftOver = _dataHud.HeightOver;
 
         _feed.SayModalReceived += OnSayModal;
         _feed.RunechatReceived += OnRunechat;
@@ -44,6 +49,11 @@ public partial class GameScene
 
     private void UpdateSpeech(double now, float windowScale, float hudScale)
     {
+        if (_dataHud != null)
+        {
+            _dataHud.HudScale = hudScale;
+            _dataHud.Update(_rig.Camera, _entities); // before the runechat, which starts over it
+        }
         if (_runechat != null)
         {
             _runechat.HudScale = hudScale;

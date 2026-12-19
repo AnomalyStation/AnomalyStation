@@ -123,6 +123,7 @@ public partial class GameScene
     {
         ReplicaWorld replica = _feed.Replica;
         _pickWorld = new WorldPickAdapter(_map, _entities);
+        _entities.WallAt = _pickWorld.IsWallCell; // DV1723: a data HUD is not shown through a wall
         _picker = new WorldPicker(_pickWorld) { VisChildAt = (id, px, py) => WorldVisChildAt(replica, textures, id, px, py) };
         _hudPicker = new HudPicker(new CompositeSurface(this));
         _highlight = new HoverHighlight();

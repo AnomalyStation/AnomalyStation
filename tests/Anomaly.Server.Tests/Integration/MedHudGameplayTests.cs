@@ -124,17 +124,21 @@ public class MedHudGameplayTests(ITestOutputHelper output)
         output.WriteLine("Carol sees on Bob: " + string.Join(", ", carolSeesOnBob));
         Assert.Contains("hud_imp_loyal", carolSeesOnBob);
         Assert.Contains(SECHUD_SECURITY_OFFICER, carolSeesOnBob);
-        // DV231: composed as the client draws it, the job icon and the mindshield's frame on it move over the head, the rest stays
+        // DV231, DV1723: composed as the client draws it, each image is a data HUD the screen draws; the job icon and the mindshield's frame on it
+        // move over the head, the rest stays at tg's pixels
         if (Anomaly.Server.Tests.M3Maps.I1d.MetaPictureTests.IconRoot() is string iconRoot)
         {
             var compositor = new Anomaly.Client.Shared.Icons.AppearanceCompositor(new Anomaly.Client.Shared.Icons.IconLibrary(new Anomaly.Client.Shared.Icons.DirectoryIconFiles(iconRoot)));
+            var tables = new HairGameplayTests.Tables(carolSees);
             foreach (ImageEntry image in carolSees.Images.Values.Where(i => i.AttachedTo == bobId))
             {
                 Assert.True(carolSees.TryGetAppearance(image.Appearance, out AppearanceEntry look));
-                Assert.True(compositor.TryCompose(new HairGameplayTests.Tables(carolSees), image.Appearance, 2, 0, out Anomaly.Client.Shared.Icons.ComposedRaster picture));
+                Assert.True(Anomaly.Client.Shared.DataHudPlacement.IsDataHudIcon(tables.ResolveResource(look.Icon)));
+                Assert.True(compositor.TryCompose(tables, image.Appearance, 2, 0, out Anomaly.Client.Shared.Icons.ComposedRaster picture));
                 bool job = carolSees.ResolveString(look.IconState) is SECHUD_SECURITY_OFFICER or "hud_imp_loyal";
-                Assert.Equal(job ? (Anomaly.Client.Shared.DataHudPlacement.JobShiftRight, Anomaly.Client.Shared.DataHudPlacement.JobShiftUp) : (0, 0),
-                    Anomaly.Client.Shared.DataHudPlacement.Shift(picture));
+                Anomaly.Client.Shared.DataHudPiece piece = Anomaly.Client.Shared.DataHudPlacement.Piece(bobId, System.Numerics.Vector3.Zero, picture, look.PixelW, look.PixelZ)
+                    ?? throw new Xunit.Sdk.XunitException("an empty HUD picture");
+                Assert.Equal(job ? (Anomaly.Client.Shared.DataHudPlacement.JobShiftRight, -Anomaly.Client.Shared.DataHudPlacement.JobShiftUp) : (0, 0), (piece.Left, piece.Top));
             }
         }
         // Alice's glasses are a medical HUD: no security images for her; Bob (no glasses) sees none of his own

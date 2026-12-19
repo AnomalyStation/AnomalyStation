@@ -35,6 +35,9 @@ public sealed partial class RunechatView : Control
     /// <summary>The HUD's text scale (the chat lines', <see cref="ChatLines.TextScale"/>).</summary>
     public float HudScale { get; set; } = 1f;
 
+    /// <summary>DV1723: screen pixels a speaker's lines start higher by (its data HUD's height over the same point); null: none.</summary>
+    public Func<long, float> LiftOver { get; set; }
+
     public override void _Ready()
     {
         Name = "Runechat";
@@ -88,6 +91,7 @@ public sealed partial class RunechatView : Control
                     continue;
                 Vector2 anchor = camera.UnprojectPosition(point);
                 float pixelsPerMetre = camera.UnprojectPosition(point + camera.GlobalBasis.Y).DistanceTo(anchor);
+                anchor.Y -= LiftOver?.Invoke(target) ?? 0f;
                 float screen = Size.Y / 1080f;
                 float scale = Math.Clamp(pixelsPerMetre * MapPixelMetres, MinScale * screen, MaxScale * screen) * HudScale;
                 foreach (RunechatLine line in lines)

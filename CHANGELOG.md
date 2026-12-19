@@ -33,6 +33,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Medical, security and other data HUDs are drawn as screen UI over each body's head, smaller, unlit and never hidden by ceilings.
 - An energy sword switched on or off in your hand is held at its proper angle again instead of at the other form's.
 - A body on a pushed or pulled bed now moves with the bed instead of staying behind.
 - Shots fired lying down leave from the lying body's eye and gun hand, not from where a standing shooter's would be.

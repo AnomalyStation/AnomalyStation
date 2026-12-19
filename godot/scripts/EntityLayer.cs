@@ -1656,6 +1656,7 @@ public partial class EntityLayer : Node3D
     private void UpdateVisuals(double now, Camera3D camera)
     {
         TRayShown = false;
+        DataHuds.Clear();
         if (_visuals.Count == 0)
             return;
         Vector3 eye = camera != null ? camera.GlobalPosition : Vector3.Zero;
@@ -1692,13 +1693,25 @@ public partial class EntityLayer : Node3D
             if (v.Id < 0 && host == 0 && UpdateFlatImage(e, now))
                 continue;
             // A private image on a thing the map renderer draws (the reconnaissance platform's hologram) stands where a public visual on it would
+            // DEVIATION(DV1723): a data HUD image is drawn on the screen over its host (Hud/DataHudView), not in the world: its picture is composed
+            // here, its node stays hidden
+            if (v.Id < 0 && host != 0 && IsDataHudImage(state))
+            {
+                e.NodeVisible = false;
+                if (DataHudAnchor(host, eye, out Vector3 anchor, out EntityState hostState)
+                    && UpdateVisual(e, new RenderPose(hostState.X, hostState.Y, hostState.Z, hostState.Dir, 0, 0), e.NodePosition, now, false, 0, 0)
+                    && e.Billboard?.Raster is ComposedRaster hud && _tables.TryGetAppearance(state.Appearance, out AppearanceEntry hudLook)
+                    && DataHudPlacement.Piece(host, new System.Numerics.Vector3(anchor.X, anchor.Y, anchor.Z), hud, hudLook.PixelW, hudLook.PixelZ) is DataHudPiece piece)
+                    DataHuds.Add(piece);
+                continue;
+            }
             if (v.Id < 0 && VisualAnchor.OnMapDrawnHost(v.Id, host, v.IsOverride, _entries.ContainsKey(host)) && map != null && map.TryVisualAnchor(host, eye, out VisualPlacement onProp)
                 && _replica != null && _replica.TryGet(host, out ReplicaEntity prop))
             {
                 e.NodeVisible = PlaceVisual(e, onProp, now, prop.State.X, prop.State.Y, prop.State.Z); // the image has no tile of its own: in sight where its thing is
                 continue;
             }
-            // M8 slice F (D185): a data HUD image on a mob (the replica numbers it below zero and names the mob as its host) is drawn over that
+            // M8 slice F (D185): any other private image on a mob (the replica numbers it below zero and names the mob as its host) is drawn over that
             // mob as a billboard, at the mob's scale and the image's own pixel offsets, where the mob is seen; on the own body only where it is
             // drawn (third person): tg's delusion and fake-shock images override the own picture, which had hidden the body with nothing in its place
             if (v.Id < 0 && host != 0)
@@ -1721,13 +1734,10 @@ public partial class EntityLayer : Node3D
                 bool drawn = pic && (InSight == null || InSight(at.X, at.Y, at.Z));
                 if (drawn && e.Billboard?.Raster != null && _tables.TryGetAppearance(v.State.Appearance, out AppearanceEntry look))
                 {
-                    // DV231: the job icon goes over the head's top right
-                    (int right, int up) = DataHudPlacement.Shift(e.Billboard.Raster);
                     float m = TileSpace.TileSize / 32f * spot.Scale;
-                    // the image's own pixel_w and pixel_z are already in its picture (AppearanceCompositor gives the root its post offsets)
-                    e.Billboard.ShiftAcross(right * m);
-                    // (it drops its host's clear rows, its sitter's lift among them: it is raised with the host)
-                    e.Billboard.At += new Vector3(0f, up * m + hostEntry.SeatLift, 0f);
+                    // the image's own pixel_w and pixel_z are already in its picture (AppearanceCompositor gives the root its post offsets);
+                    // it drops its host's clear rows, its sitter's lift among them: it is raised with the host
+                    e.Billboard.At += new Vector3(0f, hostEntry.SeatLift, 0f);
                     // DEVIATION(DV659): an image tg lifts a whole tile over its mob (a robot customer's thought bubble, _venue.dm:93) would stand in
                     // the ceiling in 3D: it is lowered to stay under the level's ceiling, never below its own place in the mob's cell
                     float over = e.Billboard.ToGlobal(new Vector3(0f, (float)e.Billboard.Rect.Top, 0f)).Y - (TileSpace.WorldY(at.Z) + WorldScale.WallHeight - CeilingClearance);
@@ -3000,6 +3010,42 @@ public partial class EntityLayer : Node3D
 
     /// <summary>DV374: the own mob sees the other mobs through the walls (its SEE_MOBS: <see cref="ObserverVision.SeesMobs"/>).</summary>
     public bool SeeMobs { get; set; }
+
+    /// <summary>DV1723: the data HUD images shown this frame, each with its host's anchor, for Hud/DataHudView to draw on the screen.</summary>
+    public List<DataHudPiece> DataHuds { get; } = new();
+
+    /// <summary>Whether a cell (x, y, z) is a wall the eye cannot see through (the picker's walls); null: none is.</summary>
+    public Func<int, int, int, bool> WallAt { get; set; }
+
+    // tg's data HUD images: their own icon is a HUD file
+    private bool IsDataHudImage(EntityState state)
+        => _tables.TryGetAppearance(state.Appearance, out AppearanceEntry look) && !look.Icon.IsNone && DataHudPlacement.IsDataHudIcon(_tables.ResolveResource(look.Icon));
+
+    // DV1723: where a host's data HUD stands (over its drawn picture's top) and whether it is shown: the host is drawn and in sight, and no wall
+    // stands between the eye and it (a ceiling, a floor or anything else in front of it does not hide the HUD, which is drawn over everything;
+    // a mob seen through the walls shows its HUD there too). The own body's only where it is drawn (third person).
+    private bool DataHudAnchor(long host, Vector3 eye, out Vector3 anchor, out EntityState hostState)
+    {
+        anchor = default;
+        hostState = default;
+        float x, y;
+        bool mob = false;
+        if (host == _ownId && _hideOwn)
+            return false;
+        if (_entries.TryGetValue(host, out Entry h) && h.HasPose)
+            (hostState, x, y, mob) = (h.Entity.State, h.Pose.X, h.Pose.Y, h.Entity.IsMob());
+        else if (_replica != null && _replica.TryGet(host, out ReplicaEntity prop))
+            (hostState, x, y) = (prop.State, prop.State.X, prop.State.Y);
+        else
+            return false;
+        if (!TryGetChatPoint(host, out anchor, out bool shown) || !shown || InSight != null && !InSight(x, y, hostState.Z))
+            return false;
+        if (WallAt == null || mob && SeeMobs || TileSpace.LevelAt(eye.Y) != hostState.Z)
+            return true;
+        float eyeX = eye.X / TileSpace.TileSize + 0.5f, eyeY = -eye.Z / TileSpace.TileSize + 0.5f, dx = x - eyeX, dy = y - eyeY;
+        // up to three quarters of a tile short of the host: its own cell (an airlock's) and one it is entered across are not in the way
+        return !RayPicker.WallBetween(eyeX, eyeY, hostState.Z, dx, dy, MathF.Sqrt(dx * dx + dy * dy) - 0.75f, WallAt);
+    }
 
     // A mob's name tag: its replicated name over the head, hidden behind walls (unlike the names overlay's labels, F4). It sits above
     // the top of the drawn picture (the owner's play test, 2026-10-10: at the eye height it covered the head), low over a
