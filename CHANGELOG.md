@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Each release now ships a macOS server for Apple Silicon Macs beside the Linux and Windows ones.
+
 ### Changed
 
 - The join download is sent evenly over about a second instead of one burst, and a connection timeout says how much the client had received.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Publishes the server for Linux and Windows as files of the GitHub release TAG: tools/hosting/cloud-init.sh installs the Linux one on
+# Publishes the server for Linux, Windows and macOS (Apple Silicon) as files of the GitHub release TAG: tools/hosting/cloud-init.sh installs the Linux one on
 # a new server (docs/hosting.md), and the launcher's Versions tab downloads the one for the player's system, named with its hash in
 # the manifest dist/server-build.json. Needs GitHub's gh, logged in (gh auth login):
 #
@@ -16,7 +16,7 @@ cd "$repo"
 tag=${1:?usage: tools/publish-server.sh TAG [--no-build]}
 version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Version.props | head -1)
 [ "$tag" = "v$version" ] || { echo "publish-server: $tag is not this checkout's version v$version" >&2; exit 1; }
-rids="linux-x64 win-x64"
+rids="linux-x64 win-x64 osx-arm64"
 if [ "${2:-}" != --no-build ]; then
     [ "$(git rev-parse HEAD)" = "$(git rev-parse "$tag^{commit}")" ] || { echo "publish-server: HEAD is not $tag; check the tag out first" >&2; exit 1; }
     for rid in $rids; do tools/build-server.sh "$rid"; done
@@ -43,7 +43,7 @@ for rid in $rids; do
 done
 printf '{\n  "version": "%s",\n  "downloads": {%s\n  }\n}\n' "$version" "$entries" > "$manifest"
 
-set -- dist/AnomalyStation-server-linux-x64.zip dist/AnomalyStation-server-win-x64.zip "$manifest" tools/hosting/install-server.sh
+set -- dist/AnomalyStation-server-linux-x64.zip dist/AnomalyStation-server-win-x64.zip dist/AnomalyStation-server-osx-arm64.zip "$manifest" tools/hosting/install-server.sh
 if gh release view "$tag" >/dev/null 2>&1; then
     gh release upload "$tag" "$@" --clobber
 else
