@@ -861,7 +861,9 @@ public sealed partial class ServerHost
         double dx = east - ownX, dy = north - ownY;
         // DV526: on the stairs' flight the client lifts the eye with the body
         double lift = ShotGeometry.TryFlight(here, ownX, ownY, out double flight, out _) ? flight : 0;
-        if (dx * dx + dy * dy > ShotGeometry.MaxEyeOffsetPixels * ShotGeometry.MaxEyeOffsetPixels || up < 0 || up > lift + (lying ? ShotGeometry.MaxLyingEyePixels : ShotGeometry.MaxStandingEyePixels))
+        // DV1713: a xenomorph taller than a human (the queen's 3 m) sees from higher up: its eye is trusted up to its own height
+        double highest = Math.Max(ShotGeometry.MaxStandingEyePixels, (XenoSizes.MetresOf(m) ?? 0f) * ShotGeometry.PixelsPerTile / 2f);
+        if (dx * dx + dy * dy > ShotGeometry.MaxEyeOffsetPixels * ShotGeometry.MaxEyeOffsetPixels || up < 0 || up > lift + (lying ? ShotGeometry.MaxLyingEyePixels : highest))
         {
             (east, north, up) = (ownX, ownY, lift + (lying ? ShotGeometry.LyingEyePixels : ShotGeometry.StandingEyePixels));
             s.AimsCorrected++;

@@ -734,7 +734,8 @@ public static class ShotGeometry
             return Crossing.NotApplicable;
         if (along < 0)
             return Crossing.Miss;
-        zone = ZoneAtPoint(grid.Value, PlacementOf(target), lateral / MobScale, height / MobScale);
+        float scale = XenoSizes.ScaleOf(target, MobScale); // DV1713: a xenomorph is drawn at its own height
+        zone = ZoneAtPoint(grid.Value, PlacementOf(target), lateral / scale, height / scale);
         return zone == null ? Crossing.Miss : Crossing.Hit;
     }
 

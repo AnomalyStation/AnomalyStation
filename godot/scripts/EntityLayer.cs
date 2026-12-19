@@ -871,6 +871,25 @@ public partial class EntityLayer : Node3D
     public const string HotspotType = StaticPropRule.HotspotType;
 
     // Chooses and shows the picture of an entity; false when it has none (the placeholder stays).
+    // How long the queen takes to stoop under a low roof or to stand up to her height again (DV1713), seconds.
+    private const double StoopSeconds = 0.6;
+
+    // The scale a mob's picture is drawn at: the mob scale, a xenomorph's own (DV1713), the queen's between her heights as she stoops or rises.
+    private float MobScaleOf(Entry e, RenderPose pose, double now)
+    {
+        string path = e.Entity.TypePath;
+        if (e.Entity.IsExosuit() || Anomaly.Core.Tg.XenoSizes.Scale(path, lowRoof: false) is not float open)
+            return e.Entity.MobDrawScale();
+        if (!Anomaly.Core.Tg.XenoSizes.Stoops(path))
+            return open;
+        float low = Anomaly.Core.Tg.XenoSizes.Scale(path, lowRoof: true) ?? open;
+        bool covered = BodyEyes.Covered(_replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z);
+        double step = e.StoopAt > 0 ? (now - e.StoopAt) / StoopSeconds : 1;
+        e.StoopAt = now;
+        e.Stoop = Mathf.MoveToward(e.Stoop, covered ? 1f : 0f, (float)Math.Clamp(step, 0, 1));
+        return Mathf.Lerp(open, low, e.Stoop);
+    }
+
     private bool UpdateVisual(Entry e, RenderPose pose, Vector3 position, double now, bool hasViewer, double viewerX, double viewerY)
     {
         if (e.Entity.TypePath == HotspotType)
@@ -1035,7 +1054,7 @@ public partial class EntityLayer : Node3D
         // D121: even a tile-sized plant rests on its bottom pixels, like the static items of the map renderer.
         bool pointArrow = e.Entity.TypePath != null && e.Entity.TypePath.StartsWith(PointArrowType, StringComparison.Ordinal);
         bool item = (!e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)) || pointArrow;
-        float scale = item ? PropKinds.ItemPictureScale(e.Entity.TypePath) : e.Entity.IsMob() ? e.Entity.MobDrawScale() : 1f;
+        float scale = item ? PropKinds.ItemPictureScale(e.Entity.TypePath) : e.Entity.IsMob() ? e.MobScale = MobScaleOf(e, pose, now) : 1f;
         if (groundDepth == 0f && !item && !lying && !e.Entity.IsMob() && !e.IsVisual)
         {
             scale = TallFit(e, raster, own);
@@ -1546,7 +1565,7 @@ public partial class EntityLayer : Node3D
                 }
                 EntityState at = hostEntry.Entity.State;
                 Vector3 feet = hostEntry.NodePosition;
-                float scale = hostEntry.Entity.IsMob() ? hostEntry.Entity.MobDrawScale() : PropKinds.IsItem(hostEntry.Entity.TypePath) ? PropKinds.ItemPictureScale(hostEntry.Entity.TypePath) : 1f;
+                float scale = hostEntry.Entity.IsMob() ? hostEntry.DrawnMobScale : PropKinds.IsItem(hostEntry.Entity.TypePath) ? PropKinds.ItemPictureScale(hostEntry.Entity.TypePath) : 1f;
                 VisualPlacement spot = VisualAnchor.OnBillboard(new System.Numerics.Vector3(feet.X, feet.Y, feet.Z), scale, viewer);
                 e.VisualScale = spot.Scale;
                 e.VisualFlat = false;
@@ -1621,7 +1640,7 @@ public partial class EntityLayer : Node3D
             if (host != 0 && _entries.TryGetValue(host, out Entry h) && h.HasPose)
             {
                 Vector3 feet = h.NodePosition;
-                float hostScale = h.Entity.IsMob() ? h.Entity.MobDrawScale() : PropKinds.IsItem(h.Entity.TypePath) ? PropKinds.ItemPictureScale(h.Entity.TypePath) : 1f;
+                float hostScale = h.Entity.IsMob() ? h.DrawnMobScale : PropKinds.IsItem(h.Entity.TypePath) ? PropKinds.ItemPictureScale(h.Entity.TypePath) : 1f;
                 place = VisualAnchor.OnBillboard(new System.Numerics.Vector3(feet.X, feet.Y, feet.Z), hostScale, viewer);
                 // DV96: the smart SMG's lock reticle stands well in front of the mob its bullets home on, so the body never hides it
                 if (v.TypePath == SmartLockType)
@@ -2921,6 +2940,10 @@ public partial class EntityLayer : Node3D
 
     private sealed class Entry
     {
+        public float MobScale; // the scale its mob picture was last drawn at (MobScaleOf), 0 before the first
+        public float DrawnMobScale => MobScale > 0f ? MobScale : Entity.MobDrawScale();
+        public float Stoop; // DV1713: how far the queen has stooped under a low roof, 0 to 1
+        public double StoopAt;
         public int ListIndex; // where it is in _list
         public List<WorldTextQuad> Texts; // its maptext on its card (EntityLayer.Maptext.cs) and what they were made for
         public TableRef TextLook;

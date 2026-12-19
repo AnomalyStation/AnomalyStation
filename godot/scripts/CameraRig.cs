@@ -280,6 +280,9 @@ public partial class CameraRig : Node3D
                 Vector3 offset = OrbitOffset;
                 OrbitDistance = Mathf.Clamp(OrbitDistance, OrbitMinDistance, Mathf.Max(OrbitMinDistance, OrbitMaxDistance));
                 var (lead, lookHeight, shoulder) = OrbitFraming.Target(down, patient, (offset.X, offset.Y, offset.Z), Yaw, WorldScale.WallHeight);
+                // a body taller than a human (the xenomorph queen, DV1713) is looked at about its own head, as high over the human's look as its eye is
+                if (patient == null)
+                    lookHeight += Mathf.Max(0f, up - TileSpace.EyeHeight);
                 Vector3 ahead = new Basis(Vector3.Up, Yaw) * new Vector3(0, 0, -lead);
                 // under a low ceiling over the mob the look point comes down below it, so the camera is not started inside it
                 for (int i = 0; !steadyOrbit && i < 40 && lookHeight > 0.3f && OrbitBlocked?.Invoke(ownFeet + new Vector3(0, lookHeight + OrbitProbe, 0)) == true; i++)

@@ -205,7 +205,8 @@ public class ShotGeometryAuthoredZoneTests(ITestOutputHelper output)
         {
             (double cx, double cy) = CentreOf(target);
             (double ux, double uy) = ShotGeometry.Heading(angle);
-            double lateral = (iconX - 0.5 - 16) * ShotGeometry.MobScale, height = (iconY - 0.5) * ShotGeometry.MobScale;
+            double scale = XenoSizes.ScaleOf(target, ShotGeometry.MobScale); // DV1713: a xenomorph is drawn at its own height
+            double lateral = (iconX - 0.5 - 16) * scale, height = (iconY - 0.5) * scale;
             double px = cx + uy * lateral, py = cy - ux * lateral;
             var p = Dm.@new<obj_projectile_beam_emitter_hitscan>(target.loc as turf);
             p.angle = (float)angle;
