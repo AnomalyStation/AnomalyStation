@@ -2489,6 +2489,27 @@ public static class DevCommands
             : Inv($"{Label(target)}: {lines.Count} reagent(s)\n") + string.Join("\n", lines);
     }
 
+    /// <summary>
+    /// <c>reagents WHO clear</c>: tg's <c>clear_reagents()</c> of the target's blood and stomach, so each metabolizing reagent's
+    /// <c>on_mob_end_metabolize</c> runs (a mushroom trip's colour filter, a drug's traits) and nothing is left to reapply its effects.
+    /// </summary>
+    public static string ClearReagents(mob_living target)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        float before = 0f;
+        void Clear(datum_reagents holder)
+        {
+            if (holder == null)
+                return;
+            before += Dm.num(holder.total_volume);
+            Waiting.Detach(holder.clear_reagents());
+        }
+        Clear(target.reagents as datum_reagents);
+        if (target is mob_living_carbon carbon && carbon.get_organ_slot(ORGAN_SLOT_STOMACH) is obj_item_organ_stomach stomach)
+            Clear(stomach.reagents as datum_reagents);
+        return Inv($"{Label(target)}: {before:0.##}u of reagents cleared from the blood and stomach");
+    }
+
     /// <summary><c>effect types</c>: the status effect types live in the port (<see cref="LiveStatusEffects"/>).</summary>
     public static string EffectTypes()
         => "live status effects: " + string.Join(" ", LiveStatusEffects().Select(ShortEffectPath));

@@ -694,6 +694,8 @@ public sealed partial class ServerHost
             who = _consoleRequester.Key; // 1.6b: "me" is the typing player's mob
             return self;
         }
+        if (string.Equals(nameOrId, "last", StringComparison.OrdinalIgnoreCase) && _lastDevSpawnId != 0)
+            nameOrId = "#" + _lastDevSpawnId.ToString(CultureInfo.InvariantCulture);
         string ckey = Dm.ckey(nameOrId);
         for (int i = _sessions.Count - 1; i >= 0 && !string.IsNullOrEmpty(ckey); i--)
         {

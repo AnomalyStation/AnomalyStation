@@ -54,6 +54,11 @@ public class ReagentDevVerbTests(ITestOutputHelper output)
         Assert.Single(texts, t => t.Contains("You feel like you took too much of Rat Spit!", StringComparison.Ordinal));
         Assert.True(In(w, () => Dm.truthy(((datum_reagent)Blood().has_reagent(typeof(datum_reagent_rat_spit))).overdosed)));
 
+        alice.Session.DevCommand("reagents me clear");
+        w.Run(2);
+        Assert.Contains(texts, t => t.Contains("of reagents cleared", StringComparison.Ordinal));
+        Assert.Equal(0f, In(w, () => Dm.num(Blood().total_volume)));
+
         alice.Session.DevCommand("reagent me no_such_reagent 5");
         w.Run(2);
         Assert.Contains(texts, t => t.Contains("is no reagent", StringComparison.Ordinal));

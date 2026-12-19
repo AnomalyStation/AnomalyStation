@@ -504,7 +504,7 @@ public static class DevCommandLine
         + "  robotize WHO                             tg's admin Make Cyborg: WHO becomes a cyborg (Robotize)\n"
         + "  aiize WHO [here]                         tg's admin Make AI: WHO becomes an AI at an AI spawn (here: where WHO stands)\n"
         + "  paiize WHO                               tg's admin Make pAI: a pAI card at WHO's feet and WHO's player the pAI in it\n"
-        + "  possess WHO [force]                      tg's admin Assume Direct Control: you play WHO, any mob (force: take it from its player)\n"
+        + "  possess WHO [force]                      tg's admin Assume Direct Control: you play WHO, any mob (force: take it from its player; last: the mob you spawned last)\n"
         + "  unpossess                                back to the body you left with possess (a ghost when there is none)\n"
         + "  givecontrol WHO PLAYER [delete] [force]  tg's admin Give Direct Control: PLAYER plays WHO (delete: PLAYER's old mob)\n"
         + "  lazyload [WHO] KEY                       tg's Load/Jump Lazy Template: loads KEY's template (LT_NINJAHOLDING) and moves WHO into it\n"
@@ -538,7 +538,7 @@ public static class DevCommandLine
         + "  effect WHO add TYPE [N]                  tg's apply_status_effect (TYPE: incapacitating/stun, staggered, an id...; N: seconds or stacks)\n"
         + "  effect WHO remove TYPE | effect types    tg's remove_status_effect | the status effect types live in the port\n"
         + "  reagent WHO TYPE N                       tg's admin Add reagent: N units (0 to 1000) of a /datum/reagent path or a reagent's name into WHO's blood\n"
-        + "  reagents [WHO]                           the reagents in WHO's blood and stomach, metabolizing or overdosed\n"
+        + "  reagents [WHO] [clear]                   the reagents in WHO's blood and stomach, metabolizing or overdosed; clear empties both\n"
         + "  heart WHO stop|start                     tg's set_heartattack: stops WHO's heart (cardiac arrest) or starts it\n"
         + "  breath WHO N                             WHO's losebreath (0 to 100): the breaths WHO misses, one a Life tick\n"
         + "  air add GAS MOLES X Y [Z [R]]            adds (or, below 0, removes) moles of tg's gas id (plasma, o2, n2, co2, n2o, water_vapor...)\n"
@@ -654,8 +654,8 @@ public static class DevCommandLine
                 return true;
             }
             case DevVerb.Reagents:
-                if (w.Length > 2) return Fail("usage: reagents [WHO]", out error);
-                command = new DevCommand(verb, w.Length == 2 ? w[1] : "me");
+                if (w.Length > 3 || (w.Length == 3 && !w[2].Equals("clear", StringComparison.OrdinalIgnoreCase))) return Fail("usage: reagents [WHO] [clear]", out error);
+                command = new DevCommand(verb, w.Length >= 2 ? w[1] : "me", Mode: w.Length == 3 ? "clear" : null);
                 return true;
             case DevVerb.Reagent:
             {

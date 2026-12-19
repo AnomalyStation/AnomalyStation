@@ -20,6 +20,9 @@ public sealed partial class ServerHost
 
     private int _devSpawns;
 
+    /// <summary>The world id of the last mob a dev <c>spawn</c> made, which <c>last</c> names in place of WHO (scripted checks possess it).</summary>
+    private long _lastDevSpawnId;
+
     // From a player: already parsed and rate-limited on the network side, so this is the world half. A line that is no dev
     // command is a console command the network side let through (CLIENT_CONSOLE, 1.6b); the choice depends on the line only,
     // so a replay applies the recorded action the same way without the option.
@@ -361,7 +364,11 @@ public sealed partial class ServerHost
                 List<atom> made = DevCommands.Spawn(type, where, dev.Count, dev.Dir, out string line);
                 foreach (atom a in made)
                 {
-                    if (a is mob) _devSpawns += capped ? 1 : 0;
+                    if (a is mob spawnedMob)
+                    {
+                        _devSpawns += capped ? 1 : 0;
+                        _lastDevSpawnId = spawnedMob.dm_id;
+                    }
                     // a living mob is a capsule like a player's: a dummy with no client and no frames stands still, solid to the players' capsules (D105)
                     if (a is mob_living living && !_locomotion.IsRegistered(living))
                         _locomotion.Register(living);
@@ -527,7 +534,7 @@ public sealed partial class ServerHost
             case DevVerb.Drop: return DevCommands.Drop(target, dev.Mode);
             case DevVerb.Gravity: return DevCommands.Gravity(target, dev.Mode.StartsWith("on", StringComparison.Ordinal), dev.Mode.EndsWith(" now", StringComparison.Ordinal));
             case DevVerb.Effects: return DevCommands.Effects(target);
-            case DevVerb.Reagents: return DevCommands.Reagents(target);
+            case DevVerb.Reagents: return dev.Mode == "clear" ? DevCommands.ClearReagents(target) : DevCommands.Reagents(target);
             case DevVerb.Heart: return DevCommands.Heart(target, dev.Mode == "stop");
             case DevVerb.Breath: return DevCommands.Breath(target, dev.Number);
             case DevVerb.Hallucinate: return DevCommands.Hallucinate(target, dev.TypePath, dev.Number);

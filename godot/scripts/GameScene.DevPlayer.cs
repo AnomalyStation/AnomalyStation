@@ -205,7 +205,7 @@ public partial class GameScene
         ("Vomit now", "vomit {0}", false),
     };
 
-    private static readonly string[] IntoxicationEffects = { "inebriated/drunk", "dizziness", "confusion", "jitter", "stoned", "drugginess" };
+    private static readonly string[] IntoxicationEffects = { "inebriated/drunk", "dizziness", "confusion", "jitter", "stoned", "drugginess", "hallucination", "speech/slurring/generic" };
 
     private float _intoxicationAmount = 30f;
 
@@ -221,11 +221,15 @@ public partial class GameScene
             if (ImGui.Button(label + "##intox"))
                 OnConsoleSubmitted(string.Format(CultureInfo.InvariantCulture, command, who, _intoxicationAmount.ToString("0", CultureInfo.InvariantCulture)));
         }
+        // The reagents go first: left in the blood, they would put the effects straight back.
         if (ImGui.Button("Clear effects##intox"))
+        {
+            OnConsoleSubmitted("reagents " + who + " clear");
             foreach (string effect in IntoxicationEffects)
                 OnConsoleSubmitted("effect " + who + " remove " + effect);
+        }
         ImGui.SameLine();
-        ImGui.TextDisabled("reagents wear off; Full heal clears damage");
+        ImGui.TextDisabled("purges the reagents too; Full heal clears damage");
     }
 
     private void DrawOnlinePlayers()
