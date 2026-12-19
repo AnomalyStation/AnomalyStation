@@ -13,6 +13,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- The dark rim of critical condition leaves a 70% wider hole to see through.
 - Aliens plant weeds and shape resin where they look, and the queen can build on the deck above her through open space.
 - Adult aliens stand 1.7 m, praetorians 1.9 m and the queen 3 m, stooping to 1.9 m in low tunnels; her camera follows her head.
 - A tail sweep now shows the alien's tail swirling round it in the air.

@@ -99,6 +99,7 @@ void fragment() {
     // tg: code/__DEFINES/layers.dm  #define SPLASHSCREEN_PLANE 42
     private const int SplashscreenPlane = 42;
     private const int FullscreenPlane = 33; // tg's FULLSCREEN_PLANE (layers.dm)
+    private const float CritPassageScale = 1.7f;
     private int _lastDollTotal = -1;
     private Label _labels;
     private readonly List<ZoneState> _zoneStates = new();
@@ -1835,6 +1836,12 @@ void fragment() {
             float side = Math.Min(metrics.Width, metrics.Height);
             rect = new HudRect((metrics.Width - side) / 2f, (metrics.Height - side) / 2f, side, side);
         }
+        // DEVIATION(DV1717): the crit overlay's see-through passage is drawn 70% wider than tg's: the whole picture grows about the screen's middle,
+        // and its black rim still covers the screen
+        if (fullscreen && !item.Spec.HasRange && _replica.TryGetAppearance(shown, out AppearanceEntry critLook)
+            && _replica.ResolveString(critLook.IconState)?.StartsWith("passage", StringComparison.Ordinal) == true)
+            rect = new HudRect(rect.Left - rect.Width * (CritPassageScale - 1f) / 2f, rect.Top - rect.Height * (CritPassageScale - 1f) / 2f,
+                rect.Width * CritPassageScale, rect.Height * CritPassageScale);
         Texture2D displayedTexture = _keyPlaces.TryGetValue(item.Entry.Id, out var key) && key.Picture != null ? key.Picture : composed.Texture;
         if (item.Title)
         {
