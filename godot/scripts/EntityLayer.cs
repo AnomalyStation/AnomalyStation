@@ -6,6 +6,7 @@ using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Light;
 using Anomaly.Client.Shared.Play;
 using Anomaly.Client.Shared.World;
+using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client;
@@ -78,6 +79,15 @@ public partial class EntityLayer : Node3D
 
     /// <summary>DV127: support point under the centre of the own horizontal human picture this frame.</summary>
     public (Vector3 Position, ProneOrbit Body)? ProneOrbitAnchor { get; private set; }
+
+    // the main camera's eye at the last update: the lying cards roll toward it (DV1721)
+    private Vector3 _eyeWorld;
+
+    /// <summary>DEVIATION(DV1721): the own lying body's head (its card's head point, world), where the first-person eye goes; null standing.</summary>
+    public Vector3? OwnLyingHead { get; private set; }
+
+    /// <summary>DV1721: the own mob lies on a bed's top (last frame): in first person its body is drawn, still, for its own eye.</summary>
+    public bool OwnOnBed { get; private set; }
 
     /// <summary>
     /// DV1442 (<see cref="LookDown.NearFade"/>): the view the standing pictures near the camera are faded for: whether it is the first person,
@@ -232,6 +242,83 @@ public partial class EntityLayer : Node3D
     // A point two tiles before the eye (tile coordinates), on the ground, the way the view faces (its yaw: past straight down the camera's
     // forward points back, T5a).
     // With side -1, a point two tiles behind it.
+    /// <summary>
+    /// DEVIATION(DV1721): the lying card's pose of <paramref name="e"/> (at <paramref name="position"/>, its head the way <paramref name="yaw"/> or its
+    /// bed gives) for the main camera's eye, with the body's last measured half sizes.
+    /// </summary>
+    private LyingFrame SolveCard(Entry e, Vector3 position, byte yaw, bool humanoid)
+    {
+        // a crawled body's heading is the smooth one, not its yaw byte's steps
+        float headYaw = !e.LiesOnTop && !double.IsNaN(e.Facing.Heading) ? -(float)(e.Facing.Heading * Math.PI / 180)
+            : PlayerSpritePose.HeadYaw(yaw, e.Support.Model, e.Support.Yaw);
+        (double headEast, double headNorth) = PlayerSpritePose.HeadWay(headYaw);
+        Vector3 ground = position + (e.LiesOnTop ? e.Support.Offset : Vector3.Zero);
+        // the own body on a bed, seen from its own head, lies still in the bed's plane: solved for an eye straight over it
+        Vector3 eye = e.Entity.Id == _ownId && _hideOwn && e.LiesOnTop ? ground + Vector3.Up * 10f : _eyeWorld;
+        (float length, float width) = e.BodyHalfSize;
+        if (length <= 0f)
+            (length, width) = (0.8f, 0.3f);
+        var input = new LyingInput
+        {
+            Ground = new LyingVec(ground.X, -ground.Z, ground.Y),
+            HeadEast = headEast,
+            HeadNorth = headNorth,
+            Eye = new LyingVec(eye.X, -eye.Z, eye.Y),
+            HalfLength = length,
+            HalfWidth = width,
+            Kind = humanoid ? LyingKind.Humanoid
+                : e.Entity.TypePath?.StartsWith("/mob/living/carbon/alien", StringComparison.Ordinal) == true ? LyingKind.Xeno : LyingKind.Other,
+            OnBed = e.LiesOnTop,
+            BedModel = e.Support.Model,
+            CrawlPhase = e.Crawl?.Phase ?? 0,
+            CrawlAmount = e.LiesOnTop ? 0 : e.Crawl?.Amount ?? 0,
+            WasSide = e.LyingSide,
+        };
+        return LyingPose.Solve(input);
+    }
+
+    private static StandardMaterial3D _lyingShadowMaterial;
+    private static PlaneMesh _lyingShadowMesh;
+
+    // DV1721: the soft oval under a lying body, along its axis, on the surface it lies on (surfaceY), sized by its picture and the tuning
+    private void PlaceLyingShadow(Entry e, in LyingFrame card, float surfaceY)
+    {
+        if (e.LyingShadow == null)
+        {
+            _lyingShadowMaterial ??= new StandardMaterial3D
+            {
+                ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+                Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+                CullMode = BaseMaterial3D.CullModeEnum.Disabled,
+                DisableReceiveShadows = true,
+                RenderPriority = 10, // over the floor's own blended layers
+                AlbedoTexture = new GradientTexture2D // black in the middle, fading out to the oval's edge
+                {
+                    Fill = GradientTexture2D.FillEnum.Radial,
+                    FillFrom = new Vector2(0.5f, 0.5f),
+                    FillTo = new Vector2(1f, 0.5f),
+                    Width = 64,
+                    Height = 64,
+                    Gradient = new Gradient { Offsets = [0.4f, 1f], Colors = [new Color(0, 0, 0, 1), new Color(0, 0, 0, 0)] },
+                },
+            };
+            _lyingShadowMesh ??= new PlaneMesh { Size = Vector2.One };
+            e.LyingShadow = new MeshInstance3D { Mesh = _lyingShadowMesh, MaterialOverride = _lyingShadowMaterial, TopLevel = true,
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+            e.Node.AddChild(e.LyingShadow);
+        }
+        var along = new Vector3((float)card.Axis.East, 0f, -(float)card.Axis.North);
+        along = along.LengthSquared() > 1e-6f ? along.Normalized() : Vector3.Right;
+        var across = along.Cross(Vector3.Up); // x along, y up, z = x cross y: a right-handed basis
+        float scale = (float)LyingTuning.ShadowScale;
+        (float halfLength, float halfWidth) = e.BodyHalfSize.Length > 0f ? e.BodyHalfSize : (0.8f, 0.3f);
+        float length = 2.5f * halfLength * scale, width = Math.Max(3.6f * halfWidth, 1.5f * halfLength) * scale; // well past the picture, so it shows round it
+        Vec3 middle = PlayerSpritePose.Shader(card.Centre);
+        e.LyingShadow.GlobalTransform = new Transform3D(new Basis(along * length, Vector3.Up, across * width),
+            new Vector3((float)middle.X, surfaceY + 0.02f, (float)middle.Z));
+        _lyingShadowMaterial.AlbedoColor = new Color(1, 1, 1, (float)LyingTuning.ShadowOpacity);
+    }
+
     private static (double X, double Y) FrontViewer(Camera3D camera, double viewerX, double viewerY, int side = 1)
     {
         (double aheadX, double aheadZ) = LookDown.Ahead(camera.GlobalBasis.X.X, camera.GlobalBasis.X.Z);
@@ -340,6 +427,8 @@ public partial class EntityLayer : Node3D
         _lastUpdateAt = nowSeconds;
         _ownId = ownId;
         ProneOrbitAnchor = null;
+        OwnLyingHead = null;
+        OwnOnBed = false;
         _hideOwn = hideOwn;
         Camera3D camera = GetViewport()?.GetCamera3D();
         double viewerX = 0, viewerY = 0;
@@ -347,6 +436,7 @@ public partial class EntityLayer : Node3D
         if (hasViewer)
         {
             Vector3 eye = camera.GlobalPosition;
+            _eyeWorld = eye;
             viewerX = eye.X / TileSpace.TileSize + 0.5;
             viewerY = -eye.Z / TileSpace.TileSize + 0.5;
             Vector3 right = camera.GlobalTransform.Basis.X;
@@ -413,6 +503,14 @@ public partial class EntityLayer : Node3D
             if (steps && e.HasPose && deltaSeconds > 0)
                 (e.Walk ??= new WalkSway()).Step(Math.Sqrt((pose.X - e.Pose.X) * (pose.X - e.Pose.X) + (pose.Y - e.Pose.Y) * (pose.Y - e.Pose.Y)) * TileSpace.TileSize, deltaSeconds,
                     e.Entity.IsExosuit() ? WalkSway.ExosuitStepMetres : e.Entity.HasPos ? WalkSway.CapsuleStepMetres : WalkSway.TileStepMetres);
+            // DV1721: a lying body's card rocks as it crawls
+            if (e.Entity.IsMob() && PostureBits.IsLying(pose.Posture) && e.HasPose && deltaSeconds > 0)
+            {
+                (e.Crawl ??= new CrawlSway()).Step(Math.Sqrt((pose.X - e.Pose.X) * (pose.X - e.Pose.X) + (pose.Y - e.Pose.Y) * (pose.Y - e.Pose.Y)) * TileSpace.TileSize, deltaSeconds);
+                if (e.Mount == null && !PostureBits.IsBuckled(e.Entity.State.Posture) && pose.Z == e.Pose.Z) // and turns its head the way it crawls (LyingFacing), not when carried
+                    e.Facing.Moved((pose.X - e.Pose.X) * TileSpace.TileSize, (pose.Y - e.Pose.Y) * TileSpace.TileSize, pose.Yaw);
+                e.Facing.Ease(deltaSeconds);
+            }
             e.Pose = new EntityPose(pose.X, pose.Y, pose.Z, pose.Dir);
             e.HasPose = true;
             var position = new Vector3(TileSpace.WorldX(pose.X), TileSpace.WorldY(pose.Z) + pose.Rise, TileSpace.WorldZ(pose.Y)); // DV371: a level change's rise
@@ -502,6 +600,8 @@ public partial class EntityLayer : Node3D
                 e.Billboard.FacesBack = own && hideOwn && !e.Billboard.FacesEye && !e.Billboard.LiesFlat; // T5a: its picture and its shadow, standing
                 e.Billboard.ThroughWalls = throughWalls;
             }
+            if (e.LyingShadow != null)
+                e.LyingShadow.Visible = e.LyingShadowWanted && shownAsPicture && e.Billboard is { ShadowOnly: false } && LyingTuning.ShadowOpacity > 0;
             bool ownShadow = own && hideOwn && shownAsPicture; // its shadow, and its reflection in a mirror (Billboard.ShadowOnly)
             // DV374: a mob the own SEE_MOBS shows is drawn whatever the third-person sight hides
             e.NodeVisible = own ? !hideOwn || ownShadow : throughWalls || InSight == null || InSight(pose.X, pose.Y, (int)MathF.Round(pose.Z));
@@ -999,15 +1099,23 @@ public partial class EntityLayer : Node3D
         // is seen), a limp one front or back by the viewer's side (BillboardMath.ChooseLyingDir). Slice T4c: one turned over shows the side it was turned
         // to, one buckled to a bed or a table its front, from every side (the replicated posture's bits: the own pose re-encodes only lying and limp).
         bool lyingBuckled = PostureBits.IsBuckled(e.Entity.State.Posture);
-        bool? turnedFaceUp = PostureBits.TurnedFaceUp(e.Entity.State.Posture);
+        // DV1721: a body that crawled backward lies on its back (LyingFacing.OnBack) until someone turns it over
+        bool? turnedFaceUp = PostureBits.TurnedFaceUp(e.Entity.State.Posture) ?? (lying && e.Facing.OnBack ? true : null);
         byte yaw = e.Entity.IsMob() ? e.Facing.Update(lying, pose.Yaw, held: (pose.Posture & (PostureBits.Limp | PostureBits.Buckled)) != 0) : pose.Yaw;
         // DEVIATION(DV127): resolve the human picture once for its frame, mesh and matching pick shape.
         bool playerBody = !e.IsVisual && e.Mount == null && PlayerSpritePose.IsHuman(e.Entity.TypePath, pose.Posture, e.Entity.State.Posture);
-        bool prone = playerBody && e.CanRest && (e.LiesOnTop || !lyingBuckled);
+        // DEVIATION(DV1721): every lying mob on the floor or a bed's top (not carried, not in flight) is a card along its body, rolled toward the eye
+        bool prone = lying && e.Entity.IsMob() && !e.IsVisual && e.Mount == null && !liesFlat && e.CanRest && (e.LiesOnTop || !lyingBuckled)
+            && !PostureBits.IsIncorporeal(pose.Posture);
+        int lyingAngle = PostureBits.LyingAngle(pose.Posture);
         if (prone)
         {
+            LyingFrame card = SolveCard(e, position, yaw, playerBody);
+            e.LyingSide = card.Side;
             bool faceUp = turnedFaceUp ?? (e.LiesOnTop || PostureBits.IsLimp(pose.Posture));
-            dir = !faceUp && Textures.Directions(tables, appearance) > 1 ? ByondDir.North : ByondDir.South;
+            dir = !playerBody
+                ? BillboardMath.ChooseLyingDir(yaw, pose.X, pose.Y, viewerX, viewerY, Textures.Directions(tables, appearance), PostureBits.IsLimp(pose.Posture), lyingBuckled, turnedFaceUp)
+                : Textures.Directions(tables, appearance) > 1 ? PlayerSpritePose.CardDir(card, lyingAngle, faceUp) : ByondDir.South;
         }
         else if (liesFlat || (!e.Entity.HasPos && !e.Entity.IsMob()) || !hasViewer) // a mob with an AI has no capsule, only its dir, and is seen from each side too (its yaw is the dir's)
             dir = pose.Dir == 0 ? ByondDir.South : pose.Dir;
@@ -1082,6 +1190,9 @@ public partial class EntityLayer : Node3D
         e.Billboard.LiesFlat = liesFlat || prone;
         e.Billboard.FlatThin = liesFlat && !prone && groundDepth == 0f && look.Mode != WorldLookMode.Floor && !e.Entity.IsMob() && !PropKinds.IsItem(e.Entity.TypePath); // as MapRenderer's floor decals; a tuned floor look keeps its thickness
         e.Billboard.FlatYaw = prone ? PlayerSpritePose.Yaw(pose.Posture, yaw, e.Support.Model, e.Support.Yaw) : 0f;
+        if (!prone)
+            e.Billboard.LieBasis = default;
+        e.LyingShadowWanted = prone;
         e.Billboard.SpriteDepth = playerBody ? Billboard.BodyDepth : groundDepth;
         e.Billboard.SetPicture(raster, picture, lying, scale, e.IsVisual ? e.HostTrim : pointArrow ? PointArrowTrim : null,
             restAtTileScale: !e.IsVisual && item && PropKinds.IsPottedPlant(e.Entity.TypePath));
@@ -1202,10 +1313,30 @@ public partial class EntityLayer : Node3D
                 e.BodyCentre = PlayerSpritePose.Centre(body, e.CentredRect, out e.BodyHalfSize);
             }
             float clearance = PlayerSpritePose.Clearance(e.Support.Model);
-            ground = e.Support.Offset + new Vector3(-e.BodyCentre.X, clearance, e.BodyCentre.Y).Rotated(Vector3.Up, e.Billboard.FlatYaw);
+            // DV1721: the card through the body's middle, solved again with this picture's size
+            LyingFrame card = SolveCard(e, position, yaw, playerBody);
+            (Vec3 right, Vec3 up) = PlayerSpritePose.CardBasis(card, lyingAngle);
+            var cardRight = new Vector3((float)right.X, (float)right.Y, (float)right.Z);
+            var cardUp = new Vector3((float)up.X, (float)up.Y, (float)up.Z);
+            e.Billboard.LieBasis = (cardRight, cardUp);
+            Vec3 middle = PlayerSpritePose.Shader(card.Centre);
+            ground = new Vector3((float)middle.X, (float)middle.Y, (float)middle.Z) - cardRight * e.BodyCentre.X - cardUp * e.BodyCentre.Y - position;
+            PlaceLyingShadow(e, card, position.Y + (e.LiesOnTop ? e.Support.Offset.Y : 0f));
+            e.LyingHead = PlayerSpritePose.Shader(card.Head(e.BodyHalfSize.Length, isOwnMob && e.LiesOnTop ? LyingTuning.BedEyeShare : LyingTuning.HeadShare));
+            if (isOwnMob)
+            {
+                OwnLyingHead = new Vector3((float)e.LyingHead.X, (float)e.LyingHead.Y, (float)e.LyingHead.Z);
+                OwnOnBed = e.LiesOnTop;
+            }
             if (isOwnMob && !_hideOwn)
-                ProneOrbitAnchor = (position + e.Support.Offset, new ProneOrbit(position.Y - TileSpace.WorldY(pose.Z),
+            {
+                // DV1721: the third-person view centres a little past the head and over it, not on the body's middle
+                Vec3 orbitHead = PlayerSpritePose.Shader(card.Head(e.BodyHalfSize.Length > 0f ? e.BodyHalfSize.Length : 0.8f, LyingTuning.OrbitHeadShare));
+                Vector3 anchor = position + e.Support.Offset;
+                anchor = new Vector3((float)orbitHead.X, anchor.Y + (float)LyingTuning.OrbitRiseMetres, (float)orbitHead.Z);
+                ProneOrbitAnchor = (anchor, new ProneOrbit(position.Y - TileSpace.WorldY(pose.Z),
                     e.Billboard.FlatYaw, e.BodyHalfSize, clearance + e.Billboard.SpriteDepth));
+            }
         }
         else if (liesFlat)
             ground.Y = flatLift + FloorLayers.Tie(e.Entity.Id, e.Entity.TypePath);
@@ -2527,7 +2658,7 @@ public partial class EntityLayer : Node3D
                     : PickShape.StandingPicture(e.Entity.Id, surface, tx, ty, z, at.X, -at.Z, at.Y - floor, e.Billboard.Rect, raster.Image, raster.OriginX, raster.OriginY);
                 e.Billboard.SetPickGeometry(picture);
                 // A table must not yield to a vine or a live floor decal underneath it.
-                picture.OnFloor = e.Billboard.LiesFlat && (e.Ground.OnFloor || e.Billboard.SpriteDepth == 0f && e.NodePosition.Y == floor);
+                picture.OnFloor = e.Billboard.LiesFlat && !e.Billboard.LiesAlong && (e.Ground.OnFloor || e.Billboard.SpriteDepth == 0f && e.NodePosition.Y == floor);
                 picture.OnTop = e.OnSlot; // a thing put on a rack's shelf is clicked over the rack (PickShape.OnTop)
                 picture.FacesEye = e.Billboard.FacesEye;
                 picture.FacesBack = e.Billboard.FacesBack;
@@ -3052,6 +3183,11 @@ public partial class EntityLayer : Node3D
         public bool HitSeen;
         public double HitStart = double.NegativeInfinity;
         public WalkSway Walk;
+        public CrawlSway Crawl; // DV1721: a lying body's crawl
+        public MeshInstance3D LyingShadow; // DV1721: the soft oval under a lying body, made the first time it lies
+        public bool LyingShadowWanted;
+        public bool LyingSide; // DV1721: its card showed the side frame last (the switch's hysteresis)
+        public Vec3 LyingHead; // DV1721: the head point of its card (the own lying eye)
         public bool MeleeVisual;
         public double MeleeStart = -1;
         public bool Poured; // DV1437: this vomit mark's stream has started

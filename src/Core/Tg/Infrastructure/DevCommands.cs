@@ -1302,6 +1302,11 @@ public static class DevCommands
             Waiting.NoSleep(seat.unbuckle_mob(target, Dm.TRUE));
             return Inv($"{Label(target)}: off {seat.name}");
         }
+        if (target.buckled is obj_structure_bed lainOn)
+        {
+            Waiting.NoSleep(lainOn.unbuckle_mob(target, Dm.TRUE));
+            return Inv($"{Label(target)}: off {lainOn.name}");
+        }
         if (target.loc is obj_vehicle_sealed sitIn && sitIn is not obj_vehicle_sealed_mecha)
         {
             Waiting.NoSleep(sitIn.mob_exit(target));
@@ -1343,6 +1348,15 @@ public static class DevCommands
                     continue;
                 Waiting.NoSleep(car.mob_enter(target));
                 return Inv($"{Label(target)}: drives {car.name}");
+            }
+            // a bed next to it, laid on as tg's buckle by drag does, without its do_after
+            foreach (obj_structure_bed bed in Dm.each<obj_structure_bed>(range(1, target)))
+            {
+                if (bed.gc_destroyed != null || bed.loc is not turf || Dm.num(LAZYLEN(bed.buckled_mobs)) >= Dm.num(bed.max_buckled_mobs))
+                    continue;
+                Waiting.NoSleep(target.forceMove(bed.loc));
+                if (Dm.truthy(Waiting.NoSleep(bed.buckle_mob(target, Dm.TRUE))))
+                    return Inv($"{Label(target)}: lies on {bed.name}");
             }
         }
         return Inv($"pilot: no free mech or vehicle by {Label(target)}");

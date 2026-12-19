@@ -20,17 +20,21 @@ public partial class mob_living
     /// </summary>
     public float dm_turned_side;
 
-    /// <summary>DV690: the turned side as the posture byte's (<c>PostureBits.TurnedFaceUp</c>): true face up, false face down, null not turned.</summary>
-    public bool? dm_turned_face_up => dm_turned_side == SOUTH ? true : dm_turned_side == NORTH ? false : null;
+    /// <summary>
+    /// DV690: the turned side as the posture byte's (<c>PostureBits.TurnedFaceUp</c>): true face up, false face down, null not turned. A body
+    /// buckled lying to a bed or a table lies face up whatever side it was turned to on the floor (null: the clients and the shots draw it so).
+    /// </summary>
+    public bool? dm_turned_face_up => dm_lies_buckled ? null : dm_turned_side == SOUTH ? true : dm_turned_side == NORTH ? false : null;
 
     /// <summary>DV690 (and DV573): lying buckled to an object (a bed, an operating table), the posture byte's lying and buckled bits together.</summary>
     public bool dm_lies_buckled => body_position == LYING_DOWN && buckled is not null and not mob_living;
 
     /// <summary>
     /// DV690: whether the radial offers Turn over on this mob to <paramref name="user"/> (RadialExtras.Of, which has checked the mob is next to
-    /// him and not himself): a carbon (its lying picture has a front and a back) lying on a turf.
+    /// him and not himself): a carbon (its lying picture has a front and a back) lying on a turf, not buckled to a bed or a table (it lies face
+    /// up there).
     /// </summary>
-    public bool dm_can_be_turned_over => this is mob_living_carbon && body_position == LYING_DOWN && !QDELETED(this) && isturf(loc);
+    public bool dm_can_be_turned_over => this is mob_living_carbon && body_position == LYING_DOWN && !dm_lies_buckled && !QDELETED(this) && isturf(loc);
 
     /// <summary>
     /// DV690: the do_after's <c>extra_checks</c> (silent, every tick): the target still a lying carbon next to <paramref name="user"/>, and the user
@@ -68,9 +72,8 @@ public partial class mob_living
     /// <summary>
     /// DV690: the radial's Turn over picked by <paramref name="user"/> (RadialExtras.Pick): tg's do_after of 1.5 seconds on this mob, one at a time
     /// per user and mob (tg's interaction key, the target), with "starts turning ... over." when it begins and "turns ... over." when it ends;
-    /// interrupted, nothing changes and nothing more is said. The first turn shows the side the body does not show by default: face down for one
-    /// lying on a bed or a table (drawn face up), face up otherwise (a conscious body on the floor is drawn face down, a limp one either way); a
-    /// turned body flips.
+    /// interrupted, nothing changes and nothing more is said. The first turn puts the body face up (a conscious body on the floor is drawn face
+    /// down, a limp one either way); a turned body flips.
     /// </summary>
     public async DmTask radial_turn_over(mob user)
     {
@@ -83,7 +86,7 @@ public partial class mob_living
             return;
         if (!await turn_over_allowed(user))
             return;
-        dm_turned_side = dm_turned_side == SOUTH ? NORTH : dm_turned_side == NORTH ? SOUTH : dm_lies_buckled ? NORTH : SOUTH;
+        dm_turned_side = dm_turned_side == SOUTH ? NORTH : SOUTH;
         dm_appearance_changed(AppearanceAspect.Transform); // the replicator reads the posture again (a mob with no capsule is not polled)
         user.visible_message(span_notice(I18n.T("[] turns [] over.", user, this)), span_notice(I18n.T("You turn [] over.", this)));
     }

@@ -21,6 +21,9 @@ instance uniform bool face_eye = false;
 // a thing tuned to lie on the floor (WorldLooks' floor mode; a floor-layer thing that moved): flat, its picture's up pointing north
 instance uniform bool lie_flat = false;
 instance uniform float flat_yaw = 0.0;
+// DV1721: a lying body's card, laid along its axis and rolled toward the viewer (Shared LyingPose): its right and up when not zero
+instance uniform vec3 lie_right = vec3(0.0);
+instance uniform vec3 lie_up = vec3(0.0);
 instance uniform float depth_rank = 0.0;
 instance uniform bool depth_snap = false;
 // T5a: the own body for its own eye, its picture's right on the view's left (picture_billboard.gdshader's face_back)
@@ -48,6 +51,11 @@ void vertex() {
 		right = vec3(cos(flat_yaw), 0.0, -sin(flat_yaw));
 		up = vec3(-sin(flat_yaw), 0.0, -cos(flat_yaw));
 		back = vec3(0.0, 1.0, 0.0);
+		if (dot(lie_up, lie_up) > 0.25) {
+			right = lie_right;
+			up = lie_up;
+			back = cross(right, up);
+		}
 	}
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(right, 0.0), vec4(up, 0.0), vec4(back, 0.0), MODEL_MATRIX[3]);
 	MODELVIEW_MATRIX = depth_ordered(MODELVIEW_MATRIX, VIEW_MATRIX, PROJECTION_MATRIX, MODEL_MATRIX[3].xyz, depth_snap, depth_rank);

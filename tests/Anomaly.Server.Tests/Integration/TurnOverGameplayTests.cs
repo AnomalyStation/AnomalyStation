@@ -443,7 +443,7 @@ public class TurnOverGameplayTests
     }
 
     [Fact]
-    public void A_body_on_furniture_turns_face_down_first_and_one_without_a_player_is_sent_too()
+    public void A_body_on_furniture_lies_face_up_and_is_not_turned_over()
     {
         Pair p = Make(5886, lie: false);
         using (p.W)
@@ -465,15 +465,9 @@ public class TurnOverGameplayTests
             byte posture = PostureSeenBy(p.Alice, patient);
             Assert.True(PostureBits.IsLying(posture) && PostureBits.IsBuckled(posture));
             Assert.Null(PostureBits.TurnedFaceUp(posture));
-            Assert.True(Offered(w, p.Alice, patient));
-            Pick(p, patient);
-            w.Run(2 * Second);
-            Assert.Equal(NORTH, In(w, () => patient.dm_turned_side)); // drawn face up on the table: the first turn puts it face down
-            Assert.True(PostureBits.TurnedFaceUp(PostureSeenBy(p.Alice, patient)) == false, "the posture of a mob with no capsule is sent again");
-            Pick(p, patient);
-            w.Run(2 * Second);
-            Assert.Equal(SOUTH, In(w, () => patient.dm_turned_side));
-            Assert.True(PostureBits.TurnedFaceUp(PostureSeenBy(p.Alice, patient)) == true);
+            Assert.False(Offered(w, p.Alice, patient)); // on a bed or a table a body lies face up only
+            In(w, () => { patient.dm_turned_side = NORTH; }); // as if turned face down on the floor before
+            Assert.Null(In(w, () => patient.dm_turned_face_up));
         }
     }
 

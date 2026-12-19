@@ -161,6 +161,7 @@ public partial class GameScene
         _gasKelvin = dev.GasKelvin;
         _gasRadius = dev.GasRadius;
         ApplyAudioOptions(dev);
+        ApplyLyingOptions(dev);
     }
 
     // The menu's state as settings; when they differ from the saved ones, they become them and are saved once no control is
@@ -200,6 +201,7 @@ public partial class GameScene
         dev.GasKelvin = _gasKelvin;
         dev.GasRadius = _gasRadius;
         SyncAudioOptions(dev);
+        SyncLyingOptions(dev);
         if (dev.ToText() == _options.Dev.ToText()) return;
         _options.Dev = dev;
         _devOptionsDirty = true;
@@ -411,6 +413,11 @@ public partial class GameScene
         if (BeginTab("Commands"))
         {
             DrawCommandsTab();
+            ImGui.EndTabItem();
+        }
+        if (BeginTab("Config"))
+        {
+            DrawConfigTab();
             ImGui.EndTabItem();
         }
         ImGui.EndTabBar();

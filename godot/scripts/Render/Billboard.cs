@@ -75,6 +75,8 @@ public partial class Billboard : Node3D
         _throughWalls.SetInstanceShaderParameter("sprite_volume", _spriteDepth > 0f);
         _throughWalls.SetInstanceShaderParameter("lie_flat", _flat && _spriteDepth > 0f);
         _throughWalls.SetInstanceShaderParameter("flat_yaw", _flatYaw);
+        _throughWalls.SetInstanceShaderParameter("lie_right", _lieRight);
+        _throughWalls.SetInstanceShaderParameter("lie_up", _lieUp);
         _throughWalls.SetInstanceShaderParameter("depth_rank", _depthRank);
         _throughWalls.SetInstanceShaderParameter("depth_snap", _depthSnap);
         _throughWalls.Visible = true;
@@ -228,6 +230,8 @@ public partial class Billboard : Node3D
         _reflection.SetInstanceShaderParameter("face_eye", _facesEye);
         _reflection.SetInstanceShaderParameter("lie_flat", _flat);
         _reflection.SetInstanceShaderParameter("flat_yaw", _flatYaw);
+        _reflection.SetInstanceShaderParameter("lie_right", _lieRight);
+        _reflection.SetInstanceShaderParameter("lie_up", _lieUp);
     }
     private float _depthRank;
     private bool _depthSnap;
@@ -347,6 +351,35 @@ public partial class Billboard : Node3D
             _throughWalls?.SetInstanceShaderParameter("flat_yaw", value);
         }
     }
+
+    private Vector3 _lieRight, _lieUp;
+
+    /// <summary>
+    /// DEVIATION(DV1721): a lying body's card (<see cref="LiesFlat"/> with this basis instead of <see cref="FlatYaw"/>'s): the world directions of
+    /// the picture's right and up (Anomaly.Core.Motion.LyingPose); zero vectors fall back to the flat yaw.
+    /// </summary>
+    public (Vector3 Right, Vector3 Up) LieBasis
+    {
+        get => (_lieRight, _lieUp);
+        set
+        {
+            if (value.Right == _lieRight && value.Up == _lieUp)
+                return;
+            if (_instance == null)
+                _Ready();
+            _lieRight = value.Right;
+            _lieUp = value.Up;
+            _instance.SetInstanceShaderParameter("lie_right", _lieRight);
+            _instance.SetInstanceShaderParameter("lie_up", _lieUp);
+            _throughWalls?.SetInstanceShaderParameter("lie_right", _lieRight);
+            _throughWalls?.SetInstanceShaderParameter("lie_up", _lieUp);
+            _reflection?.SetInstanceShaderParameter("lie_right", _lieRight);
+            _reflection?.SetInstanceShaderParameter("lie_up", _lieUp);
+        }
+    }
+
+    /// <summary>True while the picture lies on a card of its own basis (<see cref="LieBasis"/>).</summary>
+    public bool LiesAlong => _flat && _lieUp.LengthSquared() > 0.25f;
 
     /// <summary>
     /// The picture lies horizontally about the icon square's centre. Its up points north at zero <see cref="FlatYaw"/>.
@@ -610,6 +643,11 @@ public partial class Billboard : Node3D
         shape.SpriteTransform = PickTransform;
         shape.SpriteOpacity = PickOpacity;
         shape.SpriteBlended = _translucent && !PickUsesSpin;
+        if (LiesAlong)
+        {
+            shape.LieRight = new Vec3(_lieRight.X, _lieRight.Y, _lieRight.Z);
+            shape.LieUp = new Vec3(_lieUp.X, _lieUp.Y, _lieUp.Z);
+        }
     }
 
     /// <summary>
@@ -685,7 +723,9 @@ public partial class Billboard : Node3D
             point = new Vector3((float)east, (float)up, -(float)north);
             return true;
         }
-        if (_flat)
+        if (LiesAlong)
+            found = BillboardMath.RayPlane(from, dir, maxDistance, feet, new Vec3(_lieRight.X, _lieRight.Y, _lieRight.Z), new Vec3(_lieUp.X, _lieUp.Y, _lieUp.Z), Rect, _raster.Image, out hit);
+        else if (_flat)
         {
             double c = Math.Cos(_flatYaw), s = Math.Sin(_flatYaw);
             found = BillboardMath.RayPlane(from, dir, maxDistance, feet, new Vec3(c, 0, -s), new Vec3(-s, 0, -c), Rect, _raster.Image, out hit);

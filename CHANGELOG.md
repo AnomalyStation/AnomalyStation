@@ -14,6 +14,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- A lying body lies flat along the floor with a soft shadow, shows its side only from afar, turns the way it crawls and lies on its back crawling backward.
+- On a bed you lie face up and see your own body; the third-person camera centres past a lying head.
 - The dark rim of critical condition leaves a 70% wider hole to see through.
 - Aliens plant weeds and shape resin where they look, and the queen can build on the deck above her through open space.
 - Adult aliens stand 1.7 m, praetorians 1.9 m and the queen 3 m, stooping to 1.9 m in low tunnels; her camera follows her head.
@@ -27,6 +29,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A body on a pushed or pulled bed now moves with the bed instead of staying behind.
 - A wheelchair's rider no longer slips in front of its backrest or behind it at random, nor sways and bobs as if walking.
 - An alien queen's neurotoxin spit and shots now fly where she looks instead of falling short.
 - Alien eggs sit on the floor instead of hanging above it.

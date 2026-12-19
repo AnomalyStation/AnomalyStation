@@ -278,8 +278,8 @@ public class BucklingTests
         var surgeon = r.Dummy(7, 4);
         r.In(() =>
         {
-            // the radial on the lying patient is Turn over (DV690), on a standing body Turn around (DV703; Integration/TurnAroundGameplayTests turns them)
-            Assert.Contains(RadialExtras.Of(surgeon, other), e => e.Kind == RadialExtra.TurnOver);
+            // a patient on a table lies face up and is not turned over (DV1721); a standing body is turned around (DV703; Integration/TurnAroundGameplayTests turns them)
+            Assert.DoesNotContain(RadialExtras.Of(surgeon, other), e => e.Kind == RadialExtra.TurnOver);
             Assert.DoesNotContain(RadialExtras.Of(surgeon, other), e => e.Kind == RadialExtra.TurnAround);
             Assert.Contains(RadialExtras.Of(other, surgeon), e => e.Kind == RadialExtra.TurnAround);
             Waiting.NoSleep(table.unbuckle_mob(other));

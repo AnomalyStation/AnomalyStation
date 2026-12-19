@@ -38,6 +38,8 @@ public partial class GameScene : Node3D
     private IWorldFeed _feed;
     private MapRenderer _map;
     private EntityLayer _entities;
+    private Vector3 _lyingEyeShift;
+    private Vector3 _orbitShift; // DV1721: the eased move of the third-person centre to past the lying head // DV1721: the eased move of the lying first-person eye to the head
     private BuildGhost _buildGhost;
     private IconLibrary _ghostIcons;
     // Third-person play (the owner, 2026-10-16): the own mob's line of sight and its shade (Space Station 14's FOV).
@@ -1059,7 +1061,8 @@ public partial class GameScene : Node3D
         ReplicaEntity body = null;
         bool onTurf = own != 0 && _feed.Replica.TryGet(own, out body);
         _entities.OwnBodyInView = _rig.Camera != null && LookDown.ShowsOwnBody(_rig.Pitch, _rig.FovDegrees, _rig.Camera.Near, _rig.EyeUp, _rig.Mode == CameraMode.FirstPerson,
-            onTurf, ghost, observing, PostureBits.IsLying(pose.Posture), PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f);
+            onTurf, ghost, observing, PostureBits.IsLying(pose.Posture), PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f)
+            || _rig.Mode == CameraMode.FirstPerson && onTurf && !ghost && !observing && _entities.OwnOnBed; // DV1721: lying on a bed, the own body is seen
         _ownBodyShowable = LookDown.CanShowOwnBody(_rig.Mode == CameraMode.FirstPerson, onTurf, ghost, observing, PostureBits.IsLying(pose.Posture),
             PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f); // DV695: a held drag of oneself ends when the body cannot be shown
         _entities.NearView = (_rig.Mode == CameraMode.FirstPerson && hasOwn, _rig.Pitch, _rig.FovDegrees, _rig.EyeUp); // DV1442
@@ -1105,13 +1108,22 @@ public partial class GameScene : Node3D
             (float bobUp, float bobRight) = ClimbShake.Eye(now, pose.Climb);
             feet += new Vector3(MathF.Cos(_rig.Yaw) * bobRight, bobUp, -MathF.Sin(_rig.Yaw) * bobRight);
         }
+        // DEVIATION(DV1721): lying in first person the eye is at the drawn body's head, not over its middle (eased as the body lies down or turns)
+        Vector3 headShift = Vector3.Zero;
+        if (hasOwn && _rig.Mode != CameraMode.Orbit && _entities.OwnLyingHead is Vector3 head)
+            headShift = new Vector3(head.X - feet.X, _entities.OwnOnBed ? (float)LyingTuning.BedEyeRiseMetres : 0f, head.Z - feet.Z);
+        _lyingEyeShift = headShift.LengthSquared() > 4f ? headShift : _lyingEyeShift.Lerp(headShift, Mathf.Min(1f, (float)delta * 8f));
+        feet += _lyingEyeShift;
         bool typing = _imgui?.WantsText == true || _tguiHost?.Typing == true;
         // DV127: follow the same support as the drawn patient, including the offset of an extended tray.
         var proneAnchor = _rig.Mode == CameraMode.Orbit && onTurf && !ghost && !observing && !EditorOn ? _entities.ProneOrbitAnchor : null;
         bool steadyOrbit = aiView && !throughLens && _rig.Mode == CameraMode.Orbit;
         bool aiOrbit = steadyOrbit && stationAiEye;
         _aiWallCrossing = aiOrbit && _options.AiWallCrossing;
-        _rig.UpdateRig(delta, proneAnchor?.Position ?? feet, hasOwn, typing ? Vector3.Zero : FlyWish(), !typing && (EditorOn ? EditorHeld("cam.fast") : Input.IsPhysicalKeyPressed(Key.Shift)),
+        // DV1721: the lying body's centre (past its head) eased as the body turns, so the view does not swing round with each turn of its heading
+        Vector3 orbitShift = proneAnchor is { } anchored ? anchored.Position - feet : Vector3.Zero;
+        _orbitShift = (orbitShift - _orbitShift).LengthSquared() > 4f ? orbitShift : _orbitShift.Lerp(orbitShift, Mathf.Min(1f, (float)delta * 6f));
+        _rig.UpdateRig(delta, proneAnchor != null ? feet + _orbitShift : feet, hasOwn, typing ? Vector3.Zero : FlyWish(), !typing && (EditorOn ? EditorHeld("cam.fast") : Input.IsPhysicalKeyPressed(Key.Shift)),
             offsets, proneAnchor?.Body, steadyOrbit);
         if (throughLens)
         {

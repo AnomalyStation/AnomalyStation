@@ -38,14 +38,48 @@ public static class PlayerSpritePose
     {
         // The raster already contains tg's clockwise lying rotation. Its head points east at 90 degrees.
         float rotation = PostureBits.LyingAngle(posture) * (MathF.PI / 180f);
-        float head = model switch
-        {
-            "operating_table" or "station_bed" => modelYaw - MathF.PI / 2,
-            "emergency_stretcher" => modelYaw + MathF.PI / 2,
-            "morgue_tray" => modelYaw,
-            _ => -facing * (MathF.Tau / 256f)
-        };
-        return head + rotation;
+        return HeadYaw(facing, model, modelYaw) + rotation;
+    }
+
+    /// <summary>The yaw the head points at (the flat shader's convention: its up, (-sin, 0, -cos), points to the head).</summary>
+    public static float HeadYaw(byte facing, string model, float modelYaw) => model switch
+    {
+        "operating_table" or "station_bed" => modelYaw - MathF.PI / 2,
+        "emergency_stretcher" => modelYaw + MathF.PI / 2,
+        "morgue_tray" => modelYaw,
+        _ => -facing * (MathF.Tau / 256f)
+    };
+
+    /// <summary>The way <see cref="HeadYaw"/> points, east and north.</summary>
+    public static (double East, double North) HeadWay(float headYaw) => (-Math.Sin(headYaw), Math.Cos(headYaw));
+
+    /// <summary>
+    /// DEVIATION(DV1721): the lying card's picture right and up in the shaders' frame (x east, y up, z south) for tg's turned raster: its head is
+    /// at the picture's right at <paramref name="lyingAngle"/> 90 and at its left at 270, and right x up is the card's normal (toward the viewer).
+    /// </summary>
+    public static (Vec3 Right, Vec3 Up) CardBasis(in LyingFrame frame, int lyingAngle)
+    {
+        LyingVec right = frame.Axis * (lyingAngle == 270 ? -1 : 1);
+        LyingVec up = frame.Normal.Cross(right);
+        return (Shader(right), Shader(up));
+    }
+
+    /// <summary>A point or a direction (east, north, up) in the shaders' frame (x east, y up, z south).</summary>
+    public static Vec3 Shader(LyingVec v) => new(v.East, v.Up, -v.North);
+
+    /// <summary>
+    /// DEVIATION(DV1721): the frame a humanoid's card shows: its front (tg's south) seen from above when it lies face up, its back (north) when face
+    /// down, and past the side switch the side frame whose face (turned by tg's lying angle: east's face is the picture's down at 90, its up at
+    /// 270, west's the other way) points up for a body face up and down for one face down.
+    /// </summary>
+    public static byte CardDir(in LyingFrame frame, int lyingAngle, bool faceUp)
+    {
+        if (!frame.Side)
+            return faceUp ? ByondDir.South : ByondDir.North;
+        double upward = frame.Normal.Cross(frame.Axis * (lyingAngle == 270 ? -1 : 1)).Up;
+        int faceY = (upward >= 0 ? 1 : -1) * (faceUp ? 1 : -1);
+        bool east = lyingAngle == 270 ? faceY > 0 : faceY < 0;
+        return east ? ByondDir.East : ByondDir.West;
     }
 
     // self_reflection.gdshaderinc reads the mode from anomaly_self_at.w. Zero clears the hidden body.

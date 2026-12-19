@@ -66,6 +66,14 @@ public sealed class PickShape
 
     // DV127: dimensions and animation of the mesh in its own plane. Zero depth keeps the original picture tests.
     public double FlatYaw, SpriteDepth, SpriteSway;
+
+    /// <summary>
+    /// DEVIATION(DV1721): a lying body's card (Flat with a basis): the picture's right and up in the shaders' frame (x east, y up, z south),
+    /// used instead of <see cref="FlatYaw"/>'s when <see cref="LieUp"/> is not zero; <see cref="East"/>, <see cref="North"/> and <see cref="Up"/> are its origin.
+    /// </summary>
+    public Vec3 LieRight, LieUp;
+
+    private bool HasLieBasis => LieUp.Length > 0.5;
     public Affine SpriteTransform = Affine.Identity;
     public float SpriteOpacity = 1f;
     public bool SpriteBlended;
@@ -284,6 +292,23 @@ public sealed class PickShape
         t = 0;
         east = north = up = 0;
         pictureX = pictureY = 0;
+        if (HasLieBasis)
+        {
+            Vec3 normal = Cross(LieRight, LieUp);
+            var from = new Vec3(ray.OriginEast - East, ray.OriginUp - Up, North - ray.OriginNorth);
+            var along = new Vec3(ray.DirEast, ray.DirUp, -ray.DirNorth);
+            double facing = along.Dot(normal);
+            if (Math.Abs(facing) < 1e-9)
+                return false;
+            t = -from.Dot(normal) / facing;
+            if (t <= 0 || t > maxT)
+                return false;
+            Vec3 at = from + along * t;
+            east = East + at.X;
+            up = Up + at.Y;
+            north = North - at.Z;
+            return Inside(at.Dot(LieRight), at.Dot(LieUp), out pictureX, out pictureY);
+        }
         if (Math.Abs(ray.DirUp) < 1e-9)
             return false;
         t = (Up - ray.OriginUp) / ray.DirUp;
@@ -307,7 +332,13 @@ public sealed class PickShape
             return false;
 
         Vec3 right, vertical, back;
-        if (Kind == PickShapeKind.Flat)
+        if (Kind == PickShapeKind.Flat && HasLieBasis)
+        {
+            right = LieRight;
+            vertical = LieUp;
+            back = Cross(right, vertical);
+        }
+        else if (Kind == PickShapeKind.Flat)
         {
             double c = Math.Cos(FlatYaw), s = Math.Sin(FlatYaw);
             right = new Vec3(c, 0, -s);

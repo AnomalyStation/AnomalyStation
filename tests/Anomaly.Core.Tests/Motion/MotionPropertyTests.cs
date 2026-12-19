@@ -114,6 +114,7 @@ public class MotionPropertyTests
         foreach (Type type in typeof(MotionStep).Assembly.GetTypes())
         {
             if (type.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false)) continue;
+            if (type == typeof(LyingTuning)) continue; // the client's live-tuned look of a lying body, never read by the simulation
             foreach (FieldInfo field in type.GetFields(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
             {
                 if (field.IsLiteral) continue;

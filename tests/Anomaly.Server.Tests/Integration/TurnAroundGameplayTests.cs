@@ -100,15 +100,15 @@ public class TurnAroundGameplayTests(ITestOutputHelper output)
             }
             w.Run(Second);
             Assert.True(PostureBits.IsLying(Seen()));
-            AssertLyingOffers(w, alice, body, hints);
+            AssertLyingOffers(w, alice, body, hints, turnOver: false); // on a table it lies face up: neither (DV1721)
         }
     }
 
-    private void AssertLyingOffers(RealHeadlessWorld w, RealHeadlessWorld.Player alice, atom body, List<ContextHintsMessage> hints)
+    private void AssertLyingOffers(RealHeadlessWorld w, RealHeadlessWorld.Player alice, atom body, List<ContextHintsMessage> hints, bool turnOver = true)
     {
         ContextHintsMessage answer = Hover(w, alice, body, hints);
         output.WriteLine(string.Join(", ", answer.Hints.Select(h => h.Label + " " + h.Action)));
-        Assert.Contains(answer.Hints, h => h.Label == "Turn over");
+        Assert.Equal(turnOver, answer.Hints.Any(h => h.Label == "Turn over"));
         Assert.DoesNotContain(answer.Hints, h => h.Label == "Turn around");
     }
 

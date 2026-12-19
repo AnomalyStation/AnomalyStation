@@ -226,6 +226,43 @@ public class BillboardMathTests
     }
 
     [Fact]
+    public void ACrawlingBodyTurnsItsHeadTheWayItMovesAndKeepsItWhenItStops()
+    {
+        var facing = new LyingFacing();
+        Assert.Equal(0, facing.Update(true, 0)); // lies down looking north
+        facing.Moved(0.07, 0, 64); // crawls east
+        facing.Ease(0.05);
+        byte part = facing.Update(true, 128);
+        Assert.InRange(part, 1, 63); // turning, not snapped
+        for (int i = 0; i < 60; i++)
+            facing.Ease(0.05);
+        Assert.Equal(64, facing.Update(true, 128)); // it faces east, whatever the camera looks at
+        facing.Ease(1);
+        Assert.Equal(64, facing.Update(true, 200)); // stopped: it keeps that way
+        for (int i = 0; i < 40; i++)
+        {
+            facing.Moved(0.02, 0, 64);
+            facing.Moved(-0.005, 0, 64); // a frame's small correction backward: it neither flips nor turns
+            facing.Ease(0.02);
+        }
+        Assert.False(facing.OnBack);
+        Assert.Equal(64, facing.Update(true, 64));
+        facing.Moved(-0.1, 0.0, 64); // crawls west looking east: on its back, the head still east, feet first
+        facing.Ease(1);
+        Assert.True(facing.OnBack);
+        Assert.Equal(64, facing.Update(true, 64));
+        facing.Moved(-0.1, 0.0, 192); // crawls west looking west: face down again, turning round smoothly
+        facing.Ease(0.05);
+        Assert.NotEqual(192, facing.Update(true, 192));
+        for (int i = 0; i < 60; i++)
+            facing.Ease(0.05);
+        Assert.False(facing.OnBack);
+        Assert.Equal(192, facing.Update(true, 192));
+        Assert.Equal(192, facing.Update(false, 192));
+        Assert.False(facing.OnBack); // got up: forgotten
+    }
+
+    [Fact]
     public void ABigIconCentredByItsOwnOffsetsIsRecognised()
     {
         // DV49: tg's explosion (96 x 96 at -32, -32) and the singularity's stage 5 (352 x 352 at -160, -160)

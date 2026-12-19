@@ -127,7 +127,9 @@ public partial class MapRenderer
             {
                 if (record.Model is { RestOnTop: true } && record.Instances.Count > 0 && _models.TopOf(record.Model) > 0f)
                 {
-                    Vector3 tile = TileCenter(x, y, z);
+                    // measured from the model's own placed tile: a pushed or pulled bed keeps ModelOrigin there (its CarryOffset moves it),
+                    // and the body on it is drawn at the bed's drawn place already (PoseSource), so the old cell would leave the body behind
+                    Vector3 tile = TileCenter(record.Placed.X, record.Placed.Y, record.Placed.Z);
                     height = record.ModelOrigin.Y - tile.Y + _models.LieTopOf(record.Model);
                     Vector3 centre = record.ModelOrigin;
                     // The sliding tray's offset is baked into its fitted mesh, away from the tile centre.

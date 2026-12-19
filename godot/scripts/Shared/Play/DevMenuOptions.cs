@@ -63,6 +63,9 @@ public sealed class DevMenuOptions
     public int AudioVolumePercent { get; set; } = 100;
     public bool AudioMute { get; set; }
     public float AudioOcclusionFactor { get; set; } = 0.65f;
+
+    /// <summary>DV1721: the Config tab's lying creatures numbers (Anomaly.Core.Motion.LyingTuning's text); empty keeps the shipped values.</summary>
+    public string LyingTuning { get; set; } = "";
     public float AudioLowPassHz { get; set; } = 900f;
     public float AudioMuffleThreshold { get; set; } = 0.5f;
     public float AudioReverbWet { get; set; } = Anomaly.Client.Shared.Audio.ReverbPresets.DefaultWetScale;
@@ -126,6 +129,7 @@ public sealed class DevMenuOptions
         Line("audio_lowpass_hz", AudioLowPassHz.ToString("0.#", c));
         Line("audio_muffle_threshold", AudioMuffleThreshold.ToString("0.###", c));
         Line("audio_reverb_wet", AudioReverbWet.ToString("0.###", c));
+        Line("lying_changed", LyingTuning ?? "");
     }
 
     /// <summary>The text of the <c>dev.</c> lines (to see whether anything changed).</summary>
@@ -203,6 +207,15 @@ public sealed class DevMenuOptions
             case "audio_lowpass_hz": return Float(value, 100f, 20000f, v => AudioLowPassHz = v, out problem);
             case "audio_muffle_threshold": return Float(value, 0f, 1f, v => AudioMuffleThreshold = v, out problem);
             case "audio_reverb_wet": return Float(value, 0f, 2f, v => AudioReverbWet = v, out problem);
+            case "lying_changed":
+                // names, numbers and bed models: letters, digits and . _ = , ; -
+                if (value.Length > 8000 || !value.All(ch => char.IsAsciiLetterOrDigit(ch) || ch is '.' or '_' or '=' or ',' or ';' or '-'))
+                {
+                    problem = "expected name=value pairs separated by semicolons";
+                    return false;
+                }
+                LyingTuning = value;
+                return true;
         }
         problem = "unknown dev option";
         return false;
