@@ -30,6 +30,7 @@ public static partial class LocomotionSeam
         c.State.Y = (int)Math.Round(y * MotionMath.SubunitsPerTile);
         c.State.Z = (int)Dm.num(here.z);
         c.State.Slide = default;
+        c.State.Lurch = default;
         c.State.VelX = 0;
         c.State.VelY = 0;
         return true;

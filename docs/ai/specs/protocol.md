@@ -4006,3 +4006,17 @@ Not a wire change, same commit series: the client flushes its transport after an
 `Replicator.GasColourStep` from the colour last sent (DV1708).
 
 Tests: `Protocol/ProtocolV120ParamsTests`, `Net/LiteNetSocketTests` (the packed message).
+
+## 125. Version 121 (DV1710: a stumble the client predicts)
+
+tg's random steps of a drug or a spasm (`step(mob, pick(GLOB.cardinals))`: space drugs, meth and bath salts and their overdoses, mercury,
+lithium, the spasms mutation) moved a capsule mob a whole tile at once, which its client could not predict and drew as a jump. The server now
+starts a stumble on the capsule instead (`LocomotionSeam.Stumble`, `Motion.Lurch`): a push of half a tile (a tile for several steps in one
+tick) to the left or the right of where the mob faces, over 10 ticks, easing in and out, added to its walk and stopped by what stops a walk.
+The push waits 8 ticks first (`Lurch.Lead`), so a client up to 0.4 s of round trip away has the state before it moves and predicts it whole.
+
+The stumble is part of `MotionState`, so the own block's motion carries it after the slide: a byte of ticks left (0 for none, at most
+`Lurch.Total`, the lead included); when not 0, the direction east and north as two signed bytes (-127 to 127) and the reach in 1/256 tile as a byte. The client
+replays the rest of the push from each server state as it replays a slide, and tilts its view toward the push.
+
+Tests: `Motion/LurchTests`, `Protocol/ProtocolV121LurchTests`, `Integration/StumbleGameplayTests`.

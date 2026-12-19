@@ -1452,7 +1452,7 @@ public partial class datum_reagent_mercury : datum_reagent
         var mob = (mob_living_carbon)affected_mob;
         // tg bug kept (D86): HAS_TRAIT(src, ...) reads the reagent's traits, not the mob's, so an immobilized mob still steps
         if (!HAS_TRAIT(this, TRAIT_IMMOBILIZED) && isturf(mob.loc) && !isgroundlessturf(mob.loc))
-            await step(mob, Dm.num(pick(GLOB.cardinals)));
+            await LocomotionSeam.Stumble(mob); // DEVIATION(DV1710): tg's step(mob, pick(GLOB.cardinals))
         if (SPT_PROB(3.5f, seconds_per_tick))
             await mob.emote(pick("twitch", "drool", "moan"));
         if (Dm.truthy(await mob.adjust_organ_loss(ORGAN_SLOT_BRAIN, 0.5f * Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick))))
@@ -1513,7 +1513,7 @@ public partial class datum_reagent_lithium : datum_reagent
         object dot = await base.on_mob_life(affected_mob, seconds_per_tick, metabolization_ratio);
         var mob = (mob_living_carbon)affected_mob;
         if (!HAS_TRAIT(mob, TRAIT_IMMOBILIZED) && isturf(mob.loc) && !isgroundlessturf(mob.loc))
-            await step(mob, Dm.num(pick(GLOB.cardinals)));
+            await LocomotionSeam.Stumble(mob); // DEVIATION(DV1710): tg's step(mob, pick(GLOB.cardinals))
         if (SPT_PROB(2.5f, seconds_per_tick))
             await mob.emote(pick("twitch", "drool", "moan"));
         return dot;

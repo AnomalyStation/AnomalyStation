@@ -282,7 +282,9 @@ public static class ProtocolVersion
     /// (<see cref="NetField.VisChildren"/>), which the client hit-tests in the entity's picture: a click on the steak on a griddle names the steak.
     /// Version 120 (docs/ai/specs/protocol.md section 124): the own block's motion parameters travel only when they changed, and the
     /// transport packs a large server-to-client message (Brotli; a join's MapGrid and Snapshot).
-    public const ushort Current = 120;
+    /// Version 121 (docs/ai/specs/protocol.md section 125): the own motion state carries a stumble in progress (DV1710: a drug's random step as a
+    /// push to one side), which the client predicts.
+    public const ushort Current = 121;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

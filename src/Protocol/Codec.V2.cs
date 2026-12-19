@@ -836,6 +836,18 @@ public static partial class Codec
         {
             throw Bad("a slide that is not active carries a target");
         }
+        // version 121 (DV1710): a stumble in progress, its ticks left (0: none), then its direction and reach
+        w.WriteByte(state.Lurch.TicksLeft);
+        if (state.Lurch.Active)
+        {
+            w.WriteByte((byte)state.Lurch.DirX);
+            w.WriteByte((byte)state.Lurch.DirY);
+            w.WriteByte(state.Lurch.Reach);
+        }
+        else if (state.Lurch != default)
+        {
+            throw Bad("a stumble that is not active carries a push");
+        }
 
         // version 120: the parameters follow only when they differ from the last ones sent (the packed byte's parameter bits are then unread)
         w.WriteByte(paramsOmitted ? (byte)0 : (byte)1);
@@ -950,6 +962,16 @@ public static partial class Codec
             if (ticks < 1 || ticks > ushort.MaxValue)
                 throw Bad("an active slide with ticks left outside 1 to 65535");
             state.Slide = new Slide(targetX, targetY, (ushort)ticks);
+        }
+        byte lurchTicks = r.ReadByte(); // version 121 (DV1710)
+        if (lurchTicks > Lurch.Total)
+            throw Bad("a stumble with more ticks left than a whole one");
+        if (lurchTicks > 0)
+        {
+            sbyte dirX = (sbyte)r.ReadByte(), dirY = (sbyte)r.ReadByte();
+            if (dirX == sbyte.MinValue || dirY == sbyte.MinValue)
+                throw Bad("a stumble's direction outside -127 to 127");
+            state.Lurch = new Lurch(dirX, dirY, r.ReadByte(), lurchTicks);
         }
 
         byte hasParams = r.ReadByte(); // version 120

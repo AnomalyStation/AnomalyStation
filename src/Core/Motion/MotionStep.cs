@@ -370,6 +370,18 @@ public static class MotionStep
         bool belted = walking && Belt(in state, in input, in parameters, ref wishX, ref wishY);
         // DV357: the wind and a gravity pull carry it too; its own wish is added, so it can lean against a weaker one.
         belted |= walking && Blow(in state, in parameters, ref wishX, ref wishY);
+        // DV1710: a stumble pushes it aside, keys or not; its own wish is added, so it can lean against it.
+        if (state.Lurch.Active)
+        {
+            if (walking && parameters.CanMove)
+            {
+                (int lx, int ly) = state.Lurch.StepOf();
+                wishX += lx;
+                wishY += ly;
+                belted = true;
+            }
+            state.Lurch = state.Lurch.Next();
+        }
 
         // The standing capsules near the whole path (a prone capsule takes no part, D51), gathered once.
         List<CapsuleObstacle> others = null;
@@ -501,6 +513,7 @@ public static class MotionStep
         state.X = Math.Clamp(state.X, cx - Half + r, cx + Half - 1 - r);
         state.Y = Math.Clamp(state.Y, cy - Half + r, cy + Half - 1 - r);
         state.Slide = default;
+        state.Lurch = default;
         state.Stop(); // DV263
     }
 
@@ -529,6 +542,7 @@ public static class MotionStep
         int fromY = state.Slide.Active ? MotionMath.TileOf(state.Slide.TargetY) : state.TileY;
         if (toZ == state.Z && toX == fromX && toY == fromY)
             return;
+        state.Lurch = default; // DV1710: tg moved the mob; its stumble ends
         int tiles = Math.Max(Math.Abs(toX - fromX), Math.Abs(toY - fromY));
         // DEVIATION(DV370): a move to another level onto the tile under, over or beside the capsule (tg's stairs, a fall, a ladder) keeps
         // where on the tile it stands, brought into the new tile, and its speed: the climb up the stairs' flight goes on where the level

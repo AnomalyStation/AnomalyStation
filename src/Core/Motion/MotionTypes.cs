@@ -106,6 +106,64 @@ public readonly record struct Slide(int TargetX, int TargetY, ushort TicksLeft)
 }
 
 /// <summary>
+/// DEVIATION(DV1710): a stumble in progress, a drug's or a spasm's random step (tg's <c>step(mob, pick(GLOB.cardinals))</c>) played as a push
+/// of the walking capsule to one side over <see cref="Ticks"/> ticks, easing in and out, instead of a jump to the next tile. It is part of the
+/// state, so the client's prediction replays it from each server state as it replays a slide; the push waits <see cref="Lead"/> ticks first, so
+/// the client has the state before it starts and predicts it whole.
+/// </summary>
+/// <param name="DirX">The push's direction east, -127 to 127 (a unit vector times 127).</param>
+/// <param name="DirY">The direction north.</param>
+/// <param name="Reach">How far the whole push carries the capsule when nothing stops it, in 1/256 tile.</param>
+/// <param name="TicksLeft">Ticks until the push ends, its <see cref="Lead"/> included.</param>
+public readonly record struct Lurch(sbyte DirX, sbyte DirY, byte Reach, byte TicksLeft)
+{
+    /// <summary>The ticks of a whole push (half a second at 20 ticks a second).</summary>
+    public const byte Ticks = 10;
+
+    /// <summary>The ticks the push waits before it starts: a round trip of up to 0.4 s brings it to the client before it moves the capsule.</summary>
+    public const byte Lead = 8;
+
+    /// <summary>The ticks of a stumble from its start: the lead and the push.</summary>
+    public const byte Total = Lead + Ticks;
+
+    /// <summary>The reach of one of tg's random steps: half a tile (a metre), a stumble rather than tg's whole tile.</summary>
+    public const byte StepReach = 128;
+
+    // The profile's weights sum: min(k, Ticks + 1 - k) over k = 1 .. Ticks.
+    private const int WeightSum = (Ticks / 2) * (Ticks / 2 + 1);
+
+    /// <summary>True while a push runs.</summary>
+    public bool Active => TicksLeft > 0;
+
+    /// <summary>
+    /// A push of <paramref name="reach"/> subunits to the right (or the left) of a body facing <paramref name="yaw"/> (a compass bearing,
+    /// 65536 per turn).
+    /// </summary>
+    public static Lurch Sideways(ushort yaw, bool right, byte reach = StepReach)
+    {
+        (float fx, float fy) = MotionMath.Facing(yaw);
+        float sx = right ? fy : -fy, sy = right ? -fx : fx; // the right of (fx, fy) on a map with y north
+        return new Lurch((sbyte)MathF.Round(sx * 127), (sbyte)MathF.Round(sy * 127), reach, Total);
+    }
+
+    /// <summary>The tick of the push this one is, 1 to <see cref="Ticks"/>; 0 or less while it waits (and when none runs).</summary>
+    public int PushTick => Active ? Total - TicksLeft + 1 - Lead : 0;
+
+    /// <summary>This tick's share of the push, in subunits (integers only: the server and the prediction agree).</summary>
+    public (int X, int Y) StepOf()
+    {
+        int k = PushTick;
+        if (k < 1)
+            return (0, 0);
+        int weight = Math.Min(k, Ticks + 1 - k);
+        return (DirX * Reach * weight / (127 * WeightSum), DirY * Reach * weight / (127 * WeightSum));
+    }
+
+    /// <summary>The push after one more tick.</summary>
+    public Lurch Next() => TicksLeft > 1 ? this with { TicksLeft = (byte)(TicksLeft - 1) } : default;
+}
+
+/// <summary>
 /// The state of one capsule: everything the controller needs from one tick to the next, quantized, a plain value. The
 /// server keeps one per capsule mob (the locomotion bridge); a client predicts its own (D103) and the server sends the
 /// authoritative one after <c>lastInputSeq</c> in the session's private block (D40: only to its owner).
@@ -136,6 +194,9 @@ public struct MotionState
 
     /// <summary>A tg-made displacement in progress (<see cref="Slide.Active"/>).</summary>
     public Slide Slide;
+
+    /// <summary>DV1710: a stumble in progress (<see cref="Lurch.Active"/>).</summary>
+    public Lurch Lurch;
 
     /// <summary>
     /// Ticks until the next attempt to step into a blocked face the player presses into (D105: "pressing into a blocked

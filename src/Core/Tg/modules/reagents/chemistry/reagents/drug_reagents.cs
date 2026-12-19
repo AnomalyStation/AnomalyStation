@@ -37,7 +37,7 @@ public partial class datum_reagent_drug_space_drugs : datum_reagent_drug
         var mob = (mob_living_carbon)affected_mob;
         await mob.set_drugginess(30 * SECONDS * Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick));
         if (isturf(mob.loc) && !isspaceturf(mob.loc) && !HAS_TRAIT(mob, TRAIT_IMMOBILIZED) && SPT_PROB(5, seconds_per_tick))
-            await step(mob, Dm.num(pick(GLOB.cardinals)));
+            await LocomotionSeam.Stumble(mob); // DEVIATION(DV1710): tg's step(mob, pick(GLOB.cardinals))
         if (SPT_PROB(3.5f, seconds_per_tick))
             await mob.emote(pick("twitch", "drool", "moan", "giggle"));
         return dot;
@@ -269,8 +269,7 @@ public partial class datum_reagent_drug_methamphetamine : datum_reagent_drug
         float k = Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick);
         if (!HAS_TRAIT(affected_mob, TRAIT_IMMOBILIZED) && !ismovable(affected_mob.loc))
         {
-            for (float i = 1; i <= round(2.67f * k, 1); i++)
-                await step(affected_mob, Dm.num(pick(GLOB.cardinals)));
+            await LocomotionSeam.Stumble(affected_mob, (int)round(2.67f * k, 1)); // DEVIATION(DV1710): tg's steps in a loop
         }
         if (SPT_PROB(10, seconds_per_tick))
             await affected_mob.emote("laugh");
@@ -329,8 +328,7 @@ public partial class datum_reagent_drug_bath_salts : datum_reagent_drug
             dot = UPDATE_MOB_HEALTH;
         if (!HAS_TRAIT(mob, TRAIT_IMMOBILIZED) && !ismovable(mob.loc))
         {
-            await step(mob, Dm.num(pick(GLOB.cardinals)));
-            await step(mob, Dm.num(pick(GLOB.cardinals)));
+            await LocomotionSeam.Stumble(mob, 2); // DEVIATION(DV1710): tg's two step(mob, pick(GLOB.cardinals))
         }
         return dot;
     }
@@ -343,8 +341,7 @@ public partial class datum_reagent_drug_bath_salts : datum_reagent_drug
         await affected_mob.adjust_hallucinations(10 * SECONDS * k);
         if (!HAS_TRAIT(affected_mob, TRAIT_IMMOBILIZED) && !ismovable(affected_mob.loc))
         {
-            for (float i = 1; i <= round(8 * k, 1); i++)
-                await step(affected_mob, Dm.num(pick(GLOB.cardinals)));
+            await LocomotionSeam.Stumble(affected_mob, (int)round(8 * k, 1)); // DEVIATION(DV1710): tg's steps in a loop
         }
         if (SPT_PROB(10, seconds_per_tick))
             await affected_mob.emote(pick("twitch", "drool", "moan"));

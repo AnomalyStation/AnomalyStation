@@ -610,7 +610,7 @@ public sealed class MotionPredictor
 
     private static bool SameBits(in MotionState a, in MotionState b)
         => a.X == b.X && a.Y == b.Y && a.Z == b.Z && a.Yaw == b.Yaw && a.Posture == b.Posture && a.Driver == b.Driver
-           && a.Slide == b.Slide && a.PressTimer == b.PressTimer && a.VelX == b.VelX && a.VelY == b.VelY;
+           && a.Slide == b.Slide && a.Lurch == b.Lurch && a.PressTimer == b.PressTimer && a.VelX == b.VelX && a.VelY == b.VelY;
 }
 
 /// <summary>

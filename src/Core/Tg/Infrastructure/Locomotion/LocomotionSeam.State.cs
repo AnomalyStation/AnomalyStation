@@ -180,6 +180,13 @@ public static partial class LocomotionSeam
             h.Add(State.Slide.TargetY);
             h.Add((int)State.Slide.TicksLeft);
             h.Add((int)State.PressTimer);
+            if (State.Lurch.Active)
+            {
+                h.Add((int)State.Lurch.DirX); // DV1710: hashed only while one runs, so a world without one hashes as before
+                h.Add((int)State.Lurch.DirY);
+                h.Add((int)State.Lurch.Reach);
+                h.Add((int)State.Lurch.TicksLeft);
+            }
             if (State.VelX != 0 || State.VelY != 0)
             {
                 h.Add(State.VelX); // DV263: hashed only when moving, so a world without a ramp hashes as before

@@ -694,7 +694,7 @@ public partial class datum_status_effect_spasms : datum_status_effect
                 if (Dm.truthy(Dm.bitand(owner.mobility_flags, MOBILITY_MOVE)) && isturf(owner.loc))
                 {
                     to_chat(owner, span_warning(I18n.T("Your leg spasms!")));
-                    await step(owner, Dm.num(pick(GLOB.cardinals)));
+                    await LocomotionSeam.Stumble(owner); // DEVIATION(DV1710): tg's step(owner, pick(GLOB.cardinals))
                 }
                 break;
             case 2:

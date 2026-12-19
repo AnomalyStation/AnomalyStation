@@ -218,7 +218,7 @@ public sealed class PlaySession
         Camera.InExosuit = _replica.TryGet(_replica.OwnEntity, out ReplicaEntity body) && body.IsExosuit();
         if (!Prediction.Active || Prediction.TileDriven)
         {
-            Camera.Sway = Camera.Tremor = 0f;
+            Camera.Sway = Camera.Tremor = Camera.Stumble = 0f;
             return Camera.Update(dtSeconds, false, 0f, false);
         }
         (float x, float y, int z) = Prediction.RenderPosition();
@@ -246,6 +246,7 @@ public sealed class PlaySession
         bool floating = Prediction.Weightless;
         Camera.Sway = Prediction.Params.Sway / 255f; // DV1436: the dizzy view and the jitter's tremble
         Camera.Tremor = Prediction.Params.Tremor / 255f;
+        Camera.Stumble = CameraLayer.StumbleLean(Prediction.Predicted.Lurch, Prediction.Yaw); // DV1710
         return Camera.Update(dtSeconds, lying, _ownSpeed, !lying && !floating && Prediction.Params.CanMove, floating, floating ? _ownSideways : 0f);
     }
 

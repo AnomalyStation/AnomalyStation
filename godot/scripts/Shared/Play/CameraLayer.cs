@@ -1,3 +1,5 @@
+using Anomaly.Core.Motion;
+
 namespace Anomaly.Client.Shared;
 
 // Owner: M2 P8 (client play). Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
@@ -196,6 +198,31 @@ public sealed class CameraLayer
     public float Tremor { get; set; }
 
     public const float SwayYawRadians = 0.122f, SwayPitchRadians = 0.07f, SwayRollRadians = 0.061f, TremorRadians = 0.004f;
+
+    /// <summary>
+    /// DV1710: how hard the own mob stumbles to the view's right now, -1 (left) to 1 (<see cref="StumbleLean"/>): the view leans into it,
+    /// up to <see cref="StumbleRollRadians"/>, as a body losing its balance.
+    /// </summary>
+    public float Stumble { get; set; }
+
+    /// <summary>DV1710: the largest lean of the view into a stumble, radians (6 degrees).</summary>
+    public const float StumbleRollRadians = 0.105f;
+
+    private float _stumbleNow;
+
+    /// <summary>
+    /// DV1710: the stumble's push to the right of a view facing <paramref name="yaw"/> (a compass bearing, 65536 per turn), -1 to 1, rising and
+    /// falling over the push (a half sine of its ticks).
+    /// </summary>
+    public static float StumbleLean(Lurch lurch, ushort yaw)
+    {
+        int k = lurch.PushTick;
+        if (k < 1)
+            return 0f;
+        float bearing = yaw / 65536f * 2f * MathF.PI;
+        float side = (lurch.DirX * MathF.Cos(bearing) - lurch.DirY * MathF.Sin(bearing)) / 127f; // the view's right is (cos, -sin) in east and north
+        return Math.Clamp(side, -1f, 1f) * MathF.Sin(MathF.PI * k / (Lurch.Ticks + 1)) * Math.Min(1f, lurch.Reach / (float)Lurch.StepReach);
+    }
 
     private float _swayNow, _tremorNow, _swayClock, _swayPitch, _swayYaw;
 
@@ -475,6 +502,9 @@ public sealed class CameraLayer
         AdvanceRecoil(dt);
         Kick.Advance(dt);
         roll += AdvanceSway(dt); // DV1436: the dizzy view's sway and the jitter's tremble
+        // DV1710: the lean into a stumble, eased (the push's ticks come 20 a second), negative to the right as the zero-g lean
+        _stumbleNow += (Math.Clamp(Stumble, -1f, 1f) - _stumbleNow) * Math.Min(1f, dt * 12f);
+        roll -= StumbleRollRadians * _stumbleNow;
         AdvanceHeave(dt); // DV1437
 
         return new CameraOffsets(right, _eye + up, Kick.Forward, roll + Kick.Roll)

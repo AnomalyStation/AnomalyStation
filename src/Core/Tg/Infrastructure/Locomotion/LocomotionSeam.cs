@@ -114,6 +114,28 @@ public static partial class LocomotionSeam
     }
 
     /// <summary>
+    /// DEVIATION(DV1710): tg's random stumble (<c>step(mob, pick(GLOB.cardinals))</c> of a drug or a spasm) for a mob the bridge walks: a push
+    /// to the left or the right of where it faces (<see cref="Motion.Lurch"/>), which its client predicts, instead of a jump to the next tile.
+    /// <paramref name="steps"/> of tg's steps in one tick make one push of half a tile each, at most a tile. A mob without a capsule takes tg's
+    /// steps. Returns the last step's answer, or true for a push.
+    /// </summary>
+    public static async DmTask<object> Stumble(mob_living mob, int steps = 1)
+    {
+        if (steps < 1)
+            return Dm.FALSE;
+        World world = World.CurrentOrNull;
+        if (mob != null && world != null && mob.loc is turf && Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c) && ReferenceEquals(c.Mob, mob))
+        {
+            c.State.Lurch = Motion.Lurch.Sideways(c.State.Yaw, Dm.prob(50), (byte)Math.Min(255, Motion.Lurch.StepReach * steps));
+            return Dm.TRUE;
+        }
+        object moved = Dm.FALSE;
+        for (int i = 0; i < steps; i++)
+            moved = await Builtins.step(mob, Dm.num(Dm.pick(GLOB.cardinals)));
+        return moved;
+    }
+
+    /// <summary>
     /// Whether the player walks <paramref name="mob"/>'s capsule (a held wish the gate lets move): what tg reads from <c>client.move_delay</c>
     /// being ahead (client/Move's steps push it; a capsule's do not, DV15), as the wind's resistance does (living.dm:1115).
     /// </summary>
