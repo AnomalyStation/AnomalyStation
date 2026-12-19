@@ -98,7 +98,7 @@ public sealed class WorldPicker : IWorldPicker
 
     /// <summary>
     /// The tile of the seat the own mob is buckled to (0, 0, 0: none). The eye sits inside the seat's model, so its boxes (a wing chair's wing, an
-    /// armrest) stood across the view of what is beside it: a model on this tile gives the click to the next thing of another tile the ray meets
+    /// armrest) stood across the view of what is beside it: a model on this tile gives the click to the next thing of another tile or on a wall the ray meets
     /// past it (the piano beside the chair), and keeps it otherwise (looking down at the seat, whose click unbuckles).
     /// </summary>
     public (int X, int Y, int Z) SeatTile { get; set; }
@@ -112,7 +112,7 @@ public sealed class WorldPicker : IWorldPicker
             return Covered(hit);
         // only a thing of another tile: what lies under the seat on its own tile never takes the click from it (a click on the seat unbuckles)
         PickHit past = Pick(own, exclude, seat.EntityId, true, 0);
-        if (past.IsHit && (past.X, past.Y, past.Z) != SeatTile)
+        if (past.IsHit && ((past.X, past.Y, past.Z) != SeatTile || LastShape is { OnWall: true }))
             return Covered(past);
         LastShape = seat;
         return Covered(hit);
@@ -339,6 +339,21 @@ public sealed class WorldPicker : IWorldPicker
             }
             if (top != null && !OtherTileBefore(ray, best, topT, exclude, skip, z))
                 (best, bestT, bestE, bestN, bestU, bestIx, bestIy, bestPx, bestPy) = (top, topT, topE, topN, topU, topIx, topIy, topPx, topPy);
+        }
+        // A model around the eye (the seat one sits or stands in) is never entered, so the ray passed through it to the floor under it. It takes
+        // the click where the ray leaves it when the ray would end on its own tile; a thing of another tile or on a wall beyond it keeps it, and a ray
+        // that ends nowhere picks nothing (a click into space would unbuckle). shortcut: only the first such model counts, enough for one seat.
+        foreach (PickShape shape in _shapes)
+        {
+            if (!shape.Yields || Skipped(shape, exclude, skip) || shape.TileZ != z
+                || !shape.TryExit(ray, ray.MaxMetres, out double t, out double e, out double n, out double u, out byte ix, out byte iy))
+                continue;
+            bool ownTile = best != null ? SameTile(best, shape) && !best.OnWall && bestT >= t
+                : !(wallHit && tWall <= tLimit) && limitSurface != PickSurface.None
+                  && (PickGrid.CellOf(ray.OriginEast + ray.DirEast * tLimit), PickGrid.CellOf(ray.OriginNorth + ray.DirNorth * tLimit)) == (shape.TileX, shape.TileY);
+            if (ownTile)
+                (best, bestT, bestE, bestN, bestU, bestIx, bestIy, bestPx, bestPy) = (shape, t, e, n, u, ix, iy, ix, iy);
+            break;
         }
         if (best != null)
         {

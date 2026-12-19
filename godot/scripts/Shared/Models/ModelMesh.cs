@@ -303,6 +303,7 @@ public static class ModelMesh
                     box.MinEast, box.MinNorth, Math.Max(0, box.MinUp - floor),
                     box.MaxEast, box.MaxNorth, Math.Min(box.WallHeight, box.MaxUp - floor), box.WallHeight);
                 local.Yields = box.Yields;
+                local.OnWall = box.OnWall;
                 for (int x = PickGrid.CellOf(box.MinEast); x <= PickGrid.CellOf(box.MaxEast); x++)
                     for (int y = PickGrid.CellOf(box.MinNorth); y <= PickGrid.CellOf(box.MaxNorth); y++)
                     {

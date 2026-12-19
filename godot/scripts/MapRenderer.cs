@@ -3619,7 +3619,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 case PlacedKind.Piece when p.Shape == RenderKind.LightFixture:
                     {
                         PieceBox lamp = PieceBoxes.Lamp(p, record.LampHalfWidth, record.LampHalfHeight);
-                        into.Add(PickShape.BoxOf(p.EntityId, PickSurface.Piece, p.X, p.Y, p.Z, cx + lamp.MinEast, cy + lamp.MinNorth, lamp.MinUp, cx + lamp.MaxEast, cy + lamp.MaxNorth, lamp.MaxUp, wall));
+                        PickShape fixture = PickShape.BoxOf(p.EntityId, PickSurface.Piece, p.X, p.Y, p.Z, cx + lamp.MinEast, cy + lamp.MinNorth, lamp.MinUp, cx + lamp.MaxEast, cy + lamp.MaxNorth, lamp.MaxUp, wall);
+                        fixture.OnWall = p.Face != 0;
+                        into.Add(fixture);
                         break;
                     }
                 case PlacedKind.Piece:
@@ -3646,7 +3648,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                         bool alongX = p.Face is ByondDirConst.North or ByondDirConst.South;
                         double e0 = alongX ? at.X - halfThick : Math.Min(wallEast, wallEast - fx * depth), e1 = alongX ? at.X + halfThick : Math.Max(wallEast, wallEast - fx * depth);
                         double n0 = alongX ? Math.Min(wallNorth, wallNorth - fy * depth) : -at.Z - halfThick, n1 = alongX ? Math.Max(wallNorth, wallNorth - fy * depth) : -at.Z + halfThick;
-                        into.Add(PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, e0, n0, up - height / 2, e1, n1, up + height / 2, wall));
+                        PickShape fin = PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, e0, n0, up - height / 2, e1, n1, up + height / 2, wall);
+                        fin.OnWall = true;
+                        into.Add(fin);
                     }
                     break;
                 case PlacedKind.WallDecal:
@@ -3658,9 +3662,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                         bool alongX = p.Face is ByondDirConst.North or ByondDirConst.South;
                         // as wide as the picture along the wall: a large painting's 64 pixels cover two walls
                         double halfAlong = Math.Max(0.5, _atlas.PixelSizeOf(record.PictureId).Width * (TileSpace.TileSize / 32.0) / 2), halfThick = 0.08;
-                        into.Add(PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z,
+                        PickShape decal = PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z,
                             east - (alongX ? halfAlong : halfThick), north - (alongX ? halfThick : halfAlong), up - height / 2,
-                            east + (alongX ? halfAlong : halfThick), north + (alongX ? halfThick : halfAlong), up + height / 2, wall));
+                            east + (alongX ? halfAlong : halfThick), north + (alongX ? halfThick : halfAlong), up + height / 2, wall);
+                        decal.OnWall = true;
+                        into.Add(decal);
                     }
                     break;
                 case PlacedKind.FloorDecal:
@@ -3727,6 +3733,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 PickShape shape = PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, box.Position.X, -box.End.Z, box.Position.Y - floor,
                     box.End.X, -box.Position.Z, box.End.Y - floor, wall);
                 shape.Yields = true;
+                shape.OnWall = p.Kind == PlacedKind.WallDecal;
                 into.Add(shape);
             }
             any = true;

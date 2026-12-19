@@ -333,6 +333,41 @@ public class WorldPickerTests
     }
 
     [Fact]
+    public void TheSeatAroundTheEyeTakesTheClickOnItsOwnTileOnly()
+    {
+        // A shuttle seat whose model reaches over the eye of whoever sits or stands in it: the ray never entered its box and went on to the floor.
+        double east = PickFixture.CentreOf(6), north = PickFixture.CentreOf(3);
+        PickShape seat = PickShape.BoxOf(30, PickSurface.StaticProp, 6, 3, 1, east - 0.9, north - 0.9, 0, east + 0.9, north + 0.9, 1.8, 2.0);
+        seat.Yields = true;
+        PickShape piano = PickShape.BoxOf(31, PickSurface.StaticProp, 5, 3, 1, PickFixture.CentreOf(5) - 0.9, north - 0.6, 0, PickFixture.CentreOf(5) + 0.9, north + 0.6, 1.2, 2.0);
+        piano.Yields = true;
+        var world = new PickFixture();
+        world.AddStatic(seat);
+        world.AddStatic(piano);
+        foreach (WorldPicker picker in new[] { new WorldPicker(world), new WorldPicker(world) { SeatTile = (6, 3, 1) } })
+        {
+            Assert.Equal(30, picker.Pick(PickFixture.RayTo(6, 3, east + 0.1, north - 0.3, 0), exclude: 1).Id);
+            Assert.Same(seat, picker.LastShape);
+            Assert.Equal(31, picker.Pick(PickFixture.RayTo(6, 3, PickFixture.CentreOf(5), north, 1.0), exclude: 1).Id);
+            PickHit floor = picker.Pick(PickFixture.RayTo(6, 3, east, PickFixture.CentreOf(1), 0), exclude: 1);
+            Assert.Equal((TargetKind.Turf, 6, 1), (floor.Kind, floor.X, floor.Y));
+            Assert.False(picker.Pick(PickFixture.RayTo(6, 3, east + 100, north, 1.2), exclude: 1).IsHit); // nowhere: no click on the seat
+        }
+        // An escape pod: its control computer hangs on the wall of the seat's own tile (pixel_x -32), before the seated eye.
+        PickShape console = PickShape.BoxOf(32, PickSurface.StaticProp, 6, 3, 1, east - 0.5, north + 0.92, 0.8, east + 0.5, north + 1.0, 1.6, 2.0);
+        console.OnWall = true;
+        world.AddStatic(console);
+        foreach (WorldPicker picker in new[] { new WorldPicker(world), new WorldPicker(world) { SeatTile = (6, 3, 1) } })
+            Assert.Equal(32, picker.Pick(PickFixture.RayTo(6, 3, east, north + 1.0, 1.2), exclude: 1).Id);
+        // a model drawn there instead, behind a box of the seat that stands before the eye
+        PickShape restraint = PickShape.BoxOf(30, PickSurface.StaticProp, 6, 3, 1, east - 0.5, north + 0.3, 1.0, east + 0.5, north + 0.5, 1.4, 2.0);
+        restraint.Yields = true;
+        console.Yields = true;
+        world.AddStatic(restraint);
+        Assert.Equal(32, new WorldPicker(world) { SeatTile = (6, 3, 1) }.Pick(PickFixture.RayTo(6, 3, east, north + 1.0, 1.2), exclude: 1).Id);
+    }
+
+    [Fact]
     public void ADoorBehindAModelOnItsTileDoesNotTakeTheClick()
     {
         // The owner's report (2026-11-05): MetaStation's Cargo Desk, a bell on a table with an open firelock and shutters and a shut windoor on the far edge: the

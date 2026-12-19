@@ -121,6 +121,9 @@ public sealed class PickShape
     /// <summary>A thing lying on the floor's layers (a pipe, a cable, a blood pool): drawn under the tile's objects, so a model's box never yields to it.</summary>
     public bool OnFloor;
 
+    /// <summary>Hung on a wall face of its tile (a sign, a wall console, a lamp): never under a seat of its tile, so a seat around the eye does not keep the click from it.</summary>
+    public bool OnWall;
+
     /// <summary>The height of the level's walls (a box's vertical icon pixels are its share of it).</summary>
     public double WallHeight = 2.0;
 
@@ -476,14 +479,25 @@ public sealed class PickShape
     private static bool Opaque(Raster test, int row, int col)
         => col >= 0 && col < test.Width && test.Pixels[(row * test.Width + col) * 4 + 3] >= BillboardMath.PickAlpha;
 
-    private bool HitBox(in PickRay ray, double maxT, out double t, out double east, out double north, out double up, out byte iconX, out byte iconY)
+    /// <summary>
+    /// Where a ray whose eye is inside this box leaves it within <paramref name="maxT"/> (a seat's model around the eye of its rider); false for any
+    /// other shape or an eye outside the box. <see cref="TryHit(in PickRay, double, out double, out double, out double, out double, out byte, out byte)"/> never hits from inside.
+    /// </summary>
+    public bool TryExit(in PickRay ray, double maxT, out double t, out double east, out double north, out double up, out byte iconX, out byte iconY)
+    {
+        if (Kind == PickShapeKind.Box)
+            return HitBox(ray, maxT, out t, out east, out north, out up, out iconX, out iconY, fromInside: true);
+        (t, east, north, up, iconX, iconY) = (0, 0, 0, 0, 0, 0);
+        return false;
+    }
+
+    private bool HitBox(in PickRay ray, double maxT, out double t, out double east, out double north, out double up, out byte iconX, out byte iconY, bool fromInside = false)
     {
         t = 0;
         east = north = up = 0;
         iconX = iconY = 0;
-        double tMin = 0, tMax = maxT;
-        int axis = -1;
-        double sign = 0;
+        double tMin = 0, tMax = double.MaxValue;
+        int axis = -1, exitAxis = -1;
         for (int a = 0; a < 3; a++)
         {
             double o = a == 0 ? ray.OriginEast : a == 1 ? ray.OriginNorth : ray.OriginUp;
@@ -497,26 +511,33 @@ public sealed class PickShape
                 continue;
             }
             double t1 = (lo - o) / d, t2 = (hi - o) / d;
-            double s = d > 0 ? -1 : 1; // the face the ray enters through: -axis when moving up the axis
             if (t1 > t2)
                 (t1, t2) = (t2, t1);
             if (t1 > tMin)
             {
                 tMin = t1;
                 axis = a;
-                sign = s;
             }
-            tMax = Math.Min(tMax, t2);
+            if (t2 < tMax)
+            {
+                tMax = t2;
+                exitAxis = a;
+            }
             if (tMin > tMax)
                 return false;
         }
-        if (axis < 0 || tMin <= 1e-6)
-            return false; // the eye is inside the box
-        t = tMin;
+        bool inside = axis < 0 || tMin <= 1e-6;
+        if (inside != fromInside)
+            return false;
+        if (fromInside)
+            (t, axis) = (tMax, exitAxis);
+        else
+            t = tMin;
+        if (axis < 0 || t > maxT)
+            return false;
         east = ray.OriginEast + ray.DirEast * t;
         north = ray.OriginNorth + ray.DirNorth * t;
         up = ray.OriginUp + ray.DirUp * t;
-        _ = sign;
         // tg's pixel of the face hit: a top or bottom face is the tile-relative point (east is x, north is y); a side face is the position along it and the height.
         byte height = (byte)Math.Clamp((int)Math.Ceiling(up / WallHeight * 32.0), 1, 32);
         if (axis == 2)
