@@ -19,6 +19,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A tail sweep now shows the alien's tail swirling round it in the air.
 - Resin membranes are see-through cubes joined to the resin walls beside them.
 - The alien queen can stack resin on a resin wall where the room is open above it.
+- The action bar has two rows of ten (Shift+1 to 0, then Alt+Shift+1 to 0), so every action shows; an Edit actions button opens the actions menu.
 - The join download is sent evenly over about a second instead of one burst, and a connection timeout says how much the client had received.
 - Less network traffic: joining downloads about six times less, a quiet connection about half, and your input leaves the client without waiting.
 

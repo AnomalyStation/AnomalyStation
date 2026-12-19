@@ -1040,11 +1040,14 @@ public static class LiveHud
         if (label.Length >= 2 && char.IsAsciiDigit(label[^1]) && label[^2] is '+' or ' ')
         {
             string compact = label.Replace("Shift+", "Sh+").Replace("Num ", "Num");
-            if (compact != label)
+            // the second action row's Alt+Shift: shorter until it fits, the digit always kept
+            foreach (string shorter in new[] { compact, compact.Replace("Alt+Sh+", "A+Sh+"), compact.Replace("Alt+Sh+", "AS+") })
             {
-                fitted = Fit(compact);
+                if (shorter == label)
+                    continue;
+                fitted = Fit(shorter);
                 if (fitted > 0)
-                    return (compact, fitted);
+                    return (shorter, fitted);
             }
         }
         return (Cut(label, inner, text => measure(text, least)), least);

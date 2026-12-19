@@ -32,7 +32,10 @@ public partial class StatPanelWindow : PanelContainer
     private WindowChrome _chrome;
     private TabBar _tabs;
     private VBoxContainer _content;
-    private Button _toggle;
+    private Button _toggle, _edit;
+
+    /// <summary>DV1716: the "Edit actions" button's press: the actions menu (K), where the action rows are arranged.</summary>
+    public Action EditActions { get; set; }
     private long _serial = -1;
     private string[] _tabNames = Array.Empty<string>();
     private string _current;
@@ -84,6 +87,24 @@ public partial class StatPanelWindow : PanelContainer
         _toggle.TextureFilter = TextureFilterEnum.Nearest; // HUD text is drawn 1:1 (MenuStyle): its pixel faces' whole-step scaling stays sharp
         _toggle.Pressed += Toggle;
         layer.AddChild(_toggle);
+        _edit = new Button { Text = "Edit actions", FocusMode = FocusModeEnum.None, Visible = false, TooltipText = "Arrange your action buttons and their keys" };
+        _edit.TextureFilter = TextureFilterEnum.Nearest;
+        _edit.Pressed += () => EditActions?.Invoke();
+        layer.AddChild(_edit);
+    }
+
+    // DV1716: "Edit actions" in the toggle's style: under it beside the action rows, left of it on the docked strip
+    private void PlaceEdit(bool docked)
+    {
+        if (!_edit.Visible)
+            return;
+        if (_edit.GetThemeFont("font") != _toggle.GetThemeFont("font"))
+            _edit.AddThemeFontOverride("font", _toggle.GetThemeFont("font"));
+        _edit.Flat = _toggle.Flat;
+        _edit.AddThemeFontSizeOverride("font_size", _toggle.GetThemeFontSize("font_size"));
+        _edit.Size = docked ? new Vector2(_edit.GetCombinedMinimumSize().X, _toggle.Size.Y) : _edit.GetCombinedMinimumSize();
+        _edit.Position = docked ? new Vector2(_toggle.Position.X - _edit.Size.X - 8f, _toggle.Position.Y)
+            : new Vector2(_toggle.Position.X, _toggle.Position.Y + _toggle.Size.Y + 4f);
     }
 
     /// <summary>tg's Toggle Stat Panel: flips the statpanel preference on the server, which shows or hides the window.</summary>
@@ -112,16 +133,17 @@ public partial class StatPanelWindow : PanelContainer
             _toggle.Size = _toggle.GetCombinedMinimumSize();
             _toggle.Position = new Vector2(Mathf.Max(16f, (_rowRight?.Invoke() ?? 0f) + 8f), 8);
         }
+        PlaceEdit(dockedIn.HasValue);
         UiWindowState state = null;
         if (_replica?.UiWindows.TryGetValue(Limits.StatPanelUiWindow, out state) != true || state.Interface != Limits.StatPanelUiInterface)
         {
-            _toggle.Visible = Visible = false;
+            _toggle.Visible = _edit.Visible = Visible = false;
             _serial = -1;
             LoadPage();
             return;
         }
         _loadedAt = 0;
-        _toggle.Visible = true;
+        _toggle.Visible = _edit.Visible = true;
         bool shown = state.Merged.Get("shown")?.Truthy ?? true;
         if (shown && !Visible)
             MoveToFront(); // over the chat, which its first place under the minimap reaches into: the chat's lines would print over the rows

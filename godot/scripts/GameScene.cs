@@ -264,6 +264,9 @@ public partial class GameScene : Node3D
     private Render.MirrorPass _mirrors; // the live mirror's reflection
     private DevConsolePanel _console;
     private MinimapPanel _minimap;
+
+    // the floating minimap's first top, in HUD tiles: under the action bar's two rows
+    private const float MinimapTop = 2.4f;
     private MinimapWindow _minimapWindow; // version 113 (D430): tg's minimap display
     private HudRect _minimapFirstPlace;
     private Label _cameraHint;
@@ -564,14 +567,14 @@ public partial class GameScene : Node3D
         var minimapChrome = new WindowChrome(_minimap, "minimap", _options, SaveOptions);
         _minimap.Bind(_options, minimapChrome, SaveOptions);
         _minimap.Icons = _ghostIcons; // tg's minimap blips (null until the icons are loaded, which set it then)
-        // under the HUD's top left button (a HUD tile from the top, which grows with the screen and the HUD scale) until the player drags it;
+        // under the two rows of action buttons (DV1716; HUD tiles from the top, which grow with the screen and the HUD scale) until the player drags it;
         // its place keeps its share of the screen, the panel sizes and scales itself
         Vector2 screen = GetViewport().GetVisibleRect().Size;
         float tile = _options.HudMetricsAt(screen.X, screen.Y).Tile;
-        minimapChrome.Place(new Vector2(0.25f, 1.4f) * tile, Vector2.One * MinimapPanel.Side);
+        minimapChrome.Place(new Vector2(0.25f, MinimapTop) * tile, Vector2.One * MinimapPanel.Side);
         // the size the panel gives itself there (MinimapPanel.Follow), for the stat panel's first place under it
         float minimapSide = MinimapPanel.Side * _options.MinimapSizePercent / 100f * screen.Y / 1080f;
-        _minimapFirstPlace = new HudRect(0.25f * tile, 1.4f * tile, minimapSide, minimapSide);
+        _minimapFirstPlace = new HudRect(0.25f * tile, MinimapTop * tile, minimapSide, minimapSide);
         _minimapWindow = new MinimapWindow();
         _minimapWindow.Bind(ui, _options, SaveOptions);
         _minimapWindow.Icons = _ghostIcons; // tg's sprites (null until the icons are loaded, which set it then)

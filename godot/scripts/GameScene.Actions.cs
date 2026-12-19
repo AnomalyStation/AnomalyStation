@@ -10,7 +10,8 @@ namespace Anomaly.Client;
 // player has the actions; using one is tg's click on its action button.
 public partial class GameScene
 {
-    private readonly ActionSlots _upstreamSlots = new(), _dockedSlots = new() { PageLimit = ActionSlots.Pages };
+    // DV1716: the floating bar shows two rows of ten, the actions that do not fit the first filling the second
+    private readonly ActionSlots _upstreamSlots = new() { Rows = ActionsMenu.FloatingRows, PageLimit = ActionsMenu.FloatingRows }, _dockedSlots = new() { PageLimit = ActionSlots.Pages };
     private ActionSlots _actionSlots => _options.Hud.Layout == HudLayoutKind.Docked ? _dockedSlots : _upstreamSlots;
     private ActionsView _actionsView;
 
@@ -37,8 +38,8 @@ public partial class GameScene
             _session?.Click(new ClickTarget(TargetKind.Screen, button, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None);
     }
 
-    // Slot `slot`'s action (Shift+N), with the menu open or closed; nothing for an empty slot
-    private void UseActionSlot(int slot) => UseAction(_actionSlots.ButtonIn(slot));
+    // Action key `key`'s action (Shift+N, Alt+Shift+N for the second row), with the menu open or closed; nothing for an empty slot
+    private void UseActionSlot(int key) => UseAction(_actionSlots.ButtonForKey(key));
 
     private void ToggleActionsMenu() => _actionsView?.SetOpen(!ActionsMenuOpen);
 
@@ -57,7 +58,7 @@ public partial class GameScene
     {
         ReplicaWorld replica = _feed.Replica;
         // DV792: the PDA's light (tg's toggle_computer_light, "Toggle Flashlight") takes slot 1 of page 1 when it comes, only in the docked layout:
-        // the upstream layout keeps its nine slots, filled in tg's order
+        // the upstream layout keeps its two rows, filled in tg's order
         bool docked = _options.Hud.Layout == HudLayoutKind.Docked;
         ActionSlots slots = _actionSlots;
         if (!slots.Restored)

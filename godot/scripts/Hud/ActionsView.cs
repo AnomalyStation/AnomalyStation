@@ -109,7 +109,7 @@ public partial class ActionsView : Control
         _buttons.AddRange(ClientActions.All);
         if (Mouse.Dragging && !_buttons.Contains(Mouse.Dragged))
             Mouse.Cancel(); // the dragged action went away
-        _layout = Open ? ActionsMenu.Layout(metrics, cell, unit, _buttons.Count, _scroll) : null;
+        _layout = Open ? ActionsMenu.Layout(metrics, cell, unit, _buttons.Count, _scroll, slots?.Rows ?? 1) : null;
         if (_layout != null)
         {
             (_cell, _unit) = (_layout.Cell, _layout.Unit);
@@ -252,7 +252,7 @@ public partial class ActionsView : Control
         bool dragging = Mouse.Dragging;
         int labelPercent = _options?.Sizes.HudLabels ?? 100;
         // the row: over tg's pictures each slot's states and key cap; while dragging the empty slots too (DV795: or always, with the option)
-        for (int slot = 1; slot <= ActionSlots.Count && slot <= _row.Count; slot++)
+        for (int slot = 1; slot <= _slots.Shown && slot <= _row.Count; slot++)
         {
             if (!_slots.Drawn(slot, dragging, AllSlots))
                 continue;
@@ -284,8 +284,8 @@ public partial class ActionsView : Control
         float baseline = l.Title.Top + (l.Title.Height + font.GetAscent(titleSize) - font.GetDescent(titleSize)) / 2f;
         if (!string.IsNullOrEmpty(title))
             DrawString(font, new Vector2(l.Title.Left, baseline), title, HorizontalAlignment.Left, -1, titleSize, ChatLines.Rgba(UiTokens.LocalText));
-        // The menu and bar show the same empty targets, including all nine while dragging.
-        for (int slot = 1; slot <= ActionSlots.Count; slot++)
+        // The menu and bar show the same empty targets, including all of them while dragging.
+        for (int slot = 1; slot <= _slots.Shown && slot <= l.Slots.Length; slot++)
         {
             HudRect cell = l.Slots[slot - 1];
             long button = _slots.ButtonIn(slot);

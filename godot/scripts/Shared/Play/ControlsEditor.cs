@@ -33,7 +33,7 @@ public sealed class ControlsEditor
             groups.Add(new BindingGroup("controls." + id, title, actions));
         }
 
-        Add("actions", "Actions", a => a is >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9
+        Add("actions", "Actions", a => a is >= PlayAction.ActionButton1 and <= PlayAction.ActionButton20
             or PlayAction.PreviousAbilityPage or PlayAction.NextAbilityPage or PlayAction.ActionsMenu);
         Add("equipment", "Equipment", a => SlotKeys.CellOf(a) != 0);
         Add("movement", "Movement and interaction", a => a is PlayAction.MoveForward or PlayAction.MoveBack or PlayAction.MoveLeft
@@ -58,7 +58,8 @@ public sealed class ControlsEditor
 
     public static string Title(PlayAction action) => action switch
     {
-        >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9 => "Action " + (action - PlayAction.ActionButton1 + 1),
+        >= PlayAction.ActionButton1 and <= PlayAction.ActionButton10 => "Action " + (action - PlayAction.ActionButton1 + 1),
+        >= PlayAction.ActionButton11 and <= PlayAction.ActionButton20 => "Second row action " + (action - PlayAction.ActionButton11 + 1),
         _ => KeyBindings.TitleOf(action),
     };
 
@@ -74,13 +75,13 @@ public sealed class ControlsEditor
         if (start is not ("Key1" or "Shift_Key1" or "Kp1" or "Shift_Kp1"))
             return "Custom";
         string prefix = start[..^1];
-        int count = first == PlayAction.SlotSuitStorage ? SlotKeys.Count : 9;
+        int count = first == PlayAction.SlotSuitStorage ? SlotKeys.Count : ActionSlots.Count;
         for (int i = 1; i < count; ++i)
         {
-            if (Keys.KeysOf(first + (byte)i).FirstOrDefault() != prefix + (i + 1))
+            if (Keys.KeysOf(first + (byte)i).FirstOrDefault() != prefix + (i + 1) % 10)
                 return "Custom";
         }
-        return KeyChips.Label(start) + "–" + count;
+        return KeyChips.Label(start) + "–" + count % 10;
     }
 
     public (string Title, string Range, string Detail) InventorySummary()
@@ -103,7 +104,7 @@ public sealed class ControlsEditor
         if (Query.Length == 0)
             return true;
         string words = $"{group.Title} {Title(action)} {KeyBindings.TitleOf(action)} {KeyBindings.IdOf(action)}";
-        if (action is >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9)
+        if (action is >= PlayAction.ActionButton1 and <= PlayAction.ActionButton20)
             words += " ability " + (action - PlayAction.ActionButton1 + 1);
         if (words.Contains(Query, StringComparison.OrdinalIgnoreCase))
             return true;

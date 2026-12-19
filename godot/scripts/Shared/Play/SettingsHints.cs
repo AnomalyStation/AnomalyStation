@@ -35,7 +35,7 @@ public static class SettingsHints
     /// <summary>The first and last action buttons' keys as one phrase ("Shift+1 to Shift+9"), "unbound" when neither has one.</summary>
     public static string ActionRowKeys(KeyBindings bindings)
     {
-        string first = KeyChips.KeyOf(bindings, PlayAction.ActionButton1), last = KeyChips.KeyOf(bindings, PlayAction.ActionButton9);
+        string first = KeyChips.KeyOf(bindings, PlayAction.ActionButton1), last = KeyChips.KeyOf(bindings, PlayAction.ActionButton10);
         return first == null && last == null ? "unbound" : $"{first ?? "unbound"} to {last ?? "unbound"}";
     }
 

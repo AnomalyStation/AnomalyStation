@@ -230,6 +230,7 @@ public partial class GameScene
             href => _session?.Topic(href),
             ui, _options, SaveOptions, () => _hudLayer?.TopLeftRowRight(48f) ?? 0f, StatPanelFirstPlace());
         _statPanel = commands;
+        commands.EditActions = () => _actionsView?.SetOpen(true); // DV1716
         commands.DockedIn = () => _hudLayer?.InfoHeading is HudRect head ? new Rect2(head.Left, head.Top, head.Width, head.Height) : null; // DV785
         commands.DockedFont = () => _hudLayer?.StripFontSize ?? 14; // DV790: as the Settings button beside it
         // protocol version 78 (DV387): the popup windows and the AI's multicamera windows
@@ -2004,8 +2005,8 @@ public partial class GameScene
             case >= PlayAction.SlotSuitStorage and <= PlayAction.SlotRightPocket:
                 OnSlotKey(SlotKeys.CellOf(action.Value)); // ui-overhaul.md section 10 (DV693): tg's click on the slot, or the scroll strip
                 break;
-            case >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9:
-                // section 15: tg's click on the action button in that slot, with the actions menu open or closed
+            case >= PlayAction.ActionButton1 and <= PlayAction.ActionButton20:
+                // section 15: tg's click on the action button in that slot (the second row's keys: the row under it), with the actions menu open or closed
                 UseActionSlot(action.Value - PlayAction.ActionButton1 + 1);
                 break;
             case PlayAction.PreviousAbilityPage:

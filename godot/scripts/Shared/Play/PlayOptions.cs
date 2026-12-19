@@ -178,7 +178,8 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     SlotRightPocket,
 
     /// <summary>
-    /// The number keys click the shown item action buttons in reading order (Shift+1 to Shift+9, or 1 to 9 in SS14 faithful).
+    /// The number keys click the shown item action buttons in reading order: the first row's ten on Shift+1 to Shift+0 (1 to 0 in SS14 faithful),
+    /// the second row's (ActionButton11 on) on Alt+Shift+1 to Alt+Shift+0.
     /// </summary>
     ActionButton1,
     ActionButton2,
@@ -189,6 +190,17 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     ActionButton7,
     ActionButton8,
     ActionButton9,
+    ActionButton10,
+    ActionButton11,
+    ActionButton12,
+    ActionButton13,
+    ActionButton14,
+    ActionButton15,
+    ActionButton16,
+    ActionButton17,
+    ActionButton18,
+    ActionButton19,
+    ActionButton20,
 
     /// <summary>D307: hold to speak, release to type what was said into the chat input (speech to text; tg has no such key) [N].</summary>
     PushToTalk,
@@ -442,8 +454,12 @@ public sealed class KeyBindings
             b.Set((PlayAction)((int)PlayAction.Hotbar1 + n - 1), "Key" + n % 10, "Kp" + n % 10); // section 10: the hotbar on 1 to 9 and 0
         for (int n = 1; n <= SlotKeys.Count; n++)
             b.Set(SlotKeys.ActionOf(n), "Key" + n, "Kp" + n); // section 10: the bottom slots on 1 to 6 (the hotbar's keys too: one mode is live)
-        for (int n = 1; n <= 9; n++)
-            b.Set((PlayAction)((int)PlayAction.ActionButton1 + n - 1), "Shift_Key" + n); // section 10: tg's action buttons on Shift+1 to Shift+9
+        for (int n = 1; n <= ActionSlots.Count; n++)
+        {
+            // section 10: tg's action buttons, the first row on Shift+1 to Shift+0, the second on Alt+Shift+1 to Alt+Shift+0
+            b.Set(PlayAction.ActionButton1 + (byte)(n - 1), "Shift_Key" + n % 10);
+            b.Set(PlayAction.ActionButton11 + (byte)(n - 1), "Alt_Shift_Key" + n % 10);
+        }
         b.Set(PlayAction.Console, "Quoteleft");
         b.Set(PlayAction.Options, "F10");
         b.Set(PlayAction.DevMenu, "Backslash");
@@ -486,10 +502,9 @@ public sealed class KeyBindings
     /// <summary>
     /// DEVIATION(DV871): the SS14 faithful preset: the keys of Space Station 14's (Wizden's) default keybindings, audited against its
     /// source, for every action the game has. WASD only for moving, H stops pulling, Shift+F, Shift+G and Shift+H the first pocket, the second pocket and suit
-    /// storage, V and Shift+V open the backpack and the belt, T and . open Say, / starts a chat command (a line typed after it runs in the console), the dev menu is on Ctrl+\, and the number row 1 to 9 (not the
-    /// keypad, nor 0) uses the ability on that position of the row showing (DEVIATION(DV792): the row is a page of nine). The pager and rebindable page keys
-    /// turn the row. There are no direct keys for ability positions 10 to 20, so the numbers stay the same as the pages
-    /// change. U opens the escape menu's Character entry; the F row is the default layout's. SS14's actions with no counterpart in the game (reverse hand swap, screenshots, orbit) are not here.
+    /// storage, V and Shift+V open the backpack and the belt, T and . open Say, / starts a chat command (a line typed after it runs in the console), the dev menu is on Ctrl+\, and the number row 1 to 0 (not the
+    /// keypad) uses the ability on that position of the row showing (DEVIATION(DV792): the row is a page of ten), Alt+Shift with it the page after. The
+    /// pager and rebindable page keys turn the row. U opens the escape menu's Character entry; the F row is the default layout's. SS14's actions with no counterpart in the game (reverse hand swap, screenshots, orbit) are not here.
     /// </summary>
     public static KeyBindings Ss14()
     {
@@ -517,6 +532,7 @@ public sealed class KeyBindings
             b.Claim(PlayAction.ActionButton1 + (byte)(n - 1), "Key" + n);
             b.Claim(PlayAction.Hotbar1 + (byte)(n - 1), "Shift_Key" + n);
         }
+        b.Claim(PlayAction.ActionButton10, "Key0"); // the row's tenth ability, as SS14's bar
         b.Unbind(PlayAction.Hotbar10); // 0 stays free in SS14 faithful
         b.Unbind(PlayAction.QuickTransfer); // the port's own Tab-inventory shortcut shared Ctrl+click with SS14's pull; SS14 has no such key
         return b;
@@ -750,7 +766,7 @@ public sealed class KeyBindings
         {
             if (TryChord(s, c) is not PlayAction action)
                 continue;
-            if (skippedBelt && !s && !c && action is >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9)
+            if (skippedBelt && !s && !c && action is >= PlayAction.ActionButton1 and <= PlayAction.ActionButton20)
                 return (null, false, false);
             return (action, s && key != "Shift", c && key != "Ctrl");
         }
@@ -918,7 +934,8 @@ public sealed class KeyBindings
         PlayAction.SlotBack => "Slot: back (hold and scroll to draw)",
         PlayAction.SlotLeftPocket => "Slot: left pocket",
         PlayAction.SlotRightPocket => "Slot: right pocket",
-        >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9 => "Action button " + (action - PlayAction.ActionButton1 + 1),
+        >= PlayAction.ActionButton1 and <= PlayAction.ActionButton10 => "Action button " + (action - PlayAction.ActionButton1 + 1),
+        >= PlayAction.ActionButton11 and <= PlayAction.ActionButton20 => "Second row action button " + (action - PlayAction.ActionButton11 + 1),
         PlayAction.CycleChannel => "Cycle chat channel",
         PlayAction.Console => "Dev console",
         PlayAction.ChatCommand => "Chat command",
