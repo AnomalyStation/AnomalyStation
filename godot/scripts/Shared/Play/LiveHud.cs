@@ -335,6 +335,53 @@ public static class LiveHud
         _ => role,
     };
 
+    /// <summary>
+    /// DEVIATION(DV1712): the role an entry of the alien's or the larva's HUD (tg's <c>screen_alien.dmi</c> style) is drawn in, where it is not tg's place: its
+    /// combat toggle, pull, resist, rest and quarter buttons stand in the human HUD's bottom-right group (<see cref="CornerSquare"/>), so tg's
+    /// loose places leave no holes there, and the buttons a key does (drop, throw, swap) are hidden as on the human HUD; null for the rest.
+    /// </summary>
+    public static LiveHudRole? AlienPlaced(LiveHudRole role) => role switch
+    {
+        LiveHudRole.KeyButton or LiveHudRole.Navigate => LiveHudRole.Hidden,
+        _ when InCorner(role) => role,
+        _ => null,
+    };
+
+    /// <summary>
+    /// The square of an entry of the alien's HUD in the bottom-right group: tg's alien pull and resist pictures are the left and right halves of one
+    /// square (both at <c>ui_above_movement</c>), so they share the square over the combat toggle; the rest button, a bottom-half picture, and the
+    /// floor changer, a top-half one, share the square left of the combat toggle, where the human's run/walk button stands (the alien has none);
+    /// the quarter buttons as on the human HUD.
+    /// </summary>
+    public static HudRect? AlienCornerSquare(LiveHudRole placed, in HudMetrics metrics, in LiveHudLayout vitals)
+    {
+        if (placed is not (LiveHudRole.Pull or LiveHudRole.Resist or LiveHudRole.Rest or LiveHudRole.FloorChanger))
+            return CornerSquare(placed, metrics, vitals);
+        HudRect combat, move;
+        if (StatusIcons.CustomCorner(metrics.Sizes))
+        {
+            var buttons = Buttons(metrics);
+            (combat, move) = (buttons.Combat, buttons.Move);
+        }
+        else
+        {
+            HudMetrics corner = CornerMetrics(metrics);
+            (combat, move) = (ScreenLoc.Place(ZoneselLoc, corner, 32, 32, 0, 0, out _), ScreenLoc.Place(MoviLoc, corner, 32, 32, 0, 0, out _));
+        }
+        return placed is LiveHudRole.Rest or LiveHudRole.FloorChanger ? move : combat with { Top = combat.Top - combat.Height };
+    }
+
+    /// <summary>
+    /// <paramref name="spec"/> with a row counted from the screen's middle (<c>CENTER</c>) counted from its bottom instead (<c>SOUTH+7</c>, the same
+    /// row in tg's 15-tile view): at a HUD scale above 1 tg's middle rows would otherwise sink into its bottom rows (the alien's queen finder over its
+    /// throw button). The same place at scale 1.
+    /// </summary>
+    public static ScreenLocSpec FromBottom(in ScreenLocSpec spec)
+    {
+        ScreenAxis Low(ScreenAxis a) => a.Anchor == ScreenAnchor.Center ? a with { Anchor = ScreenAnchor.Low, Tile = a.Tile + HudMetrics.GridTiles / 2 } : a;
+        return spec with { Y = Low(spec.Y), Y2 = spec.HasRange ? Low(spec.Y2) : spec.Y2 };
+    }
+
     // tg's bottom-right places (__DEFINES/hud.dm): the zone selector's corner, the move intent's and the combat toggle's
     private static readonly ScreenLocSpec ZoneselLoc = Loc("EAST-1:28,SOUTH:5"), MoviLoc = Loc("EAST-2:26,SOUTH:5"), ActiLoc = Loc("EAST-3:24,SOUTH:5");
 

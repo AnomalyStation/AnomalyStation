@@ -106,6 +106,7 @@ void fragment() {
     private LiveHudView _view; // ui-overhaul.md section 6: the hands, the hint strip and the alert chips' boxes, under tg's pictures
     private LiveHudLayout _layout;
     private HandsLayout _hands;
+    private bool _alienHud; // the alien's or larva's HUD (tg's screen_alien.dmi combat toggle): the human HUD's bottom-right group (LiveHud.AlienPlaced)
     private bool _humanHud; // slice C: tg's inventory toggle is on the screen, so the hands and the bottom slots are re-placed (LiveHud.Placed)
     private readonly List<Item> _wornSlots = new(); // slice 4A: tg's worn slots, in the character panel under Tab
     private TabInventoryLayout _panel; // slice 4A: the chat column and the character panel under Tab on the human HUD
@@ -342,7 +343,10 @@ void fragment() {
     // the role an item is drawn in this frame: the hands, the bottom slots and the alerts only on the human HUD, tg's right-column indicators
     // only with its full vitals stack (slices D and E); section 15: an action button or palette object is never re-placed as anything else
     private LiveHudRole RoleNow(Item item) => IsActionEntry(item) || _keyPlaces.ContainsKey(item.Entry.Id)
-        ? LiveHudRole.Tg : LiveHud.Placed(item.Role, _humanHud, _layout.Vitals, Dock != null, _options.Hud.ShowStatusShortcuts);
+        ? LiveHudRole.Tg : (_alienHud ? LiveHud.AlienPlaced(item.Role) : null) ?? LiveHud.Placed(item.Role, _humanHud, _layout.Vitals, Dock != null, _options.Hud.ShowStatusShortcuts);
+
+    // tg's alien HUD style (hud/alien.dm, alien_larva.dm ui_style)
+    private const string AlienHudIcon = "icons/hud/screen_alien.dmi";
 
     /// <summary>DV786: the pointer is inside the window (false: the view's middle stands for it).</summary>
     public bool PointerAvailable { get; set; } = true;
@@ -749,7 +753,7 @@ void fragment() {
         _dockKeys.Clear();
         bool floorSquare = false; // DV793: the theme draws only the vertical floor changer
         (DollEntry, CollapsedToggle, ExpandedToggle) = (0, 0, 0);
-        bool combat = false;
+        bool combat = false, alien = false;
         foreach (Item item in _order)
         {
             if (!item.HasSpec || item.Hidden)
@@ -771,6 +775,7 @@ void fragment() {
             {
                 case LiveHudRole.CombatToggle:
                     combat = _replica.TryGetAppearance(item.Entry.Appearance, out AppearanceEntry toggle) && _replica.ResolveString(toggle.IconState) == "combat";
+                    alien = !toggle.Icon.IsNone && (_replica.ResolveResource(toggle.Icon) ?? _replica.ResolveString(toggle.Icon)) == AlienHudIcon;
                     break;
                 case LiveHudRole.Doll:
                     doll = true;
@@ -806,6 +811,7 @@ void fragment() {
         _floorSquare = floorSquare;
         _dollShown = doll;
         _humanHud = human;
+        _alienHud = alien && !human;
         (_left, _right) = (left, right);
         ActiveHand = active?.Entry.HandIndex ?? 0;
         HeldItem = active == null ? 0 : InventoryRules.ItemIn(active.Entry);
@@ -1599,7 +1605,7 @@ void fragment() {
         }
         // DV786: docked, what tg anchors to the screen stands on the view (its own corner of it), placed on the view's width and moved to it
         HudMetrics view = ViewMetrics(metrics);
-        if (_humanHud && LiveHud.CornerSquare(RoleNow(item), view, _layout) is HudRect corner) // the bottom-right group: combat, run/walk, pull; the Tab row
+        if ((_humanHud ? LiveHud.CornerSquare(RoleNow(item), view, _layout) : _alienHud ? LiveHud.AlienCornerSquare(RoleNow(item), view, _layout) : null) is HudRect corner) // the bottom-right group: combat, run/walk, pull; the Tab row
         {
             fullscreen = false;
             return ScreenLoc.FitIcon(corner with { Left = corner.Left + ViewLeft }, width, height, originX, originY);
@@ -1607,7 +1613,7 @@ void fragment() {
         int slot = ScreenLoc.AlertSlot(item.Spec);
         HudRect placed;
         if (slot == 0 || width >= HudMetrics.GridTiles * 32)
-            placed = ScreenLoc.Place(item.Spec, view, width, height, originX, originY, out fullscreen);
+            placed = ScreenLoc.Place(_humanHud ? item.Spec : LiveHud.FromBottom(item.Spec), view, width, height, originX, originY, out fullscreen);
         else
         {
             fullscreen = false;
