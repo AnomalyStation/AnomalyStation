@@ -6,6 +6,14 @@ This guide is for 3D artists. You don't need to know programming: you make the m
 
 Prefer **low-poly geometry**. Use as few polygons as will preserve the silhouette, moving parts and visible openings. A boxy, voxel-style interpretation is also acceptable when it captures the character of the sprite. A run of pixels along a straight edge can usually be represented by one face.
 
+## Build a continuous mesh
+
+Give each rigid assembly a continuous surface wherever possible. At fixed joints, connect adjacent faces with shared edges and vertices. Blender's **Join** command alone leaves intersecting pieces inside the same object. Remove hidden internal faces and dissolve unnecessary edges while keeping the silhouette and UVs intact.
+
+The [shuttle seat](../../godot/assets/models/station_props/shuttle_furniture/shuttle_seat.blend) has two connected meshes. The feet, cushions, armrests and hinge mounts form one body. The overhead restraint is a separate mesh that rotates around both hinges. Keep removable parts and parts that switch with the game state separate too.
+
+In Edit Mode, deselect everything, hover over a face and press **L** with delimiters disabled. The selection should cover the entire rigid part. Check for non-manifold edges, flipped normals and self-intersections. Compare triangle counts before and after cleanup. Reimport the GLB and play the full animation, especially after moving a hinge support.
+
 ## What you need
 
 - **Blender.** The example files in this guide were made in Blender 5.2.

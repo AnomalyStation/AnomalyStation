@@ -88,9 +88,9 @@
     ]
   },
   "shuttle_seat": {
-    "triangles": 354,
+    "triangles": 300,
     "meshes": 2,
-    "notes": "Perspective correction: connected overhead restraint, separate Safety_Restraint mesh, pivot at top hinge brackets. Open/close rotates 110 degrees upwards; 2m ceiling clearance. Original atlas unchanged. Rear/side fallback surfaces use calm original-palette texels; rigid contact assemblies united to remove coplanar overlaps.",
+    "notes": "Two continuous shells with directional TG textures. Both hinges and the restraint share the same X axis at Godot Y 1.20 m and Z -0.21 m. Seat height 0.52 m. Open and close rotate 110 degrees in 0.7 seconds.",
     "parts": [
       "Seat_And_Hinge_Brackets",
       "Safety_Restraint"

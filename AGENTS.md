@@ -24,6 +24,18 @@ These are persistent user requirements for modelling and revising station assets
 - Preserve the recognizable silhouette and relative proportions before adding small
   bevels or detail. Interpret depth consistently across sprite directions. Use shared
   geometry for texture-only variants; do not duplicate models for cardinal rotations.
+- **Continuous topology.** Build each rigid assembly as one connected surface
+  wherever possible. Share vertices and edges at fixed joins. Joining intersecting
+  primitives into one Blender object still leaves disconnected shells. Remove
+  internal faces, self-intersections and unnecessary edges while preserving the
+  silhouette, UVs and clearances. Keep moving, removable and state-switched parts
+  separate. Each solid part should have its own continuous, closed mesh.
+- Before export, check face connectivity through shared edges, manifold edges,
+  normals and self-intersections. Recheck pivots after reshaping supports. Reimport
+  the GLB and inspect the full motion against the actual hinges. Account for vertex
+  splits at UV and normal seams when checking exported topology. Compare triangle
+  counts before and after optimization. The shuttle seat is the reference example
+  with one continuous body and one independently rotating restraint.
 - Door seams follow pixel boundaries and the actual dark separation contours, not
   diagonals through stepped pixels. Keep sharp corners where the sprite is sharp.
   Glass has finished side faces/thickness and appropriate transparency; no accidental
