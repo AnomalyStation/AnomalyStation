@@ -70,7 +70,14 @@ picture's head at picture +X, 270 at -X). With `hp` the head's picture direction
   its back crawling away from its look. A body on a bed or table lies face up and cannot be turned over; its own player sees it, still,
   in the bed's plane. The shadow is drawn (`EntityLayer.PlaceLyingShadow`). The third-person centre sits past the head
   (`OrbitHeadShare`, eased in `GameScene`).
-- Left: stage 4's other consumers (`WorldPickAdapter.BoxOf`,
+- Changed after the second play-test: on the floor the side frame shows only seen from the side (`FloorSideBearingDegrees` off the
+  axis), from past `FloorSideFromMetres` and from no higher than `FloorSideMaxElevationDegrees`. The crawl sway and the head's turn run
+  only while the body crawls: the own one while its move keys are held (`EntityLayer.OwnMoving`), another one slower than a crawl and
+  not limp or thrown; crawling, the head rises `CrawlHeadRaiseDegrees`. A jolt (`LyingJolt`) lifts the side a hit came from (the
+  nearest lunging attacker) or, once, the trailing side of a body thrown off; a pulled or drifting body only slides. A buckled body keeps
+  its last bed for `HeldSupportSeconds` so it does not drop under a pushed bed. The shipped tuning is the owner's play-tested one (rolls
+  15 degrees, flattening from 6 m, low pillows). Tried and dropped: no side frame at all, the far side always lifted toward the eye.
+- Left: a pulled conscious body still sways as crawling (no wire flag says it is pulled); stage 4's other consumers (`WorldPickAdapter.BoxOf`,
   `AnatomicalFocus.PictureOffset`, `TargetFocus`, `CameraFeed`, `PlayerSpritePose.ReflectionPlane`, `FlashlightBeam.ProneSurface`,
   still on the flat yaw); stage 5 (the server's shots and the `lyingtune` dev command); stage 8's bed shots and the hit gameplay test.
 

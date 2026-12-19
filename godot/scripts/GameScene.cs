@@ -822,6 +822,7 @@ public partial class GameScene : Node3D
                 _rig.Yaw = (float)(_bodyYaw = turned); // the free look's body turns with it
         }
         (MoveKeys moveKeys, double facing) = FreeLookMove(keys, now);
+        _entities.OwnMoving = moveKeys != MoveKeys.None;
         using (Dev.FrameProbe.Scope("GameScene/session.Frame"))
             _session.Frame(now, moveKeys, facing, controlling);
         ApplyMapLook();

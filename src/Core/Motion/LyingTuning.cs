@@ -18,21 +18,29 @@ public static class LyingTuning
     /// <summary>The card's lift over the floor, metres (a gap for its shadow).</summary>
     public static double LiftMetres = 0.05;
     /// <summary>The shadow under a lying body: its darkness (0 none) and its size against the body's.</summary>
-    public static double ShadowOpacity = 0.85, ShadowScale = 1.0;
+    public static double ShadowOpacity = 0.9, ShadowScale = 1.24;
     /// <summary>The roll limits toward the viewer, degrees.</summary>
-    public static double MaxRollHumanoid = 90, MaxRollXeno = 30, MaxRollOther = 60;
+    public static double MaxRollHumanoid = 15, MaxRollXeno = 15, MaxRollOther = 15;
     /// <summary>A humanoid seen past this roll shows its side frame, with this hysteresis either way; then it stands upright (SnapUpright).</summary>
-    public static double SideSwitchDegrees = 50, SideHysteresisDegrees = 5;
+    public static double SideSwitchDegrees = 50, SideHysteresisDegrees = 3;
     public static bool SnapUpright = true;
     /// <summary>On a bed (and on the floor too with FlattenOnFloor) the roll fades out from FlatFarMetres to nothing at FlatNearMetres.</summary>
-    public static double FlatNearMetres = 1.5, FlatFarMetres = 4.0;
+    public static double FlatNearMetres = 0, FlatFarMetres = 6.07;
     public static bool FlattenOnFloor;
     /// <summary>Seen along the body, its far end is raised by up to this, as the alignment to the power FarRaisePower.</summary>
     public static double FarRaiseDegrees = 10, FarRaisePower = 3;
     /// <summary>The far end's raise is FarRaiseNearDegrees at FarRaiseNearMetres or nearer, growing to FarRaiseDegrees at FarRaiseFarMetres.</summary>
     public static double FarRaiseNearDegrees = 4, FarRaiseNearMetres = 2, FarRaiseFarMetres = 8;
     /// <summary>On the floor a body shows its side only from this far (metres, with this hysteresis); nearer, its back or its front.</summary>
-    public static double FloorSideFromMetres = 6, FloorSideHysteresisMetres = 0.5;
+    public static double FloorSideFromMetres = 3, FloorSideHysteresisMetres = 0.5;
+    /// <summary>On the floor a body shows its side only to an eye this low over it (degrees above the floor, with SideHysteresisDegrees).</summary>
+    public static double FloorSideMaxElevationDegrees = 30;
+    /// <summary>On the floor a body shows its side only to an eye this far off its axis (degrees, with SideHysteresisDegrees).</summary>
+    public static double FloorSideBearingDegrees = 45;
+    /// <summary>A crawling body lifts its head this much (degrees), in place of the far end's raise.</summary>
+    public static double CrawlHeadRaiseDegrees = 8;
+    /// <summary>A jolt (a hit, being carried off) lifts the side it came from by up to this much (degrees), over JoltSeconds.</summary>
+    public static double JoltDegrees = 15, JoltSeconds = 0.35;
     /// <summary>On the floor the card is flat (seen from the ends or above) or upright on its side (seen from the side past SideSwitchDegrees),
     /// nothing in between; off, it rolls toward the eye as on a bed.</summary>
     public static bool FloorSnap = true;
@@ -63,8 +71,9 @@ public static class LyingTuning
     /// <summary>A bed's head end rises at its pillow; a table, a stretcher and a morgue tray are flat.</summary>
     public static BedTuning DefaultBed(string model) => model switch
     {
-        "station_bed" => new BedTuning(0, 0.02, 10),
-        "emergency_stretcher" => new BedTuning(0, 0.02, 6),
+        "station_bed" => new BedTuning(0, 0.02, 1.8),
+        "emergency_stretcher" => new BedTuning(0, 0.02, 1.6),
+        "operating_table" => new BedTuning(0, 0.02, 7.4),
         _ => new BedTuning(0, 0.02, 0),
     };
 
@@ -85,6 +94,11 @@ public static class LyingTuning
         ("far_raise_far_m", () => FarRaiseFarMetres, v => FarRaiseFarMetres = v),
         ("floor_side_from", () => FloorSideFromMetres, v => FloorSideFromMetres = v),
         ("floor_side_hysteresis", () => FloorSideHysteresisMetres, v => FloorSideHysteresisMetres = v),
+        ("floor_side_bearing", () => FloorSideBearingDegrees, v => FloorSideBearingDegrees = v),
+        ("floor_side_max_elevation", () => FloorSideMaxElevationDegrees, v => FloorSideMaxElevationDegrees = v),
+        ("crawl_head_raise", () => CrawlHeadRaiseDegrees, v => CrawlHeadRaiseDegrees = v),
+        ("jolt", () => JoltDegrees, v => JoltDegrees = v),
+        ("jolt_seconds", () => JoltSeconds, v => JoltSeconds = v),
         ("flat_near", () => FlatNearMetres, v => FlatNearMetres = v),
         ("flat_far", () => FlatFarMetres, v => FlatFarMetres = v),
         ("flatten_on_floor", () => FlattenOnFloor ? 1 : 0, v => FlattenOnFloor = v != 0),

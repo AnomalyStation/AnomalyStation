@@ -77,6 +77,16 @@ public partial class EntityLayer : Node3D
     /// <summary>T5a: the first-person eye looks down at its own body (<see cref="LookDown.ShowsOwnBody"/>): the body is drawn whole, not as its shadow alone.</summary>
     public bool OwnBodyInView { get; set; }
 
+    /// <summary>DV1721: the own player holds a movement key this frame (a lying own body crawls only then).</summary>
+    public bool OwnMoving { get; set; }
+
+    /// <summary>DV1721: another lying body faster than this (metres a second) is carried, not crawling.</summary>
+    private const double CrawlFastestMetresPerSecond = 3.0;
+
+    private const double HeldSupportSeconds = 0.5;
+
+    private double _frameNow; // the frame's time (seconds), for the lying jolts
+
     /// <summary>DV127: support point under the centre of the own horizontal human picture this frame.</summary>
     public (Vector3 Position, ProneOrbit Body)? ProneOrbitAnchor { get; private set; }
 
@@ -276,6 +286,8 @@ public partial class EntityLayer : Node3D
             CrawlAmount = e.LiesOnTop ? 0 : e.Crawl?.Amount ?? 0,
             WasSide = e.LyingSide,
         };
+        if (e.Jolt != null && !e.LiesOnTop)
+            (input.JoltEast, input.JoltNorth, input.JoltAmount) = e.Jolt.At(_frameNow);
         return LyingPose.Solve(input);
     }
 
@@ -421,6 +433,7 @@ public partial class EntityLayer : Node3D
     /// <summary>Places every entity at <paramref name="renderTick"/>.</summary>
     public void Update(double renderTick, double nowSeconds, long ownId, bool hideOwn, bool showNames)
     {
+        _frameNow = nowSeconds;
         if (showNames && !_namesBuilt)
             BuildNameLabels();
         // The real time between frames (the engine's own frame delta is smoothed and not the elapsed time).
@@ -508,10 +521,25 @@ public partial class EntityLayer : Node3D
             // DV1721: a lying body's card rocks as it crawls
             if (e.Entity.IsMob() && PostureBits.IsLying(pose.Posture) && e.HasPose && deltaSeconds > 0)
             {
-                (e.Crawl ??= new CrawlSway()).Step(Math.Sqrt((pose.X - e.Pose.X) * (pose.X - e.Pose.X) + (pose.Y - e.Pose.Y) * (pose.Y - e.Pose.Y)) * TileSpace.TileSize, deltaSeconds);
-                if (e.Mount == null && !PostureBits.IsBuckled(e.Entity.State.Posture) && pose.Z == e.Pose.Z) // and turns its head the way it crawls (LyingFacing), not when carried
-                    e.Facing.Moved((pose.X - e.Pose.X) * TileSpace.TileSize, (pose.Y - e.Pose.Y) * TileSpace.TileSize, pose.Yaw);
+                double movedEast = (pose.X - e.Pose.X) * TileSpace.TileSize, movedNorth = (pose.Y - e.Pose.Y) * TileSpace.TileSize;
+                double moved = Math.Sqrt(movedEast * movedEast + movedNorth * movedNorth);
+                if (moved > WalkSway.JumpMetres || pose.Z != e.Pose.Z)
+                    moved = movedEast = movedNorth = 0; // a teleport or a level change
+                e.LyingSpeed += (moved / deltaSeconds - e.LyingSpeed) * Math.Min(1.0, deltaSeconds * 8);
+                bool held = e.Mount != null || PostureBits.IsBuckled(e.Entity.State.Posture);
+                // it crawls only by its own will: the own body while its keys are held, another while it moves at no more than a crawl's
+                // speed, not thrown and not limp; else it is carried off: it slides without rocking or turning, its trailing side lifted
+                bool crawling = !held && !e.Entity.IsThrown && (e.Entity.Id == ownId ? OwnMoving
+                    : !PostureBits.IsLimp(pose.Posture) && e.LyingSpeed <= CrawlFastestMetresPerSecond);
+                (e.Crawl ??= new CrawlSway()).Step(crawling ? moved : 0, deltaSeconds);
+                if (crawling)
+                    e.Facing.Moved(movedEast, movedNorth, pose.Yaw); // and turns its head the way it crawls (LyingFacing)
                 e.Facing.Ease(deltaSeconds);
+                // thrown or knocked back (tg's throw), it lifts its trailing side once as it flies off; pulled, drifting or blown it only slides
+                if (!held && e.Entity.IsThrown && !e.Thrown && moved > 0)
+                    (e.Jolt ??= new LyingJolt()).Kick(-movedEast, -movedNorth, nowSeconds);
+                if (moved > 0 || !e.Entity.IsThrown)
+                    e.Thrown = e.Entity.IsThrown && !held;
             }
             e.Pose = new EntityPose(pose.X, pose.Y, pose.Z, pose.Dir);
             e.HasPose = true;
@@ -551,6 +579,14 @@ public partial class EntityLayer : Node3D
             else if (LieOn != null && restCell is { } lieCell && LieOn(lieCell.X, lieCell.Y, lieCell.Z, out float lieHeight, out e.Support))
             {
                 position += new Vector3(0f, lieHeight, 0f);
+                e.LiesOnTop = true;
+                (e.LastLieHeight, e.LastSupport, e.LastLieAt) = (lieHeight, e.Support, nowSeconds);
+            }
+            // a body buckled to a pushed or pulled bed: its tile and the bed's cell change a moment apart, so for that moment it keeps the bed
+            else if (restCell.HasValue && PostureBits.IsBuckled(e.Entity.State.Posture) && nowSeconds - e.LastLieAt < HeldSupportSeconds)
+            {
+                position += new Vector3(0f, e.LastLieHeight, 0f);
+                e.Support = e.LastSupport;
                 e.LiesOnTop = true;
             }
             // DEVIATION(DV154): a standing mob on a table, a crate or another structure he climbed stands on its top (tg's elevation); a rider
@@ -2514,6 +2550,8 @@ public partial class EntityLayer : Node3D
     private void ApplyHit(Entry e, double now)
     {
         bool hit = e.Entity.WasHit;
+        if (hit && !e.HitSeen && e.Entity.IsMob() && PostureBits.IsLying(e.Entity.State.Posture))
+            JoltLyingHit(e, now);
         if (hit && !e.HitSeen)
         {
             e.HitStart = now;
@@ -2529,6 +2567,37 @@ public partial class EntityLayer : Node3D
             HitBurst.Spawn(this, at, HitMaterials.Look(HitMaterials.OfThing(e.Entity.TypePath)));
         }
         e.HitSeen = hit;
+    }
+
+    // DV1721: a lying body hit lifts the side the blow came from: the way back to the nearest mob lunging this tick (its LungeDir points
+    // at the body); a blow from no lunging mob (a shot, a thrown thing) lifts a flank half as much
+    private void JoltLyingHit(Entry e, double now)
+    {
+        Entry from = null;
+        double nearest = 2.5 * 2.5; // tiles
+        foreach (Entry other in _entries.Values)
+        {
+            if (other == e || other.Entity.LungeDir == 0 || !other.HasPose || other.Pose.Z != e.Pose.Z)
+                continue;
+            double dx = other.Pose.X - e.Pose.X, dy = other.Pose.Y - e.Pose.Y, d = dx * dx + dy * dy;
+            if (d < nearest)
+                (nearest, from) = (d, other);
+        }
+        e.Jolt ??= new LyingJolt();
+        if (from != null)
+        {
+            byte dir = from.Entity.LungeDir;
+            double east = ((dir & 4) != 0 ? 1 : 0) - ((dir & 8) != 0 ? 1 : 0), north = ((dir & 1) != 0 ? 1 : 0) - ((dir & 2) != 0 ? 1 : 0);
+            if (east == 0 && north == 0)
+                (east, north) = (from.Pose.X - e.Pose.X, from.Pose.Y - e.Pose.Y);
+            else
+                (east, north) = (-east, -north); // the lunge points at the body; its side toward the attacker is the way back
+            e.Jolt.Kick(east, north, now);
+            return;
+        }
+        (double headEast, double headNorth) = PlayerSpritePose.HeadWay(-(float)(e.Facing.Heading is double h && !double.IsNaN(h) ? h * Math.PI / 180 : 0));
+        double flank = GD.Randi() % 2 == 0 ? 1 : -1;
+        e.Jolt.Kick(headNorth * flank, -headEast * flank, now, 0.5);
     }
 
     // The owner's play test (2026-10-09): tg's attack lunge (EntityFlags.Lunge rises for the tick of an attack): the picture moves 8 tg pixels
@@ -3243,9 +3312,15 @@ public partial class EntityLayer : Node3D
         public double HitStart = double.NegativeInfinity;
         public WalkSway Walk;
         public CrawlSway Crawl; // DV1721: a lying body's crawl
+        public bool LyingSide; // DV1721: its card showed the side frame last (the switch's hysteresis)
+        public LyingJolt Jolt; // DV1721: a lying body's side lifted by a hit or by being carried off
+        public double LyingSpeed; // DV1721: a lying body's eased speed (metres a second)
+        public float LastLieHeight; // the bed it last lay on, kept a moment while its bed is carried
+        public (string Model, float Yaw, Vector3 Offset) LastSupport;
+        public double LastLieAt = double.NegativeInfinity;
+        public bool Thrown; // DV1721: a lying body's throw already jolted it
         public MeshInstance3D LyingShadow; // DV1721: the soft oval under a lying body, made the first time it lies
         public bool LyingShadowWanted;
-        public bool LyingSide; // DV1721: its card showed the side frame last (the switch's hysteresis)
         public Vec3 LyingHead; // DV1721: the head point of its card (the own lying eye)
         public bool MeleeVisual;
         public double MeleeStart = -1;

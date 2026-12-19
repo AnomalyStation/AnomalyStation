@@ -50,6 +50,8 @@ public struct LyingInput
     public double CrawlPhase, CrawlAmount;
     /// <summary>The last frame's <see cref="LyingFrame.Side"/>, for the hysteresis.</summary>
     public bool WasSide;
+    /// <summary>A jolt (a hit, a shove, being carried off) lifts the body's side toward (JoltEast, JoltNorth), by JoltAmount (0 to 1) of LyingTuning.JoltDegrees.</summary>
+    public double JoltEast, JoltNorth, JoltAmount;
 }
 
 /// <summary>Where the lying card is: its middle, its axis (feet to head) and its face's normal (toward the viewer).</summary>
@@ -98,10 +100,14 @@ public static class LyingPose
         if (snapped)
         {
             // on the floor nothing in between: flat seen from the ends or from above, standing on its side seen from the side
-            double at = (LyingTuning.SideSwitchDegrees + (input.WasSide ? -LyingTuning.SideHysteresisDegrees : LyingTuning.SideHysteresisDegrees)) * Degree;
-            // near it, it always shows its back or its front; its side only from afar (the distance held by the same hysteresis as the roll)
-            double sideFrom = LyingTuning.FloorSideFromMetres + (input.WasSide ? -LyingTuning.FloorSideHysteresisMetres : LyingTuning.FloorSideHysteresisMetres);
-            standing = roll >= Math.Min(at, max) && distance >= sideFrom;
+            // its side only seen from the side (the bearing off its axis), from afar and from low; else its back or its front, each held by its hysteresis
+            double hold = input.WasSide ? -1 : 1;
+            double sideFrom = LyingTuning.FloorSideFromMetres + hold * LyingTuning.FloorSideHysteresisMetres;
+            double bearing = Math.Atan2(Math.Abs(sideways), Math.Abs(flat.Dot(head)));
+            double elevation = Math.Atan2(Math.Max(toEye.Up, 0), distance);
+            double at = (LyingTuning.FloorSideBearingDegrees + hold * LyingTuning.SideHysteresisDegrees) * Degree;
+            double highest = (LyingTuning.FloorSideMaxElevationDegrees - hold * LyingTuning.SideHysteresisDegrees) * Degree;
+            standing = bearing >= at && distance >= sideFrom && elevation <= highest;
             upright = standing; // (only a humanoid's picture shows its side frame then, PlayerSpritePose.CardDir; it alone stands fully upright)
             roll = standing ? (input.Kind == LyingKind.Humanoid ? Math.PI / 2 : max) : 0;
         }
@@ -118,6 +124,17 @@ public static class LyingPose
         double raise = LyingTuning.FarRaiseNearDegrees + (LyingTuning.FarRaiseDegrees - LyingTuning.FarRaiseNearDegrees)
             * Smooth(LyingTuning.FarRaiseNearMetres, LyingTuning.FarRaiseFarMetres, distance); // more from afar
         double pitch = standing ? 0 : -Math.Sign(along) * raise * Degree * Math.Pow(Math.Abs(along), LyingTuning.FarRaisePower);
+        if (!standing && !input.OnBed)
+            pitch += (LyingTuning.CrawlHeadRaiseDegrees * Degree - pitch) * crawl; // crawling, it lifts its head the way it goes
+        // a jolt lifts the side it came from: the head or the feet end by the pitch, a flank by a turn about the axis
+        double jolt = Math.Clamp(input.JoltAmount, 0, 1) * LyingTuning.JoltDegrees * Degree;
+        var joltWay = new LyingVec(input.JoltEast, input.JoltNorth, 0).Normalized();
+        double joltRoll = 0;
+        if (jolt > 0 && joltWay.Length > 0.5)
+        {
+            pitch += jolt * joltWay.Dot(head);
+            joltRoll = jolt * joltWay.Dot(side);
+        }
         double shift = 0, height = LyingTuning.LiftMetres;
         if (input.OnBed)
         {
@@ -130,6 +147,8 @@ public static class LyingPose
         LyingVec axis = head * Math.Cos(pitch) + LyingVec.Upward * Math.Sin(pitch);
         LyingVec normal = LyingVec.Upward * Math.Cos(roll) + toward * Math.Sin(roll);
         normal = (normal - axis * normal.Dot(axis)).Normalized();
+        if (joltRoll != 0) // turned about the axis so its right side (side) rises by joltRoll
+            normal = normal * Math.Cos(joltRoll) - axis.Cross(normal) * Math.Sin(joltRoll);
         // the crawl's sway: the card turns a little in its own plane, as a walking picture tilts (WalkSway)
         double tilt = LyingTuning.CrawlTiltDegrees * Degree * wave;
         if (tilt != 0)

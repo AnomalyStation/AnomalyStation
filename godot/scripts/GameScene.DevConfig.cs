@@ -42,6 +42,11 @@ public partial class GameScene
         ImGui.Checkbox("On the floor: flat or upright, nothing between", ref LyingTuning.FloorSnap);
         Slider("On the floor: side view from (m)", ref LyingTuning.FloorSideFromMetres, 0f, 30f, "%.1f");
         Slider("Side view distance hysteresis (m)", ref LyingTuning.FloorSideHysteresisMetres, 0f, 3f, "%.2f");
+        Slider("On the floor: side view off the axis from (deg)", ref LyingTuning.FloorSideBearingDegrees, 0f, 90f, "%.0f");
+        Slider("On the floor: side view up to the eye's height (deg)", ref LyingTuning.FloorSideMaxElevationDegrees, 0f, 90f, "%.0f");
+        Slider("Crawling: head raise (deg)", ref LyingTuning.CrawlHeadRaiseDegrees, 0f, 45f, "%.1f");
+        Slider("Jolt: side lift (deg)", ref LyingTuning.JoltDegrees, 0f, 60f, "%.0f");
+        Slider("Jolt: length (s)", ref LyingTuning.JoltSeconds, 0.1f, 2f, "%.2f");
         ImGui.SeparatorText("Flatten when near");
         ImGui.Checkbox("On the floor too (always on beds)", ref LyingTuning.FlattenOnFloor);
         Slider("Flat within (m)", ref LyingTuning.FlatNearMetres, 0f, 10f);

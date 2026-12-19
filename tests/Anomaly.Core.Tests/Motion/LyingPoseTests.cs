@@ -74,9 +74,8 @@ public class LyingPoseTests
     [Fact]
     public void TheSideSwitchHoldsItsHysteresis()
     {
-        double at = LyingTuning.SideSwitchDegrees * Math.PI / 180;
-        // an eye whose roll is just past the switch: tan(roll) = sideways / height
-        LyingVec eye = new(-Math.Tan(at + 0.01) * 10, 0, 10); // far enough for a side view
+        // an eye 32 degrees over the body, from the side: between the switch's two edges (30 -+ 3)
+        LyingVec eye = new(-10, 0, 10 * Math.Tan(32 * Math.PI / 180));
         Assert.False(LyingPose.Solve(Body(eye)).Side);
         LyingInput held = Body(eye);
         held.WasSide = true;
@@ -84,15 +83,38 @@ public class LyingPoseTests
     }
 
     [Fact]
+    public void OnTheFloorItsSideShowsOnlyFromTheSideFromAfarAndFromLow()
+    {
+        Assert.False(LyingPose.Solve(Body(new LyingVec(-1, -10, 0.5))).Side); // from afar and low, but from behind
+        Assert.False(LyingPose.Solve(Body(new LyingVec(-10, 0, 10))).Side); // from the side and afar, but from 45 degrees up
+        Assert.False(LyingPose.Solve(Body(new LyingVec(-2.5, 0, 0.3))).Side); // from the side and low, but near
+        Assert.True(LyingPose.Solve(Body(new LyingVec(-8, -2, 1))).Side);
+    }
+
+    [Fact]
+    public void ACrawlingBodyLiftsItsHeadAndAJoltLiftsTheSideItCameFrom()
+    {
+        LyingInput crawl = Body(new LyingVec(0, 6, 1.5)); // seen from the head end: the feet end would rise
+        crawl.CrawlAmount = 1;
+        Assert.True(LyingPose.Solve(crawl).Axis.Up > 0); // crawling, the head rises instead
+        LyingInput feet = Body(new LyingVec(0, 0, 3)); // from above, struck from the feet end (south)
+        (feet.JoltEast, feet.JoltNorth, feet.JoltAmount) = (0, -1, 1);
+        Assert.True(LyingPose.Solve(feet).Axis.Up < 0); // the axis points to the head: the feet end is up
+        LyingInput right = Body(new LyingVec(0, 0, 3)); // struck from its right (east)
+        (right.JoltEast, right.JoltNorth, right.JoltAmount) = (1, 0, 1);
+        Assert.True(LyingPose.Solve(right).Normal.East < 0); // a card rising to the east faces a little west
+    }
+
+    [Fact]
     public void OnABedTheBodyFlattensAsTheViewerComesNear()
     {
-        LyingInput far = Body(new LyingVec(-6, 0, 1));
+        LyingInput far = Body(new LyingVec(-10, 0, 1));
         far.OnBed = true;
         far.BedModel = "operating_table";
         LyingInput near = far;
-        near.Eye = new LyingVec(-1, 0, 1);
-        Assert.True(LyingPose.Solve(far).Roll > 1);
-        Assert.Equal(0, LyingPose.Solve(near).Roll, 6);
+        near.Eye = new LyingVec(-2, 0, 1);
+        Assert.Equal(LyingTuning.MaxRollHumanoid * Math.PI / 180, LyingPose.Solve(far).Roll, 6);
+        Assert.True(LyingPose.Solve(near).Roll < LyingPose.Solve(far).Roll / 2);
     }
 
     [Fact]
@@ -126,7 +148,7 @@ public class LyingPoseTests
             Assert.Equal("max_roll_xeno=25;bed.station_bed=0.1,0.05,15;", text); // only what differs from the shipped values
             LyingTuning.Reset();
             Assert.Equal("", LyingTuning.ChangedText());
-            Assert.Equal(30, LyingTuning.MaxRollXeno);
+            Assert.Equal(15, LyingTuning.MaxRollXeno);
             LyingTuning.Apply(text);
             Assert.Equal(25, LyingTuning.MaxRollXeno);
             Assert.Equal(new BedTuning(0.1, 0.05, 15), LyingTuning.Bed("station_bed"));
