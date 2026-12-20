@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.30.0-pre-alpha] - 2026-12-20
+
+### Protocol
+
+- Network protocol 121: clients and servers older than 1.30.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - A first-run setup in the lobby walks through the control preset, interface, chat translation and voice settings, each with a way to try it.
