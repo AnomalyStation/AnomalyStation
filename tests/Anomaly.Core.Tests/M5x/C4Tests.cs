@@ -50,6 +50,27 @@ public class C4Tests
         });
 
     [Fact]
+    public void AClickOnABagStoresTheChargeAndInCombatModePlantsIt()
+    {
+        var r = Room(6402);
+        var engineer = r.Dummy(5, 7);
+        var bag = r.In(() => Dm.@new<obj_item_storage_backpack>(At(6, 7)));
+        obj_item_grenade_c4 c4 = GiveC4(r, engineer);
+        // DV1725: outside combat mode the bag takes it
+        r.In(() => Waiting.Detach(c4.melee_attack_chain(engineer, bag)));
+        r.Step(4 * Second);
+        Assert.Same(bag, r.In(() => c4.loc));
+        Assert.False(r.In(() => Dm.truthy(c4.active)));
+
+        // in combat mode it is planted on the bag, as in tg
+        obj_item_grenade_c4 other = GiveC4(r, engineer);
+        r.In(() => engineer.combat_mode = TRUE);
+        r.In(() => Waiting.Detach(other.melee_attack_chain(engineer, bag)));
+        r.Step(4 * Second);
+        Assert.Same(bag, r.In(() => other.target));
+    }
+
+    [Fact]
     public void APlantedChargeDismantlesItsWallAfterItsTimerAndTheLightBlastFollows()
     {
         var r = Room(6401);

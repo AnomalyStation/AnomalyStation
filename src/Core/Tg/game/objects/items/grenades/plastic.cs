@@ -149,6 +149,10 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
         // Here lies C4 ghosts. We hardly knew ye
         if (istype(interacting_with, typeof(mob_dead))) // isdead
             return NONE;
+        // DEVIATION(DV1725): outside combat mode a storage that takes items on a click (a backpack) takes the charge;
+        // tg plants it on the bag. In combat mode it is planted as in tg.
+        if (!Dm.truthy(user.combat_mode) && Dm.truthy(interacting_with.atom_storage?.insert_on_attack))
+            return NONE;
         aim_dir = get_dir(user, interacting_with);
         // DEVIATION(DV255): the face the planter's crosshair went in by, where the 3D client draws the charge
         stuck_face = PointGeometry.FaceAimedAt(modifiers, interacting_with);
