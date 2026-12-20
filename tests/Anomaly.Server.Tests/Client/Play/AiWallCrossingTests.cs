@@ -262,5 +262,20 @@ public sealed class AiWallCrossingTests
         Assert.Contains("Publish(null, Vector4.Zero)", owner[disabled..owner.IndexOf("return;", disabled, StringComparison.Ordinal)]);
     }
 
+    [Theory]
+    [InlineData(0f)]
+    [InlineData(0.6f)]
+    [InlineData(1.2f)]
+    public void TheSteadyAiOrbitTurnsRoundTheEyeItself(float down)
+    {
+        // a walking body's orbit looks at a point ahead and to the side, which swings round it as the view turns
+        (float ahead, _, float shoulder) = OrbitFraming.Target(down, null, (0.4f, -0.1f, 0f), 0f, 2f);
+        Assert.True(ahead > 0f || shoulder != 0f);
+        (ahead, float height, shoulder) = OrbitFraming.Target(down, null, (0.4f, -0.1f, 0f), 0f, 2f, steady: true);
+        Assert.Equal(0f, ahead);
+        Assert.Equal(0f, shoulder);
+        Assert.Equal(OrbitFraming.LevelHeight - 0.1f, height); // the same at every pitch, so looking up or down does not slide either
+    }
+
     private static Vector3 Point(int x, int y, float height) => new(TileSpace.WorldX(x), height, TileSpace.WorldZ(y));
 }

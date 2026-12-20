@@ -305,7 +305,7 @@ public partial class CameraRig : Node3D
                 float down = -Pitch;
                 Vector3 offset = OrbitOffset;
                 OrbitDistance = Mathf.Clamp(OrbitDistance, OrbitMinDistance, Mathf.Max(OrbitMinDistance, OrbitMaxDistance));
-                var (lead, lookHeight, shoulder) = OrbitFraming.Target(down, patient, (offset.X, offset.Y, offset.Z), Yaw, WorldScale.WallHeight);
+                var (lead, lookHeight, shoulder) = OrbitFraming.Target(down, patient, (offset.X, offset.Y, offset.Z), Yaw, WorldScale.WallHeight, steadyOrbit && patient == null);
                 // a body taller than a human (the xenomorph queen, DV1713) is looked at about its own head, as high over the human's look as its eye is
                 if (patient == null)
                     lookHeight += Mathf.Max(0f, up - TileSpace.EyeHeight);

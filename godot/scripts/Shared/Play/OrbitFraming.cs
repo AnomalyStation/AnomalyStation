@@ -16,8 +16,11 @@ public static class OrbitFraming
     }
 
     public static (float Ahead, float Height, float Shoulder) Target(float down, ProneOrbit? patient,
-        (float X, float Y, float Z) offset, float yaw, float roomHeight)
+        (float X, float Y, float Z) offset, float yaw, float roomHeight, bool steady = false)
     {
+        // DV1107: the station AI's eye is the pivot itself, so turning swings the view round the eye, not round a point ahead and aside of it
+        if (steady)
+            return (0f, LevelHeight + offset.Y, 0f);
         float lead = LeadAt(down);
         float shoulder = offset.X * lead / AimLead, drop = AimLead * MathF.Tan(down);
         if (patient is not { } body)

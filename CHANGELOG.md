@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The AI's view turns round its eye instead of sliding sideways as you look around.
 - The game no longer keeps the previous round's world in memory after a round change, which made memory grow each round.
 - A player whose router changes their connection's port mid-game is no longer dropped from the server.
 - A speaker with a covered face is named by their voice again in speech and on the radio, as on /tg/station.
