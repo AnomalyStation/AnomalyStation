@@ -268,6 +268,9 @@ public static class DnaConsole
         {
             Key = key,
             Color = "transparent",
+            Width = "64px",
+            Height = "37px",
+            Padding = (0, 0, 0, 0), // tg's bare <Image>: two pictures fit the list's width side by side
             Selected = selected,
             OnClick = onClick,
         }.With(overlay);
@@ -317,8 +320,8 @@ public static class DnaConsole
         for (int i = 0; i < sequence.Length; i += 2)
         {
             if (i % 8 == 0 && i != 0)
-                pairs.With(new UiNode(UiKind.StackItem) { Key = i + "_divider" }.With(new UiNode(UiKind.Box) { Width = "8px", Height = "2px", Background = "label" }));
-            pairs.With(new UiNode(UiKind.StackItem) { Key = "pair:" + i }.With(new UiNode(UiKind.Stack) { Vertical = true, Align = "center" }.With(
+                pairs.With(new UiNode(UiKind.StackItem) { Key = i + "_divider", Align = "center" }.With(new UiNode(UiKind.Box) { Width = "8px", Height = "2px", Background = "label" }));
+            pairs.With(new UiNode(UiKind.StackItem) { Key = "pair:" + i }.With(new UiNode(UiKind.Stack) { Vertical = true, Gap = 0 }.With(
                 new UiNode(UiKind.StackItem) { Key = "top" }.With(renderGene(i)),
                 new UiNode(UiKind.StackItem) { Key = "bond" }.With(new UiNode(UiKind.Box) { Width = "3px", Height = "8px", Background = IsPairMatched(sequence, i) ? "label" : "red" }),
                 new UiNode(UiKind.StackItem) { Key = "bottom" }.With(renderGene(i + 1)))));

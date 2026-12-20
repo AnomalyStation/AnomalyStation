@@ -191,6 +191,15 @@ public static class TguiRender
         // M5 slice 8: a box drawn with one of tg's sprite sheet classes (PersonalCrafting's atoms and tools)
         if (node.DmIcon != null || node.Pixels != null)
             return Picture(node, env);
+        // an empty coloured box is a bar of its own size (tg's DNA sequencer's bonds and dividers)
+        if (node.Children.Count == 0 && string.IsNullOrEmpty(node.Text) && node.Background != null)
+            return new ColorRect
+            {
+                Color = TguiTheme.Named(node.Background) ?? TguiTheme.Hex(node.Background),
+                MouseFilter = Control.MouseFilterEnum.Ignore,
+                SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter,
+                SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+            };
         if (node.Children.Count == 0)
         {
             Label text = Text(node.Text ?? "", node.Color, node.Bold, FontPx(node.FontSize), node.TextAlign);
@@ -255,7 +264,7 @@ public static class TguiRender
             return flow;
         }
         BoxContainer box = horizontal ? new HBoxContainer() : new VBoxContainer();
-        box.AddThemeConstantOverride("separation", Spacing);
+        box.AddThemeConstantOverride("separation", node.Gap ?? Spacing);
         IEnumerable<UiNode> children = node.Reverse ? Enumerable.Reverse(node.Children) : node.Children;
         bool around = node.Justify == "space-around";
         if (around)

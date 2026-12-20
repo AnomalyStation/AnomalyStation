@@ -241,6 +241,9 @@ public sealed class UiNode
     /// <summary>A box's text wraps at the width of its column (HTML's normal flow; the kit's labels do not wrap otherwise); a labeled item's content wraps its elements in rows; a stack's items wrap into rows (tgui's <c>Stack wrap</c>).</summary>
     public bool Wrap { get; set; }
 
+    /// <summary>A stack's space between its items in pixels when not the kit's default (CSS gap; tg's touching gene pairs).</summary>
+    public int? Gap { get; set; }
+
     /// <summary>
     /// A Modal inside covers this box rather than the whole window (tgui's Modal covers its nearest positioned box: an NtOS program's
     /// content, below the NtOS header with its close button).
