@@ -373,6 +373,21 @@ public class XenomorphsX5Tests
     }
 
     [Fact]
+    public void AnAlienRefusedAnItemLeavesItWhereItLies()
+    {
+        var (r, feed, _) = Room(7509);
+        var hunter = JoinAs<mob_living_carbon_alien_adult_hunter>(r, 8, 5, "Hank");
+        r.Step(Second);
+        var wrench = Place<obj_item_wrench>(r, 9, 5);
+        turf spot = r.In(() => wrench.loc as turf);
+        r.In(() => Waiting.NoSleep(wrench.attack_alien(hunter, Dm.list())));
+        r.Step(Second);
+        // DV1724: the picky claws refuse it before it moves, not after dragging it to the alien's feet
+        Assert.Same(spot, r.In(() => wrench.loc));
+        Assert.False(r.In(() => Dm.@in(wrench, hunter.held_items)));
+    }
+
+    [Fact]
     public void AnEggGrowsAndBurstsAtAHostAndTheNestSustainsTheHost()
     {
         var (r, feed, bob) = Room(7509);

@@ -702,6 +702,14 @@ public partial class obj_item : obj
             }
         }
 
+        // DEVIATION(DV1724): a hand that cannot take the item (a xeno's itempicky claws, a missing hand) refuses it before it moves;
+        // tg's put_in_active_hand fails after the pickup and dropItemToGround drags the item to the user's feet.
+        if (!Dm.truthy(user.can_put_in_hand(this, user.active_hand_index)))
+        {
+            balloon_alert(user, I18n.T("can't pick up!"));
+            return dot;
+        }
+
         if (!Dm.truthy(skip_grav))
         {
             //Heavy gravity makes picking up things very slow.
