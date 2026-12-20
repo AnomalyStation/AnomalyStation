@@ -90,14 +90,8 @@ public readonly record struct SettingsLayout(int PageWidth, bool ShowPage, bool 
         return new(Math.Clamp((int)MathF.Round(available * pageShare), MinimumPane, available - MinimumPane), true, true);
     }
 
-    // Older profiles use one choice for both placement and hand size. Keep the size when moving hands.
-    public static void PlaceHands(HudOptions hud, HandsArrangement placement)
-    {
-        if (hud.Hands == placement)
-            return;
-        hud.SlotHandSize ??= hud.Hands;
-        hud.Hands = placement;
-    }
+    // The hand size keeps its own setting when the hands move (HudOptions.HandBoxSize).
+    public static void PlaceHands(HudOptions hud, HandsArrangement placement) => hud.Hands = placement;
 
     // DEVIATION(DV1098): keep the original HUD reset scope when moving advanced controls onto HUD.
     public static void ResetHud(PlayOptions options)

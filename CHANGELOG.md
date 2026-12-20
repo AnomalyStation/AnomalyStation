@@ -16,6 +16,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- The HUD's hands now sit together by default; the active hand is still drawn larger.
 - The interface's overall size (Settings, Sizes) now scales every window and its text too, not only the HUD and the chat.
 - A new player's chat sits at the left edge under the minimap, which is now at the top left.
 - The default keys are tg's again (U rest, C walk, R throw, E quick equip, Y radio, M me, O OOC, G give); the preset is now named Defaults.

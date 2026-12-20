@@ -92,20 +92,18 @@ public enum ViewCentring : byte
 /// </summary>
 public sealed class HudOptions
 {
-    /// <summary>DV780: where the hands sit with the belt hotbar. Existing saves also supply the slot-key emphasis until it is set separately.</summary>
-    public HandsArrangement Hands { get; set; } = HandsArrangement.Split;
+    /// <summary>
+    /// DV780: where the hands sit, together by default. An older save's <c>hud.hands=together</c> also supplies the slot-key emphasis until it is set
+    /// separately (read into <see cref="SlotHandSize"/>).
+    /// </summary>
+    public HandsArrangement Hands { get; set; } = HandsArrangement.Together;
 
     public HandsArrangement? SlotHandSize { get; set; }
 
-    public HandsArrangement HandBoxSize(bool beltHotbar) => beltHotbar ? Hands : SlotHandSize ?? Hands;
+    /// <summary>The hand boxes' sizes: the placement's with the belt hotbar, else their own, the active hand larger by default.</summary>
+    public HandsArrangement HandBoxSize(bool beltHotbar) => beltHotbar ? Hands : SlotHandSize ?? HandsArrangement.Split;
 
-    public void SetBeltHandPlacement(HandsArrangement placement)
-    {
-        if (Hands == placement)
-            return;
-        SlotHandSize ??= Hands;
-        Hands = placement;
-    }
+    public void SetBeltHandPlacement(HandsArrangement placement) => Hands = placement;
 
     // A previously saved on/off choice still applies to these three slots on direct belt servers.
     private bool? _storageSlots;
@@ -260,8 +258,8 @@ public sealed class HudOptions
             sb.Append("hud.dock_containers=inventory\n");
         if (SlotHandSize is HandsArrangement size)
             sb.Append(size == HandsArrangement.Together ? "hud.slot_hand_size=nearly_even\n" : "hud.slot_hand_size=active_larger\n");
-        if (Hands == HandsArrangement.Together)
-            sb.Append("hud.hands=together\n");
+        if (Hands == HandsArrangement.Split)
+            sb.Append("hud.hands=split\n");
         if (_storageSlots is bool storage)
             sb.Append(storage ? "hud.storage_slots=on\n" : "hud.storage_slots=off\n");
         if (WornTab)
@@ -367,6 +365,8 @@ public sealed class HudOptions
                 return false;
             case "hands" when value is "split" or "together":
                 Hands = value == "together" ? HandsArrangement.Together : HandsArrangement.Split;
+                if (Hands == HandsArrangement.Together)
+                    SlotHandSize ??= HandsArrangement.Together; // only an older save wrote it, when it set the emphasis too (its slot_hand_size line comes first)
                 return true;
             case "hands":
                 problem = "expected split or together";
