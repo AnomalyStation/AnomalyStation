@@ -147,4 +147,73 @@ public class PdaGameplayTests(ITestOutputHelper output)
 
         Assert.True(bootRuntimes == w.World.RuntimeErrorCount, string.Join("\n----\n", runtimes));
     }
+
+    [MetaServerFact]
+    public void Alice_puts_a_photo_in_her_pda_attaches_it_in_the_chat_and_Bob_gets_it()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 94, TimeoutSteps = 20000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        RealHeadlessWorld.Player bob = w.Join("Bob");
+        var aliceMob = (mob_living_carbon_human)w.MobOf(alice);
+        var bobChat = new List<ServerText>();
+        bob.Client.ServerTextReceived += t => bobChat.Add(t);
+        w.Run(4 * Second);
+        int bootRuntimes = w.World.RuntimeErrorCount;
+        string bobName = In(w, () => Dm.str(((mob_living_carbon_human)w.MobOf(bob)).real_name));
+
+        // A camera shot, its image sent by the client, and the photo used on her PDA.
+        var windows = new TguiWindows
+        {
+            SendAct = (window, action, parameters) => alice.Session.UiAct(window, action, parameters),
+            SendClose = window => alice.Session.UiClose(window),
+        };
+        alice.Session.Keybinding(KeybindingCode.OpenMessenger); // boots the PDA first, as a player does
+        Shown(w, windows, alice, "NtosMessenger");
+        obj_item_camera camera = null;
+        Do(w, () =>
+        {
+            camera = Dm.@new<obj_item_camera>(aliceMob.loc);
+            camera.can_customise = FALSE;
+            Waiting.NoSleep(aliceMob.put_in_active_hand(camera));
+            aliceMob.client.dm_photo_requests.Clear();
+        });
+        var before = In(w, () => Dm.each<obj_item_photo>().ToList());
+        Do(w, () => camera.attempt_picture(get_turf(aliceMob), aliceMob));
+        w.Run(Second);
+        obj_item_photo photo = In(w, () => Dm.each<obj_item_photo>().Single(p => !before.Contains(p)));
+        // the client renders the shot and answers the request (GameClient.SendPhoto; the headless client draws a plain image)
+        Assert.True(alice.Client.TryTakePhotoRequest(out PhotoRequestMessage request), "no photo request reached the client");
+        var rgba = new uint[64 * 64];
+        Array.Fill(rgba, 0x204080FFu);
+        alice.Client.SendPhoto(request.Id, DmPng.Encode(64, 64, rgba));
+        w.Run(Second);
+        Do(w, () =>
+        {
+            Assert.NotNull(photo.picture?.picture_image);
+            var pda = Assert.IsType<obj_item_modular_computer_pda_crew_assistant>(aliceMob.belt);
+            Assert.Equal(ITEM_INTERACT_SUCCESS, Waiting.NoSleep(pda.item_interaction(aliceMob, photo)));
+        });
+
+        // The window: Bob's chat, the attachment button lists the photo, a pick attaches it, the line goes out with it.
+        UiNode messenger = Shown(w, windows, alice, "NtosMessenger");
+        messenger.Walk().Single(n => n.Key == "chat").OnClick();
+        messenger = Shown(w, windows, alice, "NtosMessenger");
+        messenger.Walk().Single(n => n.Key == "attach").OnClick();
+        messenger = Shown(w, windows, alice, "NtosMessenger");
+        Assert.DoesNotContain(messenger.Walk(), n => n.Key == "nophotos");
+        messenger.Walk().Single(n => n.Key == "pick").OnClick();
+        messenger = Shown(w, windows, alice, "NtosMessenger");
+        Assert.Single(messenger.Walk(), n => n.Key == "clearphoto"); // the attached photo over the input
+        messenger.Walk().Single(n => n.Key == "chatInput").OnInput("Look at this");
+        windows.Sync(alice.Session.Replica.UiWindows, 1280, 720, 1);
+        windows.Get(alice.Session.Replica.UiWindows.Values.Single(v => v.Interface == "NtosMessenger").Window).Content.Walk().Single(n => n.Key == "send").OnClick();
+        w.Run(3 * Second);
+
+        ServerText line = bobChat.LastOrDefault(t => t.Html.Contains("Look at this", StringComparison.Ordinal));
+        Assert.True(line.Html != null, "Bob got no PDA message: " + string.Join(" | ", bobChat.Select(t => t.Html)));
+        output.WriteLine("Bob: " + line.Html);
+        Assert.Contains("Photo Attached", line.Html, StringComparison.Ordinal); // tg's link to the photo (messenger_program.dm:722)
+        Assert.True(bootRuntimes == w.World.RuntimeErrorCount, "runtimes after boot");
+    }
 }
