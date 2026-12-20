@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The game no longer keeps the previous round's world in memory after a round change, which made memory grow each round.
 - A player whose router changes their connection's port mid-game is no longer dropped from the server.
 - A door with an unrestricted latch no longer starts opening and snaps shut while the latch is still being worked.
 - Clicking a bag with C4 puts the charge in the bag; plant it on the bag in combat mode.

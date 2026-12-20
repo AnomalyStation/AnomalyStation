@@ -14,7 +14,7 @@ namespace Anomaly.Client.Shared;
 /// combat mode, a click on a mob, a dev command), each tagged with the frame it belongs to. The Godot scene feeds it the
 /// keys and the view and draws; a headless test feeds it a fake clock and keys and checks what comes out.
 /// </summary>
-public sealed class PlaySession
+public sealed class PlaySession : IDisposable
 {
     private readonly IWorldFeed _feed;
     private readonly ReplicaWorld _replica;
@@ -61,6 +61,9 @@ public sealed class PlaySession
             Prediction.OnOwnState(own);
         }
     }
+
+    /// <summary>Leaves the feed: the between rounds screen keeps the feed for the next round, and its event would keep this session and the old world alive.</summary>
+    public void Dispose() => _feed.Despawned -= OnDespawned;
 
     public PlayOptions Options { get; }
 

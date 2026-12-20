@@ -738,6 +738,13 @@ public partial class GameScene : Node3D
         TeardownTextToSpeech();
         TeardownChatTranslation();
         TeardownDev();
+        _session?.Dispose();
+        // The statics would hold this scene's world (its decoded sheets) until the next scene finishes building its own.
+        if (Quality.Entities == _entities)
+            Quality.Entities = null;
+        if (!IsInstanceValid(Quality.AmbientOcclusion) || IsAncestorOf(Quality.AmbientOcclusion))
+            Quality.AmbientOcclusion = null;
+        ChatText.Pictures = null;
         if (_feed != null)
         {
             _feed.ServerTextReceived -= OnServerText;

@@ -30,7 +30,8 @@ public class PlaySessionTests
         public int Count => _inner.Count;
         public IEnumerable<ReplicaEntity> Entities => _inner.Entities;
         public event Action<ReplicaEntity> Spawned { add => _inner.Spawned += value; remove => _inner.Spawned -= value; }
-        public event Action<ReplicaEntity> Despawned { add => _inner.Despawned += value; remove => _inner.Despawned -= value; }
+        public int DespawnedHandlers;
+        public event Action<ReplicaEntity> Despawned { add { DespawnedHandlers++; _inner.Despawned += value; } remove { DespawnedHandlers--; _inner.Despawned -= value; } }
         public event Action<ServerText> ServerTextReceived { add => _inner.ServerTextReceived += value; remove => _inner.ServerTextReceived -= value; }
         public int RoundTripMs => _inner.RoundTripMs;
         public long BytesSent => _inner.BytesSent;
@@ -57,6 +58,17 @@ public class PlaySessionTests
     {
         var feed = new RecordingFeed(new FakeFeed("Tester", seed: seed, bots: bots));
         return (feed, new PlayRig(feed, 90));
+    }
+
+    [Fact]
+    public void DisposeLeavesTheFeedThatOutlivesTheSession()
+    {
+        // The between rounds screen keeps the feed for the next round: a handler left on it would keep the old session and its world alive.
+        var feed = new RecordingFeed(new FakeFeed("Tester", seed: 3, bots: 0));
+        var session = new PlaySession(feed, null);
+        Assert.Equal(1, feed.DespawnedHandlers);
+        session.Dispose();
+        Assert.Equal(0, feed.DespawnedHandlers);
     }
 
     [Theory]
