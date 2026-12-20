@@ -472,6 +472,10 @@ public partial class ViewModel : Node3D
         Basis turn = Basis.FromEuler(new Vector3(Mathf.DegToRad(pose.Pitch), Mathf.DegToRad(pose.Yaw), Mathf.DegToRad(pose.Roll)));
         Basis own = TurnOf(hand);
         Basis basis = turn * own;
+        // a small slanted thing (a pen, a folded sword's hilt) leans toward the middle of the view in either hand, as a long tool does: the hand
+        // it would lean outward in holds its mirror image
+        if (hand.Kind == HeldKind.Small && hand.Built != null && hand.Built.Shape.Lean == (hand.Left ? -1 : 1))
+            basis *= Basis.FromScale(new Vector3(-1f, 1f, 1f));
         if (hand.Kind == HeldKind.Long && hand.Built != null)
         {
             // Minecraft's held tool: whatever way tg drew it, its handle is down and its head up and toward the middle of the view. The left hand
@@ -528,6 +532,7 @@ public partial class ViewModel : Node3D
             return null;
         (double gx, double gy) = kept is { } k ? (k.GripX, k.GripY) : HeldItemGrip.Grip(image, (x0 + x1 + 1) / 2.0, (y0 + y1 + 1) / 2.0);
         bool isLong = kept?.Long ?? (gun || HeldItemGrip.IsLarge(x1 - x0 + 1, y1 - y0 + 1));
+        int lean = kept?.Lean ?? (isLong ? 0 : HeldItemGrip.Lean(image));
         float pixel = HeldPose.PixelMetres(gun ? HeldKind.Gun : isLong ? HeldKind.Long : HeldKind.Small);
         ExtrudedSprite solid = SpriteExtrusion.Build(image, gx, gy, pixel, gun ? HeldPose.GunThickness : HeldPose.Thickness);
         if (solid == null)
@@ -575,7 +580,7 @@ public partial class ViewModel : Node3D
         {
             Picture = picture,
             Flip = (flipX ? 1 : 0) + (flipY ? 2 : 0),
-            Shape = new Shape(gx, gy, isLong, headAngle, gun),
+            Shape = new Shape(gx, gy, isLong, headAngle, gun, lean),
             Mesh = mesh,
             Material = material,
             Long = isLong,
@@ -605,8 +610,9 @@ public partial class ViewModel : Node3D
         }
     }
 
-    // Where a picture is held (its grip, pixels of the flipped picture), whether it is long and its head's angle (Built.HeadAngle)
-    private readonly record struct Shape(double GripX, double GripY, bool Long, float HeadAngle, bool Gun);
+    // Where a picture is held (its grip, pixels of the flipped picture), whether it is long, its head's angle (Built.HeadAngle) and a small
+    // one's lean (HeldItemGrip.Lean)
+    private readonly record struct Shape(double GripX, double GripY, bool Long, float HeadAngle, bool Gun, int Lean);
 
     private sealed class Built
     {

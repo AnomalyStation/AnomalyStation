@@ -142,6 +142,24 @@ public class SpriteExtrusionTests
     }
 
     [Fact]
+    public void ASlantedStickLeansAndACardDoesNot()
+    {
+        var risingRight = new List<(int, int)>();
+        var risingLeft = new List<(int, int)>();
+        var card = new List<(int, int)>();
+        for (int i = 0; i < 8; i++)
+        {
+            risingRight.Add((4 + i, 12 - i));
+            risingLeft.Add((4 + i, 5 + i));
+            for (int x = 0; x < 14; x++)
+                card.Add((x, 4 + i));
+        }
+        Assert.Equal(1, HeldItemGrip.Lean(Picture(16, 16, risingRight.ToArray())));
+        Assert.Equal(-1, HeldItemGrip.Lean(Picture(16, 16, risingLeft.ToArray())));
+        Assert.Equal(0, HeldItemGrip.Lean(Picture(16, 16, card.ToArray())));
+    }
+
+    [Fact]
     public void ASmallThingIsHeldWhereTgDrawsTheHand()
     {
         (double x, double y) = HeldItemGrip.Grip(Picture(32, 32, (13, 19), (14, 19), (13, 20), (14, 21)), 13.5, 19.3);

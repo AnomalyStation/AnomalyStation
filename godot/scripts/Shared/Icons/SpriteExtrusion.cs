@@ -237,6 +237,39 @@ public static class HeldItemGrip
         return (cx + ax * end - ay * across, cy + ay * end + ax * across);
     }
 
+    /// <summary>
+    /// Which way a thin, slanted picture leans (a pen, a folded energy sword's hilt): 1 when its long axis rises to the right, as tg mostly draws a
+    /// tool, -1 when it rises to the left, 0 for anything else (a card, a paper, an upright lighter), which is held as drawn.
+    /// </summary>
+    public static int Lean(Raster picture)
+    {
+        int w = picture.Width, h = picture.Height, n = 0;
+        double sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                if (picture.Pixels[(y * w + x) * 4 + 3] < SpriteExtrusion.AlphaCut)
+                    continue;
+                n++;
+                sx += x;
+                sy += y;
+                sxx += x * x;
+                syy += y * y;
+                sxy += x * y;
+            }
+        }
+        if (n < 2)
+            return 0;
+        double vxx = sxx / n - sx * sx / n / n, vyy = syy / n - sy * sy / n / n, vxy = sxy / n - sx * sy / n / n;
+        double mid = (vxx + vyy) / 2, spread = Math.Sqrt((vxx - vyy) * (vxx - vyy) / 4 + vxy * vxy);
+        double angle = Math.Abs(0.5 * Math.Atan2(2 * vxy, vxx - vyy) * 180 / Math.PI);
+        // thin (at least twice as long as wide) and slanted between 25 and 65 degrees; y grows down, so a rise to the right has vxy < 0
+        if (mid + spread < 4 * (mid - spread) || angle < 25 || angle > 65)
+            return 0;
+        return vxy < 0 ? 1 : -1;
+    }
+
     /// <summary>A thing at least this long (pixels, either way) is held by its handle; a smaller one by its middle.</summary>
     public const int LargeFrom = 14;
 
