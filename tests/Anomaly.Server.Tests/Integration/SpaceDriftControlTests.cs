@@ -310,6 +310,22 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
         return opened;
     }
 
+    // A delayed unrestricted latch opens only after its do_after: its sides are not sent, so the client guesses no instant opening that the server
+    // then shuts.
+    [Fact]
+    public void ADelayedUnrestrictedLatchSendsNoUnrestrictedSides()
+    {
+        var (w, _, me) = Prepare(0, false);
+        using (w)
+        {
+            var door = Doorway(w, me, handhold: false);
+            door.unres_sides = SOUTH;
+            Assert.Equal((byte)SOUTH, ReplicatedFields.WireDoor(door).UnresSides);
+            door.delayed_unres_open = 1;
+            Assert.Equal((byte)0, ReplicatedFields.WireDoor(door).UnresSides);
+        }
+    }
+
     // The owner's report: pressing into a closed airlock without gravity opened it and shut it again at once, with a correction. tg's
     // get_spacemove_backup does not push off a dense thing the mob moves into, so with nothing else in the hand's reach the gate refuses the step
     // and the door is never bumped; the client predicts the same refusal, so it guesses no opening.

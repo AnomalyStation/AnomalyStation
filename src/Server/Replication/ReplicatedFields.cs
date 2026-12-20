@@ -478,7 +478,9 @@ public static class ReplicatedFields
             && ((int)Dm.num(door.obj_flags) & EMAGGED) == 0 && door.can_open_with_hands != 0 && door.elevator_mode == 0 && door.cycle_pump == null
             && idScan && powered && !(cut != null && cut.Find(WIRE_OPEN) > 0);
         DoorFlags flags = (openable ? DoorFlags.Openable : DoorFlags.None) | (Dm.truthy(door.emergency) ? DoorFlags.Emergency : DoorFlags.None);
-        byte unres = (byte)((int)door.unres_sides & 15);
+        // a delayed unrestricted latch (door.dm attempt_delayed_unres_open) opens only after a do_after: its sides are not sent, so the
+        // client does not guess an opening the server makes seconds later or never
+        byte unres = Dm.truthy(door.delayed_unres_open) ? (byte)0 : (byte)((int)door.unres_sides & 15);
         // the state last sent, when it still holds: the poll reads every airlock every tick, and builds nothing for one at rest
         if (last != null && last.Flags == flags && last.UnresSides == unres && SameAccess(door.req_access, last.ReqAll) && SameAccess(door.req_one_access, last.ReqAny))
             return last;
