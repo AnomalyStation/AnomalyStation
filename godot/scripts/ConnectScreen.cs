@@ -493,8 +493,8 @@ public partial class ConnectScreen : Control
     private Label _failureTitle, _failureText, _failureDetail;
     private Button _retry, _exit;
 
-    // A dark, nearly opaque box with a thin border: the form's frame and the failure panel's.
-    private static StyleBoxFlat Frame(Color border)
+    // A dark, nearly opaque box with a thin border: the form's frame, the failure panel's and the between-rounds panel's.
+    internal static StyleBoxFlat Frame(Color border)
     {
         var box = new StyleBoxFlat { BgColor = new Color(0.05f, 0.055f, 0.07f, 0.94f), BorderColor = border };
         box.SetBorderWidthAll(2);

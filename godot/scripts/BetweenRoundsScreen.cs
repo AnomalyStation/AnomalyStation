@@ -16,7 +16,9 @@ public partial class BetweenRoundsScreen : Control
     private const string TitlePicture = "res://assets/ui/lobby_title.webp";
 
     private GameClient _feed;
-    private Label _status;
+    private PanelContainer _panel;
+    private VBoxContainer _column;
+    private Label _title, _status, _detail;
     private TextureRect _logo;
     private AudioStreamPlayer _music;
     private string _musicPath;
@@ -46,18 +48,23 @@ public partial class BetweenRoundsScreen : Control
         AddChild(title);
 
         AddChild(_logo = Hud.LoadingCover.Logo());
-        // the server's status line in tg's pixel font, its middle three quarters of the way down
-        _status = new Label
-        {
-            Text = _feed.BetweenRoundsStatus,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            AnchorLeft = 0.05f, AnchorRight = 0.95f, AnchorTop = 0.5f, AnchorBottom = 1f,
-        };
-        _status.AddThemeFontOverride("font", Hud.LoadingCover.PixelFont);
-        _status.AddThemeColorOverride("font_outline_color", Colors.Black);
-        AddChild(_status);
+        // the server's status line in the connect screen's blue frame (the failure panel's place and look, without buttons)
+        _panel = new PanelContainer { AnchorLeft = 0.25f, AnchorRight = 0.75f, AnchorTop = 0.42f, AnchorBottom = 0.42f, GrowVertical = GrowDirection.End };
+        _panel.AddThemeStyleboxOverride("panel", ConnectScreen.Frame(new Color(0.45f, 0.68f, 1f, 0.55f)));
+        _column = new VBoxContainer();
+        _title = new Label { Text = "Please wait", HorizontalAlignment = HorizontalAlignment.Center };
+        _title.AddThemeFontOverride("font", Hud.LoadingCover.HeadingFont);
+        _title.AddThemeColorOverride("font_color", new Color(0.55f, 0.75f, 1f));
+        _status = new Label { Text = _feed.BetweenRoundsStatus, HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _detail = new Label { Text = "The next round starts in a moment.", HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _status.AddThemeColorOverride("font_color", new Color(0.92f, 0.95f, 1f));
+        _detail.AddThemeColorOverride("font_color", new Color(0.6f, 0.63f, 0.7f));
+        foreach (Label text in new[] { _status, _detail })
+            text.AddThemeFontOverride("font", Hud.LoadingCover.PixelFont);
+        foreach (Control part in new Control[] { _title, _status, _detail })
+            _column.AddChild(part);
+        _panel.AddChild(_column);
+        AddChild(_panel);
         Resized += Layout;
         Layout();
 
@@ -66,14 +73,17 @@ public partial class BetweenRoundsScreen : Control
         Input.MouseMode = Input.MouseModeEnum.Visible;
     }
 
-    // sized by the window's height: 80 pixels of text at 1080 lines
+    // sized by the window's height, as ConnectScreen.LayoutFailure sizes the failure panel
     private void Layout()
     {
         Vector2 screen = GetViewportRect().Size;
         Hud.LoadingCover.PlaceLogo(_logo, screen);
-        int size = Math.Max(16, (int)(screen.Y * 80f / 1080f));
-        _status.AddThemeFontSizeOverride("font_size", size);
-        _status.AddThemeConstantOverride("outline_size", Math.Max(2, size / 8));
+        float unit = screen.Y / 100f;
+        ((StyleBox)_panel.GetThemeStylebox("panel")).SetContentMarginAll(Math.Max(16, (int)(unit * 3f)));
+        _column.AddThemeConstantOverride("separation", Math.Max(10, (int)(unit * 1.6f)));
+        _title.AddThemeFontSizeOverride("font_size", Math.Max(20, (int)(unit * 4.6f)));
+        _status.AddThemeFontSizeOverride("font_size", Math.Max(13, (int)(unit * 2.6f)));
+        _detail.AddThemeFontSizeOverride("font_size", Math.Max(11, (int)(unit * 1.9f)));
     }
 
     public override void _Process(double delta)

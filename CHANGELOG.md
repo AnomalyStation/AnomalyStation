@@ -22,8 +22,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - The default keys are tg's again (U rest, C walk, R throw, E quick equip, Y radio, M me, O OOC, G give); the preset is now named Defaults.
 - Space only changes level; it no longer holds throw mode for a mob that cannot climb.
 - A lying body lies flat along the floor with a soft shadow, shows its side only from afar, turns the way it crawls and lies on its back crawling backward.
+- A lying body shows its side only seen from the side and far, sways only while it crawls, and jerks toward a hit or as it is thrown.
 - On a bed you lie face up and see your own body; the third-person camera centres past a lying head.
 - Lying on a bed your eye is at your face and looks down only toward your feet, not back over your own head.
+- The between-rounds screen shows the server restart message in a blue frame, in the connect screen's style.
 - The dark rim of critical condition leaves a 70% wider hole to see through.
 - Aliens plant weeds and shape resin where they look, and the queen can build on the deck above her through open space.
 - Adult aliens stand 1.7 m, praetorians 1.9 m and the queen 3 m, stooping to 1.9 m in low tunnels; her camera follows her head.
