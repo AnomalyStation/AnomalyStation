@@ -35,6 +35,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Wielded two-handed weapons are held in their tuned pose again instead of too large and off to the right.
 - The arrival text with your name, job, station, area and time now shows over the HUD panels and windows instead of under them.
 - A folded energy sword or a pen in your right hand now leans toward the middle of the view, as in the left, instead of outward.
 - Windows no longer run off a small screen at a large interface size: tg's windows are cut to it and scroll, the Esc menu and first-run setup shrink to fit.

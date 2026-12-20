@@ -7,6 +7,14 @@
     "z": -0.176,
     "attack": "melee_swing"
   },
+  "_wield": {
+    "x": -0.389,
+    "y": 0.178,
+    "z": 0.083,
+    "pitch": -17,
+    "yaw": -6,
+    "roll": -53
+  },
   "_wield_gun": {
     "x": -0.22,
     "y": 0.04,
@@ -1799,6 +1807,9 @@
     "yaw": 22,
     "pitch": 22,
     "roll": 22
+  },
+  "icons/obj/weapons/transforming_energy.dmi:dualsaberblue1": {
+    "y": -0.135
   },
   "mech:icons/obj/devices/mecha_equipment.dmi:mecha_missilerack": {
     "x": 0.26,
