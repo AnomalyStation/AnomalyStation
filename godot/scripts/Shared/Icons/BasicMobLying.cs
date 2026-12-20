@@ -7,7 +7,8 @@ namespace Anomaly.Client.Shared.Icons;
 
 // DEVIATION(DV1082): engine-free. A dead basic mob is sent lying on its side (ReplicatedFields.WirePosture); tg never turns a basic mob's
 // picture (rotate_on_lying is FALSE for living mobs, living_defines.dm:80), so the client turns it by the posture's angle, as tg's
-// update_transform turns a lying carbon. A dead basic mob whose picture is not taller than wide is drawn standing as it is (DrawnPosture).
+// update_transform turns a lying carbon. A dead basic mob whose picture is not taller than wide already shows it lying (an alien empress): it
+// lies unturned (DrawnPosture), so it is drawn on the lying card along its body like every other lying mob (DV1721).
 
 /// <summary>The picture of a dead basic mob, turned on its side (DEVIATION(DV1082)).</summary>
 public static class BasicMobLying
@@ -27,13 +28,13 @@ public static class BasicMobLying
     }
 
     /// <summary>
-    /// The posture a mob is drawn and picked with. A dead basic mob (<see cref="IsLimpLying"/>) lies only when <paramref name="tall"/> says its picture
-    /// is taller than wide; otherwise it is drawn standing, the posture main sends it (its picture is then not turned). <paramref name="tall"/> is
-    /// asked only for such a mob.
+    /// The posture a mob is drawn and picked with. A dead basic mob (<see cref="IsLimpLying"/>) lies turned on its side when <paramref name="tall"/>
+    /// says its picture is taller than wide; otherwise its picture already lies and it lies unturned (angle 0). <paramref name="tall"/> is asked
+    /// only for such a mob.
     /// </summary>
     public static byte DrawnPosture(string typePath, byte posture, Func<bool> tall)
         => IsLimpLying(typePath, posture) && !tall()
-            ? PostureBits.Encode(false, 0, incorporeal: PostureBits.IsIncorporeal(posture), buckled: PostureBits.IsBuckled(posture))
+            ? PostureBits.Encode(true, 0, limp: true, incorporeal: PostureBits.IsIncorporeal(posture), buckled: PostureBits.IsBuckled(posture))
             : posture;
 
     /// <summary>True for a basic mob that lies limp: a dead one (the wire's "not conscious", <see cref="PostureBits.Limp"/>).</summary>

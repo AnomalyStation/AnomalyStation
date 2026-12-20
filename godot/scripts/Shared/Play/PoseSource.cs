@@ -144,7 +144,7 @@ public sealed class PoseSource : IPoseSource
     }
 
     // DEVIATION(DV1082): the posture a dead basic mob is drawn and picked with (BasicMobLying.DrawnPosture): lying, turned, when its picture is
-    // taller than wide, else standing as main draws it. The picture is judged by the side the mob faces (no viewer here, so the pick and the
+    // taller than wide, else lying unturned (its picture already lies). The picture is judged by the side the mob faces (no viewer here, so the pick and the
     // drawing agree); a dead mob with no picture or no bound pictures keeps the wire's posture.
     private byte DrawnPosture(ReplicaEntity entity, RenderPose pose)
     {

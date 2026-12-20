@@ -6,8 +6,8 @@ using Anomaly.Server.Tests.Protocol;
 namespace Anomaly.Server.Tests.Client.Render;
 
 /// <summary>
-/// DEVIATION(DV1082): a dead basic mob is drawn lying on its side only when its picture is taller than wide (by the drawn pixels, after the
-/// picture's own transform). A wide or square one is drawn standing as main draws it, and the pick follows what is drawn.
+/// DEVIATION(DV1082): a dead basic mob is turned on its side only when its picture is taller than wide (by the drawn pixels, after the
+/// picture's own transform). A wide or square one already lies and lies unturned, and the pick follows what is drawn.
 /// </summary>
 public class BasicMobLyingShapeTests
 {
@@ -69,18 +69,19 @@ public class BasicMobLyingShapeTests
     }
 
     [Fact]
-    public void ADeadBasicMobLiesOnlyWhenItsPictureIsTallerThanWide()
+    public void ADeadBasicMobIsTurnedOnItsSideOnlyWhenItsPictureIsTallerThanWide()
     {
         byte deadLying = PostureBits.Encode(true, 90, limp: true);
         Assert.Equal(deadLying, BasicMobLying.DrawnPosture(Alien, deadLying, () => true));
 
-        byte standing = BasicMobLying.DrawnPosture(Alien, deadLying, () => false);
-        Assert.Equal(PostureBits.Encode(false, 0), standing);
-        Assert.False(PostureBits.IsLying(standing));
+        // a wide picture already lies (an alien empress): it still lies, on the lying card, but unturned
+        byte unturned = BasicMobLying.DrawnPosture(Alien, deadLying, () => false);
+        Assert.Equal(PostureBits.Encode(true, 0, limp: true), unturned);
+        Assert.Equal(0, PostureBits.LyingAngle(unturned));
 
-        // a dead mob seated upright (buckled) is drawn standing and stays buckled
-        byte seated = PostureBits.Encode(true, 90, limp: true, buckled: true);
-        Assert.Equal(PostureBits.Encode(false, 0, buckled: true), BasicMobLying.DrawnPosture(Alien, seated, () => false));
+        // a dead mob buckled lying (a bed) stays buckled
+        byte buckled = PostureBits.Encode(true, 90, limp: true, buckled: true);
+        Assert.Equal(PostureBits.Encode(true, 0, limp: true, buckled: true), BasicMobLying.DrawnPosture(Alien, buckled, () => false));
     }
 
     [Fact]
@@ -130,16 +131,18 @@ public class BasicMobLyingShapeTests
         Assert.True(poses.TryGetPose(tallMob, out RenderPose tallPose));
         Assert.True(poses.TryGetPose(wideMob, out RenderPose widePose));
         Assert.True(PostureBits.IsLying(tallPose.Posture), "a taller picture is drawn lying");
-        Assert.False(PostureBits.IsLying(widePose.Posture), "a wider picture is drawn standing, as main draws it");
+        Assert.Equal(90, PostureBits.LyingAngle(tallPose.Posture));
+        Assert.True(PostureBits.IsLying(widePose.Posture), "a wider picture lies too");
+        Assert.Equal(0, PostureBits.LyingAngle(widePose.Posture)); // unturned: it already shows the body lying
         Assert.True(world.TryGet(6, out ReplicaEntity carbon));
         Assert.True(poses.TryGetPose(carbon, out RenderPose carbonPose));
         Assert.False(PostureBits.IsLying(carbonPose.Posture), "a carbon without a capsule keeps the posture main gives it (standing)");
 
-        // the pick takes the same shape as the drawing: a standing candidate for the wide one
+        // the pick takes the same shape as the drawing: both lie
         var candidates = new List<PickCandidate>();
         poses.GatherMobs(candidates);
         Assert.True(candidates.Single(c => c.Id == 4).Lying);
-        Assert.False(candidates.Single(c => c.Id == 5).Lying);
+        Assert.True(candidates.Single(c => c.Id == 5).Lying);
     }
 
     // A sheet whose picture is read only once the test opens the gate (a worker thread, as IconLibrary.Background does in the game).
@@ -165,7 +168,7 @@ public class BasicMobLyingShapeTests
     }
 
     [Fact]
-    public void APictureStillLoadingIsStandingForThatFrameAndIsNotRememberedOnceItLoads()
+    public void APictureStillLoadingIsUnturnedForThatFrameAndIsNotRememberedOnceItLoads()
     {
         // a 2 by 4 picture, taller than wide: lying once its sheet is in, standing while the sheet is still on its worker thread
         var sheet = new GatedSheet(2, 4);
@@ -187,7 +190,7 @@ public class BasicMobLyingShapeTests
 
         poses.BeginFrame(10, 1 / 60.0);
         Assert.True(poses.TryGetPose(mob, out RenderPose pending));
-        Assert.False(PostureBits.IsLying(pending.Posture), "still loading: drawn standing this frame");
+        Assert.Equal(0, PostureBits.LyingAngle(pending.Posture)); // still loading: lying unturned this frame
 
         sheet.Gate.Set();
         for (int i = 0; i < 1000 && library.PendingCount > 0; i++)
@@ -197,9 +200,9 @@ public class BasicMobLyingShapeTests
         }
         Assert.Equal(0, library.PendingCount);
 
-        // the standing answer was not remembered: the next frame, with the sheet in, is lying
+        // the unturned answer was not remembered: the next frame, with the sheet in, is turned
         poses.BeginFrame(11, 1 / 60.0);
         Assert.True(poses.TryGetPose(mob, out RenderPose loaded));
-        Assert.True(PostureBits.IsLying(loaded.Posture), "loaded: the taller picture is drawn lying");
+        Assert.Equal(90, PostureBits.LyingAngle(loaded.Posture)); // loaded: the taller picture is turned on its side
     }
 }
