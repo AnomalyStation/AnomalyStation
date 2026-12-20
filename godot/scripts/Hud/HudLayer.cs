@@ -93,6 +93,7 @@ void fragment() {
     private Shader _shader;
     private bool _sortDirty;
     private Control _fullscreenRoot;
+    private Control _overUiRoot; // tg's round-start spawn text, over every panel and window
     private Control _splashRoot; // tg's SPLASHSCREEN_PLANE (syndicate N1a: the cinematic)
     private ColorRect _splashBackdrop;
 
@@ -464,6 +465,13 @@ void fragment() {
         _splashRoot = new Control { Name = "SplashRoot", MouseFilter = Control.MouseFilterEnum.Ignore };
         _splashRoot.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         splash.AddChild(_splashRoot);
+        // the round-start spawn text (spawn_text_overlay.dm) is maptext on FULLSCREEN_PLANE, which tg draws under the HUD; here it goes over every
+        // UI layer (the windows, tgui, tooltips, the action list) and under the pause menu (10), so no panel hides it
+        var overUi = new CanvasLayer { Name = "OverUi", Layer = 9 };
+        AddChild(overUi);
+        _overUiRoot = new Control { Name = "OverUiRoot", MouseFilter = Control.MouseFilterEnum.Ignore };
+        _overUiRoot.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        overUi.AddChild(_overUiRoot);
         replica.ScreenEntryChanged += OnChanged;
         replica.ScreenEntryRemoved += OnRemoved;
         foreach (ScreenEntry entry in replica.Screen.Values)
@@ -642,8 +650,10 @@ void fragment() {
         // a splash screen (screen_objects.dm:1050) shows the round's title over the whole screen as it fades; the cinematic is the rest of the plane
         item.TitleIcon = item.Splash ? _replica.ResolveResource(appearance.Icon) : null;
         item.Title = item.Splash && TitleScreens.IsTitle(item.TitleIcon);
-        // tg's FULLSCREEN_PLANE is under the HUD planes: a text-only object there (the round-start spawn text) goes on the fullscreens' layer, under the panels
+        // tg's FULLSCREEN_PLANE is under the HUD planes: its overlays go on the fullscreens' layer, under the panels; a text-only object there
+        // (the round-start spawn text) goes over every UI layer instead
         item.UnderHud = appearance != null && appearance.Plane == FullscreenPlane;
+        item.OverUi = item.UnderHud && !appearance.Maptext.IsNone;
         if (item.UnderHud && item.Container.GetParent() == _root)
             item.Container.Reparent(_fullscreenRoot, keepGlobalTransform: false);
         _sortDirty = true;
@@ -672,11 +682,12 @@ void fragment() {
         {
             _order.Sort((a, b) => a.Layer != b.Layer ? a.Layer.CompareTo(b.Layer) : a.Entry.Id.CompareTo(b.Entry.Id));
             // tg's layer order within each root (the HUD's, the fullscreens' and the splash's canvas layers); the HUD's after the live HUD's view
-            int hudIndex = 1, fullscreenIndex = 0, splashIndex = 0;
+            int hudIndex = 1, fullscreenIndex = 0, splashIndex = 0, overUiIndex = 0;
             foreach (Item ordered in _order)
             {
                 Node parent = ordered.Container.GetParent();
-                parent.MoveChild(ordered.Container, parent == _fullscreenRoot ? fullscreenIndex++ : parent == _splashRoot ? splashIndex++ : hudIndex++);
+                parent.MoveChild(ordered.Container, parent == _fullscreenRoot ? fullscreenIndex++ : parent == _splashRoot ? splashIndex++
+                    : parent == _overUiRoot ? overUiIndex++ : hudIndex++);
             }
             _sortDirty = false;
         }
@@ -1905,7 +1916,7 @@ void fragment() {
         item.Fullscreen = fullscreen;
         ShowMaptext(item, metrics, shown, moved);
         // tg's SPLASHSCREEN_PLANE (the cinematic and its black backdrop): its own layer, never dimmed (D70 is for effects)
-        Control parent = item.Splash ? _splashRoot : fullscreen || item.UnderHud ? _fullscreenRoot : _root;
+        Control parent = item.Splash ? _splashRoot : item.OverUi ? _overUiRoot : fullscreen || item.UnderHud ? _fullscreenRoot : _root;
         if (item.Splash)
         {
             item.Whole.Modulate = new Color(moved.Red, moved.Green, moved.Blue, moved.Alpha);
@@ -2183,6 +2194,7 @@ void fragment() {
         public bool Title; // a splash screen of the round's title on that plane (TitleScreens), not a cinematic
         public string TitleIcon; // the splash plane picture's icon file
         public bool UnderHud; // tg's FULLSCREEN_PLANE: drawn on the fullscreens' layer, under every HUD panel
+        public bool OverUi; // a text-only thing on FULLSCREEN_PLANE (the spawn text): drawn over every UI layer
         public bool Analyze = true;
         public int Indicator = -1;
         public TextureRect Whole;
