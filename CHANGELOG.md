@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A player whose router changes their connection's port mid-game is no longer dropped from the server.
 - A door with an unrestricted latch no longer starts opening and snaps shut while the latch is still being worked.
 - Clicking a bag with C4 puts the charge in the bag; plant it on the bag in combat mode.
 - The DNA console's sequencer shows its gene pairs joined by their bonds again, and its sequence pictures sit two to a row.

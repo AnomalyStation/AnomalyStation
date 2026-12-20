@@ -709,7 +709,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
                 // A drop by the server: a reject while connecting, else a close with its reason (a kick, a shutdown).
                 Close(_phase == FeedPhase.Connecting && detail != null
                     ? "rejected by the server: " + detail
-                    : "disconnected by the server: " + (detail ?? "the server closed the connection"),
+                    : "disconnected by the server: " + (detail ?? "the server closed the connection" + (disconnect.Detail == null ? "" : $" ({disconnect.Detail})")),
                     _phase == FeedPhase.Connecting && reason != DisconnectReason.None);
                 break;
         }

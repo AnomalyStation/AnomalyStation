@@ -188,7 +188,7 @@ public sealed partial class ServerHost
         else
             _pendingJoins.Add((session, key, lookup));
         _out.WriteLine(string.Create(CultureInfo.InvariantCulture,
-            $"join #{session.Ordinal} {key}{(live != null ? " (replaces #" + live.Ordinal.ToString(CultureInfo.InvariantCulture) + ")" : "")} at tick {World.Tick}"));
+            $"join #{session.Ordinal} {key}{(live != null ? " (replaces #" + live.Ordinal.ToString(CultureInfo.InvariantCulture) + ")" : "")} at tick {World.Tick} from {connection.RemoteEndPoint}"));
     }
 
     private void AddSession(Session session)
@@ -728,8 +728,14 @@ public sealed partial class ServerHost
         // What the transport moved for this connection tells a client that fell silent from one never heard after its connect (a timeout
         // with a few hundred bytes in: its handshake and nothing more).
         var (wireOut, wireIn) = TransportBytes(connection);
-        _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"leave #{s.Ordinal} {s.Key} at tick {World.Tick} ({info.Kind}{(info.Detail == null ? "" : ": " + info.Detail)}); {s.MessagesReceived} messages in, wire in {wireIn} B out {wireOut} B, rtt {connection.RoundTripMs} ms"));
+        _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"leave #{s.Ordinal} {s.Key} at tick {World.Tick} ({info.Kind}{(info.Detail == null ? "" : ": " + info.Detail)}); {s.MessagesReceived} messages in, wire in {wireIn} B out {wireOut} B, rtt {connection.RoundTripMs} ms, from {connection.RemoteEndPoint}"));
         SessionGone(s);
+    }
+
+    private void OnAddressChanged(IConnection connection, string previous)
+    {
+        if (_byConnection.TryGetValue(connection.Id, out Session s))
+            _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"address #{s.Ordinal} {s.Key} at tick {World.Tick}: {previous} -> {connection.RemoteEndPoint}"));
     }
 
     /// <summary>

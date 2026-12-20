@@ -100,6 +100,9 @@ public sealed class LiteNetServerTransport : IServerTransport
     public event ServerReceivedHandler Received;
     public event Action<IConnection, TransportDisconnect> Disconnected;
 
+    /// <summary>A connection's client now sends from another address (a NAT rebinding): the connection, its previous address. Raised inside <see cref="Poll"/>.</summary>
+    public event Action<IConnection, string> AddressChanged;
+
     public void Start(string bindAddress, int port)
     {
         if (_manager != null)
@@ -133,6 +136,9 @@ public sealed class LiteNetServerTransport : IServerTransport
             EnableStatistics = true,
             // One ICMP unreachable (a NAT rebinding, a router blip) must not drop a player; the timeout decides.
             DisconnectOnUnreachable = false,
+            // A NAT that gives the client a new port mid-game must not end the session: without this the server answers the new
+            // address with PeerNotFound and the client drops (seen on a player's router on the live server).
+            AllowPeerAddressChange = true,
         };
         if (!manager.Start(v4, v6, port))
             throw new InvalidOperationException("cannot listen on " + (bindAddress ?? "any address") + ":" + port + " (in use?)");
@@ -342,6 +348,8 @@ public sealed class LiteNetServerTransport : IServerTransport
 
         public void OnPeerAddressChanged(NetPeer peer, IPEndPoint previousAddress)
         {
+            if (peer.Tag is LiteNetConnection connection)
+                _owner.AddressChanged?.Invoke(connection, previousAddress.ToString());
         }
     }
 
@@ -795,14 +803,14 @@ public sealed class LiteNetClientTransport : IClientTransport, IChannelCounters
         manager.Stop(true);
     }
 
-    private void End(TransportDisconnectKind kind, byte[] data)
+    private void End(TransportDisconnectKind kind, byte[] data, string detail = null)
     {
         if (_ended)
             return;
         _ended = true;
         _state = ClientTransportState.Disconnected;
         _stopAfterPoll = true;
-        Disconnected?.Invoke(new TransportDisconnect(kind, data));
+        Disconnected?.Invoke(new TransportDisconnect(kind, data, detail));
     }
 
     private void HandleConnected(NetPeer peer)
@@ -825,7 +833,7 @@ public sealed class LiteNetClientTransport : IClientTransport, IChannelCounters
             kind = TransportDisconnectKind.ConnectFailed;
         if (_closing)
             kind = TransportDisconnectKind.LocalClose;
-        End(kind, data);
+        End(kind, data, LiteNetServerTransport.Detail(info));
     }
 
     private void HandleReceive(NetPeer peer, NetPacketReader reader, byte channelNumber, DeliveryMethod method)

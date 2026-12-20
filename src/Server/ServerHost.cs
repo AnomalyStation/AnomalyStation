@@ -670,6 +670,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             _transport.Connected += OnConnected;
             _transport.Received += OnReceived;
             _transport.Disconnected += OnDisconnected;
+            if (_transport is LiteNetServerTransport lite)
+                lite.AddressChanged += OnAddressChanged;
         }
         if (_transport != null)
         {
