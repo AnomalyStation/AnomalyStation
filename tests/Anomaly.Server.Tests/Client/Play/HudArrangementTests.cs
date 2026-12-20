@@ -1018,16 +1018,16 @@ public class HudArrangementTests
         saved.Layout = HudLayoutKind.Upstream;
         Assert.False(saved.WornTab);
         Assert.False(saved.StorageSlots);
-        Assert.Equal(HandsArrangement.Split, saved.Hands);
+        Assert.Equal(HandsArrangement.Together, saved.Hands); // the file names no placement: the default, together
     }
 
     [Fact]
     public void TheHudOptionsDefaultToUpstreamsHudAndRoundTrip()
     {
         var options = new PlayOptions();
-        Assert.Equal((HandsArrangement.Split, ContainerView.Inventory, HudLayoutKind.Upstream, 0), (options.Hud.Hands, options.Hud.Containers, options.Hud.Layout, options.Hud.PanelWidth));
+        Assert.Equal((HandsArrangement.Together, ContainerView.Inventory, HudLayoutKind.Upstream, 0), (options.Hud.Hands, options.Hud.Containers, options.Hud.Layout, options.Hud.PanelWidth));
         Assert.Equal(HudLayoutKind.Upstream, HudOptions.DefaultLayout);
-        Assert.Equal((HandsArrangement.Split, false), (options.Hud.HandsShown, options.Hud.ContainersShown == ContainerView.Compact));
+        Assert.Equal((HandsArrangement.Together, false), (options.Hud.HandsShown, options.Hud.ContainersShown == ContainerView.Compact));
         Assert.DoesNotContain("hud.", options.ToText());
         Assert.Equal(ViewCentring.Screen, PlayOptions.Parse("hud.view_centre=screen\n", new List<string>()).Hud.ViewCentre); // a saved choice stays: "screen", once Whole screen, is Screen middle
         var errors = new List<string>();

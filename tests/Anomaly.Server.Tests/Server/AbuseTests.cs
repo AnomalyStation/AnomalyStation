@@ -256,7 +256,10 @@ public class AbuseTests
 
         static ulong Run(bool abuse, out CommandLog log)
         {
-            using var server = TestServer.Start();
+            // the fakes connect from 127.0.0.1, the host's own machine, which takes a name in use back unless no such client is trusted
+            var config = TestServer.DefaultConfig();
+            using var server = TestServer.Start(new ServerConfig { Seed = config.Seed, RoomWidth = config.RoomWidth, RoomHeight = config.RoomHeight,
+                RoomSpace = 0, Console = false, StatusEveryTicks = config.StatusEveryTicks, NoLocalhostTrust = true });
             FakeRemote walker = server.Join("Walker");
             FakeRemote other = server.Join("Other");
             for (int t = 0; t < 30; t++)

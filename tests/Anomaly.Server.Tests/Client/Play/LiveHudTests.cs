@@ -705,8 +705,8 @@ public class LiveHudTests
             HudRect swap = LiveHud.SwapCap(hands, true, false, 45f);
             HudRect tall = UiTokens.FitLabelCap(swap, hands.Right, 2 * hands.Right.Height);
             Assert.True(tall.Height > swap.Height && Inside(tall, hands.Right));
-            Assert.Equal(placement == HandsArrangement.Together ? swap.Bottom : swap.Top,
-                placement == HandsArrangement.Together ? tall.Bottom : tall.Top);
+            // the cap sits at the bottom corner of evenly sized hands, else at the top (SwapCap); the boxes' size is not the placement
+            Assert.Equal(hands.Together ? swap.Bottom : swap.Top, hands.Together ? tall.Bottom : tall.Top);
             HudPicker picker = CheckHandPicks(hands, new HudRect(0, 0, 1920, 1080), default, new());
             Assert.Equal(HandRightId, picker.PickScreen(tall.Left, tall.Bottom - 1).Id);
         }
