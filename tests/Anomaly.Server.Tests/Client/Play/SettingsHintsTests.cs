@@ -12,16 +12,16 @@ public class SettingsHintsTests
         KeyBindings stock = KeyBindings.Defaults(), classic = KeyBindings.ClassicTg();
         Assert.Contains("use-in-hand key (Z)", SettingsHints.UseInHand(stock));
         Assert.Contains("alt use-in-hand key (Alt+Z)", SettingsHints.UseInHand(stock));
-        Assert.Contains("interact key (E)", SettingsHints.InteractToSit(stock));
-        Assert.Contains("interact key (unbound)", SettingsHints.InteractToSit(classic)); // E is quick equip there
-        Assert.Equal("Shift+1 to Shift+9", SettingsHints.ActionRowKeys(stock));
-        Assert.Equal("Shift+1 to Shift+9", SettingsHints.ActionRowKeys(classic)); // tg has no keys there: the action row keeps Shift
-        Assert.Equal("1 to 9", SettingsHints.ActionRowKeys(KeyBindings.Ss14()));
+        Assert.Contains("interact key (Ctrl+E)", SettingsHints.InteractToSit(stock));
+        Assert.Contains("interact key (Ctrl+E)", SettingsHints.InteractToSit(classic)); // E is quick equip there: world interact has its own key in every set
+        Assert.Equal("Shift+1 to Shift+0", SettingsHints.ActionRowKeys(stock));
+        Assert.Equal("Shift+1 to Shift+0", SettingsHints.ActionRowKeys(classic)); // tg has no keys there: the action row keeps Shift
+        Assert.Equal("1 to 0", SettingsHints.ActionRowKeys(KeyBindings.Ss14()));
         var own = KeyBindings.Defaults();
         own.Set(PlayAction.ActivateInHand, "Apostrophe");
         own.Set(PlayAction.CursorMode);
         own.Set(PlayAction.ActionButton1, "F7");
-        own.Set(PlayAction.ActionButton9);
+        own.Set(PlayAction.ActionButton10); // the row ends on the tenth button
         Assert.Contains("use-in-hand key (')", SettingsHints.UseInHand(own));
         Assert.Contains("cursor-mode key (unbound)", SettingsHints.FreeCursor(own));
         Assert.Equal("F7 to unbound", SettingsHints.ActionRowKeys(own));

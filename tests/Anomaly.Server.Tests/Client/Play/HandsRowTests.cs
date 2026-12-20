@@ -56,7 +56,7 @@ public class HandsRowTests
             var pieces = Pieces(row);
             Assert.Equal(default, row.BeltItems);
             var actions = dock?.ActionCells ?? ActionsMenu.TopBar(metrics, true, map).Slots;
-            Assert.Equal(9, actions.Length);
+            Assert.Equal(dock != null ? ActionSlots.Count : 2 * ActionSlots.Count, actions.Length); // the floating bar has two rows of ten
             pieces.AddRange(actions);
             for (int i = 0; i < pieces.Count; i++)
             {

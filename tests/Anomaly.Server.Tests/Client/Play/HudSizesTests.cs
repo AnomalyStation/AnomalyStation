@@ -224,7 +224,7 @@ public class HudSizesTests
     [Fact]
     public void IconOverridesUseStableKeysAndOmitNormalSizes()
     {
-        string[] ids = ("a0 a1 a2 a3 a4 a5 a6 a7 a8 g0 g1 g2 g3 g4 g5 left right wear "
+        string[] ids = ("a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 g0 g1 g2 g3 g4 g5 left right wear "
             + "move zone combat pull throw rest resist drop swap doll health mood stamina").Split(' ');
         Assert.Equal(ids, HudSizes.Icons.Select(i => i.Id));
         var options = new PlayOptions();
@@ -396,7 +396,7 @@ public class HudSizesTests
         var errors = new List<string>();
         PlayOptions options = PlayOptions.Parse($"options_version={PlayOptions.FileVersion}\nsizes.overall=85\nsizes.overall=155\nsizes.chat=83\n"
             + "sizes.inventory=-1\nsizes.actions=165\nsizes.minimap=big\nsizes.legacy=maybe\nsizes.future=90\n"
-            + "sizes.icon.a0=75\nsizes.icon.a0=80\nsizes.icon.a9=100\nhud.show_key_labels=never\n", errors);
+            + "sizes.icon.a0=75\nsizes.icon.a0=80\nsizes.icon.a20=100\nhud.show_key_labels=never\n", errors);
         Assert.Equal(10, errors.Count);
         HudSizes s = options.Sizes;
         Assert.Equal((85, 100, 100, 100, 100), (s.Overall, s.Actions, s.Inventory, s.Minimap, s.Chat));

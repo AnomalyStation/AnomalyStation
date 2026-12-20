@@ -57,7 +57,7 @@ public sealed class HudSizes
     private static IReadOnlyList<(string, string, string)> BuildIcons()
     {
         var icons = new List<(string, string, string)>();
-        for (int i = 0; i < 9; i++)
+        for (int i = 0; i < ActionsMenu.Columns * ActionsMenu.FloatingRows; i++)
             icons.Add(($"a{i}", "Action bar", $"Action {i + 1}"));
         icons.AddRange(new[]
         {

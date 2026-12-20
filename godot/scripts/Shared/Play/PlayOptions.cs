@@ -771,8 +771,11 @@ public sealed class KeyBindings
         {
             foreach ((bool s, bool c) in tries)
             {
-                if (TryChord(s, c, true) is PlayAction action)
-                    return (action, s && key != "Shift", c && key != "Ctrl");
+                if (TryChord(s, c, true) is not PlayAction action)
+                    continue;
+                if (skippedBelt && action is >= PlayAction.ActionButton1 and <= PlayAction.ActionButton20)
+                    return (null, false, false); // the held chord is a belt key's, not the ability's under it
+                return (action, s && key != "Shift", c && key != "Ctrl");
             }
         }
         foreach ((bool s, bool c) in tries)

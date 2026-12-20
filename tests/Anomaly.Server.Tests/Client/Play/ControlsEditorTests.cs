@@ -69,9 +69,9 @@ public class ControlsEditorTests
     }
 
     [Theory]
-    [InlineData(ControlPreset.Default, "Shift+1–9", "1–6")]
-    [InlineData(ControlPreset.ClassicTg, "Shift+1–9", "1–6")]
-    [InlineData(ControlPreset.Ss14, "1–9", "Num 1–6")]
+    [InlineData(ControlPreset.Default, "Shift+1–0", "1–6")]
+    [InlineData(ControlPreset.ClassicTg, "Shift+1–0", "1–6")]
+    [InlineData(ControlPreset.Ss14, "1–0", "Num 1–6")]
     public void TheSummaryUsesActualKeysIncludingTheMiddleOfEachRow(ControlPreset preset, string actions, string equipment)
     {
         var options = new PlayOptions();
@@ -101,7 +101,7 @@ public class ControlsEditorTests
                 bool ss14 = preset == ControlPreset.Ss14;
                 var summary = editor.InventorySummary();
                 Assert.True(options.Bindings.SlotKeysLive);
-                Assert.Equal(ss14 ? "1–9" : "Shift+1–9", editor.NumberRow(PlayAction.ActionButton1));
+                Assert.Equal(ss14 ? "1–0" : "Shift+1–0", editor.NumberRow(PlayAction.ActionButton1));
                 Assert.Equal("Equipment slots", summary.Title);
                 Assert.Equal(ss14 ? "Num 1–6" : "1–6", summary.Range);
                 Assert.DoesNotContain("inactive", summary.Detail);
@@ -142,7 +142,7 @@ public class ControlsEditorTests
         KeyBindings keys = read.Bindings;
         Assert.Equal("Custom", restored.NumberRow(PlayAction.ActionButton1));
         Assert.Equal("Num 1", ActionsMenu.SlotLabel(read, 1));
-        Assert.Equal("Num 1 to 9", SettingsHints.ActionRowKeys(keys));
+        Assert.Equal("Num 1 to 0", SettingsHints.ActionRowKeys(keys));
         Assert.Equal(PlayAction.ActionButton1, keys.ActionOfPress("Kp1", shift: false));
         Assert.Equal(PlayAction.SlotSuitStorage, keys.ActionOfPress("Key1", shift: false));
         Assert.Equal("1", LiveHud.SlotLook(1, keys, false).Cap);

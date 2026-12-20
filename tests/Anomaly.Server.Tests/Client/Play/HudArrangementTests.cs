@@ -404,9 +404,9 @@ public class HudArrangementTests
         // the alert chips at upstream's size in a column against the bar from y 20 (the spec's 1441 to 1495 counts a 54 px chip; upstream's is 50)
         Assert.Equal(new HudRect(1445, 20, 50, 50), HudFrame.ChipRow(map, 1)[0]);
         Assert.Equal(new HudRect(1445, 75, 50, 50), HudFrame.ChipRow(map, 2)[1]);
-        // the slots one row of nine over the view's top left, the page control at its end; the worn button at the view's bottom left, its opened
+        // the slots one row of ten over the view's top left, the page control at its end; the worn button at the view's bottom left, its opened
         // block above it clear of the row
-        Assert.Equal((new HudRect(20, 20, 580, 60), new HudRect(605, 20, 30, 60)), (map.Actions, map.Pager));
+        Assert.Equal((new HudRect(20, 20, 645, 60), new HudRect(670, 20, 30, 60)), (map.Actions, map.Pager));
         DockedLayout open = HudFrame.Docked(metrics, 0f, chat, MinimapSide, centring: ViewCentring.Screen, keys: true, wornOpen: true);
         Assert.True(open.WornTab == new HudRect(20, 1000, 60, 60) && open.Worn.Top > 600f, $"tab {open.WornTab} block {open.Worn}");
         // the map popped out: at the view's top right, 10 px left of the alert column (the spec's 1231 with its 1441); docked again, the tab is back
@@ -649,18 +649,18 @@ public class HudArrangementTests
         Assert.Equal((22, 3), (read.Hud.ChatText, errors.Count));
     }
 
-    // DV792: the ability slots' pages in the docked layout: a tenth action lands in slot 1 of page 2 (counted as landing away); the PDA's light takes
+    // DV792: the ability slots' pages in the docked layout: an eleventh action lands in slot 1 of page 2 (counted as landing away); the PDA's light takes
     // slot 1 of page 1 and the others start at slot 2; stepping past the last page in use shows one empty page and then page 1; back from page 1, that
-    // page; a drop on page 2 swaps with an action of page 1; one page (upstream's nine slots) keeps a tenth out of the row and shows no control
+    // page; a drop on page 2 swaps with an action of page 1; one page (upstream's ten slots) keeps an eleventh out of the row and shows no control
     [Fact]
     public void TheAbilitySlotsTurnPages()
     {
         var slots = new ActionSlots { PageLimit = ActionSlots.Pages };
-        slots.Sync(Enumerable.Range(1, 10).Select(i => (long)i));
-        Assert.Equal((1L, 9L, 10L, 2, 1), (slots.ButtonIn(1), slots.ButtonIn(9), slots.ButtonOn(2, 1), slots.PageOf(10), slots.LandedAway));
+        slots.Sync(Enumerable.Range(1, 11).Select(i => (long)i));
+        Assert.Equal((1L, 10L, 11L, 2, 1), (slots.ButtonIn(1), slots.ButtonIn(10), slots.ButtonOn(2, 1), slots.PageOf(11), slots.LandedAway));
         Assert.Equal((true, 2), (slots.PagerShown(false), slots.LastUsedPage));
         slots.Step(1);
-        Assert.Equal((2, 10L, 1), (slots.Page, slots.ButtonIn(1), slots.SlotOf(10)));
+        Assert.Equal((2, 11L, 1), (slots.Page, slots.ButtonIn(1), slots.SlotOf(11)));
         slots.Step(1);
         Assert.Equal((3, 0L), (slots.Page, slots.ButtonIn(1))); // one empty page past the last in use
         slots.Step(1);
@@ -668,16 +668,16 @@ public class HudArrangementTests
         slots.Step(-1);
         Assert.Equal(3, slots.Page);
         slots.Step(-1);
-        slots.Assign(1, 1); // page 2's slot 1 takes page 1's first; the tenth goes to its old slot
-        Assert.Equal((1L, 10L), (slots.ButtonOn(2, 1), slots.ButtonOn(1, 1)));
+        slots.Assign(1, 1); // page 2's slot 1 takes page 1's first; the eleventh goes to its old slot
+        Assert.Equal((1L, 11L), (slots.ButtonOn(2, 1), slots.ButtonOn(1, 1)));
 
         var pda = new ActionSlots { PageLimit = ActionSlots.Pages, Reserved = 50 };
         pda.Sync(new long[] { 7, 8, 50 });
         Assert.Equal((50L, 7L, 8L), (pda.ButtonIn(1), pda.ButtonIn(2), pda.ButtonIn(3)));
 
         var upstream = new ActionSlots();
-        upstream.Sync(Enumerable.Range(1, 10).Select(i => (long)i));
-        Assert.Equal((0, false), (upstream.PageOf(10), upstream.PagerShown(true)));
+        upstream.Sync(Enumerable.Range(1, 11).Select(i => (long)i));
+        Assert.Equal((0, false), (upstream.PageOf(11), upstream.PagerShown(true)));
         upstream.Step(1);
         Assert.Equal(1, upstream.Page);
     }

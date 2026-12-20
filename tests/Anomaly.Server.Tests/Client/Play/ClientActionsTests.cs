@@ -120,7 +120,7 @@ public class ClientActionsTests
         Drop(slots, ClientActions.Combat, 9);
         slots.Step(1);
         Drop(slots, Scream, 2);
-        Assert.Equal("9=combat,11=emote:scream", slots.Places);
+        Assert.Equal("9=combat,12=emote:scream", slots.Places);
         Assert.True(slots.TakePlacesChanged());
 
         var again = new ActionSlots { PageLimit = ActionSlots.Pages };
@@ -129,8 +129,8 @@ public class ClientActionsTests
         Assert.Equal(Scream, again.ButtonOn(2, 2));
         // the server's actions then fill around them
         again.Sync(Enumerable.Range(101, 12).Select(i => (long)i));
-        Assert.Equal(new long[] { 101, 102, 103, 104, 105, 106, 107, 108, ClientActions.Combat }, Enumerable.Range(1, 9).Select(s => again.ButtonOn(1, s)));
-        Assert.Equal(new long[] { 109, Scream, 110, 111, 112 }, Enumerable.Range(1, 5).Select(s => again.ButtonOn(2, s)));
+        Assert.Equal(new long[] { 101, 102, 103, 104, 105, 106, 107, 108, ClientActions.Combat, 109 }, Enumerable.Range(1, 10).Select(s => again.ButtonOn(1, s)));
+        Assert.Equal(new long[] { 110, Scream, 111, 112 }, Enumerable.Range(1, 4).Select(s => again.ButtonOn(2, s)));
         Assert.False(again.TakePlacesChanged()); // putting back is not a change
         again.PlaceDefaults();
         Assert.Equal(slots.Places, again.Places); // arranged by the player: no default added
@@ -163,8 +163,8 @@ public class ClientActionsTests
     [Fact]
     public void BadSavedPlacesAreIgnoredSlotBySlot()
     {
-        var slots = new ActionSlots(); // upstream: one page of nine
-        slots.Restore("1=combat,1=emote:wave,0=combat,10=emote:wave,x=combat,2=,3=emote:nope,4=junk,5=emote:clap,6=emote:clap,,=");
+        var slots = new ActionSlots(); // upstream: one page of ten
+        slots.Restore("1=combat,1=emote:wave,0=combat,11=emote:wave,x=combat,2=,3=emote:nope,4=junk,5=emote:clap,6=emote:clap,,=");
         Assert.Equal("1=combat,5=emote:clap", slots.Places);
         Assert.True(slots.Restored);
     }

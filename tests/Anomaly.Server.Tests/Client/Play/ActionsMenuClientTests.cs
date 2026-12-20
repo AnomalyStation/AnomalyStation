@@ -4,9 +4,9 @@ using Anomaly.Protocol;
 namespace Anomaly.Server.Tests.Client.Play;
 
 /// <summary>
-/// ui-overhaul.md section 15 (DV698), engine-free: the actions menu's nine slots (a new action takes the first free one, a gone one leaves its slot
+/// ui-overhaul.md section 15 (DV698), engine-free: the actions menu's ten slots (a new action takes the first free one, a gone one leaves its slot
 /// empty and undrawn, a drag assigns and swaps, a right click empties, Shift+N uses), the mouse in the menu (a click uses, a drag shows the empty slots),
-/// the layout (the row at the top left, the window in the middle in rows of nine, scrolling when long), what a square shows from what the client gets
+/// the layout (the row at the top left, the window in the middle in rows of ten, scrolling when long), what a square shows from what the client gets
 /// (a toggle's highlight, a cooldown's share, tg's count), and the keys (K the menu, Caps Lock the scoreboard, V and Shift+V free) with the upgrade of
 /// an old settings file.
 /// </summary>
@@ -30,15 +30,18 @@ public class ActionsMenuClientTests
         options.Sizes.SetIconPercent("a0", 125);
         options.Sizes.SetIconPercent("a1", 75);
         options.Sizes.SetIconPercent("a8", 125);
+        options.Sizes.SetIconPercent("a19", 75);
         HudMetrics metrics = options.HudMetricsAt(width, height);
         ActionStrip top = ActionsMenu.TopBar(metrics, true);
         float standard = width == 1920 ? 80f : 40f;
         Assert.Equal(standard * 1.25f, top.Slots[0].Width);
         Assert.Equal(standard * 0.75f, top.Slots[1].Width);
         Assert.Equal(standard, top.Slots[2].Width);
-        Assert.Equal(standard * 1.25f, top.Slots[^1].Width);
+        Assert.Equal(standard * 1.25f, top.Slots[8].Width);
+        Assert.Equal(standard * 0.75f, top.Slots[^1].Width); // the second row's slots have their own size too
         Assert.Equal(default, ActionsMenu.TopBar(metrics, false));
-        Check(top.Slots, top.Pager, new HudRect(0, 0, width, height));
+        // the floating bar is two rows of ten, the dock's pages hold ten
+        Check(top.Slots, top.Pager, new HudRect(0, 0, width, height), 2 * ActionSlots.Count);
 
         foreach (DockSide side in Enum.GetValues<DockSide>())
         foreach (bool docked in new[] { false, true })
@@ -48,15 +51,16 @@ public class ActionsMenuClientTests
                 arrangement = arrangement.WithDocked(HudModule.Actions);
             DockedLayout dock = HudFrame.Docked(metrics, 0, 210, 0, side, arrangement: arrangement);
             Assert.NotNull(dock);
-            Check(dock.ActionCells, dock.Pager, docked ? dock.Of(HudModule.Actions).Body : dock.World);
+            Check(dock.ActionCells, dock.Pager, docked ? dock.Of(HudModule.Actions).Body : dock.World, ActionSlots.Count);
         }
 
-        void Check(HudRect[] cells, HudRect pager, HudRect bounds)
+        void Check(HudRect[] cells, HudRect pager, HudRect bounds, int expected)
         {
-            Assert.Equal(9, cells.Length);
+            Assert.Equal(expected, cells.Length);
             Assert.True(pager.Right <= bounds.Right && pager.Top >= bounds.Top && pager.Bottom <= bounds.Bottom);
             Assert.Equal(0, ActionsMenu.SlotAt(cells, pager.Left, pager.Top));
-            var slots = Synced(10);
+            var slots = new ActionSlots { Rows = expected / ActionSlots.Count, PageLimit = expected / ActionSlots.Count };
+            slots.Sync(new long[] { 10 });
             for (int i = 0; i < cells.Length; i++)
             {
                 HudRect r = cells[i];
@@ -142,11 +146,12 @@ public class ActionsMenuClientTests
         slots.Sync(Enumerable.Range(101, 11).Select(value => (long)value));
         Assert.Equal(101L, slots.ButtonForBinding(1, allowDirect: true));
         slots.Step(1);
-        Assert.Equal(110L, slots.ButtonForBinding(1, allowDirect: true));
-        Assert.Equal(110L, slots.ButtonForBinding(1, allowDirect: false));
+        Assert.Equal(111L, slots.ButtonForBinding(1, allowDirect: true));
+        Assert.Equal(111L, slots.ButtonForBinding(1, allowDirect: false));
         Assert.Equal(0L, slots.ButtonForBinding(9, allowDirect: true));
-        Assert.Equal(110L, slots.ButtonForBinding(10, allowDirect: true));
-        Assert.Equal(0L, slots.ButtonForBinding(10, allowDirect: false));
+        Assert.Equal(0L, slots.ButtonForBinding(10, allowDirect: true));
+        Assert.Equal(111L, slots.ButtonForBinding(11, allowDirect: true));
+        Assert.Equal(0L, slots.ButtonForBinding(11, allowDirect: false));
         slots.Step(1);
         Assert.Equal(0L, slots.ButtonForBinding(1, allowDirect: true));
         slots.Step(1);
@@ -159,23 +164,23 @@ public class ActionsMenuClientTests
     public void ANewActionTakesTheFirstFreeSlotAndAGoneOneLeavesItsSlotEmptyAndUndrawn()
     {
         ActionSlots slots = Synced(10, 20, 30);
-        Assert.Equal(new long[] { 10, 20, 30, 0, 0, 0, 0, 0, 0 }, Row(slots));
+        Assert.Equal(new long[] { 10, 20, 30, 0, 0, 0, 0, 0, 0, 0 }, Row(slots));
         Assert.Equal(2, slots.SlotOf(20));
         // 20 goes away (an item put down): its slot is empty and not drawn, the others keep theirs
         slots.Sync(new long[] { 10, 30 });
-        Assert.Equal(new long[] { 10, 0, 30, 0, 0, 0, 0, 0, 0 }, Row(slots));
+        Assert.Equal(new long[] { 10, 0, 30, 0, 0, 0, 0, 0, 0, 0 }, Row(slots));
         Assert.False(slots.Drawn(2, dragging: false));
         Assert.True(slots.Drawn(1, dragging: false));
         // a new action fills the first free slot, the gap
         slots.Sync(new long[] { 10, 30, 40 });
-        Assert.Equal(new long[] { 10, 40, 30, 0, 0, 0, 0, 0, 0 }, Row(slots));
+        Assert.Equal(new long[] { 10, 40, 30, 0, 0, 0, 0, 0, 0, 0 }, Row(slots));
         // syncing the same buttons again changes nothing
         slots.Sync(new long[] { 10, 30, 40 });
-        Assert.Equal(new long[] { 10, 40, 30, 0, 0, 0, 0, 0, 0 }, Row(slots));
-        // ten actions: the tenth has no slot (it is in the menu's list only)
-        ActionSlots full = Synced(Enumerable.Range(1, 10).Select(i => (long)i).ToArray());
-        Assert.Equal(Enumerable.Range(1, 9).Select(i => (long)i), Row(full));
-        Assert.Equal(0, full.SlotOf(10));
+        Assert.Equal(new long[] { 10, 40, 30, 0, 0, 0, 0, 0, 0, 0 }, Row(slots));
+        // eleven actions: the eleventh has no slot on this page (it is in the menu's list only)
+        ActionSlots full = Synced(Enumerable.Range(1, 11).Select(i => (long)i).ToArray());
+        Assert.Equal(Enumerable.Range(1, 10).Select(i => (long)i), Row(full));
+        Assert.Equal(0, full.SlotOf(11));
         // nothing is kept across a new start (a reconnect, a new round: the buttons are new)
         full.Sync(Array.Empty<long>());
         Assert.All(Row(full), b => Assert.Equal(0, b));
@@ -187,24 +192,24 @@ public class ActionsMenuClientTests
         ActionSlots slots = Synced(10, 20, 30);
         // from the list onto slot 5: there now, and out of slot 1 (an action is in one slot at most)
         slots.Assign(10, 5);
-        Assert.Equal(new long[] { 0, 20, 30, 0, 10, 0, 0, 0, 0 }, Row(slots));
+        Assert.Equal(new long[] { 0, 20, 30, 0, 10, 0, 0, 0, 0, 0 }, Row(slots));
         // slot 2 onto slot 5 (taken): a swap
         slots.Assign(20, 5);
-        Assert.Equal(new long[] { 0, 10, 30, 0, 20, 0, 0, 0, 0 }, Row(slots));
+        Assert.Equal(new long[] { 0, 10, 30, 0, 20, 0, 0, 0, 0, 0 }, Row(slots));
         // a right click empties slot 3; the action stays the player's and is not put back into a slot by the next sync
         Assert.Equal(ActionsMenuOutcome.Cleared, ActionsMenuInput.RightClick(3, slots));
         Assert.Equal(ActionsMenuOutcome.None, ActionsMenuInput.RightClick(3, slots)); // already empty
         slots.Sync(new long[] { 10, 20, 30 });
-        Assert.Equal(new long[] { 0, 10, 0, 0, 20, 0, 0, 0, 0 }, Row(slots));
+        Assert.Equal(new long[] { 0, 10, 0, 0, 20, 0, 0, 0, 0, 0 }, Row(slots));
         // an action in no slot dropped onto a taken slot replaces the one there, which leaves the row
         slots.Assign(30, 2);
-        Assert.Equal(new long[] { 0, 30, 0, 0, 20, 0, 0, 0, 0 }, Row(slots));
+        Assert.Equal(new long[] { 0, 30, 0, 0, 20, 0, 0, 0, 0, 0 }, Row(slots));
         Assert.Equal(0, slots.SlotOf(10));
         // a button the player does not have, or a slot out of range, changes nothing
         slots.Assign(99, 1);
         slots.Assign(20, 0);
-        slots.Assign(20, 10);
-        Assert.Equal(new long[] { 0, 30, 0, 0, 20, 0, 0, 0, 0 }, Row(slots));
+        slots.Assign(20, 11);
+        Assert.Equal(new long[] { 0, 30, 0, 0, 20, 0, 0, 0, 0, 0 }, Row(slots));
         // an action that went away and came back is new again: it takes the first free slot
         slots.Sync(new long[] { 20, 30 });
         slots.Sync(new long[] { 20, 30, 10 });
@@ -234,7 +239,7 @@ public class ActionsMenuClientTests
         Assert.Equal((ActionsMenuOutcome.Assigned, 20L), mouse.Release(4, slots));
         Assert.False(mouse.Dragging);
         Assert.False(slots.Drawn(2, mouse.Dragging)); // slot 2 emptied by the move, hidden again
-        Assert.Equal(new long[] { 10, 0, 0, 20, 0, 0, 0, 0, 0 }, Row(slots));
+        Assert.Equal(new long[] { 10, 0, 0, 20, 0, 0, 0, 0, 0, 0 }, Row(slots));
         // a drag let go over no slot does nothing; a press on nothing does nothing
         mouse.Press(10, 0, 0);
         mouse.Move(50, 50);
@@ -273,27 +278,27 @@ public class ActionsMenuClientTests
     }
 
     [Fact]
-    public void TheRowIsAtTheTopLeftAndTheMenuIsCentredInRowsOfNineAndScrollsWhenLong()
+    public void TheRowIsAtTheTopLeftAndTheMenuIsCentredInRowsOfTenAndScrollsWhenLong()
     {
         var metrics = new HudMetrics(1920, 1080, 1f);
         float unit = UiTokens.Unit(metrics), cell = MathF.Round(UiTokens.HotbarSlot * unit), gap = MathF.Round(UiTokens.ActionCellGap * unit);
         HudRect[] row = ActionsMenu.Row(cell, unit);
-        Assert.Equal(9, row.Length);
+        Assert.Equal(10, row.Length);
         Assert.Equal(MathF.Round(UiTokens.ScreenMargin * unit), row[0].Left);
         Assert.All(row, r => Assert.Equal(row[0].Top, r.Top));
         Assert.Equal(row[0].Right + gap, row[1].Left);
         Assert.Equal(3, ActionsMenu.SlotAt(row, row[2].Left + 1, row[2].Top + 1));
-        Assert.Equal(0, ActionsMenu.SlotAt(row, row[8].Right + 5, row[8].Top + 1));
+        Assert.Equal(0, ActionsMenu.SlotAt(row, row[9].Right + 5, row[9].Top + 1));
 
-        // twelve actions: two rows under the nine slots, the window in the middle of the screen, as wide as nine cells
+        // twelve actions: two rows under the ten slots, the window in the middle of the screen, as wide as ten cells
         ActionsMenuLayout menu = ActionsMenu.Layout(metrics, cell, unit, 12, 0f);
         Assert.Equal(metrics.Width / 2f, menu.Window.Left + menu.Window.Width / 2f, 0);
         Assert.Equal(metrics.Height / 2f, menu.Window.Top + menu.Window.Height / 2f, 0);
-        Assert.Equal(9, menu.Slots.Length);
+        Assert.Equal(10, menu.Slots.Length);
         Assert.Equal(menu.Slots[0].Left, menu.Items[0].Left);
-        Assert.Equal(menu.Slots[8].Right, menu.Items[8].Right);
-        Assert.Equal(menu.Items[0].Left, menu.Items[9].Left); // the tenth starts the second row
-        Assert.True(menu.Items[9].Top > menu.Items[0].Bottom);
+        Assert.Equal(menu.Slots[9].Right, menu.Items[9].Right);
+        Assert.Equal(menu.Items[0].Left, menu.Items[10].Left); // the eleventh starts the second row
+        Assert.True(menu.Items[10].Top > menu.Items[0].Bottom);
         Assert.True(menu.Items[0].Top > menu.Slots[0].Bottom); // the list under the slots
         Assert.Equal(0f, menu.MaxScroll);
         Assert.Equal(10, ActionsMenu.ItemAt(menu, menu.Items[10].Left + 1, menu.Items[10].Bottom + 1)); // its name under it is it too

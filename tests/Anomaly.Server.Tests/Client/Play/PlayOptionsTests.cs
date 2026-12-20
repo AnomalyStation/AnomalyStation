@@ -656,6 +656,17 @@ public class PlayOptionsTests
         [PlayAction.ActionButton7] = new[] { "Shift_Key7" }, // section 10: Shift and the digit
         [PlayAction.ActionButton8] = new[] { "Shift_Key8" }, // section 10: Shift and the digit
         [PlayAction.ActionButton9] = new[] { "Shift_Key9" }, // section 10: Shift and the digit
+        [PlayAction.ActionButton10] = new[] { "Shift_Key0" }, // the first row ends on the 0 key
+        [PlayAction.ActionButton11] = new[] { "Alt_Shift_Key1" }, // the second row: Alt+Shift and the digit
+        [PlayAction.ActionButton12] = new[] { "Alt_Shift_Key2" }, // the second row: Alt+Shift and the digit
+        [PlayAction.ActionButton13] = new[] { "Alt_Shift_Key3" }, // the second row: Alt+Shift and the digit
+        [PlayAction.ActionButton14] = new[] { "Alt_Shift_Key4" }, // the second row: Alt+Shift and the digit
+        [PlayAction.ActionButton15] = new[] { "Alt_Shift_Key5" }, // the second row: Alt+Shift and the digit
+        [PlayAction.ActionButton16] = new[] { "Alt_Shift_Key6" }, // the second row: Alt+Shift and the digit
+        [PlayAction.ActionButton17] = new[] { "Alt_Shift_Key7" }, // the second row: Alt+Shift and the digit
+        [PlayAction.ActionButton18] = new[] { "Alt_Shift_Key8" }, // the second row: Alt+Shift and the digit
+        [PlayAction.ActionButton19] = new[] { "Alt_Shift_Key9" }, // the second row: Alt+Shift and the digit
+        [PlayAction.ActionButton20] = new[] { "Alt_Shift_Key0" }, // the second row: Alt+Shift and the digit
         [PlayAction.Console] = new[] { "Quoteleft" },
         [PlayAction.DebugHud] = new[] { "F3" },
         [PlayAction.HideInterface] = new[] { "F2" },
@@ -912,7 +923,7 @@ public class PlayOptionsTests
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
         // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key, DV722's point key and DV918's ten blob keys, and the
         // give, analyzer, ceiling, names, flashlight and chat window keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 6 - 2 - 3 - 1 - 3, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 6 - 2 - 3 - 1 - 3 - 11 - 1, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus, action buttons 10 to 20 and swap held items
         // quick equip stays on E there, and world interact has its own Ctrl+E
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Equal(new[] { "Ctrl_E" }, options.Bindings.KeysOf(PlayAction.WorldInteract));

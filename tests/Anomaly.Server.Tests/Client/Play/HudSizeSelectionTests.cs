@@ -17,7 +17,7 @@ public class HudSizeSelectionTests
         string before = options.ToText();
         var selection = new HudSizeSelection();
         selection.SelectArea("Action bar");
-        AssertTargets(selection, "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8");
+        AssertTargets(selection, Enumerable.Range(0, 20).Select(i => "a" + i).ToArray());
         selection.SelectArea("Wearables");
         AssertTargets(selection, "wear");
         selection.SelectArea(HudSizeSelection.Bottom);
@@ -28,7 +28,7 @@ public class HudSizeSelectionTests
         Assert.Equal(100, options.Sizes.IconPercent("wear"));
         Assert.Equal(120, options.Sizes.Actions);
         selection.SelectArea(HudSizeSelection.All);
-        Assert.Equal((31, (int?)null), selection.Summary(options.Sizes));
+        Assert.Equal((42, (int?)null), selection.Summary(options.Sizes));
     }
 
     [Theory]
@@ -94,7 +94,7 @@ public class HudSizeSelectionTests
         var selection = new HudSizeSelection { CombineAreas = true };
         selection.SelectArea(HudSizeSelection.Bottom);
         selection.SelectArea("Action bar");
-        Assert.Equal((17, (int?)null), selection.Summary(options.Sizes));
+        Assert.Equal((28, (int?)null), selection.Summary(options.Sizes)); // the bottom row's 8 and the action bar's 20
         selection.SelectArea("Action bar");
         selection.Choose("Equipment", false);
         selection.Choose("Status icons", true);
@@ -117,7 +117,7 @@ public class HudSizeSelectionTests
         selection.Reset(options.Sizes);
         Assert.False(selection.CombineAreas);
         Assert.False(selection.HasCustom);
-        Assert.Equal((31, (int?)100), selection.Summary(options.Sizes));
+        Assert.Equal((42, (int?)100), selection.Summary(options.Sizes));
     }
 
     [Fact]
@@ -177,7 +177,7 @@ public class HudSizeSelectionTests
     {
         var sizes = new PlayOptions().Sizes;
         var selection = new HudSizeSelection();
-        Assert.Equal((31, (int?)100), selection.Summary(sizes));
+        Assert.Equal((42, (int?)100), selection.Summary(sizes));
         selection.Apply(sizes, 75);
         Assert.All(HudSizes.Icons, icon => Assert.Equal(75, sizes.IconPercent(icon.Id)));
 
@@ -195,7 +195,7 @@ public class HudSizeSelectionTests
         selection.Scope = hands;
         Assert.Equal((2, (int?)null), selection.Summary(sizes));
         selection.Scope = HudSizeSelection.All;
-        Assert.Equal((31, (int?)null), selection.Summary(sizes));
+        Assert.Equal((42, (int?)null), selection.Summary(sizes));
     }
 
     [Fact]
@@ -222,7 +222,7 @@ public class HudSizeSelectionTests
         Assert.Equal(100, sizes.IconPercent("a8"));
 
         selection.ChooseAll(true);
-        Assert.Equal((31, (int?)null), selection.Summary(sizes));
+        Assert.Equal((42, (int?)null), selection.Summary(sizes));
         selection.ChooseAll(false);
         Assert.Equal((0, (int?)null), selection.Summary(sizes));
         Assert.Equal(125, sizes.IconPercent("g2"));
@@ -269,7 +269,7 @@ public class HudSizeSelectionTests
         selection.Reset(sizes);
         Assert.Equal(HudSizeSelection.All, selection.Scope);
         Assert.False(selection.IsChosen("g5"));
-        Assert.Equal((31, (int?)100), selection.Summary(sizes));
+        Assert.Equal((42, (int?)100), selection.Summary(sizes));
         Assert.Equal((100, 100, 100, 100, 100), (sizes.Overall, sizes.Actions, sizes.Inventory, sizes.Minimap, sizes.Chat));
         Assert.Equal((100, 100), (sizes.MenuText, sizes.HudLabels));
         Assert.Equal(HudLayoutKind.Docked, options.Hud.Layout);

@@ -30,14 +30,15 @@ public class HotbarClientTests
         KeyBindings keys = options.Bindings;
         keys.SlotKeysLive = false;
         var box = new HudRect(100, 200, 48, 48);
-        for (int n = 1; n <= 9; n++)
+        for (int n = 1; n <= 10; n++) // the tenth ability is on the 0 key
         {
             PlayAction ability = PlayAction.ActionButton1 + (byte)(n - 1);
-            Assert.Equal(ability, keys.ActionOfPress("Key" + n, shift: !ss14));
+            Assert.Equal(ability, keys.ActionOfPress("Key" + n % 10, shift: !ss14));
             string abilityCap = KeyChips.KeyOf(keys, ability);
-            Assert.Equal((ss14 ? "" : "Shift+") + n, Cap(box, 1f, abilityCap).Text);
+            Assert.Equal((ss14 ? "" : "Shift+") + n % 10, Cap(box, 1f, abilityCap).Text);
         }
-        Assert.Null(keys.ActionOfPress("Key0", shift: false));
+        if (!ss14)
+            Assert.Null(keys.ActionOfPress("Key0", shift: false));
         Assert.Null(keys.ActionOfPress("Kp0", shift: false));
         Assert.False(options.HudMetricsAt(1280, 720).BeltHotbar);
         for (int n = 1; n <= 9; n++)
@@ -74,17 +75,18 @@ public class HotbarClientTests
             HudMetrics metrics = options.HudMetricsAt(3220, 1220);
             DockedLayout dock = HudFrame.Docked(metrics, 0, 210, 0, beltCells: true, actionBar: options.Hud.ActionBar);
             Assert.NotNull(dock);
-            Assert.Equal(9, dock.ActionCells.Length);
+            Assert.Equal(ActionSlots.Count, dock.ActionCells.Length);
             HandsLayout row = LiveHud.Hands(metrics, true, false, within: dock.HandsRoom);
             Assert.False(row.Belt);
             Assert.True(row.Equipment);
-            for (int n = 1; n <= 9; n++)
+            for (int n = 1; n <= 10; n++) // the tenth ability is on the 0 key
             {
                 Assert.True(dock.ActionCells[n - 1].Width > 0);
-                Assert.Equal(n.ToString(), ActionsMenu.SlotLabel(options, n));
-                Assert.Equal(PlayAction.ActionButton1 + (byte)(n - 1), keys.ActionOfPress("Key" + n, shift: false));
+                Assert.Equal((n % 10).ToString(), ActionsMenu.SlotLabel(options, n));
+                Assert.Equal(PlayAction.ActionButton1 + (byte)(n - 1), keys.ActionOfPress("Key" + n % 10, shift: false));
                 Assert.Null(LiveHud.CellLook(bar, n, keys, 0, belt).Cap);
-                Assert.Null(keys.ActionOfPress("Key" + n, shift: true));
+                if (n <= 9) // the tenth has no belt key on Shift+0, so the held Shift falls back to the ability
+                    Assert.Null(keys.ActionOfPress("Key" + n, shift: true));
                 if (n <= SlotKeys.Count)
                 {
                     Assert.True(LiveHud.BarCell(row, n).Width > 0);
@@ -92,7 +94,6 @@ public class HotbarClientTests
                     Assert.Equal(SlotKeys.ActionOf(n), keys.ActionOfPress("Kp" + n, shift: false));
                 }
             }
-            Assert.Null(keys.ActionOfPress("Key0", shift: false));
             Assert.Null(keys.ActionOfPress("Kp0", shift: false));
             Assert.Equal(text, options.ToText());
         }
@@ -103,7 +104,7 @@ public class HotbarClientTests
     {
         KeyBindings keys = KeyBindings.Ss14();
         keys.Claim(PlayAction.ActionButton3, "J");
-        keys.Claim(PlayAction.Hotbar9, "Shift_J", "Shift_C", "Ctrl_Alt_Shift_Key9");
+        keys.Claim(PlayAction.Hotbar9, "Shift_J", "Shift_C", "Ctrl_Alt_Shift_Key9"); // over the second row's Alt+Shift+9 ability
         keys.SlotKeysLive = true;
         Assert.Null(keys.MatchPress("J", shift: true).Action);
         Assert.Null(keys.ActionOfPress("Key9", shift: true, ctrl: true, alt: true));

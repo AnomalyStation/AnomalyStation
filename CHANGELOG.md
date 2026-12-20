@@ -38,6 +38,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - An energy sword switched on or off in your hand is held at its proper angle again instead of at the other form's.
 - A body on a pushed or pulled bed now moves with the bed instead of staying behind.
 - A dead alien empress and other creatures with a wide death picture now lie on the floor instead of standing upright.
+- Action slots 10 to 20 have their own size settings, and a belt key bound over an Alt+Shift action key no longer fires that action.
 - Shots fired lying down leave from the lying body's eye and gun hand, not from where a standing shooter's would be.
 - Another player's shots leave his gun even while he runs, not from a point above him.
 - A wheelchair's rider no longer slips in front of its backrest or behind it at random, nor sways and bobs as if walking.

@@ -546,7 +546,7 @@ public class SettingsPreviewTests
         options.Hud.ActionRow = true;
         var scene = new SettingsPreviewLayout(options, sample);
         var actions = Actions(scene);
-        Assert.Equal(9, actions.Length);
+        Assert.Equal(10, actions.Length);
         foreach (var slot in actions.Skip(5))
         {
             Assert.Equal("template", Assert.Single(slot.Layers));
@@ -556,6 +556,7 @@ public class SettingsPreviewTests
         Assert.Equal("Shift+K", actions[8].KeyLabel(true));
         Assert.Null(actions[8].KeyLabel(false));
         Assert.Equal("Action 9 · Empty · Shift+K", actions[8].Hint);
+        Assert.Equal("Shift+0", actions[9].KeyLabel(true)); // the tenth slot is on the 0 key
         options.Hud.ActionRow = false;
         Assert.Equal(5, Actions(new SettingsPreviewLayout(options, sample)).Length);
         options.Hud.ActionBar = false;
