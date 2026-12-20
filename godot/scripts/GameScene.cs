@@ -1066,6 +1066,7 @@ public partial class GameScene : Node3D
         _entities.OwnBodyInView = _rig.Camera != null && LookDown.ShowsOwnBody(_rig.Pitch, _rig.FovDegrees, _rig.Camera.Near, _rig.EyeUp, _rig.Mode == CameraMode.FirstPerson,
             onTurf, ghost, observing, PostureBits.IsLying(pose.Posture), PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f)
             || _rig.Mode == CameraMode.FirstPerson && onTurf && !ghost && !observing && _entities.OwnOnBed; // DV1721: lying on a bed, the own body is seen
+        _rig.LyingOnBed = onTurf && !ghost && !observing && _entities.OwnOnBed;
         _ownBodyShowable = LookDown.CanShowOwnBody(_rig.Mode == CameraMode.FirstPerson, onTurf, ghost, observing, PostureBits.IsLying(pose.Posture),
             PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f); // DV695: a held drag of oneself ends when the body cannot be shown
         _entities.NearView = (_rig.Mode == CameraMode.FirstPerson && hasOwn, _rig.Pitch, _rig.FovDegrees, _rig.EyeUp); // DV1442

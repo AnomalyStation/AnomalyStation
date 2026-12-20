@@ -60,6 +60,7 @@ public partial class GameScene
         Slider("Eye toward the head (share)", ref LyingTuning.HeadShare, 0f, 1.2f);
         Slider("Own eye on a bed: toward the head (share)", ref LyingTuning.BedEyeShare, 0f, 1.6f);
         Slider("Own eye on a bed: rise (m)", ref LyingTuning.BedEyeRiseMetres, 0f, 1f, "%.2f");
+        Slider("Own eye on a bed: looks down at most (deg)", ref LyingTuning.BedLookDownDegrees, 0f, 89f, "%.0f");
         Slider("Third person: centre toward the head (share)", ref LyingTuning.OrbitHeadShare, 0f, 2f);
         Slider("Third person: centre rise (m)", ref LyingTuning.OrbitRiseMetres, 0f, 1f, "%.2f");
         ImGui.SeparatorText("Beds");

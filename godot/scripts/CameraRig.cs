@@ -1,6 +1,7 @@
 using System;
 using Godot;
 using Anomaly.Client.Shared;
+using Anomaly.Core.Motion;
 
 namespace Anomaly.Client;
 
@@ -186,8 +187,33 @@ public partial class CameraRig : Node3D
     public void Turn(float up, float right)
     {
         Yaw = Mathf.Wrap(Yaw - right, -Mathf.Pi, Mathf.Pi);
-        Pitch = (float)LookDown.ClampPitch(Pitch + up, Mode == CameraMode.FirstPerson);
+        Pitch = ClampedPitch(Pitch + up, LooksBack);
     }
+
+    // DV1721: lying on a bed the eye is at the face; looking down it bends toward the feet, never down onto its own face
+    private float ClampedPitch(float pitch, bool looksBack)
+        => (float)(_lyingOnBed && Mode == CameraMode.FirstPerson
+            ? Math.Max(LookDown.ClampPitch(pitch, false), -LyingTuning.BedLookDownDegrees * Math.PI / 180)
+            : LookDown.ClampPitch(pitch, looksBack));
+
+    private bool _lyingOnBed;
+
+    /// <summary>
+    /// DV1721: the own body lies on a bed, seen from its face: the first-person view looks down no more than LyingTuning.BedLookDownDegrees,
+    /// toward the feet, instead of turning on past straight down to look back over the head.
+    /// </summary>
+    public bool LyingOnBed
+    {
+        get => _lyingOnBed;
+        set
+        {
+            _lyingOnBed = value;
+            Pitch = ClampedPitch(Pitch, LooksBack);
+        }
+    }
+
+    // T5a: only the first person standing turns past straight down, back at its own body
+    private bool LooksBack => Mode == CameraMode.FirstPerson && !_lyingOnBed;
 
     public void SetMode(CameraMode mode)
     {
@@ -202,8 +228,8 @@ public partial class CameraRig : Node3D
         }
         else if (mode == CameraMode.FirstPerson && Mode == CameraMode.Orbit)
             Pitch = 0f; // back to the eye: level, not the orbit's look down
-        Pitch = (float)LookDown.ClampPitch(Pitch, mode == CameraMode.FirstPerson); // T5a: past 89 degrees down is the first person's alone
         Mode = mode;
+        Pitch = ClampedPitch(Pitch, LooksBack); // T5a: past 89 degrees down is the first person's alone
     }
 
     public void CycleMode()

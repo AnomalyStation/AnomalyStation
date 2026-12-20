@@ -50,9 +50,11 @@ public static class LyingTuning
     public static double CrawlStepMetres = 0.9;
     /// <summary>The lying eye: this share of the body's half length ahead of its middle, toward the head.</summary>
     public static double HeadShare = 0.7;
-    /// <summary>The own eye lying on a bed, over the still body: this share of its half length toward the head (about the neck, so the face
-    /// is behind the eye, as standing), this high over the usual lying eye.</summary>
-    public static double BedEyeShare = 0.4, BedEyeRiseMetres = 0.2;
+    /// <summary>The own eye lying on a bed, over the still body: this share of its half length toward the head (at the face), this high over
+    /// the usual lying eye.</summary>
+    public static double BedEyeShare = 0.75, BedEyeRiseMetres = 0.05;
+    /// <summary>Lying on a bed, the own view looks down at most this far (degrees below level): toward the feet, not onto its own face.</summary>
+    public static double BedLookDownDegrees = 50;
     /// <summary>The third-person view of the own lying body centres this share of its half length toward the head (past 1: ahead of it),
     /// this high over the surface it lies on.</summary>
     public static double OrbitHeadShare = 1.2, OrbitRiseMetres = 0.15;
@@ -111,6 +113,7 @@ public static class LyingTuning
         ("head_share", () => HeadShare, v => HeadShare = v),
         ("bed_eye_share", () => BedEyeShare, v => BedEyeShare = v),
         ("bed_eye_rise", () => BedEyeRiseMetres, v => BedEyeRiseMetres = v),
+        ("bed_look_down", () => BedLookDownDegrees, v => BedLookDownDegrees = v),
         ("orbit_head_share", () => OrbitHeadShare, v => OrbitHeadShare = v),
         ("orbit_rise", () => OrbitRiseMetres, v => OrbitRiseMetres = v),
     };
