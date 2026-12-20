@@ -128,7 +128,10 @@ public sealed partial class ServerHost
             {
                 ActionMessage a = s.PendingActions[i];
                 long stamp = s.PendingStamps[i];
-                if (a.FrameSeq > taken)
+                // a window's button or close needs no place among the movement frames (a click in the world does: it acts where the mob
+                // stood), so it does not wait for its frame in the jitter buffer; behind a held action it waits, as the actions stay in order
+                bool window = kept == 0 && a.Kind is ActionKind.UiAct or ActionKind.UiClose;
+                if (a.FrameSeq > taken && !window)
                 {
                     s.PendingActions[kept] = a;
                     s.PendingStamps[kept++] = stamp;
