@@ -194,6 +194,8 @@ public partial class TguiHost : Control
                 TguiRender.ButtonOpacity = 1f;
             }
             frame.Root.Scale = new Vector2((float)scale, (float)scale);
+            (double w, double h) = window.Size(scale); // no larger than the screen, a size or scale change included
+            frame.Root.CustomMinimumSize = frame.Root.Size = new Vector2((float)(w / scale), (float)(h / scale));
             frame.Root.TextureFilter = MenuStyle.FilterFor(RolesOf(window).Titles, RolesOf(window).Text);
             // self_modulate tints only the panel's own box, not the children (the text, the controls)
             frame.Root.SelfModulate = frame.Bar.SelfModulate = new Color(1, 1, 1, Opacity);
@@ -353,9 +355,6 @@ public partial class TguiHost : Control
         {
             Vector2 screen = GetViewportRect().Size;
             _windows.Resize(window, delta.X, delta.Y, screen.X, screen.Y, _scale);
-            (double w, double h) = window.Size(1);
-            frame.Root.CustomMinimumSize = new Vector2((float)w, (float)h);
-            frame.Root.Size = frame.Root.CustomMinimumSize;
         };
         grip.Released += () => _windows.ResizeEnded(window);
         var foot = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
@@ -424,9 +423,6 @@ public partial class TguiHost : Control
         frame.Close.Visible = window.Context?.CanClose != false; // tgui's Window canClose
         frame.StatusIcon.Text = TguiTheme.Glyph(window.Status == 0 ? "eye-slash" : "eye");
         frame.StatusIcon.AddThemeColorOverride("font_color", window.Status switch { 2 => TguiTheme.Named("good").Value, 1 => TguiTheme.Named("average").Value, _ => TguiTheme.Named("bad").Value });
-        (double w, double h) = window.Size(1);
-        frame.Root.CustomMinimumSize = new Vector2((float)w, (float)h);
-        frame.Root.Size = frame.Root.CustomMinimumSize;
         frame.Dimmer.Visible = window.Status <= 0;
         frame.Dimmer.MoveToFront();
         frame.Version = window.Version;

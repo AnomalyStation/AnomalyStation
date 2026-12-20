@@ -138,14 +138,21 @@ public partial class EscMenu : Control
             _bugForm.Free();
     }
 
+    private (float Want, Vector2 Screen, string Page) _fitFor;
+    private float _fitCap = float.MaxValue;
+
     public override void _Process(double delta)
     {
         if (!Visible)
             return;
         _panel.Size = _panel.GetCombinedMinimumSize(); // hug the page (a page that was taller leaves its size behind)
-        // the windows scale, but never past the screen (a long station name, the bug report form)
-        float fit = Mathf.Min(Size.X / Mathf.Max(_panel.Size.X, 1f), Size.Y / Mathf.Max(_panel.Size.Y, 1f)) * 0.96f;
-        _panel.Scale = Vector2.One * Mathf.Min(WindowScale?.Invoke() ?? 1f, fit);
+        // the windows scale, but never past the screen (a long station name, the bug report form). A fit once needed stays until the page, the
+        // screen or the scale changes: the pixel fonts snap to the scale, so the menu is taller at a larger one and would flip between the two
+        float want = WindowScale?.Invoke() ?? 1f;
+        if (want != _fitFor.Want || Size != _fitFor.Screen || _pageName != _fitFor.Page)
+            (_fitFor, _fitCap) = ((want, Size, _pageName), float.MaxValue);
+        _fitCap = Mathf.Min(_fitCap, Mathf.Min(Size.X / Mathf.Max(_panel.Size.X, 1f), Size.Y / Mathf.Max(_panel.Size.Y, 1f)) * 0.96f);
+        _panel.Scale = Vector2.One * Mathf.Min(want, _fitCap);
         if (MenuStyle.SetRasterScale(_panel.Scale.X, escMenu: true))
             Callable.From(RefreshMenuText).CallDeferred(); // the pixel text re-snaps to the new scale
         _panel.TextureFilter = MenuStyle.FilterFor(FontRole.EscHeadings, FontRole.EscText);

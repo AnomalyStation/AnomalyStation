@@ -520,9 +520,18 @@ public sealed class TguiWindow
     /// <summary>The size the player dragged the window to (pixels at 100 %), or null: tgui's own.</summary>
     public (double Width, double Height)? UserSize { get; internal set; }
 
-    /// <summary>The window's size on the screen: the player's, else tgui's Window width and height (plus the title bar), times the HUD scale.</summary>
+    /// <summary>The screen the window is on (<see cref="TguiWindows.Sync"/>), which its size never exceeds.</summary>
+    internal (double Width, double Height) Room = (double.MaxValue, double.MaxValue);
+
+    /// <summary>
+    /// The window's size on the screen: the player's, else tgui's Window width and height (plus the title bar), times the HUD scale, no larger than
+    /// the screen (its content scrolls then, as in a window resized smaller).
+    /// </summary>
     public (double Width, double Height) Size(double scale)
-        => UserSize is (double w, double h) ? (w * scale, h * scale) : ((Context?.WindowWidth ?? 400) * scale, (Context?.WindowHeight ?? 300) * scale);
+    {
+        (double w, double h) = UserSize ?? (Context?.WindowWidth ?? 400, Context?.WindowHeight ?? 300);
+        return (Math.Min(w * scale, Room.Width), Math.Min(h * scale, Room.Height));
+    }
 
     public UiRect Rect(double scale)
     {
@@ -610,6 +619,7 @@ public sealed class TguiWindows
                     _order.Add(index);
                 changed = true;
             }
+            window.Room = (screenWidth, screenHeight);
             if (window.RenderedServer != state.Serial || window.RenderedLocal != window.Local.Serial || window.RenderedScale != scale
                 || TguiClock.Seconds >= window.Local.WakeAt) // a timer of the interface (X1a)
             {

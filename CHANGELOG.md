@@ -16,6 +16,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- The interface's overall size (Settings, Sizes) now scales every window and its text too, not only the HUD and the chat.
 - A new player's chat sits at the left edge under the minimap, which is now at the top left.
 - The default keys are tg's again (U rest, C walk, R throw, E quick equip, Y radio, M me, O OOC, G give); the preset is now named Defaults.
 - Space only changes level; it no longer holds throw mode for a mob that cannot climb.
@@ -34,6 +35,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Windows no longer run off a small screen at a large interface size: tg's windows are cut to it and scroll, the Esc menu and first-run setup shrink to fit.
 - Medical, security and other data HUDs are drawn as screen UI over each body's head, smaller, unlit and never hidden by ceilings.
 - An energy sword switched on or off in your hand is held at its proper angle again instead of at the other form's.
 - A body on a pushed or pulled bed now moves with the bed instead of staying behind.

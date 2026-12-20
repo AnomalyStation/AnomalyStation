@@ -409,12 +409,22 @@ public partial class OptionsPanel : PanelContainer
 
     public void Toggle() => Visible = !Visible;
 
+    /// <summary>
+    /// A slider is being dragged or is under the pointer (a click or a wheel turn on it changes it): a window that a size slider rescales waits,
+    /// or the slider would move away from under the pointer at every step.
+    /// </summary>
+    internal static bool SliderInUse(Viewport viewport)
+        => Input.IsMouseButtonPressed(MouseButton.Left) || viewport.GuiGetHoveredControl() is Godot.Slider;
+
     public override void _Process(double delta)
     {
         // ui-overhaul.md section 5: a capture's modifier no longer down (its release went elsewhere, the window lost the focus) is dropped, so the next tap binds
         _modifierCapture.Frame(0, _modifierCapture.Waiting is string waiting && Enum.TryParse(waiting, out Key held) && Input.IsPhysicalKeyPressed(held));
         if (Visible)
             RefreshAutoWords(); // chat.md 7.3: the server's player info may come while the window is open
+        // D468: a new window scale or overall size takes the window to its new size once its slider is left
+        if (Visible && !SliderInUse(GetViewport()) && !Mathf.IsEqualApprox(_settingsScale, _options.WindowScaleFor(GetViewportRect().Size.Y)))
+            PlaceSettings();
         if (!Visible || _ttsStatus == null)
             return;
         _ttsStatus.Text = SpeechDownloads.Status(SpeechModel.Tts);

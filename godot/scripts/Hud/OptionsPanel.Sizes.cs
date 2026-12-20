@@ -191,7 +191,7 @@ public partial class OptionsPanel
                 : I18n.T("Chat text · docked log (base [])", options.Hud.ChatText);
             foreach (var update in rows)
                 update(measured);
-            help.Text = I18n.T("Scale the HUD, minimap, right-click list and chat together. Pixels show base sizes at []p before icon presets and layout limits.", _sizesPreviewHeight)
+            help.Text = I18n.T("Scale the whole interface together: the HUD, minimap, right-click list, chat and every window with its text. Pixels show base sizes at []p before icon presets and layout limits.", _sizesPreviewHeight)
                 + (!sizes.Calibrated ? " " + I18n.T("Percentages use your earlier sizes until you reset this page.") : "");
         };
         Changed += _refreshSizeRows;

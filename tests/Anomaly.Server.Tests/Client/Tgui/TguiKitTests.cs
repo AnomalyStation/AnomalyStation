@@ -331,6 +331,19 @@ public class TguiKitTests
     }
 
     [Fact]
+    public void AWindowLargerThanTheScreenIsCutToItAndStaysOnIt()
+    {
+        // A large interface size on a small screen: the window is no taller or wider than the screen (its content scrolls), placed at its top left.
+        var windows = new TguiWindows();
+        var states = new Dictionary<int, UiWindowState> { [1] = State(1, "Canister", CanisterData) };
+        windows.Sync(states, 1280, 720, 3);
+        TguiWindow canister = windows.Get(1);
+        Assert.Equal((1050.0, 720.0), canister.Size(3));
+        Assert.Equal((115.0, 0.0), (canister.X, canister.Y));
+        Assert.Equal((350.0, 335.0), (canister.Size(1).Width, canister.Size(1).Height));
+    }
+
+    [Fact]
     public void AWindowIsResizedByItsCornerAndItsKindOpensAtThatSizeNextTime()
     {
         // The owner (2026-10-20): the game's windows can be resized; the size is remembered per interface (window_size.NAME=w,h).

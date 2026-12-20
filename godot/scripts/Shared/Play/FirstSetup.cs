@@ -70,8 +70,8 @@ public sealed class FirstSetup
             + "word on what it does and a way to try it. Pick what suits you, or keep the default and press Next. Skip goes straight to the end.",
         FirstSetupPage.Controls => "A control preset is the whole set of keys. Defaults are tg's keys where the game has the action, Classic TG is tg's keys "
             + "throughout, SS14 faithful is Space Station 14's. The table shows the main keys of the one you pick.",
-        FirstSetupPage.Interface => "The look of the windows and menus, how the HUD is laid out, and how big the whole interface is. The theme shows on this "
-            + "window at once; the layout and the size show in the round.",
+        FirstSetupPage.Interface => "The look of the windows and menus, how the HUD is laid out, and how big the whole interface is: the HUD, the chat and "
+            + "every window with its text. The theme shows on this window at once, the size once the pointer leaves its slider; the layout shows in the round.",
         FirstSetupPage.Translation => "Translates other players' chat lines into your language, with the original under the translation. It runs on your "
             + "computer; turning it on downloads its model (a few hundred megabytes).",
         FirstSetupPage.TextToSpeech => "Characters' lines are voiced, each character with its own voice (picked in Character Setup). Runs on your computer; "

@@ -281,6 +281,9 @@ public class PlayOptionsTests
         Assert.Equal(2f, options.WindowScaleFor(2160)); // a 4K screen
         options.WindowScalePercent = 150;
         Assert.Equal(3f, options.WindowScaleFor(2160));
+        options.Sizes.Overall = 120; // D468: the interface's overall size scales the windows too
+        Assert.Equal(3.6f, options.WindowScaleFor(2160), 3);
+        options.Sizes.Overall = 100;
         var errors = new List<string>();
         Assert.Equal(85, PlayOptions.Parse("window_scale=20\n", errors).WindowScalePercent);
         Assert.Single(errors);

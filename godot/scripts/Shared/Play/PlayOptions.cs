@@ -1668,10 +1668,11 @@ public sealed class PlayOptions
     /// <summary>
     /// The scale tg's windows and the tooltips are drawn at on a screen <paramref name="screenHeight"/> pixels high: tgui's pixel sizes hold
     /// on a 1080-pixel-high screen and grow with taller ones (a 4K or Retina screen, where the client draws in physical pixels: 2x at 2160),
-    /// never below 1, times <see cref="WindowScalePercent"/>.
+    /// never below 1, times <see cref="WindowScalePercent"/> and (D468) the interface's overall size, <see cref="HudSizes.Overall"/>, which sizes the
+    /// windows and their text with the HUD.
     /// </summary>
     public float WindowScaleFor(float screenHeight)
-        => Math.Max(1f, screenHeight / 1080f) * Math.Clamp(WindowScalePercent, MinWindowScale, MaxWindowScale) / 100f;
+        => Math.Max(1f, screenHeight / 1080f) * Math.Clamp(WindowScalePercent, MinWindowScale, MaxWindowScale) / 100f * (Sizes.Overall / 100f);
 
     /// <summary>The owner (2026-11-02): the chat window keeps its share of the screen at every height, also below 1080, unlike <see cref="WindowScaleFor"/>, and is drawn twice as large (tg's chat font is small for a first-person screen).</summary>
     public float ChatWindowScaleFor(float screenHeight)
