@@ -78,7 +78,7 @@ the carbon's screentips; the fireman carry and the piggyback are not now, by the
 **G. Examine and identity.** Human examine in full (what is worn, injuries, the ID card read up close, "Unknown"), the deferred
 `examine`, `examine_more` and context tips in M9's scope, identity in chat lines and runechat.
 Done (D264): the human's examine in full with its HUD and ID links, the closer look, the identity leftovers (see_no_names, the
-blind examine, the assignment and authentication names) and the masked voice "Unknown" (DV173); the objects' deferred examines and
+blind examine, the assignment and authentication names) and the masked voice "Unknown" (DV173, retired by D469: tg's voice); the objects' deferred examines and
 screentips are not now, by the owner (not-translated.md 76). Proved on MetaStation by `ExamineGameplayTests`.
 
 **H. Closing.** The M9-tagged deferred calls outside the scope re-tagged with their owner (mood, preferences, machine tgui windows,

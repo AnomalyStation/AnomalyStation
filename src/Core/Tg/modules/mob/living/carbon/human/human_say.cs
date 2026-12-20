@@ -58,9 +58,6 @@ public partial class mob_living_carbon_human : mob_living_carbon
             return id_name;
         if (Dm.truthy(override_voice))
             return override_voice;
-        // DV173 (D56): a voice from a hidden or disfigured face is "Unknown"; tg speaks with the real name ("John Doe (as Unknown)")
-        if (!Dm.truthy(get_face_name("")))
-            return I18n.T("Unknown");
         if (Dm.truthy(add_id_name) && Dm.eq(real_name, id_name)) // Allows for "Captain John" to have the voice "Captain Join" and not "John"
             return get_id_name("", honorifics: TRUE);
         return real_name;

@@ -151,4 +151,25 @@ public class JumpsuitAndNameTests
             Assert.Equal("Unknown", human.name);
         });
     }
+
+    [TgFact]
+    public void AMaskedFaceWithAWornIdShowsTheIdName()
+    {
+        TgToyRoom room = Room(seed: 5);
+        room.In(() =>
+        {
+            mob_living_carbon_human human = Crew(4, 4);
+            string real = (string)human.real_name;
+            var card = Dm.@new<obj_item_card_id_advanced>(human.loc);
+            card.registered_name = real;
+            card.update_label();
+            Assert.True(Dm.truthy(human.equip_to_slot_if_possible(card, ITEM_SLOT_ID)));
+            Assert.True(Dm.truthy(human.equip_to_slot_if_possible(Dm.@new<obj_item_clothing_mask_gas>(human.loc), ITEM_SLOT_MASK)));
+            Assert.True(Dm.truthy(human.is_face_obscured()));
+            // get_visible_name (human_helpers.dm:43): no face name, so the ID's name
+            Assert.Equal(real, human.get_visible_name(add_id_name: 0));
+            Assert.Equal(real, human.name);
+        });
+        NoRuntimes(room);
+    }
 }

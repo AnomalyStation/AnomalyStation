@@ -15,7 +15,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// M9 slice G's examine and identity through the real server on MetaStation. Bob shift-clicks Alice: tg's examine of a human, "This is
 /// Alice!" with what she wears and holds and her ID as a link; he follows the link and reads her ID card up close (tg's see_id); a
 /// second look within a second is tg's closer look (her age). Hurt, she shows tg's bruise line; with a medical HUD he gets tg's medical
-/// analysis and its evaluation link. Masked and without her ID and PDA she is "Unknown" to his examine, her speech (DV173) and her emote. Knocked
+/// analysis and its evaluation link. Masked and without her ID and PDA she is "Unknown" to his examine and her emote; her speech keeps her voice, tg's "Alice (as Unknown)". Knocked
 /// out, Bob sees no names (tg's see_no_names); blinded, he feels around for her (tg's blind examine).
 /// </summary>
 public class ExamineGameplayTests(ITestOutputHelper output)
@@ -112,7 +112,7 @@ public class ExamineGameplayTests(ITestOutputHelper output)
         Assert.True(bobChat.Any(t => t.Html.Contains("Physical trauma analysis", StringComparison.Ordinal)), Lines(bobChat));
         Assert.True(bobChat.Any(t => t.Html.Contains("appears to have received minor physical injuries.", StringComparison.Ordinal)), Lines(bobChat));
 
-        // ---- 5. Masked, without her ID: "Unknown" to his examine, her speech (DV173) and her emote.
+        // ---- 5. Masked, without her ID: "Unknown" to his examine and her emote; her speech keeps her voice, tg's "Alice (as Unknown)".
         using (w.World.Enter())
         {
             if (her.wear_mask != null)
@@ -136,8 +136,8 @@ public class ExamineGameplayTests(ITestOutputHelper output)
         ServerText said = bobChat.LastOrDefault(t => t.Html.Contains("Who am I?", StringComparison.Ordinal));
         Assert.True(said.Html != null, Lines(bobChat));
         output.WriteLine("masked speech: " + said.Html);
-        Assert.Contains("Unknown", said.Html, StringComparison.Ordinal);
-        Assert.DoesNotContain(aliceName, said.Html, StringComparison.Ordinal);
+        // get_voice is the real name and get_message_voice adds the visible one (human_say.dm:32-47)
+        Assert.Contains(aliceName + " (as Unknown)", said.Html, StringComparison.Ordinal);
         bobChat.Clear();
         Assert.True(alice.Session.Emote("wave"));
         w.Run(Second);

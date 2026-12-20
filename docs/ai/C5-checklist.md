@@ -37,7 +37,7 @@ The owner's playtest after M9 (D246-D265). Play with two or three clients on one
 ## 7. Examine and identity (slice G)
 
 - [ ] Shift-click a person: "This is X!" with what they wear and hold, the injuries, the ID as a link (click: the card read up close); shift-click again within a second: the closer look (age). With a medical or security HUD: tg's analysis and the records' links. [ExamineGameplayTests]
-- [ ] A gas mask and no ID: "Unknown" in the examine, the speech and the emotes (DV173, the radio too); knocked out you see no names; blind, you feel around first. [ExamineGameplayTests, M9ScenarioTests]
+- [ ] A gas mask and no ID: "Unknown" in the examine and the emotes, "Name (as Unknown)" in speech and on the radio (D469); knocked out you see no names; blind, you feel around first. [ExamineGameplayTests, M9ScenarioTests]
 
 ## 8. Known gaps (expected, not bugs)
 
