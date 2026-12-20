@@ -93,6 +93,9 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
 `/opt/anomaly/config/server.txt` (the sample `config/server.txt` explains every key); restart the service after a change. The server build sets
 `REALTIME`, `BIND_ADDRESS 0.0.0.0` and `MAP metastation`. Worth setting for a play test:
 
+- `NO_LOCALHOST_TRUST`: set it when the players come in through a tunnel or proxy (playit.gg, ngrok, frp and the like). By default a client
+  from the server's own machine is the host: it holds the `!localhost!` admin rank and takes its name back without the reconnect token, so
+  "the name is taken" never locks the host out. Through a tunnel every player arrives from the server's own machine and would get the same.
 - `BUG_REPORT_WEBHOOK_URL`: the Esc menu's bug reports, with their screenshots, posted to a Discord channel (they are also saved in
   `data/bug_reports/`).
 - `ADMINHELP_WEBHOOK_URL`: admin helps posted to Discord when no admin is online.

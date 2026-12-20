@@ -35,6 +35,11 @@ ROOM_HEIGHT 48
 ## as an assistant at a spawn point (the tests and the test room). --no-lobby on the command line turns it off for one run.
 LOBBY
 
+## A client from this machine (127.0.0.1, ::1) is the host: with LOBBY it holds tg's !localhost! admin rank, and it takes its
+## name back without its reconnect token. Uncomment when players come in through a tunnel or proxy (playit.gg, ngrok, frp):
+## they all arrive from this machine.
+#NO_LOCALHOST_TRUST
+
 ## With LOBBY: tg's jobs open with tg's own slots; the cyborg's three also take late joins (DV426). The round start gives
 ## the ready players jobs by the priorities of the character setup's Occupations page, the assistant when none is free (D278).
 ## Comment it out for rounds of station engineers only.

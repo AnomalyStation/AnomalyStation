@@ -16,6 +16,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- A player on the server's own computer gets their name back instead of "the name is taken"; `NO_LOCALHOST_TRUST` turns this off for tunnel hosts.
 - The HUD's hands now sit together by default; the active hand is still drawn larger.
 - The interface's overall size (Settings, Sizes) now scales every window and its text too, not only the HUD and the chat.
 - A new player's chat sits at the left edge under the minimap, which is now at the top left.

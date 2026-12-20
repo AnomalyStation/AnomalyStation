@@ -132,7 +132,10 @@ public class SessionTests
     [Fact]
     public void ReconnectingWithoutTheTokenOrWithAWrongOneIsRefused()
     {
-        using var server = TestServer.Start();
+        // the fakes connect from 127.0.0.1, which is the host's own machine unless the server trusts no such client
+        var config = TestServer.DefaultConfig();
+        using var server = TestServer.Start(new ServerConfig { Seed = config.Seed, RoomWidth = config.RoomWidth, RoomHeight = config.RoomHeight,
+            RoomSpace = 0, Console = false, StatusEveryTicks = config.StatusEveryTicks, NoLocalhostTrust = true });
         FakeRemote owner = server.Join("Alice");
         SessionToken token = owner.Welcome.Value.Token;
 
@@ -152,6 +155,27 @@ public class SessionTests
         FakeRemote thief = server.Connect("Alice", new SessionToken(1234, 5678));
         server.Tick();
         Assert.Equal(DisconnectReason.BadToken, thief.Rejected?.Reason);
+    }
+
+    [Fact]
+    public void AClientFromTheHostsMachineTakesItsNameBackWithoutTheToken()
+    {
+        using var server = TestServer.Start(); // the fakes connect from 127.0.0.1
+        FakeRemote first = server.Join("Alice");
+        SessionToken token = first.Welcome.Value.Token;
+        long mobId = first.Welcome.Value.OwnEntity;
+        first.Drop();
+        server.Tick(2);
+
+        FakeRemote noToken = server.Join("alice");
+        Assert.Equal(token, noToken.Welcome.Value.Token); // the client keeps the name's own token from now on
+        Assert.Equal(mobId, noToken.Welcome.Value.OwnEntity);
+        noToken.Drop();
+        server.Tick(2);
+
+        FakeRemote staleToken = server.Join("Alice", new SessionToken(1234, 5678));
+        Assert.Equal(mobId, staleToken.Welcome.Value.OwnEntity);
+        Assert.Single(server.Clients.Keyed);
     }
 
     [Fact]

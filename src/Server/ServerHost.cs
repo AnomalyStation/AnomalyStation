@@ -566,7 +566,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + (config.MapEditor ? "MICE_ROUNDSTART 0\n" : "") // a map editor's world shows the map: no mice of tg's on its bare cables (game_options.txt, minor_mapping.dm)
             + (config.Lobby && !config.OpenJobs ? $"OVERFLOW_JOB {LobbyJob}\n" : "") // D278: open jobs keep tg's overflow role, the assistant
             + (config.Lobby ? "LOAD_JOBS_FROM_TXT\n" : "")
-            + (config.Lobby || config.LocalAdmin ? "ENABLE_LOCALHOST_RANK\n" : "") // the host client holds tg's !localhost! rank (config.txt:55): the lobby's Start Now needs R_SERVER; the map editor's Play (LocalAdmin)
+            + (config.Lobby && !config.NoLocalhostTrust || config.LocalAdmin ? "ENABLE_LOCALHOST_RANK\n" : "") // the host client holds tg's !localhost! rank (config.txt:55): the lobby's Start Now needs R_SERVER; the map editor's Play (LocalAdmin)
             + (config.AdminhelpWebhook != null ? $"REGULAR_ADMINHELP_WEBHOOK_URL {config.AdminhelpWebhook}\n" : "") // M10x slice G6: tg's admin help relay
             + (config.YtDlp != null ? "INVOKE_YOUTUBEDL yt-dlp\n" + TgInternetRequestText : "") // DV1070: Play Internet Sound and the players' requests exist only with a yt-dlp
             + string.Concat(config.TgConfig.Select(line => line + "\n")) // the playtime tracking and the VPN check: tg's own entries of the same name

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using Anomaly.Core.DmShim;
@@ -126,12 +127,14 @@ public sealed partial class ServerHost
             // A known key: only its token takes it back (the mob kept its key, tg's SSD); a wrong token is refused whether
             // or not the owner is connected (scope 2j), so nobody takes over another player's mob. D335: the account's login
             // takes it back from any computer, and where logins are taken a token kept from before this start does not.
-            if (login == null && hello.ReconnectToken.IsNone)
+            // the host on its own machine takes its name back without the token (tg's is_localhost trust, as the !localhost! rank)
+            bool host = login == null && !_config.NoLocalhostTrust && IPAddress.TryParse(address, out IPAddress ip) && IPAddress.IsLoopback(ip);
+            if (login == null && hello.ReconnectToken.IsNone && !host)
             {
                 Reject(request, DisconnectReason.NameInUse, "That name is taken on this server.");
                 return;
             }
-            if (login == null && hello.ReconnectToken != player.Token)
+            if (login == null && hello.ReconnectToken != player.Token && !host)
             {
                 Reject(request, DisconnectReason.BadToken, "The reconnect token does not match that name.");
                 return;

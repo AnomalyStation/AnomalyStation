@@ -253,6 +253,13 @@ public sealed class ServerConfig
     /// </summary>
     public bool LocalAdmin { get; init; }
 
+    /// <summary>
+    /// A client from this machine (127.0.0.0/8 or ::1) is not the host (<c>--no-localhost-trust</c>, <c>NO_LOCALHOST_TRUST</c>): without it such a
+    /// client holds tg's !localhost! rank with <see cref="Lobby"/> and takes a known name back without its reconnect token. For a server behind a
+    /// tunnel or proxy (playit.gg, ngrok, frp), whose players all arrive from this machine.
+    /// </summary>
+    public bool NoLocalhostTrust { get; init; }
+
     /// <summary>M10 slice C: no interest management (<c>--no-interest</c>, <c>NO_INTEREST</c>): every client receives every entity, as before M10.</summary>
     public bool NoInterest { get; init; }
 
@@ -460,6 +467,7 @@ public sealed class ServerConfig
         + "  --no-interest         M10: send every entity to every client (no interest management)\n"
         + "  --lobby               M10: tg's lobby, its countdown and the station engineer's job (else: the round starts at once, joins are assistants)\n"
         + "  --no-lobby            no lobby whatever the config file says (the shipped config/server.txt turns it on)\n"
+        + "  --no-localhost-trust  a client from this machine is not the host: no admin rank, no name without its token (a tunnel or proxy)\n"
         + "  --open-jobs           M10, with --lobby: the late join menu opens tg's jobs but the heads of staff and the silicons\n"
         + "  --station-traits      tg's station traits: the round's positive, neutral and negative traits (the shipped config/server.txt turns them on)\n"
         + "  --no-station-traits   no station traits whatever the config file says\n"
@@ -554,6 +562,7 @@ public sealed class ServerConfig
         ["no_interest"] = ("no_interest", Kind.Flag),
         ["lobby"] = ("lobby", Kind.Flag),
         ["no_lobby"] = ("no_lobby", Kind.Flag),
+        ["no_localhost_trust"] = ("no_localhost_trust", Kind.Flag),
         ["open_jobs"] = ("open_jobs", Kind.Flag),
         ["station_traits"] = ("station_traits", Kind.Flag),
         ["no_station_traits"] = ("no_station_traits", Kind.Flag),
@@ -929,6 +938,7 @@ public sealed class ServerConfig
             MapsFolder = mapsFolder,
             NoInterest = Flag(values, "no_interest"),
             Lobby = Flag(values, "lobby") && !Flag(values, "no_lobby"), // the command line's off wins over the file's on
+            NoLocalhostTrust = Flag(values, "no_localhost_trust"),
             OpenJobs = Flag(values, "open_jobs"),
             StationTraits = Flag(values, "station_traits") && !Flag(values, "no_station_traits"), // the command line's off wins over the file's on
             AllSpeciesRoundstart = Flag(values, "all_species_roundstart"),
