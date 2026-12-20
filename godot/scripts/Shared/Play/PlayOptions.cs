@@ -967,7 +967,7 @@ public sealed class KeyBindings
         PlayAction.Fullscreen => "Fullscreen",
         PlayAction.PushToTalk => "Push to talk (speech to text)",
         PlayAction.PushToTalkTyping => "Push to talk while typing in the chat",
-        PlayAction.MoveUpLevel => "Up a level (otherwise hold throw except in SS14 faithful)",
+        PlayAction.MoveUpLevel => "Up a level (flying)",
         PlayAction.MoveDownLevel => "Down a level (flying)",
         PlayAction.Pull => "Pull what the crosshair points at",
         PlayAction.Scoreboard => "Scoreboard (deathmatch, while held)",
@@ -1283,6 +1283,12 @@ public sealed class PlayOptions
 
     /// <summary>D296: the area reverb (tg's sound_environment) on.</summary>
     public bool Reverb { get; set; } = true;
+
+    /// <summary>
+    /// D467: the first-run setup in the lobby was finished (its last page's Finish). Off in a file without the line, so every player sees it once,
+    /// a reset of the settings included.
+    /// </summary>
+    public bool FirstSetupDone { get; set; }
 
     /// <summary>D307: the client voices what it hears (D13, D16; tg's sound_tts preference); its model is downloaded when this is turned on.</summary>
     public bool TextToSpeech { get; set; }
@@ -2030,6 +2036,8 @@ public sealed class PlayOptions
         sb.Append("output_device=").Append(OutputDevice).Append('\n');
         sb.Append("input_device=").Append(InputDevice).Append('\n');
         sb.Append("reverb=").Append(Reverb ? "true" : "false").Append('\n');
+        if (FirstSetupDone)
+            sb.Append("first_setup_done=true\n"); // D467: no line until the setup is finished
         sb.Append("text_to_speech=").Append(TextToSpeech ? "true" : "false").Append('\n');
         sb.Append("speech_volume=").Append(SpeechVolumePercent.ToString(c)).Append('\n');
         sb.Append("speech_to_text=").Append(SpeechToText ? "true" : "false").Append('\n');
@@ -2423,6 +2431,8 @@ public sealed class PlayOptions
                 return true;
             case "reverb":
                 return TryBool(value, v => Reverb = v, out problem);
+            case "first_setup_done":
+                return TryBool(value, v => FirstSetupDone = v, out problem);
             case "text_to_speech":
                 return TryBool(value, v => TextToSpeech = v, out problem);
             case "speech_volume":

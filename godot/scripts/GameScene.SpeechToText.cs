@@ -19,6 +19,7 @@ public partial class GameScene
     private readonly List<float> _micSamples = new();
     private bool _micRecording;
     private bool _micToInput; // started while typing or from the chat's Mic button: the phrase goes into that input
+    private bool _micToSetup; // D467: the first-run setup's try: the phrase is shown there, never said
     private SttEngine _stt;
 
     // Before the GUI: the push to talk key starts and stops the recording, and its repeats while held never type into the input it opened.
@@ -121,11 +122,20 @@ public partial class GameScene
         UpdateMic();
         _micRecording = false;
         _mic.Stop();
+        bool toSetup = _micToSetup;
+        _micToSetup = false;
         int rate = (int)AudioServer.GetMixRate();
         if (_micSamples.Count < rate / 4)
+        {
+            if (toSetup)
+                _optionsPanel.ShowHeard("Too short: hold the button while you speak.");
             return; // a tap, not a phrase
+        }
         float[] samples = _micSamples.ToArray();
-        _balloon.Add("Recognizing...", App.NowSeconds);
+        if (toSetup)
+            _optionsPanel.ShowHeard("Recognizing...");
+        else
+            _balloon.Add("Recognizing...", App.NowSeconds);
         // D312: one of the player's languages, never another; D313: the one chosen for speech to text
         List<string> languages = _options.RecognitionLanguages();
         string text;
@@ -137,9 +147,18 @@ public partial class GameScene
         catch (Exception e)
         {
             GD.PushWarning($"[anomaly] speech to text: {e.Message}");
+            if (toSetup)
+                _optionsPanel.ShowHeard("Speech to text failed: " + e.Message);
             return;
         }
-        if (!IsInsideTree() || string.IsNullOrWhiteSpace(text))
+        if (!IsInsideTree())
+            return;
+        if (toSetup)
+        {
+            _optionsPanel.ShowHeard(string.IsNullOrWhiteSpace(text) ? "Nothing was recognized; try again a little louder." : "Heard: " + text);
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(text))
             return;
         if (_micToInput && ChatWindowOpen)
             _chatWindow.AppendInput(text);

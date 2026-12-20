@@ -18,6 +18,21 @@ public partial class OptionsPanel
         Text = text, AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = SizeFlags.ExpandFill,
     };
 
+    private Action<ControlPreset> _choosePreset;
+
+    // The control preset's picker: Settings' and the first-run setup's (D467), each following the other.
+    private OptionButton PresetPick(PlayOptions options)
+    {
+        var preset = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        preset.AddItem("Defaults");
+        preset.AddItem("Classic TG");
+        preset.AddItem("SS14 faithful");
+        preset.Selected = (int)options.ControlPreset;
+        preset.ItemSelected += index => Apply(() => _choosePreset((ControlPreset)index));
+        _refreshHandSettings += () => preset.Selected = (int)options.ControlPreset;
+        return preset;
+    }
+
     private void BuildControlsTab(VBoxContainer controls, PlayOptions options)
     {
         _keyEditor = new ControlsEditor(options, _modifierCapture);
@@ -27,11 +42,7 @@ public partial class OptionsPanel
                 CancelKeyCapture();
         };
         controls.AddChild(Heading("Control preset"));
-        var preset = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        preset.AddItem("Defaults");
-        preset.AddItem("Classic TG");
-        preset.AddItem("SS14 faithful");
-        preset.Selected = (int)options.ControlPreset;
+        OptionButton preset = PresetPick(options);
         controls.AddChild(_keyTipRows.Preset = Tip(preset, SettingsHints.Presets()));
         Describe(preset, "Control preset", Choices(preset));
         VBoxContainer summary = Framed(controls);
@@ -86,14 +97,14 @@ public partial class OptionsPanel
         input.AddChild(_keyTipRows.Eat = eat);
         input.AddChild(_keyTipRows.Sit = sit);
         input.AddChild(_keyTipRows.Cursor = Check("Hold for free cursor", options.FreeCursorHold, v => options.FreeCursorHold = v));
-        preset.ItemSelected += index => Apply(() =>
+        _choosePreset = chosen =>
         {
-            _keyEditor.SelectPreset((ControlPreset)index);
+            _keyEditor.SelectPreset(chosen);
             walk.SetPressedNoSignal(options.WalkHold);
             eat.SetPressedNoSignal(options.UseInHandOnSelf);
             sit.SetPressedNoSignal(options.InteractToSit);
             RefreshBindings();
-        });
+        };
 
         var footer = new HBoxContainer();
         var reset = new Button { Text = "Reset preset", TooltipText = "Restore all bindings of this preset only, including hidden search results." };

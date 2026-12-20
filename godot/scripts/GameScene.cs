@@ -616,6 +616,7 @@ public partial class GameScene : Node3D
     {
         var layer = new CanvasLayer { Name = "Menu", Layer = 10 };
         AddChild(layer);
+        _menuLayer = layer;
         MenuStyle.StyleLayer(layer);
         _optionsPanel.Reparent(layer); // the Settings window opens over the lobby and the tgui windows, under the menu
         _console.Reparent(layer); // the owner (2026-11-02): the dev console over every window, the chat too
@@ -803,6 +804,7 @@ public partial class GameScene : Node3D
         double dt = Math.Max(0, now - _lastFrameAt);
         _lastFrameAt = now;
         _frames++;
+        OpenFirstSetup();
 
         if (_cover == null) // (the script's clock stands while the loading screen is up: GameScene.Loading.cs)
             RunScript(now);

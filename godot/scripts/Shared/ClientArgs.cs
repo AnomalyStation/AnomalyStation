@@ -32,6 +32,7 @@ public readonly record struct DevCommandRequest(double AfterSeconds, string Text
 /// <item><term><c>--fake-server</c></term><description>play against the scripted world in the client (development; no server needed)</description></item>
 /// <item><term><c>--camera=first|free|orbit</c>, <c>--yaw=DEG</c>, <c>--pitch=DEG</c></term><description>the starting camera mode and view (for screenshots)</description></item>
 /// <item><term><c>--keys=SCRIPT</c></term><description>scripted key presses and view turns (see <see cref="InputScript"/>), for input tests without a keyboard</description></item>
+/// <item><term><c>--first-setup</c></term><description>open the first-run setup in the lobby even when it was finished or the run is scripted (D467)</description></item>
 /// <item><term><c>--windowed</c></term><description>start the game in a window (the engine's <c>--resolution</c> sizes it) instead of fullscreen; for test runs and screenshots</description></item>
 /// <item><term><c>--names</c></term><description>start with the names overlay (F4) on</description></item>
 /// <item><term><c>--fake-bots=N</c></term><description>the number of wandering bots of the fake world (default 8, at most 1000; the room grows with them)</description></item>
@@ -92,6 +93,9 @@ public sealed class ClientArgs
     public double? PitchDegrees { get; private set; }
 
     public bool Names { get; private set; }
+
+    /// <summary>D467: <c>--first-setup</c> opens the first-run setup in the lobby even when it was finished or the run is <see cref="Automated"/>.</summary>
+    public bool FirstSetup { get; private set; }
 
     /// <summary>True when <c>--windowed</c> was given: the game starts in a window, not fullscreen.</summary>
     public bool Windowed { get; private set; }
@@ -395,6 +399,9 @@ public sealed class ClientArgs
                 break;
             case "--windowed":
                 Windowed = true;
+                break;
+            case "--first-setup":
+                FirstSetup = true;
                 break;
             case "--keys":
                 if (InputScript.TryParse(value, out List<ScriptedInput> steps, out string scriptError))

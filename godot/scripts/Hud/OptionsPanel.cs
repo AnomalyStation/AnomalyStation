@@ -195,18 +195,13 @@ public partial class OptionsPanel : PanelContainer
         volume.AddChild(Row("Achievement sound", achievement));
         audio.AddChild(Heading(I18n.T("Devices")));
         VBoxContainer devices = Framed(audio);
-        devices.AddChild(Row("Output device", Devices(AudioServer.GetOutputDeviceList(), options.OutputDevice, v => options.OutputDevice = v)));
-        devices.AddChild(Row("Microphone (speech to text)", Devices(AudioServer.GetInputDeviceList(), options.InputDevice, v => options.InputDevice = v)));
+        devices.AddChild(Row("Output device", Devices(AudioServer.GetOutputDeviceList(), () => options.OutputDevice, v => options.OutputDevice = v)));
+        devices.AddChild(Row("Microphone (speech to text)", Microphones(options)));
 
         // D307: both are off until the player turns them on; turning one on downloads its model
         VBoxContainer speech = Tab(tabs, "TTS/STT");
         VBoxContainer tts = Group(speech, "speech.text_to_speech", I18n.T("Text to speech"), true);
-        tts.AddChild(Check("Text to speech: voice what characters say", options.TextToSpeech, v =>
-        {
-            options.TextToSpeech = v;
-            if (v)
-                SpeechDownloads.Ensure(SpeechModel.Tts);
-        }));
+        tts.AddChild(TextToSpeechSwitch(options));
         tts.AddChild(_ttsStatus = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart });
         tts.AddChild(_ttsDelete = DeleteButton(SpeechModel.Tts));
         tts.AddChild(Slider("Voices volume", 0, 100, 5, options.SpeechVolumePercent, v => options.SpeechVolumePercent = (int)v, "%"));
@@ -232,12 +227,7 @@ public partial class OptionsPanel : PanelContainer
         radioVoices.AddChild(Slider("Radio voices volume", 0, 100, 5, options.RadioSpeechVolumePercent, v => options.RadioSpeechVolumePercent = (int)v, "%"));
         radioVoices.AddChild(Check("Hear your own radio lines", options.HearOwnRadio, v => options.HearOwnRadio = v));
         VBoxContainer stt = Group(speech, "speech.speech_to_text", I18n.T("Speech to text"), true);
-        stt.AddChild(Check("Speech to text: hold the push to talk key and speak to type", options.SpeechToText, v =>
-        {
-            options.SpeechToText = v;
-            if (v)
-                SpeechDownloads.Ensure(SpeechModel.SttFor(options.RecognitionLanguages()));
-        }));
+        stt.AddChild(SpeechToTextSwitch(options));
         stt.AddChild(_sttStatus = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart });
         _sttDelete = new Button { Text = "Delete the downloaded speech to text files", FocusMode = FocusModeEnum.None, Visible = false, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         _sttDelete.Pressed += () =>
@@ -246,10 +236,7 @@ public partial class OptionsPanel : PanelContainer
                 ModelDeleteRequested?.Invoke(model);
         };
         stt.AddChild(_sttDelete);
-        // D313: speech to text in one chosen language, or the closest picked one
-        _recognition = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        _recognition.ItemSelected += index => Apply(() => options.SpeechToTextLanguage = _recognition.GetItemMetadata((int)index).AsString());
-        stt.AddChild(Row("Speech to text language", _recognition));
+        stt.AddChild(Row("Speech to text language", RecognitionPick(options)));
         VBoxContainer voiced = Group(speech, "speech.languages", I18n.T("Languages"), false);
         voiced.AddChild(new Label { Text = "Languages to voice and recognize (a line in another language is not voiced)", AutowrapMode = TextServer.AutowrapMode.WordSmart });
         var languages = new GridContainer { Columns = 3 };
@@ -323,22 +310,8 @@ public partial class OptionsPanel : PanelContainer
     {
         // D319: the chat translator, off until turned on; turning it on downloads the chosen language's models
         VBoxContainer chat = Group(page, "gameplay.chat_translation", I18n.T("Chat translation"), false);
-        chat.AddChild(Check("Translate other players' chat lines, the original under the translation (Tencent's Hy-MT3 model, Apache-2.0)", options.ChatTranslation, v =>
-        {
-            options.ChatTranslation = v;
-            if (v)
-                EnsureTranslation();
-        }));
-        var translation = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        foreach ((string code, string name) in ChatTranslation.Targets)
-        {
-            translation.AddItem(name);
-            translation.SetItemMetadata(translation.ItemCount - 1, code);
-            if (code == options.ChatTranslationLanguage)
-                translation.Selected = translation.ItemCount - 1;
-        }
-        translation.ItemSelected += index => Apply(() => options.ChatTranslationLanguage = translation.GetItemMetadata((int)index).AsString());
-        chat.AddChild(Row("Translate the chat into", translation));
+        chat.AddChild(TranslationSwitch(options));
+        chat.AddChild(Row("Translate the chat into", TranslationPick(options)));
         chat.AddChild(_translationStatus = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart });
         _translationDelete = new Button { Text = "Delete the downloaded translation files", FocusMode = FocusModeEnum.None, Visible = false, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         _translationDelete.Pressed += () =>
@@ -532,22 +505,25 @@ public partial class OptionsPanel : PanelContainer
         return box;
     }
 
-    // a labelled control on a row
-    private OptionButton _recognition;
+    // D313's speech to text language: Settings' and the first-run setup's (D467)
+    private readonly List<OptionButton> _recognitionPicks = new();
 
     // D313: Auto, then each picked language; a chosen language no longer picked shows as Auto (PlayOptions.RecognitionLanguages)
     private void FillRecognitionLanguages(PlayOptions options)
     {
-        _recognition.Clear();
-        _recognition.AddItem("Auto (the closest of the picked languages)");
-        _recognition.SetItemMetadata(0, "");
-        _recognition.Selected = 0;
-        foreach ((string code, string name) in SpeechLanguages.All.Where(l => options.SpeechLanguageCodes.Contains(l.Code)))
+        foreach (OptionButton pick in _recognitionPicks)
         {
-            _recognition.AddItem(name);
-            _recognition.SetItemMetadata(_recognition.ItemCount - 1, code);
-            if (code == options.SpeechToTextLanguage)
-                _recognition.Selected = _recognition.ItemCount - 1;
+            pick.Clear();
+            pick.AddItem("Auto (the closest of the picked languages)");
+            pick.SetItemMetadata(0, "");
+            pick.Selected = 0;
+            foreach ((string code, string name) in SpeechLanguages.All.Where(l => options.SpeechLanguageCodes.Contains(l.Code)))
+            {
+                pick.AddItem(name);
+                pick.SetItemMetadata(pick.ItemCount - 1, code);
+                if (code == options.SpeechToTextLanguage)
+                    pick.Selected = pick.ItemCount - 1;
+            }
         }
     }
 
@@ -578,13 +554,15 @@ public partial class OptionsPanel : PanelContainer
     }
 
     // shortcut: the devices plugged in when the window is built; a device plugged in later shows after a restart
-    private OptionButton Devices(string[] names, string value, Action<string> set)
+    private OptionButton Devices(string[] names, Func<string> read, Action<string> set)
     {
         var pick = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         foreach (string name in names)
             pick.AddItem(name);
-        pick.Selected = Math.Max(0, Array.IndexOf(names, value));
+        void Show() => pick.Selected = Math.Max(0, Array.IndexOf(names, read()));
+        Show();
         pick.ItemSelected += index => Apply(() => set(names[(int)index]));
+        _refreshHandSettings += Show; // the first-run setup's twin may change it (D467)
         return pick;
     }
 
