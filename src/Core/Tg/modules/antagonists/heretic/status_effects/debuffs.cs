@@ -1,7 +1,7 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/status_effects/debuffs.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 // The forced combat (debuffs.dm:1-49), the corrosion curse (debuffs.dm:76-120) and the effects the eldritch paintings apply
-// (debuffs.dm:273-411). The other debuffs wait for their paths.
+// (debuffs.dm:273-411) and the star mark of the Path of Cosmos (debuffs.dm:122-176). The other debuffs wait for their paths.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -252,5 +252,60 @@ public partial class datum_status_effect_eldritch_painting_rusting : datum_statu
 
         to_chat(owner, span_notice(I18n.T("You feel the decay...")));
         await tile.rust_heretic_act();
+    }
+}
+
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:122
+public partial class datum_status_effect_star_mark : datum_status_effect
+{
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:142
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        mob_living new_spell_caster = Dm.arg(__extra, 0) as mob_living;
+        cosmic_overlay = mutable_appearance(effect_icon, effect_icon_state, BELOW_MOB_LAYER) as mutable_appearance;
+        if (new_spell_caster != null)
+            spell_caster = WEAKREF(new_spell_caster) as datum_weakref;
+        return await base.on_creation(new_owner, __extra);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:148
+    public override object Destroy(float? force = null)
+    {
+        qdel(cosmic_overlay);
+        cosmic_overlay = null;
+        return base.Destroy(force);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:152
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        if (isstargazer(owner))
+            return FALSE;
+        var spell_caster_resolved = spell_caster?.resolve() as mob_living;
+        var monster = owner.mind?.has_antag_datum(typeof(datum_antagonist_heretic_monster)) as datum_antagonist_heretic_monster;
+        if (spell_caster_resolved != null && monster != null)
+        {
+            if (monster.master?.current == spell_caster_resolved)
+                return FALSE;
+        }
+        RegisterSignal(owner, COMSIG_ATOM_UPDATE_OVERLAYS, nameof(update_owner_overlay));
+        owner.update_appearance(UPDATE_OVERLAYS);
+        return TRUE;
+    }
+
+    /// Updates the overlay of the owner
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:165
+    [SignalHandler]
+    public virtual void update_owner_overlay(atom source = null, DmList overlays = null)
+    {
+        Dm.append(overlays, cosmic_overlay);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:170
+    public override async DmTask<object> on_remove()
+    {
+        UnregisterSignal(owner, COMSIG_ATOM_UPDATE_OVERLAYS);
+        owner.update_appearance(UPDATE_OVERLAYS);
+        return await base.on_remove();
     }
 }

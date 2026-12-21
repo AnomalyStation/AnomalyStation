@@ -700,4 +700,7 @@ public static partial class GlobalProcs
 
     // tg: code/__DEFINES/is_helpers.dm:364  #define isprojectilespell(thing) (istype(thing, /datum/action/cooldown/spell/pointed/projectile)) (gaps E4b: the on-hit effect element)
     public static bool isprojectilespell(object thing) => thing is datum_action_cooldown_spell_pointed_projectile;
+
+    // tg: code/__DEFINES/is_helpers.dm:193  #define isstargazer(A) (istype(A, /mob/living/basic/heretic_summon/star_gazer))
+    public static bool isstargazer(object A) => A is mob_living_basic_heretic_summon_star_gazer;
 }

@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 102 rows over 61 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 99 rows over 59 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -54,8 +54,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_style_meter), "interact_with_atom"), // /obj/item/style_meter (tg: code/datums/components/style/style_meter.dm:33)
         (typeof(obj_item_storage_belt_unfathomable_curio), "dropped"), // /obj/item/storage/belt/unfathomable_curio (tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:37)
         (typeof(obj_item_storage_belt_unfathomable_curio), "equipped"), // /obj/item/storage/belt/unfathomable_curio (tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:27)
-        (typeof(obj_item_melee_touch_attack_star_touch), "attack_self"), // /obj/item/melee/touch_attack/star_touch (tg: code/modules/antagonists/heretic/magic/star_touch.dm:116)
-        (typeof(obj_item_melee_touch_attack_star_touch), "ranged_interact_with_atom"), // /obj/item/melee/touch_attack/star_touch (tg: code/modules/antagonists/heretic/magic/star_touch.dm:84)
         (typeof(obj_item_melee_baton_abductor), "attack_self"), // /obj/item/melee/baton/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:420)
         (typeof(obj_item_melee_blood_magic), "attack"), // /obj/item/melee/blood_magic (tg: code/modules/antagonists/cult/blood_magic.dm:388)
         (typeof(obj_item_melee_blood_magic), "attack_self"), // /obj/item/melee/blood_magic (tg: code/modules/antagonists/cult/blood_magic.dm:385)
@@ -116,7 +114,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_effect_cult_turf), "singularity_act"), // /obj/effect/cult_turf (tg: code/modules/antagonists/cult/cult_turf_overlay.dm:16)
         (typeof(obj_effect_cult_turf), "singularity_pull"), // /obj/effect/cult_turf (tg: code/modules/antagonists/cult/cult_turf_overlay.dm:19)
         (typeof(obj_effect_rune), "attack_hand"), // /obj/effect/rune (tg: code/modules/antagonists/cult/runes.dm:99)
-        (typeof(obj_effect_cosmic_rune), "attack_hand"), // /obj/effect/cosmic_rune (tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:84)
         (typeof(obj_structure_emergency_shield_cult_barrier), "attack_hand"), // /obj/structure/emergency_shield/cult/barrier (tg: code/game/machinery/shieldgen.dm:108)
         (typeof(obj_structure_destructible_cult_item_dispenser), "attack_hand"), // /obj/structure/destructible/cult/item_dispenser (tg: code/modules/antagonists/cult/cult_structures.dm:108)
         (typeof(obj_structure_spawner_sentient_proteon_spawner), "handle_deconstruct"), // /obj/structure/spawner/sentient/proteon_spawner (tg: code/game/objects/structures/spawner.dm:295)

@@ -15,8 +15,8 @@ namespace Anomaly.Core.Tg;
 public partial class datum_status_effect_heretic_passive : datum_status_effect
 {
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:1-3  #define HERETIC_LEVEL_START, HERETIC_LEVEL_UPGRADE, HERETIC_LEVEL_FINAL
-    protected const float HERETIC_LEVEL_START = 1;
-    protected const float HERETIC_LEVEL_UPGRADE = 2;
+    public const float HERETIC_LEVEL_START = 1;
+    public const float HERETIC_LEVEL_UPGRADE = 2;
     protected const float HERETIC_LEVEL_FINAL = 3;
 
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:26
@@ -644,5 +644,95 @@ public partial class datum_status_effect_heretic_passive_blade : datum_status_ef
     {
         riposte_ready = TRUE;
         source.balloon_alert(source, I18n.T("riposte ready"));
+    }
+}
+
+//---- Cosmic Passive
+// Level 1 Cosmic fields will speed up the caster and provide stamina regen
+// Level 2 Cosmic fields will disable any nearby bombs/TTVs/Syndicate Bombs
+// Level 3 Cosmic fields will temporarily slow down bullets that pass through them
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:297
+public partial class datum_status_effect_heretic_passive_cosmic : datum_status_effect_heretic_passive
+{
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:307
+    public override async DmTask<object> tick(object seconds_between_ticks = null)
+    {
+        object dot = await base.tick(seconds_between_ticks);
+        if (Dm.locate<obj_effect_forcefield_cosmic_field>(get_turf(owner)?.contents) != null)
+        {
+            float delta_time = DELTA_WORLD_TIME(SSmobs) * 0.5f; // SSmobs.wait is 2 secs, so this should be halved.
+            await owner.adjust_stamina_loss(-15 * delta_time, updating_stamina: FALSE);
+        }
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:313
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        object dot = await base.on_apply(__extra);
+        RegisterSignal(owner, COMSIG_USER_PRE_ITEM_ATTACK, nameof(hit_someone));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:317
+    public override async DmTask<object> on_remove()
+    {
+        object dot = await base.on_remove();
+        UnregisterSignal(owner, COMSIG_USER_PRE_ITEM_ATTACK);
+        return dot;
+    }
+
+    // DEVIATION(DV1462): the signal sends the weapon before the target (see the blade passive).
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:321
+    [SignalHandler]
+    public virtual void hit_someone(mob_living source = null, obj_item used_weapon = null, atom target = null)
+    {
+        if (target is not mob_living living_target || target == source || Dm.num(living_target.stat) <= HARD_CRIT)
+            return;
+
+        if (Dm.locate<obj_effect_forcefield_cosmic_field>(range(1, target)) != null)
+            _addtimer(Dm.@new<datum_callback>(this, nameof(check_crit), living_target), 0.2f * SECONDS, Dm.bitor(TIMER_DELETE_ME, TIMER_UNIQUE), file: "code/modules/antagonists/heretic/status_effects/heretic_passive.dm", line: 327);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:330
+    public virtual void check_crit(mob_living target = null)
+    {
+        if (QDELETED(target) || Dm.eq(target.stat, STABLE))
+            return;
+        recharge_spells();
+    }
+}
+
+public static partial class GlobalProcs
+{
+    /**
+     * Creates a cosmic field at a given loc
+     *
+     * * Args:
+     * * `loc`: Where the cosmic field is created
+     * * Optional `creator`: Checks if the passed mob has a cosmic passive. Upgrades the cosmic field based on their passive level
+     * * Optional `type`: Makes a specific type of cosmic field if we don't want the default
+     */
+    // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:337
+    public static void create_cosmic_field(object loc = null, mob_living creator = null, Type type = null)
+    {
+        type ??= typeof(obj_effect_forcefield_cosmic_field);
+        var new_field = Dm.@new(type, loc) as obj_effect_forcefield_cosmic_field;
+
+        if (creator == null || !ismob(creator))
+            return;
+        if (isstargazer(creator))
+        {
+            new_field.slows_projectiles__proc();
+            new_field.prevents_explosions();
+            return;
+        }
+        var cosmic_passive = creator.has_status_effect(typeof(datum_status_effect_heretic_passive_cosmic)) as datum_status_effect_heretic_passive_cosmic;
+        if (cosmic_passive == null)
+            return;
+        if (Dm.num(cosmic_passive.passive_level) > datum_status_effect_heretic_passive.HERETIC_LEVEL_START)
+            new_field.prevents_explosions();
+        if (Dm.num(cosmic_passive.passive_level) > datum_status_effect_heretic_passive.HERETIC_LEVEL_UPGRADE)
+            new_field.slows_projectiles__proc();
     }
 }

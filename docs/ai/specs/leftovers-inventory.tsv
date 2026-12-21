@@ -20,8 +20,6 @@ Dm.Deferred	48	code/game/objects/structures/flora.dm:318	C	DV499: the 2D fade of
 Dm.Deferred	49	code/game/objects/structures/flora.dm:1122	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the siderite growth's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/flora.cs:1027	
 Dm.Deferred	65	code/game/objects/structures/crates_lockers/closets.dm:314	C	a closet is a 3D model: the door animation's masked clones are 2D		animate_door: the contents' masked clones during the closing animation (appearance_clone needs BYOND's appearance assignment; a closet is a 3D model)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:295	
 Dm.Deferred	93	code/game/objects/items/stacks/stack_recipe.dm:67	C	D104: the server renders no icons; the window shows the untinted icon		New: result_image, the base64 picture of a coloured result (the server renders no icons, D104; the window shows the untinted icon)	src/Core/Tg/game/objects/items/stacks/stack_recipe.cs:72	
-Dm.Deferred	129	code/game/objects/items/grenades/_grenade.dm:183	B	4: antag: heretic (cosmic field)		detonate: a heretic's cosmic field near the grenade makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/grenades/_grenade.cs:168	
-Dm.Deferred	132	code/game/objects/items/devices/transfer_valve.dm:276	B	4: antag: heretic (cosmic field)		merge_gases: a heretic's cosmic field near the valve makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:355	
 Dm.Deferred	195	code/game/machinery/computer/communications.dm:331	C	cross-server messages: one server (rules 13)		ui_act sendToOtherSector: the cross-server messages (other servers)	src/Core/Tg/game/machinery/computer/communications.cs:365	
 Dm.Deferred	217	code/_onclick/hud/screen_objects/map_view.dm:41	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		set_display: delete_parallax of the map (2D presentation, not drawn by the 3D client)	src/Core/Tg/_onclick/hud/screen_objects/map_view.cs:69	
 Dm.Deferred	218	code/_onclick/hud/screen_objects/map_view.dm:50	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		set_display: the map's parallax and popup planes' perspective (2D presentation, not drawn by the 3D client)	src/Core/Tg/_onclick/hud/screen_objects/map_view.cs:78	
@@ -223,7 +221,6 @@ not-translated s7		`code/game/turfs/closed/wall/misc_walls.dm:22-30`	B	4: antago
 not-translated s7		`code/game/turfs/open/space/space.dm:307`	C	never reached in tg: the dimension theme's transform_floor, the only caller, takes floors (isfloorturf), never space				
 not-translated s8		`code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227	B	4: supermatter sliver (theft), ritual totem; pAI, repairbot, slime done, the spiderlings and young spiders with A22				
 not-translated s11		`code/datums/components/crafting/_crafting.dm:381`	B	4: per inert result type (GAP D112 in _crafting.cs:449, ends as the result types port)				
-not-translated s14		`code/game/objects/items/grenades/_grenade.dm:183`	SITE	_grenade.dm:183 site (heretic cosmic field)				
 not-translated s16		`code/controllers/subsystem/points_of_interest.dm` callers	B	4: per type (cult runes, the heretic's final lock; the blob core's and the others are live)				
 not-translated s16		`code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676`	C	DV390: the view range verbs (no client view size); the ghost-see, darkness and manifest verbs and _pointed translated by LO1	ghost toggles		observer.dm:497-536,:753; modules/mob/dead/observer/observer.cs	
 not-translated s16		`code/modules/mob/dead/dead.dm:24`, `:36-77`	C	cross-server Server Hop: one server, no cross-server config (rules 13)				
@@ -314,7 +311,6 @@ not-translated s118		`OperatingComputer.tsx` (the operations' search)	C			tgui-c
 not-translated s117		`paperwork.dm:65`	SITE	paperwork.dm:65 site (chameleon stamp)				
 not-translated s117		`abductor_items.dm:318`	B	4: antag: abductors (their guide); the other papers are live				
 not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and logo tgui assets				
-not-translated s135		syndicatebomb.dm:74 GLOB.active_cosmic_fields	B	4: antag: heretic (cosmic fields)				
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
 not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (cult, ninja, spies, nations...; the spiders came with A22, the pirates with A23); the blob infection with blob plan B7 (the wizard's and the blob's rulesets are live)				
 not-translated s132		universal_icon.dm:443-452, :466-479	C	D104: the server reads no .dmi				
@@ -336,7 +332,6 @@ not-translated s143		code/datums/elements/turf_transparency.dm:201, :228	SITE
 not-translated s143		code/datums/elements/turf_transparency.dm:1-174	C	presentation: z pillars (3D client draws every level)				
 not-translated s145		code/modules/mod/modules/modules_ninja.dm:623	B	4: antag: ninja				
 not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syndicate MMI MISSING				
-not-translated s137		transfer_valve.dm:276	SITE					
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
 not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props: no animate chain on 3D models (DV377)				
@@ -628,6 +623,5 @@ not-translated s293		`code/controllers/subsystem/air.dm` (ui)	D	stale: done (the
 not-translated s383		`_maps/minigame/CTF/downtown.dmm`	C	a tg bug: the map names types tg does not define		new since the plan: the two `redtaghelm` / `bluetaghelm` items the map names; the types do not exist at this snapshot (DV1417)	`maps/minigame/CTF/downtown.as3dmap`	
 not-translated s293		`code/modules/admin/verbs/debug.dm:658`	B	4: the CTF minigame		new since the plan: Unload CTF (CTF is not ported; tg's "cannot be unloaded" answer is shown)	`modules/admin/verbs/debug.cs`	
 not-translated s385		`deathmatch_loadouts.dm` cultish and cultish_artificer `spells_to_add`	B	4: antag: cult		new since the plan: the cult's blood spells (and the artificer's 300 charges of its manipulation spell): the cult is not ported, so the cult	`modules/deathmatch/deathmatch_loadouts.cs`	
-not-translated s385		`deathmatch_modifier.dm` forcefield trail	B	4: antag: heretic		new since the plan: the trail's `/obj/effect/forcefield/cosmic_field/extrafast` is inert: the heretic's cosmic path is not ported	`modules/deathmatch/deathmatch_modifier.cs`	
 not-translated s318		`preferences/preferred_map.dm:3`	C	a seam, BYOND-only or never: none		new since the plan: the preferred map's control: a game preference on the game preferences window's Settings page (live); the dropdown shows	`modules/client/preferences/preferred_map.cs`	
 not-translated s362		`stat_entry` of SSipintel, SSping	B	blocked on those subsystems, not group 2: each MC tab line comes with its subsystem		new since the plan: their MC tab lines: SSipintel is not a live subsystem (DV1066) and SSping (the chat panel's soft ping) is not ported; SS	(generated)	

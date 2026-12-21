@@ -290,9 +290,9 @@ public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_blade
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:346
-[DmPath("/obj/item/clothing/suit/hooded/cultrobes/eldritch/cosmic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_cosmic : obj_item_clothing_suit_hooded_cultrobes_eldritch
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:346 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/cultrobes/eldritch/cosmic")]
+public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_cosmic
 {
     public float weightless_enabled = 0; // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:358
 

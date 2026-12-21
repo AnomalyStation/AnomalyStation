@@ -83,7 +83,7 @@ D433: player content first; the antagonists a normal round meets before the rare
 | A14 | Nightmare, paradox clone, slaughter and laughter demons, the wizard's last rows | 2 | 10 | 1.5 d | done (two parts: the nightmare and the paradox clone; the demons and the wizard's last rows) |
 | A15 | Revenant | 1 | 6 | 1.5 d | done (branch a15, 3 parts) |
 | A16 | Spies | 1 | 3 | 1.5 d | done |
-| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust; d2 done: the Path of Flesh; e1 done: the Path of Blades) |
+| A17 | Heretic | 6 (a-f) | 35 | 11 d | in progress (part a done: the core; b1 done: the sacrifice; b2 done: tier one and tier two side knowledge with the curses; b3 done (part 1: the rune carver, the armour, the Mask of Madness, the forced combat; part 2: the Shattered Ritual and the ghoul, the Mansus backdoor; part 3: tier four, Space Phase, the Crimson Cleaver, the Lionhunter's Rifle); c1 done: the Path of Ash; c2 done: the Path of Void and the roundstart ruleset live; d1 done: the Path of Rust; d2 done: the Path of Flesh; e1 done: the Path of Blades; e2 done: the Path of Cosmos) |
 | A18 | Blood cult | 3 (a-c) | 30 | 5 d | planned |
 | A19 | Abductors | 2 (a-b) | 11 | 3 d | planned |
 | A20 | The blob's finish (blob.md B4-B7) | 4 (a-d) | 11 | 6 d | planned |
@@ -548,7 +548,23 @@ the tracker and its crown, the victor's way out), the blade mark and passive (th
 The blade column is in `ported_heretic_paths` (DV1455, now ash, void, rust, flesh and blades). tg's passive took the weapon and the
 target of the pre-attack signal the wrong way round, so a brave foe was never counted: the arguments are taken in the order they are
 sent (DV1462). Tests: HereticBladePathTests 10 (seeds 18800-18809), Meta HereticGameplayTests 1 more (Furious Steel through a client's
-action button, seed 18805). Next: e2 (the cosmic path).
+action button, seed 18805).
+
+**A17 e2** (the heretic's Path of Cosmos). `knowledge/cosmic_lore.dm` whole (Eternal Gate: the grasp puts a star mark on the victim and
+a cosmic field under the heretic; Cosmic Runes, the Starwoven Cloak, Star Blast, Star Touch, the cosmic blade upgrade with its
+three-target combo, Cosmic Expansion and Creators' Gift with the Star Gazer and the action that swaps its player), `magic/cosmic_runes.dm`
+(two linked runes: invoking one teleports the user, a pulled thing for a heretic, and everyone starred who stands on it; a third cast
+replaces the oldest), `magic/cosmic_expansion.dm` (a 5x5 domain of fields and a star mark on creatures up to seven tiles away; the
+ascended spell adds the outer ring), `magic/star_blast.dm` (the unstoppable disk; selecting the spell again teleports to it and pulls
+the heathens near both places into fields), `magic/star_touch.dm` with its beam status, the cosmic fields (`forcefields.dm:98-215`) and
+their trails (`effect_trail.dm`), the star mark (`status_effects/debuffs.dm`), the cosmic mark and passive, the cosmic sickly blade and
+robes, the visuals (`cosmic_effect.dm`), the three duds the fields cause (a grenade, a transfer valve and a syndicate bomb near an
+active field), and the Star Gazer (`basic/heretic/star_gazer.dm`: the 6000-hit-point flying summon that leashes to its master, the laser
+that charges for three seconds and then burns, pulls and dusts everything in its twenty-tile line, the recall action, the ghost poll for
+its player) with the death-linked component, the death explosion and AI target-on-damage elements and the open-commands action. The
+cosmic column is in `ported_heretic_paths` (DV1455, now ash, void, rust, flesh, blades and cosmos). The Star Gazer is not see-through
+for the camera behind it (DV1463). Tests: HereticCosmicPathTests 8 (seeds 18810-18817), Meta HereticGameplayTests 1 more (Cosmic Rune
+through a client's action button, seed 18818); the roundstart test now pins the lock path as not ported. Next: f (the lock and moon paths).
 
 **A23 a** (the space pirates). The antagonist and its team (`pirate.dm`: piratespeak, the crew's loot objective counted at the
 cargo hold pad of the pirates' ship, the round-end report), the nine gangs (`pirate_gangs.dm`: the light pool of rogues,

@@ -8523,9 +8523,9 @@ public partial class mob_living_basic_heretic_summon_rust_walker
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:2
-[DmPath("/mob/living/basic/heretic_summon/star_gazer"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_heretic_summon_star_gazer : mob_living_basic_heretic_summon
+// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/heretic_summon/star_gazer")]
+public partial class mob_living_basic_heretic_summon_star_gazer
 {
     public datum_weakref summoner; // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:45
     public float leash_range = 20; // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:47

@@ -4182,9 +4182,9 @@ public partial class obj_projectile_magic_aoe_juggernaut
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/star_blast.dm:81
-[DmPath("/obj/projectile/magic/star_ball"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_magic_star_ball : obj_projectile_magic
+// tg: code/modules/antagonists/heretic/magic/star_blast.dm:81 (the var block of a hand-written class)
+[DmPath("/obj/projectile/magic/star_ball")]
+public partial class obj_projectile_magic_star_ball
 {
     public Type explosion_effect = typeof(obj_effect_temp_visual_cosmic_explosion); // tg: code/modules/antagonists/heretic/magic/star_blast.dm:90
     public float star_mark_range = 3; // tg: code/modules/antagonists/heretic/magic/star_blast.dm:92

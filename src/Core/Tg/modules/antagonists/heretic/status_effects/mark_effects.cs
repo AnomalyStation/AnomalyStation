@@ -253,3 +253,39 @@ public partial class datum_status_effect_eldritch_blade : datum_status_effect_el
         Waiting.NoSleep(source.throw_at(further_behind_old_loc, 3, 1, gentle: TRUE)); // Keeping this gentle so they don't smack into the heretic max speed
     }
 }
+
+// MARK OF COSMOS
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:206
+public partial class datum_status_effect_eldritch_cosmic : datum_status_effect_eldritch
+{
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:213
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        object dot = await base.on_creation(new_owner, __extra);
+        cosmic_diamond = Dm.@new<obj_effect_cosmic_diamond>(get_turf(owner));
+        return dot;
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:217
+    public override object Destroy(float? force = null)
+    {
+        qdel(cosmic_diamond);
+        cosmic_diamond = null;
+        return base.Destroy(force);
+    }
+
+    // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:221
+    public override async DmTask on_effect()
+    {
+        Dm.@new(teleport_effect, get_turf(owner));
+        create_cosmic_field(get_turf(owner), owner);
+        await do_teleport(
+            owner,
+            get_turf(cosmic_diamond),
+            no_effects: TRUE,
+            channel: TELEPORT_CHANNEL_MAGIC);
+        Dm.@new(teleport_effect, get_turf(owner));
+        await owner.Paralyze(2 * SECONDS);
+        await base.on_effect();
+    }
+}

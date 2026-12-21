@@ -685,6 +685,40 @@ public class HereticGameplayTests
         Assert.Empty(runtimes);
     }
 
+    [MetaServerFact]
+    public void On_MetaStation_a_cosmic_heretic_presses_Cosmic_Rune_and_a_rune_appears_under_him()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 18818, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player her = w.Join("Heretic");
+        var heretic = (mob_living_carbon_human)w.MobOf(her);
+        w.Run(4 * Second);
+        var runtimes = new List<Exception>();
+        Action<Exception> previous = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
+
+        Do(w, () => Waiting.NoSleep(heretic.mind.add_antag_datum(typeof(datum_antagonist_heretic))));
+        w.Run(2 * Second);
+        var rune = In(w, () =>
+        {
+            var antag = GET_HERETIC(heretic);
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_limited_amount_starting_base_cosmic), HERETIC_KNOWLEDGE_START));
+            Waiting.NoSleep(antag.gain_knowledge(typeof(datum_heretic_knowledge_spell_cosmic_runes)));
+            return Dm.locate<datum_action_cooldown_spell_cosmic_rune>(heretic.actions);
+        });
+        w.Run(Second);
+        Assert.NotNull(rune);
+        Assert.Null(rune.first_rune);
+
+        long button = In(w, () => ((atom_movable_screen_movable_action_button)rune.viewers[heretic.hud_used]).dm_id);
+        Assert.True(her.Session.Click(new ClickTarget(TargetKind.Screen, button, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+        w.Run(2 * Second);
+        Assert.NotNull(In(w, () => rune.first_rune?.resolve()));
+        Assert.Same(In(w, () => get_turf(heretic)), In(w, () => get_turf(rune.first_rune.resolve() as obj_effect_cosmic_rune)));
+
+        Assert.Empty(runtimes);
+    }
+
     private static void Submit(RealHeadlessWorld w, RealHeadlessWorld.Player p, string entry)
     {
         UiWindowState window = p.Session.Replica.UiWindows.Values.FirstOrDefault(v => v.Interface == "ListInputWindow");

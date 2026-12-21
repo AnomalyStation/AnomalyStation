@@ -92,9 +92,9 @@ public partial class datum_element_ai_swap_combat_mode
     }
 }
 
-// tg: code/datums/elements/ai_target_damagesource.dm:7
-[DmPath("/datum/element/ai_target_damagesource"), DmGeneratedOnly, DmInert]
-public partial class datum_element_ai_target_damagesource : datum_element { }
+// tg: code/datums/elements/ai_target_damagesource.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/element/ai_target_damagesource")]
+public partial class datum_element_ai_target_damagesource { }
 
 // tg: code/datums/elements/animal_variety.dm:9 (the var block of a hand-written class)
 [DmPath("/datum/element/animal_variety")]
@@ -702,9 +702,9 @@ public partial class datum_element_death_drops
     }
 }
 
-// tg: code/datums/elements/death_explosion.dm:7
-[DmPath("/datum/element/death_explosion"), DmGeneratedOnly, DmInert]
-public partial class datum_element_death_explosion : datum_element
+// tg: code/datums/elements/death_explosion.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/element/death_explosion")]
+public partial class datum_element_death_explosion
 {
     public object devastation; // tg: code/datums/elements/death_explosion.dm:10
     public object heavy_impact; // tg: code/datums/elements/death_explosion.dm:12
@@ -908,16 +908,16 @@ public partial class datum_element_effect_trail
     }
 }
 
-// tg: code/datums/elements/effect_trail.dm:46
-[DmPath("/datum/element/effect_trail/cosmic_field"), DmGeneratedOnly, DmInert]
-public partial class datum_element_effect_trail_cosmic_field : datum_element_effect_trail
+// tg: code/datums/elements/effect_trail.dm:46 (the var block of a hand-written class)
+[DmPath("/datum/element/effect_trail/cosmic_field")]
+public partial class datum_element_effect_trail_cosmic_field
 {
     public float prevents_explosions = 0; // tg: code/datums/elements/effect_trail.dm:46
     public float slows_projectiles = 0; // tg: code/datums/elements/effect_trail.dm:47
 }
 
 // tg: code/datums/elements/effect_trail.dm:66
-[DmPath("/datum/element/effect_trail/cosmic_field/antiexplosion"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/element/effect_trail/cosmic_field/antiexplosion"), DmGeneratedOnly]
 public partial class datum_element_effect_trail_cosmic_field_antiexplosion : datum_element_effect_trail_cosmic_field
 {
     // tg: code/datums/elements/effect_trail.dm:66
@@ -928,7 +928,7 @@ public partial class datum_element_effect_trail_cosmic_field_antiexplosion : dat
 }
 
 // tg: code/datums/elements/effect_trail.dm:69
-[DmPath("/datum/element/effect_trail/cosmic_field/antiprojectile"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/element/effect_trail/cosmic_field/antiprojectile"), DmGeneratedOnly]
 public partial class datum_element_effect_trail_cosmic_field_antiprojectile : datum_element_effect_trail_cosmic_field
 {
     // tg: code/datums/elements/effect_trail.dm:69

@@ -767,9 +767,9 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_blade
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:51
-[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_cosmic"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_limited_amount_starting_base_cosmic : datum_heretic_knowledge_limited_amount_starting
+// tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:51 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/limited_amount/starting/base_cosmic")]
+public partial class datum_heretic_knowledge_limited_amount_starting_base_cosmic
 {
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:51
     public datum_heretic_knowledge_limited_amount_starting_base_cosmic()
@@ -1047,9 +1047,9 @@ public partial class datum_heretic_knowledge_blade_upgrade_blade
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:129
-[DmPath("/datum/heretic_knowledge/blade_upgrade/cosmic"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_blade_upgrade_cosmic : datum_heretic_knowledge_blade_upgrade
+// tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:129 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/blade_upgrade/cosmic")]
+public partial class datum_heretic_knowledge_blade_upgrade_cosmic
 {
     public datum_weakref second_target; // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:139
     public datum_weakref third_target; // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:141
@@ -1394,9 +1394,9 @@ public partial class datum_heretic_knowledge_ultimate_blade_final
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:232
-[DmPath("/datum/heretic_knowledge/ultimate/cosmic_final"), DmGeneratedOnly, DmInert]
-public partial class datum_heretic_knowledge_ultimate_cosmic_final : datum_heretic_knowledge_ultimate
+// tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:232 (the var block of a hand-written class)
+[DmPath("/datum/heretic_knowledge/ultimate/cosmic_final")]
+public partial class datum_heretic_knowledge_ultimate_cosmic_final
 {
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:232
     public datum_heretic_knowledge_ultimate_cosmic_final()

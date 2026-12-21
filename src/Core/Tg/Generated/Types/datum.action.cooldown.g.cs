@@ -1682,9 +1682,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit_adult : 
     }
 }
 
-// tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:310
-[DmPath("/datum/action/cooldown/mob_cooldown/replace_star_gazer"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_replace_star_gazer : datum_action_cooldown_mob_cooldown
+// tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:310 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/replace_star_gazer")]
+public partial class datum_action_cooldown_mob_cooldown_replace_star_gazer
 {
     public datum_weakref bad_dog; // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:322
 
@@ -3426,9 +3426,9 @@ public partial class datum_action_cooldown_spell_conjure_foam_wall
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/cosmic_expansion.dm:2
-[DmPath("/datum/action/cooldown/spell/conjure/cosmic_expansion"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_conjure_cosmic_expansion : datum_action_cooldown_spell_conjure
+// tg: code/modules/antagonists/heretic/magic/cosmic_expansion.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/conjure/cosmic_expansion")]
+public partial class datum_action_cooldown_spell_conjure_cosmic_expansion
 {
     public float star_mark_range = 7; // tg: code/modules/antagonists/heretic/magic/cosmic_expansion.dm:22
     public Type expansion_effect = typeof(obj_effect_temp_visual_cosmic_domain); // tg: code/modules/antagonists/heretic/magic/cosmic_expansion.dm:24
@@ -4272,9 +4272,9 @@ public partial class datum_action_cooldown_spell_pointed_projectile_moon_parade 
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/star_blast.dm:2
-[DmPath("/datum/action/cooldown/spell/pointed/projectile/star_blast"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_projectile_star_blast : datum_action_cooldown_spell_pointed_projectile
+// tg: code/modules/antagonists/heretic/magic/star_blast.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/projectile/star_blast")]
+public partial class datum_action_cooldown_spell_pointed_projectile_star_blast
 {
     public datum_weakref projectile_weakref; // tg: code/modules/antagonists/heretic/magic/star_blast.dm:23
     public datum_weakref summoner; // tg: code/modules/antagonists/heretic/magic/star_blast.dm:25
@@ -5720,9 +5720,9 @@ public partial class datum_action_cooldown_spell_touch_mansus_grasp
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/star_touch.dm:2
-[DmPath("/datum/action/cooldown/spell/touch/star_touch"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_touch_star_touch : datum_action_cooldown_spell_touch
+// tg: code/modules/antagonists/heretic/magic/star_touch.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/touch/star_touch")]
+public partial class datum_action_cooldown_spell_touch_star_touch
 {
     public datum_weakref star_gazer; // tg: code/modules/antagonists/heretic/magic/star_touch.dm:22
     public float ascended = 0; // tg: code/modules/antagonists/heretic/magic/star_touch.dm:24
@@ -6969,9 +6969,9 @@ public partial class datum_action_cooldown_spell_caretaker : datum_action_cooldo
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:2
-[DmPath("/datum/action/cooldown/spell/cosmic_rune"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_cosmic_rune : datum_action_cooldown_spell
+// tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/cosmic_rune")]
+public partial class datum_action_cooldown_spell_cosmic_rune
 {
     public datum_weakref first_rune; // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:19
     public datum_weakref second_rune; // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:21
@@ -7490,9 +7490,9 @@ public partial class datum_action_cooldown_spell_smoke_disable : datum_action_co
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:162
-[DmPath("/datum/action/cooldown/spell/stargazer_laser"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_stargazer_laser : datum_action_cooldown_spell
+// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:162 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/stargazer_laser")]
+public partial class datum_action_cooldown_spell_stargazer_laser
 {
     public DmList targets; // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:175
     public datum_beam giga_laser; // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:177
@@ -8289,9 +8289,9 @@ public partial class datum_action_cooldown_guardian_toggle_mode_gases : datum_ac
     }
 }
 
-// tg: code/datums/actions/mobs/open_mob_commands.dm:2
-[DmPath("/datum/action/cooldown/open_mob_commands"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_open_mob_commands : datum_action_cooldown
+// tg: code/datums/actions/mobs/open_mob_commands.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/open_mob_commands")]
+public partial class datum_action_cooldown_open_mob_commands
 {
     public datum_weakref our_mob; // tg: code/datums/actions/mobs/open_mob_commands.dm:10
 
@@ -8666,9 +8666,9 @@ public partial class datum_action_cooldown_tentacle_slap
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:143
-[DmPath("/datum/action/cooldown/recall_stargazer"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_recall_stargazer : datum_action_cooldown
+// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:143 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/recall_stargazer")]
+public partial class datum_action_cooldown_recall_stargazer
 {
     // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:143
     public datum_action_cooldown_recall_stargazer()

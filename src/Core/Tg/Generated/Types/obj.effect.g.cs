@@ -705,9 +705,9 @@ public partial class obj_effect_ebeam_chain : obj_effect_ebeam
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:330
-[DmPath("/obj/effect/ebeam/phase_in"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_ebeam_phase_in : obj_effect_ebeam
+// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:330 (the var block of a hand-written class)
+[DmPath("/obj/effect/ebeam/phase_in")]
+public partial class obj_effect_ebeam_phase_in
 {
     // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:330
     public obj_effect_ebeam_phase_in()
@@ -716,9 +716,9 @@ public partial class obj_effect_ebeam_phase_in : obj_effect_ebeam
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:336
-[DmPath("/obj/effect/ebeam/phased_in"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_ebeam_phased_in : obj_effect_ebeam { }
+// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:336 (the var block of a hand-written class)
+[DmPath("/obj/effect/ebeam/phased_in")]
+public partial class obj_effect_ebeam_phased_in { }
 
 // tg: code/modules/mob/living/basic/jungle/venus_human_trap.dm:97 (the var block of a hand-written class)
 [DmPath("/obj/effect/ebeam/vine")]
@@ -1476,9 +1476,9 @@ public partial class obj_effect_abstract_gazer_orb : obj_effect_abstract
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:267
-[DmPath("/obj/effect/abstract/gazer_beam"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_abstract_gazer_beam : obj_effect_abstract
+// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:267 (the var block of a hand-written class)
+[DmPath("/obj/effect/abstract/gazer_beam")]
+public partial class obj_effect_abstract_gazer_beam
 {
     // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:267
     public obj_effect_abstract_gazer_beam()
@@ -1491,9 +1491,9 @@ public partial class obj_effect_abstract_gazer_beam : obj_effect_abstract
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:284
-[DmPath("/obj/effect/abstract/gazer_beam_filling"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_abstract_gazer_beam_filling : obj_effect_abstract
+// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:284 (the var block of a hand-written class)
+[DmPath("/obj/effect/abstract/gazer_beam_filling")]
+public partial class obj_effect_abstract_gazer_beam_filling
 {
     // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:284
     public obj_effect_abstract_gazer_beam_filling()
@@ -1503,9 +1503,9 @@ public partial class obj_effect_abstract_gazer_beam_filling : obj_effect_abstrac
     }
 }
 
-// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:310
-[DmPath("/obj/effect/abstract/gazer_beamend"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_abstract_gazer_beamend : obj_effect_abstract
+// tg: code/modules/mob/living/basic/heretic/star_gazer.dm:310 (the var block of a hand-written class)
+[DmPath("/obj/effect/abstract/gazer_beamend")]
+public partial class obj_effect_abstract_gazer_beamend
 {
     // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:310
     public obj_effect_abstract_gazer_beamend()
@@ -2077,9 +2077,9 @@ public partial class obj_effect_forcefield_psychic : obj_effect_forcefield
     }
 }
 
-// tg: code/game/objects/effects/forcefields.dm:102
-[DmPath("/obj/effect/forcefield/cosmic_field"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_forcefield_cosmic_field : obj_effect_forcefield
+// tg: code/game/objects/effects/forcefields.dm:102 (the var block of a hand-written class)
+[DmPath("/obj/effect/forcefield/cosmic_field")]
+public partial class obj_effect_forcefield_cosmic_field
 {
     public float antimagic_flags = 1; // tg: code/game/objects/effects/forcefields.dm:113
     public float slows_projectiles = 0; // tg: code/game/objects/effects/forcefields.dm:115
@@ -2101,7 +2101,7 @@ public partial class obj_effect_forcefield_cosmic_field : obj_effect_forcefield
 }
 
 // tg: code/game/objects/effects/forcefields.dm:199
-[DmPath("/obj/effect/forcefield/cosmic_field/star_blast"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/forcefield/cosmic_field/star_blast"), DmGeneratedOnly]
 public partial class obj_effect_forcefield_cosmic_field_star_blast : obj_effect_forcefield_cosmic_field
 {
     // tg: code/game/objects/effects/forcefields.dm:199
@@ -2112,7 +2112,7 @@ public partial class obj_effect_forcefield_cosmic_field_star_blast : obj_effect_
 }
 
 // tg: code/game/objects/effects/forcefields.dm:202
-[DmPath("/obj/effect/forcefield/cosmic_field/star_touch"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/forcefield/cosmic_field/star_touch"), DmGeneratedOnly]
 public partial class obj_effect_forcefield_cosmic_field_star_touch : obj_effect_forcefield_cosmic_field
 {
     // tg: code/game/objects/effects/forcefields.dm:202
@@ -2123,7 +2123,7 @@ public partial class obj_effect_forcefield_cosmic_field_star_touch : obj_effect_
 }
 
 // tg: code/game/objects/effects/forcefields.dm:205
-[DmPath("/obj/effect/forcefield/cosmic_field/fast"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/forcefield/cosmic_field/fast"), DmGeneratedOnly]
 public partial class obj_effect_forcefield_cosmic_field_fast : obj_effect_forcefield_cosmic_field
 {
     // tg: code/game/objects/effects/forcefields.dm:205
@@ -2134,7 +2134,7 @@ public partial class obj_effect_forcefield_cosmic_field_fast : obj_effect_forcef
 }
 
 // tg: code/game/objects/effects/forcefields.dm:208
-[DmPath("/obj/effect/forcefield/cosmic_field/extrafast"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/forcefield/cosmic_field/extrafast"), DmGeneratedOnly]
 public partial class obj_effect_forcefield_cosmic_field_extrafast : obj_effect_forcefield_cosmic_field
 {
     // tg: code/game/objects/effects/forcefields.dm:208
@@ -4963,9 +4963,9 @@ public partial class obj_effect_lock_portal : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:54
-[DmPath("/obj/effect/cosmic_rune"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_cosmic_rune : obj_effect
+// tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:54 (the var block of a hand-written class)
+[DmPath("/obj/effect/cosmic_rune")]
+public partial class obj_effect_cosmic_rune
 {
     public datum_weakref linked_rune; // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:63
     public Type rune_effect = typeof(obj_effect_temp_visual_rune_light); // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:65

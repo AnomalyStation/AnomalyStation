@@ -1,7 +1,7 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/antagonists/heretic/items/heretic_armor.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 // The eldritch robes and their hood (heretic_armor.dm:1-99), the armour the Armorer's Ritual makes, and the Scorched Mantle of the
-// Path of Ash, the Path of Rust and the Path of Void. The robes of the other paths (blade, cosmic, flesh, lock, moon) come with their paths.
+// Path of Ash, the Path of Rust and the Path of Void. The Starwoven Cloak of the Path of Cosmos follows. The robes of the lock and moon paths come with their paths.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -784,5 +784,80 @@ public partial class obj_item_knife_kitchen_magic : obj_item_knife_kitchen
         if (!ismob(target))
             return 100;
         return base.get_demolition_modifier(target);
+    }
+}
+
+// Cosmic
+// Allows you to toggle gravity for yourself at will
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:345
+public partial class obj_item_clothing_suit_hooded_cultrobes_eldritch_cosmic : obj_item_clothing_suit_hooded_cultrobes_eldritch
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:360
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_radiation_protected_clothing)));
+        return dot;
+    }
+
+    // Removes your antigravity if you lose the robes
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:365
+    public override void on_robes_lost(mob_living user = null)
+    {
+        if (Dm.truthy(weightless_enabled))
+            toggle_gravity(user);
+    }
+
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:371
+    public override void robes_side_effect(mob_living user = null)
+    {
+        var victim_brain = user.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+        if (victim_brain == null)
+            return;
+
+        Waiting.NoSleep(victim_brain.gain_trauma(typeof(datum_brain_trauma_magic_stalker_cosmic), TRAUMA_RESILIENCE_MAGIC));
+    }
+
+    /// Gives us free movement in 0 gravity when enabled
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:389
+    public virtual void toggle_gravity(mob_living user = null)
+    {
+        if (!Dm.truthy(weightless_enabled))
+        {
+            user.add_traits(Dm.list(TRAIT_NEGATES_GRAVITY, TRAIT_MOVE_FLYING, TRAIT_FREE_HYPERSPACE_MOVEMENT), REF(this));
+            user.balloon_alert(user, I18n.T("enabled"));
+        }
+        else
+        {
+            user.remove_traits(Dm.list(TRAIT_NEGATES_GRAVITY, TRAIT_MOVE_FLYING, TRAIT_FREE_HYPERSPACE_MOVEMENT), REF(this));
+            user.balloon_alert(user, I18n.T("disabled"));
+        }
+        weightless_enabled = Dm.truthy(weightless_enabled) ? 0 : 1;
+    }
+}
+
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:378
+public partial class datum_action_item_action_toggle_gravity : datum_action_item_action_toggle
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:382
+    public override async DmTask<object> do_effect(object trigger_flags = null)
+    {
+        if (target is not obj_item_clothing_suit_hooded_cultrobes_eldritch_cosmic item_target)
+            return FALSE;
+        item_target.toggle_gravity(owner as mob_living);
+        await DmTask.CompletedTask;
+        return null;
+    }
+}
+
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:398
+public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_cosmic : obj_item_clothing_head_hooded_cult_hoodie_eldritch
+{
+    // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:409
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_radiation_protected_clothing)));
+        return dot;
     }
 }

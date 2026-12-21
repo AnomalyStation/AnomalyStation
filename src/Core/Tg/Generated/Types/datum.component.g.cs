@@ -1449,9 +1449,9 @@ public partial class datum_component_deadchat_control_cardinal_movement { }
 [DmPath("/datum/component/deadchat_control/immovable_rod")]
 public partial class datum_component_deadchat_control_immovable_rod { }
 
-// tg: code/datums/components/death_linked.dm:8
-[DmPath("/datum/component/death_linked"), DmGeneratedOnly, DmInert]
-public partial class datum_component_death_linked : datum_component
+// tg: code/datums/components/death_linked.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/component/death_linked")]
+public partial class datum_component_death_linked
 {
     public datum_weakref linked_mob; // tg: code/datums/components/death_linked.dm:8
 }

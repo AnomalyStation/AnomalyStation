@@ -2544,9 +2544,9 @@ public partial class obj_effect_temp_visual_cosmic_domain : obj_effect_temp_visu
     }
 }
 
-// tg: code/modules/antagonists/heretic/cosmic_effect.dm:42
-[DmPath("/obj/effect/temp_visual/cosmic_gem"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_cosmic_gem : obj_effect_temp_visual
+// tg: code/modules/antagonists/heretic/cosmic_effect.dm:42 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/cosmic_gem")]
+public partial class obj_effect_temp_visual_cosmic_gem
 {
     // tg: code/modules/antagonists/heretic/cosmic_effect.dm:42
     public obj_effect_temp_visual_cosmic_gem()
@@ -2631,9 +2631,9 @@ public partial class obj_effect_temp_visual_cleave : obj_effect_temp_visual
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:168
-[DmPath("/obj/effect/temp_visual/cosmic_rune_fade"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_cosmic_rune_fade : obj_effect_temp_visual
+// tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:168 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/cosmic_rune_fade")]
+public partial class obj_effect_temp_visual_cosmic_rune_fade
 {
     // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:168
     public obj_effect_temp_visual_cosmic_rune_fade()
@@ -2648,9 +2648,9 @@ public partial class obj_effect_temp_visual_cosmic_rune_fade : obj_effect_temp_v
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:183
-[DmPath("/obj/effect/temp_visual/rune_light"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_rune_light : obj_effect_temp_visual
+// tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:183 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/rune_light")]
+public partial class obj_effect_temp_visual_rune_light
 {
     // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:183
     public obj_effect_temp_visual_rune_light()

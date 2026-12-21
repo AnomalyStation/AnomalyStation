@@ -3975,9 +3975,9 @@ public partial class datum_status_effect_shadow_cloak
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/star_touch.dm:137
-[DmPath("/datum/status_effect/cosmic_beam"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_cosmic_beam : datum_status_effect
+// tg: code/modules/antagonists/heretic/magic/star_touch.dm:137 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/cosmic_beam")]
+public partial class datum_status_effect_cosmic_beam
 {
     public mob_living current_target; // tg: code/modules/antagonists/heretic/magic/star_touch.dm:143
     public float last_check = 0; // tg: code/modules/antagonists/heretic/magic/star_touch.dm:145
@@ -4196,9 +4196,9 @@ public partial class datum_status_effect_corrosion_curse
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:123
-[DmPath("/datum/status_effect/star_mark"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_star_mark : datum_status_effect
+// tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:123 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/star_mark")]
+public partial class datum_status_effect_star_mark
 {
     public mutable_appearance cosmic_overlay; // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:129
     public object effect_icon = Dm.resource("icons/effects/eldritch.dmi"); // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:131
@@ -4217,7 +4217,7 @@ public partial class datum_status_effect_star_mark : datum_status_effect
 }
 
 // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:176
-[DmPath("/datum/status_effect/star_mark/extended"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/status_effect/star_mark/extended"), DmGeneratedOnly]
 public partial class datum_status_effect_star_mark_extended : datum_status_effect_star_mark
 {
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:176
@@ -4459,9 +4459,9 @@ public partial class datum_status_effect_heretic_passive_blade
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:292
-[DmPath("/datum/status_effect/heretic_passive/cosmic"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_heretic_passive_cosmic : datum_status_effect_heretic_passive
+// tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:292 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/heretic_passive/cosmic")]
+public partial class datum_status_effect_heretic_passive_cosmic
 {
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:292
     public datum_status_effect_heretic_passive_cosmic()
@@ -4669,9 +4669,9 @@ public partial class datum_status_effect_eldritch_blade
     }
 }
 
-// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:207
-[DmPath("/datum/status_effect/eldritch/cosmic"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_eldritch_cosmic : datum_status_effect_eldritch
+// tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:207 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/eldritch/cosmic")]
+public partial class datum_status_effect_eldritch_cosmic
 {
     public obj_effect_cosmic_diamond cosmic_diamond; // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:209
     public Type teleport_effect = typeof(obj_effect_temp_visual_cosmic_cloud); // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:211

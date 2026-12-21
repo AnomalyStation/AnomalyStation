@@ -95,9 +95,7 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
         if (!Dm.truthy(active))
             return PROCESS_KILL;
 
-        // GAP: GLOB.active_cosmic_fields (the heretic's cosmic fields are not ported, so no field stops the bomb)
-        DmList active_cosmic_fields__gap = null;
-        foreach (atom potential_field in Dm.each<atom>(active_cosmic_fields__gap))
+        foreach (obj_effect_forcefield_cosmic_field potential_field in Dm.each<obj_effect_forcefield_cosmic_field>(GLOB.active_cosmic_fields))
         {
             if (Dm.num(get_dist(potential_field, this)) < 3)
             {

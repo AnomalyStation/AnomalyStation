@@ -371,6 +371,12 @@ These are images only the patient sees (tg's client images, `override` on an inv
   spiderlings (`spiderling`, `*_spiderling`) as smaller versions. Their nest (`icons/effects/effects.dmi`): the egg cluster (`eggs`, a
   lumpy pale clutch; the bloody one from `icons/mob/simple/meteor_heart.dmi`), the cocoons (`cocoon1-3`, the humanoid
   `cocoon_large1-3`) and the web effigy. Meanwhile the client draws tg's sprites as upright camera-facing pictures (D460).
+- **The heretic's Star Gazer** (A17, `basic/heretic/star_gazer.dm`, `icons/mob/nonhuman-player/96x96eldritch_mobs.dmi` `star_gazer`;
+  the laser in `icons/effects/160x160.dmi` `gazer_beam_charge`, `icons/effects/beam96x96.dmi` and `beam.dmi` `gazer_beam*`): a huge
+  floating cosmic creature, three tiles wide, dark with a starry sheen and a ring of light, that guards an ascended heretic; the
+  heretic's cosmic fields (`icons/effects/eldritch.dmi` `cosmic_carpet`), the cosmic runes (`hand_of_god_structures.dmi`
+  `cosmic_rune`) and the star mark halo above a victim's head. Meanwhile tg's sprites as upright camera-facing pictures at tg's size
+  (D460).
 - **The voidwalker and the sunwalker** (A25, `antagonists/voidwalker/voidwalker_mob.dm`, `icons/mob/simple/voidwalker.dmi`): the
   voidwalker, a tall thin creature of dark glass with a starry purple sheen (`voidwalker`), its faint self-view in space
   (`voidwalker_stealthed`), and the sunwalker (`sunwalker`, `sunwalker_stealthed`), the same body wreathed in a blue-white corona;

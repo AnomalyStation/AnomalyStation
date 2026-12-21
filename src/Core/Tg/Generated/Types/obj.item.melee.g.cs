@@ -107,9 +107,9 @@ public partial class obj_item_melee_touch_attack_mansus_fist
     }
 }
 
-// tg: code/modules/antagonists/heretic/magic/star_touch.dm:68
-[DmPath("/obj/item/melee/touch_attack/star_touch"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_touch_attack_star_touch : obj_item_melee_touch_attack
+// tg: code/modules/antagonists/heretic/magic/star_touch.dm:68 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/touch_attack/star_touch")]
+public partial class obj_item_melee_touch_attack_star_touch
 {
     // tg: code/modules/antagonists/heretic/magic/star_touch.dm:68
     public obj_item_melee_touch_attack_star_touch()

@@ -210,10 +210,16 @@ public partial class obj_item_grenade : obj_item
             return FALSE;
         }
 
-        // tg: :183-188  for(var/obj/effect/forcefield/cosmic_field/potential_field as anything in GLOB.active_cosmic_fields): a heretic's
-        // cosmic field within 2 tiles turns the grenade into a dud. GAP(lead): GLOB.active_cosmic_fields is not declared; no
-        // cosmic field exists without the heretics (antagonists, M10), so the loop finds none.
-        Dm.Deferred("code/game/objects/items/grenades/_grenade.dm:183", "detonate: a heretic's cosmic field near the grenade makes it a dud (antagonists, M10+)");
+        foreach (obj_effect_forcefield_cosmic_field potential_field in Dm.each<obj_effect_forcefield_cosmic_field>(GLOB.active_cosmic_fields))
+        {
+            if (Dm.num(get_dist(potential_field, this)) < 3)
+            {
+                Dm.@new<obj_effect_temp_visual_revenant>(get_turf(this));
+                active = FALSE;
+                update_appearance();
+                return FALSE;
+            }
+        }
 
         dud_flags = Dm.bitor(dud_flags, GRENADE_USED); // Don't detonate if we have already detonated.
         if (shrapnel_type != null && Dm.truthy(shrapnel_radius) && !Dm.truthy(shrapnel_initialized)) // add a second check for adding the component in case whatever triggered the grenade went straight to prime (badminnery for example)

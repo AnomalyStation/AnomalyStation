@@ -449,9 +449,9 @@ public partial class datum_action_item_action_toggle_flames
     }
 }
 
-// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:379
-[DmPath("/datum/action/item_action/toggle/gravity"), DmGeneratedOnly, DmInert]
-public partial class datum_action_item_action_toggle_gravity : datum_action_item_action_toggle
+// tg: code/modules/antagonists/heretic/items/heretic_armor.dm:379 (the var block of a hand-written class)
+[DmPath("/datum/action/item_action/toggle/gravity")]
+public partial class datum_action_item_action_toggle_gravity
 {
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:379
     public datum_action_item_action_toggle_gravity()

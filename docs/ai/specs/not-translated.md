@@ -5270,12 +5270,20 @@ extra charge for the heretic who puts three down), the blade mark and passive (t
 (`status_effects/buffs.dm:144-290`) with `knife_effect.dm`, the sundered and imperfect blades and the Shattered Panoply with its magic
 knives. The blade column is in `ported_heretic_paths` (DV1455: ash, void, rust, flesh and blades). The passive's "recently attacked"
 lists took the signal's arguments in the wrong order in tg, so a brave foe never counted (DV1462). tg kept: `protective_blades/recharging`
-defaults to the projectile type as its blade, which only an effect can be; the ascension passes the effect. Next: e2 (the cosmic path).
+defaults to the projectile type as its blade, which only an effect can be; the ascension passes the effect.
+Part e2 translated the Path of Cosmos: `knowledge/cosmic_lore.dm` whole, `magic/cosmic_runes.dm`, `cosmic_expansion.dm`, `star_blast.dm` and
+`star_touch.dm` whole, the cosmic fields and trails (`forcefields.dm:98-215`, `effect_trail.dm`), the star mark, the cosmic mark and
+passive, the cosmic sickly blade and robes, `cosmic_effect.dm` whole, the grenade's, the transfer valve's and the syndicate bomb's
+dud near an active field, the deathmatch forcefield trail's cosmic field, the Star Gazer (`basic/heretic/star_gazer.dm` whole: the
+mob, its laser with the beam visuals and the loop sound, the recall action, the pet command and the beam subtypes), `death_linked.dm`,
+`death_explosion.dm`, `ai_target_damagesource.dm` and `open_mob_commands.dm`. The cosmic column is in `ported_heretic_paths`
+(DV1455: ash, void, rust, flesh, blades and cosmos). Next: f (the lock and moon paths).
 Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `knowledge/` path lore but the ash, void, rust, flesh and blade paths', `magic/` but the grasp, the shadow cloak, Wave of Desperation, Space Phase and the ash, void, rust, flesh and blade paths', `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse, the paintings' effects, the ash, void, rust, flesh and blade marks and the base, ash, void, rust, flesh and blade passives (the other paths' marks and passives), `structures/` but the crucible, the carving knife and the void conduit, `items/heretic_armor.dm:341-1064` and `:1253-` (the other paths' robes), `items/heretic_blades.dm:100-` (the other paths' blades, but the sundered blade and the imperfect blade), `basic/heretic/` but the ash spirit, the rust walker, Armsy, the raw prophet and the flesh stalker (the other summons) | the other paths, their spells, marks, passives, blades and summons (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 c3-f | (not translated) |
+| `knowledge/` path lore but the ash, void, rust, flesh, blade and cosmic paths', `magic/` but the grasp, the shadow cloak, Wave of Desperation, Space Phase and the ash, void, rust, flesh, blade and cosmic paths', `status_effects/` but the dreams, the ghoul, the crucible's brews, the last resort, the forced combat, the corrosion curse, the paintings' effects, the ash, void, rust, flesh, blade and cosmic marks and the base, ash, void, rust, flesh, blade and cosmic passives (the other paths' marks and passives), `structures/` but the crucible, the carving knife and the void conduit, `items/heretic_armor.dm:341-1064` and `:1253-` (the other paths' robes), `items/heretic_blades.dm:100-` (the other paths' blades, but the sundered blade and the imperfect blade), `basic/heretic/` but the ash spirit, the rust walker, Armsy, the raw prophet and the flesh stalker (the other summons) | the other paths, their spells, marks, passives, blades and summons (their types stay inert; DV1455 keeps the paths out of the tree) | a heretic | antagonists.md A17 c3-f | (not translated) |
+| `basic/heretic/star_gazer.dm:73` (`AddComponent(/datum/component/seethrough_mob)`) | the Star Gazer does not turn translucent for the camera behind it (DV1463) | an ascended cosmic heretic's Star Gazer | the see-through component | (not translated) |
 | `structures/cult_structures.dm:101` (`item_dispenser` `rust_heretic_act`) | the cult's item dispenser has no rust reaction, the other structure types answer the rust element | a rust heretic's rusting touch on the dispenser | antagonists.md A18 (the cult) | (not translated) |
 | `antagonists/cult/harvester.dm:182`, `:220` | the harvester's `wall_walker` rust reactions (the harvester is the cult's) | a rust heretic near a harvester | antagonists.md A18 (the cult) | (not translated) |
 | `items/heretic_necks.dm:37-131`, `:171-330` | the crimson medallion (flesh) and the moon amulet (moon) | a heretic of that path | antagonists.md A17 c-f | (not translated) |
@@ -5385,4 +5393,3 @@ their reads as tg has them.
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `deathmatch_loadouts.dm` cultish and cultish_artificer `spells_to_add` | the cult's blood spells (and the artificer's 300 charges of its manipulation spell): the cult is not ported, so the cultist loadouts get no spells | the Cultish loadouts | the cult | `modules/deathmatch/deathmatch_loadouts.cs` |
-| `deathmatch_modifier.dm` forcefield trail | the trail's `/obj/effect/forcefield/cosmic_field/extrafast` is inert: the heretic's cosmic path is not ported | the Forcefield Trail modifier | the heretic's cosmic path | `modules/deathmatch/deathmatch_modifier.cs` |
